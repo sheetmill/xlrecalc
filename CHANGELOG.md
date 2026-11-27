@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   row): a row of zero custom height is hidden for `SUBTOTAL` 101 to 111 and `AGGREGATE` options 5
   and 7, as for a row marked hidden, so `SUBTOTAL` leaving such a row out, as since 0.13.0, is
   Excel's result. `AGGREGATE` is not computed yet.
+- The `error_text` capture (262 formulas, Excel for Mac and Excel for Windows, which agree on every
+  row): the texts `"#N/A"`, `"#DIV/0!"` and `"#CALC!"` against the errors of the same codes, under
+  the comparisons, lookups, criteria, sorting and type functions. The package keeps the two apart
+  as Excel does on every row but two kinds, listed in QUIRKS.md: a criterion `"#CALC!"`, which
+  Excel matches with nothing, and `ERROR.TYPE` of a `LAMBDA` left uncalled.
 
 ## [0.13.0] - 2026-11-27
 

@@ -104,10 +104,10 @@ platform.
 | `COT` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `COTH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
-| `COUNTA` | statistical | implemented | 23 | 23 | 0 |  |  |
+| `COUNTA` | statistical | implemented | 29 | 29 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
-| `COUNTIF` | math | implemented | 158 | 158 | 0 |  |  |
-| `COUNTIFS` | math | implemented | 53 | 53 | 0 |  |  |
+| `COUNTIF` | math | implemented | 212 | 201 | 11 |  |  |
+| `COUNTIFS` | math | implemented | 68 | 64 | 4 |  |  |
 | `COUPDAYBS` | financial | implemented | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | 110 | 109 | 1 |  |  |
 | `COUPDAYSNC` | financial | implemented | 96 | 96 | 0 |  |  |
@@ -171,10 +171,10 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 722 | 692 | 0 |  |  |
+| `ERROR.TYPE` | information | implemented | 733 | 701 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
-| `EXACT` | text | implemented | 85 | 85 | 0 |  |  |
+| `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
 | `EXP` | math | implemented | 18 | 18 | 0 |  |  |
 | `EXPAND` | lookup and reference | implemented | 37 | 37 | 0 |  |  |
 | `EXPON.DIST` | statistical | implemented | 144 | 144 | 0 | 4 ulps |  |
@@ -188,7 +188,7 @@ platform.
 | `FACTDOUBLE` | math | implemented | 37 | 37 | 0 | 8 ulps |  |
 | `FALSE` | logical | implemented | 1 | 1 | 0 |  |  |
 | `FDIST` | statistical | implemented | 17 | 17 | 0 | 1e-14 relative |  |
-| `FILTER` | lookup and reference | implemented | 33 | 33 | 0 |  |  |
+| `FILTER` | lookup and reference | implemented | 43 | 43 | 0 |  |  |
 | `FILTERXML` | | absent | | | | | |
 | `FIND` | text | implemented | 52 | 52 | 0 |  |  |
 | `FINDB` | text | implemented | 353 | 353 | 0 |  |  |
@@ -264,7 +264,7 @@ platform.
 | `IMSUB` | engineering | implemented | 70 | 70 | 0 |  |  |
 | `IMSUM` | engineering | implemented | 72 | 72 | 0 |  |  |
 | `IMTAN` | engineering | implemented | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | 1831 | 1805 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | 1890 | 1864 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | 15 | 15 | 0 |  |  |
 | `INFO` | | absent | | | | | |
 | `INT` | math | implemented | 19 | 18 | 1 |  |  |
@@ -273,12 +273,12 @@ platform.
 | `IPMT` | financial | implemented | 92 | 84 | 8 | 4 ulps |  |
 | `IRR` | financial | implemented | 197 | 169 | 28 | 1e-09 relative |  |
 | `ISBLANK` | information | implemented | 38 | 38 | 0 |  |  |
-| `ISERR` | information | implemented | 19 | 19 | 0 |  |  |
-| `ISERROR` | information | implemented | 25 | 25 | 0 |  |  |
+| `ISERR` | information | implemented | 25 | 25 | 0 |  |  |
+| `ISERROR` | information | implemented | 31 | 31 | 0 |  |  |
 | `ISEVEN` | information | implemented | 59 | 59 | 0 |  |  |
 | `ISFORMULA` | information | implemented | 26 | 26 | 0 |  |  |
 | `ISLOGICAL` | information | implemented | 20 | 20 | 0 |  |  |
-| `ISNA` | information | implemented | 22 | 22 | 0 |  |  |
+| `ISNA` | information | implemented | 28 | 28 | 0 |  |  |
 | `ISNONTEXT` | information | implemented | 60 | 60 | 0 |  |  |
 | `ISNUMBER` | information | implemented | 51 | 51 | 0 |  |  |
 | `ISO.CEILING` | math | implemented | 305 | 305 | 0 |  |  |
@@ -287,17 +287,17 @@ platform.
 | `ISOWEEKNUM` | date and time | implemented | 43 | 43 | 0 |  |  |
 | `ISPMT` | financial | implemented | 1326 | 1326 | 0 | 4 ulps |  |
 | `ISREF` | information | implemented | 44 | 44 | 0 |  |  |
-| `ISTEXT` | information | implemented | 22 | 22 | 0 |  |  |
+| `ISTEXT` | information | implemented | 28 | 28 | 0 |  |  |
 | `JIS` | | absent | | | | | |
 | `KURT` | statistical | implemented | 35 | 32 | 3 | 4 ulps |  |
-| `LAMBDA` | logical | implemented | 92 | 92 | 0 |  |  |
+| `LAMBDA` | logical | implemented | 96 | 94 | 2 |  |  |
 | `LARGE` | statistical | implemented | 36 | 36 | 0 |  |  |
 | `LCM` | math | implemented | 214 | 214 | 0 |  |  |
 | `LEFT` | text | implemented | 37 | 37 | 0 |  |  |
 | `LEFTB` | text | implemented | 92 | 92 | 0 |  |  |
 | `LEN` | text | implemented | 431 | 431 | 0 |  |  |
 | `LENB` | text | implemented | 29 | 29 | 0 |  |  |
-| `LET` | logical | implemented | 61 | 61 | 0 |  |  |
+| `LET` | logical | implemented | 63 | 62 | 1 |  |  |
 | `LINEST` | statistical | implemented | 1249 | 1232 | 17 | 4 ulps, 5e-14 relative |  |
 | `LN` | math | implemented | 18 | 18 | 0 |  |  |
 | `LOG` | math | implemented | 229 | 229 | 0 | 4 ulps |  |
@@ -311,7 +311,7 @@ platform.
 | `LOWER` | text | implemented | 23 | 23 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | 14 | 14 | 0 |  |  |
 | `MAP` | logical | implemented | 18 | 18 | 0 |  |  |
-| `MATCH` | lookup and reference | implemented | 145 | 145 | 0 |  |  |
+| `MATCH` | lookup and reference | implemented | 163 | 163 | 0 |  |  |
 | `MAX` | statistical | implemented | 24 | 24 | 0 |  |  |
 | `MAXA` | statistical | implemented | 42 | 42 | 0 |  |  |
 | `MAXIFS` | math | implemented | 90 | 90 | 0 |  |  |
@@ -420,7 +420,7 @@ platform.
 | `ROUNDDOWN` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | 13 | 13 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | 22 | 22 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | 28 | 28 | 0 |  |  |
 | `RRI` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `RTD` | | absent | | | | | |
@@ -430,7 +430,7 @@ platform.
 | `SEC` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `SECH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `SECOND` | date and time | implemented | 27 | 27 | 0 |  |  |
-| `SEQUENCE` | math | implemented | 45 | 45 | 0 |  |  |
+| `SEQUENCE` | math | implemented | 47 | 47 | 0 |  |  |
 | `SERIESSUM` | math | implemented | 69 | 69 | 0 | 4 ulps |  |
 | `SHEET` | information | implemented | 28 | 28 | 0 |  |  |
 | `SHEETS` | information | implemented | 28 | 28 | 0 |  |  |
@@ -443,8 +443,8 @@ platform.
 | `SLN` | financial | implemented | 41 | 41 | 0 |  |  |
 | `SLOPE` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `SMALL` | statistical | implemented | 35 | 35 | 0 |  |  |
-| `SORT` | lookup and reference | implemented | 137 | 137 | 0 |  |  |
-| `SORTBY` | lookup and reference | implemented | 27 | 27 | 0 |  |  |
+| `SORT` | lookup and reference | implemented | 167 | 167 | 0 |  |  |
+| `SORTBY` | lookup and reference | implemented | 42 | 42 | 0 |  |  |
 | `SQRT` | math | implemented | 18 | 18 | 0 |  |  |
 | `SQRTPI` | math | implemented | 31 | 31 | 0 |  |  |
 | `STANDARDIZE` | statistical | implemented | 821 | 821 | 0 |  |  |
@@ -502,10 +502,10 @@ platform.
 | `TRUE` | logical | implemented | 2 | 2 | 0 |  |  |
 | `TRUNC` | math | implemented | 307 | 307 | 0 |  |  |
 | `TTEST` | statistical | implemented | 335 | 335 | 0 | 1e-14 relative |  |
-| `TYPE` | information | implemented | 60 | 60 | 0 |  |  |
+| `TYPE` | information | implemented | 66 | 66 | 0 |  |  |
 | `UNICHAR` | text | implemented | 706 | 706 | 0 |  |  |
 | `UNICODE` | text | implemented | 287 | 287 | 0 |  |  |
-| `UNIQUE` | lookup and reference | implemented | 37 | 37 | 0 |  |  |
+| `UNIQUE` | lookup and reference | implemented | 57 | 57 | 0 |  |  |
 | `UPPER` | text | implemented | 24 | 24 | 0 |  |  |
 | `USDOLLAR` | text | implemented | 198 | 198 | 0 |  |  |
 | `VALUE` | text | implemented | 150 | 150 | 0 |  |  |
@@ -529,7 +529,7 @@ platform.
 | `WRAPCOLS` | lookup and reference | implemented | 20 | 20 | 0 |  |  |
 | `WRAPROWS` | lookup and reference | implemented | 35 | 35 | 0 |  |  |
 | `XIRR` | financial | implemented | 707 | 667 | 40 |  |  |
-| `XLOOKUP` | lookup and reference | partial | 329 | 328 | 1 |  | the regular-expression match mode is not implemented |
+| `XLOOKUP` | lookup and reference | partial | 347 | 346 | 1 |  | the regular-expression match mode is not implemented |
 | `XMATCH` | lookup and reference | partial | 489 | 488 | 1 |  | the regular-expression match mode is not implemented |
 | `XNPV` | financial | implemented | 32 | 32 | 0 |  |  |
 | `XOR` | logical | implemented | 130 | 130 | 0 |  |  |

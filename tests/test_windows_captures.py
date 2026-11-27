@@ -58,6 +58,7 @@ def test_there_is_a_windows_capture() -> None:
         "empty_args.tsv",
         "encodeurl.tsv",
         "engineering_family.tsv",
+        "error_text.tsv",
         "finance.tsv",
         "finance_family.tsv",
         "function_names.tsv",

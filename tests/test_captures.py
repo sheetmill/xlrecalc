@@ -167,6 +167,15 @@ _UNION_CELL = (
     "($X$1,$Z$1:$Z$3 for (X1:X3,Z1:Z3)) settles no rule for its text"
 )
 _REGEX = "the regular-expression match mode (3) is not implemented, and the cell is reported"
+_CALC_CRITERION = (
+    'a COUNTIF or COUNTIFS criterion "#CALC!" (written, or read from a cell holding that text): '
+    'Excel matches neither the text "#CALC!" nor the error #CALC! with it, where it matches the '
+    'error with "#N/A" or "#DIV/0!"; the package takes it as the error #CALC! and counts the error'
+)
+_LAMBDA_ERROR_TYPE = (
+    "ERROR.TYPE of a LAMBDA left uncalled: Excel gives #N/A, as for a value that is not an error, "
+    "where the package gives #VALUE!"
+)
 _REGRESSION_TIE = (
     "LINEST over a column that is exactly the sum of two others, with the constant: the remaining "
     "norms tie, and rounding in Excel's own QR steps decides which column it drops, where the "
@@ -641,6 +650,11 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("linest_multi", case): _LOGEST_NOISE for case in (742, 743, 744, 745, 747, 750, 755)},
     **{("linest_multi", case): _REGRESSION_LAST_BITS for case in (139, 146)},
     ("linest_ill", 11): _ILL_CONDITIONED,
+    **{
+        ("error_text", case): _CALC_CRITERION
+        for case in (*range(175, 181), *range(184, 190), 256, 258, 262)
+    },
+    **{("error_text", case): _LAMBDA_ERROR_TYPE for case in (226, 228)},
     **{("linest_shift", case): _ILL_CONDITIONED for case in (11, 32, 56)},
     ("info_family", 468): _AT_SIGN,
     **{("dates_family", case): _WEEKNUM_ODD_TYPE for case in _WEEKNUM_ODD_CASES},
@@ -996,6 +1010,7 @@ SUITES = [
     "linest_multi",
     "linest_ill",
     "linest_shift",
+    "error_text",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.
