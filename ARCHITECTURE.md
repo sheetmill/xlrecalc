@@ -1116,9 +1116,10 @@ Behavior that is not the obvious reading, each from its capture:
 - `INDEX` with a 0 index gives a whole row or column, and into a range returns a reference; its
   area number picks an area of a union (§7.3), and of one range is 1 (below 1 `#VALUE!`, above
   `#REF!`).
-- `SUBTOTAL` reads the rows the file marks hidden: codes 101 to 111 leave out every hidden row,
-  and 1 to 11 do too when a filter is hiding rows on a sheet the call names (capture
-  `hidden_rows`).
+- `SUBTOTAL` reads the rows the file marks hidden, and a row of zero custom height (`ht="0"
+  customHeight="1"`), which Excel takes as hidden: codes 101 to 111 leave out every hidden row,
+  and 1 to 11 do too when a filter is hiding rows on a sheet the call names (captures
+  `hidden_rows` and `row_heights`).
 - `CELL`'s kinds that depend on formatting (`format`, `width`, `prefix`, `protect`, `color`,
   `parentheses`) are reported unsupported, since styles are not read.
 - `N` takes a range's top-left cell and an array element by element; `LOOKUP` has its vector and

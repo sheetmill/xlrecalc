@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The `row_heights` capture (30 formulas, Excel for Mac and Excel for Windows, which agree on every
+  row): a row of zero custom height is hidden for `SUBTOTAL` 101 to 111 and `AGGREGATE` options 5
+  and 7, as for a row marked hidden, so `SUBTOTAL` leaving such a row out, as since 0.13.0, is
+  Excel's result. `AGGREGATE` is not computed yet.
+
 ## [0.13.0] - 2026-11-27
 
 ### Changed

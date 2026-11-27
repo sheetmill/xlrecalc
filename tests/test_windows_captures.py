@@ -80,6 +80,7 @@ def test_there_is_a_windows_capture() -> None:
         "number_text.tsv",
         "rate_method.tsv",
         "rounding.tsv",
+        "row_heights.tsv",
         "statistics.tsv",
         "statistics_family.tsv",
         "sums.tsv",
@@ -126,6 +127,7 @@ def test_writing_the_job_again_gives_the_same_files(path: Path, tmp_path: Path) 
 @pytest.mark.parametrize("path", CAPTURES, ids=lambda p: p.stem)
 def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
     pytest.importorskip("openpyxl")  # capture.suites imports the pipeline, which needs it
+    from capture.job import PROBES
     from capture.suites import SUITES
 
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
@@ -137,6 +139,13 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert inputs == layout(path.stem.removeprefix("dyn_"))
         assert all(r[0] in ("input", "cell") for r in rows)
         return
+    if path.stem in PROBES:  # a probe's capture: its formulas, in order
+        import importlib
+
+        probe = importlib.import_module(PROBES[path.stem])
+        assert [ast.literal_eval(r[1]) for r in rows] == probe.FORMULAS
+        assert all(r[2] != "none" for r in rows)
+        return
     cases = SUITES[path.stem].cases()
     assert [(r[3], r[4]) for r in rows] == [(c.formula, repr(c.inputs)) for c in cases]
     assert all(r[5] != "none" for r in rows)
@@ -146,6 +155,7 @@ COMPARED_ELSEWHERE = {
     "mac_gaps": "a record of which names Excel knows, compared on neither platform",
     "whole_columns": "tests/test_whole_columns.py, on both platforms",
     "dyn_cancel": "tests/test_dynamic_arrays.py, on both platforms",
+    "row_heights": "tests/test_row_heights.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""
 

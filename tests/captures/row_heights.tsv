@@ -1,0 +1,38 @@
+# suite: row_heights
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-27
+# generator: capture/row_heights_probe.py
+# method: rows of zero custom height, hidden, both or neither; Excel calculates and
+#   saves a copy; value and type from the copy
+# columns: row, formula, type, value (Python repr)
+1	'SUBTOTAL(1,Data!A2:A8)'	n	18.142857142857142
+2	'SUBTOTAL(2,Data!A2:A8)'	n	7.0
+3	'SUBTOTAL(3,Data!A2:A8)'	n	7.0
+4	'SUBTOTAL(4,Data!A2:A8)'	n	64.0
+5	'SUBTOTAL(5,Data!A2:A8)'	n	1.0
+6	'SUBTOTAL(6,Data!A2:A8)'	n	2097152.0
+7	'SUBTOTAL(7,Data!A2:A8)'	n	22.93780410464038
+8	'SUBTOTAL(8,Data!A2:A8)'	n	21.2362800847214
+9	'SUBTOTAL(9,Data!A2:A8)'	n	127.0
+10	'SUBTOTAL(10,Data!A2:A8)'	n	526.1428571428571
+11	'SUBTOTAL(11,Data!A2:A8)'	n	450.9795918367347
+12	'SUBTOTAL(101,Data!A2:A8)'	n	21.25
+13	'SUBTOTAL(102,Data!A2:A8)'	n	4.0
+14	'SUBTOTAL(103,Data!A2:A8)'	n	4.0
+15	'SUBTOTAL(104,Data!A2:A8)'	n	64.0
+16	'SUBTOTAL(105,Data!A2:A8)'	n	1.0
+17	'SUBTOTAL(106,Data!A2:A8)'	n	4096.0
+18	'SUBTOTAL(107,Data!A2:A8)'	n	29.227555491350966
+19	'SUBTOTAL(108,Data!A2:A8)'	n	25.31180554602931
+20	'SUBTOTAL(109,Data!A2:A8)'	n	85.0
+21	'SUBTOTAL(110,Data!A2:A8)'	n	854.25
+22	'SUBTOTAL(111,Data!A2:A8)'	n	640.6875
+23	'_xlfn.AGGREGATE(9,5,Data!A2:A8)'	n	85.0
+24	'_xlfn.AGGREGATE(9,6,Data!A2:A8)'	n	127.0
+25	'_xlfn.AGGREGATE(9,7,Data!A2:A8)'	n	85.0
+26	'_xlfn.AGGREGATE(9,5,Data!A2:A9)'	e	'#DIV/0!'
+27	'_xlfn.AGGREGATE(9,6,Data!A2:A9)'	n	127.0
+28	'_xlfn.AGGREGATE(9,7,Data!A2:A9)'	n	85.0
+29	'SUM(Data!A2:A8)'	n	127.0
+30	'ROW(Data!A3)'	n	3.0

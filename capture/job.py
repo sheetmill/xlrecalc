@@ -16,12 +16,15 @@ manifest is copied beside it, byte for byte, as ``<suite>.job.json``.
 
 A suite named ``dyn_<name>`` is one of ``capture/dynamic_suites.py``: its workbook is built as
 ``capture/dynamic_probe.py`` builds it, and its capture records every cell of the saved copy as
-that probe does, with the copy's rich-value parts beside it.
+that probe does, with the copy's rich-value parts beside it. A suite named in ``PROBES`` is a
+probe's: its workbook is the probe's ``build``, and its capture holds the probe's ``rows`` of the
+saved copy.
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import re
 import shutil
@@ -36,6 +39,10 @@ WINDOWS = CAPTURES / "windows"
 FIXED_TIME = "2026-01-01T00:00:00Z"
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
+
+PROBES = {"row_heights": "capture.row_heights_probe"}
+"""Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
+which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line)."""
 
 REQUIRES: dict[str, object] = {
     "excel_build_min": {"windows": "16.0.20527.0"},
@@ -82,6 +89,8 @@ def workbook(suite: str, path: Path) -> None:
             from capture.dynamic_probe import build as build_dynamic
 
             build_dynamic(raw, suite[len("dyn_") :])
+        elif suite in PROBES:
+            importlib.import_module(PROBES[suite]).build(raw)
         else:
             from capture.suites import SUITES
 
@@ -137,6 +146,8 @@ def read(suite: str, job: Path, result: Path) -> Path:
     WINDOWS.mkdir(exist_ok=True)
     if suite.startswith("dyn_"):
         return _read_dynamic(suite, job, result, text)
+    if suite in PROBES:
+        return _read_probe(suite, job, result, text)
     cases = SUITES[suite].cases()
     results = read_results(result / "artifacts" / f"{suite}.saved.xlsx", len(cases))
     lines = [
@@ -183,6 +194,25 @@ def _read_dynamic(suite: str, job: Path, result: Path, header: str) -> Path:
     path = WINDOWS / f"{suite}.tsv"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     rich_parts(saved, WINDOWS, suite)
+    shutil.copyfile(job / "job.json", WINDOWS / f"{suite}.job.json")
+    return path
+
+
+def _read_probe(suite: str, job: Path, result: Path, header: str) -> Path:
+    """A probe's capture: the probe's rows of the saved copy, under the job's header."""
+    probe = importlib.import_module(PROBES[suite])
+    lines = [
+        f"# suite: {suite}",
+        f"# generator: {PROBES[suite].replace('.', '/')}.py, capture/job.py",
+        "# method: the job beside this file (" + suite + ".job.json) opens the workbook the",
+        "#   generator writes and saves a copy; the probe reads each value and type from the copy",
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in header.splitlines()),
+        probe.HEADER,
+        *probe.rows(result / "artifacts" / f"{suite}.saved.xlsx"),
+    ]
+    path = WINDOWS / f"{suite}.tsv"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     shutil.copyfile(job / "job.json", WINDOWS / f"{suite}.job.json")
     return path
 
