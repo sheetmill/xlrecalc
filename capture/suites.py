@@ -4425,6 +4425,76 @@ def linest_shift() -> list[Case]:
     return cases
 
 
+_ERROR_TEXT_CODES = {"AA": "#N/A", "AB": "#DIV/0!", "AC": "#CALC!"}
+"""``error_text``: the column of each code."""
+
+
+def _error_text_table() -> dict[str, Input]:
+    """Per code, a column: rows 1 and 2 the text and the error, rows 4 and 5 the error and the
+    text, rows 7 to 11 ``"b"``, the text, 2, the error and ``"a"``. A file cannot hold ``#CALC!``
+    as a plain error (Excel refuses to open it), so ``FILTER(1,FALSE)`` makes that one."""
+    errors: dict[str, Input] = {
+        "#N/A": NA,
+        "#DIV/0!": ErrorValue.DIV0,
+        "#CALC!": FormulaInput("=_xlfn._xlws.FILTER(1,FALSE)"),
+    }
+    cells: dict[str, Input] = {}
+    for col, code in _ERROR_TEXT_CODES.items():
+        error = errors[code]
+        for row, value in ((1, code), (2, error), (4, error), (5, code), (7, "b"), (8, code),
+                           (9, 2.0), (10, error), (11, "a")):  # fmt: skip
+            cells[f"{col}{row}"] = value
+    return cells
+
+
+def error_text() -> list[Case]:
+    """The text of an error code (``"#N/A"``, ``"#DIV/0!"``, ``"#CALC!"``) against the error itself.
+
+    Per code: ``=`` both ways and with the literal text, ``EXACT``, ``UNIQUE`` of the two (rows,
+    and each element), ``MATCH`` and ``XLOOKUP`` in exact mode for the text cell, the literal text
+    and the error, ``COUNTIF`` and ``COUNTIFS`` with the text and with the error as the criterion,
+    ``SORT`` (both orders) and ``SORTBY`` of a column mixing both with other text and a number,
+    ``COUNTA``, ``ISTEXT``, ``ISERROR``, ``ISERR``, ``ISNA`` and ``TYPE``.
+    """
+    cases: list[Case] = []
+    for col, code in _ERROR_TEXT_CODES.items():
+        t, e = f"${col}$1", f"${col}$2"
+        lit = '"' + code + '"'
+        te, et, mixed = f"${col}$1:${col}$2", f"${col}$4:${col}$5", f"${col}$7:${col}$11"
+        tag = code.strip("#!?/").lower().replace("/", "")
+
+        def add(kind: str, formula: str, tag: str = tag) -> None:
+            cases.append(Case(f"{tag}_{kind}", formula))
+
+        for a, b in ((t, e), (e, t), (t, t), (e, e), (t, lit), (e, lit), (lit, e)):
+            add("eq", f"{a}={b}")
+        add("eq", f"{t}<>{e}")
+        for a, b in ((t, e), (e, t), (t, lit), (e, lit)):
+            add("exact", f"EXACT({a},{b})")
+        for r in (te, et):
+            add("unique", f"ROWS(_xlfn.UNIQUE({r}))")
+            for k in (1, 2):
+                add("unique", f"INDEX(_xlfn.UNIQUE({r}),{k})")
+        for key in (t, lit, e):
+            for r in (te, et):
+                add("match", f"MATCH({key},{r},0)")
+                add("xlookup", f'_xlfn.XLOOKUP({key},{r},{{"first";"second"}},"none")')
+        for crit in (t, lit, e, f'"="&{lit}', f'"<>"&{lit}'):
+            add("countif", f"COUNTIF({te},{crit})")
+            add("countif", f"COUNTIF({mixed},{crit})")
+            add("countifs", f"COUNTIFS({te},{crit})")
+        for k in range(1, 6):
+            add("sort", f"INDEX(_xlfn._xlws.SORT({mixed}),{k})")
+            add("sort", f"INDEX(_xlfn._xlws.SORT({mixed},,-1),{k})")
+            add("sortby", f"INDEX(_xlfn.SORTBY({mixed},{mixed}),{k})")
+        add("counta", f"COUNTA({te})")
+        add("counta", f"COUNTA({mixed})")
+        for fn in ("ISTEXT", "ISERROR", "ISERR", "ISNA", "TYPE"):
+            add("is", f"{fn}({t})")
+            add("is", f"{fn}({e})")
+    return cases
+
+
 def encodeurl() -> list[Case]:
     """ENCODEURL over every code from 1 to 127, characters beyond, texts, other values, long text.
 
@@ -5724,4 +5794,5 @@ SUITES = {
     "linest_multi": Suite(linest_multi, fixed=_regression_layout()[0]),
     "linest_ill": Suite(linest_ill, fixed=_ill_layout()),
     "linest_shift": Suite(linest_shift, fixed=_shift_layout()[0]),
+    "error_text": Suite(error_text, fixed=_error_text_table()),
 }
