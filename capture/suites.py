@@ -4498,6 +4498,14 @@ def error_text() -> list[Case]:
     for col in _ERROR_TEXT_CODES:  # the error each column holds, while the workbook is open
         cases.append(Case("cell_error", f"ERROR.TYPE(${col}$2)"))
         cases.append(Case("cell_error", f"${col}$2"))
+    for (
+        col,
+        code,
+    ) in _ERROR_TEXT_CODES.items():  # each criterion over the text alone, the error alone
+        lit = '"' + code + '"'
+        for crit in (f"${col}$1", lit, f"${col}$2", f'"<>"&{lit}'):
+            cases.append(Case("countif_one", f"COUNTIF(${col}$1,{crit})"))
+            cases.append(Case("countif_one", f"COUNTIF(${col}$2,{crit})"))
     return cases
 
 
