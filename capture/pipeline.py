@@ -136,9 +136,20 @@ def _set_input(cell: object, value: Input) -> None:
 
 
 def read_results(path: Path, count: int) -> list[Result | None]:
-    """Column A's cached values, rows 1 to ``count``, from a workbook Excel saved."""
+    """Column A's cached values, rows 1 to ``count``, from a workbook Excel saved.
+
+    An error cached as ``#VALUE!`` with a rich value behind it (``vm``), the form in which Excel
+    saves the newer errors (``#CALC!`` among them), is the error the rich value holds, as Excel
+    shows it while the workbook is open and as the reader gives it.
+    """
     with zipfile.ZipFile(path) as z:
         sheet = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
+    rich: dict[str, str] = {}
+    if any(c.get("vm") is not None for c in sheet.iter(f"{NS}c")):
+        from capture._file import Book
+
+        with Book(path) as book:
+            rich = book.value_errors
     out: list[Result | None] = [None] * count
     for c in sheet.iter(f"{NS}c"):
         ref = c.get("r", "")
@@ -157,7 +168,8 @@ def read_results(path: Path, count: int) -> list[Result | None]:
         elif kind == "b":
             out[row - 1] = Result("b", text == "1")
         elif kind == "e":
-            out[row - 1] = Result("e", ErrorValue(text))
+            vm = c.get("vm")
+            out[row - 1] = Result("e", ErrorValue(rich.get(vm, text) if vm is not None else text))
         else:
             raise ValueError(f"{ref}: unexpected type {kind!r}")
     return out
@@ -225,8 +237,9 @@ def write_suite(
         "# method: openpyxl writes the formula in column A and the inputs in B onward (floats as",
         "#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value",
         "#   and type of A are read from the copy's XML (n: number, str: text, b: logical,",
-        "#   e: error); inputs and expected_repr are Python repr, with ErrorValue('#N/A') for an",
-        "#   error input and FormulaInput('=\"\"') for an input cell holding that formula",
+        "#   e: error; an error cached as #VALUE! with a rich value behind it is the error the",
+        "#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue('#N/A')",
+        "#   for an error input and FormulaInput('=\"\"') for an input cell holding that formula",
         "# columns: " + " ".join(COLUMNS),
     ]
     if fixed:
