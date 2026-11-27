@@ -4492,7 +4492,24 @@ def error_text() -> list[Case]:
         for fn in ("ISTEXT", "ISERROR", "ISERR", "ISNA", "TYPE"):
             add("is", f"{fn}({t})")
             add("is", f"{fn}({e})")
+    for formula in _CALC_SOURCES:  # which formulas give #CALC! in a cell without a spill
+        cases.append(Case("calc_source", formula))
+        cases.append(Case("calc_source", f"ERROR.TYPE({formula})"))
     return cases
+
+
+_CALC_SOURCES = (
+    "_xlfn._xlws.FILTER(1,FALSE)",
+    "_xlfn._xlws.FILTER({1},{FALSE})",
+    "_xlfn._xlws.FILTER({1;2},{FALSE;FALSE})",
+    "_xlfn.SEQUENCE(0)",
+    "_xlfn.LAMBDA(_xlpm.x,_xlpm.x)",
+    "_xlfn.LET(_xlpm.f,_xlfn.LAMBDA(_xlpm.x,_xlpm.x),_xlpm.f)",
+    "INDEX(_xlfn._xlws.FILTER({1;2},{FALSE;FALSE}),1)",
+    "_xlfn.UNIQUE(_xlfn._xlws.FILTER({1;2},{FALSE;FALSE}))",
+)
+"""``error_text``: formulas that might give ``#CALC!`` in a legacy cell, read as they are and by
+``ERROR.TYPE`` (14 for ``#CALC!``)."""
 
 
 def encodeurl() -> list[Case]:
