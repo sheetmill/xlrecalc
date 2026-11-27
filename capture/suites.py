@@ -4495,6 +4495,9 @@ def error_text() -> list[Case]:
     for formula in _CALC_SOURCES:  # which formulas give #CALC! in a cell without a spill
         cases.append(Case("calc_source", formula))
         cases.append(Case("calc_source", f"ERROR.TYPE({formula})"))
+    for col in _ERROR_TEXT_CODES:  # the error each column holds, while the workbook is open
+        cases.append(Case("cell_error", f"ERROR.TYPE(${col}$2)"))
+        cases.append(Case("cell_error", f"${col}$2"))
     return cases
 
 
