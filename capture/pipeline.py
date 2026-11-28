@@ -238,8 +238,9 @@ def write_suite(
         "#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value",
         "#   and type of A are read from the copy's XML (n: number, str: text, b: logical,",
         "#   e: error; an error cached as #VALUE! with a rich value behind it is the error the",
-        "#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue('#N/A')",
-        "#   for an error input and FormulaInput('=\"\"') for an input cell holding that formula",
+        "#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a",
+        "#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and",
+        "#   FormulaInput('=\"\"') for an input cell holding that formula",
         "# columns: " + " ".join(COLUMNS),
     ]
     if fixed:

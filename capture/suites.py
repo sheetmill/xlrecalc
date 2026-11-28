@@ -4456,8 +4456,9 @@ _CRITERION_CODES = (
     "#SPILL!", "#CALC!", "#FIELD!", "#BLOCKED!", "#CONNECT!", "#BUSY!", "#EXTERNAL!",
     "#UNKNOWN!", "#PYTHON!", "#TIMEOUT!",
 )  # fmt: skip
-"""``error_text``: every code the package knows, one row each in columns AE (its text) and AF
-(its error, where a cell can hold it)."""
+"""``error_text``: the codes the criterion block covers, the 17 texts of Excel's errors and
+``#EXTERNAL!``, one row each in columns AE (its text) and AF (its error, where a cell can hold
+it)."""
 
 
 def _criterion_errors() -> dict[int, Input]:
