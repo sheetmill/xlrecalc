@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-28
+
 ### Changed
 - **An error is the pair Excel holds, its text and its `ERROR.TYPE`, and is no longer equal to
   text.** `ErrorValue.NA == "#N/A"` is now false, and a set or a dict holds the error and the text
@@ -1004,7 +1006,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/sheetmill/xlrecalc/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/sheetmill/xlrecalc/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/sheetmill/xlrecalc/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/sheetmill/xlrecalc/compare/v0.10.1...v0.11.0
