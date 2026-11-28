@@ -110,34 +110,43 @@ Type tests in the hot path use `type(v) is float` and friends; because `bool` is
 
 ### 4.2 Error values
 
-xlformat owns the shared error type, `xlformat.ExcelError`, a `StrEnum` whose members equal their
-text. The engine does not use it: with a `str` subclass for errors, every text test in the hot
-path would have to exclude errors first, and a forgotten exclusion would turn `#N/A` into text
-silently. So xlrecalc has its own class:
+Each package has its own error type (`xlformat.ExcelError`, `xlio.ErrorCode`, xlrecalc's
+`ErrorValue`), the same in shape and never equal to one another: an error crossing a package
+boundary is converted with the constructor. Errors are not `str`: with a `str` subclass, every text
+test in the hot path would have to exclude errors first, and a forgotten exclusion would turn `#N/A`
+into text silently.
 
-- `ErrorValue`, a small immutable class with `__slots__ = ("code",)`. The 18 codes xlformat
-  lists (`#NULL!`, `#DIV/0!`, `#VALUE!`, `#REF!`, `#NAME?`, `#NUM!`, `#N/A`, `#GETTING_DATA`,
-  `#SPILL!`, `#CALC!`, `#FIELD!`, `#BLOCKED!`, `#CONNECT!`, `#BUSY!`, `#EXTERNAL!`,
-  `#UNKNOWN!`, `#PYTHON!`, `#TIMEOUT!`) are interned singletons (`ErrorValue.NA`, ...), so the
-  engine compares by identity. A code read from a file that is not in the list makes a new
-  instance that propagates like any error.
-- Interoperation: `ErrorValue` equals any `str` with the same text, and hashes
-  as its text. Since `xlformat.ExcelError` members are `str`, `ErrorValue.NA ==
-  xlformat.ExcelError.NA` is true in both directions and both are the same dictionary key,
-  matching xlformat's own rule that an error equals its text.
-- Conversion: `err.to_xlformat()` returns `xlformat.ExcelError(err.code)`. Values passed in (`wb.set(ref, value)`) that are `Enum`
-  members, are `str` and are shaped like an error code become `ErrorValue`; a plain `str` stays
-  text, as in Excel, where the text `"#N/A"` is not an error.
+- `ErrorValue`, a small immutable class with `__slots__ = ("error_type", "text")`: the text Excel
+  shows and the number `ERROR.TYPE` gives. One text can stand for more than one error: a file's
+  rich value can hold `#CALC!` with `ERROR.TYPE` 15, where a computed `#CALC!` is 14, and
+  `#UNKNOWN!` 19 beside 12, `#VALUE!` 1 and 17 beside 3 (xlio's capture `error_kinds`). The
+  usual pair of each of the 17 texts (`#NULL!` 1 to `#N/A` 7, `#GETTING_DATA` 8, `#SPILL!` 9,
+  `#CONNECT!` 10, `#BLOCKED!` 11, `#UNKNOWN!` 12, `#FIELD!` 13, `#CALC!` 14, `#BUSY!` 16,
+  `#PYTHON!` 19, `#TIMEOUT!` 20) is a constant (`ErrorValue.NA`, ...); every pair is interned. A
+  text not in the list (`#EXTERNAL!` among them, which no form has shown to be an error) or an
+  `ERROR.TYPE` that is not a non-negative `int` is a `ValueError`, and a formula's error literal
+  outside the list does not tokenize.
+- Equality by the pair, never with text or another package's error; the hash is
+  `hash((text, error_type))`. `repr()` names the constant or shows the pair.
+- Identity in functions (captures `error_text`, `error_pairs`): `ERROR.TYPE` gives the pair's
+  number. `UNIQUE` keeps one error of each text, the first, so its key is the text; the exact
+  lookups' cache keys follow the same rule by analogy, not by a capture. A criterion that is an
+  error, or a criterion's text naming one, matches the errors of its text; `"#EXTERNAL!"` names
+  none and is text.
+- Conversion: from xlio on load (`ErrorValue(e.text, e.error_type)`), to xlio on save (§9.2: a
+  legacy error is written as its text, a newer one as `#VALUE!`, `#GETTING_DATA` as `#N/A`), and
+  from and to xlformat by the pair (`from_xlformat`, `err.to_xlformat()`; by the text where
+  xlformat's error is the older enum of texts, as the requirement admits both). A value passed in
+  (`wb.set(ref, value)`) that is an xlformat error becomes `ErrorValue`; a plain `str` stays text,
+  as in Excel, where the text `"#N/A"` is not an error.
 - Diagnostics (which exception, which function was unsupported) are not stored on the value;
   they go into the recalculation report, keyed by cell (§7.6).
 
-The equality with `str` exists for interoperation only, and it makes `ErrorValue.NA == "#N/A"`
-true and both the same dictionary key. In Excel the text `"#N/A"` and the error `#N/A` are
-different values, so the engine never compares values of different kinds with Python's `==` and
-never mixes kinds in one dictionary's keys: comparison operators, `MATCH`, `COUNTIF`, the
-lookup functions and every lookup cache dispatch on the type first. Tests check that the text and
-the error stay distinct through each of these. Callers who need the distinction check the type
-(`isinstance(value, ErrorValue)`); the API documentation says so.
+In Excel the text `"#N/A"` and the error `#N/A` are different values, and the engine never compares
+values of different kinds with Python's `==` nor mixes kinds in one dictionary's keys: comparison
+operators, `MATCH`, `COUNTIF`, the lookup functions and every lookup cache dispatch on the type
+first. Tests check that the text and the error stay distinct through each of these. Callers who need
+the distinction check the type (`isinstance(value, ErrorValue)`); the API documentation says so.
 
 ### 4.3 Coercion and comparison
 
@@ -887,9 +896,10 @@ cell. A cell given a new value loses its `vm`, which Excel would show over the n
 (`capture/vm_probe.py`); one still holding the error its rich value stands for keeps it. The
 other error types decoded are those xlio's capture [`errors`](https://github.com/sheetmill/xlio/blob/main/tests/captures/errors.tsv)
 records (Excel 16.115): 9 `#CONNECT!`, 10 `#BLOCKED!`, 11 `#UNKNOWN!`, 12 `#FIELD!`, 13
-`#CALC!`, 15 `#BUSY!`, 19 `#TIMEOUT!`; another type stays the `#VALUE!` written. `ERROR.TYPE`
-gives Excel's numbers for them (9 to 14, 16 and 20), and `#GETTING_DATA` is written as `#N/A`,
-as Excel writes it back.
+`#CALC!`, 15 `#BUSY!`, 19 `#TIMEOUT!`, each the usual pair of its text; a type that names another
+pair reads as that pair (14 `#CALC!` 15, 16 `#VALUE!` 17, 18 with sub-type 0 `#UNKNOWN!` 19; xlio's
+capture `error_kinds`). `ERROR.TYPE` gives the pair's number (capture `error_pairs`), and
+`#GETTING_DATA` is written as `#N/A`, as Excel writes it back.
 
 **Functions that make arrays** (`_functions/_dynamic.py`, `_functions/_reshape.py`; captures
 `dyn_*`) take their array arguments whole in every formula. A count or other one-value argument
@@ -1139,7 +1149,7 @@ xlformat is a required dependency, imported normally.
 
 | function | how |
 |---|---|
-| `TEXT(value, format)` | `xlformat.text_function` with the shared quirks and the workbook's date system; the `ExcelError` it returns (a format Excel refuses, a value the format cannot show) becomes the `ErrorValue` |
+| `TEXT(value, format)` | `xlformat.text_function` with the shared quirks and the workbook's date system; the `ExcelError` it returns (a format Excel refuses, a value the format cannot show) becomes the `ErrorValue` of its pair |
 | `DOLLAR`, `FIXED` | built in |
 | `&`, text coercion of numbers | built in: Excel's text form of a number is not a cell format (§4.3) |
 | `VALUE`, `DATEVALUE`, `TIMEVALUE`, implicit text to number | built in: parsing is not formatting, and xlformat has no parser (§4.3) |
@@ -1609,7 +1619,6 @@ in a rule recalculates no cell on opening, so `RecalcCheck` reads no rule. Tests
 |---|---|
 | callbacks | what is not Excel's own computation (custom functions, database connections, outside providers) is a callback the caller supplies, never something the engine reaches for; registration per workbook or engine, not process-wide; a rule for a file naming a function not installed. Their API is settled before any function that needs one is built |
 | numpy | optional extra, never required |
-| an error and its text | `ErrorValue` equals and hashes as its text (`ErrorValue.NA == "#N/A"`) because it must equal xlformat's `ExcelError`, which is a `str`; so `{ErrorValue("#N/A"), "#N/A"}` holds one element, and a dict key or a pandas filter does not tell the error `#N/A` from the text `"#N/A"`. Whether the two stay equal is decided for xlrecalc and xlformat together, before 1.0; until then the README tells callers to check the type |
 
 ## 13. Roadmap
 

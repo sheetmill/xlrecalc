@@ -137,7 +137,8 @@ def ISOMITTED(ctx: Context, v: Any) -> bool:
 def IFNA(ctx: Context, value: Any, alternative: Any) -> Any:
     """``alternative`` when ``value`` is ``#N/A``."""
     v = scalar(value, ctx)
-    if isinstance(v, ErrorValue) and v.code == "#N/A":
+    # by the text: every #N/A captured is ERROR.TYPE 7 (xlio error_kinds), so ErrorValue.NA
+    if isinstance(v, ErrorValue) and v.text == "#N/A":
         return 0.0 if alternative is MISSING else alternative
     return value
 
@@ -175,13 +176,15 @@ def ISERROR(ctx: Context, v: Any) -> bool:
 @function("ISERR", "value", errors=True, category=INFO)
 def ISERR(ctx: Context, v: Any) -> bool:
     """Whether the value is an error other than ``#N/A``."""
-    return isinstance(v, ErrorValue) and v.code != "#N/A"
+    # by the text: every #N/A captured is ERROR.TYPE 7 (xlio error_kinds), so ErrorValue.NA
+    return isinstance(v, ErrorValue) and v.text != "#N/A"
 
 
 @function("ISNA", "value", errors=True, category=INFO, elementwise=True)
 def ISNA(ctx: Context, v: Any) -> bool:
     """Whether the value is ``#N/A``."""
-    return isinstance(v, ErrorValue) and v.code == "#N/A"
+    # by the text: every #N/A captured is ERROR.TYPE 7 (xlio error_kinds), so ErrorValue.NA
+    return isinstance(v, ErrorValue) and v.text == "#N/A"
 
 
 @function("NA", category=INFO)
@@ -295,15 +298,7 @@ def TYPE(ctx: Context, v: Any) -> float:
     return 16.0 if isinstance(v, ErrorValue) else 1.0
 
 
-# Excel's numbers (Excel 16.115; the newer errors from a capture of each read from a file).
-_ERROR_TYPES = {
-    "#NULL!": 1.0, "#DIV/0!": 2.0, "#VALUE!": 3.0, "#REF!": 4.0, "#NAME?": 5.0, "#NUM!": 6.0,
-    "#N/A": 7.0, "#GETTING_DATA": 8.0, "#SPILL!": 9.0, "#CONNECT!": 10.0, "#BLOCKED!": 11.0,
-    "#UNKNOWN!": 12.0, "#FIELD!": 13.0, "#CALC!": 14.0, "#BUSY!": 16.0, "#TIMEOUT!": 20.0,
-}  # fmt: skip
-
-
 @function("ERROR.TYPE", "value", errors=True, category=INFO)
 def ERROR_TYPE(ctx: Context, v: Any) -> float | ErrorValue:
-    """The number of an error; ``#N/A`` for anything else."""
-    return _ERROR_TYPES.get(v.code, NA) if isinstance(v, ErrorValue) else NA
+    """The number the error carries (capture ``error_pairs``); ``#N/A`` for anything else."""
+    return float(v.error_type) if isinstance(v, ErrorValue) else NA

@@ -76,10 +76,11 @@ def test_a_newer_error_is_read_with_its_number(error_type: str, error: str, numb
     assert (e.get(0, 0, 0), e.get(0, 0, 1)) == (ErrorValue(error), number)
 
 
-def test_an_uncaptured_rich_type_reads_as_the_value_error_written() -> None:
+def test_a_rich_type_16_reads_as_value_17() -> None:
+    """``errorType`` 16 shows ``#VALUE!`` with ``ERROR.TYPE`` 17 (xlio capture ``error_kinds``)."""
     e = load(io.BytesIO(_book("16")))
     e.recalculate(full=True)
-    assert e.get(0, 0, 0) == ErrorValue.VALUE
+    assert (e.get(0, 0, 0), e.get(0, 0, 1)) == (ErrorValue("#VALUE!", 17), 17.0)
 
 
 @pytest.mark.parametrize(("error_type", "error", "_number"), CAPTURED, ids=lambda x: str(x))
@@ -156,3 +157,12 @@ def test_getting_data_is_written_as_excel_writes_it_back(tmp_path) -> None:  # t
     with zipfile.ZipFile(path) as z:
         sheet = z.read("xl/worksheets/sheet1.xml").decode()
     assert '<c r="B1" t="e"><f>A1</f><v>#N/A</v></c>' in sheet
+
+
+def test_an_unknown_error_literal_is_refused_and_keeps_its_cached_value(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    """A formula naming an error the package does not know cannot be evaluated: it is reported."""
+    path = tmp_path / "book.xlsx"
+    path.write_bytes(_book("13", '<c r="B1"><f>#FOO!</f><v>1</v></c>'))
+    book = xlrecalc.load(path, recalc_on_load="always")
+    assert book.value("B1") == 1.0
+    assert list(book.report.refused.values()) == ["unknown error literal at position 0"]

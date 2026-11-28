@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **An error is the pair Excel holds, its text and its `ERROR.TYPE`, and is no longer equal to
+  text.** `ErrorValue.NA == "#N/A"` is now false, and a set or a dict holds the error and the text
+  as two keys, as Excel keeps them apart (capture `error_text`). One text can be two errors:
+  `ErrorValue("#CALC!", 15)` is a `#CALC!` a file can hold beside the computed `ErrorValue.CALC`
+  (14), and they are not equal. In place of what changed:
+  - `error.code` is gone: use `error.text` (or `str(error)`, as before); `error.error_type` is new.
+  - In place of comparing with text (`v == "#N/A"`), compare with a constant by attribute:
+    `v == ErrorValue.NA`. Every text has one for its usual pair (`ErrorValue.CALC`,
+    `ErrorValue.SPILL`, ...); `repr()` names it.
+  - To check whether a text is an error's, call `ErrorValue(text)`: the text's usual pair, or a
+    `ValueError` for a text that is not one of Excel's errors (`#EXTERNAL!` among them). An
+    `error_type` that is not a non-negative `int` is a `ValueError` too.
+  - To test for an error, `isinstance(v, ErrorValue)`.
+  - Errors of xlformat and xlio are converted, never compared: `ErrorValue(e.text, e.error_type)`.
+    An xlformat error given to `Workbook.set` is converted by its pair.
+
+  An error literal outside the list in a formula (`=#FOO!`) does not parse: the cell is reported
+  as refused and keeps its cached value.
+- Requires `xlio==0.6.*`, which reads each error as its pair.
+
 ### Added
 - The `row_heights` capture (30 formulas, Excel for Mac and Excel for Windows, which agree on every
   row): a row of zero custom height is hidden for `SUBTOTAL` 101 to 111 and `AGGREGATE` options 5
@@ -15,14 +36,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `error_text` capture (390 formulas, Excel for Mac and Excel for Windows, which agree on every
   row): the texts `"#N/A"`, `"#DIV/0!"` and `"#CALC!"` against the errors of the same codes, under
   the comparisons, lookups, criteria, sorting and type functions, and the text of every code as a
-  criterion. The package keeps the two apart as Excel does on every row but three kinds, listed in
-  QUIRKS.md: a criterion `"#CALC!"`, which Excel matches with nothing, a criterion `"#EXTERNAL!"`,
-  which Excel takes as text, and `ERROR.TYPE` of a `LAMBDA` left uncalled.
+  criterion. The package gives Excel's value on every row but two kinds, listed in QUIRKS.md: a
+  criterion `"#CALC!"`, which Excel matches with nothing, and `ERROR.TYPE` of a `LAMBDA` left
+  uncalled.
 - The `error_pairs` capture (46 formulas, Excel for Mac and Excel for Windows, which agree on every
   row): errors of one text and two `ERROR.TYPE` numbers, as a file holds them in rich values.
   `UNIQUE` keeps one error of each text, the first, as the package does; an error criterion counts
   a cell holding the usual pair of its text only, where the package counts every error of the text
   (listed in QUIRKS.md).
+
+### Fixed
+- `ERROR.TYPE` of an error a file holds with another number than its text's usual one gives that
+  number, read through xlio: 15 for a rich value of `errorType` 14 (shown `#CALC!`), 19 for
+  `errorType` 18 with sub-type 0 (shown `#UNKNOWN!`), 17 for `errorType` 16 (shown `#VALUE!`),
+  where it gave the text's usual 14, 12 and 3; `ERROR.TYPE` of `#PYTHON!` is 19, where it was
+  `#N/A` (capture `error_pairs`, xlio's captures `errors` and `error_kinds`).
+- A `COUNTIF`-family criterion `"#EXTERNAL!"` is text and counts the text `"#EXTERNAL!"`, as
+  Excel does (capture `error_text`), where it counted nothing.
 
 ## [0.13.0] - 2026-11-27
 

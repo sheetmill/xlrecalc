@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import contextlib
-import enum
 import io
 import math
 import os
@@ -45,7 +44,7 @@ from xlrecalc._quirks import Quirks
 from xlrecalc._report import CellRef, CellStatus, Report
 from xlrecalc._save import array_edits, file_value, lookups
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
-from xlrecalc._values import BLANK, ErrorValue, Value
+from xlrecalc._values import BLANK, ErrorValue, Value, from_xlformat
 
 __all__ = ["CellValue", "FormulaError", "Workbook", "load"]
 
@@ -85,17 +84,14 @@ def _constant(value: object) -> Value:
         return value
     if isinstance(value, ErrorValue):
         return value
+    if isinstance(value, xlformat.ExcelError):  # converted by its pair (ValueError: #EXTERNAL!)
+        return from_xlformat(value)
     if isinstance(value, int | float):
         number = float(value)
         if not math.isfinite(number):
             raise ValueError(f"not a number Excel holds: {value!r}")
         return number
     if isinstance(value, str):
-        if isinstance(value, enum.Enum):  # an error enum such as xlformat.ExcelError
-            try:
-                return ErrorValue(str(value))
-            except ValueError:
-                pass
         if len(value) > _MAX_TEXT:
             raise ValueError(f"text longer than Excel's {_MAX_TEXT} characters")
         return str(value)
@@ -210,8 +206,8 @@ class Workbook:
     def value(self, ref: str | CellRef) -> CellValue:
         """The cell's value, evaluating what it depends on first if needed.
 
-        An error is an :class:`ErrorValue`; it equals its text (``ErrorValue.NA == "#N/A"``),
-        so check the type to tell the error from the text ``"#N/A"``.
+        An error is an :class:`ErrorValue`, never equal to text: the error ``#N/A`` and the text
+        ``"#N/A"`` are different values, as in Excel.
 
         Read cell by cell, values are those :meth:`recalculate` gives but for two things: the
         draws of ``RAND`` and the other random functions follow the order cells are read in, and

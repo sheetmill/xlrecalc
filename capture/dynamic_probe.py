@@ -96,9 +96,14 @@ def _exact_numbers(path: Path, numbers: dict[str, float]) -> None:
 
 
 def eval_constant(text: str) -> object:
-    """A constant from its repr: a float, a str, a bool or an ErrorValue."""
+    """A constant from its repr: a float, a str, a bool or an ErrorValue (``ErrorValue.NA``, or
+    ``ErrorValue('#N/A')`` as captures made before the constants' repr hold it)."""
+    if text.startswith("ErrorValue."):
+        value = getattr(ErrorValue, text[len("ErrorValue.") :])
+        assert isinstance(value, ErrorValue), text
+        return value
     if text.startswith("ErrorValue("):
-        return ErrorValue(ast.literal_eval(text[len("ErrorValue(") : -1]))
+        return ErrorValue(*ast.literal_eval("(" + text[len("ErrorValue(") : -1] + ",)"))
     return ast.literal_eval(text)
 
 

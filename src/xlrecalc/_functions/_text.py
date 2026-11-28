@@ -17,7 +17,7 @@ from xlrecalc._formula import MISSING
 from xlrecalc._functions._math import _decimal
 from xlrecalc._functions._registry import function
 from xlrecalc._numtext import text_to_number
-from xlrecalc._values import BLANK, ErrorValue, Ref
+from xlrecalc._values import BLANK, ErrorValue, Ref, from_xlformat
 
 VALUE = ErrorValue.VALUE
 T = "text"
@@ -138,7 +138,7 @@ def TEXT(ctx: Context, v: Any, fmt: Any) -> str | ErrorValue:
         regional_settings=ctx.regional_settings,
     )
     if isinstance(text, xlformat.ExcelError):
-        return ErrorValue(str(text))
+        return from_xlformat(text)
     return text
 
 
@@ -583,7 +583,7 @@ def _shown(v: Any, strict: bool, ctx: Context) -> str | ErrorValue:
     if isinstance(v, str):
         return '"' + v.replace('"', '""') + '"' if strict else v
     if isinstance(v, ErrorValue):
-        return v.code
+        return v.text
     return to_text(v, ctx)
 
 

@@ -421,8 +421,8 @@ def _same_key(v: Any, platform: str) -> tuple[Any, ...]:
     if rank == 1:
         text = v.casefold()
         return (1, windows_key(text) if platform == "windows" else text)
-    if rank == 3:
-        return (3, str(v))
+    if rank == 3:  # an error by its text: UNIQUE keeps one of each (capture error_pairs)
+        return (3, v.text)
     if rank == 4:
         return (4,)
     return (rank, v)

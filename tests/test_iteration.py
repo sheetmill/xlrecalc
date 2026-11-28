@@ -90,7 +90,7 @@ def saved_matches(got: Value, kind: str, saved: str) -> bool:
     if kind == "n":
         return type(got) is float and got == float(saved)
     if kind == "e":
-        return isinstance(got, ErrorValue) and got.code == saved
+        return isinstance(got, ErrorValue) and got.text == saved
     if kind == "b":
         return got is (saved == "1")
     return got == saved

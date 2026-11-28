@@ -40,7 +40,7 @@ def _cell(address: str, value: object) -> str:
     if isinstance(value, bool):
         return f'<c r="{address}" t="b"><v>{int(value)}</v></c>'
     if isinstance(value, ErrorValue):
-        return f'<c r="{address}" t="e"><v>{value.code}</v></c>'
+        return f'<c r="{address}" t="e"><v>{value.text}</v></c>'
     if isinstance(value, str):
         text = f'<is><t xml:space="preserve">{escape(value)}</t></is>'
         return f'<c r="{address}" t="inlineStr">{text}</c>'

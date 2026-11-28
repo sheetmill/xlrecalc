@@ -65,11 +65,21 @@ class Suite:
 
 
 def _literal(node: ast.expr) -> Value:
-    """An input or expected value: Python literals, ``ErrorValue(...)``, ``FormulaInput(...)``."""
+    """An input or expected value: Python literals, ``ErrorValue(...)`` (``ErrorValue('#N/A')``,
+    ``ErrorValue('#CALC!', 15)``), ``ErrorValue.NA`` and the other constants, ``FormulaInput(...)``.
+    """
+    if (
+        isinstance(node, ast.Attribute)
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "ErrorValue"
+    ):
+        error = getattr(ErrorValue, node.attr)
+        assert isinstance(error, ErrorValue), node.attr
+        return error
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
         arg = ast.literal_eval(node.args[0])
         if node.func.id == "ErrorValue":
-            return ErrorValue(arg)
+            return ErrorValue(arg, *(ast.literal_eval(a) for a in node.args[1:]))
         if node.func.id == "FormulaInput" and arg == EMPTY_TEXT:
             return ""
         if node.func.id == "FormulaInput" and arg.startswith('="') and arg.endswith('"'):
@@ -83,6 +93,11 @@ def _literal(node: ast.expr) -> Value:
     if isinstance(value, int) and not isinstance(value, bool):
         return float(value)
     return value  # type: ignore[no-any-return]
+
+
+def inputs(text: str) -> tuple[Value, ...]:
+    """A row's inputs as its capture writes them (the generator's ``repr``), as values."""
+    return _inputs(text)
 
 
 def _inputs(text: str) -> tuple[Value, ...]:

@@ -449,10 +449,8 @@ def _value(cell: xlio.Cell, date1904: bool, quirks: Quirks) -> Value | None:
     if t == "b":
         return bool(v)
     if t == "e":
-        try:
-            return ErrorValue(str(v))
-        except ValueError:
-            return str(v)
+        assert isinstance(v, xlio.ErrorCode)
+        return ErrorValue(v.text, v.error_type)
     if t == "d":
         return _iso_serial(str(v), date1904, quirks)
     return str(v)

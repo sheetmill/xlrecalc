@@ -70,7 +70,7 @@ def encode(value: object) -> str:
     if isinstance(value, float):
         return f"n:{value.hex()}"
     if isinstance(value, ErrorValue):
-        return f"e:{value.code}"
+        return f"e:{value.text}"
     if isinstance(value, str):
         return f"s:{value!r}"
     return f"{type(value).__name__}:{value!r}"

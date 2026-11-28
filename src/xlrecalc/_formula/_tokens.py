@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 
+from xlrecalc._values import USUAL
+
 __all__ = ["Kind", "Token", "TokenizeError", "tokenize"]
 
 
@@ -59,8 +61,9 @@ class TokenizeError(ValueError):
 _SPACE = re.compile(r"[ \t\r\n]*")
 _NUMBER = re.compile(r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 _STRING = re.compile(r'"(?:[^"]|"")*"')
-# Every error code shape (as xlformat's ExcelError accepts); "#N/A" included.
-_ERROR = re.compile(r"#(?:NULL!|DIV/0!|VALUE!|REF!|NAME\?|NUM!|N/A|GETTING_DATA|[A-Z0-9_]+[!?])")
+# Every error the package knows (``ErrorValue``'s texts), the longest first; another text shaped
+# like a code is not a literal.
+_ERROR = re.compile("|".join(re.escape(t) for t in sorted(USUAL, key=len, reverse=True)))
 _ROWS = re.compile(r"\$?\d+:\$?\d+")
 _COLUMNS = re.compile(r"\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![\w.(\[])")
 _CELL = re.compile(r"\$?([A-Za-z]{1,3})\$?(\d+)(?![\w.(\[!])")

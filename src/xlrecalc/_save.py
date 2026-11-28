@@ -20,20 +20,22 @@ from xlrecalc._values import BLANK, ErrorValue, Value
 __all__ = ["array_edits", "file_value", "lookups"]
 
 
-_CODES = {e.value: e for e in ErrorCode}
-
-
 def file_value(value: Value) -> CellValue | None:
     """A cell value as the writer takes a formula's result; ``None`` for a blank.
 
-    An error the file format has no code for (``#FIELD!``, ``#BLOCKED!``, ...) is ``#VALUE!``,
-    as Excel caches the newer errors (capture ``arrays``); the writer writes ``#SPILL!`` and
-    ``#CALC!`` as ``#VALUE!`` too. ``#GETTING_DATA`` is ``#N/A``, as Excel writes it back.
+    An error is handed over as its pair, which xlio's writer writes as Excel caches it: a legacy
+    error as its text, a newer one (``#SPILL!``, ``#CALC!``, ``#FIELD!``, ...) as ``#VALUE!``
+    (capture ``arrays``; Excel's own copy adds a rich value the writer does not write), keeping a
+    cell's rich value while the error is the one it stands for. ``#GETTING_DATA`` is ``#N/A``, as
+    Excel's saver writes a computed one, and ``#BUSY!`` is its usual pair, written as
+    ``#VALUE!`` like the other newer errors.
     """
     if isinstance(value, ErrorValue):
-        if value.code == ErrorCode.GETTING_DATA:
+        if value.text == "#GETTING_DATA":
             return ErrorCode.NA
-        return _CODES.get(value.code, ErrorCode.VALUE)
+        if value.text == "#BUSY!":
+            return ErrorCode.BUSY
+        return ErrorCode(value.text, value.error_type)
     if isinstance(value, bool | float | str):
         return value
     return None

@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.captures import inputs as parse_inputs
+
 WINDOWS = Path(__file__).parent / "captures" / "windows"
 CAPTURES = sorted(WINDOWS.glob("*.tsv"))
 
@@ -135,10 +137,17 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
     rows = [r for r in rows if r[0] and not r[0].startswith("#")]
     if path.stem.startswith("dyn_"):  # capture/dynamic_suites.py: the layout, then every cell
+        from capture.dynamic_probe import eval_constant
         from capture.dynamic_suites import layout
 
-        inputs = [(r[1], r[2], ast.literal_eval(r[3])) for r in rows if r[0] == "input"]
-        assert inputs == layout(path.stem.removeprefix("dyn_"))
+        def value(kind: str, text: str) -> object:  # a constant's repr, as a value
+            return eval_constant(text) if kind in ("data", "way") else text
+
+        inputs = [
+            (r[1], r[2], value(r[1], ast.literal_eval(r[3]))) for r in rows if r[0] == "input"
+        ]
+        laid = [(k, w, value(k, t)) for k, w, t in layout(path.stem.removeprefix("dyn_"))]
+        assert inputs == laid
         assert all(r[0] in ("input", "cell") for r in rows)
         return
     if path.stem in PROBES:  # a probe's capture: its formulas, in order
@@ -149,7 +158,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert all(r[2] != "none" for r in rows)
         return
     cases = SUITES[path.stem].cases()
-    assert [(r[3], r[4]) for r in rows] == [(c.formula, repr(c.inputs)) for c in cases]
+    # inputs as values: a capture holds the generator's repr of its day (ErrorValue('#N/A') before
+    # ErrorValue.NA)
+    assert [(r[3], parse_inputs(r[4])) for r in rows] == [
+        (c.formula, parse_inputs(repr(c.inputs))) for c in cases
+    ]
     assert all(r[5] != "none" for r in rows)
 
 

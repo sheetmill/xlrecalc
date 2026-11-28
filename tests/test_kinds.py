@@ -11,8 +11,8 @@ from xlrecalc._values import BLANK, ErrorValue
 NA = ErrorValue.NA
 
 
-def test_python_equality_is_only_for_interoperation():
-    assert NA == "#N/A"  # the documented interoperation
+def test_an_error_is_never_equal_to_its_text():
+    assert NA != "#N/A"  # Excel keeps the error and the text apart (capture error_text)
     assert not isinstance(NA, str)
 
 

@@ -118,7 +118,7 @@ def _set_input(cell: object, value: Input) -> None:
         cell.value = '="' + value.replace('"', '""') + '"'  # type: ignore[attr-defined]
         return
     if isinstance(value, ErrorValue):
-        cell.value = value.code  # type: ignore[attr-defined]
+        cell.value = value.text  # type: ignore[attr-defined]
         cell.data_type = "e"  # type: ignore[attr-defined]
     elif isinstance(value, bool):
         cell.value = value  # type: ignore[attr-defined]
@@ -213,7 +213,7 @@ def result_repr(result: Result | None) -> tuple[str, str]:
         return "none", ""
     value = result.value
     if isinstance(value, ErrorValue):
-        return "e", value.code
+        return "e", value.text
     return result.kind, repr(value)
 
 

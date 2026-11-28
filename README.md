@@ -1,12 +1,13 @@
 # xlrecalc
 
 xlrecalc recalculates Excel workbooks in pure Python. It evaluates a workbook's formulas with
-the results Excel computes and writes them back into the file as the cached values Excel
-stores, so that openpyxl's data-only mode, pandas and other readers see values where a workbook
-written by a program has only formulas. The results are Excel for Windows' by default, and
-Excel for Mac's with `platform="mac"`. They are tested against values captured on Excel for Mac
-16.115 (Microsoft 365), and against the suites of function results (`capture/suites.py`)
-captured on Excel for Windows too (16.0.20527, Microsoft 365); the captures of behavior (dynamic
+the results Excel computes and writes them back into the file as the cached values Excel stores,
+so that openpyxl's data-only mode, pandas and other readers see values where a workbook written
+by a program has only formulas. The results are Excel for Windows' by default, and Excel for
+Mac's with `platform="mac"`. They are tested against values captured on Excel for Mac 16.115
+(Microsoft 365), and against the suites of function results (`capture/suites.py`) captured on
+Excel for Windows too (16.0.20527, Microsoft 365), as are the captures of error values
+(`error_text`, `error_pairs`), on both platforms alike; the captures of behavior (dynamic
 arrays, `LAMBDA`, iteration, circular references, conditional formats) are Excel for Mac's.
 Excel in other languages and locales is not yet supported.
 
@@ -126,10 +127,11 @@ makes its dependents stale; `save` writes the changed cells and the new values.
 
 `set` always stores a constant, unlike openpyxl, where assigning `"=A1"` makes a formula:
 `book.set("A2", "=A1")` stores the text `=A1`. Use `set_formula` for formulas. Numbers come back
-as floats, as Excel holds them; errors as `xlrecalc.ErrorValue`. An error compares equal to its
-text (`ErrorValue.NA == "#N/A"`, as xlformat's errors do), so a set or a dict key holds the
-error `#N/A` and the text `"#N/A"` as one: tell them apart by type, `isinstance(v,
-xlrecalc.ErrorValue)`.
+as floats, as Excel holds them; errors as `xlrecalc.ErrorValue`, which carries the text Excel
+shows and its `ERROR.TYPE` (`ErrorValue.NA` is `#N/A`, 7; `ErrorValue("#CALC!", 15)` is a
+`#CALC!` a file can hold). An error never equals text: `ErrorValue.NA == "#N/A"` is false, as
+Excel keeps the error `#N/A` and the text `"#N/A"` apart; test for an error with `isinstance(v,
+xlrecalc.ErrorValue)`, and `str(v)` gives its text.
 
 `load` takes a path or a binary stream; `save` and `recalculate` take paths, writing a temporary
 file beside the target and moving it into place. One workbook is used from one thread at a time.
@@ -198,11 +200,11 @@ union given to a function no capture shows reading one) raises `UnsupportedError
   unit conversion.
   The [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists every
   Excel function, whether it is computed, and the captured evidence for it.
-- **Evidence**: 123,525 formulas computed by Excel and compared with xlrecalc's results: 122,671
+- **Evidence**: 123,525 formulas computed by Excel and compared with xlrecalc's results: 122,675
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE` and `YIELD`, 5E-14 for `LINEST`, `LOGEST`,
   `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 822 known deviations, each listed with its reason in
+  distributions), 818 known deviations, each listed with its reason in
   [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 32 not evaluated
   (calls of functions xlrecalc does not compute). Each listed
   deviation is still computed and compared with Excel on every test run, and one that starts to

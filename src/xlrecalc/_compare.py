@@ -32,7 +32,7 @@ from typing import Literal
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import DEFAULT_PLATFORM
 from xlrecalc._quirks import Quirks
-from xlrecalc._values import BLANK, ErrorValue, Value
+from xlrecalc._values import BLANK, USUAL, ErrorValue, Value
 
 __all__ = [
     "compare",
@@ -45,7 +45,6 @@ __all__ = [
 ]
 
 Op = Literal["=", "<>", "<", ">", "<=", ">="]
-_CODE = re.compile(r"#[A-Za-z0-9_/]+[!?]?")
 
 
 def numbers_equal(a: float, b: float, quirks: Quirks = Quirks.EXCEL) -> bool:
@@ -238,12 +237,13 @@ def switch_equal(a: Value, b: Value) -> bool:
 def lookup_key(value: Value) -> tuple[str, object]:
     """A dictionary key for exact-lookup caches, equal exactly when ``lookup_equal`` matches.
 
-    The kind comes first, so the text ``"#N/A"`` and the error ``#N/A`` (equal under Python's
-    ``==`` for interoperation) are different keys, as are 1 and TRUE. Blanks and errors get keys
-    of their own, though a lookup never matches them.
+    The kind comes first, so the text ``"#N/A"`` and the error ``#N/A`` are different keys, as are
+    1 and TRUE. Blanks and errors get keys of their own, though a lookup never matches them. An
+    error's key is its text, as ``UNIQUE`` keeps one error of each text (capture
+    ``error_pairs``); the lookups follow the same rule by analogy, not by a capture.
     """
     if isinstance(value, ErrorValue):
-        return ("error", value.code)
+        return ("error", value.text)
     if isinstance(value, bool):
         return ("logical", value)
     if isinstance(value, str):
@@ -262,8 +262,8 @@ def criterion(
 ) -> Callable[[Value], bool]:
     """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order."""
     if isinstance(value, ErrorValue):
-        code = value.code
-        return lambda cell: isinstance(cell, ErrorValue) and cell.code == code
+        text = value.text
+        return lambda cell: isinstance(cell, ErrorValue) and cell.text == text
     if value is BLANK:  # a blank cell as the criterion is 0 (capture criteria)
         value = 0.0
     if not isinstance(value, str):
@@ -295,11 +295,8 @@ def criterion(
 
 
 def _criterion_value(operand: str, quirks: Quirks) -> Value:
-    if _CODE.fullmatch(operand):
-        try:
-            return ErrorValue(operand.upper())
-        except ValueError:
-            pass
+    if operand.upper() in USUAL:
+        return ErrorValue(operand.upper())
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
     number = text_to_number(operand, quirks)
@@ -308,7 +305,7 @@ def _criterion_value(operand: str, quirks: Quirks) -> Value:
 
 def _equal_to(target: Value, quirks: Quirks, platform: str) -> Callable[[Value], bool]:
     if isinstance(target, ErrorValue):
-        return lambda cell: isinstance(cell, ErrorValue) and cell.code == target.code
+        return lambda cell: isinstance(cell, ErrorValue) and cell.text == target.text
     if isinstance(target, bool):
         return lambda cell: isinstance(cell, bool) and cell == target
     if isinstance(target, str):

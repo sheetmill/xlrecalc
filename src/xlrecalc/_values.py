@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import re
+import enum
 from collections.abc import Iterator
 from typing import Any, ClassVar, Final
 
@@ -10,41 +10,58 @@ import xlformat
 
 __all__ = ["BLANK", "Areas", "ErrorValue", "Lambda", "Ref", "Value"]
 
-_CODE: Final = re.compile(r"#[A-Z0-9_/]+[!?]?")
-_CODES: Final = (
-    "#NULL!",
-    "#DIV/0!",
-    "#VALUE!",
-    "#REF!",
-    "#NAME?",
-    "#NUM!",
-    "#N/A",
-    "#GETTING_DATA",
-    "#SPILL!",
-    "#CALC!",
-    "#FIELD!",
-    "#BLOCKED!",
-    "#CONNECT!",
-    "#BUSY!",
-    "#EXTERNAL!",
-    "#UNKNOWN!",
-    "#PYTHON!",
-    "#TIMEOUT!",
-)
+USUAL: Final = {
+    "#NULL!": 1, "#DIV/0!": 2, "#VALUE!": 3, "#REF!": 4, "#NAME?": 5, "#NUM!": 6, "#N/A": 7,
+    "#GETTING_DATA": 8, "#SPILL!": 9, "#CONNECT!": 10, "#BLOCKED!": 11, "#UNKNOWN!": 12,
+    "#FIELD!": 13, "#CALC!": 14, "#BUSY!": 16, "#PYTHON!": 19, "#TIMEOUT!": 20,
+}  # fmt: skip
+"""Each text Excel shows for an error and its usual ``ERROR.TYPE``, what a formula gives (xlio's
+capture ``error_kinds``, on both platforms)."""
+LEGACY: Final = ("#NULL!", "#DIV/0!", "#VALUE!", "#REF!", "#NAME?", "#NUM!", "#N/A")
+"""The seven codes a file's cell holds plainly and a criterion's text names (capture
+``error_text``)."""
+_NAMES: Final = {
+    "NULL": "#NULL!", "DIV0": "#DIV/0!", "VALUE": "#VALUE!", "REF": "#REF!", "NAME": "#NAME?",
+    "NUM": "#NUM!", "NA": "#N/A", "GETTING_DATA": "#GETTING_DATA", "SPILL": "#SPILL!",
+    "CONNECT": "#CONNECT!", "BLOCKED": "#BLOCKED!", "UNKNOWN": "#UNKNOWN!", "FIELD": "#FIELD!",
+    "CALC": "#CALC!", "BUSY": "#BUSY!", "PYTHON": "#PYTHON!", "TIMEOUT": "#TIMEOUT!",
+}  # fmt: skip
 
 
 class ErrorValue:
-    """An Excel error value such as ``#N/A``. Not a ``str``.
+    """An Excel error value: the text Excel shows and its ``ERROR.TYPE``. Not a ``str``.
 
-    ``ErrorValue("#N/A")`` returns the interned ``ErrorValue.NA``; the listed codes are singletons.
-    An error equals any ``str`` with its text and hashes as that text, so it compares equal
-    to xlformat's ``ExcelError`` of the same code. That also makes ``ErrorValue.NA == "#N/A"``
-    true; to tell the error from the text, check the type.
+    One text can stand for more than one error: a file's rich value can hold ``#CALC!`` with
+    ``ERROR.TYPE`` 15, where a computed ``#CALC!`` gives 14. The constants (``ErrorValue.NA``,
+    ``ErrorValue.CALC``, ...) are the usual pair of each text, what a formula gives;
+    ``ErrorValue("#N/A")`` is ``ErrorValue.NA``, and ``ErrorValue("#CALC!", 15)`` makes another
+    pair. Errors are interned: each pair is one object.
+
+    An error equals only an error with the same pair, never its text: ``ErrorValue.NA == "#N/A"``
+    is false, as Excel keeps the error and the text apart (capture ``error_text``). Test for an
+    error with ``isinstance(value, ErrorValue)``. ``str()`` gives the text; ``repr()`` names the
+    constant (``ErrorValue.NA``) or shows the pair (``ErrorValue('#CALC!', 15)``). Errors of
+    xlformat and xlio are converted with the constructor, never compared:
+    ``ErrorValue(e.text, e.error_type)``.
+
+    Args:
+        text: One of the texts Excel shows for an error, as the constants hold them.
+        error_type: Its ``ERROR.TYPE``, a non-negative ``int``; ``None``, the text's usual one.
+
+    Raises:
+        ValueError: ``text`` is not one of the constants' texts (``#EXTERNAL!`` is not: no form
+            of it has been seen to be an error), or ``error_type`` is not a non-negative ``int``
+            (a ``bool`` is not).
+
+    Attributes:
+        text: The text Excel shows (``"#N/A"``).
+        error_type: The number ``ERROR.TYPE`` gives (7).
     """
 
-    __slots__ = ("code",)
-    code: str
-    _interned: ClassVar[dict[str, ErrorValue]] = {}
+    __slots__ = ("error_type", "text")
+    text: str
+    error_type: int
+    _interned: ClassVar[dict[tuple[str, int], ErrorValue]] = {}
 
     NULL: ClassVar[ErrorValue]
     DIV0: ClassVar[ErrorValue]
@@ -53,48 +70,86 @@ class ErrorValue:
     NAME: ClassVar[ErrorValue]
     NUM: ClassVar[ErrorValue]
     NA: ClassVar[ErrorValue]
+    GETTING_DATA: ClassVar[ErrorValue]
+    SPILL: ClassVar[ErrorValue]
+    CONNECT: ClassVar[ErrorValue]
+    BLOCKED: ClassVar[ErrorValue]
+    UNKNOWN: ClassVar[ErrorValue]
+    FIELD: ClassVar[ErrorValue]
+    CALC: ClassVar[ErrorValue]
+    BUSY: ClassVar[ErrorValue]
+    PYTHON: ClassVar[ErrorValue]
+    TIMEOUT: ClassVar[ErrorValue]
 
-    def __new__(cls, code: str) -> ErrorValue:
-        """Return the error with this code.
-
-        Raises:
-            ValueError: The text is not shaped like an error code.
-        """
-        code = str(code)
-        known = cls._interned.get(code)
-        if known is not None:
-            return known
-        if not _CODE.fullmatch(code):
-            raise ValueError(f"not an error code: {code!r}")
-        self = object.__new__(cls)
-        object.__setattr__(self, "code", code)
-        return self
+    def __new__(cls, text: str, error_type: int | None = None) -> ErrorValue:
+        if not isinstance(text, str) or text not in USUAL:
+            raise ValueError(f"not an error Excel shows: {text!r}")
+        if error_type is None:
+            error_type = USUAL[text]
+        elif isinstance(error_type, bool) or not isinstance(error_type, int) or error_type < 0:
+            raise ValueError(f"ERROR.TYPE is a non-negative int, not {error_type!r}")
+        key = (str(text), int(error_type))
+        known = cls._interned.get(key)
+        if known is None:
+            known = object.__new__(cls)
+            object.__setattr__(known, "text", key[0])
+            object.__setattr__(known, "error_type", key[1])
+            known = cls._interned.setdefault(key, known)
+        return known
 
     def __setattr__(self, name: str, value: object) -> None:
         raise AttributeError("ErrorValue is immutable")
 
-    def __reduce__(self) -> tuple[type[ErrorValue], tuple[str]]:
-        return (ErrorValue, (self.code,))
+    def __delattr__(self, name: str) -> None:
+        raise AttributeError("ErrorValue is immutable")
+
+    def __reduce__(self) -> tuple[type[ErrorValue], tuple[str, int]]:
+        return (ErrorValue, (self.text, self.error_type))
 
     def __eq__(self, other: object) -> bool:
-        if isinstance(other, ErrorValue):
-            return self.code == other.code
-        if isinstance(other, str):
-            return self.code == other
-        return NotImplemented
+        if not isinstance(other, ErrorValue):
+            return NotImplemented
+        return self.text == other.text and self.error_type == other.error_type
 
     def __hash__(self) -> int:
-        return hash(self.code)
+        return hash((self.text, self.error_type))
 
     def __repr__(self) -> str:
-        return f"ErrorValue({self.code!r})"
+        name = _CONSTANT_NAMES.get((self.text, self.error_type))
+        if name is not None:
+            return f"ErrorValue.{name}"
+        return f"ErrorValue({self.text!r}, {self.error_type!r})"
 
     def __str__(self) -> str:
-        return self.code
+        return self.text
 
     def to_xlformat(self) -> xlformat.ExcelError:
-        """The same error as xlformat's ``ExcelError``."""
-        return xlformat.ExcelError(self.code)
+        """The same error as xlformat's ``ExcelError``.
+
+        By its pair, or by its text alone where xlformat's error is an enum of texts.
+        """
+        if _XLFORMAT_ENUM:
+            return xlformat.ExcelError(self.text)
+        return xlformat.ExcelError(self.text, self.error_type)  # type: ignore[call-arg, unused-ignore]
+
+
+_XLFORMAT_ENUM: Final = isinstance(xlformat.ExcelError, enum.EnumMeta)
+"""xlformat's error is an enum of texts before 0.13 and the pair from 0.13; the requirement admits
+both."""
+_CONSTANT_NAMES: Final = {(text, USUAL[text]): name for name, text in _NAMES.items()}
+
+
+def from_xlformat(error: xlformat.ExcelError) -> ErrorValue:
+    """The package's error for one of xlformat's, by its pair.
+
+    By its text alone where xlformat's error is an enum of texts.
+
+    Raises:
+        ValueError: A text the package does not know as an error (``#EXTERNAL!``).
+    """
+    if _XLFORMAT_ENUM:
+        return ErrorValue(str(error))
+    return ErrorValue(error.text, error.error_type)  # type: ignore[attr-defined, unused-ignore]
 
 
 class _Blank:
@@ -118,17 +173,9 @@ class _Blank:
 BLANK: Final = _Blank()
 
 
-for _code in _CODES:
-    _error = object.__new__(ErrorValue)
-    object.__setattr__(_error, "code", _code)
-    ErrorValue._interned[_code] = _error
-ErrorValue.NULL = ErrorValue("#NULL!")
-ErrorValue.DIV0 = ErrorValue("#DIV/0!")
-ErrorValue.VALUE = ErrorValue("#VALUE!")
-ErrorValue.REF = ErrorValue("#REF!")
-ErrorValue.NAME = ErrorValue("#NAME?")
-ErrorValue.NUM = ErrorValue("#NUM!")
-ErrorValue.NA = ErrorValue("#N/A")
+for _name, _text in _NAMES.items():
+    setattr(ErrorValue, _name, ErrorValue(_text))
+del _name, _text
 
 
 class Lambda:

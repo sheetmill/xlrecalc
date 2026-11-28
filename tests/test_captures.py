@@ -172,10 +172,6 @@ _CALC_CRITERION = (
     'Excel matches neither the text "#CALC!" nor the error #CALC! with it, where it matches the '
     'error with "#N/A" or "#DIV/0!"; the package takes it as the error #CALC! and counts the error'
 )
-_EXTERNAL_CRITERION = (
-    'a COUNTIF or COUNTIFS criterion "#EXTERNAL!": Excel takes it as text and matches the text '
-    '"#EXTERNAL!", where the package takes it as an error code and matches nothing'
-)
 _LAMBDA_ERROR_TYPE = (
     "ERROR.TYPE of a LAMBDA left uncalled: Excel gives #N/A, as for a value that is not an error, "
     "where the package gives #VALUE!"
@@ -658,7 +654,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         ("error_text", case): _CALC_CRITERION
         for case in (*range(175, 181), *range(184, 190), 256, 258, 262, *range(341, 345), 390)
     },
-    **{("error_text", case): _EXTERNAL_CRITERION for case in range(366, 370)},
     **{("error_text", case): _LAMBDA_ERROR_TYPE for case in (226, 228)},
     **{("linest_shift", case): _ILL_CONDITIONED for case in (11, 32, 56)},
     ("info_family", 468): _AT_SIGN,
