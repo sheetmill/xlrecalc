@@ -142,6 +142,10 @@ not). An empty argument is `#N/A`.
   takes it as an error code and matches nothing (capture `error_text`, 4 listed rows).
 - `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
   `#VALUE!` (capture `error_text`, 2 listed rows).
+- An error the file holds with an `ERROR.TYPE` number other than its text's usual one (`#CALC!` 15, `#UNKNOWN!` 19,
+  `#VALUE!` 1) is read as the usual error of its text: `ERROR.TYPE` gives the usual number, and an error criterion
+  counts it, where Excel's criterion counts the usual pair of its text only (capture `error_pairs`, 13 listed rows on
+  each platform).
 - An error a file holds as a rich value is read as the error Excel shows while the workbook is open (through xlio), and
   `=A1`, `ISERROR` and `VALUETOTEXT` over it give Excel's results. `ERROR.TYPE` does not: Excel gives such an error its
   `errorType` plus one, so errorType 14, shown as `#CALC!`, is 15, and errorType 18 with sub-type 0, shown as

@@ -58,6 +58,7 @@ def test_there_is_a_windows_capture() -> None:
         "empty_args.tsv",
         "encodeurl.tsv",
         "engineering_family.tsv",
+        "error_pairs.tsv",
         "error_text.tsv",
         "finance.tsv",
         "finance_family.tsv",
@@ -157,6 +158,7 @@ COMPARED_ELSEWHERE = {
     "whole_columns": "tests/test_whole_columns.py, on both platforms",
     "dyn_cancel": "tests/test_dynamic_arrays.py, on both platforms",
     "row_heights": "tests/test_row_heights.py, on both platforms",
+    "error_pairs": "tests/test_error_pairs.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""
 

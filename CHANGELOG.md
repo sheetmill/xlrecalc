@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   criterion. The package keeps the two apart as Excel does on every row but three kinds, listed in
   QUIRKS.md: a criterion `"#CALC!"`, which Excel matches with nothing, a criterion `"#EXTERNAL!"`,
   which Excel takes as text, and `ERROR.TYPE` of a `LAMBDA` left uncalled.
+- The `error_pairs` capture (46 formulas, Excel for Mac and Excel for Windows, which agree on every
+  row): errors of one text and two `ERROR.TYPE` numbers, as a file holds them in rich values.
+  `UNIQUE` keeps one error of each text, the first, as the package does; an error criterion counts
+  a cell holding the usual pair of its text only, where the package counts every error of the text
+  (listed in QUIRKS.md).
 
 ## [0.13.0] - 2026-11-27
 

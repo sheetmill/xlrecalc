@@ -1,0 +1,54 @@
+# suite: error_pairs
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-28
+# generator: capture/error_pairs_probe.py
+# method: errors of one text and two ERROR.TYPE numbers, made from rich values; Excel
+#   calculates and saves a copy; value and type from the copy
+# columns: row, formula, type, value (Python repr)
+1	'ERROR.TYPE(Data!A1)'	n	15.0
+2	'ERROR.TYPE(Data!A2)'	n	14.0
+3	'ERROR.TYPE(Data!A3)'	n	14.0
+4	'ERROR.TYPE(Data!B1)'	n	19.0
+5	'ERROR.TYPE(Data!B2)'	n	12.0
+6	'ERROR.TYPE(Data!C1)'	n	1.0
+7	'ERROR.TYPE(Data!C2)'	n	3.0
+8	'ISERROR(Data!A1)'	b	True
+9	'ISERROR(Data!A2)'	b	True
+10	'ISERROR(Data!A3)'	b	True
+11	'ISERROR(Data!B1)'	b	True
+12	'ISERROR(Data!B2)'	b	True
+13	'ISERROR(Data!C1)'	b	True
+14	'ISERROR(Data!C2)'	b	True
+15	'ROWS(_xlfn.UNIQUE(Data!A1:A2))'	n	1.0
+16	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A1:A2),1))'	n	15.0
+17	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A1:A2),2))'	n	4.0
+18	'ROWS(_xlfn.UNIQUE(Data!A1:A2,,TRUE))'	e	'#CALC!'
+19	'ROWS(_xlfn.UNIQUE(Data!A2:A3))'	n	1.0
+20	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A2:A3),1))'	n	14.0
+21	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A2:A3),2))'	n	4.0
+22	'ROWS(_xlfn.UNIQUE(Data!A2:A3,,TRUE))'	e	'#CALC!'
+23	'ROWS(_xlfn.UNIQUE(Data!A1:A3))'	n	1.0
+24	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A1:A3),1))'	n	15.0
+25	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!A1:A3),2))'	n	4.0
+26	'ROWS(_xlfn.UNIQUE(Data!A1:A3,,TRUE))'	e	'#CALC!'
+27	'ROWS(_xlfn.UNIQUE(Data!B1:B2))'	n	1.0
+28	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!B1:B2),1))'	n	19.0
+29	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!B1:B2),2))'	n	4.0
+30	'ROWS(_xlfn.UNIQUE(Data!B1:B2,,TRUE))'	e	'#CALC!'
+31	'ROWS(_xlfn.UNIQUE(Data!C1:C2))'	n	1.0
+32	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!C1:C2),1))'	n	1.0
+33	'ERROR.TYPE(INDEX(_xlfn.UNIQUE(Data!C1:C2),2))'	n	4.0
+34	'ROWS(_xlfn.UNIQUE(Data!C1:C2,,TRUE))'	e	'#CALC!'
+35	'COUNTIF(Data!A1,Data!A2)'	n	0.0
+36	'COUNTIF(Data!A2,Data!A1)'	n	1.0
+37	'COUNTIF(Data!A2,Data!A3)'	n	1.0
+38	'COUNTIF(Data!A3,Data!A2)'	n	1.0
+39	'COUNTIF(Data!A1,Data!A3)'	n	0.0
+40	'COUNTIF(Data!A3,Data!A1)'	n	1.0
+41	'COUNTIF(Data!B1,Data!B2)'	n	0.0
+42	'COUNTIF(Data!B2,Data!B1)'	n	1.0
+43	'COUNTIF(Data!C1,Data!C2)'	n	0.0
+44	'COUNTIF(Data!C2,Data!C1)'	n	1.0
+45	'COUNTIF(Data!A1:A3,Data!A1)'	n	2.0
+46	'COUNTIF(Data!A1:A3,Data!A2)'	n	2.0

@@ -40,7 +40,10 @@ FIXED_TIME = "2026-01-01T00:00:00Z"
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
 
-PROBES = {"row_heights": "capture.row_heights_probe"}
+PROBES = {
+    "row_heights": "capture.row_heights_probe",
+    "error_pairs": "capture.error_pairs_probe",
+}
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line)."""
 
