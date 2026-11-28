@@ -22,8 +22,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     xlio's capture `error_kinds` is an error). An `error_type` that is not a non-negative `int` is
     a `ValueError` too.
   - To test for an error, `isinstance(v, ErrorValue)`.
-  - Errors of xlformat and xlio are converted, never compared: `ErrorValue(e.text, e.error_type)`.
-    An xlformat error given to `Workbook.set` is converted by its pair.
+  - Errors of xlio and xlformat are converted, never compared. xlio's `ErrorCode` is the pair:
+    `ErrorValue(e.text, e.error_type)`. xlformat's `ExcelError` has one of two shapes, by the
+    xlformat installed: an enum of texts (xlformat 0.12.0 and earlier), converted by its text,
+    `ErrorValue(str(e))`; or a pair with `text` and `error_type`, converted by its pair.
+    `Workbook.set` takes either shape and converts it so, and `error.to_xlformat()` gives the shape
+    the installed xlformat has (by its text alone for the enum).
 
   An error literal outside the list in a formula (`=#FOO!`) does not parse: the cell is reported
   as refused and keeps its cached value.

@@ -136,8 +136,9 @@ into text silently.
   newer code matches nothing (over its own error, shown for `#CALC!` only).
 - Conversion: from xlio on load (`ErrorValue(e.text, e.error_type)`), to xlio on save (§9.2: a
   legacy error is written as its text, a newer one as `#VALUE!`, `#GETTING_DATA` as `#N/A`), and
-  from and to xlformat by the pair (`from_xlformat`, `err.to_xlformat()`; by the text where
-  xlformat's error is the older enum of texts, as the requirement admits both). A value passed in
+  from and to xlformat (`from_xlformat`, `err.to_xlformat()`) by the shape of the xlformat
+  installed, which the requirement admits both of: by the text where its error is an enum of
+  texts (xlformat 0.12.0 and earlier), and by the pair where it is a pair. A value passed in
   (`wb.set(ref, value)`) that is an xlformat error becomes `ErrorValue`; a plain `str` stays text,
   as in Excel, where the text `"#N/A"` is not an error.
 - Diagnostics (which exception, which function was unsupported) are not stored on the value;
