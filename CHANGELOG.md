@@ -18,8 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `v == ErrorValue.NA`. Every text has one for its usual pair (`ErrorValue.CALC`,
     `ErrorValue.SPILL`, ...); `repr()` names it.
   - To check whether a text is an error's, call `ErrorValue(text)`: the text's usual pair, or a
-    `ValueError` for a text that is not one of Excel's errors (`#EXTERNAL!` among them). An
-    `error_type` that is not a non-negative `int` is a `ValueError` too.
+    `ValueError` for a text outside the constants' (`#EXTERNAL!` among them: no form of it in
+    xlio's capture `error_kinds` is an error). An `error_type` that is not a non-negative `int` is
+    a `ValueError` too.
   - To test for an error, `isinstance(v, ErrorValue)`.
   - Errors of xlformat and xlio are converted, never compared: `ErrorValue(e.text, e.error_type)`.
     An xlformat error given to `Workbook.set` is converted by its pair.

@@ -117,15 +117,15 @@ test in the hot path would have to exclude errors first, and a forgotten exclusi
 into text silently.
 
 - `ErrorValue`, a small immutable class with `__slots__ = ("error_type", "text")`: the text Excel
-  shows and the number `ERROR.TYPE` gives. One text can stand for more than one error: a file's
-  rich value can hold `#CALC!` with `ERROR.TYPE` 15, where a computed `#CALC!` is 14, and
-  `#UNKNOWN!` 19 beside 12, `#VALUE!` 1 and 17 beside 3 (xlio's capture `error_kinds`). The
-  usual pair of each of the 17 texts (`#NULL!` 1 to `#N/A` 7, `#GETTING_DATA` 8, `#SPILL!` 9,
-  `#CONNECT!` 10, `#BLOCKED!` 11, `#UNKNOWN!` 12, `#FIELD!` 13, `#CALC!` 14, `#BUSY!` 16,
-  `#PYTHON!` 19, `#TIMEOUT!` 20) is a constant (`ErrorValue.NA`, ...); every pair is interned. A
-  text not in the list (`#EXTERNAL!` among them, which no form has shown to be an error) or an
-  `ERROR.TYPE` that is not a non-negative `int` is a `ValueError`, and a formula's error literal
-  outside the list does not tokenize.
+  shows and the number `ERROR.TYPE` gives. One text can stand for more than one error: a file's rich
+  value can hold `#CALC!` with `ERROR.TYPE` 15, where a computed `#CALC!` is 14, and `#UNKNOWN!` 19
+  beside 12, `#VALUE!` 1 and 17 beside 3 (xlio's capture `error_kinds`). The usual pair of each of
+  the 17 texts (`#NULL!` 1 to `#N/A` 7, `#GETTING_DATA` 8, `#SPILL!` 9, `#CONNECT!` 10, `#BLOCKED!`
+  11, `#UNKNOWN!` 12, `#FIELD!` 13, `#CALC!` 14, `#BUSY!` 16, `#PYTHON!` 19, `#TIMEOUT!` 20) is a
+  constant (`ErrorValue.NA`, ...); every pair is interned. A text not in the list (`#EXTERNAL!`
+  among them: no form of it in xlio's capture `error_kinds` is an error) or an `ERROR.TYPE` that is
+  not a non-negative `int` is a `ValueError`, and a formula's error literal outside the list does
+  not tokenize.
 - Equality by the pair, never with text or another package's error; the hash is
   `hash((text, error_type))`. `repr()` names the constant or shows the pair.
 - Identity in functions (captures `error_text`, `error_pairs`): `ERROR.TYPE` gives the pair's
