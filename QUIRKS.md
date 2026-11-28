@@ -137,7 +137,9 @@ not). An empty argument is `#N/A`.
 - A `COUNTIF` or `COUNTIFS` criterion of the text `"#CALC!"` (written, or read from a cell holding that text) matches
   nothing in Excel, neither the text `"#CALC!"` nor the error `#CALC!`, while the criteria `"#N/A"` and `"#DIV/0!"`
   match the error of their code and never the text (capture `error_text`, Excel for Mac and for Windows alike). The
-  package takes `"#CALC!"` as the error `#CALC!`, and counts that error (15 listed rows).
+  package takes `"#CALC!"` as the error `#CALC!`, and counts that error (20 listed rows).
+- A `COUNTIF` or `COUNTIFS` criterion `"#EXTERNAL!"` is text in Excel and matches the text `"#EXTERNAL!"`; the package
+  takes it as an error code and matches nothing (capture `error_text`, 4 listed rows).
 - `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
   `#VALUE!` (capture `error_text`, 2 listed rows).
 - An error a file holds as a rich value is read as the error Excel shows while the workbook is open (through xlio), and

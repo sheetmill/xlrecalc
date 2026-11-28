@@ -4444,6 +4444,30 @@ def _error_text_table() -> dict[str, Input]:
         for row, value in ((1, code), (2, error), (4, error), (5, code), (7, "b"), (8, code),
                            (9, 2.0), (10, error), (11, "a")):  # fmt: skip
             cells[f"{col}{row}"] = value
+    for row, code in enumerate(_CRITERION_CODES, 1):
+        cells[f"AE{row}"] = code
+    for row, value in _criterion_errors().items():
+        cells[f"AF{row}"] = value
+    return cells
+
+
+_CRITERION_CODES = (
+    "#NULL!", "#DIV/0!", "#VALUE!", "#REF!", "#NAME?", "#NUM!", "#N/A", "#GETTING_DATA",
+    "#SPILL!", "#CALC!", "#FIELD!", "#BLOCKED!", "#CONNECT!", "#BUSY!", "#EXTERNAL!",
+    "#UNKNOWN!", "#PYTHON!", "#TIMEOUT!",
+)  # fmt: skip
+"""``error_text``: every code the package knows, one row each in columns AE (its text) and AF
+(its error, where a cell can hold it)."""
+
+
+def _criterion_errors() -> dict[int, Input]:
+    """Column AF: the seven legacy errors as plain values and ``#CALC!`` from ``FILTER(1,FALSE)``;
+    the other newer codes have no form a cell of this layout can hold (a formula here is a legacy
+    one, which does not spill), so their rows stay empty."""
+    cells: dict[int, Input] = {
+        row: ErrorValue(code) for row, code in enumerate(_CRITERION_CODES[:7], 1)
+    }
+    cells[10] = FormulaInput("=_xlfn._xlws.FILTER(1,FALSE)")
     return cells
 
 
@@ -4506,6 +4530,22 @@ def error_text() -> list[Case]:
         for crit in (f"${col}$1", lit, f"${col}$2", f'"<>"&{lit}'):
             cases.append(Case("countif_one", f"COUNTIF(${col}$1,{crit})"))
             cases.append(Case("countif_one", f"COUNTIF(${col}$2,{crit})"))
+    errors = _criterion_errors()
+    for row in errors:  # the error each AF cell holds, while the workbook is open
+        cases.append(Case("crit_cell", f"ERROR.TYPE($AF${row})"))
+    for row, code in enumerate(_CRITERION_CODES, 1):
+        lit = '"' + code + '"'
+        cells = [f"$AE${row}"] + ([f"$AF${row}"] if row in errors else [])
+        for cell in cells:  # each criterion of every code over its text alone, its error alone
+            for crit in (lit, f'"="&{lit}', f'"<>"&{lit}'):
+                cases.append(Case("crit_code", f"COUNTIF({cell},{crit})"))
+            cases.append(Case("crit_code", f"COUNTIFS({cell},{lit})"))
+        if row > 7:  # a newer code's criterion over a #VALUE!, as a file holds the newer errors
+            cases.append(Case("crit_value", f"COUNTIF($AF$3,{lit})"))
+    for row in (7, 9, 10):  # a criterion in lower case
+        lit = '"' + _CRITERION_CODES[row - 1].lower() + '"'
+        for cell in [f"$AE${row}"] + ([f"$AF${row}"] if row in errors else []):
+            cases.append(Case("crit_case", f"COUNTIF({cell},{lit})"))
     return cases
 
 

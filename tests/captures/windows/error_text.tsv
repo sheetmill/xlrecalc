@@ -304,12 +304,12 @@
 #    "format": 1,
 #    "inputs": {
 #     "error_text.xlsx": {
-#      "bytes": 7795,
-#      "sha256": "0a63a595e9c32544ecfa22a8a3ba03f3c7f3dc5c35002f21def7c420e6fc12b7"
+#      "bytes": 9292,
+#      "sha256": "0c56a849d2929608955df6668d76a800b0564026e6b258941260c6fc74888c28"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261127-142901-error-text",
-#    "manifest_sha256": "ae7dfc3278f5acecd58278734a1be8d80557badaf167b733b603afbd4f75d0e2",
+#    "job_id": "xlrecalc-20261127-232801-error-text",
+#    "manifest_sha256": "f7294708d1b69c22067897559b5c03da6535fa973941919a015858d69c3075f9",
 #    "runner_version": "0.1.31"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
@@ -575,3 +575,131 @@ error_text	countif_one	259	COUNTIF($AC$1,$AC$2)	()	n	0.0
 error_text	countif_one	260	COUNTIF($AC$2,$AC$2)	()	n	1.0
 error_text	countif_one	261	COUNTIF($AC$1,"<>"&"#CALC!")	()	n	1.0
 error_text	countif_one	262	COUNTIF($AC$2,"<>"&"#CALC!")	()	n	1.0
+error_text	crit_cell	263	ERROR.TYPE($AF$1)	()	n	1.0
+error_text	crit_cell	264	ERROR.TYPE($AF$2)	()	n	2.0
+error_text	crit_cell	265	ERROR.TYPE($AF$3)	()	n	3.0
+error_text	crit_cell	266	ERROR.TYPE($AF$4)	()	n	4.0
+error_text	crit_cell	267	ERROR.TYPE($AF$5)	()	n	5.0
+error_text	crit_cell	268	ERROR.TYPE($AF$6)	()	n	6.0
+error_text	crit_cell	269	ERROR.TYPE($AF$7)	()	n	7.0
+error_text	crit_cell	270	ERROR.TYPE($AF$10)	()	n	14.0
+error_text	crit_code	271	COUNTIF($AE$1,"#NULL!")	()	n	0.0
+error_text	crit_code	272	COUNTIF($AE$1,"="&"#NULL!")	()	n	0.0
+error_text	crit_code	273	COUNTIF($AE$1,"<>"&"#NULL!")	()	n	1.0
+error_text	crit_code	274	COUNTIFS($AE$1,"#NULL!")	()	n	0.0
+error_text	crit_code	275	COUNTIF($AF$1,"#NULL!")	()	n	1.0
+error_text	crit_code	276	COUNTIF($AF$1,"="&"#NULL!")	()	n	1.0
+error_text	crit_code	277	COUNTIF($AF$1,"<>"&"#NULL!")	()	n	0.0
+error_text	crit_code	278	COUNTIFS($AF$1,"#NULL!")	()	n	1.0
+error_text	crit_code	279	COUNTIF($AE$2,"#DIV/0!")	()	n	0.0
+error_text	crit_code	280	COUNTIF($AE$2,"="&"#DIV/0!")	()	n	0.0
+error_text	crit_code	281	COUNTIF($AE$2,"<>"&"#DIV/0!")	()	n	1.0
+error_text	crit_code	282	COUNTIFS($AE$2,"#DIV/0!")	()	n	0.0
+error_text	crit_code	283	COUNTIF($AF$2,"#DIV/0!")	()	n	1.0
+error_text	crit_code	284	COUNTIF($AF$2,"="&"#DIV/0!")	()	n	1.0
+error_text	crit_code	285	COUNTIF($AF$2,"<>"&"#DIV/0!")	()	n	0.0
+error_text	crit_code	286	COUNTIFS($AF$2,"#DIV/0!")	()	n	1.0
+error_text	crit_code	287	COUNTIF($AE$3,"#VALUE!")	()	n	0.0
+error_text	crit_code	288	COUNTIF($AE$3,"="&"#VALUE!")	()	n	0.0
+error_text	crit_code	289	COUNTIF($AE$3,"<>"&"#VALUE!")	()	n	1.0
+error_text	crit_code	290	COUNTIFS($AE$3,"#VALUE!")	()	n	0.0
+error_text	crit_code	291	COUNTIF($AF$3,"#VALUE!")	()	n	1.0
+error_text	crit_code	292	COUNTIF($AF$3,"="&"#VALUE!")	()	n	1.0
+error_text	crit_code	293	COUNTIF($AF$3,"<>"&"#VALUE!")	()	n	0.0
+error_text	crit_code	294	COUNTIFS($AF$3,"#VALUE!")	()	n	1.0
+error_text	crit_code	295	COUNTIF($AE$4,"#REF!")	()	n	0.0
+error_text	crit_code	296	COUNTIF($AE$4,"="&"#REF!")	()	n	0.0
+error_text	crit_code	297	COUNTIF($AE$4,"<>"&"#REF!")	()	n	1.0
+error_text	crit_code	298	COUNTIFS($AE$4,"#REF!")	()	n	0.0
+error_text	crit_code	299	COUNTIF($AF$4,"#REF!")	()	n	1.0
+error_text	crit_code	300	COUNTIF($AF$4,"="&"#REF!")	()	n	1.0
+error_text	crit_code	301	COUNTIF($AF$4,"<>"&"#REF!")	()	n	0.0
+error_text	crit_code	302	COUNTIFS($AF$4,"#REF!")	()	n	1.0
+error_text	crit_code	303	COUNTIF($AE$5,"#NAME?")	()	n	0.0
+error_text	crit_code	304	COUNTIF($AE$5,"="&"#NAME?")	()	n	0.0
+error_text	crit_code	305	COUNTIF($AE$5,"<>"&"#NAME?")	()	n	1.0
+error_text	crit_code	306	COUNTIFS($AE$5,"#NAME?")	()	n	0.0
+error_text	crit_code	307	COUNTIF($AF$5,"#NAME?")	()	n	1.0
+error_text	crit_code	308	COUNTIF($AF$5,"="&"#NAME?")	()	n	1.0
+error_text	crit_code	309	COUNTIF($AF$5,"<>"&"#NAME?")	()	n	0.0
+error_text	crit_code	310	COUNTIFS($AF$5,"#NAME?")	()	n	1.0
+error_text	crit_code	311	COUNTIF($AE$6,"#NUM!")	()	n	0.0
+error_text	crit_code	312	COUNTIF($AE$6,"="&"#NUM!")	()	n	0.0
+error_text	crit_code	313	COUNTIF($AE$6,"<>"&"#NUM!")	()	n	1.0
+error_text	crit_code	314	COUNTIFS($AE$6,"#NUM!")	()	n	0.0
+error_text	crit_code	315	COUNTIF($AF$6,"#NUM!")	()	n	1.0
+error_text	crit_code	316	COUNTIF($AF$6,"="&"#NUM!")	()	n	1.0
+error_text	crit_code	317	COUNTIF($AF$6,"<>"&"#NUM!")	()	n	0.0
+error_text	crit_code	318	COUNTIFS($AF$6,"#NUM!")	()	n	1.0
+error_text	crit_code	319	COUNTIF($AE$7,"#N/A")	()	n	0.0
+error_text	crit_code	320	COUNTIF($AE$7,"="&"#N/A")	()	n	0.0
+error_text	crit_code	321	COUNTIF($AE$7,"<>"&"#N/A")	()	n	1.0
+error_text	crit_code	322	COUNTIFS($AE$7,"#N/A")	()	n	0.0
+error_text	crit_code	323	COUNTIF($AF$7,"#N/A")	()	n	1.0
+error_text	crit_code	324	COUNTIF($AF$7,"="&"#N/A")	()	n	1.0
+error_text	crit_code	325	COUNTIF($AF$7,"<>"&"#N/A")	()	n	0.0
+error_text	crit_code	326	COUNTIFS($AF$7,"#N/A")	()	n	1.0
+error_text	crit_code	327	COUNTIF($AE$8,"#GETTING_DATA")	()	n	0.0
+error_text	crit_code	328	COUNTIF($AE$8,"="&"#GETTING_DATA")	()	n	0.0
+error_text	crit_code	329	COUNTIF($AE$8,"<>"&"#GETTING_DATA")	()	n	1.0
+error_text	crit_code	330	COUNTIFS($AE$8,"#GETTING_DATA")	()	n	0.0
+error_text	crit_value	331	COUNTIF($AF$3,"#GETTING_DATA")	()	n	0.0
+error_text	crit_code	332	COUNTIF($AE$9,"#SPILL!")	()	n	0.0
+error_text	crit_code	333	COUNTIF($AE$9,"="&"#SPILL!")	()	n	0.0
+error_text	crit_code	334	COUNTIF($AE$9,"<>"&"#SPILL!")	()	n	1.0
+error_text	crit_code	335	COUNTIFS($AE$9,"#SPILL!")	()	n	0.0
+error_text	crit_value	336	COUNTIF($AF$3,"#SPILL!")	()	n	0.0
+error_text	crit_code	337	COUNTIF($AE$10,"#CALC!")	()	n	0.0
+error_text	crit_code	338	COUNTIF($AE$10,"="&"#CALC!")	()	n	0.0
+error_text	crit_code	339	COUNTIF($AE$10,"<>"&"#CALC!")	()	n	1.0
+error_text	crit_code	340	COUNTIFS($AE$10,"#CALC!")	()	n	0.0
+error_text	crit_code	341	COUNTIF($AF$10,"#CALC!")	()	n	0.0
+error_text	crit_code	342	COUNTIF($AF$10,"="&"#CALC!")	()	n	0.0
+error_text	crit_code	343	COUNTIF($AF$10,"<>"&"#CALC!")	()	n	1.0
+error_text	crit_code	344	COUNTIFS($AF$10,"#CALC!")	()	n	0.0
+error_text	crit_value	345	COUNTIF($AF$3,"#CALC!")	()	n	0.0
+error_text	crit_code	346	COUNTIF($AE$11,"#FIELD!")	()	n	0.0
+error_text	crit_code	347	COUNTIF($AE$11,"="&"#FIELD!")	()	n	0.0
+error_text	crit_code	348	COUNTIF($AE$11,"<>"&"#FIELD!")	()	n	1.0
+error_text	crit_code	349	COUNTIFS($AE$11,"#FIELD!")	()	n	0.0
+error_text	crit_value	350	COUNTIF($AF$3,"#FIELD!")	()	n	0.0
+error_text	crit_code	351	COUNTIF($AE$12,"#BLOCKED!")	()	n	0.0
+error_text	crit_code	352	COUNTIF($AE$12,"="&"#BLOCKED!")	()	n	0.0
+error_text	crit_code	353	COUNTIF($AE$12,"<>"&"#BLOCKED!")	()	n	1.0
+error_text	crit_code	354	COUNTIFS($AE$12,"#BLOCKED!")	()	n	0.0
+error_text	crit_value	355	COUNTIF($AF$3,"#BLOCKED!")	()	n	0.0
+error_text	crit_code	356	COUNTIF($AE$13,"#CONNECT!")	()	n	0.0
+error_text	crit_code	357	COUNTIF($AE$13,"="&"#CONNECT!")	()	n	0.0
+error_text	crit_code	358	COUNTIF($AE$13,"<>"&"#CONNECT!")	()	n	1.0
+error_text	crit_code	359	COUNTIFS($AE$13,"#CONNECT!")	()	n	0.0
+error_text	crit_value	360	COUNTIF($AF$3,"#CONNECT!")	()	n	0.0
+error_text	crit_code	361	COUNTIF($AE$14,"#BUSY!")	()	n	0.0
+error_text	crit_code	362	COUNTIF($AE$14,"="&"#BUSY!")	()	n	0.0
+error_text	crit_code	363	COUNTIF($AE$14,"<>"&"#BUSY!")	()	n	1.0
+error_text	crit_code	364	COUNTIFS($AE$14,"#BUSY!")	()	n	0.0
+error_text	crit_value	365	COUNTIF($AF$3,"#BUSY!")	()	n	0.0
+error_text	crit_code	366	COUNTIF($AE$15,"#EXTERNAL!")	()	n	1.0
+error_text	crit_code	367	COUNTIF($AE$15,"="&"#EXTERNAL!")	()	n	1.0
+error_text	crit_code	368	COUNTIF($AE$15,"<>"&"#EXTERNAL!")	()	n	0.0
+error_text	crit_code	369	COUNTIFS($AE$15,"#EXTERNAL!")	()	n	1.0
+error_text	crit_value	370	COUNTIF($AF$3,"#EXTERNAL!")	()	n	0.0
+error_text	crit_code	371	COUNTIF($AE$16,"#UNKNOWN!")	()	n	0.0
+error_text	crit_code	372	COUNTIF($AE$16,"="&"#UNKNOWN!")	()	n	0.0
+error_text	crit_code	373	COUNTIF($AE$16,"<>"&"#UNKNOWN!")	()	n	1.0
+error_text	crit_code	374	COUNTIFS($AE$16,"#UNKNOWN!")	()	n	0.0
+error_text	crit_value	375	COUNTIF($AF$3,"#UNKNOWN!")	()	n	0.0
+error_text	crit_code	376	COUNTIF($AE$17,"#PYTHON!")	()	n	0.0
+error_text	crit_code	377	COUNTIF($AE$17,"="&"#PYTHON!")	()	n	0.0
+error_text	crit_code	378	COUNTIF($AE$17,"<>"&"#PYTHON!")	()	n	1.0
+error_text	crit_code	379	COUNTIFS($AE$17,"#PYTHON!")	()	n	0.0
+error_text	crit_value	380	COUNTIF($AF$3,"#PYTHON!")	()	n	0.0
+error_text	crit_code	381	COUNTIF($AE$18,"#TIMEOUT!")	()	n	0.0
+error_text	crit_code	382	COUNTIF($AE$18,"="&"#TIMEOUT!")	()	n	0.0
+error_text	crit_code	383	COUNTIF($AE$18,"<>"&"#TIMEOUT!")	()	n	1.0
+error_text	crit_code	384	COUNTIFS($AE$18,"#TIMEOUT!")	()	n	0.0
+error_text	crit_value	385	COUNTIF($AF$3,"#TIMEOUT!")	()	n	0.0
+error_text	crit_case	386	COUNTIF($AE$7,"#n/a")	()	n	0.0
+error_text	crit_case	387	COUNTIF($AF$7,"#n/a")	()	n	1.0
+error_text	crit_case	388	COUNTIF($AE$9,"#spill!")	()	n	0.0
+error_text	crit_case	389	COUNTIF($AE$10,"#calc!")	()	n	0.0
+error_text	crit_case	390	COUNTIF($AF$10,"#calc!")	()	n	0.0

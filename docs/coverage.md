@@ -106,8 +106,8 @@ platform.
 | `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
 | `COUNTA` | statistical | implemented | 29 | 29 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
-| `COUNTIF` | math | implemented | 212 | 201 | 11 |  |  |
-| `COUNTIFS` | math | implemented | 68 | 64 | 4 |  |  |
+| `COUNTIF` | math | implemented | 306 | 288 | 18 |  |  |
+| `COUNTIFS` | math | implemented | 94 | 88 | 6 |  |  |
 | `COUPDAYBS` | financial | implemented | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | 110 | 109 | 1 |  |  |
 | `COUPDAYSNC` | financial | implemented | 96 | 96 | 0 |  |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 733 | 701 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 709 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
