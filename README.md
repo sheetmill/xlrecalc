@@ -4,12 +4,11 @@ xlrecalc recalculates Excel workbooks in pure Python. It evaluates a workbook's 
 the results Excel computes and writes them back into the file as the cached values Excel stores,
 so that openpyxl's data-only mode, pandas and other readers see values where a workbook written
 by a program has only formulas. The results are Excel for Windows' by default, and Excel for
-Mac's with `platform="mac"`. They are tested against values captured on Excel for Mac 16.115
-(Microsoft 365), and against the suites of function results (`capture/suites.py`) captured on
-Excel for Windows too (16.0.20527, Microsoft 365), as are the captures of error values
-(`error_text`, `error_pairs`), on both platforms alike; the captures of behavior (dynamic
-arrays, `LAMBDA`, iteration, circular references, conditional formats) are Excel for Mac's.
-Excel in other languages and locales is not yet supported.
+Mac's with `platform="mac"`. They are tested against values captured from Excel: function
+results (the suites of `capture/suites.py`) and error values (captures `error_text`,
+`error_pairs`) on Excel for Mac 16.115 and on Excel for Windows 16.0.20527 (both Microsoft 365),
+and behavior (dynamic arrays, `LAMBDA`, iteration, circular references, conditional formats) on
+Excel for Mac. Excel in other languages and locales is not yet supported.
 
 Documentation: <https://xlrecalc.readthedocs.io>.
 
