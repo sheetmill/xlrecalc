@@ -1,9 +1,8 @@
 """How Excel compares values: operators, exact lookups and criteria (ARCHITECTURE.md §4.2-4.4).
 
 Values of different kinds are never compared with Python's ``==``: every function here
-dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay apart even
-though ``ErrorValue`` equals its text for interoperation (§4.2). Captured in
-``tests/captures/compare.tsv``:
+dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay apart, as an
+``ErrorValue`` never equals text either (§4.2). Captured in ``tests/captures/compare.tsv``:
 
 - operators order numbers < text < logicals; text compares without case (``casefold``, so
   ``"straße"="STRASSE"``), marks before digits before letters, in the platform's order of text
@@ -16,9 +15,12 @@ though ``ErrorValue`` equals its text for interoperation (§4.2). Captured in
   a criterion's equality is ``=``'s (``COUNTIF(r,"ß")`` counts ``"ss"``; capture
   ``collate_functions``);
 - a lookup never matches a blank cell; ``""`` matches an empty text;
-- a criterion text spelled like an error code (``"#N/A"``, ``"#n/a"``) matches that error,
-  never the text; ``"="`` matches blank cells only, ``"<>"`` every cell that is not blank,
-  ``""`` blank cells and empty texts.
+- a criterion's text that is one of the seven legacy codes (``"#NULL!"`` to ``"#N/A"``, in any
+  case: ``"#n/a"``) matches that error, never the text; the text of a newer code (``"#CALC!"``,
+  ``"#SPILL!"``, ...) matches nothing, neither the text nor (shown for ``#CALC!``) the error, and
+  ``"#EXTERNAL!"`` is text (capture ``error_text``); a criterion that is an error matches the
+  cells holding the usual pair of its text only (capture ``error_pairs``); ``"="`` matches blank
+  cells only, ``"<>"`` every cell that is not blank, ``""`` blank cells and empty texts.
 """
 
 from __future__ import annotations
