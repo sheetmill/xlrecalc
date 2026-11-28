@@ -36,14 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `error_text` capture (390 formulas, Excel for Mac and Excel for Windows, which agree on every
   row): the texts `"#N/A"`, `"#DIV/0!"` and `"#CALC!"` against the errors of the same codes, under
   the comparisons, lookups, criteria, sorting and type functions, and the text of every code as a
-  criterion. The package gives Excel's value on every row but two kinds, listed in QUIRKS.md: a
-  criterion `"#CALC!"`, which Excel matches with nothing, and `ERROR.TYPE` of a `LAMBDA` left
-  uncalled.
+  criterion. The package gives Excel's value on every row but `ERROR.TYPE` of a `LAMBDA` left
+  uncalled (listed in QUIRKS.md).
 - The `error_pairs` capture (46 formulas, Excel for Mac and Excel for Windows, which agree on every
   row): errors of one text and two `ERROR.TYPE` numbers, as a file holds them in rich values.
-  `UNIQUE` keeps one error of each text, the first, as the package does; an error criterion counts
-  a cell holding the usual pair of its text only, where the package counts every error of the text
-  (listed in QUIRKS.md).
+  `UNIQUE` keeps one error of each text, the first; an error criterion counts a cell holding the
+  usual pair of its text only. The package gives Excel's value on every row.
 
 ### Fixed
 - `ERROR.TYPE` of an error a file holds with another number than its text's usual one gives that
@@ -51,8 +49,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `errorType` 18 with sub-type 0 (shown `#UNKNOWN!`), 17 for `errorType` 16 (shown `#VALUE!`),
   where it gave the text's usual 14, 12 and 3; `ERROR.TYPE` of `#PYTHON!` is 19, where it was
   `#N/A` (capture `error_pairs`, xlio's captures `errors` and `error_kinds`).
-- A `COUNTIF`-family criterion `"#EXTERNAL!"` is text and counts the text `"#EXTERNAL!"`, as
-  Excel does (capture `error_text`), where it counted nothing.
+- A `COUNTIF`-family criterion that is an error counts the cells holding the usual pair of its
+  text only, as Excel does: a cell holding `#CALC!` 15 is not counted, even with itself as the
+  criterion (capture `error_pairs`).
+- A `COUNTIF`-family criterion's text that is a newer code (`"#CALC!"`, `"#SPILL!"`, ...) matches
+  nothing, neither the text nor the error, as in Excel, and `"#EXTERNAL!"` is text and counts the
+  text; only the seven legacy codes (`"#NULL!"` to `"#N/A"`) are errors (capture `error_text`;
+  over the error itself shown for `#CALC!` only). The criterion `"#CALC!"` counted the error
+  `#CALC!`, and `"#EXTERNAL!"` counted nothing.
 
 ## [0.13.0] - 2026-11-27
 

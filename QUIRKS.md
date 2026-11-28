@@ -134,15 +134,8 @@ not). An empty argument is `#N/A`.
 
 ## Known deviations
 
-- A `COUNTIF` or `COUNTIFS` criterion of the text `"#CALC!"` (written, or read from a cell holding that text) matches
-  nothing in Excel, neither the text `"#CALC!"` nor the error `#CALC!`, while the criteria `"#N/A"` and `"#DIV/0!"`
-  match the error of their code and never the text (capture `error_text`, Excel for Mac and for Windows alike). The
-  package takes `"#CALC!"` as the error `#CALC!`, and counts that error (20 listed rows).
 - `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
   `#VALUE!` (capture `error_text`, 2 listed rows).
-- A `COUNTIF`-family criterion that is an error counts in Excel the cells holding the usual pair of its text only (a
-  cell holding `#CALC!` 15 is not counted, even with itself as the criterion); the package counts every error of the
-  text (capture `error_pairs`, 6 listed rows on each platform).
 - An array past `ReadLimits.max_array_cells` (ten full columns by default) is not made: the formula keeps the value
   the file holds and is reported. Over a whole sheet this stops `CORREL`, `LINEST`, `XIRR` and `XNPV`; given `CORREL`
   over the whole sheet Excel too keeps the value the file holds, though it computes `CORREL` over ten columns

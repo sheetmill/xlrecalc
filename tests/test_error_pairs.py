@@ -17,11 +17,7 @@ import xlrecalc
 
 CAPTURES = Path(__file__).with_name("captures")
 
-_EVERY_ERROR_OF_THE_TEXT = (
-    "an error criterion: Excel counts the cells holding the usual pair of its text only, where the "
-    "package counts every error of the text"
-)
-LISTED = dict.fromkeys((35, 39, 41, 43, 45, 46), _EVERY_ERROR_OF_THE_TEXT)
+LISTED: dict[int, str] = {}
 """Rows where the package differs from Excel, with the reason; strict: a listed row that matches
 fails."""
 

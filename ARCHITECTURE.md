@@ -131,8 +131,9 @@ into text silently.
 - Identity in functions (captures `error_text`, `error_pairs`): `ERROR.TYPE` gives the pair's
   number. `UNIQUE` keeps one error of each text, the first, so its key is the text; the exact
   lookups' cache keys follow the same rule by analogy, not by a capture. A criterion that is an
-  error, or a criterion's text naming one, matches the errors of its text; `"#EXTERNAL!"` names
-  none and is text.
+  error counts the cells holding the usual pair of its text only. A criterion's text that is a
+  legacy code (`#NULL!` to `#N/A`) is that error; `"#EXTERNAL!"` is text; the text of any other
+  newer code matches nothing (over its own error, shown for `#CALC!` only).
 - Conversion: from xlio on load (`ErrorValue(e.text, e.error_type)`), to xlio on save (§9.2: a
   legacy error is written as its text, a newer one as `#VALUE!`, `#GETTING_DATA` as `#N/A`), and
   from and to xlformat by the pair (`from_xlformat`, `err.to_xlformat()`; by the text where

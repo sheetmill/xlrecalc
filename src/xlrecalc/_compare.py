@@ -27,12 +27,12 @@ import re
 import unicodedata
 from collections.abc import Callable
 from decimal import ROUND_HALF_DOWN, Decimal
-from typing import Literal
+from typing import Any, Final, Literal
 
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import DEFAULT_PLATFORM
 from xlrecalc._quirks import Quirks
-from xlrecalc._values import BLANK, USUAL, ErrorValue, Value
+from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, Value
 
 __all__ = [
     "compare",
@@ -45,6 +45,13 @@ __all__ = [
 ]
 
 Op = Literal["=", "<>", "<", ">", "<=", ">="]
+_NAMED_BY_TEXT: Final = frozenset(LEGACY)
+"""A criterion's text that is an error: the seven legacy codes (capture ``error_text``)."""
+_MATCHES_NOTHING: Final = frozenset(USUAL) - _NAMED_BY_TEXT
+"""A criterion's text that matches nothing, neither the text nor (shown for ``#CALC!`` only, the
+one newer error a capture's cell holds) the error: the newer codes (capture ``error_text``).
+``"#EXTERNAL!"`` is text."""
+_NOTHING: Final = object()
 
 
 def numbers_equal(a: float, b: float, quirks: Quirks = Quirks.EXCEL) -> bool:
@@ -261,9 +268,9 @@ def criterion(
     value: Value, quirks: Quirks = Quirks.EXCEL, platform: str = DEFAULT_PLATFORM
 ) -> Callable[[Value], bool]:
     """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order."""
-    if isinstance(value, ErrorValue):
-        text = value.text
-        return lambda cell: isinstance(cell, ErrorValue) and cell.text == text
+    if isinstance(value, ErrorValue):  # the usual pair of its text (capture error_pairs)
+        usual = ErrorValue(value.text)
+        return lambda cell: isinstance(cell, ErrorValue) and cell == usual
     if value is BLANK:  # a blank cell as the criterion is 0 (capture criteria)
         value = 0.0
     if not isinstance(value, str):
@@ -278,6 +285,13 @@ def criterion(
     if op == "<>" and operand == "":
         return lambda cell: cell is not BLANK
     target = _criterion_value(operand, quirks)
+    if target is _NOTHING:
+        if op in (None, "="):
+            return lambda cell: False
+        if op == "<>":
+            return lambda cell: True
+        target = ErrorValue(operand.upper())  # an order against a newer error: not captured
+        return _ordered(target, op, quirks, platform)
     test = _equal_to(target, quirks, platform)
     if isinstance(target, float):
         # A criterion that reads as a number also matches a text cell spelling it the same
@@ -294,9 +308,13 @@ def criterion(
     return _ordered(target, op, quirks, platform)
 
 
-def _criterion_value(operand: str, quirks: Quirks) -> Value:
-    if operand.upper() in USUAL:
-        return ErrorValue(operand.upper())
+def _criterion_value(operand: str, quirks: Quirks) -> Any:
+    """The value a criterion's operand stands for; ``_NOTHING`` for a newer error's text."""
+    upper = operand.upper()
+    if upper in _NAMED_BY_TEXT:
+        return ErrorValue(upper)
+    if upper in _MATCHES_NOTHING:
+        return _NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
     number = text_to_number(operand, quirks)
@@ -305,7 +323,7 @@ def _criterion_value(operand: str, quirks: Quirks) -> Value:
 
 def _equal_to(target: Value, quirks: Quirks, platform: str) -> Callable[[Value], bool]:
     if isinstance(target, ErrorValue):
-        return lambda cell: isinstance(cell, ErrorValue) and cell.text == target.text
+        return lambda cell: isinstance(cell, ErrorValue) and cell == target
     if isinstance(target, bool):
         return lambda cell: isinstance(cell, bool) and cell == target
     if isinstance(target, str):

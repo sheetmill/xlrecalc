@@ -106,8 +106,8 @@ platform.
 | `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
 | `COUNTA` | statistical | implemented | 29 | 29 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
-| `COUNTIF` | math | implemented | 306 | 291 | 15 |  |  |
-| `COUNTIFS` | math | implemented | 94 | 89 | 5 |  |  |
+| `COUNTIF` | math | implemented | 306 | 306 | 0 |  |  |
+| `COUNTIFS` | math | implemented | 94 | 94 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | 110 | 109 | 1 |  |  |
 | `COUPDAYSNC` | financial | implemented | 96 | 96 | 0 |  |  |
