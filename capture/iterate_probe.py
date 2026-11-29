@@ -1,6 +1,6 @@
 """How Excel iterates a circular workbook: order, count, stopping test (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_probe
+    uv run python -m capture.iterate_probe run
 
 Non-interactive. Each variant is one small workbook with iterative calculation on, its cells'
 cached values written into the XML (the values iteration starts from). Each is opened alone, with
@@ -27,6 +27,7 @@ from xml.etree import ElementTree as ET
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -257,7 +258,7 @@ def saved_values(path: Path) -> dict[str, tuple[str, str]]:
     return out
 
 
-def main() -> None:
+def _run() -> None:
     count = osascript("-e", 'tell application "Microsoft Excel" to count of workbooks')
     if count != "0":
         sys.exit(f"Excel has {count} workbooks open: iteration is taken from the first one opened")
@@ -324,6 +325,11 @@ def main() -> None:
     out = CAPTURES / "iterate_calc.tsv"
     out.write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"{len(VARIANTS)} variants -> {out.name}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.iterate_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

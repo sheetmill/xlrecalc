@@ -1,8 +1,8 @@
 """Which typed formulas Excel marks as dynamic arrays in a file (ARCHITECTURE.md §7.7).
 
-    uv run python -m capture.marker_probe [value|formula_local]
-    uv run python -m capture.marker_probe --typed-workbook PATH [START]
-    uv run python -m capture.marker_probe --typed PATH
+    uv run python -m capture.marker_probe run [value|formula_local]
+    uv run python -m capture.marker_probe typed-workbook PATH [START]
+    uv run python -m capture.marker_probe typed PATH [PATH ...]
 
 Non-interactive. Formulas are entered into cells of a workbook openpyxl wrote (data in
 Z1:Z3), through AppleScript's ``value`` of a cell or its ``formula local`` (``marker_probe
@@ -11,7 +11,7 @@ the cell carries the dynamic-array marker (``cm``) and the formula's ``t`` and `
 Writes ``tests/captures/marker_<way>.tsv``. Both ways enter legacy formulas (no marker, implicit
 intersection), so AppleScript cannot enter a formula as Excel 365's formula bar does.
 
-``--typed PATH`` reads instead the workbook in which ``TYPED[k]`` was entered into cell
+``typed PATH`` reads instead the workbook in which ``TYPED[k]`` was entered into cell
 ``A<4k+1>`` as typed in Excel's formula bar and saved, keeps it as
 ``tests/captures/marker_typed.xlsx`` and writes ``tests/captures/marker_typed.tsv``. The kept
 workbook's formulas were typed by hand into Excel's formula bar; ``capture/paste_probe.py`` pastes
@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.strip import strip
@@ -228,14 +229,7 @@ def typed_rows(*paths: Path) -> list[str]:
     return body
 
 
-def main() -> None:
-    if sys.argv[1:2] == ["--typed"]:
-        read_typed(*map(Path, sys.argv[2:]))
-        return
-    if sys.argv[1:2] == ["--typed-workbook"]:
-        typed_workbook(Path(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 0)
-        return
-    way = sys.argv[1] if len(sys.argv) > 1 else "value"
+def _run(way: str) -> None:
     from capture.pipeline import CONTAINER, excel_version
 
     CONTAINER.mkdir(parents=True, exist_ok=True)
@@ -297,6 +291,25 @@ def main() -> None:
     (CAPTURES / f"marker_{way}.tsv").write_text("\n".join([*header, *body]) + "\n", "utf-8")
     for p in (src, copy, listing):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.marker_probe", __doc__)
+    running = _cli.action(actions, "run", "drive Excel and write the capture")
+    running.add_argument("way", nargs="?", default="value", choices=["value", "formula_local"])
+    building = _cli.action(actions, "typed-workbook", "write the workbook of typed formulas")
+    building.add_argument("path", type=Path, metavar="PATH")
+    building.add_argument("start", type=int, nargs="?", default=0, metavar="START")
+    reading = _cli.action(actions, "typed", "read the copies Excel saved")
+    reading.add_argument("paths", type=Path, nargs="+", metavar="PATH")
+    args = parser.parse_args(argv)
+    if args.action == "typed":
+        read_typed(*args.paths)
+    elif args.action == "typed-workbook":
+        typed_workbook(args.path, args.start)
+    else:
+        _run(args.way)
 
 
 if __name__ == "__main__":

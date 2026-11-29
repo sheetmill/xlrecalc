@@ -1,6 +1,6 @@
 """What Excel computes and saves for circular references with iteration off (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.circular_probe [--interactive]
+    uv run python -m capture.circular_probe run | interactive
 
 Non-interactive. openpyxl writes cycles of every shape into column A (two cells, one cell on
 itself, three cells, text, a reference in an untaken branch, cells depending on cycles) with
@@ -10,7 +10,7 @@ cells of that copy are given sentinel cached values (``900 + row``) and the copy
 alerts off (``open_read.applescript``) to see whether Excel shows the file's values for cells on
 a cycle or recalculates them. Writes ``tests/captures/circular.tsv``.
 
-With ``--interactive`` the openpyxl file is opened by Launch Services instead (``open -a``), as a
+With ``interactive`` the openpyxl file is opened by Launch Services instead (``open -a``), as a
 double-click in the Finder opens it, so Excel shows its circular-reference warning, which it does
 not show for a file AppleScript opens; you dismiss it, and column A is read and a copy
 saved through ``read_save.applescript``. Writes ``tests/captures/circular_alerts.tsv``.
@@ -18,6 +18,7 @@ saved through ``read_save.applescript``. Writes ``tests/captures/circular_alerts
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import re
 import subprocess
@@ -28,6 +29,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version, read_results, result_repr
 from capture.repair_probe import saved_cells
@@ -157,7 +159,7 @@ def interactive() -> None:
         f"# excel: {version} for Mac, locale en_US",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        "# generator: capture/circular_probe.py --interactive",
+        "# generator: capture/circular_probe.py interactive",
         "# method: openpyxl writes the formulas into column A (constants in B, no cached values,",
         "#   fullCalcOnLoad); Excel opens it by Launch Services, as a double-click does, its",
         "#   circular-reference warning is answered by hand and the answer reported",
@@ -181,8 +183,8 @@ def interactive() -> None:
         p.unlink(missing_ok=True)
 
 
-def main() -> None:
-    if "--interactive" in sys.argv[1:]:
+def _run(args: argparse.Namespace) -> None:
+    if args.action == "interactive":
         interactive()
         return
     CONTAINER.mkdir(parents=True, exist_ok=True)
@@ -230,6 +232,14 @@ def main() -> None:
     (CAPTURES / "circular.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     for p in (src, copy, patched):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.circular_probe", __doc__)
+    _cli.action(actions, "run", "drive Excel and write the capture")
+    _cli.action(actions, "interactive", "the steps that need a person at Excel")
+    _run(parser.parse_args(argv))
 
 
 if __name__ == "__main__":

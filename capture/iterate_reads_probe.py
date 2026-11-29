@@ -1,6 +1,6 @@
 """What Excel's opening run gives loops apart or reading each other (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_reads_probe
+    uv run python -m capture.iterate_reads_probe run
 
 The machinery of ``capture/iterate_uncached_probe.py``, one file per variant, every formula
 cached 0, ``fullCalcOnLoad`` set and 100 iterations: what Excel shows after opening, after one
@@ -16,9 +16,10 @@ Needs Excel with no workbook open, and refuses to run otherwise.
 
 from __future__ import annotations
 
+from capture import _cli
 from capture.iterate_reads_cases import FORMS
-from capture.iterate_uncached_probe import main
 from capture.iterate_uncached_probe import one as formulas
+from capture.iterate_uncached_probe import run_variants
 
 COUNT = 'iterateCount="100"'
 VARIANTS = [
@@ -36,5 +37,18 @@ METHOD = [
     "#   in a copy saved after opening again",
 ]
 
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only(
+        "capture.iterate_reads_probe",
+        __doc__,
+        argv,
+        lambda: run_variants(
+            VARIANTS, FORMS, "iterate_reads", "capture/iterate_reads_probe.py", METHOD
+        ),
+    )
+
+
 if __name__ == "__main__":
-    main(VARIANTS, FORMS, "iterate_reads", "capture/iterate_reads_probe.py", METHOD)
+    main()

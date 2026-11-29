@@ -1,6 +1,6 @@
 """Defined names as references: one cell, a range, built from other names (ARCHITECTURE.md §7.3).
 
-    uv run python -m capture.name_probe
+    uv run python -m capture.name_probe run
 
 Non-interactive. openpyxl writes formulas using defined names into column A of sheet ``S``; Excel
 calculates and saves a copy, and each value and type is read from the copy. Writes
@@ -20,6 +20,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -179,7 +180,7 @@ def build(path: Path) -> None:
     wb.save(path)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_names.xlsx"
     copy = CONTAINER / "xlrecalc_names_saved.xlsx"
@@ -218,6 +219,11 @@ def main() -> None:
     (CAPTURES / "names.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.name_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

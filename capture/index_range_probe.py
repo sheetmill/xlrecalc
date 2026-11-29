@@ -1,6 +1,6 @@
 """Ranges built with ``INDEX`` over a formula's own column: does Excel call them circular?
 
-    uv run python -m capture.index_range_probe
+    uv run python -m capture.index_range_probe run
 
 Non-interactive. Formulas of the shape ``INDEX(C:C,r):INDEX(C:C,s)``, lookups and aggregates, each
 in a column of its own over the numbers 1 to 5, where what they read holds the formula or does not.
@@ -19,6 +19,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.utils import get_column_letter
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -94,7 +95,7 @@ def build(path: Path) -> None:
     wb.save(path)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_index_range.xlsx"
     copy = CONTAINER / "xlrecalc_index_range_saved.xlsx"
@@ -125,6 +126,11 @@ def main() -> None:
     for p in (src, copy):
         p.unlink(missing_ok=True)
     print(f"{len(FORMULAS)} rows -> index_range.tsv")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.index_range_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

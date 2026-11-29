@@ -1,6 +1,6 @@
 """The order ``SORT`` and ``SORTBY`` give errors: capture ``sort_errors``.
 
-    uv run python -m capture.sort_errors_probe
+    uv run python -m capture.sort_errors_probe run
 
 Non-interactive. Sheet ``Data``: column A holds every error a cell can hold, in a scrambled order,
 with a number, a text and TRUE among them; column B numbers each row (its id). The seven legacy
@@ -24,6 +24,7 @@ from typing import Any
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.error_pairs_probe import rich_errors
 from capture.error_pairs_probe import rows as _rows
@@ -101,7 +102,7 @@ def rows(copy: Path) -> list[str]:
     return _rows(copy, FORMULAS)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / f"xlrecalc_{NAME}.xlsx"
     copy = CONTAINER / f"xlrecalc_{NAME}_saved.xlsx"
@@ -128,6 +129,11 @@ def main() -> None:
     )
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.sort_errors_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

@@ -45,6 +45,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from capture import _cli
+
 HERE = Path(__file__).resolve().parent
 SHEET = "cf"
 FIRST = 2
@@ -560,15 +562,21 @@ def run(suite: str) -> Path:
     return out
 
 
-def main(argv: list[str]) -> None:
-    if argv[:1] == ["build"] and len(argv) == 3:
-        print(build(argv[1], Path(argv[2])))
-    elif argv[:1] == ["run"] and len(argv) >= 2:
-        for suite in argv[1:]:
-            print(run(suite))
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.cf_display_probe", __doc__)
+    building = _cli.action(actions, "build", "build a suite's workbook only")
+    building.add_argument("suite", metavar="SUITE")
+    building.add_argument("path", type=Path, metavar="PATH")
+    running = _cli.action(actions, "run", "Excel for Mac's capture of each suite")
+    running.add_argument("suites", nargs="+", metavar="SUITE")
+    args = parser.parse_args(argv)
+    if args.action == "build":
+        print(build(args.suite, args.path))
     else:
-        sys.exit(__doc__)
+        for suite in args.suites:
+            print(run(suite))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

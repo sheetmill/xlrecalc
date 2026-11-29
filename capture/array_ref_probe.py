@@ -1,6 +1,6 @@
 """Functions that take a reference and may return an array, as Excel computes them (§7.7).
 
-    uv run python -m capture.array_ref_probe
+    uv run python -m capture.array_ref_probe run
 
 Non-interactive. Sheet ``probe`` holds a data block (Z1:Z5 = 1, 2, 2, 3, 5; AA1:AA5 = 10..50;
 AB1:AB5 = a..e), sheet ``other`` the same block, and the name ``Block`` is ``probe!$Z$1:$Z$4``.
@@ -34,6 +34,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.formula import ArrayFormula
 
+from capture import _cli
 from capture._file import Book, number_text
 from capture.array_probe import add_dynamic
 from capture.edition import edition_line
@@ -270,7 +271,7 @@ def build(path: Path) -> None:
     add_dynamic(path, dynamic)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_array_refs.xlsx"
     copy = CONTAINER / "xlrecalc_array_refs_saved.xlsx"
@@ -309,6 +310,11 @@ def main() -> None:
     print(f"{len(body)} rows -> array_refs.tsv")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.array_ref_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

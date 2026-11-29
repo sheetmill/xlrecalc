@@ -1,6 +1,6 @@
 """SUBTOTAL and AGGREGATE over a row of zero custom height, a hidden row, both, and neither.
 
-    uv run python -m capture.row_heights_probe
+    uv run python -m capture.row_heights_probe run
 
 Non-interactive. Sheet ``Data`` holds the powers of two in A2:A8, one row each: row 3 has a
 custom height of 0 (``ht="0" customHeight="1"``), row 5 is hidden (``hidden="1"``), row 7 is
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -91,7 +92,7 @@ def rows(copy: Path) -> list[str]:
     return lines
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / f"xlrecalc_{NAME}.xlsx"
     copy = CONTAINER / f"xlrecalc_{NAME}_saved.xlsx"
@@ -117,6 +118,11 @@ def main() -> None:
     )
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.row_heights_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

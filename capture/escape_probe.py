@@ -1,6 +1,6 @@
 """Probe how Excel decodes OOXML's ``_xHHHH_`` escapes in text, and how it writes them.
 
-    uv run python -m capture.escape_probe
+    uv run python -m capture.escape_probe run
 
 Text cells hold raw escapes written into the XML (openpyxl's own text is replaced after it
 writes). Excel computes ``LEN``, the code of the second character, and the text through ``&``;
@@ -15,13 +15,14 @@ import zipfile
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book
 from capture.pipeline import CONTAINER, HERE
 
 RAW = ["a_x000D_b", "_x005F_x0041_", "x_x0041_y", "a_x000d_b", "a_x000Db", "a_x00410_b"]
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_escape.xlsx"
     copy = CONTAINER / "xlrecalc_escape_saved.xlsx"
@@ -78,6 +79,11 @@ def main() -> None:
     )
     src.unlink()
     copy.unlink()
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.escape_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

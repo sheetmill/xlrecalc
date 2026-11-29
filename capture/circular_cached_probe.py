@@ -1,6 +1,6 @@
 """What Excel does with a loop whose file holds cached values, iteration off (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.circular_cached_probe
+    uv run python -m capture.circular_cached_probe run
 
 Non-interactive. Capture ``circular`` had no cached values to start from. Here each file holds a
 loop of two cells, a cell on itself, a text loop, cells depending on the loop and a control, all
@@ -26,6 +26,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -128,7 +129,7 @@ def act(path: Path, count: int, action: str, copy: Path) -> list[tuple[str, str]
     return [(fields[1 + 2 * i], fields[2 + 2 * i]) for i in range(count)]
 
 
-def main() -> None:
+def _run() -> None:
     count = osascript("-e", 'tell application "Microsoft Excel" to count of workbooks')
     if count != "0":
         sys.exit(f"Excel has {count} workbooks open: its settings come from the first one opened")
@@ -219,6 +220,11 @@ def main() -> None:
     (CAPTURES / "circular_cached.tsv").write_text(
         "\n".join([*header, *body]) + "\n", encoding="utf-8"
     )
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.circular_cached_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

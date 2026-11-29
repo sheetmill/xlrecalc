@@ -1,8 +1,8 @@
 """How Excel evaluates a conditional format's formula: capture ``cf_rules``.
 
-    uv run python -m capture.cf_probe --feasibility     is a rule's fill and bold readable?
-    uv run python -m capture.cf_probe --add-rule        can AppleScript add a formula rule?
-    uv run python -m capture.cf_probe                   every case: tests/captures/cf_rules.tsv
+    uv run python -m capture.cf_probe feasibility       is a rule's fill and bold readable?
+    uv run python -m capture.cf_probe add-rule          can AppleScript add a formula rule?
+    uv run python -m capture.cf_probe run               every case: tests/captures/cf_rules.tsv
 
 Each case is a sheet of its own: a few constants, and one rule (two in group I) over a small range,
 written with openpyxl, its format a red solid fill (``fgColor`` and ``bgColor`` both, since a
@@ -32,11 +32,11 @@ Workbooks live in Excel's container and are removed after; the record is written
 from __future__ import annotations
 
 import re
-import sys
 import zipfile
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit, preflight
 
@@ -460,7 +460,7 @@ def read(path: Path, cells: list[str]) -> list[str] | str:
     return fields[1:]
 
 
-def main() -> None:
+def _run() -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     OUT.parent.mkdir(exist_ok=True)
@@ -677,10 +677,15 @@ def add_rule() -> None:
         path.unlink(missing_ok=True)
 
 
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.cf_probe", __doc__)
+    _cli.action(actions, "run", "drive Excel and write the capture")
+    _cli.action(actions, "feasibility", "is a rule's fill and bold readable?")
+    _cli.action(actions, "add-rule", "can AppleScript add a formula rule?")
+    action = parser.parse_args(argv).action
+    {"run": _run, "feasibility": feasibility, "add-rule": add_rule}[action]()
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--feasibility"]:
-        feasibility()
-    elif sys.argv[1:2] == ["--add-rule"]:
-        add_rule()
-    else:
-        main()
+    main()

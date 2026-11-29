@@ -1,6 +1,6 @@
 """Which number literals Excel accepts in a file formula (``CAPTURING.md`` §1).
 
-    uv run python -m capture.literal_probe
+    uv run python -m capture.literal_probe run
 
 Non-interactive. Each formula is written alone into a workbook openpyxl builds, and Excel opens
 it and saves a copy (``save_copy.applescript``); a workbook Excel refuses (error -50, a repair
@@ -16,6 +16,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book, number_text
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -77,7 +78,7 @@ def run_one(formula: str) -> tuple[str, str, str]:
     return "opens", text or "", f"{cell.type}:{value}"
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     version = excel_version()
     header = [
@@ -97,6 +98,11 @@ def main() -> None:
         "\n".join([*header, *rows]) + "\n", encoding="utf-8"
     )
     sys.exit(0)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.literal_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

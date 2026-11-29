@@ -1,12 +1,12 @@
 """Which formulas make Excel refuse a file, each alone in its own workbook.
 
-    uv run python -m capture.refusal_probe FORMULA [FORMULA ...]
-    uv run python -m capture.refusal_probe --suite NAME
+    uv run python -m capture.refusal_probe opens FORMULA [FORMULA ...]
+    uv run python -m capture.refusal_probe suite NAME
 
 Non-interactive. Each formula (file form, no ``=``) is written as a dynamic-array formula at B1
 of a workbook holding the data of ``capture/dynamic_suites.py``; Excel opens it and saves a copy
 (``save_copy.applescript``). With alerts off, a file Excel would offer to repair fails to open
-with error -50, so a formula that does is one Excel refuses. ``--suite`` tries every case of a
+with error -50, so a formula that does is one Excel refuses. ``suite`` tries every case of a
 suite one by one, to find the case that makes a suite's workbook fail. Prints one line per
 formula, ``opens`` or ``refused``, and writes nothing else; both files are removed after each.
 """
@@ -18,6 +18,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.array_probe import add_dynamic
 from capture.dynamic_probe import eval_constant
 from capture.dynamic_suites import DATA, SUITES
@@ -68,14 +69,18 @@ def opens(formula: str) -> bool:
     return result.returncode == 0
 
 
-def main() -> None:
-    args = sys.argv[1:]
-    if args[:1] == ["--suite"] and len(args) == 2 and args[1] in SUITES:
-        formulas = [case.formula for case in SUITES[args[1]]]
-    elif args and not args[0].startswith("--"):
-        formulas = args
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.refusal_probe", __doc__)
+    opening = _cli.action(actions, "opens", "open each formula alone in a workbook")
+    opening.add_argument("formulas", nargs="+", metavar="FORMULA")
+    one = _cli.action(actions, "suite", "open each case of a suite alone")
+    one.add_argument("name", choices=sorted(SUITES), metavar="NAME")
+    args = parser.parse_args(argv)
+    if args.action == "suite":
+        formulas = [case.formula for case in SUITES[args.name]]
     else:
-        sys.exit("usage: python -m capture.refusal_probe FORMULA ... | --suite NAME")
+        formulas = args.formulas
     for formula in formulas:
         print(f"{'opens' if opens(formula) else 'refused'}\t{formula}", flush=True)
 

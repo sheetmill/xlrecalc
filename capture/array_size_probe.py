@@ -1,6 +1,6 @@
 """What Excel does with arrays over whole columns and the whole sheet, and what it costs it.
 
-    uv run python -m capture.array_size_probe [--functions [--resume]]
+    uv run python -m capture.array_size_probe run [--functions [--resume]]
 
 Each case is a workbook made here, with cached values: sheet D holds two cells (A1 = 1, B2 = 2),
 and sheet S holds in A1 either a legacy array formula declared over a range (``D!A1:A1048576*1``
@@ -24,15 +24,16 @@ refuses otherwise), when no other capture or crafted-input run is going on (CAPT
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import subprocess
-import sys
 import threading
 import time
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from capture import _cli
 from capture.edition import edition_line
 
 HERE = Path(__file__).resolve().parent
@@ -192,7 +193,7 @@ def step(name: str, *args: str) -> tuple[str, float, int, str]:
     return result, elapsed, watch.peak, ""
 
 
-def main() -> None:
+def _run(args: argparse.Namespace) -> None:
     count = subprocess.run(
         ["osascript", str(HERE / "array_size.applescript"), "count"],
         capture_output=True, text=True, check=True, timeout=30,
@@ -204,12 +205,12 @@ def main() -> None:
         capture_output=True, text=True, check=True, timeout=30,
     ).stdout.strip()  # fmt: skip
     CONTAINER.mkdir(parents=True, exist_ok=True)
-    functions = "--functions" in sys.argv[1:]
+    functions = args.functions
     cases = [(formula, formula, None, "7") for _, formula in FUNCTION_CASES] if functions else CASES
     templates = {formula: template for template, formula in FUNCTION_CASES}
     costly: set[str] = set()
     rows = []
-    if "--resume" in sys.argv[1:]:
+    if args.resume:
         rows = [
             line
             for line in FUNCTIONS_OUTPUT.read_text(encoding="utf-8").splitlines()
@@ -266,6 +267,15 @@ def main() -> None:
     ]
     output = FUNCTIONS_OUTPUT if functions else OUTPUT
     output.write_text("\n".join(header + rows) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.array_size_probe", __doc__)
+    run = _cli.action(actions, "run", "drive Excel and write the capture")
+    run.add_argument("--functions", action="store_true", help="the function cases")
+    run.add_argument("--resume", action="store_true", help="keep the rows already written")
+    _run(parser.parse_args(argv))
 
 
 if __name__ == "__main__":

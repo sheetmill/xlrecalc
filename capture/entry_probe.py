@@ -1,8 +1,8 @@
 """Whether setting a formula in an open workbook gives a file's verdict on it (CAPTURING.md §2).
 
-    uv run python -m capture.entry_probe [--limit N]
-    uv run python -m capture.entry_probe --batches N [N ...]
-    uv run python -m capture.entry_probe --suite NAME
+    uv run python -m capture.entry_probe run [--limit N]
+    uv run python -m capture.entry_probe batches N [N ...]
+    uv run python -m capture.entry_probe suite NAME
 
 Excel refuses a whole file for one formula it does not take (-50), so the probes that name
 refused formulas (``empty_probe``, ``database_probe``) open one workbook for each known refusal
@@ -13,11 +13,11 @@ workbook (``set_formulas.applescript``), reads each back, and compares: accepted
 a formula afterwards. A formula longer than 255 characters cannot be set this way and is counted
 apart. Prints the agreements, every disagreement, and how long the sets took.
 
-``--batches`` opens workbooks of the first N formulas ``empty_args`` holds that Excel takes in a
+``batches`` opens workbooks of the first N formulas ``empty_args`` holds that Excel takes in a
 file (none refused), for each N given, and prints whether each opened and how long it took: how
 large a batch can confirm a known-accepted set in one open.
 
-``--suite`` sets every case of a suite (``capture/suites.py``) into a workbook holding the suite's
+``suite`` sets every case of a suite (``capture/suites.py``) into a workbook holding the suite's
 fixed cells and sheets, and prints each case Excel does not take: the check before a suite whose
 forms Excel may refuse is first captured, since one refused formula fails its whole workbook.
 """
@@ -32,6 +32,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, Input, build
 from capture.refusals import known_accepted, known_refused
@@ -135,14 +136,8 @@ def suite(name: str) -> None:
         print(f"{k}\t{f}\t{'longer than 255' if verdicts[k - 1] is None else 'refused'}")
 
 
-def main() -> None:
-    if "--suite" in sys.argv:
-        suite(sys.argv[sys.argv.index("--suite") + 1])
-        return
-    if "--batches" in sys.argv:
-        batches([int(a) for a in sys.argv[sys.argv.index("--batches") + 1 :]])
-        return
-    limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
+def compare(limit: int | None) -> None:
+    """Set the formulas the refusal probes settled, and compare with the file's verdicts."""
     cases = forms()[:limit]
     typed = ["=" + display_form(f) for _, f, _ in cases]
     start = time.monotonic()
@@ -164,6 +159,26 @@ def main() -> None:
     )
     for row in differ:
         print("\t".join(row))
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named (each drives Excel)."""
+    from capture.suites import SUITES
+
+    parser, actions = _cli.command("capture.entry_probe", __doc__)
+    run = _cli.action(actions, "run", "set the settled formulas and compare with the files")
+    run.add_argument("--limit", type=int, help="only the first N formulas")
+    sized = _cli.action(actions, "batches", "open workbooks of the first N accepted formulas")
+    sized.add_argument("sizes", type=int, nargs="+", metavar="N")
+    one = _cli.action(actions, "suite", "set every case of a suite and print those not taken")
+    one.add_argument("name", choices=sorted(SUITES), metavar="NAME")
+    args = parser.parse_args(argv)
+    if args.action == "suite":
+        suite(args.name)
+    elif args.action == "batches":
+        batches(args.sizes)
+    else:
+        compare(args.limit)
 
 
 if __name__ == "__main__":

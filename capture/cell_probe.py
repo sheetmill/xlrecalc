@@ -1,6 +1,6 @@
 """CELL without a reference: which cell Excel takes in a recalculation on open (§6.3).
 
-    uv run python -m capture.cell_probe
+    uv run python -m capture.cell_probe run
 
 Non-interactive. Three workbooks of three sheets (S1, S2, S3) differ in the active sheet
 (``workbookView activeTab``) and in each sheet's active cell (``sheetView`` ``selection
@@ -20,6 +20,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -44,7 +45,7 @@ def build(path: Path, active: int, cells: tuple[str, str, str]) -> None:
     wb.save(path)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     version = excel_version()
     body = []
@@ -97,6 +98,11 @@ def main() -> None:
     (CAPTURES / "cell_noref.tsv").write_text("\n".join([*header, *body]) + "\n", "utf-8")
     for line in body:
         print(line)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.cell_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

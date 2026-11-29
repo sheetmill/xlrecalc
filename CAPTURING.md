@@ -19,8 +19,8 @@ workbooks are used.
 | `dyn_sequence`, `dyn_mmult`, `dyn_unique`, `dyn_sort`, `dyn_sortby`, `dyn_filter`, `dyn_choose`, `dyn_droptake`, `dyn_stack`, `dyn_tocol`, `dyn_wrap`, `dyn_index`, `dyn_matrix`, `dyn_frequency`, `dyn_textsplit`, `dyn_randarray`, `dyn_let` | 644 cases | the functions that make arrays as dynamic arrays (`capture/dynamic_probe.py`, cases in `capture/dynamic_suites.py`): two sets of values each; mixed kinds, case, several keys, descending, `by_col`, equal keys, `exactly_once`, empty results and `if_empty`, text and blanks in a matrix, sizes that do not fit, arrays as arguments, a constant in a result's way (`#SPILL!`), `#` references, a plain formula without the marker, bare names; for the reshaping functions, positive, negative, zero and fractional counts and indexes, counts past the size, arrays and ranges of counts, padding left out, empty and given, errors given directly and inside an array, plain formulas over whole columns (which show that `TAKE` and `DROP` of a range give a range); for `TEXTSPLIT`, delimiters that overlap: two starting at one place in either order, a shorter one starting first, one inside another, column and row delimiters overlapping or the same, with and without regard to case (the text is read once from the start; of delimiters starting at one place a column one is taken before a row one, whatever their lengths, and the longest of one kind); for `LET`, with defined names in the workbook (`NAMES`): scoping, nesting and case, a defined name shadowed and a name without `_xlpm.` (the defined name), a name bound later (`#NAME?`), names shaped like a function, a cell or with a dot, a binding never used that reads the formula's own cell (not evaluated), one used twice (evaluated once), references bound, spilled and intersected, errors in a binding, no calculation after the bindings (Excel writes the last name as the calculation); the forms Excel refuses in a file (`REFUSED`; `capture/refusal_probe.py` opens each alone in a workbook) |
 | `number_literals` | 25 | which number literals Excel accepts in a file formula, each alone in a workbook (`capture/literal_probe.py`): the largest, 9.99999999999999E+307, and past it, the 15-digit cut, the smallest double and below it, two sets of mantissas |
 | `marker_typed` | 75 | which formulas typed in Excel's formula bar it marks as dynamic arrays: the functions that make arrays with a one-cell result, wrapped in another function, under an operator, a branch and a function taken element by element, and the functions of a reference with sizes in the text or not (entered as typed, kept as `marker_typed.xlsx` without who saved it or where, and checked against the capture; [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §7.7) |
-| `let_typed` | 8 | `LET` typed in Excel's formula bar (`capture/lambda_probe.py --typed`): its file form (`_xlfn.LET`, `_xlpm.` on each name), which formulas Excel marks as dynamic arrays (only one whose result spills: not `LET(x,SEQUENCE(3),SUM(x))`, nor a single value bound to a range or a cell) and the values. The same workbook types `LAMBDA` and its helpers; those rows stay local, since the `lambda_*` captures hold their typed forms and values |
-| `lambda_calls` | 37 | `LAMBDA` calls pasted as typed (`capture/lambda_probe.py --paste`, every cell of each result): argument counts (too many, too few, none: `#VALUE!`), omitted and empty arguments, `ISOMITTED`, an optional parameter (`[y]`, read as 0 when omitted), errors as arguments, a lambda where a value is expected (`#VALUE!`) and uncalled as a result (`#CALC!`), `TYPE` (128), references returned, calls of `IF`, `CHOOSE` and `LET` results |
+| `let_typed` | 8 | `LET` typed in Excel's formula bar (`capture/lambda_probe.py typed`): its file form (`_xlfn.LET`, `_xlpm.` on each name), which formulas Excel marks as dynamic arrays (only one whose result spills: not `LET(x,SEQUENCE(3),SUM(x))`, nor a single value bound to a range or a cell) and the values. The same workbook types `LAMBDA` and its helpers; those rows stay local, since the `lambda_*` captures hold their typed forms and values |
+| `lambda_calls` | 37 | `LAMBDA` calls pasted as typed (`capture/lambda_probe.py paste`, every cell of each result): argument counts (too many, too few, none: `#VALUE!`), omitted and empty arguments, `ISOMITTED`, an optional parameter (`[y]`, read as 0 when omitted), errors as arguments, a lambda where a value is expected (`#VALUE!`) and uncalled as a result (`#CALC!`), `TYPE` (128), references returned, calls of `IF`, `CHOOSE` and `LET` results |
 | `lambda_helpers` | 53 | `MAP`, `REDUCE`, `SCAN`, `BYROW`, `BYCOL`, `MAKEARRAY` pasted as typed: sizes that differ (`#N/A`), omitted initial values, row-major order, references passed for a range's elements, a result that is not one value (`#CALC!`), sizes that are not positive integers (`#VALUE!`), a non-lambda |
 | `lambda_names` | 23 | named lambdas (defined names written as Excel stores them) pasted as typed: calls, recursion (`FACTR(170)`; 171 is `#NUM!`), mutual recursion, a named lambda passed as an argument |
 | `lambda_depth` | 108 | where recursion through a named lambda stops (`#NUM!`), by parameter count and body: 5,461 calls of one parameter, 4,095 of two, 3,276 of three, under 65,536 at 8 + 4 per parameter a call, as are bodies with `SUM` of two arguments or three nested calls around the recursive one; `SUM` of four or eight arguments stops one or two calls earlier, a body calling itself in tail position goes past 8,000 (not 10,000); a body binding one `LET` name stops at 4,095, as two parameters do |
@@ -103,7 +103,7 @@ workbooks are used.
 | `bare_names` | 153 | each name Excel writes with a file prefix (`PREFIXES`, from `formula_bar` and `prefixes`), called without it in the form `function_names` calls it with the prefix, wrapped as there (`IFERROR(ERROR.TYPE(...)=5,FALSE)`), in a file openpyxl writes (no cached values, `fullCalcOnLoad`): `#NAME?` for every one. `SORT` and `FILTER`, which make Excel refuse the file written so, and `LET`, are not called |
 | `ties_tiny` | 50 | `BINOM.INV` and `CRITBINOM` where alpha equals a cumulative probability exactly: 1 to 4 trials at a probability of 0.5, trials given as a number, a logical and a text, and four ties at other probabilities (at a tie past 0 Excel follows the documented rule; at 0 it gives 1, but 0 with 3 trials, QUIRKS.md); `IMREAL`, `IMABS` and `IMLN` of texts holding numbers from 4.9E-324 to just above the smallest normal one: below 1E-309 a text is `#NUM!`, from there to the smallest normal number its part is read as 0 |
 | `three_d` | 97 | 3-D references over sheets Jan, Feb, Mar and `Q 4` after the case sheet (the suite's `fixed` cells name their sheet, `Jan!A1`): every function that takes a reference called once over `Jan:Mar!A1:A3`, the aggregates also over mixed kinds and an error, then the span reversed, one sheet, a whole column, a span holding the case sheet, a quoted span, a 3-D reference as a value, under `IF` and among other arguments. Most functions read the cells of every sheet; `MODE` and `SUMPRODUCT` give `#REF!`, the lookup and criteria functions `#VALUE!`, a 3-D reference as a value `#REF!` |
-| `unions` | 178 | unions of references on the case sheet (areas in X1:AE3, and sheets Jan, Feb and Mar of `three_d`): every function `three_d` calls, with `(X1:X3,Z1:Z3)`, the aggregates also over mixed kinds and an error, then overlapping areas, single cells, three areas, nested unions, `INDEX` with an area number, `AREAS`, `ROWS` and `COLUMNS`, criteria functions, a union in an operator, under `IF` and `CHOOSE`, in array arithmetic, intersected, as a range's end, over whole columns, across sheets and of 3-D references. Excel took every formula in the formula bar first (`capture/entry_probe.py --suite unions`). The lists of values, `SUBTOTAL`, `LARGE`, `RANK` read every area, an overlapped cell once for each; `INDEX` reads the area its area number names; `CONCAT`, `TEXTJOIN`, `MODE`, `SUMPRODUCT`, the criteria functions and a union as a value `#VALUE!`, the lookups `#N/A`, `ROWS` and `ROW` `#REF!`; areas on two sheets `#VALUE!`, a 3-D reference among them `#NAME?` |
+| `unions` | 178 | unions of references on the case sheet (areas in X1:AE3, and sheets Jan, Feb and Mar of `three_d`): every function `three_d` calls, with `(X1:X3,Z1:Z3)`, the aggregates also over mixed kinds and an error, then overlapping areas, single cells, three areas, nested unions, `INDEX` with an area number, `AREAS`, `ROWS` and `COLUMNS`, criteria functions, a union in an operator, under `IF` and `CHOOSE`, in array arithmetic, intersected, as a range's end, over whole columns, across sheets and of 3-D references. Excel took every formula in the formula bar first (`capture/entry_probe.py suite unions`). The lists of values, `SUBTOTAL`, `LARGE`, `RANK` read every area, an overlapped cell once for each; `INDEX` reads the area its area number names; `CONCAT`, `TEXTJOIN`, `MODE`, `SUMPRODUCT`, the criteria functions and a union as a value `#VALUE!`, the lookups `#N/A`, `ROWS` and `ROW` `#REF!`; areas on two sheets `#VALUE!`, a 3-D reference among them `#NAME?` |
 | `three_d_snap` | 14 | three numbers whose sum cancels to a residue of a few units in the last place (3.96, -5.6, 1.64 and 0.1, 0.2, -0.3), on sheets Jan, Feb and Mar and down one column of the case sheet, summed as a 3-D reference, as three arguments, as one range, as a union, by operators and under a last `+`: every form snaps the residue to 0, a 3-D `SUM` as `SUM` over one range |
 | `linest_ill` | 42 | `LINEST` over an ill-conditioned fit of generated data: 300 rows, 11 month dummies, a date serial near 37,000, a temperature and its square, with and without the constant: every coefficient, r2, sey, F, df and the sums of squares. Excel's coefficients are within 6.2E-14 of the exact least-squares solution (solved in rational arithmetic by `tools/exact_regression.py`), with the constant and without |
 | `linest_multi` | 864 | `LINEST` and `LOGEST` with several x columns, every cell of the result read by `INDEX`, with and without the constant and the statistics: 2 to 5 well-conditioned columns; exactly collinear columns (repeated first or last, summed, scaled, constant, zero); a sum off by 1E-6 to 1E-14; more columns than rows and as many rows as unknowns; x in rows; blanks, text and logicals; then `TREND` and `GROWTH` of the fit and of new x values. A collinear column, even 1E-6 off, has coefficient and standard error 0 and adds one to df; which one of an exactly collinear set goes depends on Excel's QR steps (ARCHITECTURE.md §8.2); a zero column, or a constant one beside the constant, has coefficient 0 without adding to df, `ssresid` then too small and `ssreg` too large by the same amount (QUIRKS.md) |
@@ -158,6 +158,12 @@ file Excel saved, not AppleScript's values, gives the exact double (Excel writes
 digits) and the real error code (AppleScript returns `missing value` for an error). New cases
 go at the end of their suite so earlier case numbers stay stable; a recapture that changes any expected result is reviewed as a change of evidence.
 
+**Every script takes an explicit action.** No script in `capture/` drives Excel by default: each
+takes an action (`run` for a probe with one way to run, a suite's name for `pipeline`), parsed by
+`argparse` (`capture/_cli.py`) before anything else runs, so `--help` prints the usage and exits and
+a missing action or an unknown argument is an error. `tests/test_capture_cli.py` holds every script
+to it. A script's usage is in its docstring.
+
 **Crafted and extreme input** runs under a memory watchdog (CONTRIBUTING.md), never while Excel
 captures: when memory runs out, macOS pauses every application, Excel included. A capture starts
 once Excel answers (for example `osascript -e 'tell application "Microsoft Excel" to get
@@ -187,28 +193,28 @@ refuse to run when a workbook of the same name is open. One script uses the clip
 `paste_formulas.applescript` (below), which saves the clipboard's text first and restores it after
 (anything on the clipboard that is not text is lost). With alerts off, a file Excel would offer to
 repair fails to open with error -50 ("Parameter error"), which is how probes detect a repair prompt
-unattended. `capture/repair_probe.py` and `capture/circular_probe.py
---interactive` are the interactive captures, and whether a dialog appears depends on how the file is
-opened, dialog by dialog. Excel shows its repair dialogs for a file AppleScript opens with alerts
+unattended. `capture/repair_probe.py` and `capture/circular_probe.py interactive`
+are the interactive captures, and whether a dialog appears depends on how the file is opened,
+dialog by dialog. Excel shows its repair dialogs for a file AppleScript opens with alerts
 on, so `repair_probe` opens it that way and waits for you to accept them. It does not show its
 circular-reference warning for a file AppleScript opens, with alerts on or off; it does for one
 opened by Launch Services, as a double-click in the Finder opens it (Excel 16.115: a small loop with
 `fullCalcOnLoad` showed the warning when double-clicked and none under AppleScript). So
-`circular_probe --interactive` opens the file with `open -a "Microsoft Excel"` and, since the
+`circular_probe interactive` opens the file with `open -a "Microsoft Excel"` and, since the
 warning does not block requests about the workbook, asks you in a dialog of its own to say when
 it is answered (the header records the reply); then it reads and saves the workbook through
-AppleScript (`read_save.applescript`). `capture/marker_probe.py --typed` reads a workbook whose
+AppleScript (`read_save.applescript`). `capture/marker_probe.py typed` reads a workbook whose
 formulas were typed by hand and saved (AppleScript can only enter legacy formulas); that workbook is
 kept as `tests/captures/marker_typed.xlsx`.
 
 **Formulas as typed, unattended.** Pasting a column of formulas as text enters them as typing
 them does: `capture/paste_probe.py` (`paste_formulas.applescript`: the text on the clipboard,
 Excel's `paste worksheet` into A1) built a copy of the typed workbook of `marker_typed` (75
-formulas) and of that of `lambda_probe --typed` (6 `LET`, 23 `LAMBDA` formulas and two named
+formulas) and of that of `lambda_probe typed` (6 `LET`, 23 `LAMBDA` formulas and two named
 lambdas, the names written as Excel stored them), and every anchor cell matched the typed one on
 Excel 16.115: the formula's text with its prefixes (`_xlfn.`, `_xlpm.`, `_xlop.`), its `t` and
 `ref`, the dynamic-array marker (`cm`) and the cached value, except `RANDARRAY()`'s random value.
-The `lambda_*` captures are made this way (`lambda_probe --paste`); a macro setting `Range.Formula2`
+The `lambda_*` captures are made this way (`lambda_probe paste`); a macro setting `Range.Formula2`
 and keystrokes were not needed (and not tried).
 
 **A fresh Excel after LAMBDA captures.** Quit Excel before a capture that follows a LAMBDA capture
@@ -229,9 +235,9 @@ two verdicts agreed for 3,448 of the 3,449 forms `empty_probe` and `database_pro
 one that differs is file-only: `_xlfn.LET(_xlpm.x,1,_xlpm.y,)` opens in a file, and `=LET(x,1,y,)` is refused set in
 a cell. So the entry check settles refusals, never acceptances, and a form longer than 255 characters (AppleScript's
 limit) is opened in a file. Before a suite whose forms Excel may refuse is first captured, `capture/entry_probe.py
---suite NAME` sets each of its cases into a workbook holding the suite's fixed cells and sheets and names those Excel
+suite NAME` sets each of its cases into a workbook holding the suite's fixed cells and sheets and names those Excel
 does not take, which the suite then leaves out; the capture's own open settles the rest. After a build change, `empty_probe` then takes 12 s (one open) and `database_probe` 13 s,
-where the file opens took 1,322 s and 231 s. `--full` asks everything again through files. Measured on Excel 16.114.4: a batch of 60
+where the file opens took 1,322 s and 231 s. `run --full` asks everything again through files. Measured on Excel 16.114.4: a batch of 60
 opens in about 4.5 s, a workbook of one formula in about 1 s. With nothing new, `capture/empty_probe.py` makes 22
 opens (about 100 s) and `capture/database_probe.py` 2 (8 s); with `--full`, 955 (about 15 minutes) and 514 (21
 minutes). The suites
@@ -309,7 +315,7 @@ size, before anything is sent. A request past its limit, or one AppleScript give
 uptime, CPU and memory, the display's last change, the request and its file), and Excel is asked
 about workbooks at once and after 1 and 5 minutes. When it answers, the workbooks the request named
 in Excel's container are closed without saving and alerts are turned back on, so a recovered hang
-leaves no probe's file open with alerts off. `uv run python -m capture.excel_watch [RECORD]` asks
+leaves no probe's file open with alerts off. `uv run python -m capture.excel_watch ask [RECORD]` asks
 again and adds the answer to that record, or to the latest if it is from the last half hour (else to
 a record of its own): run it before you quit Excel.
 

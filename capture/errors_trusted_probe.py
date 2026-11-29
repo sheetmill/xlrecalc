@@ -1,6 +1,6 @@
 """What Excel shows on opening a file it trusts that holds newer errors plainly or as rich values.
 
-    uv run python -m capture.errors_trusted_probe                     # Excel for Mac
+    uv run python -m capture.errors_trusted_probe run                 # Excel for Mac
     uv run python -m capture.errors_trusted_probe base-job JOB OUT    # Windows, phase 1: the base
     uv run python -m capture.errors_trusted_probe job BASE JOB OUT    # Windows, phase 2: variants
     uv run python -m capture.errors_trusted_probe read JOB RESULT BASE  # Windows: the capture
@@ -41,6 +41,8 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+from capture import _cli
 
 HERE = Path(__file__).resolve().parent
 NAME = "errors_trusted"
@@ -184,7 +186,7 @@ def describe(base: Path) -> list[str]:
 # Excel for Mac -------------------------------------------------------------------------------
 
 
-def main() -> None:
+def _run() -> None:
     from capture.edition import edition_line
     from capture.excel_watch import preflight
     from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -331,15 +333,31 @@ def read(job: Path, result: Path, base: Path) -> Path:
     return path
 
 
-if __name__ == "__main__":
-    args = sys.argv[1:]
-    if not args:
-        main()
-    elif args[0] == "base-job" and len(args) == 3:
-        print(base_job(args[1], Path(args[2])))
-    elif args[0] == "job" and len(args) == 4:
-        print(variants_job(Path(args[1]), args[2], Path(args[3])))
-    elif args[0] == "read" and len(args) == 4:
-        print(read(Path(args[1]), Path(args[2]), Path(args[3])))
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.errors_trusted_probe", __doc__)
+    _cli.action(actions, "run", "Excel for Mac's capture")
+    based = _cli.action(actions, "base-job", "Windows, phase 1: the base")
+    based.add_argument("job", metavar="JOB")
+    based.add_argument("out", type=Path, metavar="OUT")
+    varied = _cli.action(actions, "job", "Windows, phase 2: the variants")
+    varied.add_argument("base", type=Path, metavar="BASE")
+    varied.add_argument("job", metavar="JOB")
+    varied.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "Windows: the capture")
+    reading.add_argument("job", type=Path, metavar="JOB")
+    reading.add_argument("result", type=Path, metavar="RESULT")
+    reading.add_argument("base", type=Path, metavar="BASE")
+    args = parser.parse_args(argv)
+    if args.action == "run":
+        _run()
+    elif args.action == "base-job":
+        print(base_job(args.job, args.out))
+    elif args.action == "job":
+        print(variants_job(args.base, args.job, args.out))
     else:
-        sys.exit(__doc__)
+        print(read(args.job, args.result, args.base))
+
+
+if __name__ == "__main__":
+    main()

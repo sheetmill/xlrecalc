@@ -276,11 +276,11 @@ def test_asking_again_adds_to_a_recent_record_only(monkeypatch, tmp_path):
     old.write_text("an earlier hang\n")
     hour_ago = excel_watch.time.time() - 3600
     os.utime(old, (hour_ago, hour_ago))
-    excel_watch.main([])
+    excel_watch.main(["ask"])
     assert old.read_text() == "an earlier hang\n"
     (asked,) = tmp_path.glob("*-asked.txt")
     assert "answers True" in asked.read_text()
-    excel_watch.main([])
+    excel_watch.main(["ask"])
     assert asked.read_text().count("asked again") == 2  # now the latest, and recent
-    excel_watch.main([str(old)])
+    excel_watch.main(["ask", str(old)])
     assert "asked again" in old.read_text()  # a record named takes the answer

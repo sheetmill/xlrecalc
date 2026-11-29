@@ -989,7 +989,7 @@ sheet of two cells under the memory watchdog, so one that walks a range by posit
 
 **Formulas set through the API** are dynamic arrays, as Excel 365 takes a typed formula:
 `=A1:A5*2` spills. Capture `marker_typed` (75 formulas typed by hand into Excel's formula bar
-and saved; `capture/marker_probe.py --typed`) shows when Excel marks one in the file: when it
+and saved; `capture/marker_probe.py typed`) shows when Excel marks one in the file: when it
 spills, or when its legacy reading would take an implicit intersection (`=SUM(Z1:Z3*2)`, a
 single value, is marked), or when its text may give an array, whatever the size of its result;
 not otherwise (`=SUM(Z1:Z3)`, `=INDEX(Z1:Z3,2)`, `=OFFSET(Z1,0,0)`), and not for an explicit
@@ -1435,7 +1435,7 @@ the content; after the repair was accepted:
 
 A refused formula without a cached value (openpyxl's `<v />`) leaves a blank cell: the
 repaired file holds no `<c>` for it and `ISBLANK` of it is TRUE (capture `repair_uncached`,
-`repair_probe.py --uncached`).
+`repair_probe.py run --uncached`).
 
 The reader does the same by default: a refused formula becomes a constant holding the cell's
 cached value (a blank cell when the file has none), it is listed in the report, and the cells

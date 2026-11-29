@@ -1,6 +1,6 @@
 """Dynamic references: OFFSET, INDIRECT, CELL, INDEX as a reference (ARCHITECTURE.md §6.3).
 
-    uv run python -m capture.dynref_probe
+    uv run python -m capture.dynref_probe run
 
 Non-interactive. Sheet ``S`` holds data (Z1:Z5 = 1..5, AA1:AA5 = 10..50, AB1 = "text"),
 ``Sheet2!A1`` is 100, ``'My Sheet'!A1`` is 200, and the name ``Rate`` is ``S!$Z$2``. Column A
@@ -23,6 +23,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -143,7 +144,7 @@ def build(path: Path) -> None:
     wb.save(path)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_dynrefs.xlsx"
     copy = CONTAINER / "xlrecalc_dynrefs_saved.xlsx"
@@ -187,6 +188,11 @@ def main() -> None:
     (CAPTURES / "dynrefs.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.dynref_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """What Excel does with Set precision as displayed (``fullPrecision="0"``): capture ``precision``.
 
-    uv run python -m capture.precision_probe                 # Excel for Mac
+    uv run python -m capture.precision_probe run             # Excel for Mac
     uv run python -m capture.precision_probe job JOB OUT     # Windows: the job
     uv run python -m capture.precision_probe read JOB RESULT # Windows: the capture
 
@@ -24,6 +24,8 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+
+from capture import _cli
 
 ROWS: tuple[tuple[float, str], ...] = (
     (1.23456, "0.00"),
@@ -114,7 +116,7 @@ def rows(book: str, variant: str, copy: Path) -> list[str]:
     return out
 
 
-def main() -> None:
+def _run() -> None:
     from capture.edition import edition_line
     from capture.excel_watch import preflight
     from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -214,13 +216,24 @@ def read(job_dir: Path, result: Path) -> Path:
     return path
 
 
-if __name__ == "__main__":
-    args = sys.argv[1:]
-    if not args:
-        main()
-    elif args[0] == "job" and len(args) == 3:
-        print(job(args[1], Path(args[2])))
-    elif args[0] == "read" and len(args) == 3:
-        print(read(Path(args[1]), Path(args[2])))
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.precision_probe", __doc__)
+    _cli.action(actions, "run", "Excel for Mac's capture")
+    jobbing = _cli.action(actions, "job", "write the Windows job")
+    jobbing.add_argument("job", metavar="JOB")
+    jobbing.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "read the Windows job's result into the capture")
+    reading.add_argument("job", type=Path, metavar="JOB")
+    reading.add_argument("result", type=Path, metavar="RESULT")
+    args = parser.parse_args(argv)
+    if args.action == "run":
+        _run()
+    elif args.action == "job":
+        print(job(args.job, args.out))
     else:
-        sys.exit(__doc__)
+        print(read(args.job, args.result))
+
+
+if __name__ == "__main__":
+    main()

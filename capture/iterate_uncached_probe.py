@@ -1,6 +1,6 @@
 """How Excel iterates a workbook whose formulas have no cached values (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_uncached_probe
+    uv run python -m capture.iterate_uncached_probe run
 
 Non-interactive. Each variant is one small workbook with iterative calculation on and no cached
 value in any formula, as openpyxl writes it, with ``fullCalcOnLoad`` set (as openpyxl sets it) and,
@@ -19,6 +19,7 @@ from __future__ import annotations
 import datetime as dt
 import sys
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.iterate_probe import HERE, US, Sheets, build, osascript, saved_values
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -79,7 +80,7 @@ METHOD = [
 ]
 
 
-def main(
+def run_variants(
     variants: list[tuple[str, str, Sheets]] = VARIANTS,
     forms: dict[str, str] = CALC,
     suite: str = "iterate_uncached",
@@ -136,6 +137,11 @@ def main(
     out = CAPTURES / f"{suite}.tsv"
     out.write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"-> {out.name}, {len(body)} rows")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.iterate_uncached_probe", __doc__, argv, run_variants)
 
 
 if __name__ == "__main__":

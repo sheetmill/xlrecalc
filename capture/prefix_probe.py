@@ -1,6 +1,6 @@
 """Which file-form prefix a function needs, by what Excel computes (ARCHITECTURE.md §5.2).
 
-    uv run python -m capture.prefix_probe
+    uv run python -m capture.prefix_probe run
 
 Non-interactive. For functions the formula-bar capture could not settle (``formula_bar.py``:
 the formula bar refused every call tried, or its legacy formula does not know the function),
@@ -18,6 +18,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version, read_results, result_repr
 
@@ -67,7 +68,7 @@ def formulas() -> list[tuple[str, str, str]]:
     return out
 
 
-def main() -> None:
+def _run() -> None:
     rows = formulas()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_prefixes.xlsx"
@@ -108,6 +109,11 @@ def main() -> None:
     (CAPTURES / "prefixes.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.prefix_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

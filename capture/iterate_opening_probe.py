@@ -1,6 +1,6 @@
 """What Excel's opening does to a loop with no cached values (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_opening_probe
+    uv run python -m capture.iterate_opening_probe run
 
 The machinery of ``capture/iterate_uncached_probe.py``, one file per variant as openpyxl writes
 it (no cached values, ``fullCalcOnLoad``), read after opening, after one ``calculate`` and saved.
@@ -13,9 +13,10 @@ IFERROR in each cell in turn, and with counts 1 to 3 to count opening's iteratio
 
 from __future__ import annotations
 
+from capture import _cli
 from capture.iterate_probe import Sheets
-from capture.iterate_uncached_probe import main
 from capture.iterate_uncached_probe import one as formulas
+from capture.iterate_uncached_probe import run_variants
 
 
 def one(*cells: tuple[str, str]) -> Sheets:
@@ -94,5 +95,18 @@ for i, (name, attrs, sheets) in enumerate(VARIANTS):
         VARIANTS[i] = (name, attrs, [(sheets[0][0], cells)])
 FORMS = {"flag": '<calcPr calcId="124519" iterate="1" {} fullCalcOnLoad="1"/>'}
 
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only(
+        "capture.iterate_opening_probe",
+        __doc__,
+        argv,
+        lambda: run_variants(
+            VARIANTS, FORMS, "iterate_opening", "capture/iterate_opening_probe.py"
+        ),
+    )
+
+
 if __name__ == "__main__":
-    main(VARIANTS, FORMS, "iterate_opening", "capture/iterate_opening_probe.py")
+    main()

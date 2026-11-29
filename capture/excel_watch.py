@@ -1,6 +1,6 @@
 """A time limit on each request to Excel, and evidence when one passes (``CAPTURING.md`` §2).
 
-    uv run python -m capture.excel_watch [RECORD]   # asks Excel again; the answer goes in RECORD
+    uv run python -m capture.excel_watch ask [RECORD]  # asks Excel again; the answer goes in RECORD
 
 Past its limit a request is stopped, and so is one that AppleScript gave up on first (``AppleEvent
 timed out``, -1712), the same hang seen from the other side; what can be learned is saved under
@@ -33,6 +33,8 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from capture import _cli
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "capture" / "build" / "excel_hangs"
@@ -357,8 +359,8 @@ class ExcelTimeoutError(Exception):
             if self.ended
             else "Excel answers now."
             if self.answered
-            else "Excel does not answer, and is left as it is: run `python -m capture.excel_watch` "
-            "to ask again before anyone quits it."
+            else "Excel does not answer, and is left as it is: run "
+            "`python -m capture.excel_watch ask` to ask again before anyone quits it."
         )
         return f"Excel: {self.what}. {state} Evidence: {self.record}"
 
@@ -399,7 +401,7 @@ def osascript_or_exit(*arguments: str, seconds: float) -> subprocess.CompletedPr
         sys.exit(str(timeout))
 
 
-def main(argv: list[str]) -> None:
+def ask(record: Path | None) -> None:
     """Ask Excel again, and add the answer to the record named, else to the latest if recent.
 
     A record older than ``RECENT_SECONDS`` belongs to an earlier hang: the answer then starts a
@@ -407,9 +409,7 @@ def main(argv: list[str]) -> None:
     """
     answered = answers()
     now = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    if argv:
-        record = Path(argv[0])
-    else:
+    if record is None:
         records = sorted(p for p in EVIDENCE.glob("*.txt") if not p.name.endswith(".sample.txt"))
         recent = records and time.time() - records[-1].stat().st_mtime <= RECENT_SECONDS
         record = records[-1] if recent else EVIDENCE / f"{now}-asked.txt"
@@ -418,5 +418,13 @@ def main(argv: list[str]) -> None:
     print(f"answers about workbooks: {answered}; {record}")
 
 
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.excel_watch", __doc__)
+    asking = _cli.action(actions, "ask", "ask Excel again and add the answer to a record")
+    asking.add_argument("record", type=Path, nargs="?", metavar="RECORD")
+    ask(parser.parse_args(argv).record)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

@@ -1,6 +1,6 @@
 """Which Excel actions run a loop whose cells have cached values (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_cached_probe
+    uv run python -m capture.iterate_cached_probe run
 
 Non-interactive. openpyxl writes a loop (``A1 = IFERROR(A2,0)+1``, ``A2 = A1+1``, 100 iterations a
 run, each run adding 200) with no cached values; Excel saves a copy, ``X``, with its own cached
@@ -17,6 +17,7 @@ from __future__ import annotations
 import datetime as dt
 import sys
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.iterate_probe import HERE, build, osascript, saved_values
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -26,7 +27,7 @@ CALC = '<calcPr calcId="124519" iterate="1" iterateCount="100" fullCalcOnLoad="1
 LOOP = [("S", [("A1", "IFERROR(A2,0)+1", None), ("A2", "A1+1", None)])]
 
 
-def main() -> None:
+def _run() -> None:
     count = osascript("-e", 'tell application "Microsoft Excel" to count of workbooks')
     if count != "0":
         sys.exit(f"Excel has {count} workbooks open: iteration is taken from the first one opened")
@@ -66,6 +67,11 @@ def main() -> None:
         "\n".join([*header, *rows]) + "\n", encoding="utf-8"
     )
     print("\n".join(rows))
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.iterate_cached_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

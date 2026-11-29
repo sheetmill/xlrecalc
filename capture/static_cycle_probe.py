@@ -1,6 +1,6 @@
 """Loops of references that evaluation does not follow: does Excel call them circular?
 
-    uv run python -m capture.static_cycle_probe
+    uv run python -m capture.static_cycle_probe run
 
 Non-interactive. Each group is a few cells in a column of its own, whose references form a loop
 through a branch of ``IF`` that is not taken, or one that is, as a control. Excel saves a circular
@@ -17,6 +17,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.utils import get_column_letter
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -68,7 +69,7 @@ def build(path: Path) -> None:
     wb.save(path)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_static_cycle.xlsx"
     copy = CONTAINER / "xlrecalc_static_cycle_saved.xlsx"
@@ -101,6 +102,11 @@ def main() -> None:
     for p in (src, copy):
         p.unlink(missing_ok=True)
     print(f"{len(rows) - 5} rows -> static_cycle.tsv")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.static_cycle_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

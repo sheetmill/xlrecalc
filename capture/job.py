@@ -35,6 +35,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from capture import _cli
 from capture.pipeline import CAPTURES, COLUMNS, build, read_results, result_repr
 
 WINDOWS = CAPTURES / "windows"
@@ -275,14 +276,23 @@ def _read_display(suite: str, job: Path, outcome: dict[str, object], header: str
     return path
 
 
-def main(argv: list[str]) -> None:
-    if argv[:1] == ["write"] and len(argv) == 4:
-        print(write(argv[1], argv[2], Path(argv[3])))
-    elif argv[:1] == ["read"] and len(argv) == 4:
-        print(read(argv[1], Path(argv[2]), Path(argv[3])))
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.job", __doc__)
+    writing = _cli.action(actions, "write", "write a suite's or probe's Windows job")
+    writing.add_argument("suite", metavar="SUITE")
+    writing.add_argument("job", metavar="JOB_ID")
+    writing.add_argument("out", type=Path, metavar="OUT_DIR")
+    reading = _cli.action(actions, "read", "read a finished job into its capture")
+    reading.add_argument("suite", metavar="SUITE")
+    reading.add_argument("job", type=Path, metavar="JOB_DIR")
+    reading.add_argument("result", type=Path, metavar="RESULT_DIR")
+    args = parser.parse_args(argv)
+    if args.action == "write":
+        print(write(args.suite, args.job, args.out))
     else:
-        sys.exit(__doc__)
+        print(read(args.suite, args.job, args.result))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

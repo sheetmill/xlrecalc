@@ -1,6 +1,6 @@
 """What does Excel recalculate on opening a workbook it saved, with volatile functions in it?
 
-    uv run python -m capture.volatile_name_probe
+    uv run python -m capture.volatile_name_probe run
 
 Each variant is its own workbook: openpyxl writes it (``probe!A1`` = 2, ``A2 = A1*3``, ``A3`` the
 formula under test, ``A4 = A3+1``, the variant's defined names) and Excel saves a copy, so the
@@ -24,13 +24,13 @@ from __future__ import annotations
 
 import re
 import subprocess
-import sys
 import zipfile
 from pathlib import Path
 
 import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import preflight
 from capture.open_calc_probe import calc_attributes, edit_calc, saved_values
@@ -125,7 +125,7 @@ def cell_xml(path: Path, ref: str) -> str:
     return m.group(0) if m else "-"
 
 
-def main() -> None:
+def _run() -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     OUT.parent.mkdir(exist_ok=True)
@@ -205,5 +205,10 @@ def main() -> None:
             p.unlink()
 
 
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.volatile_name_probe", __doc__, argv, _run)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

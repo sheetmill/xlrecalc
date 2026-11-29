@@ -1,6 +1,6 @@
 """What ``[0]!Name`` means to Excel: a name of the workbook itself (ARCHITECTURE.md §5.2).
 
-    uv run python -m capture.workbook_name_probe
+    uv run python -m capture.workbook_name_probe run
 
 Non-interactive. One workbook: a workbook-level ``Rate`` and ``Range`` on sheet ``s``, a sheet-level
 ``Rate`` on sheet ``t``, and formulas reading them as ``[0]!Rate`` from both sheets, beside ``Rate``
@@ -21,6 +21,7 @@ from xml.etree import ElementTree as ET
 import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -64,7 +65,7 @@ def read(path: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
     return out
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     path = CONTAINER / "xlrecalc_workbook_name.xlsx"
     copy = CONTAINER / "xlrecalc_workbook_name_saved.xlsx"
@@ -96,6 +97,11 @@ def main() -> None:
         lines.append("\t".join([sheet, str(row), FORMULAS[sheet][row - 1], text, kind, value]))
         print(lines[-1], flush=True)
     (CAPTURES / "workbook_name.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.workbook_name_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

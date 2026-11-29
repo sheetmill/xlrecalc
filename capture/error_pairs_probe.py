@@ -1,6 +1,6 @@
 """Errors of one text and two ``ERROR.TYPE`` numbers: does Excel keep them apart?
 
-    uv run python -m capture.error_pairs_probe
+    uv run python -m capture.error_pairs_probe run
 
 Non-interactive. A file holds an error as ``#VALUE!`` with a rich value of type ``_error`` whose
 ``errorType`` names the error; some name a pair other than the usual one for the text (xlio's
@@ -25,6 +25,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -175,7 +176,7 @@ def rows(copy: Path, formulas: list[str] | None = None) -> list[str]:
     return lines
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / f"xlrecalc_{NAME}.xlsx"
     copy = CONTAINER / f"xlrecalc_{NAME}_saved.xlsx"
@@ -201,6 +202,11 @@ def main() -> None:
     )
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.error_pairs_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

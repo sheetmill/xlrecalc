@@ -1,6 +1,6 @@
 """Which cells Excel marks ``ca``/``aca`` around dynamic arrays; whether ``NOW()`` is one moment.
 
-    uv run python -m capture.clock_marks_probe
+    uv run python -m capture.clock_marks_probe run
 
 Non-interactive. openpyxl writes the workbook: on sheet ``probe``, B1 ``SEQUENCE(3)`` as a dynamic
 array (it spills), C1 ``SEQUENCE(3)`` blocked by the number 5 in C3 (``#SPILL!``), G1
@@ -20,6 +20,8 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+from capture import _cli
 
 HERE = Path(__file__).resolve().parent
 NAME = "clock_marks"
@@ -104,7 +106,7 @@ def _attr(attrs: str, name: str) -> str | None:
     return m[1] if m else None
 
 
-def main() -> None:
+def _run() -> None:
     from capture.edition import edition_line
     from capture.excel_watch import osascript_or_exit
     from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -134,6 +136,11 @@ def main() -> None:
     )
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.clock_marks_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

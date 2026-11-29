@@ -1,6 +1,6 @@
 """Probe the file form of formulas: what Excel accepts in ``<f>`` and what it writes back.
 
-    uv run python capture/formula_forms.py
+    uv run python -m capture.formula_forms run
 
 Writes the formula corpus (``tests/formula_corpus.py``; external references and hostile
 sheet names left out, since they need parts the workbook does not have) into a workbook with
@@ -25,6 +25,7 @@ import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.table import Table
 
+from capture import _cli
 from capture.edition import edition_line
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,7 +162,7 @@ def read(path: Path) -> list[tuple[str, str | None]]:
     return rows
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     formulas = corpus()
@@ -185,6 +186,11 @@ def main() -> None:
     write(OUTPUT, [(f, out[f]) for f in formulas], excel_version())
     for p in CONTAINER.glob("xlrecalc_forms_*.xlsx"):
         p.unlink()
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.formula_forms", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

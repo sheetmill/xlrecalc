@@ -1,6 +1,6 @@
 """Whether formulas pasted as text enter as typing them by hand does (CAPTURING.md §2).
 
-    uv run python -m capture.paste_probe
+    uv run python -m capture.paste_probe run
 
 AppleScript's ``formula`` enters only legacy formulas, so the captures of what Excel writes for a
 typed formula (``marker_typed``, ``let_typed`` and the LAMBDA rows ``lambda_probe --typed`` holds)
@@ -20,7 +20,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.workbook.defined_name import DefinedName
 
-from capture import lambda_probe, marker_probe
+from capture import _cli, lambda_probe, marker_probe
 from capture._file import Book
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER
@@ -83,7 +83,7 @@ def compare(name: str, build: Path, formulas: dict[int, str], truth: Path) -> li
     return differ
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     differ = []
     build = CONTAINER / "xlrecalc_paste_marker.xlsx"
@@ -103,6 +103,11 @@ def main() -> None:
     differ += compare("lambda", build, formulas, truth)
     for line in differ:
         print(line)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.paste_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

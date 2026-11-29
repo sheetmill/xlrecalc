@@ -1,6 +1,6 @@
 """What Excel shows after an edit makes a dynamic array spill further or less (§7.7).
 
-    uv run python -m capture.spill_edit_probe
+    uv run python -m capture.spill_edit_probe run
 
 Non-interactive. For each case of ``capture/spill_edit_cases.py``, openpyxl writes the workbook
 (sheet ``probe``, and ``other`` where a case names it), the dynamic-array formulas are put in as
@@ -21,6 +21,7 @@ import datetime as dt
 import sys
 from pathlib import Path
 
+from capture import _cli
 from capture.array_probe import add_dynamic
 from capture.edition import edition_line
 from capture.excel_watch import preflight
@@ -55,7 +56,7 @@ def build(path: Path, case: str) -> None:
     add_dynamic(path, dynamic)
 
 
-def main() -> None:
+def _run() -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     rows: list[str] = []
@@ -99,6 +100,11 @@ def main() -> None:
     out = CAPTURES / "spill_edit.tsv"
     out.write_text("\n".join([*header, *rows]) + "\n", encoding="utf-8")
     print(f"-> {out.name}, {len(rows)} rows")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.spill_edit_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

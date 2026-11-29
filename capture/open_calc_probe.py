@@ -1,7 +1,7 @@
 """When does Excel recalculate a workbook on opening? Cached values planted wrong, one change each.
 
-    uv run python -m capture.open_calc_probe
-    uv run python -m capture.open_calc_probe --calc-ids N,N,...   (calcId variants only)
+    uv run python -m capture.open_calc_probe run
+    uv run python -m capture.open_calc_probe run --calc-ids N,N,...   (calcId variants only)
 
 openpyxl writes a workbook (A1 = 2; A2:A6 formulas of it, as in ``writeback_probe``; A7 the
 volatile ``RAND()*0+A1`` in a second one); Excel saves a copy of each, a file with Excel's own
@@ -31,12 +31,12 @@ from __future__ import annotations
 
 import re
 import subprocess
-import sys
 import zipfile
 from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import preflight
 from capture.writeback_probe import (
@@ -128,7 +128,7 @@ def saved_values(path: Path) -> str:
     return " ".join(out)
 
 
-def main() -> None:
+def _run(calc_ids: str | None) -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     OUT.parent.mkdir(exist_ok=True)
@@ -235,8 +235,8 @@ def main() -> None:
             ),
         ),
     }
-    if sys.argv[1:2] == ["--calc-ids"]:  # only these calcId variants, to place a threshold
-        ids = [int(n) for n in sys.argv[2].split(",")]
+    if calc_ids:  # only these calcId variants, to place a threshold
+        ids = [int(n) for n in calc_ids.split(",")]
         variants = {f"calcid_{n}": (base, patch_sentinels, with_id(n)) for n in ids}
     rows: list[str] = []
     try:
@@ -263,7 +263,7 @@ def main() -> None:
     finally:
         log("\nrestore: " + osascript("calc_automatic.applescript", str(base)))
         OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        if rows and sys.argv[1:2] != ["--calc-ids"]:
+        if rows and not calc_ids:
             header = [
                 "# suite: open_calc (when Excel recalculates a workbook on opening)",
                 f"# excel: {version} for Mac, locale en_US",
@@ -280,5 +280,13 @@ def main() -> None:
             p.unlink()
 
 
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.open_calc_probe", __doc__)
+    running = _cli.action(actions, "run", "drive Excel and write the capture")
+    running.add_argument("--calc-ids", metavar="N,N,...", help="only these calcId variants")
+    _run(parser.parse_args(argv).calc_ids)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

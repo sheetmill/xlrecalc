@@ -1,6 +1,6 @@
 """What Excel shows for a cell whose new cached value keeps the old value's ``vm``.
 
-    uv run python -m capture.vm_probe
+    uv run python -m capture.vm_probe run
 
 Non-interactive. Excel caches a newer error (``#SPILL!``, ``#CALC!``) as ``#VALUE!`` with a rich
 value behind the cell's ``vm`` attribute. Column A holds formulas that Excel computes as such
@@ -22,6 +22,7 @@ from pathlib import Path
 import openpyxl
 
 import xlrecalc
+from capture import _cli
 from capture.excel_watch import preflight
 from capture.writeback_probe import CONTAINER, osascript
 
@@ -73,7 +74,7 @@ def stale_vm(excel: Path, src: Path, dst: Path) -> None:
             z.writestr(info.filename, data)
 
 
-def main() -> None:
+def _run() -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -124,6 +125,11 @@ def main() -> None:
             log(f"  Excel's copy:\n    {cells(copy)}")
     finally:
         OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.vm_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """What Excel does with number forms it never writes, and with rows and columns off its grid.
 
-    uv run python -m capture.value_probe
+    uv run python -m capture.value_probe run
 
 Each case is a workbook openpyxl writes (A1 = 111, B1 = ``=A1*2``) with A1 rewritten in the
 sheet's XML: its ``<v>`` replaced by a form such as ``nan``, ``INF``, ``1e400`` or ``0x10``, or
@@ -24,6 +24,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture.edition import edition_line
 
 HERE = Path(__file__).resolve().parent
@@ -121,7 +122,7 @@ def cell(xml: str, ref: str) -> str:
     return f"{t.group(1) if t else 'n'}:{v.group(1) if v else ''}"
 
 
-def main() -> None:
+def _run() -> None:
     version = subprocess.run(
         ["osascript", "-e", 'tell application "Microsoft Excel" to get version'],
         capture_output=True, text=True, check=True, timeout=30,
@@ -152,6 +153,11 @@ def main() -> None:
         "case\toutcome\terror\tA1\tB1",
     ]
     OUTPUT.write_text("\n".join(header + rows) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.value_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

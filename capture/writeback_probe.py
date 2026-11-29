@@ -1,6 +1,6 @@
 """Probe how Excel treats a workbook whose cached formula values were patched into the XML.
 
-    uv run python -m capture.writeback_probe
+    uv run python -m capture.writeback_probe run
 
 Questions: does Excel open a file whose ``<v>`` and ``t`` were patched without a repair prompt;
 does it show the patched values or recalculate; what removing ``calcChain.xml`` or setting
@@ -18,11 +18,12 @@ from __future__ import annotations
 
 import re
 import subprocess
-import sys
 import zipfile
 from pathlib import Path
 
 import openpyxl
+
+from capture import _cli
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
@@ -134,7 +135,7 @@ def parts(path: Path) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     out: list[str] = []
@@ -233,5 +234,10 @@ def main() -> None:
     (BUILD / "writeback_probe.out").write_text("\n".join(out) + "\n")
 
 
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.writeback_probe", __doc__, argv, _run)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

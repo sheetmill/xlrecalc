@@ -1,6 +1,6 @@
 """Which formulas an edit makes Excel recompute after it kept their values on opening.
 
-    uv run python -m capture.volatile_edit_probe
+    uv run python -m capture.volatile_edit_probe run
 
 One workbook a variant (``capture/volatile_edit_cases.py``): openpyxl writes it (``probe!A1`` =
 0.1, ``B1`` the formula under test, ``C1`` = 1, ``D1 = C1*10``, ``E1 = A1*3``, and the variant's
@@ -31,6 +31,7 @@ import re
 import subprocess
 import sys
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import preflight
 from capture.open_calc_probe import calc_attributes, edit_calc
@@ -163,7 +164,7 @@ def _manual(text: str) -> str:
     return re.sub(r"<calcPr\b", '<calcPr calcMode="manual"', text, count=1)
 
 
-def main() -> None:
+def _run() -> None:
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     rows: list[str] = []
@@ -229,6 +230,11 @@ def main() -> None:
     out = CAPTURES / "volatile_edit.tsv"
     out.write_text("\n".join([*header, *rows]) + "\n", encoding="utf-8")
     print(f"-> {out.name}, {len(rows)} rows")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.volatile_edit_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

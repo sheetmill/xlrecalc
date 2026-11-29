@@ -19,6 +19,7 @@ import sys
 import time
 from pathlib import Path
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import ExcelTimeoutError, osascript
 from capture.pipeline import CONTAINER, HERE, build, excel_version, read_results, result_repr
@@ -79,17 +80,14 @@ def run(cases: list[Case], limit: float) -> list[tuple[Case, str, str, float | N
 SETS = {"shapes": shapes, "third": third}
 
 
-def main(argv: list[str]) -> None:
-    limit = 90.0
-    if "--limit" in argv:
-        at = argv.index("--limit")
-        limit = float(argv[at + 1])
-        del argv[at : at + 2]
-    chosen = list(SETS) if argv == ["all"] else argv
-    if not chosen or any(which not in SETS for which in chosen):
-        sys.exit(
-            f"usage: python -m capture.slow_probe [--limit SECONDS] {{{','.join(SETS)}}}... | all"
-        )
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (the sets named, or ``all``), then time each set's cases."""
+    parser = _cli.plain("capture.slow_probe", __doc__)
+    parser.add_argument("--limit", type=float, default=90.0, metavar="SECONDS")
+    parser.add_argument("sets", nargs="+", choices=[*SETS, "all"], metavar="SET")
+    args = parser.parse_args(argv)
+    limit = args.limit
+    chosen = list(SETS) if "all" in args.sets else args.sets
     kept: dict[str, list[str]] = {which: [] for which in SETS}
     if OUT.exists():
         for line in OUT.read_text(encoding="utf-8").splitlines():
@@ -115,4 +113,4 @@ def main(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main()

@@ -1,6 +1,6 @@
 """Excel's file form of formulas entered as the formula bar takes them (ARCHITECTURE.md §5.2).
 
-    uv run python -m capture.formula_bar [--ranges]
+    uv run python -m capture.formula_bar run [--ranges]
 
 Non-interactive. The workbook of ``capture/formula_forms.py`` (its sheets, names and table)
 gets each formula typed into a cell through AppleScript (``formula_bar.applescript``: the
@@ -19,11 +19,13 @@ functions that take no number-only call (``RANGE_ARGUMENTS``), to
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import subprocess
 import sys
 from pathlib import Path
 
+from capture import _cli
 from capture.corpus_filter import SIDE_EFFECTS
 from capture.edition import edition_line
 from capture.formula_forms import CONTAINER, build, corpus, excel_version, saved_formulas
@@ -82,8 +84,8 @@ def range_cases() -> list[tuple[str, str]]:
     return out
 
 
-def main() -> None:
-    ranges = "--ranges" in sys.argv[1:]
+def _run(args: argparse.Namespace) -> None:
+    ranges = args.ranges
     rows = range_cases() if ranges else cases()
     output = CAPTURES / ("formula_bar_ranges.tsv" if ranges else "formula_bar.tsv")
     CONTAINER.mkdir(parents=True, exist_ok=True)
@@ -128,6 +130,14 @@ def main() -> None:
     print(f"{len(rows)} formulas -> {output.name}")
     for p in (src, copy, listing):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.formula_bar", __doc__)
+    run = _cli.action(actions, "run", "drive Excel and write the capture")
+    run.add_argument("--ranges", action="store_true", help="the calls with range arguments")
+    _run(parser.parse_args(argv))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Probe precision and coercion semantics, reading Excel's results from the file it saves.
 
-    uv run python -m capture.semantics_probe
+    uv run python -m capture.semantics_probe run
 
 openpyxl writes one formula per row in column A; Excel opens the workbook, calculates and saves
 a copy (``save_copy.applescript``); the cached values and types are read from the copy's sheet
@@ -16,6 +16,8 @@ import zipfile
 from pathlib import Path
 
 import openpyxl
+
+from capture import _cli
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
@@ -61,7 +63,7 @@ FORMULAS = [
 ]
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     src = CONTAINER / "xlrecalc_semantics_src.xlsx"
@@ -102,6 +104,11 @@ def main() -> None:
     text = "\n".join(lines)
     print(text)
     (BUILD / "semantics_probe.out").write_text(text + "\n")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.semantics_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """What Excel does on opening a file with iterative calculation on (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.iterate_open_probe
+    uv run python -m capture.iterate_open_probe run
 
 Non-interactive. Each variant is one workbook holding a counter (a cell adding 1 to itself), a loop
 that converges to 2, a dependent, an unrelated formula, and a loop with no cached values. Cached
@@ -28,6 +28,7 @@ from pathlib import Path
 import openpyxl
 
 import xlrecalc
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, excel_version, read_results, result_repr
@@ -114,7 +115,7 @@ def calc_pr(path: Path) -> str:
     return found[0] if found else ""
 
 
-def main() -> None:
+def _run() -> None:
     count = osascript("-e", 'tell application "Microsoft Excel" to count of workbooks')
     if count != "0":
         sys.exit(f"Excel has {count} workbooks open: iteration is taken from the first one opened")
@@ -188,6 +189,11 @@ def main() -> None:
     for path in made:
         path.unlink(missing_ok=True)
     (CAPTURES / "iterate_open.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.iterate_open_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

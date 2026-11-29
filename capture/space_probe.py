@@ -1,6 +1,6 @@
 """What Excel keeps of whitespace in a ``<t>`` without ``xml:space="preserve"`` (§9.1, §9.2).
 
-    uv run python -m capture.space_probe
+    uv run python -m capture.space_probe run
 
 Non-interactive. openpyxl writes the workbook's skeleton; its sheet is then replaced by one
 whose column A holds each case as an inline string (``<is><t>``) and column B the same text as
@@ -21,6 +21,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -95,7 +96,7 @@ def build(path: Path) -> None:
             z.writestr(name, data)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_space.xlsx"
     copy = CONTAINER / "xlrecalc_space_saved.xlsx"
@@ -131,6 +132,11 @@ def main() -> None:
     (CAPTURES / "whitespace.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.space_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

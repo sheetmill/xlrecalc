@@ -23,6 +23,7 @@ from pathlib import Path
 
 import openpyxl
 
+from capture import _cli
 from capture._file import Book, number_text
 from capture.array_probe import add_dynamic
 from capture.dynamic_suites import BLOCK, SUITES, anchor_of, layout
@@ -175,12 +176,11 @@ def run(suite: str) -> None:
         p.unlink(missing_ok=True)
 
 
-def main() -> None:
-    names = sys.argv[1:]
-    unknown = [n for n in names if n not in SUITES]
-    if not names or unknown:
-        sys.exit(f"usage: python -m capture.dynamic_probe SUITE ... (one of {sorted(SUITES)})")
-    for name in names:
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (the suites named), then capture each."""
+    parser = _cli.plain("capture.dynamic_probe", __doc__)
+    parser.add_argument("suites", nargs="+", choices=sorted(SUITES), metavar="SUITE")
+    for name in parser.parse_args(argv).suites:
         run(name)
 
 

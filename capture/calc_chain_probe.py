@@ -1,6 +1,6 @@
 """Whether Excel's calculation chain sets the order in which it iterates (ARCHITECTURE.md §7.2).
 
-    uv run python -m capture.calc_chain_probe
+    uv run python -m capture.calc_chain_probe run
 
 Non-interactive. Two loops, each in a workbook with one iteration a run: one within a sheet
 (``A1`` and ``A5``), one across two sheets. Excel saves each once, writing its ``calcChain.xml``;
@@ -24,6 +24,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.iterate_probe import HERE, NS, REL, US, Sheets, build, osascript, saved_values
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -86,7 +87,7 @@ def rewrite(source: Path, target: Path, order: list[tuple[str, str]] | None) -> 
                 out.writestr(item, data)
 
 
-def main() -> None:
+def _run() -> None:
     made: list[Path] = []
     try:
         run(made)
@@ -156,6 +157,11 @@ def run(made: list[Path]) -> None:
     ]
     (CAPTURES / "calc_chain.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"-> calc_chain.tsv, {len(body)} rows")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.calc_chain_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

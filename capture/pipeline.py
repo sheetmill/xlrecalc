@@ -24,7 +24,6 @@ import datetime as dt
 import math
 import os
 import re
-import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
@@ -33,6 +32,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.utils import get_column_letter
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
 from xlrecalc._values import ErrorValue
@@ -254,10 +254,14 @@ def write_suite(
     return path
 
 
-def main(argv: list[str]) -> None:
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (the suites named, or ``all``), then capture each."""
     from capture import suites
 
-    names = list(suites.SUITES) if argv == ["all"] else argv
+    parser = _cli.plain("capture.pipeline", __doc__)
+    parser.add_argument("suites", nargs="+", choices=[*suites.SUITES, "all"], metavar="SUITE")
+    chosen = parser.parse_args(argv).suites
+    names = list(suites.SUITES) if "all" in chosen else chosen
     version = excel_version()
     for name in names:
         suite = suites.SUITES[name]
@@ -284,4 +288,4 @@ if __name__ == "__main__":
     # must be the ones the checks above see.
     from capture import pipeline
 
-    pipeline.main(sys.argv[1:])
+    pipeline.main()

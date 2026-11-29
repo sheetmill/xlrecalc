@@ -1,14 +1,14 @@
 """How Excel writes ``LET``, ``LAMBDA`` and its helpers into a file, typed in its formula bar.
 
-    uv run python -m capture.lambda_probe --typed-workbook PATH
-    uv run python -m capture.lambda_probe --typed PATH
-    uv run python -m capture.lambda_probe --paste SUITE [SUITE ...] [--depths N,N,... [NAME,...]]
+    uv run python -m capture.lambda_probe typed-workbook PATH
+    uv run python -m capture.lambda_probe typed PATH
+    uv run python -m capture.lambda_probe paste SUITE [...] [--depths N,N,... [--names NAME,...]]
 
 AppleScript enters only legacy formulas and does not know ``LAMBDA`` calls (capture
 ``formula_bar``), and openpyxl's plain formulas holding ``LAMBDA`` show ``#NAME?`` in Excel
 (capture ``prefixes``), so you type each formula of ``TYPED`` by hand into cell ``A<5k+1>`` of the
-workbook ``--typed-workbook`` builds (data 1, 2, 3 in Z1:Z3 and 10, 20, 30 in AA1:AA3), after
-defining the names of ``NAMES`` in Excel's Name Manager, and saves it. ``--typed`` reads every cell
+workbook ``typed-workbook`` builds (data 1, 2, 3 in Z1:Z3 and 10, 20, 30 in AA1:AA3), after
+defining the names of ``NAMES`` in Excel's Name Manager, and saves it. ``typed`` reads every cell
 of each formula's block (rows ``5k+1`` to ``5k+4``, columns A to D) with its value, the formula's
 file form, ``t`` and ``ref``, ``cm`` (the dynamic-array marker) and the error a rich value holds,
 and each defined name as Excel stored it. A formula Excel refuses is typed as text, after an
@@ -18,21 +18,21 @@ The ``LET`` formulas (``LET_COUNT``) are written to ``tests/captures/let_typed.t
 ``LAMBDA`` and its helpers, the defined names and the workbook are kept in ``capture/build/`` (not
 committed): the ``lambda_*`` captures hold their typed forms and values.
 
-``--paste`` makes those captures unattended: it builds each suite's workbook (``PASTED``),
+``paste`` makes those captures unattended: it builds each suite's workbook (``PASTED``),
 has Excel paste its formulas as text, which enters them as typing them does (CAPTURING.md §2),
 and writes ``tests/captures/<suite>.tsv``. ``--depths`` first replaces ``lambda_depth``'s
-formulas with countdowns to the given depths through the given names (``CD`` by default), to
-find where Excel's recursion stops, testing a few depths per run.
+formulas with countdowns to the given depths through the names ``--names`` gives (``CD`` by
+default), to find where Excel's recursion stops, testing a few depths per run.
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
+from capture import _cli
 from capture._file import Book
 from capture.edition import edition_line
 from capture.strip import strip
@@ -154,7 +154,7 @@ def read_typed(path: Path) -> None:
             f"# excel: {excel_version()} for Mac, locale en_US",
             edition_line(),
             f"# captured: {dt.date.today().isoformat()}",
-            "# generator: capture/lambda_probe.py --typed (each formula typed by hand into the",
+            "# generator: capture/lambda_probe.py typed (each formula typed by hand into the",
             "#   formula bar of Excel and saved; data 1, 2, 3 in Z1:Z3 and 10, 20, 30 in AA1:AA3;",
             "#   formula k in A<5k+1>)",
             *(["# name rows: name, name, text, sheet scope (Python repr)"] if names else []),
@@ -348,7 +348,7 @@ def depth_suite(
     return formulas, {name: _DEPTH_NAMES[name] for name in names}
 
 
-PASTED["lambda_depth"] = depth_suite([6000, 8000])  # --depths N,N,... NAME,NAME for others
+PASTED["lambda_depth"] = depth_suite([6000, 8000])  # --depths N,N,... --names NAME,NAME for others
 
 
 def paste(suite: str) -> None:
@@ -396,7 +396,7 @@ def paste(suite: str) -> None:
         f"# excel: {excel_version()} for Mac, locale en_US",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        f"# generator: capture/lambda_probe.py --paste {suite} (each formula pasted as text, which",
+        f"# generator: capture/lambda_probe.py paste {suite} (each formula pasted as text, which",
         "#   enters it as typing does; data 1, 2, 3 in Z1:Z3 and 10, 20, 30 in AA1:AA3; formula k",
         "#   in A<5k+1>, its block A to D of rows 5k+1 to 5k+4)",
         *(["# name rows: name, name, text, sheet scope (Python repr)"] if names else []),
@@ -406,22 +406,28 @@ def paste(suite: str) -> None:
     print(f"{suite}: {len(formulas)} formulas -> {suite}.tsv", flush=True)
 
 
-def main() -> None:
-    if sys.argv[1:2] == ["--typed-workbook"]:
-        typed_workbook(Path(sys.argv[2]))
-    elif sys.argv[1:2] == ["--typed"]:
-        read_typed(Path(sys.argv[2]))
-    elif sys.argv[1:2] == ["--paste"]:
-        if "--depths" in sys.argv:  # a bisection of the recursion limit, a few depths per run
-            at = sys.argv.index("--depths")
-            values = [int(n) for n in sys.argv[at + 1].split(",")]
-            names = tuple(sys.argv[at + 2].split(",")) if len(sys.argv) > at + 2 else ("CD",)
-            PASTED["lambda_depth"] = depth_suite(values, names)
-            del sys.argv[at : at + 3]
-        for suite in sys.argv[2:]:
-            paste(suite)
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.lambda_probe", __doc__)
+    building = _cli.action(actions, "typed-workbook", "write the workbook of typed formulas")
+    building.add_argument("path", type=Path, metavar="PATH")
+    reading = _cli.action(actions, "typed", "read the copy Excel saved of it")
+    reading.add_argument("path", type=Path, metavar="PATH")
+    pasting = _cli.action(actions, "paste", "paste each suite's formulas into Excel")
+    pasting.add_argument("suites", nargs="+", metavar="SUITE")
+    pasting.add_argument("--depths", help="N,N,...: a bisection of the recursion limit")
+    pasting.add_argument("--names", default="CD", help="NAME,...: the functions --depths nests")
+    args = parser.parse_args(argv)
+    if args.action == "typed-workbook":
+        typed_workbook(args.path)
+    elif args.action == "typed":
+        read_typed(args.path)
     else:
-        sys.exit(__doc__)
+        if args.depths:  # a bisection of the recursion limit, a few depths per run
+            values = [int(n) for n in args.depths.split(",")]
+            PASTED["lambda_depth"] = depth_suite(values, tuple(args.names.split(",")))
+        for suite in args.suites:
+            paste(suite)
 
 
 if __name__ == "__main__":

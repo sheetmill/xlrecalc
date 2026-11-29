@@ -1,6 +1,6 @@
 """Arrays, spill and implicit intersection, as Excel computes them (ARCHITECTURE.md §7.7).
 
-    uv run python -m capture.array_probe
+    uv run python -m capture.array_probe run
 
 Non-interactive. One sheet holds a data block (Z1:Z5 = 1..5, AA1:AA5 = 10..50, AB1:AB5 = a..e)
 and three kinds of formula over it:
@@ -31,6 +31,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.worksheet.formula import ArrayFormula
 
+from capture import _cli
 from capture._file import Book, number_text, text_escape
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -227,7 +228,7 @@ def add_dynamic(path: Path, dynamic: list[tuple[str, str, str]]) -> None:
             z.writestr(name, data)
 
 
-def main() -> None:
+def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_arrays.xlsx"
     copy = CONTAINER / "xlrecalc_arrays_saved.xlsx"
@@ -290,6 +291,11 @@ def main() -> None:
     print(f"{len(body)} rows -> arrays.tsv")
     for p in (src, copy):
         p.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line (``run`` drives Excel), then run."""
+    _cli.run_only("capture.array_probe", __doc__, argv, _run)
 
 
 if __name__ == "__main__":

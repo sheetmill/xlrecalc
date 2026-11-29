@@ -1,6 +1,6 @@
 """What Excel's repair does to a formula it refuses in a file (ARCHITECTURE.md §9.5).
 
-    uv run python -m capture.repair_probe [--uncached]
+    uv run python -m capture.repair_probe run [--uncached]
 
 An interactive capture: Excel refuses to open a file holding such a formula unless
 its repair dialog is accepted by hand, so this opens the workbook with alerts on and waits for
@@ -20,6 +20,7 @@ copy shows what a refused formula without a cached value becomes. Writes
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import re
 import subprocess
@@ -31,6 +32,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.worksheet.table import Table
 
+from capture import _cli
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, NS, excel_version
 
@@ -123,8 +125,8 @@ def _plain(xml: str) -> str:
     return re.sub(r"(</?)\w+:", r"\1", xml)
 
 
-def main() -> None:
-    uncached = "--uncached" in sys.argv[1:]
+def _run(args: argparse.Namespace) -> None:
+    uncached = args.uncached
     suite = "repair_uncached" if uncached else "repair"
     cases = rows()
     CONTAINER.mkdir(parents=True, exist_ok=True)
@@ -192,6 +194,14 @@ def main() -> None:
     (CAPTURES / f"{suite}.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     src.unlink()
     copy.unlink(missing_ok=True)
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Parse the command line, then run the action named."""
+    parser, actions = _cli.command("capture.repair_probe", __doc__)
+    run = _cli.action(actions, "run", "drive Excel and write the capture")
+    run.add_argument("--uncached", action="store_true", help="the workbooks without cached values")
+    _run(parser.parse_args(argv))
 
 
 if __name__ == "__main__":
