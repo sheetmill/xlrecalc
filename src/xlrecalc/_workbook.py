@@ -43,7 +43,7 @@ from xlrecalc._opening import Opening
 from xlrecalc._platform import PlatformName, resolve
 from xlrecalc._quirks import Quirks
 from xlrecalc._report import CellRef, CellStatus, Report
-from xlrecalc._save import array_edits, file_value, lookups
+from xlrecalc._save import array_edits, file_value, lookups, recalc_marks
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Value, from_xlformat
 
@@ -434,6 +434,7 @@ class Workbook:
             translate=translate,
             drop_calc_chain=self._formula_removed,
             full_calc_on_load=full_calc_on_load,
+            recalculate=recalc_marks(engine),
             limits=io_limits(self._limits),
         )
 

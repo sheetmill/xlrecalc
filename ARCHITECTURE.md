@@ -892,15 +892,17 @@ fills nothing, and clearing the cell lets it spill again. A cell set by hand or 
 makes the dynamic arrays whose range, or wanted range, holds it stale; they are found through an
 index of those ranges per column, kept up to date as the arrays move, so a file of many dynamic
 arrays is read in time in proportion to them (a blocked array a trusting load reads
-from a file is evaluated on loading, to the same `#SPILL!`, to learn the range it wants; a file
-this package wrote with `full_calc_on_load=False` holds a blocked spill as a plain `#VALUE!`,
-which a trusting load keeps, so clearing the cell in its way does not spill it until a full
-recalculation: §13, the newer errors written in Excel's own form). `A1#`
+from a file is evaluated on loading, to the same `#SPILL!`, to learn the range it wants). `A1#`
 (`_xlfn.ANCHORARRAY(A1)`) is the range the dynamic array at A1 spills into; `@x`
 (`_xlfn.SINGLE(x)`) is the implicit intersection of `x`. Excel caches
 `#SPILL!` in a file as `#VALUE!` with a rich value behind it (`vm`, error type 8); the reader
-decodes it, and the writer writes `#VALUE!` without the rich value, as other readers see such a
-cell. A cell given a new value loses its `vm`, which Excel would show over the new `<v>`
+decodes it, and the writer writes every newer error the same way (xlio's writer). The writer also
+marks each blocked dynamic array's anchor `ca="1" aca="1"` and every formula cell reading it
+`ca="1"`, as Excel does (capture `clock_marks`), so that Excel, opening a file it trusts,
+recalculates them: when the cell in the way is cleared the anchor spills and its readers follow
+(capture `errors_written`, a base Excel saved, written with `full_calc_on_load=False`, on the Mac
+and on Windows; without the marks the anchor spills but its readers keep their stale values). A
+cell given a new value loses its `vm`, which Excel would show over the new `<v>`
 (`capture/vm_probe.py`); one still holding the error its rich value stands for keeps it. The
 other error types decoded are those xlio's capture [`errors`](https://github.com/sheetmill/xlio/blob/main/tests/captures/errors.tsv)
 records (Excel 16.115): 9 `#CONNECT!`, 10 `#BLOCKED!`, 11 `#UNKNOWN!`, 12 `#FIELD!`, 13
@@ -1398,8 +1400,9 @@ and gives an error the file format has no code for (`#FIELD!`, `#BLOCKED!`) as `
   spill no longer reaches, cleared (§7.7). A dynamic array needs the dynamic-array cell
   metadata: the file's own when it has it, else a metadata part is added (with its
   relationship and content type); a file whose metadata lacks it gets a legacy array formula
-  over the same range. `#SPILL!` and the other newer errors are written as `#VALUE!`, as Excel
-  caches them;
+  over the same range. `#SPILL!` and the other newer errors are written as Excel caches them,
+  `#VALUE!` with a rich value behind `vm`, and a blocked anchor and its readers are marked for
+  Excel to recalculate (`ca`, `aca`; `_save.recalc_marks`);
 - when the master of a shared formula is changed, every other cell of it gets its own formula,
   the master's text moved to it (`_formula/_fastkey.py` `translate`: relative parts shift, a
   reference moved off the sheet is `#REF!`). Cells of an array formula or data table cannot be
@@ -1741,17 +1744,13 @@ In this order: an order, not a promise or a date.
    some negative roots, a guess halved down to the tolerance), studied apart from this list from
    the capture sweeps and adopted when it reproduces each captured outcome without losing a row
    that matches.
-7. For one formula outside a workbook: the other conditional-format rule types (top 10, above
-   average, duplicates, text rules) where Excel's semantics would otherwise be restated by a
-   caller, structured references given table definitions (Excel refuses them in a rule, but
-   not elsewhere), and `Workbook.evaluate`; then callbacks (§12).
-8. Before 1.0: the newer errors written in Excel's own form, `#VALUE!` with a rich-value record
-   behind `vm` (§7.7), so that a file Excel opens without recalculating shows `#SPILL!` or
-   `#CALC!` and a later load reads a blocked spill as one; the rich-value parts are `xlio`'s, the
-   reader and writer.
-9. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
+7. For one formula outside a workbook: the statistic rule types (top 10, above average) as a
+   whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
+   structured references given table definitions (Excel refuses them in a rule, but not
+   elsewhere), and `Workbook.evaluate`; then callbacks (§12).
+8. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.
-10. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
+9. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
    backend, parallel evaluation of independent template columns on free-threaded Python, and a
    compiled core only if profiling demands it.

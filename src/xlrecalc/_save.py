@@ -17,7 +17,7 @@ from xlrecalc._report import column_letters
 from xlrecalc._store import COLS, Sheet, TemplateIds
 from xlrecalc._values import BLANK, ErrorValue, Value
 
-__all__ = ["array_edits", "file_value", "lookups"]
+__all__ = ["array_edits", "file_value", "lookups", "recalc_marks"]
 
 
 def file_value(value: Value) -> CellValue | None:
@@ -25,10 +25,8 @@ def file_value(value: Value) -> CellValue | None:
 
     An error is handed over as its pair, which xlio's writer writes as Excel caches it: a legacy
     error as its text, a newer one (``#SPILL!``, ``#CALC!``, ``#FIELD!``, ...) as ``#VALUE!``
-    (capture ``arrays``; Excel's own copy adds a rich value the writer does not write), keeping a
-    cell's rich value while the error is the one it stands for. ``#GETTING_DATA`` is ``#N/A``, as
-    Excel's saver writes a computed one, and ``#BUSY!`` is its usual pair, written as
-    ``#VALUE!`` like the other newer errors.
+    with a rich value behind ``vm`` that reads back as the same pair. ``#GETTING_DATA`` is
+    ``#N/A``, as Excel's saver writes a computed one, and ``#BUSY!`` is its usual pair.
     """
     if isinstance(value, ErrorValue):
         if value.text == "#GETTING_DATA":
@@ -75,6 +73,32 @@ def _lookup(
 
 def _a1(row: int, col: int) -> str:
     return f"{column_letters(col + 1)}{row + 1}"
+
+
+def recalc_marks(engine: Engine) -> dict[str, set[tuple[int, int]]]:
+    """The formula cells Excel marks for recalculation on opening, per sheet, from 1.
+
+    Each dynamic array's anchor that is blocked (its value ``#SPILL!``), and every formula cell
+    reading it, as Excel marks them (``ca="1"``, and ``aca="1"`` on the anchor; capture
+    ``clock_marks``, Mac and Windows). Without the marks Excel trusts the cached ``#SPILL!`` of
+    a file it does not recalculate on opening, and never spills the anchor again when the cells
+    in its way are cleared (capture ``errors_trusted``, variant ``noca``).
+    """
+    out: dict[str, set[tuple[int, int]]] = {}
+    index = None
+    for n, anchor in engine.anchors.items():
+        if not anchor.dynamic:
+            continue
+        sheet, row, col = unpack(n)
+        value = engine.sheets[sheet].values.get(row * COLS + col)
+        if not (isinstance(value, ErrorValue) and value.text == "#SPILL!"):
+            continue
+        out.setdefault(engine.sheets[sheet].name, set()).add((row + 1, col + 1))
+        index = engine.index() if index is None else index
+        for s, c, first, last in index.direct(sheet, col, row, row):
+            marks = out.setdefault(engine.sheets[s].name, set())
+            marks.update((r + 1, c + 1) for r in range(first, last + 1))
+    return out
 
 
 def array_edits(

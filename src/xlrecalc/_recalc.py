@@ -14,7 +14,7 @@ from xlrecalc._load import RecalcOnLoad, load, recalc_mode
 from xlrecalc._platform import resolve
 from xlrecalc._quirks import Quirks
 from xlrecalc._report import Report
-from xlrecalc._save import array_edits, lookups
+from xlrecalc._save import array_edits, lookups, recalc_marks
 
 __all__ = ["recalculate"]
 
@@ -109,6 +109,7 @@ def recalculate(
         fills=fills,
         translate=translate,
         full_calc_on_load=full_calc_on_load,
+        recalculate=recalc_marks(engine),
         limits=io_limits(limits),
     )
     return engine.settled_report()

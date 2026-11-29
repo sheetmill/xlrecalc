@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261129-121119-errors-written",
+  "package": "xlrecalc",
+  "purpose": "probe errors_written: each variant opened, read, A3 cleared, read",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "errors_written_written.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "read",
+          "range": "A1:G3",
+          "props": [
+            "text",
+            "value2"
+          ]
+        },
+        {
+          "op": "write",
+          "range": "A3",
+          "values": [
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "op": "read",
+          "range": "A1:G3",
+          "props": [
+            "text",
+            "value2"
+          ]
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "errors_written_written_unmarked.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "read",
+          "range": "A1:G3",
+          "props": [
+            "text",
+            "value2"
+          ]
+        },
+        {
+          "op": "write",
+          "range": "A3",
+          "values": [
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "op": "read",
+          "range": "A1:G3",
+          "props": [
+            "text",
+            "value2"
+          ]
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

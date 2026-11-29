@@ -71,6 +71,7 @@ def test_there_is_a_windows_capture() -> None:
         "error_pairs.tsv",
         "error_text.tsv",
         "errors_trusted.tsv",
+        "errors_written.tsv",
         "filterxml_family.tsv",
         "finance.tsv",
         "finance_family.tsv",
@@ -135,6 +136,9 @@ TWO_PHASE = {
     "errors_trusted": "its workbooks are made from Excel for Windows' copy of a base (a first "
     "job), which the repository does not hold; the rows are checked against the probe's variants "
     "and cells",
+    "errors_written": "its workbooks are made from Excel for Windows' copy of a base (a first "
+    "job), which the repository does not hold; the rows are checked against the probe's variants "
+    "and cells",
 }
 """Windows captures whose job cannot be written again from the repository, and why."""
 
@@ -181,10 +185,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
             ("now", "probe!A1:A200 other!A1:A50")
         ]
         return
-    if path.stem == "errors_trusted":  # a probe of its own: each variant, each cell
-        from capture.errors_trusted_probe import CELLS, VARIANTS
+    if path.stem in ("errors_trusted", "errors_written"):  # a probe's: each variant, each cell
+        from importlib import import_module
 
-        assert [(r[0], r[1]) for r in rows] == [(v, c) for v in VARIANTS for c in CELLS]
+        probe = import_module(f"capture.{path.stem}_probe")
+        assert [(r[0], r[1]) for r in rows] == [(v, c) for v in probe.VARIANTS for c in probe.CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
         return
     if path.stem == "cell_format":  # a probe's: each formula cell
@@ -239,6 +244,7 @@ COMPARED_ELSEWHERE = {
     "platform",
     "errors_trusted": "a record of what Excel shows on opening a file it trusts, for the writer's "
     "form; compared on neither platform",
+    "errors_written": "tests/test_errors_written.py, on both platforms",
     "whole_columns": "tests/test_whole_columns.py, on both platforms",
     "dyn_cancel": "tests/test_dynamic_arrays.py, on both platforms",
     "row_heights": "tests/test_row_heights.py, on both platforms",

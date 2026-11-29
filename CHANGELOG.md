@@ -85,6 +85,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `precision` capture (528 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.
+- The `errors_written` capture (16 rows, Excel for Mac and Excel for Windows, which agree): a
+  base Excel saved, written by xlrecalc with `full_calc_on_load=False`, opened, and the cell in
+  the way of a blocked spill cleared; marked as Excel marks it, and with the marks removed, where
+  the anchor spills but the cells reading it keep their stale values.
 - The `sort_errors` capture (92 rows, Excel for Mac and Excel for Windows, which agree): `SORT`
   and `SORTBY` over every error a cell can hold, newer errors as rich values. Errors follow
   logicals by the usual `ERROR.TYPE` of their text, and errors of one text tie, whatever their
@@ -130,6 +134,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   name or structured reference taken as a value, a branch of `IF`, a shape its arguments leave
   open) is reported rather than given without the `@` (which differed from Excel); every other
   formula's text is unchanged.
+- **The newer errors are written as Excel writes them**: `#SPILL!`, `#CALC!`, `#FIELD!` and the
+  others as `#VALUE!` with a rich value behind `vm`, which Excel, xlrecalc's trusting load and
+  other readers of the rich value read as the error; they were written as a plain `#VALUE!`. A
+  blocked dynamic array's anchor is marked `ca="1" aca="1"` and every formula cell reading it
+  `ca="1"`, as Excel marks them. A file written with `full_calc_on_load=False` shows `#SPILL!`
+  and `#CALC!` in Excel, and the anchor spills, its readers following, once the cell in its way
+  is cleared (capture `errors_written`, on the Mac and on Windows); xlio 0.7's writer.
 
 ### Fixed
 - `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, between `#BUSY!` and
