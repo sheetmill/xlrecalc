@@ -3,14 +3,20 @@
 Shapes, degrees of freedom and values from the smallest subnormal to the largest double, and
 probabilities at their edges. Each call gives a finite number or an Excel error, and none takes
 long: the series and fractions stop at a number of terms (``#NUM!`` past it) and every inverse is
-a bisection over the doubles' bit patterns, at most 64 evaluations. Run under the watchdog.
+a bisection over the doubles' bit patterns, at most 64 evaluations. How long is measured as the
+lines of Python a call runs (``sys.settrace``), not as time: the count is the same on every
+machine, emulated or not, under any load, and on every Python version tested (3.11, 3.14: the
+largest, ``BETA_INV(0.5, 1e10, 1e15)``, runs 6,521,370 lines, 0.12 s on an Apple M4 Pro). Run
+under the watchdog.
 """
 
 from __future__ import annotations
 
 import itertools
 import math
-import time
+import sys
+from types import FrameType
+from typing import Any
 
 from tests.watchdog import bounded
 
@@ -37,7 +43,28 @@ _GRIDS = {
     "T_INV_2T": (P, V),
     "CONFIDENCE_T": (P, V, V),
 }
-_SLOWEST_SECONDS = 1.0
+_MOST_LINES = 20_000_000
+"""The most lines of Python one call may run: about three times the largest call's."""
+
+
+def _lines(function: Any, args: tuple[Any, ...]) -> tuple[Any, int]:
+    """The call's result, or the exception it raised, and the lines of Python it ran."""
+    count = 0
+
+    def trace(frame: FrameType, event: str, arg: Any) -> Any:
+        nonlocal count
+        if event == "line":
+            count += 1
+        return trace
+
+    sys.settrace(trace)
+    try:
+        value = function(None, *args)
+    except Exception as error:  # reported by the caller
+        value = error
+    finally:
+        sys.settrace(None)
+    return value, count
 
 
 @bounded(seconds=300.0)
@@ -49,14 +76,12 @@ def test_every_call_is_a_value_and_quick():
     for name, axes in _GRIDS.items():
         function = getattr(_continuous, name)
         for args in itertools.product(*axes):
-            start = time.process_time()  # the call's own work: other processes do not count
-            try:
-                value = function(None, *args)
-            except Exception as error:
-                bad.append((name, args, type(error).__name__))
+            value, lines = _lines(function, args)
+            if isinstance(value, Exception):
+                bad.append((name, args, type(value).__name__))
                 continue
-            if time.process_time() - start > _SLOWEST_SECONDS:
-                slow.append((name, args))
+            if lines > _MOST_LINES:
+                slow.append((name, args, lines))
             if not (
                 isinstance(value, ErrorValue) or (type(value) is float and math.isfinite(value))
             ):
