@@ -698,6 +698,7 @@ class Loader:
             ``max_function_steps``); the archive limits are the book's.
         platform: As for :func:`load`.
         regional_settings: As for :func:`load`.
+        now: The clock, as for :func:`load`.
 
     The workbook :meth:`workbook` returns is computed and edited as any other, but has no file
     to copy, so :meth:`Workbook.save` raises; :func:`recalculate` writes a file's values.
@@ -711,6 +712,7 @@ class Loader:
         limits: ReadLimits | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        now: dt.datetime | None = None,
     ) -> None:
         name, regional = resolve(platform, regional_settings)
         self._loader = _Loader(
@@ -719,6 +721,7 @@ class Loader:
             limits=limits,
             platform=name,
             regional_settings=regional,
+            now=now,
         )
         self._limits = limits
         self._workbook: Workbook | None = None

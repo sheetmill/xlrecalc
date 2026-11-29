@@ -73,6 +73,19 @@ def test_load_and_recalculate_take_the_clock(tmp_path: Path) -> None:
     assert "<v>43894</v>" in sheet
 
 
+def test_a_loader_takes_the_clock(tmp_path: Path) -> None:
+    import xlio
+
+    with xlio.open(_book(tmp_path)) as book:
+        loader = xlrecalc.Loader(book, now=MOMENT)
+        for sheet in book.sheets:
+            for _ in loader.cells(sheet):
+                pass
+        wb = loader.finish()
+    assert wb.now == MOMENT
+    assert (wb.value("A1"), wb.value("B1")) == (SERIAL, 43894.0)
+
+
 def test_a_conditional_format_reads_the_clock() -> None:
     rule = xlrecalc.ConditionalFormula.parse("A1=TODAY()", sqref="A1")
     assert rule.applies("A1", {"A1": 43894.0}, now=MOMENT)

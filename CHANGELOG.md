@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rule of the `duplicateValues` and `uniqueValues` formats, which differs from it: a text that
   reads as a number is the number, a legacy error's text in its own case is the error, a text
   holding a wildcard counts what its pattern matches, errors are one by their text (capture
-  `cf_duplicates`).
+  `cf_duplicates`). Both take an error as `ErrorValue` or as xlformat's `ExcelError`.
 - The `sort_errors` capture (92 rows, Excel for Mac and Excel for Windows, which agree): `SORT`
   and `SORTBY` over every error a cell can hold, newer errors as rich values. Errors follow
   logicals by the usual `ERROR.TYPE` of their text, and errors of one text tie, whatever their
@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `cf_duplicates` (132 rows), `cf_rule_types` (820) and `cf_cfvo` (340) captures, read from
   what Excel for Mac and Excel for Windows display, which agree but for Windows' own folding of
   `"æ"` and `"ae"`.
-- **One clock, `now=`,** on `load`, `recalculate`, `evaluate`, `Formula.evaluate` and
+- **One clock, `now=`,** on `load`, `Loader`, `recalculate`, `evaluate`, `Formula.evaluate` and
   `ConditionalFormula.applies`, and the read-only `Workbook.now`: a `datetime` in local time, as
   Excel reads it. `NOW()` is that moment, `TODAY()` its date, and a date text without a year
   (`"3/4"`) takes its year. By default (`None`) the system's local time, now read once a

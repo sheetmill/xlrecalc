@@ -25,7 +25,7 @@ import xlformat
 from xlrecalc._compare import COLLATIONS, compare, numbers_equal, utf16_units, wildcard
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import resolve
-from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue
+from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, from_xlformat
 
 __all__ = ["equal", "sort_key"]
 
@@ -48,7 +48,7 @@ def sort_key(value: Any, *, platform: str | xlformat.Platform | None = None) -> 
 
     Args:
         value: A cell's value: a number (``float`` or ``int``), ``str``, ``bool``,
-            :class:`ErrorValue` or ``None`` (a blank).
+            :class:`ErrorValue` (or xlformat's ``ExcelError``) or ``None`` (a blank).
         platform: ``"windows"`` (the default) or ``"mac"``, or an ``xlformat.Platform``: whose
             order of text to use.
 
@@ -104,8 +104,8 @@ def equal(
     blank cell is neither.
 
     Args:
-        a: A cell's value: a number, ``str``, ``bool``, :class:`ErrorValue` or ``None`` (a
-            blank).
+        a: A cell's value: a number, ``str``, ``bool``, :class:`ErrorValue` (or xlformat's
+            ``ExcelError``) or ``None`` (a blank).
         b: Another, the same.
         rule: ``"="`` or ``"duplicates"``.
         platform: As :func:`sort_key` takes it.
@@ -147,6 +147,8 @@ def _value(v: Any) -> Any:
     """A public cell value as the package holds it; ``TypeError`` for anything else."""
     if v is None or v is BLANK:
         return BLANK
+    if isinstance(v, xlformat.ExcelError):  # xlformat's error (a str), by its pair
+        return from_xlformat(v)
     if isinstance(v, bool | str | ErrorValue):
         return v
     if isinstance(v, int | float):

@@ -93,3 +93,13 @@ def test_what_is_refused() -> None:
         xlrecalc.sort_key(object())
     with pytest.raises(ValueError, match="platform"):
         xlrecalc.sort_key(1.0, platform="linux")
+
+
+def test_xlformat_errors_are_cell_values() -> None:
+    import xlformat
+
+    na = xlrecalc.ErrorValue.NA.to_xlformat()
+    assert isinstance(na, xlformat.ExcelError)
+    assert xlrecalc.equal(na, "#N/A", rule="duplicates")
+    assert xlrecalc.equal(na, xlrecalc.ErrorValue.NA, rule="duplicates")
+    assert xlrecalc.sort_key(na) == xlrecalc.sort_key(xlrecalc.ErrorValue.NA)
