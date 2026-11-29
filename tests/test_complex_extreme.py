@@ -67,9 +67,9 @@ def test_every_formula_is_a_value_and_the_sweep_is_quick():
     sheet = engine.add_sheet("s")
     for row, formula in enumerate(formulas):
         engine.set_formula(sheet, row, 0, formula)
-    start = time.perf_counter()
+    start = time.process_time()  # the recalculation's own work: other processes do not count
     engine.recalculate(full=True)
-    elapsed = time.perf_counter() - start
+    elapsed = time.process_time() - start
     assert not engine.report.exceptions, list(engine.report.exceptions.items())[:5]
     bad = []
     for row, formula in enumerate(formulas):

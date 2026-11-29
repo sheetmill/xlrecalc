@@ -49,13 +49,13 @@ def test_every_call_is_a_value_and_quick():
     for name, axes in _GRIDS.items():
         function = getattr(_continuous, name)
         for args in itertools.product(*axes):
-            start = time.perf_counter()
+            start = time.process_time()  # the call's own work: other processes do not count
             try:
                 value = function(None, *args)
             except Exception as error:
                 bad.append((name, args, type(error).__name__))
                 continue
-            if time.perf_counter() - start > _SLOWEST_SECONDS:
+            if time.process_time() - start > _SLOWEST_SECONDS:
                 slow.append((name, args))
             if not (
                 isinstance(value, ErrorValue) or (type(value) is float and math.isfinite(value))

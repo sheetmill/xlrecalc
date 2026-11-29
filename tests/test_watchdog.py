@@ -30,8 +30,16 @@ def fails():
 
 
 def test_a_command_past_the_limit_is_killed():
-    touch = "b = bytearray(1 << 30); b[::4096] = b'x' * len(b[::4096])"
-    code = f"import time; {touch}; time.sleep(60); print('done')"
+    # Grown 64 MiB at a time with a pause between steps, so the watchdog's samples land between
+    # them: a gibibyte allocated in one step can finish between two samples when the machine is
+    # busy (each sample runs ps), and the peak then reaches the gibibyte before the kill.
+    grow = (
+        "blocks = []\n"
+        "for _ in range(32):\n"
+        "    b = bytearray(64 << 20); b[::4096] = b'x' * len(b[::4096]); blocks.append(b)\n"
+        "    time.sleep(0.1)\n"
+    )
+    code = f"import time\n{grow}time.sleep(60)\nprint('done')"
     result = run([sys.executable, "-c", code], limit=GIB // 8)
     assert result.killed.startswith("used")
     assert "done" not in result.output

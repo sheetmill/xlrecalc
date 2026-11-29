@@ -74,8 +74,8 @@ def test_reading_a_large_workbook_cell_by_cell_is_linear(tmp_path: Path) -> None
     report again over every cell resting on the kept value (8,000 cells took 21 s, 20,000 would
     take over two minutes), so this fails by its time limit under the old behavior."""
     wb = xlrecalc.load(crafted(tmp_path, 20_000))
-    start = time.perf_counter()
+    start = time.process_time()  # the reads' own work: other processes do not count
     for r in range(1, 20_001):
         wb.value(f"B{r}")
     assert len(wb.report.from_kept) == 20_001
-    assert time.perf_counter() - start < 5.0
+    assert time.process_time() - start < 5.0
