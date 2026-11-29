@@ -289,7 +289,8 @@ def test_a_changed_formula_makes_its_dependents_stale_for_reads():
 
 
 # What is left gives an error by design: no condition met, no case matched, an array in one cell.
-_BASELINE_IS_AN_ERROR = ("_xlfn.IFS(FALSE", "_xlfn.SWITCH(2,1", "TRANSPOSE(")
+# TRIMRANGE gives a reference of four cells, which a legacy cell intersects: #VALUE! in Excel too.
+_BASELINE_IS_AN_ERROR = ("_xlfn.IFS(FALSE", "_xlfn.SWITCH(2,1", "TRANSPOSE(", "_xlfn.TRIMRANGE(")
 
 
 def test_refused_in_file_agrees_with_excel_on_empty_arguments():

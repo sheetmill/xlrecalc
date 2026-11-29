@@ -1,7 +1,7 @@
-"""A row of zero custom height is hidden: SUBTOTAL against Excel (capture ``row_heights``).
+"""A row of zero custom height is hidden: SUBTOTAL and AGGREGATE against Excel (``row_heights``).
 
 The probe's workbook (``capture/row_heights_probe.py``) is read as a file, so the rows' heights and
-hidden flags come through the reader. ``AGGREGATE`` is not computed: its rows are reported.
+hidden flags come through the reader.
 """
 
 from __future__ import annotations
@@ -51,13 +51,8 @@ def workbook(tmp_path_factory: pytest.TempPathFactory) -> xlrecalc.Workbook:
     ("platform", "row"), CASES, ids=lambda v: v if isinstance(v, str) else ast.literal_eval(v[1])
 )
 def test_matches_excel(workbook: xlrecalc.Workbook, platform: str, row: list[str]) -> None:
-    number, formula, kind, text = row
-    cell = f"R!A{number}"
-    if "AGGREGATE" in ast.literal_eval(formula):
-        workbook.value(cell)  # the report covers the cells read
-        assert xlrecalc.CellRef("R", int(number), 1) in workbook.report.uncomputed
-    else:
-        assert workbook.value(cell) == _expected(kind, text)
+    number, _formula, kind, text = row
+    assert workbook.value(f"R!A{number}") == _expected(kind, text)
 
 
 def test_a_zero_height_row_is_hidden_and_a_custom_height_alone_is_not(

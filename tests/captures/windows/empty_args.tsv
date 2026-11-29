@@ -304,12 +304,12 @@
 #    "format": 1,
 #    "inputs": {
 #     "empty_args.xlsx": {
-#      "bytes": 21015,
-#      "sha256": "13bc0acc7c11e0cce41c958af2aa378f31d78f8606d6f3d48e04048e61d9f94b"
+#      "bytes": 21210,
+#      "sha256": "6170965c1fd096385e83f28263ec03436ba80039c2b1533ab5913a764da6d839"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261129-144822-empty-args",
-#    "manifest_sha256": "c88717fa95ea0294de88082b59ba7a10322a510a0d4d67a8a72efded146664ef",
+#    "job_id": "xlrecalc-20261129-151203-empty-args",
+#    "manifest_sha256": "7f213eef908de9ca6742d08cf5bc1df5551b95c8aa314ae442681341658d5e59",
 #    "runner_version": "0.1.40"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
@@ -1510,12 +1510,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	0.11997197982573216
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	4.796442430548221
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.7160450200316875
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.023259291623785483
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.8560331412817872
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.03111577105505403
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.4929138493320635
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.8704074982966146
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1958,3 +1958,20 @@ empty_args	oddlyield	1642	ODDLYIELD(39485,39614,39370,0.0375,,100,2,0)	()	e	#N/A
 empty_args	oddlyield	1643	ODDLYIELD(39485,39614,39370,0.0375,99.875,,2,0)	()	e	#N/A
 empty_args	oddlyield	1644	ODDLYIELD(39485,39614,39370,0.0375,99.875,100,,0)	()	e	#N/A
 empty_args	oddlyield	1645	ODDLYIELD(39485,39614,39370,0.0375,99.875,100,2,)	()	n	0.04059278350515451
+empty_args	aggregate	1646	_xlfn.AGGREGATE(9,6,$AA$1:$AA$4)	()	n	15.0
+empty_args	aggregate	1647	_xlfn.AGGREGATE(,6,$AA$1:$AA$4)	()	e	#VALUE!
+empty_args	aggregate	1648	_xlfn.AGGREGATE(9,,$AA$1:$AA$4)	()	n	15.0
+empty_args	aggregate	1649	_xlfn.AGGREGATE(9,6,)	()	e	#VALUE!
+empty_args	aggregate	1650	_xlfn.AGGREGATE(14,6,$AA$1:$AA$4,2)	()	n	4.0
+empty_args	aggregate	1651	_xlfn.AGGREGATE(,6,$AA$1:$AA$4,2)	()	e	#VALUE!
+empty_args	aggregate	1652	_xlfn.AGGREGATE(14,,$AA$1:$AA$4,2)	()	n	4.0
+empty_args	aggregate	1653	_xlfn.AGGREGATE(14,6,,2)	()	e	#VALUE!
+empty_args	aggregate	1654	_xlfn.AGGREGATE(14,6,$AA$1:$AA$4,)	()	e	#NUM!
+empty_args	percentof	1655	_xlfn.PERCENTOF($AA$1:$AA$2,$AA$1:$AA$4)	()	n	0.2
+empty_args	percentof	1656	_xlfn.PERCENTOF(,$AA$1:$AA$4)	()	n	0.0
+empty_args	percentof	1657	_xlfn.PERCENTOF($AA$1:$AA$2,)	()	e	#DIV/0!
+empty_args	trimrange	1658	_xlfn.TRIMRANGE($AA$1:$AA$4,3,3)	()	e	#VALUE!
+empty_args	trimrange	1659	_xlfn.TRIMRANGE(,3,3)	()	e	#VALUE!
+empty_args	trimrange	1660	_xlfn.TRIMRANGE($AA$1:$AA$4,,3)	()	e	#VALUE!
+empty_args	trimrange	1661	_xlfn.TRIMRANGE($AA$1:$AA$4,3,)	()	e	#VALUE!
+empty_args	trimrange	1662	_xlfn.TRIMRANGE($AA$1:$AA$4,,)	()	e	#VALUE!

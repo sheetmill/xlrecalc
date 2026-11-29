@@ -2125,6 +2125,14 @@ class Engine:
         tid = self.sheets[sheet].templates.at(row, col)
         return tid is not None and self.templates[tid].subtotal
 
+    def is_total(self, sheet: int, row: int, col: int) -> bool:
+        """Whether the cell calls ``SUBTOTAL`` or ``AGGREGATE``, which AGGREGATE leaves out."""
+        tid = self.sheets[sheet].templates.at(row, col)
+        if tid is None:
+            return False
+        template = self.templates[tid]
+        return template.subtotal or "_XLFN.AGGREGATE" in template.calls
+
 
 def missing_prefix_label(name: str) -> str:
     """The report's label for a name Excel writes with a prefix, called without it."""

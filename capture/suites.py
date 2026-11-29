@@ -3862,6 +3862,7 @@ _EMPTY_ADDED += (
     "EUROCONVERT",
 )  # bonds_more
 _EMPTY_ADDED += ("ACCRINT", "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD")  # bonds_more
+_EMPTY_ADDED += ("_XLFN.AGGREGATE", "_XLFN.PERCENTOF", "_XLFN.TRIMRANGE")  # aggregate_family
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -3901,8 +3902,19 @@ _EMPTY_BONDS = {
 }
 """Calls whose arguments of 2 are no valid security or asset: a valid call from ``bonds_more``."""
 
+_EMPTY_AGGREGATE = {
+    "_XLFN.AGGREGATE": (
+        *_empty_each("_xlfn.AGGREGATE", ("9", "6", _R), 0),
+        *_empty_each("_xlfn.AGGREGATE", ("14", "6", _R, "2"), 0),
+    ),
+    "_XLFN.PERCENTOF": _empty_each("_xlfn.PERCENTOF", ("$AA$1:$AA$2", _R), 0),
+    "_XLFN.TRIMRANGE": _empty_each("_xlfn.TRIMRANGE", (_R, "3", "3"), 2),
+}
+"""Valid calls of the aggregate_family functions, each argument empty in turn."""
+
 _EMPTY_EXPLICIT = {
     **_EMPTY_BONDS,
+    **_EMPTY_AGGREGATE,
     "_XLFN.LET": (
         "_xlfn.LET(_xlpm.x,1,_xlpm.x+1)",
         "_xlfn.LET(,1,2)",
@@ -6081,6 +6093,102 @@ def whole_columns() -> list[Case]:
     return cases + [Case("match_scalar", f) for f in scalar]
 
 
+_AGGREGATE_TABLE: dict[str, Input] = {
+    # CA: numbers among text, a logical and a blank; CB: errors among numbers; CC: nested
+    # SUBTOTAL and AGGREGATE cells; CD: errors and text only; CE: 1 to 5.
+    "CA1": 4.0, "CA2": 2.0, "CA3": "x", "CA4": True, "CA6": 7.0, "CA7": 1.5, "CA8": 10.0,
+    "CB1": 3.0, "CB2": FormulaInput("=1/0"), "CB3": 5.0, "CB4": NA, "CB5": 8.0, "CB6": "t",
+    "CC1": 2.0, "CC2": 6.0, "CC3": FormulaInput("=SUBTOTAL(9,CC1:CC2)"),
+    "CC4": FormulaInput("=_xlfn.AGGREGATE(9,0,CC1:CC2)"), "CC5": 1.0,
+    "CC6": FormulaInput("=SUM(CC1:CC2)"),
+    "CD1": NA, "CD2": FormulaInput("=1/0"), "CD3": "a",
+    "CE1": 1.0, "CE2": 2.0, "CE3": 3.0, "CE4": 4.0, "CE5": 5.0,
+    # TRIMRANGE: data in CG3:CH6 inside CF1:CJ10, a formula's empty text in CJ8, a blank
+    # between; CL1:CL5 empty.
+    "CG3": 1.0, "CH3": 2.0, "CG4": "a", "CH6": 4.0, "CG6": FormulaInput("=CG3+1"),
+    "CJ8": FormulaInput('=""'),
+}  # fmt: skip
+
+
+def aggregate_family() -> list[Case]:
+    """AGGREGATE over every function and option, PERCENTOF, TRIMRANGE through its sizes."""
+    cases: list[Case] = []
+    add = cases.append
+    refs = ("CA1:CA8", "CB1:CB6", "CC1:CC6", "CD1:CD3")
+    for fn in range(1, 14):
+        for option in range(8):
+            for r in refs:
+                add(Case("aggregate", f"_xlfn.AGGREGATE({fn},{option},{r})"))
+    ks = {14: "2", 15: "2", 16: "0.3", 17: "1", 18: "0.3", 19: "1"}
+    for fn, k in ks.items():
+        for option in range(8):
+            for r in refs:
+                add(Case("aggregate", f"_xlfn.AGGREGATE({fn},{option},{r},{k})"))
+    aggregate_more = [
+        # the reference form over arrays and several references; the array form over arrays
+        "_xlfn.AGGREGATE(9,0,{1,2,3})", "_xlfn.AGGREGATE(9,6,CB1:CB6*1)",
+        "_xlfn.AGGREGATE(9,0,CA1:CA3,CE1:CE5)", "_xlfn.AGGREGATE(9,6,CB1:CB6,CE1:CE5)",
+        "_xlfn.AGGREGATE(9,0,5)", "_xlfn.AGGREGATE(4,0,CE1:CE5,10)",
+        "_xlfn.AGGREGATE(14,6,CE1:CE5/(CE1:CE5>2),1)", "_xlfn.AGGREGATE(15,6,CB1:CB6/1,2)",
+        "_xlfn.AGGREGATE(14,0,{4,1,8},1)", "_xlfn.AGGREGATE(14,6,{4,1,8}/{1,0,1},2)",
+        "_xlfn.AGGREGATE(14,0,CE1:CE5,{1,2})", "_xlfn.AGGREGATE(16,0,CE1:CE5,{0.25,0.5})",
+        # k out of range or fractional; k omitted
+        "_xlfn.AGGREGATE(14,0,CE1:CE5,0)", "_xlfn.AGGREGATE(14,0,CE1:CE5,6)",
+        "_xlfn.AGGREGATE(14,0,CE1:CE5,1.7)", "_xlfn.AGGREGATE(16,0,CE1:CE5,1.5)",
+        "_xlfn.AGGREGATE(17,0,CE1:CE5,4.5)", "_xlfn.AGGREGATE(18,0,CE1:CE5,0)",
+        "_xlfn.AGGREGATE(19,0,CE1:CE5,0)", "_xlfn.AGGREGATE(14,0,CE1:CE5)",
+        "_xlfn.AGGREGATE(14,0,CE1:CE5,\"2\")", "_xlfn.AGGREGATE(14,0,CE1:CE5,TRUE)",
+        # function and option numbers out of range, fractional, as text, as logicals, empty
+        "_xlfn.AGGREGATE(0,0,CE1:CE5)", "_xlfn.AGGREGATE(20,0,CE1:CE5)",
+        "_xlfn.AGGREGATE(9.7,0,CE1:CE5)", "_xlfn.AGGREGATE(-1,0,CE1:CE5)",
+        "_xlfn.AGGREGATE(\"9\",0,CE1:CE5)", "_xlfn.AGGREGATE(TRUE,0,CE1:CE5)",
+        "_xlfn.AGGREGATE(9,8,CE1:CE5)", "_xlfn.AGGREGATE(9,-1,CE1:CE5)",
+        "_xlfn.AGGREGATE(9,2.5,CE1:CE5)", "_xlfn.AGGREGATE(9,\"6\",CB1:CB6)",
+        "_xlfn.AGGREGATE(9,,CB1:CB6)", "_xlfn.AGGREGATE(9,,CC1:CC6)",
+        "_xlfn.AGGREGATE(109,0,CE1:CE5)", "_xlfn.AGGREGATE(9,0,CL1:CL5)",
+        "_xlfn.AGGREGATE(1,0,CL1:CL5)", "_xlfn.AGGREGATE(4,6,CD1:CD3)",
+        "_xlfn.AGGREGATE(#N/A,0,CE1:CE5)", "_xlfn.AGGREGATE(9,#N/A,CE1:CE5)",
+        "_xlfn.AGGREGATE(14,6,CE1:CE5,#N/A)", "_xlfn.AGGREGATE(9,0,CE1:CE5 CE3:CE4)",
+        "_xlfn.AGGREGATE(9,0,(CE1:CE2,CE4:CE5))", "SUM(_xlfn.AGGREGATE(9,0,CE1:CE5),1)",
+    ]  # fmt: skip
+    cases += [Case("aggregate", f) for f in aggregate_more]
+    percentof = [
+        "_xlfn.PERCENTOF(CE1:CE2,CE1:CE5)", "_xlfn.PERCENTOF(CE5,CE1:CE5)",
+        "_xlfn.PERCENTOF(CA1:CA8,CA1:CA8)", "_xlfn.PERCENTOF(CA1:CA4,CE1:CE5)",
+        "_xlfn.PERCENTOF(CB1:CB3,CE1:CE5)", "_xlfn.PERCENTOF(CE1:CE5,CB1:CB6)",
+        "_xlfn.PERCENTOF(CE1,CL1:CL5)", "_xlfn.PERCENTOF(0,CE1:CE5)",
+        "_xlfn.PERCENTOF(3,12)", "_xlfn.PERCENTOF(-3,12)", "_xlfn.PERCENTOF(3,-12)",
+        "_xlfn.PERCENTOF(3,0)", "_xlfn.PERCENTOF({1,2},{1,2,3,4})",
+        "_xlfn.PERCENTOF(\"3\",12)", "_xlfn.PERCENTOF(3,\"12\")", "_xlfn.PERCENTOF(TRUE,4)",
+        "_xlfn.PERCENTOF(\"x\",4)", "_xlfn.PERCENTOF(CA3,CE1:CE5)", "_xlfn.PERCENTOF(CA4,CE1:CE5)",
+        "_xlfn.PERCENTOF(CA5,CE1:CE5)", "_xlfn.PERCENTOF(#N/A,4)", "_xlfn.PERCENTOF(1,#DIV/0!)",
+        "_xlfn.PERCENTOF(CE1:CE5>2,CE1:CE5)", "_xlfn.PERCENTOF(CC1:CC6,CC1:CC6)",
+        "_xlfn.PERCENTOF(CE1:CE2,CE1:CE5)*100",
+        "_xlfn.PERCENTOF(,4)", "_xlfn.PERCENTOF(1,)",
+    ]  # fmt: skip
+    cases += [Case("percentof", f) for f in percentof]
+    trim = []
+    for r in ("CF1:CJ10", "CG3:CH6", "CF1:CF10", "CL1:CL5", "CF1:CH6", "CG1:CI4"):
+        for rows_cols in ("", ",0", ",1", ",2", ",3", ",3,0", ",0,1", ",0,2", ",3,3", ",1,2"):
+            arg = f"_xlfn.TRIMRANGE({r}{rows_cols})"
+            trim += [f"ROWS({arg})", f"COLUMNS({arg})"]
+    trim += [
+        "SUM(_xlfn.TRIMRANGE(CF1:CJ10))", "COUNTA(_xlfn.TRIMRANGE(CF1:CJ10))",
+        "INDEX(_xlfn.TRIMRANGE(CF1:CJ10),1,1)", "INDEX(_xlfn.TRIMRANGE(CF1:CJ10),2,1)",
+        "ROW(_xlfn.TRIMRANGE(CF1:CJ10))", "COLUMN(_xlfn.TRIMRANGE(CF1:CJ10))",
+        "ISREF(_xlfn.TRIMRANGE(CF1:CJ10))", "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,4))",
+        "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,-1))", "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,1.5))",
+        "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,,2))", "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,\"2\"))",
+        "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,TRUE))", "ROWS(_xlfn.TRIMRANGE({1,2;3,4}))",
+        "ROWS(_xlfn.TRIMRANGE(5))", "_xlfn.TRIMRANGE(CG3)", "_xlfn.TRIMRANGE(CL1)",
+        "ROWS(_xlfn.TRIMRANGE(CF:CF))", "COLUMNS(_xlfn.TRIMRANGE(3:3))",
+        "ROWS(_xlfn.TRIMRANGE(CJ1:CJ10))", "ROWS(_xlfn.TRIMRANGE(CF1:CJ10,#N/A))",
+        "SUM(_xlfn.TRIMRANGE(CG3:CH6 CG4:CH10))",
+    ]  # fmt: skip
+    cases += [Case("trimrange", f) for f in trim]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6147,4 +6255,5 @@ SUITES = {
     "linest_shift": Suite(linest_shift, fixed=_shift_layout()[0]),
     "error_text": Suite(error_text, fixed=_error_text_table()),
     "bonds_more": Suite(bonds_more),
+    "aggregate_family": Suite(aggregate_family, fixed=_AGGREGATE_TABLE),
 }

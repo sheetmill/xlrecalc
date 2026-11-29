@@ -193,18 +193,18 @@ union given to a function no capture shows reading one) raises `UnsupportedError
 
 ## What it computes, and what not yet
 
-- **Functions**: 488 of Excel's functions (17 of them partly): math, statistics,
+- **Functions**: 491 of Excel's functions (17 of them partly): math, statistics,
   logic, text, dates, lookup (`VLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`...), the
   financial and bond functions, the database functions, complex numbers, Bessel functions,
   unit conversion.
   The [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists every
   Excel function, whether it is computed, and the captured evidence for it.
-- **Evidence**: 124,689 formulas computed by Excel and compared with xlrecalc's results: 123,834
+- **Evidence**: 125,527 formulas computed by Excel and compared with xlrecalc's results: 124,677
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,
   `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
   distributions), 833 known deviations, each listed with its reason in
-  [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 22 not evaluated
+  [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 17 not evaluated
   (calls of functions xlrecalc does not compute). Each listed
   deviation is still computed and compared with Excel on every test run, and one that starts to
   match fails the run, except a few that can match by chance (a random result, a result Excel

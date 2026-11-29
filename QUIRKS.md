@@ -337,6 +337,11 @@ not). An empty argument is `#N/A`.
   within 4, on every captured row of `bonds` but those listed below; `ODDFPRICE` within 5 (no
   tried order of its discounted coupons fits every row) and `ODDFYIELD`, Excel's iteration on
   it, within 1E-9 relative, on every row of `bonds_more`.
+- `AGGREGATE` (capture `aggregate_family`): its sample variance and deviation (functions 7 and
+  10) are `(sum of squares - square of sum / n) / (n - 1)`, whose last bits differ from
+  `VAR.S`'s and `STDEV.S`'s (6.333333333333336 for 3, 5 and 8, where `VAR.S` gives
+  6.333333333333333); the package computes them that way. COUNT and COUNTA count past errors
+  the option keeps, COUNTA counting them.
 - Odd periods and accrued interest as Excel computes them (capture `bonds_more`; every row of
   `ACCRINT`, `ODDLPRICE` and `ODDLYIELD` matches bit for bit). `ODDFPRICE` discounts a long
   first period's coupons over one quasi-coupon period more than lies between settlement and

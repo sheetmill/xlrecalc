@@ -33,6 +33,7 @@ def _header(path: Path) -> dict[str, object]:
 
 def test_there_is_a_windows_capture() -> None:
     assert [p.name for p in CAPTURES] == [
+        "aggregate_family.tsv",
         "bare_names.tsv",
         "bessel_family.tsv",
         "bonds.tsv",

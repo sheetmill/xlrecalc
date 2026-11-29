@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-471 implemented, 17 partial, 35 absent.
+474 implemented, 17 partial, 32 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -25,7 +25,7 @@ platform.
 | `ACOT` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `ACOTH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `ADDRESS` | lookup and reference | implemented | 152 | 152 | 0 |  |  |
-| `AGGREGATE` | | absent | | | | | |
+| `AGGREGATE` | math | implemented | 665 | 665 | 0 |  |  |
 | `AMORDEGRC` | financial | implemented | 71 | 71 | 0 |  |  |
 | `AMORLINC` | financial | implemented | 71 | 71 | 0 |  |  |
 | `ANCHORARRAY` | lookup and reference | implemented | 0 | 0 | 0 |  |  |
@@ -87,8 +87,8 @@ platform.
 | `CHOOSEROWS` | lookup and reference | implemented | 30 | 30 | 0 |  |  |
 | `CLEAN` | text | implemented | 539 | 539 | 0 |  |  |
 | `CODE` | text | implemented | 418 | 418 | 0 |  |  |
-| `COLUMN` | lookup and reference | implemented | 8 | 8 | 0 |  |  |
-| `COLUMNS` | lookup and reference | implemented | 14 | 14 | 0 |  |  |
+| `COLUMN` | lookup and reference | implemented | 9 | 9 | 0 |  |  |
+| `COLUMNS` | lookup and reference | implemented | 75 | 75 | 0 |  |  |
 | `COMBIN` | math | implemented | 290 | 290 | 0 | 4 ulps |  |
 | `COMBINA` | math | implemented | 209 | 209 | 0 | 4 ulps |  |
 | `COMPLEX` | engineering | implemented | 385 | 385 | 0 |  |  |
@@ -104,7 +104,7 @@ platform.
 | `COT` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `COTH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
-| `COUNTA` | statistical | implemented | 29 | 29 | 0 |  |  |
+| `COUNTA` | statistical | implemented | 30 | 30 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
 | `COUNTIF` | math | implemented | 531 | 531 | 0 |  |  |
 | `COUNTIFS` | math | implemented | 109 | 109 | 0 |  |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 719 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 722 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 658 | 0 |  |  |
+| `IFERROR` | logical | implemented | 678 | 661 | 0 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -264,7 +264,7 @@ platform.
 | `IMSUB` | engineering | implemented | 70 | 70 | 0 |  |  |
 | `IMSUM` | engineering | implemented | 72 | 72 | 0 |  |  |
 | `IMTAN` | engineering | implemented | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | 1890 | 1864 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | 1892 | 1866 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | 15 | 15 | 0 |  |  |
 | `INFO` | | absent | | | | | |
 | `INT` | math | implemented | 19 | 18 | 1 |  |  |
@@ -286,7 +286,7 @@ platform.
 | `ISOMITTED` | information | implemented | 7 | 7 | 0 |  |  |
 | `ISOWEEKNUM` | date and time | implemented | 43 | 43 | 0 |  |  |
 | `ISPMT` | financial | implemented | 1326 | 1326 | 0 | 4 ulps |  |
-| `ISREF` | information | implemented | 44 | 44 | 0 |  |  |
+| `ISREF` | information | implemented | 45 | 45 | 0 |  |  |
 | `ISTEXT` | information | implemented | 28 | 28 | 0 |  |  |
 | `JIS` | | absent | | | | | |
 | `KURT` | statistical | implemented | 35 | 32 | 3 | 4 ulps |  |
@@ -370,7 +370,7 @@ platform.
 | `PERCENTILE` | statistical | implemented | 56 | 56 | 0 |  |  |
 | `PERCENTILE.EXC` | statistical | implemented | 125 | 125 | 0 |  |  |
 | `PERCENTILE.INC` | statistical | implemented | 55 | 55 | 0 |  |  |
-| `PERCENTOF` | | absent | | | | | |
+| `PERCENTOF` | math | implemented | 32 | 32 | 0 |  |  |
 | `PERCENTRANK` | statistical | implemented | 181 | 181 | 0 |  |  |
 | `PERCENTRANK.EXC` | statistical | implemented | 182 | 182 | 0 |  |  |
 | `PERCENTRANK.INC` | statistical | implemented | 182 | 182 | 0 |  |  |
@@ -419,8 +419,8 @@ platform.
 | `ROUND` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDDOWN` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | 678 | 678 | 0 |  |  |
-| `ROW` | lookup and reference | implemented | 13 | 13 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | 28 | 28 | 0 |  |  |
+| `ROW` | lookup and reference | implemented | 14 | 14 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | 99 | 99 | 0 |  |  |
 | `RRI` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `RTD` | | absent | | | | | |
@@ -458,7 +458,7 @@ platform.
 | `STOCKHISTORY` | | absent | | | | | |
 | `SUBSTITUTE` | text | implemented | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | 21 | 21 | 0 |  |  |
-| `SUM` | math | implemented | 179 | 179 | 0 |  |  |
+| `SUM` | math | implemented | 182 | 182 | 0 |  |  |
 | `SUMIF` | math | implemented | 105 | 105 | 0 |  |  |
 | `SUMIFS` | math | implemented | 60 | 60 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | 22 | 22 | 0 |  |  |
@@ -498,7 +498,7 @@ platform.
 | `TREND` | statistical | implemented | 26 | 24 | 2 | 5e-14 relative |  |
 | `TRIM` | text | implemented | 24 | 24 | 0 |  |  |
 | `TRIMMEAN` | statistical | implemented | 246 | 246 | 0 | 4 ulps |  |
-| `TRIMRANGE` | | absent | | | | | |
+| `TRIMRANGE` | math | implemented | 149 | 149 | 0 |  |  |
 | `TRUE` | logical | implemented | 2 | 2 | 0 |  |  |
 | `TRUNC` | math | implemented | 307 | 307 | 0 |  |  |
 | `TTEST` | statistical | implemented | 335 | 335 | 0 | 1e-14 relative |  |

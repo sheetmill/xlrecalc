@@ -273,7 +273,8 @@ _AREAS: dict[str, Any] = {
     "RANK": "pass",
     **dict.fromkeys(
         (
-            "COUNTBLANK", "SUBTOTAL", "COUNTIF", "SUMIF", "AVERAGEIF", "COUNTIFS",
+            "COUNTBLANK", "SUBTOTAL", "_XLFN.AGGREGATE", "COUNTIF", "SUMIF", "AVERAGEIF",
+            "COUNTIFS",
             "_XLFN.MAXIFS", "VLOOKUP", "HLOOKUP", "MATCH", "INDEX", "LOOKUP", "_XLFN.XLOOKUP",
             "ROWS", "COLUMNS", "ROW", "COLUMN", "AREAS", "N", "T", "CELL", "_XLFN.FORMULATEXT",
             "OFFSET",
@@ -296,6 +297,7 @@ _UNION_AREAS: dict[str, Any] = {
             "PRODUCT", "STDEV", "_XLFN.STDEV.S", "_XLFN.STDEV.P", "STDEVA", "STDEVP", "STDEVPA",
             "VAR", "_XLFN.VAR.S", "_XLFN.VAR.P", "VARA", "VARP", "VARPA", "MEDIAN", "AVEDEV",
             "DEVSQ", "GEOMEAN", "HARMEAN", "KURT", "SKEW", "SUMSQ", "SUBTOTAL",
+            "_XLFN.AGGREGATE",
         ),
         "expand",
     ),

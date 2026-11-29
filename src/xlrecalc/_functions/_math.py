@@ -20,7 +20,7 @@ from xlrecalc._numtext import DBL_MIN
 from xlrecalc._store import MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Ref
 
-NUM, DIV0, VALUE = ErrorValue.NUM, ErrorValue.DIV0, ErrorValue.VALUE
+NUM, DIV0, VALUE, REF = ErrorValue.NUM, ErrorValue.DIV0, ErrorValue.VALUE, ErrorValue.REF
 C = "math"
 
 
@@ -502,6 +502,195 @@ def _sumproduct_padded(grids: list[Padded]) -> float | ErrorValue:
                 for _ in range(n * cols):
                     total += p
     return flush(total) if math.isfinite(total) else NUM
+
+
+_AGGREGATE = {1: "AVERAGE", 2: "COUNT", 3: "COUNTA", 4: "MAX", 5: "MIN", 6: "PRODUCT",
+              7: "_XLFN.STDEV.S", 8: "_XLFN.STDEV.P", 9: "SUM", 10: "_XLFN.VAR.S",
+              11: "_XLFN.VAR.P", 12: "MEDIAN", 13: "_XLFN.MODE.SNGL", 14: "LARGE", 15: "SMALL",
+              16: "_XLFN.PERCENTILE.INC", 17: "_XLFN.QUARTILE.INC", 18: "_XLFN.PERCENTILE.EXC",
+              19: "_XLFN.QUARTILE.EXC"}  # fmt: skip
+
+
+def _whole(v: Any, ctx: Context, top: int) -> int | ErrorValue:
+    """An AGGREGATE function or option number, truncated, up to ``top``; else ``#VALUE!``."""
+    x = to_number(v, ctx)
+    if isinstance(x, ErrorValue):
+        return x
+    n = math.trunc(x)
+    return n if (1 if top == 19 else 0) <= n <= top else VALUE
+
+
+@function("_xlfn.AGGREGATE", "value", "raw", "array", min_args=3, variadic=True, errors=True,
+          category=C)  # fmt: skip
+def AGGREGATE(ctx: Context, fn: Any, option: Any, *args: Any) -> Any:
+    """One of 19 aggregates, leaving out what the option names (capture ``aggregate_family``).
+
+    Options 0 to 3 leave out cells holding ``SUBTOTAL`` or ``AGGREGATE``, the odd options hidden
+    rows, options 2, 3, 6 and 7 errors; otherwise an error's first in order is the result.
+    Functions 1 to 13 take references only, ``#VALUE!`` for anything else; 14 to 19 take one
+    array or reference and ``k``, an array of ``k`` giving an array. The kept values go to the
+    function itself (``LARGE``, ``PERCENTILE.INC``...), which decides the rest.
+    """
+    from xlrecalc._functions._registry import REGISTRY
+
+    code = _whole(fn, ctx, 19)
+    if isinstance(code, ErrorValue):
+        return code
+    if option is MISSING or option is BLANK:
+        option = 0.0
+    elif isinstance(option, Ref):
+        option = scalar(option, ctx)
+    how = _whole(option, ctx, 7)
+    if isinstance(how, ErrorValue):
+        return how
+    nested, hidden, errors = how < 4, how % 2 == 1, how in (2, 3, 6, 7)
+    if code <= 13:
+        sources, k = args, None
+        if not args or not all(isinstance(a, Ref) for a in args):
+            return VALUE
+    else:
+        if len(args) != 2 or args[0] is MISSING:
+            return VALUE
+        sources, k = args[:1], 0.0 if args[1] is MISSING else args[1]  # written empty: 0
+    skip = getattr(ctx, "is_total", lambda sheet, row, col: False)
+    row_hidden = getattr(ctx, "row_hidden", lambda sheet, row: False)
+    kept: list[Any] = []
+    for source in sources:
+        if isinstance(source, Ref):
+            for r, c, v in source.cells():
+                row = source.r1 + r
+                if nested and skip(source.sheet, row, source.c1 + c):
+                    continue
+                if hidden and row_hidden(source.sheet, row):
+                    continue
+                kept.append(v)
+        elif isinstance(source, tuple):
+            kept += [v for line in source for v in line]
+        else:
+            kept.append(source)
+    if errors or code == 2:
+        kept = [v for v in kept if not isinstance(v, ErrorValue)]
+    elif code == 3:
+        return float(len([v for v in kept if v is not BLANK]))
+    else:
+        first = next((v for v in kept if isinstance(v, ErrorValue)), None)
+        if first is not None:
+            return first
+    if code in (7, 10):
+        return _spread(kept, code)
+    array = tuple((v,) for v in kept) or ((BLANK,),)
+    core = REGISTRY[_AGGREGATE[code]]
+    if k is None:
+        return core(ctx, array)
+    if isinstance(k, tuple):
+        return tuple(tuple(core(ctx, array, x) for x in line) for line in k)
+    return core(ctx, array, k)
+
+
+def _spread(kept: list[Any], code: int) -> float | ErrorValue:
+    """AGGREGATE's sample variance and deviation, from the sums of the values and their squares.
+
+    Excel takes ``(sum of squares - square of sum / n) / (n - 1)`` here, not the deviations from
+    the mean its ``VAR.S`` sums (capture ``aggregate_family``: 6.333333333333336 for 3, 5, 8);
+    the population forms are ``VAR.P``'s and ``STDEV.P``'s own.
+    """
+    xs = [v for v in kept if isinstance(v, float) and not isinstance(v, bool)]
+    n = len(xs)
+    if n < 2:
+        return DIV0
+    total = plain_sum(xs)
+    squares = plain_sum([x * x for x in xs])
+    var = max((squares - total * total / n) / (n - 1), 0.0)
+    return math.sqrt(var) if code == 7 else var
+
+
+@function("_xlfn.PERCENTOF", "raw", "raw", category=C)
+def PERCENTOF(ctx: Context, subset: Any, total: Any) -> Any:
+    """The sum of ``subset`` over the sum of ``total`` (capture ``aggregate_family``).
+
+    In a reference only numbers count, and an error there is ``#NUM!``; an array holding an error
+    is ``#NUM!`` and one holding a logical ``#VALUE!``; a value given directly is taken as a
+    number, an error as itself, and an empty argument as 0. A total of 0 is ``#DIV/0!``.
+    """
+    sums: list[float] = []
+    for arg in (subset, total):
+        if isinstance(arg, Ref):
+            values = arg.values()
+        elif isinstance(arg, tuple):
+            values = [v for line in arg for v in line]
+            if any(isinstance(v, bool) for v in values):
+                return VALUE
+        elif arg is MISSING or arg is BLANK:
+            values = [0.0]
+        else:
+            x = to_number(arg, ctx)
+            if isinstance(x, ErrorValue):
+                return x
+            values = [x]
+        if any(isinstance(v, ErrorValue) for v in values):
+            return NUM
+        sums.append(
+            plain_sum(v for v in values if isinstance(v, float) and not isinstance(v, bool))
+        )
+    if sums[1] == 0:
+        return DIV0
+    result = sums[0] / sums[1]
+    return result if math.isfinite(result) else NUM
+
+
+def _trim_mode(v: Any, ctx: Context) -> int | ErrorValue:
+    if v is MISSING or v is BLANK:
+        return 3
+    if isinstance(v, Ref):
+        v = scalar(v, ctx)
+    x = to_number(v, ctx)
+    if isinstance(x, ErrorValue):
+        return x
+    return int(x) if x in (0.0, 1.0, 2.0, 3.0) else VALUE
+
+
+@function("_xlfn.TRIMRANGE", "raw", "raw", "raw", min_args=1, reference=True, category=C)
+def TRIMRANGE(ctx: Context, ref: Any, rows: Any = MISSING, cols: Any = MISSING) -> Any:
+    """The reference without its blank leading or trailing rows and columns.
+
+    ``rows`` and ``cols`` each 0 (keep), 1 (leading), 2 (trailing) or 3 (both, the default); a
+    formula's empty text is data. A range without data is ``#REF!`` when rows are trimmed and
+    itself when only columns are; an array or a value is given back as it is (capture
+    ``aggregate_family``).
+    """
+    if isinstance(ref, ErrorValue):
+        return ref
+    if ref is MISSING:
+        return VALUE
+    modes = []
+    for v in (rows, cols):
+        m = _trim_mode(v, ctx)
+        if isinstance(m, ErrorValue):
+            return m
+        modes.append(m)
+    if not isinstance(ref, Ref):
+        return ref
+    top = left = bottom = right = -1
+    for r, c, _ in ref.cells():
+        if top < 0:
+            top = bottom = r
+            left = right = c
+        else:
+            bottom = r
+            left, right = min(left, c), max(right, c)
+    r1, r2, c1, c2 = ref.r1, ref.r2, ref.c1, ref.c2
+    if top < 0:
+        return REF if modes[0] else Ref(ref.source, ref.sheet, r1, c1, r2, c2)
+    m_rows, m_cols = modes
+    if m_rows in (1, 3):
+        r1 = ref.r1 + top
+    if m_rows in (2, 3):
+        r2 = ref.r1 + bottom
+    if m_cols in (1, 3):
+        c1 = ref.c1 + left
+    if m_cols in (2, 3):
+        c2 = ref.c1 + right
+    return Ref(ref.source, ref.sheet, r1, c1, r2, c2)
 
 
 _SUBTOTAL = {1: "AVERAGE", 2: "COUNT", 3: "COUNTA", 4: "MAX", 5: "MIN", 6: "PRODUCT",

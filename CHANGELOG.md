@@ -37,6 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `ODDFYIELD` within 1E-9 relative. Excel's own rules are followed where they depart from
   the documented formulas (QUIRKS.md). An empty required argument is `#N/A`, as in the other
   Analysis ToolPak functions, but `ACCRINT`'s par, which is 1000 (`empty_args`, 48 rows more).
+- **`AGGREGATE`, `PERCENTOF` and `TRIMRANGE`**, matching Excel bit for bit on every row of the new
+  `aggregate_family` capture (821 rows, Excel for Mac and Excel for Windows, which agree) and on
+  the `AGGREGATE` rows of `row_heights`, `unions` and `three_d`. `TRIMRANGE` gives a reference,
+  as `ROWS`, `INDEX` and `ISREF` read it; its file form `_xlfn.TRIMRANGE` only, not the trim
+  operators.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

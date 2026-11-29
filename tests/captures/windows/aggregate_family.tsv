@@ -1,0 +1,1136 @@
+# suite: aggregate_family
+# generator: capture/suites.py:aggregate_family, capture/job.py
+# method: the job beside this file (aggregate_family.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "aggregate_family.xlsx": {
+#      "bytes": 12407,
+#      "sha256": "f4abea786867b700020a6ea651af965555ecd4ce65501f893a2c428f5fe0c55b"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-150500-aggregate-family",
+#    "manifest_sha256": "2a2bb8959f4ae113a249c4ecc5c1031c6b89b63195073e620fc194f7450e3fba",
+#    "runner_version": "0.1.40"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+aggregate_family	aggregate	1	_xlfn.AGGREGATE(1,0,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	2	_xlfn.AGGREGATE(1,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	3	_xlfn.AGGREGATE(1,0,CC1:CC6)	()	n	4.25
+aggregate_family	aggregate	4	_xlfn.AGGREGATE(1,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	5	_xlfn.AGGREGATE(1,1,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	6	_xlfn.AGGREGATE(1,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	7	_xlfn.AGGREGATE(1,1,CC1:CC6)	()	n	4.25
+aggregate_family	aggregate	8	_xlfn.AGGREGATE(1,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	9	_xlfn.AGGREGATE(1,2,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	10	_xlfn.AGGREGATE(1,2,CB1:CB6)	()	n	5.333333333333333
+aggregate_family	aggregate	11	_xlfn.AGGREGATE(1,2,CC1:CC6)	()	n	4.25
+aggregate_family	aggregate	12	_xlfn.AGGREGATE(1,2,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	13	_xlfn.AGGREGATE(1,3,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	14	_xlfn.AGGREGATE(1,3,CB1:CB6)	()	n	5.333333333333333
+aggregate_family	aggregate	15	_xlfn.AGGREGATE(1,3,CC1:CC6)	()	n	4.25
+aggregate_family	aggregate	16	_xlfn.AGGREGATE(1,3,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	17	_xlfn.AGGREGATE(1,4,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	18	_xlfn.AGGREGATE(1,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	19	_xlfn.AGGREGATE(1,4,CC1:CC6)	()	n	5.5
+aggregate_family	aggregate	20	_xlfn.AGGREGATE(1,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	21	_xlfn.AGGREGATE(1,5,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	22	_xlfn.AGGREGATE(1,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	23	_xlfn.AGGREGATE(1,5,CC1:CC6)	()	n	5.5
+aggregate_family	aggregate	24	_xlfn.AGGREGATE(1,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	25	_xlfn.AGGREGATE(1,6,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	26	_xlfn.AGGREGATE(1,6,CB1:CB6)	()	n	5.333333333333333
+aggregate_family	aggregate	27	_xlfn.AGGREGATE(1,6,CC1:CC6)	()	n	5.5
+aggregate_family	aggregate	28	_xlfn.AGGREGATE(1,6,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	29	_xlfn.AGGREGATE(1,7,CA1:CA8)	()	n	4.9
+aggregate_family	aggregate	30	_xlfn.AGGREGATE(1,7,CB1:CB6)	()	n	5.333333333333333
+aggregate_family	aggregate	31	_xlfn.AGGREGATE(1,7,CC1:CC6)	()	n	5.5
+aggregate_family	aggregate	32	_xlfn.AGGREGATE(1,7,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	33	_xlfn.AGGREGATE(2,0,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	34	_xlfn.AGGREGATE(2,0,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	35	_xlfn.AGGREGATE(2,0,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	36	_xlfn.AGGREGATE(2,0,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	37	_xlfn.AGGREGATE(2,1,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	38	_xlfn.AGGREGATE(2,1,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	39	_xlfn.AGGREGATE(2,1,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	40	_xlfn.AGGREGATE(2,1,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	41	_xlfn.AGGREGATE(2,2,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	42	_xlfn.AGGREGATE(2,2,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	43	_xlfn.AGGREGATE(2,2,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	44	_xlfn.AGGREGATE(2,2,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	45	_xlfn.AGGREGATE(2,3,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	46	_xlfn.AGGREGATE(2,3,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	47	_xlfn.AGGREGATE(2,3,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	48	_xlfn.AGGREGATE(2,3,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	49	_xlfn.AGGREGATE(2,4,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	50	_xlfn.AGGREGATE(2,4,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	51	_xlfn.AGGREGATE(2,4,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	52	_xlfn.AGGREGATE(2,4,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	53	_xlfn.AGGREGATE(2,5,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	54	_xlfn.AGGREGATE(2,5,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	55	_xlfn.AGGREGATE(2,5,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	56	_xlfn.AGGREGATE(2,5,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	57	_xlfn.AGGREGATE(2,6,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	58	_xlfn.AGGREGATE(2,6,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	59	_xlfn.AGGREGATE(2,6,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	60	_xlfn.AGGREGATE(2,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	61	_xlfn.AGGREGATE(2,7,CA1:CA8)	()	n	5.0
+aggregate_family	aggregate	62	_xlfn.AGGREGATE(2,7,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	63	_xlfn.AGGREGATE(2,7,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	64	_xlfn.AGGREGATE(2,7,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	65	_xlfn.AGGREGATE(3,0,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	66	_xlfn.AGGREGATE(3,0,CB1:CB6)	()	n	6.0
+aggregate_family	aggregate	67	_xlfn.AGGREGATE(3,0,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	68	_xlfn.AGGREGATE(3,0,CD1:CD3)	()	n	3.0
+aggregate_family	aggregate	69	_xlfn.AGGREGATE(3,1,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	70	_xlfn.AGGREGATE(3,1,CB1:CB6)	()	n	6.0
+aggregate_family	aggregate	71	_xlfn.AGGREGATE(3,1,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	72	_xlfn.AGGREGATE(3,1,CD1:CD3)	()	n	3.0
+aggregate_family	aggregate	73	_xlfn.AGGREGATE(3,2,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	74	_xlfn.AGGREGATE(3,2,CB1:CB6)	()	n	4.0
+aggregate_family	aggregate	75	_xlfn.AGGREGATE(3,2,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	76	_xlfn.AGGREGATE(3,2,CD1:CD3)	()	n	1.0
+aggregate_family	aggregate	77	_xlfn.AGGREGATE(3,3,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	78	_xlfn.AGGREGATE(3,3,CB1:CB6)	()	n	4.0
+aggregate_family	aggregate	79	_xlfn.AGGREGATE(3,3,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	80	_xlfn.AGGREGATE(3,3,CD1:CD3)	()	n	1.0
+aggregate_family	aggregate	81	_xlfn.AGGREGATE(3,4,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	82	_xlfn.AGGREGATE(3,4,CB1:CB6)	()	n	6.0
+aggregate_family	aggregate	83	_xlfn.AGGREGATE(3,4,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	84	_xlfn.AGGREGATE(3,4,CD1:CD3)	()	n	3.0
+aggregate_family	aggregate	85	_xlfn.AGGREGATE(3,5,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	86	_xlfn.AGGREGATE(3,5,CB1:CB6)	()	n	6.0
+aggregate_family	aggregate	87	_xlfn.AGGREGATE(3,5,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	88	_xlfn.AGGREGATE(3,5,CD1:CD3)	()	n	3.0
+aggregate_family	aggregate	89	_xlfn.AGGREGATE(3,6,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	90	_xlfn.AGGREGATE(3,6,CB1:CB6)	()	n	4.0
+aggregate_family	aggregate	91	_xlfn.AGGREGATE(3,6,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	92	_xlfn.AGGREGATE(3,6,CD1:CD3)	()	n	1.0
+aggregate_family	aggregate	93	_xlfn.AGGREGATE(3,7,CA1:CA8)	()	n	7.0
+aggregate_family	aggregate	94	_xlfn.AGGREGATE(3,7,CB1:CB6)	()	n	4.0
+aggregate_family	aggregate	95	_xlfn.AGGREGATE(3,7,CC1:CC6)	()	n	6.0
+aggregate_family	aggregate	96	_xlfn.AGGREGATE(3,7,CD1:CD3)	()	n	1.0
+aggregate_family	aggregate	97	_xlfn.AGGREGATE(4,0,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	98	_xlfn.AGGREGATE(4,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	99	_xlfn.AGGREGATE(4,0,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	100	_xlfn.AGGREGATE(4,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	101	_xlfn.AGGREGATE(4,1,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	102	_xlfn.AGGREGATE(4,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	103	_xlfn.AGGREGATE(4,1,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	104	_xlfn.AGGREGATE(4,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	105	_xlfn.AGGREGATE(4,2,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	106	_xlfn.AGGREGATE(4,2,CB1:CB6)	()	n	8.0
+aggregate_family	aggregate	107	_xlfn.AGGREGATE(4,2,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	108	_xlfn.AGGREGATE(4,2,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	109	_xlfn.AGGREGATE(4,3,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	110	_xlfn.AGGREGATE(4,3,CB1:CB6)	()	n	8.0
+aggregate_family	aggregate	111	_xlfn.AGGREGATE(4,3,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	112	_xlfn.AGGREGATE(4,3,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	113	_xlfn.AGGREGATE(4,4,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	114	_xlfn.AGGREGATE(4,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	115	_xlfn.AGGREGATE(4,4,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	116	_xlfn.AGGREGATE(4,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	117	_xlfn.AGGREGATE(4,5,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	118	_xlfn.AGGREGATE(4,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	119	_xlfn.AGGREGATE(4,5,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	120	_xlfn.AGGREGATE(4,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	121	_xlfn.AGGREGATE(4,6,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	122	_xlfn.AGGREGATE(4,6,CB1:CB6)	()	n	8.0
+aggregate_family	aggregate	123	_xlfn.AGGREGATE(4,6,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	124	_xlfn.AGGREGATE(4,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	125	_xlfn.AGGREGATE(4,7,CA1:CA8)	()	n	10.0
+aggregate_family	aggregate	126	_xlfn.AGGREGATE(4,7,CB1:CB6)	()	n	8.0
+aggregate_family	aggregate	127	_xlfn.AGGREGATE(4,7,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	128	_xlfn.AGGREGATE(4,7,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	129	_xlfn.AGGREGATE(5,0,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	130	_xlfn.AGGREGATE(5,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	131	_xlfn.AGGREGATE(5,0,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	132	_xlfn.AGGREGATE(5,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	133	_xlfn.AGGREGATE(5,1,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	134	_xlfn.AGGREGATE(5,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	135	_xlfn.AGGREGATE(5,1,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	136	_xlfn.AGGREGATE(5,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	137	_xlfn.AGGREGATE(5,2,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	138	_xlfn.AGGREGATE(5,2,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	139	_xlfn.AGGREGATE(5,2,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	140	_xlfn.AGGREGATE(5,2,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	141	_xlfn.AGGREGATE(5,3,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	142	_xlfn.AGGREGATE(5,3,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	143	_xlfn.AGGREGATE(5,3,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	144	_xlfn.AGGREGATE(5,3,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	145	_xlfn.AGGREGATE(5,4,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	146	_xlfn.AGGREGATE(5,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	147	_xlfn.AGGREGATE(5,4,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	148	_xlfn.AGGREGATE(5,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	149	_xlfn.AGGREGATE(5,5,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	150	_xlfn.AGGREGATE(5,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	151	_xlfn.AGGREGATE(5,5,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	152	_xlfn.AGGREGATE(5,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	153	_xlfn.AGGREGATE(5,6,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	154	_xlfn.AGGREGATE(5,6,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	155	_xlfn.AGGREGATE(5,6,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	156	_xlfn.AGGREGATE(5,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	157	_xlfn.AGGREGATE(5,7,CA1:CA8)	()	n	1.5
+aggregate_family	aggregate	158	_xlfn.AGGREGATE(5,7,CB1:CB6)	()	n	3.0
+aggregate_family	aggregate	159	_xlfn.AGGREGATE(5,7,CC1:CC6)	()	n	1.0
+aggregate_family	aggregate	160	_xlfn.AGGREGATE(5,7,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	161	_xlfn.AGGREGATE(6,0,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	162	_xlfn.AGGREGATE(6,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	163	_xlfn.AGGREGATE(6,0,CC1:CC6)	()	n	96.0
+aggregate_family	aggregate	164	_xlfn.AGGREGATE(6,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	165	_xlfn.AGGREGATE(6,1,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	166	_xlfn.AGGREGATE(6,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	167	_xlfn.AGGREGATE(6,1,CC1:CC6)	()	n	96.0
+aggregate_family	aggregate	168	_xlfn.AGGREGATE(6,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	169	_xlfn.AGGREGATE(6,2,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	170	_xlfn.AGGREGATE(6,2,CB1:CB6)	()	n	120.0
+aggregate_family	aggregate	171	_xlfn.AGGREGATE(6,2,CC1:CC6)	()	n	96.0
+aggregate_family	aggregate	172	_xlfn.AGGREGATE(6,2,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	173	_xlfn.AGGREGATE(6,3,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	174	_xlfn.AGGREGATE(6,3,CB1:CB6)	()	n	120.0
+aggregate_family	aggregate	175	_xlfn.AGGREGATE(6,3,CC1:CC6)	()	n	96.0
+aggregate_family	aggregate	176	_xlfn.AGGREGATE(6,3,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	177	_xlfn.AGGREGATE(6,4,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	178	_xlfn.AGGREGATE(6,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	179	_xlfn.AGGREGATE(6,4,CC1:CC6)	()	n	6144.0
+aggregate_family	aggregate	180	_xlfn.AGGREGATE(6,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	181	_xlfn.AGGREGATE(6,5,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	182	_xlfn.AGGREGATE(6,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	183	_xlfn.AGGREGATE(6,5,CC1:CC6)	()	n	6144.0
+aggregate_family	aggregate	184	_xlfn.AGGREGATE(6,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	185	_xlfn.AGGREGATE(6,6,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	186	_xlfn.AGGREGATE(6,6,CB1:CB6)	()	n	120.0
+aggregate_family	aggregate	187	_xlfn.AGGREGATE(6,6,CC1:CC6)	()	n	6144.0
+aggregate_family	aggregate	188	_xlfn.AGGREGATE(6,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	189	_xlfn.AGGREGATE(6,7,CA1:CA8)	()	n	840.0
+aggregate_family	aggregate	190	_xlfn.AGGREGATE(6,7,CB1:CB6)	()	n	120.0
+aggregate_family	aggregate	191	_xlfn.AGGREGATE(6,7,CC1:CC6)	()	n	6144.0
+aggregate_family	aggregate	192	_xlfn.AGGREGATE(6,7,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	193	_xlfn.AGGREGATE(7,0,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	194	_xlfn.AGGREGATE(7,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	195	_xlfn.AGGREGATE(7,0,CC1:CC6)	()	n	3.304037933599835
+aggregate_family	aggregate	196	_xlfn.AGGREGATE(7,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	197	_xlfn.AGGREGATE(7,1,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	198	_xlfn.AGGREGATE(7,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	199	_xlfn.AGGREGATE(7,1,CC1:CC6)	()	n	3.304037933599835
+aggregate_family	aggregate	200	_xlfn.AGGREGATE(7,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	201	_xlfn.AGGREGATE(7,2,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	202	_xlfn.AGGREGATE(7,2,CB1:CB6)	()	n	2.5166114784235836
+aggregate_family	aggregate	203	_xlfn.AGGREGATE(7,2,CC1:CC6)	()	n	3.304037933599835
+aggregate_family	aggregate	204	_xlfn.AGGREGATE(7,2,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	205	_xlfn.AGGREGATE(7,3,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	206	_xlfn.AGGREGATE(7,3,CB1:CB6)	()	n	2.5166114784235836
+aggregate_family	aggregate	207	_xlfn.AGGREGATE(7,3,CC1:CC6)	()	n	3.304037933599835
+aggregate_family	aggregate	208	_xlfn.AGGREGATE(7,3,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	209	_xlfn.AGGREGATE(7,4,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	210	_xlfn.AGGREGATE(7,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	211	_xlfn.AGGREGATE(7,4,CC1:CC6)	()	n	3.2093613071762426
+aggregate_family	aggregate	212	_xlfn.AGGREGATE(7,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	213	_xlfn.AGGREGATE(7,5,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	214	_xlfn.AGGREGATE(7,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	215	_xlfn.AGGREGATE(7,5,CC1:CC6)	()	n	3.2093613071762426
+aggregate_family	aggregate	216	_xlfn.AGGREGATE(7,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	217	_xlfn.AGGREGATE(7,6,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	218	_xlfn.AGGREGATE(7,6,CB1:CB6)	()	n	2.5166114784235836
+aggregate_family	aggregate	219	_xlfn.AGGREGATE(7,6,CC1:CC6)	()	n	3.2093613071762426
+aggregate_family	aggregate	220	_xlfn.AGGREGATE(7,6,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	221	_xlfn.AGGREGATE(7,7,CA1:CA8)	()	n	3.5777087639996634
+aggregate_family	aggregate	222	_xlfn.AGGREGATE(7,7,CB1:CB6)	()	n	2.5166114784235836
+aggregate_family	aggregate	223	_xlfn.AGGREGATE(7,7,CC1:CC6)	()	n	3.2093613071762426
+aggregate_family	aggregate	224	_xlfn.AGGREGATE(7,7,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	225	_xlfn.AGGREGATE(8,0,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	226	_xlfn.AGGREGATE(8,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	227	_xlfn.AGGREGATE(8,0,CC1:CC6)	()	n	2.8613807855648994
+aggregate_family	aggregate	228	_xlfn.AGGREGATE(8,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	229	_xlfn.AGGREGATE(8,1,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	230	_xlfn.AGGREGATE(8,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	231	_xlfn.AGGREGATE(8,1,CC1:CC6)	()	n	2.8613807855648994
+aggregate_family	aggregate	232	_xlfn.AGGREGATE(8,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	233	_xlfn.AGGREGATE(8,2,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	234	_xlfn.AGGREGATE(8,2,CB1:CB6)	()	n	2.0548046676563256
+aggregate_family	aggregate	235	_xlfn.AGGREGATE(8,2,CC1:CC6)	()	n	2.8613807855648994
+aggregate_family	aggregate	236	_xlfn.AGGREGATE(8,2,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	237	_xlfn.AGGREGATE(8,3,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	238	_xlfn.AGGREGATE(8,3,CB1:CB6)	()	n	2.0548046676563256
+aggregate_family	aggregate	239	_xlfn.AGGREGATE(8,3,CC1:CC6)	()	n	2.8613807855648994
+aggregate_family	aggregate	240	_xlfn.AGGREGATE(8,3,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	241	_xlfn.AGGREGATE(8,4,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	242	_xlfn.AGGREGATE(8,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	243	_xlfn.AGGREGATE(8,4,CC1:CC6)	()	n	2.9297326385411577
+aggregate_family	aggregate	244	_xlfn.AGGREGATE(8,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	245	_xlfn.AGGREGATE(8,5,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	246	_xlfn.AGGREGATE(8,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	247	_xlfn.AGGREGATE(8,5,CC1:CC6)	()	n	2.9297326385411577
+aggregate_family	aggregate	248	_xlfn.AGGREGATE(8,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	249	_xlfn.AGGREGATE(8,6,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	250	_xlfn.AGGREGATE(8,6,CB1:CB6)	()	n	2.0548046676563256
+aggregate_family	aggregate	251	_xlfn.AGGREGATE(8,6,CC1:CC6)	()	n	2.9297326385411577
+aggregate_family	aggregate	252	_xlfn.AGGREGATE(8,6,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	253	_xlfn.AGGREGATE(8,7,CA1:CA8)	()	n	3.2
+aggregate_family	aggregate	254	_xlfn.AGGREGATE(8,7,CB1:CB6)	()	n	2.0548046676563256
+aggregate_family	aggregate	255	_xlfn.AGGREGATE(8,7,CC1:CC6)	()	n	2.9297326385411577
+aggregate_family	aggregate	256	_xlfn.AGGREGATE(8,7,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	257	_xlfn.AGGREGATE(9,0,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	258	_xlfn.AGGREGATE(9,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	259	_xlfn.AGGREGATE(9,0,CC1:CC6)	()	n	17.0
+aggregate_family	aggregate	260	_xlfn.AGGREGATE(9,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	261	_xlfn.AGGREGATE(9,1,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	262	_xlfn.AGGREGATE(9,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	263	_xlfn.AGGREGATE(9,1,CC1:CC6)	()	n	17.0
+aggregate_family	aggregate	264	_xlfn.AGGREGATE(9,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	265	_xlfn.AGGREGATE(9,2,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	266	_xlfn.AGGREGATE(9,2,CB1:CB6)	()	n	16.0
+aggregate_family	aggregate	267	_xlfn.AGGREGATE(9,2,CC1:CC6)	()	n	17.0
+aggregate_family	aggregate	268	_xlfn.AGGREGATE(9,2,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	269	_xlfn.AGGREGATE(9,3,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	270	_xlfn.AGGREGATE(9,3,CB1:CB6)	()	n	16.0
+aggregate_family	aggregate	271	_xlfn.AGGREGATE(9,3,CC1:CC6)	()	n	17.0
+aggregate_family	aggregate	272	_xlfn.AGGREGATE(9,3,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	273	_xlfn.AGGREGATE(9,4,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	274	_xlfn.AGGREGATE(9,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	275	_xlfn.AGGREGATE(9,4,CC1:CC6)	()	n	33.0
+aggregate_family	aggregate	276	_xlfn.AGGREGATE(9,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	277	_xlfn.AGGREGATE(9,5,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	278	_xlfn.AGGREGATE(9,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	279	_xlfn.AGGREGATE(9,5,CC1:CC6)	()	n	33.0
+aggregate_family	aggregate	280	_xlfn.AGGREGATE(9,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	281	_xlfn.AGGREGATE(9,6,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	282	_xlfn.AGGREGATE(9,6,CB1:CB6)	()	n	16.0
+aggregate_family	aggregate	283	_xlfn.AGGREGATE(9,6,CC1:CC6)	()	n	33.0
+aggregate_family	aggregate	284	_xlfn.AGGREGATE(9,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	285	_xlfn.AGGREGATE(9,7,CA1:CA8)	()	n	24.5
+aggregate_family	aggregate	286	_xlfn.AGGREGATE(9,7,CB1:CB6)	()	n	16.0
+aggregate_family	aggregate	287	_xlfn.AGGREGATE(9,7,CC1:CC6)	()	n	33.0
+aggregate_family	aggregate	288	_xlfn.AGGREGATE(9,7,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	289	_xlfn.AGGREGATE(10,0,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	290	_xlfn.AGGREGATE(10,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	291	_xlfn.AGGREGATE(10,0,CC1:CC6)	()	n	10.916666666666666
+aggregate_family	aggregate	292	_xlfn.AGGREGATE(10,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	293	_xlfn.AGGREGATE(10,1,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	294	_xlfn.AGGREGATE(10,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	295	_xlfn.AGGREGATE(10,1,CC1:CC6)	()	n	10.916666666666666
+aggregate_family	aggregate	296	_xlfn.AGGREGATE(10,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	297	_xlfn.AGGREGATE(10,2,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	298	_xlfn.AGGREGATE(10,2,CB1:CB6)	()	n	6.333333333333336
+aggregate_family	aggregate	299	_xlfn.AGGREGATE(10,2,CC1:CC6)	()	n	10.916666666666666
+aggregate_family	aggregate	300	_xlfn.AGGREGATE(10,2,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	301	_xlfn.AGGREGATE(10,3,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	302	_xlfn.AGGREGATE(10,3,CB1:CB6)	()	n	6.333333333333336
+aggregate_family	aggregate	303	_xlfn.AGGREGATE(10,3,CC1:CC6)	()	n	10.916666666666666
+aggregate_family	aggregate	304	_xlfn.AGGREGATE(10,3,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	305	_xlfn.AGGREGATE(10,4,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	306	_xlfn.AGGREGATE(10,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	307	_xlfn.AGGREGATE(10,4,CC1:CC6)	()	n	10.3
+aggregate_family	aggregate	308	_xlfn.AGGREGATE(10,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	309	_xlfn.AGGREGATE(10,5,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	310	_xlfn.AGGREGATE(10,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	311	_xlfn.AGGREGATE(10,5,CC1:CC6)	()	n	10.3
+aggregate_family	aggregate	312	_xlfn.AGGREGATE(10,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	313	_xlfn.AGGREGATE(10,6,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	314	_xlfn.AGGREGATE(10,6,CB1:CB6)	()	n	6.333333333333336
+aggregate_family	aggregate	315	_xlfn.AGGREGATE(10,6,CC1:CC6)	()	n	10.3
+aggregate_family	aggregate	316	_xlfn.AGGREGATE(10,6,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	317	_xlfn.AGGREGATE(10,7,CA1:CA8)	()	n	12.8
+aggregate_family	aggregate	318	_xlfn.AGGREGATE(10,7,CB1:CB6)	()	n	6.333333333333336
+aggregate_family	aggregate	319	_xlfn.AGGREGATE(10,7,CC1:CC6)	()	n	10.3
+aggregate_family	aggregate	320	_xlfn.AGGREGATE(10,7,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	321	_xlfn.AGGREGATE(11,0,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	322	_xlfn.AGGREGATE(11,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	323	_xlfn.AGGREGATE(11,0,CC1:CC6)	()	n	8.1875
+aggregate_family	aggregate	324	_xlfn.AGGREGATE(11,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	325	_xlfn.AGGREGATE(11,1,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	326	_xlfn.AGGREGATE(11,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	327	_xlfn.AGGREGATE(11,1,CC1:CC6)	()	n	8.1875
+aggregate_family	aggregate	328	_xlfn.AGGREGATE(11,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	329	_xlfn.AGGREGATE(11,2,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	330	_xlfn.AGGREGATE(11,2,CB1:CB6)	()	n	4.222222222222222
+aggregate_family	aggregate	331	_xlfn.AGGREGATE(11,2,CC1:CC6)	()	n	8.1875
+aggregate_family	aggregate	332	_xlfn.AGGREGATE(11,2,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	333	_xlfn.AGGREGATE(11,3,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	334	_xlfn.AGGREGATE(11,3,CB1:CB6)	()	n	4.222222222222222
+aggregate_family	aggregate	335	_xlfn.AGGREGATE(11,3,CC1:CC6)	()	n	8.1875
+aggregate_family	aggregate	336	_xlfn.AGGREGATE(11,3,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	337	_xlfn.AGGREGATE(11,4,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	338	_xlfn.AGGREGATE(11,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	339	_xlfn.AGGREGATE(11,4,CC1:CC6)	()	n	8.583333333333334
+aggregate_family	aggregate	340	_xlfn.AGGREGATE(11,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	341	_xlfn.AGGREGATE(11,5,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	342	_xlfn.AGGREGATE(11,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	343	_xlfn.AGGREGATE(11,5,CC1:CC6)	()	n	8.583333333333334
+aggregate_family	aggregate	344	_xlfn.AGGREGATE(11,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	345	_xlfn.AGGREGATE(11,6,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	346	_xlfn.AGGREGATE(11,6,CB1:CB6)	()	n	4.222222222222222
+aggregate_family	aggregate	347	_xlfn.AGGREGATE(11,6,CC1:CC6)	()	n	8.583333333333334
+aggregate_family	aggregate	348	_xlfn.AGGREGATE(11,6,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	349	_xlfn.AGGREGATE(11,7,CA1:CA8)	()	n	10.24
+aggregate_family	aggregate	350	_xlfn.AGGREGATE(11,7,CB1:CB6)	()	n	4.222222222222222
+aggregate_family	aggregate	351	_xlfn.AGGREGATE(11,7,CC1:CC6)	()	n	8.583333333333334
+aggregate_family	aggregate	352	_xlfn.AGGREGATE(11,7,CD1:CD3)	()	e	#DIV/0!
+aggregate_family	aggregate	353	_xlfn.AGGREGATE(12,0,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	354	_xlfn.AGGREGATE(12,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	355	_xlfn.AGGREGATE(12,0,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	356	_xlfn.AGGREGATE(12,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	357	_xlfn.AGGREGATE(12,1,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	358	_xlfn.AGGREGATE(12,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	359	_xlfn.AGGREGATE(12,1,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	360	_xlfn.AGGREGATE(12,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	361	_xlfn.AGGREGATE(12,2,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	362	_xlfn.AGGREGATE(12,2,CB1:CB6)	()	n	5.0
+aggregate_family	aggregate	363	_xlfn.AGGREGATE(12,2,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	364	_xlfn.AGGREGATE(12,2,CD1:CD3)	()	e	#NUM!
+aggregate_family	aggregate	365	_xlfn.AGGREGATE(12,3,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	366	_xlfn.AGGREGATE(12,3,CB1:CB6)	()	n	5.0
+aggregate_family	aggregate	367	_xlfn.AGGREGATE(12,3,CC1:CC6)	()	n	4.0
+aggregate_family	aggregate	368	_xlfn.AGGREGATE(12,3,CD1:CD3)	()	e	#NUM!
+aggregate_family	aggregate	369	_xlfn.AGGREGATE(12,4,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	370	_xlfn.AGGREGATE(12,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	371	_xlfn.AGGREGATE(12,4,CC1:CC6)	()	n	7.0
+aggregate_family	aggregate	372	_xlfn.AGGREGATE(12,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	373	_xlfn.AGGREGATE(12,5,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	374	_xlfn.AGGREGATE(12,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	375	_xlfn.AGGREGATE(12,5,CC1:CC6)	()	n	7.0
+aggregate_family	aggregate	376	_xlfn.AGGREGATE(12,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	377	_xlfn.AGGREGATE(12,6,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	378	_xlfn.AGGREGATE(12,6,CB1:CB6)	()	n	5.0
+aggregate_family	aggregate	379	_xlfn.AGGREGATE(12,6,CC1:CC6)	()	n	7.0
+aggregate_family	aggregate	380	_xlfn.AGGREGATE(12,6,CD1:CD3)	()	e	#NUM!
+aggregate_family	aggregate	381	_xlfn.AGGREGATE(12,7,CA1:CA8)	()	n	4.0
+aggregate_family	aggregate	382	_xlfn.AGGREGATE(12,7,CB1:CB6)	()	n	5.0
+aggregate_family	aggregate	383	_xlfn.AGGREGATE(12,7,CC1:CC6)	()	n	7.0
+aggregate_family	aggregate	384	_xlfn.AGGREGATE(12,7,CD1:CD3)	()	e	#NUM!
+aggregate_family	aggregate	385	_xlfn.AGGREGATE(13,0,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	386	_xlfn.AGGREGATE(13,0,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	387	_xlfn.AGGREGATE(13,0,CC1:CC6)	()	e	#N/A
+aggregate_family	aggregate	388	_xlfn.AGGREGATE(13,0,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	389	_xlfn.AGGREGATE(13,1,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	390	_xlfn.AGGREGATE(13,1,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	391	_xlfn.AGGREGATE(13,1,CC1:CC6)	()	e	#N/A
+aggregate_family	aggregate	392	_xlfn.AGGREGATE(13,1,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	393	_xlfn.AGGREGATE(13,2,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	394	_xlfn.AGGREGATE(13,2,CB1:CB6)	()	e	#N/A
+aggregate_family	aggregate	395	_xlfn.AGGREGATE(13,2,CC1:CC6)	()	e	#N/A
+aggregate_family	aggregate	396	_xlfn.AGGREGATE(13,2,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	397	_xlfn.AGGREGATE(13,3,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	398	_xlfn.AGGREGATE(13,3,CB1:CB6)	()	e	#N/A
+aggregate_family	aggregate	399	_xlfn.AGGREGATE(13,3,CC1:CC6)	()	e	#N/A
+aggregate_family	aggregate	400	_xlfn.AGGREGATE(13,3,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	401	_xlfn.AGGREGATE(13,4,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	402	_xlfn.AGGREGATE(13,4,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	403	_xlfn.AGGREGATE(13,4,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	404	_xlfn.AGGREGATE(13,4,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	405	_xlfn.AGGREGATE(13,5,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	406	_xlfn.AGGREGATE(13,5,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	407	_xlfn.AGGREGATE(13,5,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	408	_xlfn.AGGREGATE(13,5,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	409	_xlfn.AGGREGATE(13,6,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	410	_xlfn.AGGREGATE(13,6,CB1:CB6)	()	e	#N/A
+aggregate_family	aggregate	411	_xlfn.AGGREGATE(13,6,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	412	_xlfn.AGGREGATE(13,6,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	413	_xlfn.AGGREGATE(13,7,CA1:CA8)	()	e	#N/A
+aggregate_family	aggregate	414	_xlfn.AGGREGATE(13,7,CB1:CB6)	()	e	#N/A
+aggregate_family	aggregate	415	_xlfn.AGGREGATE(13,7,CC1:CC6)	()	n	8.0
+aggregate_family	aggregate	416	_xlfn.AGGREGATE(13,7,CD1:CD3)	()	e	#N/A
+aggregate_family	aggregate	417	_xlfn.AGGREGATE(14,0,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	418	_xlfn.AGGREGATE(14,0,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	419	_xlfn.AGGREGATE(14,0,CC1:CC6,2)	()	n	6.0
+aggregate_family	aggregate	420	_xlfn.AGGREGATE(14,0,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	421	_xlfn.AGGREGATE(14,1,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	422	_xlfn.AGGREGATE(14,1,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	423	_xlfn.AGGREGATE(14,1,CC1:CC6,2)	()	n	6.0
+aggregate_family	aggregate	424	_xlfn.AGGREGATE(14,1,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	425	_xlfn.AGGREGATE(14,2,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	426	_xlfn.AGGREGATE(14,2,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	427	_xlfn.AGGREGATE(14,2,CC1:CC6,2)	()	n	6.0
+aggregate_family	aggregate	428	_xlfn.AGGREGATE(14,2,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	429	_xlfn.AGGREGATE(14,3,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	430	_xlfn.AGGREGATE(14,3,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	431	_xlfn.AGGREGATE(14,3,CC1:CC6,2)	()	n	6.0
+aggregate_family	aggregate	432	_xlfn.AGGREGATE(14,3,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	433	_xlfn.AGGREGATE(14,4,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	434	_xlfn.AGGREGATE(14,4,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	435	_xlfn.AGGREGATE(14,4,CC1:CC6,2)	()	n	8.0
+aggregate_family	aggregate	436	_xlfn.AGGREGATE(14,4,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	437	_xlfn.AGGREGATE(14,5,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	438	_xlfn.AGGREGATE(14,5,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	439	_xlfn.AGGREGATE(14,5,CC1:CC6,2)	()	n	8.0
+aggregate_family	aggregate	440	_xlfn.AGGREGATE(14,5,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	441	_xlfn.AGGREGATE(14,6,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	442	_xlfn.AGGREGATE(14,6,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	443	_xlfn.AGGREGATE(14,6,CC1:CC6,2)	()	n	8.0
+aggregate_family	aggregate	444	_xlfn.AGGREGATE(14,6,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	445	_xlfn.AGGREGATE(14,7,CA1:CA8,2)	()	n	7.0
+aggregate_family	aggregate	446	_xlfn.AGGREGATE(14,7,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	447	_xlfn.AGGREGATE(14,7,CC1:CC6,2)	()	n	8.0
+aggregate_family	aggregate	448	_xlfn.AGGREGATE(14,7,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	449	_xlfn.AGGREGATE(15,0,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	450	_xlfn.AGGREGATE(15,0,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	451	_xlfn.AGGREGATE(15,0,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	452	_xlfn.AGGREGATE(15,0,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	453	_xlfn.AGGREGATE(15,1,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	454	_xlfn.AGGREGATE(15,1,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	455	_xlfn.AGGREGATE(15,1,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	456	_xlfn.AGGREGATE(15,1,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	457	_xlfn.AGGREGATE(15,2,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	458	_xlfn.AGGREGATE(15,2,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	459	_xlfn.AGGREGATE(15,2,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	460	_xlfn.AGGREGATE(15,2,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	461	_xlfn.AGGREGATE(15,3,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	462	_xlfn.AGGREGATE(15,3,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	463	_xlfn.AGGREGATE(15,3,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	464	_xlfn.AGGREGATE(15,3,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	465	_xlfn.AGGREGATE(15,4,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	466	_xlfn.AGGREGATE(15,4,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	467	_xlfn.AGGREGATE(15,4,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	468	_xlfn.AGGREGATE(15,4,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	469	_xlfn.AGGREGATE(15,5,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	470	_xlfn.AGGREGATE(15,5,CB1:CB6,2)	()	e	#DIV/0!
+aggregate_family	aggregate	471	_xlfn.AGGREGATE(15,5,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	472	_xlfn.AGGREGATE(15,5,CD1:CD3,2)	()	e	#N/A
+aggregate_family	aggregate	473	_xlfn.AGGREGATE(15,6,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	474	_xlfn.AGGREGATE(15,6,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	475	_xlfn.AGGREGATE(15,6,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	476	_xlfn.AGGREGATE(15,6,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	477	_xlfn.AGGREGATE(15,7,CA1:CA8,2)	()	n	2.0
+aggregate_family	aggregate	478	_xlfn.AGGREGATE(15,7,CB1:CB6,2)	()	n	5.0
+aggregate_family	aggregate	479	_xlfn.AGGREGATE(15,7,CC1:CC6,2)	()	n	2.0
+aggregate_family	aggregate	480	_xlfn.AGGREGATE(15,7,CD1:CD3,2)	()	e	#NUM!
+aggregate_family	aggregate	481	_xlfn.AGGREGATE(16,0,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	482	_xlfn.AGGREGATE(16,0,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	483	_xlfn.AGGREGATE(16,0,CC1:CC6,0.3)	()	n	1.9
+aggregate_family	aggregate	484	_xlfn.AGGREGATE(16,0,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	485	_xlfn.AGGREGATE(16,1,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	486	_xlfn.AGGREGATE(16,1,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	487	_xlfn.AGGREGATE(16,1,CC1:CC6,0.3)	()	n	1.9
+aggregate_family	aggregate	488	_xlfn.AGGREGATE(16,1,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	489	_xlfn.AGGREGATE(16,2,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	490	_xlfn.AGGREGATE(16,2,CB1:CB6,0.3)	()	n	4.2
+aggregate_family	aggregate	491	_xlfn.AGGREGATE(16,2,CC1:CC6,0.3)	()	n	1.9
+aggregate_family	aggregate	492	_xlfn.AGGREGATE(16,2,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	493	_xlfn.AGGREGATE(16,3,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	494	_xlfn.AGGREGATE(16,3,CB1:CB6,0.3)	()	n	4.2
+aggregate_family	aggregate	495	_xlfn.AGGREGATE(16,3,CC1:CC6,0.3)	()	n	1.9
+aggregate_family	aggregate	496	_xlfn.AGGREGATE(16,3,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	497	_xlfn.AGGREGATE(16,4,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	498	_xlfn.AGGREGATE(16,4,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	499	_xlfn.AGGREGATE(16,4,CC1:CC6,0.3)	()	n	4.0
+aggregate_family	aggregate	500	_xlfn.AGGREGATE(16,4,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	501	_xlfn.AGGREGATE(16,5,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	502	_xlfn.AGGREGATE(16,5,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	503	_xlfn.AGGREGATE(16,5,CC1:CC6,0.3)	()	n	4.0
+aggregate_family	aggregate	504	_xlfn.AGGREGATE(16,5,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	505	_xlfn.AGGREGATE(16,6,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	506	_xlfn.AGGREGATE(16,6,CB1:CB6,0.3)	()	n	4.2
+aggregate_family	aggregate	507	_xlfn.AGGREGATE(16,6,CC1:CC6,0.3)	()	n	4.0
+aggregate_family	aggregate	508	_xlfn.AGGREGATE(16,6,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	509	_xlfn.AGGREGATE(16,7,CA1:CA8,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	510	_xlfn.AGGREGATE(16,7,CB1:CB6,0.3)	()	n	4.2
+aggregate_family	aggregate	511	_xlfn.AGGREGATE(16,7,CC1:CC6,0.3)	()	n	4.0
+aggregate_family	aggregate	512	_xlfn.AGGREGATE(16,7,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	513	_xlfn.AGGREGATE(17,0,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	514	_xlfn.AGGREGATE(17,0,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	515	_xlfn.AGGREGATE(17,0,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	516	_xlfn.AGGREGATE(17,0,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	517	_xlfn.AGGREGATE(17,1,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	518	_xlfn.AGGREGATE(17,1,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	519	_xlfn.AGGREGATE(17,1,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	520	_xlfn.AGGREGATE(17,1,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	521	_xlfn.AGGREGATE(17,2,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	522	_xlfn.AGGREGATE(17,2,CB1:CB6,1)	()	n	4.0
+aggregate_family	aggregate	523	_xlfn.AGGREGATE(17,2,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	524	_xlfn.AGGREGATE(17,2,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	525	_xlfn.AGGREGATE(17,3,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	526	_xlfn.AGGREGATE(17,3,CB1:CB6,1)	()	n	4.0
+aggregate_family	aggregate	527	_xlfn.AGGREGATE(17,3,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	528	_xlfn.AGGREGATE(17,3,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	529	_xlfn.AGGREGATE(17,4,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	530	_xlfn.AGGREGATE(17,4,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	531	_xlfn.AGGREGATE(17,4,CC1:CC6,1)	()	n	3.0
+aggregate_family	aggregate	532	_xlfn.AGGREGATE(17,4,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	533	_xlfn.AGGREGATE(17,5,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	534	_xlfn.AGGREGATE(17,5,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	535	_xlfn.AGGREGATE(17,5,CC1:CC6,1)	()	n	3.0
+aggregate_family	aggregate	536	_xlfn.AGGREGATE(17,5,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	537	_xlfn.AGGREGATE(17,6,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	538	_xlfn.AGGREGATE(17,6,CB1:CB6,1)	()	n	4.0
+aggregate_family	aggregate	539	_xlfn.AGGREGATE(17,6,CC1:CC6,1)	()	n	3.0
+aggregate_family	aggregate	540	_xlfn.AGGREGATE(17,6,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	541	_xlfn.AGGREGATE(17,7,CA1:CA8,1)	()	n	2.0
+aggregate_family	aggregate	542	_xlfn.AGGREGATE(17,7,CB1:CB6,1)	()	n	4.0
+aggregate_family	aggregate	543	_xlfn.AGGREGATE(17,7,CC1:CC6,1)	()	n	3.0
+aggregate_family	aggregate	544	_xlfn.AGGREGATE(17,7,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	545	_xlfn.AGGREGATE(18,0,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	546	_xlfn.AGGREGATE(18,0,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	547	_xlfn.AGGREGATE(18,0,CC1:CC6,0.3)	()	n	1.5
+aggregate_family	aggregate	548	_xlfn.AGGREGATE(18,0,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	549	_xlfn.AGGREGATE(18,1,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	550	_xlfn.AGGREGATE(18,1,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	551	_xlfn.AGGREGATE(18,1,CC1:CC6,0.3)	()	n	1.5
+aggregate_family	aggregate	552	_xlfn.AGGREGATE(18,1,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	553	_xlfn.AGGREGATE(18,2,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	554	_xlfn.AGGREGATE(18,2,CB1:CB6,0.3)	()	n	3.4
+aggregate_family	aggregate	555	_xlfn.AGGREGATE(18,2,CC1:CC6,0.3)	()	n	1.5
+aggregate_family	aggregate	556	_xlfn.AGGREGATE(18,2,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	557	_xlfn.AGGREGATE(18,3,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	558	_xlfn.AGGREGATE(18,3,CB1:CB6,0.3)	()	n	3.4
+aggregate_family	aggregate	559	_xlfn.AGGREGATE(18,3,CC1:CC6,0.3)	()	n	1.5
+aggregate_family	aggregate	560	_xlfn.AGGREGATE(18,3,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	561	_xlfn.AGGREGATE(18,4,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	562	_xlfn.AGGREGATE(18,4,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	563	_xlfn.AGGREGATE(18,4,CC1:CC6,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	564	_xlfn.AGGREGATE(18,4,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	565	_xlfn.AGGREGATE(18,5,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	566	_xlfn.AGGREGATE(18,5,CB1:CB6,0.3)	()	e	#DIV/0!
+aggregate_family	aggregate	567	_xlfn.AGGREGATE(18,5,CC1:CC6,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	568	_xlfn.AGGREGATE(18,5,CD1:CD3,0.3)	()	e	#N/A
+aggregate_family	aggregate	569	_xlfn.AGGREGATE(18,6,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	570	_xlfn.AGGREGATE(18,6,CB1:CB6,0.3)	()	n	3.4
+aggregate_family	aggregate	571	_xlfn.AGGREGATE(18,6,CC1:CC6,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	572	_xlfn.AGGREGATE(18,6,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	573	_xlfn.AGGREGATE(18,7,CA1:CA8,0.3)	()	n	1.9
+aggregate_family	aggregate	574	_xlfn.AGGREGATE(18,7,CB1:CB6,0.3)	()	n	3.4
+aggregate_family	aggregate	575	_xlfn.AGGREGATE(18,7,CC1:CC6,0.3)	()	n	2.4000000000000004
+aggregate_family	aggregate	576	_xlfn.AGGREGATE(18,7,CD1:CD3,0.3)	()	e	#NUM!
+aggregate_family	aggregate	577	_xlfn.AGGREGATE(19,0,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	578	_xlfn.AGGREGATE(19,0,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	579	_xlfn.AGGREGATE(19,0,CC1:CC6,1)	()	n	1.25
+aggregate_family	aggregate	580	_xlfn.AGGREGATE(19,0,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	581	_xlfn.AGGREGATE(19,1,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	582	_xlfn.AGGREGATE(19,1,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	583	_xlfn.AGGREGATE(19,1,CC1:CC6,1)	()	n	1.25
+aggregate_family	aggregate	584	_xlfn.AGGREGATE(19,1,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	585	_xlfn.AGGREGATE(19,2,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	586	_xlfn.AGGREGATE(19,2,CB1:CB6,1)	()	n	3.0
+aggregate_family	aggregate	587	_xlfn.AGGREGATE(19,2,CC1:CC6,1)	()	n	1.25
+aggregate_family	aggregate	588	_xlfn.AGGREGATE(19,2,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	589	_xlfn.AGGREGATE(19,3,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	590	_xlfn.AGGREGATE(19,3,CB1:CB6,1)	()	n	3.0
+aggregate_family	aggregate	591	_xlfn.AGGREGATE(19,3,CC1:CC6,1)	()	n	1.25
+aggregate_family	aggregate	592	_xlfn.AGGREGATE(19,3,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	593	_xlfn.AGGREGATE(19,4,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	594	_xlfn.AGGREGATE(19,4,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	595	_xlfn.AGGREGATE(19,4,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	596	_xlfn.AGGREGATE(19,4,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	597	_xlfn.AGGREGATE(19,5,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	598	_xlfn.AGGREGATE(19,5,CB1:CB6,1)	()	e	#DIV/0!
+aggregate_family	aggregate	599	_xlfn.AGGREGATE(19,5,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	600	_xlfn.AGGREGATE(19,5,CD1:CD3,1)	()	e	#N/A
+aggregate_family	aggregate	601	_xlfn.AGGREGATE(19,6,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	602	_xlfn.AGGREGATE(19,6,CB1:CB6,1)	()	n	3.0
+aggregate_family	aggregate	603	_xlfn.AGGREGATE(19,6,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	604	_xlfn.AGGREGATE(19,6,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	605	_xlfn.AGGREGATE(19,7,CA1:CA8,1)	()	n	1.75
+aggregate_family	aggregate	606	_xlfn.AGGREGATE(19,7,CB1:CB6,1)	()	n	3.0
+aggregate_family	aggregate	607	_xlfn.AGGREGATE(19,7,CC1:CC6,1)	()	n	1.75
+aggregate_family	aggregate	608	_xlfn.AGGREGATE(19,7,CD1:CD3,1)	()	e	#NUM!
+aggregate_family	aggregate	609	_xlfn.AGGREGATE(9,0,{1,2,3})	()	e	#VALUE!
+aggregate_family	aggregate	610	_xlfn.AGGREGATE(9,6,CB1:CB6*1)	()	e	#VALUE!
+aggregate_family	aggregate	611	_xlfn.AGGREGATE(9,0,CA1:CA3,CE1:CE5)	()	n	21.0
+aggregate_family	aggregate	612	_xlfn.AGGREGATE(9,6,CB1:CB6,CE1:CE5)	()	n	31.0
+aggregate_family	aggregate	613	_xlfn.AGGREGATE(9,0,5)	()	e	#VALUE!
+aggregate_family	aggregate	614	_xlfn.AGGREGATE(4,0,CE1:CE5,10)	()	e	#VALUE!
+aggregate_family	aggregate	615	_xlfn.AGGREGATE(14,6,CE1:CE5/(CE1:CE5>2),1)	()	n	5.0
+aggregate_family	aggregate	616	_xlfn.AGGREGATE(15,6,CB1:CB6/1,2)	()	n	5.0
+aggregate_family	aggregate	617	_xlfn.AGGREGATE(14,0,{4,1,8},1)	()	n	8.0
+aggregate_family	aggregate	618	_xlfn.AGGREGATE(14,6,{4,1,8}/{1,0,1},2)	()	n	4.0
+aggregate_family	aggregate	619	_xlfn.AGGREGATE(14,0,CE1:CE5,{1,2})	()	n	5.0
+aggregate_family	aggregate	620	_xlfn.AGGREGATE(16,0,CE1:CE5,{0.25,0.5})	()	n	2.0
+aggregate_family	aggregate	621	_xlfn.AGGREGATE(14,0,CE1:CE5,0)	()	e	#NUM!
+aggregate_family	aggregate	622	_xlfn.AGGREGATE(14,0,CE1:CE5,6)	()	e	#NUM!
+aggregate_family	aggregate	623	_xlfn.AGGREGATE(14,0,CE1:CE5,1.7)	()	n	4.0
+aggregate_family	aggregate	624	_xlfn.AGGREGATE(16,0,CE1:CE5,1.5)	()	e	#NUM!
+aggregate_family	aggregate	625	_xlfn.AGGREGATE(17,0,CE1:CE5,4.5)	()	n	5.0
+aggregate_family	aggregate	626	_xlfn.AGGREGATE(18,0,CE1:CE5,0)	()	e	#NUM!
+aggregate_family	aggregate	627	_xlfn.AGGREGATE(19,0,CE1:CE5,0)	()	e	#NUM!
+aggregate_family	aggregate	628	_xlfn.AGGREGATE(14,0,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	629	_xlfn.AGGREGATE(14,0,CE1:CE5,"2")	()	n	4.0
+aggregate_family	aggregate	630	_xlfn.AGGREGATE(14,0,CE1:CE5,TRUE)	()	n	5.0
+aggregate_family	aggregate	631	_xlfn.AGGREGATE(0,0,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	632	_xlfn.AGGREGATE(20,0,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	633	_xlfn.AGGREGATE(9.7,0,CE1:CE5)	()	n	15.0
+aggregate_family	aggregate	634	_xlfn.AGGREGATE(-1,0,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	635	_xlfn.AGGREGATE("9",0,CE1:CE5)	()	n	15.0
+aggregate_family	aggregate	636	_xlfn.AGGREGATE(TRUE,0,CE1:CE5)	()	n	3.0
+aggregate_family	aggregate	637	_xlfn.AGGREGATE(9,8,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	638	_xlfn.AGGREGATE(9,-1,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	639	_xlfn.AGGREGATE(9,2.5,CE1:CE5)	()	n	15.0
+aggregate_family	aggregate	640	_xlfn.AGGREGATE(9,"6",CB1:CB6)	()	n	16.0
+aggregate_family	aggregate	641	_xlfn.AGGREGATE(9,,CB1:CB6)	()	e	#DIV/0!
+aggregate_family	aggregate	642	_xlfn.AGGREGATE(9,,CC1:CC6)	()	n	17.0
+aggregate_family	aggregate	643	_xlfn.AGGREGATE(109,0,CE1:CE5)	()	e	#VALUE!
+aggregate_family	aggregate	644	_xlfn.AGGREGATE(9,0,CL1:CL5)	()	n	0.0
+aggregate_family	aggregate	645	_xlfn.AGGREGATE(1,0,CL1:CL5)	()	e	#DIV/0!
+aggregate_family	aggregate	646	_xlfn.AGGREGATE(4,6,CD1:CD3)	()	n	0.0
+aggregate_family	aggregate	647	_xlfn.AGGREGATE(#N/A,0,CE1:CE5)	()	e	#N/A
+aggregate_family	aggregate	648	_xlfn.AGGREGATE(9,#N/A,CE1:CE5)	()	e	#N/A
+aggregate_family	aggregate	649	_xlfn.AGGREGATE(14,6,CE1:CE5,#N/A)	()	e	#N/A
+aggregate_family	aggregate	650	_xlfn.AGGREGATE(9,0,CE1:CE5 CE3:CE4)	()	n	7.0
+aggregate_family	aggregate	651	_xlfn.AGGREGATE(9,0,(CE1:CE2,CE4:CE5))	()	n	12.0
+aggregate_family	aggregate	652	SUM(_xlfn.AGGREGATE(9,0,CE1:CE5),1)	()	n	16.0
+aggregate_family	percentof	653	_xlfn.PERCENTOF(CE1:CE2,CE1:CE5)	()	n	0.2
+aggregate_family	percentof	654	_xlfn.PERCENTOF(CE5,CE1:CE5)	()	n	0.3333333333333333
+aggregate_family	percentof	655	_xlfn.PERCENTOF(CA1:CA8,CA1:CA8)	()	n	1.0
+aggregate_family	percentof	656	_xlfn.PERCENTOF(CA1:CA4,CE1:CE5)	()	n	0.4
+aggregate_family	percentof	657	_xlfn.PERCENTOF(CB1:CB3,CE1:CE5)	()	e	#NUM!
+aggregate_family	percentof	658	_xlfn.PERCENTOF(CE1:CE5,CB1:CB6)	()	e	#NUM!
+aggregate_family	percentof	659	_xlfn.PERCENTOF(CE1,CL1:CL5)	()	e	#DIV/0!
+aggregate_family	percentof	660	_xlfn.PERCENTOF(0,CE1:CE5)	()	n	0.0
+aggregate_family	percentof	661	_xlfn.PERCENTOF(3,12)	()	n	0.25
+aggregate_family	percentof	662	_xlfn.PERCENTOF(-3,12)	()	n	-0.25
+aggregate_family	percentof	663	_xlfn.PERCENTOF(3,-12)	()	n	-0.25
+aggregate_family	percentof	664	_xlfn.PERCENTOF(3,0)	()	e	#DIV/0!
+aggregate_family	percentof	665	_xlfn.PERCENTOF({1,2},{1,2,3,4})	()	n	0.3
+aggregate_family	percentof	666	_xlfn.PERCENTOF("3",12)	()	n	0.25
+aggregate_family	percentof	667	_xlfn.PERCENTOF(3,"12")	()	n	0.25
+aggregate_family	percentof	668	_xlfn.PERCENTOF(TRUE,4)	()	n	0.25
+aggregate_family	percentof	669	_xlfn.PERCENTOF("x",4)	()	e	#VALUE!
+aggregate_family	percentof	670	_xlfn.PERCENTOF(CA3,CE1:CE5)	()	n	0.0
+aggregate_family	percentof	671	_xlfn.PERCENTOF(CA4,CE1:CE5)	()	n	0.0
+aggregate_family	percentof	672	_xlfn.PERCENTOF(CA5,CE1:CE5)	()	n	0.0
+aggregate_family	percentof	673	_xlfn.PERCENTOF(#N/A,4)	()	e	#N/A
+aggregate_family	percentof	674	_xlfn.PERCENTOF(1,#DIV/0!)	()	e	#DIV/0!
+aggregate_family	percentof	675	_xlfn.PERCENTOF(CE1:CE5>2,CE1:CE5)	()	e	#VALUE!
+aggregate_family	percentof	676	_xlfn.PERCENTOF(CC1:CC6,CC1:CC6)	()	n	1.0
+aggregate_family	percentof	677	_xlfn.PERCENTOF(CE1:CE2,CE1:CE5)*100	()	n	20.0
+aggregate_family	percentof	678	_xlfn.PERCENTOF(,4)	()	n	0.0
+aggregate_family	percentof	679	_xlfn.PERCENTOF(1,)	()	e	#DIV/0!
+aggregate_family	trimrange	680	ROWS(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	6.0
+aggregate_family	trimrange	681	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	4.0
+aggregate_family	trimrange	682	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,0))	()	n	10.0
+aggregate_family	trimrange	683	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,0))	()	n	4.0
+aggregate_family	trimrange	684	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,1))	()	n	8.0
+aggregate_family	trimrange	685	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,1))	()	n	4.0
+aggregate_family	trimrange	686	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,2))	()	n	8.0
+aggregate_family	trimrange	687	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,2))	()	n	4.0
+aggregate_family	trimrange	688	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,3))	()	n	6.0
+aggregate_family	trimrange	689	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,3))	()	n	4.0
+aggregate_family	trimrange	690	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,3,0))	()	n	6.0
+aggregate_family	trimrange	691	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,3,0))	()	n	5.0
+aggregate_family	trimrange	692	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,0,1))	()	n	10.0
+aggregate_family	trimrange	693	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,0,1))	()	n	4.0
+aggregate_family	trimrange	694	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,0,2))	()	n	10.0
+aggregate_family	trimrange	695	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,0,2))	()	n	5.0
+aggregate_family	trimrange	696	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,3,3))	()	n	6.0
+aggregate_family	trimrange	697	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,3,3))	()	n	4.0
+aggregate_family	trimrange	698	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,1,2))	()	n	8.0
+aggregate_family	trimrange	699	COLUMNS(_xlfn.TRIMRANGE(CF1:CJ10,1,2))	()	n	5.0
+aggregate_family	trimrange	700	ROWS(_xlfn.TRIMRANGE(CG3:CH6))	()	n	4.0
+aggregate_family	trimrange	701	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6))	()	n	2.0
+aggregate_family	trimrange	702	ROWS(_xlfn.TRIMRANGE(CG3:CH6,0))	()	n	4.0
+aggregate_family	trimrange	703	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,0))	()	n	2.0
+aggregate_family	trimrange	704	ROWS(_xlfn.TRIMRANGE(CG3:CH6,1))	()	n	4.0
+aggregate_family	trimrange	705	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,1))	()	n	2.0
+aggregate_family	trimrange	706	ROWS(_xlfn.TRIMRANGE(CG3:CH6,2))	()	n	4.0
+aggregate_family	trimrange	707	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,2))	()	n	2.0
+aggregate_family	trimrange	708	ROWS(_xlfn.TRIMRANGE(CG3:CH6,3))	()	n	4.0
+aggregate_family	trimrange	709	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,3))	()	n	2.0
+aggregate_family	trimrange	710	ROWS(_xlfn.TRIMRANGE(CG3:CH6,3,0))	()	n	4.0
+aggregate_family	trimrange	711	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,3,0))	()	n	2.0
+aggregate_family	trimrange	712	ROWS(_xlfn.TRIMRANGE(CG3:CH6,0,1))	()	n	4.0
+aggregate_family	trimrange	713	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,0,1))	()	n	2.0
+aggregate_family	trimrange	714	ROWS(_xlfn.TRIMRANGE(CG3:CH6,0,2))	()	n	4.0
+aggregate_family	trimrange	715	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,0,2))	()	n	2.0
+aggregate_family	trimrange	716	ROWS(_xlfn.TRIMRANGE(CG3:CH6,3,3))	()	n	4.0
+aggregate_family	trimrange	717	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,3,3))	()	n	2.0
+aggregate_family	trimrange	718	ROWS(_xlfn.TRIMRANGE(CG3:CH6,1,2))	()	n	4.0
+aggregate_family	trimrange	719	COLUMNS(_xlfn.TRIMRANGE(CG3:CH6,1,2))	()	n	2.0
+aggregate_family	trimrange	720	ROWS(_xlfn.TRIMRANGE(CF1:CF10))	()	e	#REF!
+aggregate_family	trimrange	721	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10))	()	e	#REF!
+aggregate_family	trimrange	722	ROWS(_xlfn.TRIMRANGE(CF1:CF10,0))	()	n	10.0
+aggregate_family	trimrange	723	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,0))	()	n	1.0
+aggregate_family	trimrange	724	ROWS(_xlfn.TRIMRANGE(CF1:CF10,1))	()	e	#REF!
+aggregate_family	trimrange	725	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,1))	()	e	#REF!
+aggregate_family	trimrange	726	ROWS(_xlfn.TRIMRANGE(CF1:CF10,2))	()	e	#REF!
+aggregate_family	trimrange	727	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,2))	()	e	#REF!
+aggregate_family	trimrange	728	ROWS(_xlfn.TRIMRANGE(CF1:CF10,3))	()	e	#REF!
+aggregate_family	trimrange	729	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,3))	()	e	#REF!
+aggregate_family	trimrange	730	ROWS(_xlfn.TRIMRANGE(CF1:CF10,3,0))	()	e	#REF!
+aggregate_family	trimrange	731	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,3,0))	()	e	#REF!
+aggregate_family	trimrange	732	ROWS(_xlfn.TRIMRANGE(CF1:CF10,0,1))	()	n	10.0
+aggregate_family	trimrange	733	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,0,1))	()	n	1.0
+aggregate_family	trimrange	734	ROWS(_xlfn.TRIMRANGE(CF1:CF10,0,2))	()	n	10.0
+aggregate_family	trimrange	735	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,0,2))	()	n	1.0
+aggregate_family	trimrange	736	ROWS(_xlfn.TRIMRANGE(CF1:CF10,3,3))	()	e	#REF!
+aggregate_family	trimrange	737	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,3,3))	()	e	#REF!
+aggregate_family	trimrange	738	ROWS(_xlfn.TRIMRANGE(CF1:CF10,1,2))	()	e	#REF!
+aggregate_family	trimrange	739	COLUMNS(_xlfn.TRIMRANGE(CF1:CF10,1,2))	()	e	#REF!
+aggregate_family	trimrange	740	ROWS(_xlfn.TRIMRANGE(CL1:CL5))	()	e	#REF!
+aggregate_family	trimrange	741	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5))	()	e	#REF!
+aggregate_family	trimrange	742	ROWS(_xlfn.TRIMRANGE(CL1:CL5,0))	()	n	5.0
+aggregate_family	trimrange	743	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,0))	()	n	1.0
+aggregate_family	trimrange	744	ROWS(_xlfn.TRIMRANGE(CL1:CL5,1))	()	e	#REF!
+aggregate_family	trimrange	745	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,1))	()	e	#REF!
+aggregate_family	trimrange	746	ROWS(_xlfn.TRIMRANGE(CL1:CL5,2))	()	e	#REF!
+aggregate_family	trimrange	747	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,2))	()	e	#REF!
+aggregate_family	trimrange	748	ROWS(_xlfn.TRIMRANGE(CL1:CL5,3))	()	e	#REF!
+aggregate_family	trimrange	749	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,3))	()	e	#REF!
+aggregate_family	trimrange	750	ROWS(_xlfn.TRIMRANGE(CL1:CL5,3,0))	()	e	#REF!
+aggregate_family	trimrange	751	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,3,0))	()	e	#REF!
+aggregate_family	trimrange	752	ROWS(_xlfn.TRIMRANGE(CL1:CL5,0,1))	()	n	5.0
+aggregate_family	trimrange	753	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,0,1))	()	n	1.0
+aggregate_family	trimrange	754	ROWS(_xlfn.TRIMRANGE(CL1:CL5,0,2))	()	n	5.0
+aggregate_family	trimrange	755	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,0,2))	()	n	1.0
+aggregate_family	trimrange	756	ROWS(_xlfn.TRIMRANGE(CL1:CL5,3,3))	()	e	#REF!
+aggregate_family	trimrange	757	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,3,3))	()	e	#REF!
+aggregate_family	trimrange	758	ROWS(_xlfn.TRIMRANGE(CL1:CL5,1,2))	()	e	#REF!
+aggregate_family	trimrange	759	COLUMNS(_xlfn.TRIMRANGE(CL1:CL5,1,2))	()	e	#REF!
+aggregate_family	trimrange	760	ROWS(_xlfn.TRIMRANGE(CF1:CH6))	()	n	4.0
+aggregate_family	trimrange	761	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6))	()	n	2.0
+aggregate_family	trimrange	762	ROWS(_xlfn.TRIMRANGE(CF1:CH6,0))	()	n	6.0
+aggregate_family	trimrange	763	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,0))	()	n	2.0
+aggregate_family	trimrange	764	ROWS(_xlfn.TRIMRANGE(CF1:CH6,1))	()	n	4.0
+aggregate_family	trimrange	765	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,1))	()	n	2.0
+aggregate_family	trimrange	766	ROWS(_xlfn.TRIMRANGE(CF1:CH6,2))	()	n	6.0
+aggregate_family	trimrange	767	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,2))	()	n	2.0
+aggregate_family	trimrange	768	ROWS(_xlfn.TRIMRANGE(CF1:CH6,3))	()	n	4.0
+aggregate_family	trimrange	769	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,3))	()	n	2.0
+aggregate_family	trimrange	770	ROWS(_xlfn.TRIMRANGE(CF1:CH6,3,0))	()	n	4.0
+aggregate_family	trimrange	771	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,3,0))	()	n	3.0
+aggregate_family	trimrange	772	ROWS(_xlfn.TRIMRANGE(CF1:CH6,0,1))	()	n	6.0
+aggregate_family	trimrange	773	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,0,1))	()	n	2.0
+aggregate_family	trimrange	774	ROWS(_xlfn.TRIMRANGE(CF1:CH6,0,2))	()	n	6.0
+aggregate_family	trimrange	775	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,0,2))	()	n	3.0
+aggregate_family	trimrange	776	ROWS(_xlfn.TRIMRANGE(CF1:CH6,3,3))	()	n	4.0
+aggregate_family	trimrange	777	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,3,3))	()	n	2.0
+aggregate_family	trimrange	778	ROWS(_xlfn.TRIMRANGE(CF1:CH6,1,2))	()	n	4.0
+aggregate_family	trimrange	779	COLUMNS(_xlfn.TRIMRANGE(CF1:CH6,1,2))	()	n	3.0
+aggregate_family	trimrange	780	ROWS(_xlfn.TRIMRANGE(CG1:CI4))	()	n	2.0
+aggregate_family	trimrange	781	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4))	()	n	2.0
+aggregate_family	trimrange	782	ROWS(_xlfn.TRIMRANGE(CG1:CI4,0))	()	n	4.0
+aggregate_family	trimrange	783	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,0))	()	n	2.0
+aggregate_family	trimrange	784	ROWS(_xlfn.TRIMRANGE(CG1:CI4,1))	()	n	2.0
+aggregate_family	trimrange	785	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,1))	()	n	2.0
+aggregate_family	trimrange	786	ROWS(_xlfn.TRIMRANGE(CG1:CI4,2))	()	n	4.0
+aggregate_family	trimrange	787	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,2))	()	n	2.0
+aggregate_family	trimrange	788	ROWS(_xlfn.TRIMRANGE(CG1:CI4,3))	()	n	2.0
+aggregate_family	trimrange	789	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,3))	()	n	2.0
+aggregate_family	trimrange	790	ROWS(_xlfn.TRIMRANGE(CG1:CI4,3,0))	()	n	2.0
+aggregate_family	trimrange	791	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,3,0))	()	n	3.0
+aggregate_family	trimrange	792	ROWS(_xlfn.TRIMRANGE(CG1:CI4,0,1))	()	n	4.0
+aggregate_family	trimrange	793	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,0,1))	()	n	3.0
+aggregate_family	trimrange	794	ROWS(_xlfn.TRIMRANGE(CG1:CI4,0,2))	()	n	4.0
+aggregate_family	trimrange	795	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,0,2))	()	n	2.0
+aggregate_family	trimrange	796	ROWS(_xlfn.TRIMRANGE(CG1:CI4,3,3))	()	n	2.0
+aggregate_family	trimrange	797	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,3,3))	()	n	2.0
+aggregate_family	trimrange	798	ROWS(_xlfn.TRIMRANGE(CG1:CI4,1,2))	()	n	2.0
+aggregate_family	trimrange	799	COLUMNS(_xlfn.TRIMRANGE(CG1:CI4,1,2))	()	n	2.0
+aggregate_family	trimrange	800	SUM(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	9.0
+aggregate_family	trimrange	801	COUNTA(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	6.0
+aggregate_family	trimrange	802	INDEX(_xlfn.TRIMRANGE(CF1:CJ10),1,1)	()	n	1.0
+aggregate_family	trimrange	803	INDEX(_xlfn.TRIMRANGE(CF1:CJ10),2,1)	()	str	'a'
+aggregate_family	trimrange	804	ROW(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	3.0
+aggregate_family	trimrange	805	COLUMN(_xlfn.TRIMRANGE(CF1:CJ10))	()	n	85.0
+aggregate_family	trimrange	806	ISREF(_xlfn.TRIMRANGE(CF1:CJ10))	()	b	True
+aggregate_family	trimrange	807	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,4))	()	e	#VALUE!
+aggregate_family	trimrange	808	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,-1))	()	e	#VALUE!
+aggregate_family	trimrange	809	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,1.5))	()	e	#VALUE!
+aggregate_family	trimrange	810	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,,2))	()	n	6.0
+aggregate_family	trimrange	811	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,"2"))	()	n	8.0
+aggregate_family	trimrange	812	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,TRUE))	()	n	8.0
+aggregate_family	trimrange	813	ROWS(_xlfn.TRIMRANGE({1,2;3,4}))	()	n	2.0
+aggregate_family	trimrange	814	ROWS(_xlfn.TRIMRANGE(5))	()	n	1.0
+aggregate_family	trimrange	815	_xlfn.TRIMRANGE(CG3)	()	n	1.0
+aggregate_family	trimrange	816	_xlfn.TRIMRANGE(CL1)	()	e	#REF!
+aggregate_family	trimrange	817	ROWS(_xlfn.TRIMRANGE(CF:CF))	()	e	#REF!
+aggregate_family	trimrange	818	COLUMNS(_xlfn.TRIMRANGE(3:3))	()	n	86.0
+aggregate_family	trimrange	819	ROWS(_xlfn.TRIMRANGE(CJ1:CJ10))	()	n	1.0
+aggregate_family	trimrange	820	ROWS(_xlfn.TRIMRANGE(CF1:CJ10,#N/A))	()	e	#N/A
+aggregate_family	trimrange	821	SUM(_xlfn.TRIMRANGE(CG3:CH6 CG4:CH10))	()	n	6.0
