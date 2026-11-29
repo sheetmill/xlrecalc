@@ -5,10 +5,12 @@
         [--corpus DIR ...] [--corpus-jobs 4] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
         [--consumer DIR ...] [--cap 5400]
 
-Run from the repository root. Every check runs on a fresh ``git archive`` of ``--rev`` in a
-folder of its own under ``OUT`` with an environment of its own, so the working tree stays free
-and what is checked is the commit. Only speed and memory need a quiet machine, so the benchmark
-runs first and alone (``--bench-rounds`` rounds of ``bench/recalc_bench.py`` and
+Run from the repository root. Every check runs on a fresh ``git archive`` of ``--rev`` in a folder
+of its own under ``OUT`` with an environment of its own, so the working tree stays free and what
+is checked is the commit. A copy is not a repository, and git is kept from finding one around it
+(``GIT_CEILING_DIRECTORIES``), so a test that lists the committed files falls back to the copy's
+own files wherever ``OUT`` is. Only speed and memory need a quiet machine, so the benchmark runs
+first and alone (``--bench-rounds`` rounds of ``bench/recalc_bench.py`` and
 ``bench/engine_bench.py`` at 1,000,000 rows, on the workbooks ``bench/gen.py`` wrote into this
 tree's ``bench/data``; 0 skips it). Then everything else starts at once, each check under a time
 cap (``--cap`` seconds), and the command waits for all of them:
@@ -118,9 +120,10 @@ def _archive(rev: str) -> bytes:
 
 
 def _env(folder: Path, **extra: str) -> dict[str, str]:
-    """The environment for ``uv`` in a copy: its own project environment."""
+    """The environment for ``uv`` in a copy: its own project environment, and git kept inside it."""
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
     env["UV_PROJECT_ENVIRONMENT"] = str(folder / ".venv")
+    env["GIT_CEILING_DIRECTORIES"] = str(folder.parent)
     env.update(extra)
     return env
 
@@ -151,7 +154,11 @@ def build(ctx: Context, check: Check) -> int:
     uv = shutil.which("uv")
     if uv is None:
         raise SystemExit("uv is not on PATH")
-    env = {"HOME": os.environ["HOME"], "PATH": f"{Path(uv).parent}:/usr/bin:/bin"}
+    env = {
+        "HOME": os.environ["HOME"],
+        "PATH": f"{Path(uv).parent}:/usr/bin:/bin",
+        "GIT_CEILING_DIRECTORIES": str(t.parent),
+    }
     script = (
         'echo "ruff on PATH: [$(command -v ruff)]" && test -z "$(command -v ruff)" && '
         "uv build -q && uvx -q twine check --strict dist/* && "
