@@ -11,6 +11,7 @@ import datetime as dt
 import math
 import re
 from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
@@ -267,19 +268,36 @@ class Formula:
         Raises:
             UnsupportedError: It uses a function or form this package does not compute.
         """
+        row, col = self._origin if at is None else _position(at)
+        # The engine that compiled the template runs it: its operators read that engine's
+        # position. Its cells and names are this call's alone.
+        with self._prepared(values, resolver, names, date1904, now) as run:
+            return run(row, col)
+
+    @contextmanager
+    def _prepared(
+        self,
+        values: Mapping[str, Any] | None,
+        resolver: Resolver | None,
+        names: Mapping[str, Any] | None,
+        date1904: bool,
+        now: dt.datetime | None,
+    ) -> Iterator[Callable[[int, int], Any]]:
+        """Its engine loaded once with these values, yielding a run at a 0-based (row, col).
+
+        Each box is asked of the resolver once for every run inside (``_AdHoc.resolve``); the
+        cells and names are cleared on leaving.
+        """
         if self.unsupported:
             raise UnsupportedError(
                 "not computed by this package: " + ", ".join(sorted(self.unsupported))
             )
-        row, col = self._origin if at is None else _position(at)
-        # The engine that compiled the template runs it: its operators read that engine's
-        # position. Its cells and names are this call's alone.
         engine = self._engine
         engine.date1904 = date1904
         engine.set_clock(now)
         engine.prepare(values or {}, resolver, names or {})
         try:
-            return engine.run(self._template, row, col, self.legacy)
+            yield lambda row, col: engine.run(self._template, row, col, self.legacy)
         finally:
             engine.prepare({}, None, {})
 
@@ -332,7 +350,8 @@ class _AdHoc(Engine):
         self.own = sheet
         self.add_sheet(sheet if sheet is not None else _OWN)
         self._resolver: Resolver | None = None
-        self._resolved: dict[int, list[tuple[int, int, int, int]]] = {}
+        self._resolved: dict[int, list[tuple[int, int, int, int]]] = {}  # boxes of many cells
+        self._resolved_cells: set[tuple[int, int, int]] = set()  # (sheet, row, col) asked alone
         self._given: set[tuple[int, int]] = set()  # (sheet, key) of cells the mapping gave
         self.cells = _Resolving(self)
         # No formula cells to evaluate: what OFFSET and INDIRECT read is resolved the same way.
@@ -351,6 +370,7 @@ class _AdHoc(Engine):
         for s in self.sheets:
             s.values.clear()
         self._resolved.clear()
+        self._resolved_cells.clear()
         self._given.clear()
         if self.names:
             self.names.clear()
@@ -404,11 +424,17 @@ class _AdHoc(Engine):
         """Ask the resolver for a box once, unless an earlier box covered it."""
         if self._resolver is None:
             return
+        single = r1 == r2 and c1 == c2
+        if single and (sheet, r1, c1) in self._resolved_cells:
+            return
         done = self._resolved.setdefault(sheet, [])
         for a1, b1, a2, b2 in done:
             if a1 <= r1 and r2 <= a2 and b1 <= c1 and c2 <= b2:
                 return
-        done.append((r1, c1, r2, c2))
+        if single:  # a set, so a call over many cells stays linear (applies_many)
+            self._resolved_cells.add((sheet, r1, c1))
+        else:
+            done.append((r1, c1, r2, c2))
         name = self.sheets[sheet].name
         ref = Reference(None if sheet == 0 else name, r1 + 1, c1 + 1, r2 + 1, c2 + 1)
         value = self._resolver(ref)

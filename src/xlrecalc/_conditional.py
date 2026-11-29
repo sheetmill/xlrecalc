@@ -19,7 +19,8 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from contextlib import ExitStack
 from typing import Any
 
 import xlformat
@@ -453,11 +454,7 @@ class ConditionalFormula:
             TypeError: It is a stop (made with :meth:`cfvo`): ask its :meth:`value`.
             UnsupportedError: The formula uses a function or form this package does not compute.
         """
-        if self._stop:
-            raise TypeError("applies() is a rule's; ask a stop (ConditionalFormula.cfvo) value()")
-        row, col = _cell(at)
-        if not any(r1 <= row <= r2 and c1 <= col <= c2 for r1, c1, r2, c2 in self._areas):
-            raise ValueError(f"{at} is not in the range {self.sqref}")
+        self._position(at)
 
         def result(formula: Formula) -> Any:
             got = formula.evaluate(
@@ -465,6 +462,71 @@ class ConditionalFormula:
             )
             return _first(got)
 
+        return self._decide(result)
+
+    def applies_many(
+        self,
+        cells: Iterable[str],
+        values: Mapping[str, Any] | None = None,
+        *,
+        resolver: Resolver | None = None,
+        names: Mapping[str, Any] | None = None,
+        date1904: bool = False,
+        now: dt.datetime | None = None,
+    ) -> list[bool]:
+        """:meth:`applies` for each of ``cells``, in order: one ``bool`` a cell.
+
+        The same answers as asking :meth:`applies` cell by cell, at the cost of one: the given
+        values are loaded once, each range the formula reads is asked of ``resolver`` once for
+        the whole call, and the clock is read once, so every cell sees one moment, as one
+        calculation in Excel does (capture ``clock_marks``). The values and the resolver's
+        answers must not change during the call.
+
+        Args:
+            cells: The cells (``"D3"``), each one of the range's.
+            values: As :meth:`applies` takes them.
+            resolver: As :meth:`applies` takes it.
+            names: As :meth:`applies` takes them.
+            date1904: The 1904 date system.
+            now: The clock, as :meth:`applies` takes it; ``None`` reads the system's once.
+
+        Raises:
+            ValueError: A cell is not one of the range's.
+            TypeError: It is a stop (made with :meth:`cfvo`).
+            UnsupportedError: The formula uses a function or form this package does not compute.
+        """
+        if self._stop:
+            raise TypeError(
+                "applies_many() is a rule's; ask a stop (ConditionalFormula.cfvo) value()"
+            )
+        positions = [self._position(at) for at in cells]
+        moment = dt.datetime.now() if now is None else now
+        formulas = [*self._formulas, *((self._own,) if self._own is not None else ())]
+        with ExitStack() as stack:
+            runners = {
+                id(f): stack.enter_context(f._prepared(values, resolver, names, date1904, moment))
+                for f in formulas
+            }
+            out = []
+            for row, col in positions:
+
+                def result(formula: Formula, row: int = row, col: int = col) -> Any:
+                    return _first(runners[id(formula)](row - 1, col - 1))
+
+                out.append(self._decide(result))
+            return out
+
+    def _position(self, at: str) -> tuple[int, int]:
+        """``at`` as (row, column) from 1, checked against the range."""
+        if self._stop:
+            raise TypeError("applies() is a rule's; ask a stop (ConditionalFormula.cfvo) value()")
+        row, col = _cell(at)
+        if not any(r1 <= row <= r2 and c1 <= col <= c2 for r1, c1, r2, c2 in self._areas):
+            raise ValueError(f"{at} is not in the range {self.sqref}")
+        return row, col
+
+    def _decide(self, result: Callable[[Formula], Any]) -> bool:
+        """Whether the format applies, given each formula's top-left result at the cell."""
         if self._own is None:
             got = result(self._formulas[0])
             if isinstance(got, ErrorValue):

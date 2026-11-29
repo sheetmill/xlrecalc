@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stored formula (not their `text`), an error result showing no format but under
   `notContainsBlanks`, which shows it; `timePeriod` follows its period alone, by the clock
   `applies` is given (capture `cf_rule_types`).
+- **`ConditionalFormula.applies_many(cells, ...)`**: `applies` for many cells, one `bool` each,
+  in order, loading the values and asking the resolver for each range once for the whole call,
+  with one clock reading. A rule reading a 2,000-cell range over 2,000 cells asks the resolver
+  twice instead of 4,000 times.
 - **`ConditionalFormula.cfvo(text, sqref=...).value(...)`**: a color scale's, data bar's or icon
   set's stop given by a formula, evaluated once a rule at A1, its relative references measured
   from the rule's anchor and wrapping at the sheet's edges (capture `cf_cfvo`).

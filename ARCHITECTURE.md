@@ -1566,6 +1566,7 @@ f.references, f.names, f.functions, f.unsupported, f.volatile
 rule = xlrecalc.ConditionalFormula.parse("A2>2", sqref="D2:D3 B4:C5", sheet="Data")
 rule.anchor                                  # "B2": the corner of the box around the areas
 rule.applies("D3", resolver=cells)           # True where Excel shows the rule's format
+rule.applies_many(["D2", "D3"], resolver=cells)  # [False, True]: the same, loaded once
 xlrecalc.ConditionalFormula.cell_is("between", ["$Z$1", "10"], sqref="A1:A5")
 xlrecalc.ConditionalFormula.from_rule("timePeriod", sqref="A1:A9", time_period="lastWeek")
 xlrecalc.ConditionalFormula.cfvo("$A$1", sqref="B2:K2").value(values)  # a scale's stop: 500.0
@@ -1623,8 +1624,11 @@ constant or a structured reference makes Excel offer to repair the file, so `par
 cell, by Excel's comparison (§4.3), for every operator and for text, logicals and blanks against
 number and text bounds; `between` and `notBetween` take their bounds in either order. A reference to
 another sheet works, directly, through a name and in Excel 2010's extension, and a volatile function
-in a rule recalculates no cell on opening, so `RecalcCheck` reads no rule. Tests:
-`tests/test_cf_rules.py` replays every case through the class.
+in a rule recalculates no cell on opening, so `RecalcCheck` reads no rule. `applies_many` gives
+`applies`'s answers over many cells at the cost of one load: the values once, each box asked of the
+resolver once for the call (single cells kept in a set, so the check stays linear), the clock read
+once. Tests: `tests/test_cf_rules.py` replays every case through the class,
+`tests/test_applies_many.py` every rule both ways.
 
 **The rule types, a scale's stops, and Excel's order and equality** (`ConditionalFormula.from_rule`,
 `ConditionalFormula.cfvo`, `_ordering.py`; captures `cf_rule_types`, `cf_cfvo`, `cf_duplicates`,
