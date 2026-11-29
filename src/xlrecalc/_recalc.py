@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import os
 
 import xlformat
@@ -29,6 +30,7 @@ def recalculate(
     full: bool | None = None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    now: dt.datetime | None = None,
 ) -> Report:
     """Recalculate a workbook and write the results into the file as its cached values.
 
@@ -67,6 +69,9 @@ def recalculate(
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
+            ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
+            default the system's local time, read once a calculation.
 
     Returns:
         What could not be done: unsupported functions, uncomputed cells (whose cached values
@@ -90,6 +95,7 @@ def recalculate(
         saving=True,
         platform=name,
         regional_settings=regional,
+        now=now,
     )
     engine.recalculate(full=mode == "always")
     engine.save_run()  # an opening, then a save: Excel's saved copy (§7.2)

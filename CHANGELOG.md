@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **One clock, `now=`,** on `load`, `recalculate`, `evaluate`, `Formula.evaluate` and
+  `ConditionalFormula.applies`, and the read-only `Workbook.now`: a `datetime` in local time, as
+  Excel reads it. `NOW()` is that moment, `TODAY()` its date, and a date text without a year
+  (`"3/4"`) takes its year. By default (`None`) the system's local time, now read once a
+  calculation, so every `NOW()` in one calculation holds one moment, as in Excel (capture
+  `clock_marks`); it was read at each call. A `date` is refused (`TypeError`): `NOW()` needs a time.
 - The `clock_marks` capture (8 rows, Excel for Mac and Excel for Windows, which agree): Excel marks
   a blocked dynamic array's anchor `ca="1" aca="1"` and a cell depending on it `ca="1"`, and no
   other cell around the arrays; and every `NOW()` in one calculation holds one moment.

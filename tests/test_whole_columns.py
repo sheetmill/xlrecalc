@@ -14,6 +14,8 @@ each formula more than once. Every row is compared here instead, on the row it w
 
 from __future__ import annotations
 
+import datetime as dt
+
 import pytest
 
 from tests.captures import Row, load
@@ -34,7 +36,9 @@ WHOLE_COLUMN_AB = (
 def _wrong(rows: dict[int, Row], platform: str = "mac") -> list[tuple[str, object, object]]:
     """Each row computed on its own captured row beside the suite's data; those Excel differs on."""
     suite = load("whole_columns")
-    engine = Engine(Quirks.EXCEL, today=suite.captured, platform=platform)  # type: ignore[arg-type]
+    engine = Engine(
+        Quirks.EXCEL, now=dt.datetime.combine(suite.captured, dt.time(12)), platform=platform
+    )  # type: ignore[arg-type]
     s = engine.add_sheet("cases")
     for ref, value in suite.fixed.items():
         r, c = cell_axes(ref, 0, 0)

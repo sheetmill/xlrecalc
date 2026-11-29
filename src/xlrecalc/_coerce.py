@@ -40,6 +40,11 @@ class Context(Protocol):
     quirks: Quirks
     date1904: bool
     today: dt.date
+
+    def clock(self) -> dt.datetime:
+        """The moment of the calculation, as ``NOW`` and ``TODAY`` see it."""
+        ...
+
     platform: PlatformName
     regional_settings: xlformat.RegionalSettings
     sheet: int

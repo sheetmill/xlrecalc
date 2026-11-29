@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import datetime as dt
 import io
 import math
 import os
@@ -141,6 +142,14 @@ class Workbook:
     def platform(self) -> PlatformName:
         """Which Excel computes the workbook, ``"mac"`` or ``"windows"``, as it was loaded."""
         return self._engine.platform
+
+    @property
+    def now(self) -> dt.datetime | None:
+        """The clock the workbook was loaded with, a fixed moment or ``None`` for local time.
+
+        It governs ``NOW``, ``TODAY`` and the year of a date text without one.
+        """
+        return self._engine.now
 
     @property
     def regional_settings(self) -> xlformat.RegionalSettings:
@@ -591,6 +600,7 @@ def load(
     trust_cached: bool | None = None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    now: dt.datetime | None = None,
 ) -> Workbook:
     """Read an xlsx workbook.
 
@@ -619,6 +629,9 @@ def load(
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
+            ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
+            default the system's local time, read once a calculation.
 
     Raises:
         PackageError: The file is not a readable xlsx package.
@@ -635,6 +648,7 @@ def load(
         recalc_on_load=mode,
         platform=name,
         regional_settings=regional,
+        now=now,
     )
     return Workbook(engine, source, limits)
 

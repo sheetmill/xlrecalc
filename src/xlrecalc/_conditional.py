@@ -14,6 +14,7 @@ Excel's rules, from capture ``cf_rules`` (Excel 16.115 for Mac, ARCHITECTURE.md 
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -217,6 +218,7 @@ class ConditionalFormula:
         resolver: Resolver | None = None,
         names: Mapping[str, Any] | None = None,
         date1904: bool = False,
+        now: dt.datetime | None = None,
     ) -> bool:
         """Whether Excel shows the rule's format in a cell of its range.
 
@@ -232,6 +234,7 @@ class ConditionalFormula:
             resolver: As :func:`evaluate` takes it.
             names: As :func:`evaluate` takes them.
             date1904: The 1904 date system.
+            now: The clock, as :func:`evaluate` takes it.
 
         Raises:
             ValueError: ``at`` is not a cell of the range.
@@ -242,7 +245,9 @@ class ConditionalFormula:
             raise ValueError(f"{at} is not in the range {self.sqref}")
 
         def result(formula: Formula) -> Any:
-            got = formula.evaluate(values, resolver=resolver, at=at, names=names, date1904=date1904)
+            got = formula.evaluate(
+                values, resolver=resolver, at=at, names=names, date1904=date1904, now=now
+            )
             return _first(got)
 
         if self._own is None:

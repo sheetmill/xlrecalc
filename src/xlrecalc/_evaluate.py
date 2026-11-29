@@ -7,6 +7,7 @@ a conditional format's formula may read the cell it applies to.
 
 from __future__ import annotations
 
+import datetime as dt
 import math
 import re
 from collections.abc import Callable, Iterator, Mapping, Sequence
@@ -89,6 +90,7 @@ def evaluate(
     date1904: bool = False,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    now: dt.datetime | None = None,
 ) -> Any:
     """Evaluate one formula outside a workbook, as Excel would in a cell.
 
@@ -109,6 +111,9 @@ def evaluate(
             ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
+            ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
+            default the system's local time.
 
     Returns:
         The value a cell would show: a number, text, logical or :class:`ErrorValue`, or for a
@@ -127,7 +132,7 @@ def evaluate(
         platform=platform,
         regional_settings=regional_settings,
     )
-    return parsed.evaluate(values, resolver=resolver, names=names, date1904=date1904)
+    return parsed.evaluate(values, resolver=resolver, names=names, date1904=date1904, now=now)
 
 
 class Formula:
@@ -255,6 +260,7 @@ class Formula:
         at: str | None = None,
         names: Mapping[str, Any] | None = None,
         date1904: bool = False,
+        now: dt.datetime | None = None,
     ) -> Any:
         """Its value at ``at`` (default its origin); see :func:`evaluate`.
 
@@ -270,6 +276,7 @@ class Formula:
         # position. Its cells and names are this call's alone.
         engine = self._engine
         engine.date1904 = date1904
+        engine.set_clock(now)
         engine.prepare(values or {}, resolver, names or {})
         try:
             return engine.run(self._template, row, col, self.legacy)

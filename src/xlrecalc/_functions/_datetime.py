@@ -141,14 +141,14 @@ def _now_serial(ctx: Context, now: dt.datetime) -> float:
 
 @function("TODAY", volatile=True, category=D)
 def TODAY(ctx: Context) -> float:
-    """Today's serial."""
-    return float(math.floor(_now_serial(ctx, dt.datetime.now())))
+    """Today's serial, from the calculation's clock."""
+    return float(math.floor(_now_serial(ctx, ctx.clock())))
 
 
 @function("NOW", volatile=True, category=D)
 def NOW(ctx: Context) -> float:
     """The serial of this moment, in local time."""
-    return _now_serial(ctx, dt.datetime.now())
+    return _now_serial(ctx, ctx.clock())
 
 
 def _text_date_time(text: Any, ctx: Context) -> float | ErrorValue:

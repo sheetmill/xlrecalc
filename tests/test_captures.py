@@ -10,6 +10,7 @@ silently; known deviations need a reason.
 from __future__ import annotations
 
 import dataclasses
+import datetime as dt
 import functools
 import math
 import platform
@@ -1107,7 +1108,12 @@ def _input(value: Value) -> Value:
 
 
 def run(suite: Suite, platform: PlatformName = "mac") -> tuple[Engine, int]:
-    engine = Engine(Quirks.EXCEL, date1904=suite.date1904, today=suite.captured, platform=platform)
+    engine = Engine(
+        Quirks.EXCEL,
+        date1904=suite.date1904,
+        now=dt.datetime.combine(suite.captured, dt.time(12)),
+        platform=platform,
+    )
     s = engine.add_sheet("cases")
     sheets = {"": s}
     for ref in suite.fixed:  # "S1!A1": a cell of another sheet, added after "cases" in order

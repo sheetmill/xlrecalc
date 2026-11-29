@@ -199,7 +199,7 @@ class Engine:
         self,
         quirks: Quirks | None = None,
         date1904: bool = False,
-        today: dt.date | None = None,
+        now: dt.datetime | None = None,
         max_array_cells: int | None = 10_485_760,
         iterate: bool = False,
         iterate_count: int = 100,
@@ -249,7 +249,7 @@ class Engine:
         self.reference_array: Any = None
         """An array of references made while the current cell is evaluated."""
         self.date1904 = date1904
-        self.today = today or dt.date.today()
+        self.set_clock(now)
         self.sheets: list[Sheet] = []
         self._sheet_index: dict[str, int] = {}
         self.templates: list[Template] = []
@@ -1062,6 +1062,26 @@ class Engine:
         self._unclosed.clear()
         self._spill_due = True
 
+    def set_clock(self, now: dt.datetime | None) -> None:
+        """Fix the clock at ``now``, or (``None``) follow the system's local time."""
+        if now is not None and not isinstance(now, dt.datetime):
+            raise TypeError(f"now is a datetime, not {type(now).__name__}: {now!r}")
+        self.now = now
+        """The clock: a fixed moment, or ``None`` for the system's local time."""
+        self._moment = now
+        self.today = (now or dt.datetime.now()).date()
+        """The date a date text without a year takes its year from."""
+
+    def clock(self) -> dt.datetime:
+        """The moment of this calculation, as ``NOW`` and ``TODAY`` see it.
+
+        The fixed ``now``, or the system's local time read once a calculation: every ``NOW`` in
+        one calculation holds one moment in Excel (capture ``clock_marks``).
+        """
+        if self._moment is None:
+            self._moment = dt.datetime.now()
+        return self._moment
+
     def recalculate(
         self,
         full: bool = False,
@@ -1265,6 +1285,8 @@ class Engine:
             self._reconsider_kept()
         if self._changed and (self._absent or self._held_back):
             self._held_back = self._out_of_date()
+        if self._changed:
+            self._moment = self.now  # a new calculation reads the clock again
         self._changed = False
         if self._unclosed and len(self.stale) < self.formula_count():
             reached = self.dependents(self._unclosed)
