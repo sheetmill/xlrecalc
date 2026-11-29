@@ -36,6 +36,7 @@ def test_there_is_a_windows_capture() -> None:
         "bare_names.tsv",
         "bessel_family.tsv",
         "bonds.tsv",
+        "bonds_more.tsv",
         "cancellation.tsv",
         "cf_cfvo.tsv",
         "cf_duplicates.tsv",

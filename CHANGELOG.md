@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads as a number is the number, a legacy error's text in its own case is the error, a text
   holding a wildcard counts what its pattern matches, errors are one by their text (capture
   `cf_duplicates`). Both take an error as `ErrorValue` or as xlformat's `ExcelError`.
+- **`ACCRINTM`, `PRICEMAT`, `YIELDMAT`, `AMORLINC`, `AMORDEGRC` and `EUROCONVERT`**, matching
+  Excel bit for bit on every row of the new `bonds_more` capture (627 rows, Excel for Mac and Excel
+  for Windows, which agree). `EUROCONVERT` is `#NAME?`, as Excel gives it without the Euro
+  Currency Tools add-in. `ACCRINT` and the four `ODD*` functions are captured there and not yet
+  computed.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

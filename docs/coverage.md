@@ -13,21 +13,21 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-461 implemented, 17 partial, 45 absent.
+466 implemented, 17 partial, 40 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
 | `ABS` | math | implemented | 18 | 18 | 0 |  |  |
 | `ACCRINT` | | absent | | | | | |
-| `ACCRINTM` | | absent | | | | | |
+| `ACCRINTM` | financial | implemented | 34 | 34 | 0 |  |  |
 | `ACOS` | math | implemented | 31 | 31 | 0 | 4 ulps |  |
 | `ACOSH` | math | implemented | 31 | 31 | 0 | 4 ulps |  |
 | `ACOT` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `ACOTH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `ADDRESS` | lookup and reference | implemented | 152 | 152 | 0 |  |  |
 | `AGGREGATE` | | absent | | | | | |
-| `AMORDEGRC` | | absent | | | | | |
-| `AMORLINC` | | absent | | | | | |
+| `AMORDEGRC` | financial | implemented | 71 | 71 | 0 |  |  |
+| `AMORLINC` | financial | implemented | 71 | 71 | 0 |  |  |
 | `ANCHORARRAY` | lookup and reference | implemented | 0 | 0 | 0 |  |  |
 | `AND` | logical | implemented | 28 | 28 | 0 |  |  |
 | `ARABIC` | math | implemented | 45 | 45 | 0 |  |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 709 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 714 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 648 | 0 |  |  |
+| `IFERROR` | logical | implemented | 678 | 653 | 0 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -274,7 +274,7 @@ platform.
 | `IRR` | financial | implemented | 197 | 169 | 28 | 1e-09 relative |  |
 | `ISBLANK` | information | implemented | 38 | 38 | 0 |  |  |
 | `ISERR` | information | implemented | 25 | 25 | 0 |  |  |
-| `ISERROR` | information | implemented | 31 | 31 | 0 |  |  |
+| `ISERROR` | information | implemented | 32 | 32 | 0 |  |  |
 | `ISEVEN` | information | implemented | 59 | 59 | 0 |  |  |
 | `ISFORMULA` | information | implemented | 26 | 26 | 0 |  |  |
 | `ISLOGICAL` | information | implemented | 20 | 20 | 0 |  |  |
@@ -387,7 +387,7 @@ platform.
 | `PPMT` | financial | implemented | 82 | 82 | 0 | 4 ulps |  |
 | `PRICE` | financial | implemented | 123 | 121 | 2 | 8 ulps |  |
 | `PRICEDISC` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
-| `PRICEMAT` | | absent | | | | | |
+| `PRICEMAT` | financial | implemented | 55 | 55 | 0 |  |  |
 | `PROB` | statistical | implemented | 102 | 102 | 0 |  |  |
 | `PRODUCT` | math | implemented | 20 | 20 | 0 |  |  |
 | `PROPER` | text | implemented | 29 | 29 | 0 |  |  |
@@ -537,6 +537,6 @@ platform.
 | `YEARFRAC` | date and time | implemented | 995 | 995 | 0 |  |  |
 | `YIELD` | financial | implemented | 124 | 123 | 1 | 1e-09 relative |  |
 | `YIELDDISC` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
-| `YIELDMAT` | | absent | | | | | |
+| `YIELDMAT` | financial | implemented | 55 | 55 | 0 |  |  |
 | `Z.TEST` | statistical | implemented | 74 | 74 | 0 | 1e-12 relative |  |
 | `ZTEST` | statistical | implemented | 73 | 73 | 0 | 1e-12 relative |  |

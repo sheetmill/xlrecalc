@@ -304,13 +304,13 @@
 #    "format": 1,
 #    "inputs": {
 #     "empty_args.xlsx": {
-#      "bytes": 20128,
-#      "sha256": "8eaf8e176525fc21bac105dc00b58e455fbf5e9b50e0c8a52078d28416a91a01"
+#      "bytes": 20527,
+#      "sha256": "a801fd2e592572def959bd72990c8141af01d056758a2185674c975736db8f29"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261125-123028-empty-args",
-#    "manifest_sha256": "bf70d3365e51e0003b406ef343f48be560346613283dd797774a634a2629c67b",
-#    "runner_version": "0.1.28"
+#    "job_id": "xlrecalc-20261129-132656-empty-args",
+#    "manifest_sha256": "0c69ff8487ec5c285e17172fadbc09b015e7d3db5aff95125ae83b94d7890403",
+#    "runner_version": "0.1.40"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
 empty_args	abs	1	ABS(2)	()	n	2.0
@@ -1510,12 +1510,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	4.908653336337197
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	3.2548973327695956
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.3297173914128855
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.10029637117936407
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.6312636341425717
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.6195156642168842
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.22046069851742267
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.16166021706772282
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1873,3 +1873,40 @@ empty_args	growth	1557	GROWTH($AA$1:$AA$4,$AA$1:$AA$4,$AA$1:$AA$4,)	()	n	1.31950
 empty_args	growth	1558	GROWTH($AA$1:$AA$4,,,)	()	n	1.0
 empty_args	growth	1559	GROWTH($AA$1:$AA$4,)	()	n	1.0
 empty_args	growth	1560	GROWTH($AA$1:$AA$4,,$AA$1:$AA$4)	()	n	1.0
+empty_args	accrintm	1561	ACCRINTM(44927,45000,0.05,1000,0)	()	n	10.277777777777777
+empty_args	accrintm	1562	ACCRINTM(,45000,0.05,1000,0)	()	e	#N/A
+empty_args	accrintm	1563	ACCRINTM(44927,,0.05,1000,0)	()	e	#N/A
+empty_args	accrintm	1564	ACCRINTM(44927,45000,,1000,0)	()	e	#N/A
+empty_args	accrintm	1565	ACCRINTM(44927,45000,0.05,,0)	()	n	10.277777777777777
+empty_args	accrintm	1566	ACCRINTM(44927,45000,0.05,1000,)	()	n	10.277777777777777
+empty_args	accrintm	1567	ACCRINTM(44927,45000,0.05,,)	()	n	10.277777777777777
+empty_args	pricemat	1568	PRICEMAT(45000,45233,44873,0.0625,0.061,0)	()	n	100.00945364011112
+empty_args	pricemat	1569	PRICEMAT(,45233,44873,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1570	PRICEMAT(45000,,44873,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1571	PRICEMAT(45000,45233,,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1572	PRICEMAT(45000,45233,44873,,0.061,0)	()	e	#N/A
+empty_args	pricemat	1573	PRICEMAT(45000,45233,44873,0.0625,,0)	()	e	#N/A
+empty_args	pricemat	1574	PRICEMAT(45000,45233,44873,0.0625,0.061,)	()	n	100.00945364011112
+empty_args	yieldmat	1575	YIELDMAT(45000,45233,44873,0.0625,100.0123,0)	()	n	0.06095433369153867
+empty_args	yieldmat	1576	YIELDMAT(,45233,44873,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1577	YIELDMAT(45000,,44873,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1578	YIELDMAT(45000,45233,,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1579	YIELDMAT(45000,45233,44873,,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1580	YIELDMAT(45000,45233,44873,0.0625,,0)	()	e	#N/A
+empty_args	yieldmat	1581	YIELDMAT(45000,45233,44873,0.0625,100.0123,)	()	n	0.06095433369153867
+empty_args	amorlinc	1582	AMORLINC(2400,39679,39813,300,1,0.15,1)	()	n	360.0
+empty_args	amorlinc	1583	AMORLINC(,39679,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1584	AMORLINC(2400,,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1585	AMORLINC(2400,39679,,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1586	AMORLINC(2400,39679,39813,,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1587	AMORLINC(2400,39679,39813,300,,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1588	AMORLINC(2400,39679,39813,300,1,,1)	()	e	#N/A
+empty_args	amorlinc	1589	AMORLINC(2400,39679,39813,300,1,0.15,)	()	n	360.0
+empty_args	amordegrc	1590	AMORDEGRC(2400,39679,39813,300,1,0.15,1)	()	n	776.0
+empty_args	amordegrc	1591	AMORDEGRC(,39679,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1592	AMORDEGRC(2400,,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1593	AMORDEGRC(2400,39679,,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1594	AMORDEGRC(2400,39679,39813,,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1595	AMORDEGRC(2400,39679,39813,300,,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1596	AMORDEGRC(2400,39679,39813,300,1,,1)	()	e	#N/A
+empty_args	amordegrc	1597	AMORDEGRC(2400,39679,39813,300,1,0.15,)	()	n	776.0

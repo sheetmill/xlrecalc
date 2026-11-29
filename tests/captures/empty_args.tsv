@@ -2,13 +2,15 @@
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
 # date_system: 1900
-# captured: 2026-11-25
+# captured: 2026-11-29
 # generator: capture/suites.py:empty_args
 # method: openpyxl writes the formula in column A and the inputs in B onward (floats as
 #   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
 #   and type of A are read from the copy's XML (n: number, str: text, b: logical,
-#   e: error); inputs and expected_repr are Python repr, with ErrorValue('#N/A') for an
-#   error input and FormulaInput('=""') for an input cell holding that formula
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
 # fixed: {'AA1': 1.0, 'AA2': 2.0, 'AA3': 4.0, 'AA4': 8.0, 'AB1': 3.0, 'AB2': 5.0, 'AB3': 6.0, 'AB4': 9.0, 'AC1': 'a', 'AC2': 'b', 'AD1': 'a', 'AD2': 2.0, 'AE1': -100.0, 'AE2': 50.0, 'AE3': 60.0, 'AE4': 70.0, 'AF1': 0.1, 'AF2': 0.2, 'AF3': 0.3, 'AF4': 0.4, 'AH1': 40000.0, 'AH2': 40100.0, 'AH3': 40200.0, 'AH4': 40300.0, 'AG1': FormulaInput('=1+1'), 'BA1': 'K', 'BB1': 'N', 'BA2': 'a', 'BB2': 1.0, 'BA3': 'b', 'BB3': 2.0, 'BA4': 'c', 'BB4': 3.0, 'BD1': 'N', 'BD2': '>1', 'BE1': 'N', 'BE2': '>2'}
 # columns: suite tag case formula inputs expected_type expected_repr
 empty_args	abs	1	ABS(2)	()	n	2.0
@@ -1208,12 +1210,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	1.5677979622631932
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	1.9779771141111233
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.05641621924723328
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.6652809899073577
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.964975054546259
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.2800231858492066
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.6798261538627146
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.20579627190437288
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1571,3 +1573,40 @@ empty_args	growth	1557	GROWTH($AA$1:$AA$4,$AA$1:$AA$4,$AA$1:$AA$4,)	()	n	1.31950
 empty_args	growth	1558	GROWTH($AA$1:$AA$4,,,)	()	n	1.0
 empty_args	growth	1559	GROWTH($AA$1:$AA$4,)	()	n	1.0
 empty_args	growth	1560	GROWTH($AA$1:$AA$4,,$AA$1:$AA$4)	()	n	1.0
+empty_args	accrintm	1561	ACCRINTM(44927,45000,0.05,1000,0)	()	n	10.277777777777777
+empty_args	accrintm	1562	ACCRINTM(,45000,0.05,1000,0)	()	e	#N/A
+empty_args	accrintm	1563	ACCRINTM(44927,,0.05,1000,0)	()	e	#N/A
+empty_args	accrintm	1564	ACCRINTM(44927,45000,,1000,0)	()	e	#N/A
+empty_args	accrintm	1565	ACCRINTM(44927,45000,0.05,,0)	()	n	10.277777777777777
+empty_args	accrintm	1566	ACCRINTM(44927,45000,0.05,1000,)	()	n	10.277777777777777
+empty_args	accrintm	1567	ACCRINTM(44927,45000,0.05,,)	()	n	10.277777777777777
+empty_args	pricemat	1568	PRICEMAT(45000,45233,44873,0.0625,0.061,0)	()	n	100.00945364011112
+empty_args	pricemat	1569	PRICEMAT(,45233,44873,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1570	PRICEMAT(45000,,44873,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1571	PRICEMAT(45000,45233,,0.0625,0.061,0)	()	e	#N/A
+empty_args	pricemat	1572	PRICEMAT(45000,45233,44873,,0.061,0)	()	e	#N/A
+empty_args	pricemat	1573	PRICEMAT(45000,45233,44873,0.0625,,0)	()	e	#N/A
+empty_args	pricemat	1574	PRICEMAT(45000,45233,44873,0.0625,0.061,)	()	n	100.00945364011112
+empty_args	yieldmat	1575	YIELDMAT(45000,45233,44873,0.0625,100.0123,0)	()	n	0.06095433369153867
+empty_args	yieldmat	1576	YIELDMAT(,45233,44873,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1577	YIELDMAT(45000,,44873,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1578	YIELDMAT(45000,45233,,0.0625,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1579	YIELDMAT(45000,45233,44873,,100.0123,0)	()	e	#N/A
+empty_args	yieldmat	1580	YIELDMAT(45000,45233,44873,0.0625,,0)	()	e	#N/A
+empty_args	yieldmat	1581	YIELDMAT(45000,45233,44873,0.0625,100.0123,)	()	n	0.06095433369153867
+empty_args	amorlinc	1582	AMORLINC(2400,39679,39813,300,1,0.15,1)	()	n	360.0
+empty_args	amorlinc	1583	AMORLINC(,39679,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1584	AMORLINC(2400,,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1585	AMORLINC(2400,39679,,300,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1586	AMORLINC(2400,39679,39813,,1,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1587	AMORLINC(2400,39679,39813,300,,0.15,1)	()	e	#N/A
+empty_args	amorlinc	1588	AMORLINC(2400,39679,39813,300,1,,1)	()	e	#N/A
+empty_args	amorlinc	1589	AMORLINC(2400,39679,39813,300,1,0.15,)	()	n	360.0
+empty_args	amordegrc	1590	AMORDEGRC(2400,39679,39813,300,1,0.15,1)	()	n	776.0
+empty_args	amordegrc	1591	AMORDEGRC(,39679,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1592	AMORDEGRC(2400,,39813,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1593	AMORDEGRC(2400,39679,,300,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1594	AMORDEGRC(2400,39679,39813,,1,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1595	AMORDEGRC(2400,39679,39813,300,,0.15,1)	()	e	#N/A
+empty_args	amordegrc	1596	AMORDEGRC(2400,39679,39813,300,1,,1)	()	e	#N/A
+empty_args	amordegrc	1597	AMORDEGRC(2400,39679,39813,300,1,0.15,)	()	n	776.0

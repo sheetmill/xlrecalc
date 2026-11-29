@@ -1036,6 +1036,159 @@ BOND_DATES = [
 ]
 
 
+def bonds_more() -> list[Case]:
+    """Accrued interest, maturity and odd-period bonds, French depreciation, EUROCONVERT."""
+    d = _serial
+    cases: list[Case] = []
+    add = cases.append
+    bases = (0.0, 1.0, 2.0, 3.0, 4.0)
+    # ACCRINT: issue, first interest, settlement; a short and a long first period, settlement in
+    # the first period and several periods on, end-of-month dates.
+    accrint = [
+        (d(2023, 1, 15), d(2023, 7, 15), d(2023, 4, 10)),
+        (d(2023, 1, 15), d(2023, 7, 15), d(2024, 10, 1)),
+        (d(2022, 11, 30), d(2023, 2, 28), d(2023, 2, 1)),
+        (d(2022, 11, 30), d(2023, 5, 31), d(2025, 1, 31)),
+        (d(2024, 2, 29), d(2024, 8, 31), d(2024, 6, 30)),
+        (d(2023, 3, 1), d(2023, 3, 31), d(2023, 3, 15)),
+    ]
+    for issue, first, settle in accrint:
+        for freq in (1.0, 2.0, 4.0):
+            for basis in bases:
+                add(Case("accrint", "ACCRINT({1},{2},{3},0.05,1000,{4},{5})",
+                         (issue, first, settle, freq, basis)))  # fmt: skip
+            add(Case("accrint", "ACCRINT({1},{2},{3},0.05,1000,{4},0,FALSE)",
+                     (issue, first, settle, freq)))  # fmt: skip
+    cases += [
+        Case("accrint", "ACCRINT(44927,45107,44900,0.05,1000,2)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0,1000,2)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,-0.05,1000,2)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0.05,0,2)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0.05,1000,3)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0.05,1000,2,5)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0.05,1000,2,0,0)"),
+        Case("accrint", "ACCRINT(44927,45107,45000,0.05,,2)"),
+        Case("accrint", "ACCRINT(44927.7,45107.2,45000.9,0.05,1000,2.9,1.5)"),
+        Case("accrint", 'ACCRINT("1/1/2023","6/30/2023","3/15/2023",0.05,1000,2)'),
+        Case("accrint", "ACCRINT(44927,44927,45000,0.05,1000,2)"),
+        Case("accrint", "ACCRINT(44927,45107,44927,0.05,1000,2)"),
+    ]
+    # ACCRINTM: issue and settlement (maturity).
+    accrintm = (
+        (d(2023, 1, 15), d(2023, 7, 15)), (d(2022, 11, 30), d(2025, 2, 28)),
+        (d(2024, 2, 29), d(2024, 3, 1)), (d(2020, 1, 31), d(2030, 1, 31)),
+    )  # fmt: skip
+    for issue, settle in accrintm:
+        for basis in bases:
+            add(Case("accrintm", "ACCRINTM({1},{2},0.05,1000,{3})", (issue, settle, basis)))
+    cases += [
+        Case("accrintm", "ACCRINTM(44927,45000,0.05,)"),  # three arguments: Excel refuses
+        Case("accrintm", "ACCRINTM(45000,44927,0.05,1000)"),
+        Case("accrintm", "ACCRINTM(44927,44927,0.05,1000)"),
+        Case("accrintm", "ACCRINTM(44927,45000,0,1000)"),
+        Case("accrintm", "ACCRINTM(44927,45000,0.05,0)"),
+        Case("accrintm", "ACCRINTM(44927,45000,0.05,1000,5)"),
+    ]
+    # PRICEMAT and YIELDMAT: settlement, maturity, issue.
+    mat = [
+        (d(2023, 3, 15), d(2023, 11, 3), d(2022, 11, 8)),
+        (d(2023, 2, 28), d(2026, 2, 28), d(2022, 11, 30)),
+        (d(2024, 2, 29), d(2024, 3, 31), d(2024, 2, 29)),
+        (d(2023, 6, 30), d(2033, 12, 31), d(2021, 1, 31)),
+    ]
+    for settle, maturity, issue in mat:
+        for basis in bases:
+            add(Case("pricemat", "PRICEMAT({1},{2},{3},0.061,0.061,{4})",
+                     (settle, maturity, issue, basis)))  # fmt: skip
+            add(Case("pricemat", "PRICEMAT({1},{2},{3},0.05,0.08,{4})",
+                     (settle, maturity, issue, basis)))  # fmt: skip
+            add(Case("yieldmat", "YIELDMAT({1},{2},{3},0.0625,100.0123,{4})",
+                     (settle, maturity, issue, basis)))  # fmt: skip
+            add(Case("yieldmat", "YIELDMAT({1},{2},{3},0.05,93.5,{4})",
+                     (settle, maturity, issue, basis)))  # fmt: skip
+    for f in ("PRICEMAT", "YIELDMAT"):
+        third = "0.061" if f == "PRICEMAT" else "100"
+        cases += [
+            Case(f.lower(), f"{f}(45000,44927,44800,0.05,{third})"),
+            Case(f.lower(), f"{f}(45000,45200,45100,0.05,{third})"),
+            Case(f.lower(), f"{f}(45000,45200,44800,-0.05,{third})"),
+            Case(f.lower(), f"{f}(45000,45200,44800,0.05,-1)"),
+            Case(f.lower(), f"{f}(45000,45200,44800,0,{third})"),
+            Case(f.lower(), f"{f}(45000,45200,44800,0.05,{third},5)"),
+            Case(f.lower(), f"{f}(45000,45000,44800,0.05,{third})"),
+        ]
+    # ODDFPRICE and ODDFYIELD: settlement, maturity, issue, first coupon (short and long first
+    # periods); ODDLPRICE and ODDLYIELD: settlement, maturity, last interest.
+    oddf = [
+        (d(2008, 11, 11), d(2021, 3, 1), d(2008, 10, 15), d(2009, 3, 1)),
+        (d(2023, 2, 1), d(2028, 6, 30), d(2023, 1, 15), d(2023, 6, 30)),
+        (d(2023, 2, 1), d(2028, 6, 30), d(2022, 3, 15), d(2023, 6, 30)),
+        (d(2024, 3, 1), d(2026, 2, 28), d(2024, 2, 29), d(2024, 8, 31)),
+    ]
+    for settle, maturity, issue, first in oddf:
+        for freq in (1.0, 2.0, 4.0):
+            for basis in bases:
+                add(Case("oddfprice", "ODDFPRICE({1},{2},{3},{4},0.0785,0.0625,100,{5},{6})",
+                         (settle, maturity, issue, first, freq, basis)))  # fmt: skip
+                add(Case("oddfyield", "ODDFYIELD({1},{2},{3},{4},0.0575,84.5,100,{5},{6})",
+                         (settle, maturity, issue, first, freq, basis)))  # fmt: skip
+    oddl = [
+        (d(2008, 2, 7), d(2008, 6, 15), d(2007, 10, 15)),
+        (d(2023, 2, 1), d(2023, 9, 30), d(2022, 12, 31)),
+        (d(2023, 2, 1), d(2024, 3, 15), d(2022, 12, 31)),
+        (d(2024, 3, 1), d(2024, 5, 31), d(2024, 2, 29)),
+    ]
+    for settle, maturity, last in oddl:
+        for freq in (1.0, 2.0, 4.0):
+            for basis in bases:
+                add(Case("oddlprice", "ODDLPRICE({1},{2},{3},0.0375,0.0405,100,{4},{5})",
+                         (settle, maturity, last, freq, basis)))  # fmt: skip
+                add(Case("oddlyield", "ODDLYIELD({1},{2},{3},0.0375,99.875,100,{4},{5})",
+                         (settle, maturity, last, freq, basis)))  # fmt: skip
+    for f, args in (
+        ("ODDFPRICE", "{s},{m},{i},{f},0.0785,0.0625,100,2"),
+        ("ODDFYIELD", "{s},{m},{i},{f},0.0575,84.5,100,2"),
+    ):
+        odd_edges = (
+            (45000, 46000, 45100, 45200), (45000, 46000, 44900, 44950),
+            (45000, 44990, 44900, 45100), (45000, 46000, 44900, 46100),
+        )  # fmt: skip
+        for s_, m_, i_, f_ in odd_edges:
+            add(Case(f.lower(), f"{f}({args.format(s=s_, m=m_, i=i_, f=f_)})"))
+        three = args.format(s=45000, m=46000, i=44900, f=45100).removesuffix(",2") + ",3"
+        add(Case(f.lower(), f"{f}({three})"))  # a frequency of 3
+    for f, tail in (("ODDLPRICE", "0.0375,0.0405,100"), ("ODDLYIELD", "0.0375,99.875,100")):
+        for s_, m_, l_ in ((45000, 45100, 45050), (45000, 45100, 45200), (45000, 44990, 44900)):
+            add(Case(f.lower(), f"{f}({s_},{m_},{l_},{tail},2)"))
+        add(Case(f.lower(), f"{f}(45000,45100,44900,{tail},3)"))
+        add(Case(f.lower(), f"{f}(45000,45100,44900,{tail},2,5)"))
+    # AMORDEGRC and AMORLINC: the documented example, every period and basis, lives that change
+    # AMORDEGRC's coefficient (rate 0.4, 0.25, 0.15, 0.1), salvage above cost, a purchase on the
+    # first period's end.
+    for f in ("AMORDEGRC", "AMORLINC"):
+        for rate in (0.4, 0.25, 0.15, 0.1):
+            for period in range(0, 12):
+                add(Case(f.lower(), f"{f}(2400,39679,39813,300,{period},{rate},1)"))
+        for basis in (0.0, 1.0, 2.0, 3.0, 4.0, 5.0):
+            add(Case(f.lower(), f"{f}(2400,39679,39813,300,1,0.15,{basis})"))
+        cases += [
+            Case(f.lower(), f"{f}(2400,39679,39813,3000,1,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39813,39813,300,0,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39679,39813,300,1.7,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39679,39813,300,-1,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39679,39813,300,1,0,1)"),
+            Case(f.lower(), f"{f}(0,39679,39813,0,1,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39679,39600,300,1,0.15,1)"),
+            Case(f.lower(), f"{f}(2400,39679,39813,300,1,0.15)"),
+        ]
+    cases += [
+        Case("euroconvert", 'EUROCONVERT(1,"EUR","DEM")'),
+        Case("euroconvert", 'EUROCONVERT(1.2,"FRF","DEM",TRUE,3)'),
+        Case("euroconvert", 'ISERROR(EUROCONVERT(1,"EUR","DEM"))'),
+    ]
+    return cases
+
+
 def bonds() -> list[Case]:
     cases: list[Case] = []
     add = cases.append
@@ -3681,11 +3834,40 @@ _EMPTY_ADDED += (  # LAMBDA and the functions that call one
 _EMPTY_ADDED += ("BESSELI", "BESSELJ", "BESSELK", "BESSELY")  # the Bessel functions
 _EMPTY_ADDED += ("CONVERT",)
 _EMPTY_ADDED += ("LOGEST", "TREND", "GROWTH")  # the regression arrays (linest_multi)
+_EMPTY_ADDED += (
+    "ACCRINTM",
+    "PRICEMAT",
+    "YIELDMAT",
+    "AMORLINC",
+    "AMORDEGRC",
+    "EUROCONVERT",
+)  # bonds_more
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
+
 
 # Functions whose arguments the generator cannot fill (LET's are names, the others take a
 # LAMBDA): their formulas as given.
+def _empty_each(name: str, args: tuple[str, ...], optional: int) -> tuple[str, ...]:
+    """A valid call, each argument empty in turn, then its last ``optional`` arguments empty."""
+    calls = [f"{name}({','.join(args)})"]
+    calls += [f"{name}({','.join('' if j == i else a for j, a in enumerate(args))})"
+              for i in range(len(args))]  # fmt: skip
+    if optional > 1:
+        calls.append(f"{name}({','.join(args[:-optional])}{',' * optional})")
+    return tuple(calls)
+
+
+_EMPTY_BONDS = {
+    "ACCRINTM": _empty_each("ACCRINTM", ("44927", "45000", "0.05", "1000", "0"), 2),
+    "PRICEMAT": _empty_each("PRICEMAT", ("45000", "45233", "44873", "0.0625", "0.061", "0"), 1),
+    "YIELDMAT": _empty_each("YIELDMAT", ("45000", "45233", "44873", "0.0625", "100.0123", "0"), 1),
+    "AMORLINC": _empty_each("AMORLINC", ("2400", "39679", "39813", "300", "1", "0.15", "1"), 1),
+    "AMORDEGRC": _empty_each("AMORDEGRC", ("2400", "39679", "39813", "300", "1", "0.15", "1"), 1),
+}
+"""Calls whose arguments of 2 are no valid security or asset: a valid call from ``bonds_more``."""
+
 _EMPTY_EXPLICIT = {
+    **_EMPTY_BONDS,
     "_XLFN.LET": (
         "_xlfn.LET(_xlpm.x,1,_xlpm.x+1)",
         "_xlfn.LET(,1,2)",
@@ -5929,4 +6111,5 @@ SUITES = {
     "linest_ill": Suite(linest_ill, fixed=_ill_layout()),
     "linest_shift": Suite(linest_shift, fixed=_shift_layout()[0]),
     "error_text": Suite(error_text, fixed=_error_text_table()),
+    "bonds_more": Suite(bonds_more),
 }

@@ -107,6 +107,11 @@ _EMPTY_REQUIRED_IS_NA = frozenset(
     [
         "NETWORKDAYS.INTL",
         "_XLFN.NETWORKDAYS.INTL",
+        "ACCRINTM",
+        "AMORDEGRC",
+        "AMORLINC",
+        "PRICEMAT",
+        "YIELDMAT",
         "BESSELI",
         "BESSELJ",
         "BESSELK",

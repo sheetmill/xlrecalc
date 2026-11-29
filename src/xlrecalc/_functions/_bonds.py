@@ -1,7 +1,8 @@
 """Day counts and the bond functions built on them.
 
 DAYS360, YEARFRAC (date and time); COUPPCD, COUPNCD, COUPNUM, COUPDAYBS, COUPDAYS,
-COUPDAYSNC, PRICE, YIELD, DURATION, MDURATION (financial). Capture ``bonds``.
+COUPDAYSNC, PRICE, YIELD, DURATION, MDURATION, ACCRINTM, PRICEMAT, YIELDMAT, AMORLINC,
+AMORDEGRC, EUROCONVERT (financial). Captures ``bonds``, ``bonds_more``.
 
 Day-count bases: 0 US 30/360, 1 actual/actual, 2 actual/360, 3 actual/365, 4 European 30/360.
 Coupon dates step back from maturity by ``12 / frequency`` months, keeping the maturity's
@@ -14,10 +15,11 @@ import calendar
 import math
 from typing import Any, cast
 
-from xlrecalc._coerce import Context, to_number
+from xlrecalc._coerce import Context, scalar, to_number
 from xlrecalc._dates import date_serial, serial_parts
+from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
-from xlrecalc._values import ErrorValue
+from xlrecalc._values import BLANK, ErrorValue, Ref
 
 NUM, VALUE = ErrorValue.NUM, ErrorValue.VALUE
 D = "date and time"
@@ -512,3 +514,185 @@ def TBILLEQ(ctx: Context, settle: Any, mature: Any, discount: Any) -> Any:
         return 365 * d / (360 - d * days)
     span = days / (366 if days == 366 else 365)  # capture finance_family
     return (-span + math.sqrt(span * span - (2 * span - 1) * (1 - 1 / price))) / (span - 0.5)
+
+
+# Securities paying interest at maturity --------------------------------------------------------
+
+
+def _values(ctx: Context, dates: tuple[Any, ...], numbers: tuple[Any, ...]) -> Any:
+    """Dates as the calendar takes them, then numbers as the Analysis ToolPak does; or an error."""
+    out: list[float] = []
+    for v in (*(_on_calendar(d, ctx) for d in dates), *(_analysis(n, ctx) for n in numbers)):
+        if isinstance(v, ErrorValue):
+            return v
+        out.append(v)
+    return out
+
+
+@function(
+    "ACCRINTM", "value", "value", "value", "raw", "value", min_args=3, errors=True, category=C
+)  # fmt: skip
+def ACCRINTM(
+    ctx: Context, issue: Any, settle: Any, rate: Any, par: Any = 1000.0, basis: Any = 0.0
+) -> Any:
+    """Interest accrued on a security paying it at maturity: par times rate times the years.
+
+    An empty ``par`` (``ACCRINTM(a,b,0.05,)``) is 1000; Excel refuses a file whose call leaves it
+    out altogether (capture ``bonds_more``).
+    """
+    if par is MISSING or par is BLANK:  # the argument written empty, not a blank cell
+        par = 1000.0
+    elif isinstance(par, Ref):
+        par = scalar(par, ctx)
+    values = _values(ctx, (issue, settle), (rate, par, basis))
+    if isinstance(values, ErrorValue):
+        return values
+    start, end, r, p, code = values
+    kind = _basis(code)
+    if kind is None or start > end or r <= 0 or p <= 0:
+        return NUM
+    years = yearfrac(start, end, kind, ctx)
+    return years if isinstance(years, ErrorValue) else p * r * years
+
+
+def _maturity(
+    ctx: Context, settle: Any, mature: Any, issue: Any, rate: Any, x: Any, basis: Any
+) -> Any:
+    """``(days issue to maturity, issue to settlement, settlement to maturity, year, rate, x)``.
+
+    Days by the basis (30/360 for 0 and 4, actual otherwise) and a year of 360 days, or of 365
+    for bases 1 and 3, as Excel counts them here (capture ``bonds_more``).
+    """
+    values = _values(ctx, (settle, mature, issue), (rate, x, basis))
+    if isinstance(values, ErrorValue):
+        return values
+    s, m, i, r, x_, code = values
+    kind = _basis(code)
+    if kind is None or s >= m or i >= s or r < 0 or x_ < 0:
+        return NUM
+    points = [_ymd(math.trunc(v), ctx) for v in (i, s, m)]
+    if any(p is None for p in points):
+        return NUM
+
+    def days(a: int, b: int) -> float:
+        pa, pb = cast(Ymd, points[a]), cast(Ymd, points[b])
+        if kind == 0:
+            return float(_days360_nasd(pa, pb, ctx))
+        if kind == 4:
+            return float(_days360_eu(pa, pb))
+        return float(math.trunc((i, s, m)[b]) - math.trunc((i, s, m)[a]))
+
+    year = 365.0 if kind in (1, 3) else 360.0
+    return days(0, 2), days(0, 1), days(1, 2), year, r, x_
+
+
+@function("PRICEMAT", "value", "value", "value", "value", "value", "value", min_args=5,
+          errors=True, category=C)  # fmt: skip
+def PRICEMAT(ctx: Context, settle: Any, mature: Any, issue: Any, rate: Any, yld: Any,
+             basis: Any = 0.0) -> Any:  # fmt: skip
+    """Price per 100 of face value of a security paying interest at maturity."""
+    got = _maturity(ctx, settle, mature, issue, rate, yld, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    dim, a, dsm, year, r, y = got
+    return (100 + dim / year * r * 100) / (1 + dsm / year * y) - a / year * r * 100
+
+
+@function("YIELDMAT", "value", "value", "value", "value", "value", "value", min_args=5,
+          errors=True, category=C)  # fmt: skip
+def YIELDMAT(ctx: Context, settle: Any, mature: Any, issue: Any, rate: Any, pr: Any,
+             basis: Any = 0.0) -> Any:  # fmt: skip
+    """Annual yield of a security paying interest at maturity, from its price."""
+    got = _maturity(ctx, settle, mature, issue, rate, pr, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    dim, a, dsm, year, r, p = got
+    if p <= 0:
+        return NUM
+    held = p / 100 + a / year * r
+    return ((1 + dim / year * r) - held) / held * (year / dsm)
+
+
+# French depreciation ---------------------------------------------------------------------------
+
+
+def _amor(ctx: Context, args: tuple[Any, ...]) -> Any:
+    """``(cost, years to the first period's end, salvage, period, rate)``, or the error."""
+    cost, bought, first, salvage, period, rate, basis = args
+    values = _values(ctx, (bought, first), (cost, salvage, period, rate, basis))
+    if isinstance(values, ErrorValue):
+        return values
+    start, end, c, s, p, r, code = values
+    kind = _basis(code)
+    if kind is None or kind == 2 or start > end or s > c or c <= 0 or s < 0 or p < 0 or r <= 0:
+        return NUM
+    years = yearfrac(start, end, kind, ctx)
+    if isinstance(years, ErrorValue):
+        return years
+    if years == 0:  # bought on the first period's end: a whole first period (capture bonds_more)
+        years = 1.0
+    return (c, years, s, math.trunc(p), r)
+
+
+def _round(x: float) -> float:
+    """Half away from zero, to a whole number."""
+    return float(math.floor(abs(x) + 0.5)) * (1.0 if x >= 0 else -1.0)
+
+
+@function("AMORLINC", "value", "value", "value", "value", "value", "value", "value",
+          min_args=6, errors=True, category=C)  # fmt: skip
+def AMORLINC(ctx: Context, *args: Any) -> Any:
+    """Straight-line depreciation in the French system, the first period pro rata."""
+    got = _amor(ctx, (*args, 0.0) if len(args) == 6 else args)
+    if isinstance(got, ErrorValue):
+        return got
+    cost, years, salvage, period, rate = got
+    one = cost * rate
+    if one == 0:
+        return NUM
+    first = years * rate * cost
+    full = math.trunc((cost - salvage - first) / one)
+    if period == 0:
+        return first
+    if period <= full:
+        return one
+    if period == full + 1:
+        return (cost - salvage) - first - one * full  # Excel's order: the last bits match
+    return 0.0
+
+
+@function("AMORDEGRC", "value", "value", "value", "value", "value", "value", "value",
+          min_args=6, errors=True, category=C)  # fmt: skip
+def AMORDEGRC(ctx: Context, *args: Any) -> Any:
+    """Declining depreciation in the French system: the rate times a coefficient of the life.
+
+    The coefficient is 1.5 for a life (1 / rate) under 5 years, under 3 too, 2 up to 6, 2.5
+    above. There are ``ceil(life)`` periods, the first (0) pro rata; each takes the rate times
+    what remains, rounded to a whole number, but the last two, which take half each of what
+    remains before them; once what remains is below the salvage, a period takes nothing
+    (capture ``bonds_more``). A life under a year is ``#NUM!``.
+    """
+    got = _amor(ctx, (*args, 0.0) if len(args) == 6 else args)
+    if isinstance(got, ErrorValue):
+        return got
+    cost, years, salvage, period, rate = got
+    life = 1 / rate
+    if life < 1:  # a rate of 2 is #NUM! (capture empty_args); lives of 1 to 2.5 are not captured
+        return NUM
+    rate *= 1.5 if life < 5 else 2.0 if life <= 6 else 2.5
+    periods = math.ceil(life)  # the first (pro rata) is period 0
+    amount = _round(years * rate * cost)
+    cost -= amount
+    rest = cost - salvage
+    last_two = None  # the cost at the start of the last two periods
+    for n in range(1, period + 1):
+        if rest < 0:
+            amount = 0.0  # below the salvage: nothing more
+        elif n >= periods - 2:
+            last_two = cost if last_two is None else last_two
+            amount = _round(last_two * 0.5) if n <= periods - 1 else 0.0
+        else:
+            amount = _round(rate * cost)
+        rest -= amount
+        cost -= amount
+    return amount
