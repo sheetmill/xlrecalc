@@ -38,6 +38,7 @@ def test_there_is_a_windows_capture() -> None:
         "bonds.tsv",
         "cancellation.tsv",
         "clean_controls.tsv",
+        "clock_marks.tsv",
         "codepage.tsv",
         "collate_chars.tsv",
         "collate_functions.tsv",
@@ -147,6 +148,13 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
     rows = [r for r in rows if r[0] and not r[0].startswith("#")]
+    if path.stem == "clock_marks":  # a probe of its own: each marked cell, then the clock
+        from capture.clock_marks_probe import MARKED
+
+        assert [(r[0], r[1]) for r in rows] == [("marks", c) for c in MARKED] + [
+            ("now", "probe!A1:A200 other!A1:A50")
+        ]
+        return
     if path.stem == "errors_trusted":  # a probe of its own: each variant, each cell
         from capture.errors_trusted_probe import CELLS, VARIANTS
 
@@ -185,6 +193,8 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
 COMPARED_ELSEWHERE = {
     "mac_gaps": "a record of which names Excel knows, compared on neither platform",
+    "clock_marks": "a record of the marks Excel writes and of its clock, compared on neither "
+    "platform",
     "errors_trusted": "a record of what Excel shows on opening a file it trusts, for the writer's "
     "form; compared on neither platform",
     "whole_columns": "tests/test_whole_columns.py, on both platforms",

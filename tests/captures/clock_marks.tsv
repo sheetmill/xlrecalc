@@ -1,0 +1,16 @@
+# suite: clock_marks
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-29
+# generator: capture/clock_marks_probe.py
+# method: Excel opens the workbook (fullCalcOnLoad), computes it and saves a copy; the
+#   marks and the NOW() values from the copy's XML
+# columns: kind, cells, what the saved copy holds
+marks	B1	t=- vm=no ca=- aca=-
+marks	C1	t=e vm=yes ca=1 aca=1
+marks	D1	t=- vm=no ca=- aca=-
+marks	E1	t=e vm=yes ca=1 aca=-
+marks	F1	t=- vm=no ca=- aca=-
+marks	G1	t=e vm=yes ca=- aca=-
+marks	H1	t=e vm=yes ca=- aca=-
+now	probe!A1:A200 other!A1:A50	250 values, 1 distinct, spread 0.000000 s

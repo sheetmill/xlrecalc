@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- The `clock_marks` capture (8 rows, Excel for Mac and Excel for Windows, which agree): Excel marks
+  a blocked dynamic array's anchor `ca="1" aca="1"` and a cell depending on it `ca="1"`, and no
+  other cell around the arrays; and every `NOW()` in one calculation holds one moment.
 - The `errors_trusted` capture (48 rows, Excel for Mac and Excel for Windows): what Excel shows on
   opening a file it trusts whose newer errors are cached as a plain `#VALUE!` or as rich values. A
   plain `#VALUE!` for a `#CALC!` stays `#VALUE!`, and a blocked spill without Excel's `ca` mark
