@@ -1,0 +1,1135 @@
+# suite: cf_rule_types
+# method: the job beside this file (cf_rule_types.job.json) opens the workbook the
+#   generator writes and reads the format Excel displays (read_format, display) and
+#   each cell's text (read, text)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "cf_rule_types.xlsx": {
+#      "bytes": 8972,
+#      "sha256": "0f641dc10ea7fa6ee67ac0f9fa979b93eb5a68fa55b3953070293d6d2c9c5886"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-104329-cf-rule-types",
+#    "manifest_sha256": "be758f5c7d8aaea706e6ff3b66b9ec2ca3189c80c2c8deb600d6ed3293dde27b",
+#    "runner_version": "0.1.40"
+#   }
+# generator: capture/cf_display_probe.py (cases in SUITES; a rule's format is a red
+#   fill and bold; read from the format Excel displays, against the control row 1)
+# columns: case, group, rule, cell, value (repr), text shown, fill (r,g,b), bold, marked
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	B2	'abc'	abc	255,0,0	true	1
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	C2	'xABx'	xABx	255,0,0	true	1
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	D2	'ab'	ab	255,0,0	true	1
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	E2	'ba'	ba	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	F2	'zz'	zz	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	G2	12.0	12	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	H2	0.0	0	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	I2	True	TRUE	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	J2	'3'	3	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	K2	'  '		255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	L2	'=""'		255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	M2	None		255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	N2	'=NA()'	#N/A	255,255,255	false	0
+containsText 'ab', as written	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("ab",{c})))	O2	'=1/0'	#DIV/0!	255,255,255	false	0
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	B3	'abc'	abc	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	C3	'xABx'	xABx	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	D3	'ab'	ab	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	E3	'ba'	ba	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	F3	'zz'	zz	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	G3	12.0	12	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	H3	0.0	0	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	I3	True	TRUE	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	J3	'3'	3	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	K3	'  '		255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	L3	'=""'		255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	M3	None		255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	N3	'=NA()'	#N/A	255,0,0	true	1
+containsText 'ab', formula TRUE	text	type=containsText, operator=containsText, text=ab; TRUE	O3	'=1/0'	#DIV/0!	255,0,0	true	1
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	B4	'abc'	abc	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	C4	'xABx'	xABx	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	D4	'ab'	ab	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	E4	'ba'	ba	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	F4	'zz'	zz	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	G4	12.0	12	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	H4	0.0	0	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	I4	True	TRUE	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	J4	'3'	3	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	K4	'  '		255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	L4	'=""'		255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	M4	None		255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	N4	'=NA()'	#N/A	255,255,255	false	0
+containsText 'ab', formula FALSE	text	type=containsText, operator=containsText, text=ab; FALSE	O4	'=1/0'	#DIV/0!	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	B5	'abc'	abc	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	C5	'xABx'	xABx	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	D5	'ab'	ab	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	E5	'ba'	ba	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	F5	'zz'	zz	255,0,0	true	1
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	G5	12.0	12	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	H5	0.0	0	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	I5	True	TRUE	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	J5	'3'	3	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	K5	'  '		255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	L5	'=""'		255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	M5	None		255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	N5	'=NA()'	#N/A	255,255,255	false	0
+containsText 'ab', formula's text zz	text	type=containsText, operator=containsText, text=ab; NOT(ISERROR(SEARCH("zz",{c})))	O5	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	B6	'abc'	abc	255,255,255	false	0
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	C6	'xABx'	xABx	255,255,255	false	0
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	D6	'ab'	ab	255,255,255	false	0
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	E6	'ba'	ba	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	F6	'zz'	zz	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	G6	12.0	12	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	H6	0.0	0	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	I6	True	TRUE	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	J6	'3'	3	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	K6	'  '		255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	L6	'=""'		255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	M6	None		255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	N6	'=NA()'	#N/A	255,0,0	true	1
+notContainsText 'ab', as written	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("ab",{c}))	O6	'=1/0'	#DIV/0!	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	B7	'abc'	abc	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	C7	'xABx'	xABx	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	D7	'ab'	ab	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	E7	'ba'	ba	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	F7	'zz'	zz	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	G7	12.0	12	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	H7	0.0	0	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	I7	True	TRUE	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	J7	'3'	3	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	K7	'  '		255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	L7	'=""'		255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	M7	None		255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	N7	'=NA()'	#N/A	255,0,0	true	1
+notContainsText 'ab', formula TRUE	text	type=notContainsText, operator=notContains, text=ab; TRUE	O7	'=1/0'	#DIV/0!	255,0,0	true	1
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	B8	'abc'	abc	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	C8	'xABx'	xABx	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	D8	'ab'	ab	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	E8	'ba'	ba	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	F8	'zz'	zz	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	G8	12.0	12	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	H8	0.0	0	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	I8	True	TRUE	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	J8	'3'	3	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	K8	'  '		255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	L8	'=""'		255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	M8	None		255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	N8	'=NA()'	#N/A	255,255,255	false	0
+notContainsText 'ab', formula FALSE	text	type=notContainsText, operator=notContains, text=ab; FALSE	O8	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	B9	'abc'	abc	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	C9	'xABx'	xABx	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	D9	'ab'	ab	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	E9	'ba'	ba	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	F9	'zz'	zz	255,255,255	false	0
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	G9	12.0	12	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	H9	0.0	0	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	I9	True	TRUE	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	J9	'3'	3	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	K9	'  '		255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	L9	'=""'		255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	M9	None		255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	N9	'=NA()'	#N/A	255,0,0	true	1
+notContainsText 'ab', formula's text zz	text	type=notContainsText, operator=notContains, text=ab; ISERROR(SEARCH("zz",{c}))	O9	'=1/0'	#DIV/0!	255,0,0	true	1
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	B10	'abc'	abc	255,0,0	true	1
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	C10	'xABx'	xABx	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	D10	'ab'	ab	255,0,0	true	1
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	E10	'ba'	ba	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	F10	'zz'	zz	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	G10	12.0	12	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	H10	0.0	0	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	I10	True	TRUE	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	J10	'3'	3	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	K10	'  '		255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	L10	'=""'		255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	M10	None		255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	N10	'=NA()'	#N/A	255,255,255	false	0
+beginsWith 'ab', as written	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("ab"))="ab"	O10	'=1/0'	#DIV/0!	255,255,255	false	0
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	B11	'abc'	abc	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	C11	'xABx'	xABx	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	D11	'ab'	ab	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	E11	'ba'	ba	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	F11	'zz'	zz	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	G11	12.0	12	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	H11	0.0	0	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	I11	True	TRUE	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	J11	'3'	3	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	K11	'  '		255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	L11	'=""'		255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	M11	None		255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	N11	'=NA()'	#N/A	255,0,0	true	1
+beginsWith 'ab', formula TRUE	text	type=beginsWith, operator=beginsWith, text=ab; TRUE	O11	'=1/0'	#DIV/0!	255,0,0	true	1
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	B12	'abc'	abc	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	C12	'xABx'	xABx	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	D12	'ab'	ab	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	E12	'ba'	ba	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	F12	'zz'	zz	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	G12	12.0	12	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	H12	0.0	0	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	I12	True	TRUE	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	J12	'3'	3	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	K12	'  '		255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	L12	'=""'		255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	M12	None		255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	N12	'=NA()'	#N/A	255,255,255	false	0
+beginsWith 'ab', formula FALSE	text	type=beginsWith, operator=beginsWith, text=ab; FALSE	O12	'=1/0'	#DIV/0!	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	B13	'abc'	abc	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	C13	'xABx'	xABx	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	D13	'ab'	ab	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	E13	'ba'	ba	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	F13	'zz'	zz	255,0,0	true	1
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	G13	12.0	12	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	H13	0.0	0	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	I13	True	TRUE	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	J13	'3'	3	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	K13	'  '		255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	L13	'=""'		255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	M13	None		255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	N13	'=NA()'	#N/A	255,255,255	false	0
+beginsWith 'ab', formula's text zz	text	type=beginsWith, operator=beginsWith, text=ab; LEFT({c},LEN("zz"))="zz"	O13	'=1/0'	#DIV/0!	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	B14	'abc'	abc	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	C14	'xABx'	xABx	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	D14	'ab'	ab	255,0,0	true	1
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	E14	'ba'	ba	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	F14	'zz'	zz	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	G14	12.0	12	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	H14	0.0	0	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	I14	True	TRUE	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	J14	'3'	3	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	K14	'  '		255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	L14	'=""'		255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	M14	None		255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	N14	'=NA()'	#N/A	255,255,255	false	0
+endsWith 'ab', as written	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("ab"))="ab"	O14	'=1/0'	#DIV/0!	255,255,255	false	0
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	B15	'abc'	abc	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	C15	'xABx'	xABx	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	D15	'ab'	ab	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	E15	'ba'	ba	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	F15	'zz'	zz	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	G15	12.0	12	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	H15	0.0	0	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	I15	True	TRUE	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	J15	'3'	3	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	K15	'  '		255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	L15	'=""'		255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	M15	None		255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	N15	'=NA()'	#N/A	255,0,0	true	1
+endsWith 'ab', formula TRUE	text	type=endsWith, operator=endsWith, text=ab; TRUE	O15	'=1/0'	#DIV/0!	255,0,0	true	1
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	B16	'abc'	abc	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	C16	'xABx'	xABx	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	D16	'ab'	ab	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	E16	'ba'	ba	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	F16	'zz'	zz	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	G16	12.0	12	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	H16	0.0	0	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	I16	True	TRUE	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	J16	'3'	3	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	K16	'  '		255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	L16	'=""'		255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	M16	None		255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	N16	'=NA()'	#N/A	255,255,255	false	0
+endsWith 'ab', formula FALSE	text	type=endsWith, operator=endsWith, text=ab; FALSE	O16	'=1/0'	#DIV/0!	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	B17	'abc'	abc	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	C17	'xABx'	xABx	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	D17	'ab'	ab	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	E17	'ba'	ba	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	F17	'zz'	zz	255,0,0	true	1
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	G17	12.0	12	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	H17	0.0	0	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	I17	True	TRUE	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	J17	'3'	3	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	K17	'  '		255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	L17	'=""'		255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	M17	None		255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	N17	'=NA()'	#N/A	255,255,255	false	0
+endsWith 'ab', formula's text zz	text	type=endsWith, operator=endsWith, text=ab; RIGHT({c},LEN("zz"))="zz"	O17	'=1/0'	#DIV/0!	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	B18	'abc'	abc	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	C18	'xABx'	xABx	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	D18	'ab'	ab	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	E18	'ba'	ba	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	F18	'zz'	zz	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	G18	12.0	12	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	H18	0.0	0	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	I18	True	TRUE	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	J18	'3'	3	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	K18	'  '		255,0,0	true	1
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	L18	'=""'		255,0,0	true	1
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	M18	None		255,0,0	true	1
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	N18	'=NA()'	#N/A	255,255,255	false	0
+containsBlanks, as written	blanks	type=containsBlanks; LEN(TRIM({c}))=0	O18	'=1/0'	#DIV/0!	255,255,255	false	0
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	B19	'abc'	abc	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	C19	'xABx'	xABx	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	D19	'ab'	ab	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	E19	'ba'	ba	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	F19	'zz'	zz	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	G19	12.0	12	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	H19	0.0	0	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	I19	True	TRUE	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	J19	'3'	3	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	K19	'  '		255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	L19	'=""'		255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	M19	None		255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	N19	'=NA()'	#N/A	255,0,0	true	1
+containsBlanks, formula TRUE	blanks	type=containsBlanks; TRUE	O19	'=1/0'	#DIV/0!	255,0,0	true	1
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	B20	'abc'	abc	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	C20	'xABx'	xABx	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	D20	'ab'	ab	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	E20	'ba'	ba	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	F20	'zz'	zz	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	G20	12.0	12	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	H20	0.0	0	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	I20	True	TRUE	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	J20	'3'	3	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	K20	'  '		255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	L20	'=""'		255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	M20	None		255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	N20	'=NA()'	#N/A	255,255,255	false	0
+containsBlanks, formula FALSE	blanks	type=containsBlanks; FALSE	O20	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	B21	'abc'	abc	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	C21	'xABx'	xABx	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	D21	'ab'	ab	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	E21	'ba'	ba	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	F21	'zz'	zz	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	G21	12.0	12	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	H21	0.0	0	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	I21	True	TRUE	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	J21	'3'	3	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	K21	'  '		255,255,255	false	0
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	L21	'=""'		255,255,255	false	0
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	M21	None		255,255,255	false	0
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	N21	'=NA()'	#N/A	255,0,0	true	1
+notContainsBlanks, as written	blanks	type=notContainsBlanks; LEN(TRIM({c}))>0	O21	'=1/0'	#DIV/0!	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	B22	'abc'	abc	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	C22	'xABx'	xABx	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	D22	'ab'	ab	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	E22	'ba'	ba	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	F22	'zz'	zz	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	G22	12.0	12	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	H22	0.0	0	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	I22	True	TRUE	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	J22	'3'	3	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	K22	'  '		255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	L22	'=""'		255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	M22	None		255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	N22	'=NA()'	#N/A	255,0,0	true	1
+notContainsBlanks, formula TRUE	blanks	type=notContainsBlanks; TRUE	O22	'=1/0'	#DIV/0!	255,0,0	true	1
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	B23	'abc'	abc	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	C23	'xABx'	xABx	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	D23	'ab'	ab	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	E23	'ba'	ba	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	F23	'zz'	zz	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	G23	12.0	12	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	H23	0.0	0	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	I23	True	TRUE	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	J23	'3'	3	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	K23	'  '		255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	L23	'=""'		255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	M23	None		255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	N23	'=NA()'	#N/A	255,255,255	false	0
+notContainsBlanks, formula FALSE	blanks	type=notContainsBlanks; FALSE	O23	'=1/0'	#DIV/0!	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	B24	'abc'	abc	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	C24	'xABx'	xABx	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	D24	'ab'	ab	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	E24	'ba'	ba	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	F24	'zz'	zz	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	G24	12.0	12	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	H24	0.0	0	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	I24	True	TRUE	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	J24	'3'	3	255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	K24	'  '		255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	L24	'=""'		255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	M24	None		255,255,255	false	0
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	N24	'=NA()'	#N/A	255,0,0	true	1
+containsErrors, as written	blanks	type=containsErrors; ISERROR({c})	O24	'=1/0'	#DIV/0!	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	B25	'abc'	abc	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	C25	'xABx'	xABx	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	D25	'ab'	ab	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	E25	'ba'	ba	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	F25	'zz'	zz	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	G25	12.0	12	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	H25	0.0	0	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	I25	True	TRUE	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	J25	'3'	3	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	K25	'  '		255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	L25	'=""'		255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	M25	None		255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	N25	'=NA()'	#N/A	255,0,0	true	1
+containsErrors, formula TRUE	blanks	type=containsErrors; TRUE	O25	'=1/0'	#DIV/0!	255,0,0	true	1
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	B26	'abc'	abc	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	C26	'xABx'	xABx	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	D26	'ab'	ab	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	E26	'ba'	ba	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	F26	'zz'	zz	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	G26	12.0	12	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	H26	0.0	0	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	I26	True	TRUE	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	J26	'3'	3	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	K26	'  '		255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	L26	'=""'		255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	M26	None		255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	N26	'=NA()'	#N/A	255,255,255	false	0
+containsErrors, formula FALSE	blanks	type=containsErrors; FALSE	O26	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	B27	'abc'	abc	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	C27	'xABx'	xABx	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	D27	'ab'	ab	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	E27	'ba'	ba	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	F27	'zz'	zz	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	G27	12.0	12	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	H27	0.0	0	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	I27	True	TRUE	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	J27	'3'	3	255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	K27	'  '		255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	L27	'=""'		255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	M27	None		255,0,0	true	1
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	N27	'=NA()'	#N/A	255,255,255	false	0
+notContainsErrors, as written	blanks	type=notContainsErrors; NOT(ISERROR({c}))	O27	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	B28	'abc'	abc	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	C28	'xABx'	xABx	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	D28	'ab'	ab	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	E28	'ba'	ba	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	F28	'zz'	zz	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	G28	12.0	12	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	H28	0.0	0	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	I28	True	TRUE	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	J28	'3'	3	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	K28	'  '		255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	L28	'=""'		255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	M28	None		255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	N28	'=NA()'	#N/A	255,0,0	true	1
+notContainsErrors, formula TRUE	blanks	type=notContainsErrors; TRUE	O28	'=1/0'	#DIV/0!	255,0,0	true	1
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	B29	'abc'	abc	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	C29	'xABx'	xABx	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	D29	'ab'	ab	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	E29	'ba'	ba	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	F29	'zz'	zz	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	G29	12.0	12	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	H29	0.0	0	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	I29	True	TRUE	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	J29	'3'	3	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	K29	'  '		255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	L29	'=""'		255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	M29	None		255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	N29	'=NA()'	#N/A	255,255,255	false	0
+notContainsErrors, formula FALSE	blanks	type=notContainsErrors; FALSE	O29	'=1/0'	#DIV/0!	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	B30	'=TODAY()-40'	46315	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	C30	'=TODAY()-32'	46323	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	D30	'=TODAY()-14'	46341	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	E30	'=TODAY()-8'	46347	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	F30	'=TODAY()-7'	46348	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	G30	'=TODAY()-6'	46349	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	H30	'=TODAY()-1'	46354	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	I30	'=TODAY()+0'	46355	255,0,0	true	1
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	J30	'=TODAY()+1'	46356	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	K30	'=TODAY()+6'	46361	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	L30	'=TODAY()+7'	46362	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	M30	'=TODAY()+8'	46363	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	N30	'=TODAY()+14'	46369	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	O30	'=TODAY()+32'	46387	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	P30	'=TODAY()+40'	46395	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	Q30	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	R30	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	S30	'abc'	abc	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	T30	True	TRUE	255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	U30	None		255,255,255	false	0
+today, as written	period	type=timePeriod, timePeriod=today; FLOOR({c},1)=TODAY()	V30	'=NA()'	#N/A	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	B31	'=TODAY()-40'	46315	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	C31	'=TODAY()-32'	46323	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	D31	'=TODAY()-14'	46341	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	E31	'=TODAY()-8'	46347	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	F31	'=TODAY()-7'	46348	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	G31	'=TODAY()-6'	46349	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	H31	'=TODAY()-1'	46354	255,0,0	true	1
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	I31	'=TODAY()+0'	46355	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	J31	'=TODAY()+1'	46356	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	K31	'=TODAY()+6'	46361	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	L31	'=TODAY()+7'	46362	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	M31	'=TODAY()+8'	46363	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	N31	'=TODAY()+14'	46369	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	O31	'=TODAY()+32'	46387	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	P31	'=TODAY()+40'	46395	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	Q31	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	R31	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	S31	'abc'	abc	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	T31	True	TRUE	255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	U31	None		255,255,255	false	0
+yesterday, as written	period	type=timePeriod, timePeriod=yesterday; FLOOR({c},1)=TODAY()-1	V31	'=NA()'	#N/A	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	B32	'=TODAY()-40'	46315	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	C32	'=TODAY()-32'	46323	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	D32	'=TODAY()-14'	46341	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	E32	'=TODAY()-8'	46347	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	F32	'=TODAY()-7'	46348	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	G32	'=TODAY()-6'	46349	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	H32	'=TODAY()-1'	46354	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	I32	'=TODAY()+0'	46355	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	J32	'=TODAY()+1'	46356	255,0,0	true	1
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	K32	'=TODAY()+6'	46361	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	L32	'=TODAY()+7'	46362	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	M32	'=TODAY()+8'	46363	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	N32	'=TODAY()+14'	46369	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	O32	'=TODAY()+32'	46387	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	P32	'=TODAY()+40'	46395	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	Q32	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	R32	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	S32	'abc'	abc	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	T32	True	TRUE	255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	U32	None		255,255,255	false	0
+tomorrow, as written	period	type=timePeriod, timePeriod=tomorrow; FLOOR({c},1)=TODAY()+1	V32	'=NA()'	#N/A	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	B33	'=TODAY()-40'	46315	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	C33	'=TODAY()-32'	46323	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	D33	'=TODAY()-14'	46341	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	E33	'=TODAY()-8'	46347	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	F33	'=TODAY()-7'	46348	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	G33	'=TODAY()-6'	46349	255,0,0	true	1
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	H33	'=TODAY()-1'	46354	255,0,0	true	1
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	I33	'=TODAY()+0'	46355	255,0,0	true	1
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	J33	'=TODAY()+1'	46356	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	K33	'=TODAY()+6'	46361	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	L33	'=TODAY()+7'	46362	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	M33	'=TODAY()+8'	46363	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	N33	'=TODAY()+14'	46369	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	O33	'=TODAY()+32'	46387	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	P33	'=TODAY()+40'	46395	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	Q33	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	R33	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	S33	'abc'	abc	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	T33	True	TRUE	255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	U33	None		255,255,255	false	0
+last7Days, as written	period	type=timePeriod, timePeriod=last7Days; AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())	V33	'=NA()'	#N/A	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	B34	'=TODAY()-40'	46315	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	C34	'=TODAY()-32'	46323	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	D34	'=TODAY()-14'	46341	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	E34	'=TODAY()-8'	46347	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	F34	'=TODAY()-7'	46348	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	G34	'=TODAY()-6'	46349	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	H34	'=TODAY()-1'	46354	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	I34	'=TODAY()+0'	46355	255,0,0	true	1
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	J34	'=TODAY()+1'	46356	255,0,0	true	1
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	K34	'=TODAY()+6'	46361	255,0,0	true	1
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	L34	'=TODAY()+7'	46362	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	M34	'=TODAY()+8'	46363	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	N34	'=TODAY()+14'	46369	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	O34	'=TODAY()+32'	46387	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	P34	'=TODAY()+40'	46395	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	Q34	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	R34	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	S34	'abc'	abc	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	T34	True	TRUE	255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	U34	None		255,255,255	false	0
+thisWeek, as written	period	type=timePeriod, timePeriod=thisWeek; AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))	V34	'=NA()'	#N/A	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	B35	'=TODAY()-40'	46315	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	C35	'=TODAY()-32'	46323	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	D35	'=TODAY()-14'	46341	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	E35	'=TODAY()-8'	46347	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	F35	'=TODAY()-7'	46348	255,0,0	true	1
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	G35	'=TODAY()-6'	46349	255,0,0	true	1
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	H35	'=TODAY()-1'	46354	255,0,0	true	1
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	I35	'=TODAY()+0'	46355	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	J35	'=TODAY()+1'	46356	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	K35	'=TODAY()+6'	46361	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	L35	'=TODAY()+7'	46362	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	M35	'=TODAY()+8'	46363	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	N35	'=TODAY()+14'	46369	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	O35	'=TODAY()+32'	46387	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	P35	'=TODAY()+40'	46395	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	Q35	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	R35	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	S35	'abc'	abc	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	T35	True	TRUE	255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	U35	None		255,255,255	false	0
+lastWeek, as written	period	type=timePeriod, timePeriod=lastWeek; AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))	V35	'=NA()'	#N/A	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	B36	'=TODAY()-40'	46315	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	C36	'=TODAY()-32'	46323	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	D36	'=TODAY()-14'	46341	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	E36	'=TODAY()-8'	46347	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	F36	'=TODAY()-7'	46348	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	G36	'=TODAY()-6'	46349	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	H36	'=TODAY()-1'	46354	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	I36	'=TODAY()+0'	46355	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	J36	'=TODAY()+1'	46356	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	K36	'=TODAY()+6'	46361	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	L36	'=TODAY()+7'	46362	255,0,0	true	1
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	M36	'=TODAY()+8'	46363	255,0,0	true	1
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	N36	'=TODAY()+14'	46369	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	O36	'=TODAY()+32'	46387	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	P36	'=TODAY()+40'	46395	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	Q36	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	R36	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	S36	'abc'	abc	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	T36	True	TRUE	255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	U36	None		255,255,255	false	0
+nextWeek, as written	period	type=timePeriod, timePeriod=nextWeek; AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))	V36	'=NA()'	#N/A	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	B37	'=TODAY()-40'	46315	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	C37	'=TODAY()-32'	46323	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	D37	'=TODAY()-14'	46341	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	E37	'=TODAY()-8'	46347	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	F37	'=TODAY()-7'	46348	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	G37	'=TODAY()-6'	46349	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	H37	'=TODAY()-1'	46354	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	I37	'=TODAY()+0'	46355	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	J37	'=TODAY()+1'	46356	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	K37	'=TODAY()+6'	46361	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	L37	'=TODAY()+7'	46362	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	M37	'=TODAY()+8'	46363	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	N37	'=TODAY()+14'	46369	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	O37	'=TODAY()+32'	46387	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	P37	'=TODAY()+40'	46395	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	Q37	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	R37	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	S37	'abc'	abc	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	T37	True	TRUE	255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	U37	None		255,255,255	false	0
+thisMonth, as written	period	type=timePeriod, timePeriod=thisMonth; AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))	V37	'=NA()'	#N/A	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	B38	'=TODAY()-40'	46315	255,0,0	true	1
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	C38	'=TODAY()-32'	46323	255,0,0	true	1
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	D38	'=TODAY()-14'	46341	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	E38	'=TODAY()-8'	46347	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	F38	'=TODAY()-7'	46348	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	G38	'=TODAY()-6'	46349	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	H38	'=TODAY()-1'	46354	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	I38	'=TODAY()+0'	46355	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	J38	'=TODAY()+1'	46356	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	K38	'=TODAY()+6'	46361	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	L38	'=TODAY()+7'	46362	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	M38	'=TODAY()+8'	46363	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	N38	'=TODAY()+14'	46369	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	O38	'=TODAY()+32'	46387	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	P38	'=TODAY()+40'	46395	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	Q38	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	R38	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	S38	'abc'	abc	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	T38	True	TRUE	255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	U38	None		255,255,255	false	0
+lastMonth, as written	period	type=timePeriod, timePeriod=lastMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))	V38	'=NA()'	#N/A	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	B39	'=TODAY()-40'	46315	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	C39	'=TODAY()-32'	46323	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	D39	'=TODAY()-14'	46341	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	E39	'=TODAY()-8'	46347	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	F39	'=TODAY()-7'	46348	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	G39	'=TODAY()-6'	46349	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	H39	'=TODAY()-1'	46354	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	I39	'=TODAY()+0'	46355	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	J39	'=TODAY()+1'	46356	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	K39	'=TODAY()+6'	46361	255,0,0	true	1
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	L39	'=TODAY()+7'	46362	255,0,0	true	1
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	M39	'=TODAY()+8'	46363	255,0,0	true	1
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	N39	'=TODAY()+14'	46369	255,0,0	true	1
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	O39	'=TODAY()+32'	46387	255,0,0	true	1
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	P39	'=TODAY()+40'	46395	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	Q39	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	R39	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	S39	'abc'	abc	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	T39	True	TRUE	255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	U39	None		255,255,255	false	0
+nextMonth, as written	period	type=timePeriod, timePeriod=nextMonth; AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))	V39	'=NA()'	#N/A	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	B40	'=TODAY()-40'	46315	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	C40	'=TODAY()-32'	46323	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	D40	'=TODAY()-14'	46341	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	E40	'=TODAY()-8'	46347	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	F40	'=TODAY()-7'	46348	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	G40	'=TODAY()-6'	46349	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	H40	'=TODAY()-1'	46354	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	I40	'=TODAY()+0'	46355	255,0,0	true	1
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	J40	'=TODAY()+1'	46356	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	K40	'=TODAY()+6'	46361	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	L40	'=TODAY()+7'	46362	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	M40	'=TODAY()+8'	46363	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	N40	'=TODAY()+14'	46369	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	O40	'=TODAY()+32'	46387	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	P40	'=TODAY()+40'	46395	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	Q40	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	R40	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	S40	'abc'	abc	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	T40	True	TRUE	255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	U40	None		255,255,255	false	0
+today, formula TRUE	period	type=timePeriod, timePeriod=today; TRUE	V40	'=NA()'	#N/A	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	B41	'=TODAY()-40'	46315	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	C41	'=TODAY()-32'	46323	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	D41	'=TODAY()-14'	46341	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	E41	'=TODAY()-8'	46347	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	F41	'=TODAY()-7'	46348	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	G41	'=TODAY()-6'	46349	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	H41	'=TODAY()-1'	46354	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	I41	'=TODAY()+0'	46355	255,0,0	true	1
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	J41	'=TODAY()+1'	46356	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	K41	'=TODAY()+6'	46361	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	L41	'=TODAY()+7'	46362	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	M41	'=TODAY()+8'	46363	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	N41	'=TODAY()+14'	46369	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	O41	'=TODAY()+32'	46387	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	P41	'=TODAY()+40'	46395	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	Q41	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	R41	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	S41	'abc'	abc	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	T41	True	TRUE	255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	U41	None		255,255,255	false	0
+today, formula FALSE	period	type=timePeriod, timePeriod=today; FALSE	V41	'=NA()'	#N/A	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	B42	'=TODAY()-40'	46315	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	C42	'=TODAY()-32'	46323	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	D42	'=TODAY()-14'	46341	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	E42	'=TODAY()-8'	46347	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	F42	'=TODAY()-7'	46348	255,0,0	true	1
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	G42	'=TODAY()-6'	46349	255,0,0	true	1
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	H42	'=TODAY()-1'	46354	255,0,0	true	1
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	I42	'=TODAY()+0'	46355	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	J42	'=TODAY()+1'	46356	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	K42	'=TODAY()+6'	46361	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	L42	'=TODAY()+7'	46362	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	M42	'=TODAY()+8'	46363	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	N42	'=TODAY()+14'	46369	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	O42	'=TODAY()+32'	46387	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	P42	'=TODAY()+40'	46395	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	Q42	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	R42	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	S42	'abc'	abc	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	T42	True	TRUE	255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	U42	None		255,255,255	false	0
+lastWeek, formula TRUE	period	type=timePeriod, timePeriod=lastWeek; TRUE	V42	'=NA()'	#N/A	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	B43	'=TODAY()-40'	46315	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	C43	'=TODAY()-32'	46323	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	D43	'=TODAY()-14'	46341	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	E43	'=TODAY()-8'	46347	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	F43	'=TODAY()-7'	46348	255,0,0	true	1
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	G43	'=TODAY()-6'	46349	255,0,0	true	1
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	H43	'=TODAY()-1'	46354	255,0,0	true	1
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	I43	'=TODAY()+0'	46355	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	J43	'=TODAY()+1'	46356	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	K43	'=TODAY()+6'	46361	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	L43	'=TODAY()+7'	46362	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	M43	'=TODAY()+8'	46363	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	N43	'=TODAY()+14'	46369	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	O43	'=TODAY()+32'	46387	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	P43	'=TODAY()+40'	46395	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	Q43	'=TODAY()+0.5'	46355.5	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	R43	'=TODAY()-0.5'	46354.5	255,0,0	true	1
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	S43	'abc'	abc	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	T43	True	TRUE	255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	U43	None		255,255,255	false	0
+lastWeek, formula FALSE	period	type=timePeriod, timePeriod=lastWeek; FALSE	V43	'=NA()'	#N/A	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	B44	'abc'	abc	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	C44	'xABx'	xABx	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	D44	'ab'	ab	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	E44	'ba'	ba	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	F44	'zz'	zz	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	G44	12.0	12	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	H44	0.0	0	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	I44	True	TRUE	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	J44	'3'	3	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	K44	'  '		255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	L44	'=""'		255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	M44	None		255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	N44	'=NA()'	#N/A	255,255,255	false	0
+containsText 'ab', formula NA()	text	type=containsText, operator=containsText, text=ab; NA()	O44	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	B45	'abc'	abc	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	C45	'xABx'	xABx	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	D45	'ab'	ab	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	E45	'ba'	ba	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	F45	'zz'	zz	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	G45	12.0	12	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	H45	0.0	0	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	I45	True	TRUE	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	J45	'3'	3	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	K45	'  '		255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	L45	'=""'		255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	M45	None		255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	N45	'=NA()'	#N/A	255,255,255	false	0
+notContainsText 'ab', formula NA()	text	type=notContainsText, operator=notContains, text=ab; NA()	O45	'=1/0'	#DIV/0!	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	B46	'abc'	abc	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	C46	'xABx'	xABx	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	D46	'ab'	ab	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	E46	'ba'	ba	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	F46	'zz'	zz	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	G46	12.0	12	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	H46	0.0	0	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	I46	True	TRUE	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	J46	'3'	3	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	K46	'  '		255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	L46	'=""'		255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	M46	None		255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	N46	'=NA()'	#N/A	255,255,255	false	0
+beginsWith 'ab', formula NA()	text	type=beginsWith, operator=beginsWith, text=ab; NA()	O46	'=1/0'	#DIV/0!	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	B47	'abc'	abc	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	C47	'xABx'	xABx	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	D47	'ab'	ab	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	E47	'ba'	ba	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	F47	'zz'	zz	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	G47	12.0	12	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	H47	0.0	0	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	I47	True	TRUE	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	J47	'3'	3	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	K47	'  '		255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	L47	'=""'		255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	M47	None		255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	N47	'=NA()'	#N/A	255,255,255	false	0
+endsWith 'ab', formula NA()	text	type=endsWith, operator=endsWith, text=ab; NA()	O47	'=1/0'	#DIV/0!	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	B48	'abc'	abc	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	C48	'xABx'	xABx	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	D48	'ab'	ab	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	E48	'ba'	ba	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	F48	'zz'	zz	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	G48	12.0	12	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	H48	0.0	0	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	I48	True	TRUE	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	J48	'3'	3	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	K48	'  '		255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	L48	'=""'		255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	M48	None		255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	N48	'=NA()'	#N/A	255,255,255	false	0
+containsBlanks, formula NA()	blanks	type=containsBlanks; NA()	O48	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	B49	'abc'	abc	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	C49	'xABx'	xABx	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	D49	'ab'	ab	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	E49	'ba'	ba	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	F49	'zz'	zz	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	G49	12.0	12	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	H49	0.0	0	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	I49	True	TRUE	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	J49	'3'	3	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	K49	'  '		255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	L49	'=""'		255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	M49	None		255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	N49	'=NA()'	#N/A	255,0,0	true	1
+notContainsBlanks, formula NA()	blanks	type=notContainsBlanks; NA()	O49	'=1/0'	#DIV/0!	255,0,0	true	1
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	B50	'abc'	abc	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	C50	'xABx'	xABx	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	D50	'ab'	ab	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	E50	'ba'	ba	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	F50	'zz'	zz	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	G50	12.0	12	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	H50	0.0	0	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	I50	True	TRUE	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	J50	'3'	3	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	K50	'  '		255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	L50	'=""'		255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	M50	None		255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	N50	'=NA()'	#N/A	255,255,255	false	0
+containsErrors, formula NA()	blanks	type=containsErrors; NA()	O50	'=1/0'	#DIV/0!	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	B51	'abc'	abc	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	C51	'xABx'	xABx	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	D51	'ab'	ab	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	E51	'ba'	ba	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	F51	'zz'	zz	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	G51	12.0	12	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	H51	0.0	0	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	I51	True	TRUE	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	J51	'3'	3	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	K51	'  '		255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	L51	'=""'		255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	M51	None		255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	N51	'=NA()'	#N/A	255,255,255	false	0
+notContainsErrors, formula NA()	blanks	type=notContainsErrors; NA()	O51	'=1/0'	#DIV/0!	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	B52	'=TODAY()-40'	46315	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	C52	'=TODAY()-32'	46323	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	D52	'=TODAY()-14'	46341	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	E52	'=TODAY()-8'	46347	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	F52	'=TODAY()-7'	46348	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	G52	'=TODAY()-6'	46349	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	H52	'=TODAY()-1'	46354	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	I52	'=TODAY()+0'	46355	255,0,0	true	1
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	J52	'=TODAY()+1'	46356	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	K52	'=TODAY()+6'	46361	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	L52	'=TODAY()+7'	46362	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	M52	'=TODAY()+8'	46363	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	N52	'=TODAY()+14'	46369	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	O52	'=TODAY()+32'	46387	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	P52	'=TODAY()+40'	46395	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	Q52	'=TODAY()+0.5'	46355.5	255,0,0	true	1
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	R52	'=TODAY()-0.5'	46354.5	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	S52	'abc'	abc	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	T52	True	TRUE	255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	U52	None		255,255,255	false	0
+today, formula NA()	period	type=timePeriod, timePeriod=today; NA()	V52	'=NA()'	#N/A	255,255,255	false	0
+TODAY() on opening	clock	type=expression; FALSE	B53	'=TODAY()'	46355	255,255,255	false	0

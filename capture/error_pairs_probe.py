@@ -116,7 +116,16 @@ def build(path: Path) -> None:
 
 def _rich(raw: Path, path: Path) -> None:
     """``raw`` with each placeholder made ``#VALUE!`` with its rich value, as ``path``."""
-    n = len(RICH)
+    rich_errors(raw, path, RICH)
+
+
+def rich_errors(raw: Path, path: Path, cells: dict[str, int]) -> None:
+    """``raw`` as ``path``, each of ``cells`` (``ref`` -> ``errorType``) an error rich value.
+
+    ``raw``'s first sheet holds the placeholder ``900 + k`` at the ``k``-th cell (from 1), which
+    becomes ``#VALUE!`` with ``vm="k"``, the ``k``-th ``_error`` record.
+    """
+    n = len(cells)
     parts = {
         "xl/metadata.xml": METADATA.format(
             n=n,
@@ -124,7 +133,7 @@ def _rich(raw: Path, path: Path) -> None:
             rcs="".join(f'<bk><rc t="1" v="{i}"/></bk>' for i in range(n)),
         ),
         "xl/richData/rdrichvalue.xml": VALUES.format(
-            n=n, rvs="".join(f'<rv s="0"><v>{t}</v><v>0</v></rv>' for t in RICH.values())
+            n=n, rvs="".join(f'<rv s="0"><v>{t}</v><v>0</v></rv>' for t in cells.values())
         ),
         "xl/richData/rdrichvaluestructure.xml": STRUCTURES,
     }
@@ -132,7 +141,7 @@ def _rich(raw: Path, path: Path) -> None:
         for info in source.infolist():
             text = source.read(info.filename).decode("utf-8")
             if info.filename == "xl/worksheets/sheet1.xml":
-                for k, ref in enumerate(RICH, 1):
+                for k, ref in enumerate(cells, 1):
                     old = f'<c r="{ref}" t="n"><v>{900 + k}</v></c>'
                     assert text.count(old) == 1, old
                     text = text.replace(old, f'<c r="{ref}" t="e" vm="{k}"><v>#VALUE!</v></c>')

@@ -22,6 +22,10 @@
 .. autoclass:: xlrecalc.ConditionalFormula
    :members:
 
+.. autofunction:: xlrecalc.sort_key
+
+.. autofunction:: xlrecalc.equal
+
 .. autoclass:: xlrecalc.Workbook
    :members:
 

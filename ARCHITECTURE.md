@@ -1514,6 +1514,7 @@ src/xlrecalc/
   _recalc.py       recalculate() (§9.2)
   _evaluate.py     evaluate(), Formula: one formula outside a workbook (§11.2)
   _conditional.py  ConditionalFormula: a conditional format's rule over its range (§11.2)
+  _ordering.py     sort_key(), equal(): Excel's order and equality of values (§11.2)
   _functions/      registry and one module per category (§8)
 capture/           capture tooling (not in the wheel)
 tools/             developer tools: the formula round trip over a set of workbooks, the
@@ -1566,12 +1567,17 @@ rule = xlrecalc.ConditionalFormula.parse("A2>2", sqref="D2:D3 B4:C5", sheet="Dat
 rule.anchor                                  # "B2": the corner of the box around the areas
 rule.applies("D3", resolver=cells)           # True where Excel shows the rule's format
 xlrecalc.ConditionalFormula.cell_is("between", ["$Z$1", "10"], sqref="A1:A5")
+xlrecalc.ConditionalFormula.from_rule("timePeriod", sqref="A1:A9", time_period="lastWeek")
+xlrecalc.ConditionalFormula.cfvo("$A$1", sqref="B2:K2").value(values)  # a scale's stop: 500.0
+sorted(values, key=lambda v: xlrecalc.sort_key(v, platform="mac"))       # SORT's order
+xlrecalc.equal("1", 1.0)                                  # False: = keeps text and numbers apart
+xlrecalc.equal("1", 1.0, rule="duplicates")               # True: the duplicate rule does not
 ```
 
 One workbook is used from one thread at a time, and so is one `Formula`.
 
 **Platform and regional settings.** Every entry point above (`load`, `Loader`, `recalculate`,
-`evaluate`, `Formula.parse`, `ConditionalFormula.parse` and `cell_is`) takes `platform=` (`"mac"`,
+`evaluate`, `Formula.parse`, `ConditionalFormula`'s constructors) takes `platform=` (`"mac"`,
 `"windows"`, or an `xlformat.Platform`, which counts by its name) and `regional_settings=` (an
 `xlformat.RegionalSettings`, en-US only); `None` is Windows (`DEFAULT_PLATFORM`, which every
 internal default follows too) and the platform's en-US preset, and `Workbook.platform` and
@@ -1619,6 +1625,30 @@ number and text bounds; `between` and `notBetween` take their bounds in either o
 another sheet works, directly, through a name and in Excel 2010's extension, and a volatile function
 in a rule recalculates no cell on opening, so `RecalcCheck` reads no rule. Tests:
 `tests/test_cf_rules.py` replays every case through the class.
+
+**The rule types, a scale's stops, and Excel's order and equality** (`ConditionalFormula.from_rule`,
+`ConditionalFormula.cfvo`, `_ordering.py`; captures `cf_rule_types`, `cf_cfvo`, `cf_duplicates`,
+`capture/cf_display_probe.py`, on the Mac and on Windows, which agree but for Windows' own text
+folding: one sheet, a case a row, each cell's displayed fill read against a control row). The text
+types (`containsText`, `notContainsText`, `beginsWith`, `endsWith`) and the blank and error types
+follow the formula the file stores, not their `text` attribute: a stored `TRUE` marks every cell.
+An error result shows no format, except under `notContainsBlanks`, where it shows it (the formula
+Excel writes there gives an error on an error cell, and Excel marks the cell). `timePeriod` follows
+its period alone, by the clock, whatever its formula (`TRUE`, `FALSE` and `NA()` mark the same
+cells): a number whose integer part is in the period, weeks from Sunday; `from_rule` evaluates the
+period's own formula at the cell. A stop given by a formula (`cfvo` of type `formula`, or a
+`num`, `percent` or `percentile` whose value is one) is evaluated once a rule, at A1, its relative
+references measured from the rule's anchor and wrapping at the sheet's edges (`translate(...,
+wrap=True)`): over `B5:K5`, `B5` reads A1 and `C5` B1; over `D5:K5`, `B5` reads XFC1. A text or an
+error draws no scale; a blank reads 0. A `percentile` stop whose value is a formula with an operator
+(`25+25`) is drawn as the lowest value, while a reference alone (`$A$5`) gives its value.
+`sort_key` is `SORT`'s order as one key: the order of text is a key per platform (`COLLATIONS`),
+numbers compare exactly, errors by their usual `ERROR.TYPE`. `equal` is `=`, or with
+`rule="duplicates"` the duplicate rule, which differs: a text `VALUE` reads as a number is that
+number, a text spelling a legacy error code in its own case is that error, a text holding a wildcard
+counts what its pattern matches (so the rule is not symmetric: `"a*"` counts `"ab"`, not the other
+way), errors are one by their text, and a blank is never a duplicate. Tests:
+`tests/test_cf_display.py` replays every cell of the three captures on both platforms.
 
 ## 12. Open decisions
 

@@ -140,17 +140,22 @@ def _letters(col: int) -> str:
 _REF_RANGE = re.compile(r"#REF!:\$?[A-Za-z]{1,3}\$?\d+|\$?[A-Za-z]{1,3}\$?\d+:#REF!|#REF!:#REF!")
 
 
-def translate(text: str, row: int, col: int, to_row: int, to_col: int) -> str:
+def translate(
+    text: str, row: int, col: int, to_row: int, to_col: int, *, wrap: bool = False
+) -> str:
     """A formula (file form) in the 0-based cell (row, col), moved to (to_row, to_col).
 
     Relative parts of references shift with the move, absolute parts stay; a reference moved
     off the sheet becomes ``#REF!``, as when Excel fills a formula. This gives the dependent
-    cells of a shared formula their own text.
+    cells of a shared formula their own text. With ``wrap``, a reference moved off one edge
+    comes back from the other (a conditional format's stop, capture ``cf_cfvo``).
     """
     dr, dc = to_row - row, to_col - col
 
     def shift(value: int, absolute: str, delta: int, limit: int) -> int | None:
         moved = value if absolute else value + delta
+        if wrap:
+            return (moved - 1) % limit + 1
         return moved if 1 <= moved <= limit else None
 
     def rewrite(m: re.Match[str]) -> str:

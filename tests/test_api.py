@@ -74,9 +74,11 @@ def test_public_names():
             "UnsupportedError",
             "Workbook",
             "__version__",
+            "equal",
             "evaluate",
             "load",
             "recalculate",
+            "sort_key",
         ]
     )
 

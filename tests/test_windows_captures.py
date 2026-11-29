@@ -37,6 +37,9 @@ def test_there_is_a_windows_capture() -> None:
         "bessel_family.tsv",
         "bonds.tsv",
         "cancellation.tsv",
+        "cf_cfvo.tsv",
+        "cf_duplicates.tsv",
+        "cf_rule_types.tsv",
         "clean_controls.tsv",
         "clock_marks.tsv",
         "codepage.tsv",
@@ -143,11 +146,20 @@ def test_writing_the_job_again_gives_the_same_files(path: Path, tmp_path: Path) 
 @pytest.mark.parametrize("path", CAPTURES, ids=lambda p: p.stem)
 def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
     pytest.importorskip("openpyxl")  # capture.suites imports the pipeline, which needs it
-    from capture.job import PROBES
+    from capture.job import DISPLAY, PROBES
     from capture.suites import SUITES
 
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
     rows = [r for r in rows if r[0] and not r[0].startswith("#")]
+    if path.stem in DISPLAY:  # what Excel displays: each case's value cells, in order
+        from capture.cf_display_probe import SUITES as DISPLAYED
+        from capture.cf_display_probe import TOP, value_cells
+
+        cases = list(enumerate(DISPLAYED[path.stem]()))
+        assert [(r[0], r[3]) for r in rows] == [
+            (c.name, ref) for k, c in cases for ref in value_cells(c, TOP + k)
+        ]
+        return
     if path.stem == "clock_marks":  # a probe of its own: each marked cell, then the clock
         from capture.clock_marks_probe import MARKED
 
@@ -201,6 +213,9 @@ COMPARED_ELSEWHERE = {
     "dyn_cancel": "tests/test_dynamic_arrays.py, on both platforms",
     "row_heights": "tests/test_row_heights.py, on both platforms",
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
+    "cf_duplicates": "tests/test_cf_display.py, on both platforms",
+    "cf_rule_types": "tests/test_cf_display.py, on both platforms",
+    "cf_cfvo": "tests/test_cf_display.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""
 

@@ -1,0 +1,655 @@
+# suite: cf_cfvo
+# method: the job beside this file (cf_cfvo.job.json) opens the workbook the
+#   generator writes and reads the format Excel displays (read_format, display) and
+#   each cell's text (read, text)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "cf_cfvo.xlsx": {
+#      "bytes": 6996,
+#      "sha256": "739aff0159235aa59dfddb8a2db70501ef5f3d07b0ee24c855001ed3c10ef44f"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-105035-cf-cfvo",
+#    "manifest_sha256": "c91ddb497857c01da7a1b3a0916440f9747db44c55407ac27ea6d96e7c3ac34b",
+#    "runner_version": "0.1.40"
+#   }
+# generator: capture/cf_display_probe.py (cases in SUITES; a rule's format is a red
+#   fill and bold; read from the format Excel displays, against the control row 1)
+# columns: case, group, rule, cell, value (repr), text shown, fill (r,g,b), bold, marked
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	B2	0.0	0	255,255,255	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	C2	100.0	100	255,227,227	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	D2	200.0	200	255,199,199	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	E2	300.0	300	255,170,170	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	F2	400.0	400	255,142,142	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	G2	500.0	500	255,114,114	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	H2	600.0	600	255,85,85	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	I2	700.0	700	255,57,57	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	J2	800.0	800	255,29,29	false	-
+num 0 (control)	scale	type=colorScale, cfvo=(('num', '0'), ('num', '900'))	K2	900.0	900	255,0,0	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	B3	0.0	0	255,255,255	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	C3	100.0	100	255,255,255	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	D3	200.0	200	255,255,255	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	E3	300.0	300	255,255,255	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	F3	400.0	400	255,213,213	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	G3	500.0	500	255,170,170	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	H3	600.0	600	255,128,128	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	I3	700.0	700	255,85,85	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	J3	800.0	800	255,43,43	false	-
+num 300 (control)	scale	type=colorScale, cfvo=(('num', '300'), ('num', '900'))	K3	900.0	900	255,0,0	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	B4	0.0	0	255,255,255	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	C4	100.0	100	255,255,255	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	D4	200.0	200	255,255,255	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	E4	300.0	300	255,255,255	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	F4	400.0	400	255,213,213	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	G4	500.0	500	255,170,170	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	H4	600.0	600	255,128,128	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	I4	700.0	700	255,85,85	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	J4	800.0	800	255,43,43	false	-
+formula $A$r	scale	type=colorScale, cfvo=(('formula', '$A${r}'), ('num', '900'))	K4	900.0	900	255,0,0	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	B5	0.0	0	255,255,255	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	C5	100.0	100	255,227,227	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	D5	200.0	200	255,199,199	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	E5	300.0	300	255,170,170	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	F5	400.0	400	255,142,142	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	G5	500.0	500	255,114,114	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	H5	600.0	600	255,85,85	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	I5	700.0	700	255,57,57	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	J5	800.0	800	255,29,29	false	-
+formula A{r}, range B:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900'))	K5	900.0	900	255,0,0	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	B6	0.0	0	255,255,255	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	C6	100.0	100	255,255,255	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	D6	200.0	200	255,199,199	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	E6	300.0	300	255,170,170	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	F6	400.0	400	255,142,142	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	G6	500.0	500	255,114,114	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	H6	600.0	600	255,85,85	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	I6	700.0	700	255,57,57	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	J6	800.0	800	255,29,29	false	-
+formula A{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges D{r}:K{r}	K6	900.0	900	255,0,0	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	B7	0.0	0	255,255,255	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	C7	100.0	100	255,255,255	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	D7	200.0	200	255,199,199	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	E7	300.0	300	255,170,170	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	F7	400.0	400	255,142,142	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	G7	500.0	500	255,114,114	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	H7	600.0	600	255,85,85	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	I7	700.0	700	255,57,57	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	J7	800.0	800	255,29,29	false	-
+formula M{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'M{r}'), ('num', '900')); ranges D{r}:K{r}	K7	900.0	900	255,0,0	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	B8	0.0	0	255,255,255	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	C8	100.0	100	255,227,227	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	D8	200.0	200	255,199,199	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	E8	300.0	300	255,170,170	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	F8	400.0	400	255,142,142	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	G8	500.0	500	255,114,114	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	H8	600.0	600	255,85,85	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	I8	700.0	700	255,57,57	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	J8	800.0	800	255,29,29	false	-
+formula A{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'A{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	K8	900.0	900	255,0,0	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	B9	0.0	0	255,255,255	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	C9	100.0	100	255,227,227	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	D9	200.0	200	255,199,199	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	E9	300.0	300	255,170,170	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	F9	400.0	400	255,142,142	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	G9	500.0	500	255,114,114	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	H9	600.0	600	255,85,85	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	I9	700.0	700	255,57,57	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	J9	800.0	800	255,29,29	false	-
+formula A{r+1}, next row's A	scale	type=colorScale, cfvo=(('formula', 'A{r+1}'), ('num', '900'))	K9	900.0	900	255,0,0	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	B10	0.0	0	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	C10	100.0	100	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	D10	200.0	200	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	E10	300.0	300	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	F10	400.0	400	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	G10	500.0	500	255,255,255	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	H10	600.0	600	255,192,192	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	I10	700.0	700	255,128,128	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	J10	800.0	800	255,64,64	false	-
+formula AVERAGE(B{r}:K{r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE(B{r}:K{r})'), ('num', '900'))	K10	900.0	900	255,0,0	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	B11	0.0	0	255,255,255	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	C11	100.0	100	255,255,255	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	D11	200.0	200	255,255,255	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	E11	300.0	300	255,255,255	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	F11	400.0	400	255,255,255	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	G11	500.0	500	255,227,227	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	H11	600.0	600	255,170,170	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	I11	700.0	700	255,114,114	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	J11	800.0	800	255,57,57	false	-
+formula AVERAGE($B${r}:$K${r})	scale	type=colorScale, cfvo=(('formula', 'AVERAGE($B${r}:$K${r})'), ('num', '900'))	K11	900.0	900	255,0,0	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	B12	0.0	0	255,255,255	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	C12	100.0	100	255,255,255	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	D12	200.0	200	255,255,255	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	E12	300.0	300	255,255,255	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	F12	400.0	400	255,213,213	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	G12	500.0	500	255,170,170	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	H12	600.0	600	255,128,128	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	I12	700.0	700	255,85,85	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	J12	800.0	800	255,43,43	false	-
+formula 200+100	scale	type=colorScale, cfvo=(('formula', '200+100'), ('num', '900'))	K12	900.0	900	255,0,0	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	B13	0.0	0	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	C13	100.0	100	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	D13	200.0	200	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	E13	300.0	300	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	F13	400.0	400	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	G13	500.0	500	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	H13	600.0	600	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	I13	700.0	700	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	J13	800.0	800	255,255,255	false	-
+formula text	scale	type=colorScale, cfvo=(('formula', '"300"'), ('num', '900'))	K13	900.0	900	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	B14	0.0	0	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	C14	100.0	100	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	D14	200.0	200	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	E14	300.0	300	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	F14	400.0	400	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	G14	500.0	500	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	H14	600.0	600	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	I14	700.0	700	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	J14	800.0	800	255,255,255	false	-
+formula NA()	scale	type=colorScale, cfvo=(('formula', 'NA()'), ('num', '900'))	K14	900.0	900	255,255,255	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	B15	0.0	0	255,255,255	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	C15	100.0	100	255,227,227	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	D15	200.0	200	255,199,199	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	E15	300.0	300	255,170,170	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	F15	400.0	400	255,142,142	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	G15	500.0	500	255,114,114	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	H15	600.0	600	255,85,85	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	I15	700.0	700	255,57,57	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	J15	800.0	800	255,29,29	false	-
+formula a blank cell	scale	type=colorScale, cfvo=(('formula', 'N{r}'), ('num', '900'))	K15	900.0	900	255,0,0	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	B16	0.0	0	255,255,255	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	C16	100.0	100	255,255,255	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	D16	200.0	200	255,255,255	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	E16	300.0	300	255,255,255	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	F16	400.0	400	255,213,213	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	G16	500.0	500	255,170,170	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	H16	600.0	600	255,128,128	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	I16	700.0	700	255,85,85	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	J16	800.0	800	255,43,43	false	-
+num $A$r	scale	type=colorScale, cfvo=(('num', '$A${r}'), ('num', '900'))	K16	900.0	900	255,0,0	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	B17	0.0	0	255,255,255	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	C17	100.0	100	255,227,227	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	D17	200.0	200	255,199,199	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	E17	300.0	300	255,170,170	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	F17	400.0	400	255,142,142	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	G17	500.0	500	255,114,114	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	H17	600.0	600	255,85,85	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	I17	700.0	700	255,57,57	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	J17	800.0	800	255,29,29	false	-
+num A{r}	scale	type=colorScale, cfvo=(('num', 'A{r}'), ('num', '900'))	K17	900.0	900	255,0,0	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	B18	0.0	0	255,255,255	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	C18	100.0	100	255,255,255	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	D18	200.0	200	255,255,255	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	E18	300.0	300	255,255,255	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	F18	400.0	400	255,255,255	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	G18	500.0	500	255,227,227	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	H18	600.0	600	255,170,170	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	I18	700.0	700	255,114,114	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	J18	800.0	800	255,57,57	false	-
+percent $A$r (A 50)	scale	type=colorScale, cfvo=(('percent', '$A${r}'), ('num', '900'))	K18	900.0	900	255,0,0	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	B19	0.0	0	255,255,255	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	C19	100.0	100	255,255,255	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	D19	200.0	200	255,255,255	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	E19	300.0	300	255,255,255	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	F19	400.0	400	255,255,255	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	G19	500.0	500	255,227,227	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	H19	600.0	600	255,170,170	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	I19	700.0	700	255,114,114	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	J19	800.0	800	255,57,57	false	-
+percentile $A$r (A 50)	scale	type=colorScale, cfvo=(('percentile', '$A${r}'), ('num', '900'))	K19	900.0	900	255,0,0	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	B20	0.0	0	255,255,255	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	C20	100.0	100	255,255,255	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	D20	200.0	200	255,255,255	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	E20	300.0	300	255,255,255	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	F20	400.0	400	255,255,255	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	G20	500.0	500	255,227,227	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	H20	600.0	600	255,170,170	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	I20	700.0	700	255,114,114	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	J20	800.0	800	255,57,57	false	-
+percent 50 (control)	scale	type=colorScale, cfvo=(('percent', '50'), ('num', '900'))	K20	900.0	900	255,0,0	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	B21	0.0	0	255,255,255	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	C21	100.0	100	255,255,255	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	D21	200.0	200	255,255,255	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	E21	300.0	300	255,255,255	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	F21	400.0	400	255,255,255	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	G21	500.0	500	255,227,227	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	H21	600.0	600	255,170,170	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	I21	700.0	700	255,114,114	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	J21	800.0	800	255,57,57	false	-
+percentile 50 (control)	scale	type=colorScale, cfvo=(('percentile', '50'), ('num', '900'))	K21	900.0	900	255,0,0	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	B22	0.0	0	255,255,255	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	C22	100.0	100	255,219,219	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	D22	200.0	200	255,183,183	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	E22	300.0	300	255,146,146	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	F22	400.0	400	255,110,110	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	G22	500.0	500	255,73,73	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	H22	600.0	600	255,37,37	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	I22	700.0	700	255,0,0	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	J22	800.0	800	255,0,0	false	-
+high formula $L$r	scale	type=colorScale, cfvo=(('num', '0'), ('formula', '$L${r}'))	K22	900.0	900	255,0,0	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	B23	0.0	0	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	C23	100.0	100	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	D23	200.0	200	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	E23	300.0	300	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	F23	400.0	400	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	G23	500.0	500	255,255,255	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	H23	600.0	600	255,192,192	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	I23	700.0	700	255,128,128	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	J23	800.0	800	255,64,64	false	-
+formula $A$1	scale	type=colorScale, cfvo=(('formula', '$A$1'), ('num', '900'))	K23	900.0	900	255,0,0	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	B24	0.0	0	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	C24	100.0	100	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	D24	200.0	200	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	E24	300.0	300	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	F24	400.0	400	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	G24	500.0	500	255,255,255	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	H24	600.0	600	255,192,192	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	I24	700.0	700	255,128,128	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	J24	800.0	800	255,64,64	false	-
+formula B{r}	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900'))	K24	900.0	900	255,0,0	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	B25	0.0	0	255,255,255	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	C25	100.0	100	255,227,227	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	D25	200.0	200	255,199,199	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	E25	300.0	300	255,170,170	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	F25	400.0	400	255,142,142	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	G25	500.0	500	255,114,114	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	H25	600.0	600	255,85,85	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	I25	700.0	700	255,57,57	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	J25	800.0	800	255,29,29	false	-
+formula C{r}	scale	type=colorScale, cfvo=(('formula', 'C{r}'), ('num', '900'))	K25	900.0	900	255,0,0	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	B26	0.0	0	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	C26	100.0	100	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	D26	200.0	200	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	E26	300.0	300	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	F26	400.0	400	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	G26	500.0	500	255,255,255	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	H26	600.0	600	255,192,192	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	I26	700.0	700	255,128,128	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	J26	800.0	800	255,64,64	false	-
+formula D{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'D{r}'), ('num', '900')); ranges D{r}:K{r}	K26	900.0	900	255,0,0	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	B27	0.0	0	255,255,255	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	C27	100.0	100	255,255,255	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	D27	200.0	200	255,199,199	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	E27	300.0	300	255,170,170	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	F27	400.0	400	255,142,142	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	G27	500.0	500	255,114,114	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	H27	600.0	600	255,85,85	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	I27	700.0	700	255,57,57	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	J27	800.0	800	255,29,29	false	-
+formula B{r}, range D:K	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges D{r}:K{r}	K27	900.0	900	255,0,0	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	B28	0.0	0	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	C28	100.0	100	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	D28	200.0	200	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	E28	300.0	300	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	F28	400.0	400	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	G28	500.0	500	255,255,255	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	H28	600.0	600	255,192,192	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	I28	700.0	700	255,128,128	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	J28	800.0	800	255,64,64	false	-
+formula B{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'B{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	K28	900.0	900	255,0,0	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	B29	0.0	0	255,255,255	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	C29	100.0	100	255,227,227	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	D29	200.0	200	255,199,199	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	E29	300.0	300	255,170,170	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	F29	400.0	400	255,142,142	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	G29	500.0	500	255,114,114	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	H29	600.0	600	255,85,85	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	I29	700.0	700	255,57,57	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	J29	800.0	800	255,29,29	false	-
+formula F{r}, areas F:K then B:E	scale	type=colorScale, cfvo=(('formula', 'F{r}'), ('num', '900')); ranges F{r}:K{r} B{r}:E{r}	K29	900.0	900	255,0,0	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	B30	0.0	0	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	C30	100.0	100	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	D30	200.0	200	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	E30	300.0	300	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	F30	400.0	400	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	G30	500.0	500	255,255,255	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	H30	600.0	600	255,192,192	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	I30	700.0	700	255,128,128	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	J30	800.0	800	255,64,64	false	-
+num B{r}	scale	type=colorScale, cfvo=(('num', 'B{r}'), ('num', '900'))	K30	900.0	900	255,0,0	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	B31	0.0	0	255,255,255	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	C31	100.0	100	255,255,255	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	D31	200.0	200	255,255,255	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	E31	300.0	300	255,255,255	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	F31	400.0	400	255,255,255	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	G31	500.0	500	255,227,227	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	H31	600.0	600	255,170,170	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	I31	700.0	700	255,114,114	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	J31	800.0	800	255,57,57	false	-
+percent 25+25	scale	type=colorScale, cfvo=(('percent', '25+25'), ('num', '900'))	K31	900.0	900	255,0,0	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	B32	0.0	0	255,255,255	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	C32	100.0	100	255,227,227	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	D32	200.0	200	255,199,199	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	E32	300.0	300	255,170,170	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	F32	400.0	400	255,142,142	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	G32	500.0	500	255,114,114	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	H32	600.0	600	255,85,85	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	I32	700.0	700	255,57,57	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	J32	800.0	800	255,29,29	false	-
+percentile 25+25	scale	type=colorScale, cfvo=(('percentile', '25+25'), ('num', '900'))	K32	900.0	900	255,0,0	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	B33	0.0	0	255,255,255	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	C33	100.0	100	255,255,255	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	D33	200.0	200	255,255,255	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	E33	300.0	300	255,255,255	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	F33	400.0	400	255,255,255	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	G33	500.0	500	255,227,227	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	H33	600.0	600	255,170,170	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	I33	700.0	700	255,114,114	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	J33	800.0	800	255,57,57	false	-
+percent $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percent', '$A$1/10'), ('num', '900'))	K33	900.0	900	255,0,0	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	B34	0.0	0	255,255,255	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	C34	100.0	100	255,227,227	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	D34	200.0	200	255,199,199	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	E34	300.0	300	255,170,170	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	F34	400.0	400	255,142,142	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	G34	500.0	500	255,114,114	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	H34	600.0	600	255,85,85	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	I34	700.0	700	255,57,57	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	J34	800.0	800	255,29,29	false	-
+percentile $A$1/10 (A1 500)	scale	type=colorScale, cfvo=(('percentile', '$A$1/10'), ('num', '900'))	K34	900.0	900	255,0,0	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	B35	0.0	0	255,255,255	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	C35	100.0	100	255,227,227	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	D35	200.0	200	255,199,199	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	E35	300.0	300	255,170,170	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	F35	400.0	400	255,142,142	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	G35	500.0	500	255,114,114	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	H35	600.0	600	255,85,85	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	I35	700.0	700	255,57,57	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	J35	800.0	800	255,29,29	false	-
+percentile 50+0	scale	type=colorScale, cfvo=(('percentile', '50+0'), ('num', '900'))	K35	900.0	900	255,0,0	false	-

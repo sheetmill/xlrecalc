@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`ConditionalFormula.from_rule`**: a conditional format's rule of any type a formula or a date
+  decides, from its type and attributes as stored. The text, blank and error types follow the
+  stored formula (not their `text`), an error result showing no format but under
+  `notContainsBlanks`, which shows it; `timePeriod` follows its period alone, by the clock
+  `applies` is given (capture `cf_rule_types`).
+- **`ConditionalFormula.cfvo(text, sqref=...).value(...)`**: a color scale's, data bar's or icon
+  set's stop given by a formula, evaluated once a rule at A1, its relative references measured
+  from the rule's anchor and wrapping at the sheet's edges (capture `cf_cfvo`).
+- **`xlrecalc.sort_key(value, *, platform=None)`**: `SORT`'s order of values as one key (numbers
+  exactly, text in the platform's order without case, logicals, errors by `ERROR.TYPE`, blanks
+  last). **`xlrecalc.equal(a, b, *, rule="=")`**: `=`'s equality, or with `rule="duplicates"` the
+  rule of the `duplicateValues` and `uniqueValues` formats, which differs from it: a text that
+  reads as a number is the number, a legacy error's text in its own case is the error, a text
+  holding a wildcard counts what its pattern matches, errors are one by their text (capture
+  `cf_duplicates`).
+- The `cf_duplicates` (132 rows), `cf_rule_types` (820) and `cf_cfvo` (340) captures, read from
+  what Excel for Mac and Excel for Windows display, which agree but for Windows' own folding of
+  `"æ"` and `"ae"`.
 - **One clock, `now=`,** on `load`, `recalculate`, `evaluate`, `Formula.evaluate` and
   `ConditionalFormula.applies`, and the read-only `Workbook.now`: a `datetime` in local time, as
   Excel reads it. `NOW()` is that moment, `TODAY()` its date, and a date text without a year
@@ -28,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Fixed
+- `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, as every other error; it
+  sorted after all of them.
 - **A `COUNTIF`-family criterion equal to a number also matches a text whose `VALUE` is that
   number**, as Excel matches it: `COUNTIF(r,3)` counts the texts `"3"`, `" 3"`, `"3.0"`,
   `"03"`, `"3E0"`, `"$3"`, `"300%"` and `"1/3/1900"`, where it counted only the number, and

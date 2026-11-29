@@ -1,0 +1,139 @@
+# suite: cf_duplicates
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-29
+# generator: capture/cf_display_probe.py (cases in SUITES; a rule's format is a red
+#   fill and bold; read from the format Excel displays, against the control row 1)
+# columns: case, group, rule, cell, value (repr), text shown, fill (r,g,b), bold, marked
+number and its text	duplicateValues	type=duplicateValues	B2	1.0	1	255,0,0	true	1
+number and its text	duplicateValues	type=duplicateValues	C2	'1'	1	255,0,0	true	1
+text and number	duplicateValues	type=duplicateValues	B3	'1'	1	255,0,0	true	1
+text and number	duplicateValues	type=duplicateValues	C3	1.0	1	255,0,0	true	1
+case	duplicateValues	type=duplicateValues	B4	'a'	a	255,0,0	true	1
+case	duplicateValues	type=duplicateValues	C4	'A'	A	255,0,0	true	1
+ss and sharp s	duplicateValues	type=duplicateValues	B5	'ss'	ss	255,0,0	true	1
+ss and sharp s	duplicateValues	type=duplicateValues	C5	'ß'	ß	255,0,0	true	1
+ae and ash	duplicateValues	type=duplicateValues	B6	'ae'	ae	255,255,255	false	0
+ae and ash	duplicateValues	type=duplicateValues	C6	'æ'	æ	255,255,255	false	0
+e and e acute	duplicateValues	type=duplicateValues	B7	'e'	e	255,255,255	false	0
+e and e acute	duplicateValues	type=duplicateValues	C7	'é'	é	255,255,255	false	0
+trailing space	duplicateValues	type=duplicateValues	B8	'a'	a	255,255,255	false	0
+trailing space	duplicateValues	type=duplicateValues	C8	'a '	a 	255,255,255	false	0
+text 1 and ' 1'	duplicateValues	type=duplicateValues	B9	'1'	1	255,0,0	true	1
+text 1 and ' 1'	duplicateValues	type=duplicateValues	C9	' 1'	 1	255,0,0	true	1
+text 1 and 1.0	duplicateValues	type=duplicateValues	B10	'1'	1	255,0,0	true	1
+text 1 and 1.0	duplicateValues	type=duplicateValues	C10	'1.0'	1.0	255,0,0	true	1
+number 1 and text 1.0	duplicateValues	type=duplicateValues	B11	1.0	1	255,0,0	true	1
+number 1 and text 1.0	duplicateValues	type=duplicateValues	C11	'1.0'	1.0	255,0,0	true	1
+1 and the next double	duplicateValues	type=duplicateValues	B12	1.0	1	255,0,0	true	1
+1 and the next double	duplicateValues	type=duplicateValues	C12	1.0000000000000002	1	255,0,0	true	1
+equal to 15 digits	duplicateValues	type=duplicateValues	B13	2.0	2	255,0,0	true	1
+equal to 15 digits	duplicateValues	type=duplicateValues	C13	2.000000000000001	2	255,0,0	true	1
+equal to 13 digits	duplicateValues	type=duplicateValues	B14	2.0	2	255,255,255	false	0
+equal to 13 digits	duplicateValues	type=duplicateValues	C14	2.0000000000001	2	255,255,255	false	0
+0.3 and 0.1+0.2	duplicateValues	type=duplicateValues	B15	0.3	0.3	255,0,0	true	1
+0.3 and 0.1+0.2	duplicateValues	type=duplicateValues	C15	'=0.1+0.2'	0.3	255,0,0	true	1
+TRUE and its text	duplicateValues	type=duplicateValues	B16	True	TRUE	255,255,255	false	0
+TRUE and its text	duplicateValues	type=duplicateValues	C16	'TRUE'	TRUE	255,255,255	false	0
+TRUE and 1	duplicateValues	type=duplicateValues	B17	True	TRUE	255,255,255	false	0
+TRUE and 1	duplicateValues	type=duplicateValues	C17	1.0	1	255,255,255	false	0
+FALSE and 0	duplicateValues	type=duplicateValues	B18	False	FALSE	255,255,255	false	0
+FALSE and 0	duplicateValues	type=duplicateValues	C18	0.0	0	255,255,255	false	0
+empty text and blank	duplicateValues	type=duplicateValues	B19	'=""'		255,0,0	true	1
+empty text and blank	duplicateValues	type=duplicateValues	C19	None		255,255,255	false	0
+empty text and blank	duplicateValues	type=duplicateValues	D19	5.0	5	255,255,255	false	0
+two blanks	duplicateValues	type=duplicateValues	B20	None		255,255,255	false	0
+two blanks	duplicateValues	type=duplicateValues	C20	None		255,255,255	false	0
+two blanks	duplicateValues	type=duplicateValues	D20	5.0	5	255,255,255	false	0
+two empty texts	duplicateValues	type=duplicateValues	B21	'=""'		255,0,0	true	1
+two empty texts	duplicateValues	type=duplicateValues	C21	'=""'		255,0,0	true	1
+0 and blank	duplicateValues	type=duplicateValues	B22	0.0	0	255,255,255	false	0
+0 and blank	duplicateValues	type=duplicateValues	C22	None		255,255,255	false	0
+0 and blank	duplicateValues	type=duplicateValues	D22	5.0	5	255,255,255	false	0
+0 and empty text	duplicateValues	type=duplicateValues	B23	0.0	0	255,255,255	false	0
+0 and empty text	duplicateValues	type=duplicateValues	C23	'=""'		255,255,255	false	0
+two #N/A	duplicateValues	type=duplicateValues	B24	'=NA()'	#N/A	255,0,0	true	1
+two #N/A	duplicateValues	type=duplicateValues	C24	'=NA()'	#N/A	255,0,0	true	1
+error #N/A and #DIV/0!	duplicateValues	type=duplicateValues	B25	'=NA()'	#N/A	255,255,255	false	0
+error #N/A and #DIV/0!	duplicateValues	type=duplicateValues	C25	'=1/0'	#DIV/0!	255,255,255	false	0
+text #N/A and the error	duplicateValues	type=duplicateValues	B26	'#N/A'	#N/A	255,0,0	true	1
+text #N/A and the error	duplicateValues	type=duplicateValues	C26	'=NA()'	#N/A	255,0,0	true	1
+error #CALC! 15 and 14	duplicateValues	type=duplicateValues	B27	Rich(14, '#CALC! 15')	#CALC!	255,0,0	true	1
+error #CALC! 15 and 14	duplicateValues	type=duplicateValues	C27	'=_xlfn._xlws.FILTER(1,FALSE)'	#CALC!	255,0,0	true	1
+error #CALC! 14 value and computed	duplicateValues	type=duplicateValues	B28	Rich(13, '#CALC! 14')	#CALC!	255,0,0	true	1
+error #CALC! 14 value and computed	duplicateValues	type=duplicateValues	C28	'=_xlfn._xlws.FILTER(1,FALSE)'	#CALC!	255,0,0	true	1
+error #VALUE! 1 and 3	duplicateValues	type=duplicateValues	B29	Rich(1, '#VALUE! 1')	#VALUE!	255,0,0	true	1
+error #VALUE! 1 and 3	duplicateValues	type=duplicateValues	C29	'="a"+1'	#VALUE!	255,0,0	true	1
+error #UNKNOWN! 19 and 12	duplicateValues	type=duplicateValues	B30	Rich(18, '#UNKNOWN! 19')	#########	255,0,0	true	1
+error #UNKNOWN! 19 and 12	duplicateValues	type=duplicateValues	C30	Rich(11, '#UNKNOWN! 12')	#########	255,0,0	true	1
+long texts, equal	duplicateValues	type=duplicateValues	B31	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	255,0,0	true	1
+long texts, equal	duplicateValues	type=duplicateValues	C31	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	255,0,0	true	1
+long texts, differ at 300	duplicateValues	type=duplicateValues	B32	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa	255,255,255	false	0
+long texts, differ at 300	duplicateValues	type=duplicateValues	C32	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb	255,255,255	false	0
+long texts, differ at 200	duplicateValues	type=duplicateValues	B33	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	255,255,255	false	0
+long texts, differ at 200	duplicateValues	type=duplicateValues	C33	'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	255,255,255	false	0
+three of one text	duplicateValues	type=duplicateValues	B34	'a'	a	255,0,0	true	1
+three of one text	duplicateValues	type=duplicateValues	C34	'A'	A	255,0,0	true	1
+three of one text	duplicateValues	type=duplicateValues	D34	'b'	b	255,255,255	false	0
+three of one text	duplicateValues	type=duplicateValues	E34	'a'	a	255,0,0	true	1
+date and its number	duplicateValues	type=duplicateValues	B35	'=DATE(2026,1,1)'	46023	255,0,0	true	1
+date and its number	duplicateValues	type=duplicateValues	C35	46023.0	46023	255,0,0	true	1
+3 and '3E0'	duplicateValues	type=duplicateValues	B36	3.0	3	255,0,0	true	1
+3 and '3E0'	duplicateValues	type=duplicateValues	C36	'3E0'	3E0	255,0,0	true	1
+3 and '03'	duplicateValues	type=duplicateValues	B37	3.0	3	255,0,0	true	1
+3 and '03'	duplicateValues	type=duplicateValues	C37	'03'	03	255,0,0	true	1
+3 and '3 '	duplicateValues	type=duplicateValues	B38	3.0	3	255,0,0	true	1
+3 and '3 '	duplicateValues	type=duplicateValues	C38	'3 '	3 	255,0,0	true	1
+3 and '$3'	duplicateValues	type=duplicateValues	B39	3.0	3	255,0,0	true	1
+3 and '$3'	duplicateValues	type=duplicateValues	C39	'$3'	$3	255,0,0	true	1
+3 and '300%'	duplicateValues	type=duplicateValues	B40	3.0	3	255,0,0	true	1
+3 and '300%'	duplicateValues	type=duplicateValues	C40	'300%'	300%	255,0,0	true	1
+3 and '1/3/1900'	duplicateValues	type=duplicateValues	B41	3.0	3	255,0,0	true	1
+3 and '1/3/1900'	duplicateValues	type=duplicateValues	C41	'1/3/1900'	1/3/1900	255,0,0	true	1
+text 1 and 01	duplicateValues	type=duplicateValues	B42	'1'	1	255,0,0	true	1
+text 1 and 01	duplicateValues	type=duplicateValues	C42	'01'	01	255,0,0	true	1
+text 1/1/2026 and the date	duplicateValues	type=duplicateValues	B43	'1/1/2026'	1/1/2026	255,0,0	true	1
+text 1/1/2026 and the date	duplicateValues	type=duplicateValues	C43	'=DATE(2026,1,1)'	46023	255,0,0	true	1
+text TRUE and true	duplicateValues	type=duplicateValues	B44	'TRUE'	TRUE	255,0,0	true	1
+text TRUE and true	duplicateValues	type=duplicateValues	C44	'true'	true	255,0,0	true	1
+text #n/a and the error	duplicateValues	type=duplicateValues	B45	'#n/a'	#n/a	255,255,255	false	0
+text #n/a and the error	duplicateValues	type=duplicateValues	C45	'=NA()'	#N/A	255,255,255	false	0
+text #DIV/0! and the error	duplicateValues	type=duplicateValues	B46	'#DIV/0!'	#DIV/0!	255,0,0	true	1
+text #DIV/0! and the error	duplicateValues	type=duplicateValues	C46	'=1/0'	#DIV/0!	255,0,0	true	1
+text #CALC! and the error	duplicateValues	type=duplicateValues	B47	'#CALC!'	#CALC!	255,255,255	false	0
+text #CALC! and the error	duplicateValues	type=duplicateValues	C47	'=_xlfn._xlws.FILTER(1,FALSE)'	#CALC!	255,255,255	false	0
+text #N/A and text #n/a	duplicateValues	type=duplicateValues	B48	'#N/A'	#N/A	255,255,255	false	0
+text #N/A and text #n/a	duplicateValues	type=duplicateValues	C48	'#n/a'	#n/a	255,255,255	false	0
+wildcard a* and ab	duplicateValues	type=duplicateValues	B49	'a*'	a*	255,0,0	true	1
+wildcard a* and ab	duplicateValues	type=duplicateValues	C49	'ab'	ab	255,255,255	false	0
+wildcard a? and ab	duplicateValues	type=duplicateValues	B50	'a?'	a?	255,0,0	true	1
+wildcard a? and ab	duplicateValues	type=duplicateValues	C50	'ab'	ab	255,255,255	false	0
+escaped a~* and a*	duplicateValues	type=duplicateValues	B51	'a~*'	a~*	255,255,255	false	0
+escaped a~* and a*	duplicateValues	type=duplicateValues	C51	'a*'	a*	255,0,0	true	1
+operator <2 and 1	duplicateValues	type=duplicateValues	B52	'<2'	<2	255,255,255	false	0
+operator <2 and 1	duplicateValues	type=duplicateValues	C52	1.0	1	255,255,255	false	0
+operator =a and a	duplicateValues	type=duplicateValues	B53	'=a'	#NAME?	255,255,255	false	0
+operator =a and a	duplicateValues	type=duplicateValues	C53	'a'	a	255,255,255	false	0
+operator >a and b	duplicateValues	type=duplicateValues	B54	'>a'	>a	255,255,255	false	0
+operator >a and b	duplicateValues	type=duplicateValues	C54	'b'	b	255,255,255	false	0
+operator <>x and y	duplicateValues	type=duplicateValues	B55	'<>x'	<>x	255,255,255	false	0
+operator <>x and y	duplicateValues	type=duplicateValues	C55	'y'	y	255,255,255	false	0
+number and its text	uniqueValues	type=uniqueValues	B56	1.0	1	255,255,255	false	0
+number and its text	uniqueValues	type=uniqueValues	C56	'1'	1	255,255,255	false	0
+case	uniqueValues	type=uniqueValues	B57	'a'	a	255,255,255	false	0
+case	uniqueValues	type=uniqueValues	C57	'A'	A	255,255,255	false	0
+empty text and blank	uniqueValues	type=uniqueValues	B58	'=""'		255,255,255	false	0
+empty text and blank	uniqueValues	type=uniqueValues	C58	None		255,255,255	false	0
+empty text and blank	uniqueValues	type=uniqueValues	D58	5.0	5	255,0,0	true	1
+equal to 15 digits	uniqueValues	type=uniqueValues	B59	2.0	2	255,255,255	false	0
+equal to 15 digits	uniqueValues	type=uniqueValues	C59	2.000000000000001	2	255,255,255	false	0
+error #CALC! 15 and 14	uniqueValues	type=uniqueValues	B60	Rich(14, '#CALC! 15')	#CALC!	255,255,255	false	0
+error #CALC! 15 and 14	uniqueValues	type=uniqueValues	C60	'=_xlfn._xlws.FILTER(1,FALSE)'	#CALC!	255,255,255	false	0
+TRUE and its text	uniqueValues	type=uniqueValues	B61	True	TRUE	255,0,0	true	1
+TRUE and its text	uniqueValues	type=uniqueValues	C61	'TRUE'	TRUE	255,0,0	true	1
+text #N/A and the error	uniqueValues	type=uniqueValues	B62	'#N/A'	#N/A	255,255,255	false	0
+text #N/A and the error	uniqueValues	type=uniqueValues	C62	'=NA()'	#N/A	255,255,255	false	0
+text 1 and ' 1'	uniqueValues	type=uniqueValues	B63	'1'	1	255,255,255	false	0
+text 1 and ' 1'	uniqueValues	type=uniqueValues	C63	' 1'	 1	255,255,255	false	0
+wildcard a* and ab	uniqueValues	type=uniqueValues	B64	'a*'	a*	255,255,255	false	0
+wildcard a* and ab	uniqueValues	type=uniqueValues	C64	'ab'	ab	255,0,0	true	1

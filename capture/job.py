@@ -18,7 +18,9 @@ A suite named ``dyn_<name>`` is one of ``capture/dynamic_suites.py``: its workbo
 ``capture/dynamic_probe.py`` builds it, and its capture records every cell of the saved copy as
 that probe does, with the copy's rich-value parts beside it. A suite named in ``PROBES`` is a
 probe's: its workbook is the probe's ``build``, and its capture holds the probe's ``rows`` of the
-saved copy.
+saved copy. A suite of ``capture/cf_display_probe.py`` (``DISPLAY``) saves no copy: its job reads
+the format Excel displays and each cell's text, and its capture holds the probe's ``rows`` of
+those reads.
 """
 
 from __future__ import annotations
@@ -48,6 +50,9 @@ PROBES = {
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line)."""
 
+DISPLAY = frozenset({"cf_duplicates", "cf_rule_types", "cf_cfvo"})
+"""Captures of ``capture/cf_display_probe.py``: what Excel displays, read in the job itself."""
+
 REQUIRES: dict[str, object] = {
     "excel_build_min": {"windows": "16.0.20527.0"},
     "edition": "Microsoft 365",
@@ -69,6 +74,18 @@ def manifest(
     }
     if requires is not None:
         head["requires"] = requires
+    if suite in DISPLAY:
+        from capture.cf_display_probe import job_steps
+
+        head["purpose"] = (
+            f"capture suite {suite}: open the workbook, read the format Excel displays and the text"
+        )
+        return {
+            **head,
+            "limits": {"job_seconds": 3600, "step_seconds": 600},
+            "audit": False,
+            "workbooks": [{"file": f"{suite}.xlsx", "steps": job_steps(suite)}],
+        }
     return {
         **head,
         "limits": {"job_seconds": 3600, "step_seconds": 600},
@@ -95,6 +112,10 @@ def workbook(suite: str, path: Path) -> None:
             build_dynamic(raw, suite[len("dyn_") :])
         elif suite in PROBES:
             importlib.import_module(PROBES[suite]).build(raw)
+        elif suite in DISPLAY:
+            from capture.cf_display_probe import build as build_display
+
+            build_display(suite, raw)
         else:
             from capture.suites import SUITES
 
@@ -152,6 +173,8 @@ def read(suite: str, job: Path, result: Path) -> Path:
         return _read_dynamic(suite, job, result, text)
     if suite in PROBES:
         return _read_probe(suite, job, result, text)
+    if suite in DISPLAY:
+        return _read_display(suite, job, outcome, text)
     cases = SUITES[suite].cases()
     results = read_results(result / "artifacts" / f"{suite}.saved.xlsx", len(cases))
     lines = [
@@ -214,6 +237,36 @@ def _read_probe(suite: str, job: Path, result: Path, header: str) -> Path:
         *("#   " + line for line in header.splitlines()),
         probe.HEADER,
         *probe.rows(result / "artifacts" / f"{suite}.saved.xlsx"),
+    ]
+    path = WINDOWS / f"{suite}.tsv"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    shutil.copyfile(job / "job.json", WINDOWS / f"{suite}.job.json")
+    return path
+
+
+def _read_display(suite: str, job: Path, outcome: dict[str, object], header: str) -> Path:
+    """A display suite's capture: the probe's rows of the job's reads, under the job's header."""
+    from capture import cf_display_probe as probe
+
+    (workbook,) = outcome["workbooks"]  # type: ignore[misc]
+    if workbook.get("status") != "ok":
+        sys.exit(f"the workbook did not end ok: {workbook.get('status')!r}")
+    found = {}
+    for step in workbook["steps"]:
+        if step.get("status") != "ok":
+            sys.exit(f"step {step.get('op')} did not end ok: {step.get('error')}")
+        if "id" in step:
+            found[step["id"]] = step["result"]
+    read = probe.windows_reader(found["display"]["cells"], found["text"]["text"])
+    lines = [
+        f"# suite: {suite}",
+        "# method: the job beside this file (" + suite + ".job.json) opens the workbook the",
+        "#   generator writes and reads the format Excel displays (read_format, display) and",
+        "#   each cell's text (read, text)",
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in header.splitlines()),
+        *probe.header(suite),
+        *probe.rows(suite, read),
     ]
     path = WINDOWS / f"{suite}.tsv"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -16,17 +16,14 @@ from xlrecalc._compare import compare, windows_key
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._numtext import DBL_MIN
-from xlrecalc._values import BLANK, ErrorValue, Ref
+from xlrecalc._values import BLANK, USUAL, ErrorValue, Ref
 
 C = "lookup and reference"
 L = "math"
 VALUE, CALC = ErrorValue.VALUE, ErrorValue("#CALC!")
 MAX_ROWS, MAX_COLS = 1_048_576, 16_384
-_ERROR_ORDER = {
-    "#NULL!": 1, "#DIV/0!": 2, "#VALUE!": 3, "#REF!": 4, "#NAME?": 5, "#NUM!": 6, "#N/A": 7,
-    "#GETTING_DATA": 8, "#SPILL!": 9, "#CONNECT!": 10, "#BLOCKED!": 11, "#UNKNOWN!": 12,
-    "#FIELD!": 13, "#CALC!": 14, "#BUSY!": 16, "#TIMEOUT!": 20,
-}  # fmt: skip
+_ERROR_ORDER = USUAL
+"""Errors in SORT's order: by the usual ``ERROR.TYPE`` of their text."""
 
 Grid = tuple[tuple[Any, ...], ...]
 

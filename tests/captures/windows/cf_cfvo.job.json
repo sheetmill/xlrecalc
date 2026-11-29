@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261129-105035-cf-cfvo",
+  "package": "xlrecalc",
+  "purpose": "capture suite cf_cfvo: open the workbook, read the format Excel displays and the text",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "cf_cfvo.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "read_format",
+          "id": "display",
+          "range": "cf!A1:K35",
+          "props": [
+            "interior.color",
+            "font.bold"
+          ],
+          "display": true
+        },
+        {
+          "op": "read",
+          "id": "text",
+          "range": "cf!A1:K35",
+          "props": [
+            "text"
+          ]
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

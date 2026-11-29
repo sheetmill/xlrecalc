@@ -10,6 +10,9 @@ Excel's rules, from capture ``cf_rules`` (Excel 16.115 for Mac, ARCHITECTURE.md 
   number, the text ``"TRUE"``; an error, FALSE, 0, other text and a blank do not;
 - a rule holding an array constant or a structured reference makes Excel offer to repair the
   file: such a formula is refused.
+
+The other rule types and a scale's stops, from captures ``cf_rule_types`` and ``cf_cfvo`` (Mac and
+Windows; :meth:`ConditionalFormula.from_rule`, :meth:`ConditionalFormula.cfvo`).
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ import xlformat
 from xlrecalc._coerce import to_bool
 from xlrecalc._compare import Op, compare
 from xlrecalc._evaluate import Formula, Resolver
+from xlrecalc._formula._fastkey import translate
 from xlrecalc._formula._tokens import Kind, TokenizeError, column_number, tokenize
 from xlrecalc._quirks import Quirks
 from xlrecalc._values import BLANK, ErrorValue
@@ -42,6 +46,32 @@ _OPERATORS: dict[str, Op] = {
     "lessThanOrEqual": "<=",
 }
 _RANGES = ("between", "notBetween")
+_FORMULA_TYPES = (
+    "containsText", "notContainsText", "beginsWith", "endsWith",
+    "containsBlanks", "notContainsBlanks", "containsErrors", "notContainsErrors",
+)  # fmt: skip
+"""The rule types whose stored formula decides (capture ``cf_rule_types``)."""
+_PERIODS = {
+    "today": "FLOOR({c},1)=TODAY()",
+    "yesterday": "FLOOR({c},1)=TODAY()-1",
+    "tomorrow": "FLOOR({c},1)=TODAY()+1",
+    "last7Days": "AND(TODAY()-FLOOR({c},1)<=6,FLOOR({c},1)<=TODAY())",
+    "thisWeek": "AND(TODAY()-ROUNDDOWN({c},0)<=WEEKDAY(TODAY())-1,"
+    "ROUNDDOWN({c},0)-TODAY()<=7-WEEKDAY(TODAY()))",
+    "lastWeek": "AND(TODAY()-ROUNDDOWN({c},0)>=(WEEKDAY(TODAY())),"
+    "TODAY()-ROUNDDOWN({c},0)<(WEEKDAY(TODAY())+7))",
+    "nextWeek": "AND(ROUNDDOWN({c},0)-TODAY()>(7-WEEKDAY(TODAY())),"
+    "ROUNDDOWN({c},0)-TODAY()<(15-WEEKDAY(TODAY())))",
+    "thisMonth": "AND(MONTH({c})=MONTH(TODAY()),YEAR({c})=YEAR(TODAY()))",
+    "lastMonth": "AND(MONTH({c})=MONTH(EDATE(TODAY(),0-1)),YEAR({c})=YEAR(EDATE(TODAY(),0-1)))",
+    "nextMonth": "AND(MONTH({c})=MONTH(EDATE(TODAY(),0+1)),YEAR({c})=YEAR(EDATE(TODAY(),0+1)))",
+}
+"""Each ``timePeriod`` as a formula of the cell (``{c}``): what Excel shows, whatever formula the
+rule stores (capture ``cf_rule_types``: weeks from Sunday, a time of day its date, only numbers
+dates)."""
+_STATISTICS = (
+    "top10", "aboveAverage", "duplicateValues", "uniqueValues", "colorScale", "dataBar", "iconSet",
+)  # fmt: skip
 
 
 def _areas(sqref: str) -> list[tuple[int, int, int, int]]:
@@ -105,10 +135,11 @@ def _first(value: Any) -> Any:
 class ConditionalFormula:
     """A conditional format's rule over a range: where Excel shows its format.
 
-    Made with :meth:`parse` (an ``expression`` rule's formula) or :meth:`cell_is` (a ``cellIs``
-    rule's operator and bounds), from the rule as a file stores it, then asked cell by cell with
-    :meth:`applies`. Relative references are measured from :attr:`anchor`, the top-left corner
-    of the box around every area of :attr:`sqref` (capture ``cf_rules``).
+    Made with :meth:`parse` (an ``expression`` rule's formula), :meth:`cell_is` (a ``cellIs``
+    rule's operator and bounds) or :meth:`from_rule` (any rule a formula or a date decides), from
+    the rule as a file stores it, then asked cell by cell with :meth:`applies`. Relative
+    references are measured from :attr:`anchor`, the top-left corner of the box around every
+    area of :attr:`sqref` (capture ``cf_rules``).
 
     One rule is used from one thread at a time.
     """
@@ -118,6 +149,7 @@ class ConditionalFormula:
         sqref: str,
         formulas: tuple[Formula, ...],
         operator: str | None,
+        error_applies: bool = False,
     ) -> None:
         self.sqref = sqref
         """The range the rule applies to, as given."""
@@ -127,6 +159,8 @@ class ConditionalFormula:
         self.anchor = f"{_letters(col)}{row}"
         """The cell the rule's relative references are measured from."""
         self._formulas = formulas
+        self._error_applies = error_applies
+        self._stop = False
         self.operator = operator
         """A ``cellIs`` rule's operator, or ``None`` for an expression rule."""
         self._own = (
@@ -210,6 +244,184 @@ class ConditionalFormula:
         )
         return cls(sqref, parsed, operator)
 
+    @classmethod
+    def from_rule(
+        cls,
+        rule_type: str,
+        formulas: Sequence[str] = (),
+        *,
+        sqref: str,
+        text: str | None = None,
+        operator: str | None = None,
+        time_period: str | None = None,
+        sheet: str | None = None,
+        quirks: Quirks | None = None,
+        platform: str | xlformat.Platform | None = None,
+        regional_settings: xlformat.RegionalSettings | None = None,
+    ) -> ConditionalFormula:
+        """Any rule whose formula or date decides it, from its type and attributes as stored.
+
+        What Excel shows for each type (capture ``cf_rule_types``, Mac and Windows: each type
+        over numbers, text, a logical, a number as text, spaces, empty text, a blank and errors,
+        once with the formula Excel writes and once with it edited):
+
+        - ``expression`` and ``cellIs``: as :meth:`parse` and :meth:`cell_is`;
+        - ``containsText``, ``notContainsText``, ``beginsWith``, ``endsWith``,
+          ``containsBlanks``, ``containsErrors``, ``notContainsErrors``: the stored formula, as
+          :meth:`parse` evaluates it, whatever ``text`` holds (a formula ``TRUE`` marks every
+          cell, one searching for other text follows that text);
+        - ``notContainsBlanks``: the stored formula too, except that a result that is an error
+          applies the format (the formula Excel writes, ``LEN(TRIM(A1))>0``, gives an error on
+          an error cell, and Excel marks it);
+        - ``timePeriod``: the period alone, by the clock :meth:`applies` is given; the stored
+          formula is ignored (``TRUE`` and ``FALSE`` mark the same cells). A cell is in the
+          period when it holds a number whose day (its integer part) is: ``today``,
+          ``yesterday``, ``tomorrow``; ``last7Days``, today and the six days before;
+          ``thisWeek``, ``lastWeek``, ``nextWeek``, weeks from Sunday to Saturday;
+          ``thisMonth``, ``lastMonth``, ``nextMonth``. Text, logicals, blanks and errors never
+          are.
+
+        The statistics (``top10``, ``aboveAverage``, ``duplicateValues``, ``uniqueValues``)
+        and the scales, bars and icon sets depend on the whole range: :func:`sort_key` and
+        :func:`equal` give Excel's order and equality for them, and :meth:`cfvo` a stop's
+        formula.
+
+        Args:
+            rule_type: The rule's ``type`` as the file stores it.
+            formulas: Its formulas, as :meth:`parse` takes one: one for ``expression`` and the
+                text, blank and error types, the bounds for ``cellIs``, none needed for
+                ``timePeriod``.
+            sqref: The range, as :meth:`parse` takes it.
+            text: The text attribute of a text type, as stored (Excel does not read it).
+            operator: ``cellIs``'s operator, as :meth:`cell_is` takes it (and the text types'
+                own, as stored, not read).
+            time_period: ``timePeriod``'s period, one of those above.
+            sheet: As :meth:`parse` takes it.
+            quirks: As :meth:`parse` takes it.
+            platform: As :meth:`parse` takes it.
+            regional_settings: As :meth:`parse` takes it.
+
+        Raises:
+            ValueError: A type not listed, a statistic, a period not listed, or the wrong number
+                of formulas for the type.
+            FormulaError: As :meth:`parse`.
+        """
+        del text  # stored beside the formula; Excel follows the formula
+        if rule_type == "cellIs":
+            return cls.cell_is(
+                operator or "", formulas, sqref=sqref, sheet=sheet, quirks=quirks,
+                platform=platform, regional_settings=regional_settings,
+            )  # fmt: skip
+        if rule_type == "timePeriod":
+            if time_period not in _PERIODS:
+                raise ValueError(f"not a timePeriod: {time_period!r}")
+            areas = _areas(sqref)
+            anchor = f"{_letters(min(a[1] for a in areas))}{min(a[0] for a in areas)}"
+            formula = _PERIODS[time_period].replace("{c}", anchor)
+            rule = _rule_formula(formula, sqref, sheet, quirks, platform, regional_settings)
+            return cls(sqref, (rule,), None)
+        if rule_type in _STATISTICS:
+            raise ValueError(
+                f"{rule_type} depends on the whole range, not a formula: see sort_key and equal"
+            )
+        if rule_type != "expression" and rule_type not in _FORMULA_TYPES:
+            raise ValueError(f"not a conditional format's rule type: {rule_type!r}")
+        if len(formulas) != 1:
+            raise ValueError(f"{rule_type} takes one formula, not {len(formulas)}")
+        rule = _rule_formula(formulas[0], sqref, sheet, quirks, platform, regional_settings)
+        return cls(sqref, (rule,), None, error_applies=rule_type == "notContainsBlanks")
+
+    @classmethod
+    def cfvo(
+        cls,
+        text: str,
+        *,
+        sqref: str,
+        sheet: str | None = None,
+        quirks: Quirks | None = None,
+        platform: str | xlformat.Platform | None = None,
+        regional_settings: xlformat.RegionalSettings | None = None,
+    ) -> ConditionalFormula:
+        """A color scale's, data bar's or icon set's stop given by a formula: one value a rule.
+
+        A ``cfvo`` of type ``formula``, and one of type ``num``, ``percent`` or ``percentile``
+        whose value is a formula, as the file stores it (``$A$1``, ``AVERAGE($B$2:$K$2)``).
+        Excel evaluates it once for the whole rule, at A1, with relative references measured
+        from :attr:`anchor` and wrapping at the sheet's edges: ``B5`` in a rule over ``B5:K5``
+        reads A1, ``C5`` reads B1, and ``B5`` in a rule over ``D5:K5`` reads ``XFC1`` (capture
+        ``cf_cfvo``, Mac and Windows). Ask it with :meth:`value`.
+
+        Args:
+            text: The ``cfvo``'s ``val``, as the file stores it, or as typed, starting with
+                ``=``.
+            sqref: The rule's range, as :meth:`parse` takes it.
+            sheet: As :meth:`parse` takes it.
+            quirks: As :meth:`parse` takes it.
+            platform: As :meth:`parse` takes it.
+            regional_settings: As :meth:`parse` takes it.
+
+        Raises:
+            FormulaError: As :meth:`parse`.
+            ValueError: ``sqref`` is not a range.
+        """
+        reason = _refused(text)
+        if reason is not None:
+            raise FormulaError(
+                f"a conditional format's formula holding {reason}: Excel offers to repair such "
+                f"a file (capture cf_rules): {text!r}"
+            )
+        areas = _areas(sqref)
+        row, col = min(a[0] for a in areas), min(a[1] for a in areas)
+        body = text[1:] if text.startswith("=") else text
+        moved = translate(body, row - 1, col - 1, 0, 0, wrap=True)
+        formula = Formula.parse(
+            moved,
+            sheet=sheet,
+            origin="A1",
+            quirks=quirks,
+            platform=platform,
+            regional_settings=regional_settings,
+        )
+        made = cls(sqref, (formula,), None)
+        made._stop = True
+        return made
+
+    def value(
+        self,
+        values: Mapping[str, Any] | None = None,
+        *,
+        resolver: Resolver | None = None,
+        names: Mapping[str, Any] | None = None,
+        date1904: bool = False,
+        now: dt.datetime | None = None,
+    ) -> float | None:
+        """A stop's value (made with :meth:`cfvo`): the number its formula gives, or ``None``.
+
+        Cell values and names as :meth:`applies` takes them. A range's result counts by its
+        top-left element, and a blank as 0. A text or an error result is ``None``: Excel draws
+        no scale (capture ``cf_cfvo``: ``"300"``, ``NA()``); a logical is ``None`` too, which
+        no capture shows. What a ``percent`` or ``percentile`` stop does with the value is the
+        stop type's own: the capture shows ``percent`` taking it as given, and ``percentile``
+        taking a reference's value (``$A$5`` holding 50) but drawing a formula with an operator
+        (``25+25``, ``$A$1/10``) as its lowest value, on both platforms.
+
+        Raises:
+            TypeError: The rule was not made with :meth:`cfvo`.
+            UnsupportedError: The formula uses a function or form this package does not compute.
+        """
+        if not self._stop:
+            raise TypeError("value() is a stop's (ConditionalFormula.cfvo); ask a rule applies()")
+        got = _first(
+            self._formulas[0].evaluate(
+                values, resolver=resolver, at="A1", names=names, date1904=date1904, now=now
+            )
+        )
+        if got is BLANK:
+            return 0.0
+        if isinstance(got, float) and not isinstance(got, bool):
+            return got
+        return None
+
     def applies(
         self,
         at: str,
@@ -238,8 +450,11 @@ class ConditionalFormula:
 
         Raises:
             ValueError: ``at`` is not a cell of the range.
+            TypeError: It is a stop (made with :meth:`cfvo`): ask its :meth:`value`.
             UnsupportedError: The formula uses a function or form this package does not compute.
         """
+        if self._stop:
+            raise TypeError("applies() is a rule's; ask a stop (ConditionalFormula.cfvo) value()")
         row, col = _cell(at)
         if not any(r1 <= row <= r2 and c1 <= col <= c2 for r1, c1, r2, c2 in self._areas):
             raise ValueError(f"{at} is not in the range {self.sqref}")
@@ -251,7 +466,10 @@ class ConditionalFormula:
             return _first(got)
 
         if self._own is None:
-            return to_bool(result(self._formulas[0]), None) is True  # type: ignore[arg-type]
+            got = result(self._formulas[0])
+            if isinstance(got, ErrorValue):
+                return self._error_applies
+            return to_bool(got, None) is True  # type: ignore[arg-type]
         platform = self._formulas[0]._engine.platform  # the rule's, as its formulas were parsed
         own = result(self._own)
         bounds = [result(f) for f in self._formulas]
