@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads as a number is the number, a legacy error's text in its own case is the error, a text
   holding a wildcard counts what its pattern matches, errors are one by their text (capture
   `cf_duplicates`). Both take an error as `ErrorValue` or as xlformat's `ExcelError`.
+- The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
+  what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
+  apply the flag yet.
 - The `sort_errors` capture (92 rows, Excel for Mac and Excel for Windows, which agree): `SORT`
   and `SORTBY` over every error a cell can hold, newer errors as rich values. Errors follow
   logicals by the usual `ERROR.TYPE` of their text, and errors of one text tie, whatever their

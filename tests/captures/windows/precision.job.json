@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261129-124750-precision",
+  "package": "xlrecalc",
+  "purpose": "probe precision: opened and saved, edited and saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "precision_on.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "precision_on_open.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "precision_on.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "write",
+          "range": "p!A1",
+          "values": [
+            [
+              1.23456
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "precision_on_edit.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "precision_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "precision_off_open.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "precision_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "write",
+          "range": "p!A1",
+          "values": [
+            [
+              1.23456
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "precision_off_edit.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

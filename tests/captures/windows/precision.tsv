@@ -1,0 +1,749 @@
+# suite: precision
+# generator: capture/precision_probe.py
+# method: the job beside this file (precision.job.json) opens each workbook and saves a
+#   copy, then opens it, enters 1.23456 into A1 and saves a copy; values from each copy
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "precision_off.xlsx": {
+#      "bytes": 5635,
+#      "sha256": "003651c5d0f8e67e5422d9d76b8bc95d90205fccc7babc5b5185718438f60483"
+#     },
+#     "precision_on.xlsx": {
+#      "bytes": 5636,
+#      "sha256": "ce21d58d261c700c6368362cbed4d613d21c7c37f23dd737b55abaa51c5c23ee"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-124750-precision",
+#    "manifest_sha256": "9b9244a5aad495cc884e3770f405b49c768e065773700953bf5c97e7c5707778",
+#    "runner_version": "0.1.40"
+#   }
+# columns: book, variant, cell, number format, type, value (Python repr)
+on	open	A1	0.00	n	1.23456
+on	open	B1	General	n	1.23456
+on	open	C1	0.00	n	1.23
+on	open	D1	General	n	1234.56
+on	open	E1	0.00	n	0.33
+on	open	F1	General	n	0.99
+on	open	A2	0	n	2.5
+on	open	B2	General	n	2.5
+on	open	C2	0	n	3.0
+on	open	D2	General	n	2500.0
+on	open	E2	0	n	0.0
+on	open	F2	General	n	0.0
+on	open	A3	0	n	-2.5
+on	open	B3	General	n	-2.5
+on	open	C3	0	n	-3.0
+on	open	D3	General	n	-2500.0
+on	open	E3	0	n	0.0
+on	open	F3	General	n	0.0
+on	open	A4	0.000	n	0.3333333333333333
+on	open	B4	General	n	0.333333333333333
+on	open	C4	0.000	n	0.333
+on	open	D4	General	n	333.333333333333
+on	open	E4	0.000	n	0.333
+on	open	F4	General	n	0.999
+on	open	A5	0.00	n	1.005
+on	open	B5	General	n	1.005
+on	open	C5	0.00	n	1.01
+on	open	D5	General	n	1005.0
+on	open	E5	0.00	n	0.33
+on	open	F5	General	n	0.99
+on	open	A6	#,##0.0	n	1234.5678
+on	open	B6	General	n	1234.5678
+on	open	C6	#,##0.0	n	1234.6
+on	open	D6	General	n	1234567.8
+on	open	E6	#,##0.0	n	0.3
+on	open	F6	General	n	0.9
+on	open	A7	0%	n	0.125
+on	open	B7	General	n	0.125
+on	open	C7	0%	n	0.13
+on	open	D7	General	n	125.0
+on	open	E7	0%	n	0.33
+on	open	F7	General	n	0.99
+on	open	A8	General	n	12345.678912
+on	open	B8	General	n	12345.678912
+on	open	C8	General	n	12345.678912
+on	open	D8	General	n	12345678.912
+on	open	E8	General	n	0.333333333333333
+on	open	F8	General	n	0.999999999999999
+on	open	A9	m/d/yyyy	n	44000.75
+on	open	B9	General	n	44000.75
+on	open	C9	m/d/yyyy	n	44000.75
+on	open	D9	General	n	44000750.0
+on	open	E9	m/d/yyyy	n	0.333333333333333
+on	open	F9	General	n	0.999999999999999
+on	open	A10	h:mm	n	44000.7512345
+on	open	B10	General	n	44000.7512345
+on	open	C10	h:mm	n	44000.7512345
+on	open	D10	General	n	44000751.2345
+on	open	E10	h:mm	n	0.333333333333333
+on	open	F10	General	n	0.999999999999999
+on	open	A11	0,	n	1234567.0
+on	open	B11	General	n	1234567.0
+on	open	C11	0,	n	1235000.0
+on	open	D11	General	n	1234567000.0
+on	open	E11	0,	n	0.0
+on	open	F11	General	n	0.0
+on	open	A12	# ?/?	n	0.3
+on	open	B12	General	n	0.3
+on	open	C12	# ?/?	n	0.2857142857142857
+on	open	D12	General	n	300.0
+on	open	E12	# ?/?	n	0.3333333333333333
+on	open	F12	General	n	1.0
+on	open	A13	0.00E+00	n	1.23456
+on	open	B13	General	n	1.23456
+on	open	C13	0.00E+00	n	1.23
+on	open	D13	General	n	1234.56
+on	open	E13	0.00E+00	n	0.333
+on	open	F13	General	n	0.999
+on	open	A14	0.00;(0.00)	n	3.14159
+on	open	B14	General	n	3.14159
+on	open	C14	0.00;(0.00)	n	3.14
+on	open	D14	General	n	3141.59
+on	open	E14	0.00;(0.00)	n	0.33
+on	open	F14	General	n	0.99
+on	open	A15	0.00;(0.00)	n	-3.14159
+on	open	B15	General	n	-3.14159
+on	open	C15	0.00;(0.00)	n	-3.14
+on	open	D15	General	n	-3141.59
+on	open	E15	0.00;(0.00)	n	0.33
+on	open	F15	General	n	0.99
+on	open	A16	"x"0.0	n	1.23456
+on	open	B16	General	n	1.23456
+on	open	C16	"x"0.0	n	1.2
+on	open	D16	General	n	1234.56
+on	open	E16	"x"0.0	n	0.3
+on	open	F16	General	n	0.9
+on	open	A17	@	n	1.23456
+on	open	B17	General	n	1.23456
+on	open	C17	@	n	1.23456
+on	open	D17	General	n	1234.56
+on	open	E17	@	n	0.333333333333333
+on	open	F17	General	n	0.999999999999999
+on	open	A18	[Red]0.0	n	123.456
+on	open	B18	General	n	123.456
+on	open	C18	[Red]0.0	n	123.5
+on	open	D18	General	n	123456.0
+on	open	E18	[Red]0.0	n	0.3
+on	open	F18	General	n	0.9
+on	edit	A1	0.00	n	1.23
+on	edit	B1	General	n	1.23
+on	edit	C1	0.00	n	1.23
+on	edit	D1	General	n	1230.0
+on	edit	E1	0.00	n	0.33
+on	edit	F1	General	n	0.99
+on	edit	A2	0	n	2.5
+on	edit	B2	General	n	2.5
+on	edit	C2	0	n	3.0
+on	edit	D2	General	n	2500.0
+on	edit	E2	0	n	0.0
+on	edit	F2	General	n	0.0
+on	edit	A3	0	n	-2.5
+on	edit	B3	General	n	-2.5
+on	edit	C3	0	n	-3.0
+on	edit	D3	General	n	-2500.0
+on	edit	E3	0	n	0.0
+on	edit	F3	General	n	0.0
+on	edit	A4	0.000	n	0.3333333333333333
+on	edit	B4	General	n	0.333333333333333
+on	edit	C4	0.000	n	0.333
+on	edit	D4	General	n	333.333333333333
+on	edit	E4	0.000	n	0.333
+on	edit	F4	General	n	0.999
+on	edit	A5	0.00	n	1.005
+on	edit	B5	General	n	1.005
+on	edit	C5	0.00	n	1.01
+on	edit	D5	General	n	1005.0
+on	edit	E5	0.00	n	0.33
+on	edit	F5	General	n	0.99
+on	edit	A6	#,##0.0	n	1234.5678
+on	edit	B6	General	n	1234.5678
+on	edit	C6	#,##0.0	n	1234.6
+on	edit	D6	General	n	1234567.8
+on	edit	E6	#,##0.0	n	0.3
+on	edit	F6	General	n	0.9
+on	edit	A7	0%	n	0.125
+on	edit	B7	General	n	0.125
+on	edit	C7	0%	n	0.13
+on	edit	D7	General	n	125.0
+on	edit	E7	0%	n	0.33
+on	edit	F7	General	n	0.99
+on	edit	A8	General	n	12345.678912
+on	edit	B8	General	n	12345.678912
+on	edit	C8	General	n	12345.678912
+on	edit	D8	General	n	12345678.912
+on	edit	E8	General	n	0.333333333333333
+on	edit	F8	General	n	0.999999999999999
+on	edit	A9	m/d/yyyy	n	44000.75
+on	edit	B9	General	n	44000.75
+on	edit	C9	m/d/yyyy	n	44000.75
+on	edit	D9	General	n	44000750.0
+on	edit	E9	m/d/yyyy	n	0.333333333333333
+on	edit	F9	General	n	0.999999999999999
+on	edit	A10	h:mm	n	44000.7512345
+on	edit	B10	General	n	44000.7512345
+on	edit	C10	h:mm	n	44000.7512345
+on	edit	D10	General	n	44000751.2345
+on	edit	E10	h:mm	n	0.333333333333333
+on	edit	F10	General	n	0.999999999999999
+on	edit	A11	0,	n	1234567.0
+on	edit	B11	General	n	1234567.0
+on	edit	C11	0,	n	1235000.0
+on	edit	D11	General	n	1234567000.0
+on	edit	E11	0,	n	0.0
+on	edit	F11	General	n	0.0
+on	edit	A12	# ?/?	n	0.3
+on	edit	B12	General	n	0.3
+on	edit	C12	# ?/?	n	0.2857142857142857
+on	edit	D12	General	n	300.0
+on	edit	E12	# ?/?	n	0.3333333333333333
+on	edit	F12	General	n	1.0
+on	edit	A13	0.00E+00	n	1.23456
+on	edit	B13	General	n	1.23456
+on	edit	C13	0.00E+00	n	1.23
+on	edit	D13	General	n	1234.56
+on	edit	E13	0.00E+00	n	0.333
+on	edit	F13	General	n	0.999
+on	edit	A14	0.00;(0.00)	n	3.14159
+on	edit	B14	General	n	3.14159
+on	edit	C14	0.00;(0.00)	n	3.14
+on	edit	D14	General	n	3141.59
+on	edit	E14	0.00;(0.00)	n	0.33
+on	edit	F14	General	n	0.99
+on	edit	A15	0.00;(0.00)	n	-3.14159
+on	edit	B15	General	n	-3.14159
+on	edit	C15	0.00;(0.00)	n	-3.14
+on	edit	D15	General	n	-3141.59
+on	edit	E15	0.00;(0.00)	n	0.33
+on	edit	F15	General	n	0.99
+on	edit	A16	"x"0.0	n	1.23456
+on	edit	B16	General	n	1.23456
+on	edit	C16	"x"0.0	n	1.2
+on	edit	D16	General	n	1234.56
+on	edit	E16	"x"0.0	n	0.3
+on	edit	F16	General	n	0.9
+on	edit	A17	@	n	1.23456
+on	edit	B17	General	n	1.23456
+on	edit	C17	@	n	1.23456
+on	edit	D17	General	n	1234.56
+on	edit	E17	@	n	0.333333333333333
+on	edit	F17	General	n	0.999999999999999
+on	edit	A18	[Red]0.0	n	123.456
+on	edit	B18	General	n	123.456
+on	edit	C18	[Red]0.0	n	123.5
+on	edit	D18	General	n	123456.0
+on	edit	E18	[Red]0.0	n	0.3
+on	edit	F18	General	n	0.9
+off	open	A1	0.00	n	1.23456
+off	open	B1	General	n	1.23456
+off	open	C1	0.00	n	1.23456
+off	open	D1	General	n	1234.5600000000002
+off	open	E1	0.00	n	0.3333333333333333
+off	open	F1	General	n	1.0
+off	open	A2	0	n	2.5
+off	open	B2	General	n	2.5
+off	open	C2	0	n	2.5
+off	open	D2	General	n	2500.0
+off	open	E2	0	n	0.3333333333333333
+off	open	F2	General	n	1.0
+off	open	A3	0	n	-2.5
+off	open	B3	General	n	-2.5
+off	open	C3	0	n	-2.5
+off	open	D3	General	n	-2500.0
+off	open	E3	0	n	0.3333333333333333
+off	open	F3	General	n	1.0
+off	open	A4	0.000	n	0.3333333333333333
+off	open	B4	General	n	0.3333333333333333
+off	open	C4	0.000	n	0.3333333333333333
+off	open	D4	General	n	333.3333333333333
+off	open	E4	0.000	n	0.3333333333333333
+off	open	F4	General	n	1.0
+off	open	A5	0.00	n	1.005
+off	open	B5	General	n	1.005
+off	open	C5	0.00	n	1.005
+off	open	D5	General	n	1004.9999999999999
+off	open	E5	0.00	n	0.3333333333333333
+off	open	F5	General	n	1.0
+off	open	A6	#,##0.0	n	1234.5678
+off	open	B6	General	n	1234.5678
+off	open	C6	#,##0.0	n	1234.5678
+off	open	D6	General	n	1234567.8
+off	open	E6	#,##0.0	n	0.3333333333333333
+off	open	F6	General	n	1.0
+off	open	A7	0%	n	0.125
+off	open	B7	General	n	0.125
+off	open	C7	0%	n	0.125
+off	open	D7	General	n	125.0
+off	open	E7	0%	n	0.3333333333333333
+off	open	F7	General	n	1.0
+off	open	A8	General	n	12345.678912
+off	open	B8	General	n	12345.678912
+off	open	C8	General	n	12345.678912
+off	open	D8	General	n	12345678.911999999
+off	open	E8	General	n	0.3333333333333333
+off	open	F8	General	n	1.0
+off	open	A9	m/d/yyyy	n	44000.75
+off	open	B9	General	n	44000.75
+off	open	C9	m/d/yyyy	n	44000.75
+off	open	D9	General	n	44000750.0
+off	open	E9	m/d/yyyy	n	0.3333333333333333
+off	open	F9	General	n	1.0
+off	open	A10	h:mm	n	44000.7512345
+off	open	B10	General	n	44000.7512345
+off	open	C10	h:mm	n	44000.7512345
+off	open	D10	General	n	44000751.2345
+off	open	E10	h:mm	n	0.3333333333333333
+off	open	F10	General	n	1.0
+off	open	A11	0,	n	1234567.0
+off	open	B11	General	n	1234567.0
+off	open	C11	0,	n	1234567.0
+off	open	D11	General	n	1234567000.0
+off	open	E11	0,	n	0.3333333333333333
+off	open	F11	General	n	1.0
+off	open	A12	# ?/?	n	0.3
+off	open	B12	General	n	0.3
+off	open	C12	# ?/?	n	0.3
+off	open	D12	General	n	300.0
+off	open	E12	# ?/?	n	0.3333333333333333
+off	open	F12	General	n	1.0
+off	open	A13	0.00E+00	n	1.23456
+off	open	B13	General	n	1.23456
+off	open	C13	0.00E+00	n	1.23456
+off	open	D13	General	n	1234.5600000000002
+off	open	E13	0.00E+00	n	0.3333333333333333
+off	open	F13	General	n	1.0
+off	open	A14	0.00;(0.00)	n	3.14159
+off	open	B14	General	n	3.14159
+off	open	C14	0.00;(0.00)	n	3.14159
+off	open	D14	General	n	3141.5899999999997
+off	open	E14	0.00;(0.00)	n	0.3333333333333333
+off	open	F14	General	n	1.0
+off	open	A15	0.00;(0.00)	n	-3.14159
+off	open	B15	General	n	-3.14159
+off	open	C15	0.00;(0.00)	n	-3.14159
+off	open	D15	General	n	-3141.5899999999997
+off	open	E15	0.00;(0.00)	n	0.3333333333333333
+off	open	F15	General	n	1.0
+off	open	A16	"x"0.0	n	1.23456
+off	open	B16	General	n	1.23456
+off	open	C16	"x"0.0	n	1.23456
+off	open	D16	General	n	1234.5600000000002
+off	open	E16	"x"0.0	n	0.3333333333333333
+off	open	F16	General	n	1.0
+off	open	A17	@	n	1.23456
+off	open	B17	General	n	1.23456
+off	open	C17	@	n	1.23456
+off	open	D17	General	n	1234.5600000000002
+off	open	E17	@	n	0.3333333333333333
+off	open	F17	General	n	1.0
+off	open	A18	[Red]0.0	n	123.456
+off	open	B18	General	n	123.456
+off	open	C18	[Red]0.0	n	123.456
+off	open	D18	General	n	123456.0
+off	open	E18	[Red]0.0	n	0.3333333333333333
+off	open	F18	General	n	1.0
+off	edit	A1	0.00	n	1.23456
+off	edit	B1	General	n	1.23456
+off	edit	C1	0.00	n	1.23456
+off	edit	D1	General	n	1234.5600000000002
+off	edit	E1	0.00	n	0.3333333333333333
+off	edit	F1	General	n	1.0
+off	edit	A2	0	n	2.5
+off	edit	B2	General	n	2.5
+off	edit	C2	0	n	2.5
+off	edit	D2	General	n	2500.0
+off	edit	E2	0	n	0.3333333333333333
+off	edit	F2	General	n	1.0
+off	edit	A3	0	n	-2.5
+off	edit	B3	General	n	-2.5
+off	edit	C3	0	n	-2.5
+off	edit	D3	General	n	-2500.0
+off	edit	E3	0	n	0.3333333333333333
+off	edit	F3	General	n	1.0
+off	edit	A4	0.000	n	0.3333333333333333
+off	edit	B4	General	n	0.3333333333333333
+off	edit	C4	0.000	n	0.3333333333333333
+off	edit	D4	General	n	333.3333333333333
+off	edit	E4	0.000	n	0.3333333333333333
+off	edit	F4	General	n	1.0
+off	edit	A5	0.00	n	1.005
+off	edit	B5	General	n	1.005
+off	edit	C5	0.00	n	1.005
+off	edit	D5	General	n	1004.9999999999999
+off	edit	E5	0.00	n	0.3333333333333333
+off	edit	F5	General	n	1.0
+off	edit	A6	#,##0.0	n	1234.5678
+off	edit	B6	General	n	1234.5678
+off	edit	C6	#,##0.0	n	1234.5678
+off	edit	D6	General	n	1234567.8
+off	edit	E6	#,##0.0	n	0.3333333333333333
+off	edit	F6	General	n	1.0
+off	edit	A7	0%	n	0.125
+off	edit	B7	General	n	0.125
+off	edit	C7	0%	n	0.125
+off	edit	D7	General	n	125.0
+off	edit	E7	0%	n	0.3333333333333333
+off	edit	F7	General	n	1.0
+off	edit	A8	General	n	12345.678912
+off	edit	B8	General	n	12345.678912
+off	edit	C8	General	n	12345.678912
+off	edit	D8	General	n	12345678.911999999
+off	edit	E8	General	n	0.3333333333333333
+off	edit	F8	General	n	1.0
+off	edit	A9	m/d/yyyy	n	44000.75
+off	edit	B9	General	n	44000.75
+off	edit	C9	m/d/yyyy	n	44000.75
+off	edit	D9	General	n	44000750.0
+off	edit	E9	m/d/yyyy	n	0.3333333333333333
+off	edit	F9	General	n	1.0
+off	edit	A10	h:mm	n	44000.7512345
+off	edit	B10	General	n	44000.7512345
+off	edit	C10	h:mm	n	44000.7512345
+off	edit	D10	General	n	44000751.2345
+off	edit	E10	h:mm	n	0.3333333333333333
+off	edit	F10	General	n	1.0
+off	edit	A11	0,	n	1234567.0
+off	edit	B11	General	n	1234567.0
+off	edit	C11	0,	n	1234567.0
+off	edit	D11	General	n	1234567000.0
+off	edit	E11	0,	n	0.3333333333333333
+off	edit	F11	General	n	1.0
+off	edit	A12	# ?/?	n	0.3
+off	edit	B12	General	n	0.3
+off	edit	C12	# ?/?	n	0.3
+off	edit	D12	General	n	300.0
+off	edit	E12	# ?/?	n	0.3333333333333333
+off	edit	F12	General	n	1.0
+off	edit	A13	0.00E+00	n	1.23456
+off	edit	B13	General	n	1.23456
+off	edit	C13	0.00E+00	n	1.23456
+off	edit	D13	General	n	1234.5600000000002
+off	edit	E13	0.00E+00	n	0.3333333333333333
+off	edit	F13	General	n	1.0
+off	edit	A14	0.00;(0.00)	n	3.14159
+off	edit	B14	General	n	3.14159
+off	edit	C14	0.00;(0.00)	n	3.14159
+off	edit	D14	General	n	3141.5899999999997
+off	edit	E14	0.00;(0.00)	n	0.3333333333333333
+off	edit	F14	General	n	1.0
+off	edit	A15	0.00;(0.00)	n	-3.14159
+off	edit	B15	General	n	-3.14159
+off	edit	C15	0.00;(0.00)	n	-3.14159
+off	edit	D15	General	n	-3141.5899999999997
+off	edit	E15	0.00;(0.00)	n	0.3333333333333333
+off	edit	F15	General	n	1.0
+off	edit	A16	"x"0.0	n	1.23456
+off	edit	B16	General	n	1.23456
+off	edit	C16	"x"0.0	n	1.23456
+off	edit	D16	General	n	1234.5600000000002
+off	edit	E16	"x"0.0	n	0.3333333333333333
+off	edit	F16	General	n	1.0
+off	edit	A17	@	n	1.23456
+off	edit	B17	General	n	1.23456
+off	edit	C17	@	n	1.23456
+off	edit	D17	General	n	1234.5600000000002
+off	edit	E17	@	n	0.3333333333333333
+off	edit	F17	General	n	1.0
+off	edit	A18	[Red]0.0	n	123.456
+off	edit	B18	General	n	123.456
+off	edit	C18	[Red]0.0	n	123.456
+off	edit	D18	General	n	123456.0
+off	edit	E18	[Red]0.0	n	0.3333333333333333
+off	edit	F18	General	n	1.0

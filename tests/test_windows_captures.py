@@ -87,6 +87,7 @@ def test_there_is_a_windows_capture() -> None:
         "modern.tsv",
         "n_lookup.tsv",
         "number_text.tsv",
+        "precision.tsv",
         "rate_method.tsv",
         "rounding.tsv",
         "row_heights.tsv",
@@ -119,6 +120,8 @@ def test_the_job_beside_the_capture_is_the_one_that_ran(path: Path) -> None:
 
 
 TWO_PHASE = {
+    "precision": "its job is written by capture/precision_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's books, variants and cells",
     "errors_trusted": "its workbooks are made from Excel for Windows' copy of a base (a first "
     "job), which the repository does not hold; the rows are checked against the probe's variants "
     "and cells",
@@ -174,6 +177,17 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert [(r[0], r[1]) for r in rows] == [(v, c) for v in VARIANTS for c in CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
         return
+    if path.stem == "precision":  # a probe's: each book, variant and cell
+        from capture.precision_probe import BOOKS, COLUMNS, ROWS, VARIANTS
+
+        assert [(r[0], r[1], r[2]) for r in rows] == [
+            (b, v, f"{c}{k}")
+            for b in BOOKS
+            for v in VARIANTS
+            for k in range(1, len(ROWS) + 1)
+            for c in COLUMNS
+        ]
+        return
     if path.stem.startswith("dyn_"):  # capture/dynamic_suites.py: the layout, then every cell
         from capture.dynamic_probe import eval_constant
         from capture.dynamic_suites import layout
@@ -215,6 +229,7 @@ COMPARED_ELSEWHERE = {
     "row_heights": "tests/test_row_heights.py, on both platforms",
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
+    "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
     "cf_cfvo": "tests/test_cf_display.py, on both platforms",
