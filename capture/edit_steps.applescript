@@ -5,7 +5,8 @@
 -- workbook it is given and refuses to run if a workbook of that name is already open.
 --
 -- Argument 2: steps separated by ";", each "full" (calculate full), "calc" (calculate) or
--- "edit:sheet!A1=<number>" (the number entered into that cell).
+-- "edit:sheet!A1=<number>" (the number entered into that cell) or "clear:sheet!A1" (its contents
+-- cleared).
 --
 -- Output, fields separated by ASCII 31: "open" or "error"; for each cell its value after
 -- opening; then for each step, the step's text and each value after it.
@@ -49,6 +50,12 @@ on run argv
 					calculate full
 				else if xlStep is "calc" then
 					calculate
+				else if xlStep starts with "clear:" then
+					set AppleScript's text item delimiters to "!"
+					set xlSheet to text item 1 of (text 7 thru -1 of xlStep)
+					set xlAddr to text item 2 of (text 7 thru -1 of xlStep)
+					set AppleScript's text item delimiters to ""
+					clear contents range xlAddr of worksheet xlSheet of xlWb
 				else if xlStep starts with "edit:" then
 					set AppleScript's text item delimiters to "="
 					set xlTarget to text item 1 of (text 6 thru -1 of xlStep)

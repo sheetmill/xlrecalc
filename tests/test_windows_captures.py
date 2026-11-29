@@ -62,6 +62,7 @@ def test_there_is_a_windows_capture() -> None:
         "engineering_family.tsv",
         "error_pairs.tsv",
         "error_text.tsv",
+        "errors_trusted.tsv",
         "finance.tsv",
         "finance_family.tsv",
         "function_names.tsv",
@@ -112,9 +113,19 @@ def test_the_job_beside_the_capture_is_the_one_that_ran(path: Path) -> None:
     assert header["format"] == 1
 
 
+TWO_PHASE = {
+    "errors_trusted": "its workbooks are made from Excel for Windows' copy of a base (a first "
+    "job), which the repository does not hold; the rows are checked against the probe's variants "
+    "and cells",
+}
+"""Windows captures whose job cannot be written again from the repository, and why."""
+
+
 @pytest.mark.parametrize("path", CAPTURES, ids=lambda p: p.stem)
 def test_writing_the_job_again_gives_the_same_files(path: Path, tmp_path: Path) -> None:
     pytest.importorskip("openpyxl")  # the generator writes the workbooks with it
+    if path.stem in TWO_PHASE:
+        pytest.skip(TWO_PHASE[path.stem])
     from capture.job import write
 
     header = _header(path)
@@ -136,6 +147,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
     rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
     rows = [r for r in rows if r[0] and not r[0].startswith("#")]
+    if path.stem == "errors_trusted":  # a probe of its own: each variant, each cell
+        from capture.errors_trusted_probe import CELLS, VARIANTS
+
+        assert [(r[0], r[1]) for r in rows] == [(v, c) for v in VARIANTS for c in CELLS]
+        assert not any(r[2].startswith("refused") for r in rows)
+        return
     if path.stem.startswith("dyn_"):  # capture/dynamic_suites.py: the layout, then every cell
         from capture.dynamic_probe import eval_constant
         from capture.dynamic_suites import layout
@@ -168,6 +185,8 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
 COMPARED_ELSEWHERE = {
     "mac_gaps": "a record of which names Excel knows, compared on neither platform",
+    "errors_trusted": "a record of what Excel shows on opening a file it trusts, for the writer's "
+    "form; compared on neither platform",
     "whole_columns": "tests/test_whole_columns.py, on both platforms",
     "dyn_cancel": "tests/test_dynamic_arrays.py, on both platforms",
     "row_heights": "tests/test_row_heights.py, on both platforms",

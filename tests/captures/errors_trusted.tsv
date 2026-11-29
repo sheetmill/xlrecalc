@@ -1,0 +1,57 @@
+# suite: errors_trusted
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-11-29
+# generator: capture/errors_trusted_probe.py
+# method: Excel saves a copy of the base; each variant of it is opened (alerts off),
+#   its cells shown, A3 cleared, its cells shown again; closed without saving
+# rich values in Excel's copy: colOffset=0 errorType=8 rwOffset=2 subType=1; errorType=13 subType=3; errorType=8 propagated=1
+# columns: variant, cell, shown on opening, shown after A3 is cleared
+rich	A1	missing value	1.0
+rich	A2		2.0
+rich	A3	5.0	3.0
+rich	B1	missing value	missing value
+rich	D1	9.0	missing value
+rich	E1	14.0	14.0
+rich	F1	missing value	1.0
+rich	G1	#CALC!	#CALC!
+plain	A1	missing value	1.0
+plain	A2		2.0
+plain	A3	5.0	3.0
+plain	B1	missing value	missing value
+plain	D1	9.0	missing value
+plain	E1	3.0	3.0
+plain	F1	missing value	1.0
+plain	G1	#VALUE!	#VALUE!
+sub0	A1	missing value	1.0
+sub0	A2		2.0
+sub0	A3	5.0	3.0
+sub0	B1	missing value	missing value
+sub0	D1	9.0	missing value
+sub0	E1	14.0	14.0
+sub0	F1	missing value	1.0
+sub0	G1	#CALC!	#CALC!
+offset	A1	missing value	1.0
+offset	A2		2.0
+offset	A3	5.0	3.0
+offset	B1	missing value	missing value
+offset	D1	9.0	missing value
+offset	E1	14.0	14.0
+offset	F1	missing value	1.0
+offset	G1	#CALC!	#CALC!
+full	A1	missing value	1.0
+full	A2		2.0
+full	A3	5.0	3.0
+full	B1	missing value	missing value
+full	D1	9.0	missing value
+full	E1	14.0	14.0
+full	F1	missing value	1.0
+full	G1	#CALC!	#CALC!
+noca	A1	missing value	missing value
+noca	A2		
+noca	A3	5.0	
+noca	B1	missing value	missing value
+noca	D1	3.0	3.0
+noca	E1	3.0	3.0
+noca	F1	missing value	missing value
+noca	G1	#VALUE!	#VALUE!
