@@ -107,7 +107,12 @@ _EMPTY_REQUIRED_IS_NA = frozenset(
     [
         "NETWORKDAYS.INTL",
         "_XLFN.NETWORKDAYS.INTL",
+        "ACCRINT",
         "ACCRINTM",
+        "ODDFPRICE",
+        "ODDFYIELD",
+        "ODDLPRICE",
+        "ODDLYIELD",
         "AMORDEGRC",
         "AMORLINC",
         "PRICEMAT",
@@ -177,6 +182,9 @@ _EMPTY_REQUIRED_IS_NA = frozenset(
 # These give #VALUE! for an empty argument where a range belongs, at these positions.
 # These give #N/A for any empty argument, an optional one too (capture empty_args: ERF(2,)).
 _EMPTY_ANY_IS_NA = frozenset(["ERF"])
+# Required arguments that an empty one does not make #N/A in a function of the list above: ACCRINT's
+# par, which is 1000 when empty, as ACCRINTM's (capture bonds_more).
+_EMPTY_REQUIRED_TAKEN: dict[str, frozenset[int]] = {"ACCRINT": frozenset({4})}
 _EMPTY_IS_VALUE: dict[str, tuple[int, ...]] = {
     "INDEX": (0,), "IRR": (0,), "LINEST": (0,), "LOOKUP": (1, 2), "MIRR": (0,), "PROB": (0, 1),
     "_XLFN.XMATCH": (1,),
@@ -448,6 +456,7 @@ def function(
         plain = not any(lifted_kinds) and all(_CONVERT.get(k) is None for k in kinds)
 
         required_na = name.upper() in _EMPTY_REQUIRED_IS_NA
+        taken = _EMPTY_REQUIRED_TAKEN.get(name.upper(), frozenset())
         any_na = name.upper() in _EMPTY_ANY_IS_NA
         value_at = _EMPTY_IS_VALUE.get(name.upper(), ())
         defaults = (
@@ -469,7 +478,9 @@ def function(
             n = len(args)
             if n < lo or (hi is not None and n > hi):
                 return VALUE
-            if (required_na or any_na) and any(a is MISSING for a in args[: n if any_na else lo]):
+            if (required_na or any_na) and any(
+                a is MISSING and i not in taken for i, a in enumerate(args[: n if any_na else lo])
+            ):
                 return ErrorValue.NA
             if value_at and any(i < n and args[i] is MISSING for i in value_at):
                 return VALUE

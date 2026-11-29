@@ -1186,6 +1186,25 @@ def bonds_more() -> list[Case]:
         Case("euroconvert", 'EUROCONVERT(1.2,"FRF","DEM",TRUE,3)'),
         Case("euroconvert", 'ISERROR(EUROCONVERT(1,"EUR","DEM"))'),
     ]
+    # ACCRINT with issue inside an earlier quarter of a long first period, whose 90 days differ
+    # from the 91 of the period ending on the first interest date; settlement before and after
+    # the first interest date.
+    for settle in (d(2023, 2, 1), d(2024, 2, 1)):
+        for method in ("TRUE", "FALSE"):
+            add(Case("accrint", f"ACCRINT({{1}},{{2}},{{3}},0.05,1000,4,1,{method})",
+                     (d(2022, 3, 15), d(2023, 6, 30), settle)))  # fmt: skip
+    # ODDFPRICE and ODDFYIELD: a first period exactly E long with issue after the period's start
+    # (basis 2: 180 actual days); issue on the period's start with a shorter first period (basis
+    # 3, 90 days against 91.25); a first coupon off maturity's coupon dates on the 30th of a
+    # month whose maturity is the 15th.
+    odd_more = (
+        (d(2024, 1, 20), d(2026, 7, 16), d(2024, 1, 18), d(2024, 7, 16), 2.0, 2.0),
+        (d(2022, 12, 15), d(2025, 2, 28), d(2022, 11, 30), d(2023, 2, 28), 4.0, 3.0),
+        (d(2023, 2, 1), d(2028, 6, 15), d(2023, 1, 15), d(2023, 6, 30), 2.0, 0.0),
+    )
+    for inputs in odd_more:
+        add(Case("oddfprice", "ODDFPRICE({1},{2},{3},{4},0.0785,0.0625,100,{5},{6})", inputs))
+        add(Case("oddfyield", "ODDFYIELD({1},{2},{3},{4},0.0575,84.5,100,{5},{6})", inputs))
     return cases
 
 
@@ -3842,6 +3861,7 @@ _EMPTY_ADDED += (
     "AMORDEGRC",
     "EUROCONVERT",
 )  # bonds_more
+_EMPTY_ADDED += ("ACCRINT", "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD")  # bonds_more
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -3863,6 +3883,21 @@ _EMPTY_BONDS = {
     "YIELDMAT": _empty_each("YIELDMAT", ("45000", "45233", "44873", "0.0625", "100.0123", "0"), 1),
     "AMORLINC": _empty_each("AMORLINC", ("2400", "39679", "39813", "300", "1", "0.15", "1"), 1),
     "AMORDEGRC": _empty_each("AMORDEGRC", ("2400", "39679", "39813", "300", "1", "0.15", "1"), 1),
+    "ACCRINT": _empty_each(
+        "ACCRINT", ("44927", "45107", "45000", "0.05", "1000", "2", "0", "TRUE"), 2
+    ),
+    "ODDFPRICE": _empty_each(
+        "ODDFPRICE", ("39763", "44256", "39736", "39873", "0.0785", "0.0625", "100", "2", "1"), 1
+    ),
+    "ODDFYIELD": _empty_each(
+        "ODDFYIELD", ("39763", "44256", "39736", "39873", "0.0575", "84.5", "100", "2", "0"), 1
+    ),
+    "ODDLPRICE": _empty_each(
+        "ODDLPRICE", ("39485", "39614", "39370", "0.0375", "0.0405", "100", "2", "0"), 1
+    ),
+    "ODDLYIELD": _empty_each(
+        "ODDLYIELD", ("39485", "39614", "39370", "0.0375", "99.875", "100", "2", "0"), 1
+    ),
 }
 """Calls whose arguments of 2 are no valid security or asset: a valid call from ``bonds_more``."""
 

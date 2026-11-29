@@ -304,12 +304,12 @@
 #    "format": 1,
 #    "inputs": {
 #     "bonds_more.xlsx": {
-#      "bytes": 23837,
-#      "sha256": "1920e6bbcb2febb54a83a3d971b8a843026b1ae0ff735de08966b85dbb1a5f39"
+#      "bytes": 24321,
+#      "sha256": "e2ca46b1bd064e0c332d1abc56cafda06b7bd223ac23c5d28336441438696964"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261129-125759-bonds-more",
-#    "manifest_sha256": "9cedb7ef0a3cfd93271ce1376f61f6fd828b8fba6bc87bf44dea5fabbc26819a",
+#    "job_id": "xlrecalc-20261129-144820-bonds-more",
+#    "manifest_sha256": "9ba60adbc33fde246968ba896ca7bccd18bb64c9dddd08e60cd4e4b09f8ded7c",
 #    "runner_version": "0.1.40"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
@@ -940,3 +940,13 @@ bonds_more	amorlinc	624	AMORLINC(2400,39679,39813,300,1,0.15)	()	n	360.0
 bonds_more	euroconvert	625	EUROCONVERT(1,"EUR","DEM")	()	e	#NAME?
 bonds_more	euroconvert	626	EUROCONVERT(1.2,"FRF","DEM",TRUE,3)	()	e	#NAME?
 bonds_more	euroconvert	627	ISERROR(EUROCONVERT(1,"EUR","DEM"))	()	b	True
+bonds_more	accrint	628	ACCRINT({1},{2},{3},0.05,1000,4,1,TRUE)	(44635.0, 45107.0, 44958.0)	n	44.25518925518925
+bonds_more	accrint	629	ACCRINT({1},{2},{3},0.05,1000,4,1,FALSE)	(44635.0, 45107.0, 44958.0)	n	-5.744810744810744
+bonds_more	accrint	630	ACCRINT({1},{2},{3},0.05,1000,4,1,TRUE)	(44635.0, 45107.0, 45323.0)	n	94.11782661782662
+bonds_more	accrint	631	ACCRINT({1},{2},{3},0.05,1000,4,1,FALSE)	(44635.0, 45107.0, 45323.0)	n	44.39255189255189
+bonds_more	oddfprice	632	ODDFPRICE({1},{2},{3},{4},0.0785,0.0625,100,{5},{6})	(45311.0, 46219.0, 45309.0, 45489.0, 2.0, 2.0)	e	#NUM!
+bonds_more	oddfyield	633	ODDFYIELD({1},{2},{3},{4},0.0575,84.5,100,{5},{6})	(45311.0, 46219.0, 45309.0, 45489.0, 2.0, 2.0)	e	#NUM!
+bonds_more	oddfprice	634	ODDFPRICE({1},{2},{3},{4},0.0785,0.0625,100,{5},{6})	(44910.0, 45716.0, 44895.0, 44985.0, 4.0, 3.0)	n	103.2706934836418
+bonds_more	oddfyield	635	ODDFYIELD({1},{2},{3},{4},0.0575,84.5,100,{5},{6})	(44910.0, 45716.0, 44895.0, 44985.0, 4.0, 3.0)	n	0.14042370776533422
+bonds_more	oddfprice	636	ODDFPRICE({1},{2},{3},{4},0.0785,0.0625,100,{5},{6})	(44958.0, 46919.0, 44941.0, 45107.0, 2.0, 0.0)	e	#NUM!
+bonds_more	oddfyield	637	ODDFYIELD({1},{2},{3},{4},0.0575,84.5,100,{5},{6})	(44958.0, 46919.0, 44941.0, 45107.0, 2.0, 0.0)	e	#NUM!

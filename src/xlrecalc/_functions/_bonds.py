@@ -1,7 +1,8 @@
 """Day counts and the bond functions built on them.
 
 DAYS360, YEARFRAC (date and time); COUPPCD, COUPNCD, COUPNUM, COUPDAYBS, COUPDAYS,
-COUPDAYSNC, PRICE, YIELD, DURATION, MDURATION, ACCRINTM, PRICEMAT, YIELDMAT, AMORLINC,
+COUPDAYSNC, PRICE, YIELD, DURATION, MDURATION, ACCRINT, ACCRINTM, ODDFPRICE, ODDFYIELD, ODDLPRICE,
+ODDLYIELD, PRICEMAT, YIELDMAT, AMORLINC,
 AMORDEGRC, EUROCONVERT (financial). Captures ``bonds``, ``bonds_more``.
 
 Day-count bases: 0 US 30/360, 1 actual/actual, 2 actual/360, 3 actual/365, 4 European 30/360.
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import calendar
 import math
+from collections.abc import Callable
 from typing import Any, cast
 
 from xlrecalc._coerce import Context, scalar, to_number
@@ -32,6 +34,14 @@ _PRICE_SUM = (
 _YIELD_ITERATION = (
     "with more than one period left Excel iterates on PRICE, whose last bits differ, to its "
     "own stopping tolerance: within 1E-9 relative"
+)
+_ODDF_SUM = (
+    "Excel's summation of the discounted coupons is not reproduced in the last bits (no tried "
+    "order of the terms fits every row); within 5 units in the last place on every captured row"
+)
+_ODDF_ITERATION = (
+    "Excel iterates on ODDFPRICE, whose last bits differ, to its own stopping tolerance: within "
+    "1E-9 relative"
 )
 _DURATION_SUM = (
     "the weighted sums of discounted cash flows differ from Excel's in the last bits; within 4 "
@@ -88,6 +98,17 @@ def _days360_nasd(a: Ymd, b: Ymd, ctx: Context) -> int:
     elif feb1:
         d1 = 30
     return (y2 - y1) * 360 + (m2 - m1) * 30 + (d2 - d1)
+
+
+def _days360_sia(a: Ymd, b: Ymd, ctx: Context) -> int:
+    """30/360 US as the securities industry counts it (``ODDLPRICE``, ``ODDLYIELD``).
+
+    The worksheet's US method, with the end of February also 30 when the period starts on
+    February's end.
+    """
+    if _last_of_feb(a, ctx) and _last_of_feb(b, ctx):
+        return (b[0] - a[0]) * 360 + (b[1] - a[1]) * 30
+    return _days360_us(a, b, ctx)
 
 
 def _days360_eu(a: Ymd, b: Ymd) -> int:
@@ -162,6 +183,13 @@ def YEARFRAC(ctx: Context, start: float, end: float, basis: float = 0.0) -> Any:
     return yearfrac(start, end, b, ctx)
 
 
+def _shift(y: int, m: int, d: int, months: int, eom: bool, ctx: Context) -> int:
+    """The date ``months`` from ``y-m-d``: the same day, or the month's last (``eom``, or fewer)."""
+    y, m0 = divmod(y * 12 + (m - 1) + months, 12)
+    last = _month_days(y, m0 + 1, ctx)
+    return _serial(y, m0 + 1, last if eom else min(d, last), ctx)
+
+
 # Coupons --------------------------------------------------------------------------------------
 
 
@@ -188,10 +216,7 @@ class _Bond:
         self.n = k
 
     def _shift(self, y: int, m: int, d: int, months: int, eom: bool) -> int:
-        total = y * 12 + (m - 1) + months
-        y, m0 = divmod(total, 12)
-        last = _month_days(y, m0 + 1, self.ctx)
-        return _serial(y, m0 + 1, last if eom else min(d, last), self.ctx)
+        return _shift(y, m, d, months, eom, self.ctx)
 
     def _parts(self, serial: int) -> Ymd:
         p = _ymd(serial, self.ctx)
@@ -553,6 +578,403 @@ def ACCRINTM(
         return NUM
     years = yearfrac(start, end, kind, ctx)
     return years if isinstance(years, ErrorValue) else p * r * years
+
+
+class _Grid:
+    """Quasi-coupon dates stepping from a coupon date by ``12 / freq`` months, either way."""
+
+    __slots__ = ("ctx", "eom", "parts", "step")
+
+    def __init__(self, anchor: int, freq: int, ctx: Context) -> None:
+        self.parts = cast(Ymd, _ymd(anchor, ctx))
+        y, m, d = self.parts
+        self.eom, self.step, self.ctx = d == _month_days(y, m, ctx), 12 // freq, ctx
+
+    def date(self, k: int) -> int | None:
+        """The ``k``-th date from the anchor, or None outside the calendar."""
+        y, m, d = self.parts
+        total = y * 12 + (m - 1) + k * self.step
+        first = 1904 if self.ctx.date1904 else 1900
+        if not first * 12 <= total < 10000 * 12:
+            return None
+        return _shift(y, m, d, k * self.step, self.eom, self.ctx)
+
+    def index(self, x: int) -> int | None:
+        """The ``k`` whose period ``[date(k), date(k + 1))`` holds ``x``, or None."""
+        y, m, _ = cast(Ymd, _ymd(x, self.ctx))
+        k = ((y * 12 + m) - (self.parts[0] * 12 + self.parts[1])) // self.step
+        for _ in range(4):
+            a, b = self.date(k), self.date(k + 1)
+            if a is None or b is None:
+                return None
+            if a > x:
+                k -= 1
+            elif b <= x:
+                k += 1
+            else:
+                return k
+        return None  # pragma: no cover - the estimate is never more than a period off
+
+
+@function(
+    "ACCRINT", "value", "value", "value", "value", "raw", "value", "value", "value",
+    min_args=6, errors=True, category=C,
+)  # fmt: skip
+def ACCRINT(
+    ctx: Context,
+    issue: Any,
+    first: Any,
+    settle: Any,
+    rate: Any,
+    par: Any,
+    freq: Any,
+    basis: Any = 0.0,
+    from_issue: Any = True,
+) -> Any:
+    """Interest accrued on a security paying it periodically, to settlement.
+
+    Quasi-coupon dates step from the first interest date by ``12 / freq`` months, and ``NL`` is
+    the length of the period ending on the first interest date (the basis's: its actual days in
+    basis 1). As Excel computes it (capture ``bonds_more``): from an anchor, the coupon date on
+    or before settlement once settlement is past the first interest date, else the date one
+    period before the first interest date (which may follow settlement), the days from the later
+    of issue and the anchor to settlement over ``NL``, a signed count; then, back from the
+    anchor to issue, one for each whole period and the days from issue of the period issue
+    falls in over that period's length. With ``from_issue`` FALSE the anchor is always the date
+    before the first interest date, and whole periods add nothing (the period issue falls in
+    still adds its days). The sum runs in that order, and the interest is ``par * rate / freq``
+    times it.
+    """
+    if par is MISSING or par is BLANK:  # written empty: 1000, as ACCRINTM's
+        par = 1000.0
+    elif isinstance(par, Ref):
+        par = scalar(par, ctx)
+    values = _values(ctx, (issue, first, settle), (rate, par, freq, basis))
+    if isinstance(values, ErrorValue):
+        return values
+    method = from_issue if isinstance(from_issue, bool) else _analysis(from_issue, ctx)
+    if isinstance(method, ErrorValue):
+        return method
+    i_, fi_, st_, r, p, fr, code = values
+    i, fi, st = int(i_), int(fi_), int(st_)
+    f, kind = math.trunc(fr), _basis(code)
+    if kind is None or f not in (1, 2, 4) or r <= 0 or p <= 0 or i >= st:
+        return NUM
+    grid = _Grid(fi, f, ctx)
+
+    def length(k: int) -> float | None:
+        a, b = grid.date(k), grid.date(k + 1)
+        if a is None or b is None:
+            return None
+        return float(b - a) if kind == 1 else (365.0 if kind == 3 else 360.0) / f
+
+    def days(a: int, b: int) -> float:
+        pa, pb = cast(Ymd, _ymd(a, ctx)), cast(Ymd, _ymd(b, ctx))
+        if kind == 0:
+            return float(_days360_nasd(pa, pb, ctx))
+        if kind == 4:
+            return float(_days360_eu(pa, pb))
+        return float(b - a)
+
+    k = grid.index(st) if method and st > fi else -1
+    nl, anchor = length(-1), None if k is None else grid.date(k)
+    if k is None or nl is None or anchor is None:
+        return NUM
+    total = days(max(i, anchor), st) / nl
+    k -= 1
+    while (begin := grid.date(k)) is not None and cast(int, grid.date(k + 1)) > i:
+        if begin >= i:
+            total += 1.0 if method else 0.0
+        else:
+            own = cast(float, length(k))
+            total += days(i, cast(int, grid.date(k + 1))) / own
+        k -= 1
+    if begin is None:
+        return NUM
+    return p * r / f * total
+
+
+# Odd first and last periods -----------------------------------------------------------------
+
+
+def _day_count(kind: int, ctx: Context, sia: bool = False) -> Callable[[int, int], float]:
+    """The basis's signed count of days from ``a`` to ``b``.
+
+    30/360 in bases 0 and 4: basis 0's the NASD count, or with ``sia`` the securities industry's.
+    """
+
+    def days(a: int, b: int) -> float:
+        pa, pb = cast(Ymd, _ymd(a, ctx)), cast(Ymd, _ymd(b, ctx))
+        if kind == 0:
+            return float((_days360_sia if sia else _days360_nasd)(pa, pb, ctx))
+        if kind == 4:
+            return float(_days360_eu(pa, pb))
+        return float(b - a)
+
+    return days
+
+
+def _odd(
+    ctx: Context, dates: tuple[Any, ...], numbers: tuple[Any, ...], freq: Any, basis: Any
+) -> Any:
+    """``(dates as days, numbers, frequency, basis)`` of an ODD* call, or its error."""
+    values = _values(ctx, dates, (*numbers, freq, basis))
+    if isinstance(values, ErrorValue):
+        return values
+    n = len(dates)
+    f, kind = math.trunc(values[-2]), _basis(values[-1])
+    if kind is None or f not in (1, 2, 4):
+        return NUM
+    return [int(v) for v in values[:n]], values[n:-2], f, kind
+
+
+def _oddf_price(
+    ctx: Context,
+    settle: int,
+    mature: int,
+    issue: int,
+    first: int,
+    rate: float,
+    yld: float,
+    redemption: float,
+    f: int,
+    kind: int,
+) -> float | None:
+    """ODDFPRICE's price, or None for the ``#NUM!`` Excel gives.
+
+    As Excel computes it (capture ``bonds_more``). ``E`` is the coupon period holding settlement
+    toward the first coupon (its actual days in basis 1, else ``COUPDAYS``), ``DSC`` the days
+    from settlement to its end (``COUPDAYSNC``; in basis 4 ``E`` less ``COUPDAYBS``) and ``N``
+    the coupons after the first. A first period no longer than ``E`` is short: the documented
+    sum with the days from issue to the first coupon (``DFC``), and a first period exactly
+    ``E`` long is ``#NUM!``. A long one sums quasi-coupon periods back from the first coupon to
+    issue, each ``12 / freq`` months before the next without the end-of-month rule, of length
+    ``NL`` (actual days in basis 1, else ``E``): each counts one but the one issue falls in,
+    which counts its days from issue, and settlement's days accrued in each; the coupons are
+    discounted over ``Nq`` periods more (``_whole_periods``). A first coupon off maturity's
+    coupon dates is ``#NUM!``.
+    """
+    if _Bond(first, mature, f, kind, ctx).pcd != first:
+        return None
+    days = _day_count(kind, ctx)
+    coupons = _Bond(settle, first, f, kind, ctx)  # settlement's coupon period, toward ``first``
+    e = float(coupons.ncd - coupons.pcd) if kind == 1 else coupons.days()
+    n = _Bond(first, mature, f, kind, ctx).n  # coupons after the first
+    coupon = 100 * rate / f
+    x = 1 + yld / f
+    dfc = days(issue, first)
+    if dfc == e:
+        return None
+    if dfc < e:  # a short first period
+        dsc = days(settle, first)
+        a = days(issue, settle)
+        y = dsc / e
+        total: float = redemption / x ** (n + y) + coupon * dfc / e / x**y
+        for k in range(2, n + 2):
+            total += coupon / x ** (k - 1 + y)
+        return total - coupon * a / e
+    dcnl = anl = 0.0
+    late, step = first, 12 // f
+    while late > issue:
+        y_, m_, d_ = cast(Ymd, _ymd(late, ctx))
+        if y_ * 12 + m_ - 1 - step < (1904 if ctx.date1904 else 1900) * 12:
+            return None  # a quasi-coupon date before the calendar
+        early = _shift(y_, m_, d_, -step, False, ctx)
+        nl = days(early, late) if kind == 1 else e
+        lo = max(issue, early)
+        dcnl += days(issue, late) / nl if early <= issue else 1.0
+        if settle > lo:
+            anl += days(lo, min(settle, late)) / nl
+        late = early
+    nq = _whole_periods(settle, first, step, ctx)
+    dsc = coupons.days() - coupons.daybs() if kind == 4 else coupons.daysnc()
+    y = dsc / e
+    total = redemption / x ** (n + nq + y) + coupon * dcnl / x ** (nq + y)
+    for k in range(1, n + 1):
+        total += coupon / x ** (k + nq + y)
+    return total - coupon * anl
+
+
+def _whole_periods(settle: int, first: int, step: int, ctx: Context) -> int:
+    """The quasi-coupon periods ODDFPRICE counts from settlement to the first coupon.
+
+    As Excel counts them (capture ``bonds_more``): from settlement, or, when the first coupon is
+    the last day of its month, from the last day of settlement's month, which counts one when
+    it follows settlement; then one for each ``step`` months after it up to the first coupon.
+    """
+    fy, fm, fd = cast(Ymd, _ymd(first, ctx))
+    eom = fd == _month_days(fy, fm, ctx)
+    sy, sm, sd = cast(Ymd, _ymd(settle, ctx))
+    start = _shift(sy, sm, sd, 0, eom, ctx)
+    count = 1 if start > settle else 0
+    k = 1
+    while _shift(sy, sm, sd, k * step, eom, ctx) <= first:
+        count += 1
+        k += 1
+    return count
+
+
+@function("ODDFPRICE", *["value"] * 9, min_args=8, errors=True, category=C, ulps=5,
+          ulps_reason=_ODDF_SUM)  # fmt: skip
+def ODDFPRICE(
+    ctx: Context,
+    settle: Any,
+    mature: Any,
+    issue: Any,
+    first: Any,
+    rate: Any,
+    yld: Any,
+    redemption: Any,
+    freq: Any,
+    basis: Any = 0.0,
+) -> Any:
+    """Price per 100 of face value of a security with an odd first period."""
+    got = _odd(ctx, (settle, mature, issue, first), (rate, yld, redemption), freq, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    (s, m, i, fc), (r, y, red), f, kind = got
+    if not i < s < fc < m or r < 0 or y < 0 or red <= 0:
+        return NUM
+    price = _oddf_price(ctx, s, m, i, fc, r, y, red, f, kind)
+    return NUM if price is None else price
+
+
+@function("ODDFYIELD", *["value"] * 9, min_args=8, errors=True, category=C, rel=1e-9,
+          rel_reason=_ODDF_ITERATION)  # fmt: skip
+def ODDFYIELD(
+    ctx: Context,
+    settle: Any,
+    mature: Any,
+    issue: Any,
+    first: Any,
+    rate: Any,
+    pr: Any,
+    redemption: Any,
+    freq: Any,
+    basis: Any = 0.0,
+) -> Any:
+    """Yield of a security with an odd first period, from its price."""
+    got = _odd(ctx, (settle, mature, issue, first), (rate, pr, redemption), freq, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    (s, m, i, fc), (r, price, red), f, kind = got
+    if not i < s < fc < m or r < 0 or price <= 0 or red <= 0:
+        return NUM
+
+    def gap(y: float) -> float | None:
+        p = _oddf_price(ctx, s, m, i, fc, r, y, red, f, kind)
+        return None if p is None else p - price
+
+    y = r if r > 0 else 0.1
+    for _ in range(100):
+        g = gap(y)
+        h = 1e-7 * max(abs(y), 1e-7)
+        g2 = gap(y + h)
+        if g is None or g2 is None:
+            return NUM
+        if g2 == g:
+            return NUM
+        ny = y - g * h / (g2 - g)
+        if abs(ny - y) < 1e-12:
+            return ny
+        y = ny if ny > -f else (y - f) / 2
+    return NUM
+
+
+def _oddl_sums(
+    ctx: Context, settle: int, mature: int, last: int, f: int, kind: int
+) -> tuple[float, float, float] | None:
+    """ODDL*'s sums over the quasi-coupon periods from the last interest date to maturity.
+
+    As Excel computes them (capture ``bonds_more``): as many periods as ``COUPNUM`` counts from
+    the last interest date, each ``12 / freq`` months after the one before without the
+    end-of-month rule; a period's length is its own count of days (actual in bases 1 to 3,
+    30/360 in 0 and 4, the securities industry's 30/360 in 0); the days counted are the
+    period's, the last one's to maturity; the days accrued those before settlement; the days to
+    maturity those from settlement to the period's end or maturity. Each is summed over the
+    period's length: ``(counted, accrued, to maturity)``.
+    """
+    days = _day_count(kind, ctx, sia=True)
+    count = _Bond(last, mature, f, kind, ctx).n
+    dcnl = anl = dscnl = 0.0
+    early = last
+    for index in range(1, count + 1):
+        y, mo, d = cast(Ymd, _ymd(early, ctx))
+        late = _shift(y, mo, d, 12 // f, False, ctx)
+        nl = days(early, late)
+        dc = nl if index < count else days(early, mature)
+        if late < settle:
+            a = dc
+        elif early < settle:
+            a = days(early, settle)
+        else:
+            a = 0.0
+        start, end = max(settle, early), min(mature, late)
+        dsc = days(start, end) if start < end else 0.0
+        dcnl += dc / nl
+        anl += a / nl
+        dscnl += dsc / nl
+        early = late
+    return dcnl, anl, dscnl
+
+
+def _oddl(
+    ctx: Context, settle: Any, mature: Any, last: Any, rate: Any, x: Any, redemption: Any,
+    freq: Any, basis: Any,
+) -> Any:  # fmt: skip
+    got = _odd(ctx, (settle, mature, last), (rate, x, redemption), freq, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    (s, m, li), (r, x_, red), f, kind = got
+    if not li < s < m or r < 0 or x_ < 0 or red <= 0:
+        return NUM
+    sums = _oddl_sums(ctx, s, m, li, f, kind)
+    return NUM if sums is None else (sums, r, x_, red, f)
+
+
+@function("ODDLPRICE", *["value"] * 8, min_args=7, errors=True, category=C)
+def ODDLPRICE(
+    ctx: Context,
+    settle: Any,
+    mature: Any,
+    last: Any,
+    rate: Any,
+    yld: Any,
+    redemption: Any,
+    freq: Any,
+    basis: Any = 0.0,
+) -> Any:
+    """Price per 100 of face value of a security with an odd last period."""
+    got = _oddl(ctx, settle, mature, last, rate, yld, redemption, freq, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    (dcnl, anl, dscnl), r, y, red, f = got
+    coupon = 100 * r / f
+    return (dcnl * coupon + red) / (dscnl * y / f + 1) - anl * coupon
+
+
+@function("ODDLYIELD", *["value"] * 8, min_args=7, errors=True, category=C)
+def ODDLYIELD(
+    ctx: Context,
+    settle: Any,
+    mature: Any,
+    last: Any,
+    rate: Any,
+    pr: Any,
+    redemption: Any,
+    freq: Any,
+    basis: Any = 0.0,
+) -> Any:
+    """Yield of a security with an odd last period, from its price."""
+    got = _oddl(ctx, settle, mature, last, rate, pr, redemption, freq, basis)
+    if isinstance(got, ErrorValue):
+        return got
+    (dcnl, anl, dscnl), r, price, red, f = got
+    if price <= 0:
+        return NUM
+    coupon = 100 * r / f
+    held = anl * coupon + price
+    return ((dcnl * coupon + red) - held) / held * (f / dscnl)
 
 
 def _maturity(

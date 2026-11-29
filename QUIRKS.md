@@ -334,7 +334,19 @@ not). An empty argument is `#N/A`.
   of the fit is 7.51, with the zero column and the constant). The package gives Excel's values.
 - Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), bonds: `PRICE` within 8 units in the last
   place (7 at quarterly coupons; two summation orders tried), `DURATION` and `MDURATION`
-  within 4, on every captured row of `bonds` but those listed below.
+  within 4, on every captured row of `bonds` but those listed below; `ODDFPRICE` within 5 (no
+  tried order of its discounted coupons fits every row) and `ODDFYIELD`, Excel's iteration on
+  it, within 1E-9 relative, on every row of `bonds_more`.
+- Odd periods and accrued interest as Excel computes them (capture `bonds_more`; every row of
+  `ACCRINT`, `ODDLPRICE` and `ODDLYIELD` matches bit for bit). `ODDFPRICE` discounts a long
+  first period's coupons over one quasi-coupon period more than lies between settlement and
+  the first coupon when the first coupon is the last day of its month; a first period exactly
+  as long as settlement's coupon period, and a first coupon off maturity's coupon dates, are
+  `#NUM!`. `ACCRINT` with `calc_method` FALSE accrues from the quasi-coupon date before the
+  first interest date, even when settlement precedes it (a negative interest), and still adds
+  the part of the period issue falls in. `ODDLPRICE` and `ODDLYIELD` step their quasi-coupon
+  periods from the last interest date without the end-of-month rule, and count basis 0 as the
+  securities industry's 30/360 (the end of February is 30 at both ends).
 - `YIELD` (`bonds`): with one coupon period left Excel's closed form takes A as `COUPDAYBS`,
   E as the actual period in bases 1 to 3 (360/frequency in 0 and 4) and the days to
   redemption in the basis's own count; every such row matches. With more periods its

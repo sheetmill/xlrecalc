@@ -13,12 +13,12 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-466 implemented, 17 partial, 40 absent.
+471 implemented, 17 partial, 35 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
 | `ABS` | math | implemented | 18 | 18 | 0 |  |  |
-| `ACCRINT` | | absent | | | | | |
+| `ACCRINT` | financial | implemented | 135 | 135 | 0 |  |  |
 | `ACCRINTM` | financial | implemented | 34 | 34 | 0 |  |  |
 | `ACOS` | math | implemented | 31 | 31 | 0 | 4 ulps |  |
 | `ACOSH` | math | implemented | 31 | 31 | 0 | 4 ulps |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 714 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 719 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 653 | 0 |  |  |
+| `IFERROR` | logical | implemented | 678 | 658 | 0 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -359,10 +359,10 @@ platform.
 | `OCT2DEC` | engineering | implemented | 23 | 23 | 0 |  |  |
 | `OCT2HEX` | engineering | implemented | 207 | 207 | 0 |  |  |
 | `ODD` | math | implemented | 31 | 31 | 0 |  |  |
-| `ODDFPRICE` | | absent | | | | | |
-| `ODDFYIELD` | | absent | | | | | |
-| `ODDLPRICE` | | absent | | | | | |
-| `ODDLYIELD` | | absent | | | | | |
+| `ODDFPRICE` | financial | implemented | 79 | 79 | 0 | 5 ulps |  |
+| `ODDFYIELD` | financial | implemented | 79 | 79 | 0 | 1e-09 relative |  |
+| `ODDLPRICE` | financial | implemented | 75 | 75 | 0 |  |  |
+| `ODDLYIELD` | financial | implemented | 75 | 75 | 0 |  |  |
 | `OFFSET` | lookup and reference | implemented | 33 | 33 | 0 |  |  |
 | `OR` | logical | implemented | 26 | 26 | 0 |  |  |
 | `PDURATION` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |

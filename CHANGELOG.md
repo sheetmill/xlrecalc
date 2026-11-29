@@ -30,8 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`ACCRINTM`, `PRICEMAT`, `YIELDMAT`, `AMORLINC`, `AMORDEGRC` and `EUROCONVERT`**, matching
   Excel bit for bit on every row of the new `bonds_more` capture (627 rows, Excel for Mac and Excel
   for Windows, which agree). `EUROCONVERT` is `#NAME?`, as Excel gives it without the Euro
-  Currency Tools add-in. `ACCRINT` and the four `ODD*` functions are captured there and not yet
-  computed.
+  Currency Tools add-in.
+- **`ACCRINT`, `ODDFPRICE`, `ODDFYIELD`, `ODDLPRICE` and `ODDLYIELD`**, on `bonds_more` grown to
+  637 rows (Excel for Mac and Excel for Windows, which agree): `ACCRINT`, `ODDLPRICE` and
+  `ODDLYIELD` match Excel bit for bit on every row, `ODDFPRICE` within 5 units in the last place
+  and `ODDFYIELD` within 1E-9 relative. Excel's own rules are followed where they depart from
+  the documented formulas (QUIRKS.md). An empty required argument is `#N/A`, as in the other
+  Analysis ToolPak functions, but `ACCRINT`'s par, which is 1000 (`empty_args`, 48 rows more).
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

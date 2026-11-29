@@ -1116,7 +1116,13 @@ Behavior that is not the obvious reading, each from its capture:
   3, and the days to redemption in the basis's own count. A logical settlement or maturity is
   `#VALUE!` in these functions, as in the other Analysis ToolPak functions; a coupon period that
   would begin before the calendar's first year is `#NUM!`, except in `COUPDAYS` outside basis 1,
-  which needs no coupon date and gives the period's length.
+  which needs no coupon date and gives the period's length. The odd-period functions and
+  `ACCRINT` (capture `bonds_more`) sum quasi-coupon periods by Excel's own steps: `ACCRINT` steps
+  from the first interest date and walks back from settlement's period to issue; `ODDFPRICE`
+  steps back from the first coupon, and `ODDLPRICE` forward from the last interest date, each
+  period from the one before without the end-of-month rule; `ODDLPRICE` and `ODDLYIELD` count
+  basis 0 as the securities industry's 30/360; QUIRKS.md lists where these depart from the
+  documented formulas.
 - `WORKDAY`, `NETWORKDAYS` and their `.INTL` forms (capture `workdays`): weekend codes 1 to 7 and
   11 to 17 or a seven-character mask, holidays as a range or array, logical arguments `#VALUE!`, a
   day count floored; Excel also computes `_xlfn.WORKDAY.INTL`, so both spellings are registered,
