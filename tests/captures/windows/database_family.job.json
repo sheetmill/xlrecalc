@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "job_id": "xlrecalc-20261124-100539-database-family",
+  "job_id": "xlrecalc-20261129-115436-database-family",
   "package": "xlrecalc",
   "purpose": "capture suite database_family: open the workbook, save a copy with the cached values",
   "requires": {

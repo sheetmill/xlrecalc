@@ -61,7 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"03"`, `"3E0"`, `"$3"`, `"300%"` and `"1/3/1900"`, where it counted only the number, and
   `COUNTIF(r,"3")` counts them too, where it counted the text `"3"` alone. `"<>3"` counts every
   cell but the number 3, the text `"3"` included, where it left that text out. The database
-  functions keep the narrower rule, which no capture tests against them.
+  functions' conditions follow the same rule (capture `database_family`, 112 rows more, Mac and
+  Windows): a condition `"3"` was the prefix `3*`, which matched `"3.0"` and `"300%"` but not
+  the number 3.
 - A criterion's date text (`"1/1/2026"`, `"3/4"`) is read in the workbook's date system and by
   the clock (`now=`), as `VALUE` reads it; it was read in the 1900 system and by the system's date.
 

@@ -2,14 +2,16 @@
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
 # date_system: 1900
-# captured: 2026-11-11
+# captured: 2026-11-29
 # generator: capture/suites.py:database_family
 # method: openpyxl writes the formula in column A and the inputs in B onward (floats as
 #   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
 #   and type of A are read from the copy's XML (n: number, str: text, b: logical,
-#   e: error); inputs and expected_repr are Python repr, with ErrorValue('#N/A') for an
-#   error input and FormulaInput('=""') for an input cell holding that formula
-# fixed: {'DP1': 'Part', 'DQ1': 'Weight', 'DR1': 'Days', 'DS1': 'Score', 'DP2': 'Bolt', 'DQ2': 17.0, 'DR2': 21.0, 'DS2': 15.0, 'DP3': 'Nut', 'DQ3': 11.0, 'DR3': 10.0, 'DS3': 11.0, 'DP4': 'Gear', 'DQ4': 15.0, 'DR4': 16.0, 'DS4': 8.0, 'DP5': 'Bolt', 'DQ5': 13.0, 'DR5': 12.0, 'DS5': 12.0, 'DP6': 'Nut', 'DQ6': 7.0, 'DR6': 9.0, 'DS6': 6.0, 'DP7': 'Boltcutter', 'DQ7': 6.0, 'DR7': 5.0, 'DS7': 'n/a', 'DU1': 'Part', 'DU2': 'Bolt', 'DV1': 'Weight', 'DV2': '>10', 'DW1': 'Part', 'DX1': 'Weight', 'DW2': 'Bolt', 'DX2': '>10', 'DY1': 'Part', 'DY2': 'Bolt', 'DY3': 'Nut', 'DZ1': 'Part', 'DZ2': '=Bolt', 'EA1': 'Part', 'EA2': 'B*', 'EB1': 'Weight', 'EC1': 'Nope', 'EC2': 'x', 'ED1': 'Calc', 'ED2': FormulaInput('=DQ2>DR2'), 'EE1': 'Weight', 'EF1': 'Weight', 'EE2': '>10', 'EF2': '<16', 'EG1': 'part', 'EG2': 'nut', 'EI1': 1.0, 'EJ1': 2.0, 'EK1': 3.0, 'EI2': 'a', 'EJ2': True, 'EK2': ErrorValue('#N/A'), 'FA1': 'Key', 'FB1': 'Num', 'FC1': 'Mix', 'FA2': 'a', 'FB2': 2.0, 'FC2': 1.0, 'FA3': 'b', 'FB3': 4.0, 'FC3': 'text', 'FA4': 'c', 'FB4': 8.0, 'FC4': True, 'FA6': 'd', 'FB6': -1.5, 'FC6': ErrorValue('#N/A'), 'FA7': 'e', 'FC7': FormulaInput('=TRIM("")'), 'FD1': 'Key', 'FD2': 'a', 'FE1': 'Key', 'FE2': '<>a', 'FF1': 'Num', 'FF2': '>100', 'FG1': 'Key', 'FH1': 'Num', 'FH2': '>0', 'FI1': 'Key', 'FJ1': 'Num', 'FI3': 'a', 'FJ2': '>3', 'FK1': 'Mix', 'FK2': 'text'}
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'DP1': 'Part', 'DQ1': 'Weight', 'DR1': 'Days', 'DS1': 'Score', 'DP2': 'Bolt', 'DQ2': 17.0, 'DR2': 21.0, 'DS2': 15.0, 'DP3': 'Nut', 'DQ3': 11.0, 'DR3': 10.0, 'DS3': 11.0, 'DP4': 'Gear', 'DQ4': 15.0, 'DR4': 16.0, 'DS4': 8.0, 'DP5': 'Bolt', 'DQ5': 13.0, 'DR5': 12.0, 'DS5': 12.0, 'DP6': 'Nut', 'DQ6': 7.0, 'DR6': 9.0, 'DS6': 6.0, 'DP7': 'Boltcutter', 'DQ7': 6.0, 'DR7': 5.0, 'DS7': 'n/a', 'DU1': 'Part', 'DU2': 'Bolt', 'DV1': 'Weight', 'DV2': '>10', 'DW1': 'Part', 'DX1': 'Weight', 'DW2': 'Bolt', 'DX2': '>10', 'DY1': 'Part', 'DY2': 'Bolt', 'DY3': 'Nut', 'DZ1': 'Part', 'DZ2': '=Bolt', 'EA1': 'Part', 'EA2': 'B*', 'EB1': 'Weight', 'EC1': 'Nope', 'EC2': 'x', 'ED1': 'Calc', 'ED2': FormulaInput('=DQ2>DR2'), 'EE1': 'Weight', 'EF1': 'Weight', 'EE2': '>10', 'EF2': '<16', 'EG1': 'part', 'EG2': 'nut', 'EI1': 1.0, 'EJ1': 2.0, 'EK1': 3.0, 'EI2': 'a', 'EJ2': True, 'EK2': ErrorValue.NA, 'FA1': 'Key', 'FB1': 'Num', 'FC1': 'Mix', 'FA2': 'a', 'FB2': 2.0, 'FC2': 1.0, 'FA3': 'b', 'FB3': 4.0, 'FC3': 'text', 'FA4': 'c', 'FB4': 8.0, 'FC4': True, 'FA6': 'd', 'FB6': -1.5, 'FC6': ErrorValue.NA, 'FA7': 'e', 'FC7': FormulaInput('=TRIM("")'), 'FD1': 'Key', 'FD2': 'a', 'FE1': 'Key', 'FE2': '<>a', 'FF1': 'Num', 'FF2': '>100', 'FG1': 'Key', 'FH1': 'Num', 'FH2': '>0', 'FI1': 'Key', 'FJ1': 'Num', 'FI3': 'a', 'FJ2': '>3', 'FK1': 'Mix', 'FK2': 'text', 'GA1': 'K', 'GB1': 'V', 'GA2': 3.0, 'GA3': '3', 'GA4': ' 3', 'GA5': '3.0', 'GA6': '03', 'GA7': '3E0', 'GA8': '$3', 'GA9': '300%', 'GA10': '1/3/1900', 'GA11': True, 'GA12': 'TRUE', 'GA13': 46023.0, 'GA14': '1/1/2026', 'GB2': 1.0, 'GB3': 2.0, 'GB4': 4.0, 'GB5': 8.0, 'GB6': 16.0, 'GB7': 32.0, 'GB8': 64.0, 'GB9': 128.0, 'GB10': 256.0, 'GB11': 512.0, 'GB12': 1024.0, 'GB13': 2048.0, 'GB14': 4096.0, 'GD1': 'K', 'GE1': 'K', 'GF1': 'K', 'GG1': 'K', 'GH1': 'K', 'GI1': 'K', 'GJ1': 'K', 'GK1': 'K', 'GL1': 'K', 'GM1': 'K', 'GN1': 'K', 'GD2': 3.0, 'GE2': '3', 'GF2': '=3', 'GG2': '<>3', 'GH2': '>2', 'GI2': '3.0', 'GJ2': True, 'GK2': '1/1/2026', 'GL2': 46023.0, 'GM2': '=3.0', 'GN2': ' 3', 'GO1': 'Calc', 'GP1': 'Calc', 'GQ1': 'Calc', 'GR1': 'Calc', 'GS1': 'Calc', 'GO2': FormulaInput('=GA2>2'), 'GP2': FormulaInput('=ISTEXT(GA2)'), 'GQ2': FormulaInput('=GA2=3'), 'GR2': FormulaInput('=$GB$1="V"'), 'GS2': FormulaInput('=GB2>100')}
 # columns: suite tag case formula inputs expected_type expected_repr
 database_family	dcounta	1	DCOUNTA(DP1:DS7,"Score",DU1:DU2)	()	n	3.0
 database_family	dcounta	2	DCOUNTA(DP1:DS7,"Part",DU1:DU2)	()	n	3.0
@@ -569,20 +571,20 @@ database_family	dcount	555	DCOUNT(FA1:FC1048576,3,FE:FE)	()	n	1.0
 database_family	dcount	556	DCOUNT(FA1:FC7,,FD1:FD2)	()	n	1.0
 database_family	dcount	557	DCOUNT(FA:FC,,FD1:FD2)	()	n	1.0
 database_family	dcount	558	DCOUNT(FA1:FC7,,FE1:FE2)	()	n	5.0
-database_family	dcount	559	DCOUNT(FA:FC,,FE1:FE2)	()	n	1608.0
+database_family	dcount	559	DCOUNT(FA:FC,,FE1:FE2)	()	n	1720.0
 database_family	dcount	560	DCOUNT(FA1:FC7,,FF1:FF2)	()	n	0.0
 database_family	dcount	561	DCOUNT(FA:FC,,FF1:FF2)	()	n	0.0
 database_family	dcount	562	DCOUNT(FA1:FC7,,FG1:FG2)	()	n	6.0
-database_family	dcount	563	DCOUNT(FA:FC,,FG1:FG2)	()	n	1609.0
+database_family	dcount	563	DCOUNT(FA:FC,,FG1:FG2)	()	n	1721.0
 database_family	dcount	564	DCOUNT(FA1:FC7,,FH1:FH2)	()	n	3.0
 database_family	dcount	565	DCOUNT(FA:FC,,FH1:FH2)	()	n	3.0
 database_family	dcount	566	DCOUNT(FA1:FC7,,FI1:FJ3)	()	n	3.0
 database_family	dcount	567	DCOUNT(FA:FC,,FI1:FJ3)	()	n	3.0
 database_family	dcount	568	DCOUNT(FA1:FC7,,FK1:FK2)	()	n	1.0
 database_family	dcount	569	DCOUNT(FA:FC,,FK1:FK2)	()	n	1.0
-database_family	dcount	570	DCOUNT(FA:FC,,FD:FD)	()	n	1609.0
-database_family	dcount	571	DCOUNT(FA:FC,,FG:FG)	()	n	1609.0
-database_family	dcount	572	DCOUNT(FA1:FC1048576,,FE:FE)	()	n	1609.0
+database_family	dcount	570	DCOUNT(FA:FC,,FD:FD)	()	n	1721.0
+database_family	dcount	571	DCOUNT(FA:FC,,FG:FG)	()	n	1721.0
+database_family	dcount	572	DCOUNT(FA1:FC1048576,,FE:FE)	()	n	1721.0
 database_family	dmax	573	DMAX(FA1:FC7,"Num",FD1:FD2)	()	n	2.0
 database_family	dmax	574	DMAX(FA:FC,"Num",FD1:FD2)	()	n	2.0
 database_family	dmax	575	DMAX(FA1:FC7,"Num",FE1:FE2)	()	n	8.0
@@ -875,20 +877,20 @@ database_family	dcounta	861	DCOUNTA(FA1:FC1048576,3,FE:FE)	()	n	5.0
 database_family	dcounta	862	DCOUNTA(FA1:FC7,,FD1:FD2)	()	n	1.0
 database_family	dcounta	863	DCOUNTA(FA:FC,,FD1:FD2)	()	n	1.0
 database_family	dcounta	864	DCOUNTA(FA1:FC7,,FE1:FE2)	()	n	5.0
-database_family	dcounta	865	DCOUNTA(FA:FC,,FE1:FE2)	()	n	1608.0
+database_family	dcounta	865	DCOUNTA(FA:FC,,FE1:FE2)	()	n	1720.0
 database_family	dcounta	866	DCOUNTA(FA1:FC7,,FF1:FF2)	()	n	0.0
 database_family	dcounta	867	DCOUNTA(FA:FC,,FF1:FF2)	()	n	0.0
 database_family	dcounta	868	DCOUNTA(FA1:FC7,,FG1:FG2)	()	n	6.0
-database_family	dcounta	869	DCOUNTA(FA:FC,,FG1:FG2)	()	n	1609.0
+database_family	dcounta	869	DCOUNTA(FA:FC,,FG1:FG2)	()	n	1721.0
 database_family	dcounta	870	DCOUNTA(FA1:FC7,,FH1:FH2)	()	n	3.0
 database_family	dcounta	871	DCOUNTA(FA:FC,,FH1:FH2)	()	n	3.0
 database_family	dcounta	872	DCOUNTA(FA1:FC7,,FI1:FJ3)	()	n	3.0
 database_family	dcounta	873	DCOUNTA(FA:FC,,FI1:FJ3)	()	n	3.0
 database_family	dcounta	874	DCOUNTA(FA1:FC7,,FK1:FK2)	()	n	1.0
 database_family	dcounta	875	DCOUNTA(FA:FC,,FK1:FK2)	()	n	1.0
-database_family	dcounta	876	DCOUNTA(FA:FC,,FD:FD)	()	n	1609.0
-database_family	dcounta	877	DCOUNTA(FA:FC,,FG:FG)	()	n	1609.0
-database_family	dcounta	878	DCOUNTA(FA1:FC1048576,,FE:FE)	()	n	1609.0
+database_family	dcounta	876	DCOUNTA(FA:FC,,FD:FD)	()	n	1721.0
+database_family	dcounta	877	DCOUNTA(FA:FC,,FG:FG)	()	n	1721.0
+database_family	dcounta	878	DCOUNTA(FA1:FC1048576,,FE:FE)	()	n	1721.0
 database_family	dget	879	DGET(FA1:FC7,"Num",FD1:FD2)	()	n	2.0
 database_family	dget	880	DGET(FA:FC,"Num",FD1:FD2)	()	n	2.0
 database_family	dget	881	DGET(FA1:FC7,"Num",FE1:FE2)	()	e	#NUM!
@@ -1503,7 +1505,7 @@ database_family	dvarp	1489	DVARP(FA:FC,,FG:FG)	()	e	#VALUE!
 database_family	dvarp	1490	DVARP(FA1:FC1048576,,FE:FE)	()	e	#VALUE!
 database_family	dsum	1491	DSUM(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dsum	1492	DSUM(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dsum	1493	DSUM({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dsum	1493	DSUM({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dsum	1494	DSUM(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dsum	1495	DSUM(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dsum	1496	DSUM(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1513,7 +1515,7 @@ database_family	dsum	1499	DSUM(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dsum	1500	DSUM(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	daverage	1501	DAVERAGE(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	daverage	1502	DAVERAGE(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	daverage	1503	DAVERAGE({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	daverage	1503	DAVERAGE({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	daverage	1504	DAVERAGE(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	daverage	1505	DAVERAGE(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	daverage	1506	DAVERAGE(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1523,7 +1525,7 @@ database_family	daverage	1509	DAVERAGE(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	daverage	1510	DAVERAGE(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dcount	1511	DCOUNT(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dcount	1512	DCOUNT(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dcount	1513	DCOUNT({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dcount	1513	DCOUNT({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dcount	1514	DCOUNT(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dcount	1515	DCOUNT(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dcount	1516	DCOUNT(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1533,7 +1535,7 @@ database_family	dcount	1519	DCOUNT(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dcount	1520	DCOUNT(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dmax	1521	DMAX(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dmax	1522	DMAX(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dmax	1523	DMAX({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dmax	1523	DMAX({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dmax	1524	DMAX(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dmax	1525	DMAX(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dmax	1526	DMAX(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1543,7 +1545,7 @@ database_family	dmax	1529	DMAX(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dmax	1530	DMAX(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dmin	1531	DMIN(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dmin	1532	DMIN(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dmin	1533	DMIN({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dmin	1533	DMIN({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dmin	1534	DMIN(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dmin	1535	DMIN(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dmin	1536	DMIN(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1553,7 +1555,7 @@ database_family	dmin	1539	DMIN(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dmin	1540	DMIN(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dcounta	1541	DCOUNTA(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dcounta	1542	DCOUNTA(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dcounta	1543	DCOUNTA({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dcounta	1543	DCOUNTA({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dcounta	1544	DCOUNTA(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dcounta	1545	DCOUNTA(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dcounta	1546	DCOUNTA(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1563,7 +1565,7 @@ database_family	dcounta	1549	DCOUNTA(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dcounta	1550	DCOUNTA(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dget	1551	DGET(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dget	1552	DGET(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dget	1553	DGET({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dget	1553	DGET({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dget	1554	DGET(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dget	1555	DGET(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dget	1556	DGET(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1573,7 +1575,7 @@ database_family	dget	1559	DGET(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dget	1560	DGET(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dproduct	1561	DPRODUCT(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dproduct	1562	DPRODUCT(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dproduct	1563	DPRODUCT({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dproduct	1563	DPRODUCT({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dproduct	1564	DPRODUCT(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dproduct	1565	DPRODUCT(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dproduct	1566	DPRODUCT(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1583,7 +1585,7 @@ database_family	dproduct	1569	DPRODUCT(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dproduct	1570	DPRODUCT(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dstdev	1571	DSTDEV(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dstdev	1572	DSTDEV(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dstdev	1573	DSTDEV({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dstdev	1573	DSTDEV({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dstdev	1574	DSTDEV(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dstdev	1575	DSTDEV(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dstdev	1576	DSTDEV(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1593,7 +1595,7 @@ database_family	dstdev	1579	DSTDEV(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dstdev	1580	DSTDEV(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dstdevp	1581	DSTDEVP(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dstdevp	1582	DSTDEVP(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dstdevp	1583	DSTDEVP({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dstdevp	1583	DSTDEVP({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dstdevp	1584	DSTDEVP(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dstdevp	1585	DSTDEVP(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dstdevp	1586	DSTDEVP(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1603,7 +1605,7 @@ database_family	dstdevp	1589	DSTDEVP(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dstdevp	1590	DSTDEVP(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dvar	1591	DVAR(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dvar	1592	DVAR(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dvar	1593	DVAR({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dvar	1593	DVAR({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dvar	1594	DVAR(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dvar	1595	DVAR(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dvar	1596	DVAR(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1613,7 +1615,7 @@ database_family	dvar	1599	DVAR(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dvar	1600	DVAR(DP1:DS7,#N/A,#REF!)	()	e	#N/A
 database_family	dvarp	1601	DVARP(#REF!,"Score",DU1:DU2)	()	e	#REF!
 database_family	dvarp	1602	DVARP(#REF!,"Num",FD1:FD2)	()	e	#REF!
-database_family	dvarp	1603	DVARP({1},"Score",DU1:DU2)	(ErrorValue('#N/A'),)	e	#VALUE!
+database_family	dvarp	1603	DVARP({1},"Score",DU1:DU2)	(ErrorValue.NA,)	e	#VALUE!
 database_family	dvarp	1604	DVARP(DP1:DS7,#REF!,DU1:DU2)	()	e	#REF!
 database_family	dvarp	1605	DVARP(FA1:FC7,#NUM!,FD1:FD2)	()	e	#NUM!
 database_family	dvarp	1606	DVARP(DP1:DS7,"Score",#REF!)	()	e	#REF!
@@ -1621,3 +1623,115 @@ database_family	dvarp	1607	DVARP(FA1:FC7,"Num",#N/A)	()	e	#N/A
 database_family	dvarp	1608	DVARP(DP1:DS7,"Score",1)	()	e	#VALUE!
 database_family	dvarp	1609	DVARP(#REF!,"Score",#N/A)	()	e	#REF!
 database_family	dvarp	1610	DVARP(DP1:DS7,#N/A,#REF!)	()	e	#N/A
+database_family	dsum_number_text	1611	DSUM($GA$1:$GB$14,"V",GD1:GD2)	()	n	511.0
+database_family	dcount_number_text	1612	DCOUNT($GA$1:$GB$14,"V",GD1:GD2)	()	n	9.0
+database_family	dcounta_number_text	1613	DCOUNTA($GA$1:$GB$14,"K",GD1:GD2)	()	n	9.0
+database_family	dmax_number_text	1614	DMAX($GA$1:$GB$14,"V",GD1:GD2)	()	n	256.0
+database_family	dmin_number_text	1615	DMIN($GA$1:$GB$14,"V",GD1:GD2)	()	n	1.0
+database_family	daverage_number_text	1616	DAVERAGE($GA$1:$GB$14,"V",GD1:GD2)	()	n	56.77777777777778
+database_family	dget_number_text	1617	DGET($GA$1:$GB$14,"V",GD1:GD2)	()	e	#NUM!
+database_family	dsum_number_text	1618	DSUM($GA$1:$GB$14,"V",GE1:GE2)	()	n	511.0
+database_family	dcount_number_text	1619	DCOUNT($GA$1:$GB$14,"V",GE1:GE2)	()	n	9.0
+database_family	dcounta_number_text	1620	DCOUNTA($GA$1:$GB$14,"K",GE1:GE2)	()	n	9.0
+database_family	dmax_number_text	1621	DMAX($GA$1:$GB$14,"V",GE1:GE2)	()	n	256.0
+database_family	dmin_number_text	1622	DMIN($GA$1:$GB$14,"V",GE1:GE2)	()	n	1.0
+database_family	daverage_number_text	1623	DAVERAGE($GA$1:$GB$14,"V",GE1:GE2)	()	n	56.77777777777778
+database_family	dget_number_text	1624	DGET($GA$1:$GB$14,"V",GE1:GE2)	()	e	#NUM!
+database_family	dsum_number_text	1625	DSUM($GA$1:$GB$14,"V",GF1:GF2)	()	n	511.0
+database_family	dcount_number_text	1626	DCOUNT($GA$1:$GB$14,"V",GF1:GF2)	()	n	9.0
+database_family	dcounta_number_text	1627	DCOUNTA($GA$1:$GB$14,"K",GF1:GF2)	()	n	9.0
+database_family	dmax_number_text	1628	DMAX($GA$1:$GB$14,"V",GF1:GF2)	()	n	256.0
+database_family	dmin_number_text	1629	DMIN($GA$1:$GB$14,"V",GF1:GF2)	()	n	1.0
+database_family	daverage_number_text	1630	DAVERAGE($GA$1:$GB$14,"V",GF1:GF2)	()	n	56.77777777777778
+database_family	dget_number_text	1631	DGET($GA$1:$GB$14,"V",GF1:GF2)	()	e	#NUM!
+database_family	dsum_number_text	1632	DSUM($GA$1:$GB$14,"V",GG1:GG2)	()	n	8190.0
+database_family	dcount_number_text	1633	DCOUNT($GA$1:$GB$14,"V",GG1:GG2)	()	n	12.0
+database_family	dcounta_number_text	1634	DCOUNTA($GA$1:$GB$14,"K",GG1:GG2)	()	n	12.0
+database_family	dmax_number_text	1635	DMAX($GA$1:$GB$14,"V",GG1:GG2)	()	n	4096.0
+database_family	dmin_number_text	1636	DMIN($GA$1:$GB$14,"V",GG1:GG2)	()	n	2.0
+database_family	daverage_number_text	1637	DAVERAGE($GA$1:$GB$14,"V",GG1:GG2)	()	n	682.5
+database_family	dget_number_text	1638	DGET($GA$1:$GB$14,"V",GG1:GG2)	()	e	#NUM!
+database_family	dsum_number_text	1639	DSUM($GA$1:$GB$14,"V",GH1:GH2)	()	n	2049.0
+database_family	dcount_number_text	1640	DCOUNT($GA$1:$GB$14,"V",GH1:GH2)	()	n	2.0
+database_family	dcounta_number_text	1641	DCOUNTA($GA$1:$GB$14,"K",GH1:GH2)	()	n	2.0
+database_family	dmax_number_text	1642	DMAX($GA$1:$GB$14,"V",GH1:GH2)	()	n	2048.0
+database_family	dmin_number_text	1643	DMIN($GA$1:$GB$14,"V",GH1:GH2)	()	n	1.0
+database_family	daverage_number_text	1644	DAVERAGE($GA$1:$GB$14,"V",GH1:GH2)	()	n	1024.5
+database_family	dget_number_text	1645	DGET($GA$1:$GB$14,"V",GH1:GH2)	()	e	#NUM!
+database_family	dsum_number_text	1646	DSUM($GA$1:$GB$14,"V",GI1:GI2)	()	n	511.0
+database_family	dcount_number_text	1647	DCOUNT($GA$1:$GB$14,"V",GI1:GI2)	()	n	9.0
+database_family	dcounta_number_text	1648	DCOUNTA($GA$1:$GB$14,"K",GI1:GI2)	()	n	9.0
+database_family	dmax_number_text	1649	DMAX($GA$1:$GB$14,"V",GI1:GI2)	()	n	256.0
+database_family	dmin_number_text	1650	DMIN($GA$1:$GB$14,"V",GI1:GI2)	()	n	1.0
+database_family	daverage_number_text	1651	DAVERAGE($GA$1:$GB$14,"V",GI1:GI2)	()	n	56.77777777777778
+database_family	dget_number_text	1652	DGET($GA$1:$GB$14,"V",GI1:GI2)	()	e	#NUM!
+database_family	dsum_number_text	1653	DSUM($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	512.0
+database_family	dcount_number_text	1654	DCOUNT($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	1.0
+database_family	dcounta_number_text	1655	DCOUNTA($GA$1:$GB$14,"K",GJ1:GJ2)	()	n	1.0
+database_family	dmax_number_text	1656	DMAX($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	512.0
+database_family	dmin_number_text	1657	DMIN($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	512.0
+database_family	daverage_number_text	1658	DAVERAGE($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	512.0
+database_family	dget_number_text	1659	DGET($GA$1:$GB$14,"V",GJ1:GJ2)	()	n	512.0
+database_family	dsum_number_text	1660	DSUM($GA$1:$GB$14,"V",GK1:GK2)	()	n	6144.0
+database_family	dcount_number_text	1661	DCOUNT($GA$1:$GB$14,"V",GK1:GK2)	()	n	2.0
+database_family	dcounta_number_text	1662	DCOUNTA($GA$1:$GB$14,"K",GK1:GK2)	()	n	2.0
+database_family	dmax_number_text	1663	DMAX($GA$1:$GB$14,"V",GK1:GK2)	()	n	4096.0
+database_family	dmin_number_text	1664	DMIN($GA$1:$GB$14,"V",GK1:GK2)	()	n	2048.0
+database_family	daverage_number_text	1665	DAVERAGE($GA$1:$GB$14,"V",GK1:GK2)	()	n	3072.0
+database_family	dget_number_text	1666	DGET($GA$1:$GB$14,"V",GK1:GK2)	()	e	#NUM!
+database_family	dsum_number_text	1667	DSUM($GA$1:$GB$14,"V",GL1:GL2)	()	n	6144.0
+database_family	dcount_number_text	1668	DCOUNT($GA$1:$GB$14,"V",GL1:GL2)	()	n	2.0
+database_family	dcounta_number_text	1669	DCOUNTA($GA$1:$GB$14,"K",GL1:GL2)	()	n	2.0
+database_family	dmax_number_text	1670	DMAX($GA$1:$GB$14,"V",GL1:GL2)	()	n	4096.0
+database_family	dmin_number_text	1671	DMIN($GA$1:$GB$14,"V",GL1:GL2)	()	n	2048.0
+database_family	daverage_number_text	1672	DAVERAGE($GA$1:$GB$14,"V",GL1:GL2)	()	n	3072.0
+database_family	dget_number_text	1673	DGET($GA$1:$GB$14,"V",GL1:GL2)	()	e	#NUM!
+database_family	dsum_number_text	1674	DSUM($GA$1:$GB$14,"V",GM1:GM2)	()	n	511.0
+database_family	dcount_number_text	1675	DCOUNT($GA$1:$GB$14,"V",GM1:GM2)	()	n	9.0
+database_family	dcounta_number_text	1676	DCOUNTA($GA$1:$GB$14,"K",GM1:GM2)	()	n	9.0
+database_family	dmax_number_text	1677	DMAX($GA$1:$GB$14,"V",GM1:GM2)	()	n	256.0
+database_family	dmin_number_text	1678	DMIN($GA$1:$GB$14,"V",GM1:GM2)	()	n	1.0
+database_family	daverage_number_text	1679	DAVERAGE($GA$1:$GB$14,"V",GM1:GM2)	()	n	56.77777777777778
+database_family	dget_number_text	1680	DGET($GA$1:$GB$14,"V",GM1:GM2)	()	e	#NUM!
+database_family	dsum_number_text	1681	DSUM($GA$1:$GB$14,"V",GN1:GN2)	()	n	511.0
+database_family	dcount_number_text	1682	DCOUNT($GA$1:$GB$14,"V",GN1:GN2)	()	n	9.0
+database_family	dcounta_number_text	1683	DCOUNTA($GA$1:$GB$14,"K",GN1:GN2)	()	n	9.0
+database_family	dmax_number_text	1684	DMAX($GA$1:$GB$14,"V",GN1:GN2)	()	n	256.0
+database_family	dmin_number_text	1685	DMIN($GA$1:$GB$14,"V",GN1:GN2)	()	n	1.0
+database_family	daverage_number_text	1686	DAVERAGE($GA$1:$GB$14,"V",GN1:GN2)	()	n	56.77777777777778
+database_family	dget_number_text	1687	DGET($GA$1:$GB$14,"V",GN1:GN2)	()	e	#NUM!
+database_family	dsum_number_text	1688	DSUM($GA$1:$GB$14,"V",GO1:GO2)	()	n	8191.0
+database_family	dcount_number_text	1689	DCOUNT($GA$1:$GB$14,"V",GO1:GO2)	()	n	13.0
+database_family	dcounta_number_text	1690	DCOUNTA($GA$1:$GB$14,"K",GO1:GO2)	()	n	13.0
+database_family	dmax_number_text	1691	DMAX($GA$1:$GB$14,"V",GO1:GO2)	()	n	4096.0
+database_family	dmin_number_text	1692	DMIN($GA$1:$GB$14,"V",GO1:GO2)	()	n	1.0
+database_family	daverage_number_text	1693	DAVERAGE($GA$1:$GB$14,"V",GO1:GO2)	()	n	630.0769230769231
+database_family	dget_number_text	1694	DGET($GA$1:$GB$14,"V",GO1:GO2)	()	e	#NUM!
+database_family	dsum_number_text	1695	DSUM($GA$1:$GB$14,"V",GP1:GP2)	()	n	5630.0
+database_family	dcount_number_text	1696	DCOUNT($GA$1:$GB$14,"V",GP1:GP2)	()	n	10.0
+database_family	dcounta_number_text	1697	DCOUNTA($GA$1:$GB$14,"K",GP1:GP2)	()	n	10.0
+database_family	dmax_number_text	1698	DMAX($GA$1:$GB$14,"V",GP1:GP2)	()	n	4096.0
+database_family	dmin_number_text	1699	DMIN($GA$1:$GB$14,"V",GP1:GP2)	()	n	2.0
+database_family	daverage_number_text	1700	DAVERAGE($GA$1:$GB$14,"V",GP1:GP2)	()	n	563.0
+database_family	dget_number_text	1701	DGET($GA$1:$GB$14,"V",GP1:GP2)	()	e	#NUM!
+database_family	dsum_number_text	1702	DSUM($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	dcount_number_text	1703	DCOUNT($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	dcounta_number_text	1704	DCOUNTA($GA$1:$GB$14,"K",GQ1:GQ2)	()	n	1.0
+database_family	dmax_number_text	1705	DMAX($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	dmin_number_text	1706	DMIN($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	daverage_number_text	1707	DAVERAGE($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	dget_number_text	1708	DGET($GA$1:$GB$14,"V",GQ1:GQ2)	()	n	1.0
+database_family	dsum_number_text	1709	DSUM($GA$1:$GB$14,"V",GR1:GR2)	()	n	8191.0
+database_family	dcount_number_text	1710	DCOUNT($GA$1:$GB$14,"V",GR1:GR2)	()	n	13.0
+database_family	dcounta_number_text	1711	DCOUNTA($GA$1:$GB$14,"K",GR1:GR2)	()	n	13.0
+database_family	dmax_number_text	1712	DMAX($GA$1:$GB$14,"V",GR1:GR2)	()	n	4096.0
+database_family	dmin_number_text	1713	DMIN($GA$1:$GB$14,"V",GR1:GR2)	()	n	1.0
+database_family	daverage_number_text	1714	DAVERAGE($GA$1:$GB$14,"V",GR1:GR2)	()	n	630.0769230769231
+database_family	dget_number_text	1715	DGET($GA$1:$GB$14,"V",GR1:GR2)	()	e	#NUM!
+database_family	dsum_number_text	1716	DSUM($GA$1:$GB$14,"V",GS1:GS2)	()	n	8064.0
+database_family	dcount_number_text	1717	DCOUNT($GA$1:$GB$14,"V",GS1:GS2)	()	n	6.0
+database_family	dcounta_number_text	1718	DCOUNTA($GA$1:$GB$14,"K",GS1:GS2)	()	n	6.0
+database_family	dmax_number_text	1719	DMAX($GA$1:$GB$14,"V",GS1:GS2)	()	n	4096.0
+database_family	dmin_number_text	1720	DMIN($GA$1:$GB$14,"V",GS1:GS2)	()	n	128.0
+database_family	daverage_number_text	1721	DAVERAGE($GA$1:$GB$14,"V",GS1:GS2)	()	n	1344.0
+database_family	dget_number_text	1722	DGET($GA$1:$GB$14,"V",GS1:GS2)	()	e	#NUM!

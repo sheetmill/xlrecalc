@@ -276,7 +276,6 @@ def criterion(
     *,
     date1904: bool = False,
     today: dt.date | None = None,
-    numbers_in_text: bool = True,
 ) -> Callable[[Value], bool]:
     """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order.
 
@@ -284,9 +283,8 @@ def criterion(
     matches a text cell whose ``VALUE`` is that number (``" 3"``, ``"03"``, ``"3E0"``, ``"$3"``,
     ``"300%"``, ``"1/3/1900"``), while ``"<>3"`` matches every cell but the number, every text
     included (capture ``criteria``, rows ``number_text``). ``date1904`` and ``today`` read dates
-    in the criterion and in such texts, as ``VALUE`` does. ``numbers_in_text=False`` keeps the
-    older rule, a text spelling the criterion's own text (the database functions, whose criteria
-    no capture shows against such texts).
+    in the criterion and in such texts, as ``VALUE`` does. The database functions' conditions
+    follow the same rule (capture ``database_family``).
     """
     if isinstance(value, ErrorValue):  # the usual pair of its text (capture error_pairs)
         usual = ErrorValue(value.text)
@@ -295,7 +293,7 @@ def criterion(
         value = 0.0
     if not isinstance(value, str):
         test = _equal_to(value, quirks, platform)
-        if numbers_in_text and isinstance(value, float) and not isinstance(value, bool):
+        if isinstance(value, float) and not isinstance(value, bool):
             return _or_text_number(test, value, quirks, date1904, today)
         return test
     m = _CRITERION.fullmatch(value)
@@ -318,20 +316,12 @@ def criterion(
     test = _equal_to(target, quirks, platform)
     number_test = test
     if isinstance(target, float):
-        if numbers_in_text:
-            test = _or_text_number(number_test, target, quirks, date1904, today)
-        else:  # a text spelling the criterion the same way (COUNTIF(r,"3") counts "3")
-            spelled = operand.casefold()
-
-            def test(cell: Value) -> bool:
-                return number_test(cell) or (isinstance(cell, str) and cell.casefold() == spelled)
+        test = _or_text_number(number_test, target, quirks, date1904, today)
 
     if op in (None, "="):
         return test
-    if op == "<>":
-        if numbers_in_text:  # "<>3" counts the text "3" (capture criteria)
-            return lambda cell: not number_test(cell)
-        return lambda cell: not test(cell)
+    if op == "<>":  # "<>3" counts the text "3" (capture criteria)
+        return lambda cell: not number_test(cell)
     return _ordered(target, op, quirks, platform)
 
 

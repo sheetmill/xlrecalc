@@ -4,7 +4,10 @@ A database is a range whose first row names its columns; a criteria range has na
 first row and conditions below. A record matches when every condition of some criteria row
 holds; a blank criteria row matches every record, and a condition under a name the database
 lacks matches none. A text condition without an operator matches text that starts with it
-(``Bolt`` matches ``Boltcutter``), as in Excel; ``=Bolt`` matches only ``Bolt``.
+(``Bolt`` matches ``Boltcutter``), as in Excel; ``=Bolt`` matches only ``Bolt``. A condition that
+is or reads as a number (3, ``"3"``, ``" 3"``, ``"=3.0"``) is the ``COUNTIF`` family's: the number
+and every text whose ``VALUE`` is that number, while ``"<>3"`` matches every record but the number
+(capture ``database_family``, rows ``*_number_text``).
 Conditions computed by a formula (a name the database lacks over a formula) are not supported:
 the formula is reported (``Report.unsupported``) and the file's value kept.
 """
@@ -20,6 +23,7 @@ from xlrecalc._compare import criterion
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._functions._statistical import _VARIANCE, _variance
+from xlrecalc._numtext import text_to_number
 from xlrecalc._values import BLANK, ErrorValue, Ref
 
 VALUE, DIV0 = ErrorValue.VALUE, ErrorValue.DIV0
@@ -31,16 +35,15 @@ def _key(v: Any) -> str | None:
 
 
 def _condition(value: Any, ctx: Context) -> Callable[[Any], bool]:
-    if isinstance(value, str) and value and value[0] not in "<>=":
+    """A criteria cell's test: the ``COUNTIF`` family's, a text that is no number a prefix."""
+    if (
+        isinstance(value, str)
+        and value
+        and value[0] not in "<>="
+        and text_to_number(value, ctx.quirks, date1904=ctx.date1904, today=ctx.today) is None
+    ):
         value += "*"
-    return criterion(
-        value,
-        ctx.quirks,
-        ctx.platform,
-        date1904=ctx.date1904,
-        today=ctx.today,
-        numbers_in_text=False,  # no capture shows the database functions against such texts
-    )
+    return criterion(value, ctx.quirks, ctx.platform, date1904=ctx.date1904, today=ctx.today)
 
 
 def _by_row(ref: Ref) -> dict[int, dict[int, Any]]:

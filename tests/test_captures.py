@@ -854,6 +854,7 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
             170,
             208,
             246,
+            *range(1688, 1723),  # the number_text rows' computed criteria, GO to GS
         )
     },
     **{

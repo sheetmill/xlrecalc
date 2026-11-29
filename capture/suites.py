@@ -2872,7 +2872,43 @@ def database_family() -> list[Case]:
     path = Path(__file__).resolve().parents[1] / "tests/captures/database_refused.tsv"
     lines = path.read_text(encoding="utf-8").split("\n")
     refused = {line for line in lines if line and not line.startswith("# ")}
-    return cases + [case for case in database_errors_all() if case.formula not in refused]
+    errors = [case for case in database_errors_all() if case.formula not in refused]
+    return cases + errors + _database_number_text()
+
+
+_DB_NUMBER_TEXT: dict[str, Input] = {
+    # GA1:GB14: field K holds 3 and the texts that spell it, V 2**k beside each (a DSUM names
+    # the set matched); GD to GN: one criteria range each under K; GO to GS: computed criteria,
+    # a formula under a name the database lacks, written for the first record (row 2).
+    "GA1": "K", "GB1": "V",
+    **dict(zip((f"GA{k}" for k in range(2, 15)), (
+        3.0, "3", " 3", "3.0", "03", "3E0", "$3", "300%", "1/3/1900", True, "TRUE", 46023.0,
+        "1/1/2026",
+    ), strict=True)),
+    **{f"GB{k}": float(2 ** (k - 2)) for k in range(2, 15)},
+    **{f"{c}1": "K" for c in ("GD", "GE", "GF", "GG", "GH", "GI", "GJ", "GK", "GL", "GM", "GN")},
+    "GD2": 3.0, "GE2": "3", "GF2": "=3", "GG2": "<>3", "GH2": ">2", "GI2": "3.0", "GJ2": True,
+    "GK2": "1/1/2026", "GL2": 46023.0, "GM2": "=3.0", "GN2": " 3",
+    **{f"{c}1": "Calc" for c in ("GO", "GP", "GQ", "GR", "GS")},
+    "GO2": FormulaInput("=GA2>2"), "GP2": FormulaInput("=ISTEXT(GA2)"),
+    "GQ2": FormulaInput("=GA2=3"), "GR2": FormulaInput('=$GB$1="V"'),
+    "GS2": FormulaInput("=GB2>100"),
+}  # fmt: skip
+"""Cells of ``database_family``'s last cases: number criteria against texts, and computed ones."""
+
+
+def _database_number_text() -> list[Case]:
+    columns = ("GD", "GE", "GF", "GG", "GH", "GI", "GJ", "GK", "GL", "GM", "GN")
+    columns += ("GO", "GP", "GQ", "GR", "GS")
+    functions = (
+        ("DSUM", "V"), ("DCOUNT", "V"), ("DCOUNTA", "K"), ("DMAX", "V"), ("DMIN", "V"),
+        ("DAVERAGE", "V"), ("DGET", "V"),
+    )  # fmt: skip
+    return [
+        Case(f"{fn.lower()}_number_text", f'{fn}($GA$1:$GB$14,"{field}",{c}1:{c}2)')
+        for c in columns
+        for fn, field in functions
+    ]
 
 
 def database_errors_all() -> list[Case]:
@@ -5856,7 +5892,7 @@ SUITES = {
     "combin_limit": Suite(combin_limit),
     "cum_large": Suite(cum_large),
     "empty_args": Suite(empty_args, fixed=_EMPTY_TABLE),
-    "database_family": Suite(database_family, fixed={**MISC_TABLE, **_DB_EXTRA}),
+    "database_family": Suite(database_family, fixed={**MISC_TABLE, **_DB_EXTRA, **_DB_NUMBER_TEXT}),
     "engineering_family": Suite(engineering_family),
     "statistics_family": Suite(statistics_family, fixed=_STATS_FAMILY_TABLE),
     "finance_family": Suite(finance_family, fixed=_FINANCE_FAMILY_TABLE),

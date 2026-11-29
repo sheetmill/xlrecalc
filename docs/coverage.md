@@ -132,14 +132,14 @@ platform.
 | `DATE` | date and time | implemented | 41 | 41 | 0 |  |  |
 | `DATEDIF` | date and time | implemented | 3653 | 3652 | 1 |  |  |
 | `DATEVALUE` | date and time | implemented | 138 | 138 | 0 |  |  |
-| `DAVERAGE` | database | partial | 141 | 140 | 1 |  | computed criteria are not supported |
+| `DAVERAGE` | database | partial | 157 | 151 | 6 |  | computed criteria are not supported |
 | `DAY` | date and time | implemented | 38 | 38 | 0 |  |  |
 | `DAYS` | date and time | implemented | 395 | 395 | 0 |  |  |
 | `DAYS360` | date and time | implemented | 402 | 402 | 0 |  |  |
 | `DB` | financial | implemented | 1494 | 1494 | 0 | 8 ulps |  |
 | `DBCS` | | absent | | | | | |
-| `DCOUNT` | database | partial | 142 | 141 | 1 |  | computed criteria are not supported |
-| `DCOUNTA` | database | partial | 154 | 152 | 2 |  | computed criteria are not supported |
+| `DCOUNT` | database | partial | 158 | 152 | 6 |  | computed criteria are not supported |
+| `DCOUNTA` | database | partial | 170 | 163 | 7 |  | computed criteria are not supported |
 | `DDB` | financial | implemented | 1197 | 1197 | 0 | 8 ulps |  |
 | `DEC2BIN` | engineering | implemented | 313 | 313 | 0 |  |  |
 | `DEC2HEX` | engineering | implemented | 313 | 313 | 0 |  |  |
@@ -148,10 +148,10 @@ platform.
 | `DEGREES` | math | implemented | 31 | 31 | 0 |  |  |
 | `DELTA` | engineering | implemented | 136 | 136 | 0 |  |  |
 | `DEVSQ` | statistical | implemented | 35 | 35 | 0 | 4 ulps |  |
-| `DGET` | database | partial | 154 | 152 | 2 |  | computed criteria are not supported |
+| `DGET` | database | partial | 170 | 163 | 7 |  | computed criteria are not supported |
 | `DISC` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
-| `DMAX` | database | partial | 141 | 140 | 1 |  | computed criteria are not supported |
-| `DMIN` | database | partial | 141 | 140 | 1 |  | computed criteria are not supported |
+| `DMAX` | database | partial | 157 | 151 | 6 |  | computed criteria are not supported |
+| `DMIN` | database | partial | 157 | 151 | 6 |  | computed criteria are not supported |
 | `DOLLAR` | text | implemented | 238 | 238 | 0 |  |  |
 | `DOLLARDE` | financial | implemented | 225 | 225 | 0 |  |  |
 | `DOLLARFR` | financial | implemented | 225 | 225 | 0 |  |  |
@@ -159,7 +159,7 @@ platform.
 | `DROP` | lookup and reference | implemented | 29 | 29 | 0 |  |  |
 | `DSTDEV` | database | partial | 154 | 152 | 2 | 4 ulps | computed criteria are not supported |
 | `DSTDEVP` | database | partial | 154 | 152 | 2 | 4 ulps | computed criteria are not supported |
-| `DSUM` | database | partial | 142 | 141 | 1 |  | computed criteria are not supported |
+| `DSUM` | database | partial | 158 | 152 | 6 |  | computed criteria are not supported |
 | `DURATION` | financial | implemented | 112 | 111 | 1 | 4 ulps |  |
 | `DVAR` | database | partial | 154 | 150 | 4 | 4 ulps | computed criteria are not supported |
 | `DVARP` | database | partial | 154 | 152 | 2 | 4 ulps | computed criteria are not supported |
