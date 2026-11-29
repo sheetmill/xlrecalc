@@ -33,7 +33,14 @@ def _key(v: Any) -> str | None:
 def _condition(value: Any, ctx: Context) -> Callable[[Any], bool]:
     if isinstance(value, str) and value and value[0] not in "<>=":
         value += "*"
-    return criterion(value, ctx.quirks, ctx.platform)
+    return criterion(
+        value,
+        ctx.quirks,
+        ctx.platform,
+        date1904=ctx.date1904,
+        today=ctx.today,
+        numbers_in_text=False,  # no capture shows the database functions against such texts
+    )
 
 
 def _by_row(ref: Ref) -> dict[int, dict[int, Any]]:

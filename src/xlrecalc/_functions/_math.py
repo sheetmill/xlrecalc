@@ -200,6 +200,11 @@ def PI(ctx: Context) -> float:
     return math.pi
 
 
+def _criterion(value: Any, ctx: Context) -> Callable[[Any], bool]:
+    """The ``*IF`` and ``*IFS`` functions' test of a criterion, dates read as the workbook's."""
+    return criterion(value, ctx.quirks, ctx.platform, date1904=ctx.date1904, today=ctx.today)
+
+
 def _numeric(v: Any) -> bool:
     """What the ``SUMIF`` family adds: numbers and errors, not text or logicals."""
     return isinstance(v, float | ErrorValue) and not isinstance(v, bool)
@@ -220,7 +225,7 @@ def SUMIF(ctx: Context, ref: Any, crit: Any, sums: Any = MISSING) -> float | Err
         target = _sized_like(ref, sums)
     elif sums is not MISSING:
         return VALUE
-    test = criterion(scalar(crit, ctx), ctx.quirks, ctx.platform)
+    test = _criterion(scalar(crit, ctx), ctx)
     if test(BLANK):  # a blank cell of ref matches, and a blank cell of target adds nothing
         ref.check()
         picked = (v for r, c, v in target.cells() if _numeric(v) and test(ref.value(r, c)))
@@ -248,7 +253,7 @@ def _conditions(
         if not isinstance(ref, Ref) or ref.rows != rows or ref.columns != cols:
             return VALUE
         ref.check()
-        conditions.append((ref, criterion(scalar(pairs[k + 1], ctx), ctx.quirks, ctx.platform)))
+        conditions.append((ref, _criterion(scalar(pairs[k + 1], ctx), ctx)))
     return conditions
 
 
@@ -320,7 +325,7 @@ def AVERAGEIF(ctx: Context, ref: Any, crit: Any, cells: Any = MISSING) -> float 
         target = _sized_like(ref, cells)
     elif cells is not MISSING:
         return VALUE
-    test = criterion(scalar(crit, ctx), ctx.quirks, ctx.platform)
+    test = _criterion(scalar(crit, ctx), ctx)
     ref.check()
     return _mean(list(_picked(target, [(ref, test)])), ctx)
 
@@ -381,7 +386,7 @@ def COUNTIF(ctx: Context, ref: Any, crit: Any) -> float | ErrorValue:
     """Cells meeting the criterion."""
     if not isinstance(ref, Ref):
         return VALUE
-    test = criterion(scalar(crit, ctx), ctx.quirks, ctx.platform)
+    test = _criterion(scalar(crit, ctx), ctx)
     filled = 0
     count = 0
     for _, _, v in ref.cells():

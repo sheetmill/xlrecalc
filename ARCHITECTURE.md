@@ -209,8 +209,13 @@ one unit at the last kept place, added in doubles, when digits are dropped
 near-ties, 15- to 17-digit values, magnitudes from 1E-300 to 1E21, both signs, digits -2 to
 10) matches on every row.
 
-**Criteria and dates in functions**: a `COUNTIF`-family criterion that reads as a number also
-matches a text cell spelling it the same way (`COUNTIF(r,"3")` counts the text `"3"`). `EOMONTH`
+**Criteria and dates in functions**: a `COUNTIF`-family criterion equal to a number (3, a cell
+holding 3, `"3"`, `"=3"`, `"3.0"`) also matches a text cell whose `VALUE` is that number (`" 3"`,
+`"03"`, `"3E0"`, `"$3"`, `"300%"`, `"1/3/1900"`; a date criterion its date's text), while
+`"<>3"` matches every cell but the number 3, the text `"3"` included, and `">2"` only numbers
+(capture `criteria`, Mac and Windows, every function of the family). The database functions keep
+the narrower rule, a text spelling the criterion's own text, which no capture tests against them.
+`EOMONTH`
 and `EDATE` use the real calendar for month lengths: the end of February 1900 is serial 59, not
 the fictitious 60. `TEXT` of a value its date format cannot show (a negative date) is `#VALUE!`
 where a cell shows a run of `#`.

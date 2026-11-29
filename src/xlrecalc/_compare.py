@@ -20,11 +20,14 @@ dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay
   ``"#SPILL!"``, ...) matches nothing, neither the text nor (shown for ``#CALC!``) the error, and
   ``"#EXTERNAL!"`` is text (capture ``error_text``); a criterion that is an error matches the
   cells holding the usual pair of its text only (capture ``error_pairs``); ``"="`` matches blank
-  cells only, ``"<>"`` every cell that is not blank, ``""`` blank cells and empty texts.
+  cells only, ``"<>"`` every cell that is not blank, ``""`` blank cells and empty texts;
+- a criterion equal to a number also matches a text cell whose ``VALUE`` is that number, while
+  ``"<>3"`` matches every cell but the number (capture ``criteria``, rows ``number_text``).
 """
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 import unicodedata
 from collections.abc import Callable
@@ -267,16 +270,34 @@ _CRITERION = re.compile(r"(<=|>=|<>|=|<|>)?(.*)", re.S)
 
 
 def criterion(
-    value: Value, quirks: Quirks = Quirks.EXCEL, platform: str = DEFAULT_PLATFORM
+    value: Value,
+    quirks: Quirks = Quirks.EXCEL,
+    platform: str = DEFAULT_PLATFORM,
+    *,
+    date1904: bool = False,
+    today: dt.date | None = None,
+    numbers_in_text: bool = True,
 ) -> Callable[[Value], bool]:
-    """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order."""
+    """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order.
+
+    A criterion equal to a number (``3``, a cell holding 3, ``"3"``, ``"=3"``, ``"3.0"``) also
+    matches a text cell whose ``VALUE`` is that number (``" 3"``, ``"03"``, ``"3E0"``, ``"$3"``,
+    ``"300%"``, ``"1/3/1900"``), while ``"<>3"`` matches every cell but the number, every text
+    included (capture ``criteria``, rows ``number_text``). ``date1904`` and ``today`` read dates
+    in the criterion and in such texts, as ``VALUE`` does. ``numbers_in_text=False`` keeps the
+    older rule, a text spelling the criterion's own text (the database functions, whose criteria
+    no capture shows against such texts).
+    """
     if isinstance(value, ErrorValue):  # the usual pair of its text (capture error_pairs)
         usual = ErrorValue(value.text)
         return lambda cell: isinstance(cell, ErrorValue) and cell == usual
     if value is BLANK:  # a blank cell as the criterion is 0 (capture criteria)
         value = 0.0
     if not isinstance(value, str):
-        return _equal_to(value, quirks, platform)
+        test = _equal_to(value, quirks, platform)
+        if numbers_in_text and isinstance(value, float) and not isinstance(value, bool):
+            return _or_text_number(test, value, quirks, date1904, today)
+        return test
     m = _CRITERION.fullmatch(value)
     assert m is not None
     op, operand = m[1], m[2]
@@ -286,7 +307,7 @@ def criterion(
         return lambda cell: cell is BLANK
     if op == "<>" and operand == "":
         return lambda cell: cell is not BLANK
-    target = _criterion_value(operand, quirks)
+    target = _criterion_value(operand, quirks, date1904, today)
     if target is _NOTHING:
         if op in (None, "="):
             return lambda cell: False
@@ -295,22 +316,52 @@ def criterion(
         target = ErrorValue(operand.upper())  # an order against a newer error: not captured
         return _ordered(target, op, quirks, platform)
     test = _equal_to(target, quirks, platform)
+    number_test = test
     if isinstance(target, float):
-        # A criterion that reads as a number also matches a text cell spelling it the same
-        # way (COUNTIF(r,"3") counts the text "3"; captured).
-        number_test, spelled = test, operand.casefold()
+        if numbers_in_text:
+            test = _or_text_number(number_test, target, quirks, date1904, today)
+        else:  # a text spelling the criterion the same way (COUNTIF(r,"3") counts "3")
+            spelled = operand.casefold()
 
-        def test(cell: Value) -> bool:
-            return number_test(cell) or (isinstance(cell, str) and cell.casefold() == spelled)
+            def test(cell: Value) -> bool:
+                return number_test(cell) or (isinstance(cell, str) and cell.casefold() == spelled)
 
     if op in (None, "="):
         return test
     if op == "<>":
+        if numbers_in_text:  # "<>3" counts the text "3" (capture criteria)
+            return lambda cell: not number_test(cell)
         return lambda cell: not test(cell)
     return _ordered(target, op, quirks, platform)
 
 
-def _criterion_value(operand: str, quirks: Quirks) -> Any:
+def _or_text_number(
+    number_test: Callable[[Value], bool],
+    target: float,
+    quirks: Quirks,
+    date1904: bool,
+    today: dt.date | None,
+) -> Callable[[Value], bool]:
+    """``number_test``, or a text cell whose ``VALUE`` equals ``target`` (capture ``criteria``)."""
+    seen: dict[str, bool] = {}
+
+    def test(cell: Value) -> bool:
+        if not isinstance(cell, str):
+            return number_test(cell)
+        found = seen.get(cell)
+        if found is None:
+            number = text_to_number(cell, quirks, date1904=date1904, today=today)
+            found = number is not None and numbers_equal(number, target, quirks)
+            if len(seen) < 4096:
+                seen[cell] = found
+        return found
+
+    return test
+
+
+def _criterion_value(
+    operand: str, quirks: Quirks, date1904: bool = False, today: dt.date | None = None
+) -> Any:
     """The value a criterion's operand stands for; ``_NOTHING`` for a newer error's text."""
     upper = operand.upper()
     if upper in _NAMED_BY_TEXT:
@@ -319,7 +370,7 @@ def _criterion_value(operand: str, quirks: Quirks) -> Any:
         return _NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
-    number = text_to_number(operand, quirks)
+    number = text_to_number(operand, quirks, date1904=date1904, today=today)
     return operand if number is None else number
 
 

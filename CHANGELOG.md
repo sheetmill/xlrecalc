@@ -22,6 +22,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plain `#VALUE!` for a `#CALC!` stays `#VALUE!`, and a blocked spill without Excel's `ca` mark
   stays `#VALUE!` and does not spill again when cleared; the rich value's `subType` and offsets
   change nothing Excel shows.
+- The `criteria` capture grows by 330 rows (Excel for Mac and Excel for Windows, which agree): a
+  criterion that is or reads as a number against every text that spells it, one cell at a time
+  and across `COUNTIF`, `SUMIF`, `AVERAGEIF`, `COUNTIFS`, `SUMIFS`, `AVERAGEIFS`, `MAXIFS` and
+  `MINIFS`.
+
+### Fixed
+- **A `COUNTIF`-family criterion equal to a number also matches a text whose `VALUE` is that
+  number**, as Excel matches it: `COUNTIF(r,3)` counts the texts `"3"`, `" 3"`, `"3.0"`,
+  `"03"`, `"3E0"`, `"$3"`, `"300%"` and `"1/3/1900"`, where it counted only the number, and
+  `COUNTIF(r,"3")` counts them too, where it counted the text `"3"` alone. `"<>3"` counts every
+  cell but the number 3, the text `"3"` included, where it left that text out. The database
+  functions keep the narrower rule, which no capture tests against them.
+- A criterion's date text (`"1/1/2026"`, `"3/4"`) is read in the workbook's date system and by
+  the clock (`now=`), as `VALUE` reads it; it was read in the 1900 system and by the system's date.
 
 ## [0.14.0] - 2026-11-28
 

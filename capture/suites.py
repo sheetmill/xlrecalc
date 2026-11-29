@@ -2013,7 +2013,22 @@ CRITERIA_TABLE: dict[str, Input] = {
     "X1": "", "X2": 0.0, "W1": "a",
     # AA and AB: keys and values, the value of key 1 blank; AC1:AD1 and AC2:AD2 the same across
     "AA1": 1.0, "AA2": 2.0, "AB2": 5.0, "AC1": 1.0, "AD1": 2.0, "AD2": 5.0,
+    # AE: a number and the texts and forms that spell it; AF: 2**k beside each, so a sum names
+    # the cells matched; AG1 the number 3, AG2 the text "3", AG3 the date 2026-01-01.
+    **dict(zip((f"AE{k}" for k in range(1, 15)), (
+        3.0, "3", " 3", "3.0", "03", "3E0", "3 ", "1/3/1900", True, "TRUE", 46023.0, "1/1/2026",
+        "$3", "300%",
+    ), strict=True)),
+    **{f"AF{k}": float(2 ** (k - 1)) for k in range(1, 15)},
+    "AG1": 3.0, "AG2": "3", "AG3": 46023.0,
 }  # fmt: skip
+"""The ``criteria`` suite's fixed cells."""
+
+NUMBER_KEYS = (
+    "3", "$AG$1", '"3"', "$AG$2", '">2"', '"=3"', '"<>3"', '"<4"', '">=3"', '"3.0"', "TRUE",
+    '"TRUE"', '"1/1/2026"', "$AG$3", '">46000"',
+)  # fmt: skip
+"""Criteria a number meets, given as a number, a cell, a text and with an operator."""
 
 
 def criteria() -> list[Case]:
@@ -2096,6 +2111,20 @@ def criteria() -> list[Case]:
         Case("meets_itself", "SUM($AA$1:$AA$2 $AA$2:$AB$2)"),
         Case("meets_itself", "SUM($AA$1:$AA$2 $AB$1:$AB$2)"),
     ]
+    # A criterion that is a number, or reads as one, against texts spelling the number: each cell
+    # of AE alone, then the whole column by every function of the family (AF's sum names the set).
+    for key in NUMBER_KEYS:
+        cases += [Case("number_text", f"COUNTIF($AE${k},{key})") for k in range(1, 15)]
+        cases += [
+            Case("number_text_all", f"COUNTIF($AE$1:$AE$14,{key})"),
+            Case("number_text_all", f"SUMIF($AE$1:$AE$14,{key},$AF$1:$AF$14)"),
+            Case("number_text_all", f"AVERAGEIF($AE$1:$AE$14,{key},$AF$1:$AF$14)"),
+            Case("number_text_all", f"COUNTIFS($AE$1:$AE$14,{key})"),
+            Case("number_text_all", f"SUMIFS($AF$1:$AF$14,$AE$1:$AE$14,{key})"),
+            Case("number_text_all", f"AVERAGEIFS($AF$1:$AF$14,$AE$1:$AE$14,{key})"),
+            Case("number_text_all", f"_xlfn.MAXIFS($AF$1:$AF$14,$AE$1:$AE$14,{key})"),
+            Case("number_text_all", f"_xlfn.MINIFS($AF$1:$AF$14,$AE$1:$AE$14,{key})"),
+        ]
     return cases
 
 

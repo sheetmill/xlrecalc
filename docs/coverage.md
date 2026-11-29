@@ -42,8 +42,8 @@ platform.
 | `AVEDEV` | statistical | implemented | 35 | 35 | 0 | 4 ulps |  |
 | `AVERAGE` | statistical | implemented | 27 | 27 | 0 |  |  |
 | `AVERAGEA` | statistical | implemented | 42 | 42 | 0 |  |  |
-| `AVERAGEIF` | math | implemented | 74 | 74 | 0 |  |  |
-| `AVERAGEIFS` | math | implemented | 87 | 87 | 0 |  |  |
+| `AVERAGEIF` | math | implemented | 89 | 89 | 0 |  |  |
+| `AVERAGEIFS` | math | implemented | 102 | 102 | 0 |  |  |
 | `BAHTTEXT` | | absent | | | | | |
 | `BASE` | math | implemented | 306 | 306 | 0 |  |  |
 | `BESSELI` | engineering | implemented | 1287 | 1287 | 0 |  |  |
@@ -106,8 +106,8 @@ platform.
 | `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
 | `COUNTA` | statistical | implemented | 29 | 29 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
-| `COUNTIF` | math | implemented | 306 | 306 | 0 |  |  |
-| `COUNTIFS` | math | implemented | 94 | 94 | 0 |  |  |
+| `COUNTIF` | math | implemented | 531 | 531 | 0 |  |  |
+| `COUNTIFS` | math | implemented | 109 | 109 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | 110 | 109 | 1 |  |  |
 | `COUPDAYSNC` | financial | implemented | 96 | 96 | 0 |  |  |
@@ -314,7 +314,7 @@ platform.
 | `MATCH` | lookup and reference | implemented | 163 | 163 | 0 |  |  |
 | `MAX` | statistical | implemented | 24 | 24 | 0 |  |  |
 | `MAXA` | statistical | implemented | 42 | 42 | 0 |  |  |
-| `MAXIFS` | math | implemented | 90 | 90 | 0 |  |  |
+| `MAXIFS` | math | implemented | 105 | 105 | 0 |  |  |
 | `MDETERM` | math | implemented | 58 | 58 | 0 |  |  |
 | `MDURATION` | financial | implemented | 115 | 114 | 1 | 4 ulps |  |
 | `MEDIAN` | statistical | implemented | 42 | 42 | 0 |  |  |
@@ -322,7 +322,7 @@ platform.
 | `MIDB` | text | implemented | 453 | 453 | 0 |  |  |
 | `MIN` | statistical | implemented | 20 | 20 | 0 |  |  |
 | `MINA` | statistical | implemented | 42 | 42 | 0 |  |  |
-| `MINIFS` | math | implemented | 88 | 88 | 0 |  |  |
+| `MINIFS` | math | implemented | 103 | 103 | 0 |  |  |
 | `MINUTE` | date and time | implemented | 27 | 27 | 0 |  |  |
 | `MINVERSE` | math | implemented | 303 | 303 | 0 |  |  |
 | `MIRR` | financial | implemented | 597 | 597 | 0 | 8 ulps |  |
@@ -459,8 +459,8 @@ platform.
 | `SUBSTITUTE` | text | implemented | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | 21 | 21 | 0 |  |  |
 | `SUM` | math | implemented | 179 | 179 | 0 |  |  |
-| `SUMIF` | math | implemented | 90 | 90 | 0 |  |  |
-| `SUMIFS` | math | implemented | 45 | 45 | 0 |  |  |
+| `SUMIF` | math | implemented | 105 | 105 | 0 |  |  |
+| `SUMIFS` | math | implemented | 60 | 60 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | 22 | 22 | 0 |  |  |
 | `SUMSQ` | statistical | implemented | 40 | 40 | 0 |  |  |
 | `SUMX2MY2` | math | implemented | 9 | 9 | 0 |  |  |
