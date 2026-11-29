@@ -1,14 +1,25 @@
 """Compare the engine with the values Excel cached in a corpus of workbooks.
 
     uv run python tools/corpus_compare.py DIR [DIR...] --out OUT [--sample N] [--seed S]
-        [--jobs 4] [--batch 150] [--limit 600]
+        [--jobs 4] [--batch 150] [--limit 600] [--snapshot FILE] [--baseline FILE]
 
 Run from the repository root. Every workbook under the directories is evaluated in batches, each
 in a child under the memory watchdog (``tests/watchdog.py``), with a time limit per workbook; one
 JSON line per workbook goes to ``OUT/rows``, a finished workbook is not evaluated again, and the
 run stops at the first batch killed, naming the workbook it was reading. A workbook named in
 ``OUT/skip.txt`` is left out. ``OUT`` then gets ``summary.txt`` and ``mismatches.tsv``. They
-describe someone else's workbooks, so they stay local, as the corpus does. Every workbook is
+describe someone else's workbooks, so they stay local, as the corpus does. Batches run in
+``--jobs`` workers at once, each batch its own child under the watchdog, so the workers' peaks
+add up: keep their sum well under the machine's memory.
+
+A release's run is kept as its baseline, and the next release compares with it instead of running
+the old release again. ``--snapshot FILE`` writes the run's per-workbook results (gzipped JSON
+lines, sorted, each workbook named by its directory's name and its path inside it, the time
+taken left out). ``--baseline FILE`` compares the run with such a file, workbook by workbook and
+field by field, and writes ``OUT/baseline.txt``: the workbooks that differ, with the fields, and
+those in one run only. A value in a mismatch is digested as what it is, not as its ``repr``: a
+number as its ``repr`` (exact), a text as its ``repr``, an error as its text, with its
+``ERROR.TYPE`` beside it where that is not the text's usual one (``#CALC! 15``). Every workbook is
 computed as Excel for Mac (``platform="mac"``), not under the default platform, so that the
 counts of one run can be compared with another's across a change of the default.
 
@@ -54,6 +65,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import gzip
 import json
 import os
 import random
@@ -63,7 +75,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -452,7 +464,10 @@ def _note(
 
 
 def _short(value: Any) -> str:
-    text = str(value) if isinstance(value, ErrorValue) else repr(value)
+    if isinstance(value, ErrorValue):  # what the error is: its text, and a pair not the usual one
+        text = value.text if ErrorValue(value.text) is value else f"{value.text} {value.error_type}"
+    else:
+        text = repr(value)
     return text[:80]
 
 
@@ -564,7 +579,72 @@ def drive(args: argparse.Namespace) -> int:
         for future in [pool.submit(run_next) for _ in range(args.jobs)]:
             future.result()
     summarize(out, set(paths))
+    keys = _keys(args.directories)
+    if args.snapshot:
+        write_snapshot(out, keys, Path(args.snapshot))
+    if args.baseline:
+        print(compare_baseline(out, keys, Path(args.baseline)), flush=True)
     return 1 if killed else 0
+
+
+# Baselines --------------------------------------------------------------------------------------
+
+_UNTIMED = ("seconds",)
+"""Fields a baseline leaves out: they change from run to run without the results changing."""
+
+
+def _keys(directories: list[str]) -> Callable[[str], str]:
+    """A workbook's name in a baseline: its directory's name and its path inside it."""
+    roots = sorted((Path(d).resolve() for d in directories), key=lambda r: -len(r.parts))
+
+    def key(path: str) -> str:
+        resolved = Path(path).resolve()
+        for root in roots:
+            if resolved.is_relative_to(root):
+                return f"{root.name}/{resolved.relative_to(root).as_posix()}"
+        return resolved.name
+
+    return key
+
+
+def _results(out: Path, key: Callable[[str], str]) -> dict[str, dict[str, Any]]:
+    results = {}
+    for row in _rows(out):
+        name = key(row["path"])
+        results[name] = {k: v for k, v in row.items() if k not in _UNTIMED and k != "path"}
+    return results
+
+
+def write_snapshot(out: Path, key: Callable[[str], str], path: Path) -> None:
+    """The run's per-workbook results as a baseline file (gzipped JSON lines, sorted)."""
+    results = _results(out, key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        for name in sorted(results):
+            f.write(json.dumps({"workbook": name, **results[name]}, sort_keys=True) + "\n")
+
+
+def compare_baseline(out: Path, key: Callable[[str], str], path: Path) -> str:
+    """Compare the run with a baseline; write ``OUT/baseline.txt`` and return its first line."""
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        old = {r.pop("workbook"): r for r in map(json.loads, f)}
+    new = _results(out, key)
+    lines = []
+    for name in sorted(old.keys() & new.keys()):
+        fields = sorted(
+            k for k in old[name].keys() | new[name].keys() if old[name].get(k) != new[name].get(k)
+        )
+        if fields:
+            lines.append(f"{name}\t{' '.join(fields)}")
+    only_old, only_new = sorted(old.keys() - new.keys()), sorted(new.keys() - old.keys())
+    lines += [f"{name}\tbaseline only" for name in only_old]
+    lines += [f"{name}\tthis run only" for name in only_new]
+    head = (
+        f"against {path.name}: {len(new)} workbooks, {len(lines) - len(only_old) - len(only_new)} "
+        f"differing, {len(only_old)} in the baseline only, {len(only_new)} in this run only"
+    )
+    (out / "baseline.txt").write_text("\n".join([head, *lines]) + "\n", encoding="utf-8")
+    return head
 
 
 # Report -----------------------------------------------------------------------------------------
@@ -753,14 +833,23 @@ def main() -> int:
     parser.add_argument("--worker", help=argparse.SUPPRESS)
     parser.add_argument("--sink", help=argparse.SUPPRESS)
     parser.add_argument("--summarize", action="store_true", help="only rewrite the report")
+    parser.add_argument("--snapshot", help="write the run's results as a baseline file")
+    parser.add_argument("--baseline", help="compare the run with a baseline file")
     args = parser.parse_args()
     if args.worker:
         worker(args.worker, args.limit, args.sink)
         return 0
     if not args.out:
         parser.error("--out is required")
-    if args.summarize:
+    if args.summarize:  # with the directories, --snapshot and --baseline apply to the run kept
         summarize(Path(args.out))
+        if (args.snapshot or args.baseline) and not args.directories:
+            parser.error("--snapshot and --baseline name workbooks by their directories: name them")
+        keys = _keys(args.directories)
+        if args.snapshot:
+            write_snapshot(Path(args.out), keys, Path(args.snapshot))
+        if args.baseline:
+            print(compare_baseline(Path(args.out), keys, Path(args.baseline)))
         return 0
     if not args.directories:
         parser.error("name at least one directory")

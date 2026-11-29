@@ -5,7 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from tools.corpus_compare import compare, compare_workbook, kind_of
+from tools.corpus_compare import (
+    _keys,
+    _short,
+    compare,
+    compare_baseline,
+    compare_workbook,
+    kind_of,
+    write_snapshot,
+)
 
 from tests.xlsx_files import package
 from xlrecalc._values import ErrorValue
@@ -138,3 +146,32 @@ def test_kinds() -> None:
     assert kind_of(True) == "logical"
     assert kind_of(1.0) == "number"
     assert kind_of("x") == "text"
+
+
+def test_an_error_is_digested_as_its_text_and_another_pair_with_its_number() -> None:
+    assert _short(ErrorValue.CALC) == "#CALC!"
+    assert _short(ErrorValue("#CALC!", 15)) == "#CALC! 15"
+    assert _short("#CALC!") == "'#CALC!'"
+    assert _short(0.1) == "0.1"
+
+
+def test_a_snapshot_compares_with_a_run_workbook_by_workbook(tmp_path: Path) -> None:
+    import json
+
+    corpus, out = tmp_path / "corpus", tmp_path / "out"
+    (out / "rows").mkdir(parents=True)
+    row = {"counts": {"match_exact": 3}, "mismatches": [], "seconds": 1.5}
+    rows = [{"path": str(corpus / name), **row} for name in ("a.xlsx", "sub/b.xlsx")]
+    (out / "rows" / "00001.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    keys = _keys([str(corpus)])
+    write_snapshot(out, keys, tmp_path / "base.jsonl.gz")
+    assert compare_baseline(out, keys, tmp_path / "base.jsonl.gz").endswith(
+        "2 workbooks, 0 differing, 0 in the baseline only, 0 in this run only"
+    )
+    rows[1] = {**rows[1], "counts": {"match_exact": 2, "differ_own": 1}, "seconds": 9.0}
+    rows.append({"path": str(corpus / "c.xlsx"), **row})
+    (out / "rows" / "00001.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    head = compare_baseline(out, keys, tmp_path / "base.jsonl.gz")
+    assert head.endswith("3 workbooks, 1 differing, 0 in the baseline only, 1 in this run only")
+    lines = (out / "baseline.txt").read_text().splitlines()[1:]
+    assert lines == ["corpus/sub/b.xlsx\tcounts", "corpus/c.xlsx\tthis run only"]
