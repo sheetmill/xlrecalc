@@ -23,7 +23,8 @@ L = "math"
 VALUE, CALC = ErrorValue.VALUE, ErrorValue("#CALC!")
 MAX_ROWS, MAX_COLS = 1_048_576, 16_384
 _ERROR_ORDER = USUAL
-"""Errors in SORT's order: by the usual ``ERROR.TYPE`` of their text."""
+"""Errors in SORT's order: by the usual ``ERROR.TYPE`` of their text, so errors of one text
+tie (capture ``sort_errors``, Mac and Windows)."""
 
 Grid = tuple[tuple[Any, ...], ...]
 

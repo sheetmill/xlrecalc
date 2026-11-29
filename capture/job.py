@@ -46,6 +46,7 @@ PROBES = {
     "row_heights": "capture.row_heights_probe",
     "error_pairs": "capture.error_pairs_probe",
     "clock_marks": "capture.clock_marks_probe",
+    "sort_errors": "capture.sort_errors_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line)."""

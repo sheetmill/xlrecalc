@@ -27,6 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads as a number is the number, a legacy error's text in its own case is the error, a text
   holding a wildcard counts what its pattern matches, errors are one by their text (capture
   `cf_duplicates`).
+- The `sort_errors` capture (92 rows, Excel for Mac and Excel for Windows, which agree): `SORT`
+  and `SORTBY` over every error a cell can hold, newer errors as rich values. Errors follow
+  logicals by the usual `ERROR.TYPE` of their text, and errors of one text tie, whatever their
+  pairs, in either direction.
 - The `cf_duplicates` (132 rows), `cf_rule_types` (820) and `cf_cfvo` (340) captures, read from
   what Excel for Mac and Excel for Windows display, which agree but for Windows' own folding of
   `"æ"` and `"ae"`.
@@ -50,8 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Fixed
-- `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, as every other error; it
-  sorted after all of them.
+- `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, between `#BUSY!` and
+  `#TIMEOUT!`, as Excel does (capture `sort_errors`); it sorted after every error.
 - **A `COUNTIF`-family criterion equal to a number also matches a text whose `VALUE` is that
   number**, as Excel matches it: `COUNTIF(r,3)` counts the texts `"3"`, `" 3"`, `"3.0"`,
   `"03"`, `"3E0"`, `"$3"`, `"300%"` and `"1/3/1900"`, where it counted only the number, and

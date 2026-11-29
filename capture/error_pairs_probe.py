@@ -119,12 +119,14 @@ def _rich(raw: Path, path: Path) -> None:
     rich_errors(raw, path, RICH)
 
 
-def rich_errors(raw: Path, path: Path, cells: dict[str, int]) -> None:
-    """``raw`` as ``path``, each of ``cells`` (``ref`` -> ``errorType``) an error rich value.
+def rich_errors(raw: Path, path: Path, cells: dict[str, int | tuple[int, int]]) -> None:
+    """``raw`` as ``path``, each of ``cells`` an error rich value.
 
-    ``raw``'s first sheet holds the placeholder ``900 + k`` at the ``k``-th cell (from 1), which
-    becomes ``#VALUE!`` with ``vm="k"``, the ``k``-th ``_error`` record.
+    ``cells`` maps a ref to its ``errorType``, or to ``(errorType, subType)`` (``subType`` 0
+    otherwise). ``raw``'s first sheet holds the placeholder ``900 + k`` at the ``k``-th cell
+    (from 1), which becomes ``#VALUE!`` with ``vm="k"``, the ``k``-th ``_error`` record.
     """
+    kinds = [t if isinstance(t, tuple) else (t, 0) for t in cells.values()]
     n = len(cells)
     parts = {
         "xl/metadata.xml": METADATA.format(
@@ -133,7 +135,7 @@ def rich_errors(raw: Path, path: Path, cells: dict[str, int]) -> None:
             rcs="".join(f'<bk><rc t="1" v="{i}"/></bk>' for i in range(n)),
         ),
         "xl/richData/rdrichvalue.xml": VALUES.format(
-            n=n, rvs="".join(f'<rv s="0"><v>{t}</v><v>0</v></rv>' for t in cells.values())
+            n=n, rvs="".join(f'<rv s="0"><v>{t}</v><v>{sub}</v></rv>' for t, sub in kinds)
         ),
         "xl/richData/rdrichvaluestructure.xml": STRUCTURES,
     }
@@ -156,13 +158,15 @@ def rich_errors(raw: Path, path: Path, cells: dict[str, int]) -> None:
             out.writestr(name, text.encode("utf-8"))
 
 
-def rows(copy: Path) -> list[str]:
-    """One line per formula: its number, formula, type and value in the saved copy."""
+def rows(copy: Path, formulas: list[str] | None = None) -> list[str]:
+    """One line per formula (``FORMULAS`` by default): its number, formula, type and value in
+    the saved copy."""
+    formulas = FORMULAS if formulas is None else formulas
     with Book(copy) as book:
         cells = {c.row: c for c in book.cells("R") if c.column == 1}
         rich = book.value_errors
     lines = []
-    for k, formula in enumerate(FORMULAS, 1):
+    for k, formula in enumerate(formulas, 1):
         c = cells.get(k)
         value = c.value if c else None
         if c is not None and c.type == "e" and c.vm is not None:

@@ -1647,7 +1647,8 @@ wrap=True)`): over `B5:K5`, `B5` reads A1 and `C5` B1; over `D5:K5`, `B5` reads 
 error draws no scale; a blank reads 0. A `percentile` stop whose value is a formula with an operator
 (`25+25`) is drawn as the lowest value, while a reference alone (`$A$5`) gives its value.
 `sort_key` is `SORT`'s order as one key: the order of text is a key per platform (`COLLATIONS`),
-numbers compare exactly, errors by their usual `ERROR.TYPE`. `equal` is `=`, or with
+numbers compare exactly, errors by their text's usual `ERROR.TYPE`, one text's pairs tying
+(capture `sort_errors`). `equal` is `=`, or with
 `rule="duplicates"` the duplicate rule, which differs: a text `VALUE` reads as a number is that
 number, a text spelling a legacy error code in its own case is that error, a text holding a wildcard
 counts what its pattern matches (so the rule is not symmetric: `"a*"` counts `"ab"`, not the other

@@ -2,9 +2,10 @@
 
 ``SORT`` orders numbers first (exactly, not to 15 digits), then text in the platform's order of
 text (case ignored; captures ``collate_chars``, ``collate_words``, ``modern``, on the Mac and on
-Windows), then logicals (FALSE before TRUE), then errors in the order of their ``ERROR.TYPE``
-(capture ``dyn_sort``). Each comparison of two texts in ``_compare.compare`` is a comparison of
-their keys (``COLLATIONS``), so the whole order is one key; no comparison function is needed.
+Windows), then logicals (FALSE before TRUE), then errors by the usual ``ERROR.TYPE`` of their
+text, errors of one text tying whatever their pairs (captures ``dyn_sort``, ``sort_errors``).
+Each comparison of two texts in ``_compare.compare`` is a comparison of their keys
+(``COLLATIONS``), so the whole order is one key; no comparison function is needed.
 
 Equality has two rules: ``=``'s, and the one the ``duplicateValues`` and ``uniqueValues``
 conditional formats use (capture ``cf_duplicates``, Mac and Windows), which differs from ``=``:
