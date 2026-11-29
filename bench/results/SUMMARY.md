@@ -203,6 +203,13 @@ recalculating the 1M-row file is the same, 651 MiB, for xlrecalc 0.3.0 on xlio 0
 0.11.0, so that resident figure was most likely measured under memory pressure, which keeps part
 of a process's memory out of its resident set.
 
+At 1,000,000 rows, xlrecalc 0.14.0 on xlio 0.6.0 and xlformat 0.12.0 (Python 3.11.18), three
+rounds on a quiet machine before the other release checks, best of three (raw output in
+`release_0_14_0.jsonl`): it loads in 15.11 s, evaluates in 12.56 s, writes in 21.01 s, 48.68 s in
+all, writes again with nothing changed in 14.13 s, and peaks at 1,227 MB (`ru_maxrss`; the other
+two rounds 1,217 and 1,216 MB). `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in
+5.17 s.
+
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first

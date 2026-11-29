@@ -233,9 +233,9 @@ union given to a function no capture shows reading one) raises `UnsupportedError
 
 On a workbook of 1,000,000 rows and 3,000,003 formulas written by openpyxl (so no formula has a
 cached value), `recalculate` reads the file, computes every formula and writes the values back in
-48.6 s, with a peak resident set (`ru_maxrss`) of 1,216 MB. Changing the first cell of a dependency
-chain a million cells long and computing again takes 5.1 s. Measured with xlrecalc 0.11.0 and xlio
-0.4.0 on an Apple M4 Pro with 24 GB, CPython 3.11.18, best of three. Formulas of the same relative
+48.7 s, with a peak resident set (`ru_maxrss`) of 1,227 MB. Changing the first cell of a dependency
+chain a million cells long and computing again takes 5.2 s. Measured with xlrecalc 0.14.0 and xlio
+0.6.0 on an Apple M4 Pro with 24 GB, CPython 3.11.18, best of three. Formulas of the same relative
 shape share one compiled function, and dependents come from their geometry rather than per-cell
 links, so most of the memory holds the cells' values.
 
