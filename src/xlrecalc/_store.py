@@ -12,6 +12,7 @@ import bisect
 from array import array
 from collections.abc import Iterator
 
+from xlrecalc._cellinfo import ColumnWidths
 from xlrecalc._values import BLANK, Value
 
 __all__ = ["COLS", "MAX_COL", "MAX_ROW", "Sheet", "TemplateIds"]
@@ -160,8 +161,10 @@ class Sheet:
         "formula_columns",
         "hidden_rows",
         "name",
+        "styles",
         "templates",
         "values",
+        "widths",
     )
 
     def __init__(self, name: str) -> None:
@@ -172,6 +175,10 @@ class Sheet:
         self.templates = TemplateIds()  # formula cells: key -> template id
         self.columns: dict[int, array[int]] = {}  # col -> sorted rows holding a value or formula
         self.formula_columns: dict[int, array[int]] = {}  # col -> sorted rows holding a formula
+        # key -> the cell's style index where it is not 0, and the column widths: read only for
+        # CELL's formatting kinds (Engine.style_of), None until then
+        self.styles: dict[int, int] | None = None
+        self.widths: ColumnWidths | None = None
 
     def get(self, row: int, col: int) -> Value:
         return self.values.get(row * COLS + col, BLANK)

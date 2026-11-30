@@ -40,6 +40,7 @@ def test_there_is_a_windows_capture() -> None:
         "bonds.tsv",
         "bonds_more.tsv",
         "cancellation.tsv",
+        "cell_format.tsv",
         "cf_cfvo.tsv",
         "cf_duplicates.tsv",
         "cf_rule_types.tsv",
@@ -126,6 +127,8 @@ def test_the_job_beside_the_capture_is_the_one_that_ran(path: Path) -> None:
 
 
 TWO_PHASE = {
+    "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books, variants and cells",
     "errors_trusted": "its workbooks are made from Excel for Windows' copy of a base (a first "
@@ -183,6 +186,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert [(r[0], r[1]) for r in rows] == [(v, c) for v in VARIANTS for c in CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
         return
+    if path.stem == "cell_format":  # a probe's: each formula cell
+        from capture.cell_format_probe import formulas
+
+        assert [(r[0], r[1], r[2]) for r in rows] == formulas()
+        return
     if path.stem == "precision":  # a probe's: each book, variant and cell
         from capture.precision_probe import BOOKS, COLUMNS, ROWS, VARIANTS
 
@@ -236,6 +244,7 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
+    "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
     "cf_cfvo": "tests/test_cf_display.py, on both platforms",

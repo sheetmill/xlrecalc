@@ -34,6 +34,7 @@ from xlrecalc._arrays import (
     shape,
     to_array,
 )
+from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
 from xlrecalc._compare import compare
 from xlrecalc._deps import DependencyIndex, Runs
@@ -211,6 +212,12 @@ class Engine:
         saved_by_excel: bool = False,
     ) -> None:
         self.quirks = quirks or Quirks.EXCEL
+        self.cell_styles: CellStyles | None = None
+        """The workbook's cell formats, once CELL needs them (``style_of``)."""
+        self.read_styles: Callable[[int], None] | None = None
+        """Reads a sheet's styles and column widths from the file, while it is open."""
+        self.reads_formatting = False
+        """Some formula of the file calls CELL: the loader reads every sheet's styles."""
         self.platform: PlatformName = platform
         """Which Excel computes the workbook, ``"mac"`` or ``"windows"`` (``platform=``)."""
         self.saved_by_excel = saved_by_excel
@@ -573,6 +580,18 @@ class Engine:
             return None
         text, r0, c0 = self.templates[tid].origin
         return text if (r0, c0) == (row, col) else translate(text, r0, c0, row, col)
+
+    def style_of(self, sheet: int, row: int, col: int) -> int | None:
+        """A cell's style index, read from the file if not yet; ``None`` where it cannot be."""
+        s = self.sheets[sheet]
+        if s.styles is None and self.read_styles is not None:
+            try:
+                self.read_styles(sheet)
+            except ValueError:  # the file is closed
+                return None
+        if s.styles is None or self.cell_styles is None:
+            return None
+        return s.styles.get(row * COLS + col, 0)
 
     def set_value(self, sheet: int, row: int, col: int, value: Value) -> None:
         """A constant; the cell's formula, if any, is removed and its dependents become stale."""

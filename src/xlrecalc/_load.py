@@ -13,6 +13,7 @@ import datetime as dt
 import decimal
 import itertools
 import os
+import re
 import warnings
 from array import array
 from collections.abc import Generator, Iterable, Iterator
@@ -21,9 +22,11 @@ from typing import Any, BinaryIO, Literal
 import xlformat
 import xlio
 
+from xlrecalc._cellinfo import CellStyles, ColumnWidths
 from xlrecalc._dates import date_serial
 from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse, tokenize
+from xlrecalc._formula._codegen import CELL_FORMATTING
 from xlrecalc._formula._fastkey import raw_key
 from xlrecalc._formula._nodes import Call, Reference
 from xlrecalc._formula._prefixes import PREFIXES
@@ -691,6 +694,9 @@ class _Loader:
         engine.active = (active, row - 1, col - 1)
         self.engine = engine
         self._book = book
+        self._platform = platform
+        self._regional = regional_settings
+        engine.read_styles = self._read_styles
         self._rule = Rule.of(book.calc, file_app(book), recalc_on_load, saving)
         self._seen = _Formulas(self._rule.marked, engine.volatility)
         self._dynamic = book.cell_metadata.dynamic_arrays
@@ -860,7 +866,25 @@ class _Loader:
         self._finished = True
         engine = self.settle()
         engine.read_all()
+        if engine.reads_formatting:  # while the file is open: the caller may close it next
+            for index, s in enumerate(engine.sheets):
+                if s.styles is None:
+                    self._read_styles(index)
         return engine
+
+    def _read_styles(self, index: int) -> None:
+        """A sheet's style indexes and column widths, for CELL's formatting kinds.
+
+        Raises:
+            ValueError: The file is closed.
+        """
+        engine = self.engine
+        if engine.cell_styles is None:
+            engine.cell_styles = CellStyles.of(self._book, self._platform, self._regional)
+        sheet = self._book.sheets[index]
+        styles = {(c.row - 1) * COLS + c.column - 1: c.style for c in sheet.cells() if c.style}
+        s = engine.sheets[index]
+        s.styles, s.widths = styles, ColumnWidths.of(sheet)
 
     def _load(self, index: int) -> None:
         """A sheet an evaluation needs, after :meth:`settle`: read (the rest), then compiled.
@@ -969,6 +993,16 @@ class _SheetLoad:
         return state
 
 
+_CELL_KIND = re.compile(r'(?i)(?<![\w.])CELL\(\s*(?:"([^"]*)"\s*[,)])?')
+
+
+def _reads_formatting(text: str) -> bool:
+    """Whether a formula may call ``CELL`` for a formatting kind: one written, or one computed."""
+    if "CELL(" not in text.upper():
+        return False
+    return any(m[1] is None or m[1].lower() in CELL_FORMATTING for m in _CELL_KIND.finditer(text))
+
+
 def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio.Cell, None, None]:
     """Record a worksheet's cells, yielding each one first; after the last, the sheet is recorded.
 
@@ -1002,6 +1036,8 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
                     queued.append(row * COLS + col)
                     entries.append(None)
                 continue
+            if not engine.reads_formatting and f.text is not None and _reads_formatting(f.text):
+                engine.reads_formatting = True
             marked = f.attributes.get("ca") in ("1", "true")
             raw, reason, box = _formula_facts(seen, refusals, f, row, col, cached is None, marked)
             if f.kind == "shared" and f.text is None:

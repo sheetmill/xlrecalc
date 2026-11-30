@@ -65,6 +65,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where `FORMULATEXT` of a legacy formula shows `@`.
 - **`BAHTTEXT`**, matching Excel on every row of the new `bahttext_family` capture (75 rows,
   Excel for Mac and Excel for Windows, which agree).
+- **`CELL`'s formatting kinds** (`format`, `color`, `parentheses`, `prefix`, `protect`,
+  `width`) in a workbook read from a file, from its styles, matching every row of the new
+  `cell_format` capture (682 rows, Excel for Mac and Excel for Windows, which agree): the number
+  format's code (`$#,##0` is `,0`, dates `D1` to `D9` by the order of their parts), a text's
+  alignment mark, the locked flag, and the column's width in characters with whether it is the
+  default. The styles are read only where some formula calls `CELL`. A date format with a locale
+  tag other than the captured ones, a formula's prefix and a width under a default font other
+  than Calibri 11 are reported rather than guessed.
 - The `precision` capture (528 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

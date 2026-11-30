@@ -796,7 +796,7 @@ def _calls_a_value(callee: Node, registry: Mapping[str, Callable[..., Any]]) -> 
 
 
 CELL_FORMATTING = ("format", "protect", "width", "prefix", "color", "parentheses")
-"""``CELL``'s kinds that read a cell's formatting, which this package does not compute."""
+"""``CELL``'s kinds that read a cell's formatting: computed from a file's styles only."""
 
 
 def _text_literal(node: Node) -> str | None:

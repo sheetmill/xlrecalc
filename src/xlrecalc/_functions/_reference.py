@@ -15,6 +15,7 @@ from collections.abc import Callable
 from typing import Any
 
 from xlrecalc._arrays import check_area
+from xlrecalc._cellinfo import format_info, prefix
 from xlrecalc._coerce import Context, to_number, to_text
 from xlrecalc._formula import MISSING, FormulaSyntaxError, Kind, TokenizeError, parse, tokenize
 from xlrecalc._formula._at import at_positions
@@ -197,7 +198,8 @@ def _book_prefix(ctx: Any, sheet: int) -> str:
     min_args=1,
     volatile=True,
     status="partial",
-    note="the kinds that depend on formatting are unsupported: styles are not read",
+    note="the formatting kinds where the capture does not decide (a format with a locale tag, "
+    "a formula's prefix, a font other than Calibri 11 for width) are reported",
     category=INFO,
 )
 def CELL(ctx: Any, info: str, ref: Any = MISSING) -> Any:
@@ -206,8 +208,9 @@ def CELL(ctx: Any, info: str, ref: Any = MISSING) -> Any:
     The kinds ``row``, ``col``, ``address``, ``contents``, ``type`` and ``filename``; without
     a reference, the active cell of the sheet the workbook opens on, from any sheet, as Excel
     takes it when it recalculates a file it opens (capture ``cell_noref``). The kinds that
-    depend on formatting (``format``, ``width``, ``prefix``, ``protect``, ``color``,
-    ``parentheses``) are not implemented; an unknown kind is ``#VALUE!``.
+    read the cell's formatting (``format``, ``width``, ``prefix``, ``protect``, ``color``,
+    ``parentheses``) read the file's styles (capture ``cell_format``, ``_cellinfo``); an unknown
+    kind is ``#VALUE!``.
     """
     kind = info.lower()
     if ref is MISSING or ref is None:  # the active sheet's active cell (capture cell_noref)
@@ -236,8 +239,43 @@ def CELL(ctx: Any, info: str, ref: Any = MISSING) -> Any:
         folder, book = posixpath.split(ctx.path)
         return f"{folder}/[{book}]{ctx.sheets[ref.sheet].name}"
     if kind in CELL_FORMATTING:
-        return ctx.unsupported(f'CELL("{kind}")')
+        return _formatting(ctx, kind, ref)
     return VALUE
+
+
+def _formatting(ctx: Any, kind: str, ref: Ref) -> Any:
+    """``CELL``'s kinds that read the formatting of the reference's top-left cell.
+
+    Where the file's styles are not at hand (a workbook made through the API, a file closed
+    before they were read) or the capture does not decide the case, the cell is reported.
+    """
+    label = f'CELL("{kind}")'
+    style = ctx.style_of(ref.sheet, ref.r1, ref.c1)
+    styles = ctx.cell_styles
+    if style is None or styles is None:
+        return ctx.unsupported(label)
+    if kind in ("format", "color", "parentheses"):
+        info = format_info(styles.number_format(style))
+        if info is None:
+            return ctx.unsupported(label)
+        code, color, parenthesis = info
+        if kind == "format":
+            return code
+        return float(color if kind == "color" else parenthesis)
+    if kind == "protect":
+        return 1.0 if styles.locked(style) else 0.0
+    if kind == "prefix":
+        v = ref.value(0, 0)
+        if ctx.formula_text(ref.sheet, ref.r1, ref.c1) is not None or isinstance(
+            v, bool | ErrorValue
+        ):  # a formula's text, a logical, an error: not captured
+            return ctx.unsupported(label)
+        return prefix(styles.horizontal(style)) if isinstance(v, str) else ""
+    widths = ctx.sheets[ref.sheet].widths  # "width": {characters, the default width}
+    width = widths.width(ref.c1, styles.digit_width) if widths and styles.digit_width else None
+    if width is None:
+        return ctx.unsupported(label)
+    return ((width[0], width[1]),)
 
 
 @function("TRANSPOSE", "matrix", category=L, makes_array=True)

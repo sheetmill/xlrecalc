@@ -78,8 +78,8 @@ FORMATS = (
     "0;-0;;@",
     "€#,##0.00",
     "[$-409]mmmm d, yyyy",
-    "_(* #,##0_);_(* (#,##0);_(* \"-\"_);_(@_)",
-    "_($* #,##0.00_);_($* (#,##0.00);_($* \"-\"??_);_(@_)",
+    '_(* #,##0_);_(* (#,##0);_(* "-"_);_(@_)',
+    '_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)',
 )
 """Number formats on the number 1234.5."""
 MORE_DATES = (
@@ -168,7 +168,7 @@ def formulas() -> list[tuple[str, str, str]]:
 
 def rows(copy: Path) -> list[str]:
     """One line per formula cell of the copy: its type and stored value."""
-    from openpyxl.utils.cell import coordinate_from_string, column_index_from_string
+    from openpyxl.utils.cell import column_index_from_string, coordinate_from_string
 
     from capture._file import Book
 

@@ -1147,8 +1147,27 @@ Behavior that is not the obvious reading, each from its capture:
   customHeight="1"`), which Excel takes as hidden: codes 101 to 111 leave out every hidden row,
   and 1 to 11 do too when a filter is hiding rows on a sheet the call names (captures
   `hidden_rows` and `row_heights`).
-- `CELL`'s kinds that depend on formatting (`format`, `width`, `prefix`, `protect`, `color`,
-  `parentheses`) are reported unsupported, since styles are not read.
+- `CELL`'s kinds that read the cell's formatting (`format`, `width`, `prefix`, `protect`,
+  `color`, `parentheses`; capture `cell_format`, Excel for Mac and Excel for Windows, which
+  agree) read the file's styles. The loader reads each sheet's style indexes and column widths
+  in one more pass over the file, only where some formula calls `CELL`; a sheet read later gets
+  them when first needed, while the file is open (`_cellinfo`). `format` classifies the number
+  format's first section: `G` for General, a fraction, text, `@`, or a date or time it does not
+  name; `F` and the decimals, `,` and the decimals where digits are grouped (a currency symbol
+  changes nothing: `$#,##0` is `,0`), `P` for a percent, `S` for scientific notation; dates
+  `D1` (day, month, year), `D2` (day, month), `D3` (month, year), `D4` (month, day, year), `D5`
+  (month, day), times `D6` to `D9` (`h:mm:ss AM/PM`, `h:mm AM/PM`, `h:mm:ss`, `h:mm`), by the
+  order of the parts from the first, a weekday counting as a day (`dddd, mmmm d, yyyy` is
+  `D2`), elapsed time `G`; `H` for `;;;`. A color in the negative section appends `-` and makes
+  `color` 1; a parenthesis in the first section, plain or escaped, appends `()` and makes
+  `parentheses` 1. `prefix` is a text constant's alignment mark (`'`, `"` right, `^` centered,
+  `\` fill), empty for a number or a blank; `protect` the locked flag; `width` the column's
+  width in whole characters of the default font, `round((pixels - 5) / 7)` for Calibri 11, and
+  whether it is the sheet's default. Reported rather than guessed: a date format with a locale
+  tag other than the three captured (`[$-409]mmmm d, yyyy` is `D2`, where `mmmm d, yyyy` is
+  `D4`), a color and a parenthesis together, a formula's or a logical's prefix, a width under
+  another default font or a `defaultColWidth`, and a workbook made through the API, which has
+  no styles.
 - `N` takes a range's top-left cell and an array element by element; `LOOKUP` has its vector and
   array forms and extends a result range past its end (capture `n_lookup`).
 - Regular expressions (capture `regex_family`): Excel's are PCRE2's with Unicode classes on
@@ -1619,7 +1638,7 @@ included); a cell neither gives is blank, as in Excel. The formula is a dynamic 
 `#NAME?`; a function Excel has (`EXCEL_NAMES`, from the `formula_bar` capture's function list) that
 the package does not compute raises `UnsupportedError`, as does a form it does not compute (a
 structured or external reference, a 3-D reference, which has no sheets outside a workbook,
-`CELL`'s formatting kinds: what the report names in a workbook). `Formula.unsupported` names what
+`CELL`'s formatting kinds, which need a file's styles). `Formula.unsupported` names what
 the text shows, the code generator recording the forms it meets (`Compiled.forms`); a case that
 depends on the values or on the function reached (`CELL` given its kind in a cell, a union given
 to a function no capture shows reading one) raises while evaluating. The template is run by the engine that compiled it, since the operators

@@ -72,7 +72,7 @@ platform.
 | `CEILING` | math | implemented | 276 | 276 | 0 |  |  |
 | `CEILING.MATH` | math | implemented | 247 | 247 | 0 |  |  |
 | `CEILING.PRECISE` | math | implemented | 306 | 306 | 0 |  |  |
-| `CELL` | information | partial | 6 | 5 | 1 |  | the kinds that depend on formatting are unsupported: styles are not read |
+| `CELL` | information | partial | 6 | 5 | 1 |  | the formatting kinds where the capture does not decide (a format with a locale tag, a formula's prefix, a font other than Calibri 11 for width) are reported |
 | `CHAR` | text | implemented | 1195 | 1195 | 0 |  |  |
 | `CHIDIST` | statistical | implemented | 16 | 16 | 0 | 1e-14 relative |  |
 | `CHIINV` | statistical | implemented | 34 | 30 | 4 | 1e-14 relative |  |

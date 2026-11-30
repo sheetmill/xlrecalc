@@ -222,11 +222,13 @@ union given to a function no capture shows reading one) raises `UnsupportedError
   ([circular references](https://xlrecalc.readthedocs.io/en/latest/iteration.html)).
   Four quirks can be turned off (`Quirks`).
 - **Not yet**: the functions the
-  [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent;
-  arrays of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no
-  capture shows reading one; structured (table) references; `CELL`'s formatting kinds; computed
-  criteria in the database functions; inserting or deleting rows and columns. A formula xlrecalc cannot compute keeps the value the
-  file holds, or is written with none where the file holds none, and the report lists it.
+  [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; arrays
+  of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no capture shows
+  reading one; structured (table) references; `CELL`'s formatting kinds where the capture does not
+  decide (a date format with a locale tag, a formula's prefix, a width under a default font other
+  than Calibri 11); computed criteria in the database functions; inserting or deleting rows and
+  columns. A formula xlrecalc cannot compute keeps the value the file holds, or is written with none
+  where the file holds none, and the report lists it.
 
 <!-- usage-end -->
 ## Speed and memory

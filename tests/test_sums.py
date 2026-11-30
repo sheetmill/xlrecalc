@@ -20,6 +20,7 @@ SRC = Path(__file__).parents[1] / "src" / "xlrecalc"
 # (module, the call's text): each sums integers or logicals.
 COUNTS = {
     ("_engine.py", "sum(len(s.templates) for s in self.sheets)"),
+    ("_cellinfo.py", 'sum(c in "0#?" for c in decimals)'),
     ("_compare.py", 'sum(1 for ch in text if ch > "\\uffff")'),
     ("_functions/_statistical.py", 'sum(1 for v in numbers(args, ctx, direct_text="skip") if not isinstance(v, ErrorValue))'),  # noqa: E501
     ("_functions/_statistical.py", "sum(1 for _ in arg.cells())"),

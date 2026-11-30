@@ -103,9 +103,10 @@ def test_matches_excel(engine, row):
     if tid is not None and engine.templates[tid].unsupported:
         pytest.skip("not implemented: " + ", ".join(sorted(engine.templates[tid].unsupported)))
     formatting = re.search(r'CELL\("(format|protect|width|prefix|color|parentheses)"', _formula)
-    if formatting:  # counted, not evaluated: the engine reads no styles yet
-        assert f'CELL("{formatting[1]}")' in engine.report.unsupported
-        pytest.skip(f'not implemented: CELL("{formatting[1]}"), which depends on formatting')
+    if formatting and f'CELL("{formatting[1]}")' in engine.report.unsupported:
+        # this file has no styles part, so no default font: a width is reported, not guessed
+        assert formatting[1] == "width"
+        pytest.skip('not computed: CELL("width") without a default font')
     value = ast.literal_eval(text)
     expected = ErrorValue(value) if kind == "e" else value
     got = engine.get(0, r - 1, c - 1)
