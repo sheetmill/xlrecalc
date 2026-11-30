@@ -46,6 +46,10 @@ ROWS: tuple[tuple[float, str], ...] = (
     (1.23456, '"x"0.0'),
     (1.23456, "@"),
     (123.456, "[Red]0.0"),
+    (0.0, '0;-0;"zero"'),
+    (100.004, "[>100]0.00"),
+    (1.23456, "?/100"),
+    (1.0123456, "[h]:mm"),
 )
 """Column A, row by row: a constant and its number format."""
 COLUMNS = "ABCDEF"

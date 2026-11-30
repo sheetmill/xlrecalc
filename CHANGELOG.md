@@ -65,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where `FORMULATEXT` of a legacy formula shows `@`.
 - **`BAHTTEXT`**, matching Excel on every row of the new `bahttext_family` capture (75 rows,
   Excel for Mac and Excel for Windows, which agree).
-- The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
+- The `precision` capture (528 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.
 - The `sort_errors` capture (92 rows, Excel for Mac and Excel for Windows, which agree): `SORT`
