@@ -233,6 +233,8 @@ def compile_pattern(pattern: str, ignore_case: bool) -> re.Pattern[str]:
     around the rest does in ``re``; flags set anywhere else are reported, since ``re`` takes
     them only at the start and PCRE2 to the end of their group.
     """
+    if _nesting(pattern) > _MAX_NESTING:
+        raise InvalidError("parentheses are too deeply nested")
     text = translate(pattern)
     lead = _LEADING_FLAGS.match(text)
     if lead and "-" in lead[1]:
@@ -245,6 +247,40 @@ def compile_pattern(pattern: str, ignore_case: bool) -> re.Pattern[str]:
         if "global flags not at the start" in str(error):
             raise UnsupportedError("flags set inside the pattern") from None
         raise InvalidError(str(error)) from None
+
+
+_MAX_NESTING = 250
+"""PCRE2's limit on nested parentheses: 251 is ``#VALUE!`` in Excel (capture ``regex_limit``)."""
+
+
+def _nesting(pattern: str) -> int:
+    r"""The deepest nesting of parentheses, outside escapes, ``\Q...\E`` and character classes."""
+    depth = deepest = 0
+    i, n, in_class = 0, len(pattern), False
+    while i < n:
+        ch = pattern[i]
+        if ch == "\\":
+            if pattern.startswith("Q", i + 1):
+                end = pattern.find("\\E", i + 2)
+                i = n if end < 0 else end + 2
+                continue
+            i += 2
+            continue
+        if in_class:
+            in_class = ch != "]"
+        elif ch == "[":
+            in_class = True
+            i += 1 if pattern[i + 1 : i + 2] != "]" else 2  # a ] first is a member
+            if pattern.startswith("^]", i):
+                i += 2
+            continue
+        elif ch == "(":
+            depth += 1
+            deepest = max(deepest, depth)
+        elif ch == ")":
+            depth = max(depth - 1, 0)
+        i += 1
+    return deepest
 
 
 _LEADING_FLAGS = re.compile(r"\(\?([a-zA-Z]*-[a-zA-Z]+|[a-zA-Z]+)\)")

@@ -1,0 +1,102 @@
+# suite: regex_limit
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-11-29
+# generator: capture/suites.py:regex_limit
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# columns: suite tag case formula inputs expected_type expected_repr
+regex_limit	nested	1	_xlfn.REGEXTEST(REPT("a",10)&"b","^(a+)+$")	()	b	False
+regex_limit	nested	2	_xlfn.REGEXTEST(REPT("a",15)&"b","^(a+)+$")	()	b	False
+regex_limit	nested	3	_xlfn.REGEXTEST(REPT("a",18)&"b","^(a+)+$")	()	b	False
+regex_limit	nested	4	_xlfn.REGEXTEST(REPT("a",20)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	5	_xlfn.REGEXTEST(REPT("a",21)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	6	_xlfn.REGEXTEST(REPT("a",22)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	7	_xlfn.REGEXTEST(REPT("a",23)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	8	_xlfn.REGEXTEST(REPT("a",24)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	9	_xlfn.REGEXTEST(REPT("a",25)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	10	_xlfn.REGEXTEST(REPT("a",26)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	11	_xlfn.REGEXTEST(REPT("a",28)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	12	_xlfn.REGEXTEST(REPT("a",30)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	13	_xlfn.REGEXTEST(REPT("a",40)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	nested	14	_xlfn.REGEXTEST(REPT("a",100)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	alternation	15	_xlfn.REGEXTEST(REPT("a",10)&"b","^(a|aa)+$")	()	b	False
+regex_limit	alternation	16	_xlfn.REGEXTEST(REPT("a",20)&"b","^(a|aa)+$")	()	b	False
+regex_limit	alternation	17	_xlfn.REGEXTEST(REPT("a",25)&"b","^(a|aa)+$")	()	b	False
+regex_limit	alternation	18	_xlfn.REGEXTEST(REPT("a",30)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	19	_xlfn.REGEXTEST(REPT("a",32)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	20	_xlfn.REGEXTEST(REPT("a",34)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	21	_xlfn.REGEXTEST(REPT("a",36)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	22	_xlfn.REGEXTEST(REPT("a",40)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	23	_xlfn.REGEXTEST(REPT("a",60)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	two_plus	24	_xlfn.REGEXTEST(REPT("x",10)&"","(x+x+)+y")	()	b	False
+regex_limit	two_plus	25	_xlfn.REGEXTEST(REPT("x",15)&"","(x+x+)+y")	()	b	False
+regex_limit	two_plus	26	_xlfn.REGEXTEST(REPT("x",20)&"","(x+x+)+y")	()	b	False
+regex_limit	two_plus	27	_xlfn.REGEXTEST(REPT("x",25)&"","(x+x+)+y")	()	b	False
+regex_limit	two_plus	28	_xlfn.REGEXTEST(REPT("x",30)&"","(x+x+)+y")	()	b	False
+regex_limit	two_plus	29	_xlfn.REGEXTEST(REPT("x",40)&"","(x+x+)+y")	()	b	False
+regex_limit	words	30	_xlfn.REGEXTEST(REPT("word ",10)&"!","^(\w+\s?)*$")	()	e	#VALUE!
+regex_limit	words	31	_xlfn.REGEXTEST(REPT("word ",20)&"!","^(\w+\s?)*$")	()	e	#VALUE!
+regex_limit	words	32	_xlfn.REGEXTEST(REPT("word ",30)&"!","^(\w+\s?)*$")	()	e	#VALUE!
+regex_limit	extract	33	_xlfn.REGEXEXTRACT(REPT("a",15)&"b","^(a+)+$")	()	e	#N/A
+regex_limit	extract	34	_xlfn.REGEXEXTRACT(REPT("a",15)&"b","(a+)+$",1)	()	e	#N/A
+regex_limit	replace	35	_xlfn.REGEXREPLACE(REPT("a",15)&"b","(a+)+$","x")	()	str	'aaaaaaaaaaaaaaab'
+regex_limit	xmatch	36	_xlfn.XMATCH("^(a+)+$",REPT("a",15)&"b",0,3)	()	e	#VALUE!
+regex_limit	iserror	37	ISERROR(_xlfn.REGEXTEST(REPT("a",15)&"b","^(a+)+$"))	()	b	False
+regex_limit	error_type	38	ERROR.TYPE(_xlfn.REGEXTEST(REPT("a",15)&"b","^(a+)+$"))	()	e	#N/A
+regex_limit	iferror	39	IFERROR(_xlfn.REGEXTEST(REPT("a",15)&"b","^(a+)+$"),"caught")	()	b	False
+regex_limit	extract	40	_xlfn.REGEXEXTRACT(REPT("a",30)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	extract	41	_xlfn.REGEXEXTRACT(REPT("a",30)&"b","(a+)+$",1)	()	e	#VALUE!
+regex_limit	replace	42	_xlfn.REGEXREPLACE(REPT("a",30)&"b","(a+)+$","x")	()	e	#VALUE!
+regex_limit	xmatch	43	_xlfn.XMATCH("^(a+)+$",REPT("a",30)&"b",0,3)	()	e	#VALUE!
+regex_limit	iserror	44	ISERROR(_xlfn.REGEXTEST(REPT("a",30)&"b","^(a+)+$"))	()	b	True
+regex_limit	error_type	45	ERROR.TYPE(_xlfn.REGEXTEST(REPT("a",30)&"b","^(a+)+$"))	()	n	3.0
+regex_limit	iferror	46	IFERROR(_xlfn.REGEXTEST(REPT("a",30)&"b","^(a+)+$"),"caught")	()	str	'caught'
+regex_limit	long_linear	47	_xlfn.REGEXTEST(REPT("a",100),"^a*$")	()	b	True
+regex_limit	long_group	48	_xlfn.REGEXTEST(REPT("ab",50),"^(ab)*$")	()	b	True
+regex_limit	long_lazy	49	_xlfn.REGEXTEST(REPT("a",100),"^(a|b)*?$")	()	b	True
+regex_limit	long_replace	50	LEN(_xlfn.REGEXREPLACE(REPT("a",100),"(a)","$1$1"))	()	n	200.0
+regex_limit	long_linear	51	_xlfn.REGEXTEST(REPT("a",1000),"^a*$")	()	b	True
+regex_limit	long_group	52	_xlfn.REGEXTEST(REPT("ab",500),"^(ab)*$")	()	b	True
+regex_limit	long_lazy	53	_xlfn.REGEXTEST(REPT("a",1000),"^(a|b)*?$")	()	b	True
+regex_limit	long_replace	54	LEN(_xlfn.REGEXREPLACE(REPT("a",1000),"(a)","$1$1"))	()	n	2000.0
+regex_limit	long_linear	55	_xlfn.REGEXTEST(REPT("a",10000),"^a*$")	()	b	True
+regex_limit	long_group	56	_xlfn.REGEXTEST(REPT("ab",5000),"^(ab)*$")	()	b	True
+regex_limit	long_lazy	57	_xlfn.REGEXTEST(REPT("a",10000),"^(a|b)*?$")	()	b	True
+regex_limit	long_replace	58	LEN(_xlfn.REGEXREPLACE(REPT("a",10000),"(a)","$1$1"))	()	n	20000.0
+regex_limit	long_linear	59	_xlfn.REGEXTEST(REPT("a",32767),"^a*$")	()	b	True
+regex_limit	long_group	60	_xlfn.REGEXTEST(REPT("ab",16383),"^(ab)*$")	()	b	True
+regex_limit	long_lazy	61	_xlfn.REGEXTEST(REPT("a",32767),"^(a|b)*?$")	()	b	True
+regex_limit	long_replace	62	LEN(_xlfn.REGEXREPLACE(REPT("a",32767),"(a)","$1$1"))	()	n	65534.0
+regex_limit	deep_groups	63	_xlfn.REGEXTEST("a","^"&REPT("(",10)&"a"&REPT(")",10)&"$")	()	b	True
+regex_limit	deep_groups	64	_xlfn.REGEXTEST("a","^"&REPT("(",100)&"a"&REPT(")",100)&"$")	()	b	True
+regex_limit	deep_groups	65	_xlfn.REGEXTEST("a","^"&REPT("(",249)&"a"&REPT(")",249)&"$")	()	b	True
+regex_limit	deep_groups	66	_xlfn.REGEXTEST("a","^"&REPT("(",250)&"a"&REPT(")",250)&"$")	()	b	True
+regex_limit	deep_groups	67	_xlfn.REGEXTEST("a","^"&REPT("(",251)&"a"&REPT(")",251)&"$")	()	e	#VALUE!
+regex_limit	deep_groups	68	_xlfn.REGEXTEST("a","^"&REPT("(",1000)&"a"&REPT(")",1000)&"$")	()	e	#VALUE!
+regex_limit	nested	69	_xlfn.REGEXTEST(REPT("a",19)&"b","^(a+)+$")	()	e	#VALUE!
+regex_limit	alternation	70	_xlfn.REGEXTEST(REPT("a",26)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	71	_xlfn.REGEXTEST(REPT("a",27)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	72	_xlfn.REGEXTEST(REPT("a",28)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	alternation	73	_xlfn.REGEXTEST(REPT("a",29)&"b","^(a|aa)+$")	()	e	#VALUE!
+regex_limit	words	74	_xlfn.REGEXTEST(REPT("word ",3)&"!","^(\w+\s?)*$")	()	b	False
+regex_limit	words	75	_xlfn.REGEXTEST(REPT("word ",5)&"!","^(\w+\s?)*$")	()	b	False
+regex_limit	words	76	_xlfn.REGEXTEST(REPT("word ",7)&"!","^(\w+\s?)*$")	()	e	#VALUE!
+regex_limit	xmatch	77	_xlfn.XMATCH("^(a+)+$",REPT("a",15)&"b",3)	()	e	#N/A
+regex_limit	xlookup	78	_xlfn.XLOOKUP("^(a+)+$",REPT("a",15)&"b","found","none",3)	()	str	'none'
+regex_limit	xmatch	79	_xlfn.XMATCH("^(a+)+$",REPT("a",30)&"b",3)	()	e	#VALUE!
+regex_limit	xlookup	80	_xlfn.XLOOKUP("^(a+)+$",REPT("a",30)&"b","found","none",3)	()	e	#VALUE!
+regex_limit	polynomial	81	_xlfn.REGEXTEST(REPT("a",10)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	82	_xlfn.REGEXTEST(REPT("a",20)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	83	_xlfn.REGEXTEST(REPT("a",30)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	84	_xlfn.REGEXTEST(REPT("a",40)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	85	_xlfn.REGEXTEST(REPT("a",60)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	86	_xlfn.REGEXTEST(REPT("a",100)&"b","^a*a*a*a*a*$")	()	e	#VALUE!
+regex_limit	polynomial	87	_xlfn.REGEXTEST(REPT("a",67)&"b","^a*a*a*a*a*$")	()	b	False
+regex_limit	polynomial	88	_xlfn.REGEXTEST(REPT("a",68)&"b","^a*a*a*a*a*$")	()	e	#VALUE!

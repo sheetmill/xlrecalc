@@ -217,7 +217,12 @@ def _agrees(name: str, every: int) -> list[str]:
         except FormulaError as exc:
             differ.append(f"{name} {k} {text}: {exc}")
             continue
-        got = f.evaluate(resolver=resolver, date1904=suite.date1904)
+        try:
+            got = f.evaluate(resolver=resolver, date1904=suite.date1904)
+        except UnsupportedError:  # agrees where the engine reports the cell too
+            if xlrecalc.CellRef(sheet.name, k, 1) in engine.report.uncomputed:
+                continue
+            raise
         want = engine.get(s, k - 1, 0)
         if not same(got, want):
             differ.append(f"{name} {k} {text}: {got!r} != {want!r}")

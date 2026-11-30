@@ -163,6 +163,15 @@ _REGEX_REPORTED = (
     "a PCRE2 construct with no faithful rewriting in Python's re (\\K, a look-behind of varying "
     "length, branch reset, recursion, \\p{...}, \\X): the cell is reported, not computed"
 )
+_REGEX_LIMIT = (
+    "a regular-expression search whose estimated worst case passes Excel's match limit "
+    "(1,000,000 steps) is not run in re: the cell is reported, not computed. The estimate is not "
+    "PCRE2's step count: Excel gives #VALUE! on most of these rows, and answers some (PCRE2's own "
+    "optimizations, such as its check for a required character, leave it fewer steps)"
+)
+_REGEX_LIMIT_CASES = (4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26,
+                      27, 28, 29, 30, 31, 32, 34, 35, 40, 41, 42, 44, 45, 46, 69, 70, 71, 72, 73,
+                      75, 76, 79, 80, 82, 83, 84, 85, 86, 87, 88)  # fmt: skip
 _UNION_CELL = (
     "CELL given a union is not computed, and the cell is reported: one captured row "
     "($X$1,$Z$1:$Z$3 for (X1:X3,Z1:Z3)) settles no rule for its text"
@@ -644,6 +653,7 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         ("regex_family", case): _REGEX_REPORTED
         for case in (51, 52, 65, 66, 77, 78, 79, 80, 89, 90, 91, 92, 93, 94)
     },
+    **{("regex_limit", case): _REGEX_LIMIT for case in _REGEX_LIMIT_CASES},
     **{("linest_multi", case): _REGRESSION_TIE for case in _REGRESSION_TIE_CASES},
     **{("linest_multi", case): _LOGEST_NOISE for case in (742, 743, 744, 745, 747, 750, 755)},
     **{("linest_multi", case): _REGRESSION_LAST_BITS for case in (139, 146)},
@@ -989,6 +999,7 @@ SUITES = [
     "filterxml_family",
     "formulatext_at",
     "bahttext_family",
+    "regex_limit",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

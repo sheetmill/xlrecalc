@@ -65,6 +65,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where `FORMULATEXT` of a legacy formula shows `@`.
 - **`BAHTTEXT`**, matching Excel on every row of the new `bahttext_family` capture (75 rows,
   Excel for Mac and Excel for Windows, which agree).
+- **The regular expressions' match limit.** Excel stops a search past about 1,000,000 PCRE2 steps
+  with `#VALUE!` (the new `regex_limit` capture, 88 rows, Excel for Mac and Excel for Windows,
+  which agree). Before each search, `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and the lookups'
+  regular-expression mode estimate its worst case from the pattern's shape and the text's
+  length; a search whose estimate passes that limit is not run in `re`, and the cell is reported
+  and keeps its value, so a recalculation no longer runs without bound on a pattern that
+  backtracks. The estimate is not PCRE2's step count: it errs toward reporting (Excel answers 14
+  of the 50 captured rows it reports). A pattern nested deeper than 250 parentheses is
+  `#VALUE!`, as in Excel.
 - **`CELL`'s formatting kinds** (`format`, `color`, `parentheses`, `prefix`, `protect`,
   `width`) in a workbook read from a file, from its styles, matching every row of the new
   `cell_format` capture (682 rows, Excel for Mac and Excel for Windows, which agree): the number

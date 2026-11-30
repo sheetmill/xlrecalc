@@ -1176,8 +1176,22 @@ Behavior that is not the obvious reading, each from its capture:
   `\R`, `\N`, `\z`, `\Z`, `\Q...\E`, `\x{...}`, POSIX classes, PCRE2's group names, a leading
   `(?-i)`) and refuses what it has no faithful rewriting for (`\K`, `\p{...}`, `\X`, branch
   reset, recursion, a look-behind of varying length, flags set inside the pattern): such a call
-  is reported, never guessed. `re` has no match limit where PCRE2 has one, so a pattern that
-  backtracks without bound runs as long as `re` takes (§12).
+  is reported, never guessed. A pattern nested deeper than 250 parentheses is `#VALUE!`, as
+  PCRE2 refuses it.
+- The match limit (capture `regex_limit`): Excel gives `#VALUE!` past about 1,000,000 PCRE2
+  steps, in exponential and polynomial searches alike (`^a*a*a*a*a*$` is FALSE at 67 characters
+  and `#VALUE!` at 68). `re` runs in this process and has no limit, so before each search
+  `_regex_screen` estimates its worst case from the pattern's shape (read by the stdlib's own
+  parser) and the text's length; a search whose estimate passes 1,000,000 is not run, and the
+  cell is reported and keeps its value. A repetition that can split its text more than one way
+  (a nested quantifier, branches that can start alike or match nothing, a backreference) counts
+  `(1 + depth) ** n` from each start, unless its body has a fixed width or is closed by a
+  character nothing else in it matches; otherwise `k` unbounded quantifiers in a row that can
+  take each other's characters, closed by something after them that can fail, count `n ** k`; a
+  quantifier with nothing after it that can fail counts nothing; an unanchored search starts at
+  each of `n + 1` positions. The bound is an estimate, not PCRE2's step count: it errs toward
+  reporting, and PCRE2's own optimizations (its check for a required character, its possessive
+  rewriting) let Excel answer some searches it reports.
 - The newer and criteria functions (capture `modern`): `AVERAGEIF`, `AVERAGEIFS`, `MAXIFS` and
   `MINIFS` walk non-blank cells (§7.7); `LARGE` rounds `k` up and `SMALL` rounds it down; `IFS`
   and `SWITCH` evaluate only what they take; `XLOOKUP` and `XMATCH` take every search mode and
@@ -1699,7 +1713,6 @@ way), errors are one by their text, and a blank is never a duplicate. Tests:
 |---|---|
 | callbacks | what is not Excel's own computation (custom functions, database connections, outside providers) is a callback the caller supplies, never something the engine reaches for; registration per workbook or engine, not process-wide; a rule for a file naming a function not installed. Their API is settled before any function that needs one is built |
 | numpy | optional extra, never required |
-| a regular expression's match limit | PCRE2 stops a search past its match limit, and Excel shows an error; `re` has none. Leaning: capture where Excel stops for a few backtracking patterns, then bound the search the same way (a step count through a pure-Python matcher for patterns that can backtrack), rather than a time limit |
 
 ## 13. Roadmap
 

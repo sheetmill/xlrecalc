@@ -176,8 +176,13 @@ not). An empty argument is `#N/A`.
 - Regular expressions (capture `regex_family`): a pattern using a PCRE2 construct Python's `re`
   has no faithful rewriting for (`\K`, a look-behind of varying length, branch reset `(?|`,
   recursion `(?R)`, a Unicode property `\p{...}`, `\X`, flags set inside the pattern) is not
-  computed, and the cell is reported (14 rows). A pattern that backtracks without bound runs as
-  long as `re` takes, where Excel stops at PCRE2's match limit (ARCHITECTURE.md §12).
+  computed, and the cell is reported (14 rows).
+- Regular expressions past Excel's match limit (capture `regex_limit`): Excel gives `#VALUE!`
+  past about 1,000,000 PCRE2 steps. A search whose worst case, estimated from the pattern's shape
+  and the text's length, passes that limit is not run, and the cell is reported and keeps its
+  value (50 rows). The estimate is not PCRE2's step count and errs toward reporting: Excel gives
+  `#VALUE!` on 36 of those rows and answers 14, where PCRE2's own optimizations leave it fewer
+  steps (`(x+x+)+y` is FALSE at every length, by its check for the required `y`).
 - A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions` (both platforms), `modern`
   and `info_family` show Excel reading it; a function given a union that no capture shows is not
   computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).

@@ -620,8 +620,13 @@ def _regex_key(key: Any, ctx: Context) -> Any:
 def _regex_finds(pattern: Any, v: Any, ctx: Context) -> bool:
     if isinstance(v, ErrorValue) or v is BLANK:
         return False
+    from xlrecalc._functions._patterns import screened
+
     text = to_text(v, ctx)
-    return not isinstance(text, ErrorValue) and pattern.search(text) is not None
+    if isinstance(text, ErrorValue):
+        return False
+    screened(pattern, text)
+    return pattern.search(text) is not None
 
 
 def _x_binary(

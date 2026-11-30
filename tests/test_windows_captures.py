@@ -96,6 +96,7 @@ def test_there_is_a_windows_capture() -> None:
         "precision.tsv",
         "rate_method.tsv",
         "regex_family.tsv",
+        "regex_limit.tsv",
         "rounding.tsv",
         "row_heights.tsv",
         "sort_errors.tsv",

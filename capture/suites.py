@@ -6634,6 +6634,61 @@ def bahttext_family() -> list[Case]:
     return cases
 
 
+def regex_limit() -> list[Case]:
+    """Where PCRE2's match limit stops REGEXTEST, REGEXEXTRACT, REGEXREPLACE and XMATCH.
+
+    Patterns that backtrack exponentially (a nested quantifier before a failing end) over texts
+    of growing length, so the rows bracket the length where Excel stops a search; deep groups
+    and long texts for its depth and heap limits; and the same searches wrapped in ISERROR and
+    ERROR.TYPE.
+    """
+    cases: list[Case] = []
+    add = cases.append
+
+    def test(pattern: str, n: int, tail: str = "b", unit: str = "a") -> str:
+        return f'_xlfn.REGEXTEST(REPT("{unit}",{n})&"{tail}","{pattern}")'
+
+    for n in (10, 15, 18, 20, 21, 22, 23, 24, 25, 26, 28, 30, 40, 100):
+        add(Case("nested", test("^(a+)+$", n)))
+    for n in (10, 20, 25, 30, 32, 34, 36, 40, 60):
+        add(Case("alternation", test("^(a|aa)+$", n)))
+    for n in (10, 15, 20, 25, 30, 40):
+        add(Case("two_plus", test("(x+x+)+y", n, tail="", unit="x")))
+    for n in (10, 20, 30):
+        add(Case("words", f'_xlfn.REGEXTEST(REPT("word ",{n})&"!","^(\\w+\\s?)*$")'))
+    for n in (15, 30):
+        text = f'REPT("a",{n})&"b"'
+        add(Case("extract", f'_xlfn.REGEXEXTRACT({text},"^(a+)+$")'))
+        add(Case("extract", f'_xlfn.REGEXEXTRACT({text},"(a+)+$",1)'))
+        add(Case("replace", f'_xlfn.REGEXREPLACE({text},"(a+)+$","x")'))
+        add(Case("xmatch", f'_xlfn.XMATCH("^(a+)+$",{text},0,3)'))
+        add(Case("iserror", f"ISERROR({test('^(a+)+$', n)})"))
+        add(Case("error_type", f"ERROR.TYPE({test('^(a+)+$', n)})"))
+        add(Case("iferror", f'IFERROR({test("^(a+)+$", n)},"caught")'))
+    for n in (100, 1000, 10000, 32767):
+        add(Case("long_linear", f'_xlfn.REGEXTEST(REPT("a",{n}),"^a*$")'))
+        add(Case("long_group", f'_xlfn.REGEXTEST(REPT("ab",{n // 2}),"^(ab)*$")'))
+        add(Case("long_lazy", f'_xlfn.REGEXTEST(REPT("a",{n}),"^(a|b)*?$")'))
+        add(Case("long_replace", f'LEN(_xlfn.REGEXREPLACE(REPT("a",{n}),"(a)","$1$1"))'))
+    for depth in (10, 100, 249, 250, 251, 1000):
+        pattern = f'"^"&REPT("(",{depth})&"a"&REPT(")",{depth})&"$"'
+        add(Case("deep_groups", f'_xlfn.REGEXTEST("a",{pattern})'))
+    add(Case("nested", test("^(a+)+$", 19)))
+    for n in (26, 27, 28, 29):
+        add(Case("alternation", test("^(a|aa)+$", n)))
+    for n in (3, 5, 7):
+        add(Case("words", f'_xlfn.REGEXTEST(REPT("word ",{n})&"!","^(\\w+\\s?)*$")'))
+    for n in (15, 30):
+        text = f'REPT("a",{n})&"b"'
+        add(Case("xmatch", f'_xlfn.XMATCH("^(a+)+$",{text},3)'))
+        add(Case("xlookup", f'_xlfn.XLOOKUP("^(a+)+$",{text},"found","none",3)'))
+    for n in (10, 20, 30, 40, 60, 100):
+        add(Case("polynomial", test("^a*a*a*a*a*$", n)))
+    for n in (67, 68):  # PCRE2 10.48 counts 971,636 and 1,028,791 match steps
+        add(Case("polynomial", test("^a*a*a*a*a*$", n)))
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6705,4 +6760,5 @@ SUITES = {
     "filterxml_family": Suite(filterxml_family),
     "formulatext_at": Suite(formulatext_at, fixed=_AT_TABLE),
     "bahttext_family": Suite(bahttext_family),
+    "regex_limit": Suite(regex_limit),
 }

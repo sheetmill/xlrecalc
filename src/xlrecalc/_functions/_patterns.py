@@ -11,10 +11,12 @@ import math
 import re
 from typing import Any
 
+from xlrecalc._arrays import NotImplementedFormError
 from xlrecalc._coerce import Context, to_number
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._regex import InvalidError, UnsupportedError, compile_pattern
+from xlrecalc._regex_screen import passes
 from xlrecalc._values import BLANK, ErrorValue
 
 NA, VALUE = ErrorValue.NA, ErrorValue.VALUE
@@ -44,6 +46,19 @@ def _pattern(pattern: str, case: Any, ctx: Context) -> re.Pattern[str] | ErrorVa
         return ctx.unsupported(f"the regular expression construct {why}")  # type: ignore[attr-defined, no-any-return]
 
 
+REGEX_LIMIT = "a regular expression whose estimated worst case passes Excel's match limit"
+
+
+def screened(compiled: re.Pattern[str], text: str) -> None:
+    """Refuse a search whose estimated worst case passes Excel's limit (``_regex_screen``).
+
+    The cell is reported and keeps its value: Excel gives ``#VALUE!`` past its limit, and the
+    estimate is not its step count, so neither ``#VALUE!`` nor a value is given here.
+    """
+    if not passes(compiled, len(text)):
+        raise NotImplementedFormError(REGEX_LIMIT)
+
+
 def compiled_key(key: str, ctx: Context) -> re.Pattern[str] | ErrorValue:
     """A lookup's key in match mode 3 as its pattern, case sensitive (``XLOOKUP``, ``XMATCH``)."""
     return _pattern(key, 0.0, ctx)
@@ -53,7 +68,10 @@ def compiled_key(key: str, ctx: Context) -> re.Pattern[str] | ErrorValue:
 def REGEXTEST(ctx: Context, text: str, pattern: str, case: Any = MISSING) -> Any:
     """Whether the pattern matches somewhere in the text; ``case`` 1 ignores case."""
     compiled = _pattern(pattern, case, ctx)
-    return compiled if isinstance(compiled, ErrorValue) else compiled.search(text) is not None
+    if isinstance(compiled, ErrorValue):
+        return compiled
+    screened(compiled, text)
+    return compiled.search(text) is not None
 
 
 @function("_xlfn.REGEXEXTRACT", T, T, "raw", "raw", min_args=2, category=T)
@@ -73,6 +91,7 @@ def REGEXEXTRACT(
         return compiled
     if how == 2 and compiled.groups == 0:
         return VALUE
+    screened(compiled, text)
     if how == 1:
         found = [m.group(0) for m in compiled.finditer(text)]
         return (tuple(found),) if found else NA
@@ -158,6 +177,7 @@ def REGEXREPLACE(
     parts = _expand(replacement, compiled, ctx)
     if not isinstance(parts, list):
         return parts
+    screened(compiled, text)
 
     def fill(m: re.Match[str]) -> str:
         out = []

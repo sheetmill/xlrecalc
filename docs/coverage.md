@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 726 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 743 | 727 | 3 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 665 | 0 |  |  |
+| `IFERROR` | logical | implemented | 680 | 666 | 1 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -274,7 +274,7 @@ platform.
 | `IRR` | financial | implemented | 197 | 169 | 28 | 1e-09 relative |  |
 | `ISBLANK` | information | implemented | 38 | 38 | 0 |  |  |
 | `ISERR` | information | implemented | 25 | 25 | 0 |  |  |
-| `ISERROR` | information | implemented | 32 | 32 | 0 |  |  |
+| `ISERROR` | information | implemented | 34 | 33 | 1 |  |  |
 | `ISEVEN` | information | implemented | 59 | 59 | 0 |  |  |
 | `ISFORMULA` | information | implemented | 26 | 26 | 0 |  |  |
 | `ISLOGICAL` | information | implemented | 20 | 20 | 0 |  |  |
@@ -295,7 +295,7 @@ platform.
 | `LCM` | math | implemented | 214 | 214 | 0 |  |  |
 | `LEFT` | text | implemented | 37 | 37 | 0 |  |  |
 | `LEFTB` | text | implemented | 92 | 92 | 0 |  |  |
-| `LEN` | text | implemented | 432 | 432 | 0 |  |  |
+| `LEN` | text | implemented | 436 | 436 | 0 |  |  |
 | `LENB` | text | implemented | 29 | 29 | 0 |  |  |
 | `LET` | logical | implemented | 63 | 62 | 1 |  |  |
 | `LINEST` | statistical | implemented | 1249 | 1232 | 17 | 4 ulps, 5e-14 relative |  |
@@ -406,13 +406,13 @@ platform.
 | `RATE` | financial | implemented | 208 | 202 | 6 | 1e-09 relative |  |
 | `RECEIVED` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
 | `REDUCE` | logical | implemented | 10 | 10 | 0 |  |  |
-| `REGEXEXTRACT` | text | implemented | 211 | 204 | 7 |  |  |
-| `REGEXREPLACE` | text | implemented | 58 | 58 | 0 |  |  |
-| `REGEXTEST` | text | implemented | 114 | 107 | 7 |  |  |
+| `REGEXEXTRACT` | text | implemented | 215 | 205 | 10 |  |  |
+| `REGEXREPLACE` | text | implemented | 64 | 62 | 2 |  |  |
+| `REGEXTEST` | text | implemented | 186 | 136 | 50 |  |  |
 | `REGISTER.ID` | | absent | | | | | |
 | `REPLACE` | text | implemented | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | 1350 | 1350 | 0 |  |  |
-| `REPT` | text | implemented | 107 | 107 | 0 |  |  |
+| `REPT` | text | implemented | 195 | 145 | 50 |  |  |
 | `RIGHT` | text | implemented | 64 | 64 | 0 |  |  |
 | `RIGHTB` | text | implemented | 92 | 92 | 0 |  |  |
 | `ROMAN` | math | implemented | 168 | 168 | 0 |  |  |
@@ -529,8 +529,8 @@ platform.
 | `WRAPCOLS` | lookup and reference | implemented | 20 | 20 | 0 |  |  |
 | `WRAPROWS` | lookup and reference | implemented | 35 | 35 | 0 |  |  |
 | `XIRR` | financial | implemented | 707 | 667 | 40 |  |  |
-| `XLOOKUP` | lookup and reference | implemented | 365 | 365 | 0 |  |  |
-| `XMATCH` | lookup and reference | implemented | 497 | 497 | 0 |  |  |
+| `XLOOKUP` | lookup and reference | implemented | 367 | 366 | 1 |  |  |
+| `XMATCH` | lookup and reference | implemented | 501 | 500 | 1 |  |  |
 | `XNPV` | financial | implemented | 32 | 32 | 0 |  |  |
 | `XOR` | logical | implemented | 130 | 130 | 0 |  |  |
 | `YEAR` | date and time | implemented | 38 | 38 | 0 |  |  |
