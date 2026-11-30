@@ -45,6 +45,27 @@ ADVERSARIAL = [
     (r".*.*.*=.*", "a", ""),
     (r"\s+$", " ", "x"),
     (r"(\d)(?=(\d{3})+$)", "1", "x"),
+    # against the refinements: a delimiter the body can also match, two varying parts between
+    # delimiters, a bounded quantifier inside an unbounded one or another bounded one, and
+    # bounded quantifiers wide enough to act as unbounded ones
+    (r"([a-z.]+\.)+$", "a.", "!"),
+    (r"(a+a+\.)+$", "aaaa.", "!"),
+    (r"(\d{1,3}\d{1,3}\.)+$", "1111.", "!"),
+    (r"(\d{1,3})+$", "1", "x"),
+    (r"(\d{1,3}){1,30}$", "1", "x"),
+    (r"a{0,30000}a{0,30000}b", "a", ""),
+    (r"(\w+\s?)+\.$", "word ", "!"),
+]
+
+# What the refinements let through, with the texts that make them work hardest: each is run over
+# every length the screen passes, in the child, and must finish quickly
+REFINED = [
+    (r"^-?\d{1,3}(,\d{3})*(\.\d+)?$", "111,", "x"),
+    (r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "a.", "@"),
+    (r"^([a-z0-9-]+\.)+[a-z]{2,}$", "ab.", "!"),
+    (r"(\.[a-z]+)+\.$", ".a", "!"),
+    (r"\w+\s?\.", "a", " "),
+    (r"^\d{1,3}(,\d{3})*$", "123,", "x"),
 ]
 
 
@@ -71,7 +92,7 @@ def test_every_adversarial_pattern_is_reported_where_it_would_run_long() -> None
 def _searches_passed() -> list[tuple[str, int, float]]:
     """Every adversarial search the screen lets through, run, with its time (in a child)."""
     out = []
-    for pattern, unit, end in ADVERSARIAL:
+    for pattern, unit, end in ADVERSARIAL + REFINED:
         compiled = compile_pattern(pattern, False)
         s = screen(compiled.pattern, compiled.flags)
         for n in [*range(1, 41), 100, 1000, 32767 // len(unit)]:

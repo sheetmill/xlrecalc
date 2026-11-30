@@ -120,7 +120,10 @@ class _Summary:
     deg: int = 0  # unbounded quantifiers in a row, closed by something that can fail
     open: int = 0  # such quantifiers at the end, with nothing after them that can fail yet
     fails: bool = False  # it can fail to match where it stands (a character, an anchor...)
-    repeat: bool = False  # it is an unbounded or wide repetition itself
+    repeat: bool = False  # it is an unbounded repetition itself: a factor n in a chain
+    count: float = 1.0  # a bounded repetition's number of lengths: its factor in a chain
+    const: float = 1.0  # the largest product of bounded factors in a chain within
+    vlen: int = 0  # the longest chain of varying parts within, bounded or not
     single: bool = False  # it is one character, always taken
     group: bool = False  # a group: its items stand in its place
     items: list[_Summary] = field(default_factory=list)
@@ -142,31 +145,43 @@ def _sequence(given: list[_Summary]) -> _Summary:
         s.reference |= i.reference
         s.exp = max(s.exp, i.exp)
         s.deg = max(s.deg, i.deg)
+        s.const = max(s.const, i.const)
+        s.vlen = max(s.vlen, i.vlen)
     for i in items:
         s.first |= i.first
         if not i.nullable:
             break
     s.fails = any(i.fails for i in items)
-    chain, mask = 0, 0
+    chain, factor, length, mask = 0, 1.0, 0, 0  # factors n, bounded factors, parts; characters
     for i in items:
-        if i.repeat or i.open:  # a quantifier, or one open at the end of a part
-            width = max(i.open, 1)
-            if chain and i.chars & mask:  # it can take the chain's characters: one chain
-                chain, mask = chain + width, mask | i.chars
+        if i.repeat or i.open or i.count > 1:  # a varying part, or one open at a part's end
+            width = max(i.open, 1) if i.repeat or i.open else 0
+            # one chain where it can take the chain's characters, or cannot fail: the chain
+            # before it is still open, and backtracks over it when something after fails
+            if length and (i.chars & mask or not i.fails):
+                chain, factor, length = chain + width, factor * i.count, length + 1
+                mask |= i.chars
             else:  # a new chain; where its first character can fail, the old one backtracks
                 if i.fails:
-                    s.deg = max(s.deg, chain)
-                chain, mask = width, i.chars
+                    s.deg, s.const = max(s.deg, chain), max(s.const, factor)
+                chain, factor, length, mask = width, i.count, 1, i.chars
         elif i.fails:  # something after the chain can fail: the chain backtracks over it
-            s.deg = max(s.deg, chain)
+            s.deg, s.const = max(s.deg, chain), max(s.const, factor)
             if i.minw and not i.chars & mask:  # a character the chain cannot take ends it
-                chain, mask = 0, 0
+                chain, factor, length, mask = 0, 1.0, 0, 0
+        s.vlen = max(s.vlen, length)
     s.open = chain
     return s
 
 
 def _delimited(body: _Summary) -> bool:
-    """A body that begins or ends with one character no other part of it can match."""
+    r"""A body that begins or ends with one character no other part of it can match.
+
+    Only a body with one varying part at most (and nothing else that splits) splits one way
+    between two delimiters: ``(a+a+\.)+`` splits each round's ``a`` run several ways.
+    """
+    if body.vlen > 1 or body.exp or body.ambiguous or body.reference:
+        return False
     parts = body.items
     for k in (0, len(parts) - 1) if parts else ():
         d = parts[k]
@@ -187,13 +202,17 @@ def _repeat(lo: int, hi: float, body: _Summary, possessive: bool) -> _Summary:
     s.nullable = lo == 0 or body.nullable
     s.variable = hi != lo or body.variable
     s.ambiguous, s.reference = body.ambiguous, body.reference
-    s.repeat = s.maxw - s.minw >= 2
-    split = (body.variable or body.nullable) and body.minw != body.maxw and not _delimited(body)
+    s.repeat = s.maxw == _INF
+    if not s.repeat and s.maxw > s.minw:  # bounded: as many ways as lengths, times its body's
+        s.count = (s.maxw - s.minw + 1) * body.const
+    s.const, s.vlen = body.const, body.vlen
+    delimited = _delimited(body)
+    split = (body.variable or body.nullable) and body.minw != body.maxw and not delimited
     risky = hi > 1 and not possessive and (body.ambiguous or body.reference or body.exp or split)
     s.exp = body.exp + (1 if risky else 0)
     s.fails = lo > 0 and body.fails
     inner = max(body.deg, body.open) if hi > 1 else body.deg  # the next round follows the body
-    s.deg = inner + 1 if s.repeat and inner else inner
+    s.deg = inner + 1 if s.repeat and inner and not delimited else inner
     s.open = body.open if hi <= 1 else 0
     return s
 
@@ -212,6 +231,8 @@ def _branch(alternatives: list[_Summary]) -> _Summary:
         s.exp = max(s.exp, a.exp)
         s.deg = max(s.deg, a.deg)
         s.open = max(s.open, a.open)
+        s.const = max(s.const, a.const, a.count)
+        s.vlen = max(s.vlen, a.vlen)
         seen |= a.first
     s.first = seen
     s.variable |= s.minw != s.maxw
@@ -312,14 +333,15 @@ class Screen:
     anchored: bool  # it starts at the text's start only
     exp: int
     deg: int
+    const: float = 1.0  # the bounded quantifiers' factor
     refused: bool = False  # the stdlib's parser cannot read it: never run
 
     def steps(self, n: int) -> float:
         """The estimated worst-case steps of a search over ``n`` characters."""
         starts = 1 if self.anchored else n + 1
         if self.exp:
-            return starts * math.exp(min(n * math.log(1 + self.exp), 700.0))
-        return float(starts) * float(max(n, 1)) ** self.deg
+            return starts * self.const * math.exp(min(n * math.log(1 + self.exp), 700.0))
+        return float(starts) * self.const * float(max(n, 1)) ** self.deg
 
     def passes(self, n: int) -> bool:
         """Whether the estimate stays within Excel's limit."""
@@ -345,7 +367,7 @@ def screen(pattern: str, flags: int) -> Screen:
         if str(op) == "AT" and str(av) in ("AT_BEGINNING", "AT_BEGINNING_STRING"):
             anchored = str(av) == "AT_BEGINNING_STRING" or not all_flags & re.MULTILINE
         break
-    return Screen(anchored, summary.exp, summary.deg)
+    return Screen(anchored, summary.exp, summary.deg, summary.const)
 
 
 def passes(compiled: re.Pattern[str], n: int) -> bool:
