@@ -95,8 +95,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Changed
-- `FORMULATEXT` of a legacy formula Excel may show with `@` is reported rather than given
-  without the `@` (which differed from Excel); every other formula's text is unchanged.
+- `FORMULATEXT` of a legacy formula shows the `@` Excel shows (implicit intersection), matching
+  every row of the `formulatext_at` capture: before a reference to more than one cell or an array
+  constant where a value is taken (the whole formula, an operator's operand, a function's value
+  parameter), and before a call that may give more than one cell (a function that makes arrays,
+  `INDIRECT`, a spill reference, and `INDEX`, `OFFSET`, `ROW`, `COLUMN`, `CHOOSE`, `XLOOKUP`,
+  `LET` and `CELL` by their arguments' shapes). A formula the capture does not decide (a defined
+  name or structured reference taken as a value, a branch of `IF`, a shape its arguments leave
+  open) is reported rather than given without the `@` (which differed from Excel); every other
+  formula's text is unchanged.
 
 ### Fixed
 - `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, between `#BUSY!` and

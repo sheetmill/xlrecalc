@@ -183,11 +183,18 @@ not). An empty argument is `#N/A`.
   computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).
   `CELL` given a union is among them: one captured row (`$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`)
   settles no rule for its text.
-- `FORMULATEXT` of a legacy formula Excel may show with `@` is not computed, and the cell is reported (captures
-  `formulatext_at`, 51 rows, and `info_family`, one). Excel shows `@` before a range, an array constant or a name where
-  one value is taken (`=@A1:A3`, `=LEN(@A1:A3)`, `=COUNTIF(A1:A3,@A1:A3)`) and before a call that may give an array,
-  by its arguments' shapes (`=@INDEX(A1:A3,0)` but `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`).
-  A legacy formula with none of these, and every dynamic-array formula, is given as the formula bar shows it.
+- `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at` and `info_family`, every row
+  matched). Excel shows `@` before a reference to more than one cell or an array constant where one value is taken: the
+  whole formula, an operator's operand, and an argument of a value parameter (`=@A1:A3`, `=LEN(@A1:A3)`,
+  `=COUNTIF(A1:A3,@A1:A3)`, `=TRANSPOSE(@A1:A3)`); a parameter that takes a reference takes a range as it is
+  (`=SUM(A1:A3)`), though an operator inside it takes values (`=SUM(@A1:A3*@B1:B3)`), and one that takes an array keeps
+  arrays (`=SUMPRODUCT(A1:A3*2)`). It shows `@` before a call that may give more than one cell: a function that makes
+  arrays, `INDIRECT`, a spill reference, and calls whose arguments decide their shape (`=@INDEX(A1:A3,0)` but
+  `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`, `=@XLOOKUP(1,A1:A3,B1:C3)` but
+  `=XLOOKUP(1,A1:A3,B1:B3)`, `=@LET(x,A1:A3,x)` but `=LET(x,A1:A3,SUM(x))`). Each parameter's class is the registry's
+  argument kind. A formula the capture does not decide (a defined name or a structured reference taken as a value, a
+  branch of `IF`, a union taken as a value, a shape its arguments leave open) is not computed, and the cell is
+  reported. Every dynamic-array formula is given as the formula bar shows it.
 - `WEEKNUM` with a type the documentation lacks gives `#NUM!` here. Excel's result for such a type can change between runs, and even between two cells holding the same formula in one calculation, `#NUM!` or a week number, so no result can be expected to repeat it; every such row of capture `dates_family` is listed, whatever it gives. `DATEDIF` from December 31, 1900 to March
   1, 2000 in `YD` is 60 here and 61 in Excel, where every neighbor fits the rule (one row).
 - `FINDB`, `SEARCHB`, `LEFTB`, `RIGHTB`, `MIDB`, `LENB` and `REPLACEB` behave as this English Excel for Mac computes

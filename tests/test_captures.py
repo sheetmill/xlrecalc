@@ -198,10 +198,6 @@ _LOGEST_NOISE = (
     "neither centering x or y alone, nor no centering, nor the column of ones first brings them "
     "closer"
 )
-_AT_SIGN = (
-    "FORMULATEXT of a legacy formula Excel may show with @ (a range, array or name where one "
-    "value is taken, a call that may give an array) is reported, not computed"
-)
 _WEEKNUM_ODD_TYPE = (
     "WEEKNUM with a type its documentation lacks: Excel's result can change between runs and "
     "even within one calculation, #NUM! or a week number; the package gives #NUM!"
@@ -654,63 +650,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     ("linest_ill", 11): _ILL_CONDITIONED,
     **{("error_text", case): _LAMBDA_ERROR_TYPE for case in (226, 228)},
     **{("linest_shift", case): _ILL_CONDITIONED for case in (11, 32, 56)},
-    ("info_family", 468): _AT_SIGN,
-    **{
-        ("formulatext_at", case): _AT_SIGN
-        for case in (
-            1,
-            2,
-            4,
-            5,
-            7,
-            8,
-            9,
-            10,
-            11,
-            14,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21,
-            22,
-            23,
-            24,
-            25,
-            26,
-            27,
-            28,
-            29,
-            30,
-            31,
-            32,
-            33,
-            34,
-            35,
-            39,
-            40,
-            42,
-            43,
-            44,
-            45,
-            46,
-            47,
-            48,
-            49,
-            52,
-            53,
-            54,
-            55,
-            58,
-            59,
-            61,
-            62,
-            63,
-            64,
-            67,
-        )
-    },
     **{("dates_family", case): _WEEKNUM_ODD_TYPE for case in _WEEKNUM_ODD_CASES},
     ("dates_family", 2004): _DATEDIF_MARCH,
     **{("cum_large", case): _TINY_PRINCIPAL for case in (8, 18)},

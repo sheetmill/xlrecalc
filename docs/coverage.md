@@ -205,7 +205,7 @@ platform.
 | `FORECAST.ETS.SEASONALITY` | | absent | | | | | |
 | `FORECAST.ETS.STAT` | | absent | | | | | |
 | `FORECAST.LINEAR` | statistical | implemented | 174 | 173 | 1 | 4 ulps |  |
-| `FORMULATEXT` | information | partial | 95 | 43 | 52 |  | the @ the formula bar adds to a legacy formula is not shown |
+| `FORMULATEXT` | information | partial | 95 | 95 | 0 |  | a legacy formula whose @ the capture does not decide (a name, a structured reference, a branch of IF) is reported |
 | `FREQUENCY` | statistical | implemented | 24 | 24 | 0 |  |  |
 | `FTEST` | statistical | implemented | 23 | 23 | 0 | 1e-14 relative |  |
 | `FV` | financial | implemented | 129 | 129 | 0 |  |  |
