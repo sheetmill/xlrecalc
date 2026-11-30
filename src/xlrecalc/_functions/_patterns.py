@@ -64,7 +64,16 @@ def compiled_key(key: str, ctx: Context) -> re.Pattern[str] | ErrorValue:
     return _pattern(key, 0.0, ctx)
 
 
-@function("_xlfn.REGEXTEST", T, T, "raw", min_args=2, category=T)
+_REGEX_NOTE = (
+    "reported, not computed: a PCRE2 construct re has no faithful rewriting for (\\K, \\p{...}, "
+    "\\X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and "
+    "a search whose estimated worst case passes Excel's match limit"
+)
+
+
+@function(
+    "_xlfn.REGEXTEST", T, T, "raw", min_args=2, category=T, status="partial", note=_REGEX_NOTE
+)
 def REGEXTEST(ctx: Context, text: str, pattern: str, case: Any = MISSING) -> Any:
     """Whether the pattern matches somewhere in the text; ``case`` 1 ignores case."""
     compiled = _pattern(pattern, case, ctx)
@@ -74,7 +83,17 @@ def REGEXTEST(ctx: Context, text: str, pattern: str, case: Any = MISSING) -> Any
     return compiled.search(text) is not None
 
 
-@function("_xlfn.REGEXEXTRACT", T, T, "raw", "raw", min_args=2, category=T)
+@function(
+    "_xlfn.REGEXEXTRACT",
+    T,
+    T,
+    "raw",
+    "raw",
+    min_args=2,
+    category=T,
+    status="partial",
+    note=_REGEX_NOTE,
+)
 def REGEXEXTRACT(
     ctx: Context, text: str, pattern: str, mode: Any = MISSING, case: Any = MISSING
 ) -> Any:
@@ -154,7 +173,18 @@ def _expand(replacement: str, compiled: re.Pattern[str], ctx: Context) -> Any:
     return parts
 
 
-@function("_xlfn.REGEXREPLACE", T, T, T, "raw", "raw", min_args=3, category=T)
+@function(
+    "_xlfn.REGEXREPLACE",
+    T,
+    T,
+    T,
+    "raw",
+    "raw",
+    min_args=3,
+    category=T,
+    status="partial",
+    note=_REGEX_NOTE,
+)
 def REGEXREPLACE(
     ctx: Context,
     text: str,

@@ -132,6 +132,9 @@ shows and its `ERROR.TYPE` (`ErrorValue.NA` is `#N/A`, 7; `ErrorValue("#CALC!", 
 Excel keeps the error `#N/A` and the text `"#N/A"` apart; test for an error with `isinstance(v,
 xlrecalc.ErrorValue)`, and `str(v)` gives its text.
 
+`NOW` and `TODAY` read the system's local time, once a calculation; `now=` (a `datetime`, on
+`load`, `Loader`, `recalculate` and `evaluate`) fixes the clock, so that a recalculation repeats.
+
 `load` takes a path or a binary stream; `save` and `recalculate` take paths, writing a temporary
 file beside the target and moving it into place. One workbook is used from one thread at a time.
 Every file is read as untrusted: nothing it names is run or fetched, and
@@ -191,12 +194,50 @@ function or form Excel computes and xlrecalc does not (a table reference, `CELL(
 union given to a function no capture shows reading one) raises `UnsupportedError`, and
 `Formula.unsupported` names those the formula's text shows before evaluating.
 
+## Conditional formats and SORT's order
+
+`ConditionalFormula` tells which cells a conditional format marks, from its rule as the file stores
+it. `parse` takes an expression rule's formula, `from_rule` a rule of any type a formula or a date
+decides, and `cfvo` a color scale's, data bar's or icon set's stop given by a formula:
+
+```python
+>>> import datetime as dt
+>>> rule = xlrecalc.ConditionalFormula.parse("=A1>100", sqref="A1:A3")
+>>> rule.applies_many(["A1", "A2", "A3"], {"A1": 50, "A2": 150, "A3": 101})
+[False, True, True]
+>>> text = xlrecalc.ConditionalFormula.from_rule(
+...     "containsText", ['NOT(ISERROR(SEARCH("ok",B1)))'], sqref="B1:B2", text="ok",
+...     operator="containsText")
+>>> text.applies_many(["B1", "B2"], {"B1": "all ok", "B2": "no"})
+[True, False]
+>>> today = xlrecalc.ConditionalFormula.from_rule(
+...     "timePeriod", ["FLOOR(C1,1)=TODAY()"], sqref="C1", time_period="today")
+>>> today.applies("C1", {"C1": 46355.5}, now=dt.datetime(2026, 11, 29, 9))
+True
+>>> xlrecalc.ConditionalFormula.cfvo("AVERAGE($B$1:$B$3)", sqref="C1:C3").value(
+...     {"B1": 1, "B2": 2, "B3": 6})
+3.0
+```
+
+A rule's formula reads the cells as `Formula` does, from values given as a mapping or a resolver.
+`sort_key` orders values as `SORT` does (numbers, then text by Excel's collation, then logicals,
+then errors), and `equal` is `=`'s equality, or with `rule="duplicates"` the one the duplicate
+values rule follows:
+
+```python
+>>> sorted([3.0, "b", True, "A", 1.0], key=xlrecalc.sort_key)
+[1.0, 3.0, 'A', 'b', True]
+>>> xlrecalc.equal("ss", "ß"), xlrecalc.equal(0.1 + 0.2, 0.3)
+(True, True)
+```
+
 ## What it computes, and what not yet
 
-- **Functions**: 496 of Excel's functions (15 of them partly): math, statistics,
-  logic, text, dates, lookup (`VLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`...), the
-  financial and bond functions, the database functions, complex numbers, Bessel functions,
-  unit conversion.
+- **Functions**: 496 of Excel's functions (18 of them partly): math, statistics,
+  logic, text, dates, lookup (`VLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`...), regular
+  expressions (`REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE`), information (`CELL`, with its
+  formatting kinds read from the file's styles, `FORMULATEXT`), the financial and bond
+  functions, the database functions, complex numbers, Bessel functions, unit conversion.
   The [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists every
   Excel function, whether it is computed, and the captured evidence for it.
 - **Evidence**: 126,417 formulas computed by Excel and compared with xlrecalc's results: 125,564
@@ -224,7 +265,9 @@ union given to a function no capture shows reading one) raises `UnsupportedError
 - **Not yet**: the functions the
   [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; arrays
   of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no capture shows
-  reading one; structured (table) references; `CELL`'s formatting kinds where the capture does not
+  reading one; structured (table) references; a regular-expression search whose estimated worst
+  case passes Excel's match limit (Excel gives `#VALUE!` past about 1,000,000 PCRE2 steps; the
+  estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not
   decide (a date format with a locale tag, a formula's prefix, a width under a default font other
   than Calibri 11); computed criteria in the database functions; inserting or deleting rows and
   columns. A formula xlrecalc cannot compute keeps the value the file holds, or is written with none

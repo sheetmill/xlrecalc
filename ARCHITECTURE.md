@@ -138,7 +138,7 @@ into text silently.
   legacy error is written as its text, a newer one as `#VALUE!`, `#GETTING_DATA` as `#N/A`), and
   from and to xlformat (`from_xlformat`, `err.to_xlformat()`) by the shape of the xlformat
   installed, which the requirement admits both of: by the text where its error is an enum of
-  texts (xlformat 0.12.0 and earlier), and by the pair where it is a pair. A value passed in
+  texts (its older releases), and by the pair where it is a pair. A value passed in
   (`wb.set(ref, value)`) that is an xlformat error becomes `ErrorValue`; a plain `str` stays text,
   as in Excel, where the text `"#N/A"` is not an error.
 - Diagnostics (which exception, which function was unsupported) are not stored on the value;

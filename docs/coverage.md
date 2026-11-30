@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-481 implemented, 15 partial, 27 absent.
+478 implemented, 18 partial, 27 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -406,9 +406,9 @@ platform.
 | `RATE` | financial | implemented | 208 | 202 | 6 | 1e-09 relative |  |
 | `RECEIVED` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
 | `REDUCE` | logical | implemented | 10 | 10 | 0 |  |  |
-| `REGEXEXTRACT` | text | implemented | 215 | 205 | 10 |  |  |
-| `REGEXREPLACE` | text | implemented | 64 | 62 | 2 |  |  |
-| `REGEXTEST` | text | implemented | 186 | 136 | 50 |  |  |
+| `REGEXEXTRACT` | text | partial | 215 | 205 | 10 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
+| `REGEXREPLACE` | text | partial | 64 | 62 | 2 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
+| `REGEXTEST` | text | partial | 186 | 136 | 50 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
 | `REGISTER.ID` | | absent | | | | | |
 | `REPLACE` | text | implemented | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | 1350 | 1350 | 0 |  |  |
