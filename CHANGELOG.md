@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   1.0 evaluator over the standard library's XML parser, values read as typed entries, and the
   first value only in a legacy formula outside an argument that takes an array, as Excel gives
   it there.
+- **Computed criteria in the database functions**: a formula under a name the database lacks is
+  evaluated for each record, its relative references moved to the record's row, and the record
+  matches where it gives TRUE. The 54 rows of `database_family` and `misc` that were listed as
+  known deviations for it now match Excel on both platforms. A criterion that reads a cell
+  outside the database and criteria ranges is still reported, so that a call's dependencies stay
+  its arguments.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

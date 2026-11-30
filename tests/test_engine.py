@@ -391,8 +391,8 @@ def test_linest_with_several_regressors_is_computed():
     assert not e.report.uncomputed
 
 
-def test_a_computed_database_criterion_is_reported_not_a_wrong_value():
-    """A formula under a name the database lacks is reported, not taken as matching nothing."""
+def test_a_computed_database_criterion_selects_what_its_written_twin_selects():
+    """A formula under a name the database lacks is evaluated per record: ``A2>3`` is ``>3``."""
     e = Engine()
     s = e.add_sheet("s")
     sheet = e.sheets[s]
@@ -408,9 +408,8 @@ def test_a_computed_database_criterion_is_reported_not_a_wrong_value():
     e.set_formula(s, 0, 6, 'DSUM(A1:B6,"V",D1:D2)')
     e.set_formula(s, 1, 6, 'DSUM(A1:B6,"V",E1:E2)')
     e.recalculate(full=True)
-    assert e.get(s, 1, 6) == 90.0
-    assert e.report.unsupported == {"a computed criterion": 1}
-    assert {str(c) for c in e.report.uncomputed} == {"s!G1"}
+    assert e.get(s, 0, 6) == e.get(s, 1, 6) == 90.0
+    assert not e.report.unsupported
 
 
 def test_a_name_in_another_workbook_is_reported_like_any_external_reference():
@@ -556,3 +555,26 @@ def test_stale_cells_are_evaluated_in_one_order_however_they_were_marked(
     engine.stale.add(nodes["B2" if first == "B1" else "B1"])
     engine.recalculate()
     assert computed == [nodes["B1"], nodes["B2"]]
+
+
+def _database(**extra: object) -> Engine:
+    """A database in A1:B4 (K: 1, 2, 3; V: 10, 20, 30) and a computed criterion in D1:D2."""
+    return cells(A1="K", B1="V", A2=1.0, A3=2.0, A4=3.0, B2=10.0, B3=20.0, B4=30.0, D1="Calc",
+                 **extra)  # fmt: skip
+
+
+def test_a_computed_criterion_moves_with_each_record():
+    e = _database(D2="=A2>1", F1='=DSUM(A1:B4,"V",D1:D2)')
+    report = e.recalculate()
+    assert value(e, "F1") == 50.0
+    assert not report.unsupported
+
+
+def test_a_computed_criterion_reading_outside_its_ranges_is_reported():
+    """Its moved references would be dependencies the call does not have: reported instead."""
+    e = _database(D2="=A2>H1", H1=1.0, F1='=DSUM(A1:B4,"V",D1:D2)')
+    report = e.recalculate()
+    assert report.unsupported[
+        "a computed criterion reading outside the database and criteria ranges"
+    ]
+    assert ("S", 1, 6) in report.uncomputed

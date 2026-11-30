@@ -8,8 +8,12 @@ lacks matches none. A text condition without an operator matches text that start
 is or reads as a number (3, ``"3"``, ``" 3"``, ``"=3.0"``) is the ``COUNTIF`` family's: the number
 and every text whose ``VALUE`` is that number, while ``"<>3"`` matches every record but the number
 (capture ``database_family``, rows ``*_number_text``).
-Conditions computed by a formula (a name the database lacks over a formula) are not supported:
-the formula is reported (``Report.unsupported``) and the file's value kept.
+A condition computed by a formula (a name the database lacks over a formula) is evaluated for
+each record, its relative references moved down by the record's offset from the first record, and
+a record matches where it gives TRUE (capture ``database_family``). It is computed only where
+every reference it makes, for every record, lies in the database or the criteria range, so that
+the call's dependencies are its arguments; otherwise, and for a result that is not a logical, the
+cell is reported (``Report.unsupported``) and the file's value kept.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ from xlrecalc._values import BLANK, ErrorValue, Ref
 
 VALUE, DIV0 = ErrorValue.VALUE, ErrorValue.DIV0
 DB = "database"
+_COMPUTED = "a computed criterion reading outside the database and criteria ranges is reported"
 
 
 def _key(v: Any) -> str | None:
@@ -52,6 +57,52 @@ def _by_row(ref: Ref) -> dict[int, dict[int, Any]]:
     for r, c, v in ref.cells():
         rows.setdefault(r, {})[c] = v
     return rows
+
+
+def _inside(spec: Any, row: int, col: int, boxes: list[Ref], ctx: Context) -> bool:
+    """Whether a reference the formula at (row, col) makes lies in one of ``boxes``."""
+    if spec.kind != "box" or spec.sheet is not None or None in (spec.r1, spec.c1):
+        return False
+    r1 = spec.r1.value + (0 if spec.r1.absolute else row)
+    c1 = spec.c1.value + (0 if spec.c1.absolute else col)
+    r2s, c2s = spec.r2 or spec.r1, spec.c2 or spec.c1
+    r2 = r2s.value + (0 if r2s.absolute else row)
+    c2 = c2s.value + (0 if c2s.absolute else col)
+    return any(
+        b.r1 <= min(r1, r2) and max(r1, r2) <= b.r2 and b.c1 <= min(c1, c2) and max(c1, c2) <= b.c2
+        for b in boxes
+    )
+
+
+def _computed(
+    db: Ref, crit: Ref, row: int, col: int, records: int, ctx: Context
+) -> Callable[[int], bool | ErrorValue] | ErrorValue:
+    """The test of the computed criterion at (row, col) of the sheet, by record offset.
+
+    Or the reported construct: a reference outside the database and criteria ranges.
+    """
+    engine: Any = ctx
+    template = engine.templates[engine.sheets[crit.sheet].templates.at(row, col)]
+    for k in (0, max(records - 1, 0)):
+        if not all(_inside(spec, row + k, col, [db, crit], ctx) for spec in template.refs):
+            return engine.unsupported(  # type: ignore[no-any-return]
+                "a computed criterion reading outside the database and criteria ranges"
+            )
+
+    def test(k: int) -> bool | ErrorValue:
+        saved = engine.sheet, engine.row, engine.col
+        engine.sheet, engine.row, engine.col = crit.sheet, row + k, col
+        try:
+            value = template.fn(engine, row + k, col)
+        finally:
+            engine.sheet, engine.row, engine.col = saved
+        if isinstance(value, Ref):
+            value = scalar(value, ctx)
+        if isinstance(value, bool):
+            return value
+        return engine.unsupported("a computed criterion giving no logical")  # type: ignore[no-any-return]
+
+    return test
 
 
 def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], int] | ErrorValue:
@@ -95,24 +146,56 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
         else:
             return VALUE
     wanted = conditions.pop(0, {})
-    rows: list[list[tuple[int, Callable[[Any], bool]] | None]] = []
+    columns = ctx.sheets[db.sheet].columns.values()  # type: ignore[attr-defined]
+    used = max((filled[-1] for filled in columns if filled), default=-1)
+    records = max(min(db.r2, used) - db.r1, 0)  # Excel tests records up to the last used row
+    rows: list[list[Any]] = []
     if len(conditions) < crit.rows - 1:
         rows.append([])  # a blank criteria row matches every record
     ctx.need_formulas(crit.sheet)  # type: ignore[attr-defined]  # a lazy load's formulas
     templates = ctx.sheets[crit.sheet].templates  # type: ignore[attr-defined]
     for r, crow in conditions.items():
-        tests: list[tuple[int, Callable[[Any], bool]] | None] = []
+        tests: list[Any] = []
         for c, value in crow.items():
             key = _key(wanted.get(c, BLANK))
             if key not in names and templates.at(crit.r1 + r, crit.c1 + c) is not None:
-                return ctx.unsupported("a computed criterion")  # type: ignore[attr-defined,no-any-return]
+                computed = _computed(db, crit, crit.r1 + r, crit.c1 + c, records, ctx)
+                if isinstance(computed, ErrorValue):
+                    return computed
+                tests.append(("computed", computed))
+                continue
             tests.append((names[key], _condition(value, ctx)) if key in names else None)
         rows.append(tests)
+    any_computed = any(t is not None and t[0] == "computed" for tests in rows for t in tests)
+    failed: list[ErrorValue] = []
 
-    def matches(record: dict[int, Any]) -> bool:
-        return any(
-            all(t is not None and t[1](record.get(t[0], BLANK)) for t in tests) for tests in rows
-        )
+    def holds(t: Any, record: dict[int, Any], k: int) -> bool:
+        if t is None:
+            return False
+        if t[0] == "computed":
+            got = t[1](k)
+            if isinstance(got, ErrorValue):
+                failed.append(got)
+                return False
+            return bool(got)
+        return bool(t[1](record.get(t[0], BLANK)))
+
+    def matches(record: dict[int, Any], k: int = 0) -> bool:
+        return any(all(holds(t, record, k) for t in tests) for tests in rows)
+
+    if any_computed:  # each record by its offset, blank ones too
+        values: list[Any] = []
+        blanks = 0
+        for k in range(records):
+            record = table.get(k + 1, {})
+            if matches(record, k):
+                if column is not None and column in record:
+                    values.append(record[column])
+                else:
+                    blanks += 1
+            if failed:
+                return failed[0]
+        return values, blanks
 
     values, blanks = [], 0
     for record in table.values():
@@ -124,9 +207,7 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
             else:
                 blanks += 1
     if matches({}):  # Excel counts blank records only up to the sheet's last used row
-        columns = ctx.sheets[db.sheet].columns.values()  # type: ignore[attr-defined]
-        used = max((filled[-1] for filled in columns if filled), default=-1)
-        blanks += max(min(db.r2, used) - db.r1 - len(table), 0)
+        blanks += max(records - len(table), 0)
     return values, blanks
 
 
@@ -149,7 +230,7 @@ def _database(
         "raw",
         "raw",
         status="partial",
-        note="computed criteria are not supported",
+        note=_COMPUTED,
         category=DB,
         ulps=ulps,
         ulps_reason=reason,
@@ -206,9 +287,6 @@ _database("DVAR", lambda v: _spread(v, True, False), "Sample variance.", 4, _VAR
 _database("DVARP", lambda v: _spread(v, False, False), "Population variance.", 4, _VARIANCE)
 _database("DSTDEV", lambda v: _spread(v, True, True), "Sample deviation.", 4, _VARIANCE)
 _database("DSTDEVP", lambda v: _spread(v, False, True), "Population deviation.", 4, _VARIANCE)
-
-
-_COMPUTED = "computed criteria are not supported"
 
 
 @function("DCOUNTA", "raw", "raw", "raw", status="partial", note=_COMPUTED, category=DB)

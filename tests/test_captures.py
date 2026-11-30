@@ -159,10 +159,6 @@ _RANDOM = (
     "a random result: RANDBETWEEN(1.5,2.5) is 2 or 3, two random draws compared, and RANDARRAY's"
     " draws with bounds that leave a range"
 )
-_COMPUTED_CRITERIA = (
-    "a computed criterion (a formula under a name the database lacks, evaluated for each "
-    "record) is not supported, and the cell is reported"
-)
 _REGEX_REPORTED = (
     "a PCRE2 construct with no faithful rewriting in Python's re (\\K, a look-behind of varying "
     "length, branch reset, recursion, \\p{...}, \\X): the cell is reported, not computed"
@@ -845,26 +841,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         )
     },
     **{
-        ("database_family", case): _COMPUTED_CRITERIA
-        for case in (
-            17,
-            18,
-            55,
-            56,
-            93,
-            131,
-            169,
-            207,
-            245,
-            94,
-            132,
-            170,
-            208,
-            246,
-            *range(1688, 1723),  # the number_text rows' computed criteria, GO to GS
-        )
-    },
-    **{
         ("database_family", case): _VARIANCE_NOISE
         for case in (
             203,
@@ -894,7 +870,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("finance", case): _VDB_EDGES for case in (903, 920)},
     **{("misc", case): _RANDOM for case in (183, 188)},
     **{("empty_args", case): _RANDOM for case in (1198, 1201, 1202, 1203)},
-    **{("misc", case): _COMPUTED_CRITERIA for case in (197, 222, 247, 272, 297)},
     **{
         ("statistics", case): _NORMAL_TAIL
         for case in (609, 610, 612, 613, 615, 616, 660, 661, 675, 676, 770)
