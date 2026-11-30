@@ -65,7 +65,16 @@ def numbers_equal(a: float, b: float, quirks: Quirks = Quirks.EXCEL) -> bool:
         return True
     if not quirks.comparison_rounding or a == 0 or b == 0:
         return False
+    if abs(a - b) > _APART * max(abs(a), abs(b)):  # too far apart to share 15 digits
+        return False
     return _fifteen(a) == _fifteen(b)
+
+
+_APART: Final = 2e-14
+"""Two numbers that round to one 15-digit decimal ``D`` lie within half a unit of its 15th digit
+each, ``10 ** (exponent - 14) / 2``, at most ``|x| * 1e-14 / 2``: so they differ by at most
+``max(|a|, |b|) * 1e-14``. A pair further apart than twice that is not equal, without the decimal
+rounding (``_fifteen``)."""
 
 
 def _fifteen(x: float) -> Decimal:
