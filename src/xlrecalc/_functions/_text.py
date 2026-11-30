@@ -708,3 +708,54 @@ def TEXTAFTER(
 ) -> Any:  # fmt: skip
     """The text after a delimiter."""
     return _before_after(ctx, (text, delimiter, instance, mode, end, missing), True)
+
+
+# BAHTTEXT ----------------------------------------------------------------------------------------
+
+_THAI_DIGITS = ("ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า")
+_THAI_PLACES = ("", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน")
+
+
+def _thai_group(n: int, after_higher: bool) -> str:
+    """Thai words for 0 to 999,999: a units 1 after higher digits is เอ็ด, a tens 1 สิบ, 2 ยี่สิบ."""
+    digits = str(n)
+    out = []
+    for i, ch in enumerate(digits):
+        d, place = int(ch), len(digits) - 1 - i
+        if d == 0:
+            continue
+        if place == 1:
+            out.append("สิบ" if d == 1 else "ยี่สิบ" if d == 2 else _THAI_DIGITS[d] + "สิบ")
+        elif place == 0 and d == 1 and (n > 9 or after_higher):
+            out.append("เอ็ด")
+        else:
+            out.append(_THAI_DIGITS[d] + _THAI_PLACES[place])
+    return "".join(out)
+
+
+def _thai_number(n: int) -> str:
+    """Thai words for a whole number, millions by ล้าน."""
+    groups = []
+    while n:
+        n, g = divmod(n, 1_000_000)
+        groups.append(g)
+    words = []
+    for k in range(len(groups) - 1, -1, -1):
+        g = groups[k]
+        part = _thai_group(g, k < len(groups) - 1 and any(groups[k + 1 :])) if g else ""
+        words.append(part + ("ล้าน" if k else ""))
+    return "".join(words)
+
+
+@function("BAHTTEXT", "number", category=T)
+def BAHTTEXT(ctx: Context, x: float) -> str | ErrorValue:
+    """A number in Thai words as baht and satang (capture ``bahttext_family``)."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    cents = int(Decimal(repr(abs(x))).quantize(Decimal("0.01"), ROUND_HALF_UP) * 100)
+    baht, satang = divmod(cents, 100)
+    if baht == 0 and satang == 0:
+        return "ศูนย์บาทถ้วน"
+    text = (_thai_number(baht) + "บาท") if baht else ""
+    text += (_thai_number(satang) + "สตางค์") if satang else "ถ้วน"
+    return ("ลบ" if x < 0 else "") + text

@@ -3865,6 +3865,7 @@ _EMPTY_ADDED += ("ACCRINT", "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD") 
 _EMPTY_ADDED += ("_XLFN.AGGREGATE", "_XLFN.PERCENTOF", "_XLFN.TRIMRANGE")  # aggregate_family
 _EMPTY_ADDED += ("_XLFN.REGEXTEST", "_XLFN.REGEXEXTRACT", "_XLFN.REGEXREPLACE")  # regex_family
 _EMPTY_ADDED += ("_XLFN.FILTERXML",)  # filterxml_family
+_EMPTY_ADDED += ("BAHTTEXT",)  # bahttext_family
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -6552,6 +6553,87 @@ def formulatext_at() -> list[Case]:
     ]
 
 
+def bahttext_family() -> list[Case]:
+    """BAHTTEXT over the places where Thai's spelling of a number changes."""
+    numbers = [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11,
+        12,
+        19,
+        20,
+        21,
+        22,
+        30,
+        99,
+        100,
+        101,
+        102,
+        110,
+        111,
+        120,
+        121,
+        200,
+        999,
+        1000,
+        1001,
+        1010,
+        1011,
+        1100,
+        10000,
+        10001,
+        100000,
+        1000000,
+        1000001,
+        1000010,
+        1000011,
+        1010000,
+        10000000,
+        11000000,
+        21000000,
+        100000000,
+        1000000000,
+        1000000000000,
+        1000001000000,
+        1234567.89,
+        0.5,
+        0.25,
+        0.01,
+        0.1,
+        0.11,
+        0.21,
+        0.99,
+        0.995,
+        0.994,
+        1.005,
+        1.5,
+        21.21,
+        101.01,
+        -1,
+        -0.5,
+        -1234.56,
+        1e15,
+        9.99999999999999e14,
+        123456789012.34,
+        0.004,
+        2.675,
+        1e-10,
+        99999999999999,
+        12345678901234.5,
+    ]
+    cases = [Case("bahttext", "BAHTTEXT({1})", (float(x),)) for x in numbers]
+    cases += [
+        Case("bahttext", 'BAHTTEXT("12")'), Case("bahttext", "BAHTTEXT(TRUE)"),
+        Case("bahttext", 'BAHTTEXT("x")'), Case("bahttext", "BAHTTEXT(#N/A)"),
+        Case("bahttext", "BAHTTEXT({1})", (None,)), Case("bahttext", "BAHTTEXT(1E16)"),
+        Case("bahttext", "LEN(BAHTTEXT(21))"), Case("bahttext", "BAHTTEXT({1,2})"),
+    ]  # fmt: skip
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6622,4 +6704,5 @@ SUITES = {
     "regex_family": Suite(regex_family, fixed=_REGEX_TABLE),
     "filterxml_family": Suite(filterxml_family),
     "formulatext_at": Suite(formulatext_at, fixed=_AT_TABLE),
+    "bahttext_family": Suite(bahttext_family),
 }

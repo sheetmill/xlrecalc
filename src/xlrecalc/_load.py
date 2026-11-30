@@ -77,6 +77,7 @@ _EMPTY_REFUSED: dict[str, tuple[int, ...]] = {
     "ATANH": (0,),
     "AVERAGEIF": (0, 2),
     "AVERAGEIFS": (0, 1),
+    "BAHTTEXT": (0,),
     "BIN2DEC": (0,),
     "CELL": (1,),
     "CHAR": (0,),

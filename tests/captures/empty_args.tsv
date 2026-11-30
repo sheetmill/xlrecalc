@@ -1210,12 +1210,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	4.805867278119607
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	1.0508868715171928
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.03110959028546878
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.2772894744380461
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.9019704436947462
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.3938232008176945
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.5951363814505077
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.45507089122121314
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1695,3 +1695,4 @@ empty_args	regexreplace	1679	_xlfn.REGEXREPLACE("aB1","b","x",,)	()	str	'aB1'
 empty_args	filterxml	1680	_xlfn.FILTERXML("<r><a>1</a></r>","//a")	()	e	#NAME?
 empty_args	filterxml	1681	_xlfn.FILTERXML(,"//a")	()	e	#NAME?
 empty_args	filterxml	1682	_xlfn.FILTERXML("<r><a>1</a></r>",)	()	e	#NAME?
+empty_args	bahttext	1683	BAHTTEXT(2)	()	str	'สองบาทถ้วน'

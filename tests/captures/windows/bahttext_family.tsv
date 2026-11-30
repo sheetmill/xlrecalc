@@ -1,0 +1,390 @@
+# suite: bahttext_family
+# generator: capture/suites.py:bahttext_family, capture/job.py
+# method: the job beside this file (bahttext_family.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "bahttext_family.xlsx": {
+#      "bytes": 5828,
+#      "sha256": "6304170b752785f649d61f909bb146e6ceaeb220cdc2d4a9cc7426ca30c3c257"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-170607-bahttext-family",
+#    "manifest_sha256": "3a5dbfc509d4284d4621efd8b88c847aa1190f31513098222ad959eaff37a272",
+#    "runner_version": "0.1.40"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+bahttext_family	bahttext	1	BAHTTEXT({1})	(0.0,)	str	'ศูนย์บาทถ้วน'
+bahttext_family	bahttext	2	BAHTTEXT({1})	(1.0,)	str	'หนึ่งบาทถ้วน'
+bahttext_family	bahttext	3	BAHTTEXT({1})	(2.0,)	str	'สองบาทถ้วน'
+bahttext_family	bahttext	4	BAHTTEXT({1})	(9.0,)	str	'เก้าบาทถ้วน'
+bahttext_family	bahttext	5	BAHTTEXT({1})	(10.0,)	str	'สิบบาทถ้วน'
+bahttext_family	bahttext	6	BAHTTEXT({1})	(11.0,)	str	'สิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	7	BAHTTEXT({1})	(12.0,)	str	'สิบสองบาทถ้วน'
+bahttext_family	bahttext	8	BAHTTEXT({1})	(19.0,)	str	'สิบเก้าบาทถ้วน'
+bahttext_family	bahttext	9	BAHTTEXT({1})	(20.0,)	str	'ยี่สิบบาทถ้วน'
+bahttext_family	bahttext	10	BAHTTEXT({1})	(21.0,)	str	'ยี่สิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	11	BAHTTEXT({1})	(22.0,)	str	'ยี่สิบสองบาทถ้วน'
+bahttext_family	bahttext	12	BAHTTEXT({1})	(30.0,)	str	'สามสิบบาทถ้วน'
+bahttext_family	bahttext	13	BAHTTEXT({1})	(99.0,)	str	'เก้าสิบเก้าบาทถ้วน'
+bahttext_family	bahttext	14	BAHTTEXT({1})	(100.0,)	str	'หนึ่งร้อยบาทถ้วน'
+bahttext_family	bahttext	15	BAHTTEXT({1})	(101.0,)	str	'หนึ่งร้อยเอ็ดบาทถ้วน'
+bahttext_family	bahttext	16	BAHTTEXT({1})	(102.0,)	str	'หนึ่งร้อยสองบาทถ้วน'
+bahttext_family	bahttext	17	BAHTTEXT({1})	(110.0,)	str	'หนึ่งร้อยสิบบาทถ้วน'
+bahttext_family	bahttext	18	BAHTTEXT({1})	(111.0,)	str	'หนึ่งร้อยสิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	19	BAHTTEXT({1})	(120.0,)	str	'หนึ่งร้อยยี่สิบบาทถ้วน'
+bahttext_family	bahttext	20	BAHTTEXT({1})	(121.0,)	str	'หนึ่งร้อยยี่สิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	21	BAHTTEXT({1})	(200.0,)	str	'สองร้อยบาทถ้วน'
+bahttext_family	bahttext	22	BAHTTEXT({1})	(999.0,)	str	'เก้าร้อยเก้าสิบเก้าบาทถ้วน'
+bahttext_family	bahttext	23	BAHTTEXT({1})	(1000.0,)	str	'หนึ่งพันบาทถ้วน'
+bahttext_family	bahttext	24	BAHTTEXT({1})	(1001.0,)	str	'หนึ่งพันเอ็ดบาทถ้วน'
+bahttext_family	bahttext	25	BAHTTEXT({1})	(1010.0,)	str	'หนึ่งพันสิบบาทถ้วน'
+bahttext_family	bahttext	26	BAHTTEXT({1})	(1011.0,)	str	'หนึ่งพันสิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	27	BAHTTEXT({1})	(1100.0,)	str	'หนึ่งพันหนึ่งร้อยบาทถ้วน'
+bahttext_family	bahttext	28	BAHTTEXT({1})	(10000.0,)	str	'หนึ่งหมื่นบาทถ้วน'
+bahttext_family	bahttext	29	BAHTTEXT({1})	(10001.0,)	str	'หนึ่งหมื่นเอ็ดบาทถ้วน'
+bahttext_family	bahttext	30	BAHTTEXT({1})	(100000.0,)	str	'หนึ่งแสนบาทถ้วน'
+bahttext_family	bahttext	31	BAHTTEXT({1})	(1000000.0,)	str	'หนึ่งล้านบาทถ้วน'
+bahttext_family	bahttext	32	BAHTTEXT({1})	(1000001.0,)	str	'หนึ่งล้านเอ็ดบาทถ้วน'
+bahttext_family	bahttext	33	BAHTTEXT({1})	(1000010.0,)	str	'หนึ่งล้านสิบบาทถ้วน'
+bahttext_family	bahttext	34	BAHTTEXT({1})	(1000011.0,)	str	'หนึ่งล้านสิบเอ็ดบาทถ้วน'
+bahttext_family	bahttext	35	BAHTTEXT({1})	(1010000.0,)	str	'หนึ่งล้านหนึ่งหมื่นบาทถ้วน'
+bahttext_family	bahttext	36	BAHTTEXT({1})	(10000000.0,)	str	'สิบล้านบาทถ้วน'
+bahttext_family	bahttext	37	BAHTTEXT({1})	(11000000.0,)	str	'สิบเอ็ดล้านบาทถ้วน'
+bahttext_family	bahttext	38	BAHTTEXT({1})	(21000000.0,)	str	'ยี่สิบเอ็ดล้านบาทถ้วน'
+bahttext_family	bahttext	39	BAHTTEXT({1})	(100000000.0,)	str	'หนึ่งร้อยล้านบาทถ้วน'
+bahttext_family	bahttext	40	BAHTTEXT({1})	(1000000000.0,)	str	'หนึ่งพันล้านบาทถ้วน'
+bahttext_family	bahttext	41	BAHTTEXT({1})	(1000000000000.0,)	str	'หนึ่งล้านล้านบาทถ้วน'
+bahttext_family	bahttext	42	BAHTTEXT({1})	(1000001000000.0,)	str	'หนึ่งล้านเอ็ดล้านบาทถ้วน'
+bahttext_family	bahttext	43	BAHTTEXT({1})	(1234567.89,)	str	'หนึ่งล้านสองแสนสามหมื่นสี่พันห้าร้อยหกสิบเจ็ดบาทแปดสิบเก้าสตางค์'
+bahttext_family	bahttext	44	BAHTTEXT({1})	(0.5,)	str	'ห้าสิบสตางค์'
+bahttext_family	bahttext	45	BAHTTEXT({1})	(0.25,)	str	'ยี่สิบห้าสตางค์'
+bahttext_family	bahttext	46	BAHTTEXT({1})	(0.01,)	str	'หนึ่งสตางค์'
+bahttext_family	bahttext	47	BAHTTEXT({1})	(0.1,)	str	'สิบสตางค์'
+bahttext_family	bahttext	48	BAHTTEXT({1})	(0.11,)	str	'สิบเอ็ดสตางค์'
+bahttext_family	bahttext	49	BAHTTEXT({1})	(0.21,)	str	'ยี่สิบเอ็ดสตางค์'
+bahttext_family	bahttext	50	BAHTTEXT({1})	(0.99,)	str	'เก้าสิบเก้าสตางค์'
+bahttext_family	bahttext	51	BAHTTEXT({1})	(0.995,)	str	'หนึ่งบาทถ้วน'
+bahttext_family	bahttext	52	BAHTTEXT({1})	(0.994,)	str	'เก้าสิบเก้าสตางค์'
+bahttext_family	bahttext	53	BAHTTEXT({1})	(1.005,)	str	'หนึ่งบาทหนึ่งสตางค์'
+bahttext_family	bahttext	54	BAHTTEXT({1})	(1.5,)	str	'หนึ่งบาทห้าสิบสตางค์'
+bahttext_family	bahttext	55	BAHTTEXT({1})	(21.21,)	str	'ยี่สิบเอ็ดบาทยี่สิบเอ็ดสตางค์'
+bahttext_family	bahttext	56	BAHTTEXT({1})	(101.01,)	str	'หนึ่งร้อยเอ็ดบาทหนึ่งสตางค์'
+bahttext_family	bahttext	57	BAHTTEXT({1})	(-1.0,)	str	'ลบหนึ่งบาทถ้วน'
+bahttext_family	bahttext	58	BAHTTEXT({1})	(-0.5,)	str	'ลบห้าสิบสตางค์'
+bahttext_family	bahttext	59	BAHTTEXT({1})	(-1234.56,)	str	'ลบหนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบหกสตางค์'
+bahttext_family	bahttext	60	BAHTTEXT({1})	(1000000000000000.0,)	str	'หนึ่งพันล้านล้านบาทถ้วน'
+bahttext_family	bahttext	61	BAHTTEXT({1})	(999999999999999.0,)	str	'เก้าร้อยเก้าสิบเก้าล้านเก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้าล้านเก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้าบาทถ้วน'
+bahttext_family	bahttext	62	BAHTTEXT({1})	(123456789012.34,)	str	'หนึ่งแสนสองหมื่นสามพันสี่ร้อยห้าสิบหกล้านเจ็ดแสนแปดหมื่นเก้าพันสิบสองบาทสามสิบสี่สตางค์'
+bahttext_family	bahttext	63	BAHTTEXT({1})	(0.004,)	str	'ศูนย์บาทถ้วน'
+bahttext_family	bahttext	64	BAHTTEXT({1})	(2.675,)	str	'สองบาทหกสิบแปดสตางค์'
+bahttext_family	bahttext	65	BAHTTEXT({1})	(1e-10,)	str	'ศูนย์บาทถ้วน'
+bahttext_family	bahttext	66	BAHTTEXT({1})	(99999999999999.0,)	str	'เก้าสิบเก้าล้านเก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้าล้านเก้าแสนเก้าหมื่นเก้าพันเก้าร้อยเก้าสิบเก้าบาทถ้วน'
+bahttext_family	bahttext	67	BAHTTEXT({1})	(12345678901234.5,)	str	'สิบสองล้านสามแสนสี่หมื่นห้าพันหกร้อยเจ็ดสิบแปดล้านเก้าแสนหนึ่งพันสองร้อยสามสิบสี่บาทห้าสิบสตางค์'
+bahttext_family	bahttext	68	BAHTTEXT("12")	()	str	'สิบสองบาทถ้วน'
+bahttext_family	bahttext	69	BAHTTEXT(TRUE)	()	str	'หนึ่งบาทถ้วน'
+bahttext_family	bahttext	70	BAHTTEXT("x")	()	e	#VALUE!
+bahttext_family	bahttext	71	BAHTTEXT(#N/A)	()	e	#N/A
+bahttext_family	bahttext	72	BAHTTEXT({1})	(None,)	str	'ศูนย์บาทถ้วน'
+bahttext_family	bahttext	73	BAHTTEXT(1E16)	()	str	'หนึ่งหมื่นล้านล้านบาทถ้วน'
+bahttext_family	bahttext	74	LEN(BAHTTEXT(21))	()	n	17.0
+bahttext_family	bahttext	75	BAHTTEXT({1,2})	()	str	'หนึ่งบาทถ้วน'

@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-480 implemented, 15 partial, 28 absent.
+481 implemented, 15 partial, 27 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -44,7 +44,7 @@ platform.
 | `AVERAGEA` | statistical | implemented | 42 | 42 | 0 |  |  |
 | `AVERAGEIF` | math | implemented | 89 | 89 | 0 |  |  |
 | `AVERAGEIFS` | math | implemented | 102 | 102 | 0 |  |  |
-| `BAHTTEXT` | | absent | | | | | |
+| `BAHTTEXT` | text | implemented | 77 | 77 | 0 |  |  |
 | `BASE` | math | implemented | 306 | 306 | 0 |  |  |
 | `BESSELI` | engineering | implemented | 1287 | 1287 | 0 |  |  |
 | `BESSELJ` | engineering | implemented | 1366 | 1366 | 0 | 8 ulps |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 725 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 726 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 664 | 0 |  |  |
+| `IFERROR` | logical | implemented | 678 | 665 | 0 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -295,7 +295,7 @@ platform.
 | `LCM` | math | implemented | 214 | 214 | 0 |  |  |
 | `LEFT` | text | implemented | 37 | 37 | 0 |  |  |
 | `LEFTB` | text | implemented | 92 | 92 | 0 |  |  |
-| `LEN` | text | implemented | 431 | 431 | 0 |  |  |
+| `LEN` | text | implemented | 432 | 432 | 0 |  |  |
 | `LENB` | text | implemented | 29 | 29 | 0 |  |  |
 | `LET` | logical | implemented | 63 | 62 | 1 |  |  |
 | `LINEST` | statistical | implemented | 1249 | 1232 | 17 | 4 ulps, 5e-14 relative |  |
