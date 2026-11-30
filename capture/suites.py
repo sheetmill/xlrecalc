@@ -6684,7 +6684,7 @@ def regex_limit() -> list[Case]:
         add(Case("xlookup", f'_xlfn.XLOOKUP("^(a+)+$",{text},"found","none",3)'))
     for n in (10, 20, 30, 40, 60, 100):
         add(Case("polynomial", test("^a*a*a*a*a*$", n)))
-    for n in (67, 68):  # PCRE2 10.48 counts 971,636 and 1,028,791 match steps
+    for n in (67, 68):  # 971,636 and 1,028,791 PCRE2 steps (capture/pcre2_steps.txt)
         add(Case("polynomial", test("^a*a*a*a*a*$", n)))
     return cases
 

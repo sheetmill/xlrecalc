@@ -1,0 +1,34 @@
+# The match steps PCRE2 needs for the rows of capture regex_limit either side of Excel's limit:
+#     pcre2test capture/pcre2_steps.txt
+# prints each row's "Minimum match limit". Excel gives a value for the first of each pair and
+# #VALUE! for the second (the polynomial pattern: 60 and 67 a value, 68 and 100 #VALUE!).
+
+/^(a+)+$/utf,ucp
+    aaaaaaaaaaaaaaaaaab\=find_limits
+
+/^(a+)+$/utf,ucp
+    aaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^(a|aa)+$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^(a|aa)+$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^(\w+\s?)*$/utf,ucp
+    word word word word word !\=find_limits
+
+/^(\w+\s?)*$/utf,ucp
+    word word word word word word word !\=find_limits
+
+/^a*a*a*a*a*$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^a*a*a*a*a*$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^a*a*a*a*a*$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
+
+/^a*a*a*a*a*$/utf,ucp
+    aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\=find_limits
