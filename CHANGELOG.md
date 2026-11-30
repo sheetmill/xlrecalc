@@ -42,6 +42,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the `AGGREGATE` rows of `row_heights`, `unions` and `three_d`. `TRIMRANGE` gives a reference,
   as `ROWS`, `INDEX` and `ISREF` read it; its file form `_xlfn.TRIMRANGE` only, not the trim
   operators.
+- **`REGEXTEST`, `REGEXEXTRACT` and `REGEXREPLACE`, and `XLOOKUP` and `XMATCH`'s regular-expression
+  match mode (3)**, on the new `regex_family` capture (386 rows, Excel for Mac and Excel for
+  Windows, which agree): Excel's patterns are PCRE2's with Unicode classes on, rewritten for
+  Python's `re`, and every row matches but 14 whose patterns use a construct `re` has no
+  faithful rewriting for (`\K`, branch reset, recursion, `\p{...}`, `\X`, a look-behind of
+  varying length): those cells are reported, not computed. The lookups' two rows of `modern`
+  in that mode now match. A pattern that backtracks without bound is not stopped as PCRE2's
+  match limit stops it in Excel.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.

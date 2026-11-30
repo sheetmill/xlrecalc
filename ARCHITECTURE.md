@@ -1148,10 +1148,19 @@ Behavior that is not the obvious reading, each from its capture:
   `parentheses`) are reported unsupported, since styles are not read.
 - `N` takes a range's top-left cell and an array element by element; `LOOKUP` has its vector and
   array forms and extends a result range past its end (capture `n_lookup`).
+- Regular expressions (capture `regex_family`): Excel's are PCRE2's with Unicode classes on
+  (`\d` takes `٣`, `\w` `é`, `\s` a no-break space), which Python's `re` gives for text patterns.
+  `_regex.translate` rewrites, in one pass, the syntax `re` spells differently (`\h`, `\v`,
+  `\R`, `\N`, `\z`, `\Z`, `\Q...\E`, `\x{...}`, POSIX classes, PCRE2's group names, a leading
+  `(?-i)`) and refuses what it has no faithful rewriting for (`\K`, `\p{...}`, `\X`, branch
+  reset, recursion, a look-behind of varying length, flags set inside the pattern): such a call
+  is reported, never guessed. `re` has no match limit where PCRE2 has one, so a pattern that
+  backtracks without bound runs as long as `re` takes (§12).
 - The newer and criteria functions (capture `modern`): `AVERAGEIF`, `AVERAGEIFS`, `MAXIFS` and
   `MINIFS` walk non-blank cells (§7.7); `LARGE` rounds `k` up and `SMALL` rounds it down; `IFS`
-  and `SWITCH` evaluate only what they take; `XLOOKUP` and `XMATCH` take every search mode and the
-  match modes but regular expressions (mode 3, reported). `XLOOKUP`'s result is a reference, so
+  and `SWITCH` evaluate only what they take; `XLOOKUP` and `XMATCH` take every search mode and
+  match mode, regular expressions (mode 3) searched case-sensitively in each cell's text with a
+  linear search only (capture `regex_family`). `XLOOKUP`'s result is a reference, so
   `XLOOKUP(...):A9` is a range. Their next-smaller and next-larger searches order numbers, text,
   logicals and a blank key last; a blank key finds a blank cell.
 
@@ -1668,6 +1677,7 @@ way), errors are one by their text, and a blank is never a duplicate. Tests:
 |---|---|
 | callbacks | what is not Excel's own computation (custom functions, database connections, outside providers) is a callback the caller supplies, never something the engine reaches for; registration per workbook or engine, not process-wide; a rule for a file naming a function not installed. Their API is settled before any function that needs one is built |
 | numpy | optional extra, never required |
+| a regular expression's match limit | PCRE2 stops a search past its match limit, and Excel shows an error; `re` has none. Leaning: capture where Excel stops for a few backtracking patterns, then bound the search the same way (a step count through a pure-Python matcher for patterns that can backtrack), rather than a time limit |
 
 ## 13. Roadmap
 
@@ -1682,7 +1692,7 @@ In this order: an order, not a promise or a date.
 3. Arrays of references (`N(OFFSET(Z1,{0;1},0))`), which QUIRKS.md lists as not computed, on
    the `Areas` value unions use (§7.3), with a capture of their own.
 4. The functions still absent, by family, each family's captures first, one by one; those with large questions of their
-   own (regular expressions, `GETPIVOTDATA`, `FORECAST.ETS`) only if tractable.
+   own (`GETPIVOTDATA`, `FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable.
    `docs/coverage.md` lists what exists.
 5. A live openpyxl adapter: `xlrecalc.from_openpyxl(workbook)` would build an engine from an
    in-memory openpyxl `Workbook` through its public API only (`iter_rows`, `cell.value` and

@@ -173,8 +173,11 @@ not). An empty argument is `#N/A`.
 - A formula set through the API that reads a cycle in a workbook whose cached values are trusted, before
   any evaluation has reached the cycle, is computed from the cycle's cached value; Excel gives 0 (capture
   `circular_cached`). Once evaluation has met the cycle, the formula is 0, as in Excel.
-- `XLOOKUP` and `XMATCH` with the regular-expression match mode (3) are not computed, and are
-  reported.
+- Regular expressions (capture `regex_family`): a pattern using a PCRE2 construct Python's `re`
+  has no faithful rewriting for (`\K`, a look-behind of varying length, branch reset `(?|`,
+  recursion `(?R)`, a Unicode property `\p{...}`, `\X`, flags set inside the pattern) is not
+  computed, and the cell is reported (14 rows). A pattern that backtracks without bound runs as
+  long as `re` takes, where Excel stops at PCRE2's match limit (ARCHITECTURE.md §12).
 - A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions` (both platforms), `modern`
   and `info_family` show Excel reading it; a function given a union that no capture shows is not
   computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).

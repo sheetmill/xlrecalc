@@ -106,6 +106,10 @@ def test_the_windows_modern_row_counts_the_macs_deviations():
     text = (ROOT / "CAPTURING.md").read_text(encoding="utf-8")
     row = next(line for line in text.splitlines() if "`tests/captures/windows/modern.tsv`" in line)
     stated = re.search(r"every row but the (\w+) listed as its deviations on the Mac", row)
-    assert stated is not None
     listed = sum(1 for suite, _ in KNOWN_DEVIATIONS if suite == "modern")
-    assert stated[1] == words[listed]
+    if listed == 0:
+        assert stated is None
+        assert "The package, computing for Windows, gives every row (" in row
+    else:
+        assert stated is not None
+        assert stated[1] == words[listed]

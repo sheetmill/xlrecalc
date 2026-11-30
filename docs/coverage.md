@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-474 implemented, 17 partial, 32 absent.
+479 implemented, 15 partial, 29 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -73,7 +73,7 @@ platform.
 | `CEILING.MATH` | math | implemented | 247 | 247 | 0 |  |  |
 | `CEILING.PRECISE` | math | implemented | 306 | 306 | 0 |  |  |
 | `CELL` | information | partial | 6 | 5 | 1 |  | the kinds that depend on formatting are unsupported: styles are not read |
-| `CHAR` | text | implemented | 1173 | 1173 | 0 |  |  |
+| `CHAR` | text | implemented | 1195 | 1195 | 0 |  |  |
 | `CHIDIST` | statistical | implemented | 16 | 16 | 0 | 1e-14 relative |  |
 | `CHIINV` | statistical | implemented | 34 | 30 | 4 | 1e-14 relative |  |
 | `CHISQ.DIST` | statistical | implemented | 198 | 198 | 0 | 1e-12 relative |  |
@@ -88,7 +88,7 @@ platform.
 | `CLEAN` | text | implemented | 539 | 539 | 0 |  |  |
 | `CODE` | text | implemented | 418 | 418 | 0 |  |  |
 | `COLUMN` | lookup and reference | implemented | 9 | 9 | 0 |  |  |
-| `COLUMNS` | lookup and reference | implemented | 75 | 75 | 0 |  |  |
+| `COLUMNS` | lookup and reference | implemented | 115 | 115 | 0 |  |  |
 | `COMBIN` | math | implemented | 290 | 290 | 0 | 4 ulps |  |
 | `COMBINA` | math | implemented | 209 | 209 | 0 | 4 ulps |  |
 | `COMPLEX` | engineering | implemented | 385 | 385 | 0 |  |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 741 | 722 | 2 |  |  |
+| `ERROR.TYPE` | information | implemented | 741 | 725 | 2 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -235,7 +235,7 @@ platform.
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 678 | 661 | 0 |  |  |
+| `IFERROR` | logical | implemented | 678 | 664 | 0 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -406,9 +406,9 @@ platform.
 | `RATE` | financial | implemented | 208 | 202 | 6 | 1e-09 relative |  |
 | `RECEIVED` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
 | `REDUCE` | logical | implemented | 10 | 10 | 0 |  |  |
-| `REGEXEXTRACT` | | absent | | | | | |
-| `REGEXREPLACE` | | absent | | | | | |
-| `REGEXTEST` | | absent | | | | | |
+| `REGEXEXTRACT` | text | implemented | 211 | 204 | 7 |  |  |
+| `REGEXREPLACE` | text | implemented | 58 | 58 | 0 |  |  |
+| `REGEXTEST` | text | implemented | 114 | 107 | 7 |  |  |
 | `REGISTER.ID` | | absent | | | | | |
 | `REPLACE` | text | implemented | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | 1350 | 1350 | 0 |  |  |
@@ -420,7 +420,7 @@ platform.
 | `ROUNDDOWN` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | 14 | 14 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | 99 | 99 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | 139 | 139 | 0 |  |  |
 | `RRI` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `RTD` | | absent | | | | | |
@@ -485,7 +485,7 @@ platform.
 | `TEXT` | text | implemented | 1173 | 1173 | 0 |  |  |
 | `TEXTAFTER` | text | implemented | 2448 | 2448 | 0 |  |  |
 | `TEXTBEFORE` | text | implemented | 2448 | 2448 | 0 |  |  |
-| `TEXTJOIN` | text | implemented | 85 | 85 | 0 |  |  |
+| `TEXTJOIN` | text | implemented | 126 | 126 | 0 |  |  |
 | `TEXTSPLIT` | text | implemented | 78 | 78 | 0 |  |  |
 | `TIME` | date and time | implemented | 551 | 551 | 0 |  |  |
 | `TIMEVALUE` | date and time | implemented | 128 | 128 | 0 |  |  |
@@ -529,8 +529,8 @@ platform.
 | `WRAPCOLS` | lookup and reference | implemented | 20 | 20 | 0 |  |  |
 | `WRAPROWS` | lookup and reference | implemented | 35 | 35 | 0 |  |  |
 | `XIRR` | financial | implemented | 707 | 667 | 40 |  |  |
-| `XLOOKUP` | lookup and reference | partial | 347 | 346 | 1 |  | the regular-expression match mode is not implemented |
-| `XMATCH` | lookup and reference | partial | 489 | 488 | 1 |  | the regular-expression match mode is not implemented |
+| `XLOOKUP` | lookup and reference | implemented | 365 | 365 | 0 |  |  |
+| `XMATCH` | lookup and reference | implemented | 497 | 497 | 0 |  |  |
 | `XNPV` | financial | implemented | 32 | 32 | 0 |  |  |
 | `XOR` | logical | implemented | 130 | 130 | 0 |  |  |
 | `YEAR` | date and time | implemented | 38 | 38 | 0 |  |  |

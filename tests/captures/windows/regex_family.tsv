@@ -1,0 +1,701 @@
+# suite: regex_family
+# generator: capture/suites.py:regex_family, capture/job.py
+# method: the job beside this file (regex_family.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "regex_family.xlsx": {
+#      "bytes": 9123,
+#      "sha256": "b5bce17059ef8d8a533ffadc32de694891b9fbd20d0b09dd5601f4cfaaa73b57"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-160123-regex-family",
+#    "manifest_sha256": "82bf1b24671764e6958edffa7b3717326585c3d4c64d88c5b2f1c30e18cd2f29",
+#    "runner_version": "0.1.40"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+regex_family	regextest	1	_xlfn.REGEXTEST("abc","b")	()	b	True
+regex_family	regexextract	2	_xlfn.REGEXEXTRACT("abc","b")	()	str	'b'
+regex_family	regextest	3	_xlfn.REGEXTEST("abc","^b")	()	b	False
+regex_family	regexextract	4	_xlfn.REGEXEXTRACT("abc","^b")	()	e	#N/A
+regex_family	regextest	5	_xlfn.REGEXTEST("abc","c$")	()	b	True
+regex_family	regexextract	6	_xlfn.REGEXEXTRACT("abc","c$")	()	str	'c'
+regex_family	regextest	7	_xlfn.REGEXTEST("ABC","b")	()	b	False
+regex_family	regexextract	8	_xlfn.REGEXEXTRACT("ABC","b")	()	e	#N/A
+regex_family	regextest	9	_xlfn.REGEXTEST("abc","")	()	b	True
+regex_family	regexextract	10	_xlfn.REGEXEXTRACT("abc","")	()	str	''
+regex_family	regextest	11	_xlfn.REGEXTEST("","^$")	()	b	True
+regex_family	regexextract	12	_xlfn.REGEXEXTRACT("","^$")	()	str	''
+regex_family	regextest	13	_xlfn.REGEXTEST("","a*")	()	b	True
+regex_family	regexextract	14	_xlfn.REGEXEXTRACT("","a*")	()	str	''
+regex_family	regextest	15	_xlfn.REGEXTEST("a1b2","\d")	()	b	True
+regex_family	regexextract	16	_xlfn.REGEXEXTRACT("a1b2","\d")	()	str	'1'
+regex_family	regextest	17	_xlfn.REGEXTEST("abc","\d")	()	b	False
+regex_family	regexextract	18	_xlfn.REGEXEXTRACT("abc","\d")	()	e	#N/A
+regex_family	regextest	19	_xlfn.REGEXTEST("é","\w")	()	b	True
+regex_family	regexextract	20	_xlfn.REGEXEXTRACT("é","\w")	()	str	'é'
+regex_family	regextest	21	_xlfn.REGEXTEST("ß","\w")	()	b	True
+regex_family	regexextract	22	_xlfn.REGEXEXTRACT("ß","\w")	()	str	'ß'
+regex_family	regextest	23	_xlfn.REGEXTEST("٣","\d")	()	b	True
+regex_family	regexextract	24	_xlfn.REGEXEXTRACT("٣","\d")	()	str	'٣'
+regex_family	regextest	25	_xlfn.REGEXTEST("x y","\s")	()	b	True
+regex_family	regexextract	26	_xlfn.REGEXEXTRACT("x y","\s")	()	str	' '
+regex_family	regextest	27	_xlfn.REGEXTEST("x y","\s")	()	b	True
+regex_family	regexextract	28	_xlfn.REGEXEXTRACT("x y","\s")	()	str	'\xa0'
+regex_family	regextest	29	_xlfn.REGEXTEST("x　y","\s")	()	b	True
+regex_family	regexextract	30	_xlfn.REGEXEXTRACT("x　y","\s")	()	str	'\u3000'
+regex_family	regextest	31	_xlfn.REGEXTEST("ab","\bb")	()	b	False
+regex_family	regexextract	32	_xlfn.REGEXEXTRACT("ab","\bb")	()	e	#N/A
+regex_family	regextest	33	_xlfn.REGEXTEST("a b","\bb")	()	b	True
+regex_family	regexextract	34	_xlfn.REGEXEXTRACT("a b","\bb")	()	str	'b'
+regex_family	regextest	35	_xlfn.REGEXTEST("é b","\b\w")	()	b	True
+regex_family	regexextract	36	_xlfn.REGEXEXTRACT("é b","\b\w")	()	str	'é'
+regex_family	regextest	37	_xlfn.REGEXTEST("Straße","(?i)STRASSE")	()	b	False
+regex_family	regexextract	38	_xlfn.REGEXEXTRACT("Straße","(?i)STRASSE")	()	e	#N/A
+regex_family	regextest	39	_xlfn.REGEXTEST("ǅ","(?i)ǆ")	()	b	True
+regex_family	regexextract	40	_xlfn.REGEXEXTRACT("ǅ","(?i)ǆ")	()	str	'ǅ'
+regex_family	regextest	41	_xlfn.REGEXTEST("K","(?i)K")	()	b	True
+regex_family	regexextract	42	_xlfn.REGEXEXTRACT("K","(?i)K")	()	str	'K'
+regex_family	regextest	43	_xlfn.REGEXTEST("abc","[[:alpha:]]")	()	b	True
+regex_family	regexextract	44	_xlfn.REGEXEXTRACT("abc","[[:alpha:]]")	()	str	'a'
+regex_family	regextest	45	_xlfn.REGEXTEST("123","^[[:digit:]]+$")	()	b	True
+regex_family	regexextract	46	_xlfn.REGEXEXTRACT("123","^[[:digit:]]+$")	()	str	'123'
+regex_family	regextest	47	_xlfn.REGEXTEST("a"&CHAR(9)&"b","\h")	()	b	True
+regex_family	regexextract	48	_xlfn.REGEXEXTRACT("a"&CHAR(9)&"b","\h")	()	str	'\t'
+regex_family	regextest	49	_xlfn.REGEXTEST("a"&CHAR(9)&"b","\t")	()	b	True
+regex_family	regexextract	50	_xlfn.REGEXEXTRACT("a"&CHAR(9)&"b","\t")	()	str	'\t'
+regex_family	regextest	51	_xlfn.REGEXTEST("abc","a\Kb")	()	b	True
+regex_family	regexextract	52	_xlfn.REGEXEXTRACT("abc","a\Kb")	()	str	'b'
+regex_family	regextest	53	_xlfn.REGEXTEST("a.b","\Q.\E")	()	b	True
+regex_family	regexextract	54	_xlfn.REGEXEXTRACT("a.b","\Q.\E")	()	str	'.'
+regex_family	regextest	55	_xlfn.REGEXTEST("abc","\Aabc\z")	()	b	True
+regex_family	regexextract	56	_xlfn.REGEXEXTRACT("abc","\Aabc\z")	()	str	'abc'
+regex_family	regextest	57	_xlfn.REGEXTEST("abc","abc\Z")	()	b	True
+regex_family	regexextract	58	_xlfn.REGEXEXTRACT("abc","abc\Z")	()	str	'abc'
+regex_family	regextest	59	_xlfn.REGEXTEST("aaa","(?>a+)a")	()	b	False
+regex_family	regexextract	60	_xlfn.REGEXEXTRACT("aaa","(?>a+)a")	()	e	#N/A
+regex_family	regextest	61	_xlfn.REGEXTEST("aaa","a++a")	()	b	False
+regex_family	regexextract	62	_xlfn.REGEXEXTRACT("aaa","a++a")	()	e	#N/A
+regex_family	regextest	63	_xlfn.REGEXTEST("aaa","a+?")	()	b	True
+regex_family	regexextract	64	_xlfn.REGEXEXTRACT("aaa","a+?")	()	str	'a'
+regex_family	regextest	65	_xlfn.REGEXTEST("xbcx","(?<=a|bc)x")	()	b	True
+regex_family	regexextract	66	_xlfn.REGEXEXTRACT("xbcx","(?<=a|bc)x")	()	str	'x'
+regex_family	regextest	67	_xlfn.REGEXTEST("ax","(?<=a)x")	()	b	True
+regex_family	regexextract	68	_xlfn.REGEXEXTRACT("ax","(?<=a)x")	()	str	'x'
+regex_family	regextest	69	_xlfn.REGEXTEST("abab","(ab)\1")	()	b	True
+regex_family	regexextract	70	_xlfn.REGEXEXTRACT("abab","(ab)\1")	()	str	'abab'
+regex_family	regextest	71	_xlfn.REGEXTEST("abab","(?<n>ab)\k<n>")	()	b	True
+regex_family	regexextract	72	_xlfn.REGEXEXTRACT("abab","(?<n>ab)\k<n>")	()	str	'abab'
+regex_family	regextest	73	_xlfn.REGEXTEST("abab","(?P<n>ab)(?P=n)")	()	b	True
+regex_family	regexextract	74	_xlfn.REGEXEXTRACT("abab","(?P<n>ab)(?P=n)")	()	str	'abab'
+regex_family	regextest	75	_xlfn.REGEXTEST("abab","(?'n'ab)\k'n'")	()	b	True
+regex_family	regexextract	76	_xlfn.REGEXEXTRACT("abab","(?'n'ab)\k'n'")	()	str	'abab'
+regex_family	regextest	77	_xlfn.REGEXTEST("ab","(?|(a)|(b))\1")	()	b	False
+regex_family	regexextract	78	_xlfn.REGEXEXTRACT("ab","(?|(a)|(b))\1")	()	e	#N/A
+regex_family	regextest	79	_xlfn.REGEXTEST("(a(b))","\((?:[^()]|(?R))*\)")	()	b	True
+regex_family	regexextract	80	_xlfn.REGEXEXTRACT("(a(b))","\((?:[^()]|(?R))*\)")	()	str	'(a(b))'
+regex_family	regextest	81	_xlfn.REGEXTEST("ab","(a)?(?(1)b|c)")	()	b	True
+regex_family	regexextract	82	_xlfn.REGEXEXTRACT("ab","(a)?(?(1)b|c)")	()	str	'ab'
+regex_family	regextest	83	_xlfn.REGEXTEST("cb","(a)?(?(1)b|c)")	()	b	True
+regex_family	regexextract	84	_xlfn.REGEXEXTRACT("cb","(a)?(?(1)b|c)")	()	str	'c'
+regex_family	regextest	85	_xlfn.REGEXTEST("ABC","(?i)abc")	()	b	True
+regex_family	regexextract	86	_xlfn.REGEXEXTRACT("ABC","(?i)abc")	()	str	'ABC'
+regex_family	regextest	87	_xlfn.REGEXTEST("abc","(?x) a b c ")	()	b	True
+regex_family	regexextract	88	_xlfn.REGEXEXTRACT("abc","(?x) a b c ")	()	str	'abc'
+regex_family	regextest	89	_xlfn.REGEXTEST("aéz","\p{L}+")	()	b	True
+regex_family	regexextract	90	_xlfn.REGEXEXTRACT("aéz","\p{L}+")	()	str	'aéz'
+regex_family	regextest	91	_xlfn.REGEXTEST("aBc","\p{Lu}")	()	b	True
+regex_family	regexextract	92	_xlfn.REGEXEXTRACT("aBc","\p{Lu}")	()	str	'B'
+regex_family	regextest	93	_xlfn.REGEXTEST("é","^\X$")	()	b	True
+regex_family	regexextract	94	_xlfn.REGEXEXTRACT("é","^\X$")	()	str	'é'
+regex_family	regextest	95	_xlfn.REGEXTEST("😀","^.$")	()	b	True
+regex_family	regexextract	96	_xlfn.REGEXEXTRACT("😀","^.$")	()	str	'😀'
+regex_family	regextest	97	_xlfn.REGEXTEST("😀","^..$")	()	b	False
+regex_family	regexextract	98	_xlfn.REGEXEXTRACT("😀","^..$")	()	e	#N/A
+regex_family	regextest	99	_xlfn.REGEXTEST("aaa","a{,2}")	()	b	True
+regex_family	regexextract	100	_xlfn.REGEXEXTRACT("aaa","a{,2}")	()	str	'aa'
+regex_family	regextest	101	_xlfn.REGEXTEST("aa","^a{2}$")	()	b	False
+regex_family	regexextract	102	_xlfn.REGEXEXTRACT("aa","^a{2}$")	()	e	#N/A
+regex_family	regextest	103	_xlfn.REGEXTEST("abc","(")	()	e	#VALUE!
+regex_family	regexextract	104	_xlfn.REGEXEXTRACT("abc","(")	()	e	#VALUE!
+regex_family	regextest	105	_xlfn.REGEXTEST("abc","[a")	()	e	#VALUE!
+regex_family	regexextract	106	_xlfn.REGEXEXTRACT("abc","[a")	()	e	#VALUE!
+regex_family	regextest	107	_xlfn.REGEXTEST("abc","*a")	()	e	#VALUE!
+regex_family	regexextract	108	_xlfn.REGEXEXTRACT("abc","*a")	()	e	#VALUE!
+regex_family	regextest	109	_xlfn.REGEXTEST("abc","a{2,1}")	()	e	#VALUE!
+regex_family	regexextract	110	_xlfn.REGEXEXTRACT("abc","a{2,1}")	()	e	#VALUE!
+regex_family	regextest	111	_xlfn.REGEXTEST("abc","\")	()	e	#VALUE!
+regex_family	regexextract	112	_xlfn.REGEXEXTRACT("abc","\")	()	e	#VALUE!
+regex_family	regextest	113	_xlfn.REGEXTEST("a+b","a\+b")	()	b	True
+regex_family	regexextract	114	_xlfn.REGEXEXTRACT("a+b","a\+b")	()	str	'a+b'
+regex_family	regextest	115	_xlfn.REGEXTEST("abc","[^a]")	()	b	True
+regex_family	regexextract	116	_xlfn.REGEXEXTRACT("abc","[^a]")	()	str	'b'
+regex_family	regextest	117	_xlfn.REGEXTEST("a-b","[a\-z]")	()	b	True
+regex_family	regexextract	118	_xlfn.REGEXEXTRACT("a-b","[a\-z]")	()	str	'a'
+regex_family	regextest	119	_xlfn.REGEXTEST("abc","a|")	()	b	True
+regex_family	regexextract	120	_xlfn.REGEXEXTRACT("abc","a|")	()	str	'a'
+regex_family	regextest	121	_xlfn.REGEXTEST("Ab","[a-z]")	()	b	True
+regex_family	regexextract	122	_xlfn.REGEXEXTRACT("Ab","[a-z]")	()	str	'b'
+regex_family	regextest	123	_xlfn.REGEXTEST("abc","(?-i)ABC")	()	b	False
+regex_family	regexextract	124	_xlfn.REGEXEXTRACT("abc","(?-i)ABC")	()	e	#N/A
+regex_family	regextest	125	_xlfn.REGEXTEST("abc","\x61")	()	b	True
+regex_family	regexextract	126	_xlfn.REGEXEXTRACT("abc","\x61")	()	str	'a'
+regex_family	regextest	127	_xlfn.REGEXTEST("abc","\x{62}")	()	b	False
+regex_family	regexextract	128	_xlfn.REGEXEXTRACT("abc","\x{62}")	()	e	#N/A
+regex_family	regextest	129	_xlfn.REGEXTEST("abc","\o{143}")	()	e	#VALUE!
+regex_family	regexextract	130	_xlfn.REGEXEXTRACT("abc","\o{143}")	()	e	#VALUE!
+regex_family	regextest	131	_xlfn.REGEXTEST("abc","\cA")	()	b	False
+regex_family	regexextract	132	_xlfn.REGEXEXTRACT("abc","\cA")	()	e	#N/A
+regex_family	regextest	133	_xlfn.REGEXTEST("abc","\N")	()	b	True
+regex_family	regexextract	134	_xlfn.REGEXEXTRACT("abc","\N")	()	str	'a'
+regex_family	regextest	135	_xlfn.REGEXTEST("abc","a(?#note)b")	()	b	True
+regex_family	regexextract	136	_xlfn.REGEXEXTRACT("abc","a(?#note)b")	()	str	'ab'
+regex_family	regextest	137	_xlfn.REGEXTEST("abc","(*UCP)\w")	()	b	True
+regex_family	regexextract	138	_xlfn.REGEXEXTRACT("abc","(*UCP)\w")	()	str	'a'
+regex_family	regextest	139	_xlfn.REGEXTEST("aB","(?i:b)")	()	b	True
+regex_family	regexextract	140	_xlfn.REGEXEXTRACT("aB","(?i:b)")	()	str	'B'
+regex_family	regextest	141	_xlfn.REGEXTEST("ab","a(?=b)")	()	b	True
+regex_family	regexextract	142	_xlfn.REGEXEXTRACT("ab","a(?=b)")	()	str	'a'
+regex_family	regextest	143	_xlfn.REGEXTEST("ac","a(?!b)")	()	b	True
+regex_family	regexextract	144	_xlfn.REGEXEXTRACT("ac","a(?!b)")	()	str	'a'
+regex_family	regextest	145	_xlfn.REGEXTEST("1,234","^\d{1,3}(,\d{3})*$")	()	b	False
+regex_family	regexextract	146	_xlfn.REGEXEXTRACT("1,234","^\d{1,3}(,\d{3})*$")	()	e	#N/A
+regex_family	regextest	147	_xlfn.REGEXTEST("a"&CHAR(10)&"b","a.b")	()	b	False
+regex_family	regextest	148	_xlfn.REGEXTEST("a"&CHAR(10)&"b","(?s)a.b")	()	b	True
+regex_family	regextest	149	_xlfn.REGEXTEST("a"&CHAR(10)&"b","^b")	()	b	False
+regex_family	regextest	150	_xlfn.REGEXTEST("a"&CHAR(10)&"b","(?m)^b")	()	b	True
+regex_family	regextest	151	_xlfn.REGEXTEST("a"&CHAR(10)&"b","a$")	()	b	False
+regex_family	regextest	152	_xlfn.REGEXTEST("a"&CHAR(13)&""&CHAR(10)&"b","a\Rb")	()	b	True
+regex_family	regextest	153	_xlfn.REGEXTEST("a"&CHAR(10)&"b","a\vb")	()	b	True
+regex_family	regextest	154	_xlfn.REGEXTEST("a"&CHAR(10)&"b","a\nb")	()	b	True
+regex_family	regextest	155	_xlfn.REGEXTEST("ABC","b",0)	()	b	False
+regex_family	regexextract	156	_xlfn.REGEXEXTRACT("ABC","b",0,0)	()	e	#N/A
+regex_family	regexreplace	157	_xlfn.REGEXREPLACE("ABC","b","x",0,0)	()	str	'ABC'
+regex_family	regextest	158	_xlfn.REGEXTEST("ABC","b",1)	()	b	True
+regex_family	regexextract	159	_xlfn.REGEXEXTRACT("ABC","b",0,1)	()	str	'B'
+regex_family	regexreplace	160	_xlfn.REGEXREPLACE("ABC","b","x",0,1)	()	str	'AxC'
+regex_family	regextest	161	_xlfn.REGEXTEST("ABC","b",2)	()	e	#VALUE!
+regex_family	regexextract	162	_xlfn.REGEXEXTRACT("ABC","b",0,2)	()	e	#VALUE!
+regex_family	regexreplace	163	_xlfn.REGEXREPLACE("ABC","b","x",0,2)	()	e	#VALUE!
+regex_family	regextest	164	_xlfn.REGEXTEST("ABC","b",TRUE)	()	b	True
+regex_family	regexextract	165	_xlfn.REGEXEXTRACT("ABC","b",0,TRUE)	()	str	'B'
+regex_family	regexreplace	166	_xlfn.REGEXREPLACE("ABC","b","x",0,TRUE)	()	str	'AxC'
+regex_family	regextest	167	_xlfn.REGEXTEST("ABC","b","x")	()	e	#VALUE!
+regex_family	regexextract	168	_xlfn.REGEXEXTRACT("ABC","b",0,"x")	()	e	#VALUE!
+regex_family	regexreplace	169	_xlfn.REGEXREPLACE("ABC","b","x",0,"x")	()	e	#VALUE!
+regex_family	regextest	170	_xlfn.REGEXTEST("ABC","b",-1)	()	e	#VALUE!
+regex_family	regexextract	171	_xlfn.REGEXEXTRACT("ABC","b",0,-1)	()	e	#VALUE!
+regex_family	regexreplace	172	_xlfn.REGEXREPLACE("ABC","b","x",0,-1)	()	e	#VALUE!
+regex_family	regextest	173	_xlfn.REGEXTEST("ABC","b",1.5)	()	b	True
+regex_family	regexextract	174	_xlfn.REGEXEXTRACT("ABC","b",0,1.5)	()	str	'B'
+regex_family	regexreplace	175	_xlfn.REGEXREPLACE("ABC","b","x",0,1.5)	()	str	'AxC'
+regex_family	regextest	176	_xlfn.REGEXTEST("ABC","b",)	()	b	False
+regex_family	regexextract	177	_xlfn.REGEXEXTRACT("ABC","b",0,)	()	e	#N/A
+regex_family	regexreplace	178	_xlfn.REGEXREPLACE("ABC","b","x",0,)	()	str	'ABC'
+regex_family	regextest	179	_xlfn.REGEXTEST(123,"\d")	()	b	True
+regex_family	regextest	180	_xlfn.REGEXTEST(TRUE,"\d")	()	b	False
+regex_family	regextest	181	_xlfn.REGEXTEST(1.5,"\d")	()	b	True
+regex_family	regextest	182	_xlfn.REGEXTEST(#N/A,"\d")	()	e	#N/A
+regex_family	regextest	183	_xlfn.REGEXTEST({"a","b"},"\d")	()	b	False
+regex_family	regextest	184	_xlfn.REGEXTEST(A1:A2,"\d")	()	e	#VALUE!
+regex_family	regextest	185	_xlfn.REGEXTEST("","\d")	()	b	False
+regex_family	regextest	186	_xlfn.REGEXTEST("a",#DIV/0!)	()	e	#DIV/0!
+regex_family	regextest	187	_xlfn.REGEXTEST("a",1)	()	b	False
+regex_family	regexextract	188	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",0))	()	n	1.0
+regex_family	regexextract	189	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",0))	()	n	1.0
+regex_family	regexextract	190	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",0))	()	str	'1'
+regex_family	regexextract	191	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",0))	()	n	1.0
+regex_family	regexextract	192	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",0))	()	n	1.0
+regex_family	regexextract	193	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",0))	()	str	'a1'
+regex_family	regexextract	194	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",0))	()	e	#N/A
+regex_family	regexextract	195	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",0))	()	e	#N/A
+regex_family	regexextract	196	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",0))	()	e	#N/A
+regex_family	regexextract	197	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",0))	()	n	1.0
+regex_family	regexextract	198	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",0))	()	n	1.0
+regex_family	regexextract	199	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",0))	()	str	'a1'
+regex_family	regexextract	200	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",0))	()	n	1.0
+regex_family	regexextract	201	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",0))	()	n	1.0
+regex_family	regexextract	202	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",0))	()	str	'a'
+regex_family	regexextract	203	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",1))	()	n	3.0
+regex_family	regexextract	204	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",1))	()	n	1.0
+regex_family	regexextract	205	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",1))	()	str	'1|22|333'
+regex_family	regexextract	206	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1))	()	n	3.0
+regex_family	regexextract	207	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1))	()	n	1.0
+regex_family	regexextract	208	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1))	()	str	'a1|b22|c333'
+regex_family	regexextract	209	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",1))	()	e	#N/A
+regex_family	regexextract	210	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",1))	()	e	#N/A
+regex_family	regexextract	211	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",1))	()	e	#N/A
+regex_family	regexextract	212	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1))	()	n	3.0
+regex_family	regexextract	213	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1))	()	n	1.0
+regex_family	regexextract	214	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1))	()	str	'a1|b2|c3'
+regex_family	regexextract	215	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1))	()	n	2.0
+regex_family	regexextract	216	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1))	()	n	1.0
+regex_family	regexextract	217	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1))	()	str	'a|b'
+regex_family	regexextract	218	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",2))	()	e	#VALUE!
+regex_family	regexextract	219	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",2))	()	e	#VALUE!
+regex_family	regexextract	220	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",2))	()	e	#VALUE!
+regex_family	regexextract	221	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",2))	()	n	2.0
+regex_family	regexextract	222	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",2))	()	n	1.0
+regex_family	regexextract	223	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",2))	()	str	'a|1'
+regex_family	regexextract	224	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",2))	()	e	#VALUE!
+regex_family	regexextract	225	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",2))	()	e	#VALUE!
+regex_family	regexextract	226	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",2))	()	e	#VALUE!
+regex_family	regexextract	227	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",2))	()	n	2.0
+regex_family	regexextract	228	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",2))	()	n	1.0
+regex_family	regexextract	229	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",2))	()	str	'a|1'
+regex_family	regexextract	230	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",2))	()	n	2.0
+regex_family	regexextract	231	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",2))	()	n	1.0
+regex_family	regexextract	232	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",2))	()	e	#N/A
+regex_family	regexextract	233	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",3))	()	e	#VALUE!
+regex_family	regexextract	234	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",3))	()	e	#VALUE!
+regex_family	regexextract	235	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",3))	()	e	#VALUE!
+regex_family	regexextract	236	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",3))	()	e	#VALUE!
+regex_family	regexextract	237	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",3))	()	e	#VALUE!
+regex_family	regexextract	238	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",3))	()	e	#VALUE!
+regex_family	regexextract	239	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",3))	()	e	#VALUE!
+regex_family	regexextract	240	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",3))	()	e	#VALUE!
+regex_family	regexextract	241	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",3))	()	e	#VALUE!
+regex_family	regexextract	242	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",3))	()	e	#VALUE!
+regex_family	regexextract	243	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",3))	()	e	#VALUE!
+regex_family	regexextract	244	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",3))	()	e	#VALUE!
+regex_family	regexextract	245	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",3))	()	e	#VALUE!
+regex_family	regexextract	246	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",3))	()	e	#VALUE!
+regex_family	regexextract	247	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",3))	()	e	#VALUE!
+regex_family	regexextract	248	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",-1))	()	e	#VALUE!
+regex_family	regexextract	249	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",-1))	()	e	#VALUE!
+regex_family	regexextract	250	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",-1))	()	e	#VALUE!
+regex_family	regexextract	251	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",-1))	()	e	#VALUE!
+regex_family	regexextract	252	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",-1))	()	e	#VALUE!
+regex_family	regexextract	253	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",-1))	()	e	#VALUE!
+regex_family	regexextract	254	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",-1))	()	e	#VALUE!
+regex_family	regexextract	255	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",-1))	()	e	#VALUE!
+regex_family	regexextract	256	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",-1))	()	e	#VALUE!
+regex_family	regexextract	257	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",-1))	()	e	#VALUE!
+regex_family	regexextract	258	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",-1))	()	e	#VALUE!
+regex_family	regexextract	259	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",-1))	()	e	#VALUE!
+regex_family	regexextract	260	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",-1))	()	e	#VALUE!
+regex_family	regexextract	261	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",-1))	()	e	#VALUE!
+regex_family	regexextract	262	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",-1))	()	e	#VALUE!
+regex_family	regexextract	263	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",1.5))	()	n	3.0
+regex_family	regexextract	264	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",1.5))	()	n	1.0
+regex_family	regexextract	265	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",1.5))	()	str	'1|22|333'
+regex_family	regexextract	266	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1.5))	()	n	3.0
+regex_family	regexextract	267	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1.5))	()	n	1.0
+regex_family	regexextract	268	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",1.5))	()	str	'a1|b22|c333'
+regex_family	regexextract	269	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",1.5))	()	e	#N/A
+regex_family	regexextract	270	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",1.5))	()	e	#N/A
+regex_family	regexextract	271	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",1.5))	()	e	#N/A
+regex_family	regexextract	272	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1.5))	()	n	3.0
+regex_family	regexextract	273	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1.5))	()	n	1.0
+regex_family	regexextract	274	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",1.5))	()	str	'a1|b2|c3'
+regex_family	regexextract	275	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1.5))	()	n	2.0
+regex_family	regexextract	276	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1.5))	()	n	1.0
+regex_family	regexextract	277	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",1.5))	()	str	'a|b'
+regex_family	regexextract	278	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",))	()	n	1.0
+regex_family	regexextract	279	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+",))	()	n	1.0
+regex_family	regexextract	280	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+",))	()	str	'1'
+regex_family	regexextract	281	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",))	()	n	1.0
+regex_family	regexextract	282	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",))	()	n	1.0
+regex_family	regexextract	283	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)",))	()	str	'a1'
+regex_family	regexextract	284	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x",))	()	e	#N/A
+regex_family	regexextract	285	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x",))	()	e	#N/A
+regex_family	regexextract	286	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x",))	()	e	#N/A
+regex_family	regexextract	287	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",))	()	n	1.0
+regex_family	regexextract	288	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",))	()	n	1.0
+regex_family	regexextract	289	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)",))	()	str	'a1'
+regex_family	regexextract	290	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",))	()	n	1.0
+regex_family	regexextract	291	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",))	()	n	1.0
+regex_family	regexextract	292	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)",))	()	str	'a'
+regex_family	regexextract	293	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","\d+","1"))	()	n	3.0
+regex_family	regexextract	294	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","\d+","1"))	()	n	1.0
+regex_family	regexextract	295	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","\d+","1"))	()	str	'1|22|333'
+regex_family	regexextract	296	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)","1"))	()	n	3.0
+regex_family	regexextract	297	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)","1"))	()	n	1.0
+regex_family	regexextract	298	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","([a-z])(\d+)","1"))	()	str	'a1|b22|c333'
+regex_family	regexextract	299	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","x","1"))	()	e	#N/A
+regex_family	regexextract	300	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","x","1"))	()	e	#N/A
+regex_family	regexextract	301	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","x","1"))	()	e	#N/A
+regex_family	regexextract	302	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)","1"))	()	n	3.0
+regex_family	regexextract	303	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)","1"))	()	n	1.0
+regex_family	regexextract	304	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(?<l>[a-z])(?<d>\d)","1"))	()	str	'a1|b2|c3'
+regex_family	regexextract	305	COLUMNS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)","1"))	()	n	2.0
+regex_family	regexextract	306	ROWS(_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)","1"))	()	n	1.0
+regex_family	regexextract	307	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("a1b22c333","(a)|(b)","1"))	()	str	'a|b'
+regex_family	regexextract	308	_xlfn.REGEXEXTRACT("abc","(x)?b",2)	()	e	#N/A
+regex_family	regexextract	309	_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("abc","(x)?b",2))	()	e	#N/A
+regex_family	regexreplace	310	_xlfn.REGEXREPLACE("a1b2c3","\d","#",0)	()	str	'a#b#c#'
+regex_family	regexreplace	311	_xlfn.REGEXREPLACE("a1b2c3","\d","#",1)	()	str	'a#b2c3'
+regex_family	regexreplace	312	_xlfn.REGEXREPLACE("a1b2c3","\d","#",2)	()	str	'a1b#c3'
+regex_family	regexreplace	313	_xlfn.REGEXREPLACE("a1b2c3","\d","#",3)	()	str	'a1b2c#'
+regex_family	regexreplace	314	_xlfn.REGEXREPLACE("a1b2c3","\d","#",-1)	()	str	'a1b2c#'
+regex_family	regexreplace	315	_xlfn.REGEXREPLACE("a1b2c3","\d","#",-2)	()	str	'a1b#c3'
+regex_family	regexreplace	316	_xlfn.REGEXREPLACE("a1b2c3","\d","#",-3)	()	str	'a#b2c3'
+regex_family	regexreplace	317	_xlfn.REGEXREPLACE("a1b2c3","\d","#",5)	()	str	'a1b2c3'
+regex_family	regexreplace	318	_xlfn.REGEXREPLACE("a1b2c3","\d","#",1.5)	()	str	'a#b2c3'
+regex_family	regexreplace	319	_xlfn.REGEXREPLACE("a1b2c3","\d","#",)	()	str	'a#b#c#'
+regex_family	regexreplace	320	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$1")	()	str	'ab'
+regex_family	regexreplace	321	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$0")	()	str	'a1b2'
+regex_family	regexreplace	322	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","${1}")	()	e	#VALUE!
+regex_family	regexreplace	323	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$$")	()	str	'$$'
+regex_family	regexreplace	324	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","\1")	()	str	'ab'
+regex_family	regexreplace	325	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$10")	()	e	#VALUE!
+regex_family	regexreplace	326	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","${n}")	()	str	'ab'
+regex_family	regexreplace	327	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$&")	()	str	'a1b2'
+regex_family	regexreplace	328	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$2$1")	()	str	'1a2b'
+regex_family	regexreplace	329	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$")	()	e	#VALUE!
+regex_family	regexreplace	330	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","x$9")	()	e	#VALUE!
+regex_family	regexreplace	331	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","${0}")	()	e	#VALUE!
+regex_family	regexreplace	332	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","\$1")	()	str	'$1$1'
+regex_family	regexreplace	333	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$+")	()	e	#VALUE!
+regex_family	regexreplace	334	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$_")	()	str	'a1b2a1b2'
+regex_family	regexreplace	335	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","${n}!")	()	str	'a!b!'
+regex_family	regexreplace	336	_xlfn.REGEXREPLACE("abc","","-")	()	str	'-a-b-c-'
+regex_family	regexreplace	337	_xlfn.REGEXREPLACE("abc","x*","-")	()	str	'-a-b-c-'
+regex_family	regexreplace	338	_xlfn.REGEXREPLACE("aaa","a","")	()	str	''
+regex_family	regexreplace	339	_xlfn.REGEXREPLACE("ABC","b","x")	()	str	'ABC'
+regex_family	regexreplace	340	_xlfn.REGEXREPLACE("abc","(","x")	()	e	#VALUE!
+regex_family	regexreplace	341	_xlfn.REGEXREPLACE("é","\w","x")	()	str	'x'
+regex_family	regexreplace	342	_xlfn.REGEXREPLACE("😀b",".","x")	()	str	'xx'
+regex_family	regexreplace	343	_xlfn.REGEXREPLACE("abc","(?<=a)","|")	()	str	'a|bc'
+regex_family	xlookup_regex	344	_xlfn.XLOOKUP("^b",DA1:DA6,DB1:DB6,"none",3)	()	str	'none'
+regex_family	xlookup_regex	345	_xlfn.XLOOKUP("^B",DA1:DA6,DB1:DB6,"none",3)	()	n	2.0
+regex_family	xlookup_regex	346	_xlfn.XLOOKUP("\d+$",DA1:DA6,DB1:DB6,"none",3)	()	n	3.0
+regex_family	xlookup_regex	347	_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3)	()	n	1.0
+regex_family	xlookup_regex	348	_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,-1)	()	n	4.0
+regex_family	xlookup_regex	349	_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,2)	()	e	#VALUE!
+regex_family	xlookup_regex	350	_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,-2)	()	e	#VALUE!
+regex_family	xlookup_regex	351	_xlfn.XLOOKUP("x.y",DA1:DA6,DB1:DB6,"none",3)	()	n	5.0
+regex_family	xlookup_regex	352	_xlfn.XLOOKUP("^x\.y$",DA1:DA6,DB1:DB6,"none",3)	()	n	5.0
+regex_family	xlookup_regex	353	_xlfn.XLOOKUP("zzz",DA1:DA6,DB1:DB6,"none",3)	()	str	'none'
+regex_family	xlookup_regex	354	_xlfn.XLOOKUP("zzz",DA1:DA6,DB1:DB6,,3)	()	e	#N/A
+regex_family	xlookup_regex	355	_xlfn.XLOOKUP("(",DA1:DA6,DB1:DB6,"none",3)	()	e	#VALUE!
+regex_family	xlookup_regex	356	_xlfn.XLOOKUP("",DA1:DA6,DB1:DB6,"none",3)	()	n	1.0
+regex_family	xlookup_regex	357	_xlfn.XLOOKUP("^$",DA1:DA6,DB1:DB6,"none",3)	()	str	'none'
+regex_family	xlookup_regex	358	_xlfn.XLOOKUP(1,DB1:DB6,DA1:DA6,"none",3)	()	str	'apple'
+regex_family	xlookup_regex	359	_xlfn.XLOOKUP("^[0-9]$",DB1:DB6,DA1:DA6,"none",3)	()	str	'apple'
+regex_family	xlookup_regex	360	_xlfn.XLOOKUP("(?i)^banana$",DA1:DA6,DB1:DB6,"none",3,-1)	()	n	6.0
+regex_family	xlookup_regex	361	_xlfn.XLOOKUP("ANANA",DA1:DA6,DB1:DB6,"none",3)	()	n	6.0
+regex_family	xlookup_regex	362	_xlfn.XMATCH("^b",DA1:DA6,3)	()	e	#N/A
+regex_family	xlookup_regex	363	_xlfn.XMATCH("an",DA1:DA6,3,-1)	()	n	2.0
+regex_family	xlookup_regex	364	_xlfn.XMATCH("\d",DA1:DA6,3)	()	n	3.0
+regex_family	xlookup_regex	365	_xlfn.XMATCH("q",DA1:DA6,3)	()	e	#N/A
+regex_family	xlookup_regex	366	_xlfn.XMATCH("[",DA1:DA6,3)	()	e	#VALUE!
+regex_family	xlookup_regex	367	_xlfn.XMATCH({"^a","^d"},DA1:DA6,3)	()	n	1.0
+regex_family	xlookup_regex	368	_xlfn.XMATCH("e$",DA1:DA6,3,2)	()	e	#VALUE!
+regex_family	xlookup_regex	369	_xlfn.XMATCH(TRUE,DA1:DA6,3)	()	e	#N/A
+regex_family	regextest	370	_xlfn.REGEXTEST("aa","^a"&CHAR(123)&"2"&CHAR(125)&"$")	()	b	True
+regex_family	regextest	371	_xlfn.REGEXTEST("1,234","^\d"&CHAR(123)&"1,3"&CHAR(125)&"(,\d"&CHAR(123)&"3"&CHAR(125)&")*$")	()	b	True
+regex_family	regextest	372	_xlfn.REGEXTEST("abc","\x"&CHAR(123)&"62"&CHAR(125)&"")	()	b	True
+regex_family	regextest	373	_xlfn.REGEXTEST("abc","\o"&CHAR(123)&"143"&CHAR(125)&"")	()	b	True
+regex_family	regextest	374	_xlfn.REGEXTEST("😀","\x"&CHAR(123)&"1F600"&CHAR(125)&"")	()	b	True
+regex_family	regextest	375	_xlfn.REGEXTEST("aaa","^a"&CHAR(123)&"2,"&CHAR(125)&"$")	()	b	True
+regex_family	regextest	376	_xlfn.REGEXTEST("a"&CHAR(123)&"2"&CHAR(125)&"","a\"&CHAR(123)&"2"&CHAR(125)&"")	()	b	True
+regex_family	regextest	377	_xlfn.REGEXTEST("abc","\x6")	()	b	False
+regex_family	regextest	378	_xlfn.REGEXTEST("abc","\x")	()	e	#VALUE!
+regex_family	regextest	379	_xlfn.REGEXTEST("abc","\xZ")	()	e	#VALUE!
+regex_family	regexreplace	380	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$"&CHAR(123)&"1"&CHAR(125)&"")	()	str	'ab'
+regex_family	regexreplace	381	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$"&CHAR(123)&"0"&CHAR(125)&"")	()	str	'a1b2'
+regex_family	regexreplace	382	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$"&CHAR(123)&"2"&CHAR(125)&"$"&CHAR(123)&"n"&CHAR(125)&"")	()	str	'1a2b'
+regex_family	regexreplace	383	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$a")	()	e	#VALUE!
+regex_family	regexreplace	384	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","\n")	()	str	'\n\n'
+regex_family	regexreplace	385	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","\a")	()	str	'_x0007__x0007_'
+regex_family	regexreplace	386	_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\d)","$9")	()	e	#VALUE!

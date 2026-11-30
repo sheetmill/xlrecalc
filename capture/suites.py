@@ -3863,6 +3863,7 @@ _EMPTY_ADDED += (
 )  # bonds_more
 _EMPTY_ADDED += ("ACCRINT", "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD")  # bonds_more
 _EMPTY_ADDED += ("_XLFN.AGGREGATE", "_XLFN.PERCENTOF", "_XLFN.TRIMRANGE")  # aggregate_family
+_EMPTY_ADDED += ("_XLFN.REGEXTEST", "_XLFN.REGEXEXTRACT", "_XLFN.REGEXREPLACE")  # regex_family
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -3909,6 +3910,9 @@ _EMPTY_AGGREGATE = {
     ),
     "_XLFN.PERCENTOF": _empty_each("_xlfn.PERCENTOF", ("$AA$1:$AA$2", _R), 0),
     "_XLFN.TRIMRANGE": _empty_each("_xlfn.TRIMRANGE", (_R, "3", "3"), 2),
+    "_XLFN.REGEXTEST": _empty_each("_xlfn.REGEXTEST", ('"aB1"', '"b"', "1"), 1),
+    "_XLFN.REGEXEXTRACT": _empty_each("_xlfn.REGEXEXTRACT", ('"aB1"', '"(b)"', "2", "1"), 2),
+    "_XLFN.REGEXREPLACE": _empty_each("_xlfn.REGEXREPLACE", ('"aB1"', '"b"', '"x"', "1", "1"), 2),
 }
 """Valid calls of the aggregate_family functions, each argument empty in turn."""
 
@@ -6189,6 +6193,182 @@ def aggregate_family() -> list[Case]:
     return cases
 
 
+_REGEX_TABLE: dict[str, Input] = {
+    "DA1": "apple", "DA2": "Banana", "DA3": "cherry42", "DA4": "date", "DA5": "x.y",
+    "DA6": "BANANA", "DB1": 1.0, "DB2": 2.0, "DB3": 3.0, "DB4": 4.0, "DB5": 5.0, "DB6": 6.0,
+}  # fmt: skip
+
+
+def _q(text: str) -> str:
+    """``text`` as a formula's string literal, a tab or line break joined in by ``CHAR``."""
+    literal = '"' + text.replace('"', '""') + '"'
+    for char in "\t\n\r":
+        literal = literal.replace(char, f'"&CHAR({ord(char)})&"')
+    return literal
+
+
+def regex_family() -> list[Case]:
+    """REGEXTEST, REGEXEXTRACT, REGEXREPLACE and XLOOKUP/XMATCH's regular-expression mode.
+
+    The patterns probe where PCRE2's syntax and Unicode handling might differ from other engines.
+    """
+    cases: list[Case] = []
+    add = cases.append
+    pairs = [
+        ("abc", "b"),
+        ("abc", "^b"),
+        ("abc", "c$"),
+        ("ABC", "b"),
+        ("abc", ""),
+        ("", "^$"),
+        ("", "a*"),
+        ("a1b2", "\\d"),
+        ("abc", "\\d"),
+        ("é", "\\w"),
+        ("ß", "\\w"),
+        ("٣", "\\d"),
+        ("x y", "\\s"),
+        ("x\u00a0y", "\\s"),
+        ("x\u3000y", "\\s"),
+        ("ab", "\\bb"),
+        ("a b", "\\bb"),
+        ("é b", "\\b\\w"),
+        ("Straße", "(?i)STRASSE"),
+        ("ǅ", "(?i)ǆ"),
+        ("K", "(?i)\u212a"),
+        ("abc", "[[:alpha:]]"),
+        ("123", "^[[:digit:]]+$"),
+        ("a\tb", "\\h"),
+        ("a\tb", "\\t"),
+        ("abc", "a\\Kb"),
+        ("a.b", "\\Q.\\E"),
+        ("abc", "\\Aabc\\z"),
+        ("abc", "abc\\Z"),
+        ("aaa", "(?>a+)a"),
+        ("aaa", "a++a"),
+        ("aaa", "a+?"),
+        ("xbcx", "(?<=a|bc)x"),
+        ("ax", "(?<=a)x"),
+        ("abab", "(ab)\\1"),
+        ("abab", "(?<n>ab)\\k<n>"),
+        ("abab", "(?P<n>ab)(?P=n)"),
+        ("abab", "(?'n'ab)\\k'n'"),
+        ("ab", "(?|(a)|(b))\\1"),
+        ("(a(b))", "\\((?:[^()]|(?R))*\\)"),
+        ("ab", "(a)?(?(1)b|c)"),
+        ("cb", "(a)?(?(1)b|c)"),
+        ("ABC", "(?i)abc"),
+        ("abc", "(?x) a b c "),
+        ("aéz", "\\p{L}+"),
+        ("aBc", "\\p{Lu}"),
+        ("é", "^\\X$"),
+        ("😀", "^.$"),
+        ("😀", "^..$"),
+        ("aaa", "a{,2}"),
+        ("aa", "^a{2}$"),
+        ("abc", "("),
+        ("abc", "[a"),
+        ("abc", "*a"),
+        ("abc", "a{2,1}"),
+        ("abc", "\\"),
+        ("a+b", "a\\+b"),
+        ("abc", "[^a]"),
+        ("a-b", "[a\\-z]"),
+        ("abc", "a|"),
+        ("Ab", "[a-z]"),
+        ("abc", "(?-i)ABC"),
+        ("abc", "\\x61"),
+        ("abc", "\\x{62}"),
+        ("abc", "\\o{143}"),
+        ("abc", "\\cA"),
+        ("abc", "\\N"),
+        ("abc", "a(?#note)b"),
+        ("abc", "(*UCP)\\w"),
+        ("aB", "(?i:b)"),
+        ("ab", "a(?=b)"),
+        ("ac", "a(?!b)"),
+        ("1,234", "^\\d{1,3}(,\\d{3})*$"),
+    ]
+    for text, pattern in pairs:
+        add(Case("regextest", f"_xlfn.REGEXTEST({_q(text)},{_q(pattern)})"))
+        add(Case("regexextract", f"_xlfn.REGEXEXTRACT({_q(text)},{_q(pattern)})"))
+    for text, pattern in (("a\nb", "a.b"), ("a\nb", "(?s)a.b"), ("a\nb", "^b"),
+                          ("a\nb", "(?m)^b"), ("a\nb", "a$"), ("a\r\nb", "a\\Rb"),
+                          ("a\nb", "a\\vb"), ("a\nb", "a\\nb")):  # fmt: skip
+        add(Case("regextest", f"_xlfn.REGEXTEST({_q(text)},{_q(pattern)})"))
+    for case in ("0", "1", "2", "TRUE", '"x"', "-1", "1.5", ""):
+        add(Case("regextest", f'_xlfn.REGEXTEST("ABC","b",{case})'))
+        add(Case("regexextract", f'_xlfn.REGEXEXTRACT("ABC","b",0,{case})'))
+        add(Case("regexreplace", f'_xlfn.REGEXREPLACE("ABC","b","x",0,{case})'))
+    for value in ("123", "TRUE", "1.5", "#N/A", '{"a","b"}', "A1:A2", '""'):
+        add(Case("regextest", f'_xlfn.REGEXTEST({value},"\\d")'))
+    add(Case("regextest", '_xlfn.REGEXTEST("a",#DIV/0!)'))
+    add(Case("regextest", '_xlfn.REGEXTEST("a",1)'))
+    text = "a1b22c333"
+    for mode in ("0", "1", "2", "3", "-1", "1.5", "", '"1"'):
+        for pattern in ("\\d+", "([a-z])(\\d+)", "x", "(?<l>[a-z])(?<d>\\d)", "(a)|(b)"):
+            arg = f"_xlfn.REGEXEXTRACT({_q(text)},{_q(pattern)},{mode})"
+            add(Case("regexextract", f"COLUMNS({arg})"))
+            add(Case("regexextract", f"ROWS({arg})"))
+            add(Case("regexextract", f'_xlfn.TEXTJOIN("|",FALSE,{arg})'))
+    add(Case("regexextract", '_xlfn.REGEXEXTRACT("abc","(x)?b",2)'))
+    add(Case("regexextract", '_xlfn.TEXTJOIN("|",FALSE,_xlfn.REGEXEXTRACT("abc","(x)?b",2))'))
+    for occurrence in ("0", "1", "2", "3", "-1", "-2", "-3", "5", "1.5", ""):
+        add(Case("regexreplace", f'_xlfn.REGEXREPLACE("a1b2c3","\\d","#",{occurrence})'))
+    for replacement in ("$1", "$0", "${1}", "$$", "\\1", "$10", "${n}", "$&", "$2$1", "$", "x$9",
+                        "${0}", "\\$1", "$+", "$_", "${n}!"):  # fmt: skip
+        pattern = "(?<n>[a-z])(\\d)"
+        add(Case("regexreplace",
+                 f'_xlfn.REGEXREPLACE("a1b2",{_q(pattern)},{_q(replacement)})'))  # fmt: skip
+    for text, pattern, rep in (("abc", "", "-"), ("abc", "x*", "-"), ("aaa", "a", ""),
+                               ("ABC", "b", "x"), ("abc", "(", "x"), ("é", "\\w", "x"),
+                               ("😀b", ".", "x"), ("abc", "(?<=a)", "|")):  # fmt: skip
+        add(Case("regexreplace", f"_xlfn.REGEXREPLACE({_q(text)},{_q(pattern)},{_q(rep)})"))
+    lookups = [
+        '_xlfn.XLOOKUP("^b",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("^B",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("\\d+$",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,-1)',
+        '_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,2)',
+        '_xlfn.XLOOKUP("a",DA1:DA6,DB1:DB6,"none",3,-2)',
+        '_xlfn.XLOOKUP("x.y",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("^x\\.y$",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("zzz",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("zzz",DA1:DA6,DB1:DB6,,3)',
+        '_xlfn.XLOOKUP("(",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP("^$",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XLOOKUP(1,DB1:DB6,DA1:DA6,"none",3)',
+        '_xlfn.XLOOKUP("^[0-9]$",DB1:DB6,DA1:DA6,"none",3)',
+        '_xlfn.XLOOKUP("(?i)^banana$",DA1:DA6,DB1:DB6,"none",3,-1)',
+        '_xlfn.XLOOKUP("ANANA",DA1:DA6,DB1:DB6,"none",3)',
+        '_xlfn.XMATCH("^b",DA1:DA6,3)',
+        '_xlfn.XMATCH("an",DA1:DA6,3,-1)',
+        '_xlfn.XMATCH("\\d",DA1:DA6,3)',
+        '_xlfn.XMATCH("q",DA1:DA6,3)',
+        '_xlfn.XMATCH("[",DA1:DA6,3)',
+        '_xlfn.XMATCH({"^a","^d"},DA1:DA6,3)',
+        '_xlfn.XMATCH("e$",DA1:DA6,3,2)',
+        "_xlfn.XMATCH(TRUE,DA1:DA6,3)",
+    ]
+    cases += [Case("xlookup_regex", f) for f in lookups]
+
+    # Braces joined in by CHAR: the suite's layout reads {1}, {2}... as its input cells.
+    def braced(text: str) -> str:
+        return _q(text).replace("{", '"&CHAR(123)&"').replace("}", '"&CHAR(125)&"')
+
+    for text, pattern in (("aa", "^a{2}$"), ("1,234", "^\\d{1,3}(,\\d{3})*$"),
+                          ("abc", "\\x{62}"), ("abc", "\\o{143}"), ("😀", "\\x{1F600}"),
+                          ("aaa", "^a{2,}$"), ("a{2}", "a\\{2}"), ("abc", "\\x6"),
+                          ("abc", "\\x"), ("abc", "\\xZ")):  # fmt: skip
+        add(Case("regextest", f"_xlfn.REGEXTEST({braced(text)},{braced(pattern)})"))
+    for rep in ("${1}", "${0}", "${2}${n}", "$a", "\\n", "\\a", "$9"):
+        add(Case("regexreplace",
+                 f'_xlfn.REGEXREPLACE("a1b2","(?<n>[a-z])(\\d)",{braced(rep)})'))  # fmt: skip
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6256,4 +6436,5 @@ SUITES = {
     "error_text": Suite(error_text, fixed=_error_text_table()),
     "bonds_more": Suite(bonds_more),
     "aggregate_family": Suite(aggregate_family, fixed=_AGGREGATE_TABLE),
+    "regex_family": Suite(regex_family, fixed=_REGEX_TABLE),
 }

@@ -163,11 +163,14 @@ _COMPUTED_CRITERIA = (
     "a computed criterion (a formula under a name the database lacks, evaluated for each "
     "record) is not supported, and the cell is reported"
 )
+_REGEX_REPORTED = (
+    "a PCRE2 construct with no faithful rewriting in Python's re (\\K, a look-behind of varying "
+    "length, branch reset, recursion, \\p{...}, \\X): the cell is reported, not computed"
+)
 _UNION_CELL = (
     "CELL given a union is not computed, and the cell is reported: one captured row "
     "($X$1,$Z$1:$Z$3 for (X1:X3,Z1:Z3)) settles no rule for its text"
 )
-_REGEX = "the regular-expression match mode (3) is not implemented, and the cell is reported"
 _LAMBDA_ERROR_TYPE = (
     "ERROR.TYPE of a LAMBDA left uncalled: Excel gives #N/A, as for a value that is not an error, "
     "where the package gives #VALUE!"
@@ -642,6 +645,10 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         for case in (3783, 3785, 3787, 3789, 3791, 3793, 3795, 3797, 3803, 3805, 3807, 3809)
     },
     ("unions", 66): _UNION_CELL,
+    **{
+        ("regex_family", case): _REGEX_REPORTED
+        for case in (51, 52, 65, 66, 77, 78, 79, 80, 89, 90, 91, 92, 93, 94)
+    },
     **{("linest_multi", case): _REGRESSION_TIE for case in _REGRESSION_TIE_CASES},
     **{("linest_multi", case): _LOGEST_NOISE for case in (742, 743, 744, 745, 747, 750, 755)},
     **{("linest_multi", case): _REGRESSION_LAST_BITS for case in (139, 146)},
@@ -864,7 +871,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
             209,
         )
     },
-    **{("modern", case): _REGEX for case in (1384, 1417)},
     **{("finance", case): _IPMT_TAIL for case in (359, 367, 368, 371, 373, 397)},
     **{("iterative", case): _ITER_NEAR_ZERO for case in _ITER_NEAR_ZERO_CASES},
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
@@ -1006,6 +1012,7 @@ SUITES = [
     "error_text",
     "bonds_more",
     "aggregate_family",
+    "regex_family",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

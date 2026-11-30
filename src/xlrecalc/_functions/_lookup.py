@@ -12,7 +12,7 @@ import re
 from typing import Any
 
 from xlrecalc._arrays import Padded, check_area
-from xlrecalc._coerce import Context, scalar, to_number
+from xlrecalc._coerce import Context, scalar, to_number, to_text
 from xlrecalc._compare import compare, lookup_equal, utf16_units, wildcard
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
@@ -588,6 +588,8 @@ def _x_search(
     if search in (2, -2):
         return _x_binary(key, cells, match, search, ctx)
     order = cells if search == 1 else reversed(cells)
+    if match == 3:  # a compiled pattern, searched in each cell's text (capture regex_family)
+        return next((i for i, v in order if _regex_finds(key, v, ctx)), None)
     if match == 2 and isinstance(key, str):
         pattern = wildcard(utf16_units(key))
         return next(
@@ -605,6 +607,21 @@ def _x_search(
         if c == match and (best is None or _x_compare(best_value, v, ctx) == -match):
             best, best_value = i, v
     return best
+
+
+def _regex_key(key: Any, ctx: Context) -> Any:
+    """The lookup key as a compiled pattern, case sensitive, or its error."""
+    from xlrecalc._functions._patterns import compiled_key
+
+    text = to_text(key, ctx)
+    return text if isinstance(text, ErrorValue) else compiled_key(text, ctx)
+
+
+def _regex_finds(pattern: Any, v: Any, ctx: Context) -> bool:
+    if isinstance(v, ErrorValue) or v is BLANK:
+        return False
+    text = to_text(v, ctx)
+    return not isinstance(text, ErrorValue) and pattern.search(text) is not None
 
 
 def _x_binary(
@@ -649,8 +666,6 @@ def _x_binary(
     min_args=2,
     errors=True,
     padded=True,
-    status="partial",
-    note="the regular-expression match mode is not implemented",
     category=L,
 )
 def XMATCH(ctx: Context, key: Any, array: Any, match: Any = MISSING, search: Any = MISSING) -> Any:
@@ -661,13 +676,15 @@ def XMATCH(ctx: Context, key: Any, array: Any, match: Any = MISSING, search: Any
     m = _mode(match, 0, (0, -1, 1, 2, 3), ctx)
     if isinstance(m, ErrorValue):
         return m
-    if m == 3:
-        return ctx.unsupported("the regular-expression match mode")  # type: ignore[attr-defined]
     s = _mode(search, 1, (1, -1, 2, -2), ctx)
     if isinstance(s, ErrorValue):
         return s
-    if m == 2 and s in (2, -2):
-        return VALUE  # wildcards cannot be bisected (capture modern)
+    if m in (2, 3) and s in (2, -2):
+        return VALUE  # wildcards and patterns cannot be bisected (captures modern, regex_family)
+    if m == 3:
+        v = _regex_key(v, ctx)
+        if isinstance(v, ErrorValue):
+            return v
     if type(array) is Padded:
         if array.cols == 1 and v is not BLANK and s in (1, -1):
             # A linear search meets the fill's run as one entry: every one is equal, and the
@@ -697,8 +714,6 @@ def XMATCH(ctx: Context, key: Any, array: Any, match: Any = MISSING, search: Any
     min_args=3,
     errors=True,
     reference=True,
-    status="partial",
-    note="the regular-expression match mode is not implemented",
     category=L,
 )
 def XLOOKUP(
@@ -717,13 +732,15 @@ def XLOOKUP(
     m = _mode(match, 0, (0, -1, 1, 2, 3), ctx)
     if isinstance(m, ErrorValue):
         return m
-    if m == 3:
-        return ctx.unsupported("the regular-expression match mode")  # type: ignore[attr-defined]
     s = _mode(search, 1, (1, -1, 2, -2), ctx)
     if isinstance(s, ErrorValue):
         return s
-    if m == 2 and s in (2, -2):
-        return VALUE  # wildcards cannot be bisected (capture modern)
+    if m in (2, 3) and s in (2, -2):
+        return VALUE  # wildcards and patterns cannot be bisected (captures modern, regex_family)
+    if m == 3:
+        v = _regex_key(v, ctx)
+        if isinstance(v, ErrorValue):
+            return v
     cells = _x_cells(array, lazily=s == 1 and v is not BLANK and m in (0, 2))
     if isinstance(cells, ErrorValue):
         return cells
