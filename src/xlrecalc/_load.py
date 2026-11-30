@@ -24,6 +24,7 @@ import xlio
 
 from xlrecalc._cellinfo import CellStyles, ColumnWidths
 from xlrecalc._dates import date_serial
+from xlrecalc._displayed import Displayed
 from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import CELL_FORMATTING
@@ -683,6 +684,11 @@ class _Loader:
         )
         if path is not None:
             engine.path = path
+        if not book.calc.full_precision:  # Set precision as displayed: every cell's style
+            engine.cell_styles = CellStyles.of(book, platform, regional_settings)
+            engine.displayed = Displayed(
+                engine.cell_styles, book.date1904, engine.quirks.to_xlformat()
+            )
         for sheet in book.sheets:
             engine.add_sheet(sheet.name)
         for name, text, scope in defined_names(book):
@@ -984,6 +990,9 @@ class _SheetLoad:
         self.running: Generator[xlio.Cell, None, None] | None = None
         self.recorded = False
         self.compiled = False
+        # the cells' style indexes as they are recorded, where numbers are stored as displayed:
+        # the sheet's once it is recorded
+        self.styles: dict[int, int] | None = {} if engine.displayed is not None else None
 
     @classmethod
     def done(cls) -> _SheetLoad:
@@ -1022,11 +1031,14 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
         state.ranges,
     )
     fed = state.fed
+    styles = state.styles
     try:
         for cell in cells:
             yield cell
             fed += 1
             row, col = cell.row - 1, cell.column - 1
+            if styles is not None and cell.style:
+                styles[row * COLS + col] = cell.style
             cached = _value(cell, engine.date1904, engine.quirks)
             f = cell.formula
             if cached is not None:
@@ -1063,6 +1075,8 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
     # filterMode only decides whether SUBTOTAL leaves out hidden rows: with none hidden it changes
     # nothing, and reading it costs xlio a second parse of the part's head
     s.filter_mode = bool(s.hidden_rows) and state.sheet.properties.filter_mode
+    if styles is not None and s.styles is None:
+        s.styles, s.widths = styles, ColumnWidths.of(state.sheet)
     state.recorded = True
 
 

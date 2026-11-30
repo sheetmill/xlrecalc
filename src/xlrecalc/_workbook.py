@@ -285,7 +285,10 @@ class Workbook:
 
         A text is always text, even ``"=A1"`` or ``"#N/A"``: this differs from openpyxl, where
         assigning ``"=A1"`` makes a formula. Use :meth:`set_formula` for a formula and
-        :class:`ErrorValue` for an error. A formula the cell held is removed.
+        :class:`ErrorValue` for an error. A formula the cell held is removed. In a workbook set
+        to store numbers as displayed (Set precision as displayed, ``fullPrecision="0"`` in the
+        file), a number is stored as the cell's number format shows it, as Excel stores one
+        entered there.
 
         Raises:
             ValueError: The cell is part of an array formula or data table, or the value is
@@ -296,6 +299,8 @@ class Workbook:
         sheet, row, col = self._cell(ref)
         self._check_editable(sheet, row, col)
         constant = _constant(value)
+        if type(constant) is float:
+            constant = self._engine.as_displayed(sheet, row, col, constant)
         if row * COLS + col in self._engine.sheets[sheet].templates:
             self._formula_removed = True
         self._engine.set_value(sheet, row, col, constant)

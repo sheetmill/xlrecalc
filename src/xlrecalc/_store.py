@@ -175,8 +175,9 @@ class Sheet:
         self.templates = TemplateIds()  # formula cells: key -> template id
         self.columns: dict[int, array[int]] = {}  # col -> sorted rows holding a value or formula
         self.formula_columns: dict[int, array[int]] = {}  # col -> sorted rows holding a formula
-        # key -> the cell's style index where it is not 0, and the column widths: read only for
-        # CELL's formatting kinds (Engine.style_of), None until then
+        # key -> the cell's style index where it is not 0, and the column widths: read for CELL's
+        # formatting kinds (Engine.style_of) and where numbers are stored as displayed, None until
+        # the sheet's are complete
         self.styles: dict[int, int] | None = None
         self.widths: ColumnWidths | None = None
 

@@ -38,6 +38,7 @@ from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
 from xlrecalc._compare import compare
 from xlrecalc._deps import DependencyIndex, Runs
+from xlrecalc._displayed import Displayed
 from xlrecalc._formula import MISSING, FormulaSyntaxError, TokenizeError, compile_formula, parse
 from xlrecalc._formula import template_key as _template_key
 from xlrecalc._formula._codegen import EXTERNAL, RefSpec
@@ -219,6 +220,8 @@ class Engine:
         """Reads a sheet's styles and column widths from the file, while it is open."""
         self.reads_formatting = False
         """Some formula of the file calls CELL: the loader reads every sheet's styles."""
+        self.displayed: Displayed | None = None
+        """Set when the workbook stores numbers as displayed (``fullPrecision="0"``)."""
         self.platform: PlatformName = platform
         """Which Excel computes the workbook, ``"mac"`` or ``"windows"`` (``platform=``)."""
         self.saved_by_excel = saved_by_excel
@@ -596,6 +599,12 @@ class Engine:
         if s.styles is None or self.cell_styles is None:
             return None
         return s.styles.get(row * COLS + col, 0)
+
+    def as_displayed(self, sheet: int, row: int, col: int, value: float) -> float:
+        """``value`` as the cell shows it, where the workbook stores numbers so (``displayed``)."""
+        if self.displayed is None:
+            return value
+        return self.displayed.number(self.style_of(sheet, row, col) or 0, value)
 
     def set_value(self, sheet: int, row: int, col: int, value: Value) -> None:
         """A constant; the cell's formula, if any, is removed and its dependents become stale."""
@@ -1700,6 +1709,8 @@ class Engine:
                 self._fill(n, value)
                 return
         value = self._result(value)
+        if self.displayed is not None and type(value) is float:
+            value = self.as_displayed(sheet, row, col, value)
         if value is BLANK:
             s.values.pop(key, None)
         else:

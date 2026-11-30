@@ -1,13 +1,18 @@
 """Set precision as displayed (``fullPrecision="0"``): what Excel stores (capture ``precision``).
 
-Excel for Mac and Excel for Windows store the same values. The package does not apply the flag yet:
-this records what Excel does, for the rule the package will follow.
+Excel for Mac and Excel for Windows store the same values. The package follows the flag: the
+probe's two books are recalculated by the engine, and every stored value compared with the
+capture's, on opening and after A1 is entered.
 """
 
 from __future__ import annotations
 
 import ast
 from pathlib import Path
+
+import pytest
+
+import xlrecalc
 
 CAPTURES = Path(__file__).with_name("captures")
 
@@ -47,3 +52,23 @@ def test_what_excel_stores() -> None:
     assert v["off", "open", "C1"] == 1.23456
     assert v["off", "open", "E8"] == 1 / 3
     assert v["off", "edit", "A1"] == 1.23456
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_the_engine_stores_what_excel_stores(tmp_path: Path, platform: str) -> None:
+    pytest.importorskip("openpyxl")  # the probe builds its books with openpyxl
+    from capture.precision_probe import BOOKS, COLUMNS, EDIT, ROWS, build
+
+    path = CAPTURES / ("precision.tsv" if platform == "mac" else "windows/precision.tsv")
+    want = _values(path)
+    got: dict[tuple[str, str, str], object] = {}
+    for book in BOOKS:
+        src = tmp_path / f"{book}.xlsx"
+        build(src, precise=book == "off")
+        cells = [f"{c}{k}" for k in range(1, len(ROWS) + 1) for c in COLUMNS]
+        wb = xlrecalc.load(src, platform=platform)
+        wb.recalculate()
+        got.update({(book, "open", c): wb.value(f"p!{c}") for c in cells})
+        wb.set(f"p!{EDIT[0]}", EDIT[1])
+        got.update({(book, "edit", c): wb.value(f"p!{c}") for c in cells})
+    assert sorted(k for k in want if got[k] != want[k]) == []

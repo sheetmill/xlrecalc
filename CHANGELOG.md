@@ -82,9 +82,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default. The styles are read only where some formula calls `CELL`. A date format with a locale
   tag other than the captured ones, a formula's prefix and a width under a default font other
   than Calibri 11 are reported rather than guessed.
-- The `precision` capture (528 rows, Excel for Mac and Excel for Windows, which store the same):
-  what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
-  apply the flag yet.
+- **Set precision as displayed** (`<calcPr fullPrecision="0">`): in a workbook with the flag, a
+  formula's numeric result, and a number `Workbook.set` enters, is stored as its cell's number
+  format shows it (xlformat's `NumberFormat.displayed_number`), and formulas read the stored
+  value; constants in the file are not rounded on loading. The new `precision` capture (528 rows,
+  Excel for Mac and Excel for Windows, which store the same) shows what Excel rounds and when; the
+  package matches every row, a value a lone condition such as `[>100]` does not take included,
+  which Excel rounds to the section's digits. An array formula's cells are not rounded.
 - The `errors_written` capture (16 rows, Excel for Mac and Excel for Windows, which agree): a
   base Excel saved, written by xlrecalc with `full_calc_on_load=False`, opened, and the cell in
   the way of a blocked spill cleared; marked as Excel marks it, and with the marks removed, where

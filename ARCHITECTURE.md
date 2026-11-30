@@ -677,6 +677,21 @@ file it came from, so the writer's `fullCalcOnLoad` changes nothing there. A loo
 have no cached value (`<v />`, as openpyxl writes) ends at `#VALUE!` in Excel, where a loop with
 cached values converges.
 
+**Set precision as displayed** (`<calcPr fullPrecision="0">`; capture `precision`, Excel for Mac
+and Excel for Windows, which store the same values; checked cell by cell in
+`tests/test_precision.py`). With the flag, a formula's numeric result is stored as its cell shows
+it, and formulas read the stored value: `1/3` under `0.00` is stored `0.33`, and a cell
+multiplying it by 3 holds `0.99`. A number entered through `Workbook.set` is stored the same
+way; constants the file holds are not rounded on loading, as Excel does not round them on
+opening. The number shown is xlformat's (`NumberFormat.displayed_number`): the section the value
+takes, by its sign or a condition, rounds it to its digits half away from zero from the
+15-digit decimal, a percent, thousands and a fraction as shown; General, a date, a time and text
+keep 15 significant digits. A value a lone condition does not take (`1/3` under `[>100]0.00`)
+is stored to that section's digits (`0.33`), as Excel stores it. The loader reads each cell's
+style index only in such a workbook, and each style's format is parsed once. Every captured
+value matches. An array formula's cells are stored unrounded; whether Excel rounds them is not
+captured.
+
 ### 7.3 Evaluation context
 
 The engine (`_engine.py`) is itself the context the generated code calls (§5.4): `cell` gives a
@@ -1254,7 +1269,7 @@ xlrecalc reads xlsx files with xlio, the sheetmill package that reads and surgic
   relationships;
 - the workbook: sheets with their names, states and kinds (worksheet, chartsheet, dialog or
   macro sheet; only worksheets have cells), defined names with their scope, `<workbookPr
-  date1904>`, `<calcPr>` (calculation id, `fullCalcOnLoad`, mode, iteration settings), and the
+  date1904>`, `<calcPr>` (calculation id, `fullCalcOnLoad`, mode, iteration settings, `fullPrecision`), and the
   external-link parts;
 - shared strings, once, with phonetic runs (`<rPh>`) left out, as Excel shows text;
 - each worksheet in one streaming pass: every `<c>` with its position (from `r`, or following
