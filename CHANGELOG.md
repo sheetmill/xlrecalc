@@ -112,6 +112,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Changed
+- Faster: a comparison of two numbers (`=`, `COUNTIF` and the other criteria functions) skips the
+  15-digit decimal rounding where the numbers are too far apart to share 15 digits, every result
+  unchanged; a cell set below a dynamic array 64 rows tall or more looks only at its own rows, not
+  back through the array's height. Measured on generated workbooks without and with the change,
+  alternating in one run, best of 3: `COUNTIF($A$1:$A$N,A1)` down N rows, 1,000 rows 0.905 s to
+  0.340 s, 2,000 rows 3.567 s to 1.324 s; one `SEQUENCE(2N)` and N arrays set below it in its
+  column, N = 2,500 0.379 s to 0.288 s, 5,000 0.929 s to 0.581 s, 10,000 2.611 s to 1.196 s.
 - `FORMULATEXT` of a legacy formula shows the `@` Excel shows (implicit intersection), matching
   every row of the `formulatext_at` capture: before a reference to more than one cell or an array
   constant where a value is taken (the whole formula, an operator's operand, a function's value
