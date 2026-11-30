@@ -430,6 +430,7 @@ def function(
     makes_array: bool = False,
     padded: bool = False,
     elementwise: bool = False,
+    legacy_single: bool = False,
 ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Register a function under its file-form name.
 
@@ -444,6 +445,11 @@ def function(
     ``elementwise``: the function, given an array in its lifted argument, is applied to each
     element and nothing else; given a padded array there, it maps the rows and the fill, and the
     compiler lets one through only where its result reaches a reader of padded arrays.
+
+    ``legacy_single``: in a legacy formula, outside an argument that takes an array, the
+    function's array result is its first value, as Excel gives ``FILTERXML``'s there
+    (``TEXTJOIN`` of it joins one value; ``ROWS`` of it counts them all; capture
+    ``filterxml_family``).
     """
     if (ulps and not ulps_reason) or (rel and not rel_reason):
         raise ValueError(f"{name}: a tolerance needs its reason")
@@ -536,6 +542,7 @@ def function(
         call.cycle = cycle  # type: ignore[attr-defined]
         call.padded = padded  # type: ignore[attr-defined]
         call.elementwise = elementwise  # type: ignore[attr-defined]
+        call.legacy_single = legacy_single  # type: ignore[attr-defined]
         call.__name__ = core.__name__
         call.__doc__ = core.__doc__
         return call

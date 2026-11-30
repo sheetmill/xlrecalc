@@ -3864,6 +3864,7 @@ _EMPTY_ADDED += (
 _EMPTY_ADDED += ("ACCRINT", "ODDFPRICE", "ODDFYIELD", "ODDLPRICE", "ODDLYIELD")  # bonds_more
 _EMPTY_ADDED += ("_XLFN.AGGREGATE", "_XLFN.PERCENTOF", "_XLFN.TRIMRANGE")  # aggregate_family
 _EMPTY_ADDED += ("_XLFN.REGEXTEST", "_XLFN.REGEXEXTRACT", "_XLFN.REGEXREPLACE")  # regex_family
+_EMPTY_ADDED += ("_XLFN.FILTERXML",)  # filterxml_family
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -3912,6 +3913,7 @@ _EMPTY_AGGREGATE = {
     "_XLFN.TRIMRANGE": _empty_each("_xlfn.TRIMRANGE", (_R, "3", "3"), 2),
     "_XLFN.REGEXTEST": _empty_each("_xlfn.REGEXTEST", ('"aB1"', '"b"', "1"), 1),
     "_XLFN.REGEXEXTRACT": _empty_each("_xlfn.REGEXEXTRACT", ('"aB1"', '"(b)"', "2", "1"), 2),
+    "_XLFN.FILTERXML": _empty_each("_xlfn.FILTERXML", ('"<r><a>1</a></r>"', '"//a"'), 0),
     "_XLFN.REGEXREPLACE": _empty_each("_xlfn.REGEXREPLACE", ('"aB1"', '"b"', '"x"', "1", "1"), 2),
 }
 """Valid calls of the aggregate_family functions, each argument empty in turn."""
@@ -6369,6 +6371,105 @@ def regex_family() -> list[Case]:
     return cases
 
 
+def filterxml_family() -> list[Case]:
+    """FILTERXML (Excel for Windows only; Excel for Mac does not know it: #NAME?)."""
+    cases: list[Case] = []
+    add = cases.append
+    doc = "<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>"
+    paths = [
+        "//a",
+        "/r/a",
+        "r/a",
+        "//a[1]",
+        "//a[2]",
+        "//a[last()]",
+        "//a[position()<3]",
+        "//c/a",
+        "//b/@x",
+        "//@x",
+        "//b[@x='y']",
+        "//b[@x]",
+        "//a[not(@x)]",
+        "//a/text()",
+        "//b/text()",
+        "//*",
+        "//r",
+        "/r",
+        "//z",
+        "//c/..",
+        "//a | //b",
+        "//a[.>1]",
+        "//a[.='2']",
+        "//a[contains(.,'1')]",
+        "//*[local-name()='b']",
+        "//a/following-sibling::a",
+        "//a/ancestor::r",
+        "//d",
+        "//e",
+        "//f",
+        "//g",
+        "count(//a)",
+        "sum(//a)",
+        "name(//b)",
+        "string(//b)",
+        "concat('x','y')",
+        "1+1",
+        "'lit'",
+        "//a[1]/text()",
+        "/r/*[2]",
+        "//c//a",
+        "//a[../c]",
+        "//r/c/a/text()",
+        "(//a)[3]",
+        "//a[@*]",
+        "//node()",
+        "//comment()",
+        "//[",
+        "",
+        "a b",
+        "//a[",
+        "translate(//b,'t','T')",
+        "//*[self::a]",
+    ]
+    q = lambda t: _q(t)  # noqa: E731
+    for path in paths:
+        call = f"_xlfn.FILTERXML({q(doc)},{q(path)})"
+        add(Case("filterxml", call))
+        add(Case("filterxml", f"ROWS({call})"))
+        add(Case("filterxml", f'_xlfn.TEXTJOIN("|",FALSE,{call})'))
+        add(Case("filterxml", f"ISNUMBER(INDEX({call},1))"))
+    others = [
+        ("<a>&amp;&lt;</a>", "//a"),
+        ("<a><![CDATA[x<y]]></a>", "//a"),
+        ("<a>", "//a"),
+        ("", "//a"),
+        ("<r xmlns='u'><a>1</a></r>", "//a"),
+        ("<r xmlns:p='u'><p:a>1</p:a></r>", "//p:a"),
+        ("<r><a> </a></r>", "//a"),
+        ("<r><a>-1.5</a></r>", "//a"),
+        ("<r><a>1,5</a></r>", "//a"),
+        ("<r><a>$5</a></r>", "//a"),
+        ("<r><a>50%</a></r>", "//a"),
+        ("<r><a>1/2/2024</a></r>", "//a"),
+        ("<?xml version='1.0'?><a>x</a>", "/a"),
+        ("<a>x</a><b/>", "/a"),
+        ("<a b='1' b='2'/>", "//a"),
+        ("<r><a>é😀</a></r>", "//a"),
+        ("<r><a>x</a></r>", "//A"),
+        ("<r><a>line1&#10;line2</a></r>", "//a"),
+    ]
+    for xml, path in others:
+        call = f"_xlfn.FILTERXML({q(xml)},{q(path)})"
+        add(Case("filterxml", call))
+        add(Case("filterxml", f"ISNUMBER({call})"))
+    add(Case("filterxml", '_xlfn.FILTERXML(123,"//a")'))
+    add(Case("filterxml", '_xlfn.FILTERXML("<a>1</a>",1)'))
+    add(Case("filterxml", '_xlfn.FILTERXML(#N/A,"//a")'))
+    add(Case("filterxml", '_xlfn.FILTERXML("<a>1</a>",#N/A)'))
+    add(Case("filterxml", 'COLUMNS(_xlfn.FILTERXML("<r><a>1</a><a>2</a></r>","//a"))'))
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6437,4 +6538,5 @@ SUITES = {
     "bonds_more": Suite(bonds_more),
     "aggregate_family": Suite(aggregate_family, fixed=_AGGREGATE_TABLE),
     "regex_family": Suite(regex_family, fixed=_REGEX_TABLE),
+    "filterxml_family": Suite(filterxml_family),
 }

@@ -1013,6 +1013,7 @@ SUITES = [
     "bonds_more",
     "aggregate_family",
     "regex_family",
+    "filterxml_family",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

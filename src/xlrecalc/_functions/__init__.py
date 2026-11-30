@@ -16,6 +16,7 @@ from xlrecalc._functions import (
     _distributions,
     _dynamic,
     _engineering,
+    _filterxml,
     _financial,
     _lambda,
     _logical,
@@ -45,6 +46,7 @@ del (
     _distributions,
     _dynamic,
     _engineering,
+    _filterxml,
     _financial,
     _lambda,
     _logical,
@@ -67,7 +69,8 @@ def _unknown_name(ctx: Any, *args: Any) -> ErrorValue:
 
 # The names each platform's Excel does not know, in the file forms captured (function_names,
 # encodeurl): they compile to #NAME?. Excel for Windows knows ENCODEURL and FILTERXML only with
-# _xlfn. (and computes FILTERXML, and EUROCONVERT with its add-in, which this package does not).
+# _xlfn. (and computes EUROCONVERT with its add-in, which this package does not; FILTERXML is
+# computed, capture filterxml_family).
 _UNKNOWN: dict[str, tuple[str, ...]] = {
     "mac": (
         "ENCODEURL",

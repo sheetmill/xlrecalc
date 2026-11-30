@@ -304,12 +304,12 @@
 #    "format": 1,
 #    "inputs": {
 #     "empty_args.xlsx": {
-#      "bytes": 21400,
-#      "sha256": "2b139dee67a2d71d491d5e6f42fa545fce353909b6d59026c77219714515aed1"
+#      "bytes": 21474,
+#      "sha256": "cbe435904b60a79555b31ae5ecb3653869b38153627dfbf4e4d4da161e7457ec"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261129-160602-empty-args",
-#    "manifest_sha256": "1cd3c79678f80f01595029b0282b7b2047d29636dcf8157e04c486d908a2d059",
+#    "job_id": "xlrecalc-20261129-162631-empty-args",
+#    "manifest_sha256": "07cc2c7fec800c2f5d23424c4ff356a22a04e384a54cb5bc7c391b2f101d5ea4",
 #    "runner_version": "0.1.40"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
@@ -1510,12 +1510,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	4.01527710711787
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	2.32411198807487
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.40159970886880014
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.46926506361156717
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.08343153382457702
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.9545299938994258
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.057536926929077525
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.5539416439753473
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1992,3 +1992,6 @@ empty_args	regexreplace	1676	_xlfn.REGEXREPLACE("aB1","b",,1,1)	()	str	'a1'
 empty_args	regexreplace	1677	_xlfn.REGEXREPLACE("aB1","b","x",,1)	()	str	'ax1'
 empty_args	regexreplace	1678	_xlfn.REGEXREPLACE("aB1","b","x",1,)	()	str	'aB1'
 empty_args	regexreplace	1679	_xlfn.REGEXREPLACE("aB1","b","x",,)	()	str	'aB1'
+empty_args	filterxml	1680	_xlfn.FILTERXML("<r><a>1</a></r>","//a")	()	n	1.0
+empty_args	filterxml	1681	_xlfn.FILTERXML(,"//a")	()	e	#VALUE!
+empty_args	filterxml	1682	_xlfn.FILTERXML("<r><a>1</a></r>",)	()	e	#VALUE!

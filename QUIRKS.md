@@ -201,7 +201,9 @@ not). An empty argument is `#N/A`.
   `FILTERXML` written with `_xlfn.` only (without it, `#NAME?`, and so under `platform="windows"`), and `EUROCONVERT`
   with its add-in: there `ENCODEURL` is
   computed (capture `windows/encodeurl`; a result of 32,767 characters or more is `#VALUE!`, whatever the argument's
-  length), while `FILTERXML` and `EUROCONVERT` are not. Any other name the package does not compute (an add-in's
+  length), and so is `FILTERXML` (capture `windows/filterxml_family`, every row; an XPath construct its evaluator
+  does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported), while
+  `EUROCONVERT` is not. Any other name the package does not compute (an add-in's
   function, a name no Excel knows) keeps its cached value and is reported, since what Excel shows depends on add-ins
   the file does not record.
 - Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,

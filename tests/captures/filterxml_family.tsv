@@ -1,0 +1,267 @@
+# suite: filterxml_family
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-11-29
+# generator: capture/suites.py:filterxml_family
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# columns: suite tag case formula inputs expected_type expected_repr
+filterxml_family	filterxml	1	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	2	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a"))	()	e	#NAME?
+filterxml_family	filterxml	3	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a"))	()	e	#NAME?
+filterxml_family	filterxml	4	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a"),1))	()	b	False
+filterxml_family	filterxml	5	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/a")	()	e	#NAME?
+filterxml_family	filterxml	6	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/a"))	()	e	#NAME?
+filterxml_family	filterxml	7	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/a"))	()	e	#NAME?
+filterxml_family	filterxml	8	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/a"),1))	()	b	False
+filterxml_family	filterxml	9	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","r/a")	()	e	#NAME?
+filterxml_family	filterxml	10	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","r/a"))	()	e	#NAME?
+filterxml_family	filterxml	11	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","r/a"))	()	e	#NAME?
+filterxml_family	filterxml	12	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","r/a"),1))	()	b	False
+filterxml_family	filterxml	13	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]")	()	e	#NAME?
+filterxml_family	filterxml	14	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]"))	()	e	#NAME?
+filterxml_family	filterxml	15	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]"))	()	e	#NAME?
+filterxml_family	filterxml	16	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]"),1))	()	b	False
+filterxml_family	filterxml	17	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[2]")	()	e	#NAME?
+filterxml_family	filterxml	18	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[2]"))	()	e	#NAME?
+filterxml_family	filterxml	19	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[2]"))	()	e	#NAME?
+filterxml_family	filterxml	20	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[2]"),1))	()	b	False
+filterxml_family	filterxml	21	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[last()]")	()	e	#NAME?
+filterxml_family	filterxml	22	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[last()]"))	()	e	#NAME?
+filterxml_family	filterxml	23	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[last()]"))	()	e	#NAME?
+filterxml_family	filterxml	24	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[last()]"),1))	()	b	False
+filterxml_family	filterxml	25	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[position()<3]")	()	e	#NAME?
+filterxml_family	filterxml	26	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[position()<3]"))	()	e	#NAME?
+filterxml_family	filterxml	27	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[position()<3]"))	()	e	#NAME?
+filterxml_family	filterxml	28	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[position()<3]"),1))	()	b	False
+filterxml_family	filterxml	29	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/a")	()	e	#NAME?
+filterxml_family	filterxml	30	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/a"))	()	e	#NAME?
+filterxml_family	filterxml	31	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/a"))	()	e	#NAME?
+filterxml_family	filterxml	32	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/a"),1))	()	b	False
+filterxml_family	filterxml	33	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/@x")	()	e	#NAME?
+filterxml_family	filterxml	34	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/@x"))	()	e	#NAME?
+filterxml_family	filterxml	35	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/@x"))	()	e	#NAME?
+filterxml_family	filterxml	36	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/@x"),1))	()	b	False
+filterxml_family	filterxml	37	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//@x")	()	e	#NAME?
+filterxml_family	filterxml	38	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//@x"))	()	e	#NAME?
+filterxml_family	filterxml	39	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//@x"))	()	e	#NAME?
+filterxml_family	filterxml	40	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//@x"),1))	()	b	False
+filterxml_family	filterxml	41	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x='y']")	()	e	#NAME?
+filterxml_family	filterxml	42	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x='y']"))	()	e	#NAME?
+filterxml_family	filterxml	43	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x='y']"))	()	e	#NAME?
+filterxml_family	filterxml	44	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x='y']"),1))	()	b	False
+filterxml_family	filterxml	45	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x]")	()	e	#NAME?
+filterxml_family	filterxml	46	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x]"))	()	e	#NAME?
+filterxml_family	filterxml	47	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x]"))	()	e	#NAME?
+filterxml_family	filterxml	48	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b[@x]"),1))	()	b	False
+filterxml_family	filterxml	49	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[not(@x)]")	()	e	#NAME?
+filterxml_family	filterxml	50	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[not(@x)]"))	()	e	#NAME?
+filterxml_family	filterxml	51	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[not(@x)]"))	()	e	#NAME?
+filterxml_family	filterxml	52	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[not(@x)]"),1))	()	b	False
+filterxml_family	filterxml	53	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/text()")	()	e	#NAME?
+filterxml_family	filterxml	54	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/text()"))	()	e	#NAME?
+filterxml_family	filterxml	55	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/text()"))	()	e	#NAME?
+filterxml_family	filterxml	56	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/text()"),1))	()	b	False
+filterxml_family	filterxml	57	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/text()")	()	e	#NAME?
+filterxml_family	filterxml	58	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/text()"))	()	e	#NAME?
+filterxml_family	filterxml	59	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/text()"))	()	e	#NAME?
+filterxml_family	filterxml	60	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//b/text()"),1))	()	b	False
+filterxml_family	filterxml	61	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*")	()	e	#NAME?
+filterxml_family	filterxml	62	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*"))	()	e	#NAME?
+filterxml_family	filterxml	63	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*"))	()	e	#NAME?
+filterxml_family	filterxml	64	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*"),1))	()	b	False
+filterxml_family	filterxml	65	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r")	()	e	#NAME?
+filterxml_family	filterxml	66	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r"))	()	e	#NAME?
+filterxml_family	filterxml	67	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r"))	()	e	#NAME?
+filterxml_family	filterxml	68	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r"),1))	()	b	False
+filterxml_family	filterxml	69	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r")	()	e	#NAME?
+filterxml_family	filterxml	70	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r"))	()	e	#NAME?
+filterxml_family	filterxml	71	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r"))	()	e	#NAME?
+filterxml_family	filterxml	72	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r"),1))	()	b	False
+filterxml_family	filterxml	73	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//z")	()	e	#NAME?
+filterxml_family	filterxml	74	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//z"))	()	e	#NAME?
+filterxml_family	filterxml	75	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//z"))	()	e	#NAME?
+filterxml_family	filterxml	76	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//z"),1))	()	b	False
+filterxml_family	filterxml	77	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/..")	()	e	#NAME?
+filterxml_family	filterxml	78	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/.."))	()	e	#NAME?
+filterxml_family	filterxml	79	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/.."))	()	e	#NAME?
+filterxml_family	filterxml	80	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c/.."),1))	()	b	False
+filterxml_family	filterxml	81	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a | //b")	()	e	#NAME?
+filterxml_family	filterxml	82	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a | //b"))	()	e	#NAME?
+filterxml_family	filterxml	83	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a | //b"))	()	e	#NAME?
+filterxml_family	filterxml	84	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a | //b"),1))	()	b	False
+filterxml_family	filterxml	85	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.>1]")	()	e	#NAME?
+filterxml_family	filterxml	86	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.>1]"))	()	e	#NAME?
+filterxml_family	filterxml	87	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.>1]"))	()	e	#NAME?
+filterxml_family	filterxml	88	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.>1]"),1))	()	b	False
+filterxml_family	filterxml	89	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.='2']")	()	e	#NAME?
+filterxml_family	filterxml	90	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.='2']"))	()	e	#NAME?
+filterxml_family	filterxml	91	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.='2']"))	()	e	#NAME?
+filterxml_family	filterxml	92	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[.='2']"),1))	()	b	False
+filterxml_family	filterxml	93	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[contains(.,'1')]")	()	e	#NAME?
+filterxml_family	filterxml	94	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[contains(.,'1')]"))	()	e	#NAME?
+filterxml_family	filterxml	95	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[contains(.,'1')]"))	()	e	#NAME?
+filterxml_family	filterxml	96	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[contains(.,'1')]"),1))	()	b	False
+filterxml_family	filterxml	97	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[local-name()='b']")	()	e	#NAME?
+filterxml_family	filterxml	98	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[local-name()='b']"))	()	e	#NAME?
+filterxml_family	filterxml	99	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[local-name()='b']"))	()	e	#NAME?
+filterxml_family	filterxml	100	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[local-name()='b']"),1))	()	b	False
+filterxml_family	filterxml	101	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/following-sibling::a")	()	e	#NAME?
+filterxml_family	filterxml	102	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/following-sibling::a"))	()	e	#NAME?
+filterxml_family	filterxml	103	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/following-sibling::a"))	()	e	#NAME?
+filterxml_family	filterxml	104	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/following-sibling::a"),1))	()	b	False
+filterxml_family	filterxml	105	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/ancestor::r")	()	e	#NAME?
+filterxml_family	filterxml	106	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/ancestor::r"))	()	e	#NAME?
+filterxml_family	filterxml	107	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/ancestor::r"))	()	e	#NAME?
+filterxml_family	filterxml	108	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a/ancestor::r"),1))	()	b	False
+filterxml_family	filterxml	109	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//d")	()	e	#NAME?
+filterxml_family	filterxml	110	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//d"))	()	e	#NAME?
+filterxml_family	filterxml	111	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//d"))	()	e	#NAME?
+filterxml_family	filterxml	112	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//d"),1))	()	b	False
+filterxml_family	filterxml	113	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//e")	()	e	#NAME?
+filterxml_family	filterxml	114	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//e"))	()	e	#NAME?
+filterxml_family	filterxml	115	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//e"))	()	e	#NAME?
+filterxml_family	filterxml	116	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//e"),1))	()	b	False
+filterxml_family	filterxml	117	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//f")	()	e	#NAME?
+filterxml_family	filterxml	118	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//f"))	()	e	#NAME?
+filterxml_family	filterxml	119	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//f"))	()	e	#NAME?
+filterxml_family	filterxml	120	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//f"),1))	()	b	False
+filterxml_family	filterxml	121	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//g")	()	e	#NAME?
+filterxml_family	filterxml	122	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//g"))	()	e	#NAME?
+filterxml_family	filterxml	123	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//g"))	()	e	#NAME?
+filterxml_family	filterxml	124	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//g"),1))	()	b	False
+filterxml_family	filterxml	125	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","count(//a)")	()	e	#NAME?
+filterxml_family	filterxml	126	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","count(//a)"))	()	e	#NAME?
+filterxml_family	filterxml	127	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","count(//a)"))	()	e	#NAME?
+filterxml_family	filterxml	128	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","count(//a)"),1))	()	b	False
+filterxml_family	filterxml	129	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","sum(//a)")	()	e	#NAME?
+filterxml_family	filterxml	130	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","sum(//a)"))	()	e	#NAME?
+filterxml_family	filterxml	131	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","sum(//a)"))	()	e	#NAME?
+filterxml_family	filterxml	132	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","sum(//a)"),1))	()	b	False
+filterxml_family	filterxml	133	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","name(//b)")	()	e	#NAME?
+filterxml_family	filterxml	134	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","name(//b)"))	()	e	#NAME?
+filterxml_family	filterxml	135	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","name(//b)"))	()	e	#NAME?
+filterxml_family	filterxml	136	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","name(//b)"),1))	()	b	False
+filterxml_family	filterxml	137	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","string(//b)")	()	e	#NAME?
+filterxml_family	filterxml	138	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","string(//b)"))	()	e	#NAME?
+filterxml_family	filterxml	139	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","string(//b)"))	()	e	#NAME?
+filterxml_family	filterxml	140	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","string(//b)"),1))	()	b	False
+filterxml_family	filterxml	141	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","concat('x','y')")	()	e	#NAME?
+filterxml_family	filterxml	142	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","concat('x','y')"))	()	e	#NAME?
+filterxml_family	filterxml	143	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","concat('x','y')"))	()	e	#NAME?
+filterxml_family	filterxml	144	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","concat('x','y')"),1))	()	b	False
+filterxml_family	filterxml	145	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","1+1")	()	e	#NAME?
+filterxml_family	filterxml	146	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","1+1"))	()	e	#NAME?
+filterxml_family	filterxml	147	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","1+1"))	()	e	#NAME?
+filterxml_family	filterxml	148	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","1+1"),1))	()	b	False
+filterxml_family	filterxml	149	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","'lit'")	()	e	#NAME?
+filterxml_family	filterxml	150	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","'lit'"))	()	e	#NAME?
+filterxml_family	filterxml	151	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","'lit'"))	()	e	#NAME?
+filterxml_family	filterxml	152	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","'lit'"),1))	()	b	False
+filterxml_family	filterxml	153	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]/text()")	()	e	#NAME?
+filterxml_family	filterxml	154	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]/text()"))	()	e	#NAME?
+filterxml_family	filterxml	155	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]/text()"))	()	e	#NAME?
+filterxml_family	filterxml	156	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[1]/text()"),1))	()	b	False
+filterxml_family	filterxml	157	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/*[2]")	()	e	#NAME?
+filterxml_family	filterxml	158	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/*[2]"))	()	e	#NAME?
+filterxml_family	filterxml	159	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/*[2]"))	()	e	#NAME?
+filterxml_family	filterxml	160	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","/r/*[2]"),1))	()	b	False
+filterxml_family	filterxml	161	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c//a")	()	e	#NAME?
+filterxml_family	filterxml	162	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c//a"))	()	e	#NAME?
+filterxml_family	filterxml	163	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c//a"))	()	e	#NAME?
+filterxml_family	filterxml	164	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//c//a"),1))	()	b	False
+filterxml_family	filterxml	165	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[../c]")	()	e	#NAME?
+filterxml_family	filterxml	166	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[../c]"))	()	e	#NAME?
+filterxml_family	filterxml	167	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[../c]"))	()	e	#NAME?
+filterxml_family	filterxml	168	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[../c]"),1))	()	b	False
+filterxml_family	filterxml	169	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r/c/a/text()")	()	e	#NAME?
+filterxml_family	filterxml	170	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r/c/a/text()"))	()	e	#NAME?
+filterxml_family	filterxml	171	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r/c/a/text()"))	()	e	#NAME?
+filterxml_family	filterxml	172	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//r/c/a/text()"),1))	()	b	False
+filterxml_family	filterxml	173	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","(//a)[3]")	()	e	#NAME?
+filterxml_family	filterxml	174	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","(//a)[3]"))	()	e	#NAME?
+filterxml_family	filterxml	175	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","(//a)[3]"))	()	e	#NAME?
+filterxml_family	filterxml	176	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","(//a)[3]"),1))	()	b	False
+filterxml_family	filterxml	177	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[@*]")	()	e	#NAME?
+filterxml_family	filterxml	178	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[@*]"))	()	e	#NAME?
+filterxml_family	filterxml	179	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[@*]"))	()	e	#NAME?
+filterxml_family	filterxml	180	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[@*]"),1))	()	b	False
+filterxml_family	filterxml	181	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//node()")	()	e	#NAME?
+filterxml_family	filterxml	182	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//node()"))	()	e	#NAME?
+filterxml_family	filterxml	183	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//node()"))	()	e	#NAME?
+filterxml_family	filterxml	184	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//node()"),1))	()	b	False
+filterxml_family	filterxml	185	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//comment()")	()	e	#NAME?
+filterxml_family	filterxml	186	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//comment()"))	()	e	#NAME?
+filterxml_family	filterxml	187	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//comment()"))	()	e	#NAME?
+filterxml_family	filterxml	188	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//comment()"),1))	()	b	False
+filterxml_family	filterxml	189	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//[")	()	e	#NAME?
+filterxml_family	filterxml	190	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//["))	()	e	#NAME?
+filterxml_family	filterxml	191	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//["))	()	e	#NAME?
+filterxml_family	filterxml	192	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//["),1))	()	b	False
+filterxml_family	filterxml	193	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","")	()	e	#NAME?
+filterxml_family	filterxml	194	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>",""))	()	e	#NAME?
+filterxml_family	filterxml	195	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>",""))	()	e	#NAME?
+filterxml_family	filterxml	196	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>",""),1))	()	b	False
+filterxml_family	filterxml	197	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","a b")	()	e	#NAME?
+filterxml_family	filterxml	198	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","a b"))	()	e	#NAME?
+filterxml_family	filterxml	199	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","a b"))	()	e	#NAME?
+filterxml_family	filterxml	200	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","a b"),1))	()	b	False
+filterxml_family	filterxml	201	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a[")	()	e	#NAME?
+filterxml_family	filterxml	202	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a["))	()	e	#NAME?
+filterxml_family	filterxml	203	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a["))	()	e	#NAME?
+filterxml_family	filterxml	204	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//a["),1))	()	b	False
+filterxml_family	filterxml	205	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","translate(//b,'t','T')")	()	e	#NAME?
+filterxml_family	filterxml	206	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","translate(//b,'t','T')"))	()	e	#NAME?
+filterxml_family	filterxml	207	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","translate(//b,'t','T')"))	()	e	#NAME?
+filterxml_family	filterxml	208	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","translate(//b,'t','T')"),1))	()	b	False
+filterxml_family	filterxml	209	_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[self::a]")	()	e	#NAME?
+filterxml_family	filterxml	210	ROWS(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[self::a]"))	()	e	#NAME?
+filterxml_family	filterxml	211	_xlfn.TEXTJOIN("|",FALSE,_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[self::a]"))	()	e	#NAME?
+filterxml_family	filterxml	212	ISNUMBER(INDEX(_xlfn.FILTERXML("<r><a>1</a><a>2</a><b x='y'>t</b><c><a>3</a></c><d> 4 </d><e/><f>1E3</f><g>TRUE</g></r>","//*[self::a]"),1))	()	b	False
+filterxml_family	filterxml	213	_xlfn.FILTERXML("<a>&amp;&lt;</a>","//a")	()	e	#NAME?
+filterxml_family	filterxml	214	ISNUMBER(_xlfn.FILTERXML("<a>&amp;&lt;</a>","//a"))	()	b	False
+filterxml_family	filterxml	215	_xlfn.FILTERXML("<a><![CDATA[x<y]]></a>","//a")	()	e	#NAME?
+filterxml_family	filterxml	216	ISNUMBER(_xlfn.FILTERXML("<a><![CDATA[x<y]]></a>","//a"))	()	b	False
+filterxml_family	filterxml	217	_xlfn.FILTERXML("<a>","//a")	()	e	#NAME?
+filterxml_family	filterxml	218	ISNUMBER(_xlfn.FILTERXML("<a>","//a"))	()	b	False
+filterxml_family	filterxml	219	_xlfn.FILTERXML("","//a")	()	e	#NAME?
+filterxml_family	filterxml	220	ISNUMBER(_xlfn.FILTERXML("","//a"))	()	b	False
+filterxml_family	filterxml	221	_xlfn.FILTERXML("<r xmlns='u'><a>1</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	222	ISNUMBER(_xlfn.FILTERXML("<r xmlns='u'><a>1</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	223	_xlfn.FILTERXML("<r xmlns:p='u'><p:a>1</p:a></r>","//p:a")	()	e	#NAME?
+filterxml_family	filterxml	224	ISNUMBER(_xlfn.FILTERXML("<r xmlns:p='u'><p:a>1</p:a></r>","//p:a"))	()	b	False
+filterxml_family	filterxml	225	_xlfn.FILTERXML("<r><a> </a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	226	ISNUMBER(_xlfn.FILTERXML("<r><a> </a></r>","//a"))	()	b	False
+filterxml_family	filterxml	227	_xlfn.FILTERXML("<r><a>-1.5</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	228	ISNUMBER(_xlfn.FILTERXML("<r><a>-1.5</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	229	_xlfn.FILTERXML("<r><a>1,5</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	230	ISNUMBER(_xlfn.FILTERXML("<r><a>1,5</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	231	_xlfn.FILTERXML("<r><a>$5</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	232	ISNUMBER(_xlfn.FILTERXML("<r><a>$5</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	233	_xlfn.FILTERXML("<r><a>50%</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	234	ISNUMBER(_xlfn.FILTERXML("<r><a>50%</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	235	_xlfn.FILTERXML("<r><a>1/2/2024</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	236	ISNUMBER(_xlfn.FILTERXML("<r><a>1/2/2024</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	237	_xlfn.FILTERXML("<?xml version='1.0'?><a>x</a>","/a")	()	e	#NAME?
+filterxml_family	filterxml	238	ISNUMBER(_xlfn.FILTERXML("<?xml version='1.0'?><a>x</a>","/a"))	()	b	False
+filterxml_family	filterxml	239	_xlfn.FILTERXML("<a>x</a><b/>","/a")	()	e	#NAME?
+filterxml_family	filterxml	240	ISNUMBER(_xlfn.FILTERXML("<a>x</a><b/>","/a"))	()	b	False
+filterxml_family	filterxml	241	_xlfn.FILTERXML("<a b='1' b='2'/>","//a")	()	e	#NAME?
+filterxml_family	filterxml	242	ISNUMBER(_xlfn.FILTERXML("<a b='1' b='2'/>","//a"))	()	b	False
+filterxml_family	filterxml	243	_xlfn.FILTERXML("<r><a>é😀</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	244	ISNUMBER(_xlfn.FILTERXML("<r><a>é😀</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	245	_xlfn.FILTERXML("<r><a>x</a></r>","//A")	()	e	#NAME?
+filterxml_family	filterxml	246	ISNUMBER(_xlfn.FILTERXML("<r><a>x</a></r>","//A"))	()	b	False
+filterxml_family	filterxml	247	_xlfn.FILTERXML("<r><a>line1&#10;line2</a></r>","//a")	()	e	#NAME?
+filterxml_family	filterxml	248	ISNUMBER(_xlfn.FILTERXML("<r><a>line1&#10;line2</a></r>","//a"))	()	b	False
+filterxml_family	filterxml	249	_xlfn.FILTERXML(123,"//a")	()	e	#NAME?
+filterxml_family	filterxml	250	_xlfn.FILTERXML("<a>1</a>",1)	()	e	#NAME?
+filterxml_family	filterxml	251	_xlfn.FILTERXML(#N/A,"//a")	()	e	#NAME?
+filterxml_family	filterxml	252	_xlfn.FILTERXML("<a>1</a>",#N/A)	()	e	#NAME?
+filterxml_family	filterxml	253	COLUMNS(_xlfn.FILTERXML("<r><a>1</a><a>2</a></r>","//a"))	()	e	#NAME?

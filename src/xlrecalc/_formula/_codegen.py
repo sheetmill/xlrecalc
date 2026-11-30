@@ -689,7 +689,10 @@ class _Generator:
                 callee = self.emit(f"ctx.name(None, {self.constant(label)})")
                 return self.invoke(callee, args, parts)
             return self.emit(f"ctx.unsupported({self.constant(label)}{argv})")
-        return self.emit(f"{self.function(fn)}(ctx{argv})")
+        result = self.emit(f"{self.function(fn)}(ctx{argv})")
+        if not self.arrays and getattr(fn, "legacy_single", False):
+            return self.emit(f"ops.single({result})")
+        return result
 
     def closure(self, args: list[Node]) -> str:
         """``LAMBDA``: a function value over the environment it is evaluated in (a closure).

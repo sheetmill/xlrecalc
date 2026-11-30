@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-479 implemented, 15 partial, 29 absent.
+480 implemented, 15 partial, 28 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -88,11 +88,11 @@ platform.
 | `CLEAN` | text | implemented | 539 | 539 | 0 |  |  |
 | `CODE` | text | implemented | 418 | 418 | 0 |  |  |
 | `COLUMN` | lookup and reference | implemented | 9 | 9 | 0 |  |  |
-| `COLUMNS` | lookup and reference | implemented | 115 | 115 | 0 |  |  |
+| `COLUMNS` | lookup and reference | implemented | 116 | 116 | 0 |  |  |
 | `COMBIN` | math | implemented | 290 | 290 | 0 | 4 ulps |  |
 | `COMBINA` | math | implemented | 209 | 209 | 0 | 4 ulps |  |
 | `COMPLEX` | engineering | implemented | 385 | 385 | 0 |  |  |
-| `CONCAT` | text | implemented | 39 | 39 | 0 |  |  |
+| `CONCAT` | text | implemented | 43 | 43 | 0 |  |  |
 | `CONCATENATE` | text | implemented | 22 | 22 | 0 |  |  |
 | `CONFIDENCE` | statistical | implemented | 805 | 805 | 0 | 4 ulps |  |
 | `CONFIDENCE.NORM` | statistical | implemented | 806 | 806 | 0 | 4 ulps |  |
@@ -103,7 +103,7 @@ platform.
 | `COSH` | math | implemented | 31 | 31 | 0 | 4 ulps |  |
 | `COT` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
 | `COTH` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
-| `COUNT` | statistical | implemented | 33 | 33 | 0 |  |  |
+| `COUNT` | statistical | implemented | 37 | 37 | 0 |  |  |
 | `COUNTA` | statistical | implemented | 30 | 30 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | 9 | 9 | 0 |  |  |
 | `COUNTIF` | math | implemented | 531 | 531 | 0 |  |  |
@@ -189,7 +189,7 @@ platform.
 | `FALSE` | logical | implemented | 1 | 1 | 0 |  |  |
 | `FDIST` | statistical | implemented | 17 | 17 | 0 | 1e-14 relative |  |
 | `FILTER` | lookup and reference | implemented | 43 | 43 | 0 |  |  |
-| `FILTERXML` | | absent | | | | | |
+| `FILTERXML` | web | implemented | 258 | 258 | 0 |  |  |
 | `FIND` | text | implemented | 52 | 52 | 0 |  |  |
 | `FINDB` | text | implemented | 353 | 353 | 0 |  |  |
 | `FINV` | statistical | implemented | 17 | 17 | 0 | 1e-14 relative |  |
@@ -264,7 +264,7 @@ platform.
 | `IMSUB` | engineering | implemented | 70 | 70 | 0 |  |  |
 | `IMSUM` | engineering | implemented | 72 | 72 | 0 |  |  |
 | `IMTAN` | engineering | implemented | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | 1892 | 1866 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | 1945 | 1919 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | 15 | 15 | 0 |  |  |
 | `INFO` | | absent | | | | | |
 | `INT` | math | implemented | 19 | 18 | 1 |  |  |
@@ -280,7 +280,7 @@ platform.
 | `ISLOGICAL` | information | implemented | 20 | 20 | 0 |  |  |
 | `ISNA` | information | implemented | 28 | 28 | 0 |  |  |
 | `ISNONTEXT` | information | implemented | 60 | 60 | 0 |  |  |
-| `ISNUMBER` | information | implemented | 51 | 51 | 0 |  |  |
+| `ISNUMBER` | information | implemented | 122 | 122 | 0 |  |  |
 | `ISO.CEILING` | math | implemented | 305 | 305 | 0 |  |  |
 | `ISODD` | information | implemented | 59 | 59 | 0 |  |  |
 | `ISOMITTED` | information | implemented | 7 | 7 | 0 |  |  |
@@ -350,7 +350,7 @@ platform.
 | `NORMINV` | statistical | implemented | 35 | 35 | 0 | 4 ulps |  |
 | `NORMSDIST` | statistical | implemented | 34 | 29 | 5 | 4 ulps |  |
 | `NORMSINV` | statistical | implemented | 20 | 20 | 0 | 4 ulps |  |
-| `NOT` | logical | implemented | 18 | 18 | 0 |  |  |
+| `NOT` | logical | implemented | 22 | 22 | 0 |  |  |
 | `NOW` | date and time | implemented | 1 | 1 | 0 |  |  |
 | `NPER` | financial | implemented | 120 | 120 | 0 |  |  |
 | `NPV` | financial | implemented | 88 | 88 | 0 | 4 ulps |  |
@@ -420,7 +420,7 @@ platform.
 | `ROUNDDOWN` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | 14 | 14 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | 139 | 139 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | 192 | 192 | 0 |  |  |
 | `RRI` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `RTD` | | absent | | | | | |
@@ -458,7 +458,7 @@ platform.
 | `STOCKHISTORY` | | absent | | | | | |
 | `SUBSTITUTE` | text | implemented | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | 21 | 21 | 0 |  |  |
-| `SUM` | math | implemented | 182 | 182 | 0 |  |  |
+| `SUM` | math | implemented | 186 | 186 | 0 |  |  |
 | `SUMIF` | math | implemented | 105 | 105 | 0 |  |  |
 | `SUMIFS` | math | implemented | 60 | 60 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | 22 | 22 | 0 |  |  |
@@ -482,10 +482,10 @@ platform.
 | `TBILLPRICE` | financial | implemented | 271 | 271 | 0 | 4 ulps |  |
 | `TBILLYIELD` | financial | implemented | 271 | 271 | 0 | 4 ulps |  |
 | `TDIST` | statistical | implemented | 115 | 115 | 0 | 1e-14 relative |  |
-| `TEXT` | text | implemented | 1173 | 1173 | 0 |  |  |
+| `TEXT` | text | implemented | 1189 | 1189 | 0 |  |  |
 | `TEXTAFTER` | text | implemented | 2448 | 2448 | 0 |  |  |
 | `TEXTBEFORE` | text | implemented | 2448 | 2448 | 0 |  |  |
-| `TEXTJOIN` | text | implemented | 126 | 126 | 0 |  |  |
+| `TEXTJOIN` | text | implemented | 179 | 179 | 0 |  |  |
 | `TEXTSPLIT` | text | implemented | 78 | 78 | 0 |  |  |
 | `TIME` | date and time | implemented | 551 | 551 | 0 |  |  |
 | `TIMEVALUE` | date and time | implemented | 128 | 128 | 0 |  |  |

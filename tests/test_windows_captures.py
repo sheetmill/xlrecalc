@@ -69,6 +69,7 @@ def test_there_is_a_windows_capture() -> None:
         "error_pairs.tsv",
         "error_text.tsv",
         "errors_trusted.tsv",
+        "filterxml_family.tsv",
         "finance.tsv",
         "finance_family.tsv",
         "function_names.tsv",

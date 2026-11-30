@@ -50,6 +50,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   varying length): those cells are reported, not computed. The lookups' two rows of `modern`
   in that mode now match. A pattern that backtracks without bound is not stopped as PCRE2's
   match limit stops it in Excel.
+- **`FILTERXML`**, as Excel for Windows computes it (Excel for Mac does not know it: `#NAME?`), on
+  the new `filterxml_family` capture (253 rows; every row matches on both platforms): an XPath
+  1.0 evaluator over the standard library's XML parser, values read as typed entries, and the
+  first value only in a legacy formula outside an argument that takes an array, as Excel gives
+  it there.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.
