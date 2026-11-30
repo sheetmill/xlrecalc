@@ -51,7 +51,7 @@ def test_positions(text: str, expected: str | None) -> None:
         "(A1:A3)+1",  # a parenthesized range taken as a value
         "SUM((A1:A3,B1:B3)+1)",
         "INDEX(A1:B3,1)",  # one index into two dimensions
-        "CELL(\"row\",A1)",  # captured with a range only
+        'CELL("row",A1)',  # captured with a range only
         "_xlfn.XLOOKUP(A1:A3,B1:B3,C1:C3)",  # an array of lookup values
         "UNKNOWNFN(A1:A3)",
     ],
