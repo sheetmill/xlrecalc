@@ -112,6 +112,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Changed
+- Requires `xlio==0.7.*` and `xlformat>=0.14,<1`.
 - Faster: a comparison of two numbers (`=`, `COUNTIF` and the other criteria functions) skips the
   15-digit decimal rounding where the numbers are too far apart to share 15 digits, every result
   unchanged; a cell set below a dynamic array 64 rows tall or more looks only at its own rows, not
