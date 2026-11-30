@@ -61,6 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   known deviations for it now match Excel on both platforms. A criterion that reads a cell
   outside the database and criteria ranges is still reported, so that a call's dependencies stay
   its arguments.
+- The `formulatext_at` capture (67 rows, Excel for Mac and Excel for Windows, which agree):
+  where `FORMULATEXT` of a legacy formula shows `@`.
 - The `precision` capture (432 rows, Excel for Mac and Excel for Windows, which store the same):
   what Set precision as displayed (`fullPrecision="0"`) rounds, and when. The package does not
   apply the flag yet.
@@ -89,6 +91,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   criterion that is or reads as a number against every text that spells it, one cell at a time
   and across `COUNTIF`, `SUMIF`, `AVERAGEIF`, `COUNTIFS`, `SUMIFS`, `AVERAGEIFS`, `MAXIFS` and
   `MINIFS`.
+
+### Changed
+- `FORMULATEXT` of a legacy formula Excel may show with `@` is reported rather than given
+  without the `@` (which differed from Excel); every other formula's text is unchanged.
 
 ### Fixed
 - `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, between `#BUSY!` and

@@ -6470,6 +6470,88 @@ def filterxml_family() -> list[Case]:
     return cases
 
 
+_AT_FORMULAS = (
+    "HB1:HB3",
+    "HB1:HB3+1",
+    "SUM(HB1:HB3)",
+    "ABS(HB1:HB3)",
+    "-HB1:HB3",
+    "HB1",
+    "$HB$1:$HB$3",
+    "INDEX(HB1:HB3,1)",
+    "INDEX(HB1:HB3,0)",
+    "INDEX(HB1:HC3,1,0)",
+    "ROW(HB1:HB3)",
+    "ROWS(HB1:HB3)",
+    "SUMPRODUCT(HB1:HB3*2)",
+    "IF(HB1:HB3>1,1,0)",
+    "VLOOKUP(1,HB1:HC3,2,FALSE)",
+    "OFFSET(HB1,0,0,2)",
+    "OFFSET(HB1,0,0,1)",
+    'INDIRECT("HB1:HB3")',
+    'INDIRECT("HB1")',
+    'HB1:HB3&"x"',
+    "LEN(HB1:HB3)",
+    "{1,2}",
+    "{1,2}+1",
+    "SUM({1,2})",
+    "MMULT({1,2},{3;4})",
+    "TRANSPOSE(HB1:HB3)",
+    "_xlfn.SEQUENCE(2)",
+    "_xlfn.UNIQUE(HB1:HB3)",
+    "_xlfn._xlws.FILTER(HB1:HB3,HB1:HB3>1)",
+    "MAX(HB1:HB3)+HB1:HB3",
+    "COUNTIF(HB1:HB3,HB1:HB3)",
+    "CHOOSE(1,HB1:HB3,HB1)",
+    "HB1:HB3 HB2:HB4",
+    "AND(HB1:HB3>0)",
+    "ISNUMBER(HB1:HB3)",
+    "N(HB1:HB3)",
+    "T(HB1:HB3)",
+    "MATCH(1,HB1:HB3,0)",
+    "IFERROR(HB1:HB3,0)",
+    "HB:HB",
+    "SUM(HB:HB)",
+    "_xlfn.XLOOKUP(1,HB1:HB3,HC1:HC3)",
+    "_xlfn.XLOOKUP(1,HB1:HB3,HC1:HD3)",
+    "_xlfn.LET(_xlpm.x,HB1:HB3,_xlpm.x)",
+    "_xlfn.LET(_xlpm.x,HB1:HB3,SUM(_xlpm.x))",
+    "SUM(HB1:HB3*HC1:HC3)",
+    "HB1:HB3*HC1:HC3",
+    'TEXT(HB1:HB3,"0")',
+    "CONCATENATE(HB1:HB3)",
+    "_xlfn.CONCAT(HB1:HB3)",
+    '_xlfn.TEXTJOIN(",",TRUE,HB1:HB3)',
+    "SUM(IF(HB1:HB3>1,1))",
+    "_xlfn.RANDARRAY()",
+    "HB1:HB3=1",
+    "NOT(HB1:HB3)",
+    "SUMIF(HB1:HB3,1)",
+    "AVERAGE(HB1:HB3,HB1)",
+    "HB1+HB2:HB3",
+    "INDEX(HB1:HB3,MATCH(1,HB1:HB3,0))",
+    "LOOKUP(2,HB1:HB3)",
+    "_xlfn.ANCHORARRAY(HB1)",
+    "SUM(OFFSET(HB1,0,0,3))",
+    "OFFSET(HB1:HB3,0,1)",
+    "INDEX((HB1:HB3,HC1:HC3),1,1,2)",
+    "_xlfn.SINGLE(HB1:HB3)",
+    "TODAY()",
+    'CELL("row",HB1:HB3)',
+)
+_AT_TABLE: dict[str, Input] = {
+    "HB1": 1.0, "HB2": 2.0, "HB3": 3.0, "HB4": 4.0, "HC1": 10.0, "HC2": 20.0, "HC3": 30.0,
+    **{f"HA{k}": FormulaInput("=" + f) for k, f in enumerate(_AT_FORMULAS, 1)},
+}  # fmt: skip
+
+
+def formulatext_at() -> list[Case]:
+    """FORMULATEXT of legacy formulas: where Excel's text shows ``@`` (implicit intersection)."""
+    return [
+        Case("formulatext", f"_xlfn.FORMULATEXT($HA${k})") for k in range(1, len(_AT_FORMULAS) + 1)
+    ]
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6539,4 +6621,5 @@ SUITES = {
     "aggregate_family": Suite(aggregate_family, fixed=_AGGREGATE_TABLE),
     "regex_family": Suite(regex_family, fixed=_REGEX_TABLE),
     "filterxml_family": Suite(filterxml_family),
+    "formulatext_at": Suite(formulatext_at, fixed=_AT_TABLE),
 }

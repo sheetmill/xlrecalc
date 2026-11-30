@@ -72,6 +72,7 @@ def test_there_is_a_windows_capture() -> None:
         "filterxml_family.tsv",
         "finance.tsv",
         "finance_family.tsv",
+        "formulatext_at.tsv",
         "function_names.tsv",
         "functions.tsv",
         "info_family.tsv",

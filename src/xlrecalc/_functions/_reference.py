@@ -298,9 +298,109 @@ def _each_cell(ref: Any, ctx: Any, read: Callable[[int, int, int], Any]) -> Any:
     )
 
 
+# Calls Excel may show with @ in a legacy formula, by their arguments' shapes (capture
+# formulatext_at: INDEX(A1:A3,0) is shown @INDEX(...), INDEX(A1:A3,1) is not), beside those the
+# registry marks as making arrays.
+_MAY_BE_ARRAY = frozenset(
+    ["INDEX", "ROW", "COLUMN", "OFFSET", "INDIRECT", "CHOOSE", "_XLFN.XLOOKUP", "_XLFN.LET",
+     "CELL", "_XLFN.ANCHORARRAY", "_XLFN.TRIMRANGE", "_XLFN.REGEXEXTRACT", "_XLFN.FILTERXML"]
+)  # fmt: skip
+
+
+def _may_show_at(template: Any) -> bool:
+    """Whether Excel may show this legacy formula with ``@`` (capture ``formulatext_at``).
+
+    It does before a range, an array or a name where one value is taken, and before a call that
+    may give an array; where those rules decide by the arguments' shapes, the package reports the
+    formula rather than guess. A formula without any of them shows as the file holds it.
+    """
+    from xlrecalc._functions._registry import SPECS
+
+    if template.array_mode or "_XLFN.SINGLE" in template.calls:
+        return False
+    if template.intersects or any(spec.kind == "name" for spec in template.refs):
+        return True
+    if any(c in _MAY_BE_ARRAY or (c in SPECS and SPECS[c].makes_array) for c in template.calls):
+        return True
+    text = template.origin[0]
+    if "{" in "".join(text.split('"')[::2]):  # an array constant outside the strings
+        return True
+    try:
+        tokens = tokenize(text)
+    except (ValueError, TokenizeError):
+        return True
+    kinds = [t.kind.name for t in tokens]
+    operators = {t.text for t in tokens if t.kind.name == "OPERATOR"}
+    if "FUNCTION" not in kinds and operators <= {":"}:
+        # a reference alone: shown with @ unless it is one cell (=@A1:A3, =@A:A; =A1 as it is)
+        return bool(operators) or "COLUMNS" in kinds or "ROWS" in kinds or kinds.count("CELL") > 1
+    return _range_argument_may_show_at(tokens)
+
+
+# Functions, with the 0-based arguments, that take a range given directly without @ (capture
+# formulatext_at: SUM(A1:A3), COUNTIF(A1:A3,1), VLOOKUP(1,A1:B3,2) as they are; IFERROR(@A1:A3,0)
+# and COUNTIF(A1:A3,@A1:A3) with it). None: every argument.
+_RANGE_ARGUMENTS: dict[str, frozenset[int] | None] = {
+    **dict.fromkeys(
+        ["SUM", "SUMPRODUCT", "ROWS", "COLUMNS", "N", "T", "CONCAT", "AVERAGE", "MAX", "MIN",
+         "COUNT", "COUNTA", "PRODUCT", "MEDIAN", "STDEV", "VAR", "AREAS"],
+        None,
+    ),
+    "TEXTJOIN": frozenset(range(2, 255)), "SUMIF": frozenset({0, 2}), "COUNTIF": frozenset({0}),
+    "AVERAGEIF": frozenset({0, 2}), "VLOOKUP": frozenset({1}), "HLOOKUP": frozenset({1}),
+    "MATCH": frozenset({1}), "LOOKUP": frozenset({1, 2}), "INDEX": frozenset({0}),
+    "XLOOKUP": frozenset({1, 2}), "XMATCH": frozenset({1}), "LARGE": frozenset({0}),
+    "SMALL": frozenset({0}),
+}  # fmt: skip
+
+
+def _range_argument_may_show_at(tokens: list[Any]) -> bool:
+    """Whether a range is an argument of a function outside ``_RANGE_ARGUMENTS``'s positions."""
+    calls: list[list[Any]] = []  # [name, argument index, tokens of the argument so far]
+    pending: str | None = None
+    for t in tokens:
+        kind = t.kind.name
+        if kind == "FUNCTION":
+            pending = t.text.upper().removeprefix("_XLFN.").removeprefix("_XLWS.")
+            continue
+        if kind == "OPEN":
+            calls.append([pending, 0, []])
+            pending = None
+            continue
+        if not calls:
+            continue
+        if kind in ("COMMA", "CLOSE"):
+            name, index, argument = calls[-1]
+            ranged = any(a.kind.name in ("COLUMNS", "ROWS") for a in argument) or (
+                any(a.text == ":" for a in argument)
+            )
+            alone = all(
+                a.kind.name in ("CELL", "COLUMNS", "ROWS") or a.text == ":" for a in argument
+            )
+            if name is not None and ranged and alone:
+                allowed = _RANGE_ARGUMENTS.get(name, frozenset())
+                if allowed is not None and index not in allowed:
+                    return True
+            if kind == "CLOSE":
+                calls.pop()
+                if calls:
+                    calls[-1][2].append(t)
+            else:
+                calls[-1][1] += 1
+                calls[-1][2] = []
+            continue
+        calls[-1][2].append(t)
+    return False
+
+
 def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
     text = ctx.formula_text(sheet, row, col)
-    return ErrorValue.NA if text is None else "=" + display_form(text)
+    if text is None:
+        return ErrorValue.NA
+    template = ctx.templates[ctx.sheets[sheet].templates.at(row, col)]
+    if _may_show_at(template):
+        return ctx.unsupported("FORMULATEXT of a legacy formula Excel may show with @")
+    return "=" + display_form(text)
 
 
 def _isformula_array(ctx: Any, ref: Any) -> Any:

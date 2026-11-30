@@ -1,0 +1,382 @@
+# suite: formulatext_at
+# generator: capture/suites.py:formulatext_at, capture/job.py
+# method: the job beside this file (formulatext_at.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "formulatext_at.xlsx": {
+#      "bytes": 6130,
+#      "sha256": "3e26bc3dd74e8ff468bb7b0431e75789a2b5a70bf46d1cde478907d64eb8514b"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261129-165459-formulatext-at",
+#    "manifest_sha256": "ad057567b7eb6d127b32e30848e21b43bf00a7e23a02e046f2b00869d7ffb91f",
+#    "runner_version": "0.1.40"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+formulatext_at	formulatext	1	_xlfn.FORMULATEXT($HA$1)	()	str	'=@HB1:HB3'
+formulatext_at	formulatext	2	_xlfn.FORMULATEXT($HA$2)	()	str	'=@HB1:HB3+1'
+formulatext_at	formulatext	3	_xlfn.FORMULATEXT($HA$3)	()	str	'=SUM(HB1:HB3)'
+formulatext_at	formulatext	4	_xlfn.FORMULATEXT($HA$4)	()	str	'=ABS(@HB1:HB3)'
+formulatext_at	formulatext	5	_xlfn.FORMULATEXT($HA$5)	()	str	'=-@HB1:HB3'
+formulatext_at	formulatext	6	_xlfn.FORMULATEXT($HA$6)	()	str	'=HB1'
+formulatext_at	formulatext	7	_xlfn.FORMULATEXT($HA$7)	()	str	'=@$HB$1:$HB$3'
+formulatext_at	formulatext	8	_xlfn.FORMULATEXT($HA$8)	()	str	'=INDEX(HB1:HB3,1)'
+formulatext_at	formulatext	9	_xlfn.FORMULATEXT($HA$9)	()	str	'=@INDEX(HB1:HB3,0)'
+formulatext_at	formulatext	10	_xlfn.FORMULATEXT($HA$10)	()	str	'=@INDEX(HB1:HC3,1,0)'
+formulatext_at	formulatext	11	_xlfn.FORMULATEXT($HA$11)	()	str	'=@ROW(HB1:HB3)'
+formulatext_at	formulatext	12	_xlfn.FORMULATEXT($HA$12)	()	str	'=ROWS(HB1:HB3)'
+formulatext_at	formulatext	13	_xlfn.FORMULATEXT($HA$13)	()	str	'=SUMPRODUCT(HB1:HB3*2)'
+formulatext_at	formulatext	14	_xlfn.FORMULATEXT($HA$14)	()	str	'=IF(@HB1:HB3>1,1,0)'
+formulatext_at	formulatext	15	_xlfn.FORMULATEXT($HA$15)	()	str	'=VLOOKUP(1,HB1:HC3,2,FALSE)'
+formulatext_at	formulatext	16	_xlfn.FORMULATEXT($HA$16)	()	str	'=@OFFSET(HB1,0,0,2)'
+formulatext_at	formulatext	17	_xlfn.FORMULATEXT($HA$17)	()	str	'=OFFSET(HB1,0,0,1)'
+formulatext_at	formulatext	18	_xlfn.FORMULATEXT($HA$18)	()	str	'=@INDIRECT("HB1:HB3")'
+formulatext_at	formulatext	19	_xlfn.FORMULATEXT($HA$19)	()	str	'=@INDIRECT("HB1")'
+formulatext_at	formulatext	20	_xlfn.FORMULATEXT($HA$20)	()	str	'=@HB1:HB3&"x"'
+formulatext_at	formulatext	21	_xlfn.FORMULATEXT($HA$21)	()	str	'=LEN(@HB1:HB3)'
+formulatext_at	formulatext	22	_xlfn.FORMULATEXT($HA$22)	()	str	'=@{1,2}'
+formulatext_at	formulatext	23	_xlfn.FORMULATEXT($HA$23)	()	str	'=@{1,2}+1'
+formulatext_at	formulatext	24	_xlfn.FORMULATEXT($HA$24)	()	str	'=SUM({1,2})'
+formulatext_at	formulatext	25	_xlfn.FORMULATEXT($HA$25)	()	str	'=@MMULT({1,2},{3;4})'
+formulatext_at	formulatext	26	_xlfn.FORMULATEXT($HA$26)	()	str	'=@TRANSPOSE(@HB1:HB3)'
+formulatext_at	formulatext	27	_xlfn.FORMULATEXT($HA$27)	()	str	'=@SEQUENCE(2)'
+formulatext_at	formulatext	28	_xlfn.FORMULATEXT($HA$28)	()	str	'=@UNIQUE(HB1:HB3)'
+formulatext_at	formulatext	29	_xlfn.FORMULATEXT($HA$29)	()	str	'=@FILTER(HB1:HB3,HB1:HB3>1)'
+formulatext_at	formulatext	30	_xlfn.FORMULATEXT($HA$30)	()	str	'=MAX(HB1:HB3)+@HB1:HB3'
+formulatext_at	formulatext	31	_xlfn.FORMULATEXT($HA$31)	()	str	'=COUNTIF(HB1:HB3,@HB1:HB3)'
+formulatext_at	formulatext	32	_xlfn.FORMULATEXT($HA$32)	()	str	'=@CHOOSE(1,HB1:HB3,HB1)'
+formulatext_at	formulatext	33	_xlfn.FORMULATEXT($HA$33)	()	str	'=@HB1:HB3 HB2:HB4'
+formulatext_at	formulatext	34	_xlfn.FORMULATEXT($HA$34)	()	str	'=AND(@HB1:HB3>0)'
+formulatext_at	formulatext	35	_xlfn.FORMULATEXT($HA$35)	()	str	'=ISNUMBER(@HB1:HB3)'
+formulatext_at	formulatext	36	_xlfn.FORMULATEXT($HA$36)	()	str	'=N(HB1:HB3)'
+formulatext_at	formulatext	37	_xlfn.FORMULATEXT($HA$37)	()	str	'=T(HB1:HB3)'
+formulatext_at	formulatext	38	_xlfn.FORMULATEXT($HA$38)	()	str	'=MATCH(1,HB1:HB3,0)'
+formulatext_at	formulatext	39	_xlfn.FORMULATEXT($HA$39)	()	str	'=IFERROR(@HB1:HB3,0)'
+formulatext_at	formulatext	40	_xlfn.FORMULATEXT($HA$40)	()	str	'=@HB:HB'
+formulatext_at	formulatext	41	_xlfn.FORMULATEXT($HA$41)	()	str	'=SUM(HB:HB)'
+formulatext_at	formulatext	42	_xlfn.FORMULATEXT($HA$42)	()	str	'=XLOOKUP(1,HB1:HB3,HC1:HC3)'
+formulatext_at	formulatext	43	_xlfn.FORMULATEXT($HA$43)	()	str	'=@XLOOKUP(1,HB1:HB3,HC1:HD3)'
+formulatext_at	formulatext	44	_xlfn.FORMULATEXT($HA$44)	()	str	'=@LET(x,HB1:HB3,x)'
+formulatext_at	formulatext	45	_xlfn.FORMULATEXT($HA$45)	()	str	'=LET(x,HB1:HB3,SUM(x))'
+formulatext_at	formulatext	46	_xlfn.FORMULATEXT($HA$46)	()	str	'=SUM(@HB1:HB3*@HC1:HC3)'
+formulatext_at	formulatext	47	_xlfn.FORMULATEXT($HA$47)	()	str	'=@HB1:HB3*@HC1:HC3'
+formulatext_at	formulatext	48	_xlfn.FORMULATEXT($HA$48)	()	str	'=TEXT(@HB1:HB3,"0")'
+formulatext_at	formulatext	49	_xlfn.FORMULATEXT($HA$49)	()	str	'=CONCATENATE(@HB1:HB3)'
+formulatext_at	formulatext	50	_xlfn.FORMULATEXT($HA$50)	()	str	'=CONCAT(HB1:HB3)'
+formulatext_at	formulatext	51	_xlfn.FORMULATEXT($HA$51)	()	str	'=TEXTJOIN(",",TRUE,HB1:HB3)'
+formulatext_at	formulatext	52	_xlfn.FORMULATEXT($HA$52)	()	str	'=SUM(IF(@HB1:HB3>1,1))'
+formulatext_at	formulatext	53	_xlfn.FORMULATEXT($HA$53)	()	str	'=@RANDARRAY()'
+formulatext_at	formulatext	54	_xlfn.FORMULATEXT($HA$54)	()	str	'=@HB1:HB3=1'
+formulatext_at	formulatext	55	_xlfn.FORMULATEXT($HA$55)	()	str	'=NOT(@HB1:HB3)'
+formulatext_at	formulatext	56	_xlfn.FORMULATEXT($HA$56)	()	str	'=SUMIF(HB1:HB3,1)'
+formulatext_at	formulatext	57	_xlfn.FORMULATEXT($HA$57)	()	str	'=AVERAGE(HB1:HB3,HB1)'
+formulatext_at	formulatext	58	_xlfn.FORMULATEXT($HA$58)	()	str	'=HB1+@HB2:HB3'
+formulatext_at	formulatext	59	_xlfn.FORMULATEXT($HA$59)	()	str	'=INDEX(HB1:HB3,MATCH(1,HB1:HB3,0))'
+formulatext_at	formulatext	60	_xlfn.FORMULATEXT($HA$60)	()	str	'=LOOKUP(2,HB1:HB3)'
+formulatext_at	formulatext	61	_xlfn.FORMULATEXT($HA$61)	()	str	'=@HB1#'
+formulatext_at	formulatext	62	_xlfn.FORMULATEXT($HA$62)	()	str	'=SUM(OFFSET(HB1,0,0,3))'
+formulatext_at	formulatext	63	_xlfn.FORMULATEXT($HA$63)	()	str	'=@OFFSET(HB1:HB3,0,1)'
+formulatext_at	formulatext	64	_xlfn.FORMULATEXT($HA$64)	()	str	'=INDEX((HB1:HB3,HC1:HC3),1,1,2)'
+formulatext_at	formulatext	65	_xlfn.FORMULATEXT($HA$65)	()	str	'=@HB1:HB3'
+formulatext_at	formulatext	66	_xlfn.FORMULATEXT($HA$66)	()	str	'=TODAY()'
+formulatext_at	formulatext	67	_xlfn.FORMULATEXT($HA$67)	()	str	'=@CELL("row",HB1:HB3)'

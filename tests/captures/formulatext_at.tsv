@@ -1,0 +1,82 @@
+# suite: formulatext_at
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-11-29
+# generator: capture/suites.py:formulatext_at
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'HB1': 1.0, 'HB2': 2.0, 'HB3': 3.0, 'HB4': 4.0, 'HC1': 10.0, 'HC2': 20.0, 'HC3': 30.0, 'HA1': FormulaInput('=HB1:HB3'), 'HA2': FormulaInput('=HB1:HB3+1'), 'HA3': FormulaInput('=SUM(HB1:HB3)'), 'HA4': FormulaInput('=ABS(HB1:HB3)'), 'HA5': FormulaInput('=-HB1:HB3'), 'HA6': FormulaInput('=HB1'), 'HA7': FormulaInput('=$HB$1:$HB$3'), 'HA8': FormulaInput('=INDEX(HB1:HB3,1)'), 'HA9': FormulaInput('=INDEX(HB1:HB3,0)'), 'HA10': FormulaInput('=INDEX(HB1:HC3,1,0)'), 'HA11': FormulaInput('=ROW(HB1:HB3)'), 'HA12': FormulaInput('=ROWS(HB1:HB3)'), 'HA13': FormulaInput('=SUMPRODUCT(HB1:HB3*2)'), 'HA14': FormulaInput('=IF(HB1:HB3>1,1,0)'), 'HA15': FormulaInput('=VLOOKUP(1,HB1:HC3,2,FALSE)'), 'HA16': FormulaInput('=OFFSET(HB1,0,0,2)'), 'HA17': FormulaInput('=OFFSET(HB1,0,0,1)'), 'HA18': FormulaInput('=INDIRECT("HB1:HB3")'), 'HA19': FormulaInput('=INDIRECT("HB1")'), 'HA20': FormulaInput('=HB1:HB3&"x"'), 'HA21': FormulaInput('=LEN(HB1:HB3)'), 'HA22': FormulaInput('={1,2}'), 'HA23': FormulaInput('={1,2}+1'), 'HA24': FormulaInput('=SUM({1,2})'), 'HA25': FormulaInput('=MMULT({1,2},{3;4})'), 'HA26': FormulaInput('=TRANSPOSE(HB1:HB3)'), 'HA27': FormulaInput('=_xlfn.SEQUENCE(2)'), 'HA28': FormulaInput('=_xlfn.UNIQUE(HB1:HB3)'), 'HA29': FormulaInput('=_xlfn._xlws.FILTER(HB1:HB3,HB1:HB3>1)'), 'HA30': FormulaInput('=MAX(HB1:HB3)+HB1:HB3'), 'HA31': FormulaInput('=COUNTIF(HB1:HB3,HB1:HB3)'), 'HA32': FormulaInput('=CHOOSE(1,HB1:HB3,HB1)'), 'HA33': FormulaInput('=HB1:HB3 HB2:HB4'), 'HA34': FormulaInput('=AND(HB1:HB3>0)'), 'HA35': FormulaInput('=ISNUMBER(HB1:HB3)'), 'HA36': FormulaInput('=N(HB1:HB3)'), 'HA37': FormulaInput('=T(HB1:HB3)'), 'HA38': FormulaInput('=MATCH(1,HB1:HB3,0)'), 'HA39': FormulaInput('=IFERROR(HB1:HB3,0)'), 'HA40': FormulaInput('=HB:HB'), 'HA41': FormulaInput('=SUM(HB:HB)'), 'HA42': FormulaInput('=_xlfn.XLOOKUP(1,HB1:HB3,HC1:HC3)'), 'HA43': FormulaInput('=_xlfn.XLOOKUP(1,HB1:HB3,HC1:HD3)'), 'HA44': FormulaInput('=_xlfn.LET(_xlpm.x,HB1:HB3,_xlpm.x)'), 'HA45': FormulaInput('=_xlfn.LET(_xlpm.x,HB1:HB3,SUM(_xlpm.x))'), 'HA46': FormulaInput('=SUM(HB1:HB3*HC1:HC3)'), 'HA47': FormulaInput('=HB1:HB3*HC1:HC3'), 'HA48': FormulaInput('=TEXT(HB1:HB3,"0")'), 'HA49': FormulaInput('=CONCATENATE(HB1:HB3)'), 'HA50': FormulaInput('=_xlfn.CONCAT(HB1:HB3)'), 'HA51': FormulaInput('=_xlfn.TEXTJOIN(",",TRUE,HB1:HB3)'), 'HA52': FormulaInput('=SUM(IF(HB1:HB3>1,1))'), 'HA53': FormulaInput('=_xlfn.RANDARRAY()'), 'HA54': FormulaInput('=HB1:HB3=1'), 'HA55': FormulaInput('=NOT(HB1:HB3)'), 'HA56': FormulaInput('=SUMIF(HB1:HB3,1)'), 'HA57': FormulaInput('=AVERAGE(HB1:HB3,HB1)'), 'HA58': FormulaInput('=HB1+HB2:HB3'), 'HA59': FormulaInput('=INDEX(HB1:HB3,MATCH(1,HB1:HB3,0))'), 'HA60': FormulaInput('=LOOKUP(2,HB1:HB3)'), 'HA61': FormulaInput('=_xlfn.ANCHORARRAY(HB1)'), 'HA62': FormulaInput('=SUM(OFFSET(HB1,0,0,3))'), 'HA63': FormulaInput('=OFFSET(HB1:HB3,0,1)'), 'HA64': FormulaInput('=INDEX((HB1:HB3,HC1:HC3),1,1,2)'), 'HA65': FormulaInput('=_xlfn.SINGLE(HB1:HB3)'), 'HA66': FormulaInput('=TODAY()'), 'HA67': FormulaInput('=CELL("row",HB1:HB3)')}
+# columns: suite tag case formula inputs expected_type expected_repr
+formulatext_at	formulatext	1	_xlfn.FORMULATEXT($HA$1)	()	str	'=@HB1:HB3'
+formulatext_at	formulatext	2	_xlfn.FORMULATEXT($HA$2)	()	str	'=@HB1:HB3+1'
+formulatext_at	formulatext	3	_xlfn.FORMULATEXT($HA$3)	()	str	'=SUM(HB1:HB3)'
+formulatext_at	formulatext	4	_xlfn.FORMULATEXT($HA$4)	()	str	'=ABS(@HB1:HB3)'
+formulatext_at	formulatext	5	_xlfn.FORMULATEXT($HA$5)	()	str	'=-@HB1:HB3'
+formulatext_at	formulatext	6	_xlfn.FORMULATEXT($HA$6)	()	str	'=HB1'
+formulatext_at	formulatext	7	_xlfn.FORMULATEXT($HA$7)	()	str	'=@$HB$1:$HB$3'
+formulatext_at	formulatext	8	_xlfn.FORMULATEXT($HA$8)	()	str	'=INDEX(HB1:HB3,1)'
+formulatext_at	formulatext	9	_xlfn.FORMULATEXT($HA$9)	()	str	'=@INDEX(HB1:HB3,0)'
+formulatext_at	formulatext	10	_xlfn.FORMULATEXT($HA$10)	()	str	'=@INDEX(HB1:HC3,1,0)'
+formulatext_at	formulatext	11	_xlfn.FORMULATEXT($HA$11)	()	str	'=@ROW(HB1:HB3)'
+formulatext_at	formulatext	12	_xlfn.FORMULATEXT($HA$12)	()	str	'=ROWS(HB1:HB3)'
+formulatext_at	formulatext	13	_xlfn.FORMULATEXT($HA$13)	()	str	'=SUMPRODUCT(HB1:HB3*2)'
+formulatext_at	formulatext	14	_xlfn.FORMULATEXT($HA$14)	()	str	'=IF(@HB1:HB3>1,1,0)'
+formulatext_at	formulatext	15	_xlfn.FORMULATEXT($HA$15)	()	str	'=VLOOKUP(1,HB1:HC3,2,FALSE)'
+formulatext_at	formulatext	16	_xlfn.FORMULATEXT($HA$16)	()	str	'=@OFFSET(HB1,0,0,2)'
+formulatext_at	formulatext	17	_xlfn.FORMULATEXT($HA$17)	()	str	'=OFFSET(HB1,0,0,1)'
+formulatext_at	formulatext	18	_xlfn.FORMULATEXT($HA$18)	()	str	'=@INDIRECT("HB1:HB3")'
+formulatext_at	formulatext	19	_xlfn.FORMULATEXT($HA$19)	()	str	'=@INDIRECT("HB1")'
+formulatext_at	formulatext	20	_xlfn.FORMULATEXT($HA$20)	()	str	'=@HB1:HB3&"x"'
+formulatext_at	formulatext	21	_xlfn.FORMULATEXT($HA$21)	()	str	'=LEN(@HB1:HB3)'
+formulatext_at	formulatext	22	_xlfn.FORMULATEXT($HA$22)	()	str	'=@{1,2}'
+formulatext_at	formulatext	23	_xlfn.FORMULATEXT($HA$23)	()	str	'=@{1,2}+1'
+formulatext_at	formulatext	24	_xlfn.FORMULATEXT($HA$24)	()	str	'=SUM({1,2})'
+formulatext_at	formulatext	25	_xlfn.FORMULATEXT($HA$25)	()	str	'=@MMULT({1,2},{3;4})'
+formulatext_at	formulatext	26	_xlfn.FORMULATEXT($HA$26)	()	str	'=@TRANSPOSE(@HB1:HB3)'
+formulatext_at	formulatext	27	_xlfn.FORMULATEXT($HA$27)	()	str	'=@SEQUENCE(2)'
+formulatext_at	formulatext	28	_xlfn.FORMULATEXT($HA$28)	()	str	'=@UNIQUE(HB1:HB3)'
+formulatext_at	formulatext	29	_xlfn.FORMULATEXT($HA$29)	()	str	'=@FILTER(HB1:HB3,HB1:HB3>1)'
+formulatext_at	formulatext	30	_xlfn.FORMULATEXT($HA$30)	()	str	'=MAX(HB1:HB3)+@HB1:HB3'
+formulatext_at	formulatext	31	_xlfn.FORMULATEXT($HA$31)	()	str	'=COUNTIF(HB1:HB3,@HB1:HB3)'
+formulatext_at	formulatext	32	_xlfn.FORMULATEXT($HA$32)	()	str	'=@CHOOSE(1,HB1:HB3,HB1)'
+formulatext_at	formulatext	33	_xlfn.FORMULATEXT($HA$33)	()	str	'=@HB1:HB3 HB2:HB4'
+formulatext_at	formulatext	34	_xlfn.FORMULATEXT($HA$34)	()	str	'=AND(@HB1:HB3>0)'
+formulatext_at	formulatext	35	_xlfn.FORMULATEXT($HA$35)	()	str	'=ISNUMBER(@HB1:HB3)'
+formulatext_at	formulatext	36	_xlfn.FORMULATEXT($HA$36)	()	str	'=N(HB1:HB3)'
+formulatext_at	formulatext	37	_xlfn.FORMULATEXT($HA$37)	()	str	'=T(HB1:HB3)'
+formulatext_at	formulatext	38	_xlfn.FORMULATEXT($HA$38)	()	str	'=MATCH(1,HB1:HB3,0)'
+formulatext_at	formulatext	39	_xlfn.FORMULATEXT($HA$39)	()	str	'=IFERROR(@HB1:HB3,0)'
+formulatext_at	formulatext	40	_xlfn.FORMULATEXT($HA$40)	()	str	'=@HB:HB'
+formulatext_at	formulatext	41	_xlfn.FORMULATEXT($HA$41)	()	str	'=SUM(HB:HB)'
+formulatext_at	formulatext	42	_xlfn.FORMULATEXT($HA$42)	()	str	'=XLOOKUP(1,HB1:HB3,HC1:HC3)'
+formulatext_at	formulatext	43	_xlfn.FORMULATEXT($HA$43)	()	str	'=@XLOOKUP(1,HB1:HB3,HC1:HD3)'
+formulatext_at	formulatext	44	_xlfn.FORMULATEXT($HA$44)	()	str	'=@LET(x,HB1:HB3,x)'
+formulatext_at	formulatext	45	_xlfn.FORMULATEXT($HA$45)	()	str	'=LET(x,HB1:HB3,SUM(x))'
+formulatext_at	formulatext	46	_xlfn.FORMULATEXT($HA$46)	()	str	'=SUM(@HB1:HB3*@HC1:HC3)'
+formulatext_at	formulatext	47	_xlfn.FORMULATEXT($HA$47)	()	str	'=@HB1:HB3*@HC1:HC3'
+formulatext_at	formulatext	48	_xlfn.FORMULATEXT($HA$48)	()	str	'=TEXT(@HB1:HB3,"0")'
+formulatext_at	formulatext	49	_xlfn.FORMULATEXT($HA$49)	()	str	'=CONCATENATE(@HB1:HB3)'
+formulatext_at	formulatext	50	_xlfn.FORMULATEXT($HA$50)	()	str	'=CONCAT(HB1:HB3)'
+formulatext_at	formulatext	51	_xlfn.FORMULATEXT($HA$51)	()	str	'=TEXTJOIN(",",TRUE,HB1:HB3)'
+formulatext_at	formulatext	52	_xlfn.FORMULATEXT($HA$52)	()	str	'=SUM(IF(@HB1:HB3>1,1))'
+formulatext_at	formulatext	53	_xlfn.FORMULATEXT($HA$53)	()	str	'=@RANDARRAY()'
+formulatext_at	formulatext	54	_xlfn.FORMULATEXT($HA$54)	()	str	'=@HB1:HB3=1'
+formulatext_at	formulatext	55	_xlfn.FORMULATEXT($HA$55)	()	str	'=NOT(@HB1:HB3)'
+formulatext_at	formulatext	56	_xlfn.FORMULATEXT($HA$56)	()	str	'=SUMIF(HB1:HB3,1)'
+formulatext_at	formulatext	57	_xlfn.FORMULATEXT($HA$57)	()	str	'=AVERAGE(HB1:HB3,HB1)'
+formulatext_at	formulatext	58	_xlfn.FORMULATEXT($HA$58)	()	str	'=HB1+@HB2:HB3'
+formulatext_at	formulatext	59	_xlfn.FORMULATEXT($HA$59)	()	str	'=INDEX(HB1:HB3,MATCH(1,HB1:HB3,0))'
+formulatext_at	formulatext	60	_xlfn.FORMULATEXT($HA$60)	()	str	'=LOOKUP(2,HB1:HB3)'
+formulatext_at	formulatext	61	_xlfn.FORMULATEXT($HA$61)	()	str	'=@HB1#'
+formulatext_at	formulatext	62	_xlfn.FORMULATEXT($HA$62)	()	str	'=SUM(OFFSET(HB1,0,0,3))'
+formulatext_at	formulatext	63	_xlfn.FORMULATEXT($HA$63)	()	str	'=@OFFSET(HB1:HB3,0,1)'
+formulatext_at	formulatext	64	_xlfn.FORMULATEXT($HA$64)	()	str	'=INDEX((HB1:HB3,HC1:HC3),1,1,2)'
+formulatext_at	formulatext	65	_xlfn.FORMULATEXT($HA$65)	()	str	'=@HB1:HB3'
+formulatext_at	formulatext	66	_xlfn.FORMULATEXT($HA$66)	()	str	'=TODAY()'
+formulatext_at	formulatext	67	_xlfn.FORMULATEXT($HA$67)	()	str	'=@CELL("row",HB1:HB3)'
