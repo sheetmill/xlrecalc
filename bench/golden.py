@@ -21,16 +21,16 @@ the same digest computed every value identically. Writes OUT (default
 not. An optimization must leave the digest unchanged, including for rows a test accepts within
 a declared tolerance.
 
-A second digest covers the files the writer produces: ``recalculate`` on the bench workbooks
-(xlsx, the same sizes) and on a workbook per capture suite of ``capture/suites.py`` (built as
-the capture pipeline builds it, rows drawing a random number or reading the clock or the file's
-path left out); ``recalculate`` again on the written file, where nothing changes; and edits of
-every kind through ``load`` and ``Workbook.save``. Each part of each written file goes on one
-line with its SHA-256 (a file's new parts carry the time of writing in the zip, and openpyxl
-stamps ``docProps/core.xml`` of the workbooks it builds, so the parts are compared, not the
-files). The lines go to ``golden_files.txt`` (``golden_files_large.txt``) beside OUT. Both
-digests compute as Excel for Mac (``platform="mac"``), as the captures they started from, so a
-change of the default platform leaves them as they are.
+A second digest covers the files the writer produces: ``recalculate`` on the bench workbooks (xlsx,
+the same sizes) and on a workbook per capture suite of ``capture/suites.py`` (built as the capture
+pipeline builds it, rows and input cells drawing a random number or reading the clock or the file's
+path left out); ``recalculate`` again on the written file, where nothing changes; and edits of every
+kind through ``load`` and ``Workbook.save``. Each part of each written file goes on one line with
+its SHA-256 (a file's new parts carry the time of writing in the zip, and openpyxl stamps
+``docProps/core.xml`` of the workbooks it builds, so the parts are compared, not the files). The
+lines go to ``golden_files.txt`` (``golden_files_large.txt``) beside OUT. Both digests compute as
+Excel for Mac (``platform="mac"``), as the captures they started from, so a change of the default
+platform leaves them as they are.
 """
 
 from __future__ import annotations
@@ -254,15 +254,20 @@ def written(source: Path, label: str, skip: frozenset[str] = frozenset()) -> Ite
 def written_files(sizes: list[int]) -> Iterator[str]:
     """The writer's output for the bench workbooks and a workbook per capture suite."""
     from capture import suites
-    from capture.pipeline import build
+    from capture.pipeline import FormulaInput, build
 
     for n in sizes:
         yield from written(DATA / f"bench_{n}.xlsx", f"bench_{n}")
     for name, suite in suites.SUITES.items():
         cases = [c for c in suite.cases() if not _VOLATILE_CASE.search(c.formula)]
+        fixed = suite.fixed and {
+            ref: value
+            for ref, value in suite.fixed.items()
+            if not (isinstance(value, FormulaInput) and _VOLATILE_CASE.search(value.text))
+        }
         FILES.mkdir(parents=True, exist_ok=True)
         source = FILES / f"suite_{name}.xlsx"
-        build(source, cases, suite.date1904, suite.fixed)
+        build(source, cases, suite.date1904, fixed)
         yield from written(source, f"suite_{name}", frozenset({"docProps/core.xml"}))
         source.unlink()
 
