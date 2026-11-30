@@ -210,6 +210,15 @@ all, writes again with nothing changed in 14.13 s, and peaks at 1,227 MB (`ru_ma
 two rounds 1,217 and 1,216 MB). `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in
 5.17 s.
 
+At 1,000,000 rows, xlrecalc 0.15.0 on xlio 0.7.0 and xlformat 0.14.0 (Python 3.11.18), three
+rounds before the other release checks, best of three (raw output in `release_0_15_0.jsonl`): it
+loads in 15.84 s, evaluates in 12.93 s, writes in 20.34 s, 49.12 s in all, writes again with
+nothing changed in 12.24 s, and peaks at 869 MB (`ru_maxrss`; the other two rounds 815 and
+850 MB). `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in 5.45 s. The lower peak is
+not the package's doing: `recalc_bench.py` at `v0.14.0`, on its own locked environment, peaked at
+1,053 MB beside these rounds, against the 1,227 MB above, so the resident figure moves with the
+machine's memory state between runs as described above.
+
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first
