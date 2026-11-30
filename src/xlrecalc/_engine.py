@@ -146,6 +146,7 @@ _PAD_ROWS = 4096
 """A range taller than this whose data fills less than half of it is padded, not made dense."""
 _LARGE_BOX = 256  # cells: smaller boxes are listed again rather than remembered
 _WIDE = 64  # columns: a dynamic array's range wider than this is listed once, not per column
+_TALL = 64  # rows: a range this tall or taller is kept per block of rows, not looked back to
 _COMPUTED = CellStatus("computed")  # frozen: one instance serves every such cell
 _CONSTANT = CellStatus("constant")
 
@@ -333,10 +334,13 @@ class Engine:
         # The ranges the dynamic arrays fill or want, kept up to date as they move, so that a cell
         # set finds the arrays whose range holds it without going through every one: per sheet
         # and column, (first row, last row, anchor) sorted, with the tallest range a column has
-        # held; ranges wider than _WIDE columns in a list of their own per sheet; and per anchor
-        # the ranges as entered, to take them out.
+        # held there (under _TALL rows); a range of _TALL rows or more, per sheet and column, in
+        # each block of _TALL rows it covers, so that a cell set below a tall range looks at its
+        # own block, not back through the range's height; ranges wider than _WIDE columns in a
+        # list of their own per sheet; and per anchor the ranges as entered, to take them out.
         self._spill_columns: dict[int, dict[int, list[tuple[int, int, int]]]] = {}
         self._spill_height: dict[tuple[int, int], int] = {}
+        self._spill_tall: dict[tuple[int, int], dict[int, list[tuple[int, int, int]]]] = {}
         self._spill_wide: dict[int, list[tuple[int, int, int, int, int]]] = {}
         self._spill_entered: dict[int, tuple[tuple[int, int, int, int], ...]] = {}
         # Per sheet, kept up to date anchor by anchor as anchors come, go and change range: the
@@ -780,6 +784,11 @@ class Engine:
                 if r2 >= row and a != n:
                     hits.add(a)
                 i -= 1
+        blocks = self._spill_tall.get((sheet, col))
+        if blocks:
+            for r1, r2, a in blocks.get(row // _TALL, ()):
+                if r1 <= row <= r2 and a != n:
+                    hits.add(a)
         for r1, c1, r2, c2, a in self._spill_wide.get(sheet, ()):
             if r1 <= row <= r2 and c1 <= col <= c2 and a != n:
                 hits.add(a)
@@ -804,6 +813,12 @@ class Engine:
             if c2 - c1 >= _WIDE:
                 self._spill_wide.setdefault(sheet, []).append((r1, c1, r2, c2, n))
                 continue
+            if r2 - r1 >= _TALL:
+                for c in range(c1, c2 + 1):
+                    blocks = self._spill_tall.setdefault((sheet, c), {})
+                    for b in range(r1 // _TALL, r2 // _TALL + 1):
+                        blocks.setdefault(b, []).append((r1, r2, n))
+                continue
             columns = self._spill_columns.setdefault(sheet, {})
             for c in range(c1, c2 + 1):
                 bisect.insort(columns.setdefault(c, []), (r1, r2, n))
@@ -815,6 +830,14 @@ class Engine:
         for r1, c1, r2, c2 in self._spill_entered.pop(n, ()):
             if c2 - c1 >= _WIDE:
                 self._spill_wide[sheet].remove((r1, c1, r2, c2, n))
+                continue
+            if r2 - r1 >= _TALL:
+                for c in range(c1, c2 + 1):
+                    blocks = self._spill_tall[(sheet, c)]
+                    for b in range(r1 // _TALL, r2 // _TALL + 1):
+                        blocks[b].remove((r1, r2, n))
+                        if not blocks[b]:
+                            del blocks[b]
                 continue
             columns = self._spill_columns[sheet]
             for c in range(c1, c2 + 1):

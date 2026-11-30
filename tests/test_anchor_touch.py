@@ -73,7 +73,10 @@ def test_a_set_cell_wakes_the_dynamic_arrays_holding_it(seed: int) -> None:
             engine.set_formula(sheet, row, col, "A1*2", array=(False, box))
         else:
             wide = rng.random() < 0.15
-            engine.set_value(sheet, k, SIZES, float(rng.randint(1, 4)))
+            tall = rng.random() < 0.15  # past the index's row limit: kept per block of rows
+            engine.set_value(
+                sheet, k, SIZES, float(rng.randint(60, 140) if tall else rng.randint(1, 4))
+            )
             engine.set_value(sheet, k, SIZES + 1, float(rng.randint(70, 80) if wide else 2))
             size = f"_xlfn.SEQUENCE(AE{k + 1},AF{k + 1})"
             engine.set_formula(sheet, row, col, size, array=(True, (row, col, row, col)))
@@ -82,7 +85,7 @@ def test_a_set_cell_wakes_the_dynamic_arrays_holding_it(seed: int) -> None:
         engine.recalculate()
         _assert_index_is_rebuilt_as_is(engine)
         for _ in range(60):
-            sheet, row, col = rng.randint(0, 1), rng.randint(0, 40), rng.randint(0, 90)
+            sheet, row, col = rng.randint(0, 1), rng.randint(0, 200), rng.randint(0, 90)
             expected = _woken_by_any_anchor(engine, sheet, row, col)
             stale, unclosed = set(engine.stale), list(engine._unclosed)
             engine.stale.clear()
@@ -233,3 +236,26 @@ def test_reading_many_dynamic_arrays_does_not_go_through_all_of_them_for_each() 
         Engine.__init__ = init  # type: ignore[method-assign]
     assert len(wb._engine._dynamic) == 2000
     assert _CountedWalks.walks <= 5
+
+
+def test_a_cell_set_below_a_tall_spill_looks_only_at_its_own_rows() -> None:
+    """One array 4,000 rows tall in B1, then 500 short ones under it in column B: the tall range
+    is kept per block of rows, so the look-back of a set cell stays short (below the index's row
+    limit), and every set cell still wakes the arrays holding it."""
+    from xlrecalc._engine import _TALL
+
+    engine = Engine.from_cells({"S": {"A1": 1.0}})
+    engine.set_formula(0, 0, 1, "_xlfn.SEQUENCE(4000)", array=(True, (0, 1, 0, 1)))
+    engine.recalculate()
+    for k in range(500):
+        row = 4001 + 2 * k
+        engine.set_formula(0, row, 1, "_xlfn.SEQUENCE(1,3)", array=(True, (row, 1, row, 1)))
+    engine.recalculate()
+    assert engine._spill_height[(0, 1)] < _TALL
+    assert max(len(v) for v in engine._spill_tall[(0, 1)].values()) == 1
+    for row in (0, 63, 64, 3999, 4000, 4001, 4002, 4999):
+        for col in (1, 2, 3):
+            expected = _woken_by_any_anchor(engine, 0, row, col)
+            engine.stale.clear()
+            engine._touch_spill(0, row, col)
+            assert engine.stale == expected, (row, col)
