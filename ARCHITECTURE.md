@@ -135,12 +135,11 @@ into text silently.
   legacy code (`#NULL!` to `#N/A`) is that error; `"#EXTERNAL!"` is text; the text of any other
   newer code matches nothing (over its own error, shown for `#CALC!` only).
 - Conversion: from xlio on load (`ErrorValue(e.text, e.error_type)`), to xlio on save (§9.2: a
-  legacy error is written as its text, a newer one as `#VALUE!`, `#GETTING_DATA` as `#N/A`), and
-  from and to xlformat (`from_xlformat`, `err.to_xlformat()`) by the shape of the xlformat
-  installed, which the requirement admits both of: by the text where its error is an enum of
-  texts (its older releases), and by the pair where it is a pair. A value passed in
-  (`wb.set(ref, value)`) that is an xlformat error becomes `ErrorValue`; a plain `str` stays text,
-  as in Excel, where the text `"#N/A"` is not an error.
+  legacy error is written as its text, a newer one as `#VALUE!` with a rich value that reads back
+  as the same pair, `#GETTING_DATA` as `#N/A`), and from and to xlformat (`from_xlformat`,
+  `err.to_xlformat()`) by the pair. A value passed in (`wb.set(ref, value)`) that is an xlformat
+  error becomes `ErrorValue`; a plain `str` stays text, as in Excel, where the text `"#N/A"` is
+  not an error.
 - Diagnostics (which exception, which function was unsupported) are not stored on the value;
   they go into the recalculation report, keyed by cell (§7.6).
 
