@@ -1,6 +1,6 @@
 """Replay the LAMBDA captures: each formula Excel computed, entered as typed, against the engine.
 
-``capture/lambda_probe.py --paste SUITE`` pasted each formula as text into a workbook with
+``capture/lambda_probe.py paste SUITE`` pasted each formula as text into a workbook with
 1, 2, 3 in Z1:Z3 and 10, 20, 30 in AA1:AA3 (and the suite's defined names), formula k at
 A<5k+1>, and recorded every cell of its result. Here the same workbook is built in file form,
 loaded and recalculated, and every recorded cell compared with Excel's value bit for bit.

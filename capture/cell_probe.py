@@ -1,4 +1,4 @@
-"""CELL without a reference: which cell Excel takes in a recalculation on open (§6.3).
+"""CELL without a reference: the cell Excel takes recalculating on open (ARCHITECTURE.md §6.3).
 
     uv run python -m capture.cell_probe run
 

@@ -27,16 +27,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reads as a number is the number, a legacy error's text in its own case is the error, a text
   holding a wildcard counts what its pattern matches, errors are one by their text (capture
   `cf_duplicates`). Both take an error as `ErrorValue` or as xlformat's `ExcelError`.
-- **`ACCRINTM`, `PRICEMAT`, `YIELDMAT`, `AMORLINC`, `AMORDEGRC` and `EUROCONVERT`**, matching
-  Excel bit for bit on every row of the new `bonds_more` capture (627 rows, Excel for Mac and Excel
-  for Windows, which agree). `EUROCONVERT` is `#NAME?`, as Excel gives it without the Euro
-  Currency Tools add-in.
-- **`ACCRINT`, `ODDFPRICE`, `ODDFYIELD`, `ODDLPRICE` and `ODDLYIELD`**, on `bonds_more` grown to
-  637 rows (Excel for Mac and Excel for Windows, which agree): `ACCRINT`, `ODDLPRICE` and
-  `ODDLYIELD` match Excel bit for bit on every row, `ODDFPRICE` within 5 units in the last place
-  and `ODDFYIELD` within 1E-9 relative. Excel's own rules are followed where they depart from
-  the documented formulas (QUIRKS.md). An empty required argument is `#N/A`, as in the other
-  Analysis ToolPak functions, but `ACCRINT`'s par, which is 1000 (`empty_args`, 48 rows more).
+- **`ACCRINTM`, `PRICEMAT`, `YIELDMAT`, `AMORLINC` and `AMORDEGRC`**, matching Excel bit for bit
+  on every row of the new `bonds_more` capture (637 rows, Excel for Mac and Excel for Windows,
+  which agree). Its `EUROCONVERT` rows are `#NAME?`, Excel's answer without the Euro Currency
+  Tools add-in; as before, `EUROCONVERT` is `#NAME?` under `platform="mac"` and reported under
+  `platform="windows"` (QUIRKS.md).
+- **`ACCRINT`, `ODDFPRICE`, `ODDFYIELD`, `ODDLPRICE` and `ODDLYIELD`**, on `bonds_more`:
+  `ACCRINT`, `ODDLPRICE` and `ODDLYIELD` match Excel bit for bit on every row, `ODDFPRICE` within
+  5 units in the last place and `ODDFYIELD` within 1E-9 relative. Excel's own rules are followed
+  where they depart from the documented formulas (QUIRKS.md). An empty required argument is
+  `#N/A`, as in the other Analysis ToolPak functions, but `ACCRINT`'s par, which is 1000
+  (`empty_args`, 48 rows more).
 - **`AGGREGATE`, `PERCENTOF` and `TRIMRANGE`**, matching Excel bit for bit on every row of the new
   `aggregate_family` capture (821 rows, Excel for Mac and Excel for Windows, which agree) and on
   the `AGGREGATE` rows of `row_heights`, `unions` and `three_d`. `TRIMRANGE` gives a reference,
@@ -48,8 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Python's `re`, and every row matches but 14 whose patterns use a construct `re` has no
   faithful rewriting for (`\K`, branch reset, recursion, `\p{...}`, `\X`, a look-behind of
   varying length): those cells are reported, not computed. The lookups' two rows of `modern`
-  in that mode now match. A pattern that backtracks without bound is not stopped as PCRE2's
-  match limit stops it in Excel.
+  in that mode now match.
 - **`FILTERXML`**, as Excel for Windows computes it (Excel for Mac does not know it: `#NAME?`), on
   the new `filterxml_family` capture (253 rows; every row matches on both platforms): an XPath
   1.0 evaluator over the standard library's XML parser, values read as typed entries, and the
@@ -59,8 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   evaluated for each record, its relative references moved to the record's row, and the record
   matches where it gives TRUE. The 54 rows of `database_family` and `misc` that were listed as
   known deviations for it now match Excel on both platforms. A criterion that reads a cell
-  outside the database and criteria ranges is still reported, so that a call's dependencies stay
-  its arguments.
+  outside the database and criteria ranges is reported, so that a call's dependencies stay its
+  arguments, and so is one that gives anything but a logical.
 - The `formulatext_at` capture (67 rows, Excel for Mac and Excel for Windows, which agree):
   where `FORMULATEXT` of a legacy formula shows `@`.
 - **`BAHTTEXT`**, matching Excel on every row of the new `bahttext_family` capture (75 rows,
@@ -70,10 +70,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which agree). Before each search, `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and the lookups'
   regular-expression mode estimate its worst case from the pattern's shape and the text's
   length; a search whose estimate passes that limit is not run in `re`, and the cell is reported
-  and keeps its value, so a recalculation no longer runs without bound on a pattern that
-  backtracks. The estimate is not PCRE2's step count: it errs toward reporting (Excel answers 14
-  of the 50 captured rows it reports). A pattern nested deeper than 250 parentheses is
-  `#VALUE!`, as in Excel.
+  and keeps its value. The estimate is static and is not PCRE2's step count: it errs toward
+  reporting (Excel answers 14 of the 50 captured rows it reports), and a search estimated within
+  the limit runs in `re` as it is, with nothing limiting its time. A pattern nested deeper than
+  250 parentheses is `#VALUE!`, as in Excel.
 - **`CELL`'s formatting kinds** (`format`, `color`, `parentheses`, `prefix`, `protect`,
   `width`) in a workbook read from a file, from its styles, matching every row of the new
   `cell_format` capture (682 rows, Excel for Mac and Excel for Windows, which agree): the number
@@ -142,9 +142,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   others as `#VALUE!` with a rich value behind `vm`, which Excel, xlrecalc's trusting load and
   other readers of the rich value read as the error; they were written as a plain `#VALUE!`. A
   blocked dynamic array's anchor is marked `ca="1" aca="1"` and every formula cell reading it
-  `ca="1"`, as Excel marks them. A file written with `full_calc_on_load=False` shows `#SPILL!`
-  and `#CALC!` in Excel, and the anchor spills, its readers following, once the cell in its way
-  is cleared (capture `errors_written`, on the Mac and on Windows); xlio 0.7's writer.
+  `ca="1"`, as Excel marks them. A file written with `full_calc_on_load=False` opens in Excel
+  with those errors, and the anchor spills, its readers following, once the cell in its way is
+  cleared (capture `errors_written`, on the Mac and on Windows): Excel for Windows' rows show
+  `#SPILL!` and `#CALC!`, Excel for Mac's that the cells hold errors, whose `ERROR.TYPE`s are 9
+  and 14. xlio 0.7's writer.
 
 ### Fixed
 - `SORT` and `SORTBY` order `#PYTHON!` by its usual `ERROR.TYPE`, 19, between `#BUSY!` and

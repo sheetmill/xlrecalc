@@ -3,7 +3,7 @@
     uv run python -m capture.paste_probe run
 
 AppleScript's ``formula`` enters only legacy formulas, so the captures of what Excel writes for a
-typed formula (``marker_typed``, ``let_typed`` and the LAMBDA rows ``lambda_probe --typed`` holds)
+typed formula (``marker_typed``, ``let_typed`` and the LAMBDA rows ``lambda_probe typed`` holds)
 were typed by hand. This builds each of those workbooks again, has Excel paste the formulas
 as one column of text from the clipboard (``paste_formulas.applescript``; the clipboard's text is
 restored after), saves a copy, and compares every formula's anchor cell with the typed one: the

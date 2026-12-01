@@ -4,8 +4,8 @@ Excel's ``REGEXTEST``, ``REGEXEXTRACT``, ``REGEXREPLACE`` and the lookups' match
 PCRE2 patterns with Unicode classes (capture ``regex_family``: ``\d`` matches ``٣``, ``\w``
 ``é``, ``\s`` a no-break space), which Python's ``re`` gives for ``str`` patterns. ``translate``
 rewrites the PCRE2 syntax ``re`` spells differently and refuses, with ``UnsupportedError``, what it
-has no faithful rewriting for; ``compile`` caches the result. The translation reads the pattern
-once, left to right, with no recursion.
+has no faithful rewriting for; ``compile_pattern`` caches the result. The translation reads the
+pattern once, left to right, with no recursion.
 """
 
 from __future__ import annotations

@@ -18,7 +18,7 @@ workbook's formulas were typed by hand into Excel's formula bar; ``capture/paste
 them as text into a copy and finds every one entered as the typed one (CAPTURING.md §2), but
 writes nothing here. ``typed_workbook`` builds the workbook to type into. One typed workbook is
 kept today (``KEPT``); a later batch (``NEXT_BATCH``) would be typed into a workbook of its own
-(``start``), kept beside it in ``KEPT`` and read with ``--typed`` as the first was.
+(``start``), kept beside it in ``KEPT`` and read with the action ``typed`` as the first was.
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def read_typed(*paths: Path) -> None:
         f"# excel: {excel_version()} for Mac, locale en_US",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        "# generator: capture/marker_probe.py --typed (each formula entered as typed into",
+        "# generator: capture/marker_probe.py typed (each formula entered as typed into",
         "#   Excel's formula bar, then saved; data 1, 2, 3 in Z1:Z3; formula k in A<4k+1>;",
         "#   the workbook is kept as marker_typed.xlsx)",
         "# columns: typed, file form, cm, f_t, f_ref, value (Python repr)",

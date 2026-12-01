@@ -1,4 +1,4 @@
-"""Functions that take a reference and may return an array, as Excel computes them (§7.7).
+"""Functions of a reference that may give an array, as Excel computes them (ARCHITECTURE.md §7.7).
 
     uv run python -m capture.array_ref_probe run
 

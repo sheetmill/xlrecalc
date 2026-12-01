@@ -132,14 +132,14 @@ platform.
 | `DATE` | date and time | implemented | 41 | 41 | 0 |  |  |
 | `DATEDIF` | date and time | implemented | 3653 | 3652 | 1 |  |  |
 | `DATEVALUE` | date and time | implemented | 138 | 138 | 0 |  |  |
-| `DAVERAGE` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DAVERAGE` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DAY` | date and time | implemented | 38 | 38 | 0 |  |  |
 | `DAYS` | date and time | implemented | 395 | 395 | 0 |  |  |
 | `DAYS360` | date and time | implemented | 402 | 402 | 0 |  |  |
 | `DB` | financial | implemented | 1494 | 1494 | 0 | 8 ulps |  |
 | `DBCS` | | absent | | | | | |
-| `DCOUNT` | database | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
-| `DCOUNTA` | database | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DCOUNT` | database | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DCOUNTA` | database | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DDB` | financial | implemented | 1197 | 1197 | 0 | 8 ulps |  |
 | `DEC2BIN` | engineering | implemented | 313 | 313 | 0 |  |  |
 | `DEC2HEX` | engineering | implemented | 313 | 313 | 0 |  |  |
@@ -148,21 +148,21 @@ platform.
 | `DEGREES` | math | implemented | 31 | 31 | 0 |  |  |
 | `DELTA` | engineering | implemented | 136 | 136 | 0 |  |  |
 | `DEVSQ` | statistical | implemented | 35 | 35 | 0 | 4 ulps |  |
-| `DGET` | database | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DGET` | database | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DISC` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
-| `DMAX` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
-| `DMIN` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DMAX` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DMIN` | database | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DOLLAR` | text | implemented | 238 | 238 | 0 |  |  |
 | `DOLLARDE` | financial | implemented | 225 | 225 | 0 |  |  |
 | `DOLLARFR` | financial | implemented | 225 | 225 | 0 |  |  |
-| `DPRODUCT` | database | partial | 154 | 154 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DPRODUCT` | database | partial | 154 | 154 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DROP` | lookup and reference | implemented | 29 | 29 | 0 |  |  |
-| `DSTDEV` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges is reported |
-| `DSTDEVP` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges is reported |
-| `DSUM` | database | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges is reported |
+| `DSTDEV` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DSTDEVP` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DSUM` | database | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `DURATION` | financial | implemented | 112 | 111 | 1 | 4 ulps |  |
-| `DVAR` | database | partial | 154 | 152 | 2 | 4 ulps | a computed criterion reading outside the database and criteria ranges is reported |
-| `DVARP` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges is reported |
+| `DVAR` | database | partial | 154 | 152 | 2 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DVARP` | database | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `EDATE` | date and time | implemented | 42 | 42 | 0 |  |  |
 | `EFFECT` | financial | implemented | 148 | 148 | 0 | 4 ulps |  |
 | `ENCODEURL` | text | partial | 179 | 179 | 0 |  | computed under platform="windows"; #NAME? under "mac", as Excel for Mac does not know it |

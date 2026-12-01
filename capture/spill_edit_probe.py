@@ -1,4 +1,4 @@
-"""What Excel shows after an edit makes a dynamic array spill further or less (§7.7).
+"""What Excel shows when an edit makes a dynamic array spill further or less (ARCHITECTURE.md §7.7).
 
     uv run python -m capture.spill_edit_probe run
 

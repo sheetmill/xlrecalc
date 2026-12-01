@@ -32,7 +32,10 @@ from xlrecalc._values import BLANK, ErrorValue, Ref
 
 VALUE, DIV0 = ErrorValue.VALUE, ErrorValue.DIV0
 DB = "database"
-_COMPUTED = "a computed criterion reading outside the database and criteria ranges is reported"
+_COMPUTED = (
+    "a computed criterion reading outside the database and criteria ranges, or giving no logical, "
+    "is reported"
+)
 
 
 def _key(v: Any) -> str | None:

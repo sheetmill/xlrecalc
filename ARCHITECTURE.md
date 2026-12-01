@@ -1155,8 +1155,8 @@ Behavior that is not the obvious reading, each from its capture:
 - The database functions (captures `misc`, `database_family`): a text condition matches by prefix;
   a computed criterion is evaluated for each record, its relative references moved down by the
   record's offset (the template called at the moved cell), where every reference it makes lies
-  in the database or criteria range, so the call depends on its arguments alone; otherwise the
-  cell is reported.
+  in the database or criteria range, so the call depends on its arguments alone; otherwise, and
+  where it gives anything but a logical, the cell is reported.
 - `INDEX` with a 0 index gives a whole row or column, and into a range returns a reference; its
   area number picks an area of a union (§7.3), and of one range is 1 (below 1 `#VALUE!`, above
   `#REF!`).

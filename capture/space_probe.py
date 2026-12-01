@@ -1,4 +1,4 @@
-"""What Excel keeps of whitespace in a ``<t>`` without ``xml:space="preserve"`` (§9.1, §9.2).
+"""Whitespace Excel keeps in a ``<t>`` without ``xml:space="preserve"`` (ARCHITECTURE.md §9.1-9.2).
 
     uv run python -m capture.space_probe run
 

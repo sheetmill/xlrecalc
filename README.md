@@ -6,9 +6,12 @@ so that openpyxl's data-only mode, pandas and other readers see values where a w
 by a program has only formulas. The results are Excel for Windows' by default, and Excel for
 Mac's with `platform="mac"`. They are tested against values captured from Excel: function
 results (the suites of `capture/suites.py`) and error values (captures `error_text`,
-`error_pairs`) on Excel for Mac 16.115 and on Excel for Windows 16.0.20527 (both Microsoft 365),
-and behavior (dynamic arrays, `LAMBDA`, iteration, circular references, conditional formats) on
-Excel for Mac. Excel in other languages and locales is not yet supported.
+`error_pairs`) on Excel for Mac 16.115 and on Excel for Windows 16.0.20527 (both Microsoft 365).
+Of the captures of behavior, those of conditional formats (but `cf_rules`), the errors a written
+file holds (`errors_trusted`, `errors_written`, `clock_marks`), Set precision as displayed,
+`CELL`'s formatting kinds, the regular expressions' match limit and `dyn_cancel` cover both
+platforms; the rest (dynamic arrays, `LAMBDA`, iteration, circular references, `cf_rules`) are
+Excel for Mac's. Excel in other languages and locales is not yet supported.
 
 Documentation: <https://xlrecalc.readthedocs.io>.
 
@@ -269,8 +272,8 @@ values rule follows:
   case passes Excel's match limit (Excel gives `#VALUE!` past about 1,000,000 PCRE2 steps; the
   estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not
   decide (a date format with a locale tag, a formula's prefix, a width under a default font other
-  than Calibri 11); computed criteria in the database functions; inserting or deleting rows and
-  columns. A formula xlrecalc cannot compute keeps the value the file holds, or is written with none
+  than Calibri 11); a computed criterion in the database functions that reads a cell outside the
+  database and criteria ranges or gives no logical; inserting or deleting rows and columns. A formula xlrecalc cannot compute keeps the value the file holds, or is written with none
   where the file holds none, and the report lists it.
 
 <!-- usage-end -->

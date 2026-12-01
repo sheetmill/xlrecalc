@@ -1,10 +1,12 @@
 """The newer errors as xlrecalc writes them, opened by Excel (capture ``errors_written``).
 
 A base Excel saved, stripped of its rich values and marks, is written by xlrecalc with
-``full_calc_on_load=False``. Excel shows ``#SPILL!`` and ``#CALC!`` on opening and, once the cell in
-the way is cleared, spills the anchor and recomputes the cells reading it; the same file with the
-marks removed spills the anchor but leaves its readers stale. The marks the capture records are the
-ones xlrecalc writes today, on a base built here.
+``full_calc_on_load=False``. Excel opens it with the errors and, once the cell in the way is
+cleared, spills the anchor and recomputes the cells reading it; the same file with the marks
+removed spills the anchor but leaves its readers stale. Excel for Windows' rows show ``#SPILL!``
+and ``#CALC!``; Excel for Mac's read shows only that a cell holds an error, and the cells reading
+them give their ``ERROR.TYPE``s, 9 and 14. The marks the capture records are the ones xlrecalc
+writes today, on a base built here.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""``recalculate(path)`` on openpyxl's benchmark workbooks: load, evaluate, write (§9.2).
+"""``recalculate(path)`` on the benchmark workbooks: load, evaluate, write (ARCHITECTURE.md §9.2).
 
     uv run python bench/recalc_bench.py N [OUT]
 

@@ -14,8 +14,8 @@ The shapes:
 - a repetition of something that can be split more than one way (a nested quantifier, an
   alternation whose branches can start alike or match nothing, a backreference) is exponential,
   ``(1 + depth) ** n`` steps from each start for ``n`` characters, ``depth`` the nesting of such
-  repetitions. A repeated body of fixed width (``(\\d{3})*``) or one closed by a character no other
-  part of it matches (``([a-z]+\\.)+``) splits one way only and is not;
+  repetitions. A repeated body of fixed width (``(\d{3})*``) or one closed by a character no other
+  part of it matches (``([a-z]+\.)+``) splits one way only and is not;
 - otherwise ``k`` unbounded quantifiers in a row that can take each other's characters
   (``a*a*a*``, ``.*x.*``) are polynomial, ``n ** k`` steps from each start;
 - an unanchored search starts at every position, ``n + 1`` of them.

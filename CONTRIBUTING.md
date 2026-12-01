@@ -78,8 +78,9 @@ commands.
 ## Expected results
 
 The result of a formula is what Excel computes. Expected results are captured from Excel for
-Mac by the scripts in `capture/`: Excel recalculates a workbook built from formulas and inputs,
-saves a copy, and the values are read from the saved file (`CAPTURING.md`). Expected results
+Mac by the scripts in `capture/`, and from Excel for Windows by capture jobs (`CAPTURING.md` §5):
+Excel recalculates a workbook built from formulas and inputs, saves a copy, and the values are
+read from the saved file (`CAPTURING.md`). Expected results
 are never written from memory and never taken from another program's output or another file's
 cached values. Captured files are never edited by hand. A capture that changes any expected
 result is reviewed as a change of evidence. Excel behaviors reproduced on purpose and switchable

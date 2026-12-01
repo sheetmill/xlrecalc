@@ -1,4 +1,4 @@
-"""The engine on the benchmark table: load, full recalculation, and changes (§6.4 acceptance).
+"""The engine on the benchmark table: load, full recalculation, and changes.
 
     uv run python bench/engine_bench.py N [--xlsx] [--parse-every-formula]
 
@@ -6,8 +6,10 @@ Runs in the package's own environment, from the repository root. Loads ``bench/d
 bench_<N>.pkl`` (the table ``gen.py`` writes) into an engine, or with ``--xlsx`` reads
 ``bench/data/bench_<N>.xlsx`` (openpyxl's file) through ``xlio``. Then: a full
 recalculation; the dependency index build; changing A1 (the dirty set alone, then the change
-re-evaluated); changing the last row's A. ``--parse-every-formula`` turns off the raw-text
-template key (§5.3), to measure what it saves. Prints one JSON line, like the prototypes.
+re-evaluated); changing the last row's A. Changing A1 dirties a million-cell chain: the time to
+find the dirty cells and to recompute them is ARCHITECTURE.md §6.4's measure of dirty sets kept
+as row runs. ``--parse-every-formula`` turns off the raw-text template key (ARCHITECTURE.md
+§5.3), to measure what it saves. Prints one JSON line, like the prototypes.
 """
 
 from __future__ import annotations
