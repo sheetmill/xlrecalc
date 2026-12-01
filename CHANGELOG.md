@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-30
+
+Requires `xlio==0.7.*` and `xlformat>=0.14`: a package installed beside it that pins `xlio` needs
+`xlio==0.7.*` too.
+
 ### Added
 - **`ConditionalFormula.from_rule`**: a conditional format's rule of any type a formula or a date
   decides, from its type and attributes as stored. The text, blank and error types follow the
@@ -120,7 +125,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MINIFS`.
 
 ### Changed
-- Requires `xlio==0.7.*` and `xlformat>=0.14,<1`.
 - Faster: a comparison of two numbers (`=`, `COUNTIF` and the other criteria functions) skips the
   15-digit decimal rounding where the numbers are too far apart to share 15 digits, every result
   unchanged; a cell set below a dynamic array 64 rows tall or more looks only at its own rows, not
@@ -1161,7 +1165,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/sheetmill/xlrecalc/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/sheetmill/xlrecalc/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/sheetmill/xlrecalc/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/sheetmill/xlrecalc/compare/v0.11.0...v0.12.0
