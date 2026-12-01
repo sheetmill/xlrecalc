@@ -42,7 +42,10 @@ def relative(a: float, b: float) -> float:
     return abs(a - b) / abs(b)
 
 
-def main() -> None:
+def distances() -> dict[bool, tuple[float, float, float]]:
+    """With the constant (``True``) and without: the largest relative distance of Excel's
+    coefficients from the exact solution, of the package's from it, and of the package's from
+    Excel's."""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     # the capture generator needs openpyxl, which exact() does not
     from capture.suites import _ill_columns
@@ -53,6 +56,7 @@ def main() -> None:
     columns = _ill_columns()
     y, xs = columns[0], columns[1:]
     rows = load("linest_ill").rows
+    out: dict[bool, tuple[float, float, float]] = {}
     for const, first in ((True, 0), (False, 21)):
         m, b = exact(y, xs, const)
         # LINEST's first row: the last x column's coefficient first, then the constant
@@ -61,10 +65,19 @@ def main() -> None:
         f = fit(list(y), [list(x) for x in xs], const)
         package = list(reversed(f.m)) + ([f.b] if const else [])
         pairs = [(e, p, w) for e, p, w in zip(excel, package, want, strict=True) if w]
+        out[const] = (
+            max(relative(e, w) for e, _, w in pairs),
+            max(relative(p, w) for _, p, w in pairs),
+            max(relative(p, e) for e, p, _ in pairs),
+        )
+    return out
+
+
+def main() -> None:
+    for const, (excel, package, apart) in distances().items():
         print(
-            f"constant={const}: Excel within {max(relative(e, w) for e, _, w in pairs):.2g} of the"
-            f" exact solution, the package within {max(relative(p, w) for _, p, w in pairs):.2g},"
-            f" the package within {max(relative(p, e) for e, p, _ in pairs):.2g} of Excel"
+            f"constant={const}: Excel within {excel:.2g} of the exact solution, the package"
+            f" within {package:.2g}, the package within {apart:.2g} of Excel"
         )
 
 

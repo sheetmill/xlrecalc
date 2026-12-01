@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from fractions import Fraction
 
-from tools.exact_regression import exact
+import pytest
+from tools.exact_regression import distances, exact
 
 
 def test_an_exact_line_is_found_exactly():
@@ -23,3 +24,12 @@ def test_a_fit_without_the_constant_and_two_columns():
 def test_a_least_squares_fit_is_the_normal_equations_solution():
     m, b = exact([1.0, 2.0, 2.0], [[0.0, 1.0, 2.0]], True)  # slope 1/2, intercept 7/6
     assert (m, b) == ([Fraction(1, 2)], Fraction(7, 6))
+
+
+def test_the_figures_the_documents_state():
+    # QUIRKS.md and tests/test_captures.py: with the constant, Excel within 6.2E-14 of the exact
+    # solution, the package within 3.7E-14, 9.9E-14 apart; without it, Excel within 1.7E-14
+    pytest.importorskip("openpyxl")  # capture.suites builds the fit's columns with it
+    figures = {k: tuple(float(f"{v:.2g}") for v in d) for k, d in distances().items()}
+    assert figures[True] == (6.2e-14, 3.7e-14, 9.9e-14)
+    assert figures[False][0] == 1.7e-14
