@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import enum
 from collections.abc import Iterator
 from typing import Any, ClassVar, Final
 
@@ -42,8 +41,7 @@ class ErrorValue:
     error with ``isinstance(value, ErrorValue)``. ``str()`` gives the text; ``repr()`` names the
     constant (``ErrorValue.NA``) or shows the pair (``ErrorValue('#CALC!', 15)``). Errors of
     other packages are converted with the constructor, never compared: xlio's by its pair,
-    ``ErrorValue(e.text, e.error_type)``; xlformat's by its pair where it is one, and by its text,
-    ``ErrorValue(str(e))``, where it is an enum of texts.
+    ``ErrorValue(e.text, e.error_type)``, and xlformat's the same way.
 
     Args:
         text: One of the texts Excel shows for an error, as the constants hold them.
@@ -125,33 +123,20 @@ class ErrorValue:
         return self.text
 
     def to_xlformat(self) -> xlformat.ExcelError:
-        """The same error as xlformat's ``ExcelError``.
-
-        By its pair, or by its text alone where xlformat's error is an enum of texts.
-        """
-        if _XLFORMAT_ENUM:
-            return xlformat.ExcelError(self.text)
-        return xlformat.ExcelError(self.text, self.error_type)  # type: ignore[call-arg, unused-ignore]
+        """The same error as xlformat's ``ExcelError``, by its pair."""
+        return xlformat.ExcelError(self.text, self.error_type)
 
 
-_XLFORMAT_ENUM: Final = isinstance(xlformat.ExcelError, enum.EnumMeta)
-"""Whether the installed xlformat's error is an enum of texts (xlformat 0.12.0 and earlier) rather
-than a pair of ``text`` and ``error_type``; the requirement admits both shapes."""
 _CONSTANT_NAMES: Final = {(text, USUAL[text]): name for name, text in _NAMES.items()}
 
 
 def from_xlformat(error: xlformat.ExcelError) -> ErrorValue:
-    """The package's error for one of xlformat's.
-
-    By its pair where xlformat's error is a pair of ``text`` and ``error_type``, and by its text
-    alone where it is an enum of texts: ``ErrorValue(str(error))``, the text's usual pair.
+    """The package's error for one of xlformat's, by its pair of ``text`` and ``error_type``.
 
     Raises:
         ValueError: A text the package does not know as an error (``#EXTERNAL!``).
     """
-    if _XLFORMAT_ENUM:
-        return ErrorValue(str(error))
-    return ErrorValue(error.text, error.error_type)  # type: ignore[attr-defined, unused-ignore]
+    return ErrorValue(error.text, error.error_type)
 
 
 class _Blank:

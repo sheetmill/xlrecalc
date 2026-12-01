@@ -1,4 +1,4 @@
-"""Excel's order and equality of values, public (ARCHITECTURE.md §4.2).
+"""Excel's order and equality of values, public (ARCHITECTURE.md §11.2).
 
 ``SORT`` orders numbers first (exactly, not to 15 digits), then text in the platform's order of
 text (case ignored; captures ``collate_chars``, ``collate_words``, ``modern``, on the Mac and on
@@ -147,7 +147,7 @@ def _value(v: Any) -> Any:
     """A public cell value as the package holds it; ``TypeError`` for anything else."""
     if v is None or v is BLANK:
         return BLANK
-    if isinstance(v, xlformat.ExcelError):  # xlformat's error (a str), by its pair
+    if isinstance(v, xlformat.ExcelError):  # xlformat's error by its pair
         return from_xlformat(v)
     if isinstance(v, bool | str | ErrorValue):
         return v
