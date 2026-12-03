@@ -28,8 +28,8 @@ byte.
   sheet's table parts, drawing anchors and notes; :func:`edit_threaded_comments`: its threaded
 comments and :func:`edit_pivot_table` its pivot tables' places; :func:`edit_chart`,
 :func:`edit_pivot_cache`: every chart's series and every pivot cache's source;
-:func:`sheet_sizes`: a sheet's row heights and column widths, by which :func:`edit_drawing`
-places a ``oneCell`` anchor.
+:class:`Sizes`: a sheet's row heights and column widths on one platform, by which
+:func:`edit_drawing` places a ``oneCell`` anchor.
 
 Not here (the editor's later layers): the parts a deleted sheet or a removed table leaves; pivot
 caches' records, which Excel refreshes.
@@ -46,6 +46,7 @@ from xlrecalc._grammar._translate import translate
 
 __all__ = [
     "Edit",
+    "Sizes",
     "edit_chart",
     "edit_comments",
     "edit_drawing",
@@ -58,7 +59,6 @@ __all__ = [
     "edit_workbook",
     "effective_edit",
     "refusal",
-    "sheet_sizes",
 ]
 
 _ROW = re.compile(r"<row\b([^>]*?)(/>|>(.*?)</row>)", re.S)
@@ -913,12 +913,19 @@ _EMU_PER_PIXEL = 9525
 
 @dataclass(frozen=True)
 class Sizes:
-    """A sheet's row heights and column widths before an edit, in EMU, by 0-based line."""
+    """A sheet's row heights and column widths before an edit, in EMU, by 0-based line.
+
+    As one platform's Excel lays them out (``xlrecalc._sheet_sizes.sheet_sizes`` reads them).
+    ``platform`` is ``"windows"`` or ``"mac"``: Excel for Mac counts a marker's offset past its
+    line's end as the line's size less half a point (captured once: 7.5 points into a row it
+    draws 7 points tall).
+    """
 
     rows: dict[int, int]
     columns: dict[int, int]
     row: int  # the default height
     column: int  # the default width
+    platform: str = "windows"
 
     def of(self, kind: str, line: int) -> int:
         """A row's height (``kind`` ``rows``) or a column's width, in EMU."""
@@ -926,45 +933,12 @@ class Sizes:
             return self.rows.get(line, self.row)
         return self.columns.get(line, self.column)
 
-
-def _pixels(width: float, digit: int) -> int:
-    """A column width in characters as Excel draws it, in pixels.
-
-    ``digit`` is the default font's widest digit in pixels, 7 for Calibri 11.
-    """
-    return int(((256 * width + int(128 / digit)) / 256) * digit)
-
-
-def sheet_sizes(sheet_xml: bytes, *, digit: int = 7) -> Sizes:
-    """The row heights and column widths a sheet's XML states, in EMU.
-
-    Heights in points, exactly; widths in characters through the pixels Excel for Windows draws
-    them with (``digit``, the default font's widest digit in pixels: 7 for Calibri 11).
-    """
-    xml = sheet_xml.decode("utf-8")
-    fmt = re.search(r"<sheetFormatPr\b([^>]*)>", xml)
-    attrs = fmt.group(1) if fmt else ""
-    row = round(float(_attr(attrs, "defaultRowHeight") or 15) * _EMU_PER_POINT)
-    base = _attr(attrs, "defaultColWidth")
-    # without a default width, Excel's: the base width's digits and 8 pixels of padding (64 for
-    # Calibri 11's 8 digits)
-    base_width = float(_attr(attrs, "baseColWidth") or 8)
-    column = (_pixels(float(base), digit) if base else int(base_width * digit + 8)) * _EMU_PER_PIXEL
-    rows = {
-        int(_attr(m.group(1), "r") or 0) - 1: round(
-            float(_attr(m.group(1), "ht") or 0) * _EMU_PER_POINT
-        )
-        for m in re.finditer(r"<row\b([^>]*)>", xml)
-        if _attr(m.group(1), "ht") is not None
-    }
-    columns: dict[int, int] = {}
-    for m in re.finditer(r"<col\b([^>]*?)/?>", xml):
-        width = _attr(m.group(1), "width")
-        if width is None:
-            continue
-        for c in range(int(_attr(m.group(1), "min") or 1), int(_attr(m.group(1), "max") or 0) + 1):
-            columns[c - 1] = _pixels(float(width), digit) * _EMU_PER_PIXEL
-    return Sizes(rows, columns, row, column)
+    def offset(self, kind: str, line: int, offset: int) -> int:
+        """A marker's offset into its line as the platform counts it."""
+        size = self.of(kind, line)
+        if self.platform == "mac" and offset > size:
+            return size - _EMU_PER_POINT // 2
+        return offset
 
 
 def _old_line(edit: Edit, new: int) -> int | None:
@@ -999,6 +973,7 @@ def _walk(edit: Edit, sizes: Sizes, line: int, offset: int, length: int) -> tupl
 def _length(sizes: Sizes, kind: str, start: tuple[int, int], end: tuple[int, int]) -> int:
     """The EMU from one marker to another along ``kind``, before the edit."""
     (a, ao), (b, bo) = start, end
+    ao, bo = sizes.offset(kind, a, ao), sizes.offset(kind, b, bo)
     return sum(sizes.of(kind, k) for k in range(a, b)) - ao + bo
 
 
@@ -1007,10 +982,10 @@ def edit_drawing(xml_bytes: bytes, edit: Edit, *, sizes: Sizes | None = None) ->
 
     Captured: a two-cell anchor (``editAs`` omitted or ``twoCell``) moves and resizes, each marker
     on its own; ``editAs="oneCell"`` and a one-cell anchor move with their ``from`` marker, keeping
-    their size: with ``sizes`` (:func:`sheet_sizes`, before the edit) the ``to`` marker is placed
-    that many EMU on through the lines' sizes after it, as Excel for Windows places it (Excel for
-    Mac rounds through its own pixels); without, lines are counted alike. ``editAs="absolute"``
-    and an absolute anchor stay. Cells shifted across a span move no
+    their size: with ``sizes`` (the sheet's before the edit, on the platform viewing it:
+    ``xlrecalc._sheet_sizes.sheet_sizes``) the ``to`` marker is placed that many EMU on through
+    the lines' sizes after it, as that platform's Excel places it; without, lines are counted
+    alike. ``editAs="absolute"`` and an absolute anchor stay. Cells shifted across a span move no
     anchor (captured on spans clear of them).
     """
     if edit.kind not in ("rows", "columns") or edit.span is not None or edit.count == 0:

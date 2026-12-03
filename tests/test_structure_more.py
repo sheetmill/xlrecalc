@@ -109,7 +109,7 @@ MADE = [e for e in EDITS if e.id != "none" and not _declined(e.id)]
 @pytest.mark.parametrize("edit", MADE, ids=lambda e: e.id)
 def test_the_objects_are_excels(edit, base, tmp_path):
     out = tmp_path / "edited.xlsx"
-    apply(base, out, to_edit(edit.op, edit.sheet, edit.target))
+    apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform="mac")
     ours, excel = _ours(out), _items(CAPTURED[edit.id][1:])
     wrong = sorted(
         (k, ours.get(k), excel.get(k))

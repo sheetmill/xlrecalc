@@ -101,7 +101,7 @@ def test_the_base_is_excels(base):
 @pytest.mark.parametrize("edit", [e for e in EDITS if e.id != "none"], ids=lambda e: e.id)
 def test_rules_move_as_excels(edit, base, tmp_path):
     out = tmp_path / "edited.xlsx"
-    apply(base, out, to_edit(edit.op, edit.sheet, edit.target))
+    apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform="mac")
     ours, excel = _ours(out), CAPTURED[edit.id]
     differ = {(edit.id, *k) for k in ours.keys() | excel.keys() if ours.get(k) != excel.get(k)}
     listed = {r for r in REGROUPED if r[0] == edit.id}

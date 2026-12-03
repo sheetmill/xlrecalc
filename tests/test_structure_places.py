@@ -1,9 +1,9 @@
 """Anchors through rows and columns of different sizes, a pivot table: capture ``structure_places``.
 
 The probe's base (``capture/structure_places_probe.py``) is edited by ``xlrecalc._structure`` for
-each edit (``tests/test_structure.py``'s glue, the drawing given the sheet's sizes) and
-compared with Excel's copies on both platforms, kind by kind: anchors and their markers with
-offsets, and the pivot table's place. ``NOT_REPRODUCED`` and ``MAC_PIXELS`` are strict.
+each edit (``tests/test_structure.py``'s glue, the drawing given the sheet's sizes on the
+platform compared with) and compared with Excel's copies on both platforms, kind by kind: anchors
+and their markers with offsets, and the pivot table's place. ``NOT_REPRODUCED`` is strict.
 """
 
 from __future__ import annotations
@@ -48,27 +48,6 @@ WINDOWS = _captured(CAPTURE.parent / "windows" / CAPTURE.name)  # Excel for Wind
 
 # (edit, key) of items not reproduced; strict
 NOT_REPRODUCED: set[tuple[str, tuple[str, ...]]] = set()
-
-# (edit, key) where Excel for Mac places a oneCell anchor's ``to`` marker through its own pixel
-# sizes of the rows and columns, a few pixels from Excel for Windows' exact sizes, which the
-# package follows (``edit_drawing``); strict, compared with the Mac capture only
-MAC_PIXELS = {
-    ("anc_del_from_row", ("anchor", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_from_row", ("marker", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_from_tall", ("anchor", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_from_tall", ("marker", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_inside_tall", ("anchor", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_inside_tall", ("marker", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_ins_inside", ("anchor", "S", "2:twoCellAnchor:oneCell")),
-    ("anc_ins_inside", ("marker", "S", "2:twoCellAnchor:oneCell")),
-    ("anc_ins_inside", ("marker", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_from_col", ("anchor", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_from_col", ("marker", "S", "2:twoCellAnchor:oneCell")),
-    ("anc_del_from_col", ("marker", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_inside_col", ("anchor", "S", "3:twoCellAnchor:oneCell")),
-    ("anc_del_inside_col", ("marker", "S", "2:twoCellAnchor:oneCell")),
-    ("anc_del_inside_col", ("marker", "S", "3:twoCellAnchor:oneCell")),
-}
 
 
 def _items(rows) -> dict[tuple[str, ...], str]:
@@ -124,14 +103,14 @@ MADE = [e for e in EDITS if e.id != "none" and not _declined(e.id)]
 @pytest.mark.parametrize("edit", MADE, ids=lambda e: e.id)
 def test_the_objects_are_excels(edit, base, tmp_path):
     out = tmp_path / "edited.xlsx"
-    apply(base, out, to_edit(edit.op, edit.sheet, edit.target))
+    apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform="mac")
     ours, excel = _ours(out), _items(CAPTURED[edit.id][1:])
     wrong = sorted(
         (k, ours.get(k), excel.get(k))
         for k in ours.keys() | excel.keys()
         if ours.get(k) != excel.get(k)
     )
-    listed = {k for e, k in NOT_REPRODUCED | MAC_PIXELS if e == edit.id}
+    listed = {k for e, k in NOT_REPRODUCED if e == edit.id}
     assert [w for w in wrong if w[0] not in listed] == []
     assert {w[0] for w in wrong} >= listed, "a listed item now matches: remove it"
 

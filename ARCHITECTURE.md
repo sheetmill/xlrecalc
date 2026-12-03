@@ -1580,6 +1580,8 @@ src/xlrecalc/
                    names, rules, tables, drawing anchors, chart series, notes and threaded
                    comments, pivot caches' sources and pivot tables' places, refusals;
                    imports only the standard library and the grammar
+  _sheet_sizes.py  a sheet's row heights and column widths as one platform's Excel lays them
+                   out (`platform=`), from xlformat in the Normal font, for the anchors
   _formula/        template keys, raw-text key and translation, code generator, and the
                    file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)

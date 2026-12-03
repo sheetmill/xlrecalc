@@ -19,6 +19,7 @@ from capture.structure_probe import EDITS, _rels, record
 from tests.test_mover import SKIPPED, _mover
 from tests.test_structure_edits import BY_EDIT
 from xlrecalc._grammar._mover import Edit
+from xlrecalc._sheet_sizes import sheet_sizes
 from xlrecalc._structure import (
     edit_chart,
     edit_comments,
@@ -32,7 +33,6 @@ from xlrecalc._structure import (
     edit_workbook,
     effective_edit,
     refusal,
-    sheet_sizes,
 )
 
 pytest.importorskip("openpyxl")  # the probe builds its base with it
@@ -69,14 +69,15 @@ def _drop_table(parts: dict[str, bytes], sheet_part: str, table_part: str) -> No
     del parts[table_part]
 
 
-def apply(source: Path, target: Path, edit: Edit) -> None:
+def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> None:
     """``source`` with ``edit`` made, written to ``target``: the editor's glue, here a plain zip.
 
     The parts are rewritten by ``xlrecalc._structure`` and written with :mod:`zipfile`; an editor
     writes them through its part layer instead (xlio's, which keeps every other part's stored
     bytes). Committed code uses only xlio's public names (``tests/test_io_boundary.py``). The
     edited sheet's tables decide the edit as made (``effective_edit``); its tables, drawing and
-    notes follow it, and every chart and pivot cache in the package.
+    notes follow it (anchors through the sheet's sizes on ``platform``), and every chart and pivot
+    cache in the package.
     """
     import zipfile
 
@@ -87,7 +88,9 @@ def apply(source: Path, target: Path, edit: Edit) -> None:
     related = list(_rels(parts, edited).values()) if edited else []
     tables = [p for p in related if "/tables/" in p]
     made, cells = effective_edit(edit, [parts[p] for p in tables])
-    sizes = sheet_sizes(parts[edited]) if edited else None  # before the edit
+    styles = parts.get("xl/styles.xml")
+    # the sheet's sizes before the edit, as the platform lays them out
+    sizes = sheet_sizes(parts[edited], styles, platform=platform) if edited else None
     for name, part in sheets.items():
         if made.kind == "delete_sheet" and name == made.sheet:
             del parts[part]
@@ -250,7 +253,7 @@ def test_the_parts_are_excels(edit, base, tmp_path):
 
     mover = to_edit(edit.op, edit.sheet, edit.target)  # the tables decide the edit as made
     out = tmp_path / "edited.xlsx"
-    apply(base, out, mover)
+    apply(base, out, mover, platform="mac")
     skip = _starting_differences(base)
     ours, excel = _keyed(record(out)), _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result")
     wrong = sorted(
@@ -294,7 +297,7 @@ def test_shifted_cells_are_excels(edit, base, tmp_path):
     # Cells shifted across a span: formulas (a shared group split where its cells now read
     # differently), merges the span cuts unmerged, hyperlinks, rules, notes and chart series
     out = tmp_path / "edited.xlsx"
-    apply(base, out, _mover(edit))
+    apply(base, out, _mover(edit), platform="mac")
     skip = _starting_differences(base)
     ours, excel = _keyed(record(out)), _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result")
     wrong = sorted(
