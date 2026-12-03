@@ -314,3 +314,76 @@ def test_the_edit_as_made_is_the_movers(edit_id, base):
     tables = [all_parts[p] for p in _rels(all_parts, sheet).values() if "/tables/" in p]
     made, _ = effective_edit(to_edit(edit.op, edit.sheet, edit.target), tables)
     assert made == _mover(edit)
+
+
+# Excel for Windows' copies (tests/captures/windows/structure_edits.tsv): every edit it saves is
+# compared kind by kind, from a base whose notes have Windows' own box; every edit it refuses
+# (Excel for Mac silently skips two of them) is refused here.
+WINDOWS = Path(__file__).with_name("captures") / "windows" / "structure_edits.tsv"
+
+
+def _windows() -> dict[str, list[tuple[str, str, str, str]]]:
+    out: dict[str, list[tuple[str, str, str, str]]] = {}
+    for line in WINDOWS.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            edit, kind, where, key, value = line.split("\t")
+            out.setdefault(edit, []).append((kind, where, key, value))
+    return out
+
+
+BY_WINDOWS = _windows()
+
+
+@pytest.fixture(scope="module")
+def windows_base(tmp_path_factory) -> Path:
+    import zipfile
+
+    from capture.structure_probe import build
+
+    path = tmp_path_factory.mktemp("structure_windows") / "base.xlsx"
+    build(path)
+    _as_excel_writes(path)
+    box = next(v for k, _, _, v in BY_WINDOWS["none"] if k == "note_vml")
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    for name in [n for n in parts if n.endswith(".vml")]:
+        parts[name] = parts[name].replace(b"1, 6, 0, 2, 3, 8, 4, 1", box.encode())
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    return path
+
+
+def test_the_windows_base_starts_as_windows(windows_base):
+    ours, excel = _keyed(record(windows_base)), _keyed(BY_WINDOWS["none"])
+    assert sorted(k for k in ours.keys() | excel.keys() if ours.get(k) != excel.get(k)) == []
+
+
+@pytest.mark.parametrize("edit", [e for e in EDITS if e.id != "none"], ids=lambda e: e.id)
+def test_the_parts_are_windows(edit, windows_base, tmp_path):
+    import zipfile
+
+    from tests.test_mover import to_edit
+
+    mover = to_edit(edit.op, edit.sheet, edit.target)
+    if BY_WINDOWS[edit.id][0][3] != "saved":
+        if edit.op in ("rename", "delete_sheet"):
+            return
+        with zipfile.ZipFile(windows_base) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        sheet = _sheet_parts(windows_base)[edit.sheet]
+        tables = [parts[p] for p in _rels(parts, sheet).values() if "/tables/" in p]
+        assert refusal(mover, parts[sheet], tables) is not None
+        return
+    out = tmp_path / "edited.xlsx"
+    apply(windows_base, out, mover)
+    ours = _keyed(record(out))
+    excel = _keyed(r for r in BY_WINDOWS[edit.id] if r[0] != "result")
+    wrong = sorted(
+        (k, ours.get(k), excel.get(k))
+        for k in ours.keys() | excel.keys()
+        if ours.get(k) != excel.get(k)
+    )
+    listed = {k for e, k in NOT_REPRODUCED if e == edit.id}
+    assert [w for w in wrong if w[0] not in listed] == []
+    assert {w[0] for w in wrong} >= listed, "a listed item now matches: remove it"

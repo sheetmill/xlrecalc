@@ -1,0 +1,979 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261202-224527-structure-edits",
+  "package": "xlrecalc",
+  "purpose": "probe structure_edits: each structural edit made on a copy of one base, then saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structure_edits_none.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_row_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!5:5",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_row_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_row_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!7:7",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_row_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_row_past.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!11:11",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_row_past.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_rows_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!7:8",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_rows_two.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_row_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!7:7",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_row_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_rows_all.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!5:10",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_rows_all.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_row_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!5:5",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_row_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_row_last.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!10:10",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_row_last.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_rows_over_start.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!3:6",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_rows_over_start.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_rows_over_end.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!9:12",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_rows_over_end.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_col_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!C:C",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_col_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_col_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!E:E",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_col_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_col_past.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!I:I",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_col_past.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_cols_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!E:F",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_cols_two.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_col_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!E:E",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_col_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_cols_all.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!C:H",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_cols_all.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_col_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!C:C",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_col_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_col_last.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!H:H",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_col_last.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_cell_down.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!B7",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_cell_down.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_cell_up.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!B7",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_cell_up.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ins_cells_width.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!C7:H7",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_cells_width.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_ins_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!31:31",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_ins_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_ins_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!33:33",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_ins_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_ins_past.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!37:37",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_ins_past.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_del_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!33:33",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_del_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_del_header.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!30:30",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_del_header.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_tb_del_data.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!31:36",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "tb_del_data.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_arr_ins_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!26:26",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "arr_ins_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_arr_del_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!26:26",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "arr_del_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_arr_ins_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!25:25",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "arr_ins_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_arr_ins_cell.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!L26",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "arr_ins_cell.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_arr_del_all.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!25:27",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "arr_del_all.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_edge_ins_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "E!5:5",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "edge_ins_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_edge_ins_col.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "E!C:C",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "edge_ins_col.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_space.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "New Name"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_space.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_apostrophe.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "O'Brien"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_apostrophe.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_digits.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "2024"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_digits.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_cell.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "A1"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_cell.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_r1c1.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "R1C1"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_r1c1.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_ren_plain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "Data_1"
+        },
+        {
+          "op": "save_as",
+          "name": "ren_plain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_sheet_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "S"
+        },
+        {
+          "op": "save_as",
+          "name": "del_sheet_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_sheet_middle.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "T"
+        },
+        {
+          "op": "save_as",
+          "name": "del_sheet_middle.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_edits_del_sheet_last.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "U"
+        },
+        {
+          "op": "save_as",
+          "name": "del_sheet_last.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
     uv run python -m capture.structure_probe run          # Excel for Mac: every edit
     uv run python -m capture.structure_probe run EDIT...  # only the edits named (a subset)
     uv run python -m capture.structure_probe base OUT     # write the base workbook only
+    uv run python -m capture.structure_probe job JOB OUT  # Windows: write the job
+    uv run python -m capture.structure_probe read JOB_DIR RESULT  # Windows: the capture
 
 Non-interactive. One base workbook (``build``): sheet ``S`` is the one edited, with numbers in
 B5:H10 (the band the row and column edits cut through), a dynamic array at F5 spilling F5:F10, a
@@ -530,6 +532,105 @@ def _cell_text(text: str) -> str:
     return text.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n")
 
 
+_SHIFTS = {"insert_down": "down", "insert_right": "right", "delete_up": "up", "delete_left": "left"}
+
+
+def _step(edit: Edit) -> dict[str, object] | None:
+    """The job step making ``edit`` (the job format's structural operations)."""
+    if edit.op == "none":
+        return None
+    if edit.op == "rename":
+        return {"op": "rename_sheet", "sheet": edit.sheet, "name": edit.target}
+    if edit.op == "delete_sheet":
+        return {"op": "delete_sheet", "sheet": edit.sheet}
+    op = "insert" if edit.op.startswith("insert") else "delete"
+    return {"op": op, "range": f"{edit.sheet}!{edit.target}", "shift": _SHIFTS[edit.op]}
+
+
+def job(job_id: str, out: Path) -> Path:
+    """Windows: each edit on its own copy of the base, then saved as a copy."""
+    import json
+    import shutil
+    import tempfile
+
+    from capture.job import REQUIRES
+
+    folder = out / job_id
+    (folder / "files").mkdir(parents=True)
+    books = []
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp) / "base.xlsx"
+        build(base)
+        for edit in EDITS:
+            name = f"{NAME}_{edit.id}.xlsx"
+            shutil.copyfile(base, folder / "files" / name)
+            step = _step(edit)
+            steps: list[dict[str, object]] = [{"op": "open"}]
+            if step is not None:
+                steps.append(step)
+            steps += [
+                {"op": "save_as", "name": f"{edit.id}.saved.xlsx", "format": "xlsx"},
+                {"op": "close", "save": False},
+            ]
+            books.append({"file": name, "steps": steps})
+    manifest = {
+        "schema": 1,
+        "job_id": job_id,
+        "package": "xlrecalc",
+        "purpose": f"probe {NAME}: each structural edit made on a copy of one base, then saved",
+        "requires": REQUIRES,
+        "limits": {"job_seconds": 3600, "step_seconds": 600},
+        "audit": False,
+        "workbooks": books,
+    }
+    (folder / "job.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return folder
+
+
+def read(job_dir: Path, result: Path) -> Path:
+    """Windows: ``tests/captures/windows/structure_edits.tsv`` and the job beside it."""
+    import hashlib
+    import json
+    import shutil
+
+    from capture.pipeline import CAPTURES
+
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    header = outcome["header"]
+    digest = hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest()
+    if header["manifest_sha256"] != digest:
+        sys.exit("the result's manifest_sha256 is not this job's manifest")
+    body = []
+    for edit, wb in zip(EDITS, outcome["workbooks"], strict=True):
+        steps = wb["steps"]
+        made = steps[1] if _step(edit) is not None else {"status": "ok"}
+        if made["status"] == "refused":
+            error = made.get("error", {})
+            result_text = f"refused {error.get('number')} {error.get('description')}"
+        elif made["status"] != "ok" or wb["status"] != "ok":
+            sys.exit(f"{edit.id}: {made['status']} / {wb['status']}")
+        else:
+            result_text = "saved"
+        body.append("\t".join([edit.id, "result", "-", "-", result_text]))
+        if result_text == "saved":
+            saved = result / "artifacts" / f"{edit.id}.saved.xlsx"
+            body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in record(saved)]
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    lines = [
+        f"# suite: {NAME}",
+        "# generator: capture/structure_probe.py (job: each edit on a copy of the base, saved)",
+        f"# method: the job beside this file ({NAME}.job.json)",
+        *(f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.target}\t{e.question}" for e in EDITS),
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        "# columns: as tests/captures/structure_edits.tsv",
+    ]
+    path = CAPTURES / "windows" / f"{NAME}.tsv"
+    path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{NAME}.job.json")
+    return path
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named."""
     parser, actions = _cli.command("capture.structure_probe", __doc__)
@@ -537,12 +638,22 @@ def main(argv: list[str] | None = None) -> None:
     running.add_argument("edits", nargs="*", metavar="EDIT")
     based = _cli.action(actions, "base", "write the base workbook only")
     based.add_argument("out", type=Path, metavar="OUT")
+    jobs = _cli.action(actions, "job", "Windows: write the job")
+    jobs.add_argument("job_id", metavar="JOB")
+    jobs.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "Windows: the capture from the job's result")
+    reading.add_argument("job_dir", type=Path, metavar="JOB_DIR")
+    reading.add_argument("result", type=Path, metavar="RESULT")
     args = parser.parse_args(argv)
     if args.action == "run":
         _run(args.edits)
-    else:
+    elif args.action == "base":
         build(args.out)
         print(args.out)
+    elif args.action == "job":
+        print(job(args.job_id, args.out))
+    else:
+        print(read(args.job_dir, args.result))
 
 
 if __name__ == "__main__":

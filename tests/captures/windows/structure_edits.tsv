@@ -1,0 +1,4305 @@
+# suite: structure_edits
+# generator: capture/structure_probe.py (job: each edit on a copy of the base, saved)
+# method: the job beside this file (structure_edits.job.json)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_first	insert_down	S	5:5	a row inserted at a range's first row
+# edit: ins_row_inside	insert_down	S	7:7	a row inserted inside a range
+# edit: ins_row_past	insert_down	S	11:11	a row inserted just past a range's end
+# edit: ins_rows_two	insert_down	S	7:8	two rows inserted inside a range
+# edit: del_row_inside	delete_up	S	7:7	a row deleted inside a range
+# edit: del_rows_all	delete_up	S	5:10	every row of a range deleted
+# edit: del_row_first	delete_up	S	5:5	a range's first row deleted
+# edit: del_row_last	delete_up	S	10:10	a range's last row deleted
+# edit: del_rows_over_start	delete_up	S	3:6	rows deleted across a range's start
+# edit: del_rows_over_end	delete_up	S	9:12	rows deleted across a range's end
+# edit: ins_col_first	insert_right	S	C:C	a column inserted at a range's first
+# edit: ins_col_inside	insert_right	S	E:E	a column inserted inside a range
+# edit: ins_col_past	insert_right	S	I:I	a column inserted just past a range's end
+# edit: ins_cols_two	insert_right	S	E:F	two columns inserted inside a range
+# edit: del_col_inside	delete_left	S	E:E	a column deleted inside a range
+# edit: del_cols_all	delete_left	S	C:H	every column of a range deleted
+# edit: del_col_first	delete_left	S	C:C	a range's first column deleted
+# edit: del_col_last	delete_left	S	H:H	a range's last column deleted
+# edit: ins_cell_down	insert_down	S	B7	one cell inserted, cells below shifted down
+# edit: del_cell_up	delete_up	S	B7	one cell deleted, cells below shifted up
+# edit: ins_cells_width	insert_down	S	C7:H7	cells across C:H inserted, shifted down
+# edit: tb_ins_first	insert_down	S	31:31	a row inserted at a table's first data row
+# edit: tb_ins_inside	insert_down	S	33:33	a row inserted inside a table
+# edit: tb_ins_past	insert_down	S	37:37	a row inserted just past a table
+# edit: tb_del_inside	delete_up	S	33:33	a row deleted inside a table
+# edit: tb_del_header	delete_up	S	30:30	a table's header row deleted
+# edit: tb_del_data	delete_up	S	31:36	every data row of a table deleted
+# edit: arr_ins_inside	insert_down	S	26:26	a row inserted through a legacy array
+# edit: arr_del_inside	delete_up	S	26:26	a row deleted through a legacy array
+# edit: arr_ins_first	insert_down	S	25:25	a row inserted at a legacy array's top
+# edit: arr_ins_cell	insert_down	S	L26	a cell inserted inside a legacy array
+# edit: arr_del_all	delete_up	S	25:27	every row of a legacy array deleted
+# edit: edge_ins_row	insert_down	E	5:5	a row inserted with A1048576 not blank
+# edit: edge_ins_col	insert_right	E	C:C	a column inserted with XFD1 not blank
+# edit: ren_space	rename	S	New Name	renamed to a name with a space
+# edit: ren_apostrophe	rename	S	O'Brien	renamed to a name with an apostrophe
+# edit: ren_digits	rename	S	2024	renamed to a name of digits
+# edit: ren_cell	rename	S	A1	renamed to a name that reads as a cell
+# edit: ren_r1c1	rename	S	R1C1	renamed to a name that reads as R1C1
+# edit: ren_plain	rename	S	Data_1	renamed to a plain name
+# edit: del_sheet_first	delete_sheet	S	-	a 3-D reference's first sheet deleted
+# edit: del_sheet_middle	delete_sheet	T	-	a sheet inside 3-D references deleted
+# edit: del_sheet_last	delete_sheet	U	-	a 3-D reference's last sheet deleted
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_edits_arr_del_all.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_arr_del_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_arr_ins_cell.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_arr_ins_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_arr_ins_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_cell_up.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_col_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_col_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_col_last.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_cols_all.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_row_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_row_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_row_last.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_rows_all.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_rows_over_end.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_rows_over_start.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_sheet_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_sheet_last.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_del_sheet_middle.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_edge_ins_col.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_edge_ins_row.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_cell_down.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_cells_width.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_col_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_col_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_col_past.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_cols_two.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_row_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_row_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_row_past.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ins_rows_two.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_none.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_apostrophe.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_cell.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_digits.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_plain.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_r1c1.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_ren_space.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_del_data.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_del_header.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_del_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_ins_first.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_ins_inside.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     },
+#     "structure_edits_tb_ins_past.xlsx": {
+#      "bytes": 14794,
+#      "sha256": "029a14e3b5b22ee36ba56b471d6177f9904e2aa28d5d9bd89c02265a29ce04c8"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261202-224527-structure-edits",
+#    "manifest_sha256": "30f996aa33cc6ce80116aa063014e4536323a58dd89e5fcbd357179b4e49be47",
+#    "runner_version": "0.1.44"
+#   }
+# columns: as tests/captures/structure_edits.tsv
+none	result	-	-	saved
+none	sheets	-	order	S,T,U,W,E
+none	name	book	n3D	S:U!$B$7
+none	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+none	name	book	nRel	S!B7
+none	name	S	nS	S!$B$7
+none	name	book	nT	T!$B$7
+none	name	book	nWB	S!$B$5:$B$10
+none	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+none	name	S	_xlnm.Print_Titles	S!$5:$5
+none	formula	S	N2	|B7+N("s01")
+none	formula	S	N3	|T!B7+N("s06")
+none	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+none	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+none	formula	S	G6	t=shared,si=0|
+none	formula	S	G7	t=shared,si=0|
+none	formula	S	N7	|B7+N("s02")
+none	formula	S	G8	t=shared,si=0|
+none	formula	S	N8	|N7+N("s05")
+none	formula	S	G9	t=shared,si=0|
+none	formula	S	N9	|E7+N("s09")
+none	formula	S	G10	t=shared,si=0|
+none	formula	S	N20	|SUM(B5:B10)+N("s03")
+none	formula	S	N21	|$B$7+N("s04")
+none	formula	S	N22	|SUM(B:B)+N("s07")
+none	formula	S	N23	|SUM(5:10)+N("s08")
+none	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+none	merge	S	-	B12:C13
+none	hyperlink	S	B15	S!B5
+none	cf	S	B5:B10	B5>$C$5
+none	cf	S	C5:H10	C5>$B$7
+none	dv	S	B5:B10	$C$5:$C$10
+none	table	S	Tb	J30:K36
+none	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+none	series	S	1	S!$B$5:$B$10
+none	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+none	series	S	2	S!$B$5:$B$10
+none	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+none	series	S	3	S!$B$5:$B$10
+none	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+none	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+none	note	S	-	E5
+none	note	S	-	B7
+none	formula	T	D2	|S!B7+N("t01")
+none	formula	T	D3	|S!$B$7+N("t02")
+none	formula	T	D4	|S!$B7+N("t03")
+none	formula	T	D5	|S!B$7+N("t04")
+none	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+none	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+none	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+none	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+none	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+none	formula	T	D11	|S!B5+N("t10")
+none	formula	T	D12	|S!B10+N("t11")
+none	formula	T	D13	|S!B11+N("t12")
+none	formula	T	D14	|S!B4+N("t13")
+none	formula	T	D15	|SUM(S!5:10)+N("t14")
+none	formula	T	D16	|SUM(S!7:7)+N("t15")
+none	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+none	formula	T	D18	|SUM(S!B:B)+N("t17")
+none	formula	T	D19	|SUM(S!C:H)+N("t18")
+none	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+none	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+none	formula	T	D22	|S!E5+N("t21")
+none	formula	T	D23	|S!C5+N("t22")
+none	formula	T	D24	|S!H5+N("t23")
+none	formula	T	D25	|S!I5+N("t24")
+none	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+none	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+none	formula	T	D28	|S!B1048576+N("t27")
+none	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+none	formula	T	D30	|S!XFD5+N("t29")
+none	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+none	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+none	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+none	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+none	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+none	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+none	formula	T	D37	|SUM(nWB)+N("t36")
+none	formula	T	D38	|S!nS+N("t37")
+none	formula	T	D39	|nRel+N("t38")
+none	formula	T	D40	|SUM(Tb[Val])+N("t39")
+none	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+none	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+none	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+none	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+none	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+none	formula	T	D46	|E!A1048576+N("t45")
+none	formula	T	D47	|E!XFD1+N("t46")
+none	formula	T	D48	|T!B7+N("t47")
+none	formula	T	D49	|SUM(nOff)+N("t48")
+none	formula	T	D50	|S!B7:B7+N("t49")
+none	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+none	hyperlink	T	D62	S!B7
+none	cf_x14	T	D60	S!$B$7>0
+none	dv_x14	T	D61	S!$B$5:$B$10
+none	anchor	T	1:oneCellAnchor:	from:5,1
+none	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+none	formula	W	D2	|SUM(S:U!B7)+N("w01")
+none	formula	W	D3	|SUM(T:W!B7)+N("w02")
+none	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+none	formula	W	D5	|SUM(S:W!B7)+N("w04")
+none	formula	W	D6	|SUM(n3D)+N("w05")
+ins_row_first	result	-	-	saved
+ins_row_first	sheets	-	order	S,T,U,W,E
+ins_row_first	name	book	n3D	S:U!$B$7
+ins_row_first	name	book	nOff	OFFSET(S!$B$6,0,0,6,1)
+ins_row_first	name	book	nRel	S!B7
+ins_row_first	name	S	nS	S!$B$8
+ins_row_first	name	book	nT	T!$B$7
+ins_row_first	name	book	nWB	S!$B$6:$B$11
+ins_row_first	name	S	_xlnm.Print_Area	S!$B$6:$H$11
+ins_row_first	name	S	_xlnm.Print_Titles	S!$6:$6
+ins_row_first	formula	S	N2	|B8+N("s01")
+ins_row_first	formula	S	N3	|T!B7+N("s06")
+ins_row_first	formula	S	F6	t=array,ref=F6|_xlfn.SEQUENCE(6)+N("dyn")
+ins_row_first	formula	S	G6	t=shared,ref=G6:G11,si=0|B6*2+N("sh")
+ins_row_first	formula	S	G7	t=shared,si=0|
+ins_row_first	formula	S	G8	t=shared,si=0|
+ins_row_first	formula	S	N8	|B8+N("s02")
+ins_row_first	formula	S	G9	t=shared,si=0|
+ins_row_first	formula	S	N9	|N8+N("s05")
+ins_row_first	formula	S	G10	t=shared,si=0|
+ins_row_first	formula	S	N10	|E8+N("s09")
+ins_row_first	formula	S	G11	t=shared,si=0|
+ins_row_first	formula	S	N21	|SUM(B6:B11)+N("s03")
+ins_row_first	formula	S	N22	|$B$8+N("s04")
+ins_row_first	formula	S	N23	|SUM(B:B)+N("s07")
+ins_row_first	formula	S	N24	|SUM(6:11)+N("s08")
+ins_row_first	formula	S	L26	t=array,ref=L26:L28|B26:B28*2+N("arr")
+ins_row_first	merge	S	-	B13:C14
+ins_row_first	hyperlink	S	B16	S!B5
+ins_row_first	cf	S	B6:B11	B6>$C$6
+ins_row_first	cf	S	C6:H11	C6>$B$8
+ins_row_first	dv	S	B6:B11	$C$6:$C$11
+ins_row_first	table	S	Tb	J31:K37
+ins_row_first	anchor	S	1:twoCellAnchor:	from:15,6 to:18,12
+ins_row_first	series	S	1	S!$B$6:$B$11
+ins_row_first	anchor	S	2:twoCellAnchor:oneCell	from:18,6 to:21,12
+ins_row_first	series	S	2	S!$B$6:$B$11
+ins_row_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_row_first	series	S	3	S!$B$6:$B$11
+ins_row_first	note_vml	S	5,4	1, 15, 1, 2, 3, 31, 5, 1
+ins_row_first	note_vml	S	7,1	1, 15, 1, 2, 3, 31, 5, 1
+ins_row_first	note	S	-	E6
+ins_row_first	note	S	-	B8
+ins_row_first	formula	T	D2	|S!B8+N("t01")
+ins_row_first	formula	T	D3	|S!$B$8+N("t02")
+ins_row_first	formula	T	D4	|S!$B8+N("t03")
+ins_row_first	formula	T	D5	|S!B$8+N("t04")
+ins_row_first	formula	T	D6	|SUM(S!B6:B11)+N("t05")
+ins_row_first	formula	T	D7	|SUM(S!$B$6:$B$11)+N("t06")
+ins_row_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_row_first	formula	T	D9	|SUM(S!B13:B21)+N("t08")
+ins_row_first	formula	T	D10	|SUM(S!B3:B13)+N("t09")
+ins_row_first	formula	T	D11	|S!B6+N("t10")
+ins_row_first	formula	T	D12	|S!B11+N("t11")
+ins_row_first	formula	T	D13	|S!B12+N("t12")
+ins_row_first	formula	T	D14	|S!B4+N("t13")
+ins_row_first	formula	T	D15	|SUM(S!6:11)+N("t14")
+ins_row_first	formula	T	D16	|SUM(S!8:8)+N("t15")
+ins_row_first	formula	T	D17	|SUM(S!$6:$6)+N("t16")
+ins_row_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_row_first	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_row_first	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_row_first	formula	T	D21	|SUM(S!C6:H6)+N("t20")
+ins_row_first	formula	T	D22	|S!E6+N("t21")
+ins_row_first	formula	T	D23	|S!C6+N("t22")
+ins_row_first	formula	T	D24	|S!H6+N("t23")
+ins_row_first	formula	T	D25	|S!I6+N("t24")
+ins_row_first	formula	T	D26	|SUM(S!C6:H11)+N("t25")
+ins_row_first	formula	T	D27	|SUM(S!B6:H11)+N("t26")
+ins_row_first	formula	T	D28	|S!#REF!+N("t27")
+ins_row_first	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+ins_row_first	formula	T	D30	|S!XFD6+N("t29")
+ins_row_first	formula	T	D31	|SUM(S!XFA6:XFD6)+N("t30")
+ins_row_first	formula	T	D32	|SUM(S!#REF!)+N("t31")
+ins_row_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F6))+N("t32")
+ins_row_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_row_first	formula	T	D35	|OFFSET(S!B8,1,0)+N("t34")
+ins_row_first	formula	T	D36	|SUM(OFFSET(S!B6,2,0,3,1))+N("t35")
+ins_row_first	formula	T	D37	|SUM(nWB)+N("t36")
+ins_row_first	formula	T	D38	|S!nS+N("t37")
+ins_row_first	formula	T	D39	|nRel+N("t38")
+ins_row_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_row_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_row_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_row_first	formula	T	D43	|SUM(S!K31:K37)+N("t42")
+ins_row_first	formula	T	D44	|SUM(S!L26:L28)+N("t43")
+ins_row_first	formula	T	D45	|SUM(S!G6:G11)+N("t44")
+ins_row_first	formula	T	D46	|E!A1048576+N("t45")
+ins_row_first	formula	T	D47	|E!XFD1+N("t46")
+ins_row_first	formula	T	D48	|T!B7+N("t47")
+ins_row_first	formula	T	D49	|SUM(nOff)+N("t48")
+ins_row_first	formula	T	D50	|S!B8:B8+N("t49")
+ins_row_first	formula	T	D51	|SUM(S!B8:C9)+N("t50")
+ins_row_first	hyperlink	T	D62	S!B7
+ins_row_first	cf_x14	T	D60	S!$B$8>0
+ins_row_first	dv_x14	T	D61	S!$B$6:$B$11
+ins_row_first	anchor	T	1:oneCellAnchor:	from:5,1
+ins_row_first	series	T	1	S!$C$6:$C$11|S!$B$6:$B$11
+ins_row_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_row_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_row_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_row_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_row_first	formula	W	D6	|SUM(n3D)+N("w05")
+ins_row_inside	result	-	-	saved
+ins_row_inside	sheets	-	order	S,T,U,W,E
+ins_row_inside	name	book	n3D	S:U!$B$7
+ins_row_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_row_inside	name	book	nRel	S!B7
+ins_row_inside	name	S	nS	S!$B$8
+ins_row_inside	name	book	nT	T!$B$7
+ins_row_inside	name	book	nWB	S!$B$5:$B$11
+ins_row_inside	name	S	_xlnm.Print_Area	S!$B$5:$H$11
+ins_row_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_row_inside	formula	S	N2	|B8+N("s01")
+ins_row_inside	formula	S	N3	|T!B7+N("s06")
+ins_row_inside	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_row_inside	formula	S	G5	t=shared,ref=G5:G11,si=0|B5*2+N("sh")
+ins_row_inside	formula	S	G6	t=shared,si=0|
+ins_row_inside	formula	S	G8	t=shared,si=0|
+ins_row_inside	formula	S	N8	|B8+N("s02")
+ins_row_inside	formula	S	G9	t=shared,si=0|
+ins_row_inside	formula	S	N9	|N8+N("s05")
+ins_row_inside	formula	S	G10	t=shared,si=0|
+ins_row_inside	formula	S	N10	|E8+N("s09")
+ins_row_inside	formula	S	G11	t=shared,si=0|
+ins_row_inside	formula	S	N21	|SUM(B5:B11)+N("s03")
+ins_row_inside	formula	S	N22	|$B$8+N("s04")
+ins_row_inside	formula	S	N23	|SUM(B:B)+N("s07")
+ins_row_inside	formula	S	N24	|SUM(5:11)+N("s08")
+ins_row_inside	formula	S	L26	t=array,ref=L26:L28|B26:B28*2+N("arr")
+ins_row_inside	merge	S	-	B13:C14
+ins_row_inside	hyperlink	S	B16	S!B5
+ins_row_inside	cf	S	B5:B11	B5>$C$5
+ins_row_inside	cf	S	C5:H11	C5>$B$8
+ins_row_inside	dv	S	B5:B11	$C$5:$C$11
+ins_row_inside	table	S	Tb	J31:K37
+ins_row_inside	anchor	S	1:twoCellAnchor:	from:15,5 to:18,12
+ins_row_inside	series	S	1	S!$B$5:$B$11
+ins_row_inside	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ins_row_inside	series	S	2	S!$B$5:$B$11
+ins_row_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_row_inside	series	S	3	S!$B$5:$B$11
+ins_row_inside	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_row_inside	note_vml	S	7,1	1, 15, 1, 2, 3, 31, 5, 1
+ins_row_inside	note	S	-	E5
+ins_row_inside	note	S	-	B8
+ins_row_inside	formula	T	D2	|S!B8+N("t01")
+ins_row_inside	formula	T	D3	|S!$B$8+N("t02")
+ins_row_inside	formula	T	D4	|S!$B8+N("t03")
+ins_row_inside	formula	T	D5	|S!B$8+N("t04")
+ins_row_inside	formula	T	D6	|SUM(S!B5:B11)+N("t05")
+ins_row_inside	formula	T	D7	|SUM(S!$B$5:$B$11)+N("t06")
+ins_row_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_row_inside	formula	T	D9	|SUM(S!B13:B21)+N("t08")
+ins_row_inside	formula	T	D10	|SUM(S!B3:B13)+N("t09")
+ins_row_inside	formula	T	D11	|S!B5+N("t10")
+ins_row_inside	formula	T	D12	|S!B11+N("t11")
+ins_row_inside	formula	T	D13	|S!B12+N("t12")
+ins_row_inside	formula	T	D14	|S!B4+N("t13")
+ins_row_inside	formula	T	D15	|SUM(S!5:11)+N("t14")
+ins_row_inside	formula	T	D16	|SUM(S!8:8)+N("t15")
+ins_row_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_row_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_row_inside	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_row_inside	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_row_inside	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_row_inside	formula	T	D22	|S!E5+N("t21")
+ins_row_inside	formula	T	D23	|S!C5+N("t22")
+ins_row_inside	formula	T	D24	|S!H5+N("t23")
+ins_row_inside	formula	T	D25	|S!I5+N("t24")
+ins_row_inside	formula	T	D26	|SUM(S!C5:H11)+N("t25")
+ins_row_inside	formula	T	D27	|SUM(S!B5:H11)+N("t26")
+ins_row_inside	formula	T	D28	|S!#REF!+N("t27")
+ins_row_inside	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+ins_row_inside	formula	T	D30	|S!XFD5+N("t29")
+ins_row_inside	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+ins_row_inside	formula	T	D32	|SUM(S!#REF!)+N("t31")
+ins_row_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_row_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_row_inside	formula	T	D35	|OFFSET(S!B8,1,0)+N("t34")
+ins_row_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_row_inside	formula	T	D37	|SUM(nWB)+N("t36")
+ins_row_inside	formula	T	D38	|S!nS+N("t37")
+ins_row_inside	formula	T	D39	|nRel+N("t38")
+ins_row_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_row_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_row_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_row_inside	formula	T	D43	|SUM(S!K31:K37)+N("t42")
+ins_row_inside	formula	T	D44	|SUM(S!L26:L28)+N("t43")
+ins_row_inside	formula	T	D45	|SUM(S!G5:G11)+N("t44")
+ins_row_inside	formula	T	D46	|E!A1048576+N("t45")
+ins_row_inside	formula	T	D47	|E!XFD1+N("t46")
+ins_row_inside	formula	T	D48	|T!B7+N("t47")
+ins_row_inside	formula	T	D49	|SUM(nOff)+N("t48")
+ins_row_inside	formula	T	D50	|S!B8:B8+N("t49")
+ins_row_inside	formula	T	D51	|SUM(S!B8:C9)+N("t50")
+ins_row_inside	hyperlink	T	D62	S!B7
+ins_row_inside	cf_x14	T	D60	S!$B$8>0
+ins_row_inside	dv_x14	T	D61	S!$B$5:$B$11
+ins_row_inside	anchor	T	1:oneCellAnchor:	from:5,1
+ins_row_inside	series	T	1	S!$C$5:$C$11|S!$B$5:$B$11
+ins_row_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_row_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_row_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_row_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_row_inside	formula	W	D6	|SUM(n3D)+N("w05")
+ins_row_past	result	-	-	saved
+ins_row_past	sheets	-	order	S,T,U,W,E
+ins_row_past	name	book	n3D	S:U!$B$7
+ins_row_past	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_row_past	name	book	nRel	S!B7
+ins_row_past	name	S	nS	S!$B$7
+ins_row_past	name	book	nT	T!$B$7
+ins_row_past	name	book	nWB	S!$B$5:$B$10
+ins_row_past	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+ins_row_past	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_row_past	formula	S	N2	|B7+N("s01")
+ins_row_past	formula	S	N3	|T!B7+N("s06")
+ins_row_past	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_row_past	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ins_row_past	formula	S	G6	t=shared,si=0|
+ins_row_past	formula	S	G7	t=shared,si=0|
+ins_row_past	formula	S	N7	|B7+N("s02")
+ins_row_past	formula	S	G8	t=shared,si=0|
+ins_row_past	formula	S	N8	|N7+N("s05")
+ins_row_past	formula	S	G9	t=shared,si=0|
+ins_row_past	formula	S	N9	|E7+N("s09")
+ins_row_past	formula	S	G10	t=shared,si=0|
+ins_row_past	formula	S	N21	|SUM(B5:B10)+N("s03")
+ins_row_past	formula	S	N22	|$B$7+N("s04")
+ins_row_past	formula	S	N23	|SUM(B:B)+N("s07")
+ins_row_past	formula	S	N24	|SUM(5:10)+N("s08")
+ins_row_past	formula	S	L26	t=array,ref=L26:L28|B26:B28*2+N("arr")
+ins_row_past	merge	S	-	B13:C14
+ins_row_past	hyperlink	S	B16	S!B5
+ins_row_past	cf	S	B5:B11	B5>$C$5
+ins_row_past	cf	S	C5:H11	C5>$B$7
+ins_row_past	dv	S	B5:B11	$C$5:$C$10
+ins_row_past	table	S	Tb	J31:K37
+ins_row_past	anchor	S	1:twoCellAnchor:	from:15,5 to:18,12
+ins_row_past	series	S	1	S!$B$5:$B$10
+ins_row_past	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ins_row_past	series	S	2	S!$B$5:$B$10
+ins_row_past	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_row_past	series	S	3	S!$B$5:$B$10
+ins_row_past	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_row_past	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_row_past	note	S	-	E5
+ins_row_past	note	S	-	B7
+ins_row_past	formula	T	D2	|S!B7+N("t01")
+ins_row_past	formula	T	D3	|S!$B$7+N("t02")
+ins_row_past	formula	T	D4	|S!$B7+N("t03")
+ins_row_past	formula	T	D5	|S!B$7+N("t04")
+ins_row_past	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_row_past	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_row_past	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_row_past	formula	T	D9	|SUM(S!B13:B21)+N("t08")
+ins_row_past	formula	T	D10	|SUM(S!B3:B13)+N("t09")
+ins_row_past	formula	T	D11	|S!B5+N("t10")
+ins_row_past	formula	T	D12	|S!B10+N("t11")
+ins_row_past	formula	T	D13	|S!B12+N("t12")
+ins_row_past	formula	T	D14	|S!B4+N("t13")
+ins_row_past	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_row_past	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_row_past	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_row_past	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_row_past	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_row_past	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_row_past	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_row_past	formula	T	D22	|S!E5+N("t21")
+ins_row_past	formula	T	D23	|S!C5+N("t22")
+ins_row_past	formula	T	D24	|S!H5+N("t23")
+ins_row_past	formula	T	D25	|S!I5+N("t24")
+ins_row_past	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+ins_row_past	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+ins_row_past	formula	T	D28	|S!#REF!+N("t27")
+ins_row_past	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+ins_row_past	formula	T	D30	|S!XFD5+N("t29")
+ins_row_past	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+ins_row_past	formula	T	D32	|SUM(S!#REF!)+N("t31")
+ins_row_past	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_row_past	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_row_past	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_row_past	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_row_past	formula	T	D37	|SUM(nWB)+N("t36")
+ins_row_past	formula	T	D38	|S!nS+N("t37")
+ins_row_past	formula	T	D39	|nRel+N("t38")
+ins_row_past	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_row_past	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_row_past	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_row_past	formula	T	D43	|SUM(S!K31:K37)+N("t42")
+ins_row_past	formula	T	D44	|SUM(S!L26:L28)+N("t43")
+ins_row_past	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+ins_row_past	formula	T	D46	|E!A1048576+N("t45")
+ins_row_past	formula	T	D47	|E!XFD1+N("t46")
+ins_row_past	formula	T	D48	|T!B7+N("t47")
+ins_row_past	formula	T	D49	|SUM(nOff)+N("t48")
+ins_row_past	formula	T	D50	|S!B7:B7+N("t49")
+ins_row_past	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_row_past	hyperlink	T	D62	S!B7
+ins_row_past	cf_x14	T	D60	S!$B$7>0
+ins_row_past	dv_x14	T	D61	S!$B$5:$B$10
+ins_row_past	anchor	T	1:oneCellAnchor:	from:5,1
+ins_row_past	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+ins_row_past	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_row_past	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_row_past	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_row_past	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_row_past	formula	W	D6	|SUM(n3D)+N("w05")
+ins_rows_two	result	-	-	saved
+ins_rows_two	sheets	-	order	S,T,U,W,E
+ins_rows_two	name	book	n3D	S:U!$B$7
+ins_rows_two	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_rows_two	name	book	nRel	S!B7
+ins_rows_two	name	S	nS	S!$B$9
+ins_rows_two	name	book	nT	T!$B$7
+ins_rows_two	name	book	nWB	S!$B$5:$B$12
+ins_rows_two	name	S	_xlnm.Print_Area	S!$B$5:$H$12
+ins_rows_two	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_rows_two	formula	S	N2	|B9+N("s01")
+ins_rows_two	formula	S	N3	|T!B7+N("s06")
+ins_rows_two	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_rows_two	formula	S	G5	t=shared,ref=G5:G12,si=0|B5*2+N("sh")
+ins_rows_two	formula	S	G6	t=shared,si=0|
+ins_rows_two	formula	S	G9	t=shared,si=0|
+ins_rows_two	formula	S	N9	|B9+N("s02")
+ins_rows_two	formula	S	G10	t=shared,si=0|
+ins_rows_two	formula	S	N10	|N9+N("s05")
+ins_rows_two	formula	S	G11	t=shared,si=0|
+ins_rows_two	formula	S	N11	|E9+N("s09")
+ins_rows_two	formula	S	G12	t=shared,si=0|
+ins_rows_two	formula	S	N22	|SUM(B5:B12)+N("s03")
+ins_rows_two	formula	S	N23	|$B$9+N("s04")
+ins_rows_two	formula	S	N24	|SUM(B:B)+N("s07")
+ins_rows_two	formula	S	N25	|SUM(5:12)+N("s08")
+ins_rows_two	formula	S	L27	t=array,ref=L27:L29|B27:B29*2+N("arr")
+ins_rows_two	merge	S	-	B14:C15
+ins_rows_two	hyperlink	S	B17	S!B5
+ins_rows_two	cf	S	B5:B12	B5>$C$5
+ins_rows_two	cf	S	C5:H12	C5>$B$9
+ins_rows_two	dv	S	B5:B12	$C$5:$C$12
+ins_rows_two	table	S	Tb	J32:K38
+ins_rows_two	anchor	S	1:twoCellAnchor:	from:15,5 to:18,13
+ins_rows_two	series	S	1	S!$B$5:$B$12
+ins_rows_two	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ins_rows_two	series	S	2	S!$B$5:$B$12
+ins_rows_two	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_rows_two	series	S	3	S!$B$5:$B$12
+ins_rows_two	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_rows_two	note_vml	S	8,1	1, 15, 2, 2, 3, 31, 6, 1
+ins_rows_two	note	S	-	E5
+ins_rows_two	note	S	-	B9
+ins_rows_two	formula	T	D2	|S!B9+N("t01")
+ins_rows_two	formula	T	D3	|S!$B$9+N("t02")
+ins_rows_two	formula	T	D4	|S!$B9+N("t03")
+ins_rows_two	formula	T	D5	|S!B$9+N("t04")
+ins_rows_two	formula	T	D6	|SUM(S!B5:B12)+N("t05")
+ins_rows_two	formula	T	D7	|SUM(S!$B$5:$B$12)+N("t06")
+ins_rows_two	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_rows_two	formula	T	D9	|SUM(S!B14:B22)+N("t08")
+ins_rows_two	formula	T	D10	|SUM(S!B3:B14)+N("t09")
+ins_rows_two	formula	T	D11	|S!B5+N("t10")
+ins_rows_two	formula	T	D12	|S!B12+N("t11")
+ins_rows_two	formula	T	D13	|S!B13+N("t12")
+ins_rows_two	formula	T	D14	|S!B4+N("t13")
+ins_rows_two	formula	T	D15	|SUM(S!5:12)+N("t14")
+ins_rows_two	formula	T	D16	|SUM(S!9:9)+N("t15")
+ins_rows_two	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_rows_two	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_rows_two	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_rows_two	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_rows_two	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_rows_two	formula	T	D22	|S!E5+N("t21")
+ins_rows_two	formula	T	D23	|S!C5+N("t22")
+ins_rows_two	formula	T	D24	|S!H5+N("t23")
+ins_rows_two	formula	T	D25	|S!I5+N("t24")
+ins_rows_two	formula	T	D26	|SUM(S!C5:H12)+N("t25")
+ins_rows_two	formula	T	D27	|SUM(S!B5:H12)+N("t26")
+ins_rows_two	formula	T	D28	|S!#REF!+N("t27")
+ins_rows_two	formula	T	D29	|SUM(S!B1048572:B1048576)+N("t28")
+ins_rows_two	formula	T	D30	|S!XFD5+N("t29")
+ins_rows_two	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+ins_rows_two	formula	T	D32	|SUM(S!#REF!)+N("t31")
+ins_rows_two	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_rows_two	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_rows_two	formula	T	D35	|OFFSET(S!B9,1,0)+N("t34")
+ins_rows_two	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_rows_two	formula	T	D37	|SUM(nWB)+N("t36")
+ins_rows_two	formula	T	D38	|S!nS+N("t37")
+ins_rows_two	formula	T	D39	|nRel+N("t38")
+ins_rows_two	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_rows_two	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_rows_two	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_rows_two	formula	T	D43	|SUM(S!K32:K38)+N("t42")
+ins_rows_two	formula	T	D44	|SUM(S!L27:L29)+N("t43")
+ins_rows_two	formula	T	D45	|SUM(S!G5:G12)+N("t44")
+ins_rows_two	formula	T	D46	|E!A1048576+N("t45")
+ins_rows_two	formula	T	D47	|E!XFD1+N("t46")
+ins_rows_two	formula	T	D48	|T!B7+N("t47")
+ins_rows_two	formula	T	D49	|SUM(nOff)+N("t48")
+ins_rows_two	formula	T	D50	|S!B9:B9+N("t49")
+ins_rows_two	formula	T	D51	|SUM(S!B9:C10)+N("t50")
+ins_rows_two	hyperlink	T	D62	S!B7
+ins_rows_two	cf_x14	T	D60	S!$B$9>0
+ins_rows_two	dv_x14	T	D61	S!$B$5:$B$12
+ins_rows_two	anchor	T	1:oneCellAnchor:	from:5,1
+ins_rows_two	series	T	1	S!$C$5:$C$12|S!$B$5:$B$12
+ins_rows_two	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_rows_two	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_rows_two	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_rows_two	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_rows_two	formula	W	D6	|SUM(n3D)+N("w05")
+del_row_inside	result	-	-	saved
+del_row_inside	sheets	-	order	S,T,U,W,E
+del_row_inside	name	book	n3D	S:U!$B$7
+del_row_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_row_inside	name	book	nRel	S!B7
+del_row_inside	name	S	nS	S!#REF!
+del_row_inside	name	book	nT	T!$B$7
+del_row_inside	name	book	nWB	S!$B$5:$B$9
+del_row_inside	name	S	_xlnm.Print_Area	S!$B$5:$H$9
+del_row_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+del_row_inside	formula	S	N2	|#REF!+N("s01")
+del_row_inside	formula	S	N3	|T!B7+N("s06")
+del_row_inside	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_row_inside	formula	S	G5	t=shared,ref=G5:G9,si=0|B5*2+N("sh")
+del_row_inside	formula	S	G6	t=shared,si=0|
+del_row_inside	formula	S	G7	t=shared,si=0|
+del_row_inside	formula	S	N7	|#REF!+N("s05")
+del_row_inside	formula	S	G8	t=shared,si=0|
+del_row_inside	formula	S	N8	|#REF!+N("s09")
+del_row_inside	formula	S	G9	t=shared,si=0|
+del_row_inside	formula	S	N19	|SUM(B5:B9)+N("s03")
+del_row_inside	formula	S	N20	|#REF!+N("s04")
+del_row_inside	formula	S	N21	|SUM(B:B)+N("s07")
+del_row_inside	formula	S	N22	|SUM(5:9)+N("s08")
+del_row_inside	formula	S	L24	t=array,ref=L24:L26|B24:B26*2+N("arr")
+del_row_inside	merge	S	-	B11:C12
+del_row_inside	hyperlink	S	B14	S!B5
+del_row_inside	cf	S	B5:B9	B5>$C$5
+del_row_inside	cf	S	C5:H9	C5>#REF!
+del_row_inside	dv	S	B5:B9	$C$5:$C$9
+del_row_inside	table	S	Tb	J29:K35
+del_row_inside	anchor	S	1:twoCellAnchor:	from:15,5 to:18,10
+del_row_inside	series	S	1	S!$B$5:$B$9
+del_row_inside	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_row_inside	series	S	2	S!$B$5:$B$9
+del_row_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_row_inside	series	S	3	S!$B$5:$B$9
+del_row_inside	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_row_inside	note	S	-	E5
+del_row_inside	formula	T	D2	|S!#REF!+N("t01")
+del_row_inside	formula	T	D3	|S!#REF!+N("t02")
+del_row_inside	formula	T	D4	|S!#REF!+N("t03")
+del_row_inside	formula	T	D5	|S!#REF!+N("t04")
+del_row_inside	formula	T	D6	|SUM(S!B5:B9)+N("t05")
+del_row_inside	formula	T	D7	|SUM(S!$B$5:$B$9)+N("t06")
+del_row_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_row_inside	formula	T	D9	|SUM(S!B11:B19)+N("t08")
+del_row_inside	formula	T	D10	|SUM(S!B3:B11)+N("t09")
+del_row_inside	formula	T	D11	|S!B5+N("t10")
+del_row_inside	formula	T	D12	|S!B9+N("t11")
+del_row_inside	formula	T	D13	|S!B10+N("t12")
+del_row_inside	formula	T	D14	|S!B4+N("t13")
+del_row_inside	formula	T	D15	|SUM(S!5:9)+N("t14")
+del_row_inside	formula	T	D16	|SUM(S!#REF!)+N("t15")
+del_row_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_row_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_row_inside	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_row_inside	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_row_inside	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+del_row_inside	formula	T	D22	|S!E5+N("t21")
+del_row_inside	formula	T	D23	|S!C5+N("t22")
+del_row_inside	formula	T	D24	|S!H5+N("t23")
+del_row_inside	formula	T	D25	|S!I5+N("t24")
+del_row_inside	formula	T	D26	|SUM(S!C5:H9)+N("t25")
+del_row_inside	formula	T	D27	|SUM(S!B5:H9)+N("t26")
+del_row_inside	formula	T	D28	|S!B1048575+N("t27")
+del_row_inside	formula	T	D29	|SUM(S!B1048569:B1048576)+N("t28")
+del_row_inside	formula	T	D30	|S!XFD5+N("t29")
+del_row_inside	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+del_row_inside	formula	T	D32	|SUM(S!B1048575:B1048576)+N("t31")
+del_row_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_row_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_row_inside	formula	T	D35	|OFFSET(S!#REF!,1,0)+N("t34")
+del_row_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_row_inside	formula	T	D37	|SUM(nWB)+N("t36")
+del_row_inside	formula	T	D38	|S!nS+N("t37")
+del_row_inside	formula	T	D39	|nRel+N("t38")
+del_row_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_row_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_row_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_row_inside	formula	T	D43	|SUM(S!K29:K35)+N("t42")
+del_row_inside	formula	T	D44	|SUM(S!L24:L26)+N("t43")
+del_row_inside	formula	T	D45	|SUM(S!G5:G9)+N("t44")
+del_row_inside	formula	T	D46	|E!A1048576+N("t45")
+del_row_inside	formula	T	D47	|E!XFD1+N("t46")
+del_row_inside	formula	T	D48	|T!B7+N("t47")
+del_row_inside	formula	T	D49	|SUM(nOff)+N("t48")
+del_row_inside	formula	T	D50	|_xlfn.SINGLE(S!#REF!)+N("t49")
+del_row_inside	formula	T	D51	|SUM(S!B7:C7)+N("t50")
+del_row_inside	hyperlink	T	D62	S!B7
+del_row_inside	cf_x14	T	D60	S!#REF!>0
+del_row_inside	dv_x14	T	D61	S!$B$5:$B$9
+del_row_inside	anchor	T	1:oneCellAnchor:	from:5,1
+del_row_inside	series	T	1	S!$C$5:$C$9|S!$B$5:$B$9
+del_row_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_row_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_row_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_row_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_row_inside	formula	W	D6	|SUM(n3D)+N("w05")
+del_rows_all	result	-	-	saved
+del_rows_all	sheets	-	order	S,T,U,W,E
+del_rows_all	name	book	n3D	S:U!$B$7
+del_rows_all	name	book	nOff	OFFSET(S!#REF!,0,0,6,1)
+del_rows_all	name	book	nRel	S!B7
+del_rows_all	name	S	nS	S!#REF!
+del_rows_all	name	book	nT	T!$B$7
+del_rows_all	name	book	nWB	S!#REF!
+del_rows_all	name	S	_xlnm.Print_Area	S!#REF!
+del_rows_all	name	S	_xlnm.Print_Titles	S!#REF!
+del_rows_all	formula	S	N2	|#REF!+N("s01")
+del_rows_all	formula	S	N3	|T!B7+N("s06")
+del_rows_all	formula	S	N14	|SUM(#REF!)+N("s03")
+del_rows_all	formula	S	N15	|#REF!+N("s04")
+del_rows_all	formula	S	N16	|SUM(B:B)+N("s07")
+del_rows_all	formula	S	N17	|SUM(#REF!)+N("s08")
+del_rows_all	formula	S	L19	t=array,ref=L19:L21|B19:B21*2+N("arr")
+del_rows_all	merge	S	-	B6:C7
+del_rows_all	hyperlink	S	B9	S!B5
+del_rows_all	table	S	Tb	J24:K30
+del_rows_all	anchor	S	1:twoCellAnchor:	from:15,4 to:18,5
+del_rows_all	series	S	1	S!#REF!
+del_rows_all	anchor	S	2:twoCellAnchor:oneCell	from:18,4 to:21,10
+del_rows_all	series	S	2	S!#REF!
+del_rows_all	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_rows_all	series	S	3	S!#REF!
+del_rows_all	formula	T	D2	|S!#REF!+N("t01")
+del_rows_all	formula	T	D3	|S!#REF!+N("t02")
+del_rows_all	formula	T	D4	|S!#REF!+N("t03")
+del_rows_all	formula	T	D5	|S!#REF!+N("t04")
+del_rows_all	formula	T	D6	|SUM(S!#REF!)+N("t05")
+del_rows_all	formula	T	D7	|SUM(S!#REF!)+N("t06")
+del_rows_all	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_rows_all	formula	T	D9	|SUM(S!B6:B14)+N("t08")
+del_rows_all	formula	T	D10	|SUM(S!B3:B6)+N("t09")
+del_rows_all	formula	T	D11	|S!#REF!+N("t10")
+del_rows_all	formula	T	D12	|S!#REF!+N("t11")
+del_rows_all	formula	T	D13	|S!B5+N("t12")
+del_rows_all	formula	T	D14	|S!B4+N("t13")
+del_rows_all	formula	T	D15	|SUM(S!#REF!)+N("t14")
+del_rows_all	formula	T	D16	|SUM(S!#REF!)+N("t15")
+del_rows_all	formula	T	D17	|SUM(S!#REF!)+N("t16")
+del_rows_all	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_rows_all	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_rows_all	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_rows_all	formula	T	D21	|SUM(S!#REF!)+N("t20")
+del_rows_all	formula	T	D22	|S!#REF!+N("t21")
+del_rows_all	formula	T	D23	|S!#REF!+N("t22")
+del_rows_all	formula	T	D24	|S!#REF!+N("t23")
+del_rows_all	formula	T	D25	|S!#REF!+N("t24")
+del_rows_all	formula	T	D26	|SUM(S!#REF!)+N("t25")
+del_rows_all	formula	T	D27	|SUM(S!#REF!)+N("t26")
+del_rows_all	formula	T	D28	|S!B1048570+N("t27")
+del_rows_all	formula	T	D29	|SUM(S!B1048564:B1048576)+N("t28")
+del_rows_all	formula	T	D30	|S!#REF!+N("t29")
+del_rows_all	formula	T	D31	|SUM(S!#REF!)+N("t30")
+del_rows_all	formula	T	D32	|SUM(S!B1048570:B1048576)+N("t31")
+del_rows_all	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!#REF!))+N("t32")
+del_rows_all	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_rows_all	formula	T	D35	|OFFSET(S!#REF!,1,0)+N("t34")
+del_rows_all	formula	T	D36	|SUM(OFFSET(S!#REF!,2,0,3,1))+N("t35")
+del_rows_all	formula	T	D37	|SUM(nWB)+N("t36")
+del_rows_all	formula	T	D38	|S!nS+N("t37")
+del_rows_all	formula	T	D39	|nRel+N("t38")
+del_rows_all	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_rows_all	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_rows_all	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_rows_all	formula	T	D43	|SUM(S!K24:K30)+N("t42")
+del_rows_all	formula	T	D44	|SUM(S!L19:L21)+N("t43")
+del_rows_all	formula	T	D45	|SUM(S!#REF!)+N("t44")
+del_rows_all	formula	T	D46	|E!A1048576+N("t45")
+del_rows_all	formula	T	D47	|E!XFD1+N("t46")
+del_rows_all	formula	T	D48	|T!B7+N("t47")
+del_rows_all	formula	T	D49	|SUM(nOff)+N("t48")
+del_rows_all	formula	T	D50	|_xlfn.SINGLE(S!#REF!)+N("t49")
+del_rows_all	formula	T	D51	|SUM(S!#REF!)+N("t50")
+del_rows_all	hyperlink	T	D62	S!B7
+del_rows_all	cf_x14	T	D60	S!#REF!>0
+del_rows_all	dv_x14	T	D61	S!#REF!
+del_rows_all	anchor	T	1:oneCellAnchor:	from:5,1
+del_rows_all	series	T	1	S!#REF!|S!#REF!
+del_rows_all	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_rows_all	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_rows_all	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_rows_all	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_rows_all	formula	W	D6	|SUM(n3D)+N("w05")
+del_row_first	result	-	-	saved
+del_row_first	sheets	-	order	S,T,U,W,E
+del_row_first	name	book	n3D	S:U!$B$7
+del_row_first	name	book	nOff	OFFSET(S!#REF!,0,0,6,1)
+del_row_first	name	book	nRel	S!B7
+del_row_first	name	S	nS	S!$B$6
+del_row_first	name	book	nT	T!$B$7
+del_row_first	name	book	nWB	S!$B$5:$B$9
+del_row_first	name	S	_xlnm.Print_Area	S!$B$5:$H$9
+del_row_first	name	S	_xlnm.Print_Titles	S!#REF!
+del_row_first	formula	S	N2	|B6+N("s01")
+del_row_first	formula	S	N3	|T!B7+N("s06")
+del_row_first	formula	S	G5	t=shared,ref=G5:G9,si=0|B5*2+N("sh")
+del_row_first	formula	S	G6	t=shared,si=0|
+del_row_first	formula	S	N6	|B6+N("s02")
+del_row_first	formula	S	G7	t=shared,si=0|
+del_row_first	formula	S	N7	|N6+N("s05")
+del_row_first	formula	S	G8	t=shared,si=0|
+del_row_first	formula	S	N8	|E6+N("s09")
+del_row_first	formula	S	G9	t=shared,si=0|
+del_row_first	formula	S	N19	|SUM(B5:B9)+N("s03")
+del_row_first	formula	S	N20	|$B$6+N("s04")
+del_row_first	formula	S	N21	|SUM(B:B)+N("s07")
+del_row_first	formula	S	N22	|SUM(5:9)+N("s08")
+del_row_first	formula	S	L24	t=array,ref=L24:L26|B24:B26*2+N("arr")
+del_row_first	merge	S	-	B11:C12
+del_row_first	hyperlink	S	B14	S!B5
+del_row_first	cf	S	B5:B9	B5>#REF!
+del_row_first	cf	S	C5:H9	C5>$B$6
+del_row_first	dv	S	B5:B9	$C$5:$C$9
+del_row_first	table	S	Tb	J29:K35
+del_row_first	anchor	S	1:twoCellAnchor:	from:15,4 to:18,10
+del_row_first	series	S	1	S!$B$5:$B$9
+del_row_first	anchor	S	2:twoCellAnchor:oneCell	from:18,4 to:21,10
+del_row_first	series	S	2	S!$B$5:$B$9
+del_row_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_row_first	series	S	3	S!$B$5:$B$9
+del_row_first	note_vml	S	5,1	1, 15, 0, 2, 3, 31, 4, 1
+del_row_first	note	S	-	B6
+del_row_first	formula	T	D2	|S!B6+N("t01")
+del_row_first	formula	T	D3	|S!$B$6+N("t02")
+del_row_first	formula	T	D4	|S!$B6+N("t03")
+del_row_first	formula	T	D5	|S!B$6+N("t04")
+del_row_first	formula	T	D6	|SUM(S!B5:B9)+N("t05")
+del_row_first	formula	T	D7	|SUM(S!$B$5:$B$9)+N("t06")
+del_row_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_row_first	formula	T	D9	|SUM(S!B11:B19)+N("t08")
+del_row_first	formula	T	D10	|SUM(S!B3:B11)+N("t09")
+del_row_first	formula	T	D11	|S!#REF!+N("t10")
+del_row_first	formula	T	D12	|S!B9+N("t11")
+del_row_first	formula	T	D13	|S!B10+N("t12")
+del_row_first	formula	T	D14	|S!B4+N("t13")
+del_row_first	formula	T	D15	|SUM(S!5:9)+N("t14")
+del_row_first	formula	T	D16	|SUM(S!6:6)+N("t15")
+del_row_first	formula	T	D17	|SUM(S!#REF!)+N("t16")
+del_row_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_row_first	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_row_first	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_row_first	formula	T	D21	|SUM(S!#REF!)+N("t20")
+del_row_first	formula	T	D22	|S!#REF!+N("t21")
+del_row_first	formula	T	D23	|S!#REF!+N("t22")
+del_row_first	formula	T	D24	|S!#REF!+N("t23")
+del_row_first	formula	T	D25	|S!#REF!+N("t24")
+del_row_first	formula	T	D26	|SUM(S!C5:H9)+N("t25")
+del_row_first	formula	T	D27	|SUM(S!B5:H9)+N("t26")
+del_row_first	formula	T	D28	|S!B1048575+N("t27")
+del_row_first	formula	T	D29	|SUM(S!B1048569:B1048576)+N("t28")
+del_row_first	formula	T	D30	|S!#REF!+N("t29")
+del_row_first	formula	T	D31	|SUM(S!#REF!)+N("t30")
+del_row_first	formula	T	D32	|SUM(S!B1048575:B1048576)+N("t31")
+del_row_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!#REF!))+N("t32")
+del_row_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_row_first	formula	T	D35	|OFFSET(S!B6,1,0)+N("t34")
+del_row_first	formula	T	D36	|SUM(OFFSET(S!#REF!,2,0,3,1))+N("t35")
+del_row_first	formula	T	D37	|SUM(nWB)+N("t36")
+del_row_first	formula	T	D38	|S!nS+N("t37")
+del_row_first	formula	T	D39	|nRel+N("t38")
+del_row_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_row_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_row_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_row_first	formula	T	D43	|SUM(S!K29:K35)+N("t42")
+del_row_first	formula	T	D44	|SUM(S!L24:L26)+N("t43")
+del_row_first	formula	T	D45	|SUM(S!G5:G9)+N("t44")
+del_row_first	formula	T	D46	|E!A1048576+N("t45")
+del_row_first	formula	T	D47	|E!XFD1+N("t46")
+del_row_first	formula	T	D48	|T!B7+N("t47")
+del_row_first	formula	T	D49	|SUM(nOff)+N("t48")
+del_row_first	formula	T	D50	|S!B6:B6+N("t49")
+del_row_first	formula	T	D51	|SUM(S!B6:C7)+N("t50")
+del_row_first	hyperlink	T	D62	S!B7
+del_row_first	cf_x14	T	D60	S!$B$6>0
+del_row_first	dv_x14	T	D61	S!$B$5:$B$9
+del_row_first	anchor	T	1:oneCellAnchor:	from:5,1
+del_row_first	series	T	1	S!$C$5:$C$9|S!$B$5:$B$9
+del_row_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_row_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_row_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_row_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_row_first	formula	W	D6	|SUM(n3D)+N("w05")
+del_row_last	result	-	-	saved
+del_row_last	sheets	-	order	S,T,U,W,E
+del_row_last	name	book	n3D	S:U!$B$7
+del_row_last	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_row_last	name	book	nRel	S!B7
+del_row_last	name	S	nS	S!$B$7
+del_row_last	name	book	nT	T!$B$7
+del_row_last	name	book	nWB	S!$B$5:$B$9
+del_row_last	name	S	_xlnm.Print_Area	S!$B$5:$H$9
+del_row_last	name	S	_xlnm.Print_Titles	S!$5:$5
+del_row_last	formula	S	N2	|B7+N("s01")
+del_row_last	formula	S	N3	|T!B7+N("s06")
+del_row_last	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_row_last	formula	S	G5	t=shared,ref=G5:G9,si=0|B5*2+N("sh")
+del_row_last	formula	S	G6	t=shared,si=0|
+del_row_last	formula	S	G7	t=shared,si=0|
+del_row_last	formula	S	N7	|B7+N("s02")
+del_row_last	formula	S	G8	t=shared,si=0|
+del_row_last	formula	S	N8	|N7+N("s05")
+del_row_last	formula	S	G9	t=shared,si=0|
+del_row_last	formula	S	N9	|E7+N("s09")
+del_row_last	formula	S	N19	|SUM(B5:B9)+N("s03")
+del_row_last	formula	S	N20	|$B$7+N("s04")
+del_row_last	formula	S	N21	|SUM(B:B)+N("s07")
+del_row_last	formula	S	N22	|SUM(5:9)+N("s08")
+del_row_last	formula	S	L24	t=array,ref=L24:L26|B24:B26*2+N("arr")
+del_row_last	merge	S	-	B11:C12
+del_row_last	hyperlink	S	B14	S!B5
+del_row_last	cf	S	B5:B9	B5>$C$5
+del_row_last	cf	S	C5:H9	C5>$B$7
+del_row_last	dv	S	B5:B9	$C$5:$C$9
+del_row_last	table	S	Tb	J29:K35
+del_row_last	anchor	S	1:twoCellAnchor:	from:15,5 to:18,10
+del_row_last	series	S	1	S!$B$5:$B$9
+del_row_last	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_row_last	series	S	2	S!$B$5:$B$9
+del_row_last	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_row_last	series	S	3	S!$B$5:$B$9
+del_row_last	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_row_last	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_row_last	note	S	-	E5
+del_row_last	note	S	-	B7
+del_row_last	formula	T	D2	|S!B7+N("t01")
+del_row_last	formula	T	D3	|S!$B$7+N("t02")
+del_row_last	formula	T	D4	|S!$B7+N("t03")
+del_row_last	formula	T	D5	|S!B$7+N("t04")
+del_row_last	formula	T	D6	|SUM(S!B5:B9)+N("t05")
+del_row_last	formula	T	D7	|SUM(S!$B$5:$B$9)+N("t06")
+del_row_last	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_row_last	formula	T	D9	|SUM(S!B11:B19)+N("t08")
+del_row_last	formula	T	D10	|SUM(S!B3:B11)+N("t09")
+del_row_last	formula	T	D11	|S!B5+N("t10")
+del_row_last	formula	T	D12	|S!#REF!+N("t11")
+del_row_last	formula	T	D13	|S!B10+N("t12")
+del_row_last	formula	T	D14	|S!B4+N("t13")
+del_row_last	formula	T	D15	|SUM(S!5:9)+N("t14")
+del_row_last	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_row_last	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_row_last	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_row_last	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_row_last	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_row_last	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+del_row_last	formula	T	D22	|S!E5+N("t21")
+del_row_last	formula	T	D23	|S!C5+N("t22")
+del_row_last	formula	T	D24	|S!H5+N("t23")
+del_row_last	formula	T	D25	|S!I5+N("t24")
+del_row_last	formula	T	D26	|SUM(S!C5:H9)+N("t25")
+del_row_last	formula	T	D27	|SUM(S!B5:H9)+N("t26")
+del_row_last	formula	T	D28	|S!B1048575+N("t27")
+del_row_last	formula	T	D29	|SUM(S!B1048569:B1048576)+N("t28")
+del_row_last	formula	T	D30	|S!XFD5+N("t29")
+del_row_last	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+del_row_last	formula	T	D32	|SUM(S!B1048575:B1048576)+N("t31")
+del_row_last	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_row_last	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_row_last	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_row_last	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_row_last	formula	T	D37	|SUM(nWB)+N("t36")
+del_row_last	formula	T	D38	|S!nS+N("t37")
+del_row_last	formula	T	D39	|nRel+N("t38")
+del_row_last	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_row_last	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_row_last	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_row_last	formula	T	D43	|SUM(S!K29:K35)+N("t42")
+del_row_last	formula	T	D44	|SUM(S!L24:L26)+N("t43")
+del_row_last	formula	T	D45	|SUM(S!G5:G9)+N("t44")
+del_row_last	formula	T	D46	|E!A1048576+N("t45")
+del_row_last	formula	T	D47	|E!XFD1+N("t46")
+del_row_last	formula	T	D48	|T!B7+N("t47")
+del_row_last	formula	T	D49	|SUM(nOff)+N("t48")
+del_row_last	formula	T	D50	|S!B7:B7+N("t49")
+del_row_last	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_row_last	hyperlink	T	D62	S!B7
+del_row_last	cf_x14	T	D60	S!$B$7>0
+del_row_last	dv_x14	T	D61	S!$B$5:$B$9
+del_row_last	anchor	T	1:oneCellAnchor:	from:5,1
+del_row_last	series	T	1	S!$C$5:$C$9|S!$B$5:$B$9
+del_row_last	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_row_last	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_row_last	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_row_last	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_row_last	formula	W	D6	|SUM(n3D)+N("w05")
+del_rows_over_start	result	-	-	saved
+del_rows_over_start	sheets	-	order	S,T,U,W,E
+del_rows_over_start	name	book	n3D	S:U!$B$7
+del_rows_over_start	name	book	nOff	OFFSET(S!#REF!,0,0,6,1)
+del_rows_over_start	name	book	nRel	S!B7
+del_rows_over_start	name	S	nS	S!$B$3
+del_rows_over_start	name	book	nT	T!$B$7
+del_rows_over_start	name	book	nWB	S!$B$3:$B$6
+del_rows_over_start	name	S	_xlnm.Print_Area	S!$B$3:$H$6
+del_rows_over_start	name	S	_xlnm.Print_Titles	S!#REF!
+del_rows_over_start	formula	S	N2	|B3+N("s01")
+del_rows_over_start	formula	S	G3	t=shared,ref=G3:G6,si=0|B3*2+N("sh")
+del_rows_over_start	formula	S	N3	|B3+N("s02")
+del_rows_over_start	formula	S	G4	t=shared,si=0|
+del_rows_over_start	formula	S	N4	|N3+N("s05")
+del_rows_over_start	formula	S	G5	t=shared,si=0|
+del_rows_over_start	formula	S	N5	|E3+N("s09")
+del_rows_over_start	formula	S	G6	t=shared,si=0|
+del_rows_over_start	formula	S	N16	|SUM(B3:B6)+N("s03")
+del_rows_over_start	formula	S	N17	|$B$3+N("s04")
+del_rows_over_start	formula	S	N18	|SUM(B:B)+N("s07")
+del_rows_over_start	formula	S	N19	|SUM(3:6)+N("s08")
+del_rows_over_start	formula	S	L21	t=array,ref=L21:L23|B21:B23*2+N("arr")
+del_rows_over_start	merge	S	-	B8:C9
+del_rows_over_start	hyperlink	S	B11	S!B5
+del_rows_over_start	cf	S	B3:B6	B3>#REF!
+del_rows_over_start	cf	S	C3:H6	C3>$B$3
+del_rows_over_start	dv	S	B3:B6	$C$3:$C$6
+del_rows_over_start	table	S	Tb	J26:K32
+del_rows_over_start	anchor	S	1:twoCellAnchor:	from:15,2 to:18,7
+del_rows_over_start	series	S	1	S!$B$3:$B$6
+del_rows_over_start	anchor	S	2:twoCellAnchor:oneCell	from:18,2 to:21,8
+del_rows_over_start	series	S	2	S!$B$3:$B$6
+del_rows_over_start	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_rows_over_start	series	S	3	S!$B$3:$B$6
+del_rows_over_start	note_vml	S	2,1	1, 15, 0, 2, 3, 31, 4, 1
+del_rows_over_start	note	S	-	B3
+del_rows_over_start	formula	T	D2	|S!B3+N("t01")
+del_rows_over_start	formula	T	D3	|S!$B$3+N("t02")
+del_rows_over_start	formula	T	D4	|S!$B3+N("t03")
+del_rows_over_start	formula	T	D5	|S!B$3+N("t04")
+del_rows_over_start	formula	T	D6	|SUM(S!B3:B6)+N("t05")
+del_rows_over_start	formula	T	D7	|SUM(S!$B$3:$B$6)+N("t06")
+del_rows_over_start	formula	T	D8	|SUM(S!B1:B2)+N("t07")
+del_rows_over_start	formula	T	D9	|SUM(S!B8:B16)+N("t08")
+del_rows_over_start	formula	T	D10	|SUM(S!B3:B8)+N("t09")
+del_rows_over_start	formula	T	D11	|S!#REF!+N("t10")
+del_rows_over_start	formula	T	D12	|S!B6+N("t11")
+del_rows_over_start	formula	T	D13	|S!B7+N("t12")
+del_rows_over_start	formula	T	D14	|S!#REF!+N("t13")
+del_rows_over_start	formula	T	D15	|SUM(S!3:6)+N("t14")
+del_rows_over_start	formula	T	D16	|SUM(S!3:3)+N("t15")
+del_rows_over_start	formula	T	D17	|SUM(S!#REF!)+N("t16")
+del_rows_over_start	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_rows_over_start	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_rows_over_start	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_rows_over_start	formula	T	D21	|SUM(S!#REF!)+N("t20")
+del_rows_over_start	formula	T	D22	|S!#REF!+N("t21")
+del_rows_over_start	formula	T	D23	|S!#REF!+N("t22")
+del_rows_over_start	formula	T	D24	|S!#REF!+N("t23")
+del_rows_over_start	formula	T	D25	|S!#REF!+N("t24")
+del_rows_over_start	formula	T	D26	|SUM(S!C3:H6)+N("t25")
+del_rows_over_start	formula	T	D27	|SUM(S!B3:H6)+N("t26")
+del_rows_over_start	formula	T	D28	|S!B1048572+N("t27")
+del_rows_over_start	formula	T	D29	|SUM(S!B1048566:B1048576)+N("t28")
+del_rows_over_start	formula	T	D30	|S!#REF!+N("t29")
+del_rows_over_start	formula	T	D31	|SUM(S!#REF!)+N("t30")
+del_rows_over_start	formula	T	D32	|SUM(S!B1048572:B1048576)+N("t31")
+del_rows_over_start	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!#REF!))+N("t32")
+del_rows_over_start	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_rows_over_start	formula	T	D35	|OFFSET(S!B3,1,0)+N("t34")
+del_rows_over_start	formula	T	D36	|SUM(OFFSET(S!#REF!,2,0,3,1))+N("t35")
+del_rows_over_start	formula	T	D37	|SUM(nWB)+N("t36")
+del_rows_over_start	formula	T	D38	|S!nS+N("t37")
+del_rows_over_start	formula	T	D39	|nRel+N("t38")
+del_rows_over_start	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_rows_over_start	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_rows_over_start	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_rows_over_start	formula	T	D43	|SUM(S!K26:K32)+N("t42")
+del_rows_over_start	formula	T	D44	|SUM(S!L21:L23)+N("t43")
+del_rows_over_start	formula	T	D45	|SUM(S!G3:G6)+N("t44")
+del_rows_over_start	formula	T	D46	|E!A1048576+N("t45")
+del_rows_over_start	formula	T	D47	|E!XFD1+N("t46")
+del_rows_over_start	formula	T	D48	|T!B7+N("t47")
+del_rows_over_start	formula	T	D49	|SUM(nOff)+N("t48")
+del_rows_over_start	formula	T	D50	|S!B3:B3+N("t49")
+del_rows_over_start	formula	T	D51	|SUM(S!B3:C4)+N("t50")
+del_rows_over_start	hyperlink	T	D62	S!B7
+del_rows_over_start	cf_x14	T	D60	S!$B$3>0
+del_rows_over_start	dv_x14	T	D61	S!$B$3:$B$6
+del_rows_over_start	anchor	T	1:oneCellAnchor:	from:5,1
+del_rows_over_start	series	T	1	S!$C$3:$C$6|S!$B$3:$B$6
+del_rows_over_start	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_rows_over_start	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_rows_over_start	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_rows_over_start	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_rows_over_start	formula	W	D6	|SUM(n3D)+N("w05")
+del_rows_over_end	result	-	-	saved
+del_rows_over_end	sheets	-	order	S,T,U,W,E
+del_rows_over_end	name	book	n3D	S:U!$B$7
+del_rows_over_end	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_rows_over_end	name	book	nRel	S!B7
+del_rows_over_end	name	S	nS	S!$B$7
+del_rows_over_end	name	book	nT	T!$B$7
+del_rows_over_end	name	book	nWB	S!$B$5:$B$8
+del_rows_over_end	name	S	_xlnm.Print_Area	S!$B$5:$H$8
+del_rows_over_end	name	S	_xlnm.Print_Titles	S!$5:$5
+del_rows_over_end	formula	S	N2	|B7+N("s01")
+del_rows_over_end	formula	S	N3	|T!B7+N("s06")
+del_rows_over_end	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_rows_over_end	formula	S	G5	t=shared,ref=G5:G8,si=0|B5*2+N("sh")
+del_rows_over_end	formula	S	G6	t=shared,si=0|
+del_rows_over_end	formula	S	G7	t=shared,si=0|
+del_rows_over_end	formula	S	N7	|B7+N("s02")
+del_rows_over_end	formula	S	G8	t=shared,si=0|
+del_rows_over_end	formula	S	N8	|N7+N("s05")
+del_rows_over_end	formula	S	N16	|SUM(B5:B8)+N("s03")
+del_rows_over_end	formula	S	N17	|$B$7+N("s04")
+del_rows_over_end	formula	S	N18	|SUM(B:B)+N("s07")
+del_rows_over_end	formula	S	N19	|SUM(5:8)+N("s08")
+del_rows_over_end	formula	S	L21	t=array,ref=L21:L23|B21:B23*2+N("arr")
+del_rows_over_end	merge	S	-	B9:C9
+del_rows_over_end	hyperlink	S	B11	S!B5
+del_rows_over_end	cf	S	B5:B8	B5>$C$5
+del_rows_over_end	cf	S	C5:H8	C5>$B$7
+del_rows_over_end	dv	S	B5:B8	$C$5:$C$8
+del_rows_over_end	table	S	Tb	J26:K32
+del_rows_over_end	anchor	S	1:twoCellAnchor:	from:15,5 to:18,8
+del_rows_over_end	series	S	1	S!$B$5:$B$8
+del_rows_over_end	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_rows_over_end	series	S	2	S!$B$5:$B$8
+del_rows_over_end	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_rows_over_end	series	S	3	S!$B$5:$B$8
+del_rows_over_end	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_rows_over_end	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_rows_over_end	note	S	-	E5
+del_rows_over_end	note	S	-	B7
+del_rows_over_end	formula	T	D2	|S!B7+N("t01")
+del_rows_over_end	formula	T	D3	|S!$B$7+N("t02")
+del_rows_over_end	formula	T	D4	|S!$B7+N("t03")
+del_rows_over_end	formula	T	D5	|S!B$7+N("t04")
+del_rows_over_end	formula	T	D6	|SUM(S!B5:B8)+N("t05")
+del_rows_over_end	formula	T	D7	|SUM(S!$B$5:$B$8)+N("t06")
+del_rows_over_end	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_rows_over_end	formula	T	D9	|SUM(S!B9:B16)+N("t08")
+del_rows_over_end	formula	T	D10	|SUM(S!B3:B8)+N("t09")
+del_rows_over_end	formula	T	D11	|S!B5+N("t10")
+del_rows_over_end	formula	T	D12	|S!#REF!+N("t11")
+del_rows_over_end	formula	T	D13	|S!#REF!+N("t12")
+del_rows_over_end	formula	T	D14	|S!B4+N("t13")
+del_rows_over_end	formula	T	D15	|SUM(S!5:8)+N("t14")
+del_rows_over_end	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_rows_over_end	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_rows_over_end	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_rows_over_end	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_rows_over_end	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_rows_over_end	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+del_rows_over_end	formula	T	D22	|S!E5+N("t21")
+del_rows_over_end	formula	T	D23	|S!C5+N("t22")
+del_rows_over_end	formula	T	D24	|S!H5+N("t23")
+del_rows_over_end	formula	T	D25	|S!I5+N("t24")
+del_rows_over_end	formula	T	D26	|SUM(S!C5:H8)+N("t25")
+del_rows_over_end	formula	T	D27	|SUM(S!B5:H8)+N("t26")
+del_rows_over_end	formula	T	D28	|S!B1048572+N("t27")
+del_rows_over_end	formula	T	D29	|SUM(S!B1048566:B1048576)+N("t28")
+del_rows_over_end	formula	T	D30	|S!XFD5+N("t29")
+del_rows_over_end	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+del_rows_over_end	formula	T	D32	|SUM(S!B1048572:B1048576)+N("t31")
+del_rows_over_end	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_rows_over_end	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_rows_over_end	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_rows_over_end	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_rows_over_end	formula	T	D37	|SUM(nWB)+N("t36")
+del_rows_over_end	formula	T	D38	|S!nS+N("t37")
+del_rows_over_end	formula	T	D39	|nRel+N("t38")
+del_rows_over_end	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_rows_over_end	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_rows_over_end	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_rows_over_end	formula	T	D43	|SUM(S!K26:K32)+N("t42")
+del_rows_over_end	formula	T	D44	|SUM(S!L21:L23)+N("t43")
+del_rows_over_end	formula	T	D45	|SUM(S!G5:G8)+N("t44")
+del_rows_over_end	formula	T	D46	|E!A1048576+N("t45")
+del_rows_over_end	formula	T	D47	|E!XFD1+N("t46")
+del_rows_over_end	formula	T	D48	|T!B7+N("t47")
+del_rows_over_end	formula	T	D49	|SUM(nOff)+N("t48")
+del_rows_over_end	formula	T	D50	|S!B7:B7+N("t49")
+del_rows_over_end	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_rows_over_end	hyperlink	T	D62	S!B7
+del_rows_over_end	cf_x14	T	D60	S!$B$7>0
+del_rows_over_end	dv_x14	T	D61	S!$B$5:$B$8
+del_rows_over_end	anchor	T	1:oneCellAnchor:	from:5,1
+del_rows_over_end	series	T	1	S!$C$5:$C$8|S!$B$5:$B$8
+del_rows_over_end	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_rows_over_end	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_rows_over_end	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_rows_over_end	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_rows_over_end	formula	W	D6	|SUM(n3D)+N("w05")
+ins_col_first	result	-	-	saved
+ins_col_first	sheets	-	order	S,T,U,W,E
+ins_col_first	name	book	n3D	S:U!$B$7
+ins_col_first	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_col_first	name	book	nRel	S!B7
+ins_col_first	name	S	nS	S!$B$7
+ins_col_first	name	book	nT	T!$B$7
+ins_col_first	name	book	nWB	S!$B$5:$B$10
+ins_col_first	name	S	_xlnm.Print_Area	S!$B$5:$I$10
+ins_col_first	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_col_first	formula	S	O2	|B7+N("s01")
+ins_col_first	formula	S	O3	|T!B7+N("s06")
+ins_col_first	formula	S	G5	t=array,ref=G5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_col_first	formula	S	H5	t=shared,ref=H5:H10,si=0|B5*2+N("sh")
+ins_col_first	formula	S	H6	t=shared,si=0|
+ins_col_first	formula	S	H7	t=shared,si=0|
+ins_col_first	formula	S	O7	|B7+N("s02")
+ins_col_first	formula	S	H8	t=shared,si=0|
+ins_col_first	formula	S	O8	|O7+N("s05")
+ins_col_first	formula	S	H9	t=shared,si=0|
+ins_col_first	formula	S	O9	|F7+N("s09")
+ins_col_first	formula	S	H10	t=shared,si=0|
+ins_col_first	formula	S	O20	|SUM(B5:B10)+N("s03")
+ins_col_first	formula	S	O21	|$B$7+N("s04")
+ins_col_first	formula	S	O22	|SUM(B:B)+N("s07")
+ins_col_first	formula	S	O23	|SUM(5:10)+N("s08")
+ins_col_first	formula	S	M25	t=array,ref=M25:M27|B25:B27*2+N("arr")
+ins_col_first	merge	S	-	B12:D13
+ins_col_first	hyperlink	S	B15	S!B5
+ins_col_first	cf	S	B5:C10	B5>$D$5
+ins_col_first	cf	S	D5:I10	D5>$B$7
+ins_col_first	dv	S	B5:C10	$D$5:$D$10
+ins_col_first	table	S	Tb	K30:L36
+ins_col_first	anchor	S	1:twoCellAnchor:	from:16,5 to:19,11
+ins_col_first	series	S	1	S!$B$5:$B$10
+ins_col_first	anchor	S	2:twoCellAnchor:oneCell	from:19,5 to:22,11
+ins_col_first	series	S	2	S!$B$5:$B$10
+ins_col_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_col_first	series	S	3	S!$B$5:$B$10
+ins_col_first	note_vml	S	4,5	2, 15, 0, 2, 4, 31, 4, 1
+ins_col_first	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_col_first	note	S	-	F5
+ins_col_first	note	S	-	B7
+ins_col_first	formula	T	D2	|S!B7+N("t01")
+ins_col_first	formula	T	D3	|S!$B$7+N("t02")
+ins_col_first	formula	T	D4	|S!$B7+N("t03")
+ins_col_first	formula	T	D5	|S!B$7+N("t04")
+ins_col_first	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_col_first	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_col_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_col_first	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+ins_col_first	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+ins_col_first	formula	T	D11	|S!B5+N("t10")
+ins_col_first	formula	T	D12	|S!B10+N("t11")
+ins_col_first	formula	T	D13	|S!B11+N("t12")
+ins_col_first	formula	T	D14	|S!B4+N("t13")
+ins_col_first	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_col_first	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_col_first	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_col_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_col_first	formula	T	D19	|SUM(S!D:I)+N("t18")
+ins_col_first	formula	T	D20	|SUM(S!$F:$F)+N("t19")
+ins_col_first	formula	T	D21	|SUM(S!D5:I5)+N("t20")
+ins_col_first	formula	T	D22	|S!F5+N("t21")
+ins_col_first	formula	T	D23	|S!D5+N("t22")
+ins_col_first	formula	T	D24	|S!I5+N("t23")
+ins_col_first	formula	T	D25	|S!J5+N("t24")
+ins_col_first	formula	T	D26	|SUM(S!D5:I10)+N("t25")
+ins_col_first	formula	T	D27	|SUM(S!B5:I10)+N("t26")
+ins_col_first	formula	T	D28	|S!B1048576+N("t27")
+ins_col_first	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+ins_col_first	formula	T	D30	|S!#REF!+N("t29")
+ins_col_first	formula	T	D31	|SUM(S!XFB5:XFD5)+N("t30")
+ins_col_first	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+ins_col_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!G5))+N("t32")
+ins_col_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_col_first	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_col_first	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_col_first	formula	T	D37	|SUM(nWB)+N("t36")
+ins_col_first	formula	T	D38	|S!nS+N("t37")
+ins_col_first	formula	T	D39	|nRel+N("t38")
+ins_col_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_col_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_col_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_col_first	formula	T	D43	|SUM(S!L30:L36)+N("t42")
+ins_col_first	formula	T	D44	|SUM(S!M25:M27)+N("t43")
+ins_col_first	formula	T	D45	|SUM(S!H5:H10)+N("t44")
+ins_col_first	formula	T	D46	|E!A1048576+N("t45")
+ins_col_first	formula	T	D47	|E!XFD1+N("t46")
+ins_col_first	formula	T	D48	|T!B7+N("t47")
+ins_col_first	formula	T	D49	|SUM(nOff)+N("t48")
+ins_col_first	formula	T	D50	|S!B7:B7+N("t49")
+ins_col_first	formula	T	D51	|SUM(S!B7:D8)+N("t50")
+ins_col_first	hyperlink	T	D62	S!B7
+ins_col_first	cf_x14	T	D60	S!$B$7>0
+ins_col_first	dv_x14	T	D61	S!$B$5:$B$10
+ins_col_first	anchor	T	1:oneCellAnchor:	from:5,1
+ins_col_first	series	T	1	S!$D$5:$D$10|S!$B$5:$B$10
+ins_col_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_col_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_col_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_col_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_col_first	formula	W	D6	|SUM(n3D)+N("w05")
+ins_col_inside	result	-	-	saved
+ins_col_inside	sheets	-	order	S,T,U,W,E
+ins_col_inside	name	book	n3D	S:U!$B$7
+ins_col_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_col_inside	name	book	nRel	S!B7
+ins_col_inside	name	S	nS	S!$B$7
+ins_col_inside	name	book	nT	T!$B$7
+ins_col_inside	name	book	nWB	S!$B$5:$B$10
+ins_col_inside	name	S	_xlnm.Print_Area	S!$B$5:$I$10
+ins_col_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_col_inside	formula	S	O2	|B7+N("s01")
+ins_col_inside	formula	S	O3	|T!B7+N("s06")
+ins_col_inside	formula	S	G5	t=array,ref=G5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_col_inside	formula	S	H5	t=shared,ref=H5:H10,si=0|B5*2+N("sh")
+ins_col_inside	formula	S	H6	t=shared,si=0|
+ins_col_inside	formula	S	H7	t=shared,si=0|
+ins_col_inside	formula	S	O7	|B7+N("s02")
+ins_col_inside	formula	S	H8	t=shared,si=0|
+ins_col_inside	formula	S	O8	|O7+N("s05")
+ins_col_inside	formula	S	H9	t=shared,si=0|
+ins_col_inside	formula	S	O9	|F7+N("s09")
+ins_col_inside	formula	S	H10	t=shared,si=0|
+ins_col_inside	formula	S	O20	|SUM(B5:B10)+N("s03")
+ins_col_inside	formula	S	O21	|$B$7+N("s04")
+ins_col_inside	formula	S	O22	|SUM(B:B)+N("s07")
+ins_col_inside	formula	S	O23	|SUM(5:10)+N("s08")
+ins_col_inside	formula	S	M25	t=array,ref=M25:M27|B25:B27*2+N("arr")
+ins_col_inside	merge	S	-	B12:C13
+ins_col_inside	hyperlink	S	B15	S!B5
+ins_col_inside	cf	S	B5:B10	B5>$C$5
+ins_col_inside	cf	S	C5:I10	C5>$B$7
+ins_col_inside	dv	S	B5:B10	$C$5:$C$10
+ins_col_inside	table	S	Tb	K30:L36
+ins_col_inside	anchor	S	1:twoCellAnchor:	from:16,5 to:19,11
+ins_col_inside	series	S	1	S!$B$5:$B$10
+ins_col_inside	anchor	S	2:twoCellAnchor:oneCell	from:19,5 to:22,11
+ins_col_inside	series	S	2	S!$B$5:$B$10
+ins_col_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_col_inside	series	S	3	S!$B$5:$B$10
+ins_col_inside	note_vml	S	4,5	2, 15, 0, 2, 4, 31, 4, 1
+ins_col_inside	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_col_inside	note	S	-	F5
+ins_col_inside	note	S	-	B7
+ins_col_inside	formula	T	D2	|S!B7+N("t01")
+ins_col_inside	formula	T	D3	|S!$B$7+N("t02")
+ins_col_inside	formula	T	D4	|S!$B7+N("t03")
+ins_col_inside	formula	T	D5	|S!B$7+N("t04")
+ins_col_inside	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_col_inside	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_col_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_col_inside	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+ins_col_inside	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+ins_col_inside	formula	T	D11	|S!B5+N("t10")
+ins_col_inside	formula	T	D12	|S!B10+N("t11")
+ins_col_inside	formula	T	D13	|S!B11+N("t12")
+ins_col_inside	formula	T	D14	|S!B4+N("t13")
+ins_col_inside	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_col_inside	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_col_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_col_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_col_inside	formula	T	D19	|SUM(S!C:I)+N("t18")
+ins_col_inside	formula	T	D20	|SUM(S!$F:$F)+N("t19")
+ins_col_inside	formula	T	D21	|SUM(S!C5:I5)+N("t20")
+ins_col_inside	formula	T	D22	|S!F5+N("t21")
+ins_col_inside	formula	T	D23	|S!C5+N("t22")
+ins_col_inside	formula	T	D24	|S!I5+N("t23")
+ins_col_inside	formula	T	D25	|S!J5+N("t24")
+ins_col_inside	formula	T	D26	|SUM(S!C5:I10)+N("t25")
+ins_col_inside	formula	T	D27	|SUM(S!B5:I10)+N("t26")
+ins_col_inside	formula	T	D28	|S!B1048576+N("t27")
+ins_col_inside	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+ins_col_inside	formula	T	D30	|S!#REF!+N("t29")
+ins_col_inside	formula	T	D31	|SUM(S!XFB5:XFD5)+N("t30")
+ins_col_inside	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+ins_col_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!G5))+N("t32")
+ins_col_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_col_inside	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_col_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_col_inside	formula	T	D37	|SUM(nWB)+N("t36")
+ins_col_inside	formula	T	D38	|S!nS+N("t37")
+ins_col_inside	formula	T	D39	|nRel+N("t38")
+ins_col_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_col_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_col_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_col_inside	formula	T	D43	|SUM(S!L30:L36)+N("t42")
+ins_col_inside	formula	T	D44	|SUM(S!M25:M27)+N("t43")
+ins_col_inside	formula	T	D45	|SUM(S!H5:H10)+N("t44")
+ins_col_inside	formula	T	D46	|E!A1048576+N("t45")
+ins_col_inside	formula	T	D47	|E!XFD1+N("t46")
+ins_col_inside	formula	T	D48	|T!B7+N("t47")
+ins_col_inside	formula	T	D49	|SUM(nOff)+N("t48")
+ins_col_inside	formula	T	D50	|S!B7:B7+N("t49")
+ins_col_inside	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_col_inside	hyperlink	T	D62	S!B7
+ins_col_inside	cf_x14	T	D60	S!$B$7>0
+ins_col_inside	dv_x14	T	D61	S!$B$5:$B$10
+ins_col_inside	anchor	T	1:oneCellAnchor:	from:5,1
+ins_col_inside	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+ins_col_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_col_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_col_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_col_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_col_inside	formula	W	D6	|SUM(n3D)+N("w05")
+ins_col_past	result	-	-	saved
+ins_col_past	sheets	-	order	S,T,U,W,E
+ins_col_past	name	book	n3D	S:U!$B$7
+ins_col_past	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_col_past	name	book	nRel	S!B7
+ins_col_past	name	S	nS	S!$B$7
+ins_col_past	name	book	nT	T!$B$7
+ins_col_past	name	book	nWB	S!$B$5:$B$10
+ins_col_past	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+ins_col_past	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_col_past	formula	S	O2	|B7+N("s01")
+ins_col_past	formula	S	O3	|T!B7+N("s06")
+ins_col_past	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_col_past	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ins_col_past	formula	S	G6	t=shared,si=0|
+ins_col_past	formula	S	G7	t=shared,si=0|
+ins_col_past	formula	S	O7	|B7+N("s02")
+ins_col_past	formula	S	G8	t=shared,si=0|
+ins_col_past	formula	S	O8	|O7+N("s05")
+ins_col_past	formula	S	G9	t=shared,si=0|
+ins_col_past	formula	S	O9	|E7+N("s09")
+ins_col_past	formula	S	G10	t=shared,si=0|
+ins_col_past	formula	S	O20	|SUM(B5:B10)+N("s03")
+ins_col_past	formula	S	O21	|$B$7+N("s04")
+ins_col_past	formula	S	O22	|SUM(B:B)+N("s07")
+ins_col_past	formula	S	O23	|SUM(5:10)+N("s08")
+ins_col_past	formula	S	M25	t=array,ref=M25:M27|B25:B27*2+N("arr")
+ins_col_past	merge	S	-	B12:C13
+ins_col_past	hyperlink	S	B15	S!B5
+ins_col_past	cf	S	B5:B10	B5>$C$5
+ins_col_past	cf	S	C5:I10	C5>$B$7
+ins_col_past	dv	S	B5:B10	$C$5:$C$10
+ins_col_past	table	S	Tb	K30:L36
+ins_col_past	anchor	S	1:twoCellAnchor:	from:16,5 to:19,11
+ins_col_past	series	S	1	S!$B$5:$B$10
+ins_col_past	anchor	S	2:twoCellAnchor:oneCell	from:19,5 to:22,11
+ins_col_past	series	S	2	S!$B$5:$B$10
+ins_col_past	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_col_past	series	S	3	S!$B$5:$B$10
+ins_col_past	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_col_past	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_col_past	note	S	-	E5
+ins_col_past	note	S	-	B7
+ins_col_past	formula	T	D2	|S!B7+N("t01")
+ins_col_past	formula	T	D3	|S!$B$7+N("t02")
+ins_col_past	formula	T	D4	|S!$B7+N("t03")
+ins_col_past	formula	T	D5	|S!B$7+N("t04")
+ins_col_past	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_col_past	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_col_past	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_col_past	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+ins_col_past	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+ins_col_past	formula	T	D11	|S!B5+N("t10")
+ins_col_past	formula	T	D12	|S!B10+N("t11")
+ins_col_past	formula	T	D13	|S!B11+N("t12")
+ins_col_past	formula	T	D14	|S!B4+N("t13")
+ins_col_past	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_col_past	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_col_past	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_col_past	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_col_past	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_col_past	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_col_past	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_col_past	formula	T	D22	|S!E5+N("t21")
+ins_col_past	formula	T	D23	|S!C5+N("t22")
+ins_col_past	formula	T	D24	|S!H5+N("t23")
+ins_col_past	formula	T	D25	|S!J5+N("t24")
+ins_col_past	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+ins_col_past	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+ins_col_past	formula	T	D28	|S!B1048576+N("t27")
+ins_col_past	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+ins_col_past	formula	T	D30	|S!#REF!+N("t29")
+ins_col_past	formula	T	D31	|SUM(S!XFB5:XFD5)+N("t30")
+ins_col_past	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+ins_col_past	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_col_past	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_col_past	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_col_past	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_col_past	formula	T	D37	|SUM(nWB)+N("t36")
+ins_col_past	formula	T	D38	|S!nS+N("t37")
+ins_col_past	formula	T	D39	|nRel+N("t38")
+ins_col_past	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_col_past	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_col_past	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_col_past	formula	T	D43	|SUM(S!L30:L36)+N("t42")
+ins_col_past	formula	T	D44	|SUM(S!M25:M27)+N("t43")
+ins_col_past	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+ins_col_past	formula	T	D46	|E!A1048576+N("t45")
+ins_col_past	formula	T	D47	|E!XFD1+N("t46")
+ins_col_past	formula	T	D48	|T!B7+N("t47")
+ins_col_past	formula	T	D49	|SUM(nOff)+N("t48")
+ins_col_past	formula	T	D50	|S!B7:B7+N("t49")
+ins_col_past	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_col_past	hyperlink	T	D62	S!B7
+ins_col_past	cf_x14	T	D60	S!$B$7>0
+ins_col_past	dv_x14	T	D61	S!$B$5:$B$10
+ins_col_past	anchor	T	1:oneCellAnchor:	from:5,1
+ins_col_past	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+ins_col_past	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_col_past	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_col_past	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_col_past	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_col_past	formula	W	D6	|SUM(n3D)+N("w05")
+ins_cols_two	result	-	-	saved
+ins_cols_two	sheets	-	order	S,T,U,W,E
+ins_cols_two	name	book	n3D	S:U!$B$7
+ins_cols_two	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_cols_two	name	book	nRel	S!B7
+ins_cols_two	name	S	nS	S!$B$7
+ins_cols_two	name	book	nT	T!$B$7
+ins_cols_two	name	book	nWB	S!$B$5:$B$10
+ins_cols_two	name	S	_xlnm.Print_Area	S!$B$5:$J$10
+ins_cols_two	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_cols_two	formula	S	P2	|B7+N("s01")
+ins_cols_two	formula	S	P3	|T!B7+N("s06")
+ins_cols_two	formula	S	H5	t=array,ref=H5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_cols_two	formula	S	I5	t=shared,ref=I5:I10,si=0|B5*2+N("sh")
+ins_cols_two	formula	S	I6	t=shared,si=0|
+ins_cols_two	formula	S	I7	t=shared,si=0|
+ins_cols_two	formula	S	P7	|B7+N("s02")
+ins_cols_two	formula	S	I8	t=shared,si=0|
+ins_cols_two	formula	S	P8	|P7+N("s05")
+ins_cols_two	formula	S	I9	t=shared,si=0|
+ins_cols_two	formula	S	P9	|G7+N("s09")
+ins_cols_two	formula	S	I10	t=shared,si=0|
+ins_cols_two	formula	S	P20	|SUM(B5:B10)+N("s03")
+ins_cols_two	formula	S	P21	|$B$7+N("s04")
+ins_cols_two	formula	S	P22	|SUM(B:B)+N("s07")
+ins_cols_two	formula	S	P23	|SUM(5:10)+N("s08")
+ins_cols_two	formula	S	N25	t=array,ref=N25:N27|B25:B27*2+N("arr")
+ins_cols_two	merge	S	-	B12:C13
+ins_cols_two	hyperlink	S	B15	S!B5
+ins_cols_two	cf	S	B5:B10	B5>$C$5
+ins_cols_two	cf	S	C5:J10	C5>$B$7
+ins_cols_two	dv	S	B5:B10	$C$5:$C$10
+ins_cols_two	table	S	Tb	L30:M36
+ins_cols_two	anchor	S	1:twoCellAnchor:	from:17,5 to:20,11
+ins_cols_two	series	S	1	S!$B$5:$B$10
+ins_cols_two	anchor	S	2:twoCellAnchor:oneCell	from:20,5 to:23,11
+ins_cols_two	series	S	2	S!$B$5:$B$10
+ins_cols_two	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_cols_two	series	S	3	S!$B$5:$B$10
+ins_cols_two	note_vml	S	4,6	3, 15, 0, 2, 5, 31, 4, 1
+ins_cols_two	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_cols_two	note	S	-	G5
+ins_cols_two	note	S	-	B7
+ins_cols_two	formula	T	D2	|S!B7+N("t01")
+ins_cols_two	formula	T	D3	|S!$B$7+N("t02")
+ins_cols_two	formula	T	D4	|S!$B7+N("t03")
+ins_cols_two	formula	T	D5	|S!B$7+N("t04")
+ins_cols_two	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_cols_two	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_cols_two	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_cols_two	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+ins_cols_two	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+ins_cols_two	formula	T	D11	|S!B5+N("t10")
+ins_cols_two	formula	T	D12	|S!B10+N("t11")
+ins_cols_two	formula	T	D13	|S!B11+N("t12")
+ins_cols_two	formula	T	D14	|S!B4+N("t13")
+ins_cols_two	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_cols_two	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_cols_two	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_cols_two	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_cols_two	formula	T	D19	|SUM(S!C:J)+N("t18")
+ins_cols_two	formula	T	D20	|SUM(S!$G:$G)+N("t19")
+ins_cols_two	formula	T	D21	|SUM(S!C5:J5)+N("t20")
+ins_cols_two	formula	T	D22	|S!G5+N("t21")
+ins_cols_two	formula	T	D23	|S!C5+N("t22")
+ins_cols_two	formula	T	D24	|S!J5+N("t23")
+ins_cols_two	formula	T	D25	|S!K5+N("t24")
+ins_cols_two	formula	T	D26	|SUM(S!C5:J10)+N("t25")
+ins_cols_two	formula	T	D27	|SUM(S!B5:J10)+N("t26")
+ins_cols_two	formula	T	D28	|S!B1048576+N("t27")
+ins_cols_two	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+ins_cols_two	formula	T	D30	|S!#REF!+N("t29")
+ins_cols_two	formula	T	D31	|SUM(S!XFC5:XFD5)+N("t30")
+ins_cols_two	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+ins_cols_two	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!H5))+N("t32")
+ins_cols_two	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_cols_two	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_cols_two	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_cols_two	formula	T	D37	|SUM(nWB)+N("t36")
+ins_cols_two	formula	T	D38	|S!nS+N("t37")
+ins_cols_two	formula	T	D39	|nRel+N("t38")
+ins_cols_two	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_cols_two	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_cols_two	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_cols_two	formula	T	D43	|SUM(S!M30:M36)+N("t42")
+ins_cols_two	formula	T	D44	|SUM(S!N25:N27)+N("t43")
+ins_cols_two	formula	T	D45	|SUM(S!I5:I10)+N("t44")
+ins_cols_two	formula	T	D46	|E!A1048576+N("t45")
+ins_cols_two	formula	T	D47	|E!XFD1+N("t46")
+ins_cols_two	formula	T	D48	|T!B7+N("t47")
+ins_cols_two	formula	T	D49	|SUM(nOff)+N("t48")
+ins_cols_two	formula	T	D50	|S!B7:B7+N("t49")
+ins_cols_two	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_cols_two	hyperlink	T	D62	S!B7
+ins_cols_two	cf_x14	T	D60	S!$B$7>0
+ins_cols_two	dv_x14	T	D61	S!$B$5:$B$10
+ins_cols_two	anchor	T	1:oneCellAnchor:	from:5,1
+ins_cols_two	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+ins_cols_two	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_cols_two	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_cols_two	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_cols_two	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_cols_two	formula	W	D6	|SUM(n3D)+N("w05")
+del_col_inside	result	-	-	saved
+del_col_inside	sheets	-	order	S,T,U,W,E
+del_col_inside	name	book	n3D	S:U!$B$7
+del_col_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_col_inside	name	book	nRel	S!B7
+del_col_inside	name	S	nS	S!$B$7
+del_col_inside	name	book	nT	T!$B$7
+del_col_inside	name	book	nWB	S!$B$5:$B$10
+del_col_inside	name	S	_xlnm.Print_Area	S!$B$5:$G$10
+del_col_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+del_col_inside	formula	S	M2	|B7+N("s01")
+del_col_inside	formula	S	M3	|T!B7+N("s06")
+del_col_inside	formula	S	E5	t=array,ref=E5|_xlfn.SEQUENCE(6)+N("dyn")
+del_col_inside	formula	S	F5	t=shared,ref=F5:F10,si=0|B5*2+N("sh")
+del_col_inside	formula	S	F6	t=shared,si=0|
+del_col_inside	formula	S	F7	t=shared,si=0|
+del_col_inside	formula	S	M7	|B7+N("s02")
+del_col_inside	formula	S	F8	t=shared,si=0|
+del_col_inside	formula	S	M8	|M7+N("s05")
+del_col_inside	formula	S	F9	t=shared,si=0|
+del_col_inside	formula	S	M9	|#REF!+N("s09")
+del_col_inside	formula	S	F10	t=shared,si=0|
+del_col_inside	formula	S	M20	|SUM(B5:B10)+N("s03")
+del_col_inside	formula	S	M21	|$B$7+N("s04")
+del_col_inside	formula	S	M22	|SUM(B:B)+N("s07")
+del_col_inside	formula	S	M23	|SUM(5:10)+N("s08")
+del_col_inside	formula	S	K25	t=array,ref=K25:K27|B25:B27*2+N("arr")
+del_col_inside	merge	S	-	B12:C13
+del_col_inside	hyperlink	S	B15	S!B5
+del_col_inside	cf	S	B5:B10	B5>$C$5
+del_col_inside	cf	S	C5:G10	C5>$B$7
+del_col_inside	dv	S	B5:B10	$C$5:$C$10
+del_col_inside	table	S	Tb	I30:J36
+del_col_inside	anchor	S	1:twoCellAnchor:	from:14,5 to:17,11
+del_col_inside	series	S	1	S!$B$5:$B$10
+del_col_inside	anchor	S	2:twoCellAnchor:oneCell	from:17,5 to:20,11
+del_col_inside	series	S	2	S!$B$5:$B$10
+del_col_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_col_inside	series	S	3	S!$B$5:$B$10
+del_col_inside	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_col_inside	note	S	-	B7
+del_col_inside	formula	T	D2	|S!B7+N("t01")
+del_col_inside	formula	T	D3	|S!$B$7+N("t02")
+del_col_inside	formula	T	D4	|S!$B7+N("t03")
+del_col_inside	formula	T	D5	|S!B$7+N("t04")
+del_col_inside	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+del_col_inside	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+del_col_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_col_inside	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+del_col_inside	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+del_col_inside	formula	T	D11	|S!B5+N("t10")
+del_col_inside	formula	T	D12	|S!B10+N("t11")
+del_col_inside	formula	T	D13	|S!B11+N("t12")
+del_col_inside	formula	T	D14	|S!B4+N("t13")
+del_col_inside	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_col_inside	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_col_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_col_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_col_inside	formula	T	D19	|SUM(S!C:G)+N("t18")
+del_col_inside	formula	T	D20	|SUM(S!#REF!)+N("t19")
+del_col_inside	formula	T	D21	|SUM(S!C5:G5)+N("t20")
+del_col_inside	formula	T	D22	|S!#REF!+N("t21")
+del_col_inside	formula	T	D23	|S!C5+N("t22")
+del_col_inside	formula	T	D24	|S!G5+N("t23")
+del_col_inside	formula	T	D25	|S!H5+N("t24")
+del_col_inside	formula	T	D26	|SUM(S!C5:G10)+N("t25")
+del_col_inside	formula	T	D27	|SUM(S!B5:G10)+N("t26")
+del_col_inside	formula	T	D28	|S!B1048576+N("t27")
+del_col_inside	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+del_col_inside	formula	T	D30	|S!XFC5+N("t29")
+del_col_inside	formula	T	D31	|SUM(S!XEZ5:XFD5)+N("t30")
+del_col_inside	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+del_col_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!E5))+N("t32")
+del_col_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_col_inside	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_col_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_col_inside	formula	T	D37	|SUM(nWB)+N("t36")
+del_col_inside	formula	T	D38	|S!nS+N("t37")
+del_col_inside	formula	T	D39	|nRel+N("t38")
+del_col_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_col_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_col_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_col_inside	formula	T	D43	|SUM(S!J30:J36)+N("t42")
+del_col_inside	formula	T	D44	|SUM(S!K25:K27)+N("t43")
+del_col_inside	formula	T	D45	|SUM(S!F5:F10)+N("t44")
+del_col_inside	formula	T	D46	|E!A1048576+N("t45")
+del_col_inside	formula	T	D47	|E!XFD1+N("t46")
+del_col_inside	formula	T	D48	|T!B7+N("t47")
+del_col_inside	formula	T	D49	|SUM(nOff)+N("t48")
+del_col_inside	formula	T	D50	|S!B7:B7+N("t49")
+del_col_inside	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_col_inside	hyperlink	T	D62	S!B7
+del_col_inside	cf_x14	T	D60	S!$B$7>0
+del_col_inside	dv_x14	T	D61	S!$B$5:$B$10
+del_col_inside	anchor	T	1:oneCellAnchor:	from:5,1
+del_col_inside	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+del_col_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_col_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_col_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_col_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_col_inside	formula	W	D6	|SUM(n3D)+N("w05")
+del_cols_all	result	-	-	saved
+del_cols_all	sheets	-	order	S,T,U,W,E
+del_cols_all	name	book	n3D	S:U!$B$7
+del_cols_all	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_cols_all	name	book	nRel	S!B7
+del_cols_all	name	S	nS	S!$B$7
+del_cols_all	name	book	nT	T!$B$7
+del_cols_all	name	book	nWB	S!$B$5:$B$10
+del_cols_all	name	S	_xlnm.Print_Area	S!$B$5:$B$10
+del_cols_all	name	S	_xlnm.Print_Titles	S!$5:$5
+del_cols_all	formula	S	H2	|B7+N("s01")
+del_cols_all	formula	S	H3	|T!B7+N("s06")
+del_cols_all	formula	S	H7	|B7+N("s02")
+del_cols_all	formula	S	H8	|H7+N("s05")
+del_cols_all	formula	S	H9	|#REF!+N("s09")
+del_cols_all	formula	S	H20	|SUM(B5:B10)+N("s03")
+del_cols_all	formula	S	H21	|$B$7+N("s04")
+del_cols_all	formula	S	H22	|SUM(B:B)+N("s07")
+del_cols_all	formula	S	H23	|SUM(5:10)+N("s08")
+del_cols_all	formula	S	F25	t=array,ref=F25:F27|B25:B27*2+N("arr")
+del_cols_all	merge	S	-	B12:B13
+del_cols_all	hyperlink	S	B15	S!B5
+del_cols_all	cf	S	B5:B10	B5>#REF!
+del_cols_all	dv	S	B5:B10	#REF!
+del_cols_all	table	S	Tb	D30:E36
+del_cols_all	anchor	S	1:twoCellAnchor:	from:9,5 to:12,11
+del_cols_all	series	S	1	S!$B$5:$B$10
+del_cols_all	anchor	S	2:twoCellAnchor:oneCell	from:12,5 to:15,11
+del_cols_all	series	S	2	S!$B$5:$B$10
+del_cols_all	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_cols_all	series	S	3	S!$B$5:$B$10
+del_cols_all	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_cols_all	note	S	-	B7
+del_cols_all	formula	T	D2	|S!B7+N("t01")
+del_cols_all	formula	T	D3	|S!$B$7+N("t02")
+del_cols_all	formula	T	D4	|S!$B7+N("t03")
+del_cols_all	formula	T	D5	|S!B$7+N("t04")
+del_cols_all	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+del_cols_all	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+del_cols_all	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_cols_all	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+del_cols_all	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+del_cols_all	formula	T	D11	|S!B5+N("t10")
+del_cols_all	formula	T	D12	|S!B10+N("t11")
+del_cols_all	formula	T	D13	|S!B11+N("t12")
+del_cols_all	formula	T	D14	|S!B4+N("t13")
+del_cols_all	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_cols_all	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_cols_all	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_cols_all	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_cols_all	formula	T	D19	|SUM(S!#REF!)+N("t18")
+del_cols_all	formula	T	D20	|SUM(S!#REF!)+N("t19")
+del_cols_all	formula	T	D21	|SUM(S!#REF!)+N("t20")
+del_cols_all	formula	T	D22	|S!#REF!+N("t21")
+del_cols_all	formula	T	D23	|S!#REF!+N("t22")
+del_cols_all	formula	T	D24	|S!#REF!+N("t23")
+del_cols_all	formula	T	D25	|S!C5+N("t24")
+del_cols_all	formula	T	D26	|SUM(S!#REF!)+N("t25")
+del_cols_all	formula	T	D27	|SUM(S!B5:B10)+N("t26")
+del_cols_all	formula	T	D28	|S!B1048576+N("t27")
+del_cols_all	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+del_cols_all	formula	T	D30	|S!XEX5+N("t29")
+del_cols_all	formula	T	D31	|SUM(S!XEU5:XFD5)+N("t30")
+del_cols_all	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+del_cols_all	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!#REF!))+N("t32")
+del_cols_all	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_cols_all	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_cols_all	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_cols_all	formula	T	D37	|SUM(nWB)+N("t36")
+del_cols_all	formula	T	D38	|S!nS+N("t37")
+del_cols_all	formula	T	D39	|nRel+N("t38")
+del_cols_all	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_cols_all	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_cols_all	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_cols_all	formula	T	D43	|SUM(S!E30:E36)+N("t42")
+del_cols_all	formula	T	D44	|SUM(S!F25:F27)+N("t43")
+del_cols_all	formula	T	D45	|SUM(S!#REF!)+N("t44")
+del_cols_all	formula	T	D46	|E!A1048576+N("t45")
+del_cols_all	formula	T	D47	|E!XFD1+N("t46")
+del_cols_all	formula	T	D48	|T!B7+N("t47")
+del_cols_all	formula	T	D49	|SUM(nOff)+N("t48")
+del_cols_all	formula	T	D50	|S!B7:B7+N("t49")
+del_cols_all	formula	T	D51	|SUM(S!B7:B8)+N("t50")
+del_cols_all	hyperlink	T	D62	S!B7
+del_cols_all	cf_x14	T	D60	S!$B$7>0
+del_cols_all	dv_x14	T	D61	S!$B$5:$B$10
+del_cols_all	anchor	T	1:oneCellAnchor:	from:5,1
+del_cols_all	series	T	1	S!#REF!|S!$B$5:$B$10
+del_cols_all	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_cols_all	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_cols_all	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_cols_all	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_cols_all	formula	W	D6	|SUM(n3D)+N("w05")
+del_col_first	result	-	-	saved
+del_col_first	sheets	-	order	S,T,U,W,E
+del_col_first	name	book	n3D	S:U!$B$7
+del_col_first	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_col_first	name	book	nRel	S!B7
+del_col_first	name	S	nS	S!$B$7
+del_col_first	name	book	nT	T!$B$7
+del_col_first	name	book	nWB	S!$B$5:$B$10
+del_col_first	name	S	_xlnm.Print_Area	S!$B$5:$G$10
+del_col_first	name	S	_xlnm.Print_Titles	S!$5:$5
+del_col_first	formula	S	M2	|B7+N("s01")
+del_col_first	formula	S	M3	|T!B7+N("s06")
+del_col_first	formula	S	E5	t=array,ref=E5|_xlfn.SEQUENCE(6)+N("dyn")
+del_col_first	formula	S	F5	t=shared,ref=F5:F10,si=0|B5*2+N("sh")
+del_col_first	formula	S	F6	t=shared,si=0|
+del_col_first	formula	S	F7	t=shared,si=0|
+del_col_first	formula	S	M7	|B7+N("s02")
+del_col_first	formula	S	F8	t=shared,si=0|
+del_col_first	formula	S	M8	|M7+N("s05")
+del_col_first	formula	S	F9	t=shared,si=0|
+del_col_first	formula	S	M9	|D7+N("s09")
+del_col_first	formula	S	F10	t=shared,si=0|
+del_col_first	formula	S	M20	|SUM(B5:B10)+N("s03")
+del_col_first	formula	S	M21	|$B$7+N("s04")
+del_col_first	formula	S	M22	|SUM(B:B)+N("s07")
+del_col_first	formula	S	M23	|SUM(5:10)+N("s08")
+del_col_first	formula	S	K25	t=array,ref=K25:K27|B25:B27*2+N("arr")
+del_col_first	merge	S	-	B12:B13
+del_col_first	hyperlink	S	B15	S!B5
+del_col_first	cf	S	C5:G10	C5>$B$7
+del_col_first	cf	S	B5:B10	B5>#REF!
+del_col_first	dv	S	B5:B10	#REF!
+del_col_first	table	S	Tb	I30:J36
+del_col_first	anchor	S	1:twoCellAnchor:	from:14,5 to:17,11
+del_col_first	series	S	1	S!$B$5:$B$10
+del_col_first	anchor	S	2:twoCellAnchor:oneCell	from:17,5 to:20,11
+del_col_first	series	S	2	S!$B$5:$B$10
+del_col_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_col_first	series	S	3	S!$B$5:$B$10
+del_col_first	note_vml	S	4,3	0, 15, 0, 2, 2, 31, 4, 1
+del_col_first	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_col_first	note	S	-	D5
+del_col_first	note	S	-	B7
+del_col_first	formula	T	D2	|S!B7+N("t01")
+del_col_first	formula	T	D3	|S!$B$7+N("t02")
+del_col_first	formula	T	D4	|S!$B7+N("t03")
+del_col_first	formula	T	D5	|S!B$7+N("t04")
+del_col_first	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+del_col_first	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+del_col_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_col_first	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+del_col_first	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+del_col_first	formula	T	D11	|S!B5+N("t10")
+del_col_first	formula	T	D12	|S!B10+N("t11")
+del_col_first	formula	T	D13	|S!B11+N("t12")
+del_col_first	formula	T	D14	|S!B4+N("t13")
+del_col_first	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_col_first	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_col_first	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_col_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_col_first	formula	T	D19	|SUM(S!C:G)+N("t18")
+del_col_first	formula	T	D20	|SUM(S!$D:$D)+N("t19")
+del_col_first	formula	T	D21	|SUM(S!C5:G5)+N("t20")
+del_col_first	formula	T	D22	|S!D5+N("t21")
+del_col_first	formula	T	D23	|S!#REF!+N("t22")
+del_col_first	formula	T	D24	|S!G5+N("t23")
+del_col_first	formula	T	D25	|S!H5+N("t24")
+del_col_first	formula	T	D26	|SUM(S!C5:G10)+N("t25")
+del_col_first	formula	T	D27	|SUM(S!B5:G10)+N("t26")
+del_col_first	formula	T	D28	|S!B1048576+N("t27")
+del_col_first	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+del_col_first	formula	T	D30	|S!XFC5+N("t29")
+del_col_first	formula	T	D31	|SUM(S!XEZ5:XFD5)+N("t30")
+del_col_first	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+del_col_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!E5))+N("t32")
+del_col_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_col_first	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_col_first	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_col_first	formula	T	D37	|SUM(nWB)+N("t36")
+del_col_first	formula	T	D38	|S!nS+N("t37")
+del_col_first	formula	T	D39	|nRel+N("t38")
+del_col_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_col_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_col_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_col_first	formula	T	D43	|SUM(S!J30:J36)+N("t42")
+del_col_first	formula	T	D44	|SUM(S!K25:K27)+N("t43")
+del_col_first	formula	T	D45	|SUM(S!F5:F10)+N("t44")
+del_col_first	formula	T	D46	|E!A1048576+N("t45")
+del_col_first	formula	T	D47	|E!XFD1+N("t46")
+del_col_first	formula	T	D48	|T!B7+N("t47")
+del_col_first	formula	T	D49	|SUM(nOff)+N("t48")
+del_col_first	formula	T	D50	|S!B7:B7+N("t49")
+del_col_first	formula	T	D51	|SUM(S!B7:B8)+N("t50")
+del_col_first	hyperlink	T	D62	S!B7
+del_col_first	cf_x14	T	D60	S!$B$7>0
+del_col_first	dv_x14	T	D61	S!$B$5:$B$10
+del_col_first	anchor	T	1:oneCellAnchor:	from:5,1
+del_col_first	series	T	1	S!#REF!|S!$B$5:$B$10
+del_col_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_col_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_col_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_col_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_col_first	formula	W	D6	|SUM(n3D)+N("w05")
+del_col_last	result	-	-	saved
+del_col_last	sheets	-	order	S,T,U,W,E
+del_col_last	name	book	n3D	S:U!$B$7
+del_col_last	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_col_last	name	book	nRel	S!B7
+del_col_last	name	S	nS	S!$B$7
+del_col_last	name	book	nT	T!$B$7
+del_col_last	name	book	nWB	S!$B$5:$B$10
+del_col_last	name	S	_xlnm.Print_Area	S!$B$5:$G$10
+del_col_last	name	S	_xlnm.Print_Titles	S!$5:$5
+del_col_last	formula	S	M2	|B7+N("s01")
+del_col_last	formula	S	M3	|T!B7+N("s06")
+del_col_last	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_col_last	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+del_col_last	formula	S	G6	t=shared,si=0|
+del_col_last	formula	S	G7	t=shared,si=0|
+del_col_last	formula	S	M7	|B7+N("s02")
+del_col_last	formula	S	G8	t=shared,si=0|
+del_col_last	formula	S	M8	|M7+N("s05")
+del_col_last	formula	S	G9	t=shared,si=0|
+del_col_last	formula	S	M9	|E7+N("s09")
+del_col_last	formula	S	G10	t=shared,si=0|
+del_col_last	formula	S	M20	|SUM(B5:B10)+N("s03")
+del_col_last	formula	S	M21	|$B$7+N("s04")
+del_col_last	formula	S	M22	|SUM(B:B)+N("s07")
+del_col_last	formula	S	M23	|SUM(5:10)+N("s08")
+del_col_last	formula	S	K25	t=array,ref=K25:K27|B25:B27*2+N("arr")
+del_col_last	merge	S	-	B12:C13
+del_col_last	hyperlink	S	B15	S!B5
+del_col_last	cf	S	B5:B10	B5>$C$5
+del_col_last	cf	S	C5:G10	C5>$B$7
+del_col_last	dv	S	B5:B10	$C$5:$C$10
+del_col_last	table	S	Tb	I30:J36
+del_col_last	anchor	S	1:twoCellAnchor:	from:14,5 to:17,11
+del_col_last	series	S	1	S!$B$5:$B$10
+del_col_last	anchor	S	2:twoCellAnchor:oneCell	from:17,5 to:20,11
+del_col_last	series	S	2	S!$B$5:$B$10
+del_col_last	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_col_last	series	S	3	S!$B$5:$B$10
+del_col_last	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_col_last	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_col_last	note	S	-	E5
+del_col_last	note	S	-	B7
+del_col_last	formula	T	D2	|S!B7+N("t01")
+del_col_last	formula	T	D3	|S!$B$7+N("t02")
+del_col_last	formula	T	D4	|S!$B7+N("t03")
+del_col_last	formula	T	D5	|S!B$7+N("t04")
+del_col_last	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+del_col_last	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+del_col_last	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_col_last	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+del_col_last	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+del_col_last	formula	T	D11	|S!B5+N("t10")
+del_col_last	formula	T	D12	|S!B10+N("t11")
+del_col_last	formula	T	D13	|S!B11+N("t12")
+del_col_last	formula	T	D14	|S!B4+N("t13")
+del_col_last	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_col_last	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_col_last	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_col_last	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_col_last	formula	T	D19	|SUM(S!C:G)+N("t18")
+del_col_last	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_col_last	formula	T	D21	|SUM(S!C5:G5)+N("t20")
+del_col_last	formula	T	D22	|S!E5+N("t21")
+del_col_last	formula	T	D23	|S!C5+N("t22")
+del_col_last	formula	T	D24	|S!#REF!+N("t23")
+del_col_last	formula	T	D25	|S!H5+N("t24")
+del_col_last	formula	T	D26	|SUM(S!C5:G10)+N("t25")
+del_col_last	formula	T	D27	|SUM(S!B5:G10)+N("t26")
+del_col_last	formula	T	D28	|S!B1048576+N("t27")
+del_col_last	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+del_col_last	formula	T	D30	|S!XFC5+N("t29")
+del_col_last	formula	T	D31	|SUM(S!XEZ5:XFD5)+N("t30")
+del_col_last	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+del_col_last	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_col_last	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_col_last	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_col_last	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_col_last	formula	T	D37	|SUM(nWB)+N("t36")
+del_col_last	formula	T	D38	|S!nS+N("t37")
+del_col_last	formula	T	D39	|nRel+N("t38")
+del_col_last	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_col_last	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_col_last	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_col_last	formula	T	D43	|SUM(S!J30:J36)+N("t42")
+del_col_last	formula	T	D44	|SUM(S!K25:K27)+N("t43")
+del_col_last	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+del_col_last	formula	T	D46	|E!A1048576+N("t45")
+del_col_last	formula	T	D47	|E!XFD1+N("t46")
+del_col_last	formula	T	D48	|T!B7+N("t47")
+del_col_last	formula	T	D49	|SUM(nOff)+N("t48")
+del_col_last	formula	T	D50	|S!B7:B7+N("t49")
+del_col_last	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_col_last	hyperlink	T	D62	S!B7
+del_col_last	cf_x14	T	D60	S!$B$7>0
+del_col_last	dv_x14	T	D61	S!$B$5:$B$10
+del_col_last	anchor	T	1:oneCellAnchor:	from:5,1
+del_col_last	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+del_col_last	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_col_last	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_col_last	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_col_last	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_col_last	formula	W	D6	|SUM(n3D)+N("w05")
+ins_cell_down	result	-	-	saved
+ins_cell_down	sheets	-	order	S,T,U,W,E
+ins_cell_down	name	book	n3D	S:U!$B$7
+ins_cell_down	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_cell_down	name	book	nRel	S!B7
+ins_cell_down	name	S	nS	S!$B$8
+ins_cell_down	name	book	nT	T!$B$7
+ins_cell_down	name	book	nWB	S!$B$5:$B$11
+ins_cell_down	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+ins_cell_down	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_cell_down	formula	S	N2	|B8+N("s01")
+ins_cell_down	formula	S	N3	|T!B7+N("s06")
+ins_cell_down	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_cell_down	formula	S	G5	t=shared,ref=G5:G6,si=0|B5*2+N("sh")
+ins_cell_down	formula	S	G6	t=shared,si=0|
+ins_cell_down	formula	S	G7	|B8*2+N("sh")
+ins_cell_down	formula	S	N7	|B8+N("s02")
+ins_cell_down	formula	S	G8	|B9*2+N("sh")
+ins_cell_down	formula	S	N8	|N7+N("s05")
+ins_cell_down	formula	S	G9	|B10*2+N("sh")
+ins_cell_down	formula	S	N9	|E7+N("s09")
+ins_cell_down	formula	S	G10	|B11*2+N("sh")
+ins_cell_down	formula	S	N20	|SUM(B5:B11)+N("s03")
+ins_cell_down	formula	S	N21	|$B$8+N("s04")
+ins_cell_down	formula	S	N22	|SUM(B:B)+N("s07")
+ins_cell_down	formula	S	N23	|SUM(5:10)+N("s08")
+ins_cell_down	formula	S	L25	t=array,ref=L25:L27|B26:B28*2+N("arr")
+ins_cell_down	hyperlink	S	B16	S!B5
+ins_cell_down	cf	S	B5:B11	B5>$C$5
+ins_cell_down	cf	S	C5:H10	C5>$B$8
+ins_cell_down	dv	S	B5:B11	$C$5:$C$10
+ins_cell_down	table	S	Tb	J30:K36
+ins_cell_down	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+ins_cell_down	series	S	1	S!$B$5:$B$11
+ins_cell_down	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ins_cell_down	series	S	2	S!$B$5:$B$11
+ins_cell_down	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_cell_down	series	S	3	S!$B$5:$B$11
+ins_cell_down	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_cell_down	note_vml	S	7,1	1, 15, 1, 2, 3, 31, 5, 1
+ins_cell_down	note	S	-	E5
+ins_cell_down	note	S	-	B8
+ins_cell_down	formula	T	D2	|S!B8+N("t01")
+ins_cell_down	formula	T	D3	|S!$B$8+N("t02")
+ins_cell_down	formula	T	D4	|S!$B8+N("t03")
+ins_cell_down	formula	T	D5	|S!B$8+N("t04")
+ins_cell_down	formula	T	D6	|SUM(S!B5:B11)+N("t05")
+ins_cell_down	formula	T	D7	|SUM(S!$B$5:$B$11)+N("t06")
+ins_cell_down	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_cell_down	formula	T	D9	|SUM(S!B13:B21)+N("t08")
+ins_cell_down	formula	T	D10	|SUM(S!B3:B13)+N("t09")
+ins_cell_down	formula	T	D11	|S!B5+N("t10")
+ins_cell_down	formula	T	D12	|S!B11+N("t11")
+ins_cell_down	formula	T	D13	|S!B12+N("t12")
+ins_cell_down	formula	T	D14	|S!B4+N("t13")
+ins_cell_down	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_cell_down	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_cell_down	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_cell_down	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_cell_down	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_cell_down	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_cell_down	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_cell_down	formula	T	D22	|S!E5+N("t21")
+ins_cell_down	formula	T	D23	|S!C5+N("t22")
+ins_cell_down	formula	T	D24	|S!H5+N("t23")
+ins_cell_down	formula	T	D25	|S!I5+N("t24")
+ins_cell_down	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+ins_cell_down	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+ins_cell_down	formula	T	D28	|S!#REF!+N("t27")
+ins_cell_down	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+ins_cell_down	formula	T	D30	|S!XFD5+N("t29")
+ins_cell_down	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+ins_cell_down	formula	T	D32	|SUM(S!#REF!)+N("t31")
+ins_cell_down	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_cell_down	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_cell_down	formula	T	D35	|OFFSET(S!B8,1,0)+N("t34")
+ins_cell_down	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_cell_down	formula	T	D37	|SUM(nWB)+N("t36")
+ins_cell_down	formula	T	D38	|S!nS+N("t37")
+ins_cell_down	formula	T	D39	|nRel+N("t38")
+ins_cell_down	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_cell_down	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_cell_down	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_cell_down	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+ins_cell_down	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+ins_cell_down	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+ins_cell_down	formula	T	D46	|E!A1048576+N("t45")
+ins_cell_down	formula	T	D47	|E!XFD1+N("t46")
+ins_cell_down	formula	T	D48	|T!B7+N("t47")
+ins_cell_down	formula	T	D49	|SUM(nOff)+N("t48")
+ins_cell_down	formula	T	D50	|S!B8:B8+N("t49")
+ins_cell_down	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_cell_down	hyperlink	T	D62	S!B7
+ins_cell_down	cf_x14	T	D60	S!$B$8>0
+ins_cell_down	dv_x14	T	D61	S!$B$5:$B$11
+ins_cell_down	anchor	T	1:oneCellAnchor:	from:5,1
+ins_cell_down	series	T	1	S!$C$5:$C$10|S!$B$5:$B$11
+ins_cell_down	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_cell_down	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_cell_down	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_cell_down	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_cell_down	formula	W	D6	|SUM(n3D)+N("w05")
+del_cell_up	result	-	-	saved
+del_cell_up	sheets	-	order	S,T,U,W,E
+del_cell_up	name	book	n3D	S:U!$B$7
+del_cell_up	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_cell_up	name	book	nRel	S!B7
+del_cell_up	name	S	nS	S!#REF!
+del_cell_up	name	book	nT	T!$B$7
+del_cell_up	name	book	nWB	S!$B$5:$B$9
+del_cell_up	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+del_cell_up	name	S	_xlnm.Print_Titles	S!$5:$5
+del_cell_up	formula	S	N2	|#REF!+N("s01")
+del_cell_up	formula	S	N3	|T!B7+N("s06")
+del_cell_up	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_cell_up	formula	S	G5	t=shared,ref=G5:G6,si=0|B5*2+N("sh")
+del_cell_up	formula	S	G6	t=shared,si=0|
+del_cell_up	formula	S	G7	|#REF!*2+N("sh")
+del_cell_up	formula	S	N7	|#REF!+N("s02")
+del_cell_up	formula	S	G8	|B7*2+N("sh")
+del_cell_up	formula	S	N8	|N7+N("s05")
+del_cell_up	formula	S	G9	|B8*2+N("sh")
+del_cell_up	formula	S	N9	|E7+N("s09")
+del_cell_up	formula	S	G10	|B9*2+N("sh")
+del_cell_up	formula	S	N20	|SUM(B5:B9)+N("s03")
+del_cell_up	formula	S	N21	|#REF!+N("s04")
+del_cell_up	formula	S	N22	|SUM(B:B)+N("s07")
+del_cell_up	formula	S	N23	|SUM(5:10)+N("s08")
+del_cell_up	formula	S	L25	t=array,ref=L25:L27|B24:B26*2+N("arr")
+del_cell_up	hyperlink	S	B14	S!B5
+del_cell_up	cf	S	B5:B9	B5>$C$5
+del_cell_up	cf	S	C5:H10	C5>#REF!
+del_cell_up	dv	S	B5:B9	$C$5:$C$10
+del_cell_up	table	S	Tb	J30:K36
+del_cell_up	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+del_cell_up	series	S	1	S!$B$5:$B$9
+del_cell_up	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_cell_up	series	S	2	S!$B$5:$B$9
+del_cell_up	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_cell_up	series	S	3	S!$B$5:$B$9
+del_cell_up	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_cell_up	note	S	-	E5
+del_cell_up	formula	T	D2	|S!#REF!+N("t01")
+del_cell_up	formula	T	D3	|S!#REF!+N("t02")
+del_cell_up	formula	T	D4	|S!#REF!+N("t03")
+del_cell_up	formula	T	D5	|S!#REF!+N("t04")
+del_cell_up	formula	T	D6	|SUM(S!B5:B9)+N("t05")
+del_cell_up	formula	T	D7	|SUM(S!$B$5:$B$9)+N("t06")
+del_cell_up	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_cell_up	formula	T	D9	|SUM(S!B11:B19)+N("t08")
+del_cell_up	formula	T	D10	|SUM(S!B3:B11)+N("t09")
+del_cell_up	formula	T	D11	|S!B5+N("t10")
+del_cell_up	formula	T	D12	|S!B9+N("t11")
+del_cell_up	formula	T	D13	|S!B10+N("t12")
+del_cell_up	formula	T	D14	|S!B4+N("t13")
+del_cell_up	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_cell_up	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_cell_up	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_cell_up	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_cell_up	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_cell_up	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_cell_up	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+del_cell_up	formula	T	D22	|S!E5+N("t21")
+del_cell_up	formula	T	D23	|S!C5+N("t22")
+del_cell_up	formula	T	D24	|S!H5+N("t23")
+del_cell_up	formula	T	D25	|S!I5+N("t24")
+del_cell_up	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+del_cell_up	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+del_cell_up	formula	T	D28	|S!B1048575+N("t27")
+del_cell_up	formula	T	D29	|SUM(S!B1048569:B1048576)+N("t28")
+del_cell_up	formula	T	D30	|S!XFD5+N("t29")
+del_cell_up	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+del_cell_up	formula	T	D32	|SUM(S!B1048575:B1048576)+N("t31")
+del_cell_up	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_cell_up	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_cell_up	formula	T	D35	|OFFSET(S!#REF!,1,0)+N("t34")
+del_cell_up	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_cell_up	formula	T	D37	|SUM(nWB)+N("t36")
+del_cell_up	formula	T	D38	|S!nS+N("t37")
+del_cell_up	formula	T	D39	|nRel+N("t38")
+del_cell_up	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_cell_up	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_cell_up	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_cell_up	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+del_cell_up	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+del_cell_up	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+del_cell_up	formula	T	D46	|E!A1048576+N("t45")
+del_cell_up	formula	T	D47	|E!XFD1+N("t46")
+del_cell_up	formula	T	D48	|T!B7+N("t47")
+del_cell_up	formula	T	D49	|SUM(nOff)+N("t48")
+del_cell_up	formula	T	D50	|_xlfn.SINGLE(S!#REF!)+N("t49")
+del_cell_up	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_cell_up	hyperlink	T	D62	S!B7
+del_cell_up	cf_x14	T	D60	S!#REF!>0
+del_cell_up	dv_x14	T	D61	S!$B$5:$B$9
+del_cell_up	anchor	T	1:oneCellAnchor:	from:5,1
+del_cell_up	series	T	1	S!$C$5:$C$10|S!$B$5:$B$9
+del_cell_up	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_cell_up	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_cell_up	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_cell_up	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_cell_up	formula	W	D6	|SUM(n3D)+N("w05")
+ins_cells_width	result	-	-	saved
+ins_cells_width	sheets	-	order	S,T,U,W,E
+ins_cells_width	name	book	n3D	S:U!$B$7
+ins_cells_width	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+ins_cells_width	name	book	nRel	S!B7
+ins_cells_width	name	S	nS	S!$B$7
+ins_cells_width	name	book	nT	T!$B$7
+ins_cells_width	name	book	nWB	S!$B$5:$B$10
+ins_cells_width	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+ins_cells_width	name	S	_xlnm.Print_Titles	S!$5:$5
+ins_cells_width	formula	S	N2	|B7+N("s01")
+ins_cells_width	formula	S	N3	|T!B7+N("s06")
+ins_cells_width	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ins_cells_width	formula	S	G5	t=shared,ref=G5:G6,si=0|B5*2+N("sh")
+ins_cells_width	formula	S	G6	t=shared,si=0|
+ins_cells_width	formula	S	N7	|B7+N("s02")
+ins_cells_width	formula	S	G8	|B7*2+N("sh")
+ins_cells_width	formula	S	N8	|N7+N("s05")
+ins_cells_width	formula	S	G9	|B8*2+N("sh")
+ins_cells_width	formula	S	N9	|E8+N("s09")
+ins_cells_width	formula	S	G10	|B9*2+N("sh")
+ins_cells_width	formula	S	G11	|B10*2+N("sh")
+ins_cells_width	formula	S	N20	|SUM(B5:B10)+N("s03")
+ins_cells_width	formula	S	N21	|$B$7+N("s04")
+ins_cells_width	formula	S	N22	|SUM(B:B)+N("s07")
+ins_cells_width	formula	S	N23	|SUM(5:10)+N("s08")
+ins_cells_width	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ins_cells_width	hyperlink	S	B15	S!B5
+ins_cells_width	cf	S	B5:B10	B5>$C$5
+ins_cells_width	cf	S	C5:H11	C5>$B$7
+ins_cells_width	dv	S	B5:B10	$C$5:$C$11
+ins_cells_width	table	S	Tb	J30:K36
+ins_cells_width	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+ins_cells_width	series	S	1	S!$B$5:$B$10
+ins_cells_width	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ins_cells_width	series	S	2	S!$B$5:$B$10
+ins_cells_width	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ins_cells_width	series	S	3	S!$B$5:$B$10
+ins_cells_width	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ins_cells_width	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ins_cells_width	note	S	-	E5
+ins_cells_width	note	S	-	B7
+ins_cells_width	formula	T	D2	|S!B7+N("t01")
+ins_cells_width	formula	T	D3	|S!$B$7+N("t02")
+ins_cells_width	formula	T	D4	|S!$B7+N("t03")
+ins_cells_width	formula	T	D5	|S!B$7+N("t04")
+ins_cells_width	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+ins_cells_width	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+ins_cells_width	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+ins_cells_width	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+ins_cells_width	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+ins_cells_width	formula	T	D11	|S!B5+N("t10")
+ins_cells_width	formula	T	D12	|S!B10+N("t11")
+ins_cells_width	formula	T	D13	|S!B11+N("t12")
+ins_cells_width	formula	T	D14	|S!B4+N("t13")
+ins_cells_width	formula	T	D15	|SUM(S!5:10)+N("t14")
+ins_cells_width	formula	T	D16	|SUM(S!7:7)+N("t15")
+ins_cells_width	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+ins_cells_width	formula	T	D18	|SUM(S!B:B)+N("t17")
+ins_cells_width	formula	T	D19	|SUM(S!C:H)+N("t18")
+ins_cells_width	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+ins_cells_width	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+ins_cells_width	formula	T	D22	|S!E5+N("t21")
+ins_cells_width	formula	T	D23	|S!C5+N("t22")
+ins_cells_width	formula	T	D24	|S!H5+N("t23")
+ins_cells_width	formula	T	D25	|S!I5+N("t24")
+ins_cells_width	formula	T	D26	|SUM(S!C5:H11)+N("t25")
+ins_cells_width	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+ins_cells_width	formula	T	D28	|S!B1048576+N("t27")
+ins_cells_width	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+ins_cells_width	formula	T	D30	|S!XFD5+N("t29")
+ins_cells_width	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+ins_cells_width	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+ins_cells_width	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+ins_cells_width	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ins_cells_width	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+ins_cells_width	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+ins_cells_width	formula	T	D37	|SUM(nWB)+N("t36")
+ins_cells_width	formula	T	D38	|S!nS+N("t37")
+ins_cells_width	formula	T	D39	|nRel+N("t38")
+ins_cells_width	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ins_cells_width	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ins_cells_width	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ins_cells_width	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+ins_cells_width	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+ins_cells_width	formula	T	D45	|SUM(S!G5:G11)+N("t44")
+ins_cells_width	formula	T	D46	|E!A1048576+N("t45")
+ins_cells_width	formula	T	D47	|E!XFD1+N("t46")
+ins_cells_width	formula	T	D48	|T!B7+N("t47")
+ins_cells_width	formula	T	D49	|SUM(nOff)+N("t48")
+ins_cells_width	formula	T	D50	|S!B7:B7+N("t49")
+ins_cells_width	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+ins_cells_width	hyperlink	T	D62	S!B7
+ins_cells_width	cf_x14	T	D60	S!$B$7>0
+ins_cells_width	dv_x14	T	D61	S!$B$5:$B$10
+ins_cells_width	anchor	T	1:oneCellAnchor:	from:5,1
+ins_cells_width	series	T	1	S!$C$5:$C$11|S!$B$5:$B$10
+ins_cells_width	formula	W	D2	|SUM(S:U!B7)+N("w01")
+ins_cells_width	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ins_cells_width	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+ins_cells_width	formula	W	D5	|SUM(S:W!B7)+N("w04")
+ins_cells_width	formula	W	D6	|SUM(n3D)+N("w05")
+tb_ins_first	result	-	-	saved
+tb_ins_first	sheets	-	order	S,T,U,W,E
+tb_ins_first	name	book	n3D	S:U!$B$7
+tb_ins_first	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+tb_ins_first	name	book	nRel	S!B7
+tb_ins_first	name	S	nS	S!$B$7
+tb_ins_first	name	book	nT	T!$B$7
+tb_ins_first	name	book	nWB	S!$B$5:$B$10
+tb_ins_first	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+tb_ins_first	name	S	_xlnm.Print_Titles	S!$5:$5
+tb_ins_first	formula	S	N2	|B7+N("s01")
+tb_ins_first	formula	S	N3	|T!B7+N("s06")
+tb_ins_first	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+tb_ins_first	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+tb_ins_first	formula	S	G6	t=shared,si=0|
+tb_ins_first	formula	S	G7	t=shared,si=0|
+tb_ins_first	formula	S	N7	|B7+N("s02")
+tb_ins_first	formula	S	G8	t=shared,si=0|
+tb_ins_first	formula	S	N8	|N7+N("s05")
+tb_ins_first	formula	S	G9	t=shared,si=0|
+tb_ins_first	formula	S	N9	|E7+N("s09")
+tb_ins_first	formula	S	G10	t=shared,si=0|
+tb_ins_first	formula	S	N20	|SUM(B5:B10)+N("s03")
+tb_ins_first	formula	S	N21	|$B$7+N("s04")
+tb_ins_first	formula	S	N22	|SUM(B:B)+N("s07")
+tb_ins_first	formula	S	N23	|SUM(5:10)+N("s08")
+tb_ins_first	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+tb_ins_first	merge	S	-	B12:C13
+tb_ins_first	hyperlink	S	B15	S!B5
+tb_ins_first	cf	S	B5:B10	B5>$C$5
+tb_ins_first	cf	S	C5:H10	C5>$B$7
+tb_ins_first	dv	S	B5:B10	$C$5:$C$10
+tb_ins_first	table	S	Tb	J30:K37
+tb_ins_first	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+tb_ins_first	series	S	1	S!$B$5:$B$10
+tb_ins_first	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+tb_ins_first	series	S	2	S!$B$5:$B$10
+tb_ins_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+tb_ins_first	series	S	3	S!$B$5:$B$10
+tb_ins_first	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_first	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_first	note	S	-	E5
+tb_ins_first	note	S	-	B7
+tb_ins_first	formula	T	D2	|S!B7+N("t01")
+tb_ins_first	formula	T	D3	|S!$B$7+N("t02")
+tb_ins_first	formula	T	D4	|S!$B7+N("t03")
+tb_ins_first	formula	T	D5	|S!B$7+N("t04")
+tb_ins_first	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+tb_ins_first	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+tb_ins_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+tb_ins_first	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+tb_ins_first	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+tb_ins_first	formula	T	D11	|S!B5+N("t10")
+tb_ins_first	formula	T	D12	|S!B10+N("t11")
+tb_ins_first	formula	T	D13	|S!B11+N("t12")
+tb_ins_first	formula	T	D14	|S!B4+N("t13")
+tb_ins_first	formula	T	D15	|SUM(S!5:10)+N("t14")
+tb_ins_first	formula	T	D16	|SUM(S!7:7)+N("t15")
+tb_ins_first	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+tb_ins_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+tb_ins_first	formula	T	D19	|SUM(S!C:H)+N("t18")
+tb_ins_first	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+tb_ins_first	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+tb_ins_first	formula	T	D22	|S!E5+N("t21")
+tb_ins_first	formula	T	D23	|S!C5+N("t22")
+tb_ins_first	formula	T	D24	|S!H5+N("t23")
+tb_ins_first	formula	T	D25	|S!I5+N("t24")
+tb_ins_first	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+tb_ins_first	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+tb_ins_first	formula	T	D28	|S!#REF!+N("t27")
+tb_ins_first	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+tb_ins_first	formula	T	D30	|S!XFD5+N("t29")
+tb_ins_first	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+tb_ins_first	formula	T	D32	|SUM(S!#REF!)+N("t31")
+tb_ins_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+tb_ins_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+tb_ins_first	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+tb_ins_first	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+tb_ins_first	formula	T	D37	|SUM(nWB)+N("t36")
+tb_ins_first	formula	T	D38	|S!nS+N("t37")
+tb_ins_first	formula	T	D39	|nRel+N("t38")
+tb_ins_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+tb_ins_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+tb_ins_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+tb_ins_first	formula	T	D43	|SUM(S!K30:K37)+N("t42")
+tb_ins_first	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+tb_ins_first	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+tb_ins_first	formula	T	D46	|E!A1048576+N("t45")
+tb_ins_first	formula	T	D47	|E!XFD1+N("t46")
+tb_ins_first	formula	T	D48	|T!B7+N("t47")
+tb_ins_first	formula	T	D49	|SUM(nOff)+N("t48")
+tb_ins_first	formula	T	D50	|S!B7:B7+N("t49")
+tb_ins_first	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+tb_ins_first	hyperlink	T	D62	S!B7
+tb_ins_first	cf_x14	T	D60	S!$B$7>0
+tb_ins_first	dv_x14	T	D61	S!$B$5:$B$10
+tb_ins_first	anchor	T	1:oneCellAnchor:	from:5,1
+tb_ins_first	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+tb_ins_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+tb_ins_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+tb_ins_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+tb_ins_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+tb_ins_first	formula	W	D6	|SUM(n3D)+N("w05")
+tb_ins_inside	result	-	-	saved
+tb_ins_inside	sheets	-	order	S,T,U,W,E
+tb_ins_inside	name	book	n3D	S:U!$B$7
+tb_ins_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+tb_ins_inside	name	book	nRel	S!B7
+tb_ins_inside	name	S	nS	S!$B$7
+tb_ins_inside	name	book	nT	T!$B$7
+tb_ins_inside	name	book	nWB	S!$B$5:$B$10
+tb_ins_inside	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+tb_ins_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+tb_ins_inside	formula	S	N2	|B7+N("s01")
+tb_ins_inside	formula	S	N3	|T!B7+N("s06")
+tb_ins_inside	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+tb_ins_inside	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+tb_ins_inside	formula	S	G6	t=shared,si=0|
+tb_ins_inside	formula	S	G7	t=shared,si=0|
+tb_ins_inside	formula	S	N7	|B7+N("s02")
+tb_ins_inside	formula	S	G8	t=shared,si=0|
+tb_ins_inside	formula	S	N8	|N7+N("s05")
+tb_ins_inside	formula	S	G9	t=shared,si=0|
+tb_ins_inside	formula	S	N9	|E7+N("s09")
+tb_ins_inside	formula	S	G10	t=shared,si=0|
+tb_ins_inside	formula	S	N20	|SUM(B5:B10)+N("s03")
+tb_ins_inside	formula	S	N21	|$B$7+N("s04")
+tb_ins_inside	formula	S	N22	|SUM(B:B)+N("s07")
+tb_ins_inside	formula	S	N23	|SUM(5:10)+N("s08")
+tb_ins_inside	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+tb_ins_inside	merge	S	-	B12:C13
+tb_ins_inside	hyperlink	S	B15	S!B5
+tb_ins_inside	cf	S	B5:B10	B5>$C$5
+tb_ins_inside	cf	S	C5:H10	C5>$B$7
+tb_ins_inside	dv	S	B5:B10	$C$5:$C$10
+tb_ins_inside	table	S	Tb	J30:K37
+tb_ins_inside	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+tb_ins_inside	series	S	1	S!$B$5:$B$10
+tb_ins_inside	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+tb_ins_inside	series	S	2	S!$B$5:$B$10
+tb_ins_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+tb_ins_inside	series	S	3	S!$B$5:$B$10
+tb_ins_inside	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_inside	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_inside	note	S	-	E5
+tb_ins_inside	note	S	-	B7
+tb_ins_inside	formula	T	D2	|S!B7+N("t01")
+tb_ins_inside	formula	T	D3	|S!$B$7+N("t02")
+tb_ins_inside	formula	T	D4	|S!$B7+N("t03")
+tb_ins_inside	formula	T	D5	|S!B$7+N("t04")
+tb_ins_inside	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+tb_ins_inside	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+tb_ins_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+tb_ins_inside	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+tb_ins_inside	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+tb_ins_inside	formula	T	D11	|S!B5+N("t10")
+tb_ins_inside	formula	T	D12	|S!B10+N("t11")
+tb_ins_inside	formula	T	D13	|S!B11+N("t12")
+tb_ins_inside	formula	T	D14	|S!B4+N("t13")
+tb_ins_inside	formula	T	D15	|SUM(S!5:10)+N("t14")
+tb_ins_inside	formula	T	D16	|SUM(S!7:7)+N("t15")
+tb_ins_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+tb_ins_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+tb_ins_inside	formula	T	D19	|SUM(S!C:H)+N("t18")
+tb_ins_inside	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+tb_ins_inside	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+tb_ins_inside	formula	T	D22	|S!E5+N("t21")
+tb_ins_inside	formula	T	D23	|S!C5+N("t22")
+tb_ins_inside	formula	T	D24	|S!H5+N("t23")
+tb_ins_inside	formula	T	D25	|S!I5+N("t24")
+tb_ins_inside	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+tb_ins_inside	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+tb_ins_inside	formula	T	D28	|S!#REF!+N("t27")
+tb_ins_inside	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+tb_ins_inside	formula	T	D30	|S!XFD5+N("t29")
+tb_ins_inside	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+tb_ins_inside	formula	T	D32	|SUM(S!#REF!)+N("t31")
+tb_ins_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+tb_ins_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+tb_ins_inside	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+tb_ins_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+tb_ins_inside	formula	T	D37	|SUM(nWB)+N("t36")
+tb_ins_inside	formula	T	D38	|S!nS+N("t37")
+tb_ins_inside	formula	T	D39	|nRel+N("t38")
+tb_ins_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+tb_ins_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+tb_ins_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+tb_ins_inside	formula	T	D43	|SUM(S!K30:K37)+N("t42")
+tb_ins_inside	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+tb_ins_inside	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+tb_ins_inside	formula	T	D46	|E!A1048576+N("t45")
+tb_ins_inside	formula	T	D47	|E!XFD1+N("t46")
+tb_ins_inside	formula	T	D48	|T!B7+N("t47")
+tb_ins_inside	formula	T	D49	|SUM(nOff)+N("t48")
+tb_ins_inside	formula	T	D50	|S!B7:B7+N("t49")
+tb_ins_inside	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+tb_ins_inside	hyperlink	T	D62	S!B7
+tb_ins_inside	cf_x14	T	D60	S!$B$7>0
+tb_ins_inside	dv_x14	T	D61	S!$B$5:$B$10
+tb_ins_inside	anchor	T	1:oneCellAnchor:	from:5,1
+tb_ins_inside	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+tb_ins_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+tb_ins_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+tb_ins_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+tb_ins_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+tb_ins_inside	formula	W	D6	|SUM(n3D)+N("w05")
+tb_ins_past	result	-	-	saved
+tb_ins_past	sheets	-	order	S,T,U,W,E
+tb_ins_past	name	book	n3D	S:U!$B$7
+tb_ins_past	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+tb_ins_past	name	book	nRel	S!B7
+tb_ins_past	name	S	nS	S!$B$7
+tb_ins_past	name	book	nT	T!$B$7
+tb_ins_past	name	book	nWB	S!$B$5:$B$10
+tb_ins_past	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+tb_ins_past	name	S	_xlnm.Print_Titles	S!$5:$5
+tb_ins_past	formula	S	N2	|B7+N("s01")
+tb_ins_past	formula	S	N3	|T!B7+N("s06")
+tb_ins_past	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+tb_ins_past	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+tb_ins_past	formula	S	G6	t=shared,si=0|
+tb_ins_past	formula	S	G7	t=shared,si=0|
+tb_ins_past	formula	S	N7	|B7+N("s02")
+tb_ins_past	formula	S	G8	t=shared,si=0|
+tb_ins_past	formula	S	N8	|N7+N("s05")
+tb_ins_past	formula	S	G9	t=shared,si=0|
+tb_ins_past	formula	S	N9	|E7+N("s09")
+tb_ins_past	formula	S	G10	t=shared,si=0|
+tb_ins_past	formula	S	N20	|SUM(B5:B10)+N("s03")
+tb_ins_past	formula	S	N21	|$B$7+N("s04")
+tb_ins_past	formula	S	N22	|SUM(B:B)+N("s07")
+tb_ins_past	formula	S	N23	|SUM(5:10)+N("s08")
+tb_ins_past	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+tb_ins_past	merge	S	-	B12:C13
+tb_ins_past	hyperlink	S	B15	S!B5
+tb_ins_past	cf	S	B5:B10	B5>$C$5
+tb_ins_past	cf	S	C5:H10	C5>$B$7
+tb_ins_past	dv	S	B5:B10	$C$5:$C$10
+tb_ins_past	table	S	Tb	J30:K36
+tb_ins_past	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+tb_ins_past	series	S	1	S!$B$5:$B$10
+tb_ins_past	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+tb_ins_past	series	S	2	S!$B$5:$B$10
+tb_ins_past	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+tb_ins_past	series	S	3	S!$B$5:$B$10
+tb_ins_past	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_past	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+tb_ins_past	note	S	-	E5
+tb_ins_past	note	S	-	B7
+tb_ins_past	formula	T	D2	|S!B7+N("t01")
+tb_ins_past	formula	T	D3	|S!$B$7+N("t02")
+tb_ins_past	formula	T	D4	|S!$B7+N("t03")
+tb_ins_past	formula	T	D5	|S!B$7+N("t04")
+tb_ins_past	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+tb_ins_past	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+tb_ins_past	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+tb_ins_past	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+tb_ins_past	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+tb_ins_past	formula	T	D11	|S!B5+N("t10")
+tb_ins_past	formula	T	D12	|S!B10+N("t11")
+tb_ins_past	formula	T	D13	|S!B11+N("t12")
+tb_ins_past	formula	T	D14	|S!B4+N("t13")
+tb_ins_past	formula	T	D15	|SUM(S!5:10)+N("t14")
+tb_ins_past	formula	T	D16	|SUM(S!7:7)+N("t15")
+tb_ins_past	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+tb_ins_past	formula	T	D18	|SUM(S!B:B)+N("t17")
+tb_ins_past	formula	T	D19	|SUM(S!C:H)+N("t18")
+tb_ins_past	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+tb_ins_past	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+tb_ins_past	formula	T	D22	|S!E5+N("t21")
+tb_ins_past	formula	T	D23	|S!C5+N("t22")
+tb_ins_past	formula	T	D24	|S!H5+N("t23")
+tb_ins_past	formula	T	D25	|S!I5+N("t24")
+tb_ins_past	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+tb_ins_past	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+tb_ins_past	formula	T	D28	|S!#REF!+N("t27")
+tb_ins_past	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+tb_ins_past	formula	T	D30	|S!XFD5+N("t29")
+tb_ins_past	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+tb_ins_past	formula	T	D32	|SUM(S!#REF!)+N("t31")
+tb_ins_past	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+tb_ins_past	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+tb_ins_past	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+tb_ins_past	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+tb_ins_past	formula	T	D37	|SUM(nWB)+N("t36")
+tb_ins_past	formula	T	D38	|S!nS+N("t37")
+tb_ins_past	formula	T	D39	|nRel+N("t38")
+tb_ins_past	formula	T	D40	|SUM(Tb[Val])+N("t39")
+tb_ins_past	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+tb_ins_past	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+tb_ins_past	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+tb_ins_past	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+tb_ins_past	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+tb_ins_past	formula	T	D46	|E!A1048576+N("t45")
+tb_ins_past	formula	T	D47	|E!XFD1+N("t46")
+tb_ins_past	formula	T	D48	|T!B7+N("t47")
+tb_ins_past	formula	T	D49	|SUM(nOff)+N("t48")
+tb_ins_past	formula	T	D50	|S!B7:B7+N("t49")
+tb_ins_past	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+tb_ins_past	hyperlink	T	D62	S!B7
+tb_ins_past	cf_x14	T	D60	S!$B$7>0
+tb_ins_past	dv_x14	T	D61	S!$B$5:$B$10
+tb_ins_past	anchor	T	1:oneCellAnchor:	from:5,1
+tb_ins_past	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+tb_ins_past	formula	W	D2	|SUM(S:U!B7)+N("w01")
+tb_ins_past	formula	W	D3	|SUM(T:W!B7)+N("w02")
+tb_ins_past	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+tb_ins_past	formula	W	D5	|SUM(S:W!B7)+N("w04")
+tb_ins_past	formula	W	D6	|SUM(n3D)+N("w05")
+tb_del_inside	result	-	-	saved
+tb_del_inside	sheets	-	order	S,T,U,W,E
+tb_del_inside	name	book	n3D	S:U!$B$7
+tb_del_inside	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+tb_del_inside	name	book	nRel	S!B7
+tb_del_inside	name	S	nS	S!$B$7
+tb_del_inside	name	book	nT	T!$B$7
+tb_del_inside	name	book	nWB	S!$B$5:$B$10
+tb_del_inside	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+tb_del_inside	name	S	_xlnm.Print_Titles	S!$5:$5
+tb_del_inside	formula	S	N2	|B7+N("s01")
+tb_del_inside	formula	S	N3	|T!B7+N("s06")
+tb_del_inside	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+tb_del_inside	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+tb_del_inside	formula	S	G6	t=shared,si=0|
+tb_del_inside	formula	S	G7	t=shared,si=0|
+tb_del_inside	formula	S	N7	|B7+N("s02")
+tb_del_inside	formula	S	G8	t=shared,si=0|
+tb_del_inside	formula	S	N8	|N7+N("s05")
+tb_del_inside	formula	S	G9	t=shared,si=0|
+tb_del_inside	formula	S	N9	|E7+N("s09")
+tb_del_inside	formula	S	G10	t=shared,si=0|
+tb_del_inside	formula	S	N20	|SUM(B5:B10)+N("s03")
+tb_del_inside	formula	S	N21	|$B$7+N("s04")
+tb_del_inside	formula	S	N22	|SUM(B:B)+N("s07")
+tb_del_inside	formula	S	N23	|SUM(5:10)+N("s08")
+tb_del_inside	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+tb_del_inside	merge	S	-	B12:C13
+tb_del_inside	hyperlink	S	B15	S!B5
+tb_del_inside	cf	S	B5:B10	B5>$C$5
+tb_del_inside	cf	S	C5:H10	C5>$B$7
+tb_del_inside	dv	S	B5:B10	$C$5:$C$10
+tb_del_inside	table	S	Tb	J30:K35
+tb_del_inside	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+tb_del_inside	series	S	1	S!$B$5:$B$10
+tb_del_inside	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+tb_del_inside	series	S	2	S!$B$5:$B$10
+tb_del_inside	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+tb_del_inside	series	S	3	S!$B$5:$B$10
+tb_del_inside	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+tb_del_inside	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+tb_del_inside	note	S	-	E5
+tb_del_inside	note	S	-	B7
+tb_del_inside	formula	T	D2	|S!B7+N("t01")
+tb_del_inside	formula	T	D3	|S!$B$7+N("t02")
+tb_del_inside	formula	T	D4	|S!$B7+N("t03")
+tb_del_inside	formula	T	D5	|S!B$7+N("t04")
+tb_del_inside	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+tb_del_inside	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+tb_del_inside	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+tb_del_inside	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+tb_del_inside	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+tb_del_inside	formula	T	D11	|S!B5+N("t10")
+tb_del_inside	formula	T	D12	|S!B10+N("t11")
+tb_del_inside	formula	T	D13	|S!B11+N("t12")
+tb_del_inside	formula	T	D14	|S!B4+N("t13")
+tb_del_inside	formula	T	D15	|SUM(S!5:10)+N("t14")
+tb_del_inside	formula	T	D16	|SUM(S!7:7)+N("t15")
+tb_del_inside	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+tb_del_inside	formula	T	D18	|SUM(S!B:B)+N("t17")
+tb_del_inside	formula	T	D19	|SUM(S!C:H)+N("t18")
+tb_del_inside	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+tb_del_inside	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+tb_del_inside	formula	T	D22	|S!E5+N("t21")
+tb_del_inside	formula	T	D23	|S!C5+N("t22")
+tb_del_inside	formula	T	D24	|S!H5+N("t23")
+tb_del_inside	formula	T	D25	|S!I5+N("t24")
+tb_del_inside	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+tb_del_inside	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+tb_del_inside	formula	T	D28	|S!B1048575+N("t27")
+tb_del_inside	formula	T	D29	|SUM(S!B1048569:B1048576)+N("t28")
+tb_del_inside	formula	T	D30	|S!XFD5+N("t29")
+tb_del_inside	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+tb_del_inside	formula	T	D32	|SUM(S!B1048575:B1048576)+N("t31")
+tb_del_inside	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+tb_del_inside	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+tb_del_inside	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+tb_del_inside	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+tb_del_inside	formula	T	D37	|SUM(nWB)+N("t36")
+tb_del_inside	formula	T	D38	|S!nS+N("t37")
+tb_del_inside	formula	T	D39	|nRel+N("t38")
+tb_del_inside	formula	T	D40	|SUM(Tb[Val])+N("t39")
+tb_del_inside	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+tb_del_inside	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+tb_del_inside	formula	T	D43	|SUM(S!K30:K35)+N("t42")
+tb_del_inside	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+tb_del_inside	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+tb_del_inside	formula	T	D46	|E!A1048576+N("t45")
+tb_del_inside	formula	T	D47	|E!XFD1+N("t46")
+tb_del_inside	formula	T	D48	|T!B7+N("t47")
+tb_del_inside	formula	T	D49	|SUM(nOff)+N("t48")
+tb_del_inside	formula	T	D50	|S!B7:B7+N("t49")
+tb_del_inside	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+tb_del_inside	hyperlink	T	D62	S!B7
+tb_del_inside	cf_x14	T	D60	S!$B$7>0
+tb_del_inside	dv_x14	T	D61	S!$B$5:$B$10
+tb_del_inside	anchor	T	1:oneCellAnchor:	from:5,1
+tb_del_inside	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+tb_del_inside	formula	W	D2	|SUM(S:U!B7)+N("w01")
+tb_del_inside	formula	W	D3	|SUM(T:W!B7)+N("w02")
+tb_del_inside	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+tb_del_inside	formula	W	D5	|SUM(S:W!B7)+N("w04")
+tb_del_inside	formula	W	D6	|SUM(n3D)+N("w05")
+tb_del_header	result	-	-	refused 1004 Delete method of Range class failed
+tb_del_data	result	-	-	saved
+tb_del_data	sheets	-	order	S,T,U,W,E
+tb_del_data	name	book	n3D	S:U!$B$7
+tb_del_data	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+tb_del_data	name	book	nRel	S!B7
+tb_del_data	name	S	nS	S!$B$7
+tb_del_data	name	book	nT	T!$B$7
+tb_del_data	name	book	nWB	S!$B$5:$B$10
+tb_del_data	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+tb_del_data	name	S	_xlnm.Print_Titles	S!$5:$5
+tb_del_data	formula	S	N2	|B7+N("s01")
+tb_del_data	formula	S	N3	|T!B7+N("s06")
+tb_del_data	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+tb_del_data	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+tb_del_data	formula	S	G6	t=shared,si=0|
+tb_del_data	formula	S	G7	t=shared,si=0|
+tb_del_data	formula	S	N7	|B7+N("s02")
+tb_del_data	formula	S	G8	t=shared,si=0|
+tb_del_data	formula	S	N8	|N7+N("s05")
+tb_del_data	formula	S	G9	t=shared,si=0|
+tb_del_data	formula	S	N9	|E7+N("s09")
+tb_del_data	formula	S	G10	t=shared,si=0|
+tb_del_data	formula	S	N20	|SUM(B5:B10)+N("s03")
+tb_del_data	formula	S	N21	|$B$7+N("s04")
+tb_del_data	formula	S	N22	|SUM(B:B)+N("s07")
+tb_del_data	formula	S	N23	|SUM(5:10)+N("s08")
+tb_del_data	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+tb_del_data	merge	S	-	B12:C13
+tb_del_data	hyperlink	S	B15	S!B5
+tb_del_data	cf	S	B5:B10	B5>$C$5
+tb_del_data	cf	S	C5:H10	C5>$B$7
+tb_del_data	dv	S	B5:B10	$C$5:$C$10
+tb_del_data	table	S	Tb	J30:K31
+tb_del_data	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+tb_del_data	series	S	1	S!$B$5:$B$10
+tb_del_data	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+tb_del_data	series	S	2	S!$B$5:$B$10
+tb_del_data	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+tb_del_data	series	S	3	S!$B$5:$B$10
+tb_del_data	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+tb_del_data	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+tb_del_data	note	S	-	E5
+tb_del_data	note	S	-	B7
+tb_del_data	formula	T	D2	|S!B7+N("t01")
+tb_del_data	formula	T	D3	|S!$B$7+N("t02")
+tb_del_data	formula	T	D4	|S!$B7+N("t03")
+tb_del_data	formula	T	D5	|S!B$7+N("t04")
+tb_del_data	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+tb_del_data	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+tb_del_data	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+tb_del_data	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+tb_del_data	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+tb_del_data	formula	T	D11	|S!B5+N("t10")
+tb_del_data	formula	T	D12	|S!B10+N("t11")
+tb_del_data	formula	T	D13	|S!B11+N("t12")
+tb_del_data	formula	T	D14	|S!B4+N("t13")
+tb_del_data	formula	T	D15	|SUM(S!5:10)+N("t14")
+tb_del_data	formula	T	D16	|SUM(S!7:7)+N("t15")
+tb_del_data	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+tb_del_data	formula	T	D18	|SUM(S!B:B)+N("t17")
+tb_del_data	formula	T	D19	|SUM(S!C:H)+N("t18")
+tb_del_data	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+tb_del_data	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+tb_del_data	formula	T	D22	|S!E5+N("t21")
+tb_del_data	formula	T	D23	|S!C5+N("t22")
+tb_del_data	formula	T	D24	|S!H5+N("t23")
+tb_del_data	formula	T	D25	|S!I5+N("t24")
+tb_del_data	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+tb_del_data	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+tb_del_data	formula	T	D28	|S!B1048571+N("t27")
+tb_del_data	formula	T	D29	|SUM(S!B1048565:B1048576)+N("t28")
+tb_del_data	formula	T	D30	|S!XFD5+N("t29")
+tb_del_data	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+tb_del_data	formula	T	D32	|SUM(S!B1048571:B1048576)+N("t31")
+tb_del_data	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+tb_del_data	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+tb_del_data	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+tb_del_data	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+tb_del_data	formula	T	D37	|SUM(nWB)+N("t36")
+tb_del_data	formula	T	D38	|S!nS+N("t37")
+tb_del_data	formula	T	D39	|nRel+N("t38")
+tb_del_data	formula	T	D40	|SUM(Tb[Val])+N("t39")
+tb_del_data	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+tb_del_data	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+tb_del_data	formula	T	D43	|SUM(S!K30:K31)+N("t42")
+tb_del_data	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+tb_del_data	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+tb_del_data	formula	T	D46	|E!A1048576+N("t45")
+tb_del_data	formula	T	D47	|E!XFD1+N("t46")
+tb_del_data	formula	T	D48	|T!B7+N("t47")
+tb_del_data	formula	T	D49	|SUM(nOff)+N("t48")
+tb_del_data	formula	T	D50	|S!B7:B7+N("t49")
+tb_del_data	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+tb_del_data	hyperlink	T	D62	S!B7
+tb_del_data	cf_x14	T	D60	S!$B$7>0
+tb_del_data	dv_x14	T	D61	S!$B$5:$B$10
+tb_del_data	anchor	T	1:oneCellAnchor:	from:5,1
+tb_del_data	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+tb_del_data	formula	W	D2	|SUM(S:U!B7)+N("w01")
+tb_del_data	formula	W	D3	|SUM(T:W!B7)+N("w02")
+tb_del_data	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+tb_del_data	formula	W	D5	|SUM(S:W!B7)+N("w04")
+tb_del_data	formula	W	D6	|SUM(n3D)+N("w05")
+arr_ins_inside	result	-	-	refused 1004 You can't change part of an array.
+arr_del_inside	result	-	-	refused 1004 You can't change part of an array.
+arr_ins_first	result	-	-	saved
+arr_ins_first	sheets	-	order	S,T,U,W,E
+arr_ins_first	name	book	n3D	S:U!$B$7
+arr_ins_first	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+arr_ins_first	name	book	nRel	S!B7
+arr_ins_first	name	S	nS	S!$B$7
+arr_ins_first	name	book	nT	T!$B$7
+arr_ins_first	name	book	nWB	S!$B$5:$B$10
+arr_ins_first	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+arr_ins_first	name	S	_xlnm.Print_Titles	S!$5:$5
+arr_ins_first	formula	S	N2	|B7+N("s01")
+arr_ins_first	formula	S	N3	|T!B7+N("s06")
+arr_ins_first	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+arr_ins_first	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+arr_ins_first	formula	S	G6	t=shared,si=0|
+arr_ins_first	formula	S	G7	t=shared,si=0|
+arr_ins_first	formula	S	N7	|B7+N("s02")
+arr_ins_first	formula	S	G8	t=shared,si=0|
+arr_ins_first	formula	S	N8	|N7+N("s05")
+arr_ins_first	formula	S	G9	t=shared,si=0|
+arr_ins_first	formula	S	N9	|E7+N("s09")
+arr_ins_first	formula	S	G10	t=shared,si=0|
+arr_ins_first	formula	S	N20	|SUM(B5:B10)+N("s03")
+arr_ins_first	formula	S	N21	|$B$7+N("s04")
+arr_ins_first	formula	S	N22	|SUM(B:B)+N("s07")
+arr_ins_first	formula	S	N23	|SUM(5:10)+N("s08")
+arr_ins_first	formula	S	L26	t=array,ref=L26:L28|B26:B28*2+N("arr")
+arr_ins_first	merge	S	-	B12:C13
+arr_ins_first	hyperlink	S	B15	S!B5
+arr_ins_first	cf	S	B5:B10	B5>$C$5
+arr_ins_first	cf	S	C5:H10	C5>$B$7
+arr_ins_first	dv	S	B5:B10	$C$5:$C$10
+arr_ins_first	table	S	Tb	J31:K37
+arr_ins_first	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+arr_ins_first	series	S	1	S!$B$5:$B$10
+arr_ins_first	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+arr_ins_first	series	S	2	S!$B$5:$B$10
+arr_ins_first	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+arr_ins_first	series	S	3	S!$B$5:$B$10
+arr_ins_first	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+arr_ins_first	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+arr_ins_first	note	S	-	E5
+arr_ins_first	note	S	-	B7
+arr_ins_first	formula	T	D2	|S!B7+N("t01")
+arr_ins_first	formula	T	D3	|S!$B$7+N("t02")
+arr_ins_first	formula	T	D4	|S!$B7+N("t03")
+arr_ins_first	formula	T	D5	|S!B$7+N("t04")
+arr_ins_first	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+arr_ins_first	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+arr_ins_first	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+arr_ins_first	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+arr_ins_first	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+arr_ins_first	formula	T	D11	|S!B5+N("t10")
+arr_ins_first	formula	T	D12	|S!B10+N("t11")
+arr_ins_first	formula	T	D13	|S!B11+N("t12")
+arr_ins_first	formula	T	D14	|S!B4+N("t13")
+arr_ins_first	formula	T	D15	|SUM(S!5:10)+N("t14")
+arr_ins_first	formula	T	D16	|SUM(S!7:7)+N("t15")
+arr_ins_first	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+arr_ins_first	formula	T	D18	|SUM(S!B:B)+N("t17")
+arr_ins_first	formula	T	D19	|SUM(S!C:H)+N("t18")
+arr_ins_first	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+arr_ins_first	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+arr_ins_first	formula	T	D22	|S!E5+N("t21")
+arr_ins_first	formula	T	D23	|S!C5+N("t22")
+arr_ins_first	formula	T	D24	|S!H5+N("t23")
+arr_ins_first	formula	T	D25	|S!I5+N("t24")
+arr_ins_first	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+arr_ins_first	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+arr_ins_first	formula	T	D28	|S!#REF!+N("t27")
+arr_ins_first	formula	T	D29	|SUM(S!B1048571:B1048576)+N("t28")
+arr_ins_first	formula	T	D30	|S!XFD5+N("t29")
+arr_ins_first	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+arr_ins_first	formula	T	D32	|SUM(S!#REF!)+N("t31")
+arr_ins_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+arr_ins_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+arr_ins_first	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+arr_ins_first	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+arr_ins_first	formula	T	D37	|SUM(nWB)+N("t36")
+arr_ins_first	formula	T	D38	|S!nS+N("t37")
+arr_ins_first	formula	T	D39	|nRel+N("t38")
+arr_ins_first	formula	T	D40	|SUM(Tb[Val])+N("t39")
+arr_ins_first	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+arr_ins_first	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+arr_ins_first	formula	T	D43	|SUM(S!K31:K37)+N("t42")
+arr_ins_first	formula	T	D44	|SUM(S!L26:L28)+N("t43")
+arr_ins_first	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+arr_ins_first	formula	T	D46	|E!A1048576+N("t45")
+arr_ins_first	formula	T	D47	|E!XFD1+N("t46")
+arr_ins_first	formula	T	D48	|T!B7+N("t47")
+arr_ins_first	formula	T	D49	|SUM(nOff)+N("t48")
+arr_ins_first	formula	T	D50	|S!B7:B7+N("t49")
+arr_ins_first	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+arr_ins_first	hyperlink	T	D62	S!B7
+arr_ins_first	cf_x14	T	D60	S!$B$7>0
+arr_ins_first	dv_x14	T	D61	S!$B$5:$B$10
+arr_ins_first	anchor	T	1:oneCellAnchor:	from:5,1
+arr_ins_first	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+arr_ins_first	formula	W	D2	|SUM(S:U!B7)+N("w01")
+arr_ins_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+arr_ins_first	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+arr_ins_first	formula	W	D5	|SUM(S:W!B7)+N("w04")
+arr_ins_first	formula	W	D6	|SUM(n3D)+N("w05")
+arr_ins_cell	result	-	-	refused 1004 You can't change part of an array.
+arr_del_all	result	-	-	saved
+arr_del_all	sheets	-	order	S,T,U,W,E
+arr_del_all	name	book	n3D	S:U!$B$7
+arr_del_all	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+arr_del_all	name	book	nRel	S!B7
+arr_del_all	name	S	nS	S!$B$7
+arr_del_all	name	book	nT	T!$B$7
+arr_del_all	name	book	nWB	S!$B$5:$B$10
+arr_del_all	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+arr_del_all	name	S	_xlnm.Print_Titles	S!$5:$5
+arr_del_all	formula	S	N2	|B7+N("s01")
+arr_del_all	formula	S	N3	|T!B7+N("s06")
+arr_del_all	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+arr_del_all	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+arr_del_all	formula	S	G6	t=shared,si=0|
+arr_del_all	formula	S	G7	t=shared,si=0|
+arr_del_all	formula	S	N7	|B7+N("s02")
+arr_del_all	formula	S	G8	t=shared,si=0|
+arr_del_all	formula	S	N8	|N7+N("s05")
+arr_del_all	formula	S	G9	t=shared,si=0|
+arr_del_all	formula	S	N9	|E7+N("s09")
+arr_del_all	formula	S	G10	t=shared,si=0|
+arr_del_all	formula	S	N20	|SUM(B5:B10)+N("s03")
+arr_del_all	formula	S	N21	|$B$7+N("s04")
+arr_del_all	formula	S	N22	|SUM(B:B)+N("s07")
+arr_del_all	formula	S	N23	|SUM(5:10)+N("s08")
+arr_del_all	merge	S	-	B12:C13
+arr_del_all	hyperlink	S	B15	S!B5
+arr_del_all	cf	S	B5:B10	B5>$C$5
+arr_del_all	cf	S	C5:H10	C5>$B$7
+arr_del_all	dv	S	B5:B10	$C$5:$C$10
+arr_del_all	table	S	Tb	J27:K33
+arr_del_all	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+arr_del_all	series	S	1	S!$B$5:$B$10
+arr_del_all	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+arr_del_all	series	S	2	S!$B$5:$B$10
+arr_del_all	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+arr_del_all	series	S	3	S!$B$5:$B$10
+arr_del_all	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+arr_del_all	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+arr_del_all	note	S	-	E5
+arr_del_all	note	S	-	B7
+arr_del_all	formula	T	D2	|S!B7+N("t01")
+arr_del_all	formula	T	D3	|S!$B$7+N("t02")
+arr_del_all	formula	T	D4	|S!$B7+N("t03")
+arr_del_all	formula	T	D5	|S!B$7+N("t04")
+arr_del_all	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+arr_del_all	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+arr_del_all	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+arr_del_all	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+arr_del_all	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+arr_del_all	formula	T	D11	|S!B5+N("t10")
+arr_del_all	formula	T	D12	|S!B10+N("t11")
+arr_del_all	formula	T	D13	|S!B11+N("t12")
+arr_del_all	formula	T	D14	|S!B4+N("t13")
+arr_del_all	formula	T	D15	|SUM(S!5:10)+N("t14")
+arr_del_all	formula	T	D16	|SUM(S!7:7)+N("t15")
+arr_del_all	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+arr_del_all	formula	T	D18	|SUM(S!B:B)+N("t17")
+arr_del_all	formula	T	D19	|SUM(S!C:H)+N("t18")
+arr_del_all	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+arr_del_all	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+arr_del_all	formula	T	D22	|S!E5+N("t21")
+arr_del_all	formula	T	D23	|S!C5+N("t22")
+arr_del_all	formula	T	D24	|S!H5+N("t23")
+arr_del_all	formula	T	D25	|S!I5+N("t24")
+arr_del_all	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+arr_del_all	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+arr_del_all	formula	T	D28	|S!B1048573+N("t27")
+arr_del_all	formula	T	D29	|SUM(S!B1048567:B1048576)+N("t28")
+arr_del_all	formula	T	D30	|S!XFD5+N("t29")
+arr_del_all	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+arr_del_all	formula	T	D32	|SUM(S!B1048573:B1048576)+N("t31")
+arr_del_all	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+arr_del_all	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+arr_del_all	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+arr_del_all	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+arr_del_all	formula	T	D37	|SUM(nWB)+N("t36")
+arr_del_all	formula	T	D38	|S!nS+N("t37")
+arr_del_all	formula	T	D39	|nRel+N("t38")
+arr_del_all	formula	T	D40	|SUM(Tb[Val])+N("t39")
+arr_del_all	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+arr_del_all	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+arr_del_all	formula	T	D43	|SUM(S!K27:K33)+N("t42")
+arr_del_all	formula	T	D44	|SUM(S!#REF!)+N("t43")
+arr_del_all	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+arr_del_all	formula	T	D46	|E!A1048576+N("t45")
+arr_del_all	formula	T	D47	|E!XFD1+N("t46")
+arr_del_all	formula	T	D48	|T!B7+N("t47")
+arr_del_all	formula	T	D49	|SUM(nOff)+N("t48")
+arr_del_all	formula	T	D50	|S!B7:B7+N("t49")
+arr_del_all	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+arr_del_all	hyperlink	T	D62	S!B7
+arr_del_all	cf_x14	T	D60	S!$B$7>0
+arr_del_all	dv_x14	T	D61	S!$B$5:$B$10
+arr_del_all	anchor	T	1:oneCellAnchor:	from:5,1
+arr_del_all	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+arr_del_all	formula	W	D2	|SUM(S:U!B7)+N("w01")
+arr_del_all	formula	W	D3	|SUM(T:W!B7)+N("w02")
+arr_del_all	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+arr_del_all	formula	W	D5	|SUM(S:W!B7)+N("w04")
+arr_del_all	formula	W	D6	|SUM(n3D)+N("w05")
+edge_ins_row	result	-	-	refused 1004 Microsoft Excel can't insert new cells because it would push non-empty cells off the end of the worksheet. These non-empty cells might appear empty but have blank values, some formatting, or a formula. Delete enough rows or columns to make room for what you want to insert and then try again.
+edge_ins_col	result	-	-	refused 1004 Microsoft Excel can't insert new cells because it would push non-empty cells off the end of the worksheet. These non-empty cells might appear empty but have blank values, some formatting, or a formula. Delete enough rows or columns to make room for what you want to insert and then try again.
+ren_space	result	-	-	saved
+ren_space	sheets	-	order	New Name,T,U,W,E
+ren_space	name	book	n3D	'New Name:U'!$B$7
+ren_space	name	book	nOff	OFFSET('New Name'!$B$5,0,0,6,1)
+ren_space	name	book	nRel	'New Name'!B7
+ren_space	name	New Name	nS	'New Name'!$B$7
+ren_space	name	book	nT	T!$B$7
+ren_space	name	book	nWB	'New Name'!$B$5:$B$10
+ren_space	name	New Name	_xlnm.Print_Area	'New Name'!$B$5:$H$10
+ren_space	name	New Name	_xlnm.Print_Titles	'New Name'!$5:$5
+ren_space	formula	New Name	N2	|B7+N("s01")
+ren_space	formula	New Name	N3	|T!B7+N("s06")
+ren_space	formula	New Name	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_space	formula	New Name	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_space	formula	New Name	G6	t=shared,si=0|
+ren_space	formula	New Name	G7	t=shared,si=0|
+ren_space	formula	New Name	N7	|B7+N("s02")
+ren_space	formula	New Name	G8	t=shared,si=0|
+ren_space	formula	New Name	N8	|N7+N("s05")
+ren_space	formula	New Name	G9	t=shared,si=0|
+ren_space	formula	New Name	N9	|E7+N("s09")
+ren_space	formula	New Name	G10	t=shared,si=0|
+ren_space	formula	New Name	N20	|SUM(B5:B10)+N("s03")
+ren_space	formula	New Name	N21	|$B$7+N("s04")
+ren_space	formula	New Name	N22	|SUM(B:B)+N("s07")
+ren_space	formula	New Name	N23	|SUM(5:10)+N("s08")
+ren_space	formula	New Name	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_space	merge	New Name	-	B12:C13
+ren_space	hyperlink	New Name	B15	S!B5
+ren_space	cf	New Name	B5:B10	B5>$C$5
+ren_space	cf	New Name	C5:H10	C5>$B$7
+ren_space	dv	New Name	B5:B10	$C$5:$C$10
+ren_space	table	New Name	Tb	J30:K36
+ren_space	anchor	New Name	1:twoCellAnchor:	from:15,5 to:18,11
+ren_space	series	New Name	1	'New Name'!$B$5:$B$10
+ren_space	anchor	New Name	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_space	series	New Name	2	'New Name'!$B$5:$B$10
+ren_space	anchor	New Name	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_space	series	New Name	3	'New Name'!$B$5:$B$10
+ren_space	note_vml	New Name	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_space	note_vml	New Name	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_space	note	New Name	-	E5
+ren_space	note	New Name	-	B7
+ren_space	formula	T	D2	|'New Name'!B7+N("t01")
+ren_space	formula	T	D3	|'New Name'!$B$7+N("t02")
+ren_space	formula	T	D4	|'New Name'!$B7+N("t03")
+ren_space	formula	T	D5	|'New Name'!B$7+N("t04")
+ren_space	formula	T	D6	|SUM('New Name'!B5:B10)+N("t05")
+ren_space	formula	T	D7	|SUM('New Name'!$B$5:$B$10)+N("t06")
+ren_space	formula	T	D8	|SUM('New Name'!B1:B4)+N("t07")
+ren_space	formula	T	D9	|SUM('New Name'!B12:B20)+N("t08")
+ren_space	formula	T	D10	|SUM('New Name'!B3:B12)+N("t09")
+ren_space	formula	T	D11	|'New Name'!B5+N("t10")
+ren_space	formula	T	D12	|'New Name'!B10+N("t11")
+ren_space	formula	T	D13	|'New Name'!B11+N("t12")
+ren_space	formula	T	D14	|'New Name'!B4+N("t13")
+ren_space	formula	T	D15	|SUM('New Name'!5:10)+N("t14")
+ren_space	formula	T	D16	|SUM('New Name'!7:7)+N("t15")
+ren_space	formula	T	D17	|SUM('New Name'!$5:$5)+N("t16")
+ren_space	formula	T	D18	|SUM('New Name'!B:B)+N("t17")
+ren_space	formula	T	D19	|SUM('New Name'!C:H)+N("t18")
+ren_space	formula	T	D20	|SUM('New Name'!$E:$E)+N("t19")
+ren_space	formula	T	D21	|SUM('New Name'!C5:H5)+N("t20")
+ren_space	formula	T	D22	|'New Name'!E5+N("t21")
+ren_space	formula	T	D23	|'New Name'!C5+N("t22")
+ren_space	formula	T	D24	|'New Name'!H5+N("t23")
+ren_space	formula	T	D25	|'New Name'!I5+N("t24")
+ren_space	formula	T	D26	|SUM('New Name'!C5:H10)+N("t25")
+ren_space	formula	T	D27	|SUM('New Name'!B5:H10)+N("t26")
+ren_space	formula	T	D28	|'New Name'!B1048576+N("t27")
+ren_space	formula	T	D29	|SUM('New Name'!B1048570:B1048576)+N("t28")
+ren_space	formula	T	D30	|'New Name'!XFD5+N("t29")
+ren_space	formula	T	D31	|SUM('New Name'!XFA5:XFD5)+N("t30")
+ren_space	formula	T	D32	|SUM('New Name'!B1048576:B1048576)+N("t31")
+ren_space	formula	T	D33	|SUM(_xlfn.ANCHORARRAY('New Name'!F5))+N("t32")
+ren_space	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_space	formula	T	D35	|OFFSET('New Name'!B7,1,0)+N("t34")
+ren_space	formula	T	D36	|SUM(OFFSET('New Name'!B5,2,0,3,1))+N("t35")
+ren_space	formula	T	D37	|SUM(nWB)+N("t36")
+ren_space	formula	T	D38	|'New Name'!nS+N("t37")
+ren_space	formula	T	D39	|nRel+N("t38")
+ren_space	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_space	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_space	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_space	formula	T	D43	|SUM('New Name'!K30:K36)+N("t42")
+ren_space	formula	T	D44	|SUM('New Name'!L25:L27)+N("t43")
+ren_space	formula	T	D45	|SUM('New Name'!G5:G10)+N("t44")
+ren_space	formula	T	D46	|E!A1048576+N("t45")
+ren_space	formula	T	D47	|E!XFD1+N("t46")
+ren_space	formula	T	D48	|T!B7+N("t47")
+ren_space	formula	T	D49	|SUM(nOff)+N("t48")
+ren_space	formula	T	D50	|'New Name'!B7:B7+N("t49")
+ren_space	formula	T	D51	|SUM('New Name'!B7:C8)+N("t50")
+ren_space	hyperlink	T	D62	S!B7
+ren_space	cf_x14	T	D60	'New Name'!$B$7>0
+ren_space	dv_x14	T	D61	'New Name'!$B$5:$B$10
+ren_space	anchor	T	1:oneCellAnchor:	from:5,1
+ren_space	series	T	1	'New Name'!$C$5:$C$10|'New Name'!$B$5:$B$10
+ren_space	formula	W	D2	|SUM('New Name:U'!B7)+N("w01")
+ren_space	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_space	formula	W	D4	|SUM('New Name:U'!B5:B10)+N("w03")
+ren_space	formula	W	D5	|SUM('New Name:W'!B7)+N("w04")
+ren_space	formula	W	D6	|SUM(n3D)+N("w05")
+ren_apostrophe	result	-	-	saved
+ren_apostrophe	sheets	-	order	O'Brien,T,U,W,E
+ren_apostrophe	name	book	n3D	'O''Brien:U'!$B$7
+ren_apostrophe	name	book	nOff	OFFSET('O''Brien'!$B$5,0,0,6,1)
+ren_apostrophe	name	book	nRel	'O''Brien'!B7
+ren_apostrophe	name	O'Brien	nS	'O''Brien'!$B$7
+ren_apostrophe	name	book	nT	T!$B$7
+ren_apostrophe	name	book	nWB	'O''Brien'!$B$5:$B$10
+ren_apostrophe	name	O'Brien	_xlnm.Print_Area	'O''Brien'!$B$5:$H$10
+ren_apostrophe	name	O'Brien	_xlnm.Print_Titles	'O''Brien'!$5:$5
+ren_apostrophe	formula	O'Brien	N2	|B7+N("s01")
+ren_apostrophe	formula	O'Brien	N3	|T!B7+N("s06")
+ren_apostrophe	formula	O'Brien	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_apostrophe	formula	O'Brien	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_apostrophe	formula	O'Brien	G6	t=shared,si=0|
+ren_apostrophe	formula	O'Brien	G7	t=shared,si=0|
+ren_apostrophe	formula	O'Brien	N7	|B7+N("s02")
+ren_apostrophe	formula	O'Brien	G8	t=shared,si=0|
+ren_apostrophe	formula	O'Brien	N8	|N7+N("s05")
+ren_apostrophe	formula	O'Brien	G9	t=shared,si=0|
+ren_apostrophe	formula	O'Brien	N9	|E7+N("s09")
+ren_apostrophe	formula	O'Brien	G10	t=shared,si=0|
+ren_apostrophe	formula	O'Brien	N20	|SUM(B5:B10)+N("s03")
+ren_apostrophe	formula	O'Brien	N21	|$B$7+N("s04")
+ren_apostrophe	formula	O'Brien	N22	|SUM(B:B)+N("s07")
+ren_apostrophe	formula	O'Brien	N23	|SUM(5:10)+N("s08")
+ren_apostrophe	formula	O'Brien	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_apostrophe	merge	O'Brien	-	B12:C13
+ren_apostrophe	hyperlink	O'Brien	B15	S!B5
+ren_apostrophe	cf	O'Brien	B5:B10	B5>$C$5
+ren_apostrophe	cf	O'Brien	C5:H10	C5>$B$7
+ren_apostrophe	dv	O'Brien	B5:B10	$C$5:$C$10
+ren_apostrophe	table	O'Brien	Tb	J30:K36
+ren_apostrophe	anchor	O'Brien	1:twoCellAnchor:	from:15,5 to:18,11
+ren_apostrophe	series	O'Brien	1	'O''Brien'!$B$5:$B$10
+ren_apostrophe	anchor	O'Brien	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_apostrophe	series	O'Brien	2	'O''Brien'!$B$5:$B$10
+ren_apostrophe	anchor	O'Brien	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_apostrophe	series	O'Brien	3	'O''Brien'!$B$5:$B$10
+ren_apostrophe	note_vml	O'Brien	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_apostrophe	note_vml	O'Brien	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_apostrophe	note	O'Brien	-	E5
+ren_apostrophe	note	O'Brien	-	B7
+ren_apostrophe	formula	T	D2	|'O''Brien'!B7+N("t01")
+ren_apostrophe	formula	T	D3	|'O''Brien'!$B$7+N("t02")
+ren_apostrophe	formula	T	D4	|'O''Brien'!$B7+N("t03")
+ren_apostrophe	formula	T	D5	|'O''Brien'!B$7+N("t04")
+ren_apostrophe	formula	T	D6	|SUM('O''Brien'!B5:B10)+N("t05")
+ren_apostrophe	formula	T	D7	|SUM('O''Brien'!$B$5:$B$10)+N("t06")
+ren_apostrophe	formula	T	D8	|SUM('O''Brien'!B1:B4)+N("t07")
+ren_apostrophe	formula	T	D9	|SUM('O''Brien'!B12:B20)+N("t08")
+ren_apostrophe	formula	T	D10	|SUM('O''Brien'!B3:B12)+N("t09")
+ren_apostrophe	formula	T	D11	|'O''Brien'!B5+N("t10")
+ren_apostrophe	formula	T	D12	|'O''Brien'!B10+N("t11")
+ren_apostrophe	formula	T	D13	|'O''Brien'!B11+N("t12")
+ren_apostrophe	formula	T	D14	|'O''Brien'!B4+N("t13")
+ren_apostrophe	formula	T	D15	|SUM('O''Brien'!5:10)+N("t14")
+ren_apostrophe	formula	T	D16	|SUM('O''Brien'!7:7)+N("t15")
+ren_apostrophe	formula	T	D17	|SUM('O''Brien'!$5:$5)+N("t16")
+ren_apostrophe	formula	T	D18	|SUM('O''Brien'!B:B)+N("t17")
+ren_apostrophe	formula	T	D19	|SUM('O''Brien'!C:H)+N("t18")
+ren_apostrophe	formula	T	D20	|SUM('O''Brien'!$E:$E)+N("t19")
+ren_apostrophe	formula	T	D21	|SUM('O''Brien'!C5:H5)+N("t20")
+ren_apostrophe	formula	T	D22	|'O''Brien'!E5+N("t21")
+ren_apostrophe	formula	T	D23	|'O''Brien'!C5+N("t22")
+ren_apostrophe	formula	T	D24	|'O''Brien'!H5+N("t23")
+ren_apostrophe	formula	T	D25	|'O''Brien'!I5+N("t24")
+ren_apostrophe	formula	T	D26	|SUM('O''Brien'!C5:H10)+N("t25")
+ren_apostrophe	formula	T	D27	|SUM('O''Brien'!B5:H10)+N("t26")
+ren_apostrophe	formula	T	D28	|'O''Brien'!B1048576+N("t27")
+ren_apostrophe	formula	T	D29	|SUM('O''Brien'!B1048570:B1048576)+N("t28")
+ren_apostrophe	formula	T	D30	|'O''Brien'!XFD5+N("t29")
+ren_apostrophe	formula	T	D31	|SUM('O''Brien'!XFA5:XFD5)+N("t30")
+ren_apostrophe	formula	T	D32	|SUM('O''Brien'!B1048576:B1048576)+N("t31")
+ren_apostrophe	formula	T	D33	|SUM(_xlfn.ANCHORARRAY('O''Brien'!F5))+N("t32")
+ren_apostrophe	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_apostrophe	formula	T	D35	|OFFSET('O''Brien'!B7,1,0)+N("t34")
+ren_apostrophe	formula	T	D36	|SUM(OFFSET('O''Brien'!B5,2,0,3,1))+N("t35")
+ren_apostrophe	formula	T	D37	|SUM(nWB)+N("t36")
+ren_apostrophe	formula	T	D38	|'O''Brien'!nS+N("t37")
+ren_apostrophe	formula	T	D39	|nRel+N("t38")
+ren_apostrophe	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_apostrophe	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_apostrophe	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_apostrophe	formula	T	D43	|SUM('O''Brien'!K30:K36)+N("t42")
+ren_apostrophe	formula	T	D44	|SUM('O''Brien'!L25:L27)+N("t43")
+ren_apostrophe	formula	T	D45	|SUM('O''Brien'!G5:G10)+N("t44")
+ren_apostrophe	formula	T	D46	|E!A1048576+N("t45")
+ren_apostrophe	formula	T	D47	|E!XFD1+N("t46")
+ren_apostrophe	formula	T	D48	|T!B7+N("t47")
+ren_apostrophe	formula	T	D49	|SUM(nOff)+N("t48")
+ren_apostrophe	formula	T	D50	|'O''Brien'!B7:B7+N("t49")
+ren_apostrophe	formula	T	D51	|SUM('O''Brien'!B7:C8)+N("t50")
+ren_apostrophe	hyperlink	T	D62	S!B7
+ren_apostrophe	cf_x14	T	D60	'O''Brien'!$B$7>0
+ren_apostrophe	dv_x14	T	D61	'O''Brien'!$B$5:$B$10
+ren_apostrophe	anchor	T	1:oneCellAnchor:	from:5,1
+ren_apostrophe	series	T	1	'O''Brien'!$C$5:$C$10|'O''Brien'!$B$5:$B$10
+ren_apostrophe	formula	W	D2	|SUM('O''Brien:U'!B7)+N("w01")
+ren_apostrophe	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_apostrophe	formula	W	D4	|SUM('O''Brien:U'!B5:B10)+N("w03")
+ren_apostrophe	formula	W	D5	|SUM('O''Brien:W'!B7)+N("w04")
+ren_apostrophe	formula	W	D6	|SUM(n3D)+N("w05")
+ren_digits	result	-	-	saved
+ren_digits	sheets	-	order	2024,T,U,W,E
+ren_digits	name	book	n3D	'2024:U'!$B$7
+ren_digits	name	book	nOff	OFFSET('2024'!$B$5,0,0,6,1)
+ren_digits	name	book	nRel	'2024'!B7
+ren_digits	name	2024	nS	'2024'!$B$7
+ren_digits	name	book	nT	T!$B$7
+ren_digits	name	book	nWB	'2024'!$B$5:$B$10
+ren_digits	name	2024	_xlnm.Print_Area	'2024'!$B$5:$H$10
+ren_digits	name	2024	_xlnm.Print_Titles	'2024'!$5:$5
+ren_digits	formula	2024	N2	|B7+N("s01")
+ren_digits	formula	2024	N3	|T!B7+N("s06")
+ren_digits	formula	2024	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_digits	formula	2024	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_digits	formula	2024	G6	t=shared,si=0|
+ren_digits	formula	2024	G7	t=shared,si=0|
+ren_digits	formula	2024	N7	|B7+N("s02")
+ren_digits	formula	2024	G8	t=shared,si=0|
+ren_digits	formula	2024	N8	|N7+N("s05")
+ren_digits	formula	2024	G9	t=shared,si=0|
+ren_digits	formula	2024	N9	|E7+N("s09")
+ren_digits	formula	2024	G10	t=shared,si=0|
+ren_digits	formula	2024	N20	|SUM(B5:B10)+N("s03")
+ren_digits	formula	2024	N21	|$B$7+N("s04")
+ren_digits	formula	2024	N22	|SUM(B:B)+N("s07")
+ren_digits	formula	2024	N23	|SUM(5:10)+N("s08")
+ren_digits	formula	2024	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_digits	merge	2024	-	B12:C13
+ren_digits	hyperlink	2024	B15	S!B5
+ren_digits	cf	2024	B5:B10	B5>$C$5
+ren_digits	cf	2024	C5:H10	C5>$B$7
+ren_digits	dv	2024	B5:B10	$C$5:$C$10
+ren_digits	table	2024	Tb	J30:K36
+ren_digits	anchor	2024	1:twoCellAnchor:	from:15,5 to:18,11
+ren_digits	series	2024	1	'2024'!$B$5:$B$10
+ren_digits	anchor	2024	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_digits	series	2024	2	'2024'!$B$5:$B$10
+ren_digits	anchor	2024	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_digits	series	2024	3	'2024'!$B$5:$B$10
+ren_digits	note_vml	2024	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_digits	note_vml	2024	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_digits	note	2024	-	E5
+ren_digits	note	2024	-	B7
+ren_digits	formula	T	D2	|'2024'!B7+N("t01")
+ren_digits	formula	T	D3	|'2024'!$B$7+N("t02")
+ren_digits	formula	T	D4	|'2024'!$B7+N("t03")
+ren_digits	formula	T	D5	|'2024'!B$7+N("t04")
+ren_digits	formula	T	D6	|SUM('2024'!B5:B10)+N("t05")
+ren_digits	formula	T	D7	|SUM('2024'!$B$5:$B$10)+N("t06")
+ren_digits	formula	T	D8	|SUM('2024'!B1:B4)+N("t07")
+ren_digits	formula	T	D9	|SUM('2024'!B12:B20)+N("t08")
+ren_digits	formula	T	D10	|SUM('2024'!B3:B12)+N("t09")
+ren_digits	formula	T	D11	|'2024'!B5+N("t10")
+ren_digits	formula	T	D12	|'2024'!B10+N("t11")
+ren_digits	formula	T	D13	|'2024'!B11+N("t12")
+ren_digits	formula	T	D14	|'2024'!B4+N("t13")
+ren_digits	formula	T	D15	|SUM('2024'!5:10)+N("t14")
+ren_digits	formula	T	D16	|SUM('2024'!7:7)+N("t15")
+ren_digits	formula	T	D17	|SUM('2024'!$5:$5)+N("t16")
+ren_digits	formula	T	D18	|SUM('2024'!B:B)+N("t17")
+ren_digits	formula	T	D19	|SUM('2024'!C:H)+N("t18")
+ren_digits	formula	T	D20	|SUM('2024'!$E:$E)+N("t19")
+ren_digits	formula	T	D21	|SUM('2024'!C5:H5)+N("t20")
+ren_digits	formula	T	D22	|'2024'!E5+N("t21")
+ren_digits	formula	T	D23	|'2024'!C5+N("t22")
+ren_digits	formula	T	D24	|'2024'!H5+N("t23")
+ren_digits	formula	T	D25	|'2024'!I5+N("t24")
+ren_digits	formula	T	D26	|SUM('2024'!C5:H10)+N("t25")
+ren_digits	formula	T	D27	|SUM('2024'!B5:H10)+N("t26")
+ren_digits	formula	T	D28	|'2024'!B1048576+N("t27")
+ren_digits	formula	T	D29	|SUM('2024'!B1048570:B1048576)+N("t28")
+ren_digits	formula	T	D30	|'2024'!XFD5+N("t29")
+ren_digits	formula	T	D31	|SUM('2024'!XFA5:XFD5)+N("t30")
+ren_digits	formula	T	D32	|SUM('2024'!B1048576:B1048576)+N("t31")
+ren_digits	formula	T	D33	|SUM(_xlfn.ANCHORARRAY('2024'!F5))+N("t32")
+ren_digits	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_digits	formula	T	D35	|OFFSET('2024'!B7,1,0)+N("t34")
+ren_digits	formula	T	D36	|SUM(OFFSET('2024'!B5,2,0,3,1))+N("t35")
+ren_digits	formula	T	D37	|SUM(nWB)+N("t36")
+ren_digits	formula	T	D38	|'2024'!nS+N("t37")
+ren_digits	formula	T	D39	|nRel+N("t38")
+ren_digits	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_digits	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_digits	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_digits	formula	T	D43	|SUM('2024'!K30:K36)+N("t42")
+ren_digits	formula	T	D44	|SUM('2024'!L25:L27)+N("t43")
+ren_digits	formula	T	D45	|SUM('2024'!G5:G10)+N("t44")
+ren_digits	formula	T	D46	|E!A1048576+N("t45")
+ren_digits	formula	T	D47	|E!XFD1+N("t46")
+ren_digits	formula	T	D48	|T!B7+N("t47")
+ren_digits	formula	T	D49	|SUM(nOff)+N("t48")
+ren_digits	formula	T	D50	|'2024'!B7:B7+N("t49")
+ren_digits	formula	T	D51	|SUM('2024'!B7:C8)+N("t50")
+ren_digits	hyperlink	T	D62	S!B7
+ren_digits	cf_x14	T	D60	'2024'!$B$7>0
+ren_digits	dv_x14	T	D61	'2024'!$B$5:$B$10
+ren_digits	anchor	T	1:oneCellAnchor:	from:5,1
+ren_digits	series	T	1	'2024'!$C$5:$C$10|'2024'!$B$5:$B$10
+ren_digits	formula	W	D2	|SUM('2024:U'!B7)+N("w01")
+ren_digits	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_digits	formula	W	D4	|SUM('2024:U'!B5:B10)+N("w03")
+ren_digits	formula	W	D5	|SUM('2024:W'!B7)+N("w04")
+ren_digits	formula	W	D6	|SUM(n3D)+N("w05")
+ren_cell	result	-	-	saved
+ren_cell	sheets	-	order	A1,T,U,W,E
+ren_cell	name	book	n3D	'A1:U'!$B$7
+ren_cell	name	book	nOff	OFFSET('A1'!$B$5,0,0,6,1)
+ren_cell	name	book	nRel	'A1'!B7
+ren_cell	name	A1	nS	'A1'!$B$7
+ren_cell	name	book	nT	T!$B$7
+ren_cell	name	book	nWB	'A1'!$B$5:$B$10
+ren_cell	name	A1	_xlnm.Print_Area	'A1'!$B$5:$H$10
+ren_cell	name	A1	_xlnm.Print_Titles	'A1'!$5:$5
+ren_cell	formula	A1	N2	|B7+N("s01")
+ren_cell	formula	A1	N3	|T!B7+N("s06")
+ren_cell	formula	A1	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_cell	formula	A1	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_cell	formula	A1	G6	t=shared,si=0|
+ren_cell	formula	A1	G7	t=shared,si=0|
+ren_cell	formula	A1	N7	|B7+N("s02")
+ren_cell	formula	A1	G8	t=shared,si=0|
+ren_cell	formula	A1	N8	|N7+N("s05")
+ren_cell	formula	A1	G9	t=shared,si=0|
+ren_cell	formula	A1	N9	|E7+N("s09")
+ren_cell	formula	A1	G10	t=shared,si=0|
+ren_cell	formula	A1	N20	|SUM(B5:B10)+N("s03")
+ren_cell	formula	A1	N21	|$B$7+N("s04")
+ren_cell	formula	A1	N22	|SUM(B:B)+N("s07")
+ren_cell	formula	A1	N23	|SUM(5:10)+N("s08")
+ren_cell	formula	A1	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_cell	merge	A1	-	B12:C13
+ren_cell	hyperlink	A1	B15	S!B5
+ren_cell	cf	A1	B5:B10	B5>$C$5
+ren_cell	cf	A1	C5:H10	C5>$B$7
+ren_cell	dv	A1	B5:B10	$C$5:$C$10
+ren_cell	table	A1	Tb	J30:K36
+ren_cell	anchor	A1	1:twoCellAnchor:	from:15,5 to:18,11
+ren_cell	series	A1	1	'A1'!$B$5:$B$10
+ren_cell	anchor	A1	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_cell	series	A1	2	'A1'!$B$5:$B$10
+ren_cell	anchor	A1	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_cell	series	A1	3	'A1'!$B$5:$B$10
+ren_cell	note_vml	A1	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_cell	note_vml	A1	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_cell	note	A1	-	E5
+ren_cell	note	A1	-	B7
+ren_cell	formula	T	D2	|'A1'!B7+N("t01")
+ren_cell	formula	T	D3	|'A1'!$B$7+N("t02")
+ren_cell	formula	T	D4	|'A1'!$B7+N("t03")
+ren_cell	formula	T	D5	|'A1'!B$7+N("t04")
+ren_cell	formula	T	D6	|SUM('A1'!B5:B10)+N("t05")
+ren_cell	formula	T	D7	|SUM('A1'!$B$5:$B$10)+N("t06")
+ren_cell	formula	T	D8	|SUM('A1'!B1:B4)+N("t07")
+ren_cell	formula	T	D9	|SUM('A1'!B12:B20)+N("t08")
+ren_cell	formula	T	D10	|SUM('A1'!B3:B12)+N("t09")
+ren_cell	formula	T	D11	|'A1'!B5+N("t10")
+ren_cell	formula	T	D12	|'A1'!B10+N("t11")
+ren_cell	formula	T	D13	|'A1'!B11+N("t12")
+ren_cell	formula	T	D14	|'A1'!B4+N("t13")
+ren_cell	formula	T	D15	|SUM('A1'!5:10)+N("t14")
+ren_cell	formula	T	D16	|SUM('A1'!7:7)+N("t15")
+ren_cell	formula	T	D17	|SUM('A1'!$5:$5)+N("t16")
+ren_cell	formula	T	D18	|SUM('A1'!B:B)+N("t17")
+ren_cell	formula	T	D19	|SUM('A1'!C:H)+N("t18")
+ren_cell	formula	T	D20	|SUM('A1'!$E:$E)+N("t19")
+ren_cell	formula	T	D21	|SUM('A1'!C5:H5)+N("t20")
+ren_cell	formula	T	D22	|'A1'!E5+N("t21")
+ren_cell	formula	T	D23	|'A1'!C5+N("t22")
+ren_cell	formula	T	D24	|'A1'!H5+N("t23")
+ren_cell	formula	T	D25	|'A1'!I5+N("t24")
+ren_cell	formula	T	D26	|SUM('A1'!C5:H10)+N("t25")
+ren_cell	formula	T	D27	|SUM('A1'!B5:H10)+N("t26")
+ren_cell	formula	T	D28	|'A1'!B1048576+N("t27")
+ren_cell	formula	T	D29	|SUM('A1'!B1048570:B1048576)+N("t28")
+ren_cell	formula	T	D30	|'A1'!XFD5+N("t29")
+ren_cell	formula	T	D31	|SUM('A1'!XFA5:XFD5)+N("t30")
+ren_cell	formula	T	D32	|SUM('A1'!B1048576:B1048576)+N("t31")
+ren_cell	formula	T	D33	|SUM(_xlfn.ANCHORARRAY('A1'!F5))+N("t32")
+ren_cell	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_cell	formula	T	D35	|OFFSET('A1'!B7,1,0)+N("t34")
+ren_cell	formula	T	D36	|SUM(OFFSET('A1'!B5,2,0,3,1))+N("t35")
+ren_cell	formula	T	D37	|SUM(nWB)+N("t36")
+ren_cell	formula	T	D38	|'A1'!nS+N("t37")
+ren_cell	formula	T	D39	|nRel+N("t38")
+ren_cell	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_cell	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_cell	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_cell	formula	T	D43	|SUM('A1'!K30:K36)+N("t42")
+ren_cell	formula	T	D44	|SUM('A1'!L25:L27)+N("t43")
+ren_cell	formula	T	D45	|SUM('A1'!G5:G10)+N("t44")
+ren_cell	formula	T	D46	|E!A1048576+N("t45")
+ren_cell	formula	T	D47	|E!XFD1+N("t46")
+ren_cell	formula	T	D48	|T!B7+N("t47")
+ren_cell	formula	T	D49	|SUM(nOff)+N("t48")
+ren_cell	formula	T	D50	|'A1'!B7:B7+N("t49")
+ren_cell	formula	T	D51	|SUM('A1'!B7:C8)+N("t50")
+ren_cell	hyperlink	T	D62	S!B7
+ren_cell	cf_x14	T	D60	'A1'!$B$7>0
+ren_cell	dv_x14	T	D61	'A1'!$B$5:$B$10
+ren_cell	anchor	T	1:oneCellAnchor:	from:5,1
+ren_cell	series	T	1	'A1'!$C$5:$C$10|'A1'!$B$5:$B$10
+ren_cell	formula	W	D2	|SUM('A1:U'!B7)+N("w01")
+ren_cell	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_cell	formula	W	D4	|SUM('A1:U'!B5:B10)+N("w03")
+ren_cell	formula	W	D5	|SUM('A1:W'!B7)+N("w04")
+ren_cell	formula	W	D6	|SUM(n3D)+N("w05")
+ren_r1c1	result	-	-	saved
+ren_r1c1	sheets	-	order	R1C1,T,U,W,E
+ren_r1c1	name	book	n3D	'R1C1:U'!$B$7
+ren_r1c1	name	book	nOff	OFFSET('R1C1'!$B$5,0,0,6,1)
+ren_r1c1	name	book	nRel	'R1C1'!B7
+ren_r1c1	name	R1C1	nS	'R1C1'!$B$7
+ren_r1c1	name	book	nT	T!$B$7
+ren_r1c1	name	book	nWB	'R1C1'!$B$5:$B$10
+ren_r1c1	name	R1C1	_xlnm.Print_Area	'R1C1'!$B$5:$H$10
+ren_r1c1	name	R1C1	_xlnm.Print_Titles	'R1C1'!$5:$5
+ren_r1c1	formula	R1C1	N2	|B7+N("s01")
+ren_r1c1	formula	R1C1	N3	|T!B7+N("s06")
+ren_r1c1	formula	R1C1	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_r1c1	formula	R1C1	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_r1c1	formula	R1C1	G6	t=shared,si=0|
+ren_r1c1	formula	R1C1	G7	t=shared,si=0|
+ren_r1c1	formula	R1C1	N7	|B7+N("s02")
+ren_r1c1	formula	R1C1	G8	t=shared,si=0|
+ren_r1c1	formula	R1C1	N8	|N7+N("s05")
+ren_r1c1	formula	R1C1	G9	t=shared,si=0|
+ren_r1c1	formula	R1C1	N9	|E7+N("s09")
+ren_r1c1	formula	R1C1	G10	t=shared,si=0|
+ren_r1c1	formula	R1C1	N20	|SUM(B5:B10)+N("s03")
+ren_r1c1	formula	R1C1	N21	|$B$7+N("s04")
+ren_r1c1	formula	R1C1	N22	|SUM(B:B)+N("s07")
+ren_r1c1	formula	R1C1	N23	|SUM(5:10)+N("s08")
+ren_r1c1	formula	R1C1	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_r1c1	merge	R1C1	-	B12:C13
+ren_r1c1	hyperlink	R1C1	B15	S!B5
+ren_r1c1	cf	R1C1	B5:B10	B5>$C$5
+ren_r1c1	cf	R1C1	C5:H10	C5>$B$7
+ren_r1c1	dv	R1C1	B5:B10	$C$5:$C$10
+ren_r1c1	table	R1C1	Tb	J30:K36
+ren_r1c1	anchor	R1C1	1:twoCellAnchor:	from:15,5 to:18,11
+ren_r1c1	series	R1C1	1	'R1C1'!$B$5:$B$10
+ren_r1c1	anchor	R1C1	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_r1c1	series	R1C1	2	'R1C1'!$B$5:$B$10
+ren_r1c1	anchor	R1C1	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_r1c1	series	R1C1	3	'R1C1'!$B$5:$B$10
+ren_r1c1	note_vml	R1C1	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_r1c1	note_vml	R1C1	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_r1c1	note	R1C1	-	E5
+ren_r1c1	note	R1C1	-	B7
+ren_r1c1	formula	T	D2	|'R1C1'!B7+N("t01")
+ren_r1c1	formula	T	D3	|'R1C1'!$B$7+N("t02")
+ren_r1c1	formula	T	D4	|'R1C1'!$B7+N("t03")
+ren_r1c1	formula	T	D5	|'R1C1'!B$7+N("t04")
+ren_r1c1	formula	T	D6	|SUM('R1C1'!B5:B10)+N("t05")
+ren_r1c1	formula	T	D7	|SUM('R1C1'!$B$5:$B$10)+N("t06")
+ren_r1c1	formula	T	D8	|SUM('R1C1'!B1:B4)+N("t07")
+ren_r1c1	formula	T	D9	|SUM('R1C1'!B12:B20)+N("t08")
+ren_r1c1	formula	T	D10	|SUM('R1C1'!B3:B12)+N("t09")
+ren_r1c1	formula	T	D11	|'R1C1'!B5+N("t10")
+ren_r1c1	formula	T	D12	|'R1C1'!B10+N("t11")
+ren_r1c1	formula	T	D13	|'R1C1'!B11+N("t12")
+ren_r1c1	formula	T	D14	|'R1C1'!B4+N("t13")
+ren_r1c1	formula	T	D15	|SUM('R1C1'!5:10)+N("t14")
+ren_r1c1	formula	T	D16	|SUM('R1C1'!7:7)+N("t15")
+ren_r1c1	formula	T	D17	|SUM('R1C1'!$5:$5)+N("t16")
+ren_r1c1	formula	T	D18	|SUM('R1C1'!B:B)+N("t17")
+ren_r1c1	formula	T	D19	|SUM('R1C1'!C:H)+N("t18")
+ren_r1c1	formula	T	D20	|SUM('R1C1'!$E:$E)+N("t19")
+ren_r1c1	formula	T	D21	|SUM('R1C1'!C5:H5)+N("t20")
+ren_r1c1	formula	T	D22	|'R1C1'!E5+N("t21")
+ren_r1c1	formula	T	D23	|'R1C1'!C5+N("t22")
+ren_r1c1	formula	T	D24	|'R1C1'!H5+N("t23")
+ren_r1c1	formula	T	D25	|'R1C1'!I5+N("t24")
+ren_r1c1	formula	T	D26	|SUM('R1C1'!C5:H10)+N("t25")
+ren_r1c1	formula	T	D27	|SUM('R1C1'!B5:H10)+N("t26")
+ren_r1c1	formula	T	D28	|'R1C1'!B1048576+N("t27")
+ren_r1c1	formula	T	D29	|SUM('R1C1'!B1048570:B1048576)+N("t28")
+ren_r1c1	formula	T	D30	|'R1C1'!XFD5+N("t29")
+ren_r1c1	formula	T	D31	|SUM('R1C1'!XFA5:XFD5)+N("t30")
+ren_r1c1	formula	T	D32	|SUM('R1C1'!B1048576:B1048576)+N("t31")
+ren_r1c1	formula	T	D33	|SUM(_xlfn.ANCHORARRAY('R1C1'!F5))+N("t32")
+ren_r1c1	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_r1c1	formula	T	D35	|OFFSET('R1C1'!B7,1,0)+N("t34")
+ren_r1c1	formula	T	D36	|SUM(OFFSET('R1C1'!B5,2,0,3,1))+N("t35")
+ren_r1c1	formula	T	D37	|SUM(nWB)+N("t36")
+ren_r1c1	formula	T	D38	|'R1C1'!nS+N("t37")
+ren_r1c1	formula	T	D39	|nRel+N("t38")
+ren_r1c1	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_r1c1	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_r1c1	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_r1c1	formula	T	D43	|SUM('R1C1'!K30:K36)+N("t42")
+ren_r1c1	formula	T	D44	|SUM('R1C1'!L25:L27)+N("t43")
+ren_r1c1	formula	T	D45	|SUM('R1C1'!G5:G10)+N("t44")
+ren_r1c1	formula	T	D46	|E!A1048576+N("t45")
+ren_r1c1	formula	T	D47	|E!XFD1+N("t46")
+ren_r1c1	formula	T	D48	|T!B7+N("t47")
+ren_r1c1	formula	T	D49	|SUM(nOff)+N("t48")
+ren_r1c1	formula	T	D50	|'R1C1'!B7:B7+N("t49")
+ren_r1c1	formula	T	D51	|SUM('R1C1'!B7:C8)+N("t50")
+ren_r1c1	hyperlink	T	D62	S!B7
+ren_r1c1	cf_x14	T	D60	'R1C1'!$B$7>0
+ren_r1c1	dv_x14	T	D61	'R1C1'!$B$5:$B$10
+ren_r1c1	anchor	T	1:oneCellAnchor:	from:5,1
+ren_r1c1	series	T	1	'R1C1'!$C$5:$C$10|'R1C1'!$B$5:$B$10
+ren_r1c1	formula	W	D2	|SUM('R1C1:U'!B7)+N("w01")
+ren_r1c1	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_r1c1	formula	W	D4	|SUM('R1C1:U'!B5:B10)+N("w03")
+ren_r1c1	formula	W	D5	|SUM('R1C1:W'!B7)+N("w04")
+ren_r1c1	formula	W	D6	|SUM(n3D)+N("w05")
+ren_plain	result	-	-	saved
+ren_plain	sheets	-	order	Data_1,T,U,W,E
+ren_plain	name	book	n3D	Data_1:U!$B$7
+ren_plain	name	book	nOff	OFFSET(Data_1!$B$5,0,0,6,1)
+ren_plain	name	book	nRel	Data_1!B7
+ren_plain	name	Data_1	nS	Data_1!$B$7
+ren_plain	name	book	nT	T!$B$7
+ren_plain	name	book	nWB	Data_1!$B$5:$B$10
+ren_plain	name	Data_1	_xlnm.Print_Area	Data_1!$B$5:$H$10
+ren_plain	name	Data_1	_xlnm.Print_Titles	Data_1!$5:$5
+ren_plain	formula	Data_1	N2	|B7+N("s01")
+ren_plain	formula	Data_1	N3	|T!B7+N("s06")
+ren_plain	formula	Data_1	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+ren_plain	formula	Data_1	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+ren_plain	formula	Data_1	G6	t=shared,si=0|
+ren_plain	formula	Data_1	G7	t=shared,si=0|
+ren_plain	formula	Data_1	N7	|B7+N("s02")
+ren_plain	formula	Data_1	G8	t=shared,si=0|
+ren_plain	formula	Data_1	N8	|N7+N("s05")
+ren_plain	formula	Data_1	G9	t=shared,si=0|
+ren_plain	formula	Data_1	N9	|E7+N("s09")
+ren_plain	formula	Data_1	G10	t=shared,si=0|
+ren_plain	formula	Data_1	N20	|SUM(B5:B10)+N("s03")
+ren_plain	formula	Data_1	N21	|$B$7+N("s04")
+ren_plain	formula	Data_1	N22	|SUM(B:B)+N("s07")
+ren_plain	formula	Data_1	N23	|SUM(5:10)+N("s08")
+ren_plain	formula	Data_1	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+ren_plain	merge	Data_1	-	B12:C13
+ren_plain	hyperlink	Data_1	B15	S!B5
+ren_plain	cf	Data_1	B5:B10	B5>$C$5
+ren_plain	cf	Data_1	C5:H10	C5>$B$7
+ren_plain	dv	Data_1	B5:B10	$C$5:$C$10
+ren_plain	table	Data_1	Tb	J30:K36
+ren_plain	anchor	Data_1	1:twoCellAnchor:	from:15,5 to:18,11
+ren_plain	series	Data_1	1	Data_1!$B$5:$B$10
+ren_plain	anchor	Data_1	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+ren_plain	series	Data_1	2	Data_1!$B$5:$B$10
+ren_plain	anchor	Data_1	3:twoCellAnchor:absolute	from:21,5 to:24,11
+ren_plain	series	Data_1	3	Data_1!$B$5:$B$10
+ren_plain	note_vml	Data_1	4,4	1, 15, 0, 2, 3, 31, 4, 1
+ren_plain	note_vml	Data_1	6,1	1, 15, 0, 2, 3, 31, 4, 1
+ren_plain	note	Data_1	-	E5
+ren_plain	note	Data_1	-	B7
+ren_plain	formula	T	D2	|Data_1!B7+N("t01")
+ren_plain	formula	T	D3	|Data_1!$B$7+N("t02")
+ren_plain	formula	T	D4	|Data_1!$B7+N("t03")
+ren_plain	formula	T	D5	|Data_1!B$7+N("t04")
+ren_plain	formula	T	D6	|SUM(Data_1!B5:B10)+N("t05")
+ren_plain	formula	T	D7	|SUM(Data_1!$B$5:$B$10)+N("t06")
+ren_plain	formula	T	D8	|SUM(Data_1!B1:B4)+N("t07")
+ren_plain	formula	T	D9	|SUM(Data_1!B12:B20)+N("t08")
+ren_plain	formula	T	D10	|SUM(Data_1!B3:B12)+N("t09")
+ren_plain	formula	T	D11	|Data_1!B5+N("t10")
+ren_plain	formula	T	D12	|Data_1!B10+N("t11")
+ren_plain	formula	T	D13	|Data_1!B11+N("t12")
+ren_plain	formula	T	D14	|Data_1!B4+N("t13")
+ren_plain	formula	T	D15	|SUM(Data_1!5:10)+N("t14")
+ren_plain	formula	T	D16	|SUM(Data_1!7:7)+N("t15")
+ren_plain	formula	T	D17	|SUM(Data_1!$5:$5)+N("t16")
+ren_plain	formula	T	D18	|SUM(Data_1!B:B)+N("t17")
+ren_plain	formula	T	D19	|SUM(Data_1!C:H)+N("t18")
+ren_plain	formula	T	D20	|SUM(Data_1!$E:$E)+N("t19")
+ren_plain	formula	T	D21	|SUM(Data_1!C5:H5)+N("t20")
+ren_plain	formula	T	D22	|Data_1!E5+N("t21")
+ren_plain	formula	T	D23	|Data_1!C5+N("t22")
+ren_plain	formula	T	D24	|Data_1!H5+N("t23")
+ren_plain	formula	T	D25	|Data_1!I5+N("t24")
+ren_plain	formula	T	D26	|SUM(Data_1!C5:H10)+N("t25")
+ren_plain	formula	T	D27	|SUM(Data_1!B5:H10)+N("t26")
+ren_plain	formula	T	D28	|Data_1!B1048576+N("t27")
+ren_plain	formula	T	D29	|SUM(Data_1!B1048570:B1048576)+N("t28")
+ren_plain	formula	T	D30	|Data_1!XFD5+N("t29")
+ren_plain	formula	T	D31	|SUM(Data_1!XFA5:XFD5)+N("t30")
+ren_plain	formula	T	D32	|SUM(Data_1!B1048576:B1048576)+N("t31")
+ren_plain	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(Data_1!F5))+N("t32")
+ren_plain	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+ren_plain	formula	T	D35	|OFFSET(Data_1!B7,1,0)+N("t34")
+ren_plain	formula	T	D36	|SUM(OFFSET(Data_1!B5,2,0,3,1))+N("t35")
+ren_plain	formula	T	D37	|SUM(nWB)+N("t36")
+ren_plain	formula	T	D38	|Data_1!nS+N("t37")
+ren_plain	formula	T	D39	|nRel+N("t38")
+ren_plain	formula	T	D40	|SUM(Tb[Val])+N("t39")
+ren_plain	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+ren_plain	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+ren_plain	formula	T	D43	|SUM(Data_1!K30:K36)+N("t42")
+ren_plain	formula	T	D44	|SUM(Data_1!L25:L27)+N("t43")
+ren_plain	formula	T	D45	|SUM(Data_1!G5:G10)+N("t44")
+ren_plain	formula	T	D46	|E!A1048576+N("t45")
+ren_plain	formula	T	D47	|E!XFD1+N("t46")
+ren_plain	formula	T	D48	|T!B7+N("t47")
+ren_plain	formula	T	D49	|SUM(nOff)+N("t48")
+ren_plain	formula	T	D50	|Data_1!B7:B7+N("t49")
+ren_plain	formula	T	D51	|SUM(Data_1!B7:C8)+N("t50")
+ren_plain	hyperlink	T	D62	S!B7
+ren_plain	cf_x14	T	D60	Data_1!$B$7>0
+ren_plain	dv_x14	T	D61	Data_1!$B$5:$B$10
+ren_plain	anchor	T	1:oneCellAnchor:	from:5,1
+ren_plain	series	T	1	Data_1!$C$5:$C$10|Data_1!$B$5:$B$10
+ren_plain	formula	W	D2	|SUM(Data_1:U!B7)+N("w01")
+ren_plain	formula	W	D3	|SUM(T:W!B7)+N("w02")
+ren_plain	formula	W	D4	|SUM(Data_1:U!B5:B10)+N("w03")
+ren_plain	formula	W	D5	|SUM(Data_1:W!B7)+N("w04")
+ren_plain	formula	W	D6	|SUM(n3D)+N("w05")
+del_sheet_first	result	-	-	saved
+del_sheet_first	sheets	-	order	T,U,W,E
+del_sheet_first	name	book	n3D	T:U!$B$7
+del_sheet_first	name	book	nOff	OFFSET(#REF!,0,0,6,1)
+del_sheet_first	name	book	nRel	#REF!
+del_sheet_first	name	book	nS	#REF!
+del_sheet_first	name	book	nT	T!$B$7
+del_sheet_first	name	book	nWB	#REF!
+del_sheet_first	formula	T	D2	|#REF!+N("t01")
+del_sheet_first	formula	T	D3	|#REF!+N("t02")
+del_sheet_first	formula	T	D4	|#REF!+N("t03")
+del_sheet_first	formula	T	D5	|#REF!+N("t04")
+del_sheet_first	formula	T	D6	|SUM(#REF!)+N("t05")
+del_sheet_first	formula	T	D7	|SUM(#REF!)+N("t06")
+del_sheet_first	formula	T	D8	|SUM(#REF!)+N("t07")
+del_sheet_first	formula	T	D9	|SUM(#REF!)+N("t08")
+del_sheet_first	formula	T	D10	|SUM(#REF!)+N("t09")
+del_sheet_first	formula	T	D11	|#REF!+N("t10")
+del_sheet_first	formula	T	D12	|#REF!+N("t11")
+del_sheet_first	formula	T	D13	|#REF!+N("t12")
+del_sheet_first	formula	T	D14	|#REF!+N("t13")
+del_sheet_first	formula	T	D15	|SUM(#REF!)+N("t14")
+del_sheet_first	formula	T	D16	|SUM(#REF!)+N("t15")
+del_sheet_first	formula	T	D17	|SUM(#REF!)+N("t16")
+del_sheet_first	formula	T	D18	|SUM(#REF!)+N("t17")
+del_sheet_first	formula	T	D19	|SUM(#REF!)+N("t18")
+del_sheet_first	formula	T	D20	|SUM(#REF!)+N("t19")
+del_sheet_first	formula	T	D21	|SUM(#REF!)+N("t20")
+del_sheet_first	formula	T	D22	|#REF!+N("t21")
+del_sheet_first	formula	T	D23	|#REF!+N("t22")
+del_sheet_first	formula	T	D24	|#REF!+N("t23")
+del_sheet_first	formula	T	D25	|#REF!+N("t24")
+del_sheet_first	formula	T	D26	|SUM(#REF!)+N("t25")
+del_sheet_first	formula	T	D27	|SUM(#REF!)+N("t26")
+del_sheet_first	formula	T	D28	|#REF!+N("t27")
+del_sheet_first	formula	T	D29	|SUM(#REF!)+N("t28")
+del_sheet_first	formula	T	D30	|#REF!+N("t29")
+del_sheet_first	formula	T	D31	|SUM(#REF!)+N("t30")
+del_sheet_first	formula	T	D32	|SUM(#REF!)+N("t31")
+del_sheet_first	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(#REF!))+N("t32")
+del_sheet_first	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_sheet_first	formula	T	D35	|OFFSET(#REF!,1,0)+N("t34")
+del_sheet_first	formula	T	D36	|SUM(OFFSET(#REF!,2,0,3,1))+N("t35")
+del_sheet_first	formula	T	D37	|SUM(nWB)+N("t36")
+del_sheet_first	formula	T	D38	|[0]!nS+N("t37")
+del_sheet_first	formula	T	D39	|nRel+N("t38")
+del_sheet_first	formula	T	D40	|SUM(#REF!)+N("t39")
+del_sheet_first	formula	T	D41	|SUM(#REF!)+N("t40")
+del_sheet_first	formula	T	D42	|COUNTA(#REF!)+N("t41")
+del_sheet_first	formula	T	D43	|SUM(#REF!)+N("t42")
+del_sheet_first	formula	T	D44	|SUM(#REF!)+N("t43")
+del_sheet_first	formula	T	D45	|SUM(#REF!)+N("t44")
+del_sheet_first	formula	T	D46	|E!A1048576+N("t45")
+del_sheet_first	formula	T	D47	|E!XFD1+N("t46")
+del_sheet_first	formula	T	D48	|T!B7+N("t47")
+del_sheet_first	formula	T	D49	|SUM(nOff)+N("t48")
+del_sheet_first	formula	T	D50	|#REF!+N("t49")
+del_sheet_first	formula	T	D51	|SUM(#REF!)+N("t50")
+del_sheet_first	hyperlink	T	D62	S!B7
+del_sheet_first	cf_x14	T	D60	#REF!>0
+del_sheet_first	dv_x14	T	D61	#REF!
+del_sheet_first	anchor	T	1:oneCellAnchor:	from:5,1
+del_sheet_first	series	T	1	#REF!
+del_sheet_first	formula	W	D2	|SUM(T:U!B7)+N("w01")
+del_sheet_first	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_sheet_first	formula	W	D4	|SUM(T:U!B5:B10)+N("w03")
+del_sheet_first	formula	W	D5	|SUM(T:W!B7)+N("w04")
+del_sheet_first	formula	W	D6	|SUM(n3D)+N("w05")
+del_sheet_middle	result	-	-	saved
+del_sheet_middle	sheets	-	order	S,U,W,E
+del_sheet_middle	name	book	n3D	S:U!$B$7
+del_sheet_middle	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_sheet_middle	name	book	nRel	S!B7
+del_sheet_middle	name	S	nS	S!$B$7
+del_sheet_middle	name	book	nT	#REF!
+del_sheet_middle	name	book	nWB	S!$B$5:$B$10
+del_sheet_middle	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+del_sheet_middle	name	S	_xlnm.Print_Titles	S!$5:$5
+del_sheet_middle	formula	S	N2	|B7+N("s01")
+del_sheet_middle	formula	S	N3	|#REF!+N("s06")
+del_sheet_middle	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_sheet_middle	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+del_sheet_middle	formula	S	G6	t=shared,si=0|
+del_sheet_middle	formula	S	G7	t=shared,si=0|
+del_sheet_middle	formula	S	N7	|B7+N("s02")
+del_sheet_middle	formula	S	G8	t=shared,si=0|
+del_sheet_middle	formula	S	N8	|N7+N("s05")
+del_sheet_middle	formula	S	G9	t=shared,si=0|
+del_sheet_middle	formula	S	N9	|E7+N("s09")
+del_sheet_middle	formula	S	G10	t=shared,si=0|
+del_sheet_middle	formula	S	N20	|SUM(B5:B10)+N("s03")
+del_sheet_middle	formula	S	N21	|$B$7+N("s04")
+del_sheet_middle	formula	S	N22	|SUM(B:B)+N("s07")
+del_sheet_middle	formula	S	N23	|SUM(5:10)+N("s08")
+del_sheet_middle	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+del_sheet_middle	merge	S	-	B12:C13
+del_sheet_middle	hyperlink	S	B15	S!B5
+del_sheet_middle	cf	S	B5:B10	B5>$C$5
+del_sheet_middle	cf	S	C5:H10	C5>$B$7
+del_sheet_middle	dv	S	B5:B10	$C$5:$C$10
+del_sheet_middle	table	S	Tb	J30:K36
+del_sheet_middle	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+del_sheet_middle	series	S	1	S!$B$5:$B$10
+del_sheet_middle	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_sheet_middle	series	S	2	S!$B$5:$B$10
+del_sheet_middle	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_sheet_middle	series	S	3	S!$B$5:$B$10
+del_sheet_middle	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_sheet_middle	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_sheet_middle	note	S	-	E5
+del_sheet_middle	note	S	-	B7
+del_sheet_middle	formula	W	D2	|SUM(S:U!B7)+N("w01")
+del_sheet_middle	formula	W	D3	|SUM(U:W!B7)+N("w02")
+del_sheet_middle	formula	W	D4	|SUM(S:U!B5:B10)+N("w03")
+del_sheet_middle	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_sheet_middle	formula	W	D6	|SUM(n3D)+N("w05")
+del_sheet_last	result	-	-	saved
+del_sheet_last	sheets	-	order	S,T,W,E
+del_sheet_last	name	book	n3D	S:T!$B$7
+del_sheet_last	name	book	nOff	OFFSET(S!$B$5,0,0,6,1)
+del_sheet_last	name	book	nRel	S!B7
+del_sheet_last	name	S	nS	S!$B$7
+del_sheet_last	name	book	nT	T!$B$7
+del_sheet_last	name	book	nWB	S!$B$5:$B$10
+del_sheet_last	name	S	_xlnm.Print_Area	S!$B$5:$H$10
+del_sheet_last	name	S	_xlnm.Print_Titles	S!$5:$5
+del_sheet_last	formula	S	N2	|B7+N("s01")
+del_sheet_last	formula	S	N3	|T!B7+N("s06")
+del_sheet_last	formula	S	F5	t=array,ref=F5|_xlfn.SEQUENCE(6)+N("dyn")
+del_sheet_last	formula	S	G5	t=shared,ref=G5:G10,si=0|B5*2+N("sh")
+del_sheet_last	formula	S	G6	t=shared,si=0|
+del_sheet_last	formula	S	G7	t=shared,si=0|
+del_sheet_last	formula	S	N7	|B7+N("s02")
+del_sheet_last	formula	S	G8	t=shared,si=0|
+del_sheet_last	formula	S	N8	|N7+N("s05")
+del_sheet_last	formula	S	G9	t=shared,si=0|
+del_sheet_last	formula	S	N9	|E7+N("s09")
+del_sheet_last	formula	S	G10	t=shared,si=0|
+del_sheet_last	formula	S	N20	|SUM(B5:B10)+N("s03")
+del_sheet_last	formula	S	N21	|$B$7+N("s04")
+del_sheet_last	formula	S	N22	|SUM(B:B)+N("s07")
+del_sheet_last	formula	S	N23	|SUM(5:10)+N("s08")
+del_sheet_last	formula	S	L25	t=array,ref=L25:L27|B25:B27*2+N("arr")
+del_sheet_last	merge	S	-	B12:C13
+del_sheet_last	hyperlink	S	B15	S!B5
+del_sheet_last	cf	S	B5:B10	B5>$C$5
+del_sheet_last	cf	S	C5:H10	C5>$B$7
+del_sheet_last	dv	S	B5:B10	$C$5:$C$10
+del_sheet_last	table	S	Tb	J30:K36
+del_sheet_last	anchor	S	1:twoCellAnchor:	from:15,5 to:18,11
+del_sheet_last	series	S	1	S!$B$5:$B$10
+del_sheet_last	anchor	S	2:twoCellAnchor:oneCell	from:18,5 to:21,11
+del_sheet_last	series	S	2	S!$B$5:$B$10
+del_sheet_last	anchor	S	3:twoCellAnchor:absolute	from:21,5 to:24,11
+del_sheet_last	series	S	3	S!$B$5:$B$10
+del_sheet_last	note_vml	S	4,4	1, 15, 0, 2, 3, 31, 4, 1
+del_sheet_last	note_vml	S	6,1	1, 15, 0, 2, 3, 31, 4, 1
+del_sheet_last	note	S	-	E5
+del_sheet_last	note	S	-	B7
+del_sheet_last	formula	T	D2	|S!B7+N("t01")
+del_sheet_last	formula	T	D3	|S!$B$7+N("t02")
+del_sheet_last	formula	T	D4	|S!$B7+N("t03")
+del_sheet_last	formula	T	D5	|S!B$7+N("t04")
+del_sheet_last	formula	T	D6	|SUM(S!B5:B10)+N("t05")
+del_sheet_last	formula	T	D7	|SUM(S!$B$5:$B$10)+N("t06")
+del_sheet_last	formula	T	D8	|SUM(S!B1:B4)+N("t07")
+del_sheet_last	formula	T	D9	|SUM(S!B12:B20)+N("t08")
+del_sheet_last	formula	T	D10	|SUM(S!B3:B12)+N("t09")
+del_sheet_last	formula	T	D11	|S!B5+N("t10")
+del_sheet_last	formula	T	D12	|S!B10+N("t11")
+del_sheet_last	formula	T	D13	|S!B11+N("t12")
+del_sheet_last	formula	T	D14	|S!B4+N("t13")
+del_sheet_last	formula	T	D15	|SUM(S!5:10)+N("t14")
+del_sheet_last	formula	T	D16	|SUM(S!7:7)+N("t15")
+del_sheet_last	formula	T	D17	|SUM(S!$5:$5)+N("t16")
+del_sheet_last	formula	T	D18	|SUM(S!B:B)+N("t17")
+del_sheet_last	formula	T	D19	|SUM(S!C:H)+N("t18")
+del_sheet_last	formula	T	D20	|SUM(S!$E:$E)+N("t19")
+del_sheet_last	formula	T	D21	|SUM(S!C5:H5)+N("t20")
+del_sheet_last	formula	T	D22	|S!E5+N("t21")
+del_sheet_last	formula	T	D23	|S!C5+N("t22")
+del_sheet_last	formula	T	D24	|S!H5+N("t23")
+del_sheet_last	formula	T	D25	|S!I5+N("t24")
+del_sheet_last	formula	T	D26	|SUM(S!C5:H10)+N("t25")
+del_sheet_last	formula	T	D27	|SUM(S!B5:H10)+N("t26")
+del_sheet_last	formula	T	D28	|S!B1048576+N("t27")
+del_sheet_last	formula	T	D29	|SUM(S!B1048570:B1048576)+N("t28")
+del_sheet_last	formula	T	D30	|S!XFD5+N("t29")
+del_sheet_last	formula	T	D31	|SUM(S!XFA5:XFD5)+N("t30")
+del_sheet_last	formula	T	D32	|SUM(S!B1048576:B1048576)+N("t31")
+del_sheet_last	formula	T	D33	|SUM(_xlfn.ANCHORARRAY(S!F5))+N("t32")
+del_sheet_last	formula	T	D34	|INDIRECT("S!B7")+N("t33")
+del_sheet_last	formula	T	D35	|OFFSET(S!B7,1,0)+N("t34")
+del_sheet_last	formula	T	D36	|SUM(OFFSET(S!B5,2,0,3,1))+N("t35")
+del_sheet_last	formula	T	D37	|SUM(nWB)+N("t36")
+del_sheet_last	formula	T	D38	|S!nS+N("t37")
+del_sheet_last	formula	T	D39	|nRel+N("t38")
+del_sheet_last	formula	T	D40	|SUM(Tb[Val])+N("t39")
+del_sheet_last	formula	T	D41	|SUM(Tb[[#All],[Val]])+N("t40")
+del_sheet_last	formula	T	D42	|COUNTA(Tb[#Headers])+N("t41")
+del_sheet_last	formula	T	D43	|SUM(S!K30:K36)+N("t42")
+del_sheet_last	formula	T	D44	|SUM(S!L25:L27)+N("t43")
+del_sheet_last	formula	T	D45	|SUM(S!G5:G10)+N("t44")
+del_sheet_last	formula	T	D46	|E!A1048576+N("t45")
+del_sheet_last	formula	T	D47	|E!XFD1+N("t46")
+del_sheet_last	formula	T	D48	|T!B7+N("t47")
+del_sheet_last	formula	T	D49	|SUM(nOff)+N("t48")
+del_sheet_last	formula	T	D50	|S!B7:B7+N("t49")
+del_sheet_last	formula	T	D51	|SUM(S!B7:C8)+N("t50")
+del_sheet_last	hyperlink	T	D62	S!B7
+del_sheet_last	cf_x14	T	D60	S!$B$7>0
+del_sheet_last	dv_x14	T	D61	S!$B$5:$B$10
+del_sheet_last	anchor	T	1:oneCellAnchor:	from:5,1
+del_sheet_last	series	T	1	S!$C$5:$C$10|S!$B$5:$B$10
+del_sheet_last	formula	W	D2	|SUM(S:T!B7)+N("w01")
+del_sheet_last	formula	W	D3	|SUM(T:W!B7)+N("w02")
+del_sheet_last	formula	W	D4	|SUM(S:T!B5:B10)+N("w03")
+del_sheet_last	formula	W	D5	|SUM(S:W!B7)+N("w04")
+del_sheet_last	formula	W	D6	|SUM(n3D)+N("w05")

@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (formulas, shared formulas, merges, hyperlinks), table columns inserted two at a time, a table's
   data and totals rows deleted together, pivot caches' sources and threaded comments under
   structural edits (`tests/test_structure_more.py`).
+- The Windows twin of `structure_edits` (`tests/captures/windows/structure_edits.tsv`, Excel
+  16.0.20527.20196, with its job): every item as on the Mac but the notes' default boxes, and two
+  edits Excel for Mac silently skips, which Excel for Windows refuses; the package gives every item
+  (`tests/test_structure.py`).
 
 ## [0.15.0] - 2026-11-30
 

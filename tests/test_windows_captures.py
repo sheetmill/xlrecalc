@@ -103,6 +103,7 @@ def test_there_is_a_windows_capture() -> None:
         "sort_errors.tsv",
         "statistics.tsv",
         "statistics_family.tsv",
+        "structure_edits.tsv",
         "sums.tsv",
         "text_family.tsv",
         "text_number.tsv",
@@ -129,6 +130,8 @@ def test_the_job_beside_the_capture_is_the_one_that_ran(path: Path) -> None:
 
 
 TWO_PHASE = {
+    "structure_edits": "its job is written by capture/structure_probe.py's own job(), from a base "
+    "openpyxl builds with the time of building; the rows are checked against the probe's edits",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -177,6 +180,14 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert [(r[0], r[3]) for r in rows] == [
             (c.name, ref) for k, c in cases for ref in value_cells(c, TOP + k)
         ]
+        return
+    if path.stem.startswith("structure_"):  # a probe's: each edit's result, then its items
+        from importlib import import_module
+
+        name = "structure_probe" if path.stem == "structure_edits" else f"{path.stem}_probe"
+        probe = import_module(f"capture.{name}")
+        results = [r[0] for r in rows if r[1] == "result"]
+        assert results == [e.id for e in probe.EDITS]
         return
     if path.stem == "clock_marks":  # a probe of its own: each marked cell, then the clock
         from capture.clock_marks_probe import MARKED
@@ -251,6 +262,7 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
+    "structure_edits": "tests/test_structure.py, on both platforms",
     "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
