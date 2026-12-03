@@ -188,6 +188,19 @@ def _relative(texts: list[str]) -> bool:
     )
 
 
+def _absolute_on(texts: list[str], rows: bool) -> bool:
+    """Whether every cell, row or column of ``texts`` is absolute on the edit's axis."""
+    for text in texts:
+        for part in text.split(":"):
+            m = _CELL.fullmatch(part)
+            if m:
+                if not (m[3] if rows else m[1]):
+                    return False
+            elif not part.startswith("$"):
+                return False
+    return True
+
+
 def _moved_lines(text: str, edit: Edit, last: int) -> str | None:
     """A ROWS (``5:10``) or COLUMNS (``C:H``) token's text under an edit of its axis."""
     a_text, b_text = text.split(":")
@@ -248,7 +261,13 @@ def _prefix_text(sheets: tuple[str, ...]) -> str:
 
 
 def move(
-    text: str, edit: Edit, *, host: str | None, legacy: bool = True, in_name: bool = False
+    text: str,
+    edit: Edit,
+    *,
+    host: str | None,
+    legacy: bool = True,
+    in_name: bool = False,
+    absolute_only: bool = False,
 ) -> str:
     """``text`` (a formula in file form, no ``=``) with its references moved by ``edit``.
 
@@ -261,6 +280,10 @@ def move(
             becomes ``#REF!`` outside a function's arguments is written ``_xlfn.SINGLE(...)``.
         in_name: Whether the text is a defined name's, where a reference with a relative part
             is left as written.
+        absolute_only: Move a reference on the edit's axis only where it is absolute on that axis
+            (a rule's formula, whose relative parts follow its range instead: ``G5>$C5`` with
+            column B deleted is ``G5>$B5``; captured); a range needs both ends absolute (not
+            captured).
     """
     tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
     pieces: list[tuple[int, int, str]] = []  # (start, end, replacement) in the text
@@ -277,7 +300,7 @@ def move(
         sheets = _sheets_of(ref.prefix, host)
         if sheets is None:
             continue
-        new = _moved(tokens, ref, sheets, edit, legacy, in_name)
+        new = _moved(tokens, ref, sheets, edit, legacy, in_name, absolute_only)
         if new is not None and new != text[start:end]:
             pieces.append((start, end, new))
     out = text
@@ -293,6 +316,7 @@ def _moved(
     edit: Edit,
     legacy: bool,
     in_name: bool,
+    absolute_only: bool = False,
 ) -> str | None:
     prefix = ref.prefix.text if ref.prefix is not None else ""
     body = [t.text for t in tokens[ref.first + (1 if ref.prefix else 0) : ref.last + 1]]
@@ -327,6 +351,10 @@ def _moved(
     if in_name and _relative(body if ref.kind != "range" else [body[0], body[2]]):
         return None
     rows = edit.kind == "rows"
+    if absolute_only and not _absolute_on(
+        body if ref.kind != "range" else [body[0], body[2]], rows
+    ):
+        return None
     if ref.kind in ("rows", "columns"):
         if (ref.kind == "rows") != rows or edit.span is not None:
             return None

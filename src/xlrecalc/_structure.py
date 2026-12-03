@@ -13,8 +13,11 @@ byte.
   on every sheet, each formula's references moved (``_mover.move``), legacy and dynamic arrays'
   ``ref`` with them, and each shared formula kept shared where its cells still read as the moved
   master read from their new places, re-mastered at its first cell left, the rest written plainly;
-  conditional formats and validation, x14 halves included, their ranges moved but grown by an
-  insertion just past their end, their formulas measured from each range's top-left cell.
+  conditional formats and validation, x14 halves included: each cell's rule moved as a cell
+  formula, cells inserted inside a range or just past its end given the rule of the cell before
+  them, and the rule split into one per group of cells that now read alike, as Excel splits it (a
+  rule over more than 4,096 cells is moved by its top-left alone; two rules that became alike are
+  not merged, as Excel merges them).
 - :func:`edit_workbook`: defined names moved; a renamed sheet's name; a deleted sheet's entry
   removed, its print names with it and its other names made the workbook's.
 
@@ -350,43 +353,151 @@ def _top_left(sqref: str) -> tuple[int, int]:
 def _rule_formulas(body: str, old: str, new: str, edit: Edit, sheet: str) -> str:
     """A rule's formulas, its range moved from ``old`` to ``new``.
 
-    Relative parts are measured from the range's top-left, which may move; absolute references
-    move as references (a mixed one is left: not captured).
+    Relative parts are measured from the range's top-left, which may move; absolute parts move as
+    references do on the edit's axis.
     """
     (r0, c0), (r1, c1) = _top_left(old), _top_left(new)
 
     def formula(m: re.Match[str]) -> str:
         text = _unescape(m.group(3))
         shifted = translate(text, r0 - 1, c0 - 1, r1 - 1, c1 - 1)
-        moved = move(shifted, edit, host=sheet, legacy=False, in_name=True)
+        moved = move(shifted, edit, host=sheet, legacy=False, absolute_only=True)
         return m.group(0) if moved == text else f"{m.group(1)}{_escape(moved)}{m.group(4)}"
 
     return re.sub(r"(<(formula\d?|xm:f)>)(.*?)(</\2>)", formula, body, flags=re.S)
 
 
+_REGROUP_CAP = 4096  # cells; a larger rule takes the top-left path (not captured)
+_FORMULA = r"(<(formula\d?|xm:f)>)(.*?)(</\2>)"
+
+
+def _cells_of(sqref: str) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    for area in sqref.split():
+        ends = [_pos(c) for c in area.split(":")]
+        r0, r1 = min(e[0] for e in ends), max(e[0] for e in ends)
+        c0, c1 = min(e[1] for e in ends), max(e[1] for e in ends)
+        out += [(r, c) for c in range(c0, c1 + 1) for r in range(r0, r1 + 1)]
+    return out
+
+
+def _rectangles(cells: set[tuple[int, int]]) -> str:
+    """Cells as ranges: row runs per column, adjacent columns with the same runs joined."""
+    runs: dict[int, list[tuple[int, int]]] = {}
+    for c in sorted({c for _, c in cells}):
+        rows = sorted(r for r, cc in cells if cc == c)
+        spans: list[tuple[int, int]] = []
+        for r in rows:
+            if spans and spans[-1][1] == r - 1:
+                spans[-1] = (spans[-1][0], r)
+            else:
+                spans.append((r, r))
+        runs[c] = spans
+    areas: list[tuple[int, int, int, int]] = []  # c0, c1, r0, r1
+    for c, spans in runs.items():
+        for r0, r1 in spans:
+            joined = next((a for a in areas if a[1] == c - 1 and (a[2], a[3]) == (r0, r1)), None)
+            if joined:
+                areas[areas.index(joined)] = (joined[0], c, r0, r1)
+            else:
+                areas.append((c, c, r0, r1))
+
+    def name(a: tuple[int, int, int, int]) -> str:
+        first, last = f"{_letters(a[0])}{a[2]}", f"{_letters(a[1])}{a[3]}"
+        return first if first == last else f"{first}:{last}"
+
+    return " ".join(name(a) for a in sorted(areas))
+
+
+def _regroup(
+    old: str, formulas: list[str], edit: Edit, sheet: str, moves: bool
+) -> list[tuple[str, list[str]]] | None:
+    """A rule's cells after the edit, grouped by what their formulas read, as Excel splits a rule.
+
+    Each group: its ranges, and its formulas measured from its top-left. ``None`` past the cap.
+    """
+    cells = _cells_of(old)
+    if len(cells) > _REGROUP_CAP:
+        return None
+    r0, c0 = _top_left(old)
+    placed: dict[tuple[int, int], tuple[str, ...]] = {}
+    for r, c in cells:
+        new = _new_pos(edit, r, c, moves)
+        if new is None:
+            continue
+        own = [translate(f, r0 - 1, c0 - 1, r - 1, c - 1) for f in formulas]
+        moved = [move(f, edit, host=sheet, legacy=False) for f in own]
+        placed[new] = tuple(translate(f, new[0] - 1, new[1] - 1, 0, 0) for f in moved)
+    if moves and edit.count > 0 and edit.kind in ("rows", "columns"):
+        rows = edit.kind == "rows"
+        # inserted lines inside a range or just past its end take the rule (captured), each
+        # cell as the one before it on the edit's axis
+        for area in old.split():
+            ends = [_pos(x) for x in area.split(":")]
+            first = min(e[0] if rows else e[1] for e in ends)
+            last = max(e[0] if rows else e[1] for e in ends)
+            if not first < edit.at <= last + 1:
+                continue
+            lo = min(e[1] if rows else e[0] for e in ends)
+            hi = max(e[1] if rows else e[0] for e in ends)
+            for k in range(lo, hi + 1):
+                before = (edit.at - 1, k) if rows else (k, edit.at - 1)
+                for n in range(edit.count):
+                    grown = (edit.at + n, k) if rows else (k, edit.at + n)
+                    if before in placed:
+                        placed[grown] = placed[before]
+    groups: dict[tuple[str, ...], set[tuple[int, int]]] = {}
+    for pos, key in placed.items():
+        groups.setdefault(key, set()).add(pos)
+    out = []
+    for key, members in groups.items():
+        top = min(r for r, _ in members), min(c for _, c in members)
+        out.append(
+            (_rectangles(members), [translate(f, 0, 0, top[0] - 1, top[1] - 1) for f in key])
+        )
+    return out
+
+
 def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
     """Conditional formats and validation, their x14 halves included: ranges and formulas."""
 
+    def rewritten(whole: str, old: str, sqref_text: str) -> str:
+        formulas = [_unescape(m.group(3)) for m in re.finditer(_FORMULA, whole, re.S)]
+        regrouped = _regroup(old, formulas, edit, sheet, moves)
+        groups: list[tuple[str, list[str] | None]]
+        if regrouped is None:
+            new = _sqref(old, edit, sheet, moves)
+            if not new:
+                return ""
+            groups = [(new, None)]
+        else:
+            groups = list(regrouped)
+        out = []
+        for ranges, fs in groups:
+            piece = whole.replace(sqref_text.format(old), sqref_text.format(ranges), 1)
+            if fs is None:
+                piece = _rule_formulas(piece, old, ranges, edit, sheet)
+            else:
+                it = iter(fs)
+                piece = re.sub(
+                    _FORMULA,
+                    lambda m: f"{m.group(1)}{_escape(next(it))}{m.group(4)}",  # noqa: B023
+                    piece,
+                    flags=re.S,
+                )
+            out.append(piece)
+        return "".join(out)
+
     def plain(m: re.Match[str]) -> str:
-        attrs, body = m.group(2), m.group(3)
-        old = _attr(attrs, "sqref") or ""
-        new = _sqref(old, edit, sheet, moves)
-        if not new:
-            return ""
-        body = _rule_formulas(body, old, new, edit, sheet)
-        return f"<{m.group(1)}{_set_attr(attrs, 'sqref', new)}>{body}</{m.group(1)}>"
+        old = _attr(m.group(2), "sqref") or ""
+        return rewritten(m.group(0), old, 'sqref="{}"')
 
     xml = re.sub(
         r"<(conditionalFormatting|dataValidation)\b([^>]*)>(.*?)</\1>", plain, xml, flags=re.S
     )
 
     def x14(m: re.Match[str]) -> str:
-        whole, old = m.group(0), m.group(2)
-        new = _sqref(old, edit, sheet, moves)
-        if not new:
-            return ""
-        whole = _rule_formulas(whole, old, new, edit, sheet)
-        return whole.replace(f"<xm:sqref>{old}</xm:sqref>", f"<xm:sqref>{new}</xm:sqref>")
+        return rewritten(m.group(0), m.group(2), "<xm:sqref>{}</xm:sqref>")
 
     xml = re.sub(
         r"<x14:(conditionalFormatting|dataValidation)\b[^>]*>.*?<xm:sqref>([^<]*)</xm:sqref>"

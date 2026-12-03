@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hyperlinks and drawing anchors, with the edits it refuses or silently skips. The package does
   not edit structure; the capture is the evidence a reference mover is to follow
   (`tests/test_structure_edits.py`).
+- The `structure_formats` capture (94 rows, Excel for Mac): conditional formats and validation
+  under structural edits, in the forms `structure_edits` leaves out: rules over several ranges,
+  x14 halves on the edited sheet, mixed references, a rule on another sheet reading the edited one
+  (`tests/test_structure_formats.py`).
 
 ## [0.15.0] - 2026-11-30
 

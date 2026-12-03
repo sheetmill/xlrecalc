@@ -1,0 +1,113 @@
+# suite: structure_formats
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-02
+# generator: capture/structure_formats_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_first	insert_down	S	5:5	a row inserted at the ranges' first row
+# edit: ins_row_inside	insert_down	S	7:7	a row inserted inside the ranges
+# edit: ins_row_past	insert_down	S	11:11	a row inserted just past the ranges
+# edit: del_row_first	delete_up	S	5:5	the ranges' first row deleted
+# edit: del_row_inside	delete_up	S	7:7	a row deleted inside the ranges
+# edit: del_rows_all	delete_up	S	5:10	every row of the ranges deleted
+# edit: ins_col_c	insert_right	S	C:C	a column inserted between B and D
+# edit: del_col_b	delete_left	S	B:B	the first range of two deleted
+# edit: del_col_c	delete_left	S	C:C	a column a relative reference reads deleted
+# edit: ren_t	rename	T	Other Sheet	the sheet the rules name renamed
+# edit: del_sheet_t	delete_sheet	T	-	the sheet the rules name deleted
+# columns: as tests/captures/structure_edits.tsv
+none	result	-	-	saved
+none	sheets	-	order	S,T
+none	cf	S	B5:B10 D5:D10	B5>C5
+none	cf	S	G5:G10	G5>$C5
+none	cf_x14	S	E5:E10	E5>T!$A$1
+none	dv	S	F5:F10	F5>0
+none	dv_x14	S	H5:H10	T!$A$1:$A$3
+none	cf_x14	T	A1:A3	S!B5>0
+ins_row_first	result	-	-	saved
+ins_row_first	sheets	-	order	S,T
+ins_row_first	cf	S	B6:B11 D6:D11	B6>C6
+ins_row_first	cf	S	G6:G11	G6>$C6
+ins_row_first	cf_x14	S	E6:E11	E6>T!$A$1
+ins_row_first	dv	S	F6:F11	F6>0
+ins_row_first	dv_x14	S	H6:H11	T!$A$1:$A$3
+ins_row_first	cf_x14	T	A1:A3	S!B6>0
+ins_row_inside	result	-	-	saved
+ins_row_inside	sheets	-	order	S,T
+ins_row_inside	cf	S	B5:B11 D5:D11	B5>C5
+ins_row_inside	cf	S	G5:G11	G5>$C5
+ins_row_inside	cf_x14	S	E5:E11	E5>T!$A$1
+ins_row_inside	dv	S	F5:F11	F5>0
+ins_row_inside	dv_x14	S	H5:H11	T!$A$1:$A$3
+ins_row_inside	cf_x14	T	A1:A2	S!B5>0
+ins_row_inside	cf_x14	T	A3	S!B8>0
+ins_row_past	result	-	-	saved
+ins_row_past	sheets	-	order	S,T
+ins_row_past	cf	S	B5:B11 D5:D11	B5>C5
+ins_row_past	cf	S	G5:G11	G5>$C5
+ins_row_past	cf_x14	S	E5:E11	E5>T!$A$1
+ins_row_past	dv	S	F5:F11	F5>0
+ins_row_past	dv_x14	S	H5:H11	T!$A$1:$A$3
+ins_row_past	cf_x14	T	A1:A3	S!B5>0
+del_row_first	result	-	-	saved
+del_row_first	sheets	-	order	S,T
+del_row_first	cf	S	B5:B9 D5:D9	B5>C5
+del_row_first	cf	S	G5:G9	G5>$C5
+del_row_first	cf_x14	S	E5:E9	E5>T!$A$1
+del_row_first	dv	S	F5:F9	F5>0
+del_row_first	dv_x14	S	H5:H9	T!$A$1:$A$3
+del_row_first	cf_x14	T	A1	S!#REF!>0
+del_row_first	cf_x14	T	A2:A3	S!B5>0
+del_row_inside	result	-	-	saved
+del_row_inside	sheets	-	order	S,T
+del_row_inside	cf	S	B5:B9 D5:D9	B5>C5
+del_row_inside	cf	S	G5:G9	G5>$C5
+del_row_inside	cf_x14	S	E5:E9	E5>T!$A$1
+del_row_inside	dv	S	F5:F9	F5>0
+del_row_inside	dv_x14	S	H5:H9	T!$A$1:$A$3
+del_row_inside	cf_x14	T	A1:A2	S!B5>0
+del_row_inside	cf_x14	T	A3	S!#REF!>0
+del_rows_all	result	-	-	saved
+del_rows_all	sheets	-	order	S,T
+del_rows_all	cf_x14	T	A1:A3	S!#REF!>0
+ins_col_c	result	-	-	saved
+ins_col_c	sheets	-	order	S,T
+ins_col_c	cf	S	E5:E10	E5>F5
+ins_col_c	cf	S	H5:H10	H5>$D5
+ins_col_c	cf	S	B5:C10	B5>D5
+ins_col_c	cf_x14	S	F5:F10	F5>T!$A$1
+ins_col_c	dv	S	G5:G10	G5>0
+ins_col_c	dv_x14	S	I5:I10	T!$A$1:$A$3
+ins_col_c	cf_x14	T	A1:A3	S!B5>0
+del_col_b	result	-	-	saved
+del_col_b	sheets	-	order	S,T
+del_col_b	cf	S	C5:C10	C5>D5
+del_col_b	cf	S	F5:F10	F5>$B5
+del_col_b	cf_x14	S	D5:D10	D5>T!$A$1
+del_col_b	dv	S	E5:E10	E5>0
+del_col_b	dv_x14	S	G5:G10	T!$A$1:$A$3
+del_col_b	cf_x14	T	A1:A3	S!#REF!>0
+del_col_c	result	-	-	saved
+del_col_c	sheets	-	order	S,T
+del_col_c	cf	S	C5:C10	C5>D5
+del_col_c	cf	S	F5:F10 B5:B10	B5>#REF!
+del_col_c	cf_x14	S	D5:D10	D5>T!$A$1
+del_col_c	dv	S	E5:E10	E5>0
+del_col_c	dv_x14	S	G5:G10	T!$A$1:$A$3
+del_col_c	cf_x14	T	A1:A3	S!B5>0
+ren_t	result	-	-	saved
+ren_t	sheets	-	order	S,Other Sheet
+ren_t	cf	S	B5:B10 D5:D10	B5>C5
+ren_t	cf	S	G5:G10	G5>$C5
+ren_t	cf_x14	S	E5:E10	E5>'Other Sheet'!$A$1
+ren_t	dv	S	F5:F10	F5>0
+ren_t	dv_x14	S	H5:H10	'Other Sheet'!$A$1:$A$3
+ren_t	cf_x14	Other Sheet	A1:A3	S!B5>0
+del_sheet_t	result	-	-	saved
+del_sheet_t	sheets	-	order	S
+del_sheet_t	cf	S	B5:B10 D5:D10	B5>C5
+del_sheet_t	cf	S	G5:G10	G5>$C5
+del_sheet_t	cf_x14	S	E5:E10	E5>#REF!
+del_sheet_t	dv	S	F5:F10	F5>0
+del_sheet_t	dv_x14	S	H5:H10	#REF!
