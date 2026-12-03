@@ -2,6 +2,8 @@
 
     uv run python -m capture.structure_objects_probe run         # Excel for Mac: every edit
     uv run python -m capture.structure_objects_probe base OUT    # write the base workbook only
+    uv run python -m capture.structure_objects_probe job JOB OUT    # Windows: write the job
+    uv run python -m capture.structure_objects_probe read JOB_DIR RESULT  # Windows: the capture
 
 Non-interactive. The forms capture ``structure_edits`` leaves out, on sheet ``S``: a table ``Items``
 at B3:D9 with a totals row (row 9) and an autoFilter, and a table ``Pair`` at G20:H21 with one
@@ -25,6 +27,7 @@ import zipfile
 from pathlib import Path
 
 from capture import _cli
+from capture import structure_probe as structure
 from capture.structure_probe import _ANCHOR, Edit, _attrs, _cell_text, _rels, _unescape, record
 
 NAME = "structure_objects"
@@ -289,15 +292,37 @@ def _run() -> None:
     print(f"{len(body)} rows -> {path}")
 
 
+RECORDERS = (record, details)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named."""
     parser, actions = _cli.command("capture.structure_objects_probe", __doc__)
     _cli.action(actions, "run", "Excel for Mac's capture")
     based = _cli.action(actions, "base", "write the base workbook only")
     based.add_argument("out", type=Path, metavar="OUT")
+    jobs = _cli.action(actions, "job", "Windows: write the job")
+    jobs.add_argument("job_id", metavar="JOB")
+    jobs.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "Windows: the capture from the job's result")
+    reading.add_argument("job_dir", type=Path, metavar="JOB_DIR")
+    reading.add_argument("result", type=Path, metavar="RESULT")
     args = parser.parse_args(argv)
     if args.action == "run":
         _run()
+    elif args.action == "job":
+        print(structure.job(args.job_id, args.out, name=NAME, edits=EDITS, builder=build))
+    elif args.action == "read":
+        print(
+            structure.read(
+                args.job_dir,
+                args.result,
+                name=NAME,
+                edits=EDITS,
+                recorders=RECORDERS,
+                generator=f"capture/{NAME}_probe.py",
+            )
+        )
     else:
         build(args.out)
         print(args.out)

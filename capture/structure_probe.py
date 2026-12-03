@@ -34,6 +34,7 @@ import datetime as dt
 import re
 import sys
 import zipfile
+from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import NamedTuple
 
@@ -547,8 +548,21 @@ def _step(edit: Edit) -> dict[str, object] | None:
     return {"op": op, "range": f"{edit.sheet}!{edit.target}", "shift": _SHIFTS[edit.op]}
 
 
-def job(job_id: str, out: Path) -> Path:
-    """Windows: each edit on its own copy of the base, then saved as a copy."""
+def job(
+    job_id: str,
+    out: Path,
+    *,
+    name: str = NAME,
+    edits: tuple[Edit, ...] | None = None,
+    builder: Callable[[Path], None] | None = None,
+) -> Path:
+    """Windows: each edit on its own copy of the base, then saved as a copy.
+
+    ``name``, ``edits`` and ``builder`` are another probe's (``structure_objects``,
+    ``structure_more``), this one's by default.
+    """
+    edits = EDITS if edits is None else edits
+    builder = build if builder is None else builder
     import json
     import shutil
     import tempfile
@@ -560,10 +574,10 @@ def job(job_id: str, out: Path) -> Path:
     books = []
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / "base.xlsx"
-        build(base)
-        for edit in EDITS:
-            name = f"{NAME}_{edit.id}.xlsx"
-            shutil.copyfile(base, folder / "files" / name)
+        builder(base)
+        for edit in edits:
+            file = f"{name}_{edit.id}.xlsx"
+            shutil.copyfile(base, folder / "files" / file)
             step = _step(edit)
             steps: list[dict[str, object]] = [{"op": "open"}]
             if step is not None:
@@ -572,12 +586,12 @@ def job(job_id: str, out: Path) -> Path:
                 {"op": "save_as", "name": f"{edit.id}.saved.xlsx", "format": "xlsx"},
                 {"op": "close", "save": False},
             ]
-            books.append({"file": name, "steps": steps})
+            books.append({"file": file, "steps": steps})
     manifest = {
         "schema": 1,
         "job_id": job_id,
         "package": "xlrecalc",
-        "purpose": f"probe {NAME}: each structural edit made on a copy of one base, then saved",
+        "purpose": f"probe {name}: each structural edit made on a copy of one base, then saved",
         "requires": REQUIRES,
         "limits": {"job_seconds": 3600, "step_seconds": 600},
         "audit": False,
@@ -587,8 +601,27 @@ def job(job_id: str, out: Path) -> Path:
     return folder
 
 
-def read(job_dir: Path, result: Path) -> Path:
-    """Windows: ``tests/captures/windows/structure_edits.tsv`` and the job beside it."""
+def _saved(steps: list[dict[str, object]]) -> bool:
+    """Whether a book's steps saved its copy: every step ok but a failed ``close`` after them."""
+    return all(st["status"] == "ok" for st in steps[:-1]) and steps[-1].get("op") == "close"
+
+
+def read(
+    job_dir: Path,
+    result: Path,
+    *,
+    name: str = NAME,
+    edits: tuple[Edit, ...] | None = None,
+    recorders: tuple[Callable[[Path], list[tuple[str, str, str, str]]], ...] | None = None,
+    generator: str = "capture/structure_probe.py",
+) -> Path:
+    """Windows: ``tests/captures/windows/<name>.tsv`` and the job beside it.
+
+    ``recorders`` read each saved copy (``record`` by default; another probe adds its own). A
+    copy saved before Excel failed to close it is read, and the failure named in the header.
+    """
+    edits = EDITS if edits is None else edits
+    recorders = (record,) if recorders is None else recorders
     import hashlib
     import json
     import shutil
@@ -600,34 +633,43 @@ def read(job_dir: Path, result: Path) -> Path:
     digest = hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest()
     if header["manifest_sha256"] != digest:
         sys.exit("the result's manifest_sha256 is not this job's manifest")
-    body = []
-    for edit, wb in zip(EDITS, outcome["workbooks"], strict=True):
+    body: list[str] = []
+    closing: list[str] = []
+    for edit, wb in zip(edits, outcome["workbooks"], strict=True):
         steps = wb["steps"]
         made = steps[1] if _step(edit) is not None else {"status": "ok"}
         if made["status"] == "refused":
             error = made.get("error", {})
             result_text = f"refused {error.get('number')} {error.get('description')}"
-        elif made["status"] != "ok" or wb["status"] != "ok":
+        elif made["status"] != "ok" or not _saved(steps):
             sys.exit(f"{edit.id}: {made['status']} / {wb['status']}")
         else:
             result_text = "saved"
+            if wb["status"] != "ok":  # the copy was saved, then Excel failed to close it
+                error = steps[-1].get("error", {})
+                closing.append(
+                    f"# close: {edit.id}: saved, then Excel failed to close the copy "
+                    f"({error.get('hresult')})"
+                )
         body.append("\t".join([edit.id, "result", "-", "-", result_text]))
         if result_text == "saved":
             saved = result / "artifacts" / f"{edit.id}.saved.xlsx"
-            body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in record(saved)]
+            found = [r for recorder in recorders for r in recorder(saved)]
+            body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in found]
     text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
     lines = [
-        f"# suite: {NAME}",
-        "# generator: capture/structure_probe.py (job: each edit on a copy of the base, saved)",
-        f"# method: the job beside this file ({NAME}.job.json)",
-        *(f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.target}\t{e.question}" for e in EDITS),
+        f"# suite: {name}",
+        f"# generator: {generator} (job: each edit on a copy of the base, saved)",
+        f"# method: the job beside this file ({name}.job.json)",
+        *(f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.target}\t{e.question}" for e in edits),
+        *closing,
         "# header (the job's result, copied whole):",
         *("#   " + line for line in text.splitlines()),
-        "# columns: as tests/captures/structure_edits.tsv",
+        f"# columns: as tests/captures/{name}.tsv",
     ]
-    path = CAPTURES / "windows" / f"{NAME}.tsv"
+    path = CAPTURES / "windows" / f"{name}.tsv"
     path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
-    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{NAME}.job.json")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{name}.job.json")
     return path
 
 

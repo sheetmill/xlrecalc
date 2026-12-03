@@ -34,9 +34,9 @@ CAPTURE = Path(__file__).with_name("captures") / "structure_objects.tsv"
 KINDS = {"formula", "note", "value", *OBJECTS}
 
 
-def _captured() -> dict[str, list[tuple[str, str, str, str]]]:
+def _captured(path: Path = CAPTURE) -> dict[str, list[tuple[str, str, str, str]]]:
     out: dict[str, list[tuple[str, str, str, str]]] = {}
-    for line in CAPTURE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             edit, kind, where, key, value = line.split("\t")
             out.setdefault(edit, []).append((kind, where, key, value))
@@ -44,6 +44,7 @@ def _captured() -> dict[str, list[tuple[str, str, str, str]]]:
 
 
 CAPTURED = _captured()
+WINDOWS = _captured(CAPTURE.parent / "windows" / CAPTURE.name)  # Excel for Windows' copies
 
 # (edit, key) of items not reproduced; strict. On a deleted sheet Excel files a series'
 # categories under a filtered extension, leaving one <c:f>; both are kept here, each #REF!.
@@ -116,3 +117,27 @@ def test_refusals_are_excels(edit, base):
     tables = [parts[p] for p in _rels(parts, sheet).values() if re.search(r"/tables/", p)]
     reason = refusal(to_edit(edit.op, edit.sheet, edit.target), parts[sheet], tables)
     assert (reason is not None) == _declined(edit.id), reason
+
+
+@pytest.mark.parametrize("edit", [e for e in EDITS if e.id != "none"], ids=lambda e: e.id)
+def test_the_objects_are_windows(edit, base, tmp_path):
+    # Excel for Windows' copies: every edit it saves compared kind by kind, every edit it
+    # refuses refused here
+    mover = to_edit(edit.op, edit.sheet, edit.target)
+    if WINDOWS[edit.id][0][3] != "saved":
+        with zipfile.ZipFile(base) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        sheet = _sheet_parts(base)[edit.sheet]
+        tables = [parts[p] for p in _rels(parts, sheet).values() if "/tables/" in p]
+        assert refusal(mover, parts[sheet], tables) is not None
+        return
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, mover)
+    ours, excel = _ours(out), _items(WINDOWS[edit.id][1:])
+    wrong = sorted(
+        (k, ours.get(k), excel.get(k))
+        for k in ours.keys() | excel.keys()
+        if ours.get(k) != excel.get(k)
+    )
+    listed = {k for e, k in NOT_REPRODUCED if e == edit.id}
+    assert [w for w in wrong if w[0] not in listed] == []

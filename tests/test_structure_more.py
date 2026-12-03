@@ -34,9 +34,9 @@ CAPTURE = Path(__file__).with_name("captures") / "structure_more.tsv"
 KINDS = {"formula", "note", "value", "merge", "hyperlink", "pivot_source", "threaded", *OBJECTS}
 
 
-def _captured() -> dict[str, list[tuple[str, str, str, str]]]:
+def _captured(path: Path = CAPTURE) -> dict[str, list[tuple[str, str, str, str]]]:
     out: dict[str, list[tuple[str, str, str, str]]] = {}
-    for line in CAPTURE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if not line.startswith("#"):
             edit, kind, where, key, value = line.split("\t")
             out.setdefault(edit, []).append((kind, where, key, value))
@@ -44,6 +44,7 @@ def _captured() -> dict[str, list[tuple[str, str, str, str]]]:
 
 
 CAPTURED = _captured()
+WINDOWS = _captured(CAPTURE.parent / "windows" / CAPTURE.name)  # Excel for Windows' copies
 
 # (edit, key) of items not reproduced; strict
 NOT_REPRODUCED: set[tuple[str, tuple[str, ...]]] = set()
@@ -65,21 +66,30 @@ def _ours(path: Path) -> dict[tuple[str, ...], str]:
     return _items(record(path) + details(path) + extras(path))
 
 
-@pytest.fixture(scope="module")
-def base(tmp_path_factory) -> Path:
-    path = tmp_path_factory.mktemp("more") / "base.xlsx"
+def _base(path: Path, captured: dict[str, list[tuple[str, str, str, str]]]) -> Path:
     build(path)
     with zipfile.ZipFile(path) as z:
         parts = {n: z.read(n) for n in z.namelist()}
     _objects_as_excel_writes(parts)
     # the box Excel gives the threaded comment's note (its unedited save), not a plain note's
-    box = next(v for k, _, _, v in CAPTURED["none"] if k == "note_vml")
+    box = next(v for k, _, _, v in captured["none"] if k == "note_vml")
     for name in [n for n in parts if n.endswith(".vml")]:
         parts[name] = parts[name].replace(b"1, 6, 0, 2, 3, 8, 4, 1", box.encode())
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             z.writestr(name, data)
     return path
+
+
+@pytest.fixture(scope="module")
+def base(tmp_path_factory) -> Path:
+    return _base(tmp_path_factory.mktemp("more") / "base.xlsx", CAPTURED)
+
+
+@pytest.fixture(scope="module")
+def windows_base(tmp_path_factory) -> Path:
+    # the threaded comment's note, written without a box, takes each platform's default one
+    return _base(tmp_path_factory.mktemp("more_windows") / "base.xlsx", WINDOWS)
 
 
 def test_the_base_is_excels(base):
@@ -121,3 +131,28 @@ def test_refusals_are_excels(edit, base):
     tables = [parts[p] for p in _rels(parts, sheet).values() if re.search(r"/tables/", p)]
     reason = refusal(to_edit(edit.op, edit.sheet, edit.target), parts[sheet], tables)
     assert (reason is not None) == _declined(edit.id), reason
+
+
+@pytest.mark.parametrize("edit", [e for e in EDITS if e.id != "none"], ids=lambda e: e.id)
+def test_the_objects_are_windows(edit, windows_base, tmp_path):
+    # Excel for Windows' copies: every edit it saves compared kind by kind, every edit it
+    # refuses refused here
+    base = windows_base
+    mover = to_edit(edit.op, edit.sheet, edit.target)
+    if WINDOWS[edit.id][0][3] != "saved":
+        with zipfile.ZipFile(base) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        sheet = _sheet_parts(base)[edit.sheet]
+        tables = [parts[p] for p in _rels(parts, sheet).values() if "/tables/" in p]
+        assert refusal(mover, parts[sheet], tables) is not None
+        return
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, mover)
+    ours, excel = _ours(out), _items(WINDOWS[edit.id][1:])
+    wrong = sorted(
+        (k, ours.get(k), excel.get(k))
+        for k in ours.keys() | excel.keys()
+        if ours.get(k) != excel.get(k)
+    )
+    listed = {k for e, k in NOT_REPRODUCED if e == edit.id}
+    assert [w for w in wrong if w[0] not in listed] == []
