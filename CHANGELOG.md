@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The `structure_edits` capture (3,981 rows, Excel for Mac): how Excel moves references when rows,
+  columns and cells are inserted or deleted and sheets are renamed or deleted, in formulas, shared
+  and array formulas, defined names, conditional formats, validation, tables, chart series,
+  hyperlinks and drawing anchors, with the edits it refuses or silently skips. The package does
+  not edit structure; the capture is the evidence a reference mover is to follow
+  (`tests/test_structure_edits.py`).
+
 ## [0.15.0] - 2026-11-30
 
 Requires `xlio==0.7.*` and `xlformat>=0.14`: a package installed beside it that pins `xlio` needs
