@@ -71,6 +71,8 @@ def _keyed(rows) -> dict[tuple[str, ...], str]:
             out["hyperlink", where, value] = key  # by its location, which never changes
         elif kind == "name":
             out["name", key] = value
+        elif kind in ("cf", "dv", "cf_x14", "dv_x14"):
+            out[kind, where, key] = value
     return out
 
 
@@ -80,7 +82,46 @@ def base(tmp_path_factory) -> Path:
 
     path = tmp_path_factory.mktemp("structure") / "base.xlsx"
     build(path)
+    _as_excel_writes(path)
     return path
+
+
+# How Excel writes T's conditional format and validation naming another sheet (its unedited save
+# of the base): wholly as x14 halves, with nothing in the plain elements.
+_X14 = (
+    '<extLst><ext uri="{78C0D931-6437-407d-A8EE-F0AAD7539E65}" '
+    'xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main">'
+    "<x14:conditionalFormattings><x14:conditionalFormatting "
+    'xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">'
+    '<x14:cfRule type="expression" priority="1" id="{00000000-000E-0000-0100-000001000000}">'
+    '<xm:f>S!$B$7&gt;0</xm:f><x14:dxf><fill><patternFill patternType="solid">'
+    '<fgColor rgb="FFFFFF00"/></patternFill></fill></x14:dxf></x14:cfRule>'
+    "<xm:sqref>D60</xm:sqref></x14:conditionalFormatting></x14:conditionalFormattings></ext>"
+    '<ext uri="{CCE6A557-97BC-4b89-ADB6-D9C93CAAB3DF}" '
+    'xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main">'
+    '<x14:dataValidations count="1" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">'
+    '<x14:dataValidation type="list"><x14:formula1><xm:f>S!$B$5:$B$10</xm:f></x14:formula1>'
+    "<xm:sqref>D61</xm:sqref></x14:dataValidation></x14:dataValidations></ext></extLst>"
+)
+
+
+def _as_excel_writes(path: Path) -> None:
+    """The base with the items openpyxl writes otherwise in Excel's own forms: the print names'
+    sheet unquoted, and T's rules naming S as x14 halves (as Excel saved the base)."""
+    import zipfile
+
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    book = parts["xl/workbook.xml"].decode().replace("&apos;S&apos;!", "S!").replace("'S'!", "S!")
+    parts["xl/workbook.xml"] = book.encode()
+    t = _sheet_parts(path)["T"]
+    xml = parts[t].decode()
+    xml = re.sub(r"<conditionalFormatting\b.*?</conditionalFormatting>", "", xml, flags=re.S)
+    xml = re.sub(r"<dataValidations\b.*?</dataValidations>", "", xml, flags=re.S)
+    parts[t] = xml.replace("</worksheet>", _X14 + "</worksheet>").encode()
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
 
 
 def _starting_differences(base: Path) -> set[tuple[str, ...]]:
@@ -88,13 +129,8 @@ def _starting_differences(base: Path) -> set[tuple[str, ...]]:
     return {k for k in ours.keys() | excel.keys() if ours.get(k) != excel.get(k)}
 
 
-def test_the_base_starts_as_excels_but_for_a_few_items(base):
-    # openpyxl writes the print names' sheet quoted ('S'!), Excel plain; the comparisons below
-    # leave these two out
-    assert _starting_differences(base) == {
-        ("name", "_xlnm.Print_Area"),
-        ("name", "_xlnm.Print_Titles"),
-    }
+def test_the_base_starts_as_excels(base):
+    assert _starting_differences(base) == set()
 
 
 WHOLE = [

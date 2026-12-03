@@ -12,13 +12,14 @@ byte.
   ``<dimension>``, ``<col>``, merges, hyperlinks' cells, whose ``location`` is never rewritten);
   on every sheet, each formula's references moved (``_mover.move``), legacy and dynamic arrays'
   ``ref`` with them, and each shared formula kept shared where its cells still read as the moved
-  master read from their new places, re-mastered at its first cell left, the rest written plainly.
+  master read from their new places, re-mastered at its first cell left, the rest written plainly;
+  conditional formats and validation, x14 halves included, their ranges moved but grown by an
+  insertion just past their end, their formulas measured from each range's top-left cell.
 - :func:`edit_workbook`: defined names moved; a renamed sheet's name; a deleted sheet's entry
   removed, its print names with it and its other names made the workbook's.
 
-Not here (the editor's later layers): conditional-format and validation ranges, tables, charts,
-drawings and notes; cells shifted across a span (formulas move, cells are not renumbered); the
-parts a deleted sheet leaves.
+Not here (the editor's later layers): tables, charts, drawings and notes; cells shifted across a
+span (formulas move, cells are not renumbered); the parts a deleted sheet leaves.
 """
 
 from __future__ import annotations
@@ -266,6 +267,7 @@ def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> byt
         return f"<row{attrs}>{_CELLS.sub(cell, body)}</row>"
 
     xml = _ROW.sub(row, xml)
+    xml = _formats(xml, edit, sheet, renumber or (edited and edit.kind in ("rows", "columns")))
     if not renumber:
         return xml.encode("utf-8")
 
@@ -305,8 +307,96 @@ def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> byt
 
         xml = re.sub(r"<col\b([^>]*?)\s*/>", col, xml)
         xml = re.sub(r"<cols>\s*</cols>", "", xml)
-    # The seam for the editor's later layers: conditional formats, validation, tables, drawings.
+    # The seam for the editor's later layers: tables, charts, drawings and notes.
     return xml.encode("utf-8")
+
+
+def _format_area(text: str, edit: Edit, sheet: str) -> str | None:
+    """A conditional format's or validation's range moved; ``None`` when wholly deleted.
+
+    As a reference, but an insertion just past its end grows it (captured on rows and columns).
+    """
+    if edit.kind in ("rows", "columns") and edit.count > 0 and edit.span is None:
+        cells = text.split(":")
+        rows = edit.kind == "rows"
+        ends = [_pos(c) for c in cells]
+        last = max(e[0] if rows else e[1] for e in ends)
+        if last + 1 == edit.at:
+            first = min(e[0] if rows else e[1] for e in ends)
+            lo = min(e[1] if rows else e[0] for e in ends)
+            hi = max(e[1] if rows else e[0] for e in ends)
+            grown = last + edit.count
+            if rows:
+                return f"{_letters(lo)}{first}:{_letters(hi)}{grown}"
+            return f"{_letters(first)}{lo}:{_letters(grown)}{hi}"
+    return _area(text, edit, sheet)
+
+
+def _sqref(value: str, edit: Edit, sheet: str, moves: bool) -> str:
+    """A space-separated list of ranges, each moved; ranges wholly deleted dropped."""
+    if not moves:
+        return value
+    kept = [a for a in (_format_area(r, edit, sheet) for r in value.split()) if a is not None]
+    return " ".join(kept)
+
+
+def _top_left(sqref: str) -> tuple[int, int]:
+    """The cell a rule's relative references are measured from: its first range's top-left."""
+    first = sqref.split()[0].split(":")
+    ends = [_pos(c) for c in first]
+    return min(e[0] for e in ends), min(e[1] for e in ends)
+
+
+def _rule_formulas(body: str, old: str, new: str, edit: Edit, sheet: str) -> str:
+    """A rule's formulas, its range moved from ``old`` to ``new``.
+
+    Relative parts are measured from the range's top-left, which may move; absolute references
+    move as references (a mixed one is left: not captured).
+    """
+    (r0, c0), (r1, c1) = _top_left(old), _top_left(new)
+
+    def formula(m: re.Match[str]) -> str:
+        text = _unescape(m.group(3))
+        shifted = translate(text, r0 - 1, c0 - 1, r1 - 1, c1 - 1)
+        moved = move(shifted, edit, host=sheet, legacy=False, in_name=True)
+        return m.group(0) if moved == text else f"{m.group(1)}{_escape(moved)}{m.group(4)}"
+
+    return re.sub(r"(<(formula\d?|xm:f)>)(.*?)(</\2>)", formula, body, flags=re.S)
+
+
+def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
+    """Conditional formats and validation, their x14 halves included: ranges and formulas."""
+
+    def plain(m: re.Match[str]) -> str:
+        attrs, body = m.group(2), m.group(3)
+        old = _attr(attrs, "sqref") or ""
+        new = _sqref(old, edit, sheet, moves)
+        if not new:
+            return ""
+        body = _rule_formulas(body, old, new, edit, sheet)
+        return f"<{m.group(1)}{_set_attr(attrs, 'sqref', new)}>{body}</{m.group(1)}>"
+
+    xml = re.sub(
+        r"<(conditionalFormatting|dataValidation)\b([^>]*)>(.*?)</\1>", plain, xml, flags=re.S
+    )
+
+    def x14(m: re.Match[str]) -> str:
+        whole, old = m.group(0), m.group(2)
+        new = _sqref(old, edit, sheet, moves)
+        if not new:
+            return ""
+        whole = _rule_formulas(whole, old, new, edit, sheet)
+        return whole.replace(f"<xm:sqref>{old}</xm:sqref>", f"<xm:sqref>{new}</xm:sqref>")
+
+    xml = re.sub(
+        r"<x14:(conditionalFormatting|dataValidation)\b[^>]*>.*?<xm:sqref>([^<]*)</xm:sqref>"
+        r".*?</x14:\1>",
+        x14,
+        xml,
+        flags=re.S,
+    )
+    xml = re.sub(r'<dataValidations count="\d+"\s*>\s*</dataValidations>', "", xml)
+    return xml
 
 
 def edit_workbook(xml_bytes: bytes, edit: Edit) -> bytes:
