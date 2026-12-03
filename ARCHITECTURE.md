@@ -1570,11 +1570,14 @@ src/xlrecalc/
   _ops.py          the operators compiled formulas call (§5.4)
   _grammar/        tokenizer, parser, exact printer, the file-form printer and its prefix
                    table (§5.2); imports only the standard library and itself, the engine's
-                   function names and number text given as arguments
-                   and the reference mover: a formula's references moved by a structural
-                   edit as Excel moves them (capture `structure_edits`)
-  _structure.py    a structural edit applied to a sheet's and the workbook's XML, for an
-                   editor to write: renumbering, shared and array formulas, names, refusals
+                   function names and number text given as arguments; a formula moved from
+                   one cell to another, as Excel fills it (`translate`); and the reference
+                   mover: a formula's references moved by a structural edit as Excel moves
+                   them (captures `structure_edits`, `structure_objects`)
+  _structure.py    a structural edit applied to a workbook's parts, for an editor to write:
+                   renumbering, shared and array formulas, names, rules, tables, drawing
+                   anchors, chart series, notes, refusals; imports only the standard library
+                   and the grammar
   _formula/        template keys, raw-text key and translation, code generator, and the
                    file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)

@@ -1,7 +1,8 @@
-"""The formula grammar (``xlrecalc._grammar``) stands apart from the engine.
+"""The formula grammar (``xlrecalc._grammar``) and the structure layer stand apart from the engine.
 
-Its modules import only the standard library and each other, so that the grammar can leave the
-package as a whole; what the engine knows comes in as arguments.
+The grammar's modules import only the standard library and each other, and the structure layer
+(``xlrecalc._structure``) only those, so that both can leave the package as a whole; what the
+engine knows comes in as arguments.
 """
 
 from __future__ import annotations
@@ -40,12 +41,22 @@ def test_the_grammar_imports_only_the_standard_library_and_itself():
             ), f"{path.name} imports {name}"
 
 
+def test_the_structure_layer_imports_only_the_standard_library_and_the_grammar():
+    # xlrecalc._structure stands apart from the engine too, so that it can leave with the grammar
+    path = GRAMMAR.parent / "_structure.py"
+    for name in _imports(path):
+        top = name.split(".")[0]
+        assert name.startswith("xlrecalc._grammar") or (
+            top in sys.stdlib_module_names or top == "__future__"
+        ), f"{path.name} imports {name}"
+
+
 def test_the_error_texts_are_the_engines():
     assert sorted(ERROR_TEXTS) == sorted(USUAL)
     assert len(set(ERROR_TEXTS)) == len(ERROR_TEXTS)
 
 
-def test_the_grammar_loads_and_prints_without_the_engine():
+def test_the_grammar_and_the_structure_layer_load_without_the_engine():
     # A fresh interpreter, the package's own __init__ (which loads the engine) bypassed
     code = f"""
 import importlib, sys, types
@@ -55,6 +66,8 @@ sys.modules["xlrecalc"] = pkg
 fileform = importlib.import_module("xlrecalc._grammar._fileform")
 parser = importlib.import_module("xlrecalc._grammar._parser")
 parser.parse("SUM(Sheet2!A1:B2)+#N/A")
+structure = importlib.import_module("xlrecalc._structure")
+structure.edit_sheet(b"<worksheet/>", structure.Edit("rows", "S", 2, 1), sheet="S", edited=True)
 print(fileform.file_form("=ifna(a1,1.50)", known={{"IFNA"}}, number=lambda t: t.rstrip("0")))
 print(sorted(m for m in sys.modules if m.split(".")[0] in ("xlrecalc", "xlio", "xlformat")))
 """
@@ -62,4 +75,5 @@ print(sorted(m for m in sys.modules if m.split(".")[0] in ("xlrecalc", "xlio", "
     assert out.returncode == 0, out.stderr
     printed, loaded = out.stdout.splitlines()
     assert printed == "_xlfn.IFNA(A1,1.5)"
-    assert all(m == "xlrecalc" or m.startswith("xlrecalc._grammar") for m in eval(loaded))
+    apart = ("xlrecalc", "xlrecalc._structure")
+    assert all(m in apart or m.startswith("xlrecalc._grammar") for m in eval(loaded))

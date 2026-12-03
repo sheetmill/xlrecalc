@@ -18,7 +18,6 @@ from xlio import CellEdit
 from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
-from xlrecalc._formula._fastkey import translate
 from xlrecalc._formula._forms import display_form, file_form
 from xlrecalc._functions import REGISTRY, SPECS
 from xlrecalc._functions._registry import _LIFTED
@@ -36,6 +35,7 @@ from xlrecalc._grammar._nodes import (
     Reference,
 )
 from xlrecalc._grammar._tokens import Kind, column_number
+from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
 from xlrecalc._load import RecalcOnLoad, _Loader, recalc_mode, refused_in_file
 from xlrecalc._load import load as _load_engine

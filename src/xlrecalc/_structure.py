@@ -20,22 +20,38 @@ byte.
   not merged, as Excel merges them).
 - :func:`edit_workbook`: defined names moved; a renamed sheet's name; a deleted sheet's entry
   removed, its print names with it and its other names made the workbook's.
+- :func:`effective_edit`: the edit as Excel makes it on a sheet with tables (every data row
+  deleted keeps one; tables and table columns removed; a totals row's insertion growing what
+  ends on the last data row), and the cells it then sets, for :func:`edit_sheet`.
+- :func:`edit_table`, :func:`edit_drawing`, :func:`edit_comments`, :func:`edit_vml`: the edited
+  sheet's table parts, drawing anchors and notes; :func:`edit_chart`: every chart's series.
 
-Not here (the editor's later layers): tables, charts, drawings and notes; cells shifted across a
-span (formulas move, cells are not renumbered); the parts a deleted sheet leaves.
+Not here (the editor's later layers): cells shifted across a span (formulas move, cells are not
+renumbered); the parts a deleted sheet or a removed table leaves; threaded comments and pivot
+caches' sources.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, replace
 
-from xlrecalc._formula._fastkey import translate
-from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, move
-from xlrecalc._grammar._mover import _point as point
-from xlrecalc._grammar._mover import _span as span
+from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, move, point, span
+from xlrecalc._grammar._translate import translate
 
-__all__ = ["Edit", "edit_sheet", "edit_workbook", "refusal"]
+__all__ = [
+    "Edit",
+    "edit_chart",
+    "edit_comments",
+    "edit_drawing",
+    "edit_sheet",
+    "edit_table",
+    "edit_vml",
+    "edit_workbook",
+    "effective_edit",
+    "refusal",
+]
 
 _ROW = re.compile(r"<row\b([^>]*?)(/>|>(.*?)</row>)", re.S)
 _CELLS = re.compile(r"<c\b([^>]*?)(/>|>(.*?)</c>)", re.S)
@@ -92,15 +108,28 @@ def _pos(ref: str) -> tuple[int, int]:
     return int(m[2]), _col(m[1])
 
 
-def _new_pos(edit: Edit, row: int, col: int, renumber: bool) -> tuple[int, int] | None:
-    """A cell's place after the edit; ``None`` when deleted."""
-    if not renumber or edit.kind not in ("rows", "columns") or edit.span is not None:
+def _cell_after(edit: Edit, row: int, col: int) -> tuple[int, int] | None:
+    """A cell's place after a rows or columns edit of its sheet; ``None`` when deleted.
+
+    Cells shifted across a span move when they lie within it.
+    """
+    if edit.kind not in ("rows", "columns"):
         return row, col
-    if edit.kind == "rows":
+    rows = edit.kind == "rows"
+    if edit.span is not None and not edit.span[0] <= (col if rows else row) <= edit.span[1]:
+        return row, col
+    if rows:
         r = point(edit.at, edit.count, MAX_ROW, row)
         return None if r is None else (r, col)
     c = point(edit.at, edit.count, MAX_COL, col)
     return None if c is None else (row, c)
+
+
+def _new_pos(edit: Edit, row: int, col: int, renumber: bool) -> tuple[int, int] | None:
+    """A cell's place when whole rows or columns are renumbered; ``None`` when deleted."""
+    if not renumber or edit.span is not None:
+        return row, col
+    return _cell_after(edit, row, col)
 
 
 def _area(text: str, edit: Edit, sheet: str) -> str | None:
@@ -109,17 +138,32 @@ def _area(text: str, edit: Edit, sheet: str) -> str | None:
     return None if "#REF!" in moved else moved
 
 
-def refusal(edit: Edit, sheet_xml: bytes) -> str | None:
+def refusal(edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = ()) -> str | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
-    Captured: an insertion through a legacy array (not at its first row or column) or one that
-    pushes a cell with content off the grid is refused; a deletion of part of a legacy array is
-    silently not made. Not captured: the same for columns, which follow the rows' rule.
+    ``tables`` are the sheet's table parts. Captured: an insertion through a legacy array (not at
+    its first row or column) or one that pushes a cell with content off the grid is refused; a
+    deletion of part of a legacy array, or of rows through a table's header row but not the whole
+    table, is silently not made (Excel for Windows refuses the header's). Not captured: the legacy
+    arrays' rule for columns, which follows the rows'; cells shifted through a table, refused here.
     """
     if edit.kind not in ("rows", "columns"):
         return None
-    xml = sheet_xml.decode("utf-8")
     rows = edit.kind == "rows"
+    for part in tables:
+        t = _table(part.decode("utf-8"))
+        end = edit.at - edit.count - 1
+        if edit.span is not None:
+            lo, hi = (t.c1, t.c2) if rows else (t.r1, t.r2)
+            if not (edit.span[1] < lo or hi < edit.span[0]) and edit.at <= (t.r2 if rows else t.c2):
+                return f"cells shifted through the table {t.name} (not captured)"
+        elif rows and edit.count < 0 and t.header and edit.at <= t.r1 <= end:
+            if not (edit.at <= t.r1 and t.r2 <= end):
+                return (
+                    f"a deletion through the header row of the table {t.name} "
+                    "(Excel makes no change)"
+                )
+    xml = sheet_xml.decode("utf-8")
     for m in _F.finditer(xml):
         attrs = m.group(1)
         ref = _attr(attrs, "ref")
@@ -224,10 +268,18 @@ def _formula(f_attrs: str, f_text: str | None, edit: Edit, sheet: str) -> str | 
     return f"<f{new_attrs}>{_escape(new_text)}</f>" if new_text else f"<f{new_attrs}/>"
 
 
-def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> bytes:
+def edit_sheet(
+    xml_bytes: bytes,
+    edit: Edit,
+    *,
+    sheet: str,
+    edited: bool,
+    cells: Mapping[str, str | None] | None = None,
+) -> bytes:
     """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
 
     On the edited sheet, whole rows or columns are renumbered; on every sheet, formulas move.
+    ``cells`` are set afterwards (:func:`effective_edit`'s): a text written, or ``None`` emptied.
     """
     xml = xml_bytes.decode("utf-8")
     renumber = edited and edit.kind in ("rows", "columns") and edit.span is None
@@ -271,6 +323,8 @@ def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> byt
 
     xml = _ROW.sub(row, xml)
     xml = _formats(xml, edit, sheet, renumber or (edited and edit.kind in ("rows", "columns")))
+    if cells:
+        xml = _set_cells(xml, cells)
     if not renumber:
         return xml.encode("utf-8")
 
@@ -310,7 +364,6 @@ def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> byt
 
         xml = re.sub(r"<col\b([^>]*?)\s*/>", col, xml)
         xml = re.sub(r"<cols>\s*</cols>", "", xml)
-    # The seam for the editor's later layers: tables, charts, drawings and notes.
     return xml.encode("utf-8")
 
 
@@ -422,7 +475,7 @@ def _regroup(
     r0, c0 = _top_left(old)
     placed: dict[tuple[int, int], tuple[str, ...]] = {}
     for r, c in cells:
-        new = _new_pos(edit, r, c, moves)
+        new = _cell_after(edit, r, c) if moves else (r, c)
         if new is None:
             continue
         own = [translate(f, r0 - 1, c0 - 1, r - 1, c - 1) for f in formulas]
@@ -441,6 +494,8 @@ def _regroup(
             lo = min(e[1] if rows else e[0] for e in ends)
             hi = max(e[1] if rows else e[0] for e in ends)
             for k in range(lo, hi + 1):
+                if edit.span is not None and not edit.span[0] <= k <= edit.span[1]:
+                    continue  # cells shifted across a span grow only what lies within it
                 before = (edit.at - 1, k) if rows else (k, edit.at - 1)
                 for n in range(edit.count):
                     grown = (edit.at + n, k) if rows else (k, edit.at + n)
@@ -548,4 +603,371 @@ def edit_workbook(xml_bytes: bytes, edit: Edit) -> bytes:
     if gone is not None:
         k = iter(range(len(sheets)))
         xml = re.sub(r"<sheet\b[^>]*/>", lambda m: "" if next(k) == gone else m.group(0), xml)
+    return xml.encode("utf-8")
+
+
+def _set_cells(xml: str, cells: Mapping[str, str | None]) -> str:
+    """Cells emptied or given a text.
+
+    ``None`` empties a cell (value, formula and type gone, style kept); a text is written inline,
+    a new cell taking the style of the cell before it in its row.
+    """
+    todo = dict(cells)
+
+    def cell(m: re.Match[str]) -> str:
+        ref = _attr(m.group(1), "r")
+        if ref not in todo:
+            return m.group(0)
+        text = todo.pop(ref)
+        attrs = _set_attr(m.group(1), "t", None)
+        if text is None:
+            return f"<c{attrs}/>"
+        return f"<c{_set_attr(attrs, 't', 'inlineStr')}><is><t>{_escape(text)}</t></is></c>"
+
+    xml = _CELLS.sub(cell, xml)
+    for ref, text in sorted(todo.items(), key=lambda kv: _pos(kv[0])):
+        if text is None:
+            continue
+        r, c = _pos(ref)
+        new = f'<c r="{ref}" t="inlineStr"><is><t>{_escape(text)}</t></is></c>'
+        row = re.search(rf'<row\b[^>]*?\br="{r}"[^>]*?(/>|>(.*?)</row>)', xml, re.S)
+        if row is None:
+            later = next(
+                (m for m in _ROW.finditer(xml) if int(_attr(m.group(1), "r") or 0) > r), None
+            )
+            at = later.start() if later else xml.index("</sheetData>")
+            xml = f'{xml[:at]}<row r="{r}">{new}</row>{xml[at:]}'
+            continue
+        body = row.group(2) or ""
+        before = [m for m in _CELLS.finditer(body) if _pos(_attr(m.group(1), "r") or "A1")[1] < c]
+        style = _attr(before[-1].group(1), "s") if before else None
+        if style is not None:
+            new = new.replace("<c ", f'<c s="{style}" ', 1)
+        at = before[-1].end() if before else 0
+        if row.group(1) == "/>":
+            whole = row.group(0)[:-2] + f">{new}</row>"
+        else:
+            start = row.start(2)
+            xml = xml[: start + at] + new + xml[start + at :]
+            continue
+        xml = xml[: row.start()] + whole + xml[row.end() :]
+    return xml
+
+
+# Tables, as captured (structure_edits, structure_objects)
+
+
+@dataclass
+class _Table:
+    name: str
+    r1: int
+    c1: int
+    r2: int
+    c2: int
+    header: int  # header rows: 1, or 0 without one
+    totals: int  # totals rows
+    columns: list[str]
+
+
+def _table(xml: str) -> _Table:
+    m = re.search(r"<(?:\w+:)?table\b([^>]*)>", xml)
+    assert m, "not a table part"
+    attrs = m.group(1)
+    (r1, c1), (r2, c2) = (_pos(x) for x in (_attr(attrs, "ref") or "").split(":"))
+    names = re.findall(r'<(?:\w+:)?tableColumn\b[^>]*?\sname="([^"]*)"', xml)
+    return _Table(
+        _unescape(_attr(attrs, "displayName") or ""),
+        r1,
+        c1,
+        r2,
+        c2,
+        int(_attr(attrs, "headerRowCount") or 1),
+        int(_attr(attrs, "totalsRowCount") or 0),
+        [_unescape(n) for n in names],
+    )
+
+
+def _new_names(t: _Table, count: int) -> list[str]:
+    """The names of ``count`` table columns inserted into ``t``.
+
+    ``Column1``, ``Column2``... past those taken (captured: ``Column1`` for one; the numbering past
+    it is not captured).
+    """
+    taken = {n.casefold() for n in t.columns}
+    out: list[str] = []
+    k = 1
+    while len(out) < count:
+        if f"column{k}" not in taken:
+            out.append(f"Column{k}")
+        k += 1
+    return out
+
+
+def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str, str | None]]:
+    """The edit as Excel makes it on a sheet with these table parts, and the cells it then sets.
+
+    ``tables`` are the edited sheet's table parts (a deleted sheet's, for ``delete_sheet``).
+    Captured: deleting every data row of a table keeps its first row, emptied, and deletes the
+    rest; a table every row or column of which is deleted, or that is on a deleted sheet, is
+    removed (the edit's ``tables``); a deleted column of a table removes that table column (the
+    edit's ``columns``); a column inserted inside a table adds a table column named
+    ``Column1``, its name written into the header cell; rows inserted at a table's totals row grow
+    the ranges ending on its last data row within its columns (the edit's ``grows``). Not
+    captured: a deletion of every data row that takes the totals row with it, or that empties two
+    tables at once (the first is kept).
+
+    Returns:
+        The edit for the mover and :func:`edit_sheet`, and the cells to set after it (cell to
+        text, or ``None`` to empty).
+    """
+    cells: dict[str, str | None] = {}
+    gone = set(edit.tables)
+    columns = set(edit.columns)
+    made = edit
+    whole = edit.kind in ("rows", "columns") and edit.span is None
+    for part in tables:
+        t = _table(part.decode("utf-8"))
+        if edit.kind == "delete_sheet":
+            gone.add(t.name)
+            continue
+        if not whole:
+            continue
+        rows = edit.kind == "rows"
+        lo, hi = (t.r1, t.r2) if rows else (t.c1, t.c2)
+        end = edit.at - edit.count - 1
+        if edit.count < 0 and edit.at <= lo and hi <= end:
+            gone.add(t.name)
+        elif edit.count < 0 and rows:
+            first, last = t.r1 + t.header, t.r2 - t.totals
+            if made is edit and first <= last and edit.at == first and end >= last:
+                made = replace(edit, at=edit.at + 1, count=edit.count + 1)
+                cells.update({f"{_letters(c)}{first}": None for c in range(t.c1, t.c2 + 1)})
+        elif edit.count < 0:
+            columns.update(
+                (t.name, n) for k, n in enumerate(t.columns) if edit.at <= t.c1 + k <= end
+            )
+        elif rows and t.totals and edit.at == t.r2 - t.totals + 1 and made.grows is None:
+            made = replace(made, grows=(t.c1, t.c2))
+        elif not rows and t.c1 < edit.at <= t.c2 and t.header:
+            for k, name in enumerate(_new_names(t, edit.count)):
+                cells[f"{_letters(edit.at + k)}{t.r1}"] = name
+    return replace(made, tables=frozenset(gone), columns=frozenset(columns)), cells
+
+
+def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
+    """A table part of the edited sheet after ``edit`` (:func:`effective_edit`'s).
+
+    ``None`` when the edit removes the table: its part, relationship and ``tablePart`` go with it.
+
+    Captured: the range moves as a reference (it grows with rows inserted inside it or at its
+    totals row, not past its end); the autoFilter spans the header and data rows; a deleted totals
+    row leaves none; deleted columns' table columns go and inserted ones are added. Nothing in a
+    table part names its sheet, so a rename leaves it as it is.
+    """
+    xml = xml_bytes.decode("utf-8")
+    t = _table(xml)
+    if t.name.casefold() in {n.casefold() for n in edit.tables}:
+        return None
+    if edit.kind not in ("rows", "columns") or edit.span is not None:
+        return xml_bytes
+    rows = edit.kind == "rows"
+    ref = _area(f"{_letters(t.c1)}{t.r1}:{_letters(t.c2)}{t.r2}", edit, edit.sheet)
+    if ref is None:
+        return None
+    (r1, c1), (r2, c2) = (_pos(x) for x in ref.split(":"))
+    totals = t.totals
+    if totals and rows and point(edit.at, edit.count, MAX_ROW, t.r2) is None:
+        totals = 0  # not captured: a totals row of more than one row
+
+    def head(m: re.Match[str]) -> str:
+        attrs = _set_attr(m.group(2), "ref", ref)
+        if totals != t.totals:
+            attrs = _set_attr(attrs, "totalsRowCount", None)
+        return f"<{m.group(1)}table{attrs}>"
+
+    xml = re.sub(r"<((?:\w+:)?)table\b([^>]*)>", head, xml, count=1)
+    filtered = f"{_letters(c1)}{r1}:{_letters(c2)}{r2 - totals}"
+    xml = re.sub(r'(<(?:\w+:)?autoFilter\b[^>]*?\bref=")[^"]*"', rf'\g<1>{filtered}"', xml, count=1)
+    if rows:
+        return xml.encode("utf-8")
+    gone = {n.casefold() for tb, n in edit.columns if tb.casefold() == t.name.casefold()}
+    column = re.compile(
+        r'<((?:\w+:)?)tableColumn\b[^>]*?\sname="([^"]*)"[^>]*?(?:/>|>.*?</\1tableColumn>)', re.S
+    )
+    found = list(column.finditer(xml))
+    pieces = [m.group(0) for m in found if _unescape(m.group(2)).casefold() not in gone]
+    if edit.count > 0 and t.c1 < edit.at <= t.c2:
+        ids = [int(x) for x in re.findall(r'<(?:\w+:)?tableColumn\b[^>]*?\sid="(\d+)"', xml)]
+        prefix = found[0].group(1) if found else ""
+        new = [
+            f'<{prefix}tableColumn id="{max(ids, default=0) + 1 + k}" name="{_escape(n)}"/>'
+            for k, n in enumerate(_new_names(t, edit.count))
+        ]
+        at = edit.at - t.c1
+        pieces = pieces[:at] + new + pieces[at:]
+    if found:
+        start, end = found[0].start(), found[-1].end()
+        xml = xml[:start] + "".join(pieces) + xml[end:]
+        xml = re.sub(
+            r'(<(?:\w+:)?tableColumns\b[^>]*?\bcount=")\d+"', rf'\g<1>{len(pieces)}"', xml, count=1
+        )
+    return xml.encode("utf-8")
+
+
+# Drawings, charts and notes, as captured (structure_edits, structure_objects)
+
+_ANCHOR = re.compile(
+    r"<((?:\w+:)?)(twoCellAnchor|oneCellAnchor|absoluteAnchor)\b([^>]*)>(.*?)</\1\2>", re.S
+)
+
+
+def _marker_after(edit: Edit, line: int, offset: int) -> tuple[int, int]:
+    """An anchor marker (0-based row or column, offset in EMU) after an edit of its axis.
+
+    It moves with an insertion at or before its line; deleted, it goes to the line after the
+    deletion, offset 0 (captured).
+    """
+    v = line + 1
+    if v < edit.at:
+        return line, offset
+    if edit.count > 0:
+        return (min(v + edit.count, MAX_ROW if edit.kind == "rows" else MAX_COL) - 1, offset)
+    if v <= edit.at - edit.count - 1:
+        return edit.at - 1, 0
+    return v + edit.count - 1, offset
+
+
+def edit_drawing(xml_bytes: bytes, edit: Edit) -> bytes:
+    """The edited sheet's drawing part after ``edit``: each anchor as its kind and ``editAs`` say.
+
+    Captured: a two-cell anchor (``editAs`` omitted or ``twoCell``) moves and resizes, each marker
+    on its own; ``editAs="oneCell"`` and a one-cell anchor move with their ``from`` marker, keeping
+    their size (rows and columns counted alike, offsets kept non-negative: not captured past
+    that); ``editAs="absolute"`` and an absolute anchor stay. Cells shifted across a span move no
+    anchor (captured on spans clear of them).
+    """
+    if edit.kind not in ("rows", "columns") or edit.span is not None or edit.count == 0:
+        return xml_bytes
+    line, off = ("row", "rowOff") if edit.kind == "rows" else ("col", "colOff")
+    marker = re.compile(
+        rf"(<((?:\w+:)?)(from|to)>.*?<\2{line}>)(\d+)(</\2{line}>.*?<\2{off}>)(-?\d+)(</\2{off}>)",
+        re.S,
+    )
+
+    def anchor(m: re.Match[str]) -> str:
+        kind, body = m.group(2), m.group(4)
+        mode = _attr(m.group(3), "editAs") or "twoCell"
+        if kind == "absoluteAnchor" or mode == "absolute":
+            return m.group(0)
+        marks = {x.group(3): (int(x.group(4)), int(x.group(6))) for x in marker.finditer(body)}
+        if "from" not in marks:
+            return m.group(0)
+        new = {"from": _marker_after(edit, *marks["from"])}
+        if "to" in marks:
+            if kind == "twoCellAnchor" and mode == "twoCell":
+                new["to"] = _marker_after(edit, *marks["to"])
+            else:
+                (f0, fo0), (f1, fo1), (t0, to0) = marks["from"], new["from"], marks["to"]
+                new["to"] = (f1 + t0 - f0, max(0, to0 + fo1 - fo0))
+
+        def place(x: re.Match[str]) -> str:
+            v, o = new[x.group(3)]
+            return f"{x.group(1)}{v}{x.group(5)}{o}{x.group(7)}"
+
+        return (
+            m.group(0)[: m.start(4) - m.start()]
+            + marker.sub(place, body)
+            + m.group(0)[m.end(4) - m.start() :]
+        )
+
+    return _ANCHOR.sub(anchor, xml_bytes.decode("utf-8")).encode("utf-8")
+
+
+def edit_chart(xml_bytes: bytes, edit: Edit) -> bytes:
+    """A chart part after ``edit``, on any sheet: its series formulas moved.
+
+    Each ``<c:f>``, and the ``c15`` ranges of filtered series, moved as references, which always
+    name their sheet.
+
+    Captured: rows and columns, renames (quoted as the name needs) and a deleted sheet's
+    ``#REF!``. Not reproduced: on a deleted sheet Excel also files a series' categories under a
+    filtered extension and rewrites its caches.
+    """
+    xml = xml_bytes.decode("utf-8")
+
+    def moved(m: re.Match[str]) -> str:
+        text = _unescape(m.group(3))
+        new = move(text, edit, host=None, legacy=False) if text else text
+        return m.group(0) if new == text else f"{m.group(1)}{_escape(new)}{m.group(4)}"
+
+    xml = re.sub(r"(<((?:\w+:)?f)>)(.*?)(</\2>)", moved, xml, flags=re.S)
+    xml = re.sub(r"(<((?:\w+:)?sqref)>)(.*?)(</\2>)", moved, xml, flags=re.S)
+    return xml.encode("utf-8")
+
+
+def edit_comments(xml_bytes: bytes, edit: Edit) -> bytes:
+    """The edited sheet's comments part (notes) after ``edit``.
+
+    Each note moves with its cell, shifted cells included, and goes with it (captured). Threaded
+    comments are not handled.
+    """
+    if edit.kind not in ("rows", "columns"):
+        return xml_bytes
+
+    def comment(m: re.Match[str]) -> str:
+        r, c = _pos(m.group(3))
+        new = _cell_after(edit, r, c)
+        if new is None:
+            return ""
+        return m.group(0).replace(m.group(2), f'ref="{_letters(new[1])}{new[0]}"', 1)
+
+    xml = re.sub(
+        r'<((?:\w+:)?)comment\b[^>]*?(ref="([A-Z]+\d+)")[^>]*?(?:/>|>.*?</\1comment>)',
+        comment,
+        xml_bytes.decode("utf-8"),
+        flags=re.S,
+    )
+    return xml.encode("utf-8")
+
+
+def edit_vml(xml_bytes: bytes, edit: Edit) -> bytes:
+    """The edited sheet's legacy drawing (VML) after ``edit``.
+
+    Each note's shape follows its cell (``Row``, ``Column``) and its box moves as far as the cell,
+    its size kept, stopping at the grid's top or left edge (captured); a deleted cell's shape goes.
+    Other shapes are kept.
+    """
+    if edit.kind not in ("rows", "columns"):
+        return xml_bytes
+
+    def shape(m: re.Match[str]) -> str:
+        whole = m.group(0)
+        client = re.search(r'<(\w+):ClientData\b[^>]*?ObjectType="Note"', whole)
+        if client is None:
+            return whole
+        x = client.group(1)
+        row = re.search(rf"<{x}:Row>(\d+)</{x}:Row>", whole)
+        col = re.search(rf"<{x}:Column>(\d+)</{x}:Column>", whole)
+        if row is None or col is None:
+            return whole
+        r, c = int(row.group(1)) + 1, int(col.group(1)) + 1
+        new = _cell_after(edit, r, c)
+        if new is None:
+            return ""
+        dr, dc = new[0] - r, new[1] - c
+        whole = re.sub(rf"<{x}:Row>\d+<", f"<{x}:Row>{new[0] - 1}<", whole, count=1)
+        whole = re.sub(rf"<{x}:Column>\d+<", f"<{x}:Column>{new[1] - 1}<", whole, count=1)
+
+        def box(b: re.Match[str]) -> str:
+            v = [int(p) for p in b.group(2).split(",")]
+            if len(v) != 8:
+                return b.group(0)
+            sr = max(dr, -min(v[2], v[6]))
+            sc = max(dc, -min(v[0], v[4]))
+            v[0], v[4], v[2], v[6] = v[0] + sc, v[4] + sc, v[2] + sr, v[6] + sr
+            return f"{b.group(1)}{', '.join(map(str, v))}{b.group(3)}"
+
+        return re.sub(rf"(<{x}:Anchor>\s*)([^<]*?)(\s*</{x}:Anchor>)", box, whole, count=1)
+
+    xml = re.sub(r"<(\w+):shape\b.*?</\1:shape>", shape, xml_bytes.decode("utf-8"), flags=re.S)
     return xml.encode("utf-8")

@@ -19,7 +19,17 @@ from capture.structure_probe import EDITS, _rels, record
 from tests.test_mover import SKIPPED, _mover
 from tests.test_structure_edits import BY_EDIT
 from xlrecalc._grammar._mover import Edit
-from xlrecalc._structure import edit_sheet, edit_workbook, refusal
+from xlrecalc._structure import (
+    edit_chart,
+    edit_comments,
+    edit_drawing,
+    edit_sheet,
+    edit_table,
+    edit_vml,
+    edit_workbook,
+    effective_edit,
+    refusal,
+)
 
 pytest.importorskip("openpyxl")  # the probe builds its base with it
 
@@ -35,24 +45,71 @@ def _sheet_parts(path: Path) -> dict[str, str]:
     return {name: rels[rid] for name, rid in found}
 
 
+def _drop_table(parts: dict[str, bytes], sheet_part: str, table_part: str) -> None:
+    """A removed table's part, relationship, ``tablePart`` and content type taken out."""
+    from pathlib import PurePosixPath
+
+    p = PurePosixPath(sheet_part)
+    rels_name = str(p.parent / "_rels" / (p.name + ".rels"))
+    rid = next(k for k, v in _rels(parts, sheet_part).items() if v == table_part)
+    rels = parts[rels_name].decode()
+    parts[rels_name] = re.sub(rf'<Relationship\b[^>]*\bId="{rid}"[^>]*/>', "", rels).encode()
+    xml = re.sub(rf'<tablePart\b[^>]*r:id="{rid}"[^>]*/>', "", parts[sheet_part].decode())
+    left = len(re.findall(r"<tablePart\b", xml))
+    xml = re.sub(r'(<tableParts\b[^>]*count=)"\d+"', rf'\g<1>"{left}"', xml)
+    parts[sheet_part] = re.sub(r"<tableParts\b[^>]*>\s*</tableParts>", "", xml).encode()
+    types = parts["[Content_Types].xml"].decode()
+    parts["[Content_Types].xml"] = re.sub(
+        rf'<Override\b[^>]*PartName="/{re.escape(table_part)}"[^>]*/>', "", types
+    ).encode()
+    del parts[table_part]
+
+
 def apply(source: Path, target: Path, edit: Edit) -> None:
     """``source`` with ``edit`` made, written to ``target``: the editor's glue, here a plain zip.
 
     The parts are rewritten by ``xlrecalc._structure`` and written with :mod:`zipfile`; an editor
     writes them through its part layer instead (xlio's, which keeps every other part's stored
-    bytes). Committed code uses only xlio's public names (``tests/test_io_boundary.py``).
+    bytes). Committed code uses only xlio's public names (``tests/test_io_boundary.py``). The
+    edited sheet's tables decide the edit as made (``effective_edit``); its tables, drawing and
+    notes follow it, and every chart in the package.
     """
     import zipfile
 
     sheets = _sheet_parts(source)
     with zipfile.ZipFile(source) as z:
         parts = {n: z.read(n) for n in z.namelist()}
+    edited = sheets.get(edit.sheet)
+    related = list(_rels(parts, edited).values()) if edited else []
+    tables = [p for p in related if "/tables/" in p]
+    made, cells = effective_edit(edit, [parts[p] for p in tables])
     for name, part in sheets.items():
-        if edit.kind == "delete_sheet" and name == edit.sheet:
+        if made.kind == "delete_sheet" and name == made.sheet:
             del parts[part]
             continue
-        parts[part] = edit_sheet(parts[part], edit, sheet=name, edited=name == edit.sheet)
-    parts["xl/workbook.xml"] = edit_workbook(parts["xl/workbook.xml"], edit)
+        if part.startswith("xl/worksheets/"):
+            here = name == made.sheet
+            parts[part] = edit_sheet(
+                parts[part], made, sheet=name, edited=here, cells=cells if here else None
+            )
+    if made.kind in ("rows", "columns") and edited:
+        for p in tables:
+            new = edit_table(parts[p], made)
+            if new is None:
+                _drop_table(parts, edited, p)
+            else:
+                parts[p] = new
+        for p in related:
+            if re.search(r"/drawings/drawing\d+\.xml$", p):
+                parts[p] = edit_drawing(parts[p], made)
+            elif "/comments" in p and p.endswith(".xml"):
+                parts[p] = edit_comments(parts[p], made)
+            elif p.endswith(".vml"):
+                parts[p] = edit_vml(parts[p], made)
+    for p in list(parts):
+        if re.fullmatch(r"xl/charts/chart\d+\.xml", p):
+            parts[p] = edit_chart(parts[p], made)
+    parts["xl/workbook.xml"] = edit_workbook(parts["xl/workbook.xml"], made)
     parts.pop("xl/calcChain.xml", None)  # Excel rebuilds it
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
@@ -71,9 +128,15 @@ def _keyed(rows) -> dict[tuple[str, ...], str]:
             out["hyperlink", where, value] = key  # by its location, which never changes
         elif kind == "name":
             out["name", key] = value
-        elif kind in ("cf", "dv", "cf_x14", "dv_x14"):
+        elif kind in (*OBJECTS, "cf", "dv", "cf_x14", "dv_x14"):
             out[kind, where, key] = value
+        elif kind == "note":
+            out["note", where, value] = value
     return out
+
+
+# The kinds of tables, charts, drawings and notes, compared item by item
+OBJECTS = ("table", "anchor", "series", "note_vml", "table_detail", "marker")
 
 
 @pytest.fixture(scope="module")
@@ -107,13 +170,15 @@ _X14 = (
 
 def _as_excel_writes(path: Path) -> None:
     """The base with the items openpyxl writes otherwise in Excel's own forms: the print names'
-    sheet unquoted, and T's rules naming S as x14 halves (as Excel saved the base)."""
+    sheet unquoted, charts and drawings as ``_objects_as_excel_writes`` says, and T's rules naming
+    S as x14 halves (as Excel saved the base)."""
     import zipfile
 
     with zipfile.ZipFile(path) as z:
         parts = {n: z.read(n) for n in z.namelist()}
     book = parts["xl/workbook.xml"].decode().replace("&apos;S&apos;!", "S!").replace("'S'!", "S!")
     parts["xl/workbook.xml"] = book.encode()
+    _objects_as_excel_writes(parts)
     t = _sheet_parts(path)["T"]
     xml = parts[t].decode()
     xml = re.sub(r"<conditionalFormatting\b.*?</conditionalFormatting>", "", xml, flags=re.S)
@@ -122,6 +187,25 @@ def _as_excel_writes(path: Path) -> None:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             z.writestr(name, data)
+
+
+def _objects_as_excel_writes(parts: dict[str, bytes]) -> None:
+    """Charts', drawings' and notes' items in Excel's forms: series formulas' sheet names quoted
+    only where they need it, ``editAs`` omitted where it is the default, ``twoCell``, and a note
+    without a box given the one Excel gives it (its unedited save of the base)."""
+    for name, data in parts.items():
+        if re.fullmatch(r"xl/charts/chart\d+\.xml", name):
+            xml = re.sub(r"(?:'|&apos;)([A-Za-z]\w*)(?:'|&apos;)!", r"\1!", data.decode())
+            parts[name] = xml.encode()
+        elif re.fullmatch(r"xl/drawings/drawing\d+\.xml", name):
+            parts[name] = data.replace(b' editAs="twoCell"', b"")
+        elif name.endswith(".vml") and b"Anchor>" not in data:
+            xml = re.sub(
+                r"(<(\w+):SizeWithCells\s*/>)",
+                r"\1<\2:Anchor>1, 6, 0, 2, 3, 8, 4, 1</\2:Anchor>",
+                data.decode(),
+            )
+            parts[name] = xml.encode()
 
 
 def _starting_differences(base: Path) -> set[tuple[str, ...]]:
@@ -143,11 +227,17 @@ WHOLE = [
 ]
 
 
+# Items not reproduced, (edit, key): strict, each must still differ. On a deleted sheet Excel
+# files a series' categories under a filtered extension (c15:filteredCategoryTitle), leaving one
+# <c:f>; both formulas are kept here, each #REF!.
+NOT_REPRODUCED = {("del_sheet_first", ("series", "T", "1"))}
+
+
 @pytest.mark.parametrize("edit", WHOLE, ids=lambda e: e.id)
 def test_the_parts_are_excels(edit, base, tmp_path):
-    mover = _mover(edit)
-    if mover.kind == "delete_sheet":
-        mover = Edit(mover.kind, mover.sheet, sheets=mover.sheets, tables=mover.tables)
+    from tests.test_mover import to_edit
+
+    mover = to_edit(edit.op, edit.sheet, edit.target)  # the tables decide the edit as made
     out = tmp_path / "edited.xlsx"
     apply(base, out, mover)
     skip = _starting_differences(base)
@@ -157,7 +247,9 @@ def test_the_parts_are_excels(edit, base, tmp_path):
         for k in ours.keys() | excel.keys()
         if k not in skip and ours.get(k) != excel.get(k)
     )
-    assert wrong == []
+    listed = {k for e, k in NOT_REPRODUCED if e == edit.id}
+    assert [w for w in wrong if w[0] not in listed] == []
+    assert {w[0] for w in wrong} >= listed, "a listed item now matches: remove it"
 
 
 @pytest.mark.parametrize("edit", EDITS, ids=lambda e: e.id)
@@ -170,10 +262,12 @@ def test_refusals_are_excels(edit, base):
     import zipfile
 
     with zipfile.ZipFile(base) as z:
-        xml = z.read(parts[edit.sheet])
+        all_parts = {n: z.read(n) for n in z.namelist()}
+    xml = all_parts[parts[edit.sheet]]
+    tables = [all_parts[p] for p in _rels(all_parts, parts[edit.sheet]).values() if "/tables/" in p]
     result = BY_EDIT[edit.id][0][3]
-    excel_declines = result.startswith("refused") or edit.id == "arr_del_inside"
-    reason = refusal(to_edit(edit.op, edit.sheet, edit.target), xml)
+    excel_declines = result.startswith("refused") or edit.id in SKIPPED
+    reason = refusal(to_edit(edit.op, edit.sheet, edit.target), xml, tables)
     assert (reason is not None) == excel_declines, reason
 
 
@@ -205,3 +299,42 @@ def test_formulas_under_shifted_cells_are_excels(edit, base, tmp_path):
         sorted((k, ours.get(k), excel.get(k)) for k in ours | excel if ours.get(k) != excel.get(k))
         == []
     )
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [e for e in SPANS if BY_EDIT[e.id][0][3] == "saved"],
+    ids=lambda e: e.id,
+)
+def test_items_under_shifted_cells_are_excels(edit, base, tmp_path):
+    # Notes and rules move with their cells, chart series as references; anchors and the table
+    # stay
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, _mover(edit))
+    kinds = {"note", *OBJECTS, "cf", "dv", "cf_x14", "dv_x14"}
+    ours = {k: v for k, v in _keyed(record(out)).items() if k[0] in kinds}
+    excel = {
+        k: v
+        for k, v in _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result").items()
+        if k[0] in kinds
+    }
+    assert (
+        sorted((k, ours.get(k), excel.get(k)) for k in ours | excel if ours.get(k) != excel.get(k))
+        == []
+    )
+
+
+@pytest.mark.parametrize("edit_id", ["tb_del_data", "del_sheet_first"])
+def test_the_edit_as_made_is_the_movers(edit_id, base):
+    # test_mover.py gives the mover these edits as Excel made them; the tables decide the same
+    import zipfile
+
+    from tests.test_mover import to_edit
+
+    edit = next(e for e in EDITS if e.id == edit_id)
+    with zipfile.ZipFile(base) as z:
+        all_parts = {n: z.read(n) for n in z.namelist()}
+    sheet = _sheet_parts(base)[edit.sheet]
+    tables = [all_parts[p] for p in _rels(all_parts, sheet).values() if "/tables/" in p]
+    made, _ = effective_edit(to_edit(edit.op, edit.sheet, edit.target), tables)
+    assert made == _mover(edit)

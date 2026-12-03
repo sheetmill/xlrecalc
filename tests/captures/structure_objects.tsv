@@ -1,0 +1,1507 @@
+# suite: structure_objects
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-02
+# generator: capture/structure_objects_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: tb_del_data_totals	delete_up	S	4:8	every data row of a table with totals
+# edit: tb_del_last_data	delete_up	S	8:8	a table's last data row, above its totals
+# edit: tb_del_whole	delete_up	S	3:9	every row of a table, header to totals
+# edit: tb_del_header_data	delete_up	S	3:5	a table's header and two data rows
+# edit: tb_del_totals	delete_up	S	9:9	a table's totals row deleted
+# edit: tb_ins_totals	insert_down	S	9:9	a row inserted at a table's totals row
+# edit: tb_ins_past	insert_down	S	10:10	a row inserted just past the totals row
+# edit: tb_col_ins_inside	insert_right	S	C:C	a column inserted inside a table
+# edit: tb_col_ins_first	insert_right	S	B:B	a column inserted at a table's first
+# edit: tb_col_ins_past	insert_right	S	E:E	a column inserted just past a table
+# edit: tb_col_del_inside	delete_left	S	C:C	a table's column a formula reads deleted
+# edit: tb_col_del_all	delete_left	S	B:D	every column of a table deleted
+# edit: tb2_del_only_row	delete_up	S	21:21	a table's only data row deleted
+# edit: anc_ins_from_row	insert_down	S	12:12	a row inserted at an anchor's from row
+# edit: anc_ins_to_row	insert_down	S	16:16	a row inserted at an anchor's to row
+# edit: anc_del_from_rows	delete_up	S	12:13	rows deleted through an anchor's from
+# edit: anc_del_to_row	delete_up	S	16:16	an anchor's to row deleted
+# edit: anc_del_from_col	delete_left	S	K:K	an anchor's from column deleted
+# edit: note_ins_between	insert_down	S	31:31	a row inserted below a note's cell
+# edit: note_ins_above	insert_down	S	25:26	rows inserted above both notes' cells
+# edit: note_del_above	delete_up	S	24:27	rows deleted above both notes' cells
+# edit: note_del_col	delete_left	S	N:N	the notes' column deleted
+# edit: ren_s	rename	S	Data Sheet	the sheet the charts read renamed
+# edit: del_sheet_s	delete_sheet	S	-	the sheet the charts read deleted
+# columns: as tests/captures/structure_edits.tsv; kinds table_detail, marker (from/to:
+#   col,colOff,row,rowOff) and value (t:text) from details
+none	result	-	-	saved
+none	sheets	-	order	S,Other,Plot
+none	name	book	Vals	S!$C$4:$C$8
+none	formula	S	P1	|SUM(Items[Val])+N("tv")
+none	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+none	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+none	formula	S	S1	|ROWS(Items)+N("tr")
+none	formula	S	T1	|SUM(Pair[B])+N("t2")
+none	formula	S	U1	|SUM(C4:C8)+N("rc")
+none	formula	S	V1	|SUM(C4:C9)+N("rt")
+none	formula	S	W1	|SUM(F4:F8)+N("rf")
+none	formula	S	C9	|SUBTOTAL(109,Items[Val])
+none	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+none	cf	S	C4:C8	C4>0
+none	table	S	Items	B3:D9
+none	table	S	Pair	G20:H21
+none	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+none	series	S	1	S!$C$4:$C$8
+none	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+none	series	S	2	S!$C$4:$C$8
+none	anchor	S	3:oneCellAnchor:	from:10,19
+none	series	S	3	S!$D$4:$D$8
+none	anchor	S	4:absoluteAnchor:	
+none	series	S	4	S!$D$4:$D$8
+none	note_vml	S	29,13	14, 15, 27, 10, 16, 15, 31, 4
+none	note_vml	S	39,13	14, 15, 2, 10, 16, 15, 6, 4
+none	note	S	-	N30
+none	note	S	-	N40
+none	anchor	Other	1:oneCellAnchor:	from:1,1
+none	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+none	anchor	Plot	1:absoluteAnchor:	
+none	series	Plot	1	S!$D$4:$D$8
+none	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+none	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+none	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+none	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+none	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+none	marker	S	4:absoluteAnchor:	
+none	value	S	B3	s:Key
+none	value	S	C3	s:Val
+none	value	S	D3	s:Sum
+none	value	S	B4	n:4
+none	value	S	C4	n:40
+none	value	S	D4	n:400
+none	value	S	B5	n:5
+none	value	S	C5	n:50
+none	value	S	D5	n:500
+none	value	S	B6	n:6
+none	value	S	C6	n:60
+none	value	S	D6	n:600
+none	value	S	B7	n:7
+none	value	S	C7	n:70
+none	value	S	D7	n:700
+none	value	S	B8	n:8
+none	value	S	C8	n:80
+none	value	S	D8	n:800
+none	value	S	B9	s:Total
+none	value	S	C9	n:300
+none	value	S	D9	n:3000
+none	value	S	G20	s:A
+none	value	S	H20	s:B
+none	value	S	G21	n:1
+none	value	S	H21	n:2
+none	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+none	marker	Plot	1:absoluteAnchor:	
+tb_del_data_totals	result	-	-	saved
+tb_del_data_totals	sheets	-	order	S,Other,Plot
+tb_del_data_totals	name	book	Vals	S!$C$4:$C$4
+tb_del_data_totals	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_del_data_totals	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_del_data_totals	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_del_data_totals	formula	S	S1	|ROWS(Items)+N("tr")
+tb_del_data_totals	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_del_data_totals	formula	S	U1	|SUM(C4:C4)+N("rc")
+tb_del_data_totals	formula	S	V1	|SUM(C4:C5)+N("rt")
+tb_del_data_totals	formula	S	W1	|SUM(F4:F4)+N("rf")
+tb_del_data_totals	formula	S	C5	|SUBTOTAL(109,Items[Val])
+tb_del_data_totals	formula	S	D5	|SUBTOTAL(109,Items[Sum])
+tb_del_data_totals	cf	S	C4	C4>0
+tb_del_data_totals	table	S	Items	B3:D5
+tb_del_data_totals	table	S	Pair	G16:H17
+tb_del_data_totals	anchor	S	1:twoCellAnchor:	from:10,7 to:12,11
+tb_del_data_totals	series	S	1	S!$C$4:$C$4
+tb_del_data_totals	anchor	S	2:twoCellAnchor:oneCell	from:13,7 to:15,11
+tb_del_data_totals	series	S	2	S!$C$4:$C$4
+tb_del_data_totals	anchor	S	3:oneCellAnchor:	from:10,15
+tb_del_data_totals	series	S	3	S!$D$4:$D$4
+tb_del_data_totals	anchor	S	4:absoluteAnchor:	
+tb_del_data_totals	series	S	4	S!$D$4:$D$4
+tb_del_data_totals	note_vml	S	25,13	14, 15, 23, 10, 16, 15, 27, 4
+tb_del_data_totals	note_vml	S	35,13	14, 15, 0, 10, 16, 15, 4, 4
+tb_del_data_totals	note	S	-	N26
+tb_del_data_totals	note	S	-	N36
+tb_del_data_totals	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_del_data_totals	series	Other	1	S!$B$4:$B$4|S!$C$4:$C$4
+tb_del_data_totals	anchor	Plot	1:absoluteAnchor:	
+tb_del_data_totals	series	Plot	1	S!$D$4:$D$4
+tb_del_data_totals	table_detail	S	Items	ref=B3:D5;autoFilter=B3:D4;header=1;totals=1;columns=Key,Val,Sum
+tb_del_data_totals	table_detail	S	Pair	ref=G16:H17;autoFilter=G16:H17;header=1;totals=0;columns=A,B
+tb_del_data_totals	marker	S	1:twoCellAnchor:	from:10,95250,7,95250 to:12,95250,11,95250
+tb_del_data_totals	marker	S	2:twoCellAnchor:oneCell	from:13,95250,7,95250 to:15,95250,11,95250
+tb_del_data_totals	marker	S	3:oneCellAnchor:	from:10,95250,15,95250
+tb_del_data_totals	marker	S	4:absoluteAnchor:	
+tb_del_data_totals	value	S	B3	s:Key
+tb_del_data_totals	value	S	C3	s:Val
+tb_del_data_totals	value	S	D3	s:Sum
+tb_del_data_totals	value	S	B5	s:Total
+tb_del_data_totals	value	S	C5	n:0
+tb_del_data_totals	value	S	D5	n:0
+tb_del_data_totals	value	S	G16	s:A
+tb_del_data_totals	value	S	H16	s:B
+tb_del_data_totals	value	S	G17	n:1
+tb_del_data_totals	value	S	H17	n:2
+tb_del_data_totals	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_del_data_totals	marker	Plot	1:absoluteAnchor:	
+tb_del_last_data	result	-	-	saved
+tb_del_last_data	sheets	-	order	S,Other,Plot
+tb_del_last_data	name	book	Vals	S!$C$4:$C$7
+tb_del_last_data	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_del_last_data	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_del_last_data	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_del_last_data	formula	S	S1	|ROWS(Items)+N("tr")
+tb_del_last_data	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_del_last_data	formula	S	U1	|SUM(C4:C7)+N("rc")
+tb_del_last_data	formula	S	V1	|SUM(C4:C8)+N("rt")
+tb_del_last_data	formula	S	W1	|SUM(F4:F7)+N("rf")
+tb_del_last_data	formula	S	C8	|SUBTOTAL(109,Items[Val])
+tb_del_last_data	formula	S	D8	|SUBTOTAL(109,Items[Sum])
+tb_del_last_data	cf	S	C4:C7	C4>0
+tb_del_last_data	table	S	Items	B3:D8
+tb_del_last_data	table	S	Pair	G19:H20
+tb_del_last_data	anchor	S	1:twoCellAnchor:	from:10,10 to:12,14
+tb_del_last_data	series	S	1	S!$C$4:$C$7
+tb_del_last_data	anchor	S	2:twoCellAnchor:oneCell	from:13,10 to:15,14
+tb_del_last_data	series	S	2	S!$C$4:$C$7
+tb_del_last_data	anchor	S	3:oneCellAnchor:	from:10,18
+tb_del_last_data	series	S	3	S!$D$4:$D$7
+tb_del_last_data	anchor	S	4:absoluteAnchor:	
+tb_del_last_data	series	S	4	S!$D$4:$D$7
+tb_del_last_data	note_vml	S	28,13	14, 15, 26, 10, 16, 15, 30, 4
+tb_del_last_data	note_vml	S	38,13	14, 15, 1, 10, 16, 15, 5, 4
+tb_del_last_data	note	S	-	N29
+tb_del_last_data	note	S	-	N39
+tb_del_last_data	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_del_last_data	series	Other	1	S!$B$4:$B$7|S!$C$4:$C$7
+tb_del_last_data	anchor	Plot	1:absoluteAnchor:	
+tb_del_last_data	series	Plot	1	S!$D$4:$D$7
+tb_del_last_data	table_detail	S	Items	ref=B3:D8;autoFilter=B3:D7;header=1;totals=1;columns=Key,Val,Sum
+tb_del_last_data	table_detail	S	Pair	ref=G19:H20;autoFilter=G19:H20;header=1;totals=0;columns=A,B
+tb_del_last_data	marker	S	1:twoCellAnchor:	from:10,95250,10,95250 to:12,95250,14,95250
+tb_del_last_data	marker	S	2:twoCellAnchor:oneCell	from:13,95250,10,95250 to:15,95250,14,95250
+tb_del_last_data	marker	S	3:oneCellAnchor:	from:10,95250,18,95250
+tb_del_last_data	marker	S	4:absoluteAnchor:	
+tb_del_last_data	value	S	B3	s:Key
+tb_del_last_data	value	S	C3	s:Val
+tb_del_last_data	value	S	D3	s:Sum
+tb_del_last_data	value	S	B4	n:4
+tb_del_last_data	value	S	C4	n:40
+tb_del_last_data	value	S	D4	n:400
+tb_del_last_data	value	S	B5	n:5
+tb_del_last_data	value	S	C5	n:50
+tb_del_last_data	value	S	D5	n:500
+tb_del_last_data	value	S	B6	n:6
+tb_del_last_data	value	S	C6	n:60
+tb_del_last_data	value	S	D6	n:600
+tb_del_last_data	value	S	B7	n:7
+tb_del_last_data	value	S	C7	n:70
+tb_del_last_data	value	S	D7	n:700
+tb_del_last_data	value	S	B8	s:Total
+tb_del_last_data	value	S	C8	n:220
+tb_del_last_data	value	S	D8	n:2200
+tb_del_last_data	value	S	G19	s:A
+tb_del_last_data	value	S	H19	s:B
+tb_del_last_data	value	S	G20	n:1
+tb_del_last_data	value	S	H20	n:2
+tb_del_last_data	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_del_last_data	marker	Plot	1:absoluteAnchor:	
+tb_del_whole	result	-	-	saved
+tb_del_whole	sheets	-	order	S,Other,Plot
+tb_del_whole	name	book	Vals	S!#REF!
+tb_del_whole	formula	S	P1	|SUM(#REF!)+N("tv")
+tb_del_whole	formula	S	Q1	|SUM(#REF!)+N("ts")
+tb_del_whole	formula	S	R1	|#REF!+N("tt")
+tb_del_whole	formula	S	S1	|ROWS(Items)+N("tr")
+tb_del_whole	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_del_whole	formula	S	U1	|SUM(#REF!)+N("rc")
+tb_del_whole	formula	S	V1	|SUM(#REF!)+N("rt")
+tb_del_whole	formula	S	W1	|SUM(#REF!)+N("rf")
+tb_del_whole	table	S	Pair	G13:H14
+tb_del_whole	anchor	S	1:twoCellAnchor:	from:10,4 to:12,8
+tb_del_whole	series	S	1	S!#REF!
+tb_del_whole	anchor	S	2:twoCellAnchor:oneCell	from:13,4 to:15,8
+tb_del_whole	series	S	2	S!#REF!
+tb_del_whole	anchor	S	3:oneCellAnchor:	from:10,12
+tb_del_whole	series	S	3	S!#REF!
+tb_del_whole	anchor	S	4:absoluteAnchor:	
+tb_del_whole	series	S	4	S!#REF!
+tb_del_whole	note_vml	S	22,13	14, 15, 20, 10, 16, 15, 24, 4
+tb_del_whole	note_vml	S	32,13	14, 15, 0, 10, 16, 15, 4, 4
+tb_del_whole	note	S	-	N23
+tb_del_whole	note	S	-	N33
+tb_del_whole	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_del_whole	series	Other	1	S!#REF!|S!#REF!
+tb_del_whole	anchor	Plot	1:absoluteAnchor:	
+tb_del_whole	series	Plot	1	S!#REF!
+tb_del_whole	table_detail	S	Pair	ref=G13:H14;autoFilter=G13:H14;header=1;totals=0;columns=A,B
+tb_del_whole	marker	S	1:twoCellAnchor:	from:10,95250,4,95250 to:12,95250,8,95250
+tb_del_whole	marker	S	2:twoCellAnchor:oneCell	from:13,95250,4,95250 to:15,95250,8,95250
+tb_del_whole	marker	S	3:oneCellAnchor:	from:10,95250,12,95250
+tb_del_whole	marker	S	4:absoluteAnchor:	
+tb_del_whole	value	S	G13	s:A
+tb_del_whole	value	S	H13	s:B
+tb_del_whole	value	S	G14	n:1
+tb_del_whole	value	S	H14	n:2
+tb_del_whole	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_del_whole	marker	Plot	1:absoluteAnchor:	
+tb_del_header_data	result	-	-	saved
+tb_del_header_data	sheets	-	order	S,Other,Plot
+tb_del_header_data	name	book	Vals	S!$C$4:$C$8
+tb_del_header_data	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_del_header_data	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_del_header_data	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_del_header_data	formula	S	S1	|ROWS(Items)+N("tr")
+tb_del_header_data	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_del_header_data	formula	S	U1	|SUM(C4:C8)+N("rc")
+tb_del_header_data	formula	S	V1	|SUM(C4:C9)+N("rt")
+tb_del_header_data	formula	S	W1	|SUM(F4:F8)+N("rf")
+tb_del_header_data	formula	S	C9	|SUBTOTAL(109,Items[Val])
+tb_del_header_data	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+tb_del_header_data	cf	S	C4:C8	C4>0
+tb_del_header_data	table	S	Items	B3:D9
+tb_del_header_data	table	S	Pair	G20:H21
+tb_del_header_data	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+tb_del_header_data	series	S	1	S!$C$4:$C$8
+tb_del_header_data	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+tb_del_header_data	series	S	2	S!$C$4:$C$8
+tb_del_header_data	anchor	S	3:oneCellAnchor:	from:10,19
+tb_del_header_data	series	S	3	S!$D$4:$D$8
+tb_del_header_data	anchor	S	4:absoluteAnchor:	
+tb_del_header_data	series	S	4	S!$D$4:$D$8
+tb_del_header_data	note_vml	S	29,13	14, 15, 27, 10, 16, 15, 31, 4
+tb_del_header_data	note_vml	S	39,13	14, 15, 2, 10, 16, 15, 6, 4
+tb_del_header_data	note	S	-	N30
+tb_del_header_data	note	S	-	N40
+tb_del_header_data	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_del_header_data	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+tb_del_header_data	anchor	Plot	1:absoluteAnchor:	
+tb_del_header_data	series	Plot	1	S!$D$4:$D$8
+tb_del_header_data	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+tb_del_header_data	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+tb_del_header_data	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+tb_del_header_data	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+tb_del_header_data	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+tb_del_header_data	marker	S	4:absoluteAnchor:	
+tb_del_header_data	value	S	B3	s:Key
+tb_del_header_data	value	S	C3	s:Val
+tb_del_header_data	value	S	D3	s:Sum
+tb_del_header_data	value	S	B4	n:4
+tb_del_header_data	value	S	C4	n:40
+tb_del_header_data	value	S	D4	n:400
+tb_del_header_data	value	S	B5	n:5
+tb_del_header_data	value	S	C5	n:50
+tb_del_header_data	value	S	D5	n:500
+tb_del_header_data	value	S	B6	n:6
+tb_del_header_data	value	S	C6	n:60
+tb_del_header_data	value	S	D6	n:600
+tb_del_header_data	value	S	B7	n:7
+tb_del_header_data	value	S	C7	n:70
+tb_del_header_data	value	S	D7	n:700
+tb_del_header_data	value	S	B8	n:8
+tb_del_header_data	value	S	C8	n:80
+tb_del_header_data	value	S	D8	n:800
+tb_del_header_data	value	S	B9	s:Total
+tb_del_header_data	value	S	C9	n:300
+tb_del_header_data	value	S	D9	n:3000
+tb_del_header_data	value	S	G20	s:A
+tb_del_header_data	value	S	H20	s:B
+tb_del_header_data	value	S	G21	n:1
+tb_del_header_data	value	S	H21	n:2
+tb_del_header_data	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_del_header_data	marker	Plot	1:absoluteAnchor:	
+tb_del_totals	result	-	-	saved
+tb_del_totals	sheets	-	order	S,Other,Plot
+tb_del_totals	name	book	Vals	S!$C$4:$C$8
+tb_del_totals	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_del_totals	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_del_totals	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_del_totals	formula	S	S1	|ROWS(Items)+N("tr")
+tb_del_totals	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_del_totals	formula	S	U1	|SUM(C4:C8)+N("rc")
+tb_del_totals	formula	S	V1	|SUM(C4:C8)+N("rt")
+tb_del_totals	formula	S	W1	|SUM(F4:F8)+N("rf")
+tb_del_totals	cf	S	C4:C8	C4>0
+tb_del_totals	table	S	Items	B3:D8
+tb_del_totals	table	S	Pair	G19:H20
+tb_del_totals	anchor	S	1:twoCellAnchor:	from:10,10 to:12,14
+tb_del_totals	series	S	1	S!$C$4:$C$8
+tb_del_totals	anchor	S	2:twoCellAnchor:oneCell	from:13,10 to:15,14
+tb_del_totals	series	S	2	S!$C$4:$C$8
+tb_del_totals	anchor	S	3:oneCellAnchor:	from:10,18
+tb_del_totals	series	S	3	S!$D$4:$D$8
+tb_del_totals	anchor	S	4:absoluteAnchor:	
+tb_del_totals	series	S	4	S!$D$4:$D$8
+tb_del_totals	note_vml	S	28,13	14, 15, 26, 10, 16, 15, 30, 4
+tb_del_totals	note_vml	S	38,13	14, 15, 1, 10, 16, 15, 5, 4
+tb_del_totals	note	S	-	N29
+tb_del_totals	note	S	-	N39
+tb_del_totals	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_del_totals	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+tb_del_totals	anchor	Plot	1:absoluteAnchor:	
+tb_del_totals	series	Plot	1	S!$D$4:$D$8
+tb_del_totals	table_detail	S	Items	ref=B3:D8;autoFilter=B3:D8;header=1;totals=0;columns=Key,Val,Sum
+tb_del_totals	table_detail	S	Pair	ref=G19:H20;autoFilter=G19:H20;header=1;totals=0;columns=A,B
+tb_del_totals	marker	S	1:twoCellAnchor:	from:10,95250,10,95250 to:12,95250,14,95250
+tb_del_totals	marker	S	2:twoCellAnchor:oneCell	from:13,95250,10,95250 to:15,95250,14,95250
+tb_del_totals	marker	S	3:oneCellAnchor:	from:10,95250,18,95250
+tb_del_totals	marker	S	4:absoluteAnchor:	
+tb_del_totals	value	S	B3	s:Key
+tb_del_totals	value	S	C3	s:Val
+tb_del_totals	value	S	D3	s:Sum
+tb_del_totals	value	S	B4	n:4
+tb_del_totals	value	S	C4	n:40
+tb_del_totals	value	S	D4	n:400
+tb_del_totals	value	S	B5	n:5
+tb_del_totals	value	S	C5	n:50
+tb_del_totals	value	S	D5	n:500
+tb_del_totals	value	S	B6	n:6
+tb_del_totals	value	S	C6	n:60
+tb_del_totals	value	S	D6	n:600
+tb_del_totals	value	S	B7	n:7
+tb_del_totals	value	S	C7	n:70
+tb_del_totals	value	S	D7	n:700
+tb_del_totals	value	S	B8	n:8
+tb_del_totals	value	S	C8	n:80
+tb_del_totals	value	S	D8	n:800
+tb_del_totals	value	S	G19	s:A
+tb_del_totals	value	S	H19	s:B
+tb_del_totals	value	S	G20	n:1
+tb_del_totals	value	S	H20	n:2
+tb_del_totals	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_del_totals	marker	Plot	1:absoluteAnchor:	
+tb_ins_totals	result	-	-	saved
+tb_ins_totals	sheets	-	order	S,Other,Plot
+tb_ins_totals	name	book	Vals	S!$C$4:$C$9
+tb_ins_totals	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_ins_totals	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_ins_totals	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_ins_totals	formula	S	S1	|ROWS(Items)+N("tr")
+tb_ins_totals	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_ins_totals	formula	S	U1	|SUM(C4:C9)+N("rc")
+tb_ins_totals	formula	S	V1	|SUM(C4:C10)+N("rt")
+tb_ins_totals	formula	S	W1	|SUM(F4:F8)+N("rf")
+tb_ins_totals	formula	S	C10	|SUBTOTAL(109,Items[Val])
+tb_ins_totals	formula	S	D10	|SUBTOTAL(109,Items[Sum])
+tb_ins_totals	cf	S	C4:C9	C4>0
+tb_ins_totals	table	S	Items	B3:D10
+tb_ins_totals	table	S	Pair	G21:H22
+tb_ins_totals	anchor	S	1:twoCellAnchor:	from:10,12 to:12,16
+tb_ins_totals	series	S	1	S!$C$4:$C$9
+tb_ins_totals	anchor	S	2:twoCellAnchor:oneCell	from:13,12 to:15,16
+tb_ins_totals	series	S	2	S!$C$4:$C$9
+tb_ins_totals	anchor	S	3:oneCellAnchor:	from:10,20
+tb_ins_totals	series	S	3	S!$D$4:$D$9
+tb_ins_totals	anchor	S	4:absoluteAnchor:	
+tb_ins_totals	series	S	4	S!$D$4:$D$9
+tb_ins_totals	note_vml	S	30,13	14, 15, 28, 10, 16, 15, 32, 4
+tb_ins_totals	note_vml	S	40,13	14, 15, 3, 10, 16, 15, 7, 4
+tb_ins_totals	note	S	-	N31
+tb_ins_totals	note	S	-	N41
+tb_ins_totals	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_ins_totals	series	Other	1	S!$B$4:$B$9|S!$C$4:$C$9
+tb_ins_totals	anchor	Plot	1:absoluteAnchor:	
+tb_ins_totals	series	Plot	1	S!$D$4:$D$9
+tb_ins_totals	table_detail	S	Items	ref=B3:D10;autoFilter=B3:D9;header=1;totals=1;columns=Key,Val,Sum
+tb_ins_totals	table_detail	S	Pair	ref=G21:H22;autoFilter=G21:H22;header=1;totals=0;columns=A,B
+tb_ins_totals	marker	S	1:twoCellAnchor:	from:10,95250,12,95250 to:12,95250,16,95250
+tb_ins_totals	marker	S	2:twoCellAnchor:oneCell	from:13,95250,12,95250 to:15,95250,16,95250
+tb_ins_totals	marker	S	3:oneCellAnchor:	from:10,95250,20,95250
+tb_ins_totals	marker	S	4:absoluteAnchor:	
+tb_ins_totals	value	S	B3	s:Key
+tb_ins_totals	value	S	C3	s:Val
+tb_ins_totals	value	S	D3	s:Sum
+tb_ins_totals	value	S	B4	n:4
+tb_ins_totals	value	S	C4	n:40
+tb_ins_totals	value	S	D4	n:400
+tb_ins_totals	value	S	B5	n:5
+tb_ins_totals	value	S	C5	n:50
+tb_ins_totals	value	S	D5	n:500
+tb_ins_totals	value	S	B6	n:6
+tb_ins_totals	value	S	C6	n:60
+tb_ins_totals	value	S	D6	n:600
+tb_ins_totals	value	S	B7	n:7
+tb_ins_totals	value	S	C7	n:70
+tb_ins_totals	value	S	D7	n:700
+tb_ins_totals	value	S	B8	n:8
+tb_ins_totals	value	S	C8	n:80
+tb_ins_totals	value	S	D8	n:800
+tb_ins_totals	value	S	B10	s:Total
+tb_ins_totals	value	S	C10	n:300
+tb_ins_totals	value	S	D10	n:3000
+tb_ins_totals	value	S	G21	s:A
+tb_ins_totals	value	S	H21	s:B
+tb_ins_totals	value	S	G22	n:1
+tb_ins_totals	value	S	H22	n:2
+tb_ins_totals	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_ins_totals	marker	Plot	1:absoluteAnchor:	
+tb_ins_past	result	-	-	saved
+tb_ins_past	sheets	-	order	S,Other,Plot
+tb_ins_past	name	book	Vals	S!$C$4:$C$8
+tb_ins_past	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb_ins_past	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb_ins_past	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb_ins_past	formula	S	S1	|ROWS(Items)+N("tr")
+tb_ins_past	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb_ins_past	formula	S	U1	|SUM(C4:C8)+N("rc")
+tb_ins_past	formula	S	V1	|SUM(C4:C9)+N("rt")
+tb_ins_past	formula	S	W1	|SUM(F4:F8)+N("rf")
+tb_ins_past	formula	S	C9	|SUBTOTAL(109,Items[Val])
+tb_ins_past	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+tb_ins_past	cf	S	C4:C8	C4>0
+tb_ins_past	table	S	Items	B3:D9
+tb_ins_past	table	S	Pair	G21:H22
+tb_ins_past	anchor	S	1:twoCellAnchor:	from:10,12 to:12,16
+tb_ins_past	series	S	1	S!$C$4:$C$8
+tb_ins_past	anchor	S	2:twoCellAnchor:oneCell	from:13,12 to:15,16
+tb_ins_past	series	S	2	S!$C$4:$C$8
+tb_ins_past	anchor	S	3:oneCellAnchor:	from:10,20
+tb_ins_past	series	S	3	S!$D$4:$D$8
+tb_ins_past	anchor	S	4:absoluteAnchor:	
+tb_ins_past	series	S	4	S!$D$4:$D$8
+tb_ins_past	note_vml	S	30,13	14, 15, 28, 10, 16, 15, 32, 4
+tb_ins_past	note_vml	S	40,13	14, 15, 3, 10, 16, 15, 7, 4
+tb_ins_past	note	S	-	N31
+tb_ins_past	note	S	-	N41
+tb_ins_past	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_ins_past	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+tb_ins_past	anchor	Plot	1:absoluteAnchor:	
+tb_ins_past	series	Plot	1	S!$D$4:$D$8
+tb_ins_past	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+tb_ins_past	table_detail	S	Pair	ref=G21:H22;autoFilter=G21:H22;header=1;totals=0;columns=A,B
+tb_ins_past	marker	S	1:twoCellAnchor:	from:10,95250,12,95250 to:12,95250,16,95250
+tb_ins_past	marker	S	2:twoCellAnchor:oneCell	from:13,95250,12,95250 to:15,95250,16,95250
+tb_ins_past	marker	S	3:oneCellAnchor:	from:10,95250,20,95250
+tb_ins_past	marker	S	4:absoluteAnchor:	
+tb_ins_past	value	S	B3	s:Key
+tb_ins_past	value	S	C3	s:Val
+tb_ins_past	value	S	D3	s:Sum
+tb_ins_past	value	S	B4	n:4
+tb_ins_past	value	S	C4	n:40
+tb_ins_past	value	S	D4	n:400
+tb_ins_past	value	S	B5	n:5
+tb_ins_past	value	S	C5	n:50
+tb_ins_past	value	S	D5	n:500
+tb_ins_past	value	S	B6	n:6
+tb_ins_past	value	S	C6	n:60
+tb_ins_past	value	S	D6	n:600
+tb_ins_past	value	S	B7	n:7
+tb_ins_past	value	S	C7	n:70
+tb_ins_past	value	S	D7	n:700
+tb_ins_past	value	S	B8	n:8
+tb_ins_past	value	S	C8	n:80
+tb_ins_past	value	S	D8	n:800
+tb_ins_past	value	S	B9	s:Total
+tb_ins_past	value	S	C9	n:300
+tb_ins_past	value	S	D9	n:3000
+tb_ins_past	value	S	G21	s:A
+tb_ins_past	value	S	H21	s:B
+tb_ins_past	value	S	G22	n:1
+tb_ins_past	value	S	H22	n:2
+tb_ins_past	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_ins_past	marker	Plot	1:absoluteAnchor:	
+tb_col_ins_inside	result	-	-	saved
+tb_col_ins_inside	sheets	-	order	S,Other,Plot
+tb_col_ins_inside	name	book	Vals	S!$D$4:$D$8
+tb_col_ins_inside	formula	S	Q1	|SUM(Items[Val])+N("tv")
+tb_col_ins_inside	formula	S	R1	|SUM(Items[Sum])+N("ts")
+tb_col_ins_inside	formula	S	S1	|Items[[#Totals],[Val]]+N("tt")
+tb_col_ins_inside	formula	S	T1	|ROWS(Items)+N("tr")
+tb_col_ins_inside	formula	S	U1	|SUM(Pair[B])+N("t2")
+tb_col_ins_inside	formula	S	V1	|SUM(D4:D8)+N("rc")
+tb_col_ins_inside	formula	S	W1	|SUM(D4:D9)+N("rt")
+tb_col_ins_inside	formula	S	X1	|SUM(G4:G8)+N("rf")
+tb_col_ins_inside	formula	S	D9	|SUBTOTAL(109,Items[Val])
+tb_col_ins_inside	formula	S	E9	|SUBTOTAL(109,Items[Sum])
+tb_col_ins_inside	cf	S	D4:D8	D4>0
+tb_col_ins_inside	table	S	Items	B3:E9
+tb_col_ins_inside	table	S	Pair	H20:I21
+tb_col_ins_inside	anchor	S	1:twoCellAnchor:	from:11,11 to:13,15
+tb_col_ins_inside	series	S	1	S!$D$4:$D$8
+tb_col_ins_inside	anchor	S	2:twoCellAnchor:oneCell	from:14,11 to:16,15
+tb_col_ins_inside	series	S	2	S!$D$4:$D$8
+tb_col_ins_inside	anchor	S	3:oneCellAnchor:	from:11,19
+tb_col_ins_inside	series	S	3	S!$E$4:$E$8
+tb_col_ins_inside	anchor	S	4:absoluteAnchor:	
+tb_col_ins_inside	series	S	4	S!$E$4:$E$8
+tb_col_ins_inside	note_vml	S	29,14	15, 15, 27, 10, 17, 15, 31, 4
+tb_col_ins_inside	note_vml	S	39,14	15, 15, 2, 10, 17, 15, 6, 4
+tb_col_ins_inside	note	S	-	O30
+tb_col_ins_inside	note	S	-	O40
+tb_col_ins_inside	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_col_ins_inside	series	Other	1	S!$B$4:$B$8|S!$D$4:$D$8
+tb_col_ins_inside	anchor	Plot	1:absoluteAnchor:	
+tb_col_ins_inside	series	Plot	1	S!$E$4:$E$8
+tb_col_ins_inside	table_detail	S	Items	ref=B3:E9;autoFilter=B3:E8;header=1;totals=1;columns=Key,Column1,Val,Sum
+tb_col_ins_inside	table_detail	S	Pair	ref=H20:I21;autoFilter=H20:I21;header=1;totals=0;columns=A,B
+tb_col_ins_inside	marker	S	1:twoCellAnchor:	from:11,95250,11,95250 to:13,95250,15,95250
+tb_col_ins_inside	marker	S	2:twoCellAnchor:oneCell	from:14,95250,11,95250 to:16,95250,15,95250
+tb_col_ins_inside	marker	S	3:oneCellAnchor:	from:11,95250,19,95250
+tb_col_ins_inside	marker	S	4:absoluteAnchor:	
+tb_col_ins_inside	value	S	B3	s:Key
+tb_col_ins_inside	value	S	C3	s:Column1
+tb_col_ins_inside	value	S	D3	s:Val
+tb_col_ins_inside	value	S	E3	s:Sum
+tb_col_ins_inside	value	S	B4	n:4
+tb_col_ins_inside	value	S	D4	n:40
+tb_col_ins_inside	value	S	E4	n:400
+tb_col_ins_inside	value	S	B5	n:5
+tb_col_ins_inside	value	S	D5	n:50
+tb_col_ins_inside	value	S	E5	n:500
+tb_col_ins_inside	value	S	B6	n:6
+tb_col_ins_inside	value	S	D6	n:60
+tb_col_ins_inside	value	S	E6	n:600
+tb_col_ins_inside	value	S	B7	n:7
+tb_col_ins_inside	value	S	D7	n:70
+tb_col_ins_inside	value	S	E7	n:700
+tb_col_ins_inside	value	S	B8	n:8
+tb_col_ins_inside	value	S	D8	n:80
+tb_col_ins_inside	value	S	E8	n:800
+tb_col_ins_inside	value	S	B9	s:Total
+tb_col_ins_inside	value	S	D9	n:300
+tb_col_ins_inside	value	S	E9	n:3000
+tb_col_ins_inside	value	S	H20	s:A
+tb_col_ins_inside	value	S	H21	n:1
+tb_col_ins_inside	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_col_ins_inside	marker	Plot	1:absoluteAnchor:	
+tb_col_ins_first	result	-	-	saved
+tb_col_ins_first	sheets	-	order	S,Other,Plot
+tb_col_ins_first	name	book	Vals	S!$D$4:$D$8
+tb_col_ins_first	formula	S	Q1	|SUM(Items[Val])+N("tv")
+tb_col_ins_first	formula	S	R1	|SUM(Items[Sum])+N("ts")
+tb_col_ins_first	formula	S	S1	|Items[[#Totals],[Val]]+N("tt")
+tb_col_ins_first	formula	S	T1	|ROWS(Items)+N("tr")
+tb_col_ins_first	formula	S	U1	|SUM(Pair[B])+N("t2")
+tb_col_ins_first	formula	S	V1	|SUM(D4:D8)+N("rc")
+tb_col_ins_first	formula	S	W1	|SUM(D4:D9)+N("rt")
+tb_col_ins_first	formula	S	X1	|SUM(G4:G8)+N("rf")
+tb_col_ins_first	formula	S	D9	|SUBTOTAL(109,Items[Val])
+tb_col_ins_first	formula	S	E9	|SUBTOTAL(109,Items[Sum])
+tb_col_ins_first	cf	S	D4:D8	D4>0
+tb_col_ins_first	table	S	Items	C3:E9
+tb_col_ins_first	table	S	Pair	H20:I21
+tb_col_ins_first	anchor	S	1:twoCellAnchor:	from:11,11 to:13,15
+tb_col_ins_first	series	S	1	S!$D$4:$D$8
+tb_col_ins_first	anchor	S	2:twoCellAnchor:oneCell	from:14,11 to:16,15
+tb_col_ins_first	series	S	2	S!$D$4:$D$8
+tb_col_ins_first	anchor	S	3:oneCellAnchor:	from:11,19
+tb_col_ins_first	series	S	3	S!$E$4:$E$8
+tb_col_ins_first	anchor	S	4:absoluteAnchor:	
+tb_col_ins_first	series	S	4	S!$E$4:$E$8
+tb_col_ins_first	note_vml	S	29,14	15, 15, 27, 10, 17, 15, 31, 4
+tb_col_ins_first	note_vml	S	39,14	15, 15, 2, 10, 17, 15, 6, 4
+tb_col_ins_first	note	S	-	O30
+tb_col_ins_first	note	S	-	O40
+tb_col_ins_first	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_col_ins_first	series	Other	1	S!$C$4:$C$8|S!$D$4:$D$8
+tb_col_ins_first	anchor	Plot	1:absoluteAnchor:	
+tb_col_ins_first	series	Plot	1	S!$E$4:$E$8
+tb_col_ins_first	table_detail	S	Items	ref=C3:E9;autoFilter=C3:E8;header=1;totals=1;columns=Key,Val,Sum
+tb_col_ins_first	table_detail	S	Pair	ref=H20:I21;autoFilter=H20:I21;header=1;totals=0;columns=A,B
+tb_col_ins_first	marker	S	1:twoCellAnchor:	from:11,95250,11,95250 to:13,95250,15,95250
+tb_col_ins_first	marker	S	2:twoCellAnchor:oneCell	from:14,95250,11,95250 to:16,95250,15,95250
+tb_col_ins_first	marker	S	3:oneCellAnchor:	from:11,95250,19,95250
+tb_col_ins_first	marker	S	4:absoluteAnchor:	
+tb_col_ins_first	value	S	C3	s:Key
+tb_col_ins_first	value	S	D3	s:Val
+tb_col_ins_first	value	S	E3	s:Sum
+tb_col_ins_first	value	S	C4	n:4
+tb_col_ins_first	value	S	D4	n:40
+tb_col_ins_first	value	S	E4	n:400
+tb_col_ins_first	value	S	C5	n:5
+tb_col_ins_first	value	S	D5	n:50
+tb_col_ins_first	value	S	E5	n:500
+tb_col_ins_first	value	S	C6	n:6
+tb_col_ins_first	value	S	D6	n:60
+tb_col_ins_first	value	S	E6	n:600
+tb_col_ins_first	value	S	C7	n:7
+tb_col_ins_first	value	S	D7	n:70
+tb_col_ins_first	value	S	E7	n:700
+tb_col_ins_first	value	S	C8	n:8
+tb_col_ins_first	value	S	D8	n:80
+tb_col_ins_first	value	S	E8	n:800
+tb_col_ins_first	value	S	C9	s:Total
+tb_col_ins_first	value	S	D9	n:300
+tb_col_ins_first	value	S	E9	n:3000
+tb_col_ins_first	value	S	H20	s:A
+tb_col_ins_first	value	S	H21	n:1
+tb_col_ins_first	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_col_ins_first	marker	Plot	1:absoluteAnchor:	
+tb_col_ins_past	result	-	-	saved
+tb_col_ins_past	sheets	-	order	S,Other,Plot
+tb_col_ins_past	name	book	Vals	S!$C$4:$C$8
+tb_col_ins_past	formula	S	Q1	|SUM(Items[Val])+N("tv")
+tb_col_ins_past	formula	S	R1	|SUM(Items[Sum])+N("ts")
+tb_col_ins_past	formula	S	S1	|Items[[#Totals],[Val]]+N("tt")
+tb_col_ins_past	formula	S	T1	|ROWS(Items)+N("tr")
+tb_col_ins_past	formula	S	U1	|SUM(Pair[B])+N("t2")
+tb_col_ins_past	formula	S	V1	|SUM(C4:C8)+N("rc")
+tb_col_ins_past	formula	S	W1	|SUM(C4:C9)+N("rt")
+tb_col_ins_past	formula	S	X1	|SUM(G4:G8)+N("rf")
+tb_col_ins_past	formula	S	C9	|SUBTOTAL(109,Items[Val])
+tb_col_ins_past	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+tb_col_ins_past	cf	S	C4:C8	C4>0
+tb_col_ins_past	table	S	Items	B3:D9
+tb_col_ins_past	table	S	Pair	H20:I21
+tb_col_ins_past	anchor	S	1:twoCellAnchor:	from:11,11 to:13,15
+tb_col_ins_past	series	S	1	S!$C$4:$C$8
+tb_col_ins_past	anchor	S	2:twoCellAnchor:oneCell	from:14,11 to:16,15
+tb_col_ins_past	series	S	2	S!$C$4:$C$8
+tb_col_ins_past	anchor	S	3:oneCellAnchor:	from:11,19
+tb_col_ins_past	series	S	3	S!$D$4:$D$8
+tb_col_ins_past	anchor	S	4:absoluteAnchor:	
+tb_col_ins_past	series	S	4	S!$D$4:$D$8
+tb_col_ins_past	note_vml	S	29,14	15, 15, 27, 10, 17, 15, 31, 4
+tb_col_ins_past	note_vml	S	39,14	15, 15, 2, 10, 17, 15, 6, 4
+tb_col_ins_past	note	S	-	O30
+tb_col_ins_past	note	S	-	O40
+tb_col_ins_past	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_col_ins_past	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+tb_col_ins_past	anchor	Plot	1:absoluteAnchor:	
+tb_col_ins_past	series	Plot	1	S!$D$4:$D$8
+tb_col_ins_past	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+tb_col_ins_past	table_detail	S	Pair	ref=H20:I21;autoFilter=H20:I21;header=1;totals=0;columns=A,B
+tb_col_ins_past	marker	S	1:twoCellAnchor:	from:11,95250,11,95250 to:13,95250,15,95250
+tb_col_ins_past	marker	S	2:twoCellAnchor:oneCell	from:14,95250,11,95250 to:16,95250,15,95250
+tb_col_ins_past	marker	S	3:oneCellAnchor:	from:11,95250,19,95250
+tb_col_ins_past	marker	S	4:absoluteAnchor:	
+tb_col_ins_past	value	S	B3	s:Key
+tb_col_ins_past	value	S	C3	s:Val
+tb_col_ins_past	value	S	D3	s:Sum
+tb_col_ins_past	value	S	B4	n:4
+tb_col_ins_past	value	S	C4	n:40
+tb_col_ins_past	value	S	D4	n:400
+tb_col_ins_past	value	S	B5	n:5
+tb_col_ins_past	value	S	C5	n:50
+tb_col_ins_past	value	S	D5	n:500
+tb_col_ins_past	value	S	B6	n:6
+tb_col_ins_past	value	S	C6	n:60
+tb_col_ins_past	value	S	D6	n:600
+tb_col_ins_past	value	S	B7	n:7
+tb_col_ins_past	value	S	C7	n:70
+tb_col_ins_past	value	S	D7	n:700
+tb_col_ins_past	value	S	B8	n:8
+tb_col_ins_past	value	S	C8	n:80
+tb_col_ins_past	value	S	D8	n:800
+tb_col_ins_past	value	S	B9	s:Total
+tb_col_ins_past	value	S	C9	n:300
+tb_col_ins_past	value	S	D9	n:3000
+tb_col_ins_past	value	S	H20	s:A
+tb_col_ins_past	value	S	H21	n:1
+tb_col_ins_past	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_col_ins_past	marker	Plot	1:absoluteAnchor:	
+tb_col_del_inside	result	-	-	saved
+tb_col_del_inside	sheets	-	order	S,Other,Plot
+tb_col_del_inside	name	book	Vals	S!#REF!
+tb_col_del_inside	formula	S	O1	|SUM(#REF!)+N("tv")
+tb_col_del_inside	formula	S	P1	|SUM(Items[Sum])+N("ts")
+tb_col_del_inside	formula	S	Q1	|#REF!+N("tt")
+tb_col_del_inside	formula	S	R1	|ROWS(Items)+N("tr")
+tb_col_del_inside	formula	S	S1	|SUM(Pair[B])+N("t2")
+tb_col_del_inside	formula	S	T1	|SUM(#REF!)+N("rc")
+tb_col_del_inside	formula	S	U1	|SUM(#REF!)+N("rt")
+tb_col_del_inside	formula	S	V1	|SUM(E4:E8)+N("rf")
+tb_col_del_inside	formula	S	C9	|SUBTOTAL(109,Items[Sum])
+tb_col_del_inside	table	S	Items	B3:C9
+tb_col_del_inside	table	S	Pair	F20:G21
+tb_col_del_inside	anchor	S	1:twoCellAnchor:	from:9,11 to:11,15
+tb_col_del_inside	series	S	1	S!#REF!
+tb_col_del_inside	anchor	S	2:twoCellAnchor:oneCell	from:12,11 to:14,15
+tb_col_del_inside	series	S	2	S!#REF!
+tb_col_del_inside	anchor	S	3:oneCellAnchor:	from:9,19
+tb_col_del_inside	series	S	3	S!$C$4:$C$8
+tb_col_del_inside	anchor	S	4:absoluteAnchor:	
+tb_col_del_inside	series	S	4	S!$C$4:$C$8
+tb_col_del_inside	note_vml	S	29,12	13, 15, 27, 10, 15, 15, 31, 4
+tb_col_del_inside	note_vml	S	39,12	13, 15, 2, 10, 15, 15, 6, 4
+tb_col_del_inside	note	S	-	M30
+tb_col_del_inside	note	S	-	M40
+tb_col_del_inside	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_col_del_inside	series	Other	1	S!$B$4:$B$8|S!#REF!
+tb_col_del_inside	anchor	Plot	1:absoluteAnchor:	
+tb_col_del_inside	series	Plot	1	S!$C$4:$C$8
+tb_col_del_inside	table_detail	S	Items	ref=B3:C9;autoFilter=B3:C8;header=1;totals=1;columns=Key,Sum
+tb_col_del_inside	table_detail	S	Pair	ref=F20:G21;autoFilter=F20:G21;header=1;totals=0;columns=A,B
+tb_col_del_inside	marker	S	1:twoCellAnchor:	from:9,95250,11,95250 to:11,95250,15,95250
+tb_col_del_inside	marker	S	2:twoCellAnchor:oneCell	from:12,95250,11,95250 to:14,95250,15,95250
+tb_col_del_inside	marker	S	3:oneCellAnchor:	from:9,95250,19,95250
+tb_col_del_inside	marker	S	4:absoluteAnchor:	
+tb_col_del_inside	value	S	B3	s:Key
+tb_col_del_inside	value	S	C3	s:Sum
+tb_col_del_inside	value	S	B4	n:4
+tb_col_del_inside	value	S	C4	n:400
+tb_col_del_inside	value	S	B5	n:5
+tb_col_del_inside	value	S	C5	n:500
+tb_col_del_inside	value	S	B6	n:6
+tb_col_del_inside	value	S	C6	n:600
+tb_col_del_inside	value	S	B7	n:7
+tb_col_del_inside	value	S	C7	n:700
+tb_col_del_inside	value	S	B8	n:8
+tb_col_del_inside	value	S	C8	n:800
+tb_col_del_inside	value	S	B9	s:Total
+tb_col_del_inside	value	S	C9	n:3000
+tb_col_del_inside	value	S	F20	s:A
+tb_col_del_inside	value	S	G20	s:B
+tb_col_del_inside	value	S	F21	n:1
+tb_col_del_inside	value	S	G21	n:2
+tb_col_del_inside	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_col_del_inside	marker	Plot	1:absoluteAnchor:	
+tb_col_del_all	result	-	-	saved
+tb_col_del_all	sheets	-	order	S,Other,Plot
+tb_col_del_all	name	book	Vals	S!#REF!
+tb_col_del_all	formula	S	M1	|SUM(#REF!)+N("tv")
+tb_col_del_all	formula	S	N1	|SUM(#REF!)+N("ts")
+tb_col_del_all	formula	S	O1	|#REF!+N("tt")
+tb_col_del_all	formula	S	P1	|ROWS(Items)+N("tr")
+tb_col_del_all	formula	S	Q1	|SUM(Pair[B])+N("t2")
+tb_col_del_all	formula	S	R1	|SUM(#REF!)+N("rc")
+tb_col_del_all	formula	S	S1	|SUM(#REF!)+N("rt")
+tb_col_del_all	formula	S	T1	|SUM(C4:C8)+N("rf")
+tb_col_del_all	table	S	Pair	D20:E21
+tb_col_del_all	anchor	S	1:twoCellAnchor:	from:7,11 to:9,15
+tb_col_del_all	series	S	1	S!#REF!
+tb_col_del_all	anchor	S	2:twoCellAnchor:oneCell	from:10,11 to:12,15
+tb_col_del_all	series	S	2	S!#REF!
+tb_col_del_all	anchor	S	3:oneCellAnchor:	from:7,19
+tb_col_del_all	series	S	3	S!#REF!
+tb_col_del_all	anchor	S	4:absoluteAnchor:	
+tb_col_del_all	series	S	4	S!#REF!
+tb_col_del_all	note_vml	S	29,10	11, 15, 27, 10, 13, 15, 31, 4
+tb_col_del_all	note_vml	S	39,10	11, 15, 2, 10, 13, 15, 6, 4
+tb_col_del_all	note	S	-	K30
+tb_col_del_all	note	S	-	K40
+tb_col_del_all	anchor	Other	1:oneCellAnchor:	from:1,1
+tb_col_del_all	series	Other	1	S!#REF!|S!#REF!
+tb_col_del_all	anchor	Plot	1:absoluteAnchor:	
+tb_col_del_all	series	Plot	1	S!#REF!
+tb_col_del_all	table_detail	S	Pair	ref=D20:E21;autoFilter=D20:E21;header=1;totals=0;columns=A,B
+tb_col_del_all	marker	S	1:twoCellAnchor:	from:7,95250,11,95250 to:9,95250,15,95250
+tb_col_del_all	marker	S	2:twoCellAnchor:oneCell	from:10,95250,11,95250 to:12,95250,15,95250
+tb_col_del_all	marker	S	3:oneCellAnchor:	from:7,95250,19,95250
+tb_col_del_all	marker	S	4:absoluteAnchor:	
+tb_col_del_all	value	S	D20	s:A
+tb_col_del_all	value	S	E20	s:B
+tb_col_del_all	value	S	D21	n:1
+tb_col_del_all	value	S	E21	n:2
+tb_col_del_all	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb_col_del_all	marker	Plot	1:absoluteAnchor:	
+tb2_del_only_row	result	-	-	saved
+tb2_del_only_row	sheets	-	order	S,Other,Plot
+tb2_del_only_row	name	book	Vals	S!$C$4:$C$8
+tb2_del_only_row	formula	S	P1	|SUM(Items[Val])+N("tv")
+tb2_del_only_row	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+tb2_del_only_row	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+tb2_del_only_row	formula	S	S1	|ROWS(Items)+N("tr")
+tb2_del_only_row	formula	S	T1	|SUM(Pair[B])+N("t2")
+tb2_del_only_row	formula	S	U1	|SUM(C4:C8)+N("rc")
+tb2_del_only_row	formula	S	V1	|SUM(C4:C9)+N("rt")
+tb2_del_only_row	formula	S	W1	|SUM(F4:F8)+N("rf")
+tb2_del_only_row	formula	S	C9	|SUBTOTAL(109,Items[Val])
+tb2_del_only_row	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+tb2_del_only_row	cf	S	C4:C8	C4>0
+tb2_del_only_row	table	S	Items	B3:D9
+tb2_del_only_row	table	S	Pair	G20:H21
+tb2_del_only_row	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+tb2_del_only_row	series	S	1	S!$C$4:$C$8
+tb2_del_only_row	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+tb2_del_only_row	series	S	2	S!$C$4:$C$8
+tb2_del_only_row	anchor	S	3:oneCellAnchor:	from:10,19
+tb2_del_only_row	series	S	3	S!$D$4:$D$8
+tb2_del_only_row	anchor	S	4:absoluteAnchor:	
+tb2_del_only_row	series	S	4	S!$D$4:$D$8
+tb2_del_only_row	note_vml	S	29,13	14, 15, 27, 10, 16, 15, 31, 4
+tb2_del_only_row	note_vml	S	39,13	14, 15, 2, 10, 16, 15, 6, 4
+tb2_del_only_row	note	S	-	N30
+tb2_del_only_row	note	S	-	N40
+tb2_del_only_row	anchor	Other	1:oneCellAnchor:	from:1,1
+tb2_del_only_row	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+tb2_del_only_row	anchor	Plot	1:absoluteAnchor:	
+tb2_del_only_row	series	Plot	1	S!$D$4:$D$8
+tb2_del_only_row	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+tb2_del_only_row	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+tb2_del_only_row	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+tb2_del_only_row	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+tb2_del_only_row	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+tb2_del_only_row	marker	S	4:absoluteAnchor:	
+tb2_del_only_row	value	S	B3	s:Key
+tb2_del_only_row	value	S	C3	s:Val
+tb2_del_only_row	value	S	D3	s:Sum
+tb2_del_only_row	value	S	B4	n:4
+tb2_del_only_row	value	S	C4	n:40
+tb2_del_only_row	value	S	D4	n:400
+tb2_del_only_row	value	S	B5	n:5
+tb2_del_only_row	value	S	C5	n:50
+tb2_del_only_row	value	S	D5	n:500
+tb2_del_only_row	value	S	B6	n:6
+tb2_del_only_row	value	S	C6	n:60
+tb2_del_only_row	value	S	D6	n:600
+tb2_del_only_row	value	S	B7	n:7
+tb2_del_only_row	value	S	C7	n:70
+tb2_del_only_row	value	S	D7	n:700
+tb2_del_only_row	value	S	B8	n:8
+tb2_del_only_row	value	S	C8	n:80
+tb2_del_only_row	value	S	D8	n:800
+tb2_del_only_row	value	S	B9	s:Total
+tb2_del_only_row	value	S	C9	n:300
+tb2_del_only_row	value	S	D9	n:3000
+tb2_del_only_row	value	S	G20	s:A
+tb2_del_only_row	value	S	H20	s:B
+tb2_del_only_row	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+tb2_del_only_row	marker	Plot	1:absoluteAnchor:	
+anc_ins_from_row	result	-	-	saved
+anc_ins_from_row	sheets	-	order	S,Other,Plot
+anc_ins_from_row	name	book	Vals	S!$C$4:$C$8
+anc_ins_from_row	formula	S	P1	|SUM(Items[Val])+N("tv")
+anc_ins_from_row	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+anc_ins_from_row	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+anc_ins_from_row	formula	S	S1	|ROWS(Items)+N("tr")
+anc_ins_from_row	formula	S	T1	|SUM(Pair[B])+N("t2")
+anc_ins_from_row	formula	S	U1	|SUM(C4:C8)+N("rc")
+anc_ins_from_row	formula	S	V1	|SUM(C4:C9)+N("rt")
+anc_ins_from_row	formula	S	W1	|SUM(F4:F8)+N("rf")
+anc_ins_from_row	formula	S	C9	|SUBTOTAL(109,Items[Val])
+anc_ins_from_row	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+anc_ins_from_row	cf	S	C4:C8	C4>0
+anc_ins_from_row	table	S	Items	B3:D9
+anc_ins_from_row	table	S	Pair	G21:H22
+anc_ins_from_row	anchor	S	1:twoCellAnchor:	from:10,12 to:12,16
+anc_ins_from_row	series	S	1	S!$C$4:$C$8
+anc_ins_from_row	anchor	S	2:twoCellAnchor:oneCell	from:13,12 to:15,16
+anc_ins_from_row	series	S	2	S!$C$4:$C$8
+anc_ins_from_row	anchor	S	3:oneCellAnchor:	from:10,20
+anc_ins_from_row	series	S	3	S!$D$4:$D$8
+anc_ins_from_row	anchor	S	4:absoluteAnchor:	
+anc_ins_from_row	series	S	4	S!$D$4:$D$8
+anc_ins_from_row	note_vml	S	30,13	14, 15, 28, 10, 16, 15, 32, 4
+anc_ins_from_row	note_vml	S	40,13	14, 15, 3, 10, 16, 15, 7, 4
+anc_ins_from_row	note	S	-	N31
+anc_ins_from_row	note	S	-	N41
+anc_ins_from_row	anchor	Other	1:oneCellAnchor:	from:1,1
+anc_ins_from_row	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+anc_ins_from_row	anchor	Plot	1:absoluteAnchor:	
+anc_ins_from_row	series	Plot	1	S!$D$4:$D$8
+anc_ins_from_row	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+anc_ins_from_row	table_detail	S	Pair	ref=G21:H22;autoFilter=G21:H22;header=1;totals=0;columns=A,B
+anc_ins_from_row	marker	S	1:twoCellAnchor:	from:10,95250,12,95250 to:12,95250,16,95250
+anc_ins_from_row	marker	S	2:twoCellAnchor:oneCell	from:13,95250,12,95250 to:15,95250,16,95250
+anc_ins_from_row	marker	S	3:oneCellAnchor:	from:10,95250,20,95250
+anc_ins_from_row	marker	S	4:absoluteAnchor:	
+anc_ins_from_row	value	S	B3	s:Key
+anc_ins_from_row	value	S	C3	s:Val
+anc_ins_from_row	value	S	D3	s:Sum
+anc_ins_from_row	value	S	B4	n:4
+anc_ins_from_row	value	S	C4	n:40
+anc_ins_from_row	value	S	D4	n:400
+anc_ins_from_row	value	S	B5	n:5
+anc_ins_from_row	value	S	C5	n:50
+anc_ins_from_row	value	S	D5	n:500
+anc_ins_from_row	value	S	B6	n:6
+anc_ins_from_row	value	S	C6	n:60
+anc_ins_from_row	value	S	D6	n:600
+anc_ins_from_row	value	S	B7	n:7
+anc_ins_from_row	value	S	C7	n:70
+anc_ins_from_row	value	S	D7	n:700
+anc_ins_from_row	value	S	B8	n:8
+anc_ins_from_row	value	S	C8	n:80
+anc_ins_from_row	value	S	D8	n:800
+anc_ins_from_row	value	S	B9	s:Total
+anc_ins_from_row	value	S	C9	n:300
+anc_ins_from_row	value	S	D9	n:3000
+anc_ins_from_row	value	S	G21	s:A
+anc_ins_from_row	value	S	H21	s:B
+anc_ins_from_row	value	S	G22	n:1
+anc_ins_from_row	value	S	H22	n:2
+anc_ins_from_row	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+anc_ins_from_row	marker	Plot	1:absoluteAnchor:	
+anc_ins_to_row	result	-	-	saved
+anc_ins_to_row	sheets	-	order	S,Other,Plot
+anc_ins_to_row	name	book	Vals	S!$C$4:$C$8
+anc_ins_to_row	formula	S	P1	|SUM(Items[Val])+N("tv")
+anc_ins_to_row	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+anc_ins_to_row	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+anc_ins_to_row	formula	S	S1	|ROWS(Items)+N("tr")
+anc_ins_to_row	formula	S	T1	|SUM(Pair[B])+N("t2")
+anc_ins_to_row	formula	S	U1	|SUM(C4:C8)+N("rc")
+anc_ins_to_row	formula	S	V1	|SUM(C4:C9)+N("rt")
+anc_ins_to_row	formula	S	W1	|SUM(F4:F8)+N("rf")
+anc_ins_to_row	formula	S	C9	|SUBTOTAL(109,Items[Val])
+anc_ins_to_row	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+anc_ins_to_row	cf	S	C4:C8	C4>0
+anc_ins_to_row	table	S	Items	B3:D9
+anc_ins_to_row	table	S	Pair	G21:H22
+anc_ins_to_row	anchor	S	1:twoCellAnchor:	from:10,11 to:12,16
+anc_ins_to_row	series	S	1	S!$C$4:$C$8
+anc_ins_to_row	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+anc_ins_to_row	series	S	2	S!$C$4:$C$8
+anc_ins_to_row	anchor	S	3:oneCellAnchor:	from:10,20
+anc_ins_to_row	series	S	3	S!$D$4:$D$8
+anc_ins_to_row	anchor	S	4:absoluteAnchor:	
+anc_ins_to_row	series	S	4	S!$D$4:$D$8
+anc_ins_to_row	note_vml	S	30,13	14, 15, 28, 10, 16, 15, 32, 4
+anc_ins_to_row	note_vml	S	40,13	14, 15, 3, 10, 16, 15, 7, 4
+anc_ins_to_row	note	S	-	N31
+anc_ins_to_row	note	S	-	N41
+anc_ins_to_row	anchor	Other	1:oneCellAnchor:	from:1,1
+anc_ins_to_row	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+anc_ins_to_row	anchor	Plot	1:absoluteAnchor:	
+anc_ins_to_row	series	Plot	1	S!$D$4:$D$8
+anc_ins_to_row	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+anc_ins_to_row	table_detail	S	Pair	ref=G21:H22;autoFilter=G21:H22;header=1;totals=0;columns=A,B
+anc_ins_to_row	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,16,95250
+anc_ins_to_row	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+anc_ins_to_row	marker	S	3:oneCellAnchor:	from:10,95250,20,95250
+anc_ins_to_row	marker	S	4:absoluteAnchor:	
+anc_ins_to_row	value	S	B3	s:Key
+anc_ins_to_row	value	S	C3	s:Val
+anc_ins_to_row	value	S	D3	s:Sum
+anc_ins_to_row	value	S	B4	n:4
+anc_ins_to_row	value	S	C4	n:40
+anc_ins_to_row	value	S	D4	n:400
+anc_ins_to_row	value	S	B5	n:5
+anc_ins_to_row	value	S	C5	n:50
+anc_ins_to_row	value	S	D5	n:500
+anc_ins_to_row	value	S	B6	n:6
+anc_ins_to_row	value	S	C6	n:60
+anc_ins_to_row	value	S	D6	n:600
+anc_ins_to_row	value	S	B7	n:7
+anc_ins_to_row	value	S	C7	n:70
+anc_ins_to_row	value	S	D7	n:700
+anc_ins_to_row	value	S	B8	n:8
+anc_ins_to_row	value	S	C8	n:80
+anc_ins_to_row	value	S	D8	n:800
+anc_ins_to_row	value	S	B9	s:Total
+anc_ins_to_row	value	S	C9	n:300
+anc_ins_to_row	value	S	D9	n:3000
+anc_ins_to_row	value	S	G21	s:A
+anc_ins_to_row	value	S	H21	s:B
+anc_ins_to_row	value	S	G22	n:1
+anc_ins_to_row	value	S	H22	n:2
+anc_ins_to_row	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+anc_ins_to_row	marker	Plot	1:absoluteAnchor:	
+anc_del_from_rows	result	-	-	saved
+anc_del_from_rows	sheets	-	order	S,Other,Plot
+anc_del_from_rows	name	book	Vals	S!$C$4:$C$8
+anc_del_from_rows	formula	S	P1	|SUM(Items[Val])+N("tv")
+anc_del_from_rows	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+anc_del_from_rows	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+anc_del_from_rows	formula	S	S1	|ROWS(Items)+N("tr")
+anc_del_from_rows	formula	S	T1	|SUM(Pair[B])+N("t2")
+anc_del_from_rows	formula	S	U1	|SUM(C4:C8)+N("rc")
+anc_del_from_rows	formula	S	V1	|SUM(C4:C9)+N("rt")
+anc_del_from_rows	formula	S	W1	|SUM(F4:F8)+N("rf")
+anc_del_from_rows	formula	S	C9	|SUBTOTAL(109,Items[Val])
+anc_del_from_rows	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+anc_del_from_rows	cf	S	C4:C8	C4>0
+anc_del_from_rows	table	S	Items	B3:D9
+anc_del_from_rows	table	S	Pair	G18:H19
+anc_del_from_rows	anchor	S	1:twoCellAnchor:	from:10,11 to:12,13
+anc_del_from_rows	series	S	1	S!$C$4:$C$8
+anc_del_from_rows	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+anc_del_from_rows	series	S	2	S!$C$4:$C$8
+anc_del_from_rows	anchor	S	3:oneCellAnchor:	from:10,17
+anc_del_from_rows	series	S	3	S!$D$4:$D$8
+anc_del_from_rows	anchor	S	4:absoluteAnchor:	
+anc_del_from_rows	series	S	4	S!$D$4:$D$8
+anc_del_from_rows	note_vml	S	27,13	14, 15, 25, 10, 16, 15, 29, 4
+anc_del_from_rows	note_vml	S	37,13	14, 15, 0, 10, 16, 15, 4, 4
+anc_del_from_rows	note	S	-	N28
+anc_del_from_rows	note	S	-	N38
+anc_del_from_rows	anchor	Other	1:oneCellAnchor:	from:1,1
+anc_del_from_rows	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+anc_del_from_rows	anchor	Plot	1:absoluteAnchor:	
+anc_del_from_rows	series	Plot	1	S!$D$4:$D$8
+anc_del_from_rows	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+anc_del_from_rows	table_detail	S	Pair	ref=G18:H19;autoFilter=G18:H19;header=1;totals=0;columns=A,B
+anc_del_from_rows	marker	S	1:twoCellAnchor:	from:10,95250,11,0 to:12,95250,13,95250
+anc_del_from_rows	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,0 to:15,95250,15,0
+anc_del_from_rows	marker	S	3:oneCellAnchor:	from:10,95250,17,95250
+anc_del_from_rows	marker	S	4:absoluteAnchor:	
+anc_del_from_rows	value	S	B3	s:Key
+anc_del_from_rows	value	S	C3	s:Val
+anc_del_from_rows	value	S	D3	s:Sum
+anc_del_from_rows	value	S	B4	n:4
+anc_del_from_rows	value	S	C4	n:40
+anc_del_from_rows	value	S	D4	n:400
+anc_del_from_rows	value	S	B5	n:5
+anc_del_from_rows	value	S	C5	n:50
+anc_del_from_rows	value	S	D5	n:500
+anc_del_from_rows	value	S	B6	n:6
+anc_del_from_rows	value	S	C6	n:60
+anc_del_from_rows	value	S	D6	n:600
+anc_del_from_rows	value	S	B7	n:7
+anc_del_from_rows	value	S	C7	n:70
+anc_del_from_rows	value	S	D7	n:700
+anc_del_from_rows	value	S	B8	n:8
+anc_del_from_rows	value	S	C8	n:80
+anc_del_from_rows	value	S	D8	n:800
+anc_del_from_rows	value	S	B9	s:Total
+anc_del_from_rows	value	S	C9	n:300
+anc_del_from_rows	value	S	D9	n:3000
+anc_del_from_rows	value	S	G18	s:A
+anc_del_from_rows	value	S	H18	s:B
+anc_del_from_rows	value	S	G19	n:1
+anc_del_from_rows	value	S	H19	n:2
+anc_del_from_rows	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+anc_del_from_rows	marker	Plot	1:absoluteAnchor:	
+anc_del_to_row	result	-	-	saved
+anc_del_to_row	sheets	-	order	S,Other,Plot
+anc_del_to_row	name	book	Vals	S!$C$4:$C$8
+anc_del_to_row	formula	S	P1	|SUM(Items[Val])+N("tv")
+anc_del_to_row	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+anc_del_to_row	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+anc_del_to_row	formula	S	S1	|ROWS(Items)+N("tr")
+anc_del_to_row	formula	S	T1	|SUM(Pair[B])+N("t2")
+anc_del_to_row	formula	S	U1	|SUM(C4:C8)+N("rc")
+anc_del_to_row	formula	S	V1	|SUM(C4:C9)+N("rt")
+anc_del_to_row	formula	S	W1	|SUM(F4:F8)+N("rf")
+anc_del_to_row	formula	S	C9	|SUBTOTAL(109,Items[Val])
+anc_del_to_row	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+anc_del_to_row	cf	S	C4:C8	C4>0
+anc_del_to_row	table	S	Items	B3:D9
+anc_del_to_row	table	S	Pair	G19:H20
+anc_del_to_row	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+anc_del_to_row	series	S	1	S!$C$4:$C$8
+anc_del_to_row	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+anc_del_to_row	series	S	2	S!$C$4:$C$8
+anc_del_to_row	anchor	S	3:oneCellAnchor:	from:10,18
+anc_del_to_row	series	S	3	S!$D$4:$D$8
+anc_del_to_row	anchor	S	4:absoluteAnchor:	
+anc_del_to_row	series	S	4	S!$D$4:$D$8
+anc_del_to_row	note_vml	S	28,13	14, 15, 26, 10, 16, 15, 30, 4
+anc_del_to_row	note_vml	S	38,13	14, 15, 1, 10, 16, 15, 5, 4
+anc_del_to_row	note	S	-	N29
+anc_del_to_row	note	S	-	N39
+anc_del_to_row	anchor	Other	1:oneCellAnchor:	from:1,1
+anc_del_to_row	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+anc_del_to_row	anchor	Plot	1:absoluteAnchor:	
+anc_del_to_row	series	Plot	1	S!$D$4:$D$8
+anc_del_to_row	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+anc_del_to_row	table_detail	S	Pair	ref=G19:H20;autoFilter=G19:H20;header=1;totals=0;columns=A,B
+anc_del_to_row	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,0
+anc_del_to_row	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+anc_del_to_row	marker	S	3:oneCellAnchor:	from:10,95250,18,95250
+anc_del_to_row	marker	S	4:absoluteAnchor:	
+anc_del_to_row	value	S	B3	s:Key
+anc_del_to_row	value	S	C3	s:Val
+anc_del_to_row	value	S	D3	s:Sum
+anc_del_to_row	value	S	B4	n:4
+anc_del_to_row	value	S	C4	n:40
+anc_del_to_row	value	S	D4	n:400
+anc_del_to_row	value	S	B5	n:5
+anc_del_to_row	value	S	C5	n:50
+anc_del_to_row	value	S	D5	n:500
+anc_del_to_row	value	S	B6	n:6
+anc_del_to_row	value	S	C6	n:60
+anc_del_to_row	value	S	D6	n:600
+anc_del_to_row	value	S	B7	n:7
+anc_del_to_row	value	S	C7	n:70
+anc_del_to_row	value	S	D7	n:700
+anc_del_to_row	value	S	B8	n:8
+anc_del_to_row	value	S	C8	n:80
+anc_del_to_row	value	S	D8	n:800
+anc_del_to_row	value	S	B9	s:Total
+anc_del_to_row	value	S	C9	n:300
+anc_del_to_row	value	S	D9	n:3000
+anc_del_to_row	value	S	G19	s:A
+anc_del_to_row	value	S	H19	s:B
+anc_del_to_row	value	S	G20	n:1
+anc_del_to_row	value	S	H20	n:2
+anc_del_to_row	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+anc_del_to_row	marker	Plot	1:absoluteAnchor:	
+anc_del_from_col	result	-	-	saved
+anc_del_from_col	sheets	-	order	S,Other,Plot
+anc_del_from_col	name	book	Vals	S!$C$4:$C$8
+anc_del_from_col	formula	S	O1	|SUM(Items[Val])+N("tv")
+anc_del_from_col	formula	S	P1	|SUM(Items[Sum])+N("ts")
+anc_del_from_col	formula	S	Q1	|Items[[#Totals],[Val]]+N("tt")
+anc_del_from_col	formula	S	R1	|ROWS(Items)+N("tr")
+anc_del_from_col	formula	S	S1	|SUM(Pair[B])+N("t2")
+anc_del_from_col	formula	S	T1	|SUM(C4:C8)+N("rc")
+anc_del_from_col	formula	S	U1	|SUM(C4:C9)+N("rt")
+anc_del_from_col	formula	S	V1	|SUM(F4:F8)+N("rf")
+anc_del_from_col	formula	S	C9	|SUBTOTAL(109,Items[Val])
+anc_del_from_col	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+anc_del_from_col	cf	S	C4:C8	C4>0
+anc_del_from_col	table	S	Items	B3:D9
+anc_del_from_col	table	S	Pair	G20:H21
+anc_del_from_col	anchor	S	1:twoCellAnchor:	from:10,11 to:11,15
+anc_del_from_col	series	S	1	S!$C$4:$C$8
+anc_del_from_col	anchor	S	2:twoCellAnchor:oneCell	from:12,11 to:14,15
+anc_del_from_col	series	S	2	S!$C$4:$C$8
+anc_del_from_col	anchor	S	3:oneCellAnchor:	from:10,19
+anc_del_from_col	series	S	3	S!$D$4:$D$8
+anc_del_from_col	anchor	S	4:absoluteAnchor:	
+anc_del_from_col	series	S	4	S!$D$4:$D$8
+anc_del_from_col	note_vml	S	29,12	13, 15, 27, 10, 15, 15, 31, 4
+anc_del_from_col	note_vml	S	39,12	13, 15, 2, 10, 15, 15, 6, 4
+anc_del_from_col	note	S	-	M30
+anc_del_from_col	note	S	-	M40
+anc_del_from_col	anchor	Other	1:oneCellAnchor:	from:1,1
+anc_del_from_col	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+anc_del_from_col	anchor	Plot	1:absoluteAnchor:	
+anc_del_from_col	series	Plot	1	S!$D$4:$D$8
+anc_del_from_col	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+anc_del_from_col	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+anc_del_from_col	marker	S	1:twoCellAnchor:	from:10,0,11,95250 to:11,95250,15,95250
+anc_del_from_col	marker	S	2:twoCellAnchor:oneCell	from:12,95250,11,95250 to:14,95250,15,95250
+anc_del_from_col	marker	S	3:oneCellAnchor:	from:10,0,19,95250
+anc_del_from_col	marker	S	4:absoluteAnchor:	
+anc_del_from_col	value	S	B3	s:Key
+anc_del_from_col	value	S	C3	s:Val
+anc_del_from_col	value	S	D3	s:Sum
+anc_del_from_col	value	S	B4	n:4
+anc_del_from_col	value	S	C4	n:40
+anc_del_from_col	value	S	D4	n:400
+anc_del_from_col	value	S	B5	n:5
+anc_del_from_col	value	S	C5	n:50
+anc_del_from_col	value	S	D5	n:500
+anc_del_from_col	value	S	B6	n:6
+anc_del_from_col	value	S	C6	n:60
+anc_del_from_col	value	S	D6	n:600
+anc_del_from_col	value	S	B7	n:7
+anc_del_from_col	value	S	C7	n:70
+anc_del_from_col	value	S	D7	n:700
+anc_del_from_col	value	S	B8	n:8
+anc_del_from_col	value	S	C8	n:80
+anc_del_from_col	value	S	D8	n:800
+anc_del_from_col	value	S	B9	s:Total
+anc_del_from_col	value	S	C9	n:300
+anc_del_from_col	value	S	D9	n:3000
+anc_del_from_col	value	S	G20	s:A
+anc_del_from_col	value	S	H20	s:B
+anc_del_from_col	value	S	G21	n:1
+anc_del_from_col	value	S	H21	n:2
+anc_del_from_col	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+anc_del_from_col	marker	Plot	1:absoluteAnchor:	
+note_ins_between	result	-	-	saved
+note_ins_between	sheets	-	order	S,Other,Plot
+note_ins_between	name	book	Vals	S!$C$4:$C$8
+note_ins_between	formula	S	P1	|SUM(Items[Val])+N("tv")
+note_ins_between	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+note_ins_between	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+note_ins_between	formula	S	S1	|ROWS(Items)+N("tr")
+note_ins_between	formula	S	T1	|SUM(Pair[B])+N("t2")
+note_ins_between	formula	S	U1	|SUM(C4:C8)+N("rc")
+note_ins_between	formula	S	V1	|SUM(C4:C9)+N("rt")
+note_ins_between	formula	S	W1	|SUM(F4:F8)+N("rf")
+note_ins_between	formula	S	C9	|SUBTOTAL(109,Items[Val])
+note_ins_between	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+note_ins_between	cf	S	C4:C8	C4>0
+note_ins_between	table	S	Items	B3:D9
+note_ins_between	table	S	Pair	G20:H21
+note_ins_between	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+note_ins_between	series	S	1	S!$C$4:$C$8
+note_ins_between	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+note_ins_between	series	S	2	S!$C$4:$C$8
+note_ins_between	anchor	S	3:oneCellAnchor:	from:10,19
+note_ins_between	series	S	3	S!$D$4:$D$8
+note_ins_between	anchor	S	4:absoluteAnchor:	
+note_ins_between	series	S	4	S!$D$4:$D$8
+note_ins_between	note_vml	S	29,13	14, 15, 27, 10, 16, 15, 31, 4
+note_ins_between	note_vml	S	40,13	14, 15, 3, 10, 16, 15, 7, 4
+note_ins_between	note	S	-	N30
+note_ins_between	note	S	-	N41
+note_ins_between	anchor	Other	1:oneCellAnchor:	from:1,1
+note_ins_between	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+note_ins_between	anchor	Plot	1:absoluteAnchor:	
+note_ins_between	series	Plot	1	S!$D$4:$D$8
+note_ins_between	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+note_ins_between	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+note_ins_between	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+note_ins_between	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+note_ins_between	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+note_ins_between	marker	S	4:absoluteAnchor:	
+note_ins_between	value	S	B3	s:Key
+note_ins_between	value	S	C3	s:Val
+note_ins_between	value	S	D3	s:Sum
+note_ins_between	value	S	B4	n:4
+note_ins_between	value	S	C4	n:40
+note_ins_between	value	S	D4	n:400
+note_ins_between	value	S	B5	n:5
+note_ins_between	value	S	C5	n:50
+note_ins_between	value	S	D5	n:500
+note_ins_between	value	S	B6	n:6
+note_ins_between	value	S	C6	n:60
+note_ins_between	value	S	D6	n:600
+note_ins_between	value	S	B7	n:7
+note_ins_between	value	S	C7	n:70
+note_ins_between	value	S	D7	n:700
+note_ins_between	value	S	B8	n:8
+note_ins_between	value	S	C8	n:80
+note_ins_between	value	S	D8	n:800
+note_ins_between	value	S	B9	s:Total
+note_ins_between	value	S	C9	n:300
+note_ins_between	value	S	D9	n:3000
+note_ins_between	value	S	G20	s:A
+note_ins_between	value	S	H20	s:B
+note_ins_between	value	S	G21	n:1
+note_ins_between	value	S	H21	n:2
+note_ins_between	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+note_ins_between	marker	Plot	1:absoluteAnchor:	
+note_ins_above	result	-	-	saved
+note_ins_above	sheets	-	order	S,Other,Plot
+note_ins_above	name	book	Vals	S!$C$4:$C$8
+note_ins_above	formula	S	P1	|SUM(Items[Val])+N("tv")
+note_ins_above	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+note_ins_above	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+note_ins_above	formula	S	S1	|ROWS(Items)+N("tr")
+note_ins_above	formula	S	T1	|SUM(Pair[B])+N("t2")
+note_ins_above	formula	S	U1	|SUM(C4:C8)+N("rc")
+note_ins_above	formula	S	V1	|SUM(C4:C9)+N("rt")
+note_ins_above	formula	S	W1	|SUM(F4:F8)+N("rf")
+note_ins_above	formula	S	C9	|SUBTOTAL(109,Items[Val])
+note_ins_above	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+note_ins_above	cf	S	C4:C8	C4>0
+note_ins_above	table	S	Items	B3:D9
+note_ins_above	table	S	Pair	G20:H21
+note_ins_above	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+note_ins_above	series	S	1	S!$C$4:$C$8
+note_ins_above	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+note_ins_above	series	S	2	S!$C$4:$C$8
+note_ins_above	anchor	S	3:oneCellAnchor:	from:10,19
+note_ins_above	series	S	3	S!$D$4:$D$8
+note_ins_above	anchor	S	4:absoluteAnchor:	
+note_ins_above	series	S	4	S!$D$4:$D$8
+note_ins_above	note_vml	S	31,13	14, 15, 29, 10, 16, 15, 33, 4
+note_ins_above	note_vml	S	41,13	14, 15, 4, 10, 16, 15, 8, 4
+note_ins_above	note	S	-	N32
+note_ins_above	note	S	-	N42
+note_ins_above	anchor	Other	1:oneCellAnchor:	from:1,1
+note_ins_above	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+note_ins_above	anchor	Plot	1:absoluteAnchor:	
+note_ins_above	series	Plot	1	S!$D$4:$D$8
+note_ins_above	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+note_ins_above	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+note_ins_above	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+note_ins_above	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+note_ins_above	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+note_ins_above	marker	S	4:absoluteAnchor:	
+note_ins_above	value	S	B3	s:Key
+note_ins_above	value	S	C3	s:Val
+note_ins_above	value	S	D3	s:Sum
+note_ins_above	value	S	B4	n:4
+note_ins_above	value	S	C4	n:40
+note_ins_above	value	S	D4	n:400
+note_ins_above	value	S	B5	n:5
+note_ins_above	value	S	C5	n:50
+note_ins_above	value	S	D5	n:500
+note_ins_above	value	S	B6	n:6
+note_ins_above	value	S	C6	n:60
+note_ins_above	value	S	D6	n:600
+note_ins_above	value	S	B7	n:7
+note_ins_above	value	S	C7	n:70
+note_ins_above	value	S	D7	n:700
+note_ins_above	value	S	B8	n:8
+note_ins_above	value	S	C8	n:80
+note_ins_above	value	S	D8	n:800
+note_ins_above	value	S	B9	s:Total
+note_ins_above	value	S	C9	n:300
+note_ins_above	value	S	D9	n:3000
+note_ins_above	value	S	G20	s:A
+note_ins_above	value	S	H20	s:B
+note_ins_above	value	S	G21	n:1
+note_ins_above	value	S	H21	n:2
+note_ins_above	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+note_ins_above	marker	Plot	1:absoluteAnchor:	
+note_del_above	result	-	-	saved
+note_del_above	sheets	-	order	S,Other,Plot
+note_del_above	name	book	Vals	S!$C$4:$C$8
+note_del_above	formula	S	P1	|SUM(Items[Val])+N("tv")
+note_del_above	formula	S	Q1	|SUM(Items[Sum])+N("ts")
+note_del_above	formula	S	R1	|Items[[#Totals],[Val]]+N("tt")
+note_del_above	formula	S	S1	|ROWS(Items)+N("tr")
+note_del_above	formula	S	T1	|SUM(Pair[B])+N("t2")
+note_del_above	formula	S	U1	|SUM(C4:C8)+N("rc")
+note_del_above	formula	S	V1	|SUM(C4:C9)+N("rt")
+note_del_above	formula	S	W1	|SUM(F4:F8)+N("rf")
+note_del_above	formula	S	C9	|SUBTOTAL(109,Items[Val])
+note_del_above	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+note_del_above	cf	S	C4:C8	C4>0
+note_del_above	table	S	Items	B3:D9
+note_del_above	table	S	Pair	G20:H21
+note_del_above	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+note_del_above	series	S	1	S!$C$4:$C$8
+note_del_above	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+note_del_above	series	S	2	S!$C$4:$C$8
+note_del_above	anchor	S	3:oneCellAnchor:	from:10,19
+note_del_above	series	S	3	S!$D$4:$D$8
+note_del_above	anchor	S	4:absoluteAnchor:	
+note_del_above	series	S	4	S!$D$4:$D$8
+note_del_above	note_vml	S	25,13	14, 15, 23, 10, 16, 15, 27, 4
+note_del_above	note_vml	S	35,13	14, 15, 0, 10, 16, 15, 4, 4
+note_del_above	note	S	-	N26
+note_del_above	note	S	-	N36
+note_del_above	anchor	Other	1:oneCellAnchor:	from:1,1
+note_del_above	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+note_del_above	anchor	Plot	1:absoluteAnchor:	
+note_del_above	series	Plot	1	S!$D$4:$D$8
+note_del_above	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+note_del_above	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+note_del_above	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+note_del_above	marker	S	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+note_del_above	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+note_del_above	marker	S	4:absoluteAnchor:	
+note_del_above	value	S	B3	s:Key
+note_del_above	value	S	C3	s:Val
+note_del_above	value	S	D3	s:Sum
+note_del_above	value	S	B4	n:4
+note_del_above	value	S	C4	n:40
+note_del_above	value	S	D4	n:400
+note_del_above	value	S	B5	n:5
+note_del_above	value	S	C5	n:50
+note_del_above	value	S	D5	n:500
+note_del_above	value	S	B6	n:6
+note_del_above	value	S	C6	n:60
+note_del_above	value	S	D6	n:600
+note_del_above	value	S	B7	n:7
+note_del_above	value	S	C7	n:70
+note_del_above	value	S	D7	n:700
+note_del_above	value	S	B8	n:8
+note_del_above	value	S	C8	n:80
+note_del_above	value	S	D8	n:800
+note_del_above	value	S	B9	s:Total
+note_del_above	value	S	C9	n:300
+note_del_above	value	S	D9	n:3000
+note_del_above	value	S	G20	s:A
+note_del_above	value	S	H20	s:B
+note_del_above	value	S	G21	n:1
+note_del_above	value	S	H21	n:2
+note_del_above	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+note_del_above	marker	Plot	1:absoluteAnchor:	
+note_del_col	result	-	-	saved
+note_del_col	sheets	-	order	S,Other,Plot
+note_del_col	name	book	Vals	S!$C$4:$C$8
+note_del_col	formula	S	O1	|SUM(Items[Val])+N("tv")
+note_del_col	formula	S	P1	|SUM(Items[Sum])+N("ts")
+note_del_col	formula	S	Q1	|Items[[#Totals],[Val]]+N("tt")
+note_del_col	formula	S	R1	|ROWS(Items)+N("tr")
+note_del_col	formula	S	S1	|SUM(Pair[B])+N("t2")
+note_del_col	formula	S	T1	|SUM(C4:C8)+N("rc")
+note_del_col	formula	S	U1	|SUM(C4:C9)+N("rt")
+note_del_col	formula	S	V1	|SUM(F4:F8)+N("rf")
+note_del_col	formula	S	C9	|SUBTOTAL(109,Items[Val])
+note_del_col	formula	S	D9	|SUBTOTAL(109,Items[Sum])
+note_del_col	cf	S	C4:C8	C4>0
+note_del_col	table	S	Items	B3:D9
+note_del_col	table	S	Pair	G20:H21
+note_del_col	anchor	S	1:twoCellAnchor:	from:10,11 to:12,15
+note_del_col	series	S	1	S!$C$4:$C$8
+note_del_col	anchor	S	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+note_del_col	series	S	2	S!$C$4:$C$8
+note_del_col	anchor	S	3:oneCellAnchor:	from:10,19
+note_del_col	series	S	3	S!$D$4:$D$8
+note_del_col	anchor	S	4:absoluteAnchor:	
+note_del_col	series	S	4	S!$D$4:$D$8
+note_del_col	anchor	Other	1:oneCellAnchor:	from:1,1
+note_del_col	series	Other	1	S!$B$4:$B$8|S!$C$4:$C$8
+note_del_col	anchor	Plot	1:absoluteAnchor:	
+note_del_col	series	Plot	1	S!$D$4:$D$8
+note_del_col	table_detail	S	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+note_del_col	table_detail	S	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+note_del_col	marker	S	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+note_del_col	marker	S	2:twoCellAnchor:oneCell	from:13,0,11,95250 to:15,0,15,95250
+note_del_col	marker	S	3:oneCellAnchor:	from:10,95250,19,95250
+note_del_col	marker	S	4:absoluteAnchor:	
+note_del_col	value	S	B3	s:Key
+note_del_col	value	S	C3	s:Val
+note_del_col	value	S	D3	s:Sum
+note_del_col	value	S	B4	n:4
+note_del_col	value	S	C4	n:40
+note_del_col	value	S	D4	n:400
+note_del_col	value	S	B5	n:5
+note_del_col	value	S	C5	n:50
+note_del_col	value	S	D5	n:500
+note_del_col	value	S	B6	n:6
+note_del_col	value	S	C6	n:60
+note_del_col	value	S	D6	n:600
+note_del_col	value	S	B7	n:7
+note_del_col	value	S	C7	n:70
+note_del_col	value	S	D7	n:700
+note_del_col	value	S	B8	n:8
+note_del_col	value	S	C8	n:80
+note_del_col	value	S	D8	n:800
+note_del_col	value	S	B9	s:Total
+note_del_col	value	S	C9	n:300
+note_del_col	value	S	D9	n:3000
+note_del_col	value	S	G20	s:A
+note_del_col	value	S	H20	s:B
+note_del_col	value	S	G21	n:1
+note_del_col	value	S	H21	n:2
+note_del_col	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+note_del_col	marker	Plot	1:absoluteAnchor:	
+ren_s	result	-	-	saved
+ren_s	sheets	-	order	Data Sheet,Other,Plot
+ren_s	name	book	Vals	'Data Sheet'!$C$4:$C$8
+ren_s	formula	Data Sheet	P1	|SUM(Items[Val])+N("tv")
+ren_s	formula	Data Sheet	Q1	|SUM(Items[Sum])+N("ts")
+ren_s	formula	Data Sheet	R1	|Items[[#Totals],[Val]]+N("tt")
+ren_s	formula	Data Sheet	S1	|ROWS(Items)+N("tr")
+ren_s	formula	Data Sheet	T1	|SUM(Pair[B])+N("t2")
+ren_s	formula	Data Sheet	U1	|SUM(C4:C8)+N("rc")
+ren_s	formula	Data Sheet	V1	|SUM(C4:C9)+N("rt")
+ren_s	formula	Data Sheet	W1	|SUM(F4:F8)+N("rf")
+ren_s	formula	Data Sheet	C9	|SUBTOTAL(109,Items[Val])
+ren_s	formula	Data Sheet	D9	|SUBTOTAL(109,Items[Sum])
+ren_s	cf	Data Sheet	C4:C8	C4>0
+ren_s	table	Data Sheet	Items	B3:D9
+ren_s	table	Data Sheet	Pair	G20:H21
+ren_s	anchor	Data Sheet	1:twoCellAnchor:	from:10,11 to:12,15
+ren_s	series	Data Sheet	1	'Data Sheet'!$C$4:$C$8
+ren_s	anchor	Data Sheet	2:twoCellAnchor:oneCell	from:13,11 to:15,15
+ren_s	series	Data Sheet	2	'Data Sheet'!$C$4:$C$8
+ren_s	anchor	Data Sheet	3:oneCellAnchor:	from:10,19
+ren_s	series	Data Sheet	3	'Data Sheet'!$D$4:$D$8
+ren_s	anchor	Data Sheet	4:absoluteAnchor:	
+ren_s	series	Data Sheet	4	'Data Sheet'!$D$4:$D$8
+ren_s	note_vml	Data Sheet	29,13	14, 15, 27, 10, 16, 15, 31, 4
+ren_s	note_vml	Data Sheet	39,13	14, 15, 2, 10, 16, 15, 6, 4
+ren_s	note	Data Sheet	-	N30
+ren_s	note	Data Sheet	-	N40
+ren_s	anchor	Other	1:oneCellAnchor:	from:1,1
+ren_s	series	Other	1	'Data Sheet'!$B$4:$B$8|'Data Sheet'!$C$4:$C$8
+ren_s	anchor	Plot	1:absoluteAnchor:	
+ren_s	series	Plot	1	'Data Sheet'!$D$4:$D$8
+ren_s	table_detail	Data Sheet	Items	ref=B3:D9;autoFilter=B3:D8;header=1;totals=1;columns=Key,Val,Sum
+ren_s	table_detail	Data Sheet	Pair	ref=G20:H21;autoFilter=G20:H21;header=1;totals=0;columns=A,B
+ren_s	marker	Data Sheet	1:twoCellAnchor:	from:10,95250,11,95250 to:12,95250,15,95250
+ren_s	marker	Data Sheet	2:twoCellAnchor:oneCell	from:13,95250,11,95250 to:15,95250,15,95250
+ren_s	marker	Data Sheet	3:oneCellAnchor:	from:10,95250,19,95250
+ren_s	marker	Data Sheet	4:absoluteAnchor:	
+ren_s	value	Data Sheet	B3	s:Key
+ren_s	value	Data Sheet	C3	s:Val
+ren_s	value	Data Sheet	D3	s:Sum
+ren_s	value	Data Sheet	B4	n:4
+ren_s	value	Data Sheet	C4	n:40
+ren_s	value	Data Sheet	D4	n:400
+ren_s	value	Data Sheet	B5	n:5
+ren_s	value	Data Sheet	C5	n:50
+ren_s	value	Data Sheet	D5	n:500
+ren_s	value	Data Sheet	B6	n:6
+ren_s	value	Data Sheet	C6	n:60
+ren_s	value	Data Sheet	D6	n:600
+ren_s	value	Data Sheet	B7	n:7
+ren_s	value	Data Sheet	C7	n:70
+ren_s	value	Data Sheet	D7	n:700
+ren_s	value	Data Sheet	B8	n:8
+ren_s	value	Data Sheet	C8	n:80
+ren_s	value	Data Sheet	D8	n:800
+ren_s	value	Data Sheet	B9	s:Total
+ren_s	value	Data Sheet	C9	n:300
+ren_s	value	Data Sheet	D9	n:3000
+ren_s	value	Data Sheet	G20	s:A
+ren_s	value	Data Sheet	H20	s:B
+ren_s	value	Data Sheet	G21	n:1
+ren_s	value	Data Sheet	H21	n:2
+ren_s	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+ren_s	marker	Plot	1:absoluteAnchor:	
+del_sheet_s	result	-	-	saved
+del_sheet_s	sheets	-	order	Other,Plot
+del_sheet_s	name	book	Vals	#REF!
+del_sheet_s	anchor	Other	1:oneCellAnchor:	from:1,1
+del_sheet_s	series	Other	1	#REF!
+del_sheet_s	anchor	Plot	1:absoluteAnchor:	
+del_sheet_s	series	Plot	1	#REF!
+del_sheet_s	marker	Other	1:oneCellAnchor:	from:1,0,1,0
+del_sheet_s	marker	Plot	1:absoluteAnchor:	

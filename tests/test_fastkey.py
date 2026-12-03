@@ -91,7 +91,7 @@ def test_references_the_tokenizer_reads_as_names_stay_text():
 
 def _fills(seed: int) -> list[tuple[str, int, int]]:
     """Corpus formulas filled to random cells (most in their own column), and the edge cases."""
-    from xlrecalc._formula._fastkey import translate
+    from xlrecalc._grammar._translate import translate
 
     rng = random.Random(seed)
     out: list[tuple[str, int, int]] = []

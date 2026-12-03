@@ -17,7 +17,9 @@ which is otherwise kept exactly as written. The rules are the capture's
   ``_xlfn.SINGLE(...)``, as Excel marks its implicit intersection;
 - in a defined name's text (``in_name``), a reference with a relative part is left as written;
 - 3-D references, external references, names, structured references and text are not moved by
-  edits of rows and columns;
+  edits of rows and columns; a structured reference to a table the edit removes, or naming one of
+  the table columns it deletes, becomes ``#REF!``, while a table's bare name is a name and stays
+  (capture ``structure_objects``);
 - a rename rewrites each prefix naming the sheet, quoted as the new name needs (a 3-D prefix quoted
   whole); a deleted sheet's references become ``#REF!`` without a sheet, a name qualified by it
   ``[0]!name``, a structured reference to one of its tables ``#REF!``, and a 3-D prefix loses the
@@ -48,9 +50,13 @@ class Edit:
     ``at``, 1-based), ``"rename"`` (to ``name``) or ``"delete_sheet"``. ``span``, for rows or
     columns, limits the edit to cells of the other axis from ``span[0]`` to ``span[1]`` (cells
     shifted down or right, up or left); ``None`` is whole rows or columns. ``sheets`` is the
-    workbook's sheet order, which a 3-D reference's ends follow when a sheet is deleted, and
-    ``tables`` the names of the tables on a deleted sheet, whose structured references become
-    ``#REF!``.
+    workbook's sheet order, which a 3-D reference's ends follow when a sheet is deleted;
+    ``tables`` the names of the tables the edit removes (those on a deleted sheet, or every row or
+    column of which is deleted) and ``columns`` the (table, column) names of the table columns it
+    deletes: structured references to either become ``#REF!``. ``grows``, for rows inserted at
+    a table's totals row, is the table's first and last column: a range ending on the row before
+    the insertion within them grows with it, as the table's data does (capture
+    ``structure_objects``).
     """
 
     kind: str
@@ -61,6 +67,8 @@ class Edit:
     name: str = ""
     sheets: tuple[str, ...] = ()
     tables: frozenset[str] = frozenset()
+    columns: frozenset[tuple[str, str]] = frozenset()
+    grows: tuple[int, int] | None = None
 
 
 _CELL = re.compile(r"(\$?)([A-Za-z]{1,3})(\$?)(\d+)")
@@ -82,7 +90,7 @@ def _letters(col: int) -> str:
     return out
 
 
-def _point(at: int, count: int, last: int, v: int) -> int | None:
+def point(at: int, count: int, last: int, v: int) -> int | None:
     """A single row or column under an edit of its axis; ``None`` when it is gone."""
     if count > 0:
         if v < at:
@@ -96,7 +104,7 @@ def _point(at: int, count: int, last: int, v: int) -> int | None:
     return v + count
 
 
-def _span(at: int, count: int, last: int, a: int, b: int) -> tuple[int, int] | None:
+def span(at: int, count: int, last: int, a: int, b: int) -> tuple[int, int] | None:
     """A range's first and last row or column under an edit of its axis; ``None`` when gone."""
     pinned = b == last  # an end on the grid's edge stays there
     if count > 0:
@@ -111,6 +119,45 @@ def _span(at: int, count: int, last: int, a: int, b: int) -> tuple[int, int] | N
     a2 = a if a < at else (at if a <= end else a + count)
     b2 = last if pinned else (b if b < at else (at - 1 if b <= end else b + count))
     return (a2, b2) if a2 <= b2 else None
+
+
+def _gone(text: str, edit: Edit) -> bool:
+    """Whether a structured reference names a table or a table column the edit removes."""
+    table, _, rest = text.partition("[")
+    table = table.casefold()
+    if table in {t.casefold() for t in edit.tables}:
+        return True
+    gone = {c.casefold() for t, c in edit.columns if t.casefold() == table}
+    return bool(gone) and any(c.casefold() in gone for c in _column_names("[" + rest))
+
+
+def _column_names(spec: str) -> list[str]:
+    """The column names in a structured reference's brackets (``[[#Totals],[Val]]``: ``Val``).
+
+    Special items (``#All``, ``#Totals``...) are not columns, ``@`` is this row's mark, and ``'``
+    escapes the next character.
+    """
+    names: list[str] = []
+    depth, name, k = 0, "", 0
+    while k < len(spec):
+        ch = spec[k]
+        if ch == "'" and k + 1 < len(spec):
+            name += spec[k + 1]
+            k += 2
+            continue
+        if ch == "[":
+            depth += 1
+            name = ""
+        elif ch == "]":
+            name = name.strip().removeprefix("@")
+            if name and not name.startswith("#"):
+                names.append(name)
+            name = ""
+            depth -= 1
+        elif depth:
+            name += ch
+        k += 1
+    return names
 
 
 class _Ref:
@@ -210,7 +257,7 @@ def _moved_lines(text: str, edit: Edit, last: int) -> str | None:
     rows = ma[2].isdigit()
     a = int(ma[2]) if rows else _column(ma[2])
     b = int(mb[2]) if rows else _column(mb[2])
-    got = _span(edit.at, edit.count, last, a, b)
+    got = span(edit.at, edit.count, last, a, b)
     if got is None:
         return None
 
@@ -232,14 +279,17 @@ def _move_cells(texts: list[str], edit: Edit) -> list[str] | None:
     if edit.span is not None and not (edit.span[0] <= min(across) and max(across) <= edit.span[1]):
         return texts  # cells shifted across a span move only what lies within it
     if len(texts) == 1:
-        v = _point(edit.at, edit.count, last, lines[0])
+        v = point(edit.at, edit.count, last, lines[0])
         if v is None:
             return None
         new = [v]
     else:
-        got = _span(edit.at, edit.count, last, min(lines), max(lines))
+        got = span(edit.at, edit.count, last, min(lines), max(lines))
         if got is None:
             return None
+        g = edit.grows
+        if g and rows and max(lines) == edit.at - 1 and g[0] <= min(across) <= max(across) <= g[1]:
+            got = (got[0], got[1] + edit.count)
         new = list(got) if lines[0] <= lines[1] else [got[1], got[0]]
     out = []
     for m, v in zip(parsed, new, strict=True):
@@ -287,12 +337,11 @@ def move(
     """
     tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
     pieces: list[tuple[int, int, str]] = []  # (start, end, replacement) in the text
-    if edit.kind == "delete_sheet" and edit.tables:
-        tables = {t.casefold() for t in edit.tables}
+    if edit.tables or edit.columns:
         pieces.extend(
             (t.pos, t.pos + len(t.text), "#REF!")
             for t in tokens
-            if t.kind is Kind.STRUCTURED and t.text.split("[", 1)[0].casefold() in tables
+            if t.kind is Kind.STRUCTURED and _gone(t.text, edit)
         )
     for ref in _references(tokens):
         first, last_tok = tokens[ref.first], tokens[ref.last]

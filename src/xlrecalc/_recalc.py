@@ -8,7 +8,7 @@ import os
 import xlformat
 import xlio
 
-from xlrecalc._formula._fastkey import translate
+from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
 from xlrecalc._load import RecalcOnLoad, load, recalc_mode
 from xlrecalc._platform import resolve

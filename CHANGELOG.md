@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   under structural edits, in the forms `structure_edits` leaves out: rules over several ranges,
   x14 halves on the edited sheet, mixed references, a rule on another sheet reading the edited one
   (`tests/test_structure_formats.py`).
+- The `structure_objects` capture (1,474 rows, Excel for Mac): tables, drawings, charts and notes
+  under structural edits, in the forms `structure_edits` leaves out: a table's totals row,
+  autoFilter and column names, a table's every data row deleted, columns inserted and deleted
+  through a table, structured references to a deleted table column, anchors with offsets, charts
+  on another sheet and on a chart sheet, and notes whose boxes lie away from their cells
+  (`tests/test_structure_objects.py`).
 
 ## [0.15.0] - 2026-11-30
 

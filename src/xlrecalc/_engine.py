@@ -42,10 +42,11 @@ from xlrecalc._displayed import Displayed
 from xlrecalc._formula import MISSING, FormulaSyntaxError, TokenizeError, compile_formula, parse
 from xlrecalc._formula import template_key as _template_key
 from xlrecalc._formula._codegen import EXTERNAL, RefSpec
-from xlrecalc._formula._fastkey import raw_key, translate
+from xlrecalc._formula._fastkey import raw_key
 from xlrecalc._formula._template import Axis
 from xlrecalc._functions import BARE_NAMES, registry_for
 from xlrecalc._grammar._prefixes import PREFIXES
+from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import StepLimitError
 from xlrecalc._opening import Volatility
 from xlrecalc._ops import Ops
