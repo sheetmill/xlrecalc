@@ -1,9 +1,10 @@
 """How Excel moves references on structural edits (capture ``structure_edits``, Excel for Mac).
 
-The package has no structural editing yet; this capture is the evidence its reference mover is to
-follow. These tests check that the capture is the generator's (``capture/structure_probe.py``) and
-hold the rules it shows, each as Excel wrote the rows, so that a statement of a rule cites rows the
-capture holds.
+The evidence for the structural edits the package computes internally (the reference mover and
+``xlrecalc._structure``, not yet public; ``tests/test_structure.py`` compares them with it). These
+tests check that the capture is the generator's (``capture/structure_probe.py``) and hold the rules
+it shows, each as Excel wrote the rows, so that a statement of a rule cites rows the capture
+holds.
 """
 
 from __future__ import annotations

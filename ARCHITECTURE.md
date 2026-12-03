@@ -49,9 +49,10 @@ Excel's results are captured for the tests. Measured numbers are in `bench/resul
 - Evaluating links to external workbooks: their cached values in the file are constants.
 - Localized function names or separators: English names, `,` between arguments, `.` as the
   decimal point; locale-dependent parsing and formatting follow en-US.
-- Structural editing (inserting rows or columns, moving ranges). The design keeps two things
-  possible for a later editor: change tracking in the model (§9.2) and formulas that print back
-  to their exact text (§5.2), so references can be rewritten.
+- Structural editing through the public API (inserting rows or columns, moving ranges). It is
+  computed internally, on a workbook's parts, as Excel makes it (`_grammar/_mover.py`,
+  `_structure.py`), and not yet public; the model keeps change tracking (§9.2) and formulas that
+  print back to their exact text (§5.2).
 - Concurrent mutation of one workbook from several threads.
 
 ## 2. Evidence that shaped the design
@@ -1435,8 +1436,9 @@ On the 1M-row benchmark (3,000,003 formulas, openpyxl's file) the write takes 20
 Changes made through the API (constants, formulas) are recorded per sheet in a change set the
 writer consumes; formula results need none, as above. A file Excel saved, with shared formulas
 and a calculation chain, given edits of every kind, opens in Excel and recalculates to the
-values written (`tests/test_excel_live.py`). Inserting or deleting rows and columns, styles and
-anything structural is not in scope.
+values written (`tests/test_excel_live.py`). Inserting or deleting rows and columns is not done
+through this API (structural edits are computed on a workbook's parts internally, `_structure.py`,
+not yet public); styles are not in scope.
 
 ### 9.3 Working with openpyxl
 
