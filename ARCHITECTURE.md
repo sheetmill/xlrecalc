@@ -309,7 +309,7 @@ already the rule there). It refuses a file holding the spill operator (its file 
   (`FormulaError`); it keeps leading whitespace, a tab inside a string literal, and the rest.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
   know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.)
-- *Writing*: always Excel's file form. The **file-form printer** (`_formula/_fileform.py`)
+- *Writing*: always Excel's file form. The **file-form printer** (`_grammar/_fileform.py`)
   turns the formula bar's form into the text Excel writes: function names in upper case with
   the prefix their file form needs (`_xlfn.IFNA`, `_xlfn._xlws.SORT`), `_xlpm.` on `LET` and
   `LAMBDA` parameters, `A1#` as `_xlfn.ANCHORARRAY(A1)`, `@x` as `_xlfn.SINGLE(x)` in a
@@ -1568,8 +1568,11 @@ src/xlrecalc/
   _dates.py        the 1900 and 1904 calendars
   _arrays.py       arrays: broadcasting, filling a declared range (§7.7)
   _ops.py          the operators compiled formulas call (§5.4)
-  _formula/        tokenizer, parser, printer, template keys, raw-text key and translation,
-                   code generator, the file-form printer and its prefix table (§5.2)
+  _grammar/        tokenizer, parser, exact printer, the file-form printer and its prefix
+                   table (§5.2); imports only the standard library and itself, the engine's
+                   function names and number text given as arguments
+  _formula/        template keys, raw-text key and translation, code generator, and the
+                   file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)
   _engine.py       templates, scheduling, evaluation context, report (§7)
   _deps.py         the reverse-dependency index and dirty runs (§6)

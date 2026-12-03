@@ -1,6 +1,6 @@
 """The file-form prefix of each function, derived from captures (ARCHITECTURE.md §5.2).
 
-    uv run python tools/prefix_table.py        # rewrites src/xlrecalc/_formula/_prefixes.py
+    uv run python tools/prefix_table.py        # rewrites src/xlrecalc/_grammar/_prefixes.py
 
 Sources, all under ``tests/captures/``: ``formula_bar`` and ``formula_bar_ranges`` (the prefix
 Excel's file form gives a call typed in the formula bar) and ``prefixes`` (the form Excel
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / "tests" / "captures"
-MODULE = ROOT / "src" / "xlrecalc" / "_formula" / "_prefixes.py"
+MODULE = ROOT / "src" / "xlrecalc" / "_grammar" / "_prefixes.py"
 _SAVED = re.compile(r"(_xlfn\._xlws\.|_xlfn\.)?([A-Z][A-Z0-9.]*)\(")
 
 

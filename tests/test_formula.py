@@ -11,7 +11,7 @@ from xlrecalc._formula import (
     template_key,
     tokenize,
 )
-from xlrecalc._formula._nodes import (
+from xlrecalc._grammar._nodes import (
     ArrayConstant,
     Binary,
     Call,
@@ -26,7 +26,7 @@ from xlrecalc._formula._nodes import (
     Union,
     tokens,
 )
-from xlrecalc._formula._parser import MAX_DEPTH
+from xlrecalc._grammar._parser import MAX_DEPTH
 
 
 @pytest.mark.parametrize("text", CORPUS, ids=repr)

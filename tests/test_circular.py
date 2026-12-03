@@ -18,7 +18,7 @@ import pytest
 import xlrecalc
 from tests.xlsx_files import package
 from xlrecalc._engine import Engine
-from xlrecalc._formula._tokens import column_number
+from xlrecalc._grammar._tokens import column_number
 
 CAPTURES = Path(__file__).with_name("captures")
 

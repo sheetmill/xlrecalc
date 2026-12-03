@@ -20,10 +20,11 @@ from xlrecalc._coerce import Context, to_number, to_text
 from xlrecalc._formula import MISSING, FormulaSyntaxError, Kind, TokenizeError, parse, tokenize
 from xlrecalc._formula._at import at_positions
 from xlrecalc._formula._codegen import CELL_FORMATTING, sheet_text
-from xlrecalc._formula._fileform import display_form
 from xlrecalc._formula._template import cell_axes, line_axes
 from xlrecalc._functions._registry import function
-from xlrecalc._report import column_letters, sheet_prefix
+from xlrecalc._grammar._fileform import display_form
+from xlrecalc._grammar._sheets import sheet_prefix
+from xlrecalc._report import column_letters
 from xlrecalc._store import MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Ref
 

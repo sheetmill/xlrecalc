@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tests.formula_corpus import CORPUS
 
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse
-from xlrecalc._formula._nodes import (
+from xlrecalc._grammar._nodes import (
     ArrayConstant,
     Binary,
     Call,

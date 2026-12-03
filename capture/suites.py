@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from capture.pipeline import EMPTY_TEXT, Case, FormulaInput, Input
-from xlrecalc._formula._prefixes import PREFIXES
+from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._values import ErrorValue
 
 NA = ErrorValue.NA
@@ -4174,7 +4174,7 @@ def bare_names() -> list[Case]:
     are not called.
     """
     from capture.functions_list import FUNCTIONS
-    from xlrecalc._formula._prefixes import PREFIXES
+    from xlrecalc._grammar._prefixes import PREFIXES
 
     taken = _formula_bar_calls()
     cases = []

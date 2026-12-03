@@ -24,9 +24,9 @@ from tests.test_array_limit import two_sheets
 from tests.test_captures import SUITES, column_letters, formula_text
 from tests.xlsx_files import DOC, MAIN, PKG, package
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse
-from xlrecalc._formula._nodes import Call, Group, Invoke, Union
 from xlrecalc._formula._template import cell_axes
 from xlrecalc._functions._registry import _UNION_AREAS
+from xlrecalc._grammar._nodes import Call, Group, Invoke, Union
 from xlrecalc._values import BLANK, ErrorValue
 
 SENTINEL = 987654.125

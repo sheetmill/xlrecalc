@@ -21,11 +21,11 @@ What ``file_form`` does, as Excel's own file form shows (captures ``formula_form
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Collection
 
-from xlrecalc._formula._prefixes import PREFIXES
-from xlrecalc._formula._tokens import Kind, Token, tokenize
-from xlrecalc._numtext import number_to_text, text_to_number
-from xlrecalc._report import sheet_prefix
+from xlrecalc._grammar._prefixes import PREFIXES
+from xlrecalc._grammar._sheets import sheet_prefix
+from xlrecalc._grammar._tokens import Kind, Token, tokenize
 
 __all__ = ["display_form", "file_form"]
 
@@ -152,11 +152,6 @@ def _parameters(tokens: list[Token]) -> set[str]:
     return names
 
 
-def _number(text: str) -> str:
-    value = text_to_number(text)
-    return text if value is None else number_to_text(value)
-
-
 def _single(tokens: list[Token]) -> list[Token]:
     """``@x`` as ``_xlfn.SINGLE(x)``, the form a dynamic-array formula holds."""
     out = list(tokens)
@@ -188,11 +183,25 @@ def _single(tokens: list[Token]) -> list[Token]:
     return out
 
 
-def file_form(text: str, dynamic: bool = False) -> str:
+def file_form(
+    text: str,
+    dynamic: bool = False,
+    *,
+    known: Collection[str],
+    number: Callable[[str], str],
+) -> str:
     """The text Excel writes into a file for a formula typed as ``text`` (with or without ``=``).
 
     ``dynamic`` prints it for a dynamic-array formula, where ``@x`` is ``_xlfn.SINGLE(x)``;
     otherwise ``@`` is dropped, as a legacy formula intersects anyway.
+
+    Args:
+        text: The formula as typed.
+        dynamic: Whether it is a dynamic-array formula.
+        known: The function names the caller knows, bare (without a prefix) and in upper case,
+            which are written in upper case. The engine passes ``PREFIXES``' names and its
+            registry's.
+        number: A number literal's text as the file writes it (``1.50`` is ``1.5``).
 
     Raises:
         TokenizeError: The text holds a character no token can start with.
@@ -208,7 +217,6 @@ def file_form(text: str, dynamic: bool = False) -> str:
     if tokens:
         tokens[-1].space = ""  # the end token carries the trailing whitespace, which Excel drops
     params = _parameters(tokens)
-    known = _known()
     out: list[Token] = []
     previous: Token | None = None
     arrays = 0  # array constants open around the token
@@ -244,7 +252,7 @@ def file_form(text: str, dynamic: bool = False) -> str:
         elif kind in (Kind.CELL, Kind.COLUMNS, Kind.BOOL, Kind.ERROR):
             value = value.upper()
         elif kind is Kind.NUMBER:
-            value = _number(value)
+            value = number(value)
         elif kind is Kind.CLOSE and previous is not None and previous.kind is Kind.OPEN:
             space = ""
         elif kind is Kind.OPERATOR and value == "@":
@@ -298,19 +306,6 @@ def _unquoted(prefix: str) -> str:
     if len(parts) > 2 or any(sheet_prefix(part) != part + "!" for part in parts):
         return prefix
     return inner + "!"
-
-
-_KNOWN: set[str] = set()
-
-
-def _known() -> set[str]:
-    """The function names written in upper case: those the package knows, by bare name."""
-    if not _KNOWN:
-        from xlrecalc._functions import REGISTRY
-
-        _KNOWN.update(PREFIXES)
-        _KNOWN.update(_bare(name).upper() for name in REGISTRY)
-    return _KNOWN
 
 
 def _canonical_prefix(prefix: str) -> str:

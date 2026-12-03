@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-from xlrecalc._formula._tokens import Token
+from xlrecalc._grammar._tokens import Token
 
 __all__ = [
     "ArrayConstant",

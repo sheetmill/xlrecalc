@@ -14,8 +14,8 @@ from pathlib import Path
 import pytest
 from tools.prefix_table import prefix_table
 
-from xlrecalc._formula._fileform import display_form, file_form
-from xlrecalc._formula._prefixes import PREFIXES
+from xlrecalc._formula._forms import display_form, file_form
+from xlrecalc._grammar._prefixes import PREFIXES
 
 CAPTURES = Path(__file__).with_name("captures")
 

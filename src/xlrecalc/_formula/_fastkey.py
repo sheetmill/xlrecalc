@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from xlrecalc._formula._tokens import column_number
+from xlrecalc._grammar._tokens import column_number
 
 __all__ = ["raw_key", "translate"]
 

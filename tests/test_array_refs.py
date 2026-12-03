@@ -25,7 +25,7 @@ from tests.test_captures import column_letters, same
 from tests.watchdog import GIB, bounded, in_child
 from tests.xlsx_files import MAIN, PKG, package
 from xlrecalc._engine import Engine, node
-from xlrecalc._formula._tokens import column_number
+from xlrecalc._grammar._tokens import column_number
 from xlrecalc._load import load
 from xlrecalc._values import BLANK, ErrorValue
 

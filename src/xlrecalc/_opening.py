@@ -25,8 +25,8 @@ from typing import Literal
 
 import xlio
 
-from xlrecalc._formula._tokens import Kind, TokenizeError, tokenize
 from xlrecalc._functions import SPECS
+from xlrecalc._grammar._tokens import Kind, TokenizeError, tokenize
 
 __all__ = [
     "VERIFIED_CALC_ID",

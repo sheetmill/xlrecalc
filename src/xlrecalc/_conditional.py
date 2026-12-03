@@ -29,7 +29,7 @@ from xlrecalc._coerce import to_bool
 from xlrecalc._compare import Op, compare
 from xlrecalc._evaluate import Formula, Resolver
 from xlrecalc._formula._fastkey import translate
-from xlrecalc._formula._tokens import Kind, TokenizeError, column_number, tokenize
+from xlrecalc._grammar._tokens import Kind, TokenizeError, column_number, tokenize
 from xlrecalc._quirks import Quirks
 from xlrecalc._values import BLANK, ErrorValue
 from xlrecalc._workbook import FormulaError

@@ -36,7 +36,7 @@ from capture import _cli
 from capture.excel_watch import osascript_or_exit
 from capture.pipeline import CAPTURES, CONTAINER, Input, build
 from capture.refusals import known_accepted, known_refused
-from xlrecalc._formula._fileform import display_form
+from xlrecalc._grammar._fileform import display_form
 
 HERE = Path(__file__).resolve().parent
 US = "\x1f"

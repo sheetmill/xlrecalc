@@ -4,7 +4,6 @@ from collections import ChainMap
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from xlrecalc._formula._prefixes import PREFIXES
 from xlrecalc._functions import (
     _bessel,
     _bonds,
@@ -31,6 +30,7 @@ from xlrecalc._functions import (
     _text,
 )
 from xlrecalc._functions._registry import REGISTRY, SPECS, Spec, function
+from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._values import ErrorValue
 
 __all__ = ["BARE_NAMES", "REGISTRY", "SPECS", "Spec", "function", "registry_for"]

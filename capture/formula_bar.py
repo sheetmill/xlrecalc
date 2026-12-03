@@ -30,7 +30,7 @@ from capture.corpus_filter import SIDE_EFFECTS
 from capture.edition import edition_line
 from capture.formula_forms import CONTAINER, build, corpus, excel_version, saved_formulas
 from capture.functions_list import FUNCTIONS
-from xlrecalc._formula._fileform import display_form
+from xlrecalc._grammar._fileform import display_form
 
 HERE = Path(__file__).resolve().parent
 CAPTURES = HERE.parent / "tests" / "captures"

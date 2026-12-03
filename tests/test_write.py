@@ -10,7 +10,8 @@ from capture._file import Book
 
 from tests.xlsx_files import package
 from xlrecalc import CellRef, recalculate
-from xlrecalc._report import column_letters, sheet_prefix
+from xlrecalc._grammar._sheets import sheet_prefix
+from xlrecalc._report import column_letters
 
 
 def raw_entries(path: Path) -> dict[str, bytes]:

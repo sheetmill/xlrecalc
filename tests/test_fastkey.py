@@ -10,7 +10,7 @@ import pytest
 from tests.formula_corpus import CORPUS
 from xlrecalc._formula import FormulaSyntaxError, Kind, TokenizeError, parse, template_key, tokenize
 from xlrecalc._formula._fastkey import raw_key
-from xlrecalc._formula._tokens import column_number
+from xlrecalc._grammar._tokens import column_number
 
 POSITIONS = [(0, 0), (4, 2), (99, 26), (5000, 700)]
 _CELL = re.compile(r"(\$?)([A-Za-z]{1,3})(\$?)(\d+)")

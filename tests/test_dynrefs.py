@@ -18,7 +18,7 @@ from capture._file import text_escape
 
 from tests.test_captures import same
 from xlrecalc._engine import Engine
-from xlrecalc._formula._tokens import column_number
+from xlrecalc._grammar._tokens import column_number
 from xlrecalc._load import load, refused_in_file
 from xlrecalc._values import BLANK, ErrorValue
 
