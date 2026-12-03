@@ -1571,6 +1571,10 @@ src/xlrecalc/
   _grammar/        tokenizer, parser, exact printer, the file-form printer and its prefix
                    table (§5.2); imports only the standard library and itself, the engine's
                    function names and number text given as arguments
+                   and the reference mover: a formula's references moved by a structural
+                   edit as Excel moves them (capture `structure_edits`)
+  _structure.py    a structural edit applied to a sheet's and the workbook's XML, for an
+                   editor to write: renumbering, shared and array formulas, names, refusals
   _formula/        template keys, raw-text key and translation, code generator, and the
                    file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)

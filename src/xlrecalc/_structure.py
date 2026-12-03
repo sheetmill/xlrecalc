@@ -1,0 +1,350 @@
+"""A structural edit applied to a sheet's XML and the workbook's, as Excel applies it.
+
+Internal: the layer an editor builds on (capture ``structure_edits``). Each function takes a
+part's bytes and returns its new bytes; nothing here opens or writes a package, so an editor
+writes the parts through its own part layer. Text outside what an edit changes is kept byte for
+byte.
+
+- :func:`refusal`: why Excel would not make an edit on a sheet (an insertion through a legacy
+  array or pushing cells off the grid), or why it would silently make none (a deletion through
+  part of a legacy array).
+- :func:`edit_sheet`: on the edited sheet, whole rows or columns renumbered (rows, cells,
+  ``<dimension>``, ``<col>``, merges, hyperlinks' cells, whose ``location`` is never rewritten);
+  on every sheet, each formula's references moved (``_mover.move``), legacy and dynamic arrays'
+  ``ref`` with them, and each shared formula kept shared where its cells still read as the moved
+  master read from their new places, re-mastered at its first cell left, the rest written plainly.
+- :func:`edit_workbook`: defined names moved; a renamed sheet's name; a deleted sheet's entry
+  removed, its print names with it and its other names made the workbook's.
+
+Not here (the editor's later layers): conditional-format and validation ranges, tables, charts,
+drawings and notes; cells shifted across a span (formulas move, cells are not renumbered); the
+parts a deleted sheet leaves.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from xlrecalc._formula._fastkey import translate
+from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, move
+from xlrecalc._grammar._mover import _point as point
+from xlrecalc._grammar._mover import _span as span
+
+__all__ = ["Edit", "edit_sheet", "edit_workbook", "refusal"]
+
+_ROW = re.compile(r"<row\b([^>]*?)(/>|>(.*?)</row>)", re.S)
+_CELLS = re.compile(r"<c\b([^>]*?)(/>|>(.*?)</c>)", re.S)
+_F = re.compile(r"<f\b([^>]*?)(/>|>(.*?)</f>)", re.S)
+_ATTR = r'\b{}="([^"]*)"'
+_REF = re.compile(r"([A-Z]{1,3})(\d+)")
+
+
+def _attr(attrs: str, name: str) -> str | None:
+    m = re.search(_ATTR.format(name), attrs)
+    return m.group(1) if m else None
+
+
+def _set_attr(attrs: str, name: str, value: str | None) -> str:
+    if value is None:
+        return re.sub(r"\s+" + name + r'="[^"]*"', "", attrs)
+    if _attr(attrs, name) is None:
+        return f'{attrs} {name}="{value}"'
+    return re.sub(_ATTR.format(name), f'{name}="{value}"', attrs, count=1)
+
+
+def _unescape(text: str) -> str:
+    return (
+        text.replace("&quot;", '"')
+        .replace("&apos;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+    )
+
+
+def _escape(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _col(letters: str) -> int:
+    n = 0
+    for ch in letters:
+        n = n * 26 + ord(ch) - 64
+    return n
+
+
+def _letters(col: int) -> str:
+    out = ""
+    while col:
+        col, rest = divmod(col - 1, 26)
+        out = chr(65 + rest) + out
+    return out
+
+
+def _pos(ref: str) -> tuple[int, int]:
+    m = _REF.fullmatch(ref)
+    assert m, ref
+    return int(m[2]), _col(m[1])
+
+
+def _new_pos(edit: Edit, row: int, col: int, renumber: bool) -> tuple[int, int] | None:
+    """A cell's place after the edit; ``None`` when deleted."""
+    if not renumber or edit.kind not in ("rows", "columns") or edit.span is not None:
+        return row, col
+    if edit.kind == "rows":
+        r = point(edit.at, edit.count, MAX_ROW, row)
+        return None if r is None else (r, col)
+    c = point(edit.at, edit.count, MAX_COL, col)
+    return None if c is None else (row, c)
+
+
+def _area(text: str, edit: Edit, sheet: str) -> str | None:
+    """A range or cell of this sheet (``B12:C13``) moved; ``None`` when gone."""
+    moved = move(text, edit, host=sheet, legacy=False)
+    return None if "#REF!" in moved else moved
+
+
+def refusal(edit: Edit, sheet_xml: bytes) -> str | None:
+    """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
+
+    Captured: an insertion through a legacy array (not at its first row or column) or one that
+    pushes a cell with content off the grid is refused; a deletion of part of a legacy array is
+    silently not made. Not captured: the same for columns, which follow the rows' rule.
+    """
+    if edit.kind not in ("rows", "columns"):
+        return None
+    xml = sheet_xml.decode("utf-8")
+    rows = edit.kind == "rows"
+    for m in _F.finditer(xml):
+        attrs = m.group(1)
+        ref = _attr(attrs, "ref")
+        if _attr(attrs, "t") != "array" or ref is None or ":" not in ref:
+            continue
+        (r1, c1), (r2, c2) = (_pos(x) for x in ref.split(":"))
+        a, b = (r1, r2) if rows else (c1, c2)
+        lo, hi = (c1, c2) if rows else (r1, r2)
+        if edit.span is not None and (edit.span[1] < lo or hi < edit.span[0]):
+            continue
+        if edit.count > 0 and a < edit.at <= b:
+            return f"an insertion through the legacy array {ref}"
+        end = edit.at - edit.count - 1
+        if edit.count < 0 and edit.at <= b and a <= end and not (edit.at <= a and b <= end):
+            return f"a deletion through part of the legacy array {ref} (Excel makes no change)"
+    if edit.count > 0:
+        last = MAX_ROW if rows else MAX_COL
+        for m in _CELLS.finditer(xml):
+            ref = _attr(m.group(1), "r")
+            if ref is None or not (m.group(3) or "").strip():
+                continue
+            r, c = _pos(ref)
+            if (r if rows else c) > last - edit.count:
+                return f"{ref} would leave the grid"
+    return None
+
+
+@dataclass
+class _Shared:
+    master: tuple[int, int]
+    text: str
+    members: list[tuple[int, int]]
+
+
+def _shared_groups(xml: str) -> dict[str, _Shared]:
+    groups: dict[str, _Shared] = {}
+    for m in _CELLS.finditer(xml):
+        body = m.group(3) or ""
+        f = _F.search(body)
+        if f is None or _attr(f.group(1), "t") != "shared":
+            continue
+        si = _attr(f.group(1), "si")
+        ref = _attr(m.group(1), "r")
+        assert si is not None
+        assert ref is not None
+        pos = _pos(ref)
+        if _attr(f.group(1), "ref") is not None:
+            groups.setdefault(si, _Shared(pos, "", []))
+            groups[si].master, groups[si].text = pos, _unescape(f.group(3) or "")
+        groups.setdefault(si, _Shared(pos, "", [])).members.append(pos)
+    return groups
+
+
+def _plan_shared(
+    groups: dict[str, _Shared], edit: Edit, sheet: str, renumber: bool
+) -> dict[tuple[int, int], str]:
+    """Each shared member's new ``<f>`` element, by its old place."""
+    out: dict[tuple[int, int], str] = {}
+    for si, g in groups.items():
+        moved: list[tuple[tuple[int, int], tuple[int, int], str]] = []
+        for pos in sorted(g.members):
+            new = _new_pos(edit, *pos, renumber)
+            if new is None:
+                continue
+            own = translate(g.text, g.master[0] - 1, g.master[1] - 1, pos[0] - 1, pos[1] - 1)
+            moved.append((pos, new, move(own, edit, host=sheet)))
+        if not moved:
+            continue
+        _, m_new, m_text = moved[0]
+        shared = [
+            (old, new, text)
+            for old, new, text in moved
+            if translate(m_text, m_new[0] - 1, m_new[1] - 1, new[0] - 1, new[1] - 1) == text
+        ]
+        if len(shared) == 1:  # not captured: a group left with one cell is written plainly
+            shared = []
+        rows = [n[0] for _, n, _ in shared]
+        cols = [n[1] for _, n, _ in shared]
+        box = f"{_letters(min(cols))}{min(rows)}:{_letters(max(cols))}{max(rows)}" if shared else ""
+        keep = {old for old, _, _ in shared}
+        for k, (old, _, text) in enumerate(moved):
+            if old not in keep:
+                out[old] = f"<f>{_escape(text)}</f>"
+            elif k == 0:
+                out[old] = f'<f t="shared" ref="{box}" si="{si}">{_escape(text)}</f>'
+            else:
+                out[old] = f'<f t="shared" si="{si}"/>'
+    return out
+
+
+def _formula(f_attrs: str, f_text: str | None, edit: Edit, sheet: str) -> str | None:
+    """A cell's ``<f>`` with its references moved, or ``None`` when unchanged."""
+    text = _unescape(f_text or "")
+    new_text = move(text, edit, host=sheet) if text else text
+    ref = _attr(f_attrs, "ref")
+    new_attrs = f_attrs
+    if ref is not None:
+        new_ref = _area(ref, edit, sheet)
+        new_attrs = _set_attr(f_attrs, "ref", new_ref if new_ref is not None else ref)
+    if new_text == text and new_attrs == f_attrs:
+        return None
+    return f"<f{new_attrs}>{_escape(new_text)}</f>" if new_text else f"<f{new_attrs}/>"
+
+
+def edit_sheet(xml_bytes: bytes, edit: Edit, *, sheet: str, edited: bool) -> bytes:
+    """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
+
+    On the edited sheet, whole rows or columns are renumbered; on every sheet, formulas move.
+    """
+    xml = xml_bytes.decode("utf-8")
+    renumber = edited and edit.kind in ("rows", "columns") and edit.span is None
+    shared = _plan_shared(_shared_groups(xml), edit, sheet, renumber)
+
+    def cell(m: re.Match[str]) -> str:
+        attrs, body = m.group(1), m.group(3)
+        ref = _attr(attrs, "r")
+        assert ref is not None
+        old = _pos(ref)
+        new = _new_pos(edit, *old, renumber)
+        if new is None:
+            return ""
+        if new != old:
+            attrs = _set_attr(attrs, "r", f"{_letters(new[1])}{new[0]}")
+        if body is not None:
+            f = _F.search(body)
+            if f is not None:
+                if old in shared:
+                    replacement: str | None = shared[old]
+                else:
+                    replacement = _formula(f.group(1), f.group(3), edit, sheet)
+                if replacement is not None:
+                    body = body[: f.start()] + replacement + body[f.end() :]
+            return f"<c{attrs}>{body}</c>"
+        return f"<c{attrs}/>"
+
+    def row(m: re.Match[str]) -> str:
+        attrs, body = m.group(1), m.group(3)
+        r = int(_attr(attrs, "r") or 0)
+        if renumber and edit.kind == "rows":
+            new = point(edit.at, edit.count, MAX_ROW, r)
+            if new is None:
+                return ""
+            attrs = _set_attr(attrs, "r", str(new))
+        elif renumber:
+            attrs = _set_attr(attrs, "spans", None)  # the columns it spans have moved
+        if body is None:
+            return f"<row{attrs}/>"
+        return f"<row{attrs}>{_CELLS.sub(cell, body)}</row>"
+
+    xml = _ROW.sub(row, xml)
+    if not renumber:
+        return xml.encode("utf-8")
+
+    def dimension(m: re.Match[str]) -> str:
+        new = _area(m.group(1), edit, sheet)  # not captured: a dimension wholly deleted is kept
+        return f'<dimension ref="{new if new is not None else m.group(1)}"'
+
+    def merge(m: re.Match[str]) -> str:
+        new = _area(m.group(1), edit, sheet)
+        return "" if new is None else f'<mergeCell ref="{new}"/>'
+
+    xml = re.sub(r'<dimension ref="([^"]*)"', dimension, xml)
+    xml = re.sub(r'<mergeCell ref="([^"]*)"\s*/>', merge, xml)
+    xml = re.sub(r"<mergeCells\b[^>]*>\s*</mergeCells>", "", xml)
+    xml = re.sub(
+        r'(<mergeCells\b[^>]*count=)"\d+"',
+        lambda m: f'{m.group(1)}"{len(re.findall(r"<mergeCell ", xml))}"',
+        xml,
+    )
+
+    def hyperlink(m: re.Match[str]) -> str:
+        ref = _attr(m.group(1), "ref")
+        new = _area(ref, edit, sheet) if ref else None
+        return "" if new is None else f"<hyperlink{_set_attr(m.group(1), 'ref', new)}/>"
+
+    xml = re.sub(r"<hyperlink\b([^>]*?)\s*/>", hyperlink, xml)
+    xml = re.sub(r"<hyperlinks>\s*</hyperlinks>", "", xml)
+    if edit.kind == "columns":
+
+        def col(m: re.Match[str]) -> str:
+            lo, hi = int(_attr(m.group(1), "min") or 0), int(_attr(m.group(1), "max") or 0)
+            got = span(edit.at, edit.count, MAX_COL, lo, hi)  # not captured: <col> widths
+            if got is None:
+                return ""
+            attrs = _set_attr(_set_attr(m.group(1), "min", str(got[0])), "max", str(got[1]))
+            return f"<col{attrs}/>"
+
+        xml = re.sub(r"<col\b([^>]*?)\s*/>", col, xml)
+        xml = re.sub(r"<cols>\s*</cols>", "", xml)
+    # The seam for the editor's later layers: conditional formats, validation, tables, drawings.
+    return xml.encode("utf-8")
+
+
+def edit_workbook(xml_bytes: bytes, edit: Edit) -> bytes:
+    """``workbook.xml`` after ``edit``: defined names moved, a sheet renamed or removed."""
+    xml = xml_bytes.decode("utf-8")
+    sheets = [_unescape(n) for n in re.findall(r'<sheet\b[^>]*?\bname="([^"]*)"', xml)]
+    gone = (
+        next((k for k, s in enumerate(sheets) if s.casefold() == edit.sheet.casefold()), None)
+        if edit.kind == "delete_sheet"
+        else None
+    )
+
+    def name(m: re.Match[str]) -> str:
+        attrs, text = m.group(1), _unescape(m.group(2))
+        local = _attr(attrs, "localSheetId")
+        if gone is not None and local is not None:
+            k = int(local)
+            if k == gone:
+                if (_attr(attrs, "name") or "").startswith("_xlnm."):
+                    return ""
+                attrs = _set_attr(attrs, "localSheetId", None)
+            elif k > gone:
+                attrs = _set_attr(attrs, "localSheetId", str(k - 1))
+        new = move(text, edit, host=None, in_name=True)
+        return f"<definedName{attrs}>{_escape(new)}</definedName>"
+
+    xml = re.sub(r"<definedName\b([^>]*)>(.*?)</definedName>", name, xml, flags=re.S)
+    if edit.kind == "rename":
+        xml = re.sub(
+            r'(<sheet\b[^>]*?\bname=)"([^"]*)"',
+            lambda m: (
+                f'{m.group(1)}"{_escape(edit.name).replace(chr(34), "&quot;")}"'
+                if _unescape(m.group(2)).casefold() == edit.sheet.casefold()
+                else m.group(0)
+            ),
+            xml,
+        )
+    if gone is not None:
+        k = iter(range(len(sheets)))
+        xml = re.sub(r"<sheet\b[^>]*/>", lambda m: "" if next(k) == gone else m.group(0), xml)
+    return xml.encode("utf-8")
