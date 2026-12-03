@@ -1,0 +1,536 @@
+# suite: structure_places
+# generator: capture/structure_places_probe.py (job: each edit on a copy of the base, saved)
+# method: the job beside this file (structure_places.job.json)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: anc_del_from_row	delete_up	S	5:5	the anchors' from row deleted
+# edit: anc_del_from_tall	delete_up	S	5:6	the from row and the tall row deleted
+# edit: anc_del_inside_tall	delete_up	S	8:8	a tall row inside the anchors deleted
+# edit: anc_ins_inside	insert_down	S	9:9	a row inserted inside the anchors
+# edit: anc_del_from_col	delete_left	S	B:B	the anchors' wide from column deleted
+# edit: anc_del_inside_col	delete_left	S	D:D	a narrow column inside them deleted
+# edit: pv_ins_above	insert_down	P	1:1	a row inserted above a pivot table
+# edit: pv_del_above	delete_up	P	1:1	a row deleted above a pivot table
+# edit: pv_ins_col	insert_right	P	A:A	a column inserted at a pivot table's first
+# edit: pv_ins_through	insert_down	P	5:5	a row inserted through a pivot table
+# edit: pv_del_through	delete_up	P	5:5	a row deleted through a pivot table
+# edit: pv_ins_right	insert_right	P	E:E	a column inserted right of a pivot table
+# edit: pv_del_below	delete_up	P	30:30	a row deleted below a pivot table
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_places_anc_del_from_col.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_anc_del_from_row.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_anc_del_from_tall.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_anc_del_inside_col.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_anc_del_inside_tall.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_anc_ins_inside.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_none.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_del_above.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_del_below.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_del_through.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_ins_above.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_ins_col.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_ins_right.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     },
+#     "structure_places_pv_ins_through.xlsx": {
+#      "bytes": 9557,
+#      "sha256": "b870e1d93b7ebbfd362fa12f563f11c9667f21fe5abe6ef7837c1615b03108f1"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261203-095036-structure-places",
+#    "manifest_sha256": "39e6598da39b3f258c8a0f00633cd5c150ed9558945b59731ed0ed62fede0882",
+#    "runner_version": "0.1.47"
+#   }
+# columns: as tests/captures/structure_places.tsv
+none	result	-	-	saved
+none	sheets	-	order	S,P
+none	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+none	series	S	1	S!$S$4:$S$8
+none	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+none	series	S	2	S!$S$4:$S$8
+none	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+none	series	S	3	S!$S$4:$S$8
+none	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+none	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+none	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+none	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+none	pivot_place	-	pivotTable1.xml	A3:C20
+anc_del_from_row	result	-	-	saved
+anc_del_from_row	sheets	-	order	S,P
+anc_del_from_row	anchor	S	1:twoCellAnchor:	from:1,4 to:4,10
+anc_del_from_row	series	S	1	S!$S$4:$S$7
+anc_del_from_row	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+anc_del_from_row	series	S	2	S!$S$4:$S$7
+anc_del_from_row	anchor	S	3:twoCellAnchor:oneCell	from:6,4 to:8,9
+anc_del_from_row	series	S	3	S!$S$4:$S$7
+anc_del_from_row	marker	S	1:twoCellAnchor:	from:1,95250,4,0 to:4,95250,10,95250
+anc_del_from_row	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,0 to:4,95250,11,0
+anc_del_from_row	marker	S	3:twoCellAnchor:oneCell	from:6,0,4,190500 to:8,0,9,0
+anc_del_from_row	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S7;sheet=S
+anc_del_from_row	pivot_place	-	pivotTable1.xml	A3:C20
+anc_del_from_tall	result	-	-	saved
+anc_del_from_tall	sheets	-	order	S,P
+anc_del_from_tall	anchor	S	1:twoCellAnchor:	from:1,4 to:4,9
+anc_del_from_tall	series	S	1	S!$S$4:$S$6
+anc_del_from_tall	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,12
+anc_del_from_tall	series	S	2	S!$S$4:$S$6
+anc_del_from_tall	anchor	S	3:twoCellAnchor:oneCell	from:6,4 to:8,9
+anc_del_from_tall	series	S	3	S!$S$4:$S$6
+anc_del_from_tall	marker	S	1:twoCellAnchor:	from:1,95250,4,0 to:4,95250,9,95250
+anc_del_from_tall	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,0 to:4,95250,12,0
+anc_del_from_tall	marker	S	3:twoCellAnchor:oneCell	from:6,0,4,0 to:8,0,9,0
+anc_del_from_tall	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S6;sheet=S
+anc_del_from_tall	pivot_place	-	pivotTable1.xml	A3:C20
+anc_del_inside_tall	result	-	-	saved
+anc_del_inside_tall	sheets	-	order	S,P
+anc_del_inside_tall	anchor	S	1:twoCellAnchor:	from:1,4 to:4,10
+anc_del_inside_tall	series	S	1	S!$S$4:$S$7
+anc_del_inside_tall	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,13
+anc_del_inside_tall	series	S	2	S!$S$4:$S$7
+anc_del_inside_tall	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,12
+anc_del_inside_tall	series	S	3	S!$S$4:$S$7
+anc_del_inside_tall	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,10,95250
+anc_del_inside_tall	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,13,95250
+anc_del_inside_tall	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,12,0
+anc_del_inside_tall	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S7;sheet=S
+anc_del_inside_tall	pivot_place	-	pivotTable1.xml	A3:C20
+anc_ins_inside	result	-	-	saved
+anc_ins_inside	sheets	-	order	S,P
+anc_ins_inside	anchor	S	1:twoCellAnchor:	from:1,4 to:4,12
+anc_ins_inside	series	S	1	S!$S$4:$S$8
+anc_ins_inside	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,9
+anc_ins_inside	series	S	2	S!$S$4:$S$8
+anc_ins_inside	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,8
+anc_ins_inside	series	S	3	S!$S$4:$S$8
+anc_ins_inside	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,12,95250
+anc_ins_inside	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,9,0
+anc_ins_inside	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,8,285750
+anc_ins_inside	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+anc_ins_inside	pivot_place	-	pivotTable1.xml	A3:C20
+anc_del_from_col	result	-	-	saved
+anc_del_from_col	sheets	-	order	S,P
+anc_del_from_col	anchor	S	1:twoCellAnchor:	from:1,4 to:3,11
+anc_del_from_col	series	S	1	S!$R$4:$R$8
+anc_del_from_col	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:5,11
+anc_del_from_col	series	S	2	S!$R$4:$R$8
+anc_del_from_col	anchor	S	3:twoCellAnchor:oneCell	from:5,5 to:7,10
+anc_del_from_col	series	S	3	S!$R$4:$R$8
+anc_del_from_col	marker	S	1:twoCellAnchor:	from:1,0,4,95250 to:3,95250,11,95250
+anc_del_from_col	marker	S	2:twoCellAnchor:oneCell	from:1,0,4,95250 to:5,114300,11,95250
+anc_del_from_col	marker	S	3:twoCellAnchor:oneCell	from:5,0,5,190500 to:7,0,10,0
+anc_del_from_col	pivot_source	-	pivotCacheDefinition1.xml	ref=Q3:R8;sheet=S
+anc_del_from_col	pivot_place	-	pivotTable1.xml	A3:C20
+anc_del_inside_col	result	-	-	saved
+anc_del_inside_col	sheets	-	order	S,P
+anc_del_inside_col	anchor	S	1:twoCellAnchor:	from:1,4 to:3,11
+anc_del_inside_col	series	S	1	S!$R$4:$R$8
+anc_del_inside_col	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:3,11
+anc_del_inside_col	series	S	2	S!$R$4:$R$8
+anc_del_inside_col	anchor	S	3:twoCellAnchor:oneCell	from:5,5 to:7,10
+anc_del_inside_col	series	S	3	S!$R$4:$R$8
+anc_del_inside_col	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:3,95250,11,95250
+anc_del_inside_col	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:3,428625,11,95250
+anc_del_inside_col	marker	S	3:twoCellAnchor:oneCell	from:5,0,5,190500 to:7,0,10,0
+anc_del_inside_col	pivot_source	-	pivotCacheDefinition1.xml	ref=Q3:R8;sheet=S
+anc_del_inside_col	pivot_place	-	pivotTable1.xml	A3:C20
+pv_ins_above	result	-	-	saved
+pv_ins_above	sheets	-	order	S,P
+pv_ins_above	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+pv_ins_above	series	S	1	S!$S$4:$S$8
+pv_ins_above	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+pv_ins_above	series	S	2	S!$S$4:$S$8
+pv_ins_above	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+pv_ins_above	series	S	3	S!$S$4:$S$8
+pv_ins_above	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_above	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_above	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+pv_ins_above	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+pv_ins_above	pivot_place	-	pivotTable1.xml	A4:C21
+pv_del_above	result	-	-	saved
+pv_del_above	sheets	-	order	S,P
+pv_del_above	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+pv_del_above	series	S	1	S!$S$4:$S$8
+pv_del_above	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+pv_del_above	series	S	2	S!$S$4:$S$8
+pv_del_above	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+pv_del_above	series	S	3	S!$S$4:$S$8
+pv_del_above	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+pv_del_above	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+pv_del_above	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+pv_del_above	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+pv_del_above	pivot_place	-	pivotTable1.xml	A2:C19
+pv_ins_col	result	-	-	saved
+pv_ins_col	sheets	-	order	S,P
+pv_ins_col	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+pv_ins_col	series	S	1	S!$S$4:$S$8
+pv_ins_col	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+pv_ins_col	series	S	2	S!$S$4:$S$8
+pv_ins_col	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+pv_ins_col	series	S	3	S!$S$4:$S$8
+pv_ins_col	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_col	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_col	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+pv_ins_col	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+pv_ins_col	pivot_place	-	pivotTable1.xml	B3:D20
+pv_ins_through	result	-	-	refused 1004 We can't make this change for the selected cells because it will affect a PivotTable. Use the field list to change the report. If you are trying to insert or delete cells, move the PivotTable and try again.
+pv_del_through	result	-	-	refused 1004 We can't make this change for the selected cells because it will affect a PivotTable. Use the field list to change the report. If you are trying to insert or delete cells, move the PivotTable and try again.
+pv_ins_right	result	-	-	saved
+pv_ins_right	sheets	-	order	S,P
+pv_ins_right	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+pv_ins_right	series	S	1	S!$S$4:$S$8
+pv_ins_right	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+pv_ins_right	series	S	2	S!$S$4:$S$8
+pv_ins_right	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+pv_ins_right	series	S	3	S!$S$4:$S$8
+pv_ins_right	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_right	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+pv_ins_right	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+pv_ins_right	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+pv_ins_right	pivot_place	-	pivotTable1.xml	A3:C20
+pv_del_below	result	-	-	saved
+pv_del_below	sheets	-	order	S,P
+pv_del_below	anchor	S	1:twoCellAnchor:	from:1,4 to:4,11
+pv_del_below	series	S	1	S!$S$4:$S$8
+pv_del_below	anchor	S	2:twoCellAnchor:oneCell	from:1,4 to:4,11
+pv_del_below	series	S	2	S!$S$4:$S$8
+pv_del_below	anchor	S	3:twoCellAnchor:oneCell	from:6,5 to:8,9
+pv_del_below	series	S	3	S!$S$4:$S$8
+pv_del_below	marker	S	1:twoCellAnchor:	from:1,95250,4,95250 to:4,95250,11,95250
+pv_del_below	marker	S	2:twoCellAnchor:oneCell	from:1,95250,4,95250 to:4,95250,11,95250
+pv_del_below	marker	S	3:twoCellAnchor:oneCell	from:6,0,5,190500 to:8,0,9,95250
+pv_del_below	pivot_source	-	pivotCacheDefinition1.xml	ref=R3:S8;sheet=S
+pv_del_below	pivot_place	-	pivotTable1.xml	A3:C20

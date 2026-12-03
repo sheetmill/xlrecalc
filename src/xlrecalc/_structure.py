@@ -26,11 +26,13 @@ byte.
   ends on the last data row), and the cells it then sets, for :func:`edit_sheet`.
 - :func:`edit_table`, :func:`edit_drawing`, :func:`edit_comments`, :func:`edit_vml`: the edited
   sheet's table parts, drawing anchors and notes; :func:`edit_threaded_comments`: its threaded
-comments; :func:`edit_chart`, :func:`edit_pivot_cache`: every chart's series and every pivot
-cache's source.
+comments and :func:`edit_pivot_table` its pivot tables' places; :func:`edit_chart`,
+:func:`edit_pivot_cache`: every chart's series and every pivot cache's source;
+:func:`sheet_sizes`: a sheet's row heights and column widths, by which :func:`edit_drawing`
+places a ``oneCell`` anchor.
 
 Not here (the editor's later layers): the parts a deleted sheet or a removed table leaves; pivot
-tables' own places and their caches' records, which Excel refreshes.
+caches' records, which Excel refreshes.
 """
 
 from __future__ import annotations
@@ -48,6 +50,7 @@ __all__ = [
     "edit_comments",
     "edit_drawing",
     "edit_pivot_cache",
+    "edit_pivot_table",
     "edit_sheet",
     "edit_table",
     "edit_threaded_comments",
@@ -55,6 +58,7 @@ __all__ = [
     "edit_workbook",
     "effective_edit",
     "refusal",
+    "sheet_sizes",
 ]
 
 _ROW = re.compile(r"<row\b([^>]*?)(/>|>(.*?)</row>)", re.S)
@@ -140,18 +144,32 @@ def _area(text: str, edit: Edit, sheet: str) -> str | None:
     return None if "#REF!" in moved else moved
 
 
-def refusal(edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = ()) -> str | None:
+def refusal(
+    edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = (), pivots: Sequence[bytes] = ()
+) -> str | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
-    ``tables`` are the sheet's table parts. Captured: an insertion through a legacy array (not at
-    its first row or column) or one that pushes a cell with content off the grid is refused; a
-    deletion of part of a legacy array, or of rows through a table's header row but not the whole
-    table, is silently not made (Excel for Windows refuses the header's). Not captured: the legacy
-    arrays' rule for columns, which follows the rows'; cells shifted through a table, refused here.
+    ``tables`` are the sheet's table parts and ``pivots`` its pivot tables' parts. Captured: an
+    insertion through a legacy array (not at its first row or column), through a pivot table, or
+    one that pushes a cell with content off the grid is refused; a deletion of part of a legacy
+    array, of rows through a pivot table, or of rows through a table's header row but not the
+    whole table, is silently not made (Excel for Windows refuses the header's). Not captured: the
+    legacy arrays' rule for columns, which follows the rows'; cells shifted through a table,
+    refused here.
     """
     if edit.kind not in ("rows", "columns"):
         return None
     rows = edit.kind == "rows"
+    for part in pivots:
+        place = _pivot_place(part)
+        if place is None:
+            continue
+        (r1, c1), (r2, c2) = (_pos(x) for x in place.split(":"))
+        lo, hi = (r1, r2) if rows else (c1, c2)
+        end = edit.at - edit.count - 1 if edit.count < 0 else edit.at
+        through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
+        if through and not (edit.count < 0 and edit.at <= lo and hi <= end):
+            return f"an edit through the pivot table at {place}"
     for part in tables:
         t = _table(part.decode("utf-8"))
         end = edit.at - edit.count - 1
@@ -889,13 +907,110 @@ def _marker_after(edit: Edit, line: int, offset: int) -> tuple[int, int]:
     return v + edit.count - 1, offset
 
 
-def edit_drawing(xml_bytes: bytes, edit: Edit) -> bytes:
+_EMU_PER_POINT = 12700
+_EMU_PER_PIXEL = 9525
+
+
+@dataclass(frozen=True)
+class Sizes:
+    """A sheet's row heights and column widths before an edit, in EMU, by 0-based line."""
+
+    rows: dict[int, int]
+    columns: dict[int, int]
+    row: int  # the default height
+    column: int  # the default width
+
+    def of(self, kind: str, line: int) -> int:
+        """A row's height (``kind`` ``rows``) or a column's width, in EMU."""
+        if kind == "rows":
+            return self.rows.get(line, self.row)
+        return self.columns.get(line, self.column)
+
+
+def _pixels(width: float, digit: int) -> int:
+    """A column width in characters as Excel draws it, in pixels.
+
+    ``digit`` is the default font's widest digit in pixels, 7 for Calibri 11.
+    """
+    return int(((256 * width + int(128 / digit)) / 256) * digit)
+
+
+def sheet_sizes(sheet_xml: bytes, *, digit: int = 7) -> Sizes:
+    """The row heights and column widths a sheet's XML states, in EMU.
+
+    Heights in points, exactly; widths in characters through the pixels Excel for Windows draws
+    them with (``digit``, the default font's widest digit in pixels: 7 for Calibri 11).
+    """
+    xml = sheet_xml.decode("utf-8")
+    fmt = re.search(r"<sheetFormatPr\b([^>]*)>", xml)
+    attrs = fmt.group(1) if fmt else ""
+    row = round(float(_attr(attrs, "defaultRowHeight") or 15) * _EMU_PER_POINT)
+    base = _attr(attrs, "defaultColWidth")
+    # without a default width, Excel's: the base width's digits and 8 pixels of padding (64 for
+    # Calibri 11's 8 digits)
+    base_width = float(_attr(attrs, "baseColWidth") or 8)
+    column = (_pixels(float(base), digit) if base else int(base_width * digit + 8)) * _EMU_PER_PIXEL
+    rows = {
+        int(_attr(m.group(1), "r") or 0) - 1: round(
+            float(_attr(m.group(1), "ht") or 0) * _EMU_PER_POINT
+        )
+        for m in re.finditer(r"<row\b([^>]*)>", xml)
+        if _attr(m.group(1), "ht") is not None
+    }
+    columns: dict[int, int] = {}
+    for m in re.finditer(r"<col\b([^>]*?)/?>", xml):
+        width = _attr(m.group(1), "width")
+        if width is None:
+            continue
+        for c in range(int(_attr(m.group(1), "min") or 1), int(_attr(m.group(1), "max") or 0) + 1):
+            columns[c - 1] = _pixels(float(width), digit) * _EMU_PER_PIXEL
+    return Sizes(rows, columns, row, column)
+
+
+def _old_line(edit: Edit, new: int) -> int | None:
+    """The 0-based line before the edit now at ``new``; ``None`` for an inserted one."""
+    v = new + 1
+    if v < edit.at:
+        return new
+    if edit.count > 0:
+        return None if v < edit.at + edit.count else new - edit.count
+    return new - edit.count
+
+
+def _walk(edit: Edit, sizes: Sizes, line: int, offset: int, length: int) -> tuple[int, int]:
+    """The marker ``length`` EMU past (``line``, ``offset``) after the edit, through the sizes.
+
+    An inserted line takes the size of the line before it (not captured).
+    """
+    last = (MAX_ROW if edit.kind == "rows" else MAX_COL) - 1
+    left = offset + length
+    while line < last:
+        old = _old_line(edit, line)
+        if old is None:
+            old = (_old_line(edit, edit.at - 2) if edit.at > 1 else 0) or 0
+        size = sizes.of(edit.kind, old)
+        if left < size:
+            break
+        left -= size
+        line += 1
+    return line, left
+
+
+def _length(sizes: Sizes, kind: str, start: tuple[int, int], end: tuple[int, int]) -> int:
+    """The EMU from one marker to another along ``kind``, before the edit."""
+    (a, ao), (b, bo) = start, end
+    return sum(sizes.of(kind, k) for k in range(a, b)) - ao + bo
+
+
+def edit_drawing(xml_bytes: bytes, edit: Edit, *, sizes: Sizes | None = None) -> bytes:
     """The edited sheet's drawing part after ``edit``: each anchor as its kind and ``editAs`` say.
 
     Captured: a two-cell anchor (``editAs`` omitted or ``twoCell``) moves and resizes, each marker
     on its own; ``editAs="oneCell"`` and a one-cell anchor move with their ``from`` marker, keeping
-    their size (rows and columns counted alike, offsets kept non-negative: not captured past
-    that); ``editAs="absolute"`` and an absolute anchor stay. Cells shifted across a span move no
+    their size: with ``sizes`` (:func:`sheet_sizes`, before the edit) the ``to`` marker is placed
+    that many EMU on through the lines' sizes after it, as Excel for Windows places it (Excel for
+    Mac rounds through its own pixels); without, lines are counted alike. ``editAs="absolute"``
+    and an absolute anchor stay. Cells shifted across a span move no
     anchor (captured on spans clear of them).
     """
     if edit.kind not in ("rows", "columns") or edit.span is not None or edit.count == 0:
@@ -905,6 +1020,14 @@ def edit_drawing(xml_bytes: bytes, edit: Edit) -> bytes:
         rf"(<((?:\w+:)?)(from|to)>.*?<\2{line}>)(\d+)(</\2{line}>.*?<\2{off}>)(-?\d+)(</\2{off}>)",
         re.S,
     )
+
+    other, other_off = ("col", "colOff") if edit.kind == "rows" else ("row", "rowOff")
+    across = re.compile(
+        rf"(<((?:\w+:)?)(from|to)>.*?<\2{other}>)(\d+)(</\2{other}>.*?<\2{other_off}>)(-?\d+)"
+        rf"(</\2{other_off}>)",
+        re.S,
+    )
+    still = Edit("columns" if edit.kind == "rows" else "rows", edit.sheet, MAX_ROW + 1, 0)
 
     def anchor(m: re.Match[str]) -> str:
         kind, body = m.group(2), m.group(4)
@@ -918,6 +1041,9 @@ def edit_drawing(xml_bytes: bytes, edit: Edit) -> bytes:
         if "to" in marks:
             if kind == "twoCellAnchor" and mode == "twoCell":
                 new["to"] = _marker_after(edit, *marks["to"])
+            elif sizes is not None:  # its size kept, through the lines' sizes (captured)
+                length = _length(sizes, edit.kind, marks["from"], marks["to"])
+                new["to"] = _walk(edit, sizes, *new["from"], length)
             else:
                 (f0, fo0), (f1, fo1), (t0, to0) = marks["from"], new["from"], marks["to"]
                 new["to"] = (f1 + t0 - f0, max(0, to0 + fo1 - fo0))
@@ -926,11 +1052,27 @@ def edit_drawing(xml_bytes: bytes, edit: Edit) -> bytes:
             v, o = new[x.group(3)]
             return f"{x.group(1)}{v}{x.group(5)}{o}{x.group(7)}"
 
-        return (
-            m.group(0)[: m.start(4) - m.start()]
-            + marker.sub(place, body)
-            + m.group(0)[m.end(4) - m.start() :]
-        )
+        body = marker.sub(place, body)
+        if (
+            sizes is not None
+            and "to" in marks
+            and not (kind == "twoCellAnchor" and mode == "twoCell")
+        ):
+            # Excel for Windows places a oneCell anchor's other axis again too, a marker on a
+            # line's end moving to the next line's start (captured)
+            ends = {x.group(3): (int(x.group(4)), int(x.group(6))) for x in across.finditer(body)}
+            if {"from", "to"} <= ends.keys():
+                length = _length(sizes, still.kind, ends["from"], ends["to"])
+                again = {"to": _walk(still, sizes, *ends["from"], length)}
+
+                def put(x: re.Match[str]) -> str:
+                    if x.group(3) not in again:
+                        return x.group(0)
+                    v, o = again[x.group(3)]
+                    return f"{x.group(1)}{v}{x.group(5)}{o}{x.group(7)}"
+
+                body = across.sub(put, body)
+        return m.group(0)[: m.start(4) - m.start()] + body + m.group(0)[m.end(4) - m.start() :]
 
     return _ANCHOR.sub(anchor, xml_bytes.decode("utf-8")).encode("utf-8")
 
@@ -1076,4 +1218,27 @@ def edit_threaded_comments(xml_bytes: bytes, edit: Edit) -> bytes:
         xml_bytes.decode("utf-8"),
         flags=re.S,
     )
+    return xml.encode("utf-8")
+
+
+def _pivot_place(xml: bytes) -> str | None:
+    m = re.search(r'<(?:\w+:)?location\b[^>]*?\bref="([^"]*)"', xml.decode("utf-8"))
+    return m.group(1) if m else None
+
+
+def edit_pivot_table(xml_bytes: bytes, edit: Edit) -> bytes:
+    """A pivot table on the edited sheet after ``edit``: its place moved as a reference.
+
+    Captured: rows or columns inserted or deleted above or before it move it; edits beside and
+    below it leave it. An edit through it is not made (:func:`refusal`).
+    """
+    if edit.kind not in ("rows", "columns") or edit.span is not None:
+        return xml_bytes
+    xml = xml_bytes.decode("utf-8")
+
+    def place(m: re.Match[str]) -> str:
+        new = _area(m.group(2), edit, edit.sheet)
+        return f'{m.group(1)}{new or m.group(2)}"'
+
+    xml = re.sub(r'(<(?:\w+:)?location\b[^>]*?\bref=")([^"]*)"', place, xml, count=1)
     return xml.encode("utf-8")

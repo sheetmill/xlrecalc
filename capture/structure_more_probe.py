@@ -149,39 +149,8 @@ def _patch(path: Path) -> None:
                            rf'<c r="G{r}"\1>{f}</c>', sheet, count=1)  # fmt: skip
         assert n == 1, f"G{r}"
     parts[name] = sheet.encode()
+    add_pivot(parts, "R3:S8", "S", "xl/worksheets/sheet2.xml")
     office = "http://schemas.microsoft.com/office"
-    cache = (
-        f'<pivotCacheDefinition xmlns="{_MAIN}" xmlns:r="{_REL}" saveData="0" refreshOnLoad="1" '
-        'createdVersion="6" refreshedVersion="6" minRefreshableVersion="3" recordCount="0">'
-        '<cacheSource type="worksheet"><worksheetSource ref="R3:S8" sheet="S"/></cacheSource>'
-        '<cacheFields count="2"><cacheField name="Name" numFmtId="0"><sharedItems/></cacheField>'
-        '<cacheField name="Amt" numFmtId="0"><sharedItems containsSemiMixedTypes="0" '
-        'containsString="0" containsNumber="1" minValue="4" maxValue="8"/></cacheField>'
-        "</cacheFields></pivotCacheDefinition>"
-    )
-    sml = "application/vnd.openxmlformats-officedocument.spreadsheetml"
-    _add(parts, "xl/pivotCache/pivotCacheDefinition1.xml", cache, sml + ".pivotCacheDefinition+xml")
-    table = (
-        f'<pivotTableDefinition xmlns="{_MAIN}" name="PT" cacheId="1" dataCaption="Values" '
-        'updatedVersion="6" minRefreshableVersion="3" createdVersion="6" useAutoFormatting="1" '
-        'itemPrintTitles="1" indent="0" outline="1" outlineData="1">'
-        '<location ref="A3:C20" firstHeaderRow="1" firstDataRow="1" firstDataCol="0"/>'
-        '<pivotFields count="2"><pivotField showAll="0"/><pivotField showAll="0"/></pivotFields>'
-        "</pivotTableDefinition>"
-    )
-    _add(parts, "xl/pivotTables/pivotTable1.xml", table, sml + ".pivotTable+xml")
-    rel = _REL + "/"
-    _relate(parts, "xl/pivotTables/pivotTable1.xml", "rId1", rel + "pivotCacheDefinition",
-            "../pivotCache/pivotCacheDefinition1.xml")  # fmt: skip
-    _relate(parts, "xl/worksheets/sheet2.xml", "rIdPv", rel + "pivotTable",
-            "../pivotTables/pivotTable1.xml")  # fmt: skip
-    _relate(parts, "xl/workbook.xml", "rIdPc", rel + "pivotCacheDefinition",
-            "pivotCache/pivotCacheDefinition1.xml")  # fmt: skip
-    book = parts["xl/workbook.xml"].decode()
-    caches = '<pivotCaches><pivotCache cacheId="1" r:id="rIdPc"/></pivotCaches>'
-    book, n = re.subn(r"(<calcPr\b[^>]*/>)", r"\1" + caches, book, count=1)
-    assert n == 1, "calcPr"
-    parts["xl/workbook.xml"] = book.encode()
     threaded = (
         f'<ThreadedComments xmlns="{_THREADED}" xmlns:x="{_MAIN}">'
         f'<threadedComment ref="Q12" dT="2026-12-03T00:00:00.00" personId="{PERSON}" '
@@ -202,6 +171,46 @@ def _patch(path: Path) -> None:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for part, data in parts.items():
             z.writestr(part, data)
+
+
+def add_pivot(parts: dict[str, bytes], ref: str, sheet: str, host: str) -> None:
+    """An empty pivot table on the sheet part ``host`` at A3, its cache reading ``sheet!ref``.
+
+    Refreshed on opening; its fields are Name and Amt, the source's header.
+    """
+    cache = (
+        f'<pivotCacheDefinition xmlns="{_MAIN}" xmlns:r="{_REL}" saveData="0" refreshOnLoad="1" '
+        'createdVersion="6" refreshedVersion="6" minRefreshableVersion="3" recordCount="0">'
+        f'<cacheSource type="worksheet"><worksheetSource ref="{ref}" sheet="{sheet}"/>'
+        "</cacheSource>"
+        '<cacheFields count="2"><cacheField name="Name" numFmtId="0"><sharedItems/></cacheField>'
+        '<cacheField name="Amt" numFmtId="0"><sharedItems containsSemiMixedTypes="0" '
+        'containsString="0" containsNumber="1" minValue="4" maxValue="8"/></cacheField>'
+        "</cacheFields></pivotCacheDefinition>"
+    )
+    sml = "application/vnd.openxmlformats-officedocument.spreadsheetml"
+    _add(parts, "xl/pivotCache/pivotCacheDefinition1.xml", cache, sml + ".pivotCacheDefinition+xml")
+    table = (
+        f'<pivotTableDefinition xmlns="{_MAIN}" name="PT" cacheId="1" dataCaption="Values" '
+        'updatedVersion="6" minRefreshableVersion="3" createdVersion="6" useAutoFormatting="1" '
+        'itemPrintTitles="1" indent="0" outline="1" outlineData="1">'
+        '<location ref="A3:C20" firstHeaderRow="1" firstDataRow="1" firstDataCol="0"/>'
+        '<pivotFields count="2"><pivotField showAll="0"/><pivotField showAll="0"/></pivotFields>'
+        "</pivotTableDefinition>"
+    )
+    _add(parts, "xl/pivotTables/pivotTable1.xml", table, sml + ".pivotTable+xml")
+    rel = _REL + "/"
+    _relate(parts, "xl/pivotTables/pivotTable1.xml", "rId1", rel + "pivotCacheDefinition",
+            "../pivotCache/pivotCacheDefinition1.xml")  # fmt: skip
+    _relate(parts, host, "rIdPv", rel + "pivotTable",
+            "../pivotTables/pivotTable1.xml")  # fmt: skip
+    _relate(parts, "xl/workbook.xml", "rIdPc", rel + "pivotCacheDefinition",
+            "pivotCache/pivotCacheDefinition1.xml")  # fmt: skip
+    book = parts["xl/workbook.xml"].decode()
+    caches = '<pivotCaches><pivotCache cacheId="1" r:id="rIdPc"/></pivotCaches>'
+    book, n = re.subn(r"(<calcPr\b[^>]*/>)", r"\1" + caches, book, count=1)
+    assert n == 1, "calcPr"
+    parts["xl/workbook.xml"] = book.encode()
 
 
 def extras(path: Path) -> list[tuple[str, str, str, str]]:

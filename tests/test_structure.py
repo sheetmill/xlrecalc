@@ -24,6 +24,7 @@ from xlrecalc._structure import (
     edit_comments,
     edit_drawing,
     edit_pivot_cache,
+    edit_pivot_table,
     edit_sheet,
     edit_table,
     edit_threaded_comments,
@@ -31,6 +32,7 @@ from xlrecalc._structure import (
     edit_workbook,
     effective_edit,
     refusal,
+    sheet_sizes,
 )
 
 pytest.importorskip("openpyxl")  # the probe builds its base with it
@@ -85,6 +87,7 @@ def apply(source: Path, target: Path, edit: Edit) -> None:
     related = list(_rels(parts, edited).values()) if edited else []
     tables = [p for p in related if "/tables/" in p]
     made, cells = effective_edit(edit, [parts[p] for p in tables])
+    sizes = sheet_sizes(parts[edited]) if edited else None  # before the edit
     for name, part in sheets.items():
         if made.kind == "delete_sheet" and name == made.sheet:
             del parts[part]
@@ -103,11 +106,13 @@ def apply(source: Path, target: Path, edit: Edit) -> None:
                 parts[p] = new
         for p in related:
             if re.search(r"/drawings/drawing\d+\.xml$", p):
-                parts[p] = edit_drawing(parts[p], made)
+                parts[p] = edit_drawing(parts[p], made, sizes=sizes)
             elif "/comments" in p and p.endswith(".xml"):
                 parts[p] = edit_comments(parts[p], made)
             elif p.endswith(".vml"):
                 parts[p] = edit_vml(parts[p], made)
+            elif "/pivotTables/" in p:
+                parts[p] = edit_pivot_table(parts[p], made)
             elif "/threadedComments/" in p:
                 parts[p] = edit_threaded_comments(parts[p], made)
     for p in list(parts):

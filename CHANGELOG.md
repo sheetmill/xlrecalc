@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (formulas, shared formulas, merges, hyperlinks), table columns inserted two at a time, a table's
   data and totals rows deleted together, pivot caches' sources and threaded comments under
   structural edits (`tests/test_structure_more.py`).
+- The `structure_places` capture (170 rows, Excel for Mac) and its Windows twin: drawing anchors
+  over rows and columns of different sizes, and a pivot table's place, under structural edits
+  (`tests/test_structure_places.py`).
 - The Windows twins of `structure_objects` and `structure_more`: every item as on the Mac but a
   table's header and data rows deleted together, which Excel for Windows refuses, and a note's
   default box; the package gives every item.

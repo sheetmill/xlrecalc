@@ -41,6 +41,7 @@ COUNTS = {
     ("_functions/_datetime.py", "sum(1 for i in range(rest) if (first + i) % 7 not in off)"),
     ("_functions/_datetime.py", "sum(1 for h in hol if lo <= h <= hi and _day_of_week(h, ctx) not in off)"),  # noqa: E501
     ("_functions/_bonds.py", "sum(366 if _isleap(y) else 365 for y in range(y1, y2 + 1))"),
+    ("_structure.py", "sum(sizes.of(kind, k) for k in range(a, b))"),  # EMU, integers
 }  # fmt: skip
 
 

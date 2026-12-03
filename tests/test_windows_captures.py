@@ -106,6 +106,7 @@ def test_there_is_a_windows_capture() -> None:
         "structure_edits.tsv",
         "structure_more.tsv",
         "structure_objects.tsv",
+        "structure_places.tsv",
         "sums.tsv",
         "text_family.tsv",
         "text_number.tsv",
@@ -136,6 +137,7 @@ TWO_PHASE = {
     "openpyxl builds with the time of building; the rows are checked against the probe's edits",
     "structure_objects": "as structure_edits, by capture/structure_objects_probe.py",
     "structure_more": "as structure_edits, by capture/structure_more_probe.py",
+    "structure_places": "as structure_edits, by capture/structure_places_probe.py",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -269,6 +271,7 @@ COMPARED_ELSEWHERE = {
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",
+    "structure_places": "tests/test_structure_places.py, on both platforms",
     "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
