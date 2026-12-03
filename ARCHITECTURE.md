@@ -1573,11 +1573,12 @@ src/xlrecalc/
                    function names and number text given as arguments; a formula moved from
                    one cell to another, as Excel fills it (`translate`); and the reference
                    mover: a formula's references moved by a structural edit as Excel moves
-                   them (captures `structure_edits`, `structure_objects`)
+                   them (captures `structure_edits`, `structure_objects`, `structure_more`)
   _structure.py    a structural edit applied to a workbook's parts, for an editor to write:
-                   renumbering, shared and array formulas, names, rules, tables, drawing
-                   anchors, chart series, notes, refusals; imports only the standard library
-                   and the grammar
+                   renumbering (cells shifted across a span too), shared and array formulas,
+                   names, rules, tables, drawing anchors, chart series, notes and threaded
+                   comments, pivot caches' sources, refusals; imports only the standard
+                   library and the grammar
   _formula/        template keys, raw-text key and translation, code generator, and the
                    file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)

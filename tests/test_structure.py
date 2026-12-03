@@ -23,8 +23,10 @@ from xlrecalc._structure import (
     edit_chart,
     edit_comments,
     edit_drawing,
+    edit_pivot_cache,
     edit_sheet,
     edit_table,
+    edit_threaded_comments,
     edit_vml,
     edit_workbook,
     effective_edit,
@@ -72,7 +74,7 @@ def apply(source: Path, target: Path, edit: Edit) -> None:
     writes them through its part layer instead (xlio's, which keeps every other part's stored
     bytes). Committed code uses only xlio's public names (``tests/test_io_boundary.py``). The
     edited sheet's tables decide the edit as made (``effective_edit``); its tables, drawing and
-    notes follow it, and every chart in the package.
+    notes follow it, and every chart and pivot cache in the package.
     """
     import zipfile
 
@@ -106,9 +108,13 @@ def apply(source: Path, target: Path, edit: Edit) -> None:
                 parts[p] = edit_comments(parts[p], made)
             elif p.endswith(".vml"):
                 parts[p] = edit_vml(parts[p], made)
+            elif "/threadedComments/" in p:
+                parts[p] = edit_threaded_comments(parts[p], made)
     for p in list(parts):
         if re.fullmatch(r"xl/charts/chart\d+\.xml", p):
             parts[p] = edit_chart(parts[p], made)
+        elif re.fullmatch(r"xl/pivotCache/pivotCacheDefinition\d+\.xml", p):
+            parts[p] = edit_pivot_cache(parts[p], made)
     parts["xl/workbook.xml"] = edit_workbook(parts["xl/workbook.xml"], made)
     parts.pop("xl/calcChain.xml", None)  # Excel rebuilds it
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
@@ -271,11 +277,7 @@ def test_refusals_are_excels(edit, base):
     assert (reason is not None) == excel_declines, reason
 
 
-# ins_cells_width shifts C7:H7, which holds formula cells (G7), and cells shifted across a span
-# are not renumbered yet
-SPANS = [
-    e for e in EDITS if e.id not in {w.id for w in WHOLE} | SKIPPED | {"none", "ins_cells_width"}
-]
+SPANS = [e for e in EDITS if e.id not in {w.id for w in WHOLE} | SKIPPED | {"none"}]
 
 
 @pytest.mark.parametrize(
@@ -283,45 +285,19 @@ SPANS = [
     [e for e in SPANS if BY_EDIT[e.id][0][3] == "saved"],
     ids=lambda e: e.id,
 )
-def test_formulas_under_shifted_cells_are_excels(edit, base, tmp_path):
-    # Cells shifted across column B only: no formula cell of the base moves (B holds numbers),
-    # so every formula, a shared group split where its cells now read differently included, is
-    # comparable; the cells themselves are not renumbered here (the module docstring says so).
+def test_shifted_cells_are_excels(edit, base, tmp_path):
+    # Cells shifted across a span: formulas (a shared group split where its cells now read
+    # differently), merges the span cuts unmerged, hyperlinks, rules, notes and chart series
     out = tmp_path / "edited.xlsx"
     apply(base, out, _mover(edit))
-    ours = {k: v for k, v in _keyed(record(out)).items() if k[0] == "formula"}
-    excel = {
-        k: v
-        for k, v in _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result").items()
-        if k[0] == "formula"
-    }
-    assert (
-        sorted((k, ours.get(k), excel.get(k)) for k in ours | excel if ours.get(k) != excel.get(k))
-        == []
+    skip = _starting_differences(base)
+    ours, excel = _keyed(record(out)), _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result")
+    wrong = sorted(
+        (k, ours.get(k), excel.get(k))
+        for k in ours.keys() | excel.keys()
+        if k not in skip and ours.get(k) != excel.get(k)
     )
-
-
-@pytest.mark.parametrize(
-    "edit",
-    [e for e in SPANS if BY_EDIT[e.id][0][3] == "saved"],
-    ids=lambda e: e.id,
-)
-def test_items_under_shifted_cells_are_excels(edit, base, tmp_path):
-    # Notes and rules move with their cells, chart series as references; anchors and the table
-    # stay
-    out = tmp_path / "edited.xlsx"
-    apply(base, out, _mover(edit))
-    kinds = {"note", *OBJECTS, "cf", "dv", "cf_x14", "dv_x14"}
-    ours = {k: v for k, v in _keyed(record(out)).items() if k[0] in kinds}
-    excel = {
-        k: v
-        for k, v in _keyed(r for r in BY_EDIT[edit.id] if r[0] != "result").items()
-        if k[0] in kinds
-    }
-    assert (
-        sorted((k, ours.get(k), excel.get(k)) for k in ours | excel if ours.get(k) != excel.get(k))
-        == []
-    )
+    assert wrong == []
 
 
 @pytest.mark.parametrize("edit_id", ["tb_del_data", "del_sheet_first"])

@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through a table, structured references to a deleted table column, anchors with offsets, charts
   on another sheet and on a chart sheet, and notes whose boxes lie away from their cells
   (`tests/test_structure_objects.py`).
+- The `structure_more` capture (1,165 rows, Excel for Mac): cells shifted across part of a sheet
+  (formulas, shared formulas, merges, hyperlinks), table columns inserted two at a time, a table's
+  data and totals rows deleted together, pivot caches' sources and threaded comments under
+  structural edits (`tests/test_structure_more.py`).
 
 ## [0.15.0] - 2026-11-30
 

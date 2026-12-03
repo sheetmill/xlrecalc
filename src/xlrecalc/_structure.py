@@ -9,8 +9,9 @@ byte.
   array or pushing cells off the grid), or why it would silently make none (a deletion through
   part of a legacy array).
 - :func:`edit_sheet`: on the edited sheet, whole rows or columns renumbered (rows, cells,
-  ``<dimension>``, ``<col>``, merges, hyperlinks' cells, whose ``location`` is never rewritten);
-  on every sheet, each formula's references moved (``_mover.move``), legacy and dynamic arrays'
+  ``<dimension>``, ``<col>``, merges, hyperlinks' cells, whose ``location`` is never rewritten),
+  or cells shifted across a span moved into their new rows, a merge the span cuts unmerged; on
+  every sheet, each formula's references moved (``_mover.move``), legacy and dynamic arrays'
   ``ref`` with them, and each shared formula kept shared where its cells still read as the moved
   master read from their new places, re-mastered at its first cell left, the rest written plainly;
   conditional formats and validation, x14 halves included: each cell's rule moved as a cell
@@ -24,11 +25,12 @@ byte.
   deleted keeps one; tables and table columns removed; a totals row's insertion growing what
   ends on the last data row), and the cells it then sets, for :func:`edit_sheet`.
 - :func:`edit_table`, :func:`edit_drawing`, :func:`edit_comments`, :func:`edit_vml`: the edited
-  sheet's table parts, drawing anchors and notes; :func:`edit_chart`: every chart's series.
+  sheet's table parts, drawing anchors and notes; :func:`edit_threaded_comments`: its threaded
+comments; :func:`edit_chart`, :func:`edit_pivot_cache`: every chart's series and every pivot
+cache's source.
 
-Not here (the editor's later layers): cells shifted across a span (formulas move, cells are not
-renumbered); the parts a deleted sheet or a removed table leaves; threaded comments and pivot
-caches' sources.
+Not here (the editor's later layers): the parts a deleted sheet or a removed table leaves; pivot
+tables' own places and their caches' records, which Excel refreshes.
 """
 
 from __future__ import annotations
@@ -45,8 +47,10 @@ __all__ = [
     "edit_chart",
     "edit_comments",
     "edit_drawing",
+    "edit_pivot_cache",
     "edit_sheet",
     "edit_table",
+    "edit_threaded_comments",
     "edit_vml",
     "edit_workbook",
     "effective_edit",
@@ -125,11 +129,9 @@ def _cell_after(edit: Edit, row: int, col: int) -> tuple[int, int] | None:
     return None if c is None else (row, c)
 
 
-def _new_pos(edit: Edit, row: int, col: int, renumber: bool) -> tuple[int, int] | None:
-    """A cell's place when whole rows or columns are renumbered; ``None`` when deleted."""
-    if not renumber or edit.span is not None:
-        return row, col
-    return _cell_after(edit, row, col)
+def _new_pos(edit: Edit, row: int, col: int, moves: bool) -> tuple[int, int] | None:
+    """A cell's place on the edited sheet (``moves``) or another; ``None`` when deleted."""
+    return _cell_after(edit, row, col) if moves else (row, col)
 
 
 def _area(text: str, edit: Edit, sheet: str) -> str | None:
@@ -186,6 +188,8 @@ def refusal(edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = ()) -> str |
             if ref is None or not (m.group(3) or "").strip():
                 continue
             r, c = _pos(ref)
+            if edit.span is not None and not edit.span[0] <= (c if rows else r) <= edit.span[1]:
+                continue
             if (r if rows else c) > last - edit.count:
                 return f"{ref} would leave the grid"
     return None
@@ -238,11 +242,10 @@ def _plan_shared(
             for old, new, text in moved
             if translate(m_text, m_new[0] - 1, m_new[1] - 1, new[0] - 1, new[1] - 1) == text
         ]
-        if len(shared) == 1:  # not captured: a group left with one cell is written plainly
-            shared = []
         rows = [n[0] for _, n, _ in shared]
         cols = [n[1] for _, n, _ in shared]
-        box = f"{_letters(min(cols))}{min(rows)}:{_letters(max(cols))}{max(rows)}" if shared else ""
+        first, last = (f"{_letters(f(cols))}{f(rows)}" for f in (min, max)) if shared else ("", "")
+        box = first if first == last else f"{first}:{last}"  # one cell: ``G5`` (captured)
         keep = {old for old, _, _ in shared}
         for k, (old, _, text) in enumerate(moved):
             if old not in keep:
@@ -278,19 +281,21 @@ def edit_sheet(
 ) -> bytes:
     """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
 
-    On the edited sheet, whole rows or columns are renumbered; on every sheet, formulas move.
+    On the edited sheet, cells move (whole rows or columns renumbered, or cells shifted across a
+    span), with merges and hyperlinks; on every sheet, formulas move.
     ``cells`` are set afterwards (:func:`effective_edit`'s): a text written, or ``None`` emptied.
     """
     xml = xml_bytes.decode("utf-8")
-    renumber = edited and edit.kind in ("rows", "columns") and edit.span is None
-    shared = _plan_shared(_shared_groups(xml), edit, sheet, renumber)
+    moves = edited and edit.kind in ("rows", "columns")
+    renumber = moves and edit.span is None
+    shared = _plan_shared(_shared_groups(xml), edit, sheet, moves)
 
     def cell(m: re.Match[str]) -> str:
         attrs, body = m.group(1), m.group(3)
         ref = _attr(attrs, "r")
         assert ref is not None
         old = _pos(ref)
-        new = _new_pos(edit, *old, renumber)
+        new = _new_pos(edit, *old, moves)
         if new is None:
             return ""
         if new != old:
@@ -322,10 +327,12 @@ def edit_sheet(
         return f"<row{attrs}>{_CELLS.sub(cell, body)}</row>"
 
     xml = _ROW.sub(row, xml)
-    xml = _formats(xml, edit, sheet, renumber or (edited and edit.kind in ("rows", "columns")))
+    if moves and not renumber:
+        xml = _regather(xml)
+    xml = _formats(xml, edit, sheet, moves)
     if cells:
         xml = _set_cells(xml, cells)
-    if not renumber:
+    if not moves:
         return xml.encode("utf-8")
 
     def dimension(m: re.Match[str]) -> str:
@@ -333,10 +340,13 @@ def edit_sheet(
         return f'<dimension ref="{new if new is not None else m.group(1)}"'
 
     def merge(m: re.Match[str]) -> str:
+        if _cut(m.group(1), edit):
+            return ""  # Excel unmerges a merge the shifted span cuts through (captured)
         new = _area(m.group(1), edit, sheet)
         return "" if new is None else f'<mergeCell ref="{new}"/>'
 
-    xml = re.sub(r'<dimension ref="([^"]*)"', dimension, xml)
+    if renumber:
+        xml = re.sub(r'<dimension ref="([^"]*)"', dimension, xml)
     xml = re.sub(r'<mergeCell ref="([^"]*)"\s*/>', merge, xml)
     xml = re.sub(r"<mergeCells\b[^>]*>\s*</mergeCells>", "", xml)
     xml = re.sub(
@@ -352,7 +362,7 @@ def edit_sheet(
 
     xml = re.sub(r"<hyperlink\b([^>]*?)\s*/>", hyperlink, xml)
     xml = re.sub(r"<hyperlinks>\s*</hyperlinks>", "", xml)
-    if edit.kind == "columns":
+    if renumber and edit.kind == "columns":
 
         def col(m: re.Match[str]) -> str:
             lo, hi = int(_attr(m.group(1), "min") or 0), int(_attr(m.group(1), "max") or 0)
@@ -365,6 +375,48 @@ def edit_sheet(
         xml = re.sub(r"<col\b([^>]*?)\s*/>", col, xml)
         xml = re.sub(r"<cols>\s*</cols>", "", xml)
     return xml.encode("utf-8")
+
+
+def _regather(xml: str) -> str:
+    """Each cell in the row its reference names, rows in order and cells in column order.
+
+    Cells shifted across a span leave their rows; a row keeps its attributes (height, style)
+    where it is, its ``spans`` dropped.
+    """
+    data = re.search(r"(<sheetData\b[^>]*>)(.*?)(</sheetData>)", xml, re.S)
+    if data is None:
+        return xml
+    rows: dict[int, str] = {}
+    found: dict[int, list[tuple[int, str]]] = {}
+    for m in _ROW.finditer(data.group(2)):
+        r = int(_attr(m.group(1), "r") or 0)
+        rows[r] = _set_attr(m.group(1), "spans", None)
+        for c in _CELLS.finditer(m.group(3) or ""):
+            cr, cc = _pos(_attr(c.group(1), "r") or "A1")
+            found.setdefault(cr, []).append((cc, c.group(0)))
+    out = []
+    for r in sorted(rows.keys() | found.keys()):
+        attrs = rows.get(r, f' r="{r}"')
+        body = "".join(text for _, text in sorted(found.get(r, [])))
+        out.append(f"<row{attrs}>{body}</row>" if body else f"<row{attrs}/>")
+    return xml[: data.start(2)] + "".join(out) + xml[data.end(2) :]
+
+
+def _cut(area: str, edit: Edit) -> bool:
+    """Whether cells shifted across a span cut through ``area`` (Excel then unmerges it).
+
+    It lies partly inside the span on the other axis and at or past the shifted cells (captured).
+    """
+    if edit.span is None or edit.kind not in ("rows", "columns"):
+        return False
+    ends = [_pos(x) for x in area.split(":")]
+    rows = edit.kind == "rows"
+    lines = [r if rows else c for r, c in ends]
+    across = [c if rows else r for r, c in ends]
+    lo, hi = min(across), max(across)
+    inside = edit.span[0] <= lo and hi <= edit.span[1]
+    meets = not (hi < edit.span[0] or edit.span[1] < lo)
+    return meets and not inside and max(lines) >= edit.at
 
 
 def _format_area(text: str, edit: Edit, sheet: str) -> str | None:
@@ -909,7 +961,7 @@ def edit_comments(xml_bytes: bytes, edit: Edit) -> bytes:
     """The edited sheet's comments part (notes) after ``edit``.
 
     Each note moves with its cell, shifted cells included, and goes with it (captured). Threaded
-    comments are not handled.
+    comments: :func:`edit_threaded_comments`.
     """
     if edit.kind not in ("rows", "columns"):
         return xml_bytes
@@ -970,4 +1022,58 @@ def edit_vml(xml_bytes: bytes, edit: Edit) -> bytes:
         return re.sub(rf"(<{x}:Anchor>\s*)([^<]*?)(\s*</{x}:Anchor>)", box, whole, count=1)
 
     xml = re.sub(r"<(\w+):shape\b.*?</\1:shape>", shape, xml_bytes.decode("utf-8"), flags=re.S)
+    return xml.encode("utf-8")
+
+
+def edit_pivot_cache(xml_bytes: bytes, edit: Edit) -> bytes:
+    """A pivot cache definition after ``edit``: its worksheet source moved, on any sheet.
+
+    Captured: the source range moves as a reference when its sheet is edited (it grows with rows
+    or columns inserted inside it, not past its end, and shrinks with deletions); a rename
+    renames its sheet; a deleted sheet's source is left naming it. A source given by a defined
+    name follows the name (``edit_workbook``).
+    """
+    xml = xml_bytes.decode("utf-8")
+
+    def source(m: re.Match[str]) -> str:
+        attrs = m.group(2)
+        ref, where = _attr(attrs, "ref"), _attr(attrs, "sheet")
+        if ref is None or where is None:
+            return m.group(0)
+        if _unescape(where).casefold() != edit.sheet.casefold():
+            return m.group(0)
+        if edit.kind == "rename":
+            name = _escape(edit.name).replace('"', "&quot;")
+            return f"<{m.group(1)}worksheetSource{_set_attr(attrs, 'sheet', name)}"
+        if edit.kind not in ("rows", "columns"):
+            return m.group(0)
+        new = _area(ref, edit, edit.sheet)  # not captured: a source wholly deleted is kept
+        return f"<{m.group(1)}worksheetSource{_set_attr(attrs, 'ref', new or ref)}"
+
+    xml = re.sub(r"<((?:\w+:)?)worksheetSource\b([^>/]*)", source, xml)
+    return xml.encode("utf-8")
+
+
+def edit_threaded_comments(xml_bytes: bytes, edit: Edit) -> bytes:
+    """The edited sheet's threaded comments after ``edit``.
+
+    Each moves with its cell, shifted cells included, and goes with it, replies too (captured;
+    the note Excel keeps beside each follows :func:`edit_comments`).
+    """
+    if edit.kind not in ("rows", "columns"):
+        return xml_bytes
+
+    def comment(m: re.Match[str]) -> str:
+        r, c = _pos(m.group(3))
+        new = _cell_after(edit, r, c)
+        if new is None:
+            return ""
+        return m.group(0).replace(m.group(2), f'ref="{_letters(new[1])}{new[0]}"', 1)
+
+    xml = re.sub(
+        r'<((?:\w+:)?)threadedComment\b[^>]*?(ref="([A-Z]+\d+)")[^>]*?(?:/>|>.*?</\1threadedComment>)',
+        comment,
+        xml_bytes.decode("utf-8"),
+        flags=re.S,
+    )
     return xml.encode("utf-8")
