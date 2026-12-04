@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   besides the parts it copies (the cells to write, each formula cell's cached value, the cells
   array formulas fill, the cells to mark for Excel's recalculation), in `xlio`'s public types,
   for an editor that writes the file itself. Written through `xlio.patch` they give the file
-  `save` gives, part by part.
+  `save` gives, part by part; where a cell written is a shared formula's master whose group
+  keeps other members, `xlio.patch` also needs a `translate` function, which is not public yet.
 - Windows twins of the `formula_bar` and `formula_bar_ranges` captures (3,758 and 408 rows,
   `capture/formula_bar_probe.py`): the same typed formulas set through `Range.Formula2` on Excel for
   Windows. Every formula is refused or taken as on the Mac, so the argument-count refusal holds on

@@ -92,8 +92,9 @@ def test_the_fields_are_xlios_types(tmp_path):
 
 
 def test_through_xlio_edit_it_is_what_save_writes(tmp_path):
-    # xlio.edit (xlio 0.8): each cell written whole, each other formula cell's cached value set,
-    # each mark made; a workbook without spills, as xlio.edit writes no array fill
+    # xlio.edit (skipped where the xlio installed lacks it): each cell written whole, each other
+    # formula cell's cached value set, each mark made; a workbook without spills, as xlio.edit
+    # writes no array fill
     edit = pytest.importorskip("xlio.edit")
     source = _source(tmp_path)
     saved = tmp_path / "saved.xlsx"

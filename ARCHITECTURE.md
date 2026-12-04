@@ -52,7 +52,7 @@ Excel's results are captured for the tests. Measured numbers are in `bench/resul
 - Structural editing through the public API (inserting rows or columns, moving ranges). It is
   computed internally, on a workbook's parts, as Excel makes it (`_grammar/_mover.py`,
   `_structure.py`), and not yet public; the model keeps change tracking (§9.2) and formulas that
-  print back to their exact text (§5.2).
+  print back to their exact text (§5.2), so references can be rewritten.
 - Concurrent mutation of one workbook from several threads.
 
 ## 2. Evidence that shaped the design
@@ -315,7 +315,8 @@ already the rule there). It refuses a file holding the spill operator (its file 
   `COUNTIF` wants a range), and calls of functions the registry lacks, are not refused here.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
   know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.) Excel for
-  Windows, given the same formulas through `Formula2` (the Windows twins of both captures),
+  Windows, given the same formulas through `Formula2` (the Windows twins of `formula_bar` and
+  `formula_bar_ranges`),
   refuses and takes the same ones, and takes the longer ones too.
 - *Writing*: always Excel's file form. The **file-form printer** (`_grammar/_fileform.py`)
   turns the formula bar's form into the text Excel writes: function names in upper case with
@@ -1380,7 +1381,8 @@ fetches anything a file names:
 `xlio.patch` produces a new package from the source package and new cached values, given per
 sheet as a lookup from a formula cell to its value as a Python value (`float`, `str`, `bool`,
 `xlio.ErrorCode`, or `None` to keep the cell); `_save.py` builds the lookups from the engine,
-and gives an error the file format has no code for (`#FIELD!`, `#BLOCKED!`) as `#VALUE!`:
+and gives an error the file format has no code for (`#FIELD!`, `#BLOCKED!`) as `#VALUE!` with a
+rich value behind `vm` that reads back as the same error (§4.2, §7.7):
 - every part it does not change is copied byte for byte, compressed data included: the zip
   writer in xlio copies an entry's local header, data and data descriptor as stored and writes
   the central directory, with Zip64 records where needed;
@@ -1633,6 +1635,9 @@ wb.values("Sheet1!A1:D100")            # list of rows
 wb.formula("Sheet1!B8")                # "=B7*2", the formula bar's form; None for a constant
 wb.set("Sheet1!A1", 42)                # a constant (text stays text); None clears
 wb.set_formula("Sheet1!B8", "=B7*2")   # as typed in the formula bar; FormulaError if refused
+xlrecalc.file_formula("=ifna(a1,0)")   # "_xlfn.IFNA(A1,0)": the text set_formula stores
+wb.mark_changed(["Sheet1!A1"])         # cells another writer changed: dependents stale
+updates = wb.cached_updates()          # CachedUpdates: what save writes, for another writer
 wb.recalculate()                       # everything stale; full=True for everything -> Report
 wb.save("out.xlsx")                    # surgical write (§9.2); in place by default
 wb.report                              # unsupported functions, uncomputed cells, cycles

@@ -422,7 +422,10 @@ class Workbook:
         array formulas fill and the cells to mark for Excel's recalculation, in ``xlio``'s public
         types. An editor that writes the file itself, with :meth:`mark_changed` for the cells it
         changed, writes these instead of calling :meth:`save`; ``xlio.patch`` with them writes
-        what :meth:`save` writes.
+        what :meth:`save` writes. Where a cell written is a shared formula's master whose group
+        keeps other members, ``xlio.patch`` also needs its ``translate`` argument (moving a
+        formula between cells), which this package passes in :meth:`save` and does not make
+        public yet.
         """
         self._engine.load_all()
         engine = self._engine
