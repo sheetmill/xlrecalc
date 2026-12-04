@@ -53,6 +53,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`tests/test_structure.py`).
 
 ### Changed
+- **`Workbook.set_formula` and `xlrecalc.file_formula` refuse a call with a number of arguments
+  its function does not take** (`=ABS(1,1)`, `=SUM()`, `=IFS(A1,1,A2)`), raising `FormulaError`
+  as Excel's formula bar refuses them; they took such formulas before. Checked against captures
+  `formula_bar` and `formula_bar_ranges`: every formula the formula bar took is still taken, and
+  of the 2,955 it refused (formulas AppleScript could set), 2,794 are refused. The other 161 are
+  refused there for an argument's kind (a number where a range is wanted), a `LAMBDA` parameter
+  that is not a name, a function the registry lacks, a structured reference outside a table or a
+  CR LF line break, and are taken here as before.
 - **`recalc_on_load` takes `"excel"`, `"full"` and `"off"`** (`load`, `recalculate`, `Loader`,
   `RecalcCheck`): `"full"` evaluates every formula, as Excel's Calculate Full does; `"off"` trusts
   every cached value but the volatile formulas'; `"excel"`, the default, is unchanged. The

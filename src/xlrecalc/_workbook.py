@@ -362,8 +362,8 @@ class Workbook:
 
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
-                not well formed, a tab, ``SUM( )``, the error literals ``#SPILL!`` and
-                ``#CALC!``).
+                not well formed, a tab, ``SUM( )``, a call with a number of arguments its
+                function does not take, the error literals ``#SPILL!`` and ``#CALC!``).
             ValueError: The cell is part of an array formula or a data table.
         """
         self._engine.load_all()  # where cached values stand, dependents may be on any sheet
@@ -653,9 +653,9 @@ def file_formula(text: str, *, dynamic: bool = True) -> str:
 
     Raises:
         FormulaError: The text is not a formula the formula bar takes: no leading ``=``, not
-            well formed, a tab, an argument list of spaces (``SUM( )``), or the error literals
-            ``#SPILL!`` and ``#CALC!``, which Excel refuses in a file. A call with the wrong
-            number of arguments is not refused yet, as :meth:`Workbook.set_formula` does not.
+            well formed, a tab, an argument list of spaces (``SUM( )``), a call with a number
+            of arguments its function does not take (``ABS(1,1)``, ``IFS`` with an odd count),
+            or the error literals ``#SPILL!`` and ``#CALC!``, which Excel refuses in a file.
     """
     stored = _file_formula(text, dynamic)
     try:
@@ -685,10 +685,56 @@ def _file_formula(formula: str, dynamic: bool = False) -> str:
         text = file_form(formula, dynamic)
     except ValueError as exc:
         raise FormulaError(f"{formula!r}: {exc}") from exc
-    reason = refused_in_file(text)
+    reason = refused_in_file(text) or _wrong_count(text)
     if reason is not None:
         raise FormulaError(f"{formula!r}: {reason}")
     return text
+
+
+# Where the formula bar takes other counts than a file's formula is evaluated with (capture
+# formula_bar): IF(1) and ACCRINTM with three arguments are refused, BYCOL and BYROW take one
+_BAR_COUNTS: dict[str, tuple[int, int | None]] = {
+    "IF": (2, 3),
+    "ACCRINTM": (4, 5),
+    "_XLFN.BYCOL": (1, 2),
+    "_XLFN.BYROW": (1, 2),
+}
+# Functions whose arguments come in pairs: an odd count is refused (capture formula_bar)
+_BAR_PAIRS = frozenset({"_XLFN.IFS"})
+_PREFIXES = re.compile(r"^(?:_xlfn\.)?(?:_xlws\.)?", re.IGNORECASE)
+
+
+def _wrong_count(text: str) -> str | None:
+    """Why the formula bar refuses a formula's file text for a call's number of arguments.
+
+    Each call's arguments are counted as Excel counts them, missing ones included (``F()`` has
+    none, ``F(,)`` two). The function is looked up by its whole name as the file writes it
+    (``_xlfn.CONFIDENCE.T``); one the registry lacks, a defined name and an add-in's function
+    are left alone, as is the call of a ``LAMBDA``'s result (``LAMBDA(x,x)(2)``).
+    """
+    open_calls: list[tuple[str, int]] = []  # per open bracket: its function (or ""), commas
+    previous = None
+    for tok in tokenize(text):
+        kind = tok.kind
+        if kind is Kind.OPEN or kind is Kind.ARRAY_OPEN:
+            call = kind is Kind.OPEN and previous is not None and previous.kind is Kind.FUNCTION
+            open_calls.append((previous.text if call and previous is not None else "", 0))
+        elif kind is Kind.COMMA and open_calls:
+            name, commas = open_calls[-1]
+            open_calls[-1] = (name, commas + 1)
+        elif (kind is Kind.CLOSE or kind is Kind.ARRAY_CLOSE) and open_calls:
+            name, commas = open_calls.pop()
+            spec = SPECS.get(name.upper()) if name else None
+            if spec is not None:
+                count = 0 if previous is not None and previous.kind is Kind.OPEN else commas + 1
+                low, high = _BAR_COUNTS.get(spec.name, (spec.min_args, spec.max_args))
+                shown = _PREFIXES.sub("", name)
+                if count < low or (high is not None and count > high):
+                    return f"{shown} with {count} argument{'s' * (count != 1)}"
+                if spec.name in _BAR_PAIRS and count % 2:
+                    return f"{shown} with {count} arguments (they come in pairs)"
+        previous = tok
+    return None
 
 
 def load(

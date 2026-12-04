@@ -306,8 +306,13 @@ already the rule there). It refuses a file holding the spill operator (its file 
   (`=`, `@`, `A1#`, no `_xlfn.` prefixes). Capture `formula_bar` (`capture/formula_bar.py`)
   typed every corpus formula, in that form, into a cell through AppleScript and had Excel save
   the file. The formula bar refuses what a file may not hold, the error literals `#SPILL!`
-  and `#CALC!`, a tab between tokens and `SUM( )`, so `set_formula` refuses them too
-  (`FormulaError`); it keeps leading whitespace, a tab inside a string literal, and the rest.
+  and `#CALC!`, a tab between tokens, `SUM( )`, and a call with a number of arguments its
+  function does not take (`ABS(1,1)`, `IFS` with an odd count), so `set_formula` refuses them
+  too (`FormulaError`); it keeps leading whitespace, a tab inside a string literal, and the
+  rest. The counts are the registry's, but for four functions whose formula bar takes other
+  counts than a file's formula is evaluated with (`IF` and `ACCRINTM` need one more, `BYCOL` and
+  `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a number where
+  `COUNTIF` wants a range), and calls of functions the registry lacks, are not refused here.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
   know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.)
 - *Writing*: always Excel's file form. The **file-form printer** (`_grammar/_fileform.py`)

@@ -36,14 +36,95 @@ def test_the_legacy_text_is_excels(row):
 
 
 def test_what_the_formula_bar_takes_is_never_refused():
-    # Every formula Excel's formula bar took converts; of those it refuses, the ones without
-    # their leading "=" or not well formed are refused here, and calls with the wrong number of
-    # arguments are not yet (as Workbook.set_formula does not refuse them)
+    # Every formula Excel's formula bar took converts
     for _tag, typed, saved in BAR:
         typed, saved = ast.literal_eval(typed), ast.literal_eval(saved)
         if saved != "REJECTED" and len(typed) <= 256:
             xlrecalc.file_formula(typed, dynamic=False)
             xlrecalc.file_formula(typed)
+
+
+# The formula bar's refusals that file_formula takes, by kind: a reference that needs a table, a
+# typed CR LF, a function the registry lacks, a value where a reference is needed (the kind of an
+# argument, not its count), a LAMBDA parameter that is not a name
+_TAKEN = {
+    "structured reference": 3,
+    "CR LF": 1,
+    "not in the registry": 50,
+    "a value for a reference": 102,
+    "LAMBDA parameter": 5,
+}
+_REFERENCE_ARGUMENTS = frozenset({
+    "AGGREGATE", "AVERAGEIF", "AVERAGEIFS", "COLUMN", "COUNTBLANK", "COUNTIF", "COUNTIFS", "MAXIFS",
+    "MINIFS", "RANK", "RANK.AVG", "RANK.EQ", "ROW", "SUBTOTAL", "SUMIF", "SUMIFS",
+})  # fmt: skip
+
+
+def _kind(typed: str) -> str:
+    from xlrecalc._formula import tokenize
+    from xlrecalc._functions import SPECS
+    from xlrecalc._grammar._tokens import Kind
+
+    if "\r" in typed:
+        return "CR LF"
+    tokens = tokenize(xlrecalc.file_formula(typed))
+    if any(t.kind is Kind.STRUCTURED for t in tokens):
+        return "structured reference"
+    name = tokens[0].text.upper()
+    if name not in SPECS:
+        return "not in the registry"
+    bare = name.removeprefix("_XLFN.").removeprefix("_XLWS.")
+    if bare in _REFERENCE_ARGUMENTS:
+        return "a value for a reference"
+    return "LAMBDA parameter" if bare == "LAMBDA" else f"unexplained: {typed}"
+
+
+def test_what_the_formula_bar_refuses_is_refused():
+    # Of the formulas the formula bar refused (AppleScript sets at most 255 characters, so longer
+    # ones are not evidence), every one is refused here but the kinds _TAKEN lists, strictly: a
+    # call with the wrong number of arguments always is
+    taken: dict[str, int] = {}
+    for _tag, typed, saved in BAR:
+        typed, saved = ast.literal_eval(typed), ast.literal_eval(saved)
+        if saved == "REJECTED" and len(typed) <= 256:
+            try:
+                xlrecalc.file_formula(typed, dynamic=False)
+            except xlrecalc.FormulaError:
+                continue
+            kind = _kind(typed)
+            taken[kind] = taken.get(kind, 0) + 1
+    assert taken == _TAKEN
+
+
+@pytest.mark.parametrize(
+    ("text", "reason"),
+    [
+        ("=SUM()", "SUM with 0 arguments"),
+        ("=abs(1,)", "ABS with 2 arguments"),
+        ("=IF(1)", "IF with 1 argument"),
+        ("=confidence.t(1,1)", "CONFIDENCE.T with 2 arguments"),
+        ("=IFS(A1,1,A2)", "IFS with 3 arguments (they come in pairs)"),
+        ("=SUM(1,NOW(2))", "NOW with 1 argument"),
+    ],
+)
+def test_a_call_with_the_wrong_count_is_refused(text, reason):
+    with pytest.raises(xlrecalc.FormulaError, match=re.escape(reason)):
+        xlrecalc.file_formula(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "=IF(,,)",  # missing arguments count
+        "=SUM({1,2,3},(A1,A2))",  # an array's and a union's commas are not the call's
+        "=LAMBDA(x,x+1)(2)",  # the call of a LAMBDA's result
+        "=BYCOL(A1:B2)",  # the formula bar takes one argument
+        "=myname(1,2,3)",  # a defined name, or a function the registry lacks
+        "=_xll.ADDIN.RATE(1,2)",  # an add-in's function
+    ],
+)
+def test_a_call_with_a_count_excel_takes_is_not_refused(text):
+    xlrecalc.file_formula(text)
 
 
 def _marker_rows() -> list[tuple[str, str, str | None]]:
