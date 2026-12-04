@@ -417,6 +417,6 @@ def test_a_sheet_without_a_part_does_not_shift_sheet_scopes() -> None:
             '<definedName name="Lost" localSheetId="0">1</definedName></definedNames>'
         ),
     )
-    wb = xlrecalc.load(io.BytesIO(data), recalc_on_load="always")
+    wb = xlrecalc.load(io.BytesIO(data), recalc_on_load="full")
     assert wb.sheet_names == ["Data"]
     assert wb.value("B1") == 5.0

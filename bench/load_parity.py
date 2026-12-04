@@ -4,7 +4,7 @@
 
 Runs in the package's own environment, from the repository root, so it measures whatever
 xlrecalc and xlio that environment holds (both versions are printed). Each measurement is
-``xlrecalc.load(path, recalc_on_load="never")``: reading the file into an engine, nothing
+``xlrecalc.load(path, recalc_on_load="off")``: reading the file into an engine, nothing
 evaluated. ``--small`` is a text file of workbook paths, one a line (many small workbooks, timed
 together: the fixed cost of a file shows there); ``--mid`` one mid-sized workbook; ``--big`` the
 1,000,000-row benchmark file (``bench/data/bench_1000000.xlsx``, from ``bench/gen.py``; left out
@@ -32,7 +32,7 @@ def best(paths: list[Path], repeat: int) -> float:
     for _ in range(repeat):
         start = time.perf_counter()
         for path in paths:
-            xlrecalc.load(path, recalc_on_load="never")
+            xlrecalc.load(path, recalc_on_load="off")
         times.append(time.perf_counter() - start)
     return min(times)
 

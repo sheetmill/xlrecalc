@@ -49,7 +49,7 @@ def variant(base: Path, name: str, out: Path) -> list[str]:
         bare = Path(tmp) / "noca.xlsx"
         trusted.variant(base, "noca", bare)
         written = out if name == "written" else Path(tmp) / "written.xlsx"
-        xlrecalc.recalculate(bare, written, recalc_on_load="always", full_calc_on_load=False)
+        xlrecalc.recalculate(bare, written, recalc_on_load="full", full_calc_on_load=False)
         if name == "written_unmarked":
             with zipfile.ZipFile(written) as z:
                 parts = {i.filename: z.read(i.filename) for i in z.infolist()}

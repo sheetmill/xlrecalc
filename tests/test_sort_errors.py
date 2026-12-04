@@ -31,7 +31,7 @@ def test_matches_excel(platform: str, tmp_path: Path) -> None:
 
     path = tmp_path / "sort_errors.xlsx"
     build(path)
-    wb = xlrecalc.load(path, recalc_on_load="always", platform=platform)
+    wb = xlrecalc.load(path, recalc_on_load="full", platform=platform)
     rows = _rows(PATHS[platform])
     assert [ast.literal_eval(r[1]) for r in rows] == FORMULAS
     for number, _, kind, text in rows:

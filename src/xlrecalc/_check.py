@@ -8,7 +8,7 @@ from typing import BinaryIO
 import xlio
 
 from xlrecalc._limits import ReadLimits, io_limits
-from xlrecalc._load import RECALC_ON_LOAD, RecalcOnLoad, defined_names, file_app
+from xlrecalc._load import RecalcOnLoadArg, defined_names, file_app, recalc_value
 from xlrecalc._opening import Opening, Rule, Volatility
 
 __all__ = ["RecalcCheck"]
@@ -36,7 +36,7 @@ class RecalcCheck:
 
     Args:
         source: The workbook, as a path or a binary file object, as ``load`` takes it.
-        recalc_on_load: As ``load``'s: ``"excel"``, ``"always"`` or ``"never"``.
+        recalc_on_load: As ``load``'s: ``"excel"``, ``"full"`` or ``"off"``.
         saving: As ``load``'s: the load is followed by a save, as in ``recalculate(path)``.
         limits: Bounds on what is read, as ``load``'s.
 
@@ -49,12 +49,11 @@ class RecalcCheck:
         self,
         source: str | os.PathLike[str] | BinaryIO,
         *,
-        recalc_on_load: RecalcOnLoad = "excel",
+        recalc_on_load: RecalcOnLoadArg = "excel",
         saving: bool = False,
         limits: ReadLimits | None = None,
     ) -> None:
-        if recalc_on_load not in RECALC_ON_LOAD:
-            raise ValueError(f"recalc_on_load must be one of {RECALC_ON_LOAD}: {recalc_on_load!r}")
+        recalc_on_load = recalc_value(recalc_on_load, stacklevel=2)
         with xlio.open(source, limits=io_limits(limits)) as book:
             self._rule = Rule.of(book.calc, file_app(book), recalc_on_load, saving)
             names = [(name, text) for name, text, _ in defined_names(book)]

@@ -49,7 +49,7 @@ def workbooks(tmp_path_factory: pytest.TempPathFactory) -> dict[str, xlrecalc.Wo
 
     path = tmp_path_factory.mktemp("error_pairs") / "error_pairs.xlsx"
     build(path)
-    return {p: xlrecalc.load(path, recalc_on_load="always", platform=p) for p in ("mac", "windows")}
+    return {p: xlrecalc.load(path, recalc_on_load="full", platform=p) for p in ("mac", "windows")}
 
 
 @pytest.mark.excel

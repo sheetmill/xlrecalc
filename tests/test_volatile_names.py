@@ -87,7 +87,7 @@ def test_recalculate_writes_what_excel_saves_after_opening(tmp_path: Path, row: 
     path = tmp_path / "book.xlsx"
     path.write_bytes(_workbook(row))
     xlrecalc.recalculate(path, full_calc_on_load=False)
-    wb = xlrecalc.load(path, recalc_on_load="never")
+    wb = xlrecalc.load(path, recalc_on_load="off")
     saved = _numbers(row[8])
     same = {ref: wb.value(ref) for ref in REFS} == {ref: saved[ref] for ref in REFS}
     assert same is (row[0] not in SAVE_DEVIATIONS), row[0]
@@ -102,16 +102,16 @@ def test_the_check_answers_as_the_load_computes(row: list[str]) -> None:
 
 @pytest.mark.parametrize("row", _rows(), ids=lambda r: r[0])
 def test_never_computes_the_volatile_formulas_always_every_one(row: list[str]) -> None:
-    """``"never"`` computes a volatile formula, through a name too (as at every calculation)."""
+    """``"off"`` computes a volatile formula, through a name too (as at every calculation)."""
     data = _workbook(row)
-    never = xlrecalc.load(io.BytesIO(data), recalc_on_load="never")
+    never = xlrecalc.load(io.BytesIO(data), recalc_on_load="off")
     volatile = row[0].split("_no_ca")[0] not in ("plain_name", "unused_offset_name", "literal")
     volatile = volatile and "plain" not in row[0]
     assert never.value("A3") == (6.0 if volatile else 777.0), row[0]
-    assert _checked(data, recalc_on_load="never") == ("some" if volatile else "none")
-    always = xlrecalc.load(io.BytesIO(data), recalc_on_load="always")
+    assert _checked(data, recalc_on_load="off") == ("some" if volatile else "none")
+    always = xlrecalc.load(io.BytesIO(data), recalc_on_load="full")
     assert always.value("A2") == 6.0
-    assert _checked(data, recalc_on_load="always") == "all"
+    assert _checked(data, recalc_on_load="full") == "all"
 
 
 NAMES = [

@@ -22,7 +22,7 @@ Recalculation on opening; a trusting and an evaluating load
   `recalculate` computes what Excel recalculates when saving it. A trusting load keeps the file's
   cached values and computes what Excel recalculates and what changes, an evaluating load
   computes every formula.
-  `recalc_on_load="always"` evaluates every file; `"never"` keeps every cached value but the
+  `recalc_on_load="full"` evaluates every file; `"off"` keeps every cached value but the
   volatile formulas'. In every mode a formula without a cached value is computed.
 
 Volatile function

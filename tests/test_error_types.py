@@ -97,7 +97,7 @@ def test_a_new_value_drops_the_old_rich_value(  # type: ignore[no-untyped-def]
     path = tmp_path / "book.xlsx"
     b1 = '<c r="B1" t="e" vm="1"><f>IF(C1=1,"a"+1,IF(C1=2,5,A1))</f><v>#VALUE!</v></c>'
     path.write_bytes(_book(error_type, b1))
-    book = xlrecalc.load(path, recalc_on_load="always")
+    book = xlrecalc.load(path, recalc_on_load="full")
     assert book.value("B1") == ErrorValue(error)
     book.set("D1", 1.0)  # an edit elsewhere: B1 holds the error its vm stands for
     book.save()
@@ -111,7 +111,7 @@ def test_a_new_value_drops_the_old_rich_value(  # type: ignore[no-untyped-def]
         with zipfile.ZipFile(path) as z:
             sheet = z.read("xl/worksheets/sheet1.xml").decode()
         assert f'<c r="B1"{cell}' in sheet
-        assert xlrecalc.load(path, recalc_on_load="never").value("B1") == book.value("B1")
+        assert xlrecalc.load(path, recalc_on_load="off").value("B1") == book.value("B1")
 
 
 def test_a_blocked_spill_read_from_a_file_spills_once_cleared() -> None:
@@ -120,7 +120,7 @@ def test_a_blocked_spill_read_from_a_file_spills_once_cleared() -> None:
         '<c r="B1" t="e" cm="1" vm="1"><f t="array" ref="B1">D1:E1</f><v>#VALUE!</v></c>'
         '<c r="C1" t="inlineStr"><is><t>x</t></is></c><c r="D1"><v>1</v></c><c r="E1"><v>2</v></c>'
     )
-    book = xlrecalc.load(io.BytesIO(_book("8", b1)), recalc_on_load="never")
+    book = xlrecalc.load(io.BytesIO(_book("8", b1)), recalc_on_load="off")
     assert book.value("B1") == ErrorValue("#SPILL!")
     book.set("C1", None)
     assert (book.value("B1"), book.value("C1")) == (1.0, 2.0)
@@ -153,7 +153,7 @@ def test_getting_data_is_written_as_excel_writes_it_back(tmp_path) -> None:  # t
     path.write_bytes(
         package('<row r="1"><c r="A1" t="e"><v>#GETTING_DATA</v></c><c r="B1"><f>A1</f></c></row>')
     )
-    xlrecalc.recalculate(path, recalc_on_load="always")
+    xlrecalc.recalculate(path, recalc_on_load="full")
     with zipfile.ZipFile(path) as z:
         sheet = z.read("xl/worksheets/sheet1.xml").decode()
     assert '<c r="B1" t="e"><f>A1</f><v>#N/A</v></c>' in sheet
@@ -163,6 +163,6 @@ def test_an_unknown_error_literal_is_refused_and_keeps_its_cached_value(tmp_path
     """A formula naming an error the package does not know cannot be evaluated: it is reported."""
     path = tmp_path / "book.xlsx"
     path.write_bytes(_book("13", '<c r="B1"><f>#FOO!</f><v>1</v></c>'))
-    book = xlrecalc.load(path, recalc_on_load="always")
+    book = xlrecalc.load(path, recalc_on_load="full")
     assert book.value("B1") == 1.0
     assert list(book.report.refused.values()) == ["unknown error literal at position 0"]

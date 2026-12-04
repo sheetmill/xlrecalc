@@ -43,7 +43,7 @@ def workbook(tmp_path_factory: pytest.TempPathFactory) -> xlrecalc.Workbook:
 
     path = tmp_path_factory.mktemp("row_heights") / "row_heights.xlsx"
     build(path)
-    return xlrecalc.load(path, recalc_on_load="always")
+    return xlrecalc.load(path, recalc_on_load="full")
 
 
 @pytest.mark.excel

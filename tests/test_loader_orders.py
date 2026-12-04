@@ -34,7 +34,7 @@ CALCS = {
     "manual": '<fileVersion appName="xl"/><calcPr calcId="191029" calcMode="manual"/>',
     "iterate": '<fileVersion appName="xl"/><calcPr calcId="191029" iterate="1"/>',
 }
-MODES = ["excel", "always", "never"]
+MODES = ["excel", "full", "off"]
 ROWS = 5
 NAMES = (
     '<definedName name="nm">s1!$A$1</definedName>'

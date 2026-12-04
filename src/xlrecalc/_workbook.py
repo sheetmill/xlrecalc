@@ -37,7 +37,7 @@ from xlrecalc._grammar._nodes import (
 from xlrecalc._grammar._tokens import Kind, column_number
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
-from xlrecalc._load import RecalcOnLoad, _Loader, recalc_mode, refused_in_file
+from xlrecalc._load import RecalcOnLoadArg, _Loader, recalc_mode, recalc_value, refused_in_file
 from xlrecalc._load import load as _load_engine
 from xlrecalc._opening import Opening
 from xlrecalc._platform import PlatformName, resolve
@@ -602,7 +602,7 @@ def load(
     *,
     quirks: Quirks | None = None,
     limits: ReadLimits | None = None,
-    recalc_on_load: RecalcOnLoad = "excel",
+    recalc_on_load: RecalcOnLoadArg = "excel",
     trust_cached: bool | None = None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
@@ -625,11 +625,12 @@ def load(
         limits: Limits on what reading and computing the workbook may cost (``ReadLimits``):
             the package's parts and sizes, the cells an array may hold, the evaluations of one
             run of iterative calculation, and the steps of loops inside functions.
-        recalc_on_load: ``"excel"``, Excel's rule above; ``"always"``, evaluate every formula;
-            ``"never"``, trust every cached value the file holds but the volatile formulas'
-            (``RAND``, ``NOW``..., through a defined name too). A formula with no cached value
-            is evaluated in every mode.
-        trust_cached: Deprecated, to be removed in 1.0: ``False`` is ``recalc_on_load="always"``,
+        recalc_on_load: ``"excel"``, Excel's rule above; ``"full"``, evaluate every formula
+            (Excel's Calculate Full); ``"off"``, trust every cached value the file holds but the
+            volatile formulas' (``RAND``, ``NOW``..., through a defined name too). A formula with
+            no cached value is evaluated in every mode. ``"always"`` and ``"never"``, the earlier
+            words for ``"full"`` and ``"off"``, are deprecated and will be removed in 1.0.
+        trust_cached: Deprecated, to be removed in 1.0: ``False`` is ``recalc_on_load="full"``,
             ``True`` the default.
         platform: Which Excel computes the workbook: ``"windows"`` (the default) or ``"mac"``, or
             an ``xlformat.Platform``, which counts by its name.
@@ -674,7 +675,7 @@ class Loader:
     recorded. It reads such a sheet only when a value needs it, a sheet no value reaches never,
     where no cell of a sheet read later can change how the others load: where every formula is
     computed (an older Excel's file, one another program wrote, ``fullCalcOnLoad``,
-    ``recalc_on_load="always"``), and where none is (``opening`` is ``"none"``: every cached value
+    ``recalc_on_load="full"``), and where none is (``opening`` is ``"none"``: every cached value
     stands, and no formula is compiled until one is needed). Otherwise (``"some"``, or iterative
     calculation) :meth:`workbook` reads them all. The answer comes from the cells fed, or else
     from ``xlio``'s formulas-only reading of the sheets not fed (``Sheet.formulas``), which reads
@@ -698,8 +699,8 @@ class Loader:
             alone, a sheet not read yet is read from it when a value needs it, and that read
             raises ``ValueError`` once it is closed. Its archive limits are the ones it was
             opened with.
-        recalc_on_load: As for :func:`load`: ``"excel"``, Excel's rule on opening;
-            ``"always"``; ``"never"``.
+        recalc_on_load: As for :func:`load`: ``"excel"``, Excel's rule on opening; ``"full"``;
+            ``"off"`` (``"always"`` and ``"never"``, deprecated).
         limits: The computing limits (``max_array_cells``, ``max_iteration_evaluations``,
             ``max_function_steps``); the archive limits are the book's.
         platform: As for :func:`load`.
@@ -714,7 +715,7 @@ class Loader:
         self,
         book: xlio.Workbook,
         *,
-        recalc_on_load: RecalcOnLoad = "excel",
+        recalc_on_load: RecalcOnLoadArg = "excel",
         limits: ReadLimits | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
@@ -723,7 +724,7 @@ class Loader:
         name, regional = resolve(platform, regional_settings)
         self._loader = _Loader(
             book,
-            recalc_on_load=recalc_on_load,
+            recalc_on_load=recalc_value(recalc_on_load, stacklevel=2),
             limits=limits,
             platform=name,
             regional_settings=regional,

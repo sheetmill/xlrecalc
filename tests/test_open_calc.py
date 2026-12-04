@@ -94,7 +94,7 @@ def test_recalculate_writes_what_excel_saves_after_opening(tmp_path: Path, row: 
     path = tmp_path / "book.xlsx"
     path.write_bytes(_workbook(row))
     xlrecalc.recalculate(path, full_calc_on_load=False)
-    wb = xlrecalc.load(path, recalc_on_load="never")
+    wb = xlrecalc.load(path, recalc_on_load="off")
     saved = _cells(row[5])
     for ref in (r for r in saved if r in FORMULAS and r != "A7"):  # A7: RAND, drawn anew
         assert same(wb.value(ref), _value(*saved[ref])), (row[0], ref, wb.value(ref))
@@ -102,11 +102,11 @@ def test_recalculate_writes_what_excel_saves_after_opening(tmp_path: Path, row: 
 
 @pytest.mark.parametrize("row", _rows(), ids=lambda r: r[0])
 def test_never_and_always(row: list[str]) -> None:
-    """``"never"`` keeps every planted value (a formula without one is computed, and a volatile
-    one, as at every calculation); ``"always"`` computes every formula."""
+    """``"off"`` keeps every planted value (a formula without one is computed, and a volatile
+    one, as at every calculation); ``"full"`` computes every formula."""
     planted = _cells(row[2])
     right = _cells(next(r for r in _rows() if r[0] == "no_calcpr")[5])
-    never, always = _loaded(row, recalc_on_load="never"), _loaded(row, recalc_on_load="always")
+    never, always = _loaded(row, recalc_on_load="off"), _loaded(row, recalc_on_load="full")
     for ref in never:
         kind, value = planted[ref]
         if value is not None and ref != "A7":  # A7 is volatile
@@ -146,9 +146,9 @@ def test_displayed_values_are_the_saved_ones_but_in_manual_mode_with_a_reason() 
 @pytest.mark.parametrize(
     ("call", "alias", "mode"),
     [
-        ("load", {"trust_cached": False}, "always"),
+        ("load", {"trust_cached": False}, "full"),
         ("load", {"trust_cached": True}, "excel"),
-        ("recalculate", {"full": True}, "always"),
+        ("recalculate", {"full": True}, "full"),
         ("recalculate", {"full": False}, "excel"),
     ],
 )
@@ -161,9 +161,9 @@ def test_the_deprecated_aliases_warn_and_map(
     run = xlrecalc.load if call == "load" else xlrecalc.recalculate
     with pytest.warns(DeprecationWarning, match=f'recalc_on_load="{mode}"'):
         result = run(path, **alias)  # type: ignore[operator]
-    loaded = result if call == "load" else xlrecalc.load(path, recalc_on_load="never")
+    loaded = result if call == "load" else xlrecalc.load(path, recalc_on_load="off")
     got = loaded.value("A2")
-    assert got == (6.0 if mode == "always" else 999.0)
+    assert got == (6.0 if mode == "full" else 999.0)
 
 
 def test_the_new_option_does_not_warn(tmp_path: Path) -> None:
@@ -171,7 +171,7 @@ def test_the_new_option_does_not_warn(tmp_path: Path) -> None:
     path.write_bytes(_workbook(next(r for r in _rows() if r[0] == "patched")))
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        xlrecalc.load(path, recalc_on_load="always")
+        xlrecalc.load(path, recalc_on_load="full")
         xlrecalc.recalculate(path, recalc_on_load="excel")
 
 
@@ -179,3 +179,44 @@ def test_an_unknown_mode_is_refused() -> None:
     row = next(r for r in _rows() if r[0] == "patched")
     with pytest.raises(ValueError, match="recalc_on_load"):
         xlrecalc.load(io.BytesIO(_workbook(row)), recalc_on_load="sometimes")  # type: ignore[arg-type]
+
+
+def _run(call: str, path: Path, mode: str) -> object:
+    """What ``call`` gives for ``recalc_on_load=mode``: A2's value, or the check's opening."""
+    if call == "load":
+        return xlrecalc.load(path, recalc_on_load=mode).value("A2")  # type: ignore[arg-type]
+    if call == "recalculate":
+        xlrecalc.recalculate(path, recalc_on_load=mode)  # type: ignore[arg-type]
+        return xlrecalc.load(path, recalc_on_load="off").value("A2")
+    if call == "Loader":
+        import xlio
+
+        with xlio.open(path) as book:
+            loader = xlrecalc.Loader(book, recalc_on_load=mode)  # type: ignore[arg-type]
+            return loader.finish().value("A2")
+    check = xlrecalc.RecalcCheck(path, recalc_on_load=mode)  # type: ignore[arg-type]
+    check.add("1+1")
+    return check.finish()
+
+
+@pytest.mark.parametrize("call", ["load", "recalculate", "Loader", "RecalcCheck"])
+@pytest.mark.parametrize(("old", "new"), [("always", "full"), ("never", "off")])
+def test_the_earlier_words_warn_and_mean_the_new_ones(
+    tmp_path: Path, call: str, old: str, new: str
+) -> None:
+    # "always" and "never", deprecated until 1.0: a warning naming the new word, at the caller's
+    # line, and the new word's result
+    row = next(r for r in _rows() if r[0] == "patched")  # trusted on opening: 999 kept
+    path = tmp_path / "book.xlsx"
+    path.write_bytes(_workbook(row))
+    with pytest.warns(
+        DeprecationWarning, match=f'"{old}" is deprecated.*recalc_on_load="{new}"'
+    ) as w:
+        got = _run(call, path, old)
+    assert {Path(x.filename).name for x in w if x.category is DeprecationWarning} == {
+        Path(__file__).name
+    }
+    path.write_bytes(_workbook(row))  # recalculate rewrote it
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert got == _run(call, path, new)

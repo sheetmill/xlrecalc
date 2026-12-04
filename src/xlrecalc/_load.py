@@ -479,21 +479,47 @@ def _iso_serial(text: str, date1904: bool, quirks: Quirks) -> Value:
     return days + seconds / 86400
 
 
-RecalcOnLoad = Literal["excel", "always", "never"]
-RECALC_ON_LOAD = ("excel", "always", "never")
+RecalcOnLoad = Literal["excel", "full", "off"]
+RECALC_ON_LOAD = ("excel", "full", "off")
+# the earlier words, deprecated, to be removed in 1.0
+RENAMED: dict[str, RecalcOnLoad] = {"always": "full", "never": "off"}
+# what the public functions accept: the three words, and the earlier two until 1.0
+RecalcOnLoadArg = RecalcOnLoad | Literal["always", "never"]
+
+
+def recalc_value(value: str, *, stacklevel: int) -> RecalcOnLoad:
+    """``recalc_on_load`` as given, an earlier word mapped to the new one with its warning.
+
+    Raises:
+        ValueError: ``value`` is none of ``"excel"``, ``"full"``, ``"off"`` (nor ``"always"``,
+            ``"never"``, deprecated).
+    """
+    if value in RENAMED:
+        new = RENAMED[value]
+        warnings.warn(
+            f'recalc_on_load="{value}" is deprecated and will be removed in 1.0: '
+            f'use recalc_on_load="{new}"',
+            DeprecationWarning,
+            stacklevel=stacklevel + 1,
+        )
+        return new
+    if value not in RECALC_ON_LOAD:
+        raise ValueError(f"recalc_on_load must be one of {RECALC_ON_LOAD}: {value!r}")
+    return value  # type: ignore[return-value]
 
 
 def recalc_mode(
-    recalc_on_load: RecalcOnLoad, alias: str, value: bool | None, *, stacklevel: int
+    recalc_on_load: str, alias: str, value: bool | None, *, stacklevel: int
 ) -> RecalcOnLoad:
     """``recalc_on_load``, or what a deprecated alias given instead maps to, with its warning.
 
-    ``trust_cached=False`` and ``full=True`` map to ``"always"``; ``trust_cached=True`` and
-    ``full=False`` to ``"excel"``, the default. Both aliases will be removed in 1.0.
+    ``trust_cached=False`` and ``full=True`` map to ``"full"``; ``trust_cached=True`` and
+    ``full=False`` to ``"excel"``, the default. Both aliases will be removed in 1.0, as will the
+    earlier words ``"always"`` and ``"never"`` (``recalc_value``).
     """
     if value is None:
-        return recalc_on_load
-    mode: RecalcOnLoad = "always" if (value if alias == "full" else not value) else "excel"
+        return recalc_value(recalc_on_load, stacklevel=stacklevel + 1)
+    mode: RecalcOnLoad = "full" if (value if alias == "full" else not value) else "excel"
     warnings.warn(
         f'{alias} is deprecated and will be removed in 1.0: use recalc_on_load="{mode}"',
         DeprecationWarning,
@@ -612,7 +638,7 @@ def load(
 
     ``recalc_on_load``: ``"excel"`` evaluates what Excel recalculates on opening (``Rule``: every
     formula, the cells marked ``ca="1"``, or in manual calculation none unless ``saving``) and
-    trusts the cached values elsewhere; ``"always"`` evaluates every formula; ``"never"`` trusts
+    trusts the cached values elsewhere; ``"full"`` evaluates every formula; ``"off"`` trusts
     every cached value the file holds but the volatile formulas'. A formula without one is
     evaluated in every mode. ``saving``: the load is followed by a save, as in
     ``recalculate(path)``, whose result is the copy Excel saves after opening.

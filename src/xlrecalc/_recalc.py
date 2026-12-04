@@ -10,7 +10,7 @@ import xlio
 
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
-from xlrecalc._load import RecalcOnLoad, load, recalc_mode
+from xlrecalc._load import RecalcOnLoadArg, load, recalc_mode
 from xlrecalc._platform import resolve
 from xlrecalc._quirks import Quirks
 from xlrecalc._report import Report
@@ -23,7 +23,7 @@ def recalculate(
     source: str | os.PathLike[str],
     destination: str | os.PathLike[str] | None = None,
     *,
-    recalc_on_load: RecalcOnLoad = "excel",
+    recalc_on_load: RecalcOnLoadArg = "excel",
     full_calc_on_load: bool = True,
     limits: ReadLimits | None = None,
     quirks: Quirks | None = None,
@@ -49,10 +49,11 @@ def recalculate(
         destination: Where to write the result; by default ``source`` itself. Either way the
             file is written to a temporary file next to it and moved into place, so a failure
             never leaves a partial file.
-        recalc_on_load: ``"excel"``, Excel's rule (as :func:`load`); ``"always"``, evaluate
-            every formula, trusting no cached value; ``"never"``, trust every cached value
-            the file holds but the volatile formulas' (a formula without one is evaluated in
-            every mode).
+        recalc_on_load: ``"excel"``, Excel's rule (as :func:`load`); ``"full"``, evaluate every
+            formula, trusting no cached value (Excel's Calculate Full); ``"off"``, trust every
+            cached value the file holds but the volatile formulas' (a formula without one is
+            evaluated in every mode). ``"always"`` and ``"never"``, the earlier words for
+            ``"full"`` and ``"off"``, are deprecated and will be removed in 1.0.
         full_calc_on_load: Ask Excel to recalculate when it opens the file
             (``<calcPr fullCalcOnLoad="1">``), so a value computed differently here never
             persists in what Excel shows. With ``False`` the file asks nothing (a request it
@@ -64,7 +65,7 @@ def recalculate(
             the package's parts and sizes, the cells an array may hold, the evaluations of one
             run of iterative calculation, and the steps of loops inside functions.
         quirks: Which Excel quirks to reproduce; all by default.
-        full: Deprecated, to be removed in 1.0: ``True`` is ``recalc_on_load="always"``.
+        full: Deprecated, to be removed in 1.0: ``True`` is ``recalc_on_load="full"``.
         platform: Which Excel computes the workbook: ``"windows"`` (the default) or ``"mac"``, or
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
@@ -97,7 +98,7 @@ def recalculate(
         regional_settings=regional,
         now=now,
     )
-    engine.recalculate(full=mode == "always")
+    engine.recalculate(full=mode == "full")
     engine.save_run()  # an opening, then a save: Excel's saved copy (§7.2)
     target = source if destination is None else destination
     edits, fills = array_edits(engine)

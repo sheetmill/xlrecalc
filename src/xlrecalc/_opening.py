@@ -164,11 +164,11 @@ class Rule:
     """What a load computes for one workbook and ``recalc_on_load``, before its formulas are read.
 
     Attributes:
-        everything: Every formula, from the file alone: ``"always"``, or ``"excel"`` where the
+        everything: Every formula, from the file alone: ``"full"``, or ``"excel"`` where the
             calculation properties make Excel recalculate on opening.
-        volatile: Volatile formulas are computed: ``"never"`` (at every calculation, as Excel
+        volatile: Volatile formulas are computed: ``"off"`` (at every calculation, as Excel
             computes them; ``"excel"`` computes what Excel recalculates on opening instead, and
-            ``"always"`` everything).
+            ``"full"`` everything).
         marked: Formulas marked ``ca="1"`` are computed: ``"excel"`` where Excel recalculates on
             opening, outside iterative calculation (where the mark is on a loop's cells, which a
             trusting load keeps: captures ``iterate_open``, ``iterate_cached``).
@@ -185,11 +185,11 @@ class Rule:
     def of(cls, calc: xlio.CalcProperties, app_name: str | None, mode: str, saving: bool) -> Rule:
         """The rule for a workbook's calculation properties and ``<fileVersion appName>``."""
         cached = mode == "excel" and shows_cached(calc, saving)
-        everything = mode == "always" or (
+        everything = mode == "full" or (
             mode == "excel" and recalculates_on_opening(calc, app_name, saving)
         )
         excel = mode == "excel" and not cached and not everything
-        return cls(everything, mode == "never", excel and not calc.iterate, excel)
+        return cls(everything, mode == "off", excel and not calc.iterate, excel)
 
     def decide(self, uncached: bool, volatile: bool, marked: bool, unmarked: bool) -> Opening:
         """The answer, from what the formulas showed (each: some formula was so)."""

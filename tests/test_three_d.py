@@ -125,7 +125,7 @@ def test_a_lazy_read_loads_every_sheet_of_a_span() -> None:
          "Jan": value(1), "Feb": value(10), "Mar": value(100), "Apr": value(1000)}
     )  # fmt: skip
     with xlio.open(io.BytesIO(data)) as book:
-        loader = xlrecalc.Loader(book, recalc_on_load="always")
+        loader = xlrecalc.Loader(book, recalc_on_load="full")
         list(loader.cells(book.sheets[0]))
         assert loader.workbook().value("cases!A1") == 111.0
 

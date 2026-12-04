@@ -643,7 +643,7 @@ evaluation pass ends, as Excel does:
   for every `calculate`, and once on saving (captures `iterate_calc`, `iterate_cached`). The engine
   runs where Excel does, with one departure: a trusting load runs nothing, so the file's values are
   the ones Excel saved, though Excel would run once more on opening it. An evaluating load (a file
-  Excel recalculates on opening, `recalc_on_load="always"`, or a loop without cached values) runs
+  Excel recalculates on opening, `recalc_on_load="full"`, or a loop without cached values) runs
   once, as an opening: the first read that meets a loop evaluates every stale cell first, then runs
   every loop together, so the values read are that run's whatever is read first (capture
   `iterate_reads`: loops apart, of different lengths and read by another, with one stopping test for
@@ -748,7 +748,7 @@ A workbook loaded from a file starts with the cached values the file holds. The 
    the cell is not one Excel recalculates on opening (its formula marked `ca="1"`).
 2. Otherwise the cell is **stale**: no cached value (what openpyxl writes, `<v />`), or the
    workbook is one Excel recalculates on opening (openpyxl sets `fullCalcOnLoad` on every file it
-   saves), or the cell is marked `ca="1"`, or (under `"never"`) the template is volatile.
+   saves), or the cell is marked `ca="1"`, or (under `"off"`) the template is volatile.
 3. A cell that depends on a stale cell is stale.
 4. A change made through the API makes the changed cell's dependents stale.
 
@@ -776,7 +776,7 @@ it). Under iterative calculation the mark is on a loop's cells too, which a trus
 `recalculate(path)` follow these rules by default (`recalc_on_load="excel"`; `_opening.py`: the
 file-level rule in `recalculates_on_opening`, the threshold in `VERIFIED_CALC_ID`, which the
 capture sets and is rerun after every Excel update, and the rest in `Rule`, which `RecalcCheck`
-reads too); `recalc_on_load="always"` treats every formula as stale and `"never"` trusts every
+reads too); `recalc_on_load="full"` treats every formula as stale and `"off"` trusts every
 cached value the file holds but the volatile formulas'. A formula with no cached value is
 evaluated in every mode. A `calcPr` without `calcId` counts as none, as in Excel. In manual
 calculation Excel shows the cached values on opening whatever the reason, and saves them
@@ -1613,7 +1613,7 @@ bench/             benchmarks, a separate uv project with the other engines it m
 import xlrecalc
 
 report = xlrecalc.recalculate("model.xlsx")              # in place, atomically (§9.2)
-report = xlrecalc.recalculate("model.xlsx", "out.xlsx", recalc_on_load="always")
+report = xlrecalc.recalculate("model.xlsx", "out.xlsx", recalc_on_load="full")
 # recalculate(source, destination=None, *, recalc_on_load="excel", full_calc_on_load=True,
 #             limits=None, quirks=None, full=None, platform=None,
 #             regional_settings=None) -> Report

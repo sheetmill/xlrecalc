@@ -184,7 +184,7 @@ def test_the_writer_keeps_the_cached_value():
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "book.xlsx"
         path.write_bytes(two_sheets("SUMPRODUCT((D!A1:A1048576+0)*(D!A1:XFD1+0))", cached="3"))
-        report = xlrecalc.recalculate(path, recalc_on_load="always")
+        report = xlrecalc.recalculate(path, recalc_on_load="full")
         assert any(str(c) == "S!A1" for c in report.uncomputed)
         with Book(path) as book:  # the file's own cached value, untouched
             (cell,) = list(book.cells("S"))

@@ -66,7 +66,7 @@ def test_the_marks_are_the_ones_written(tmp_path: Path) -> None:
 
     src, out = tmp_path / "src.xlsx", tmp_path / "out.xlsx"
     trusted.build(src)
-    xlrecalc.recalculate(src, out, recalc_on_load="always", full_calc_on_load=False)
+    xlrecalc.recalculate(src, out, recalc_on_load="full", full_calc_on_load=False)
     without_vm = [re.sub(r"vm=\d+,?", "", m).rstrip(",") or m for m in marks(out)]
     header = PATHS["mac"].read_text(encoding="utf-8").splitlines()
     line = next(h for h in header if h.startswith("# marks, written:"))

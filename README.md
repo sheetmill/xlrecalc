@@ -79,8 +79,8 @@ computes the cells Excel marked `ca="1"` (every volatile cell and every cell dep
 keeps the cached values of the rest.
 In manual calculation Excel keeps every cached value on opening and recalculates when it saves:
 `load` keeps a manual-calculation file's cached values, and `recalculate`, which saves, computes
-what Excel recalculates when it saves one. `recalc_on_load="always"` computes every
-formula; `"never"` keeps every cached value but the volatile formulas'. In every mode a formula
+what Excel recalculates when it saves one. `recalc_on_load="full"` computes every
+formula; `"off"` keeps every cached value but the volatile formulas'. In every mode a formula
 without a cached value is computed, and so is what depends on a cell whose value changes.
 `RecalcCheck` says whether a load would compute any formula, from the formulas a caller reads,
 without building an engine.

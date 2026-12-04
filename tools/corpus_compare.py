@@ -39,7 +39,7 @@ Categories, the first that applies to a formula cell:
   are compared.
 - ``iterating_converged_matches``, ``iterating_converged_differs``, ``iterating_count_matches``,
   ``iterating_count_differs``, ``iterating_stopped``: on or after a cycle with iteration on,
-  computed as ``recalculate(path, recalc_on_load="always", platform="mac")`` computes it (an
+  computed as ``recalculate(path, recalc_on_load="full", platform="mac")`` computes it (an
   evaluating run, then the save's run, Excel's saved copy) and compared with the cache in the full
   recalculation only. Split by why the save's run ended: on ``iterateDelta`` (a converging loop,
   which should match the state Excel saved), on ``iterateCount`` (a loop that moves on every run
@@ -216,7 +216,7 @@ def _cached_values(engine: Engine, path: str) -> dict[int, Any]:
 
 def compare_workbook(path: str) -> dict[str, Any]:
     """One workbook's counts, labels and distinct mismatches."""
-    engine = load(path, recalc_on_load="always", platform="mac")  # see the module docstring
+    engine = load(path, recalc_on_load="full", platform="mac")  # see the module docstring
     cached = _cached_values(engine, path)
     formulas = [(index << 34) | key for index, s in enumerate(engine.sheets) for key in s.templates]
     chains: list[int] = []

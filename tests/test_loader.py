@@ -95,7 +95,7 @@ def loaded(data: bytes, feed: object = None, **options: object) -> xlrecalc.Work
         return loader.finish()
 
 
-@pytest.mark.parametrize("mode", ["excel", "always", "never"])
+@pytest.mark.parametrize("mode", ["excel", "full", "off"])
 @pytest.mark.parametrize("calc", ['<calcPr fullCalcOnLoad="1"/>', '<calcPr calcId="191029"/>'])
 def test_fed_in_full_it_is_load(mode: str, calc: str) -> None:
     data = two_sheets(calc)

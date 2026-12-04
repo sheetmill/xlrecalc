@@ -39,6 +39,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   edits Excel for Mac silently skips, which Excel for Windows refuses; the package gives every item
   (`tests/test_structure.py`).
 
+### Changed
+- **`recalc_on_load` takes `"excel"`, `"full"` and `"off"`** (`load`, `recalculate`, `Loader`,
+  `RecalcCheck`): `"full"` evaluates every formula, as Excel's Calculate Full does; `"off"` trusts
+  every cached value but the volatile formulas'; `"excel"`, the default, is unchanged. The
+  deprecated `trust_cached=False` and `full=True` now name `recalc_on_load="full"` in their
+  warnings.
+
+### Deprecated
+- `recalc_on_load="always"` and `recalc_on_load="never"`, the earlier words for `"full"` and
+  `"off"`: they still work, with a `DeprecationWarning` naming the new word, and will be removed
+  in 1.0.
+
 ## [0.15.0] - 2026-11-30
 
 Requires `xlio==0.7.*` and `xlformat>=0.14`: a package installed beside it that pins `xlio` needs

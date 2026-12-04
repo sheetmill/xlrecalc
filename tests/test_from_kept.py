@@ -87,7 +87,7 @@ def test_the_formula_and_what_is_computed_from_it_are_named(tmp_path: Path) -> N
 
 @pytest.mark.parametrize("full", [True, False])
 def test_value_gives_the_kept_value(tmp_path: Path, full: bool) -> None:
-    wb = xlrecalc.load(book(tmp_path, chain()), recalc_on_load="always" if full else "excel")
+    wb = xlrecalc.load(book(tmp_path, chain()), recalc_on_load="full" if full else "excel")
     assert values(wb, "A1", "B1", "C1", "D1", "E1") == [10.0, 20.0, 21.0, 23.0, 4.0]
     assert wb.report.from_kept == refs("A1", "B1", "C1", "D1")
 
@@ -263,15 +263,15 @@ def test_an_external_reference_keeps_its_value(tmp_path: Path, formula: str) -> 
     """It keeps the file's value in the store as an absent function does, so a lazy read, a full
     recalculation and the written file agree, and what is computed from it is named."""
     source = book(tmp_path, chain(formula))
-    lazy = xlrecalc.load(source, recalc_on_load="always")
+    lazy = xlrecalc.load(source, recalc_on_load="full")
     assert [lazy.value(a) for a in ("C1", "A1", "B1", "D1")] == [21.0, 10.0, 20.0, 23.0]
-    full = xlrecalc.load(source, recalc_on_load="always")
+    full = xlrecalc.load(source, recalc_on_load="full")
     full.recalculate()
     assert values(full, "A1", "B1", "C1", "D1", "E1") == [10.0, 20.0, 21.0, 23.0, 4.0]
     assert full.report.from_kept == refs("A1", "B1", "C1", "D1")
     assert full.report.unsupported["external or 3-D reference"] == 1
     out = tmp_path / "out.xlsx"
-    report = xlrecalc.recalculate(source, out, recalc_on_load="always")
+    report = xlrecalc.recalculate(source, out, recalc_on_load="full")
     assert report.from_kept == refs("A1", "B1", "C1", "D1")
     assert not report.uncomputed
     written = in_file(out)

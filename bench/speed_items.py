@@ -8,7 +8,7 @@ Runs in the package's own environment from the repository root; the workbooks ar
 temporary folder with openpyxl (``tall`` and ``applies`` through the API only).
 
 - ``countif``: column A holds N numbers, column B ``=COUNTIF($A$1:$A$N,Ai)`` on each row: loaded
-  with every formula computed (``recalc_on_load="always"``) and recalculated in full. Each formula
+  with every formula computed (``recalc_on_load="full"``) and recalculated in full. Each formula
   compares the whole column, so the time grows with N squared; what a change to the comparison of
   two numbers shows is the cost of each.
 - ``tall``: ``=SEQUENCE(2N)`` set in B1 and computed, then N ``=SEQUENCE(1,3)`` set below it in
@@ -59,7 +59,7 @@ def countif(n: int, folder: Path) -> Runs:
     wb.save(path)
 
     def run() -> object:
-        book = xlrecalc.load(path, recalc_on_load="always")
+        book = xlrecalc.load(path, recalc_on_load="full")
         book.recalculate(full=True)
         return book.value(f"Sheet!B{n}")
 
