@@ -105,7 +105,8 @@ Excel shows #NAME?`; a bare `SORT` or `FILTER`, or a `LET` name without `_xlpm.`
 `Report.refused`. openpyxl writes no dynamic-array marker either, so its formulas are legacy
 ones, computed with implicit intersection: `D1` above gets one value and does not spill.
 `Workbook.set_formula` takes the names as typed in Excel and writes the prefixes itself, and for
-a function that makes an array, the marker that lets the result spill.
+a function that makes an array, the marker that lets the result spill. A program that writes cells
+itself gets the same text from `xlrecalc.file_formula("=ifna(a1,0)")`: `"_xlfn.IFNA(A1,0)"`.
 
 ## Working with a workbook
 

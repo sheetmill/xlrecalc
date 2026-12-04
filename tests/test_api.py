@@ -76,6 +76,7 @@ def test_public_names():
             "__version__",
             "equal",
             "evaluate",
+            "file_formula",
             "load",
             "recalculate",
             "sort_key",

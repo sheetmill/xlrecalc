@@ -1,0 +1,115 @@
+"""``xlrecalc.file_formula``: the text a file stores for a formula typed in the formula bar.
+
+Against the captures of Excel's own stored text: ``formula_bar`` and ``formula_bar_ranges``
+(formulas set through a cell's legacy ``Formula``, so ``dynamic=False``) and ``marker_typed``
+(typed into Excel 365's formula bar: a cell Excel marks as a dynamic array stores the dynamic
+form, one it does not mark the legacy form; the two differ only where ``@`` is written).
+"""
+
+from __future__ import annotations
+
+import ast
+import io
+import re
+import zipfile
+from pathlib import Path
+
+import pytest
+
+import xlrecalc
+from tests.test_fileform import BAR_DIFFERENCES, rows
+
+CAPTURES = Path(__file__).with_name("captures")
+BAR = [r for suite in ("formula_bar", "formula_bar_ranges") for r in rows(suite)]
+
+
+@pytest.mark.excel
+@pytest.mark.parametrize("row", BAR, ids=lambda r: r[1][:40])
+def test_the_legacy_text_is_excels(row):
+    _tag, typed, saved = (ast.literal_eval(x) if k else x for k, x in enumerate(row))
+    if len(typed) > 256:
+        pytest.skip("AppleScript sets at most 255 characters of a formula")
+    if saved == "REJECTED":
+        return  # the formula bar refuses it; test_the_refusals_are_the_formula_bars covers it
+    got = xlrecalc.file_formula(typed, dynamic=False)
+    assert (got != saved) if typed in BAR_DIFFERENCES else (got == saved)
+
+
+def test_what_the_formula_bar_takes_is_never_refused():
+    # Every formula Excel's formula bar took converts; of those it refuses, the ones without
+    # their leading "=" or not well formed are refused here, and calls with the wrong number of
+    # arguments are not yet (as Workbook.set_formula does not refuse them)
+    for _tag, typed, saved in BAR:
+        typed, saved = ast.literal_eval(typed), ast.literal_eval(saved)
+        if saved != "REJECTED" and len(typed) <= 256:
+            xlrecalc.file_formula(typed, dynamic=False)
+            xlrecalc.file_formula(typed)
+
+
+def _marker_rows() -> list[tuple[str, str, str | None]]:
+    out = []
+    text = (CAPTURES / "marker_typed.tsv").read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            typed, stored, cm, *_ = (ast.literal_eval(x) for x in line.split("\t"))
+            out.append((typed, stored, cm))
+    return out
+
+
+@pytest.mark.excel
+@pytest.mark.parametrize("row", _marker_rows(), ids=lambda r: r[0][:40])
+def test_the_text_is_excels_for_the_mark_excel_gives(row):
+    typed, stored, cm = row
+    assert xlrecalc.file_formula(typed, dynamic=cm is not None) == stored
+
+
+def test_the_default_is_the_dynamic_form():
+    assert xlrecalc.file_formula("=ifna(a1,0)") == "_xlfn.IFNA(A1,0)"
+    assert xlrecalc.file_formula("=SUM(@A1:A3)") == "SUM(_xlfn.SINGLE(A1:A3))"
+    assert xlrecalc.file_formula("=@A1:A3", dynamic=False) == "A1:A3"
+    assert xlrecalc.file_formula("= 1 + 2 ") == " 1 + 2"  # as Excel stores it (formula_bar)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["SUM(1)", "=SUM(", "=1+", "=SUM(\t1)", "=SUM( )", "=#SPILL!", "=#CALC!", 5],
+)
+def test_the_refusals_are_set_formulas(text):
+    from tests.xlsx_files import package
+
+    with pytest.raises(xlrecalc.FormulaError):
+        xlrecalc.file_formula(text)  # type: ignore[arg-type]
+    book = xlrecalc.load(io.BytesIO(package('<row r="1"><c r="A1"><v>1</v></c></row>')))
+    with pytest.raises(xlrecalc.FormulaError):
+        book.set_formula("B1", text)  # type: ignore[arg-type]
+
+
+def test_it_is_the_text_set_formula_stores(tmp_path):
+    # Workbook.set_formula then save: each cell's <f> is file_formula's text for the mark the
+    # cell got
+    from tests.xlsx_files import package
+
+    path = tmp_path / "book.xlsx"
+    path.write_bytes(
+        package("".join(f'<row r="{r}"><c r="A{r}"><v>{r}</v></c></row>' for r in (1, 2, 3)))
+    )
+    typed = ["=ifna(A1,0)", "=SUM(@A1:A3)", "=@A1:A3", "=A1:A3*2", "=sequence(2)", "= 1 + 2 "]
+    book = xlrecalc.load(path)
+    for k, text in enumerate(typed, 1):
+        book.set_formula(f"C{k * 3}", text)
+    out = tmp_path / "out.xlsx"
+    book.save(out)
+    with zipfile.ZipFile(out) as z:
+        sheet = z.read("xl/worksheets/sheet1.xml").decode()
+    for k, text in enumerate(typed, 1):
+        cell = re.search(rf'<c r="C{k * 3}"([^>]*)>(.*?)</c>', sheet, re.S)
+        assert cell, text
+        f = re.search(r"<f\b[^>]*>(.*?)</f>", cell.group(2), re.S)
+        assert f, text
+        stored = f.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<")
+        marked = 'cm="' in cell.group(1)
+        assert stored == xlrecalc.file_formula(text, dynamic=marked), (text, marked)
+
+
+def test_it_is_public():
+    assert "file_formula" in xlrecalc.__all__

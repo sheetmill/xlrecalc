@@ -29,6 +29,8 @@
 .. autoclass:: xlrecalc.Workbook
    :members:
 
+.. autofunction:: xlrecalc.file_formula
+
 .. autodata:: xlrecalc.CellValue
 
 .. autoclass:: xlrecalc.ErrorValue

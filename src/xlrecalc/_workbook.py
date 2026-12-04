@@ -47,7 +47,7 @@ from xlrecalc._save import array_edits, file_value, lookups, recalc_marks
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Value, from_xlformat
 
-__all__ = ["CellValue", "FormulaError", "Workbook", "load"]
+__all__ = ["CellValue", "FormulaError", "Workbook", "file_formula", "load"]
 
 CellValue: TypeAlias = float | str | bool | ErrorValue | None
 """A cell's value: a number (always ``float``), text, a logical, an error, or ``None`` (blank)."""
@@ -569,6 +569,39 @@ def _may_be_array(text: str, name_text: Callable[[str], str | None] | None = Non
 
 def _nonzero_number(node: Node) -> bool:
     return isinstance(node, Leaf) and node.token.kind is Kind.NUMBER and float(node.token.text) != 0
+
+
+def file_formula(text: str, *, dynamic: bool = True) -> str:
+    """The text a file stores for a formula typed in Excel's formula bar.
+
+    ``"=ifna(a1,0)"`` gives ``"_xlfn.IFNA(A1,0)"``: the leading ``=`` dropped, function names in
+    upper case with the prefixes Excel writes for newer functions (``_xlfn.``, ``_xlfn._xlws.``),
+    and spaces and line breaks as Excel keeps them (captures ``formula_bar``,
+    ``formula_bar_ranges``). This is the text :meth:`Workbook.set_formula` stores.
+
+    Args:
+        text: The formula as typed, with its leading ``=``.
+        dynamic: As Excel 365 takes a typed formula, a dynamic-array formula (the default):
+            the implicit intersection ``@`` is written ``_xlfn.SINGLE(...)``. ``False`` gives a
+            legacy formula's text, as an older Excel or a cell's ``Formula`` property writes it,
+            where ``@`` is implied and not written. Excel stores a typed formula in the dynamic
+            form when it marks the cell as a dynamic array (``cm``: it spills, or may give an
+            array), and in the legacy form otherwise (capture ``marker_typed``: ``=@A1:A3`` is
+            stored as ``A1:A3``); the two differ only where ``@`` is written. The mark is
+            decided where the cell is written, not here.
+
+    Raises:
+        FormulaError: The text is not a formula the formula bar takes: no leading ``=``, not
+            well formed, a tab, an argument list of spaces (``SUM( )``), or the error literals
+            ``#SPILL!`` and ``#CALC!``, which Excel refuses in a file. A call with the wrong
+            number of arguments is not refused yet, as :meth:`Workbook.set_formula` does not.
+    """
+    stored = _file_formula(text, dynamic)
+    try:
+        parse(stored)
+    except (FormulaSyntaxError, TokenizeError) as exc:
+        raise FormulaError(f"{text!r}: {exc}") from exc
+    return stored
 
 
 def _file_formula(formula: str, dynamic: bool = False) -> str:
