@@ -13,11 +13,20 @@ from xlrecalc._quirks import Quirks
 from xlrecalc._recalc import recalculate
 from xlrecalc._report import CellRef, CellState, CellStatus, Report
 from xlrecalc._values import ErrorValue
-from xlrecalc._workbook import CellValue, FormulaError, Loader, Workbook, file_formula, load
+from xlrecalc._workbook import (
+    CachedUpdates,
+    CellValue,
+    FormulaError,
+    Loader,
+    Workbook,
+    file_formula,
+    load,
+)
 
 __version__ = "0.15.0"
 
 __all__ = [
+    "CachedUpdates",
     "CellRef",
     "CellState",
     "CellStatus",

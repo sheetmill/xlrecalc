@@ -81,11 +81,11 @@ def test_the_save_writes_the_recomputed_cached_values(tmp_path):
 
 
 def test_the_values_a_save_writes_can_be_taken_without_a_save():
-    # Workbook._updates: what save hands xlio.patch, for a writer of its own (its public name
-    # is to be decided); each sheet's lookup gives a formula cell's cached value, 1-based
+    # Workbook.cached_updates: what save hands xlio.patch, for a writer of its own; each
+    # sheet's lookup gives a formula cell's cached value, 1-based
     book = _load(_sheet("<v>5</v>"))
     book.mark_changed("A1")
-    updates = book._updates()
+    updates = book.cached_updates()
     lookup = updates.cached["Data"]
     assert (lookup(1, 2), lookup(1, 3), lookup(1, 4)) == (10.0, 11.0, 0.0)
     assert updates.cells == {}  # no cell changed through the API

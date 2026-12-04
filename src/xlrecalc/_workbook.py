@@ -48,7 +48,7 @@ from xlrecalc._save import array_edits, file_value, lookups, recalc_marks
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Value, from_xlformat
 
-__all__ = ["CellValue", "FormulaError", "Workbook", "file_formula", "load"]
+__all__ = ["CachedUpdates", "CellValue", "FormulaError", "Workbook", "file_formula", "load"]
 
 CellValue: TypeAlias = float | str | bool | ErrorValue | None
 """A cell's value: a number (always ``float``), text, a logical, an error, or ``None`` (blank)."""
@@ -63,8 +63,24 @@ _REF = re.compile(
 
 
 @dataclass(frozen=True)
-class _Updates:
-    """What a save writes besides the parts it copies, per sheet name (rows and columns 1-based)."""
+class CachedUpdates:
+    """What a save writes besides the parts it copies (:meth:`Workbook.cached_updates`).
+
+    Each field maps a sheet's name to its changes; rows and columns are 1-based; the values are
+    ``xlio``'s public types, so another writer can write them.
+
+    Attributes:
+        cells: The cells to write whole (``xlio.CellEdit``): those changed through
+            :meth:`Workbook.set` and :meth:`Workbook.set_formula`, and each array formula
+            evaluated here with its range, or a cell an array filled before and fills no more,
+            cleared.
+        cached: For each sheet holding formulas, the lookup of a formula cell's cached value
+            (``xlio.CachedValues``: ``(row, column)`` to the value, ``None`` to keep the one the
+            file holds).
+        fills: The cells array formulas fill besides their master (``xlio.ArrayFill``).
+        recalculate: The formula cells Excel is to recalculate on opening (``ca="1"``), as Excel
+            marks a blocked dynamic array and the cells reading it.
+    """
 
     cells: dict[str, dict[tuple[int, int], CellEdit]]
     cached: dict[str, xlio.CachedValues]
@@ -398,13 +414,15 @@ class Workbook:
         self._engine.load_all()
         return self._engine.recalculate(full=full)
 
-    def _updates(self) -> _Updates:
-        """What a save writes besides the parts it copies: computed first, as a save computes.
+    def cached_updates(self) -> CachedUpdates:
+        """What :meth:`save` would write besides the parts it copies, for another writer.
 
-        The cells changed here and the array formulas evaluated (``cells``, ``fills``), each
-        formula cell's cached value (``cached``), and the cells Excel is to recalculate on
-        opening (``recalculate``): what :meth:`save` hands ``xlio.patch``, for a writer of its
-        own to write instead.
+        Computes first, as a save does (with iterative calculation on, the save's run of a loop
+        included), then returns the cells to write, each formula cell's cached value, the cells
+        array formulas fill and the cells to mark for Excel's recalculation, in ``xlio``'s public
+        types. An editor that writes the file itself, with :meth:`mark_changed` for the cells it
+        changed, writes these instead of calling :meth:`save`; ``xlio.patch`` with them writes
+        what :meth:`save` writes.
         """
         self._engine.load_all()
         engine = self._engine
@@ -436,7 +454,7 @@ class Workbook:
                     text = edit.formula if marked is None else marked[1]
                     edit = CellEdit(text, edit.value)  # a plain formula means the same
                 target[row, col] = edit
-        return _Updates(edits, lookups(engine), fills, recalc_marks(engine))
+        return CachedUpdates(edits, lookups(engine), fills, recalc_marks(engine))
 
     def save(
         self, path: str | os.PathLike[str] | None = None, *, full_calc_on_load: bool = True
@@ -469,7 +487,7 @@ class Workbook:
             if not isinstance(self._source, (str, os.PathLike)):
                 raise ValueError("a workbook loaded from a file object needs a path to save to")
             path = self._source
-        updates = self._updates()
+        updates = self.cached_updates()
         source = self._source
         if not isinstance(source, (str, os.PathLike)):
             source.seek(0)

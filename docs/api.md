@@ -29,6 +29,8 @@
 .. autoclass:: xlrecalc.Workbook
    :members:
 
+.. autoclass:: xlrecalc.CachedUpdates
+
 .. autofunction:: xlrecalc.file_formula
 
 .. autodata:: xlrecalc.CellValue
