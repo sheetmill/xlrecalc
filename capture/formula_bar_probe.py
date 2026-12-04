@@ -3,6 +3,8 @@
     uv run python -m capture.formula_bar_probe cases SUITE    # count the formulas
     uv run python -m capture.formula_bar_probe job SUITE DIR  # write a job folder under DIR
     uv run python -m capture.formula_bar_probe read SUITE JOB RESULT
+    uv run python -m capture.formula_bar_probe mac-counts   # drive Excel for Mac: the counts files
+    uv run python -m capture.formula_bar_probe read-counts JOB RESULT
 
 ``SUITE`` is ``formula_bar`` or ``formula_bar_ranges``, or ``counts`` for ``job`` alone. The
 formulas are the ``typed`` column of the Mac's capture of the same name, in its order, so both
@@ -22,6 +24,10 @@ argument count but which another program may write (``IF(1)``, ``ACCRINTM`` with
 arguments) or which the formula bar takes with fewer arguments than the function's evaluation
 registry (``BYCOL``, ``BYROW`` with one), each in a file of its own between two control files,
 and saves a copy of each that opens: whether Excel opens, refuses or computes each, and to what.
+``mac-counts`` does the same in Excel for Mac (``save_copy.applescript``: a file Excel would
+repair fails to open with error -50 while alerts are off) and writes
+``tests/captures/argument_counts.tsv``; ``read-counts`` writes its Windows twin from the job's
+result.
 """
 
 from __future__ import annotations
@@ -103,20 +109,114 @@ def job(suite: str, out: Path) -> Path:
         return _write_job(out / job_id, manifest, {name: Path(tmp) / name})
 
 
-def _counts_job(job_id: str, out: Path, tmp: Path) -> Path:
+def _count_book(path: Path, formula: str) -> None:
     import openpyxl
 
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws["A1"], ws["A2"] = 1, 0
+    ws["B1"], ws["C1"], ws["B2"], ws["C2"] = 1, 2, 3, 4
+    ws["E1"] = "=" + formula
+    wb.save(path)
+
+
+COUNTS_COLUMNS = (
+    "# columns: key, formula (the file's text), opened (False when Excel refused the file), "
+    "E1's value, its type (Python repr)"
+)
+
+
+def _count_row(key: str, copy: Path | None) -> str:
+    from capture._file import Book
+
+    if copy is None:
+        return "\t".join([key, repr(COUNT_FILES[key]), repr(False), repr(None), repr(None)])
+    with Book(copy) as book:
+        cell = next(c for c in book.cells(0) if (c.row, c.column) == (1, 5))
+    return "\t".join([key, repr(COUNT_FILES[key]), repr(True), repr(cell.value), repr(cell.type)])
+
+
+def mac_counts() -> Path:
+    """Excel for Mac opens each counts file and saves a copy: ``argument_counts.tsv``."""
+    import subprocess
+
+    from capture.edition import edition_line
+    from capture.formula_forms import CONTAINER, excel_version
+
+    CONTAINER.mkdir(parents=True, exist_ok=True)
+    lines = []
+    version = excel_version()
+    for key, formula in COUNT_FILES.items():
+        src = CONTAINER / f"xlrecalc_counts_{key}.xlsx"
+        copy = CONTAINER / f"xlrecalc_counts_{key}_saved.xlsx"
+        for p in (src, copy):
+            p.unlink(missing_ok=True)
+        _count_book(src, formula)
+        result = subprocess.run(
+            ["osascript", str(HERE / "save_copy.applescript"), str(src), str(copy)],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode and "(-50)" not in result.stderr:
+            sys.exit(f"{key}: {result.stderr.strip()}")
+        lines.append(_count_row(key, None if result.returncode else copy))
+        for p in (src, copy):
+            p.unlink(missing_ok=True)
+    out = [
+        "# suite: argument_counts",
+        f"# excel: {version} for Mac, locale en_US",
+        edition_line(),
+        f"# captured: {dt.date.today().isoformat()}",
+        "# generator: capture/formula_bar_probe.py (COUNT_FILES, one file each, openpyxl's)",
+        "# method: Excel opens each file and saves a copy (save_copy.applescript); a file Excel",
+        "#   would repair fails to open with error -50 while alerts are off; E1 read from the copy",
+        COUNTS_COLUMNS,
+    ]
+    path = CAPTURES / "argument_counts.tsv"
+    path.write_text("\n".join([*out, *lines]) + "\n", encoding="utf-8")
+    return path
+
+
+def read_counts(job_dir: Path, result: Path) -> Path:
+    """``tests/captures/windows/argument_counts.tsv`` and its manifest, from the counts job."""
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    if outcome.get("status") != "ok":
+        sys.exit(f"the job did not end ok: {outcome.get('status')!r}")
+    header = outcome["header"]
+    if header["manifest_sha256"] != hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest():
+        sys.exit("the result's manifest_sha256 is not this job's manifest")
+    lines = []
+    for key, book in zip(COUNT_FILES, outcome["workbooks"], strict=True):
+        if book["status"] not in ("ok", "refused"):
+            sys.exit(f"{key}: the workbook ended {book['status']!r}")
+        opened = book["status"] == "ok"
+        lines.append(
+            _count_row(key, result / "artifacts" / f"counts_{key}.saved.xlsx" if opened else None)
+        )
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    out = [
+        "# suite: argument_counts",
+        "# generator: capture/formula_bar_probe.py (COUNT_FILES, one file each, openpyxl's)",
+        "# method: the job beside this file (argument_counts.job.json) opens each file and saves",
+        "#   a copy; a file Excel would repair is refused at open (its workbook's status); E1",
+        "#   read from the copy",
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        COUNTS_COLUMNS,
+    ]
+    path = CAPTURES / "windows" / "argument_counts.tsv"
+    path.write_text("\n".join([*out, *lines]) + "\n", encoding="utf-8")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / "argument_counts.job.json")
+    return path
+
+
+def _counts_job(job_id: str, out: Path, tmp: Path) -> Path:
     from capture.errors_trusted_probe import _manifest, _write_job
 
     files, workbooks = {}, []
     for key, formula in COUNT_FILES.items():
-        wb = openpyxl.Workbook()
-        ws = wb.active
-        ws["A1"], ws["A2"] = 1, 0
-        ws["B1"], ws["C1"], ws["B2"], ws["C2"] = 1, 2, 3, 4
-        ws["E1"] = "=" + formula
         path = tmp / f"counts_{key}.xlsx"
-        wb.save(path)
+        _count_book(path, formula)
         files[path.name] = path
         steps = [
             {"op": "open"},
@@ -191,8 +291,16 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("suite", choices=SUITES)
     p.add_argument("job", type=Path)
     p.add_argument("result", type=Path)
+    _cli.action(actions, "mac-counts", "drive Excel for Mac: open each counts file, save a copy")
+    p = _cli.action(actions, "read-counts", "write the counts twin from the job's result")
+    p.add_argument("job", type=Path)
+    p.add_argument("result", type=Path)
     args = parser.parse_args(argv)
-    if args.action == "cases":
+    if args.action == "mac-counts":
+        print(mac_counts())
+    elif args.action == "read-counts":
+        print(read_counts(args.job, args.result))
+    elif args.action == "cases":
         print(f"{len(cases(args.suite))} formulas")
     elif args.action == "job":
         print(job(args.suite, args.out))
