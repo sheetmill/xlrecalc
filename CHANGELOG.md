@@ -62,8 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that is not a name, a function the registry lacks, a structured reference outside a table or a
   CR LF line break, and are taken here as before.
 - **`recalc_on_load` takes `"excel"`, `"full"` and `"off"`** (`load`, `recalculate`, `Loader`,
-  `RecalcCheck`): `"full"` evaluates every formula, as Excel's Calculate Full does; `"off"` trusts
-  every cached value but the volatile formulas'; `"excel"`, the default, is unchanged. The
+  `RecalcCheck`): `"full"` evaluates every formula, trusting no cached value; `"off"` trusts every
+  cached value but the volatile formulas'; `"excel"`, the default, is unchanged. The
   deprecated `trust_cached=False` and `full=True` now name `recalc_on_load="full"` in their
   warnings.
 

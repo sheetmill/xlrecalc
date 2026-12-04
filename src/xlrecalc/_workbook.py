@@ -765,8 +765,8 @@ def load(
         limits: Limits on what reading and computing the workbook may cost (``ReadLimits``):
             the package's parts and sizes, the cells an array may hold, the evaluations of one
             run of iterative calculation, and the steps of loops inside functions.
-        recalc_on_load: ``"excel"``, Excel's rule above; ``"full"``, evaluate every formula
-            (Excel's Calculate Full); ``"off"``, trust every cached value the file holds but the
+        recalc_on_load: ``"excel"``, Excel's rule above; ``"full"``, evaluate every formula,
+            trusting no cached value; ``"off"``, trust every cached value the file holds but the
             volatile formulas' (``RAND``, ``NOW``..., through a defined name too). A formula with
             no cached value is evaluated in every mode. ``"always"`` and ``"never"``, the earlier
             words for ``"full"`` and ``"off"``, are deprecated and will be removed in 1.0.

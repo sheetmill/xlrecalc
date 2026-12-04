@@ -50,10 +50,10 @@ def recalculate(
             file is written to a temporary file next to it and moved into place, so a failure
             never leaves a partial file.
         recalc_on_load: ``"excel"``, Excel's rule (as :func:`load`); ``"full"``, evaluate every
-            formula, trusting no cached value (Excel's Calculate Full); ``"off"``, trust every
-            cached value the file holds but the volatile formulas' (a formula without one is
-            evaluated in every mode). ``"always"`` and ``"never"``, the earlier words for
-            ``"full"`` and ``"off"``, are deprecated and will be removed in 1.0.
+            formula, trusting no cached value; ``"off"``, trust every cached value the file holds
+            but the volatile formulas' (a formula without one is evaluated in every mode).
+            ``"always"`` and ``"never"``, the earlier words for ``"full"`` and ``"off"``, are
+            deprecated and will be removed in 1.0.
         full_calc_on_load: Ask Excel to recalculate when it opens the file
             (``<calcPr fullCalcOnLoad="1">``), so a value computed differently here never
             persists in what Excel shows. With ``False`` the file asks nothing (a request it
