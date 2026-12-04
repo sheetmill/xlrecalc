@@ -1,0 +1,42 @@
+# Structural edits
+
+`xlrecalc.structure` makes structural edits as Excel makes them, on a workbook's parts: inserting
+and deleting rows and columns (whole, or cells shifted across part of a sheet), renaming and
+deleting sheets. It is for an editor that reads and writes a workbook's parts itself: each
+function takes a part's XML and returns its new XML, and nothing here opens or writes a file.
+
+```python
+from xlrecalc import structure
+from xlrecalc.structure import Edit
+
+edit = Edit.insert_rows("Data", 8, count=2)          # two rows before row 8
+if structure.refusal(edit, sheet_xml, tables, pivots) is None:
+    made, cells = structure.effective_edit(edit, tables)
+    for name, xml in worksheets.items():
+        here = name == "Data"
+        worksheets[name] = structure.edit_sheet(
+            xml, made, sheet=name, edited=here, cells=cells if here else None
+        )
+    tables = [structure.edit_table(xml, made) for xml in tables]   # None: the table goes
+    workbook_xml = structure.edit_workbook(workbook_xml, made)
+```
+
+```{eval-rst}
+.. automodule:: xlrecalc.structure
+   :no-members:
+
+.. autoclass:: xlrecalc.structure.Edit
+   :members: insert_rows, delete_rows, insert_columns, delete_columns, rename_sheet, delete_sheet
+
+.. autofunction:: xlrecalc.structure.refusal
+
+.. autofunction:: xlrecalc.structure.effective_edit
+
+.. autofunction:: xlrecalc.structure.edit_sheet
+
+.. autofunction:: xlrecalc.structure.edit_table
+
+.. autofunction:: xlrecalc.structure.edit_workbook
+
+.. autofunction:: xlrecalc.structure.move
+```

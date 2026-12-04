@@ -137,14 +137,22 @@ def test_module_references_resolve(reference):
 def test_cited_public_names_exist():
     """Outside the Roadmap, ARCHITECTURE.md presents only API that exists.
 
-    Private modules (``xlrecalc._engine``) are named for the design, not as API.
+    Private modules (``xlrecalc._engine``) are named for the design, not as API; a public
+    submodule (``xlrecalc.structure``) is API.
     """
+    import importlib.util
+
     import xlrecalc
 
     current = ARCHITECTURE.split("\n## 13. Roadmap", 1)[0]
     cited = set(re.findall(r"\bxlrecalc\.([A-Za-z]\w*)", current))
     assert cited
-    assert cited <= set(xlrecalc.__all__), sorted(cited - set(xlrecalc.__all__))
+    missing = {
+        n
+        for n in cited - set(xlrecalc.__all__)
+        if importlib.util.find_spec(f"xlrecalc.{n}") is None
+    }
+    assert not missing, sorted(missing)
 
 
 def test_every_benchmark_result_is_described():

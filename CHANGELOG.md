@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **`xlrecalc.structure`**: structural edits as Excel makes them, on a workbook's parts, bytes in
+  and bytes out, for an editor that writes the parts itself. An `Edit` is made by
+  `Edit.insert_rows(sheet, at, count=1, span=None)`, `delete_rows`, `insert_columns`,
+  `delete_columns` (`span` for cells shifted across part of the sheet), `Edit.rename_sheet(sheet,
+  new)` and `Edit.delete_sheet(sheet, order)`; `refusal` says why Excel makes no such edit on a
+  sheet, `effective_edit` gives the edit as made on a sheet with tables and the cells it sets, and
+  `edit_sheet`, `edit_workbook`, `edit_table` and `move` give each part's or formula's new text.
+  Drawings, charts, notes, threaded comments and pivot tables are not edited by it yet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
@@ -31,8 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   columns and cells are inserted or deleted and sheets are renamed or deleted, in formulas, shared
   and array formulas, defined names, conditional formats, validation, tables, chart series,
   hyperlinks and drawing anchors, with the edits it refuses or silently skips. Structural edits
-  are computed internally from it, references and a workbook's parts moved as Excel moves them,
-  and are not yet public (`tests/test_structure_edits.py`, `tests/test_structure.py`).
+  are computed from it, references and a workbook's parts moved as Excel moves them
+  (`xlrecalc.structure`, `tests/test_structure_edits.py`, `tests/test_structure.py`).
 - The `structure_formats` capture (94 rows, Excel for Mac): conditional formats and validation
   under structural edits, in the forms `structure_edits` leaves out: rules over several ranges,
   x14 halves on the edited sheet, mixed references, a rule on another sheet reading the edited one

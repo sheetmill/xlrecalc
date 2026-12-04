@@ -1,0 +1,162 @@
+"""``xlrecalc.structure``: the public structural edits.
+
+The private layer is compared with Excel's copies in ``tests/test_structure.py`` and its
+siblings. Here: every captured edit, made through the public constructors, is the edit those
+tests apply, and each public function gives the private function's bytes for it on the captured
+base, so the public layer gives what the captures hold.
+"""
+
+from __future__ import annotations
+
+import re
+import zipfile
+from pathlib import Path
+
+import pytest
+from capture.structure_probe import EDITS, SHEETS, _rels
+
+from tests.test_mover import to_edit
+from tests.test_structure import _as_excel_writes, _sheet_parts
+from xlrecalc import _structure, structure
+from xlrecalc.structure import Edit
+
+
+def _col(letters: str) -> int:
+    n = 0
+    for ch in letters:
+        n = n * 26 + ord(ch) - 64
+    return n
+
+
+def public(op: str, sheet: str, target: str) -> Edit:
+    """The probe's edit through the public constructors."""
+    if op == "rename":
+        return Edit.rename_sheet(sheet, target)
+    if op == "delete_sheet":
+        return Edit.delete_sheet(sheet, SHEETS)
+    insert = op.startswith("insert")
+    if m := re.fullmatch(r"(\d+):(\d+)", target):
+        a, b = int(m[1]), int(m[2])
+        make = Edit.insert_rows if insert else Edit.delete_rows
+        return make(sheet, a, b - a + 1)
+    if m := re.fullmatch(r"([A-Z]+):([A-Z]+)", target):
+        a, b = _col(m[1]), _col(m[2])
+        make = Edit.insert_columns if insert else Edit.delete_columns
+        return make(sheet, a, b - a + 1)
+    m = re.fullmatch(r"([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?", target)
+    assert m, target
+    c1, r1 = _col(m[1]), int(m[2])
+    c2, r2 = (_col(m[3]), int(m[4])) if m[3] else (c1, r1)
+    if op in ("insert_down", "delete_up"):
+        make = Edit.insert_rows if insert else Edit.delete_rows
+        return make(sheet, r1, r2 - r1 + 1, span=(c1, c2))
+    make = Edit.insert_columns if insert else Edit.delete_columns
+    return make(sheet, c1, c2 - c1 + 1, span=(r1, r2))
+
+
+CAPTURED = [e for e in EDITS if e.op != "none"]
+
+
+@pytest.mark.parametrize("edit", CAPTURED, ids=lambda e: e.id)
+def test_the_constructors_make_the_captured_edits(edit):
+    assert public(edit.op, edit.sheet, edit.target)._edit == to_edit(
+        edit.op, edit.sheet, edit.target
+    )
+
+
+@pytest.fixture(scope="module")
+def parts(tmp_path_factory) -> tuple[dict[str, bytes], dict[str, str]]:
+    pytest.importorskip("openpyxl")  # the captured base is built with it
+    from capture.structure_probe import build
+
+    path: Path = tmp_path_factory.mktemp("structure_api") / "base.xlsx"
+    build(path)
+    _as_excel_writes(path)
+    with zipfile.ZipFile(path) as z:
+        return {n: z.read(n) for n in z.namelist()}, _sheet_parts(path)
+
+
+@pytest.mark.parametrize("edit", CAPTURED, ids=lambda e: e.id)
+def test_each_function_gives_the_private_layers_bytes(edit, parts):
+    all_parts, sheets = parts
+    made_public = public(edit.op, edit.sheet, edit.target)
+    private = to_edit(edit.op, edit.sheet, edit.target)
+    edited = sheets[edit.sheet]
+    related = list(_rels(all_parts, edited).values())
+    tables = [all_parts[p] for p in related if "/tables/" in p]
+    pivots = [all_parts[p] for p in related if "/pivotTables/" in p]
+    assert structure.refusal(made_public, all_parts[edited], tables, pivots) == (
+        _structure.refusal(private, all_parts[edited], tables, pivots)
+    )
+    made, cells = structure.effective_edit(made_public, tables)
+    made_private, cells_private = _structure.effective_edit(private, tables)
+    assert made._edit == made_private
+    assert cells == cells_private
+    for name, part in sheets.items():
+        here = name == edit.sheet
+        assert structure.edit_sheet(
+            all_parts[part], made, sheet=name, edited=here, cells=cells if here else None
+        ) == _structure.edit_sheet(
+            all_parts[part], made_private, sheet=name, edited=here,
+            cells=cells_private if here else None,
+        )  # fmt: skip
+    for table in tables:
+        assert structure.edit_table(table, made) == _structure.edit_table(table, made_private)
+    workbook = all_parts["xl/workbook.xml"]
+    assert structure.edit_workbook(workbook, made) == _structure.edit_workbook(
+        workbook, made_private
+    )
+    assert structure.move("S!B7+C8", made, host="T") == _structure.move(
+        "S!B7+C8", made_private, host="T"
+    )
+
+
+def test_an_edit_is_made_only_by_its_constructors():
+    with pytest.raises(TypeError, match="constructors"):
+        Edit()
+    edit = Edit.insert_rows("Data", 8, 2)
+    with pytest.raises(AttributeError):
+        edit.count = 3  # type: ignore[attr-defined]
+    with pytest.raises(AttributeError):
+        edit.kind  # type: ignore[attr-defined]  # noqa: B018
+    assert edit == Edit.insert_rows("Data", 8, 2)
+    assert hash(edit) == hash(Edit.insert_rows("Data", 8, 2))
+    assert edit != Edit.delete_rows("Data", 8, 2)
+    assert repr(edit) == "Edit.insert_rows('Data', 8, 2)"
+    assert repr(Edit.delete_columns("Data", 3, span=(2, 4))) == (
+        "Edit.delete_columns('Data', 3, 1, span=(2, 4))"
+    )
+    assert repr(Edit.rename_sheet("Data", "Sales")) == "Edit.rename_sheet('Data', 'Sales')"
+    assert repr(Edit.delete_sheet("b", ["a", "B"])) == "Edit.delete_sheet('b', ['a', 'B'])"
+
+
+@pytest.mark.parametrize(
+    "make",
+    [
+        lambda: Edit.insert_rows("Data", 0),
+        lambda: Edit.insert_rows("Data", 1, 0),
+        lambda: Edit.delete_rows("Data", 1048576, 2),
+        lambda: Edit.insert_columns("Data", 16385),
+        lambda: Edit.insert_rows("Data", 1, span=(3, 2)),
+        lambda: Edit.insert_columns("Data", 1, span=(1, 1048577)),
+        lambda: Edit.insert_rows("Data", True),
+        lambda: Edit.insert_rows("", 1),
+        lambda: Edit.rename_sheet("Data", ""),
+        lambda: Edit.delete_sheet("Gone", ["Data"]),
+    ],
+)
+def test_an_edit_outside_the_sheet_is_refused(make):
+    with pytest.raises(ValueError, match=r"outside|span|name|among"):
+        make()
+
+
+def test_the_xml_is_given_by_position():
+    edit = Edit.rename_sheet("Data", "Sales")
+    with pytest.raises(TypeError):
+        structure.edit_workbook(xml=b"<workbook/>", edit=edit)  # type: ignore[call-arg]
+
+
+def test_it_is_public():
+    assert set(structure.__all__) == {
+        "Edit", "edit_sheet", "edit_table", "edit_workbook", "effective_edit", "move", "refusal",
+    }  # fmt: skip

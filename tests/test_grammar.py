@@ -1,8 +1,8 @@
 """The formula grammar (``xlrecalc._grammar``) and the structure layer stand apart from the engine.
 
 The grammar's modules import only the standard library and each other, and the structure layer
-(``xlrecalc._structure``) only those, so that both can leave the package as a whole; what the
-engine knows comes in as arguments.
+(``xlrecalc._structure``, and the public ``xlrecalc.structure`` over it) only those, so that they
+can leave the package as a whole; what the engine knows comes in as arguments.
 """
 
 from __future__ import annotations
@@ -11,6 +11,8 @@ import ast
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 from xlrecalc._grammar._tokens import ERROR_TEXTS
 from xlrecalc._values import USUAL
@@ -41,13 +43,17 @@ def test_the_grammar_imports_only_the_standard_library_and_itself():
             ), f"{path.name} imports {name}"
 
 
-def test_the_structure_layer_imports_only_the_standard_library_and_the_grammar():
-    # xlrecalc._structure stands apart from the engine too, so that it can leave with the grammar
-    path = GRAMMAR.parent / "_structure.py"
+@pytest.mark.parametrize("module", ["_structure", "structure"])
+def test_the_structure_layer_imports_only_the_standard_library_and_the_grammar(module):
+    # xlrecalc._structure and the public xlrecalc.structure stand apart from the engine too, so
+    # that they can leave with the grammar
+    path = GRAMMAR.parent / f"{module}.py"
     for name in _imports(path):
         top = name.split(".")[0]
-        assert name.startswith("xlrecalc._grammar") or (
-            top in sys.stdlib_module_names or top == "__future__"
+        assert (
+            name in ("xlrecalc", "xlrecalc._structure")
+            or name.startswith("xlrecalc._grammar")
+            or (top in sys.stdlib_module_names or top == "__future__")
         ), f"{path.name} imports {name}"
 
 
@@ -68,6 +74,8 @@ parser = importlib.import_module("xlrecalc._grammar._parser")
 parser.parse("SUM(Sheet2!A1:B2)+#N/A")
 structure = importlib.import_module("xlrecalc._structure")
 structure.edit_sheet(b"<worksheet/>", structure.Edit("rows", "S", 2, 1), sheet="S", edited=True)
+public = importlib.import_module("xlrecalc.structure")
+public.edit_sheet(b"<worksheet/>", public.Edit.insert_rows("S", 2), sheet="S", edited=True)
 print(fileform.file_form("=ifna(a1,1.50)", known={{"IFNA"}}, number=lambda t: t.rstrip("0")))
 print(sorted(m for m in sys.modules if m.split(".")[0] in ("xlrecalc", "xlio", "xlformat")))
 """
@@ -75,5 +83,5 @@ print(sorted(m for m in sys.modules if m.split(".")[0] in ("xlrecalc", "xlio", "
     assert out.returncode == 0, out.stderr
     printed, loaded = out.stdout.splitlines()
     assert printed == "_xlfn.IFNA(A1,1.5)"
-    apart = ("xlrecalc", "xlrecalc._structure")
+    apart = ("xlrecalc", "xlrecalc._structure", "xlrecalc.structure")
     assert all(m in apart or m.startswith("xlrecalc._grammar") for m in eval(loaded))

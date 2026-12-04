@@ -36,5 +36,6 @@ quirks
 glossary
 capturing
 api
+structure
 changelog
 ```
