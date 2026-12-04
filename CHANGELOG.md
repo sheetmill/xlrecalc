@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   array formulas fill, the cells to mark for Excel's recalculation), in `xlio`'s public types,
   for an editor that writes the file itself. Written through `xlio.patch` they give the file
   `save` gives, part by part.
+- Windows twins of the `formula_bar` and `formula_bar_ranges` captures (3,758 and 408 rows,
+  `capture/formula_bar_probe.py`): the same typed formulas set through `Range.Formula2` on Excel for
+  Windows. Every formula is refused or taken as on the Mac, so the argument-count refusal holds on
+  both platforms; the 11 formulas longer than 255 characters, which the Mac capture could not
+  set, are taken, with the text `file_formula` gives.
 - The `structure_edits` capture (3,981 rows, Excel for Mac): how Excel moves references when rows,
   columns and cells are inserted or deleted and sheets are renamed or deleted, in formulas, shared
   and array formulas, defined names, conditional formats, validation, tables, chart series,

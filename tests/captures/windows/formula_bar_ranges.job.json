@@ -1,0 +1,4116 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261203-221030-formula-bar-ranges",
+  "package": "xlrecalc",
+  "purpose": "probe formula_bar_ranges: each formula of the Mac capture set through Formula2, saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "formula_bar_ranges.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "set_text",
+          "id": "r0",
+          "range": "Sheet1!K1",
+          "text": [
+            [
+              "=AREAS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r1",
+          "range": "Sheet1!K3",
+          "text": [
+            [
+              "=AREAS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r2",
+          "range": "Sheet1!K5",
+          "text": [
+            [
+              "=AREAS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r3",
+          "range": "Sheet1!K7",
+          "text": [
+            [
+              "=AREAS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r4",
+          "range": "Sheet1!K9",
+          "text": [
+            [
+              "=AREAS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r5",
+          "range": "Sheet1!K11",
+          "text": [
+            [
+              "=AREAS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r6",
+          "range": "Sheet1!K13",
+          "text": [
+            [
+              "=AREAS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r7",
+          "range": "Sheet1!K15",
+          "text": [
+            [
+              "=AREAS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r8",
+          "range": "Sheet1!K17",
+          "text": [
+            [
+              "=AREAS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r9",
+          "range": "Sheet1!K19",
+          "text": [
+            [
+              "=AREAS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r10",
+          "range": "Sheet1!K21",
+          "text": [
+            [
+              "=AREAS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r11",
+          "range": "Sheet1!K23",
+          "text": [
+            [
+              "=AREAS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r12",
+          "range": "Sheet1!K25",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r13",
+          "range": "Sheet1!K27",
+          "text": [
+            [
+              "=AVERAGEIF(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r14",
+          "range": "Sheet1!K29",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r15",
+          "range": "Sheet1!K31",
+          "text": [
+            [
+              "=AVERAGEIF(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r16",
+          "range": "Sheet1!K33",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r17",
+          "range": "Sheet1!K35",
+          "text": [
+            [
+              "=AVERAGEIF(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r18",
+          "range": "Sheet1!K37",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r19",
+          "range": "Sheet1!K39",
+          "text": [
+            [
+              "=AVERAGEIF(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r20",
+          "range": "Sheet1!K41",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r21",
+          "range": "Sheet1!K43",
+          "text": [
+            [
+              "=AVERAGEIF(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r22",
+          "range": "Sheet1!K45",
+          "text": [
+            [
+              "=AVERAGEIF(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r23",
+          "range": "Sheet1!K47",
+          "text": [
+            [
+              "=AVERAGEIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r24",
+          "range": "Sheet1!K49",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r25",
+          "range": "Sheet1!K51",
+          "text": [
+            [
+              "=AVERAGEIFS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r26",
+          "range": "Sheet1!K53",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r27",
+          "range": "Sheet1!K55",
+          "text": [
+            [
+              "=AVERAGEIFS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r28",
+          "range": "Sheet1!K57",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r29",
+          "range": "Sheet1!K59",
+          "text": [
+            [
+              "=AVERAGEIFS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r30",
+          "range": "Sheet1!K61",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r31",
+          "range": "Sheet1!K63",
+          "text": [
+            [
+              "=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r32",
+          "range": "Sheet1!K65",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r33",
+          "range": "Sheet1!K67",
+          "text": [
+            [
+              "=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r34",
+          "range": "Sheet1!K69",
+          "text": [
+            [
+              "=AVERAGEIFS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r35",
+          "range": "Sheet1!K71",
+          "text": [
+            [
+              "=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r36",
+          "range": "Sheet1!K73",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r37",
+          "range": "Sheet1!K75",
+          "text": [
+            [
+              "=COUNTBLANK(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r38",
+          "range": "Sheet1!K77",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r39",
+          "range": "Sheet1!K79",
+          "text": [
+            [
+              "=COUNTBLANK(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r40",
+          "range": "Sheet1!K81",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r41",
+          "range": "Sheet1!K83",
+          "text": [
+            [
+              "=COUNTBLANK(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r42",
+          "range": "Sheet1!K85",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r43",
+          "range": "Sheet1!K87",
+          "text": [
+            [
+              "=COUNTBLANK(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r44",
+          "range": "Sheet1!K89",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r45",
+          "range": "Sheet1!K91",
+          "text": [
+            [
+              "=COUNTBLANK(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r46",
+          "range": "Sheet1!K93",
+          "text": [
+            [
+              "=COUNTBLANK(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r47",
+          "range": "Sheet1!K95",
+          "text": [
+            [
+              "=COUNTBLANK(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r48",
+          "range": "Sheet1!K97",
+          "text": [
+            [
+              "=COUNTIF(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r49",
+          "range": "Sheet1!K99",
+          "text": [
+            [
+              "=COUNTIF(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r50",
+          "range": "Sheet1!K101",
+          "text": [
+            [
+              "=COUNTIF(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r51",
+          "range": "Sheet1!K103",
+          "text": [
+            [
+              "=COUNTIF(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r52",
+          "range": "Sheet1!K105",
+          "text": [
+            [
+              "=COUNTIF(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r53",
+          "range": "Sheet1!K107",
+          "text": [
+            [
+              "=COUNTIF(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r54",
+          "range": "Sheet1!K109",
+          "text": [
+            [
+              "=COUNTIF(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r55",
+          "range": "Sheet1!K111",
+          "text": [
+            [
+              "=COUNTIF(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r56",
+          "range": "Sheet1!K113",
+          "text": [
+            [
+              "=COUNTIF(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r57",
+          "range": "Sheet1!K115",
+          "text": [
+            [
+              "=COUNTIF(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r58",
+          "range": "Sheet1!K117",
+          "text": [
+            [
+              "=COUNTIF(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r59",
+          "range": "Sheet1!K119",
+          "text": [
+            [
+              "=COUNTIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r60",
+          "range": "Sheet1!K121",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r61",
+          "range": "Sheet1!K123",
+          "text": [
+            [
+              "=COUNTIFS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r62",
+          "range": "Sheet1!K125",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r63",
+          "range": "Sheet1!K127",
+          "text": [
+            [
+              "=COUNTIFS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r64",
+          "range": "Sheet1!K129",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r65",
+          "range": "Sheet1!K131",
+          "text": [
+            [
+              "=COUNTIFS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r66",
+          "range": "Sheet1!K133",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r67",
+          "range": "Sheet1!K135",
+          "text": [
+            [
+              "=COUNTIFS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r68",
+          "range": "Sheet1!K137",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r69",
+          "range": "Sheet1!K139",
+          "text": [
+            [
+              "=COUNTIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r70",
+          "range": "Sheet1!K141",
+          "text": [
+            [
+              "=COUNTIFS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r71",
+          "range": "Sheet1!K143",
+          "text": [
+            [
+              "=COUNTIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r72",
+          "range": "Sheet1!K145",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r73",
+          "range": "Sheet1!K147",
+          "text": [
+            [
+              "=DAVERAGE(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r74",
+          "range": "Sheet1!K149",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r75",
+          "range": "Sheet1!K151",
+          "text": [
+            [
+              "=DAVERAGE(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r76",
+          "range": "Sheet1!K153",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r77",
+          "range": "Sheet1!K155",
+          "text": [
+            [
+              "=DAVERAGE(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r78",
+          "range": "Sheet1!K157",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r79",
+          "range": "Sheet1!K159",
+          "text": [
+            [
+              "=DAVERAGE(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r80",
+          "range": "Sheet1!K161",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r81",
+          "range": "Sheet1!K163",
+          "text": [
+            [
+              "=DAVERAGE(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r82",
+          "range": "Sheet1!K165",
+          "text": [
+            [
+              "=DAVERAGE(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r83",
+          "range": "Sheet1!K167",
+          "text": [
+            [
+              "=DAVERAGE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r84",
+          "range": "Sheet1!K169",
+          "text": [
+            [
+              "=DCOUNT(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r85",
+          "range": "Sheet1!K171",
+          "text": [
+            [
+              "=DCOUNT(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r86",
+          "range": "Sheet1!K173",
+          "text": [
+            [
+              "=DCOUNT(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r87",
+          "range": "Sheet1!K175",
+          "text": [
+            [
+              "=DCOUNT(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r88",
+          "range": "Sheet1!K177",
+          "text": [
+            [
+              "=DCOUNT(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r89",
+          "range": "Sheet1!K179",
+          "text": [
+            [
+              "=DCOUNT(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r90",
+          "range": "Sheet1!K181",
+          "text": [
+            [
+              "=DCOUNT(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r91",
+          "range": "Sheet1!K183",
+          "text": [
+            [
+              "=DCOUNT(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r92",
+          "range": "Sheet1!K185",
+          "text": [
+            [
+              "=DCOUNT(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r93",
+          "range": "Sheet1!K187",
+          "text": [
+            [
+              "=DCOUNT(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r94",
+          "range": "Sheet1!K189",
+          "text": [
+            [
+              "=DCOUNT(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r95",
+          "range": "Sheet1!K191",
+          "text": [
+            [
+              "=DCOUNT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r96",
+          "range": "Sheet1!K193",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r97",
+          "range": "Sheet1!K195",
+          "text": [
+            [
+              "=DCOUNTA(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r98",
+          "range": "Sheet1!K197",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r99",
+          "range": "Sheet1!K199",
+          "text": [
+            [
+              "=DCOUNTA(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r100",
+          "range": "Sheet1!K201",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r101",
+          "range": "Sheet1!K203",
+          "text": [
+            [
+              "=DCOUNTA(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r102",
+          "range": "Sheet1!K205",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r103",
+          "range": "Sheet1!K207",
+          "text": [
+            [
+              "=DCOUNTA(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r104",
+          "range": "Sheet1!K209",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r105",
+          "range": "Sheet1!K211",
+          "text": [
+            [
+              "=DCOUNTA(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r106",
+          "range": "Sheet1!K213",
+          "text": [
+            [
+              "=DCOUNTA(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r107",
+          "range": "Sheet1!K215",
+          "text": [
+            [
+              "=DCOUNTA(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r108",
+          "range": "Sheet1!K217",
+          "text": [
+            [
+              "=DGET(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r109",
+          "range": "Sheet1!K219",
+          "text": [
+            [
+              "=DGET(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r110",
+          "range": "Sheet1!K221",
+          "text": [
+            [
+              "=DGET(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r111",
+          "range": "Sheet1!K223",
+          "text": [
+            [
+              "=DGET(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r112",
+          "range": "Sheet1!K225",
+          "text": [
+            [
+              "=DGET(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r113",
+          "range": "Sheet1!K227",
+          "text": [
+            [
+              "=DGET(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r114",
+          "range": "Sheet1!K229",
+          "text": [
+            [
+              "=DGET(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r115",
+          "range": "Sheet1!K231",
+          "text": [
+            [
+              "=DGET(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r116",
+          "range": "Sheet1!K233",
+          "text": [
+            [
+              "=DGET(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r117",
+          "range": "Sheet1!K235",
+          "text": [
+            [
+              "=DGET(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r118",
+          "range": "Sheet1!K237",
+          "text": [
+            [
+              "=DGET(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r119",
+          "range": "Sheet1!K239",
+          "text": [
+            [
+              "=DGET(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r120",
+          "range": "Sheet1!K241",
+          "text": [
+            [
+              "=DMAX(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r121",
+          "range": "Sheet1!K243",
+          "text": [
+            [
+              "=DMAX(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r122",
+          "range": "Sheet1!K245",
+          "text": [
+            [
+              "=DMAX(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r123",
+          "range": "Sheet1!K247",
+          "text": [
+            [
+              "=DMAX(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r124",
+          "range": "Sheet1!K249",
+          "text": [
+            [
+              "=DMAX(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r125",
+          "range": "Sheet1!K251",
+          "text": [
+            [
+              "=DMAX(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r126",
+          "range": "Sheet1!K253",
+          "text": [
+            [
+              "=DMAX(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r127",
+          "range": "Sheet1!K255",
+          "text": [
+            [
+              "=DMAX(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r128",
+          "range": "Sheet1!K257",
+          "text": [
+            [
+              "=DMAX(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r129",
+          "range": "Sheet1!K259",
+          "text": [
+            [
+              "=DMAX(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r130",
+          "range": "Sheet1!K261",
+          "text": [
+            [
+              "=DMAX(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r131",
+          "range": "Sheet1!K263",
+          "text": [
+            [
+              "=DMAX(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r132",
+          "range": "Sheet1!K265",
+          "text": [
+            [
+              "=DMIN(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r133",
+          "range": "Sheet1!K267",
+          "text": [
+            [
+              "=DMIN(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r134",
+          "range": "Sheet1!K269",
+          "text": [
+            [
+              "=DMIN(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r135",
+          "range": "Sheet1!K271",
+          "text": [
+            [
+              "=DMIN(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r136",
+          "range": "Sheet1!K273",
+          "text": [
+            [
+              "=DMIN(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r137",
+          "range": "Sheet1!K275",
+          "text": [
+            [
+              "=DMIN(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r138",
+          "range": "Sheet1!K277",
+          "text": [
+            [
+              "=DMIN(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r139",
+          "range": "Sheet1!K279",
+          "text": [
+            [
+              "=DMIN(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r140",
+          "range": "Sheet1!K281",
+          "text": [
+            [
+              "=DMIN(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r141",
+          "range": "Sheet1!K283",
+          "text": [
+            [
+              "=DMIN(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r142",
+          "range": "Sheet1!K285",
+          "text": [
+            [
+              "=DMIN(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r143",
+          "range": "Sheet1!K287",
+          "text": [
+            [
+              "=DMIN(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r144",
+          "range": "Sheet1!K289",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r145",
+          "range": "Sheet1!K291",
+          "text": [
+            [
+              "=DPRODUCT(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r146",
+          "range": "Sheet1!K293",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r147",
+          "range": "Sheet1!K295",
+          "text": [
+            [
+              "=DPRODUCT(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r148",
+          "range": "Sheet1!K297",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r149",
+          "range": "Sheet1!K299",
+          "text": [
+            [
+              "=DPRODUCT(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r150",
+          "range": "Sheet1!K301",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r151",
+          "range": "Sheet1!K303",
+          "text": [
+            [
+              "=DPRODUCT(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r152",
+          "range": "Sheet1!K305",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r153",
+          "range": "Sheet1!K307",
+          "text": [
+            [
+              "=DPRODUCT(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r154",
+          "range": "Sheet1!K309",
+          "text": [
+            [
+              "=DPRODUCT(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r155",
+          "range": "Sheet1!K311",
+          "text": [
+            [
+              "=DPRODUCT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r156",
+          "range": "Sheet1!K313",
+          "text": [
+            [
+              "=DSTDEV(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r157",
+          "range": "Sheet1!K315",
+          "text": [
+            [
+              "=DSTDEV(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r158",
+          "range": "Sheet1!K317",
+          "text": [
+            [
+              "=DSTDEV(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r159",
+          "range": "Sheet1!K319",
+          "text": [
+            [
+              "=DSTDEV(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r160",
+          "range": "Sheet1!K321",
+          "text": [
+            [
+              "=DSTDEV(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r161",
+          "range": "Sheet1!K323",
+          "text": [
+            [
+              "=DSTDEV(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r162",
+          "range": "Sheet1!K325",
+          "text": [
+            [
+              "=DSTDEV(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r163",
+          "range": "Sheet1!K327",
+          "text": [
+            [
+              "=DSTDEV(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r164",
+          "range": "Sheet1!K329",
+          "text": [
+            [
+              "=DSTDEV(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r165",
+          "range": "Sheet1!K331",
+          "text": [
+            [
+              "=DSTDEV(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r166",
+          "range": "Sheet1!K333",
+          "text": [
+            [
+              "=DSTDEV(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r167",
+          "range": "Sheet1!K335",
+          "text": [
+            [
+              "=DSTDEV(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r168",
+          "range": "Sheet1!K337",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r169",
+          "range": "Sheet1!K339",
+          "text": [
+            [
+              "=DSTDEVP(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r170",
+          "range": "Sheet1!K341",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r171",
+          "range": "Sheet1!K343",
+          "text": [
+            [
+              "=DSTDEVP(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r172",
+          "range": "Sheet1!K345",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r173",
+          "range": "Sheet1!K347",
+          "text": [
+            [
+              "=DSTDEVP(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r174",
+          "range": "Sheet1!K349",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r175",
+          "range": "Sheet1!K351",
+          "text": [
+            [
+              "=DSTDEVP(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r176",
+          "range": "Sheet1!K353",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r177",
+          "range": "Sheet1!K355",
+          "text": [
+            [
+              "=DSTDEVP(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r178",
+          "range": "Sheet1!K357",
+          "text": [
+            [
+              "=DSTDEVP(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r179",
+          "range": "Sheet1!K359",
+          "text": [
+            [
+              "=DSTDEVP(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r180",
+          "range": "Sheet1!K361",
+          "text": [
+            [
+              "=DSUM(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r181",
+          "range": "Sheet1!K363",
+          "text": [
+            [
+              "=DSUM(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r182",
+          "range": "Sheet1!K365",
+          "text": [
+            [
+              "=DSUM(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r183",
+          "range": "Sheet1!K367",
+          "text": [
+            [
+              "=DSUM(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r184",
+          "range": "Sheet1!K369",
+          "text": [
+            [
+              "=DSUM(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r185",
+          "range": "Sheet1!K371",
+          "text": [
+            [
+              "=DSUM(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r186",
+          "range": "Sheet1!K373",
+          "text": [
+            [
+              "=DSUM(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r187",
+          "range": "Sheet1!K375",
+          "text": [
+            [
+              "=DSUM(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r188",
+          "range": "Sheet1!K377",
+          "text": [
+            [
+              "=DSUM(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r189",
+          "range": "Sheet1!K379",
+          "text": [
+            [
+              "=DSUM(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r190",
+          "range": "Sheet1!K381",
+          "text": [
+            [
+              "=DSUM(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r191",
+          "range": "Sheet1!K383",
+          "text": [
+            [
+              "=DSUM(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r192",
+          "range": "Sheet1!K385",
+          "text": [
+            [
+              "=DVAR(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r193",
+          "range": "Sheet1!K387",
+          "text": [
+            [
+              "=DVAR(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r194",
+          "range": "Sheet1!K389",
+          "text": [
+            [
+              "=DVAR(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r195",
+          "range": "Sheet1!K391",
+          "text": [
+            [
+              "=DVAR(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r196",
+          "range": "Sheet1!K393",
+          "text": [
+            [
+              "=DVAR(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r197",
+          "range": "Sheet1!K395",
+          "text": [
+            [
+              "=DVAR(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r198",
+          "range": "Sheet1!K397",
+          "text": [
+            [
+              "=DVAR(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r199",
+          "range": "Sheet1!K399",
+          "text": [
+            [
+              "=DVAR(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r200",
+          "range": "Sheet1!K401",
+          "text": [
+            [
+              "=DVAR(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r201",
+          "range": "Sheet1!K403",
+          "text": [
+            [
+              "=DVAR(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r202",
+          "range": "Sheet1!K405",
+          "text": [
+            [
+              "=DVAR(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r203",
+          "range": "Sheet1!K407",
+          "text": [
+            [
+              "=DVAR(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r204",
+          "range": "Sheet1!K409",
+          "text": [
+            [
+              "=DVARP(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r205",
+          "range": "Sheet1!K411",
+          "text": [
+            [
+              "=DVARP(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r206",
+          "range": "Sheet1!K413",
+          "text": [
+            [
+              "=DVARP(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r207",
+          "range": "Sheet1!K415",
+          "text": [
+            [
+              "=DVARP(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r208",
+          "range": "Sheet1!K417",
+          "text": [
+            [
+              "=DVARP(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r209",
+          "range": "Sheet1!K419",
+          "text": [
+            [
+              "=DVARP(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r210",
+          "range": "Sheet1!K421",
+          "text": [
+            [
+              "=DVARP(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r211",
+          "range": "Sheet1!K423",
+          "text": [
+            [
+              "=DVARP(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r212",
+          "range": "Sheet1!K425",
+          "text": [
+            [
+              "=DVARP(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r213",
+          "range": "Sheet1!K427",
+          "text": [
+            [
+              "=DVARP(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r214",
+          "range": "Sheet1!K429",
+          "text": [
+            [
+              "=DVARP(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r215",
+          "range": "Sheet1!K431",
+          "text": [
+            [
+              "=DVARP(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r216",
+          "range": "Sheet1!K433",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r217",
+          "range": "Sheet1!K435",
+          "text": [
+            [
+              "=FORMULATEXT(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r218",
+          "range": "Sheet1!K437",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r219",
+          "range": "Sheet1!K439",
+          "text": [
+            [
+              "=FORMULATEXT(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r220",
+          "range": "Sheet1!K441",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r221",
+          "range": "Sheet1!K443",
+          "text": [
+            [
+              "=FORMULATEXT(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r222",
+          "range": "Sheet1!K445",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r223",
+          "range": "Sheet1!K447",
+          "text": [
+            [
+              "=FORMULATEXT(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r224",
+          "range": "Sheet1!K449",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r225",
+          "range": "Sheet1!K451",
+          "text": [
+            [
+              "=FORMULATEXT(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r226",
+          "range": "Sheet1!K453",
+          "text": [
+            [
+              "=FORMULATEXT(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r227",
+          "range": "Sheet1!K455",
+          "text": [
+            [
+              "=FORMULATEXT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r228",
+          "range": "Sheet1!K457",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r229",
+          "range": "Sheet1!K459",
+          "text": [
+            [
+              "=ISFORMULA(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r230",
+          "range": "Sheet1!K461",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r231",
+          "range": "Sheet1!K463",
+          "text": [
+            [
+              "=ISFORMULA(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r232",
+          "range": "Sheet1!K465",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r233",
+          "range": "Sheet1!K467",
+          "text": [
+            [
+              "=ISFORMULA(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r234",
+          "range": "Sheet1!K469",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r235",
+          "range": "Sheet1!K471",
+          "text": [
+            [
+              "=ISFORMULA(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r236",
+          "range": "Sheet1!K473",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r237",
+          "range": "Sheet1!K475",
+          "text": [
+            [
+              "=ISFORMULA(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r238",
+          "range": "Sheet1!K477",
+          "text": [
+            [
+              "=ISFORMULA(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r239",
+          "range": "Sheet1!K479",
+          "text": [
+            [
+              "=ISFORMULA(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r240",
+          "range": "Sheet1!K481",
+          "text": [
+            [
+              "=MAXIFS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r241",
+          "range": "Sheet1!K483",
+          "text": [
+            [
+              "=MAXIFS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r242",
+          "range": "Sheet1!K485",
+          "text": [
+            [
+              "=MAXIFS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r243",
+          "range": "Sheet1!K487",
+          "text": [
+            [
+              "=MAXIFS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r244",
+          "range": "Sheet1!K489",
+          "text": [
+            [
+              "=MAXIFS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r245",
+          "range": "Sheet1!K491",
+          "text": [
+            [
+              "=MAXIFS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r246",
+          "range": "Sheet1!K493",
+          "text": [
+            [
+              "=MAXIFS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r247",
+          "range": "Sheet1!K495",
+          "text": [
+            [
+              "=MAXIFS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r248",
+          "range": "Sheet1!K497",
+          "text": [
+            [
+              "=MAXIFS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r249",
+          "range": "Sheet1!K499",
+          "text": [
+            [
+              "=MAXIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r250",
+          "range": "Sheet1!K501",
+          "text": [
+            [
+              "=MAXIFS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r251",
+          "range": "Sheet1!K503",
+          "text": [
+            [
+              "=MAXIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r252",
+          "range": "Sheet1!K505",
+          "text": [
+            [
+              "=MINIFS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r253",
+          "range": "Sheet1!K507",
+          "text": [
+            [
+              "=MINIFS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r254",
+          "range": "Sheet1!K509",
+          "text": [
+            [
+              "=MINIFS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r255",
+          "range": "Sheet1!K511",
+          "text": [
+            [
+              "=MINIFS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r256",
+          "range": "Sheet1!K513",
+          "text": [
+            [
+              "=MINIFS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r257",
+          "range": "Sheet1!K515",
+          "text": [
+            [
+              "=MINIFS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r258",
+          "range": "Sheet1!K517",
+          "text": [
+            [
+              "=MINIFS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r259",
+          "range": "Sheet1!K519",
+          "text": [
+            [
+              "=MINIFS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r260",
+          "range": "Sheet1!K521",
+          "text": [
+            [
+              "=MINIFS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r261",
+          "range": "Sheet1!K523",
+          "text": [
+            [
+              "=MINIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r262",
+          "range": "Sheet1!K525",
+          "text": [
+            [
+              "=MINIFS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r263",
+          "range": "Sheet1!K527",
+          "text": [
+            [
+              "=MINIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r264",
+          "range": "Sheet1!K529",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r265",
+          "range": "Sheet1!K531",
+          "text": [
+            [
+              "=ODDFPRICE(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r266",
+          "range": "Sheet1!K533",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r267",
+          "range": "Sheet1!K535",
+          "text": [
+            [
+              "=ODDFPRICE(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r268",
+          "range": "Sheet1!K537",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r269",
+          "range": "Sheet1!K539",
+          "text": [
+            [
+              "=ODDFPRICE(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r270",
+          "range": "Sheet1!K541",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r271",
+          "range": "Sheet1!K543",
+          "text": [
+            [
+              "=ODDFPRICE(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r272",
+          "range": "Sheet1!K545",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r273",
+          "range": "Sheet1!K547",
+          "text": [
+            [
+              "=ODDFPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r274",
+          "range": "Sheet1!K549",
+          "text": [
+            [
+              "=ODDFPRICE(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r275",
+          "range": "Sheet1!K551",
+          "text": [
+            [
+              "=ODDFPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r276",
+          "range": "Sheet1!K553",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r277",
+          "range": "Sheet1!K555",
+          "text": [
+            [
+              "=ODDFYIELD(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r278",
+          "range": "Sheet1!K557",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r279",
+          "range": "Sheet1!K559",
+          "text": [
+            [
+              "=ODDFYIELD(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r280",
+          "range": "Sheet1!K561",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r281",
+          "range": "Sheet1!K563",
+          "text": [
+            [
+              "=ODDFYIELD(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r282",
+          "range": "Sheet1!K565",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r283",
+          "range": "Sheet1!K567",
+          "text": [
+            [
+              "=ODDFYIELD(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r284",
+          "range": "Sheet1!K569",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r285",
+          "range": "Sheet1!K571",
+          "text": [
+            [
+              "=ODDFYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r286",
+          "range": "Sheet1!K573",
+          "text": [
+            [
+              "=ODDFYIELD(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r287",
+          "range": "Sheet1!K575",
+          "text": [
+            [
+              "=ODDFYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r288",
+          "range": "Sheet1!K577",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r289",
+          "range": "Sheet1!K579",
+          "text": [
+            [
+              "=ODDLPRICE(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r290",
+          "range": "Sheet1!K581",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r291",
+          "range": "Sheet1!K583",
+          "text": [
+            [
+              "=ODDLPRICE(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r292",
+          "range": "Sheet1!K585",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r293",
+          "range": "Sheet1!K587",
+          "text": [
+            [
+              "=ODDLPRICE(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r294",
+          "range": "Sheet1!K589",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r295",
+          "range": "Sheet1!K591",
+          "text": [
+            [
+              "=ODDLPRICE(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r296",
+          "range": "Sheet1!K593",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r297",
+          "range": "Sheet1!K595",
+          "text": [
+            [
+              "=ODDLPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r298",
+          "range": "Sheet1!K597",
+          "text": [
+            [
+              "=ODDLPRICE(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r299",
+          "range": "Sheet1!K599",
+          "text": [
+            [
+              "=ODDLPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r300",
+          "range": "Sheet1!K601",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r301",
+          "range": "Sheet1!K603",
+          "text": [
+            [
+              "=ODDLYIELD(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r302",
+          "range": "Sheet1!K605",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r303",
+          "range": "Sheet1!K607",
+          "text": [
+            [
+              "=ODDLYIELD(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r304",
+          "range": "Sheet1!K609",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r305",
+          "range": "Sheet1!K611",
+          "text": [
+            [
+              "=ODDLYIELD(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r306",
+          "range": "Sheet1!K613",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r307",
+          "range": "Sheet1!K615",
+          "text": [
+            [
+              "=ODDLYIELD(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r308",
+          "range": "Sheet1!K617",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r309",
+          "range": "Sheet1!K619",
+          "text": [
+            [
+              "=ODDLYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r310",
+          "range": "Sheet1!K621",
+          "text": [
+            [
+              "=ODDLYIELD(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r311",
+          "range": "Sheet1!K623",
+          "text": [
+            [
+              "=ODDLYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r312",
+          "range": "Sheet1!K625",
+          "text": [
+            [
+              "=OFFSET(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r313",
+          "range": "Sheet1!K627",
+          "text": [
+            [
+              "=OFFSET(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r314",
+          "range": "Sheet1!K629",
+          "text": [
+            [
+              "=OFFSET(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r315",
+          "range": "Sheet1!K631",
+          "text": [
+            [
+              "=OFFSET(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r316",
+          "range": "Sheet1!K633",
+          "text": [
+            [
+              "=OFFSET(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r317",
+          "range": "Sheet1!K635",
+          "text": [
+            [
+              "=OFFSET(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r318",
+          "range": "Sheet1!K637",
+          "text": [
+            [
+              "=OFFSET(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r319",
+          "range": "Sheet1!K639",
+          "text": [
+            [
+              "=OFFSET(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r320",
+          "range": "Sheet1!K641",
+          "text": [
+            [
+              "=OFFSET(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r321",
+          "range": "Sheet1!K643",
+          "text": [
+            [
+              "=OFFSET(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r322",
+          "range": "Sheet1!K645",
+          "text": [
+            [
+              "=OFFSET(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r323",
+          "range": "Sheet1!K647",
+          "text": [
+            [
+              "=OFFSET(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r324",
+          "range": "Sheet1!K649",
+          "text": [
+            [
+              "=PHONETIC(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r325",
+          "range": "Sheet1!K651",
+          "text": [
+            [
+              "=PHONETIC(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r326",
+          "range": "Sheet1!K653",
+          "text": [
+            [
+              "=PHONETIC(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r327",
+          "range": "Sheet1!K655",
+          "text": [
+            [
+              "=PHONETIC(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r328",
+          "range": "Sheet1!K657",
+          "text": [
+            [
+              "=PHONETIC(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r329",
+          "range": "Sheet1!K659",
+          "text": [
+            [
+              "=PHONETIC(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r330",
+          "range": "Sheet1!K661",
+          "text": [
+            [
+              "=PHONETIC(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r331",
+          "range": "Sheet1!K663",
+          "text": [
+            [
+              "=PHONETIC(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r332",
+          "range": "Sheet1!K665",
+          "text": [
+            [
+              "=PHONETIC(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r333",
+          "range": "Sheet1!K667",
+          "text": [
+            [
+              "=PHONETIC(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r334",
+          "range": "Sheet1!K669",
+          "text": [
+            [
+              "=PHONETIC(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r335",
+          "range": "Sheet1!K671",
+          "text": [
+            [
+              "=PHONETIC(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r336",
+          "range": "Sheet1!K673",
+          "text": [
+            [
+              "=RANK(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r337",
+          "range": "Sheet1!K675",
+          "text": [
+            [
+              "=RANK(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r338",
+          "range": "Sheet1!K677",
+          "text": [
+            [
+              "=RANK(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r339",
+          "range": "Sheet1!K679",
+          "text": [
+            [
+              "=RANK(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r340",
+          "range": "Sheet1!K681",
+          "text": [
+            [
+              "=RANK(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r341",
+          "range": "Sheet1!K683",
+          "text": [
+            [
+              "=RANK(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r342",
+          "range": "Sheet1!K685",
+          "text": [
+            [
+              "=RANK(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r343",
+          "range": "Sheet1!K687",
+          "text": [
+            [
+              "=RANK(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r344",
+          "range": "Sheet1!K689",
+          "text": [
+            [
+              "=RANK(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r345",
+          "range": "Sheet1!K691",
+          "text": [
+            [
+              "=RANK(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r346",
+          "range": "Sheet1!K693",
+          "text": [
+            [
+              "=RANK(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r347",
+          "range": "Sheet1!K695",
+          "text": [
+            [
+              "=RANK(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r348",
+          "range": "Sheet1!K697",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r349",
+          "range": "Sheet1!K699",
+          "text": [
+            [
+              "=RANK.AVG(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r350",
+          "range": "Sheet1!K701",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r351",
+          "range": "Sheet1!K703",
+          "text": [
+            [
+              "=RANK.AVG(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r352",
+          "range": "Sheet1!K705",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r353",
+          "range": "Sheet1!K707",
+          "text": [
+            [
+              "=RANK.AVG(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r354",
+          "range": "Sheet1!K709",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r355",
+          "range": "Sheet1!K711",
+          "text": [
+            [
+              "=RANK.AVG(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r356",
+          "range": "Sheet1!K713",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r357",
+          "range": "Sheet1!K715",
+          "text": [
+            [
+              "=RANK.AVG(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r358",
+          "range": "Sheet1!K717",
+          "text": [
+            [
+              "=RANK.AVG(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r359",
+          "range": "Sheet1!K719",
+          "text": [
+            [
+              "=RANK.AVG(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r360",
+          "range": "Sheet1!K721",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r361",
+          "range": "Sheet1!K723",
+          "text": [
+            [
+              "=RANK.EQ(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r362",
+          "range": "Sheet1!K725",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r363",
+          "range": "Sheet1!K727",
+          "text": [
+            [
+              "=RANK.EQ(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r364",
+          "range": "Sheet1!K729",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r365",
+          "range": "Sheet1!K731",
+          "text": [
+            [
+              "=RANK.EQ(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r366",
+          "range": "Sheet1!K733",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r367",
+          "range": "Sheet1!K735",
+          "text": [
+            [
+              "=RANK.EQ(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r368",
+          "range": "Sheet1!K737",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r369",
+          "range": "Sheet1!K739",
+          "text": [
+            [
+              "=RANK.EQ(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r370",
+          "range": "Sheet1!K741",
+          "text": [
+            [
+              "=RANK.EQ(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r371",
+          "range": "Sheet1!K743",
+          "text": [
+            [
+              "=RANK.EQ(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r372",
+          "range": "Sheet1!K745",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r373",
+          "range": "Sheet1!K747",
+          "text": [
+            [
+              "=SUBTOTAL(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r374",
+          "range": "Sheet1!K749",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r375",
+          "range": "Sheet1!K751",
+          "text": [
+            [
+              "=SUBTOTAL(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r376",
+          "range": "Sheet1!K753",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r377",
+          "range": "Sheet1!K755",
+          "text": [
+            [
+              "=SUBTOTAL(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r378",
+          "range": "Sheet1!K757",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r379",
+          "range": "Sheet1!K759",
+          "text": [
+            [
+              "=SUBTOTAL(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r380",
+          "range": "Sheet1!K761",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r381",
+          "range": "Sheet1!K763",
+          "text": [
+            [
+              "=SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r382",
+          "range": "Sheet1!K765",
+          "text": [
+            [
+              "=SUBTOTAL(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r383",
+          "range": "Sheet1!K767",
+          "text": [
+            [
+              "=SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r384",
+          "range": "Sheet1!K769",
+          "text": [
+            [
+              "=SUMIF(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r385",
+          "range": "Sheet1!K771",
+          "text": [
+            [
+              "=SUMIF(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r386",
+          "range": "Sheet1!K773",
+          "text": [
+            [
+              "=SUMIF(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r387",
+          "range": "Sheet1!K775",
+          "text": [
+            [
+              "=SUMIF(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r388",
+          "range": "Sheet1!K777",
+          "text": [
+            [
+              "=SUMIF(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r389",
+          "range": "Sheet1!K779",
+          "text": [
+            [
+              "=SUMIF(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r390",
+          "range": "Sheet1!K781",
+          "text": [
+            [
+              "=SUMIF(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r391",
+          "range": "Sheet1!K783",
+          "text": [
+            [
+              "=SUMIF(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r392",
+          "range": "Sheet1!K785",
+          "text": [
+            [
+              "=SUMIF(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r393",
+          "range": "Sheet1!K787",
+          "text": [
+            [
+              "=SUMIF(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r394",
+          "range": "Sheet1!K789",
+          "text": [
+            [
+              "=SUMIF(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r395",
+          "range": "Sheet1!K791",
+          "text": [
+            [
+              "=SUMIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r396",
+          "range": "Sheet1!K793",
+          "text": [
+            [
+              "=SUMIFS(A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r397",
+          "range": "Sheet1!K795",
+          "text": [
+            [
+              "=SUMIFS(1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r398",
+          "range": "Sheet1!K797",
+          "text": [
+            [
+              "=SUMIFS(A1:A2,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r399",
+          "range": "Sheet1!K799",
+          "text": [
+            [
+              "=SUMIFS(1,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r400",
+          "range": "Sheet1!K801",
+          "text": [
+            [
+              "=SUMIFS(A1:A2,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r401",
+          "range": "Sheet1!K803",
+          "text": [
+            [
+              "=SUMIFS(1,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r402",
+          "range": "Sheet1!K805",
+          "text": [
+            [
+              "=SUMIFS(A1:A2,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r403",
+          "range": "Sheet1!K807",
+          "text": [
+            [
+              "=SUMIFS(1,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r404",
+          "range": "Sheet1!K809",
+          "text": [
+            [
+              "=SUMIFS(A1:A2,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r405",
+          "range": "Sheet1!K811",
+          "text": [
+            [
+              "=SUMIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r406",
+          "range": "Sheet1!K813",
+          "text": [
+            [
+              "=SUMIFS(A1:A2,1,1,1,1,1)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "r407",
+          "range": "Sheet1!K815",
+          "text": [
+            [
+              "=SUMIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "formula_bar_ranges.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

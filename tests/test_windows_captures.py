@@ -75,6 +75,8 @@ def test_there_is_a_windows_capture() -> None:
         "filterxml_family.tsv",
         "finance.tsv",
         "finance_family.tsv",
+        "formula_bar.tsv",
+        "formula_bar_ranges.tsv",
         "formulatext_at.tsv",
         "function_names.tsv",
         "functions.tsv",
@@ -138,6 +140,9 @@ TWO_PHASE = {
     "structure_objects": "as structure_edits, by capture/structure_objects_probe.py",
     "structure_more": "as structure_edits, by capture/structure_more_probe.py",
     "structure_places": "as structure_edits, by capture/structure_places_probe.py",
+    "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the Mac capture's",
+    "formula_bar_ranges": "as formula_bar",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -209,6 +214,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         assert [(r[0], r[1]) for r in rows] == [(v, c) for v in probe.VARIANTS for c in probe.CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
         return
+    if path.stem in ("formula_bar", "formula_bar_ranges"):  # the Mac capture's typed formulas
+        from capture.formula_bar_probe import cases
+
+        assert [(r[0], ast.literal_eval(r[1])) for r in rows] == cases(path.stem)
+        return
     if path.stem == "cell_format":  # a probe's: each formula cell
         from capture.cell_format_probe import formulas
 
@@ -276,6 +286,8 @@ COMPARED_ELSEWHERE = {
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
     "cf_cfvo": "tests/test_cf_display.py, on both platforms",
+    "formula_bar": "tests/test_file_formula.py, on both platforms",
+    "formula_bar_ranges": "tests/test_file_formula.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""
 

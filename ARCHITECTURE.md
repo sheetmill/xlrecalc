@@ -314,7 +314,9 @@ already the rule there). It refuses a file holding the spill operator (its file 
   `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a number where
   `COUNTIF` wants a range), and calls of functions the registry lacks, are not refused here.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
-  know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.)
+  know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.) Excel for
+  Windows, given the same formulas through `Formula2` (the Windows twins of both captures),
+  refuses and takes the same ones, and takes the longer ones too.
 - *Writing*: always Excel's file form. The **file-form printer** (`_grammar/_fileform.py`)
   turns the formula bar's form into the text Excel writes: function names in upper case with
   the prefix their file form needs (`_xlfn.IFNA`, `_xlfn._xlws.SORT`), `_xlpm.` on `LET` and

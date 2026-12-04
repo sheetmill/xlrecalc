@@ -23,6 +23,32 @@ CAPTURES = Path(__file__).with_name("captures")
 BAR = [r for suite in ("formula_bar", "formula_bar_ranges") for r in rows(suite)]
 
 
+def _windows_rows() -> list[tuple[str, str, str, str | None]]:
+    # The Windows twins: the Mac's typed formulas set through Formula2 (no limit of 255
+    # characters), each with the cell's dynamic-array mark; NOT_SENT rows left out
+    out = []
+    for suite in ("formula_bar", "formula_bar_ranges"):
+        text = (CAPTURES / "windows" / f"{suite}.tsv").read_text(encoding="utf-8")
+        for line in text.splitlines():
+            if line and not line.startswith("#"):
+                tag, typed, saved, cm = (ast.literal_eval(x) if k else x
+                                         for k, x in enumerate(line.split("\t")))  # fmt: skip
+                if saved != "NOT_SENT":
+                    out.append((tag, typed, saved, cm))
+    return out
+
+
+WINDOWS_BAR = _windows_rows()
+
+
+def _evidence(platform: str) -> list[tuple[str, str]]:
+    """(typed, saved) of the rows that are evidence: on the Mac, those AppleScript could set."""
+    if platform == "windows":
+        return [(typed, saved) for _tag, typed, saved, _cm in WINDOWS_BAR]
+    pairs = [(ast.literal_eval(typed), ast.literal_eval(saved)) for _tag, typed, saved in BAR]
+    return [(typed, saved) for typed, saved in pairs if len(typed) <= 256]
+
+
 @pytest.mark.excel
 @pytest.mark.parametrize("row", BAR, ids=lambda r: r[1][:40])
 def test_the_legacy_text_is_excels(row):
@@ -35,13 +61,33 @@ def test_the_legacy_text_is_excels(row):
     assert (got != saved) if typed in BAR_DIFFERENCES else (got == saved)
 
 
-def test_what_the_formula_bar_takes_is_never_refused():
-    # Every formula Excel's formula bar took converts
-    for _tag, typed, saved in BAR:
-        typed, saved = ast.literal_eval(typed), ast.literal_eval(saved)
-        if saved != "REJECTED" and len(typed) <= 256:
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_what_the_formula_bar_takes_is_never_refused(platform):
+    # Every formula Excel took converts
+    for typed, saved in _evidence(platform):
+        if saved != "REJECTED":
             xlrecalc.file_formula(typed, dynamic=False)
             xlrecalc.file_formula(typed)
+
+
+def test_windows_refuses_what_the_mac_refuses():
+    # The same formulas, refused or taken alike on both platforms where both are evidence
+    mac = dict(_evidence("mac"))
+    windows = dict(_evidence("windows"))
+    assert len(mac) > 2900
+    both = mac.keys() & windows.keys()
+    assert len(both) == len(mac) - 1  # the formula holding a URL, not sent
+    assert {t: mac[t] == "REJECTED" for t in both} == {t: windows[t] == "REJECTED" for t in both}
+
+
+@pytest.mark.excel
+@pytest.mark.parametrize("row", WINDOWS_BAR, ids=lambda r: r[1][:40])
+def test_the_windows_text_is_excels_for_the_mark_excel_gives(row):
+    _tag, typed, saved, cm = row
+    if saved == "REJECTED":
+        return
+    got = xlrecalc.file_formula(typed, dynamic=cm is not None)
+    assert (got != saved) if typed in BAR_DIFFERENCES else (got == saved)
 
 
 # The formula bar's refusals that file_formula takes, by kind: a reference that needs a table, a
@@ -79,14 +125,13 @@ def _kind(typed: str) -> str:
     return "LAMBDA parameter" if bare == "LAMBDA" else f"unexplained: {typed}"
 
 
-def test_what_the_formula_bar_refuses_is_refused():
-    # Of the formulas the formula bar refused (AppleScript sets at most 255 characters, so longer
-    # ones are not evidence), every one is refused here but the kinds _TAKEN lists, strictly: a
-    # call with the wrong number of arguments always is
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_what_the_formula_bar_refuses_is_refused(platform):
+    # Of the formulas Excel refused, every one is refused here but the kinds _TAKEN lists,
+    # strictly: a call with the wrong number of arguments always is
     taken: dict[str, int] = {}
-    for _tag, typed, saved in BAR:
-        typed, saved = ast.literal_eval(typed), ast.literal_eval(saved)
-        if saved == "REJECTED" and len(typed) <= 256:
+    for typed, saved in _evidence(platform):
+        if saved == "REJECTED":
             try:
                 xlrecalc.file_formula(typed, dynamic=False)
             except xlrecalc.FormulaError:

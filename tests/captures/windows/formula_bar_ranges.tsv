@@ -1,0 +1,723 @@
+# suite: formula_bar_ranges
+# generator: capture/formula_bar_probe.py (the typed column of the Mac's capture)
+# method: the job beside this file (formula_bar_ranges.job.json) sets each formula on its cell
+#   through Range.Formula2 and saves a copy; file is the <f> text of the copy, REJECTED
+#   when Excel refused the text, NOT_SENT for a text the job format refuses (a URL);
+#   cm is the cell's dynamic-array mark
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "formula_bar_ranges.xlsx": {
+#      "bytes": 21510,
+#      "sha256": "9791f05656d3ebcfb8334599c2119922e48f4790feea2621ceefb7b63f8b6550"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261203-221030-formula-bar-ranges",
+#    "manifest_sha256": "d13ccabfa6ec78c4b4e9f0d70486bbd051cd29d082d9e4bc4b02a2f119b7f93a",
+#    "runner_version": "0.1.54"
+#   }
+# columns: tag, typed, file, cm (Python repr)
+function	'=AREAS(A1:A2)'	'AREAS(A1:A2)'	None
+function	'=AREAS(1)'	'REJECTED'	None
+function	'=AREAS(A1:A2,1)'	'REJECTED'	None
+function	'=AREAS(1,A1:A2)'	'REJECTED'	None
+function	'=AREAS(A1:A2,1,1)'	'REJECTED'	None
+function	'=AREAS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AREAS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=AREAS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AREAS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=AREAS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AREAS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=AREAS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(1)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2,1)'	'AVERAGEIF(A1:A2,1)'	None
+function	'=AVERAGEIF(1,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2,1,1)'	'REJECTED'	None
+function	'=AVERAGEIF(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIF(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIF(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIF(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(1)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2,1)'	'REJECTED'	None
+function	'=AVERAGEIFS(1,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2,1,1)'	'REJECTED'	None
+function	'=AVERAGEIFS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=AVERAGEIFS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=AVERAGEIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2)'	'COUNTBLANK(A1:A2)'	None
+function	'=COUNTBLANK(1)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2,1)'	'REJECTED'	None
+function	'=COUNTBLANK(1,A1:A2)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2,1,1)'	'REJECTED'	None
+function	'=COUNTBLANK(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=COUNTBLANK(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTBLANK(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTBLANK(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTBLANK(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(1)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2,1)'	'COUNTIF(A1:A2,1)'	None
+function	'=COUNTIF(1,A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2,1,1)'	'REJECTED'	None
+function	'=COUNTIF(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=COUNTIF(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTIF(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIF(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(1)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2,1)'	'COUNTIFS(A1:A2,1)'	None
+function	'=COUNTIFS(1,A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2,1,1)'	'REJECTED'	None
+function	'=COUNTIFS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=COUNTIFS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=COUNTIFS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=COUNTIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(1)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2,1)'	'REJECTED'	None
+function	'=DAVERAGE(1,A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2,1,1)'	'DAVERAGE(A1:A2,1,1)'	None
+function	'=DAVERAGE(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DAVERAGE(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DAVERAGE(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DAVERAGE(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DAVERAGE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(1)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2,1)'	'REJECTED'	None
+function	'=DCOUNT(1,A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2,1,1)'	'DCOUNT(A1:A2,1,1)'	None
+function	'=DCOUNT(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DCOUNT(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DCOUNT(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNT(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DCOUNT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(1)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2,1)'	'REJECTED'	None
+function	'=DCOUNTA(1,A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2,1,1)'	'DCOUNTA(A1:A2,1,1)'	None
+function	'=DCOUNTA(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DCOUNTA(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DCOUNTA(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DCOUNTA(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DCOUNTA(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DGET(A1:A2)'	'REJECTED'	None
+function	'=DGET(1)'	'REJECTED'	None
+function	'=DGET(A1:A2,1)'	'REJECTED'	None
+function	'=DGET(1,A1:A2)'	'REJECTED'	None
+function	'=DGET(A1:A2,1,1)'	'DGET(A1:A2,1,1)'	None
+function	'=DGET(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DGET(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DGET(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DGET(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DGET(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DGET(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DGET(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMAX(A1:A2)'	'REJECTED'	None
+function	'=DMAX(1)'	'REJECTED'	None
+function	'=DMAX(A1:A2,1)'	'REJECTED'	None
+function	'=DMAX(1,A1:A2)'	'REJECTED'	None
+function	'=DMAX(A1:A2,1,1)'	'DMAX(A1:A2,1,1)'	None
+function	'=DMAX(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMAX(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DMAX(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMAX(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DMAX(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMAX(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DMAX(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMIN(A1:A2)'	'REJECTED'	None
+function	'=DMIN(1)'	'REJECTED'	None
+function	'=DMIN(A1:A2,1)'	'REJECTED'	None
+function	'=DMIN(1,A1:A2)'	'REJECTED'	None
+function	'=DMIN(A1:A2,1,1)'	'DMIN(A1:A2,1,1)'	None
+function	'=DMIN(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMIN(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DMIN(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMIN(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DMIN(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DMIN(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DMIN(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(1)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2,1)'	'REJECTED'	None
+function	'=DPRODUCT(1,A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2,1,1)'	'DPRODUCT(A1:A2,1,1)'	None
+function	'=DPRODUCT(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DPRODUCT(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DPRODUCT(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DPRODUCT(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DPRODUCT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(1)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2,1)'	'REJECTED'	None
+function	'=DSTDEV(1,A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2,1,1)'	'DSTDEV(A1:A2,1,1)'	None
+function	'=DSTDEV(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DSTDEV(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DSTDEV(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEV(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DSTDEV(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(1)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2,1)'	'REJECTED'	None
+function	'=DSTDEVP(1,A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2,1,1)'	'DSTDEVP(A1:A2,1,1)'	None
+function	'=DSTDEVP(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DSTDEVP(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DSTDEVP(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSTDEVP(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DSTDEVP(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSUM(A1:A2)'	'REJECTED'	None
+function	'=DSUM(1)'	'REJECTED'	None
+function	'=DSUM(A1:A2,1)'	'REJECTED'	None
+function	'=DSUM(1,A1:A2)'	'REJECTED'	None
+function	'=DSUM(A1:A2,1,1)'	'DSUM(A1:A2,1,1)'	None
+function	'=DSUM(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSUM(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DSUM(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSUM(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DSUM(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DSUM(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DSUM(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVAR(A1:A2)'	'REJECTED'	None
+function	'=DVAR(1)'	'REJECTED'	None
+function	'=DVAR(A1:A2,1)'	'REJECTED'	None
+function	'=DVAR(1,A1:A2)'	'REJECTED'	None
+function	'=DVAR(A1:A2,1,1)'	'DVAR(A1:A2,1,1)'	None
+function	'=DVAR(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVAR(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DVAR(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVAR(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DVAR(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVAR(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DVAR(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVARP(A1:A2)'	'REJECTED'	None
+function	'=DVARP(1)'	'REJECTED'	None
+function	'=DVARP(A1:A2,1)'	'REJECTED'	None
+function	'=DVARP(1,A1:A2)'	'REJECTED'	None
+function	'=DVARP(A1:A2,1,1)'	'DVARP(A1:A2,1,1)'	None
+function	'=DVARP(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVARP(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=DVARP(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVARP(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=DVARP(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=DVARP(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=DVARP(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2)'	'_xlfn.FORMULATEXT(A1:A2)'	'1'
+function	'=FORMULATEXT(1)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2,1)'	'REJECTED'	None
+function	'=FORMULATEXT(1,A1:A2)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2,1,1)'	'REJECTED'	None
+function	'=FORMULATEXT(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=FORMULATEXT(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=FORMULATEXT(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=FORMULATEXT(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=FORMULATEXT(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2)'	'_xlfn.ISFORMULA(A1:A2)'	'1'
+function	'=ISFORMULA(1)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2,1)'	'REJECTED'	None
+function	'=ISFORMULA(1,A1:A2)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2,1,1)'	'REJECTED'	None
+function	'=ISFORMULA(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=ISFORMULA(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=ISFORMULA(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ISFORMULA(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=ISFORMULA(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(1)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2,1)'	'REJECTED'	None
+function	'=MAXIFS(1,A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2,1,1)'	'REJECTED'	None
+function	'=MAXIFS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=MAXIFS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=MAXIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MAXIFS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=MAXIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MINIFS(A1:A2)'	'REJECTED'	None
+function	'=MINIFS(1)'	'REJECTED'	None
+function	'=MINIFS(A1:A2,1)'	'REJECTED'	None
+function	'=MINIFS(1,A1:A2)'	'REJECTED'	None
+function	'=MINIFS(A1:A2,1,1)'	'REJECTED'	None
+function	'=MINIFS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MINIFS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=MINIFS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MINIFS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=MINIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=MINIFS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=MINIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(1)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2,1)'	'REJECTED'	None
+function	'=ODDFPRICE(1,A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2,1,1)'	'REJECTED'	None
+function	'=ODDFPRICE(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=ODDFPRICE(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=ODDFPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFPRICE(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=ODDFPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(1)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2,1)'	'REJECTED'	None
+function	'=ODDFYIELD(1,A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2,1,1)'	'REJECTED'	None
+function	'=ODDFYIELD(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=ODDFYIELD(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=ODDFYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDFYIELD(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=ODDFYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(1)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2,1)'	'REJECTED'	None
+function	'=ODDLPRICE(1,A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2,1,1)'	'REJECTED'	None
+function	'=ODDLPRICE(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=ODDLPRICE(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=ODDLPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLPRICE(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=ODDLPRICE(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(1)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2,1)'	'REJECTED'	None
+function	'=ODDLYIELD(1,A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2,1,1)'	'REJECTED'	None
+function	'=ODDLYIELD(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=ODDLYIELD(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=ODDLYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=ODDLYIELD(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=ODDLYIELD(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=OFFSET(A1:A2)'	'REJECTED'	None
+function	'=OFFSET(1)'	'REJECTED'	None
+function	'=OFFSET(A1:A2,1)'	'REJECTED'	None
+function	'=OFFSET(1,A1:A2)'	'REJECTED'	None
+function	'=OFFSET(A1:A2,1,1)'	'OFFSET(A1:A2,1,1)'	'1'
+function	'=OFFSET(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=OFFSET(A1:A2,1,1,1)'	'OFFSET(A1:A2,1,1,1)'	'1'
+function	'=OFFSET(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=OFFSET(A1:A2,1,1,1,1)'	'OFFSET(A1:A2,1,1,1,1)'	None
+function	'=OFFSET(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=OFFSET(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=OFFSET(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2)'	'PHONETIC(A1:A2)'	None
+function	'=PHONETIC(1)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2,1)'	'REJECTED'	None
+function	'=PHONETIC(1,A1:A2)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2,1,1)'	'REJECTED'	None
+function	'=PHONETIC(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=PHONETIC(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=PHONETIC(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=PHONETIC(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=PHONETIC(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK(A1:A2)'	'REJECTED'	None
+function	'=RANK(1)'	'REJECTED'	None
+function	'=RANK(A1:A2,1)'	'REJECTED'	None
+function	'=RANK(1,A1:A2)'	'RANK(1,A1:A2)'	None
+function	'=RANK(A1:A2,1,1)'	'REJECTED'	None
+function	'=RANK(1,A1:A2,A1:A2)'	'RANK(1,A1:A2,A1:A2)'	'1'
+function	'=RANK(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=RANK(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=RANK(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=RANK(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.AVG(A1:A2)'	'REJECTED'	None
+function	'=RANK.AVG(1)'	'REJECTED'	None
+function	'=RANK.AVG(A1:A2,1)'	'REJECTED'	None
+function	'=RANK.AVG(1,A1:A2)'	'_xlfn.RANK.AVG(1,A1:A2)'	None
+function	'=RANK.AVG(A1:A2,1,1)'	'REJECTED'	None
+function	'=RANK.AVG(1,A1:A2,A1:A2)'	'_xlfn.RANK.AVG(1,A1:A2,A1:A2)'	'1'
+function	'=RANK.AVG(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=RANK.AVG(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.AVG(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=RANK.AVG(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.AVG(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=RANK.AVG(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.EQ(A1:A2)'	'REJECTED'	None
+function	'=RANK.EQ(1)'	'REJECTED'	None
+function	'=RANK.EQ(A1:A2,1)'	'REJECTED'	None
+function	'=RANK.EQ(1,A1:A2)'	'_xlfn.RANK.EQ(1,A1:A2)'	None
+function	'=RANK.EQ(A1:A2,1,1)'	'REJECTED'	None
+function	'=RANK.EQ(1,A1:A2,A1:A2)'	'_xlfn.RANK.EQ(1,A1:A2,A1:A2)'	'1'
+function	'=RANK.EQ(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=RANK.EQ(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.EQ(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=RANK.EQ(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=RANK.EQ(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=RANK.EQ(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUBTOTAL(A1:A2)'	'REJECTED'	None
+function	'=SUBTOTAL(1)'	'REJECTED'	None
+function	'=SUBTOTAL(A1:A2,1)'	'REJECTED'	None
+function	'=SUBTOTAL(1,A1:A2)'	'SUBTOTAL(1,A1:A2)'	None
+function	'=SUBTOTAL(A1:A2,1,1)'	'REJECTED'	None
+function	'=SUBTOTAL(1,A1:A2,A1:A2)'	'SUBTOTAL(1,A1:A2,A1:A2)'	None
+function	'=SUBTOTAL(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=SUBTOTAL(1,A1:A2,A1:A2,A1:A2)'	'SUBTOTAL(1,A1:A2,A1:A2,A1:A2)'	None
+function	'=SUBTOTAL(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2)'	None
+function	'=SUBTOTAL(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'SUBTOTAL(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	None
+function	'=SUMIF(A1:A2)'	'REJECTED'	None
+function	'=SUMIF(1)'	'REJECTED'	None
+function	'=SUMIF(A1:A2,1)'	'SUMIF(A1:A2,1)'	None
+function	'=SUMIF(1,A1:A2)'	'REJECTED'	None
+function	'=SUMIF(A1:A2,1,1)'	'REJECTED'	None
+function	'=SUMIF(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIF(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=SUMIF(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIF(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=SUMIF(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIF(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=SUMIF(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(1)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2,1)'	'REJECTED'	None
+function	'=SUMIFS(1,A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2,1,1)'	'REJECTED'	None
+function	'=SUMIFS(1,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2,1,1,1)'	'REJECTED'	None
+function	'=SUMIFS(1,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2,1,1,1,1)'	'REJECTED'	None
+function	'=SUMIFS(1,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
+function	'=SUMIFS(A1:A2,1,1,1,1,1)'	'REJECTED'	None
+function	'=SUMIFS(1,A1:A2,A1:A2,A1:A2,A1:A2,A1:A2)'	'REJECTED'	None
