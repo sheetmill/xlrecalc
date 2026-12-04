@@ -1,0 +1,18 @@
+# suite: argument_counts
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-04
+# generator: capture/formula_bar_probe.py (COUNT_FILES, one file each, openpyxl's)
+# method: Excel opens each file and saves a copy (save_copy.applescript); a file Excel
+#   would repair fails to open with error -50 while alerts are off; E1 read from the copy
+# columns: key, formula (the file's text), opened (False when Excel refused the file), E1's value, its type (Python repr)
+control_first	'1+1'	True	2.0	'n'
+if_true	'IF(A1)'	False	None	None
+if_false	'IF(A2)'	False	None	None
+if_two	'IF(A1,5)'	True	5.0	'n'
+accrintm_three	'ACCRINTM(DATE(2020,1,1),DATE(2020,7,1),0.05)'	False	None	None
+accrintm_four	'ACCRINTM(DATE(2020,1,1),DATE(2020,7,1),0.05,1000)'	True	25.0	'n'
+bycol_one	'_xlfn.BYCOL(B1:C2)'	True	'#VALUE!'	'e'
+byrow_one	'_xlfn.BYROW(B1:C2)'	True	'#VALUE!'	'e'
+bycol_two	'_xlfn.BYCOL(B1:C2,_xlfn.LAMBDA(_xlpm.c,SUM(_xlpm.c)))'	True	4.0	'n'
+control_last	'2+2'	True	4.0	'n'

@@ -248,9 +248,13 @@ def _refused_empty(toks: Iterable[Token]) -> str | None:
     return None
 
 
-# Argument counts of the functions that make arrays, outside which Excel refuses the file
-# (capture dyn_*); SORTBY takes an array and pairs of a key and its order, the last order optional.
-_ARRAY_COUNTS: dict[str, tuple[int, int | None]] = {
+# Argument counts outside which Excel refuses the file: the functions that make arrays (captures
+# dyn_*; SORTBY takes an array and pairs of a key and its order, the last order optional), and IF
+# with one argument and ACCRINTM with three, on both platforms (capture argument_counts; more
+# arguments than the function takes are not captured: they evaluate to #VALUE!).
+_FILE_COUNTS: dict[str, tuple[int, int | None]] = {
+    "IF": (2, None),
+    "ACCRINTM": (4, None),
     "_XLFN.SEQUENCE": (1, 4), "_XLFN.UNIQUE": (1, 3), "_XLFN._XLWS.SORT": (1, 4),
     "_XLFN._XLWS.FILTER": (2, 3), "MMULT": (2, 2),
     "_XLFN.CHOOSECOLS": (2, None),
@@ -281,7 +285,7 @@ _BARE_REFUSED = frozenset({"SORT", "FILTER"})
 def _count_refused(name: str, count: int) -> bool:
     if name == "_XLFN.SORTBY":
         return count < 2 or (count > 3 and count % 2 == 0)
-    bounds = _ARRAY_COUNTS.get(name)
+    bounds = _FILE_COUNTS.get(name)
     if bounds is None:
         return False
     lo, hi = bounds
@@ -313,7 +317,7 @@ def _refused_count(toks: Iterable[Token]) -> str | None:
             name, commas, seen = stack.pop()
             count = commas + 1 if (commas or seen) else 0
             if name is not None and _count_refused(name, count):
-                return f"{name} with {count} arguments"
+                return f"{name} with {count} argument{'s' * (count != 1)}"
         elif stack:
             if tok.kind is Kind.COMMA:
                 stack[-1][1] += 1

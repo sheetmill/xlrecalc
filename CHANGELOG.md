@@ -67,6 +67,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   refused there for an argument's kind (a number where a range is wanted), a `LAMBDA` parameter
   that is not a name, a function the registry lacks, a structured reference outside a table or a
   CR LF line break, and are taken here as before.
+- **A file holding `IF` with one argument or `ACCRINTM` with three is treated as Excel refuses
+  it**: the formula is in `Report.refused` ("IF with 1 argument") and its cell keeps its cached
+  value, as for the other formulas Excel refuses in a file; such a formula was evaluated before.
+  Excel for Mac and Excel for Windows both refuse to open such a file (capture `argument_counts`,
+  with its Windows twin); `BYCOL` and `BYROW` with one argument open, giving `#VALUE!`, as
+  xlrecalc gives.
 - **`recalc_on_load` takes `"excel"`, `"full"` and `"off"`** (`load`, `recalculate`, `Loader`,
   `RecalcCheck`): `"full"` evaluates every formula, trusting no cached value; `"off"` trusts every
   cached value but the volatile formulas'; `"excel"`, the default, is unchanged. The

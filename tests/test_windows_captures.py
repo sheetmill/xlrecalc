@@ -34,6 +34,7 @@ def _header(path: Path) -> dict[str, object]:
 def test_there_is_a_windows_capture() -> None:
     assert [p.name for p in CAPTURES] == [
         "aggregate_family.tsv",
+        "argument_counts.tsv",
         "bahttext_family.tsv",
         "bare_names.tsv",
         "bessel_family.tsv",
@@ -143,6 +144,9 @@ TWO_PHASE = {
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
     "formula_bar_ranges": "as formula_bar",
+    "argument_counts": "its job is written by capture/formula_bar_probe.py's own job() (counts), "
+    "from files openpyxl builds with the time of building; the rows are checked against the "
+    "probe's files",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -213,6 +217,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         probe = import_module(f"capture.{path.stem}_probe")
         assert [(r[0], r[1]) for r in rows] == [(v, c) for v in probe.VARIANTS for c in probe.CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
+        return
+    if path.stem == "argument_counts":  # a probe's: each file
+        from capture.formula_bar_probe import COUNT_FILES
+
+        assert [(r[0], ast.literal_eval(r[1])) for r in rows] == list(COUNT_FILES.items())
         return
     if path.stem in ("formula_bar", "formula_bar_ranges"):  # the Mac capture's typed formulas
         from capture.formula_bar_probe import cases
@@ -287,6 +296,7 @@ COMPARED_ELSEWHERE = {
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
     "cf_cfvo": "tests/test_cf_display.py, on both platforms",
     "formula_bar": "tests/test_file_formula.py, on both platforms",
+    "argument_counts": "tests/test_argument_counts.py, on both platforms",
     "formula_bar_ranges": "tests/test_file_formula.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""

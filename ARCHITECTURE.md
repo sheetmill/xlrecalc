@@ -296,8 +296,9 @@ formula and before a comma, turns CR LF into LF, upper-cases cell references, fu
 and logicals, drops quotes a sheet name does not need (`'Résumé'!A1` as `Résumé!A1`), and
 drops `@` and `_xlfn.SINGLE` in a formula that is not a dynamic array (implicit intersection is
 already the rule there). It refuses a file holding the spill operator (its file form is
-`_xlfn.ANCHORARRAY(A1)`), the error literals `#SPILL!` and `#CALC!`, a tab, `SUM( )`, and
-`OFFSET` with a constant as its reference (`OFFSET(5,0,0)`, capture `dynrefs`).
+`_xlfn.ANCHORARRAY(A1)`), the error literals `#SPILL!` and `#CALC!`, a tab, `SUM( )`,
+`OFFSET` with a constant as its reference (`OFFSET(5,0,0)`, capture `dynrefs`), and `IF` with one
+argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and for Windows alike).
 **Strictness follows the input path, as in Excel.**
 - *Reading a file*: a formula Excel refuses in a file is treated the way Excel's repair treats
   it (§9.5): the formula is dropped and the cell keeps its cached value as a constant. Each one
