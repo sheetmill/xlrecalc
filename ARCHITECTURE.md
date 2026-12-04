@@ -1419,7 +1419,7 @@ and gives an error the file format has no code for (`#FIELD!`, `#BLOCKED!`) as `
   `#VALUE!` with a rich value behind `vm`, and a blocked anchor and its readers are marked for
   Excel to recalculate (`ca`, `aca`; `_save.recalc_marks`);
 - when the master of a shared formula is changed, every other cell of it gets its own formula,
-  the master's text moved to it (`_formula/_fastkey.py` `translate`: relative parts shift, a
+  the master's text moved to it (`_grammar/_translate.py` `translate`: relative parts shift, a
   reference moved off the sheet is `#REF!`). Cells of an array formula or data table cannot be
   changed one by one (`ValueError`), as in Excel;
 - `calcChain.xml` is kept while no formula is removed: a new or changed formula is fine with
@@ -1584,8 +1584,8 @@ src/xlrecalc/
                    imports only the standard library and the grammar
   _sheet_sizes.py  a sheet's row heights and column widths as one platform's Excel lays them
                    out (`platform=`), from xlformat in the Normal font, for the anchors
-  _formula/        template keys, raw-text key and translation, code generator, and the
-                   file-form printer with the engine's inputs (§5.2, §5.3, §5.4)
+  _formula/        template keys, the raw-text key, code generator, and the file-form printer
+                   with the engine's inputs (§5.2, §5.3, §5.4)
   _store.py        cell store, with per-column row indexes (§7.5)
   _engine.py       templates, scheduling, evaluation context, report (§7)
   _deps.py         the reverse-dependency index and dirty runs (§6)

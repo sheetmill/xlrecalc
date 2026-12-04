@@ -26,10 +26,10 @@ byte.
   ends on the last data row), and the cells it then sets, for :func:`edit_sheet`.
 - :func:`edit_table`, :func:`edit_drawing`, :func:`edit_comments`, :func:`edit_vml`: the edited
   sheet's table parts, drawing anchors and notes; :func:`edit_threaded_comments`: its threaded
-comments and :func:`edit_pivot_table` its pivot tables' places; :func:`edit_chart`,
-:func:`edit_pivot_cache`: every chart's series and every pivot cache's source;
-:class:`Sizes`: a sheet's row heights and column widths on one platform, by which
-:func:`edit_drawing` places a ``oneCell`` anchor.
+  comments and :func:`edit_pivot_table` its pivot tables' places; :func:`edit_chart`,
+  :func:`edit_pivot_cache`: every chart's series and every pivot cache's source;
+  :class:`Sizes`: a sheet's row heights and column widths on one platform, by which
+  :func:`edit_drawing` places a ``oneCell`` anchor.
 
 Not here (the editor's later layers): the parts a deleted sheet or a removed table leaves; pivot
 caches' records, which Excel refreshes.
