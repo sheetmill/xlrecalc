@@ -9,6 +9,7 @@ import math
 import os
 import re
 from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass
 from typing import BinaryIO, TypeAlias
 
 import xlformat
@@ -59,6 +60,16 @@ _REF = re.compile(
         (?::(?P<c2>\$?[A-Za-z]{1,3})(?P<r2>\$?\d+))?$""",
     re.VERBOSE,
 )
+
+
+@dataclass(frozen=True)
+class _Updates:
+    """What a save writes besides the parts it copies, per sheet name (rows and columns 1-based)."""
+
+    cells: dict[str, dict[tuple[int, int], CellEdit]]
+    cached: dict[str, xlio.CachedValues]
+    fills: dict[str, list[xlio.ArrayFill]]
+    recalculate: dict[str, set[tuple[int, int]]]
 
 
 class FormulaError(ValueError):
@@ -307,6 +318,26 @@ class Workbook:
         self._engine.edited(node(sheet, row, col))
         self._edits.setdefault(sheet, {})[row + 1, col + 1] = False
 
+    def mark_changed(self, cells: str | CellRef | Iterable[str | CellRef]) -> None:
+        """Cells another writer changed in the file this workbook was read from.
+
+        For an editor that writes cells itself and hands the edited file to xlrecalc: the cells
+        hold their new content in the file read (a value, a formula, or nothing), so their
+        dependents' cached values are out of date, and a formula among them is evaluated rather
+        than trusted. Each is addressed as :meth:`set` addresses a cell; one cell or several.
+        The values are computed when next read, or at :meth:`recalculate` or :meth:`save`.
+
+        Raises:
+            ValueError: An address is not a single cell of the workbook.
+        """
+        if isinstance(cells, (str, CellRef)):
+            cells = [cells]
+        self._engine.load_all()  # where cached values stand, dependents may be on any sheet
+        for ref in cells:
+            sheet, row, col = self._cell(ref)
+            self._engine.changed_in_file(sheet, row, col)
+            self._engine.edited(node(sheet, row, col))
+
     def set_formula(self, ref: str | CellRef, formula: str) -> None:
         """Give the cell a formula, as typed in the formula bar: ``"=B7*2"``.
 
@@ -367,6 +398,46 @@ class Workbook:
         self._engine.load_all()
         return self._engine.recalculate(full=full)
 
+    def _updates(self) -> _Updates:
+        """What a save writes besides the parts it copies: computed first, as a save computes.
+
+        The cells changed here and the array formulas evaluated (``cells``, ``fills``), each
+        formula cell's cached value (``cached``), and the cells Excel is to recalculate on
+        opening (``recalculate``): what :meth:`save` hands ``xlio.patch``, for a writer of its
+        own to write instead.
+        """
+        self._engine.load_all()
+        engine = self._engine
+        live = engine.loop_live()
+        engine.recalculate()  # with a live loop, this is the save's run
+        if not live:
+            engine.save_run()  # the recalculation was the opening's: the save's run follows
+        uncomputed = {
+            (c.sheet.casefold(), c.row, c.col) for c in engine.settled_report().uncomputed
+        }
+        edits: dict[str, dict[tuple[int, int], CellEdit]] = {}
+        for sheet, cells in self._edits.items():
+            s = engine.sheets[sheet]
+            out = edits.setdefault(s.name, {})
+            for (row, col), is_formula in cells.items():
+                value = s.values.get((row - 1) * COLS + col - 1, BLANK)
+                text = engine.formula_text(sheet, row - 1, col - 1) if is_formula else None
+                if text is not None and (s.name.casefold(), row, col) in uncomputed:
+                    out[row, col] = CellEdit(text, None)
+                else:
+                    out[row, col] = CellEdit(text, file_value(value))
+        filled_edits, fills = array_edits(engine)
+        for name, filled in filled_edits.items():
+            index = self._sheet(name)
+            target = edits.setdefault(name, {})
+            for (row, col), edit in filled.items():
+                if edit.formula is not None and not self._needs_marker(index, row - 1, col - 1):
+                    marked = self._marked.get((index, row - 1, col - 1))
+                    text = edit.formula if marked is None else marked[1]
+                    edit = CellEdit(text, edit.value)  # a plain formula means the same
+                target[row, col] = edit
+        return _Updates(edits, lookups(engine), fills, recalc_marks(engine))
+
     def save(
         self, path: str | os.PathLike[str] | None = None, *, full_calc_on_load: bool = True
     ) -> None:
@@ -398,48 +469,20 @@ class Workbook:
             if not isinstance(self._source, (str, os.PathLike)):
                 raise ValueError("a workbook loaded from a file object needs a path to save to")
             path = self._source
-        engine = self._engine
-        live = engine.loop_live()
-        engine.recalculate()  # with a live loop, this is the save's run
-        if not live:
-            engine.save_run()  # the recalculation was the opening's: the save's run follows
-        uncomputed = {
-            (c.sheet.casefold(), c.row, c.col) for c in engine.settled_report().uncomputed
-        }
-        edits: dict[str, dict[tuple[int, int], CellEdit]] = {}
-        for sheet, cells in self._edits.items():
-            s = engine.sheets[sheet]
-            out = edits.setdefault(s.name, {})
-            for (row, col), is_formula in cells.items():
-                value = s.values.get((row - 1) * COLS + col - 1, BLANK)
-                text = engine.formula_text(sheet, row - 1, col - 1) if is_formula else None
-                if text is not None and (s.name.casefold(), row, col) in uncomputed:
-                    out[row, col] = CellEdit(text, None)
-                else:
-                    out[row, col] = CellEdit(text, file_value(value))
-        filled_edits, fills = array_edits(engine)
-        for name, filled in filled_edits.items():
-            index = self._sheet(name)
-            target = edits.setdefault(name, {})
-            for (row, col), edit in filled.items():
-                if edit.formula is not None and not self._needs_marker(index, row - 1, col - 1):
-                    marked = self._marked.get((index, row - 1, col - 1))
-                    text = edit.formula if marked is None else marked[1]
-                    edit = CellEdit(text, edit.value)  # a plain formula means the same
-                target[row, col] = edit
+        updates = self._updates()
         source = self._source
         if not isinstance(source, (str, os.PathLike)):
             source.seek(0)
         xlio.patch(
             source,
             path,
-            cached=lookups(engine),
-            cells=edits,
-            fills=fills,
+            cached=updates.cached,
+            cells=updates.cells,
+            fills=updates.fills,
             translate=translate,
             drop_calc_chain=self._formula_removed,
             full_calc_on_load=full_calc_on_load,
-            recalculate=recalc_marks(engine),
+            recalculate=updates.recalculate,
             limits=io_limits(self._limits),
         )
 

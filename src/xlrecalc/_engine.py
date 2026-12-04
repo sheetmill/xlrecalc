@@ -627,6 +627,20 @@ class Engine:
         self.stale.discard(n)
         self.stale |= self.dependents([n])
 
+    def changed_in_file(self, sheet: int, row: int, col: int) -> None:
+        """A cell another writer changed in the file read: its content is the file's.
+
+        Its dependents are stale; a formula there is evaluated, its cached value not trusted; a
+        dynamic array spilling there, or wanting to, is evaluated again.
+        """
+        n = node(sheet, row, col)
+        self._touch_spill(sheet, row, col)
+        if row * COLS + col in self.sheets[sheet].templates:
+            self.stale.add(n)
+            self._unclosed.append(n)
+        self._changed = True
+        self.stale |= self.dependents([n])
+
     def set_formula(
         self,
         sheet: int,

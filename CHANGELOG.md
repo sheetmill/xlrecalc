@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
   typed formula it does not mark as a dynamic array. Raises `FormulaError` for what
   `set_formula` refuses (captures `formula_bar`, `formula_bar_ranges`, `marker_typed`).
+- **`Workbook.mark_changed(cells)`**: cells another writer changed in the file read, addressed
+  as `Workbook.set` addresses them: their dependents' cached values are recomputed, and a formula
+  among them is evaluated rather than trusted, when next read, recalculated or saved.
 - The `structure_edits` capture (3,981 rows, Excel for Mac): how Excel moves references when rows,
   columns and cells are inserted or deleted and sheets are renamed or deleted, in formulas, shared
   and array formulas, defined names, conditional formats, validation, tables, chart series,
