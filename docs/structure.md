@@ -38,5 +38,11 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 .. autofunction:: xlrecalc.structure.edit_workbook
 
+.. autofunction:: xlrecalc.structure.edit_notes
+
+.. autofunction:: xlrecalc.structure.edit_note_shapes
+
+.. autofunction:: xlrecalc.structure.edit_threaded_comments
+
 .. autofunction:: xlrecalc.structure.move
 ```

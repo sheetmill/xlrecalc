@@ -14,8 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `delete_columns` (`span` for cells shifted across part of the sheet), `Edit.rename_sheet(sheet,
   new)` and `Edit.delete_sheet(sheet, order)`; `refusal` says why Excel makes no such edit on a
   sheet, `effective_edit` gives the edit as made on a sheet with tables and the cells it sets, and
-  `edit_sheet`, `edit_workbook`, `edit_table` and `move` give each part's or formula's new text.
-  Drawings, charts, notes, threaded comments and pivot tables are not edited by it yet.
+  `edit_sheet`, `edit_workbook`, `edit_table` and `move` give each part's or formula's new text;
+  `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes,
+  their boxes and its threaded comments. Drawings, charts and pivot tables are not edited by it
+  yet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

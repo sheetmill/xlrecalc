@@ -102,6 +102,16 @@ def test_each_function_gives_the_private_layers_bytes(edit, parts):
         )  # fmt: skip
     for table in tables:
         assert structure.edit_table(table, made) == _structure.edit_table(table, made_private)
+    for p in related:
+        part = all_parts[p]
+        if "/comments" in p and p.endswith(".xml"):
+            assert structure.edit_notes(part, made) == _structure.edit_comments(part, made_private)
+        elif p.endswith(".vml"):
+            assert structure.edit_note_shapes(part, made) == _structure.edit_vml(part, made_private)
+        elif "/threadedComments/" in p:
+            assert structure.edit_threaded_comments(part, made) == (
+                _structure.edit_threaded_comments(part, made_private)
+            )
     workbook = all_parts["xl/workbook.xml"]
     assert structure.edit_workbook(workbook, made) == _structure.edit_workbook(
         workbook, made_private
@@ -158,7 +168,8 @@ def test_the_xml_is_given_by_position():
 
 def test_it_is_public():
     assert set(structure.__all__) == {
-        "Edit", "edit_sheet", "edit_table", "edit_workbook", "effective_edit", "move", "refusal",
+        "Edit", "edit_note_shapes", "edit_notes", "edit_sheet", "edit_table",
+        "edit_threaded_comments", "edit_workbook", "effective_edit", "move", "refusal",
     }  # fmt: skip
 
 
@@ -198,3 +209,57 @@ def test_a_row_a_shift_makes_takes_the_sheets_descent():
     assert '<row r="3" x14ac:dyDescent="0.25"><c r="A3">' in out
     assert '<row r="4" x14ac:dyDescent="0.25"><c r="A4">' in out
     assert '<dimension ref="A3:A4"/>' in out
+
+
+def _objects_base(path: Path) -> Path:
+    from capture.structure_objects_probe import build
+
+    from tests.test_structure import _objects_as_excel_writes
+
+    build(path)
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    _objects_as_excel_writes(parts)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    return path
+
+
+def _more_base(path: Path) -> Path:
+    from tests.test_structure_more import CAPTURED as MORE
+    from tests.test_structure_more import _base
+
+    return _base(path, MORE)
+
+
+@pytest.mark.parametrize("probe", ["structure_objects", "structure_more"])
+def test_the_notes_functions_give_the_private_layers_bytes(probe, tmp_path):
+    pytest.importorskip("openpyxl")  # the probes build their bases with it
+    from importlib import import_module
+
+    edits = import_module(f"capture.{probe}_probe").EDITS
+    make = _objects_base if probe == "structure_objects" else _more_base
+    path = make(tmp_path / "base.xlsx")
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheets = _sheet_parts(path)
+    seen = set()
+    for e in edits:
+        if e.op in ("none", "rename", "delete_sheet"):
+            continue
+        made, private = public(e.op, e.sheet, e.target), to_edit(e.op, e.sheet, e.target)
+        for p in _rels(parts, sheets[e.sheet]).values():
+            part = parts[p]
+            if "/comments" in p and p.endswith(".xml"):
+                seen.add("notes")
+                assert structure.edit_notes(part, made) == _structure.edit_comments(part, private)
+            elif p.endswith(".vml"):
+                seen.add("shapes")
+                assert structure.edit_note_shapes(part, made) == _structure.edit_vml(part, private)
+            elif "/threadedComments/" in p:
+                seen.add("threaded")
+                assert structure.edit_threaded_comments(part, made) == (
+                    _structure.edit_threaded_comments(part, private)
+                )
+    assert seen >= ({"notes", "shapes"} if probe == "structure_objects" else {"threaded"})

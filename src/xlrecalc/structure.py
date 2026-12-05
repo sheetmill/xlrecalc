@@ -22,16 +22,20 @@ by part, in this order:
    the parts only it uses: the caller's to do).
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
-5. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
-6. Drop ``xl/calcChain.xml``: the cells it lists have moved.
+5. For the edited sheet's notes, when its rows or columns change: ``edit_notes(xml, made)`` for
+   its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
+   ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded
+   comments part, each found through the sheet's relationships.
+6. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
+7. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself):
 drawings (the anchors of pictures, shapes and charts on the edited sheet), charts' series
-references (a renamed or deleted sheet in a series, rows or columns moved under it), notes and
-their shapes, threaded comments, pivot tables' places and pivot caches' sources, and the parts a
-deleted sheet or a removed table leaves behind.
+references (a renamed or deleted sheet in a series, rows or columns moved under it), pivot
+tables' places and pivot caches' sources, and the parts a deleted sheet or a removed table
+leaves behind.
 """
 
 from __future__ import annotations
@@ -44,8 +48,11 @@ from xlrecalc._grammar._mover import MAX_COL, MAX_ROW
 
 __all__ = [
     "Edit",
+    "edit_note_shapes",
+    "edit_notes",
     "edit_sheet",
     "edit_table",
+    "edit_threaded_comments",
     "edit_workbook",
     "effective_edit",
     "move",
@@ -305,3 +312,32 @@ def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
         the part, its relationship and the sheet's ``<tablePart>`` for it.
     """
     return _structure.edit_table(xml, edit._edit)
+
+
+def edit_notes(xml: bytes, edit: Edit, /) -> bytes:
+    """The edited sheet's comments part (its notes, ``xl/commentsN.xml``) after ``edit``.
+
+    Each note moves with its cell, shifted cells included, and goes with a deleted cell. Renaming
+    or deleting a sheet leaves the part as it is (a deleted sheet's part goes with the sheet).
+    """
+    return _structure.edit_comments(xml, edit._edit)
+
+
+def edit_note_shapes(xml: bytes, edit: Edit, /) -> bytes:
+    """The edited sheet's legacy drawing (the VML part of its notes' boxes) after ``edit``.
+
+    Each note's shape follows its cell and its box moves as far as the cell, its size kept,
+    stopping at the grid's top or left edge; a deleted cell's shape goes. Other shapes in the
+    part are kept as they are.
+    """
+    return _structure.edit_vml(xml, edit._edit)
+
+
+def edit_threaded_comments(xml: bytes, edit: Edit, /) -> bytes:
+    """The edited sheet's threaded comments part after ``edit``.
+
+    Each comment moves with its cell, shifted cells included, and goes with a deleted cell,
+    its replies too. Excel keeps a note beside each threaded comment: edit it with
+    :func:`edit_notes` and :func:`edit_note_shapes`.
+    """
+    return _structure.edit_threaded_comments(xml, edit._edit)
