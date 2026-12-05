@@ -46,5 +46,17 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 .. autofunction:: xlrecalc.structure.edit_threaded_comments
 
+.. autofunction:: xlrecalc.structure.sheet_sizes
+
+.. autoclass:: xlrecalc.structure.Sizes
+
+.. autofunction:: xlrecalc.structure.edit_drawing
+
+.. autofunction:: xlrecalc.structure.edit_chart
+
+.. autofunction:: xlrecalc.structure.edit_pivot_table
+
+.. autofunction:: xlrecalc.structure.edit_pivot_cache
+
 .. autofunction:: xlrecalc.structure.move
 ```

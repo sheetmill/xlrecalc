@@ -1,0 +1,174 @@
+# suite: structure_rows
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_rows_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: cols_emptying	delete_left	S	D:E	columns deleted, rows 20:23 emptied
+# edit: up_emptying	delete_up	S	D20:D23	cells shifted up, rows 20:23 emptied
+# edit: down_past	insert_down	S	K40:K41	cells shifted down past the last row
+# edit: merge_cut	insert_down	S	N1	a cell inserted, cells shifted down through a merge
+# columns: edit, kind (dimension, row, cell, merge), sheet, key, value: a row's
+#   attributes but spans; a cell's record, value (v, f or is) or empty, and its style
+none	result	-	-	saved
+none	dimension	S	-	A1:N41
+none	row	S	1	dyDescent=0.2
+none	cell	S	A1	value
+none	cell	S	B1	value
+none	cell	S	C1	value
+none	cell	S	D1	value
+none	cell	S	E1	value
+none	cell	S	M1	value s=1
+none	cell	S	N1	empty s=2
+none	row	S	2	dyDescent=0.2
+none	cell	S	A2	value
+none	cell	S	B2	value
+none	cell	S	C2	value
+none	cell	S	D2	value
+none	cell	S	E2	value
+none	cell	S	M2	empty s=2
+none	cell	S	N2	empty s=2
+none	row	S	3	dyDescent=0.2
+none	cell	S	A3	value
+none	cell	S	B3	value
+none	cell	S	C3	value
+none	cell	S	D3	value
+none	cell	S	E3	value
+none	row	S	20	dyDescent=0.2
+none	cell	S	D20	value
+none	row	S	21	dyDescent=0.2
+none	cell	S	D21	value
+none	row	S	22	dyDescent=0.2
+none	cell	S	D22	value
+none	row	S	23	customHeight=1 dyDescent=0.2 ht=30
+none	cell	S	D23	value
+none	row	S	40	dyDescent=0.2
+none	cell	S	K40	value
+none	row	S	41	dyDescent=0.2
+none	cell	S	K41	value
+none	merge	S	M1:N2	-
+cols_emptying	result	-	-	saved
+cols_emptying	dimension	S	-	A1:L41
+cols_emptying	row	S	1	dyDescent=0.2
+cols_emptying	cell	S	A1	value
+cols_emptying	cell	S	B1	value
+cols_emptying	cell	S	C1	value
+cols_emptying	cell	S	K1	value s=1
+cols_emptying	cell	S	L1	empty s=2
+cols_emptying	row	S	2	dyDescent=0.2
+cols_emptying	cell	S	A2	value
+cols_emptying	cell	S	B2	value
+cols_emptying	cell	S	C2	value
+cols_emptying	cell	S	K2	empty s=2
+cols_emptying	cell	S	L2	empty s=2
+cols_emptying	row	S	3	dyDescent=0.2
+cols_emptying	cell	S	A3	value
+cols_emptying	cell	S	B3	value
+cols_emptying	cell	S	C3	value
+cols_emptying	row	S	23	customHeight=1 dyDescent=0.2 ht=30
+cols_emptying	row	S	40	dyDescent=0.2
+cols_emptying	cell	S	I40	value
+cols_emptying	row	S	41	dyDescent=0.2
+cols_emptying	cell	S	I41	value
+cols_emptying	merge	S	K1:L2	-
+up_emptying	result	-	-	saved
+up_emptying	dimension	S	-	A1:N41
+up_emptying	row	S	1	dyDescent=0.2
+up_emptying	cell	S	A1	value
+up_emptying	cell	S	B1	value
+up_emptying	cell	S	C1	value
+up_emptying	cell	S	D1	value
+up_emptying	cell	S	E1	value
+up_emptying	cell	S	M1	value s=1
+up_emptying	cell	S	N1	empty s=2
+up_emptying	row	S	2	dyDescent=0.2
+up_emptying	cell	S	A2	value
+up_emptying	cell	S	B2	value
+up_emptying	cell	S	C2	value
+up_emptying	cell	S	D2	value
+up_emptying	cell	S	E2	value
+up_emptying	cell	S	M2	empty s=2
+up_emptying	cell	S	N2	empty s=2
+up_emptying	row	S	3	dyDescent=0.2
+up_emptying	cell	S	A3	value
+up_emptying	cell	S	B3	value
+up_emptying	cell	S	C3	value
+up_emptying	cell	S	D3	value
+up_emptying	cell	S	E3	value
+up_emptying	row	S	23	customHeight=1 dyDescent=0.2 ht=30
+up_emptying	row	S	40	dyDescent=0.2
+up_emptying	cell	S	K40	value
+up_emptying	row	S	41	dyDescent=0.2
+up_emptying	cell	S	K41	value
+up_emptying	merge	S	M1:N2	-
+down_past	result	-	-	saved
+down_past	dimension	S	-	A1:N43
+down_past	row	S	1	dyDescent=0.2
+down_past	cell	S	A1	value
+down_past	cell	S	B1	value
+down_past	cell	S	C1	value
+down_past	cell	S	D1	value
+down_past	cell	S	E1	value
+down_past	cell	S	M1	value s=1
+down_past	cell	S	N1	empty s=2
+down_past	row	S	2	dyDescent=0.2
+down_past	cell	S	A2	value
+down_past	cell	S	B2	value
+down_past	cell	S	C2	value
+down_past	cell	S	D2	value
+down_past	cell	S	E2	value
+down_past	cell	S	M2	empty s=2
+down_past	cell	S	N2	empty s=2
+down_past	row	S	3	dyDescent=0.2
+down_past	cell	S	A3	value
+down_past	cell	S	B3	value
+down_past	cell	S	C3	value
+down_past	cell	S	D3	value
+down_past	cell	S	E3	value
+down_past	row	S	20	dyDescent=0.2
+down_past	cell	S	D20	value
+down_past	row	S	21	dyDescent=0.2
+down_past	cell	S	D21	value
+down_past	row	S	22	dyDescent=0.2
+down_past	cell	S	D22	value
+down_past	row	S	23	customHeight=1 dyDescent=0.2 ht=30
+down_past	cell	S	D23	value
+down_past	row	S	42	dyDescent=0.2
+down_past	cell	S	K42	value
+down_past	row	S	43	dyDescent=0.2
+down_past	cell	S	K43	value
+down_past	merge	S	M1:N2	-
+merge_cut	result	-	-	saved
+merge_cut	dimension	S	-	A1:M41
+merge_cut	row	S	1	dyDescent=0.2
+merge_cut	cell	S	A1	value
+merge_cut	cell	S	B1	value
+merge_cut	cell	S	C1	value
+merge_cut	cell	S	D1	value
+merge_cut	cell	S	E1	value
+merge_cut	cell	S	M1	value s=1
+merge_cut	row	S	2	dyDescent=0.2
+merge_cut	cell	S	A2	value
+merge_cut	cell	S	B2	value
+merge_cut	cell	S	C2	value
+merge_cut	cell	S	D2	value
+merge_cut	cell	S	E2	value
+merge_cut	row	S	3	dyDescent=0.2
+merge_cut	cell	S	A3	value
+merge_cut	cell	S	B3	value
+merge_cut	cell	S	C3	value
+merge_cut	cell	S	D3	value
+merge_cut	cell	S	E3	value
+merge_cut	row	S	20	dyDescent=0.2
+merge_cut	cell	S	D20	value
+merge_cut	row	S	21	dyDescent=0.2
+merge_cut	cell	S	D21	value
+merge_cut	row	S	22	dyDescent=0.2
+merge_cut	cell	S	D22	value
+merge_cut	row	S	23	customHeight=1 dyDescent=0.2 ht=30
+merge_cut	cell	S	D23	value
+merge_cut	row	S	40	dyDescent=0.2
+merge_cut	cell	S	K40	value
+merge_cut	row	S	41	dyDescent=0.2
+merge_cut	cell	S	K41	value

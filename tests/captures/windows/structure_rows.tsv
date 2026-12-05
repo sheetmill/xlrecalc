@@ -1,0 +1,494 @@
+# suite: structure_rows
+# generator: capture/structure_rows_probe.py (job: each edit on a copy of the base, saved)
+# method: the job beside this file (structure_rows.job.json)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: cols_emptying	delete_left	S	D:E	columns deleted, rows 20:23 emptied
+# edit: up_emptying	delete_up	S	D20:D23	cells shifted up, rows 20:23 emptied
+# edit: down_past	insert_down	S	K40:K41	cells shifted down past the last row
+# edit: merge_cut	insert_down	S	N1	a cell inserted, cells shifted down through a merge
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_rows_cols_emptying.xlsx": {
+#      "bytes": 5038,
+#      "sha256": "fffaec8f612a15630e0fe27775d54b1a0da5cb1c7233ad07a5565ec2f733987f"
+#     },
+#     "structure_rows_down_past.xlsx": {
+#      "bytes": 5038,
+#      "sha256": "fffaec8f612a15630e0fe27775d54b1a0da5cb1c7233ad07a5565ec2f733987f"
+#     },
+#     "structure_rows_merge_cut.xlsx": {
+#      "bytes": 5038,
+#      "sha256": "fffaec8f612a15630e0fe27775d54b1a0da5cb1c7233ad07a5565ec2f733987f"
+#     },
+#     "structure_rows_none.xlsx": {
+#      "bytes": 5038,
+#      "sha256": "fffaec8f612a15630e0fe27775d54b1a0da5cb1c7233ad07a5565ec2f733987f"
+#     },
+#     "structure_rows_up_emptying.xlsx": {
+#      "bytes": 5038,
+#      "sha256": "fffaec8f612a15630e0fe27775d54b1a0da5cb1c7233ad07a5565ec2f733987f"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261205-115207-structure-rows",
+#    "manifest_sha256": "f00374312d3854fa7ff40df7a751da3069d49c7425c2592308dd17cfc4429000",
+#    "runner_version": "0.1.72"
+#   }
+# columns: as tests/captures/structure_rows.tsv
+none	result	-	-	saved
+none	dimension	S	-	A1:N41
+none	row	S	1	dyDescent=0.25
+none	cell	S	A1	value
+none	cell	S	B1	value
+none	cell	S	C1	value
+none	cell	S	D1	value
+none	cell	S	E1	value
+none	cell	S	M1	value s=1
+none	cell	S	N1	empty s=2
+none	row	S	2	dyDescent=0.25
+none	cell	S	A2	value
+none	cell	S	B2	value
+none	cell	S	C2	value
+none	cell	S	D2	value
+none	cell	S	E2	value
+none	cell	S	M2	empty s=2
+none	cell	S	N2	empty s=2
+none	row	S	3	dyDescent=0.25
+none	cell	S	A3	value
+none	cell	S	B3	value
+none	cell	S	C3	value
+none	cell	S	D3	value
+none	cell	S	E3	value
+none	row	S	20	dyDescent=0.25
+none	cell	S	D20	value
+none	row	S	21	dyDescent=0.25
+none	cell	S	D21	value
+none	row	S	22	dyDescent=0.25
+none	cell	S	D22	value
+none	row	S	23	customHeight=1 dyDescent=0.25 ht=30
+none	cell	S	D23	value
+none	row	S	40	dyDescent=0.25
+none	cell	S	K40	value
+none	row	S	41	dyDescent=0.25
+none	cell	S	K41	value
+none	merge	S	M1:N2	-
+cols_emptying	result	-	-	saved
+cols_emptying	dimension	S	-	A1:L41
+cols_emptying	row	S	1	dyDescent=0.25
+cols_emptying	cell	S	A1	value
+cols_emptying	cell	S	B1	value
+cols_emptying	cell	S	C1	value
+cols_emptying	cell	S	K1	value s=1
+cols_emptying	cell	S	L1	empty s=2
+cols_emptying	row	S	2	dyDescent=0.25
+cols_emptying	cell	S	A2	value
+cols_emptying	cell	S	B2	value
+cols_emptying	cell	S	C2	value
+cols_emptying	cell	S	K2	empty s=2
+cols_emptying	cell	S	L2	empty s=2
+cols_emptying	row	S	3	dyDescent=0.25
+cols_emptying	cell	S	A3	value
+cols_emptying	cell	S	B3	value
+cols_emptying	cell	S	C3	value
+cols_emptying	row	S	23	customHeight=1 dyDescent=0.25 ht=30
+cols_emptying	row	S	40	dyDescent=0.25
+cols_emptying	cell	S	I40	value
+cols_emptying	row	S	41	dyDescent=0.25
+cols_emptying	cell	S	I41	value
+cols_emptying	merge	S	K1:L2	-
+up_emptying	result	-	-	saved
+up_emptying	dimension	S	-	A1:N41
+up_emptying	row	S	1	dyDescent=0.25
+up_emptying	cell	S	A1	value
+up_emptying	cell	S	B1	value
+up_emptying	cell	S	C1	value
+up_emptying	cell	S	D1	value
+up_emptying	cell	S	E1	value
+up_emptying	cell	S	M1	value s=1
+up_emptying	cell	S	N1	empty s=2
+up_emptying	row	S	2	dyDescent=0.25
+up_emptying	cell	S	A2	value
+up_emptying	cell	S	B2	value
+up_emptying	cell	S	C2	value
+up_emptying	cell	S	D2	value
+up_emptying	cell	S	E2	value
+up_emptying	cell	S	M2	empty s=2
+up_emptying	cell	S	N2	empty s=2
+up_emptying	row	S	3	dyDescent=0.25
+up_emptying	cell	S	A3	value
+up_emptying	cell	S	B3	value
+up_emptying	cell	S	C3	value
+up_emptying	cell	S	D3	value
+up_emptying	cell	S	E3	value
+up_emptying	row	S	23	customHeight=1 dyDescent=0.25 ht=30
+up_emptying	row	S	40	dyDescent=0.25
+up_emptying	cell	S	K40	value
+up_emptying	row	S	41	dyDescent=0.25
+up_emptying	cell	S	K41	value
+up_emptying	merge	S	M1:N2	-
+down_past	result	-	-	saved
+down_past	dimension	S	-	A1:N43
+down_past	row	S	1	dyDescent=0.25
+down_past	cell	S	A1	value
+down_past	cell	S	B1	value
+down_past	cell	S	C1	value
+down_past	cell	S	D1	value
+down_past	cell	S	E1	value
+down_past	cell	S	M1	value s=1
+down_past	cell	S	N1	empty s=2
+down_past	row	S	2	dyDescent=0.25
+down_past	cell	S	A2	value
+down_past	cell	S	B2	value
+down_past	cell	S	C2	value
+down_past	cell	S	D2	value
+down_past	cell	S	E2	value
+down_past	cell	S	M2	empty s=2
+down_past	cell	S	N2	empty s=2
+down_past	row	S	3	dyDescent=0.25
+down_past	cell	S	A3	value
+down_past	cell	S	B3	value
+down_past	cell	S	C3	value
+down_past	cell	S	D3	value
+down_past	cell	S	E3	value
+down_past	row	S	20	dyDescent=0.25
+down_past	cell	S	D20	value
+down_past	row	S	21	dyDescent=0.25
+down_past	cell	S	D21	value
+down_past	row	S	22	dyDescent=0.25
+down_past	cell	S	D22	value
+down_past	row	S	23	customHeight=1 dyDescent=0.25 ht=30
+down_past	cell	S	D23	value
+down_past	row	S	42	dyDescent=0.25
+down_past	cell	S	K42	value
+down_past	row	S	43	dyDescent=0.25
+down_past	cell	S	K43	value
+down_past	merge	S	M1:N2	-
+merge_cut	result	-	-	saved
+merge_cut	dimension	S	-	A1:M41
+merge_cut	row	S	1	dyDescent=0.25
+merge_cut	cell	S	A1	value
+merge_cut	cell	S	B1	value
+merge_cut	cell	S	C1	value
+merge_cut	cell	S	D1	value
+merge_cut	cell	S	E1	value
+merge_cut	cell	S	M1	value s=1
+merge_cut	row	S	2	dyDescent=0.25
+merge_cut	cell	S	A2	value
+merge_cut	cell	S	B2	value
+merge_cut	cell	S	C2	value
+merge_cut	cell	S	D2	value
+merge_cut	cell	S	E2	value
+merge_cut	row	S	3	dyDescent=0.25
+merge_cut	cell	S	A3	value
+merge_cut	cell	S	B3	value
+merge_cut	cell	S	C3	value
+merge_cut	cell	S	D3	value
+merge_cut	cell	S	E3	value
+merge_cut	row	S	20	dyDescent=0.25
+merge_cut	cell	S	D20	value
+merge_cut	row	S	21	dyDescent=0.25
+merge_cut	cell	S	D21	value
+merge_cut	row	S	22	dyDescent=0.25
+merge_cut	cell	S	D22	value
+merge_cut	row	S	23	customHeight=1 dyDescent=0.25 ht=30
+merge_cut	cell	S	D23	value
+merge_cut	row	S	40	dyDescent=0.25
+merge_cut	cell	S	K40	value
+merge_cut	row	S	41	dyDescent=0.25
+merge_cut	cell	S	K41	value

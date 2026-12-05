@@ -23,20 +23,25 @@ by part, in this order:
    the parts only it uses: the caller's to do).
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
-5. For the edited sheet's notes, when its rows or columns change: ``edit_notes(xml, made)`` for
+5. For the edited sheet's drawing, when its rows or columns change: ``sizes = sheet_sizes(
+   sheet_xml, styles_xml, platform=...)`` from the sheet's XML before step 3, then
+   ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables,
+   ``edit_pivot_table(xml, made)``. For every chart part of the workbook,
+   ``edit_chart(xml, made)``, and for every pivot cache definition, ``edit_pivot_cache(xml,
+   made)``, whatever the edit (a chart or a cache may name the edited sheet from anywhere).
+6. For the edited sheet's notes, when its rows or columns change: ``edit_notes(xml, made)`` for
    its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
    ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded
    comments part, each found through the sheet's relationships.
-6. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
-7. Drop ``xl/calcChain.xml``: the cells it lists have moved.
+7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
+8. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
-Not edited by this module yet (the caller keeps them as they are, or edits them itself):
-drawings (the anchors of pictures, shapes and charts on the edited sheet), charts' series
-references (a renamed or deleted sheet in a series, rows or columns moved under it), pivot
-tables' places and pivot caches' sources, and the parts a deleted sheet or a removed table
-leaves behind.
+Not edited by this module yet (the caller keeps them as they are, or edits them itself): the
+parts a deleted sheet or a removed table leaves behind, and the sheet-level elements
+:func:`edit_sheet` does not move yet (a sheet's own auto filter and sort state, page breaks,
+sparklines, ignored errors and the like).
 """
 
 from __future__ import annotations
@@ -51,8 +56,13 @@ from xlrecalc._grammar._mover import MAX_COL, MAX_ROW
 __all__ = [
     "Edit",
     "Refusal",
+    "Sizes",
+    "edit_chart",
+    "edit_drawing",
     "edit_note_shapes",
     "edit_notes",
+    "edit_pivot_cache",
+    "edit_pivot_table",
     "edit_sheet",
     "edit_table",
     "edit_threaded_comments",
@@ -60,6 +70,7 @@ __all__ = [
     "effective_edit",
     "move",
     "refusal",
+    "sheet_sizes",
 ]
 
 
@@ -310,7 +321,11 @@ def edit_sheet(
         sheet: This sheet's name.
         edited: Whether this is the edited sheet: there cells, merges, hyperlinks' cells,
             column widths and the dimension move; on every sheet formulas, array and shared
-            formulas, conditional formats and data validation move.
+            formulas, conditional formats and data validation move. As Excel saves the sheet
+            (capture ``structure_rows``): a row the edit empties goes unless it has a height or
+            style of its own, the dimension is the box of the cells left, a row cells shifted
+            into takes the sheet's default descent, and a merge cut by shifted cells is
+            unmerged, its empty covered cells' records gone.
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
     """
     return _structure.edit_sheet(xml, edit._edit, sheet=sheet, edited=edited, cells=cells)
@@ -364,3 +379,85 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /) -> bytes:
     :func:`edit_notes` and :func:`edit_note_shapes`.
     """
     return _structure.edit_threaded_comments(xml, edit._edit)
+
+
+class Sizes:
+    """A sheet's row heights and column widths on one platform, made by :func:`sheet_sizes`.
+
+    Excel for Mac lays rows and columns out in whole points and Excel for Windows in whole
+    pixels, so where a drawing's one-cell anchor ends after an edit depends on the platform
+    viewing the file.
+    """
+
+    __slots__ = ("_sizes",)
+    _sizes: _structure.Sizes
+
+    def __init__(self) -> None:
+        raise TypeError("Sizes are made by sheet_sizes(sheet_xml, styles_xml, platform=...)")
+
+    @classmethod
+    def _of(cls, sizes: _structure.Sizes) -> Sizes:
+        made = object.__new__(cls)
+        object.__setattr__(made, "_sizes", sizes)
+        return made
+
+    def __setattr__(self, name: str, value: object) -> None:
+        raise AttributeError("Sizes are immutable")
+
+
+def sheet_sizes(
+    sheet_xml: bytes, styles_xml: bytes | None = None, /, *, platform: object = None
+) -> Sizes:
+    """A sheet's row heights and column widths, for :func:`edit_drawing`.
+
+    Args:
+        sheet_xml: The edited sheet's XML before the edit.
+        styles_xml: ``xl/styles.xml``, whose Normal font sets the column units and the default
+            row height; ``None`` for a workbook without one (Calibri 11).
+        platform: ``"windows"`` (the default) or ``"mac"``, or an ``xlformat.Platform``: the
+            Excel that will view the file.
+    """
+    from xlrecalc._sheet_sizes import sheet_sizes as measure
+
+    return Sizes._of(measure(sheet_xml, styles_xml, platform=platform))
+
+
+def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> bytes:
+    """The edited sheet's drawing part (its pictures', shapes' and charts' anchors) after ``edit``.
+
+    A two-cell anchor moves and resizes, each corner on its own; a one-cell anchor, and a
+    two-cell one Excel moves without sizing (``editAs="oneCell"``), moves with its top-left
+    corner and keeps its size: with ``sizes``, its other corner is placed as that platform's
+    Excel places it; without, rows and columns are counted alike. An absolute anchor stays.
+    Cells shifted across part of the sheet move no anchor.
+    """
+    return _structure.edit_drawing(xml, edit._edit, sizes=None if sizes is None else sizes._sizes)
+
+
+def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
+    """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
+
+    A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
+    references become ``#REF!``. Not reproduced: for a deleted sheet Excel also rewrites a
+    series' cached values.
+    """
+    return _structure.edit_chart(xml, edit._edit)
+
+
+def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
+    """A pivot table part of the edited sheet after ``edit``: its place moved.
+
+    Rows or columns inserted or deleted above or before it move it; an edit through it is
+    refused (:func:`refusal`).
+    """
+    return _structure.edit_pivot_table(xml, edit._edit)
+
+
+def edit_pivot_cache(xml: bytes, edit: Edit, /) -> bytes:
+    """A pivot cache definition after ``edit``, whichever sheet its source is on.
+
+    Its source range moves as a reference when its sheet is edited, a renamed sheet is renamed
+    in it, and a deleted sheet's source is left as it is. A source given by a defined name
+    follows the name (:func:`edit_workbook`).
+    """
+    return _structure.edit_pivot_cache(xml, edit._edit)

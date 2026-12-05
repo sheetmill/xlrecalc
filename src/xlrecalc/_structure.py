@@ -312,6 +312,15 @@ def edit_sheet(
     moves = edited and edit.kind in ("rows", "columns")
     renumber = moves and edit.span is None
     shared = _plan_shared(_shared_groups(xml), edit, sheet, moves)
+    # The cells a cut merge covered, but its first: Excel keeps no record of an empty one
+    # (capture structure_rows)
+    covered: set[tuple[int, int]] = set()
+    if moves:
+        for area in re.findall(r'<mergeCell ref="([^"]*)"', xml):
+            if ":" in area and _cut(area, edit):
+                (r1, c1), (r2, c2) = (_pos(x) for x in area.split(":"))
+                covered |= {(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)}
+                covered.discard((r1, c1))
 
     def cell(m: re.Match[str]) -> str:
         attrs, body = m.group(1), m.group(3)
@@ -319,7 +328,7 @@ def edit_sheet(
         assert ref is not None
         old = _pos(ref)
         new = _new_pos(edit, *old, moves)
-        if new is None:
+        if new is None or (old in covered and not _HELD.search(body or "")):
             return ""
         if new != old:
             attrs = _set_attr(attrs, "r", f"{_letters(new[1])}{new[0]}")
@@ -349,7 +358,7 @@ def edit_sheet(
             return f"<row{attrs}/>"
         new_body = _CELLS.sub(cell, body)
         if moves and _CELLS.search(body) and not _CELLS.search(new_body) and _plain(attrs):
-            return ""  # a row the edit emptied, with nothing else to keep, goes
+            return ""  # a row the edit emptied, with nothing else to keep, goes (structure_rows)
         return f"<row{attrs}>{new_body}</row>" if new_body.strip() else f"<row{attrs}/>"
 
     xml = _ROW.sub(row, xml)
@@ -373,7 +382,7 @@ def edit_sheet(
 
     if renumber:
         xml = re.sub(r'<dimension ref="([^"]*)"', dimension, xml)
-    box = _box(xml)  # after a move, the dimension is the box of the cells left
+    box = _box(xml)  # after a move, the dimension is the box of the cells left (structure_rows)
     if box is not None:
         xml = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="{box}"', xml, count=1)
     xml = re.sub(r'<mergeCell ref="([^"]*)"\s*/>', merge, xml)
@@ -425,7 +434,7 @@ def _regather(xml: str) -> str:
             held.add(r)
             cr, cc = _pos(_attr(c.group(1), "r") or "A1")
             found.setdefault(cr, []).append((cc, c.group(0)))
-    # A row the shift makes takes the sheet's default descent (``sheetFormatPr``)
+    # A row the shift makes takes the sheet's default descent, ``sheetFormatPr``'s (structure_rows)
     descent = re.search(r'<sheetFormatPr\b[^>]*?\bx14ac:dyDescent="([^"]*)"', xml)
     made = f' x14ac:dyDescent="{descent.group(1)}"' if descent else ""
     out = []
@@ -436,6 +445,10 @@ def _regather(xml: str) -> str:
         body = "".join(text for _, text in sorted(found.get(r, [])))
         out.append(f"<row{attrs}>{body}</row>" if body else f"<row{attrs}/>")
     return xml[: data.start(2)] + "".join(out) + xml[data.end(2) :]
+
+
+_HELD = re.compile(r"<(?:v|f|is)\b")
+"""What makes a cell record hold something: a value, a formula or inline text."""
 
 
 def _plain(attrs: str) -> bool:

@@ -20,6 +20,8 @@ from tests.test_structure import _as_excel_writes, _sheet_parts
 from xlrecalc import _structure, structure
 from xlrecalc.structure import Edit
 
+CAPTURES = Path(__file__).with_name("captures")
+
 
 def _col(letters: str) -> int:
     n = 0
@@ -168,8 +170,10 @@ def test_the_xml_is_given_by_position():
 
 def test_it_is_public():
     assert set(structure.__all__) == {
-        "Edit", "Refusal", "edit_note_shapes", "edit_notes", "edit_sheet", "edit_table",
+        "Edit", "Refusal", "Sizes", "edit_chart", "edit_drawing", "edit_note_shapes", "edit_notes",
+        "edit_pivot_cache", "edit_pivot_table", "edit_sheet", "edit_table",
         "edit_threaded_comments", "edit_workbook", "effective_edit", "move", "refusal",
+        "sheet_sizes",
     }  # fmt: skip
 
 
@@ -286,3 +290,121 @@ def test_a_refusal_has_a_code_and_a_message(make, rows, code):
     assert str(got) == got.message
     with pytest.raises(AttributeError):
         got.code = "x"  # type: ignore[misc]
+
+
+@pytest.mark.parametrize("probe", ["structure_objects", "structure_more"])
+def test_the_drawing_chart_and_pivot_functions_give_the_private_layers_bytes(probe, tmp_path):
+    pytest.importorskip("openpyxl")  # the probes build their bases with it
+    from importlib import import_module
+
+    from xlrecalc._sheet_sizes import sheet_sizes as private_sizes
+
+    edits = import_module(f"capture.{probe}_probe").EDITS
+    make = _objects_base if probe == "structure_objects" else _more_base
+    path = make(tmp_path / "base.xlsx")
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheets = _sheet_parts(path)
+    styles = parts.get("xl/styles.xml")
+    seen = set()
+    for e in edits:
+        if e.op == "none":
+            continue
+        made, private = public(e.op, e.sheet, e.target), to_edit(e.op, e.sheet, e.target)
+        for p, part in parts.items():
+            if re.fullmatch(r"xl/charts/chart\d+\.xml", p):
+                seen.add("chart")
+                assert structure.edit_chart(part, made) == _structure.edit_chart(part, private)
+            elif re.fullmatch(r"xl/pivotCache/pivotCacheDefinition\d+\.xml", p):
+                seen.add("cache")
+                assert structure.edit_pivot_cache(part, made) == (
+                    _structure.edit_pivot_cache(part, private)
+                )
+        if e.op in ("rename", "delete_sheet"):
+            continue
+        sheet_xml = parts[sheets[e.sheet]]
+        for platform in ("windows", "mac"):
+            sizes = structure.sheet_sizes(sheet_xml, styles, platform=platform)
+            theirs = private_sizes(sheet_xml, styles, platform=platform)
+            for p in _rels(parts, sheets[e.sheet]).values():
+                if re.search(r"/drawings/drawing\d+\.xml$", p):
+                    seen.add("drawing")
+                    assert structure.edit_drawing(parts[p], made, sizes=sizes) == (
+                        _structure.edit_drawing(parts[p], private, sizes=theirs)
+                    )
+                elif "/pivotTables/" in p:
+                    seen.add("pivot")
+                    assert structure.edit_pivot_table(parts[p], made) == (
+                        _structure.edit_pivot_table(parts[p], private)
+                    )
+    # structure_more's pivot table is on a sheet no captured row or column edit touches
+    assert seen >= ({"drawing", "chart"} if probe == "structure_objects" else {"cache"})
+
+
+def test_sizes_are_made_by_sheet_sizes():
+    with pytest.raises(TypeError, match="sheet_sizes"):
+        structure.Sizes()
+    sizes = structure.sheet_sizes(b"<worksheet><sheetData/></worksheet>", platform="mac")
+    with pytest.raises(AttributeError):
+        sizes.rows = {}  # type: ignore[attr-defined]
+
+
+def _rows_capture(platform: str) -> dict[str, list[str]]:
+    folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
+    out: dict[str, list[str]] = {}
+    for line in (folder / "structure_rows.tsv").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            edit, kind, *rest = line.split("\t")
+            if kind != "result":
+                out.setdefault(edit, []).append("\t".join([kind, *rest]))
+    return out
+
+
+def _as_excel_saves(xml: str, descent: str) -> str:
+    """openpyxl's sheet as Excel saves it, as far as the records go: each row's descent, and a
+    record for each cell the merge M1:N2 covers (they carry its fill)."""
+    xml = xml.replace(
+        "<worksheet ",
+        '<worksheet xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" ',
+        1,
+    )
+    xml = re.sub(
+        r"<sheetFormatPr\b([^>]*?)/>",
+        rf'<sheetFormatPr\1 x14ac:dyDescent="{descent}"/>',
+        xml,
+    )
+    xml = re.sub(r'(<c r="M1"[^>]*>.*?</c>)', r'\1<c r="N1" s="1"/>', xml, count=1)
+    xml = re.sub(
+        r'(<row r="2"[^>]*>.*?)(</row>)', r'\1<c r="M2" s="1"/><c r="N2" s="1"/>\2', xml, count=1
+    )
+    return re.sub(r"<row\b([^>]*?)(/?)>", rf'<row\1 x14ac:dyDescent="{descent}"\2>', xml)
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+def test_rows_and_records_after_an_edit_are_excels(platform, tmp_path):
+    # Capture structure_rows: rows an edit empties go, the dimension is the box of the cells left,
+    # a row a shift makes takes the sheet's descent, a cut merge keeps no empty covered record
+    pytest.importorskip("openpyxl")
+    from capture.structure_rows_probe import EDITS, build, rows
+
+    def norm(records: list[str]) -> list[str]:
+        return sorted(re.sub(r"s=\d+", "s", r) for r in records)
+
+    captured = _rows_capture(platform)
+    descent = "0.2" if platform == "mac" else "0.25"
+    base = tmp_path / "base.xlsx"
+    build(base)
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    name = "xl/worksheets/sheet1.xml"
+    parts[name] = _as_excel_saves(parts[name].decode(), descent).encode()
+    for e in EDITS:
+        xml = parts[name]
+        if e.op != "none":
+            made, _cells = structure.effective_edit(public(e.op, e.sheet, e.target), [])
+            xml = structure.edit_sheet(xml, made, sheet="S", edited=True)
+        out = tmp_path / f"{e.id}.xlsx"
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr(name, xml)
+        ours = ["\t".join(r) for r in rows(out)]
+        assert norm(ours) == norm(captured[e.id]), e.id

@@ -1595,9 +1595,9 @@ src/xlrecalc/
                    them (captures `structure_edits`, `structure_objects`, `structure_more`,
                    `structure_places`)
   structure.py     the public structural edits: `Edit` and its constructors, the refusal, the
-                   edit as made on a sheet with tables, a formula, sheet, workbook, table and
-                   notes part moved; imports only the standard library, the grammar and
-                   _structure
+                   edit as made on a sheet with tables, a formula, sheet, workbook, table,
+                   notes, drawing, chart and pivot part moved; imports only the standard
+                   library, the grammar, _structure and, for a sheet's sizes, _sheet_sizes
   _structure.py    a structural edit applied to a workbook's parts, for a caller to write:
                    renumbering (cells shifted across a span too), shared and array formulas,
                    names, rules, tables, drawing anchors, chart series, notes and threaded

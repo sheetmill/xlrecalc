@@ -17,7 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `effective_edit` gives the edit as made on a sheet with tables and the cells it sets, and
   `edit_sheet`, `edit_workbook`, `edit_table` and `move` give each part's or formula's new text;
   `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes, their
-  boxes and its threaded comments. Drawings, charts and pivot tables are not edited by it yet.
+  boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes` for the
+  platform viewing the file), `edit_chart`, `edit_pivot_table` and `edit_pivot_cache` move drawings'
+  anchors, charts' series, pivot tables' places and pivot caches' sources. A sheet's own auto
+  filter, page breaks, sparklines and other sheet-level elements are not moved yet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
@@ -43,6 +46,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hyperlinks and drawing anchors, with the edits it refuses or silently skips. Structural edits
   are computed from it, references and a workbook's parts moved as Excel moves them
   (`xlrecalc.structure`, `tests/test_structure_edits.py`, `tests/test_structure.py`).
+- The `structure_rows` capture (161 rows, Excel for Mac, with its Windows twin): which rows and cell
+  records a saved copy holds after a structural edit, and its dimension. `edit_sheet` now saves as
+  Excel does there: a row the edit empties goes unless it has a height or style of its own, the
+  dimension is the box of the cells left, a row cells are shifted into takes the sheet's default
+  descent, and a merge cut by shifted cells keeps no record of its empty covered cells.
 - The `structure_formats` capture (94 rows, Excel for Mac): conditional formats and validation
   under structural edits, in the forms `structure_edits` leaves out: rules over several ranges,
   x14 halves on the edited sheet, mixed references, a rule on another sheet reading the edited one

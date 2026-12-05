@@ -48,10 +48,14 @@ def test_the_structure_layer_imports_only_the_standard_library_and_the_grammar(m
     # xlrecalc._structure and the public xlrecalc.structure stand apart from the engine too, so
     # that they can leave with the grammar
     path = GRAMMAR.parent / f"{module}.py"
+    # structure.sheet_sizes measures through xlformat (the Normal font), outside the layer
+    allowed = ("xlrecalc", "xlrecalc._structure") + (
+        ("xlrecalc._sheet_sizes",) if module == "structure" else ()
+    )
     for name in _imports(path):
         top = name.split(".")[0]
         assert (
-            name in ("xlrecalc", "xlrecalc._structure")
+            name in allowed
             or name.startswith("xlrecalc._grammar")
             or (top in sys.stdlib_module_names or top == "__future__")
         ), f"{path.name} imports {name}"
