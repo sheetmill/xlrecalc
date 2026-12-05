@@ -1,0 +1,151 @@
+# suite: structure_views
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_views_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_above	insert_down	S	1:1	a row inserted above everything
+# edit: ins_row_inside	insert_down	S	3:3	a row inserted inside the data
+# edit: ins_row_end	insert_down	S	6:6	a row inserted just past the data
+# edit: del_row_data	delete_up	S	3:3	a data row and its sparkline deleted
+# edit: del_rows_first	delete_up	S	2:2	the first row, with H2's sparkline
+# edit: ins_col_inside	insert_right	S	C:C	a column inserted inside the data
+# edit: del_col_data	delete_left	S	C:C	a data column deleted
+# edit: del_col_spark	delete_left	S	F:F	the sparklines' column deleted
+# edit: del_col_first	delete_left	S	B:B	the data's first column deleted
+# edit: shift_down	insert_down	S	F3:F3	a sparkline's cell shifted down
+# edit: shift_right	insert_right	S	B3:E3	a data row shifted right
+# edit: del_cells_left	delete_left	S	C2:C5	data cells shifted left
+# columns: edit, kind (sheet_view or custom_view: key what, value the cell or range),
+#   sheet, key, value
+none	result	-	-	saved
+none	sheet_view	S	topLeftCell	B3
+none	sheet_view	S	pane	C4 split 2,3
+none	sheet_view	S	selection topRight	- -
+none	sheet_view	S	selection bottomLeft	- -
+none	sheet_view	S	selection bottomRight	E7 D6:E8
+none	custom_view	S	topLeftCell	C5
+none	custom_view	S	selection -	D8 C7:D9
+none	custom_view	S	row_breaks	8
+none	custom_view	S	col_breaks	3
+ins_row_above	result	-	-	saved
+ins_row_above	sheet_view	S	topLeftCell	B3
+ins_row_above	sheet_view	S	pane	C7 split 2,4
+ins_row_above	sheet_view	S	selection topRight	- -
+ins_row_above	sheet_view	S	selection bottomLeft	- -
+ins_row_above	sheet_view	S	selection bottomRight	E7 D6:E8
+ins_row_above	custom_view	S	topLeftCell	C5
+ins_row_above	custom_view	S	selection -	D8 C7:D9
+ins_row_above	custom_view	S	row_breaks	8
+ins_row_above	custom_view	S	col_breaks	3
+ins_row_inside	result	-	-	saved
+ins_row_inside	sheet_view	S	topLeftCell	B3
+ins_row_inside	sheet_view	S	pane	C7 split 2,4
+ins_row_inside	sheet_view	S	selection topRight	- -
+ins_row_inside	sheet_view	S	selection bottomLeft	- -
+ins_row_inside	sheet_view	S	selection bottomRight	E7 D6:E8
+ins_row_inside	custom_view	S	topLeftCell	C5
+ins_row_inside	custom_view	S	selection -	D8 C7:D9
+ins_row_inside	custom_view	S	row_breaks	8
+ins_row_inside	custom_view	S	col_breaks	3
+ins_row_end	result	-	-	saved
+ins_row_end	sheet_view	S	topLeftCell	B3
+ins_row_end	sheet_view	S	pane	C4 split 2,3
+ins_row_end	sheet_view	S	selection topRight	- -
+ins_row_end	sheet_view	S	selection bottomLeft	- -
+ins_row_end	sheet_view	S	selection bottomRight	E7 D6:E8
+ins_row_end	custom_view	S	topLeftCell	C5
+ins_row_end	custom_view	S	selection -	D8 C7:D9
+ins_row_end	custom_view	S	row_breaks	8
+ins_row_end	custom_view	S	col_breaks	3
+del_row_data	result	-	-	saved
+del_row_data	sheet_view	S	topLeftCell	B3
+del_row_data	sheet_view	S	pane	C5 split 2,2
+del_row_data	sheet_view	S	selection topRight	- -
+del_row_data	sheet_view	S	selection bottomLeft	- -
+del_row_data	sheet_view	S	selection bottomRight	E7 D6:E8
+del_row_data	custom_view	S	topLeftCell	C5
+del_row_data	custom_view	S	selection -	D8 C7:D9
+del_row_data	custom_view	S	row_breaks	8
+del_row_data	custom_view	S	col_breaks	3
+del_rows_first	result	-	-	saved
+del_rows_first	sheet_view	S	topLeftCell	B3
+del_rows_first	sheet_view	S	pane	C5 split 2,2
+del_rows_first	sheet_view	S	selection topRight	- -
+del_rows_first	sheet_view	S	selection bottomLeft	- -
+del_rows_first	sheet_view	S	selection bottomRight	E7 D6:E8
+del_rows_first	custom_view	S	topLeftCell	C5
+del_rows_first	custom_view	S	selection -	D8 C7:D9
+del_rows_first	custom_view	S	row_breaks	8
+del_rows_first	custom_view	S	col_breaks	3
+ins_col_inside	result	-	-	saved
+ins_col_inside	sheet_view	S	topLeftCell	B3
+ins_col_inside	sheet_view	S	pane	E4 split 3,3
+ins_col_inside	sheet_view	S	selection topRight	- -
+ins_col_inside	sheet_view	S	selection bottomLeft	- -
+ins_col_inside	sheet_view	S	selection bottomRight	E7 D6:E8
+ins_col_inside	custom_view	S	topLeftCell	C5
+ins_col_inside	custom_view	S	selection -	D8 C7:D9
+ins_col_inside	custom_view	S	row_breaks	8
+ins_col_inside	custom_view	S	col_breaks	3
+del_col_data	result	-	-	saved
+del_col_data	sheet_view	S	topLeftCell	B3
+del_col_data	sheet_view	S	pane	C4 split 1,3
+del_col_data	sheet_view	S	selection topRight	- -
+del_col_data	sheet_view	S	selection bottomLeft	- -
+del_col_data	sheet_view	S	selection bottomRight	E7 D6:E8
+del_col_data	custom_view	S	topLeftCell	C5
+del_col_data	custom_view	S	selection -	D8 C7:D9
+del_col_data	custom_view	S	row_breaks	8
+del_col_data	custom_view	S	col_breaks	3
+del_col_spark	result	-	-	saved
+del_col_spark	sheet_view	S	topLeftCell	B3
+del_col_spark	sheet_view	S	pane	C4 split 2,3
+del_col_spark	sheet_view	S	selection topRight	- -
+del_col_spark	sheet_view	S	selection bottomLeft	- -
+del_col_spark	sheet_view	S	selection bottomRight	E7 D6:E8
+del_col_spark	custom_view	S	topLeftCell	C5
+del_col_spark	custom_view	S	selection -	D8 C7:D9
+del_col_spark	custom_view	S	row_breaks	8
+del_col_spark	custom_view	S	col_breaks	3
+del_col_first	result	-	-	saved
+del_col_first	sheet_view	S	topLeftCell	B3
+del_col_first	sheet_view	S	pane	C4 split 1,3
+del_col_first	sheet_view	S	selection topRight	- -
+del_col_first	sheet_view	S	selection bottomLeft	- -
+del_col_first	sheet_view	S	selection bottomRight	E7 D6:E8
+del_col_first	custom_view	S	topLeftCell	C5
+del_col_first	custom_view	S	selection -	D8 C7:D9
+del_col_first	custom_view	S	row_breaks	8
+del_col_first	custom_view	S	col_breaks	3
+shift_down	result	-	-	saved
+shift_down	sheet_view	S	topLeftCell	B3
+shift_down	sheet_view	S	pane	C4 split 2,3
+shift_down	sheet_view	S	selection topRight	- -
+shift_down	sheet_view	S	selection bottomLeft	- -
+shift_down	sheet_view	S	selection bottomRight	E7 D6:E8
+shift_down	custom_view	S	topLeftCell	C5
+shift_down	custom_view	S	selection -	D8 C7:D9
+shift_down	custom_view	S	row_breaks	8
+shift_down	custom_view	S	col_breaks	3
+shift_right	result	-	-	saved
+shift_right	sheet_view	S	topLeftCell	B3
+shift_right	sheet_view	S	pane	C4 split 2,3
+shift_right	sheet_view	S	selection topRight	- -
+shift_right	sheet_view	S	selection bottomLeft	- -
+shift_right	sheet_view	S	selection bottomRight	E7 D6:E8
+shift_right	custom_view	S	topLeftCell	C5
+shift_right	custom_view	S	selection -	D8 C7:D9
+shift_right	custom_view	S	row_breaks	8
+shift_right	custom_view	S	col_breaks	3
+del_cells_left	result	-	-	saved
+del_cells_left	sheet_view	S	topLeftCell	B3
+del_cells_left	sheet_view	S	pane	D8 split 2,3
+del_cells_left	sheet_view	S	selection topRight	- -
+del_cells_left	sheet_view	S	selection bottomLeft	- -
+del_cells_left	sheet_view	S	selection bottomRight	E7 D6:E8
+del_cells_left	custom_view	S	topLeftCell	C5
+del_cells_left	custom_view	S	selection -	D8 C7:D9
+del_cells_left	custom_view	S	row_breaks	8
+del_cells_left	custom_view	S	col_breaks	3

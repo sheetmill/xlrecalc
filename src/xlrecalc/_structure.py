@@ -499,8 +499,15 @@ def edit_sheet(
     xml = re.sub(r"<hyperlink\b([^>]*?)\s*/>", hyperlink, xml)
     xml = re.sub(r"<hyperlinks>\s*</hyperlinks>", "", xml)
     if renumber:
+        # custom views keep their own breaks and filters (captured, structure_views)
+        views = re.search(r"<customSheetViews\b.*?</customSheetViews>", xml, re.S)
+        held = views.group(0) if views else ""
+        if views:
+            xml = xml[: views.start()] + "\0views\0" + xml[views.end() :]
         xml = _sheet_filter(xml, edit, sheet)
         xml = _breaks(xml, edit)
+        xml = _frozen(xml, edit)
+        xml = xml.replace("\0views\0", held, 1)
     if renumber and edit.kind == "columns":
 
         def col(m: re.Match[str]) -> str:
@@ -2577,3 +2584,38 @@ def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:
     if edit.count < 0 and inside and t.c1 <= edit.at and end <= t.c2:
         return t.r1, t.r2
     return None
+
+
+def _frozen(xml: str, edit: Edit) -> str:
+    """The sheet's frozen panes after whole rows or columns move (capture ``structure_views``).
+
+    The split (``ySplit`` frozen rows, ``xSplit`` frozen columns) follows the first unfrozen line
+    as a reference: lines inserted at or before it, or deleted before it, change it; deleting it
+    leaves one line fewer frozen than its deletion would. Nothing else in a view moves: its top
+    left cell and selections stay, as do custom views; the pane's own top left cell, where Excel's
+    window scrolled it, is kept (not reproduced).
+    """
+    attr = "ySplit" if edit.kind == "rows" else "xSplit"
+
+    def pane(m: re.Match[str]) -> str:
+        attrs = m.group(1)
+        if _attr(attrs, "state") not in ("frozen", "frozenSplit"):
+            return m.group(0)
+        value = _attr(attrs, attr)
+        if value is None:
+            return m.group(0)
+        split = int(float(value))
+        first = split + 1
+        if edit.count > 0:
+            new = split + edit.count if edit.at <= first else split
+        else:
+            end = edit.at - edit.count - 1
+            if edit.at <= first <= end:
+                new = max(0, edit.at - 2)  # captured for one line deleted at the boundary
+            elif end < first:
+                new = split + edit.count
+            else:
+                new = split
+        return f"<pane{_set_attr(attrs, attr, str(new))}{m.group(2)}"
+
+    return re.sub(r"<pane\b([^>]*?)(\s*/>)", pane, xml)

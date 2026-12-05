@@ -47,10 +47,9 @@ by part, in this order:
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the parts a
 deleted sheet or a removed table leaves behind, and the sheet-level elements :func:`edit_sheet` does
-not move yet (a sheet's custom sheet views, OLE objects' and controls' anchors). A copy or move
-whose new parts this module does not write is refused with a ``copy.`` code (:class:`Refusal`): a
-listed gap, the caller's to make; the new box Excel lays out for a copied note is not reproduced
-yet.
+not move yet (a anchors of a sheet's OLE objects and controls). A copy or move whose new parts this
+module does not write is refused with a ``copy.`` code (:class:`Refusal`): a listed gap, the
+caller's to make; the new box Excel lays out for a copied note is not reproduced yet.
 """
 
 from __future__ import annotations
@@ -488,7 +487,9 @@ def edit_sheet(
             whose cell or data is deleted going, and the new cells after a sparkline's given
             one each (capture ``structure_ranges``); its cell watches, scenarios' input cells
             and web publish items' sources too (capture ``structure_extras``), and its own sort
-            state, its range and conditions as references (capture ``structure_sort``).
+            state, its range and conditions as references (capture ``structure_sort``), and its
+            frozen panes' split; its views' cells and selections, and its custom views, are
+            kept as Excel keeps them (capture ``structure_views``).
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
         source: For a copy or move to another sheet, on the destination sheet: the source
             sheet's XML as it was before the edit.

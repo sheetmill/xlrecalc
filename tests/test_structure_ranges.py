@@ -190,3 +190,24 @@ def test_sort_states_are_excels(platform, tmp_path):
         apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
         want = {r for r in rows[edit.id] if r[0] != "result"}
         assert set(sort_probe.sort_items(out)) == want, edit.id
+
+
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_views_are_excels(platform, tmp_path):
+    """A sheet's view and custom views: every item but the pane's scrolled top left cell."""
+    from capture import structure_views_probe as views_probe
+
+    rows = _rows("structure_views", platform)
+    base = tmp_path / "base.xlsx"
+    views_probe.build(base)
+
+    def items(found):
+        return {r for r in found if r[0] != "result" and r[2] != "pane"} | {
+            (r[0], r[2], r[3].split(" split ")[1]) for r in found if r[2] == "pane"
+        }
+
+    assert items(views_probe.view_items(base)) == items(rows["none"])
+    for edit in views_probe.EDITS[1:]:
+        out = tmp_path / f"{edit.id}.xlsx"
+        apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
+        assert items(views_probe.view_items(out)) == items(rows[edit.id]), edit.id

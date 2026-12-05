@@ -76,6 +76,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   right, or partly outside the table, `refusal` gives `cells.table` (capture `structure_tables`,
   both platforms, through the object model and a person's menus or ribbon keys). Before, every cell
   shift through a table was refused.
+- **`structure.edit_sheet`** moves a frozen pane's split with rows or columns inserted or deleted
+  before its first unfrozen line; a view's cells and selections and the custom views stay, as Excel
+  keeps them, and a custom view's own page breaks are no longer moved with the sheet's (capture
+  `structure_views`, both platforms).
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
