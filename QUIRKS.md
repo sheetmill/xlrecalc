@@ -135,10 +135,13 @@ not). An empty argument is `#N/A`.
 ## Known deviations
 
 - `Workbook.set_formula` and `xlrecalc.file_formula` make no correction to a typed formula: one
-  Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel closes a
-  leading call left open without asking (`=SUM(A1:A3` is stored as `=SUM(A1:A3)`; capture
-  `typed_completion`, Excel for Windows); the package refuses it, so a formula never changes
-  without the caller seeing it.
+  Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel adds the
+  closing parenthesis without asking to some formulas left open (`=SUM(A1:A3` is stored as
+  `=SUM(A1:A3)`): those that begin with a function call, after minus signs if any, whose opening
+  parenthesis is the only one outside strings, with something after it, and that are well
+  formed once closed. Every other slip typed was answered with a box (capture
+  `typed_completion`, Excel for Windows; `tests/test_file_formula.py` checks the rule against
+  every row). The package refuses both, so a formula never changes without the caller seeing it.
 
 - `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
   `#VALUE!` (capture `error_text`, 2 listed rows).

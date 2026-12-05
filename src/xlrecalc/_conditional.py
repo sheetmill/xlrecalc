@@ -225,8 +225,8 @@ class ConditionalFormula:
 
         The comparison is Excel's operators' (numbers before text before logicals, text without
         case; capture ``cf_rules``: every operator, over numbers and over text, numbers as text,
-        TRUE and a blank against number and text bounds). ``between`` and ``notBetween`` take
-        their two bounds in either order (4 and 2 is 2 and 4).
+        TRUE and a blank against number and text bounds). ``"between"`` and ``"not_between"``
+        take their two bounds in either order (4 and 2 is 2 and 4).
 
         Args:
             operator: ``"equal"``, ``"not_equal"``, ``"greater_than"``,

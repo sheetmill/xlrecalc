@@ -205,8 +205,47 @@ def test_no_correction_is_made(typed, outcome, stored):
     assert book.value("Data!B1") is None
 
 
+def _excel_completes(typed: str) -> str | None:
+    """What Excel's formula bar stores, without asking, for a formula typed left open; or None.
+
+    The rule the capture's completed rows share: the formula begins with a function call (after
+    minus signs, if any), whose opening parenthesis is its only one outside strings, with
+    something after it, and the formula with ``)`` added is well formed. The package makes no
+    such correction: this states Excel's rule, for the departure's statement only.
+    """
+    from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
+    from xlrecalc._grammar._tokens import Kind
+
+    try:
+        tokens = tokenize(typed[1:])
+    except TokenizeError:
+        return None
+    opens = [k for k, t in enumerate(tokens) if t.kind is Kind.OPEN]
+    if len(opens) != 1 or any(t.kind is Kind.CLOSE for t in tokens):
+        return None
+    k = opens[0]
+    if k == 0 or tokens[k - 1].kind is not Kind.FUNCTION or tokens[k + 1].kind is Kind.END:
+        return None
+    if any(t.kind is not Kind.OPERATOR or t.text != "-" for t in tokens[: k - 1]):
+        return None
+    try:
+        parse(typed[1:] + ")")
+    except (FormulaSyntaxError, TokenizeError):
+        return None
+    return typed + ")"
+
+
+@pytest.mark.parametrize(("typed", "outcome", "stored"), TYPED, ids=[t[0] for t in TYPED])
+def test_the_rule_holds_for_every_row(typed, outcome, stored):
+    # Completed rows (=SUM(A1:A3, =-SUM(A1) follow the rule; every row with a box breaks it: a
+    # second parenthesis (=ROUND(PI(),2, =SUM(A1,MAX(B1, =ROUND(PI()), or not well formed once
+    # closed (=SUM(A1+, =SUM({1,2)
+    completed = stored if outcome == "stored" and stored != typed else None
+    assert _excel_completes(typed) == completed
+
+
 def test_the_capture_holds_the_departure():
-    # Excel closes a leading call left open without asking; the package refuses it
+    # Excel adds the parenthesis to =SUM(A1:A3 without asking; the package refuses it
     rows = {typed: (outcome, stored) for typed, outcome, stored in TYPED}
     assert rows["=SUM(A1:A3"] == ("stored", "=SUM(A1:A3)")
     assert sum(o == "stored" and s != t for t, o, s in TYPED) == 28  # ARCHITECTURE §5.2

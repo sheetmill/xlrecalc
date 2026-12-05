@@ -5,9 +5,11 @@
     uv run python -m capture.typed_completion_probe read JOBS RESULTS   # write the capture
 
 The evidence for the departure ARCHITECTURE.md §5.2 and QUIRKS.md state: Excel's formula bar
-closes a leading call left open without asking (``=SUM(A1:A3`` is stored as ``=SUM(A1:A3)``), and
-offers to correct or refuses the other slips; ``Workbook.set_formula`` and ``file_formula`` make
-no correction and refuse them all. Nothing in the package reproduces a correction.
+adds the closing parenthesis without asking to some formulas left open (``=SUM(A1:A3`` is stored
+as ``=SUM(A1:A3)``), by the rule ``tests/test_file_formula.py`` states and checks against every
+row, and answers every other slip typed with a box; ``Workbook.set_formula`` and
+``file_formula`` make no correction and refuse them all. Nothing in the package reproduces a
+correction.
 
 A job makes a new workbook (A1:A3 holding 1, 2, 3 and B1 4) and types an input into its own cell
 of column D (every third row) with the job format's ``type_keys``, alerts on for the step, then
@@ -15,7 +17,9 @@ Enter. With ``--only K`` the job types input K alone; without it, every input in
 the first box that does not close. ``read`` takes each input from its own job (input 0 from the
 job of every input), and writes ``tests/captures/windows/typed_completion.tsv`` under that job's
 header, its manifest beside it (``typed_completion.job.json``) and the other jobs' manifests, each
-as sent, in ``typed_completion.jobs.json``. An input no job typed is left out.
+as sent, in ``typed_completion.jobs.json``. ``=SUM(`` (input 33) is not in the capture: the job
+of every input types nothing after the first box that does not close (input 1's), and input 33
+has no job of its own.
 """
 
 from __future__ import annotations
@@ -100,8 +104,8 @@ def cases() -> list[tuple[str, str, str]]:
 
 
 FIRST = 34
-"""The inputs the job of every input types: the first 34, the list as it stood then (the rest
-were added for jobs of one input each)."""
+"""How many inputs the job of every input types: the first 34; the others are typed only in jobs
+of their own."""
 
 
 def steps(only: int | None = None, first: int = FIRST) -> list[dict[str, object]]:

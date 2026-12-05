@@ -145,9 +145,9 @@ TWO_PHASE = {
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
     "formula_bar_ranges": "as formula_bar",
-    "typed_completion": "its jobs (one an input, made at their time) are written by "
-    "capture/typed_completion_probe.py's own job(); the rows are checked against the probe's "
-    "steps and every job's manifest as sent",
+    "typed_completion": "it has a job for each input, written by "
+    "capture/typed_completion_probe.py's own job() with the time in each job's id; the rows are "
+    "checked against the probe's steps and every job's manifest as sent",
     "argument_counts": "its job is written by capture/formula_bar_probe.py's own job() (counts), "
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
