@@ -1,0 +1,43 @@
+# suite: structure_sort
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_sort_probe.py (base: build, sorted by
+#   capture/structure_sort.applescript; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_inside	insert_down	S	4:4	a row inserted inside the range
+# edit: ins_row_end	insert_down	S	13:13	a row inserted just past the range
+# edit: ins_row_above	insert_down	S	1:1	a row inserted above the range
+# edit: del_rows	delete_up	S	5:6	rows deleted inside the range
+# edit: ins_col_before	insert_right	S	A:A	a column inserted before the range
+# edit: del_col_sorted	delete_left	S	A:A	the sorted column deleted
+# edit: del_col_other	delete_left	S	C:C	another column deleted
+# edit: shift_down	insert_down	S	B3:B4	cells shifted down inside the range
+# columns: edit, kind (sort_state: key where it is, value its range; sort_condition:
+#   key descending, value its range), sheet, key, value
+none	result	-	-	saved
+none	sort_state	S	sheet	A2:D12
+none	sort_condition	S	0	A1
+ins_row_inside	result	-	-	saved
+ins_row_inside	sort_state	S	sheet	A2:D13
+ins_row_inside	sort_condition	S	0	A1
+ins_row_end	result	-	-	saved
+ins_row_end	sort_state	S	sheet	A2:D12
+ins_row_end	sort_condition	S	0	A1
+ins_row_above	result	-	-	saved
+ins_row_above	sort_state	S	sheet	A3:D13
+ins_row_above	sort_condition	S	0	A2
+del_rows	result	-	-	saved
+del_rows	sort_state	S	sheet	A2:D10
+del_rows	sort_condition	S	0	A1
+ins_col_before	result	-	-	saved
+ins_col_before	sort_state	S	sheet	B2:E12
+ins_col_before	sort_condition	S	0	B1
+del_col_sorted	result	-	-	saved
+del_col_other	result	-	-	saved
+del_col_other	sort_state	S	sheet	A2:C12
+del_col_other	sort_condition	S	0	A1
+shift_down	result	-	-	saved
+shift_down	sort_state	S	sheet	A2:D12
+shift_down	sort_condition	S	0	A1

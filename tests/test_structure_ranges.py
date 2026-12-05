@@ -147,3 +147,31 @@ def test_watches_scenarios_and_published_ranges_are_excels(platform, edit, extra
     out = tmp_path / "edited.xlsx"
     apply(extras_base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
     assert set(extras_probe.extra_items(out)) == {r for r in rows[edit.id] if r[0] != "result"}
+
+
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_sort_states_are_excels(platform, tmp_path):
+    """The base here is Excel's own save of its sort (the ``none`` edit's sort state, put into
+    the probe's plain base), each edit then made on it."""
+    import zipfile
+
+    from capture import structure_sort_probe as sort_probe
+
+    rows = _rows("structure_sort", platform)
+    state = next(r for r in rows["none"] if r[0] == "sort_state")[3]
+    cond = next(r for r in rows["none"] if r[0] == "sort_condition")[3]
+    base = tmp_path / "base.xlsx"
+    sort_probe.build(base)
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheet = "xl/worksheets/sheet1.xml"
+    sort = f'<sortState ref="{state}"><sortCondition ref="{cond}"/></sortState>'
+    parts[sheet] = parts[sheet].replace(b"</sheetData>", b"</sheetData>" + sort.encode(), 1)
+    with zipfile.ZipFile(base, "w") as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    for edit in sort_probe.EDITS[1:]:
+        out = tmp_path / f"{edit.id}.xlsx"
+        apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
+        want = {r for r in rows[edit.id] if r[0] != "result"}
+        assert set(sort_probe.sort_items(out)) == want, edit.id

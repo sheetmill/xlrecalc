@@ -440,6 +440,7 @@ def edit_sheet(
     xml = _sparklines(xml, edit, sheet, moves)
     if moves:
         xml = _cell_ranges(xml, edit, sheet)
+        xml = _sort_state(xml, edit, sheet)
     if cells:
         xml = _set_cells(xml, cells)
     if not moves:
@@ -2409,3 +2410,39 @@ def _watches_and_scenarios(xml: str, edit: Edit, sheet: str) -> str:
         return f"<webPublishItem{_set_attr(m.group(1), 'sourceRef', new)}{m.group(2)}"
 
     return re.sub(r"<webPublishItem\b([^>]*?)(\s*/>)", published, xml)
+
+
+def _sort_state(xml: str, edit: Edit, sheet: str) -> str:
+    """The sheet's own sort state (not an auto filter's) after its rows or columns move.
+
+    Captured (``structure_sort``, a sort Excel made): its range and each condition's move as
+    references; deleting a sorted column removes the sort state.
+    """
+    head = xml.find("<sortState")
+    if head < 0 or ("<autoFilter" in xml[:head] and "</autoFilter>" in xml[head:]):
+        return xml
+    found = re.search(r"<sortState\b([^>]*?)(/>|>(.*?)</sortState>)", xml[head:], re.S)
+    if found is None:
+        return xml
+    start, end = head + found.start(), head + found.end()
+    ref = _attr(found.group(1), "ref")
+    new = _area(ref, edit, sheet) if ref else None
+    if ref and new is None:
+        return xml[:start] + xml[end:]  # not captured: the range wholly deleted
+    gone = False
+
+    def condition(m: re.Match[str]) -> str:
+        nonlocal gone
+        c_ref = _attr(m.group(1), "ref")
+        c_new = _area(c_ref, edit, sheet) if c_ref else c_ref
+        if c_ref and c_new is None:
+            gone = True
+            return ""
+        return m.group(0).replace(f'ref="{c_ref}"', f'ref="{c_new}"', 1)
+
+    body = re.sub(r"<sortCondition\b([^>]*?)(/>|>.*?</sortCondition>)", condition, found.group(0))
+    if gone:
+        return xml[:start] + xml[end:]
+    if ref and new is not None:
+        body = body.replace(f'ref="{ref}"', f'ref="{new}"', 1)
+    return xml[:start] + body + xml[end:]
