@@ -1,12 +1,12 @@
 """Structural edits as Excel makes them, on a workbook's parts: bytes in, bytes out.
 
-Inserting or deleting rows or columns, copying or moving a range, renaming or deleting a sheet:
-a program that writes a workbook's parts itself asks this module for each part's new bytes.
+Inserting or deleting rows or columns, copying or moving a range, renaming, deleting or copying a
+sheet: a program that writes a workbook's parts itself asks this module for each part's new bytes.
 Nothing here opens, reads or writes a package; each function takes a part's XML as stored (UTF-8
-bytes) and returns its new XML, keeping byte for byte the text the edit does not change.
-References move as Excel moves them, captured from Excel for Mac and Excel for Windows (captures
+bytes) and returns its new XML, keeping byte for byte the text the edit does not change. References
+move as Excel moves them, captured from Excel for Mac and Excel for Windows (captures
 ``structure_edits``, ``structure_objects``, ``structure_more``, ``structure_places``,
-``structure_formats``; copies and moves: ``structure_copy``, Excel for Mac).
+``structure_formats``, ``structure_copy``).
 
 An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) and applied part
 by part, in this order:

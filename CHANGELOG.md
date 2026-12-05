@@ -33,8 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `edit_sheet(..., source=)` and `edit_notes`/`edit_note_shapes`/`edit_threaded_comments(...,
   source=)` for the destination of a copy or move to another sheet, and `refusal(..., destination=,
   destination_tables=)`, whose codes for a copy or move are `range.merged`, `range.legacy_array` and
-  `range.off_grid`. Capture `structure_copy` (Excel for Mac): 27 copies and moves through the object
-  model, four of them through the keyboard too, with the same result. Not reproduced yet: a copied
+  `range.off_grid`. Capture `structure_copy`, on both platforms: 27 copies and moves through the
+  object model, four of them through the keyboard too, with the same result; a move of part of a
+  legacy array is refused on Windows and makes no change on the Mac. Not reproduced yet: a copied
   note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
   form of a conditional format left naming another sheet.
 - **`structure.Edit.copy_sheet(sheet, new, order)`** and **`edit_workbook(..., relationship=)`**: a

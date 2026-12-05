@@ -23,29 +23,48 @@ from xlrecalc._structure import refusal
 
 pytest.importorskip("openpyxl")  # the probe builds its base with it
 
-CAPTURE = Path(__file__).parent / "captures" / "structure_copy.tsv"
+CAPTURES = Path(__file__).parent / "captures"
+PLATFORMS = ("mac", "windows")
 
 
 @pytest.fixture(scope="module")
-def base(tmp_path_factory) -> Path:
+def bases(tmp_path_factory) -> dict[str, Path]:
+    """The base as each platform's Excel saves it: on Windows its notes' boxes as Windows lays
+    them out (its unedited save)."""
+    import zipfile
+
     from capture.structure_probe import build
 
-    path = tmp_path_factory.mktemp("structure_copy") / "base.xlsx"
-    build(path)
-    _as_excel_writes(path)
-    return path
+    out = {}
+    for platform in PLATFORMS:
+        path = tmp_path_factory.mktemp(f"structure_copy_{platform}") / "base.xlsx"
+        build(path)
+        _as_excel_writes(path)
+        box = next(r[3] for r in ROWS[platform]["none"] if r[0] == "note_vml")
+        with zipfile.ZipFile(path) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        for name in [n for n in parts if n.endswith(".vml")]:
+            parts[name] = parts[name].replace(b"1, 6, 0, 2, 3, 8, 4, 1", box.encode())
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, data in parts.items():
+                z.writestr(name, data)
+        out[platform] = path
+    return out
 
 
-def _rows() -> dict[str, list[tuple[str, ...]]]:
+def _rows(path: Path) -> dict[str, list[tuple[str, ...]]]:
     out: dict[str, list[tuple[str, ...]]] = defaultdict(list)
-    for line in CAPTURE.read_text("utf-8").splitlines():
+    for line in path.read_text("utf-8").splitlines():
         if not line.startswith("#"):
             edit, *rest = line.split("\t")
             out[edit].append(tuple(rest))
     return out
 
 
-ROWS = _rows()
+ROWS = {
+    "mac": _rows(CAPTURES / "structure_copy.tsv"),
+    "windows": _rows(CAPTURES / "windows" / "structure_copy.tsv"),
+}
 
 
 def _cell(text: str) -> tuple[int, int]:
@@ -90,12 +109,15 @@ def _key(rows) -> dict[tuple[str, ...], str]:
 
 
 RANGES = [
-    e
+    (platform, e)
+    for platform in PLATFORMS
     for e in EDITS
-    if e.op in ("copy", "cut") and ROWS[e.id][0][3].split()[0] == "saved" and e.id != "m_array_part"
+    if e.op in ("copy", "cut")
+    and ROWS[platform][e.id][0][3].split()[0] == "saved"
+    and e.id != "m_array_part"
 ]
 
-# Items not reproduced, (edit, key): strict, each must still differ.
+# Items not reproduced, (edit, key): strict, each must still differ, on both platforms.
 NOT_REPRODUCED = {
     # a copied note's box: Excel lays out a new one, not the source's moved
     ("c_band", ("note_vml", "S", "39,4")),
@@ -115,25 +137,26 @@ NOT_REPRODUCED = {
 GLUE = {("m_to_sheet", ("note", "U", "C7")), ("m_to_sheet", ("note_vml", "U", "6,2"))}
 
 
-def _starting(base: Path) -> set[tuple[str, ...]]:
+def _starting(base: Path, platform: str) -> set[tuple[str, ...]]:
     ours = _key(record(base) + cells(base, {"S", "T", "U"}))
-    excel = _key(ROWS["none"])
+    excel = _key(ROWS[platform]["none"])
     return {k for k in ours.keys() | excel.keys() if ours.get(k) != excel.get(k)}
 
 
-@pytest.mark.parametrize("edit", RANGES, ids=lambda e: e.id)
-def test_copies_and_moves_are_excels(edit, base, tmp_path):
+@pytest.mark.parametrize(("platform", "edit"), RANGES, ids=lambda x: getattr(x, "id", x))
+def test_copies_and_moves_are_excels(platform, edit, bases, tmp_path):
     made = to_edit(edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
     out = tmp_path / "edited.xlsx"
-    apply(base, out, made, platform="mac")
-    skip = _starting(base)
+    base = bases[platform]
+    apply(base, out, made, platform=platform)
+    skip = _starting(base, platform)
     dr, dc = made.offset
     for k in list(skip):  # a cell the base starts otherwise is copied or moved otherwise too
         if k[0] == "cell":
             r, c = _cell(k[2])
             skip.add(("cell", made.to_sheet, f"{_letters(c + dc)}{r + dr}"))
     ours = _key(record(out) + cells(out, {edit.sheet, edit.to_sheet}))
-    excel = _key([r for r in ROWS[edit.id] if r[0] != "result"])
+    excel = _key([r for r in ROWS[platform][edit.id] if r[0] != "result"])
     wrong = sorted(
         (k, ours.get(k), excel.get(k))
         for k in ours.keys() | excel.keys()
@@ -152,38 +175,48 @@ def _letters(col: int) -> str:
     return out
 
 
-@pytest.mark.parametrize("edit", [e for e in EDITS if e.op in ("copy", "cut")], ids=lambda e: e.id)
-def test_refusals_are_excels(edit, base):
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [(p, e) for p in PLATFORMS for e in EDITS if e.op in ("copy", "cut")],
+    ids=lambda x: getattr(x, "id", x),
+)
+def test_refusals_are_excels(platform, edit, bases):
     import zipfile
 
     from tests.test_structure import _sheet_parts
 
     made = to_edit(edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
+    base = bases[platform]
     parts = _sheet_parts(base)
     with zipfile.ZipFile(base) as z:
         got = refusal(made, z.read(parts[edit.sheet]), destination=z.read(parts[edit.to_sheet]))
-    result = ROWS[edit.id][0][3].split()[0]
-    unchanged = {r for r in ROWS[edit.id] if r[0] != "result"} == {
-        r for r in ROWS["none"] if r[0] != "result"
+    rows = ROWS[platform]
+    result = rows[edit.id][0][3].split()[0]
+    unchanged = {r for r in rows[edit.id] if r[0] != "result"} == {
+        r for r in rows["none"] if r[0] != "result"
     }
     excel_makes_it = result == "saved" and not unchanged
     assert (got is None) == excel_makes_it, got
 
 
-@pytest.mark.parametrize("edit", [e for e in EDITS if e.op.endswith("_keys")], ids=lambda e: e.id)
-def test_the_keyboard_and_the_object_model_agree(edit):
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [(p, e) for p in PLATFORMS for e in EDITS if e.op.endswith("_keys")],
+    ids=lambda x: getattr(x, "id", x),
+)
+def test_the_keyboard_and_the_object_model_agree(platform, edit):
     twin = next(
         e.id
         for e in EDITS
         if e.op == edit.op.removesuffix("_keys") and e.source == edit.source and e.to == edit.to
     )
-    assert set(ROWS[edit.id]) == set(ROWS[twin])
+    assert set(ROWS[platform][edit.id]) == set(ROWS[platform][twin])
 
 
 SHEET_COPIES = [e for e in EDITS if e.op == "copy_sheet"]
 
 
-def _copy_sheet(base: Path, out: Path, edit) -> tuple[str, list[str]]:
+def _copy_sheet(base: Path, out: Path, edit, rows) -> tuple[str, list[str]]:
     """``base`` with a sheet copied as Excel names and places it: the caller's glue, a plain zip.
 
     The copy's part is the sheet's own, renamed, with its relationships; the workbook part is
@@ -194,7 +227,7 @@ def _copy_sheet(base: Path, out: Path, edit) -> tuple[str, list[str]]:
     from tests.test_structure import _sheet_parts
     from xlrecalc import structure
 
-    order = _orders(ROWS[edit.id][0][3])
+    order = _orders(rows[edit.id][0][3])
     new = next(s for s in order if s not in ("S", "T", "U", "W", "E"))
     made = structure.Edit.copy_sheet(edit.sheet, new, order)
     sheets = _sheet_parts(base)
@@ -235,14 +268,19 @@ def _orders(result: str) -> list[str]:
     return out
 
 
-@pytest.mark.parametrize("edit", SHEET_COPIES, ids=lambda e: e.id)
-def test_sheet_copies_are_excels(edit, base, tmp_path):
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [(p, e) for p in PLATFORMS for e in SHEET_COPIES],
+    ids=lambda x: getattr(x, "id", x),
+)
+def test_sheet_copies_are_excels(platform, edit, bases, tmp_path):
     out = tmp_path / "copied.xlsx"
-    new, _ = _copy_sheet(base, out, edit)
+    base = bases[platform]
+    new, _ = _copy_sheet(base, out, edit, ROWS[platform])
     ours = record(out)
-    excel = [r for r in ROWS[edit.id] if r[0] != "result"]
+    excel = [r for r in ROWS[platform][edit.id] if r[0] != "result"]
     start = {r for r in record(base) if r[0] == "name"} ^ {
-        r for r in ROWS["none"] if r[0] == "name"
+        r for r in ROWS[platform]["none"] if r[0] == "name"
     }
 
     def kept(rows, kinds):
@@ -255,13 +293,14 @@ def test_sheet_copies_are_excels(edit, base, tmp_path):
     }
 
 
-def test_a_copied_sheets_charts_read_the_copy(base):
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_a_copied_sheets_charts_read_the_copy(platform, bases):
     import zipfile
 
     from xlrecalc import structure
 
     rename = structure.Edit.rename_sheet("S", "S (2)")
-    with zipfile.ZipFile(base) as z:
+    with zipfile.ZipFile(bases[platform]) as z:
         charts = [
             z.read(n) for n in sorted(z.namelist()) if re.fullmatch(r"xl/charts/chart\d+\.xml", n)
         ]
@@ -269,6 +308,6 @@ def test_a_copied_sheets_charts_read_the_copy(base):
     for xml in charts:
         text = structure.edit_chart(xml, rename).decode()
         got |= set(re.findall(r"<(?:\w+:)?f>(.*?)</(?:\w+:)?f>", text))
-    excel = {r[3] for r in ROWS["s_after"] if r[:2] == ("series", "S (2)")}
+    excel = {r[3] for r in ROWS[platform]["s_after"] if r[:2] == ("series", "S (2)")}
     assert excel
     assert excel <= got
