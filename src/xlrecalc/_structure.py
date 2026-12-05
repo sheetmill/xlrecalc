@@ -41,7 +41,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, inside, move, point, span
+from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, copied, inside, move, point, span
 from xlrecalc._grammar._translate import translate
 
 __all__ = [
@@ -809,8 +809,12 @@ def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
     return xml
 
 
-def edit_workbook(xml_bytes: bytes, edit: Edit) -> bytes:
-    """``workbook.xml`` after ``edit``: defined names moved, a sheet renamed or removed."""
+def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None) -> bytes:
+    """``workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied."""
+    if edit.kind == "copy_sheet":
+        if relationship is None:
+            raise ValueError("a sheet's copy needs the relationship id of its part")
+        return _copy_sheet_book(xml_bytes.decode("utf-8"), edit, relationship).encode("utf-8")
     xml = xml_bytes.decode("utf-8")
     sheets = [_unescape(n) for n in re.findall(r'<sheet\b[^>]*?\bname="([^"]*)"', xml)]
     gone = (
@@ -2206,3 +2210,46 @@ def _paste_threads(xml_bytes: bytes, edit: Edit) -> bytes:
         flags=re.S,
     )
     return xml.encode("utf-8")
+
+
+def _copy_sheet_book(xml: str, edit: Edit, relationship: str) -> str:
+    """``workbook.xml`` with ``edit.sheet`` copied as ``edit.name`` (capture ``structure_copy``).
+
+    The copy's entry goes where ``edit.sheets`` puts it, with the next free ``sheetId``; names
+    local to a later sheet, and the active and first tabs, keep their sheets. The sheet's own
+    names are copied to the copy, and the workbook's names that read the sheet become the copy's,
+    each reading the copy (``_mover.copied``).
+    """
+    entries = list(re.finditer(r"<sheet\b[^>]*/>", xml))
+    names = [_unescape(_attr(m.group(0), "name") or "") for m in entries]
+    after = [s for s in edit.sheets if not _same(s, edit.name)]
+    if [s.casefold() for s in after] != [s.casefold() for s in names]:
+        raise ValueError(f"{list(edit.sheets)!r} is not the sheets {names!r} and the copy")
+    at = next(k for k, s in enumerate(edit.sheets) if _same(s, edit.name))
+    source = next(k for k, s in enumerate(names) if _same(s, edit.sheet))
+    ids = [int(i) for i in re.findall(r'<sheet\b[^>]*?\bsheetId="(\d+)"', xml)]
+    quoted = _escape(edit.name).replace('"', "&quot;")
+    entry = f'<sheet name="{quoted}" sheetId="{max(ids, default=0) + 1}" r:id="{relationship}"/>'
+    place = entries[at].start() if at < len(entries) else entries[-1].end()
+    xml = xml[:place] + entry + xml[place:]
+    order = tuple(names)
+
+    def name(m: re.Match[str]) -> str:
+        attrs, text = m.group(1), _unescape(m.group(2))
+        local = _attr(attrs, "localSheetId")
+        if local is not None and int(local) >= at:
+            attrs = _set_attr(attrs, "localSheetId", str(int(local) + 1))
+        whole = f"<definedName{attrs}>{m.group(2)}</definedName>"
+        new_text, reads = copied(text, edit.sheet, edit.name, order)
+        if (local is not None and int(local) == source) or (local is None and reads):
+            mine = _set_attr(m.group(1), "localSheetId", str(at))
+            whole += f"<definedName{mine}>{_escape(new_text)}</definedName>"
+        return whole
+
+    xml = re.sub(r"<definedName\b([^>]*)>(.*?)</definedName>", name, xml, flags=re.S)
+
+    def tab(m: re.Match[str]) -> str:
+        k = int(m.group(2))
+        return f'{m.group(1)}"{k + 1 if k >= at else k}"'
+
+    return re.sub(r'(<workbookView\b[^>]*?\b(?:activeTab|firstSheet)=)"(\d+)"', tab, xml)

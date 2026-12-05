@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   model, four of them through the keyboard too, with the same result. Not reproduced yet: a copied
   note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
   form of a conditional format left naming another sheet.
+- **`structure.Edit.copy_sheet(sheet, new, order)`** and **`edit_workbook(..., relationship=)`**: a
+  sheet copied as Excel's `Worksheet.Copy` copies it. `edit_workbook` enters the copy where `order`
+  puts it, with the next free `sheetId`, keeps names local to later sheets and the active tab on
+  their sheets, and gives the copy the sheet's own names and the workbook's names that read the
+  sheet, each reading the copy (a 3-D reference with the sheet at an end becomes `#REF!`, one with
+  the sheet inside its span is kept); the copy's part and its charts are the sheet's with
+  `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). The names
+  Excel gives a copied sheet's tables are not reproduced yet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

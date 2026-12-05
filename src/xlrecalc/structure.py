@@ -36,7 +36,9 @@ by part, in this order:
    for its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
    ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded comments
    part, each found through the sheet's relationships.
-7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
+7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed; for a
+   sheet's copy, ``relationship=`` the id of the workbook's relationship to the copy's part, which
+   is the sheet's with ``Edit.rename_sheet(sheet, new)`` applied (:meth:`Edit.copy_sheet`).
 8. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
@@ -96,7 +98,7 @@ class Edit:
         raise TypeError(
             "an Edit is made by its constructors: Edit.insert_rows, Edit.delete_rows, "
             "Edit.insert_columns, Edit.delete_columns, Edit.copy_range, Edit.move_range, "
-            "Edit.rename_sheet, Edit.delete_sheet"
+            "Edit.rename_sheet, Edit.delete_sheet, Edit.copy_sheet"
         )
 
     @classmethod
@@ -123,6 +125,8 @@ class Edit:
             return f"Edit.rename_sheet({e.sheet!r}, {e.name!r})"
         if e.kind == "delete_sheet":
             return f"Edit.delete_sheet({e.sheet!r}, {list(e.sheets)!r})"
+        if e.kind == "copy_sheet":
+            return f"Edit.copy_sheet({e.sheet!r}, {e.name!r}, {list(e.sheets)!r})"
         if e.kind in ("copy", "move"):
             verb = "copy_range" if e.kind == "copy" else "move_range"
             to_sheet = "" if e.to_sheet == e.sheet else f", to_sheet={e.to_sheet!r}"
@@ -278,6 +282,30 @@ class Edit:
         if sheet.casefold() not in {n.casefold() for n in names}:
             raise ValueError(f"{sheet!r} is not among the sheets {list(names)!r}")
         return cls._of(_mover.Edit("delete_sheet", sheet, sheets=names))
+
+    @classmethod
+    def copy_sheet(cls, sheet: str, new: str, order: Sequence[str]) -> Edit:
+        """``sheet`` copied as ``new``; ``order`` is the sheets' names in order after the copy.
+
+        Excel's ``Worksheet.Copy`` before or after a sheet (capture ``structure_copy``; the copy's
+        name, such as ``Data (2)``, and its place are the caller's). No reference elsewhere moves.
+        The copy's part is the sheet's with ``Edit.rename_sheet(sheet, new)`` applied by
+        :func:`edit_sheet` (its formulas naming the sheet read the copy; hyperlinks' locations are
+        kept), and its own charts are the sheet's with the same edit applied by :func:`edit_chart`;
+        :func:`edit_workbook` enters the copy and gives it the sheet's names and the workbook's
+        names that read the sheet, each reading the copy. Not reproduced yet: the names Excel
+        gives a copied sheet's tables.
+
+        Raises:
+            ValueError: ``sheet`` is not in ``order``, or ``new`` not once in it.
+        """
+        _name(sheet)
+        _name(new)
+        names = tuple(order)
+        folded = [n.casefold() for n in names]
+        if sheet.casefold() not in folded or folded.count(new.casefold()) != 1:
+            raise ValueError(f"{list(names)!r} does not hold {sheet!r} and its copy {new!r}")
+        return cls._of(_mover.Edit("copy_sheet", sheet, name=new, sheets=names))
 
     @classmethod
     def _lines(
@@ -454,13 +482,19 @@ def edit_sheet(
     )
 
 
-def edit_workbook(xml: bytes, edit: Edit, /) -> bytes:
-    """``xl/workbook.xml`` after ``edit``: defined names moved, a sheet renamed or removed.
+def edit_workbook(xml: bytes, edit: Edit, /, *, relationship: str | None = None) -> bytes:
+    """``xl/workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied.
 
     A deleted sheet's entry goes, with its print titles and print area; its other defined names
-    become the workbook's.
+    become the workbook's. A sheet's copy (:meth:`Edit.copy_sheet`) is entered where the edit's
+    order puts it, with the next free ``sheetId`` and ``relationship``, the id of the workbook's
+    relationship to the copy's part (required then); names local to a later sheet, and the active
+    and first tabs, keep their sheets. The sheet's own names are copied to the copy, and the
+    workbook's names that read the sheet become the copy's, each reading the copy; a 3-D
+    reference with the sheet at an end becomes ``#REF!`` there, one with the sheet inside its
+    span is kept (capture ``structure_copy``).
     """
-    return _structure.edit_workbook(xml, edit._edit)
+    return _structure.edit_workbook(xml, edit._edit, relationship)
 
 
 def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:

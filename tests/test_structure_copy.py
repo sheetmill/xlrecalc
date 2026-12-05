@@ -178,3 +178,97 @@ def test_the_keyboard_and_the_object_model_agree(edit):
         if e.op == edit.op.removesuffix("_keys") and e.source == edit.source and e.to == edit.to
     )
     assert set(ROWS[edit.id]) == set(ROWS[twin])
+
+
+SHEET_COPIES = [e for e in EDITS if e.op == "copy_sheet"]
+
+
+def _copy_sheet(base: Path, out: Path, edit) -> tuple[str, list[str]]:
+    """``base`` with a sheet copied as Excel names and places it: the caller's glue, a plain zip.
+
+    The copy's part is the sheet's own, renamed, with its relationships; the workbook part is
+    edited.
+    """
+    import zipfile
+
+    from tests.test_structure import _sheet_parts
+    from xlrecalc import structure
+
+    order = _orders(ROWS[edit.id][0][3])
+    new = next(s for s in order if s not in ("S", "T", "U", "W", "E"))
+    made = structure.Edit.copy_sheet(edit.sheet, new, order)
+    sheets = _sheet_parts(base)
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    source = sheets[edit.sheet]
+    part = "xl/worksheets/sheet99.xml"
+    rename = structure.Edit.rename_sheet(edit.sheet, new)
+    parts[part] = structure.edit_sheet(parts[source], rename, sheet=new, edited=False)
+    rels = source.replace("worksheets/", "worksheets/_rels/") + ".rels"
+    if rels in parts:
+        parts[part.replace("worksheets/", "worksheets/_rels/") + ".rels"] = parts[rels]
+    book_rels = parts["xl/_rels/workbook.xml.rels"].decode()
+    book_rels = book_rels.replace(
+        "</Relationships>",
+        '<Relationship Id="rIdCopy" Target="worksheets/sheet99.xml" Type="http://schemas.'
+        'openxmlformats.org/officeDocument/2006/relationships/worksheet"/></Relationships>',
+    )
+    parts["xl/_rels/workbook.xml.rels"] = book_rels.encode()
+    parts["xl/workbook.xml"] = structure.edit_workbook(
+        parts["xl/workbook.xml"], made, relationship="rIdCopy"
+    )
+    with zipfile.ZipFile(out, "w") as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    return new, order
+
+
+def _orders(result: str) -> list[str]:
+    """The sheets' order a result row gives (``saved`` then the names, one space apart)."""
+    names = result.split(" ")[1:]
+    out: list[str] = []
+    for word in names:  # a copy's name holds a space: "S (2)"
+        if word.startswith("(") and out:
+            out[-1] += " " + word
+        else:
+            out.append(word)
+    return out
+
+
+@pytest.mark.parametrize("edit", SHEET_COPIES, ids=lambda e: e.id)
+def test_sheet_copies_are_excels(edit, base, tmp_path):
+    out = tmp_path / "copied.xlsx"
+    new, _ = _copy_sheet(base, out, edit)
+    ours = record(out)
+    excel = [r for r in ROWS[edit.id] if r[0] != "result"]
+    start = {r for r in record(base) if r[0] == "name"} ^ {
+        r for r in ROWS["none"] if r[0] == "name"
+    }
+
+    def kept(rows, kinds):
+        return {r for r in rows if r[0] in kinds and r not in start}
+
+    assert kept(ours, ("name", "sheets")) == kept(excel, ("name", "sheets"))
+    # the copy's formulas are the sheet's as they were
+    assert {(r[2], r[3]) for r in ours if r[:2] == ("formula", new)} == {
+        (r[2], r[3]) for r in excel if r[:2] == ("formula", new)
+    }
+
+
+def test_a_copied_sheets_charts_read_the_copy(base):
+    import zipfile
+
+    from xlrecalc import structure
+
+    rename = structure.Edit.rename_sheet("S", "S (2)")
+    with zipfile.ZipFile(base) as z:
+        charts = [
+            z.read(n) for n in sorted(z.namelist()) if re.fullmatch(r"xl/charts/chart\d+\.xml", n)
+        ]
+    got = set()
+    for xml in charts:
+        text = structure.edit_chart(xml, rename).decode()
+        got |= set(re.findall(r"<(?:\w+:)?f>(.*?)</(?:\w+:)?f>", text))
+    excel = {r[3] for r in ROWS["s_after"] if r[:2] == ("series", "S (2)")}
+    assert excel
+    assert excel <= got

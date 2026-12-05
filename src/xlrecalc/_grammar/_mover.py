@@ -105,21 +105,6 @@ def inside(box: tuple[int, int, int, int], row: int, col: int) -> bool:
     return box[0] <= row <= box[2] and box[1] <= col <= box[3]
 
 
-def moved_cell(edit: Edit, sheet: str, row: int, col: int) -> tuple[str, int, int] | None:
-    """Where a move takes a cell of ``sheet``: (sheet, row, col), ``None`` when written over.
-
-    A cell of the moved block goes with it; a cell the block lands on, outside the block, is
-    written over (captured, ``structure_copy``); any other stays.
-    """
-    assert edit.box is not None
-    if _same(sheet, edit.sheet) and inside(edit.box, row, col):
-        dr, dc = edit.offset
-        return edit.to_sheet, row + dr, col + dc
-    if _same(sheet, edit.to_sheet) and inside(edit.target, row, col):
-        return None
-    return sheet, row, col
-
-
 _CELL = re.compile(r"(\$?)([A-Za-z]{1,3})(\$?)(\d+)")
 _LINE = re.compile(r"(\$?)([A-Za-z]{1,3}|\d+)")
 
@@ -581,3 +566,40 @@ def _moved_by_move(kind: str, body: list[str], sheet: str, edit: Edit, prefix: s
         if written and not meets:
             return ""
     return None
+
+
+def copied(text: str, sheet: str, new: str, order: tuple[str, ...]) -> tuple[str, bool]:
+    """A defined name's text for the copy ``new`` of ``sheet``, and whether it reads ``sheet``.
+
+    Captured (``structure_copy``): a reference to the sheet reads the copy; a 3-D reference with
+    the sheet at an end becomes ``#REF!``; one with the sheet inside its span is kept. ``order``
+    is the sheets' order before the copy.
+    """
+    tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
+    folded = [s.casefold() for s in order]
+    pieces: list[tuple[int, int, str]] = []
+    reads = False
+    for ref in _references(tokens):
+        if ref.prefix is None:
+            continue
+        sheets = _sheets_of(ref.prefix, None)
+        if not sheets:
+            continue
+        start = tokens[ref.first].pos
+        end = tokens[ref.last].pos + len(tokens[ref.last].text)
+        if len(sheets) == 1:
+            if _same(sheets[0], sheet):
+                reads = True
+                pieces.append((start, start + len(ref.prefix.text), _prefix_text((new,))))
+            continue
+        a, b = sheets[0].casefold(), sheets[-1].casefold()
+        if sheet.casefold() in (a, b):
+            reads = True
+            pieces.append((start, end, "#REF!"))
+        elif a in folded and b in folded and sheet.casefold() in folded:
+            lo, hi = sorted((folded.index(a), folded.index(b)))
+            reads = reads or lo < folded.index(sheet.casefold()) < hi
+    out = text
+    for s, e, piece in sorted(pieces, reverse=True):
+        out = out[:s] + piece + out[e:]
+    return out, reads
