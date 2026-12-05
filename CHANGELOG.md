@@ -50,10 +50,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   sheet their cells, a sparkline whose cell or data is deleted going, and the new cells after a
   sparkline's given one each), ignored errors (cell by cell, never grown) and protected ranges (as
   references; cell by cell where shifted cells cut them), and gives rows inserted the custom height
-  of the row above (captures `structure_ranges` and `structure_notes`, both platforms). The order
-  Excel lists a range's pieces in is not reproduced, nor the empty record Excel keeps for a row that
-  holds a note after a shift. Capture `structure_notes` (notes Excel makes, over rows and columns of
-  other sizes): every note's box equals `edit_note_shapes`' on both platforms.
+  of the row above (captures `structure_ranges` and `structure_notes`, both platforms). With
+  `notes=` (the sheet's comments part), a row that holds a note after a shift keeps, or gets, an
+  empty record, as Excel saves it. The order Excel lists a range's pieces in is not reproduced.
+  Capture `structure_notes` (notes Excel makes, over rows and columns of other sizes): every note's
+  box equals `edit_note_shapes`' on both platforms.
 - **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it
   was), scenarios' input cells (a deleted one leaves its scenario) and web publish items' source
   ranges (as references); the scenarios' result cells and the data consolidation's references stay,

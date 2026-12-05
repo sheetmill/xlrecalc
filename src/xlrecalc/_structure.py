@@ -355,6 +355,7 @@ def edit_sheet(
     edited: bool,
     cells: Mapping[str, str | None] | None = None,
     source: bytes | None = None,
+    notes: bytes | None = None,
 ) -> bytes:
     """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
 
@@ -369,6 +370,14 @@ def edit_sheet(
     )
     moves = edited and edit.kind in ("rows", "columns")
     renumber = moves and edit.span is None
+    # rows that hold a note after cells shifted across a span keep, or get, a record (captured,
+    # structure_notes)
+    noted: set[int] = set()
+    if notes is not None and moves and not renumber:
+        for ref in re.findall(r'<(?:\w+:)?comment\b[^>]*?\bref="([A-Z]+\d+)"', notes.decode()):
+            new_place = _cell_after(edit, *_pos(ref))
+            if new_place is not None:
+                noted.add(new_place[0])
     shared = _plan_shared(_shared_groups(xml), edit, sheet, moves)
     # The cells a cut merge covered, but its first: Excel keeps no record of an empty one
     # (capture structure_rows)
@@ -429,8 +438,10 @@ def edit_sheet(
         if body is None:
             return f"<row{attrs}/>"
         new_body = _CELLS.sub(cell, body)
-        if moves and _CELLS.search(body) and not _CELLS.search(new_body) and _plain(attrs):
-            return ""  # a row the edit emptied, with nothing else to keep, goes (structure_rows)
+        # a row the edit emptied, with nothing else to keep, goes (structure_rows)
+        emptied = moves and _CELLS.search(body) and not _CELLS.search(new_body)
+        if emptied and _plain(attrs) and (renumber or int(_attr(attrs, "r") or 0) not in noted):
+            return ""
         return f"<row{attrs}>{new_body}</row>" if new_body.strip() else f"<row{attrs}/>"
 
     xml = _ROW.sub(row, xml)
@@ -445,7 +456,7 @@ def edit_sheet(
             xml = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="{box}"', xml, count=1)
         return xml.encode("utf-8")
     if moves and not renumber:
-        xml = _regather(xml)
+        xml = _regather(xml, noted)
     xml = _formats(xml, edit, sheet, moves)
     xml = _sparklines(xml, edit, sheet, moves)
     if moves:
@@ -504,7 +515,7 @@ def edit_sheet(
     return xml.encode("utf-8")
 
 
-def _regather(xml: str) -> str:
+def _regather(xml: str, noted: set[int] | None = None) -> str:
     """Each cell in the row its reference names, rows in order and cells in column order.
 
     Cells shifted across a span leave their rows; a row keeps its attributes (height, style)
@@ -527,9 +538,10 @@ def _regather(xml: str) -> str:
     descent = re.search(r'<sheetFormatPr\b[^>]*?\bx14ac:dyDescent="([^"]*)"', xml)
     made = f' x14ac:dyDescent="{descent.group(1)}"' if descent else ""
     out = []
-    for r in sorted(rows.keys() | found.keys()):
+    noted = noted or set()
+    for r in sorted(rows.keys() | found.keys() | noted):
         attrs = rows.get(r, f' r="{r}"{made}')
-        if r in held and r not in found and _plain(attrs):
+        if r in held and r not in found and _plain(attrs) and r not in noted:
             continue  # a row the shift emptied, with nothing else to keep, goes
         body = "".join(text for _, text in sorted(found.get(r, [])))
         out.append(f"<row{attrs}>{body}</row>" if body else f"<row{attrs}/>")

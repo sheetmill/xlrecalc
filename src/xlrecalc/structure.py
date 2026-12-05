@@ -20,10 +20,11 @@ by part, in this order:
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
 3. For every worksheet part: ``edit_sheet(xml, made, sheet=name, edited=name == edited_sheet,
-   cells=cells if edited else None)``. Formulas move on every sheet, cells only on the edited
-   one. When a sheet is deleted, drop its part instead (with its relationship, content type and
-   the parts only it uses: the caller's to do). A copy or move to another sheet writes its cells
-   there: that sheet's call takes ``source``, the source sheet's XML as it was before the edit.
+   cells=cells if edited else None, notes=...)``, ``notes`` the edited sheet's comments part.
+   Formulas move on every sheet, cells only on the edited one. When a sheet is deleted, drop its
+   part instead (with its relationship, content type and the parts only it uses: the caller's to
+   do). A copy or move to another sheet writes its cells there: that sheet's call takes ``source``,
+   the source sheet's XML as it was before the edit.
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
 5. For the edited sheet's drawing, when its rows or columns change or cells move on it:
@@ -462,6 +463,7 @@ def edit_sheet(
     edited: bool,
     cells: Mapping[str, str | None] | None = None,
     source: bytes | None = None,
+    notes: bytes | None = None,
 ) -> bytes:
     """A worksheet's XML after ``edit``.
 
@@ -487,6 +489,9 @@ def edit_sheet(
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
         source: For a copy or move to another sheet, on the destination sheet: the source
             sheet's XML as it was before the edit.
+        notes: On the edited sheet, its comments part (its notes) as it was before the edit: a
+            row that holds a note after cells shifted across a span keeps, or gets, an empty
+            record, as Excel saves it (capture ``structure_notes``).
 
     A copy or move (capture ``structure_copy``) writes its block over the target on the
     destination sheet, cells, merges, hyperlinks, conditional formats and validation with it,
@@ -497,7 +502,7 @@ def edit_sheet(
     with is kept.
     """
     return _structure.edit_sheet(
-        xml, edit._edit, sheet=sheet, edited=edited, cells=cells, source=source
+        xml, edit._edit, sheet=sheet, edited=edited, cells=cells, source=source, notes=notes
     )
 
 

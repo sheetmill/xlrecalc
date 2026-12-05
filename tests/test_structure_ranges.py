@@ -67,11 +67,6 @@ def test_sheet_ranges_are_excels(platform, edit, ranges_base, tmp_path):
     assert _ranges(ranges_probe.range_items(out)) == _ranges(rows[edit.id])
 
 
-# Not reproduced, by edit: a row that holds a note after a shift keeps (or gets) a record, empty;
-# the sheet's notes are not among edit_sheet's inputs.
-NOTE_ROWS = {"shift_left_g7": {("row", "S", "7", "|")}, "shift_down": {("row", "S", "13", "|")}}
-
-
 @pytest.mark.parametrize(
     ("platform", "edit"),
     [(p, e) for p in PLATFORMS for e in notes_probe.EDITS if e.id != "none"],
@@ -96,29 +91,49 @@ def test_note_boxes_and_rows_are_excels(platform, edit, tmp_path):
         )
     }
     assert ours == {(key, v) for kind, _, key, v in rows[edit.id] if kind == "note_anchor"}
-    # the sheet's row records (its notes are Excel's, its cells the probe's)
+    # the sheet's row records (its notes are Excel's, given as a comments part; its cells the
+    # probe's)
+    import zipfile
+
+    from xlrecalc._structure import edit_sheet
+
     base = tmp_path / "base.xlsx"
     notes_probe.build(base)
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheet = "xl/worksheets/sheet1.xml"
     if platform == "windows":  # Windows saves the 8-point row as 8.1 (its unedited save)
-        import zipfile
-
-        with zipfile.ZipFile(base) as z:
-            parts = {n: z.read(n) for n in z.namelist()}
-        sheet = "xl/worksheets/sheet1.xml"
         parts[sheet] = parts[sheet].replace(b'ht="8"', b'ht="8.1"')
-        with zipfile.ZipFile(base, "w") as z:
-            for name, data in parts.items():
-                z.writestr(name, data)
-    out = tmp_path / "edited.xlsx"
-    apply(base, out, made, platform=platform)
-    excel = {r for r in rows[edit.id] if r[0] == "row"}
-    ours_rows = {r for r in notes_probe.note_items(out) if r[0] == "row"}
+    cells = [
+        (int(key.split(",")[0]) + 1, int(key.split(",")[1]) + 1)
+        for kind, _, key, _ in rows["none"]
+        if kind == "note_anchor"
+    ]
+    comments = "".join(f'<comment ref="{_letter(c)}{r}"/>' for r, c in cells)
+    notes = f"<comments><commentList>{comments}</commentList></comments>".encode()
+    with zipfile.ZipFile(base, "w") as z:
+        for part, data in parts.items():
+            z.writestr(part, data)
+    xml = parts[sheet]
     start = {r for r in notes_probe.note_items(base) if r[0] == "row"} ^ {
         r for r in rows["none"] if r[0] == "row"
     }
     assert not start
-    missing = NOTE_ROWS.get(edit.id, set())
-    assert ours_rows ^ excel == missing
+    parts[sheet] = edit_sheet(xml, made, sheet="S", edited=True, notes=notes)
+    out = tmp_path / "edited.xlsx"
+    with zipfile.ZipFile(out, "w") as z:
+        for part, data in parts.items():
+            z.writestr(part, data)
+    excel = {r for r in rows[edit.id] if r[0] == "row"}
+    assert {r for r in notes_probe.note_items(out) if r[0] == "row"} == excel
+
+
+def _letter(col: int) -> str:
+    out = ""
+    while col:
+        col, rest = divmod(col - 1, 26)
+        out = chr(65 + rest) + out
+    return out
 
 
 @pytest.fixture(scope="module")
