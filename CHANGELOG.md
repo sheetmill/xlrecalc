@@ -54,6 +54,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Excel lists a range's pieces in is not reproduced, nor the empty record Excel keeps for a row that
   holds a note after a shift. Capture `structure_notes` (notes Excel makes, over rows and columns of
   other sizes): every note's box equals `edit_note_shapes`' on both platforms.
+- **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it
+  was), scenarios' input cells (a deleted one leaves its scenario) and web publish items' source
+  ranges (as references); the scenarios' result cells and the data consolidation's references stay,
+  as Excel leaves them (capture `structure_extras`, both platforms).
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

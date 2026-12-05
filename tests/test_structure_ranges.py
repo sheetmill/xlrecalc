@@ -119,3 +119,31 @@ def test_note_boxes_and_rows_are_excels(platform, edit, tmp_path):
     assert not start
     missing = NOTE_ROWS.get(edit.id, set())
     assert ours_rows ^ excel == missing
+
+
+@pytest.fixture(scope="module")
+def extras_base(tmp_path_factory) -> Path:
+    from capture import structure_extras_probe as extras_probe
+
+    path = tmp_path_factory.mktemp("structure_extras") / "base.xlsx"
+    extras_probe.build(path)
+    return path
+
+
+def _extras_edits():
+    from capture import structure_extras_probe as extras_probe
+
+    return [(p, e) for p in PLATFORMS for e in extras_probe.EDITS if e.id != "none"]
+
+
+@pytest.mark.parametrize(("platform", "edit"), _extras_edits(), ids=lambda x: getattr(x, "id", x))
+def test_watches_scenarios_and_published_ranges_are_excels(platform, edit, extras_base, tmp_path):
+    from capture import structure_extras_probe as extras_probe
+
+    rows = _rows("structure_extras", platform)
+    assert set(extras_probe.extra_items(extras_base)) == {
+        r for r in rows["none"] if r[0] != "result"
+    }
+    out = tmp_path / "edited.xlsx"
+    apply(extras_base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
+    assert set(extras_probe.extra_items(out)) == {r for r in rows[edit.id] if r[0] != "result"}

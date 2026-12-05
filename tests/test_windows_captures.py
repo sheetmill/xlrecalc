@@ -108,6 +108,7 @@ def test_there_is_a_windows_capture() -> None:
         "statistics_family.tsv",
         "structure_copy.tsv",
         "structure_edits.tsv",
+        "structure_extras.tsv",
         "structure_more.tsv",
         "structure_notes.tsv",
         "structure_objects.tsv",
@@ -152,6 +153,7 @@ TWO_PHASE = {
     "structure_copy": "as structure_edits, by capture/structure_copy_probe.py",
     "structure_notes": "as structure_edits, by capture/structure_notes_probe.py",
     "structure_ranges": "as structure_edits, by capture/structure_ranges_probe.py",
+    "structure_extras": "as structure_edits, by capture/structure_extras_probe.py",
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
     "formula_bar_ranges": "as formula_bar",
@@ -326,6 +328,7 @@ COMPARED_ELSEWHERE = {
     "structure_copy": "tests/test_structure_copy.py, on both platforms",
     "structure_notes": "tests/test_structure_ranges.py, on both platforms",
     "structure_ranges": "tests/test_structure_ranges.py, on both platforms",
+    "structure_extras": "tests/test_structure_ranges.py, on both platforms",
     "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",

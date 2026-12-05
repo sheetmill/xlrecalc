@@ -2367,4 +2367,45 @@ def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
     xml = re.sub(
         r"<protectedRange\b([^>]*?)(\s*/>|>.*?</protectedRange>)", protected, xml, flags=re.S
     )
-    return re.sub(r"<protectedRanges>\s*</protectedRanges>", "", xml)
+    xml = re.sub(r"<protectedRanges>\s*</protectedRanges>", "", xml)
+    return _watches_and_scenarios(xml, edit, sheet)
+
+
+def _watches_and_scenarios(xml: str, edit: Edit, sheet: str) -> str:
+    """The edited sheet's cell watches, scenarios' input cells and web publish items.
+
+    Captured (``structure_extras``): a cell watch and a scenario's input cell move as their cell;
+    a deleted cell's input cell goes, its watch stays where it was; a web publish item's source
+    range moves as a reference. The scenarios' result cells and the data consolidation's
+    references are left as they are.
+    """
+
+    def cell_of(m: re.Match[str], tag: str) -> str:
+        ref = _attr(m.group(1), "r")
+        new = _cell_after(edit, *_pos(ref)) if ref else None
+        if new is None:
+            return m.group(0) if tag == "cellWatch" else ""
+        return f"<{tag}{_set_attr(m.group(1), 'r', f'{_letters(new[1])}{new[0]}')}{m.group(2)}"
+
+    xml = re.sub(r"<cellWatch\b([^>]*?)(\s*/>)", lambda m: cell_of(m, "cellWatch"), xml)
+    xml = re.sub(r"<cellWatches>\s*</cellWatches>", "", xml)
+
+    def scenario(m: re.Match[str]) -> str:
+        body = re.sub(
+            r"<inputCells\b([^>]*?)(\s*/>)", lambda c: cell_of(c, "inputCells"), m.group(2)
+        )
+        count = len(re.findall(r"<inputCells\b", body))
+        if not count:
+            return ""  # not captured: a scenario left with no input cell goes
+        return f"<scenario{_set_attr(m.group(1), 'count', str(count))}>{body}</scenario>"
+
+    xml = re.sub(r"<scenario\b([^>]*)>(.*?)</scenario>", scenario, xml, flags=re.S)
+
+    def published(m: re.Match[str]) -> str:
+        ref = _attr(m.group(1), "sourceRef")
+        new = _area(ref, edit, sheet) if ref else None
+        if new is None:
+            return m.group(0)  # not captured: a source range wholly deleted is left
+        return f"<webPublishItem{_set_attr(m.group(1), 'sourceRef', new)}{m.group(2)}"
+
+    return re.sub(r"<webPublishItem\b([^>]*?)(\s*/>)", published, xml)
