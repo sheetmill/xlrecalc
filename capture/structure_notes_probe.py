@@ -5,15 +5,16 @@
     uv run python -m capture.structure_notes_probe job JOB OUT    # Windows: write the job
     uv run python -m capture.structure_notes_probe read JOB_DIR RESULT  # Windows: the capture
 
-Non-interactive. On sheet ``S``: numbers in A1:A12; rows of their own heights (row 2 at 60
-points, row 4 at 8, row 6 at 30, row 9 hidden) and columns of their own widths (B at 30
-characters, D at 3); notes at B3, C5, E8, B11 and on G7, an empty cell in a row holding only
-A7. Excel lays out every note's box when it saves the base (the ``none`` edit, the
-reference for every other). Edits insert and delete rows and columns above, through and beside
-the rows and columns of other sizes, shift cells, and empty row 7 by a shift. Each edit is made
-as ``capture/structure_more_probe.py`` makes its own; the copy is recorded by ``note_items``
-here: each note's cell, its box's anchor (column, offset, row, offset at each corner), its box's
-style, and the sheet's row records.
+Non-interactive. On sheet ``S``: numbers in A1:A12; rows of their own heights (row 2 at 60 points,
+row 4 at 8, row 6 at 30, row 9 hidden) and columns of their own widths (B at 30 characters, D at 3);
+notes at B3, C5, E8, B11 and on G7, an empty cell in a row holding only A7. Excel makes the notes,
+so that it lays out their boxes: on the Mac ``capture/add_notes.applescript`` adds them to the base
+and saves it, and each edit is made on that save; on Windows each workbook's job adds them
+(``add_note``) before its edit. The ``none`` edit is the reference for every other. Edits insert and
+delete rows and columns above, through and beside the rows and columns of other sizes, shift cells,
+and empty row 7 by a shift. Each edit is made as ``capture/structure_more_probe.py`` makes its own;
+the copy is recorded by ``note_items`` here: each note's cell, its box's anchor (column, offset,
+row, offset at each corner), its box's style, and the sheet's row records.
 Writes ``tests/captures/structure_notes.tsv``.
 """
 
@@ -49,7 +50,6 @@ NOTES = ("B3", "C5", "E8", "B11", "G7")
 def build(path: Path) -> None:
     """The base workbook (openpyxl's: Excel saves it before each edit's copy is read)."""
     import openpyxl
-    from openpyxl.comments import Comment
 
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -61,8 +61,6 @@ def build(path: Path) -> None:
     ws.row_dimensions[9].hidden = True
     ws.column_dimensions["B"].width = 30
     ws.column_dimensions["D"].width = 3
-    for ref in NOTES:
-        ws[ref].comment = Comment(f"note on {ref}", "probe")
     wb.save(path)
 
 
@@ -104,9 +102,13 @@ def _run() -> None:
 
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
+    plain = CONTAINER / f"xlrecalc_{NAME}_plain.xlsx"
     base = CONTAINER / f"xlrecalc_{NAME}_base.xlsx"
+    plain.unlink(missing_ok=True)
     base.unlink(missing_ok=True)
-    build(base)
+    build(plain)
+    osascript("add_notes.applescript", str(plain), *(f"S!{c}" for c in NOTES), str(base))
+    plain.unlink()
     version = excel_version()
     body: list[str] = []
     try:
@@ -129,7 +131,8 @@ def _run() -> None:
         f"# excel: {version} for Mac, locale en_US",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        "# generator: capture/structure_notes_probe.py (base: build; edits: EDITS; each made by",
+        "# generator: capture/structure_notes_probe.py (base: build, its notes added by",
+        "#   capture/add_notes.applescript; edits: EDITS; each made by",
         "#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)",
         *(f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.target}\t{e.question}" for e in EDITS),
         "# columns: edit, kind (row: attributes|cells; note_anchor: the VML Anchor; note_style),",
@@ -138,6 +141,45 @@ def _run() -> None:
     path = CAPTURES / f"{NAME}.tsv"
     path.write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"{len(body)} rows -> {path}")
+
+
+def job(job_id: str, out: Path) -> Path:
+    """Windows: each edit on its own copy of the base, its notes added first, then saved."""
+    import json
+
+    folder = structure.job(job_id, out, name=NAME, edits=EDITS, builder=build)
+    manifest = json.loads((folder / "job.json").read_text(encoding="utf-8"))
+    notes = [{"op": "add_note", "range": f"S!{c}", "text": f"note on {c}"} for c in NOTES]
+    for book in manifest["workbooks"]:
+        book["steps"][1:1] = notes
+    manifest["purpose"] = f"probe {NAME}: notes added, then each structural edit, then saved"
+    (folder / "job.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return folder
+
+
+def read(job_dir: Path, result: Path) -> Path:
+    """Windows: the capture, the notes' steps set aside (structure_probe.read reads the rest)."""
+    import json
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        here = Path(tmp)
+        outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+        for wb in outcome["workbooks"]:
+            added, wb["steps"][1 : 1 + len(NOTES)] = wb["steps"][1 : 1 + len(NOTES)], []
+            if any(s["status"] != "ok" for s in added):
+                raise SystemExit(f"a note was not added: {[s['status'] for s in added]}")
+        (here / "result").mkdir()
+        (here / "result" / "result.json").write_text(json.dumps(outcome), encoding="utf-8")
+        (here / "result" / "artifacts").symlink_to((result / "artifacts").resolve())
+        return structure.read(
+            job_dir,
+            here / "result",
+            name=NAME,
+            edits=EDITS,
+            recorders=RECORDERS,
+            generator=f"capture/{NAME}_probe.py",
+        )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -156,18 +198,9 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "run":
         _run()
     elif args.action == "job":
-        print(structure.job(args.job_id, args.out, name=NAME, edits=EDITS, builder=build))
+        print(job(args.job_id, args.out))
     elif args.action == "read":
-        print(
-            structure.read(
-                args.job_dir,
-                args.result,
-                name=NAME,
-                edits=EDITS,
-                recorders=RECORDERS,
-                generator=f"capture/{NAME}_probe.py",
-            )
-        )
+        print(read(args.job_dir, args.result))
     else:
         build(args.out)
 
