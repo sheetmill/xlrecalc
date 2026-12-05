@@ -1,0 +1,180 @@
+"""Ranges copied and moved (``xlrecalc._structure``) against Excel's copies (``structure_copy``).
+
+The base of ``capture/structure_probe.py`` is edited part by part (``tests/test_structure.py``'s
+``apply``) and read back with the probes' own recorders. Every reference-bearing item and every
+cell record of the sheets written must equal what Excel saved for the same copy or move, for every
+item whose starting value is Excel's unedited save's; a formula cell's value and a text's place in
+the shared strings are a recalculation's and a writer's, not compared.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+from capture.structure_copy_probe import EDITS, cells
+from capture.structure_probe import record
+
+from tests.test_structure import _as_excel_writes, _keyed, apply
+from xlrecalc._grammar._mover import Edit
+from xlrecalc._structure import refusal
+
+pytest.importorskip("openpyxl")  # the probe builds its base with it
+
+CAPTURE = Path(__file__).parent / "captures" / "structure_copy.tsv"
+
+
+@pytest.fixture(scope="module")
+def base(tmp_path_factory) -> Path:
+    from capture.structure_probe import build
+
+    path = tmp_path_factory.mktemp("structure_copy") / "base.xlsx"
+    build(path)
+    _as_excel_writes(path)
+    return path
+
+
+def _rows() -> dict[str, list[tuple[str, ...]]]:
+    out: dict[str, list[tuple[str, ...]]] = defaultdict(list)
+    for line in CAPTURE.read_text("utf-8").splitlines():
+        if not line.startswith("#"):
+            edit, *rest = line.split("\t")
+            out[edit].append(tuple(rest))
+    return out
+
+
+ROWS = _rows()
+
+
+def _cell(text: str) -> tuple[int, int]:
+    m = re.fullmatch(r"([A-Z]+)(\d+)", text)
+    assert m
+    col = 0
+    for ch in m[1]:
+        col = col * 26 + ord(ch) - 64
+    return int(m[2]), col
+
+
+def _box(text: str) -> tuple[int, int, int, int]:
+    if re.fullmatch(r"\d+:\d+", text):
+        a, b = map(int, text.split(":"))
+        return a, 1, b, 16_384
+    first, _, last = text.partition(":")
+    return (*_cell(first), *_cell(last or first))
+
+
+def to_edit(op: str, sheet: str, source: str, to_sheet: str, to: str) -> Edit:
+    """The probe's edit as the mover's: a destination range a multiple of the block repeats it."""
+    box, dest = _box(source), _box(to)
+    h, w = box[2] - box[0] + 1, box[3] - box[1] + 1
+    repeat = ((dest[2] - dest[0] + 1) // h, (dest[3] - dest[1] + 1) // w)
+    kind = "copy" if op.startswith("copy") else "move"
+    return Edit(kind, sheet, box=box, to_sheet=to_sheet, to=dest[:2], repeat=max(repeat, (1, 1)))
+
+
+def _key(rows) -> dict[tuple[str, ...], str]:
+    out = _keyed(rows)
+    formulas = {(w, ref) for k, w, ref, _ in rows if k == "formula"}
+    for kind, where, ref, value in rows:
+        if kind != "cell":
+            continue
+        style, kind_of, _ = value.split("|", 2)
+        if (where, ref) in formulas:
+            value = "formula"
+        elif kind_of in ("t=s", "t=inlineStr", "t=str"):
+            value = f"{style}|t=s"
+        out["cell", where, ref] = value
+    return out
+
+
+RANGES = [
+    e
+    for e in EDITS
+    if e.op in ("copy", "cut") and ROWS[e.id][0][3].split()[0] == "saved" and e.id != "m_array_part"
+]
+
+# Items not reproduced, (edit, key): strict, each must still differ.
+NOT_REPRODUCED = {
+    # a copied note's box: Excel lays out a new one, not the source's moved
+    ("c_band", ("note_vml", "S", "39,4")),
+    ("c_band", ("note_vml", "S", "41,1")),
+    # a whole table copied makes a new table part; a paste beside a table grows it
+    ("c_table", ("table", "S", "Tb_3")),
+    ("c_over_table", ("table", "S", "Tb")),
+    ("c_over_table", ("cell", "S", "L30")),  # the grown table's new header
+    # a rule left naming another sheet is written as an x14 rule
+    ("m_to_sheet", ("cf", "S", "C5:H10")),
+    ("m_to_sheet", ("cf_x14", "S", "C5:H10")),
+    # a moved dynamic array spills again on recalculation (its range and its cells' values)
+    ("m_spill", ("formula", "dyn")),
+    *(("m_spill", ("cell", "S", f"Z{r}")) for r in range(6, 11)),
+}
+# Items of another sheet's notes part, which the test's glue does not create
+GLUE = {("m_to_sheet", ("note", "U", "C7")), ("m_to_sheet", ("note_vml", "U", "6,2"))}
+
+
+def _starting(base: Path) -> set[tuple[str, ...]]:
+    ours = _key(record(base) + cells(base, {"S", "T", "U"}))
+    excel = _key(ROWS["none"])
+    return {k for k in ours.keys() | excel.keys() if ours.get(k) != excel.get(k)}
+
+
+@pytest.mark.parametrize("edit", RANGES, ids=lambda e: e.id)
+def test_copies_and_moves_are_excels(edit, base, tmp_path):
+    made = to_edit(edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, made, platform="mac")
+    skip = _starting(base)
+    dr, dc = made.offset
+    for k in list(skip):  # a cell the base starts otherwise is copied or moved otherwise too
+        if k[0] == "cell":
+            r, c = _cell(k[2])
+            skip.add(("cell", made.to_sheet, f"{_letters(c + dc)}{r + dr}"))
+    ours = _key(record(out) + cells(out, {edit.sheet, edit.to_sheet}))
+    excel = _key([r for r in ROWS[edit.id] if r[0] != "result"])
+    wrong = sorted(
+        (k, ours.get(k), excel.get(k))
+        for k in ours.keys() | excel.keys()
+        if k not in skip and ours.get(k) != excel.get(k)
+    )
+    listed = {k for e, k in NOT_REPRODUCED | GLUE if e == edit.id}
+    assert [w for w in wrong if w[0] not in listed] == []
+    assert {w[0] for w in wrong} >= listed, "a listed item now matches: remove it"
+
+
+def _letters(col: int) -> str:
+    out = ""
+    while col:
+        col, rest = divmod(col - 1, 26)
+        out = chr(65 + rest) + out
+    return out
+
+
+@pytest.mark.parametrize("edit", [e for e in EDITS if e.op in ("copy", "cut")], ids=lambda e: e.id)
+def test_refusals_are_excels(edit, base):
+    import zipfile
+
+    from tests.test_structure import _sheet_parts
+
+    made = to_edit(edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
+    parts = _sheet_parts(base)
+    with zipfile.ZipFile(base) as z:
+        got = refusal(made, z.read(parts[edit.sheet]), destination=z.read(parts[edit.to_sheet]))
+    result = ROWS[edit.id][0][3].split()[0]
+    unchanged = {r for r in ROWS[edit.id] if r[0] != "result"} == {
+        r for r in ROWS["none"] if r[0] != "result"
+    }
+    excel_makes_it = result == "saved" and not unchanged
+    assert (got is None) == excel_makes_it, got
+
+
+@pytest.mark.parametrize("edit", [e for e in EDITS if e.op.endswith("_keys")], ids=lambda e: e.id)
+def test_the_keyboard_and_the_object_model_agree(edit):
+    twin = next(
+        e.id
+        for e in EDITS
+        if e.op == edit.op.removesuffix("_keys") and e.source == edit.source and e.to == edit.to
+    )
+    assert set(ROWS[edit.id]) == set(ROWS[twin])

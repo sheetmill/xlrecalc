@@ -38,10 +38,10 @@ caches' records, which Excel refreshes.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, move, point, span
+from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, inside, move, point, span
 from xlrecalc._grammar._translate import translate
 
 __all__ = [
@@ -145,7 +145,13 @@ def _area(text: str, edit: Edit, sheet: str) -> str | None:
 
 
 def refusal(
-    edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = (), pivots: Sequence[bytes] = ()
+    edit: Edit,
+    sheet_xml: bytes,
+    tables: Sequence[bytes] = (),
+    pivots: Sequence[bytes] = (),
+    *,
+    destination: bytes | None = None,
+    destination_tables: Sequence[bytes] = (),
 ) -> tuple[str, str] | None:
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
@@ -161,6 +167,8 @@ def refusal(
     legacy arrays' rule for columns, which follows the rows'; cells shifted through a table,
     refused here.
     """
+    if edit.kind in ("copy", "move"):
+        return _paste_refusal(edit, sheet_xml, destination)
     if edit.kind not in ("rows", "columns"):
         return None
     rows = edit.kind == "rows"
@@ -234,6 +242,7 @@ class _Shared:
     master: tuple[int, int]
     text: str
     members: list[tuple[int, int]]
+    ref: str = ""
 
 
 def _shared_groups(xml: str) -> dict[str, _Shared]:
@@ -251,6 +260,7 @@ def _shared_groups(xml: str) -> dict[str, _Shared]:
         if _attr(f.group(1), "ref") is not None:
             groups.setdefault(si, _Shared(pos, "", []))
             groups[si].master, groups[si].text = pos, _unescape(f.group(3) or "")
+            groups[si].ref = _attr(f.group(1), "ref") or ""
         groups.setdefault(si, _Shared(pos, "", [])).members.append(pos)
     return groups
 
@@ -270,21 +280,43 @@ def _plan_shared(
             moved.append((pos, new, move(own, edit, host=sheet)))
         if not moved:
             continue
-        _, m_new, m_text = moved[0]
+        if edit.kind == "move":
+            # captured: a member that stays where it is and now reads otherwise is written plainly
+            assert edit.box is not None
+            same = {
+                pos
+                for pos in g.members
+                if (inside(edit.box, *pos) and _same(sheet, edit.sheet))
+                or translate(g.text, g.master[0] - 1, g.master[1] - 1, pos[0] - 1, pos[1] - 1)
+                == next(x[2] for x in moved if x[0] == pos)
+            }
+            kept = [x for x in moved if x[0] in same]
+            moved = [x for x in moved if x[0] not in same] + kept
+            if not kept:
+                for old, _, text in moved:
+                    out[old] = f"<f>{_escape(text)}</f>"
+                continue
+            _, m_new, m_text = kept[0]
+        else:
+            _, m_new, m_text = moved[0]
         shared = [
             (old, new, text)
             for old, new, text in moved
             if translate(m_text, m_new[0] - 1, m_new[1] - 1, new[0] - 1, new[1] - 1) == text
+            and (edit.kind != "move" or old in same)
         ]
         rows = [n[0] for _, n, _ in shared]
         cols = [n[1] for _, n, _ in shared]
         first, last = (f"{_letters(f(cols))}{f(rows)}" for f in (min, max)) if shared else ("", "")
         box = first if first == last else f"{first}:{last}"  # one cell: ``G5`` (captured)
+        if edit.kind == "move":
+            box = g.ref  # captured: a move keeps the group's range as it was
         keep = {old for old, _, _ in shared}
-        for k, (old, _, text) in enumerate(moved):
+        lead = next((old for old, _, _ in moved if old in keep), None)
+        for old, _, text in moved:
             if old not in keep:
                 out[old] = f"<f>{_escape(text)}</f>"
-            elif k == 0:
+            elif old == lead:
                 out[old] = f'<f t="shared" ref="{box}" si="{si}">{_escape(text)}</f>'
             else:
                 out[old] = f'<f t="shared" si="{si}"/>'
@@ -312,6 +344,7 @@ def edit_sheet(
     sheet: str,
     edited: bool,
     cells: Mapping[str, str | None] | None = None,
+    source: bytes | None = None,
 ) -> bytes:
     """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
 
@@ -320,6 +353,10 @@ def edit_sheet(
     ``cells`` are set afterwards (:func:`effective_edit`'s): a text written, or ``None`` emptied.
     """
     xml = xml_bytes.decode("utf-8")
+    before = xml
+    paste = edit.kind in ("copy", "move") and (
+        _same(sheet, edit.sheet) or _same(sheet, edit.to_sheet)
+    )
     moves = edited and edit.kind in ("rows", "columns")
     renumber = moves and edit.span is None
     shared = _plan_shared(_shared_groups(xml), edit, sheet, moves)
@@ -373,6 +410,16 @@ def edit_sheet(
         return f"<row{attrs}>{new_body}</row>" if new_body.strip() else f"<row{attrs}/>"
 
     xml = _ROW.sub(row, xml)
+    if paste:
+        text = None if source is None else source.decode("utf-8")
+        xml = _paste_cells(xml, edit, sheet, text)
+        xml = _paste_merges(xml, edit, sheet, text)
+        xml = _paste_links(xml, edit, sheet, text)
+        xml = _paste_formats(xml, edit, sheet, text, before)
+        box = _box(xml)
+        if box is not None:
+            xml = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="{box}"', xml, count=1)
+        return xml.encode("utf-8")
     if moves and not renumber:
         xml = _regather(xml)
     xml = _formats(xml, edit, sheet, moves)
@@ -651,7 +698,12 @@ def _rectangles(cells: set[tuple[int, int]]) -> str:
 
 
 def _regroup(
-    old: str, formulas: list[str], edit: Edit, sheet: str, moves: bool
+    old: str,
+    formulas: list[str],
+    edit: Edit,
+    sheet: str,
+    moves: bool,
+    place: Callable[[int, int], tuple[int, int] | None] | None = None,
 ) -> list[tuple[str, list[str]]] | None:
     """A rule's cells after the edit, grouped by what their formulas read, as Excel splits a rule.
 
@@ -663,11 +715,15 @@ def _regroup(
     r0, c0 = _top_left(old)
     placed: dict[tuple[int, int], tuple[str, ...]] = {}
     for r, c in cells:
-        new = _cell_after(edit, r, c) if moves else (r, c)
+        new = place(r, c) if place is not None else _cell_after(edit, r, c) if moves else (r, c)
         if new is None:
             continue
         own = [translate(f, r0 - 1, c0 - 1, r - 1, c - 1) for f in formulas]
-        moved = [move(f, edit, host=sheet, legacy=False) for f in own]
+        if place is not None:  # a copy or move: relative parts follow the cell (captured)
+            own = [translate(f, r - 1, c - 1, new[0] - 1, new[1] - 1) for f in own]
+            moved = [move(f, edit, host=sheet, legacy=False, absolute_only=True) for f in own]
+        else:
+            moved = [move(f, edit, host=sheet, legacy=False) for f in own]
         placed[new] = tuple(translate(f, new[0] - 1, new[1] - 1, 0, 0) for f in moved)
     if moves and edit.count > 0 and edit.kind in ("rows", "columns"):
         rows = edit.kind == "rows"
@@ -956,6 +1012,15 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
     t = _table(xml)
     if t.name.casefold() in {n.casefold() for n in edit.tables}:
         return None
+    if edit.kind == "move" and edit.box is not None and _same(edit.sheet, edit.to_sheet):
+        if not _within((t.r1, t.c1, t.r2, t.c2), edit.box):
+            return xml_bytes  # captured: cells moved out of a table leave it where it is
+        dr, dc = edit.offset  # captured: a table moved whole goes along
+
+        def along(m: re.Match[str]) -> str:
+            return f'{m.group(1)}"{_box_text(_shifted(_area_box(m.group(2)), dr, dc))}"'
+
+        return re.sub(r'(\bref=)"([A-Z]+\d+(?::[A-Z]+\d+)?)"', along, xml).encode("utf-8")
     if edit.kind not in ("rows", "columns") or edit.span is not None:
         return xml_bytes
     rows = edit.kind == "rows"
@@ -1104,8 +1169,11 @@ def edit_drawing(xml_bytes: bytes, edit: Edit, *, sizes: Sizes | None = None) ->
     ``xlrecalc._sheet_sizes.sheet_sizes``) the ``to`` marker is placed that many EMU on through
     the lines' sizes after it, as that platform's Excel places it; without, lines are counted
     alike. ``editAs="absolute"`` and an absolute anchor stay. Cells shifted across a span move no
-    anchor (captured on spans clear of them).
+    anchor (captured on spans clear of them). Cells moved on their sheet take every anchor whose
+    ``from`` marker lies among them as far, both markers (captured, ``structure_copy``).
     """
+    if edit.kind == "move" and _same(edit.sheet, edit.to_sheet):
+        return _moved_anchors(xml_bytes, edit)
     if edit.kind not in ("rows", "columns") or edit.span is not None or edit.count == 0:
         return xml_bytes
     line, off = ("row", "rowOff") if edit.kind == "rows" else ("col", "colOff")
@@ -1192,12 +1260,14 @@ def edit_chart(xml_bytes: bytes, edit: Edit) -> bytes:
     return xml.encode("utf-8")
 
 
-def edit_comments(xml_bytes: bytes, edit: Edit) -> bytes:
+def edit_comments(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> bytes:
     """The edited sheet's comments part (notes) after ``edit``.
 
     Each note moves with its cell, shifted cells included, and goes with it (captured). Threaded
-    comments: :func:`edit_threaded_comments`.
+    comments: :func:`edit_threaded_comments`. For a copy or move, see :func:`_paste_notes`.
     """
+    if edit.kind in ("copy", "move"):
+        return _paste_notes(xml_bytes, edit, source, vml=False)
     if edit.kind not in ("rows", "columns"):
         return xml_bytes
 
@@ -1217,13 +1287,15 @@ def edit_comments(xml_bytes: bytes, edit: Edit) -> bytes:
     return xml.encode("utf-8")
 
 
-def edit_vml(xml_bytes: bytes, edit: Edit) -> bytes:
+def edit_vml(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> bytes:
     """The edited sheet's legacy drawing (VML) after ``edit``.
 
     Each note's shape follows its cell (``Row``, ``Column``) and its box moves as far as the cell,
     its size kept, stopping at the grid's top or left edge (captured); a deleted cell's shape goes.
-    Other shapes are kept.
+    Other shapes are kept. For a copy or move, see :func:`_paste_notes`.
     """
+    if edit.kind in ("copy", "move"):
+        return _paste_notes(xml_bytes, edit, source, vml=True)
     if edit.kind not in ("rows", "columns"):
         return xml_bytes
 
@@ -1293,8 +1365,12 @@ def edit_threaded_comments(xml_bytes: bytes, edit: Edit) -> bytes:
     """The edited sheet's threaded comments after ``edit``.
 
     Each moves with its cell, shifted cells included, and goes with it, replies too (captured;
-    the note Excel keeps beside each follows :func:`edit_comments`).
+    the note Excel keeps beside each follows :func:`edit_comments`). Cells moved on their sheet
+    take their threads along and a thread on a cell written over goes; a copy copies none (not
+    captured); a thread moved to another sheet is not written here (a ``ValueError``).
     """
+    if edit.kind in ("copy", "move"):
+        return _paste_threads(xml_bytes, edit)
     if edit.kind not in ("rows", "columns"):
         return xml_bytes
 
@@ -1334,4 +1410,799 @@ def edit_pivot_table(xml_bytes: bytes, edit: Edit) -> bytes:
         return f'{m.group(1)}{new or m.group(2)}"'
 
     xml = re.sub(r'(<(?:\w+:)?location\b[^>]*?\bref=")([^"]*)"', place, xml, count=1)
+    return xml.encode("utf-8")
+
+
+# Copies and moves of cells (capture ``structure_copy``)
+
+
+def _same(a: str, b: str) -> bool:
+    return a.casefold() == b.casefold()
+
+
+def _box_text(box: tuple[int, int, int, int]) -> str:
+    first, last = f"{_letters(box[1])}{box[0]}", f"{_letters(box[3])}{box[2]}"
+    return first if first == last else f"{first}:{last}"
+
+
+def _area_box(area: str) -> tuple[int, int, int, int]:
+    ends = [_pos(x) for x in area.replace("$", "").split(":")]
+    return (
+        min(e[0] for e in ends),
+        min(e[1] for e in ends),
+        max(e[0] for e in ends),
+        max(e[1] for e in ends),
+    )
+
+
+def _within(inner: tuple[int, int, int, int], outer: tuple[int, int, int, int]) -> bool:
+    return (
+        outer[0] <= inner[0]
+        and inner[2] <= outer[2]
+        and outer[1] <= inner[1]
+        and inner[3] <= outer[3]
+    )
+
+
+def _meets(a: tuple[int, int, int, int], b: tuple[int, int, int, int]) -> bool:
+    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+
+def _tiles(edit: Edit) -> list[tuple[int, int]]:
+    """The offsets at which a copy or move pastes its block, one per tile."""
+    assert edit.box is not None
+    dr, dc = edit.offset
+    h, w = edit.box[2] - edit.box[0] + 1, edit.box[3] - edit.box[1] + 1
+    return [(dr + i * h, dc + j * w) for i in range(edit.repeat[0]) for j in range(edit.repeat[1])]
+
+
+def _qualified(text: str, sheet: str) -> str:
+    """A formula with every reference that names no sheet given ``sheet``'s name."""
+    from xlrecalc._grammar._sheets import sheet_prefix
+    from xlrecalc._grammar._tokens import Kind, tokenize
+
+    tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
+    out = text
+    for k in range(len(tokens) - 1, -1, -1):
+        tok = tokens[k]
+        if tok.kind not in (Kind.CELL, Kind.ROWS, Kind.COLUMNS):
+            continue
+        if k > 0 and tokens[k - 1].kind is Kind.PREFIX:
+            continue
+        if k > 1 and tokens[k - 1].text == ":" and tokens[k - 2].kind is Kind.CELL:
+            continue  # a range's second cell: its first carries the prefix
+        out = out[: tok.pos] + sheet_prefix(sheet) + out[tok.pos :]
+    return out
+
+
+def _block_cells(xml: str, box: tuple[int, int, int, int]) -> list[tuple[int, int, str, str]]:
+    """The cell records inside ``box``: (row, column, attributes, body or ``None`` as "")."""
+    out = []
+    for m in _CELLS.finditer(xml):
+        r, c = _pos(_attr(m.group(1), "r") or "A1")
+        if inside(box, r, c):
+            out.append((r, c, m.group(1), m.group(3) if m.group(3) is not None else "\0"))
+    return out
+
+
+def _drop_cells(xml: str, keep: Callable[[int, int], bool]) -> str:
+    def cell(m: re.Match[str]) -> str:
+        r, c = _pos(_attr(m.group(1), "r") or "A1")
+        return m.group(0) if keep(r, c) else ""
+
+    return re.sub(
+        r"(<sheetData\b[^>]*>)(.*?)(</sheetData>)",
+        lambda d: d.group(1) + _CELLS.sub(cell, d.group(2)) + d.group(3),
+        xml,
+        count=1,
+        flags=re.S,
+    )
+
+
+def _add_cells(xml: str, cells: list[tuple[int, int, str]]) -> str:
+    """Cell records added (each lands in its row on :func:`_regather`)."""
+    if not cells:
+        return xml
+    text = "".join(c for _, _, c in cells)
+    data = re.search(r"<sheetData\b[^>]*>", xml)
+    if data is None:
+        return xml
+    if re.search(r"<sheetData\b[^>]*/>", xml):
+        xml = re.sub(r"<sheetData\b([^>]*)/>", r"<sheetData\1></sheetData>", xml, count=1)
+        data = re.search(r"<sheetData\b[^>]*>", xml)
+        assert data is not None
+    holder = f'<row r="0">{text}</row>'  # a holder row, emptied and dropped by _regather
+    at = data.end()
+    return xml[:at] + holder + xml[at:]
+
+
+def _pasted_cell(
+    r: int, c: int, attrs: str, body: str, edit: Edit, dr: int, dc: int, si: Mapping[str, str]
+) -> str:
+    """A cell record of the block at its place in a tile (offset ``dr``, ``dc``)."""
+    attrs = _set_attr(attrs, "r", f"{_letters(c + dc)}{r + dr}")
+    if body == "\0":
+        return f"<c{attrs}/>"
+    f = _F.search(body)
+    if f is not None:
+        f_attrs, text = f.group(1), _unescape(f.group(3) or "")
+        ref = _attr(f_attrs, "ref")
+        if edit.kind == "copy":
+            if text:
+                text = translate(text, r - 1, c - 1, r + dr - 1, c + dc - 1)
+            if ref is not None:
+                ref = _box_text(_shifted(_area_box(ref), dr, dc))
+            old_si = _attr(f_attrs, "si")
+            if old_si is not None:
+                f_attrs = _set_attr(f_attrs, "si", si[old_si])
+        elif ref is not None and _within(_area_box(ref), edit.box or (0, 0, 0, 0)):
+            ref = _box_text(_shifted(_area_box(ref), dr, dc))
+        if ref is not None:
+            f_attrs = _set_attr(f_attrs, "ref", ref)
+        new_f = f"<f{f_attrs}>{_escape(text)}</f>" if text else f"<f{f_attrs}/>"
+        body = body[: f.start()] + new_f + body[f.end() :]
+    return f"<c{attrs}>{body}</c>"
+
+
+def _shifted(box: tuple[int, int, int, int], dr: int, dc: int) -> tuple[int, int, int, int]:
+    return box[0] + dr, box[1] + dc, box[2] + dr, box[3] + dc
+
+
+_AFTER_MERGES = (
+    "phoneticPr",
+    "conditionalFormatting",
+    "dataValidations",
+    "hyperlinks",
+    "printOptions",
+    "pageMargins",
+    "pageSetup",
+    "headerFooter",
+    "rowBreaks",
+    "colBreaks",
+    "customProperties",
+    "cellWatches",
+    "ignoredErrors",
+    "smartTags",
+    "drawing",
+    "legacyDrawing",
+    "legacyDrawingHF",
+    "drawingHF",
+    "picture",
+    "oleObjects",
+    "controls",
+    "webPublishItems",
+    "tableParts",
+    "extLst",
+)
+
+
+def _insert_before(xml: str, text: str, followers: Sequence[str]) -> str:
+    """``text`` put before the first of ``followers`` in the worksheet, else before its end."""
+    for name in followers:
+        m = re.search(rf"<{name}\b", xml)
+        if m is not None:
+            return xml[: m.start()] + text + xml[m.start() :]
+    at = xml.rindex("</worksheet>")
+    return xml[:at] + text + xml[at:]
+
+
+def _moved_body(body: str, edit: Edit) -> str:
+    """A moved cell's body for another sheet: references moved, then named by their old sheet."""
+    f = _F.search(body)
+    if f is None or not f.group(3):
+        return body
+    text = _qualified(move(_unescape(f.group(3)), edit, host=edit.sheet), edit.sheet)
+    f_attrs = _set_attr(_set_attr(f.group(1), "t", None), "si", None)  # written plainly
+    f_attrs = _set_attr(f_attrs, "ref", None) if _attr(f.group(1), "t") == "shared" else f_attrs
+    return body[: f.start()] + f"<f{f_attrs}>{_escape(text)}</f>" + body[f.end() :]
+
+
+def _paste_cells(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
+    """The cells of a copy or move on this sheet: taken from the block, written over the target."""
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
+    block: list[tuple[int, int, str, str]] = []
+    if is_dest:
+        raw = xml if is_source else source
+        if raw is None:
+            raise ValueError("a copy or move to another sheet needs the source sheet's XML")
+        block = _block_cells(raw, box)
+        if edit.kind == "move" and not is_source:
+            block = [(r, c, a, b if b == "\0" else _moved_body(b, edit)) for r, c, a, b in block]
+    if is_source and edit.kind == "move":
+        xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
+    if not is_dest:
+        return _regather(xml)
+    xml = _drop_cells(xml, lambda r, c: not inside(target, r, c))
+    used = [int(x) for x in re.findall(r'<f\b[^>]*?\bsi="(\d+)"', xml)]
+    found = [f for _, _, _, b in block if (f := _F.search(b)) is not None]
+    olds = sorted({g for f in found if (g := _attr(f.group(1), "si")) is not None})
+    spilled = {
+        (r, c)
+        for r, c, a, b in block
+        if "cm" in _attrs_of(a)
+        and (f := _F.search(b)) is not None
+        and _attr(f.group(1), "ref")
+        and any(
+            inside(_area_box(_attr(f.group(1), "ref") or ""), r2, c2) and (r2, c2) != (r, c)
+            for r2, c2, _, _ in block
+        )
+    }
+    cells: list[tuple[int, int, str]] = []
+    nxt = max(used, default=-1) + 1
+    for dr, dc in _tiles(edit):
+        si = {old: str(nxt + k) for k, old in enumerate(olds)}
+        nxt += len(olds)
+        for r, c, a, b in block:
+            text = _pasted_cell(r, c, a, b, edit, dr, dc, si)
+            if (r, c) in spilled:  # captured: a spill copied with its cells is blocked by them
+                text = re.sub(
+                    r'(<f\b[^>]*?\bref=")[^"]*"', rf'\g<1>{_letters(c + dc)}{r + dr}"', text
+                )
+            cells.append((r + dr, c + dc, text))
+    return _regather(_add_cells(xml, cells))
+
+
+def _attrs_of(attrs: str) -> dict[str, str]:
+    return dict(re.findall(r'([\w:]+)="([^"]*)"', attrs))
+
+
+def _paste_merges(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
+    """Merges of a copy or move: the block's go with it; one the target meets is unmerged."""
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
+    raw = xml if is_source else source
+    taken = (
+        [
+            _area_box(a)
+            for a in re.findall(r'<mergeCell ref="([^"]*)"', raw or "")
+            if _within(_area_box(a), box)
+        ]
+        if is_dest
+        else []
+    )
+
+    def keep(area: str) -> bool:
+        b = _area_box(area)
+        if is_source and edit.kind == "move" and _within(b, box):
+            return False
+        return not (is_dest and _meets(b, target))
+
+    kept = [a for a in re.findall(r'<mergeCell ref="([^"]*)"', xml) if keep(a)]
+    added = [_box_text(_shifted(b, dr, dc)) for dr, dc in _tiles(edit) for b in taken]
+    every = kept + added
+    if every == re.findall(r'<mergeCell ref="([^"]*)"', xml):
+        return xml
+    block = (
+        f'<mergeCells count="{len(every)}">'
+        + "".join(f'<mergeCell ref="{a}"/>' for a in every)
+        + "</mergeCells>"
+        if every
+        else ""
+    )
+    if re.search(r"<mergeCells\b", xml):
+        return re.sub(r"<mergeCells\b.*?</mergeCells>", lambda _: block, xml, count=1, flags=re.S)
+    return _insert_before(xml, block, _AFTER_MERGES)
+
+
+def _paste_links(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
+    """Hyperlinks of a copy or move: the block's go with it (``location`` kept, captured)."""
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
+    raw = xml if is_source else source
+    pattern = r"<hyperlink\b([^>]*?)\s*/>"
+    taken = []
+    if is_dest:
+        for attrs in re.findall(pattern, raw or ""):
+            ref = _attr(attrs, "ref")
+            if ref and _within(_area_box(ref), box):
+                if _attr(attrs, "r:id") is not None and not is_source:
+                    raise ValueError(
+                        "a hyperlink to a file or address goes to another sheet with its "
+                        "relationship, which this function does not write"
+                    )
+                taken.append(attrs)
+
+    def keep(attrs: str) -> bool:
+        b = _area_box(_attr(attrs, "ref") or "A1")
+        if is_source and edit.kind == "move" and _within(b, box):
+            return False
+        return not (is_dest and _meets(b, target))  # not captured: a link written over goes
+
+    kept = [f"<hyperlink{a}/>" for a in re.findall(pattern, xml) if keep(a)]
+    added = [
+        f"<hyperlink{_set_attr(a, 'ref', _box_text(_shifted(_area_box(ref), dr, dc)))}/>"
+        for dr, dc in _tiles(edit)
+        for a in taken
+        if (ref := _attr(a, "ref") or "")
+    ]
+    every = kept + added
+    if len(every) == len(re.findall(pattern, xml)) and not added:
+        return xml
+    block = f"<hyperlinks>{''.join(every)}</hyperlinks>" if every else ""
+    if re.search(r"<hyperlinks\b", xml):
+        return re.sub(r"<hyperlinks\b.*?</hyperlinks>", lambda _: block, xml, count=1, flags=re.S)
+    return _insert_before(xml, block, _AFTER_MERGES[3:])
+
+
+_RULE = r"<(conditionalFormatting|dataValidation)\b([^>]*)>(.*?)</\1>"
+
+
+def _paste_formats(xml: str, edit: Edit, sheet: str, source: str | None, before: str) -> str:
+    """Conditional formats and validation of a copy or move (plain forms; x14 forms moved only).
+
+    Captured: a moved cell takes its rules with it, split from the rest as a shift splits them; a
+    copied cell's conditional formats are new rules over the target, its validation the same
+    validation over more cells; the cells written over lose their rules of a kind only when the
+    block carries rules of that kind.
+    """
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
+    dr, dc = edit.offset
+    raw = before if is_source else (source or "")
+    carries = (
+        {
+            kind: any(
+                any(inside(box, r, c) for r, c in _cells_of(_attr(m.group(2), "sqref") or ""))
+                for m in re.finditer(_RULE, raw, re.S)
+                if m.group(1) == kind
+            )
+            for kind in ("conditionalFormatting", "dataValidation")
+        }
+        if is_dest
+        else {}
+    )
+    moved_here = edit.kind == "move" and is_source and is_dest
+
+    def placer(kind: str) -> Callable[[int, int], tuple[int, int] | None]:
+        def place(r: int, c: int) -> tuple[int, int] | None:
+            if edit.kind == "move" and is_source and inside(box, r, c):
+                return (r + dr, c + dc) if is_dest else None
+            if is_dest and carries.get(kind) and inside(target, r, c):
+                return None
+            return r, c
+
+        return place
+
+    def rule(m: re.Match[str]) -> str:
+        kind, attrs, whole = m.group(1), m.group(2), m.group(0)
+        old = _attr(attrs, "sqref") or ""
+        formulas = [_unescape(x.group(3)) for x in re.finditer(_FORMULA, whole, re.S)]
+        groups = _regroup(old, formulas, edit, sheet, True, place=placer(kind))
+        if groups is None:
+            return whole
+        if len(groups) == 1 and groups[0][0]:
+            groups = [(_ordered(old, edit, sheet, bool(carries.get(kind))), groups[0][1])]
+        out = []
+        for ranges, fs in groups:
+            piece = whole.replace(f'sqref="{old}"', f'sqref="{ranges}"', 1)
+            piece = _put_formulas(piece, fs)
+            out.append(piece)
+        return "".join(out)
+
+    xml = re.sub(_RULE, rule, xml, flags=re.S)
+    if not is_dest or moved_here:
+        return _format_counts(xml)
+    # new rules over the target: the block's own, each tile its own (not captured: a repeat)
+    priority = max(
+        (int(p) for p in re.findall(r'<cfRule\b[^>]*?\bpriority="(\d+)"', xml)), default=0
+    )
+    for m in re.finditer(_RULE, raw, re.S):
+        kind, attrs, whole = m.group(1), m.group(2), m.group(0)
+        old = _attr(attrs, "sqref") or ""
+        cells = {(r, c) for r, c in _cells_of(old) if inside(box, r, c)}
+        if not cells:
+            continue
+        part = _rectangles(cells)
+        (r0, c0), (r1, c1) = _top_left(old), _top_left(part)
+        formulas = [
+            translate(_unescape(x.group(3)), r0 - 1, c0 - 1, r1 - 1, c1 - 1)
+            for x in re.finditer(_FORMULA, whole, re.S)
+        ]
+        for tile in _tiles(edit):
+            groups = _regroup(
+                part,
+                formulas,
+                edit,
+                edit.sheet,
+                False,
+                place=_shift_by(tile),
+            )
+            for ranges, fs in groups or []:
+                if (
+                    kind == "dataValidation"
+                    and _same(edit.sheet, edit.to_sheet)
+                    and edit.kind == "copy"
+                ):
+                    xml = _extend_validation(xml, old, ranges)
+                    continue
+                piece = whole.replace(f'sqref="{old}"', f'sqref="{ranges}"', 1)
+                piece = _put_formulas(piece, fs)
+
+                def bump(p: re.Match[str]) -> str:
+                    nonlocal priority
+                    priority += 1
+                    return f'{p.group(1)}"{priority}"'
+
+                piece = re.sub(r'(<cfRule\b[^>]*?\bpriority=)"\d+"', bump, piece)
+                xml = _add_rule(xml, kind, piece)
+    return _format_counts(xml)
+
+
+def _put_formulas(piece: str, formulas: list[str]) -> str:
+    """A rule's formulas replaced, in order, by ``formulas``."""
+    it = iter(formulas)
+    return re.sub(
+        _FORMULA, lambda x: f"{x.group(1)}{_escape(next(it))}{x.group(4)}", piece, flags=re.S
+    )
+
+
+def _four(
+    a: tuple[int, int, int, int], h: tuple[int, int, int, int]
+) -> list[tuple[int, int, int, int]]:
+    """``a`` without the rectangle ``h``: the pieces above, below, left and right of it."""
+    h = (max(a[0], h[0]), max(a[1], h[1]), min(a[2], h[2]), min(a[3], h[3]))
+    out = []
+    if h[0] > a[0]:
+        out.append((a[0], a[1], h[0] - 1, a[3]))
+    if h[2] < a[2]:
+        out.append((h[2] + 1, a[1], a[2], a[3]))
+    if h[1] > a[1]:
+        out.append((h[0], a[1], h[2], h[1] - 1))
+    if h[3] < a[3]:
+        out.append((h[0], h[3] + 1, h[2], a[3]))
+    return out
+
+
+def _ordered(old: str, edit: Edit, sheet: str, carries: bool) -> str:
+    """A rule's ranges after a copy or move, in Excel's order (captured, ``structure_copy``).
+
+    A cell keeps the rule unless it leaves (moved away) or is written over by a block carrying
+    rules of the rule's kind, but by a moved cell of the same rule. Each range gives up its cells
+    that lose the rule as pieces above, below, left and right of them; the cells that gain it
+    follow, range by range.
+    """
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    leaving = edit.kind == "move" and _same(sheet, edit.sheet)
+    landing = carries and _same(sheet, edit.to_sheet)
+    arriving = leaving and _same(sheet, edit.to_sheet)
+    dr, dc = edit.offset
+    before = set(_cells_of(old))
+
+    def kept(r: int, c: int) -> bool:
+        if (landing or arriving) and inside(target, r, c):
+            if arriving and inside(box, r - dr, c - dc) and (r - dr, c - dc) in before:
+                return True
+            if landing:
+                return False
+        if leaving and inside(box, r, c):
+            return False
+        return (r, c) in before
+
+    pieces: list[tuple[int, int, int, int]] = []
+    gained: list[tuple[int, int, int, int]] = []
+    for area in old.split():
+        a = _area_box(area)
+        gone = {(r, c) for r, c in _cells_of(area) if not kept(r, c)}
+        if not gone:
+            pieces.append(a)
+        else:
+            rows, cols = [r for r, _ in gone], [c for _, c in gone]
+            h = (min(rows), min(cols), max(rows), max(cols))
+            if len(gone) == (h[2] - h[0] + 1) * (h[3] - h[1] + 1):
+                pieces += _four(a, h)
+            else:  # not captured: cells lost in no single rectangle
+                rest = set(_cells_of(area)) - gone
+                pieces += [_area_box(x) for x in _rectangles(rest).split()] if rest else []
+        if arriving and _meets(a, box):
+            part = (max(a[0], box[0]), max(a[1], box[1]), min(a[2], box[2]), min(a[3], box[3]))
+            new = {
+                (r + dr, c + dc)
+                for r in range(part[0], part[2] + 1)
+                for c in range(part[1], part[3] + 1)
+                if (r + dr, c + dc) not in before
+            }
+            whole = (part[2] - part[0] + 1) * (part[3] - part[1] + 1)
+            if len(new) == whole:
+                gained.append(_shifted(part, dr, dc))
+            elif new:
+                gained += [_area_box(x) for x in _rectangles(new).split()]
+    return " ".join(_box_text(b) for b in pieces + gained)
+
+
+def _shift_by(d: tuple[int, int]) -> Callable[[int, int], tuple[int, int] | None]:
+    def place(r: int, c: int) -> tuple[int, int] | None:
+        return r + d[0], c + d[1]
+
+    return place
+
+
+def _extend_validation(xml: str, old: str, ranges: str) -> str:
+    """The validation over ``old`` (as the block had it) given ``ranges`` too (captured)."""
+
+    def grow(m: re.Match[str]) -> str:
+        sq = _attr(m.group(2), "sqref") or ""
+        if set(_cells_of(old)) & set(_cells_of(sq)) or sq == old:
+            return m.group(0).replace(f'sqref="{sq}"', f'sqref="{sq} {ranges}"', 1)
+        return m.group(0)
+
+    grown = re.sub(r"<(dataValidation)\b([^>]*)>(.*?)</\1>", grow, xml, count=1, flags=re.S)
+    if grown != xml:
+        return grown
+    return xml
+
+
+def _add_rule(xml: str, kind: str, piece: str) -> str:
+    if kind == "conditionalFormatting":
+        last = list(re.finditer(r"</conditionalFormatting>", xml))
+        if last:
+            at = last[-1].end()
+            return xml[:at] + piece + xml[at:]
+        return _insert_before(xml, piece, _AFTER_MERGES[2:])
+    block = re.search(r"<dataValidations\b[^>]*>", xml)
+    if block is not None:
+        at = xml.index("</dataValidations>")
+        return xml[:at] + piece + xml[at:]
+    return _insert_before(
+        xml, f'<dataValidations count="1">{piece}</dataValidations>', _AFTER_MERGES[3:]
+    )
+
+
+def _format_counts(xml: str) -> str:
+    xml = re.sub(r"<dataValidations\b[^>]*>\s*</dataValidations>", "", xml)
+    return re.sub(
+        r'(<dataValidations\b[^>]*?count=)"\d+"',
+        lambda m: f'{m.group(1)}"{len(re.findall(r"<dataValidation ", xml))}"',
+        xml,
+    )
+
+
+_COMMENT = r'<((?:\w+:)?)comment\b[^>]*?ref="([A-Z]+\d+)"[^>]*?(?:/>|>.*?</\1comment>)'
+_SHAPE = r"<(\w+):shape\b.*?</\1:shape>"
+
+
+def _note_place(whole: str, vml: bool) -> tuple[int, int] | None:
+    """The 1-based cell a note (comment element or VML shape) is on; ``None`` for other shapes."""
+    if not vml:
+        m = re.search(r'\bref="([A-Z]+\d+)"', whole)
+        return _pos(m.group(1)) if m else None
+    client = re.search(r'<(\w+):ClientData\b[^>]*?ObjectType="Note"', whole)
+    if client is None:
+        return None
+    x = client.group(1)
+    row = re.search(rf"<{x}:Row>(\d+)</{x}:Row>", whole)
+    col = re.search(rf"<{x}:Column>(\d+)</{x}:Column>", whole)
+    return (int(row.group(1)) + 1, int(col.group(1)) + 1) if row and col else None
+
+
+def _note_moved(whole: str, vml: bool, dr: int, dc: int) -> str:
+    """A note's element at its cell moved by (``dr``, ``dc``), its box with it (captured)."""
+    place = _note_place(whole, vml)
+    assert place is not None
+    r, c = place[0] + dr, place[1] + dc
+    if not vml:
+        return re.sub(r'\bref="[A-Z]+\d+"', f'ref="{_letters(c)}{r}"', whole, count=1)
+    x = re.search(r"<(\w+):ClientData\b", whole).group(1)  # type: ignore[union-attr]
+    whole = re.sub(rf"<{x}:Row>\d+<", f"<{x}:Row>{r - 1}<", whole, count=1)
+    whole = re.sub(rf"<{x}:Column>\d+<", f"<{x}:Column>{c - 1}<", whole, count=1)
+
+    def box(b: re.Match[str]) -> str:
+        v = [int(p) for p in b.group(2).split(",")]
+        if len(v) != 8:
+            return b.group(0)
+        v[0], v[4], v[2], v[6] = v[0] + dc, v[4] + dc, v[2] + dr, v[6] + dr
+        return f"{b.group(1)}{', '.join(map(str, v))}{b.group(3)}"
+
+    return re.sub(rf"(<{x}:Anchor>\s*)([^<]*?)(\s*</{x}:Anchor>)", box, whole, count=1)
+
+
+def _paste_notes(xml_bytes: bytes, edit: Edit, source: bytes | None, vml: bool) -> bytes:
+    """A comments part or its VML after a copy or move of cells (capture ``structure_copy``).
+
+    ``source`` is the source sheet's part when this part is the destination sheet's and the
+    sheets differ; without it, a part of another sheet than the destination is the source's. The
+    notes of the moved block go with their cells, their boxes moved as far; a copied note is a new
+    note on its new cell, its box the source's moved as far (Excel lays out a new box: not
+    reproduced); the notes on cells written over go.
+    """
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    same = _same(edit.sheet, edit.to_sheet)
+    is_source = source is None
+    is_dest = source is not None or same
+    pattern = _SHAPE if vml else _COMMENT
+    xml = xml_bytes.decode("utf-8")
+    raw = xml if source is None else source.decode("utf-8")
+    block = (
+        [
+            m.group(0)
+            for m in re.finditer(pattern, raw, re.S)
+            if (p := _note_place(m.group(0), vml)) is not None and inside(box, *p)
+        ]
+        if is_dest
+        else []
+    )
+    if not vml and source is not None:
+        block = _with_authors(block, raw, xml)
+        xml = _authors_added(xml, raw, block)
+
+    def keep(m: re.Match[str]) -> str:
+        p = _note_place(m.group(0), vml)
+        if p is None:
+            return m.group(0)
+        if is_source and edit.kind == "move" and inside(box, *p):
+            return ""
+        if is_dest and inside(target, *p):
+            return ""
+        return m.group(0)
+
+    xml = re.sub(pattern, keep, xml, flags=re.S)
+    if not block:
+        return xml.encode("utf-8")
+    ids = [int(i) for i in re.findall(r'\bid="_x0000_s(\d+)"', xml)]
+    nxt = max(ids, default=1024) + 1
+    added = []
+    for dr, dc in _tiles(edit):
+        for whole in block:
+            moved = _note_moved(whole, vml, dr, dc)
+            if vml and (edit.kind == "copy" or not same):
+                moved = re.sub(r'\bid="_x0000_s\d+"', f'id="_x0000_s{nxt}"', moved, count=1)
+                nxt += 1
+            added.append(moved)
+    text = "".join(added)
+    if vml:
+        at = xml.rindex("</xml>")
+    else:
+        if "</commentList>" not in xml:
+            xml = re.sub(r"<commentList\s*/>", "<commentList></commentList>", xml, count=1)
+        at = xml.index("</commentList>")
+    return (xml[:at] + text + xml[at:]).encode("utf-8")
+
+
+def _author_names(xml: str) -> list[str]:
+    return [
+        _unescape(a) for a in re.findall(r"<(?:\w+:)?author>(.*?)</(?:\w+:)?author>", xml, re.S)
+    ]
+
+
+def _with_authors(block: list[str], raw: str, xml: str) -> list[str]:
+    """Notes from another part with ``authorId`` renumbered for this part's authors."""
+    theirs, ours = _author_names(raw), _author_names(xml)
+    out = []
+    for whole in block:
+        m = re.search(r'\bauthorId="(\d+)"', whole)
+        if m is None or int(m.group(1)) >= len(theirs):
+            out.append(whole)
+            continue
+        name = theirs[int(m.group(1))]
+        k = (
+            ours.index(name)
+            if name in ours
+            else len(ours) + sorted({n for n in theirs if n not in ours}).index(name)
+        )
+        out.append(whole.replace(m.group(0), f'authorId="{k}"', 1))
+    return out
+
+
+def _authors_added(xml: str, raw: str, block: list[str]) -> str:
+    ours = _author_names(xml)
+    new = sorted({n for n in _author_names(raw) if n not in ours})
+    if not new:
+        return xml
+    text = "".join(f"<author>{_escape(n)}</author>" for n in new)
+    if re.search(r"<authors\s*/>", xml):
+        return re.sub(r"<authors\s*/>", f"<authors>{text}</authors>", xml, count=1)
+    at = xml.index("</authors>")
+    return xml[:at] + text + xml[at:]
+
+
+def _moved_anchors(xml_bytes: bytes, edit: Edit) -> bytes:
+    """A drawing's anchors after a move on their sheet: those starting in the block go along."""
+    assert edit.box is not None
+    box = edit.box
+    dr, dc = edit.offset
+    cell = re.compile(r"<((?:\w+:)?)(from|to)>(.*?)</\1\2>", re.S)
+
+    def anchor(m: re.Match[str]) -> str:
+        kind, body = m.group(2), m.group(4)
+        if kind == "absoluteAnchor" or (_attr(m.group(3), "editAs") or "") == "absolute":
+            return m.group(0)
+        start = re.search(r"<((?:\w+:)?)from>.*?<\1col>(\d+)<.*?<\1row>(\d+)<", body, re.S)
+        if start is None or not inside(box, int(start.group(3)) + 1, int(start.group(2)) + 1):
+            return m.group(0)
+
+        def marker(x: re.Match[str]) -> str:
+            inner = re.sub(
+                r"(<(?:\w+:)?col>)(\d+)<",
+                lambda v: f"{v.group(1)}{int(v.group(2)) + dc}<",
+                x.group(3),
+            )
+            inner = re.sub(
+                r"(<(?:\w+:)?row>)(\d+)<", lambda v: f"{v.group(1)}{int(v.group(2)) + dr}<", inner
+            )
+            return f"<{x.group(1)}{x.group(2)}>{inner}</{x.group(1)}{x.group(2)}>"
+
+        body = cell.sub(marker, body)
+        return m.group(0)[: m.start(4) - m.start()] + body + m.group(0)[m.end(4) - m.start() :]
+
+    return _ANCHOR.sub(anchor, xml_bytes.decode("utf-8")).encode("utf-8")
+
+
+def _legacy_arrays(xml: str) -> list[tuple[int, int, int, int]]:
+    """The ranges of a sheet's legacy array formulas (a dynamic array's cell carries ``cm``)."""
+    out = []
+    for m in _CELLS.finditer(xml):
+        f = _F.search(m.group(3) or "")
+        if f is None or _attr(f.group(1), "t") != "array" or _attr(m.group(1), "cm") is not None:
+            continue
+        ref = _attr(f.group(1), "ref")
+        if ref:
+            out.append(_area_box(ref))
+    return out
+
+
+def _paste_refusal(
+    edit: Edit, sheet_xml: bytes, destination: bytes | None
+) -> tuple[str, str] | None:
+    """Why Excel makes no such copy or move (codes ``range.<what>``).
+
+    Captured (``structure_copy``): a copy onto part of a merge or of a legacy array is refused; a
+    move of part of a legacy array is not made. Not captured: a move onto part of a legacy array,
+    taken as a copy onto one. A target past the grid has nowhere to go.
+    """
+    assert edit.box is not None
+    target = edit.target
+    if target[2] > MAX_ROW or target[3] > MAX_COL:
+        return "range.off_grid", f"the target {_box_text(target)} runs past the grid"
+    source = sheet_xml.decode("utf-8")
+    there = source if destination is None else destination.decode("utf-8")
+    moving = edit.kind == "move" and _same(edit.sheet, edit.to_sheet)
+    for a in _legacy_arrays(there):
+        if moving and _within(a, edit.box):
+            continue  # the array moved itself
+        if _meets(a, target) and not _within(a, target):
+            return "range.legacy_array", f"the target meets part of the array {_box_text(a)}"
+    if edit.kind == "copy":
+        for area in re.findall(r'<mergeCell ref="([^"]*)"', there):
+            b = _area_box(area)
+            if _meets(b, target) and not _within(b, target):
+                return "range.merged", f"the target meets part of the merged cells {area}"
+    else:
+        for a in _legacy_arrays(source):
+            if _meets(a, edit.box) and not _within(a, edit.box):
+                return (
+                    "range.legacy_array",
+                    f"the cells moved hold part of the array {_box_text(a)}",
+                )
+    return None
+
+
+def _paste_threads(xml_bytes: bytes, edit: Edit) -> bytes:
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    same = _same(edit.sheet, edit.to_sheet)
+    dr, dc = edit.offset
+
+    def comment(m: re.Match[str]) -> str:
+        r, c = _pos(m.group(3))
+        if edit.kind == "move" and inside(box, r, c):
+            if not same:
+                raise ValueError("threaded comments moved to another sheet are not written here")
+            return m.group(0).replace(m.group(2), f'ref="{_letters(c + dc)}{r + dr}"', 1)
+        if same and inside(target, r, c):
+            return ""
+        return m.group(0)
+
+    xml = re.sub(
+        r'<((?:\w+:)?)threadedComment\b[^>]*?(ref="([A-Z]+\d+)")[^>]*?'
+        r"(?:/>|>.*?</\1threadedComment>)",
+        comment,
+        xml_bytes.decode("utf-8"),
+        flags=re.S,
+    )
     return xml.encode("utf-8")

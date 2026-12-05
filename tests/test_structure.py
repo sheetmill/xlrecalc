@@ -91,6 +91,7 @@ def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> 
     styles = parts.get("xl/styles.xml")
     # the sheet's sizes before the edit, as the platform lays them out
     sizes = sheet_sizes(parts[edited], styles, platform=platform) if edited else None
+    before = parts[edited] if edited else None  # a copy's or move's block, before the edit
     for name, part in sheets.items():
         if made.kind == "delete_sheet" and name == made.sheet:
             del parts[part]
@@ -98,8 +99,23 @@ def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> 
         if part.startswith("xl/worksheets/"):
             here = name == made.sheet
             parts[part] = edit_sheet(
-                parts[part], made, sheet=name, edited=here, cells=cells if here else None
+                parts[part],
+                made,
+                sheet=name,
+                edited=here,
+                cells=cells if here else None,
+                source=before,
             )
+    if made.kind in ("copy", "move") and edited:  # notes, drawings, tables of their own sheet
+        for p in tables:
+            parts[p] = edit_table(parts[p], made) or parts[p]
+        for p in related:
+            if "/comments" in p and p.endswith(".xml"):
+                parts[p] = edit_comments(parts[p], made)
+            elif p.endswith(".vml"):
+                parts[p] = edit_vml(parts[p], made)
+            elif re.search(r"/drawings/drawing\d+\.xml$", p):
+                parts[p] = edit_drawing(parts[p], made)
     if made.kind in ("rows", "columns") and edited:
         for p in tables:
             new = edit_table(parts[p], made)

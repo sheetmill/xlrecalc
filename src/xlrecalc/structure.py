@@ -1,11 +1,12 @@
 """Structural edits as Excel makes them, on a workbook's parts: bytes in, bytes out.
 
-Inserting or deleting rows or columns, renaming or deleting a sheet: a program that writes a
-workbook's parts itself asks this module for each part's new bytes. Nothing here opens, reads or
-writes a package; each function takes a part's XML as stored (UTF-8 bytes) and returns its new
-XML, keeping byte for byte the text the edit does not change. References move as Excel moves
-them, captured from Excel for Mac and Excel for Windows (captures ``structure_edits``,
-``structure_objects``, ``structure_more``, ``structure_places``, ``structure_formats``).
+Inserting or deleting rows or columns, copying or moving a range, renaming or deleting a sheet:
+a program that writes a workbook's parts itself asks this module for each part's new bytes.
+Nothing here opens, reads or writes a package; each function takes a part's XML as stored (UTF-8
+bytes) and returns its new XML, keeping byte for byte the text the edit does not change.
+References move as Excel moves them, captured from Excel for Mac and Excel for Windows (captures
+``structure_edits``, ``structure_objects``, ``structure_more``, ``structure_places``,
+``structure_formats``; copies and moves: ``structure_copy``, Excel for Mac).
 
 An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) and applied part
 by part, in this order:
@@ -13,26 +14,28 @@ by part, in this order:
 1. ``reason = refusal(edit, sheet_xml, tables, pivots)``, with the edited sheet's XML, its table
    parts and its pivot tables' parts. A :class:`Refusal` (its ``code`` and message) means
    Excel refuses the edit or makes none: change nothing. Renaming or deleting a sheet is never
-   refused here.
+   refused here. For a copy or move to another sheet, pass that sheet's XML as ``destination``.
 2. ``made, cells = effective_edit(edit, tables)``, with the edited sheet's table parts (for a
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
 3. For every worksheet part: ``edit_sheet(xml, made, sheet=name, edited=name == edited_sheet,
    cells=cells if edited else None)``. Formulas move on every sheet, cells only on the edited
    one. When a sheet is deleted, drop its part instead (with its relationship, content type and
-   the parts only it uses: the caller's to do).
+   the parts only it uses: the caller's to do). A copy or move to another sheet writes its cells
+   there: that sheet's call takes ``source``, the source sheet's XML as it was before the edit.
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
-5. For the edited sheet's drawing, when its rows or columns change: ``sizes = sheet_sizes(
-   sheet_xml, styles_xml, platform=...)`` from the sheet's XML before step 3, then
-   ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables,
-   ``edit_pivot_table(xml, made)``. For every chart part of the workbook,
-   ``edit_chart(xml, made)``, and for every pivot cache definition, ``edit_pivot_cache(xml,
-   made)``, whatever the edit (a chart or a cache may name the edited sheet from anywhere).
-6. For the edited sheet's notes, when its rows or columns change: ``edit_notes(xml, made)`` for
-   its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
-   ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded
-   comments part, each found through the sheet's relationships.
+5. For the edited sheet's drawing, when its rows or columns change or cells move on it:
+   ``sizes = sheet_sizes(sheet_xml, styles_xml, platform=...)`` from the sheet's XML before
+   step 3, then ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables,
+   ``edit_pivot_table(xml, made)``. For every chart part of the workbook, ``edit_chart(xml,
+   made)``, and for every pivot cache definition, ``edit_pivot_cache(xml, made)``, whatever the
+   edit (a chart or a cache may name the edited sheet from anywhere).
+6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
+   copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
+   for its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
+   ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded comments
+   part, each found through the sheet's relationships.
 7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
 8. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
@@ -41,7 +44,10 @@ by part, in this order:
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the
 parts a deleted sheet or a removed table leaves behind, and the sheet-level elements
 :func:`edit_sheet` does not move yet (a sheet's sort state, sparklines, ignored errors and the
-like).
+like). Of a copy or move: the new box Excel lays out for a copied note, the table a whole table
+copied makes and the growth of a table a paste lands beside, the x14 form Excel gives a
+conditional format left naming another sheet, threaded comments copied or moved to another sheet,
+and drawings moved to another sheet.
 """
 
 from __future__ import annotations
@@ -89,7 +95,8 @@ class Edit:
     def __init__(self) -> None:
         raise TypeError(
             "an Edit is made by its constructors: Edit.insert_rows, Edit.delete_rows, "
-            "Edit.insert_columns, Edit.delete_columns, Edit.rename_sheet, Edit.delete_sheet"
+            "Edit.insert_columns, Edit.delete_columns, Edit.copy_range, Edit.move_range, "
+            "Edit.rename_sheet, Edit.delete_sheet"
         )
 
     @classmethod
@@ -116,6 +123,11 @@ class Edit:
             return f"Edit.rename_sheet({e.sheet!r}, {e.name!r})"
         if e.kind == "delete_sheet":
             return f"Edit.delete_sheet({e.sheet!r}, {list(e.sheets)!r})"
+        if e.kind in ("copy", "move"):
+            verb = "copy_range" if e.kind == "copy" else "move_range"
+            to_sheet = "" if e.to_sheet == e.sheet else f", to_sheet={e.to_sheet!r}"
+            repeat = "" if e.repeat == (1, 1) else f", repeat={e.repeat!r}"
+            return f"Edit.{verb}({e.sheet!r}, {e.box!r}, {e.to!r}{to_sheet}{repeat})"
         verb = "insert" if e.count > 0 else "delete"
         span = "" if e.span is None else f", span={e.span!r}"
         return f"Edit.{verb}_{e.kind}({e.sheet!r}, {e.at}, {abs(e.count)}{span})"
@@ -163,6 +175,83 @@ class Edit:
             ValueError: ``at``, ``count`` or ``span`` outside the sheet's rows and columns.
         """
         return cls._lines(sheet, "columns", at, count, span, insert=False)
+
+    @classmethod
+    def copy_range(
+        cls,
+        sheet: str,
+        box: tuple[int, int, int, int],
+        to: tuple[int, int],
+        *,
+        to_sheet: str | None = None,
+        repeat: tuple[int, int] = (1, 1),
+    ) -> Edit:
+        """The cells of ``box`` on ``sheet`` copied with their top-left at ``to``, as Excel pastes.
+
+        Excel's copy and paste of everything: the keyboard's Command-C then Command-V (Ctrl+C,
+        Ctrl+V on Windows), and ``Range.Copy`` with a destination, which make the same copy
+        (capture ``structure_copy``). ``box`` is (first row, first column, last row, last
+        column); ``to`` (row, column) on ``to_sheet``, ``sheet`` itself by default. ``repeat``
+        (down, across) pastes the block that many times side by side, as Excel fills a
+        destination a whole multiple of the block's size. Formulas copied shift their relative
+        parts, as Excel fills them (past the grid ``#REF!``), and no other reference moves.
+
+        Raises:
+            ValueError: ``box``, ``to`` or ``repeat`` outside the sheet's rows and columns.
+        """
+        return cls._block("copy", sheet, box, to, to_sheet, repeat)
+
+    @classmethod
+    def move_range(
+        cls,
+        sheet: str,
+        box: tuple[int, int, int, int],
+        to: tuple[int, int],
+        *,
+        to_sheet: str | None = None,
+    ) -> Edit:
+        """The cells of ``box`` on ``sheet`` moved to have their top-left at ``to``, as Excel cuts.
+
+        Excel's cut and paste: the keyboard's Command-X then Command-V (Ctrl+X, Ctrl+V on
+        Windows), and ``Range.Cut`` with a destination, which make the same move (capture
+        ``structure_copy``). Every reference to the moved cells follows them, on every sheet
+        and in names; formulas moved keep their targets; references to the cells written over
+        become ``#REF!``.
+
+        Raises:
+            ValueError: ``box`` or ``to`` outside the sheet's rows and columns.
+        """
+        return cls._block("move", sheet, box, to, to_sheet, (1, 1))
+
+    @classmethod
+    def _block(
+        cls,
+        kind: str,
+        sheet: str,
+        box: tuple[int, int, int, int],
+        to: tuple[int, int],
+        to_sheet: str | None,
+        repeat: tuple[int, int],
+    ) -> Edit:
+        _name(sheet)
+        if to_sheet is not None:
+            _name(to_sheet)
+        r1, c1, r2, c2 = box
+        if not all(map(_whole, box)) or not (1 <= r1 <= r2 <= MAX_ROW and 1 <= c1 <= c2 <= MAX_COL):
+            raise ValueError(f"box {box!r}: not first row, first column, last row, last column")
+        if not all(map(_whole, to)) or not (1 <= to[0] <= MAX_ROW and 1 <= to[1] <= MAX_COL):
+            raise ValueError(f"to {to!r}: not a row and a column of the sheet")
+        if not all(map(_whole, repeat)) or min(repeat) < 1:
+            raise ValueError(f"repeat {repeat!r}: not two counts from 1")
+        made = _mover.Edit(
+            kind,
+            sheet,
+            box=(r1, c1, r2, c2),
+            to_sheet=sheet if to_sheet is None else to_sheet,
+            to=(to[0], to[1]),
+            repeat=(repeat[0], repeat[1]),
+        )
+        return cls._of(made)
 
     @classmethod
     def rename_sheet(cls, sheet: str, new: str) -> Edit:
@@ -253,7 +342,9 @@ class Refusal:
     ``off_grid`` (cells with content pushed past the last row or column), ``auto_filter`` (cells
     shifted through the sheet's auto filter), ``pivot_table``,
     ``table_header`` (rows deleted through a table's header but not the whole table) or ``table``
-    (cells shifted through a table).
+    (cells shifted through a table). A copy's or move's is ``range.`` then ``merged`` (a copy
+    onto part of a merge), ``legacy_array`` (onto, or moving, part of a legacy array) or
+    ``off_grid`` (a target past the grid).
     """
 
     code: str
@@ -264,7 +355,14 @@ class Refusal:
 
 
 def refusal(
-    edit: Edit, sheet_xml: bytes, /, tables: Sequence[bytes] = (), pivots: Sequence[bytes] = ()
+    edit: Edit,
+    sheet_xml: bytes,
+    /,
+    tables: Sequence[bytes] = (),
+    pivots: Sequence[bytes] = (),
+    *,
+    destination: bytes | None = None,
+    destination_tables: Sequence[bytes] = (),
 ) -> Refusal | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
@@ -273,6 +371,8 @@ def refusal(
         sheet_xml: The edited sheet's XML.
         tables: The sheet's table parts.
         pivots: The sheet's pivot tables' parts.
+        destination: For a copy or move to another sheet, that sheet's XML.
+        destination_tables: That sheet's table parts.
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of
@@ -280,7 +380,14 @@ def refusal(
     the whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for
     some, without a message). Cells shifted through a table are refused here.
     """
-    got = _structure.refusal(edit._edit, sheet_xml, tables, pivots)
+    got = _structure.refusal(
+        edit._edit,
+        sheet_xml,
+        tables,
+        pivots,
+        destination=destination,
+        destination_tables=destination_tables,
+    )
     return None if got is None else Refusal(*got)
 
 
@@ -313,6 +420,7 @@ def edit_sheet(
     sheet: str,
     edited: bool,
     cells: Mapping[str, str | None] | None = None,
+    source: bytes | None = None,
 ) -> bytes:
     """A worksheet's XML after ``edit``.
 
@@ -330,8 +438,20 @@ def edit_sheet(
             filter, its filtered columns and its page breaks move too (capture
             ``structure_sheet``).
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
+        source: For a copy or move to another sheet, on the destination sheet: the source
+            sheet's XML as it was before the edit.
+
+    A copy or move (capture ``structure_copy``) writes its block over the target on the
+    destination sheet, cells, merges, hyperlinks, conditional formats and validation with it,
+    and a move empties the block's cells on the source sheet. Shared formulas keep sharing
+    where their cells read alike, a copy's spill copied with its cells is blocked by them, a merge
+    the target meets is unmerged, and the cells written over lose their conditional formats (or
+    validation) only when the block carries some; Excel's order of the ranges a rule is left
+    with is kept.
     """
-    return _structure.edit_sheet(xml, edit._edit, sheet=sheet, edited=edited, cells=cells)
+    return _structure.edit_sheet(
+        xml, edit._edit, sheet=sheet, edited=edited, cells=cells, source=source
+    )
 
 
 def edit_workbook(xml: bytes, edit: Edit, /) -> bytes:
@@ -355,32 +475,47 @@ def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
     return _structure.edit_table(xml, edit._edit)
 
 
-def edit_notes(xml: bytes, edit: Edit, /) -> bytes:
+def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
     """The edited sheet's comments part (its notes, ``xl/commentsN.xml``) after ``edit``.
 
     Each note moves with its cell, shifted cells included, and goes with a deleted cell. Renaming
     or deleting a sheet leaves the part as it is (a deleted sheet's part goes with the sheet).
+
+    A copy or move (capture ``structure_copy``): the block's notes go with their cells (copied,
+    for a copy) and a note on a cell written over goes. For a copy or move to another sheet, call
+    it on the source sheet's part, then on the destination's with ``source``, the source's part as
+    it was before (an empty comments part where the destination has none).
     """
-    return _structure.edit_comments(xml, edit._edit)
+    return _structure.edit_comments(xml, edit._edit, source)
 
 
-def edit_note_shapes(xml: bytes, edit: Edit, /) -> bytes:
+def edit_note_shapes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
     """The edited sheet's legacy drawing (the VML part of its notes' boxes) after ``edit``.
 
     Each note's shape follows its cell and its box moves as far as the cell, its size kept,
     stopping at the grid's top or left edge; a deleted cell's shape goes. Other shapes in the
     part are kept as they are.
+
+    A copy or move: each note's shape follows its cell, its box moved as far (captured for a
+    move; Excel gives a copied note a new box, which is not reproduced yet); ``source`` as for
+    :func:`edit_notes`.
     """
-    return _structure.edit_vml(xml, edit._edit)
+    return _structure.edit_vml(xml, edit._edit, source)
 
 
-def edit_threaded_comments(xml: bytes, edit: Edit, /) -> bytes:
+def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
     """The edited sheet's threaded comments part after ``edit``.
 
     Each comment moves with its cell, shifted cells included, and goes with a deleted cell,
     its replies too. Excel keeps a note beside each threaded comment: edit it with
     :func:`edit_notes` and :func:`edit_note_shapes`.
+
+    Cells moved on their sheet take their threads along; a thread on a cell written over goes.
+    A copy copies no thread yet, and threads moved to another sheet are not written here
+    (``source`` given, or a thread in the block of a move to another sheet: a ``ValueError``).
     """
+    if source is not None:
+        raise ValueError("threaded comments moved or copied to another sheet are not written here")
     return _structure.edit_threaded_comments(xml, edit._edit)
 
 

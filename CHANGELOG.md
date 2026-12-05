@@ -21,6 +21,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   platform viewing the file), `edit_chart`, `edit_pivot_table` and `edit_pivot_cache` move drawings'
   anchors, charts' series, pivot tables' places and pivot caches' sources. A sheet's sort state,
   sparklines and other sheet-level elements are not moved yet.
+- **`structure.Edit.copy_range(sheet, box, to, *, to_sheet=None, repeat=(1, 1))`** and
+  **`Edit.move_range(sheet, box, to, *, to_sheet=None)`**: a range copied as Excel pastes it
+  (relative parts of formulas shifted, past the grid `#REF!`, no other reference moved) and moved as
+  Excel cuts it (every reference to the moved cells follows them, on every sheet and in names; a
+  range whose whole edge band moves follows with that edge, or gives the band up when the cells go
+  to another sheet; references to cells written over become `#REF!`). `edit_sheet` writes the
+  block's cells, merges, hyperlinks, conditional formats and validation over the target, shared
+  formulas kept shared where their cells read alike; `edit_drawing`, `edit_table`, `edit_notes`,
+  `edit_note_shapes` and `edit_threaded_comments` move what lies in a moved block. New keywords:
+  `edit_sheet(..., source=)` and `edit_notes`/`edit_note_shapes`/`edit_threaded_comments(...,
+  source=)` for the destination of a copy or move to another sheet, and `refusal(..., destination=,
+  destination_tables=)`, whose codes for a copy or move are `range.merged`, `range.legacy_array` and
+  `range.off_grid`. Capture `structure_copy` (Excel for Mac): 27 copies and moves through the object
+  model, four of them through the keyboard too, with the same result. Not reproduced yet: a copied
+  note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
+  form of a conditional format left naming another sheet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

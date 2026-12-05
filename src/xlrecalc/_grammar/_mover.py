@@ -57,6 +57,11 @@ class Edit:
     a table's totals row, is the table's first and last column: a range ending on the row before
     the insertion within them grows with it, as the table's data does (capture
     ``structure_objects``).
+
+    ``"copy"`` and ``"move"`` take the cells of ``box`` (first row, first column, last row, last
+    column) on ``sheet`` to ``to_sheet`` with their top-left at ``to`` (row, column); a copy is
+    pasted ``repeat`` (down, across) times. ``"copy_sheet"`` copies ``sheet`` as ``name``,
+    ``sheets`` being the order after the copy.
     """
 
     kind: str
@@ -69,6 +74,50 @@ class Edit:
     tables: frozenset[str] = frozenset()
     columns: frozenset[tuple[str, str]] = frozenset()
     grows: tuple[int, int] | None = None
+    box: tuple[int, int, int, int] | None = None
+    to_sheet: str = ""
+    to: tuple[int, int] = (0, 0)
+    repeat: tuple[int, int] = (1, 1)
+
+    @property
+    def offset(self) -> tuple[int, int]:
+        """A copy's or move's offset in rows and columns."""
+        assert self.box is not None
+        return self.to[0] - self.box[0], self.to[1] - self.box[1]
+
+    @property
+    def target(self) -> tuple[int, int, int, int]:
+        """The cells a copy or move writes (first row, first column, last row, last column)."""
+        assert self.box is not None
+        r1, c1, r2, c2 = self.box
+        dr, dc = self.offset
+        down, across = self.repeat
+        return (
+            r1 + dr,
+            c1 + dc,
+            r1 + dr + (r2 - r1 + 1) * down - 1,
+            c1 + dc + (c2 - c1 + 1) * across - 1,
+        )
+
+
+def inside(box: tuple[int, int, int, int], row: int, col: int) -> bool:
+    """Whether the cell (row, col) lies in ``box``."""
+    return box[0] <= row <= box[2] and box[1] <= col <= box[3]
+
+
+def moved_cell(edit: Edit, sheet: str, row: int, col: int) -> tuple[str, int, int] | None:
+    """Where a move takes a cell of ``sheet``: (sheet, row, col), ``None`` when written over.
+
+    A cell of the moved block goes with it; a cell the block lands on, outside the block, is
+    written over (captured, ``structure_copy``); any other stays.
+    """
+    assert edit.box is not None
+    if _same(sheet, edit.sheet) and inside(edit.box, row, col):
+        dr, dc = edit.offset
+        return edit.to_sheet, row + dr, col + dc
+    if _same(sheet, edit.to_sheet) and inside(edit.target, row, col):
+        return None
+    return sheet, row, col
 
 
 _CELL = re.compile(r"(\$?)([A-Za-z]{1,3})(\$?)(\d+)")
@@ -393,6 +442,23 @@ def _moved(
         if ref.kind == "other" and tokens[ref.last].kind is Kind.NAME:
             return "[0]!" + body[0]
         return "#REF!"
+    if edit.kind in ("copy", "copy_sheet"):
+        return None  # a copy moves no reference (captured, structure_copy)
+    if edit.kind == "move":
+        if len(sheets) != 1 or ref.kind == "other":
+            return None  # not captured: a 3-D reference to moved cells is left
+        parts = body if ref.kind != "range" else [body[0], body[2]]
+        if in_name and _relative(parts):
+            return None  # captured: a relative name stays
+        if absolute_only and not (_absolute_on(parts, True) and _absolute_on(parts, False)):
+            return None  # captured: a rule's relative parts follow its cells instead
+        got = _moved_by_move(ref.kind, body, sheets[0], edit, prefix)
+        if got is None or got != "":
+            return got
+        lost = prefix + "#REF!"
+        if legacy and not in_name and ref.kind == "range" and not _in_call(tokens, ref.first):
+            return f"_xlfn.SINGLE({lost})"
+        return lost
     # rows or columns
     if len(sheets) != 1 or not _same(sheets[0], edit.sheet):
         return None
@@ -427,3 +493,91 @@ def _moved(
     if legacy and not in_name and ref.kind == "range" and not _in_call(tokens, ref.first):
         return f"_xlfn.SINGLE({lost})"
     return lost
+
+
+def _put(m: re.Match[str], row: int, col: int) -> str:
+    """A cell's text at (row, col), its ``$`` marks kept."""
+    return f"{m[1]}{_letters(col)}{m[3]}{row}"
+
+
+def _moved_by_move(kind: str, body: list[str], sheet: str, edit: Edit, prefix: str) -> str | None:
+    """A reference under a move of cells: its new text, ``""`` when lost, ``None`` unchanged.
+
+    Captured (``structure_copy``): a reference wholly inside the moved block goes with it, to the
+    destination's sheet; a range whose whole edge band (every row, or every column, of it) is
+    moved follows with that edge when the move is across the edge, and gives up the band when the
+    cells go to another sheet; a reference wholly on cells the block writes over is lost; any
+    other is left.
+    """
+    assert edit.box is not None
+    b0, b1, b2, b3 = edit.box
+    dr, dc = edit.offset
+    same_sheet = _same(edit.sheet, edit.to_sheet)
+    source = _same(sheet, edit.sheet)
+    over = _same(sheet, edit.to_sheet)
+    if not (source or over):
+        return None
+    # a reference taken to another sheet names it (not captured: one already on that sheet)
+    away = prefix if same_sheet else _prefix_text((edit.to_sheet,))
+    if kind in ("rows", "columns"):
+        a_text, b_text = body[0].split(":")
+        ma, mb = _LINE.fullmatch(a_text), _LINE.fullmatch(b_text)
+        assert ma
+        assert mb
+        rows = ma[2].isdigit()
+        a = int(ma[2]) if rows else _column(ma[2])
+        b = int(mb[2]) if rows else _column(mb[2])
+        whole = (b1, b3) == (1, MAX_COL) if rows else (b0, b2) == (1, MAX_ROW)
+        lo, hi, d = (b0, b2, dr) if rows else (b1, b3, dc)
+        if not whole:
+            return None
+        if source and lo <= min(a, b) and max(a, b) <= hi:
+
+            def line(m: re.Match[str], v: int) -> str:
+                return m[1] + (str(v + d) if rows else _letters(v + d))
+
+            return f"{away}{line(ma, a)}:{line(mb, b)}"
+        return None
+    parsed = [_CELL.fullmatch(t) for t in ([body[0]] if kind == "cell" else [body[0], body[2]])]
+    if not all(parsed):
+        return None
+    ends = [(int(m[4]), _column(m[2])) for m in parsed if m]
+    r1, r2 = min(r for r, _ in ends), max(r for r, _ in ends)
+    c1, c2 = min(c for _, c in ends), max(c for _, c in ends)
+    box = edit.box
+
+    def text(new: list[tuple[int, int]], pre: str) -> str:
+        cells = [_put(m, r, c) for m, (r, c) in zip(parsed, new, strict=True) if m]
+        return pre + ":".join(cells)
+
+    if source and box[0] <= r1 and r2 <= box[2] and box[1] <= c1 and c2 <= box[3]:
+        return text([(r + dr, c + dc) for r, c in ends], away)
+    if source:
+        # an edge band moved: the range's end on that side follows, or gives the band up
+        new: tuple[int | None, int | None] | None = None
+        if b0 <= r1 and r2 <= b2 and b1 <= c1 <= b3 < c2:  # its left columns
+            new = (c1 + dc if same_sheet and dr == 0 else b3 + 1 if not same_sheet else None, None)
+        elif b0 <= r1 and r2 <= b2 and c1 < b1 <= c2 <= b3:  # its right columns
+            new = (None, c2 + dc if same_sheet and dr == 0 else b1 - 1 if not same_sheet else None)
+        if new is not None and new != (None, None):
+            lo, hi = new[0] if new[0] is not None else c1, new[1] if new[1] is not None else c2
+            if lo <= hi:  # not captured: an edge moved past the other is left
+                return text([(r, lo if c == c1 else hi) for r, c in ends], prefix)
+            return None
+        rnew: tuple[int | None, int | None] | None = None
+        if b1 <= c1 and c2 <= b3 and b0 <= r1 <= b2 < r2:  # its top rows
+            rnew = (r1 + dr if same_sheet and dc == 0 else b2 + 1 if not same_sheet else None, None)
+        elif b1 <= c1 and c2 <= b3 and r1 < b0 <= r2 <= b2:  # its bottom rows
+            rnew = (None, r2 + dr if same_sheet and dc == 0 else b0 - 1 if not same_sheet else None)
+        if rnew is not None and rnew != (None, None):
+            lo, hi = rnew[0] if rnew[0] is not None else r1, rnew[1] if rnew[1] is not None else r2
+            if lo <= hi:
+                return text([(lo if r == r1 else hi, c) for r, c in ends], prefix)
+            return None
+    if over:
+        t0, t1, t2, t3 = edit.target
+        written = t0 <= r1 and r2 <= t2 and t1 <= c1 and c2 <= t3
+        meets = source and not (r2 < b0 or b2 < r1 or c2 < b1 or b3 < c1)
+        if written and not meets:
+            return ""
+    return None
