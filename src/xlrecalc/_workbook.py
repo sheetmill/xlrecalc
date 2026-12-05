@@ -361,7 +361,8 @@ class Workbook:
         :meth:`recalculate` or :meth:`save`.
 
         No correction is made: a formula Excel would complete or offer to correct is refused,
-        ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking.
+        ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking (capture
+        ``typed_completion``, Excel for Windows).
 
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
@@ -664,7 +665,8 @@ def file_formula(text: str, *, dynamic: bool = True) -> str:
             of arguments its function does not take (``ABS(1,1)``, ``IFS`` with an odd count),
             or the error literals ``#SPILL!`` and ``#CALC!``, which Excel refuses in a file.
             No correction is made: a formula Excel would complete or offer to correct is
-            refused, ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking.
+            refused, ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking
+            (capture ``typed_completion``, Excel for Windows).
     """
     stored = _file_formula(text, dynamic)
     try:

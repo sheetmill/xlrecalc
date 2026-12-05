@@ -172,23 +172,45 @@ def test_a_call_with_a_count_excel_takes_is_not_refused(text):
     xlrecalc.file_formula(text)
 
 
-@pytest.mark.parametrize(
-    "text",
-    ["=SUM(A1:A3", "=-SUM(A1", "=IF(A1,", "=SUM(A1,MAX(B1", "=(1+2", '="abc', "={1,2", "=1+",
-     "=SUM(A1:A3))"],
-)  # fmt: skip
-def test_no_correction_is_made(text):
-    # A formula Excel would complete (=SUM(A1:A3, closed without asking) or offer to correct
-    # is refused, and a workbook keeps what the cell held
+def _typed() -> list[tuple[str, str, str | None]]:
+    # Capture typed_completion (Excel for Windows): each input typed with Enter, alerts on, and
+    # what Excel did: stored (the formula it stored), or a box offering a correction or refusing
+    path = CAPTURES / "windows" / "typed_completion.tsv"
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            _key, typed, outcome, stored, _job, _digest = line.split("\t")
+            out.append((ast.literal_eval(typed), outcome, ast.literal_eval(stored)))
+    return out
+
+
+TYPED = _typed()
+
+
+@pytest.mark.parametrize(("typed", "outcome", "stored"), TYPED, ids=[t[0] for t in TYPED])
+def test_no_correction_is_made(typed, outcome, stored):
+    # What Excel stored as typed is taken; what it completed without asking (=SUM(A1:A3 stored as
+    # =SUM(A1:A3)), offered to correct or refused is refused, and the cell keeps what it held
     from tests.xlsx_files import package
 
+    if outcome == "stored" and stored == typed:
+        assert xlrecalc.file_formula(typed) == typed[1:]
+        return
     with pytest.raises(xlrecalc.FormulaError):
-        xlrecalc.file_formula(text)
+        xlrecalc.file_formula(typed)
     book = xlrecalc.load(io.BytesIO(package('<row r="1"><c r="A1"><v>1</v></c></row>')))
     with pytest.raises(xlrecalc.FormulaError):
-        book.set_formula("B1", text)
+        book.set_formula("B1", typed)
     assert book.formula("Data!B1") is None
     assert book.value("Data!B1") is None
+
+
+def test_the_capture_holds_the_departure():
+    # Excel closes a leading call left open without asking; the package refuses it
+    rows = {typed: (outcome, stored) for typed, outcome, stored in TYPED}
+    assert rows["=SUM(A1:A3"] == ("stored", "=SUM(A1:A3)")
+    assert sum(o == "stored" and s != t for t, o, s in TYPED) == 28  # ARCHITECTURE §5.2
+    assert sum(o != "stored" for _t, o, _s in TYPED) == 32
 
 
 def _marker_rows() -> list[tuple[str, str, str | None]]:

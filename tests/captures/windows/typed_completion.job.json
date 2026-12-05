@@ -1,0 +1,457 @@
+{
+ "schema": 1,
+ "job_id": "xlrecalc-20261204-144859-typed-completion",
+ "package": "xlrecalc",
+ "purpose": "probe typed_completion: formulas typed with a slip, alerts on, Enter",
+ "requires": {
+  "excel_build_min": {
+   "windows": "16.0.20527.0"
+  },
+  "edition": "Microsoft 365"
+ },
+ "limits": {
+  "job_seconds": 3600,
+  "step_seconds": 120
+ },
+ "audit": false,
+ "workbooks": [
+  {
+   "steps": [
+    {
+     "op": "new_workbook"
+    },
+    {
+     "op": "set_text",
+     "range": "A1",
+     "text": [
+      [
+       "1",
+       "4"
+      ],
+      [
+       "2",
+       ""
+      ],
+      [
+       "3",
+       ""
+      ]
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t0",
+     "range": "D1",
+     "alerts": true,
+     "text": [
+      "=SUM(A1:A3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t1",
+     "range": "D4",
+     "alerts": true,
+     "text": [
+      "=SUM(A1,MAX(B1",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t2",
+     "range": "D7",
+     "alerts": true,
+     "text": [
+      "=(1+2",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t3",
+     "range": "D10",
+     "alerts": true,
+     "text": [
+      "=SUM(A1:A3)*(2",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t4",
+     "range": "D13",
+     "alerts": true,
+     "text": [
+      "=((1",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t5",
+     "range": "D16",
+     "alerts": true,
+     "text": [
+      "=IF(A1>0,\"a\"",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t6",
+     "range": "D19",
+     "alerts": true,
+     "text": [
+      "=ROUND(PI(),2",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t7",
+     "range": "D22",
+     "alerts": true,
+     "text": [
+      "=SUM(A1:A3 ",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t8",
+     "range": "D25",
+     "alerts": true,
+     "text": [
+      "=SUM(A1+",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t9",
+     "range": "D28",
+     "alerts": true,
+     "text": [
+      "=SUM(1,",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t10",
+     "range": "D31",
+     "alerts": true,
+     "text": [
+      "=IF(A1,",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t11",
+     "range": "D34",
+     "alerts": true,
+     "text": [
+      "=\"abc",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t12",
+     "range": "D37",
+     "alerts": true,
+     "text": [
+      "=LEN(\"abc",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t13",
+     "range": "D40",
+     "alerts": true,
+     "text": [
+      "=\"abc\"&\"d",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t14",
+     "range": "D43",
+     "alerts": true,
+     "text": [
+      "=CONCAT(\"a",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t15",
+     "range": "D46",
+     "alerts": true,
+     "text": [
+      "={1,2,3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t16",
+     "range": "D49",
+     "alerts": true,
+     "text": [
+      "=SUM({1,2",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t17",
+     "range": "D52",
+     "alerts": true,
+     "text": [
+      "={1,2;3,4",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t18",
+     "range": "D55",
+     "alerts": true,
+     "text": [
+      "=SUM({1,2}",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t19",
+     "range": "D58",
+     "alerts": true,
+     "text": [
+      "=1+",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t20",
+     "range": "D61",
+     "alerts": true,
+     "text": [
+      "=1*",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t21",
+     "range": "D64",
+     "alerts": true,
+     "text": [
+      "=A1&",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t22",
+     "range": "D67",
+     "alerts": true,
+     "text": [
+      "=-",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t23",
+     "range": "D70",
+     "alerts": true,
+     "text": [
+      "=1+(",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t24",
+     "range": "D73",
+     "alerts": true,
+     "text": [
+      "=1+2-",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t25",
+     "range": "D76",
+     "alerts": true,
+     "text": [
+      "=SUM(A1:A3))",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t26",
+     "range": "D79",
+     "alerts": true,
+     "text": [
+      "=1)",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t27",
+     "range": "D82",
+     "alerts": true,
+     "text": [
+      "=1+*2",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t28",
+     "range": "D85",
+     "alerts": true,
+     "text": [
+      "==1",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t29",
+     "range": "D88",
+     "alerts": true,
+     "text": [
+      "=2(3)",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t30",
+     "range": "D91",
+     "alerts": true,
+     "text": [
+      "=SUM(A1 A3",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t31",
+     "range": "D94",
+     "alerts": true,
+     "text": [
+      "=1+1",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t32",
+     "range": "D97",
+     "alerts": true,
+     "text": [
+      "=SUM(A1:A3)",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "type_keys",
+     "id": "t33",
+     "range": "D100",
+     "alerts": true,
+     "text": [
+      "=SUM(",
+      {
+       "key": "enter"
+      }
+     ]
+    },
+    {
+     "op": "save_as",
+     "name": "typed_completion.xlsx",
+     "format": "xlsx"
+    }
+   ]
+  }
+ ]
+}

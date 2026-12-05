@@ -1,0 +1,357 @@
+# suite: typed_completion
+# generator: capture/typed_completion_probe.py (INPUTS)
+# method: each input typed with the job format's type_keys, alerts on, then Enter, in a
+#   job of its own (input 0 in the job of every input, whose header and manifest these
+#   are); the other jobs' manifests, as sent, are in typed_completion.jobs.json;
+#   stored: no box, the formula Excel stored (Formula2);
+#   box_closed: a box Escape closed, nothing stored; box_open: a box Escape did not close
+#   (the job stopped; nothing stored)
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_points": [
+#        -5.0,
+#        -6.0,
+#        1932.0,
+#        1056.0
+#       ],
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {},
+#    "job_id": "xlrecalc-20261204-144859-typed-completion",
+#    "manifest_sha256": "a224b934a5c0740b585a282c25c9862c33fbc8585a31191d3328f41b7543b483",
+#    "runner_version": "0.1.66"
+#   }
+# columns: key, typed, outcome, stored (Python repr), job_id, manifest_sha256
+t0	'=SUM(A1:A3'	stored	'=SUM(A1:A3)'	xlrecalc-20261204-144859-typed-completion	a224b934a5c0740b585a282c25c9862c33fbc8585a31191d3328f41b7543b483
+t1	'=SUM(A1,MAX(B1'	box_open	None	xlrecalc-20261204-145311-typed-completion-t1	ff254b085251b6fc7f80f5794b6561402442d6498fbb2c10831e8fa2357f437c
+t2	'=(1+2'	box_open	None	xlrecalc-20261204-145312-typed-completion-t2	cb6e3afa4d62522162b42055878a32be060b395c23b9bf5c3b2ab34e1ca32c69
+t3	'=SUM(A1:A3)*(2'	box_open	None	xlrecalc-20261204-145313-typed-completion-t3	73a60dfe0dcb68999a8a8905359ee622c63833f8dffc915d258350be11bbe671
+t4	'=((1'	box_open	None	xlrecalc-20261204-145314-typed-completion-t4	489203b91b5b4038f13b76a39fdb5212e1d3480222ceb27ac4f067a587a1c9b7
+t5	'=IF(A1>0,"a"'	stored	'=IF(A1>0,"a")'	xlrecalc-20261204-145315-typed-completion-t5	7a2fe8251435f87fcb590520ae1d71dc8a8a3d1eda60797a54b489de046ec1ac
+t6	'=ROUND(PI(),2'	box_open	None	xlrecalc-20261204-145316-typed-completion-t6	edf81fe559e2f98a7c41b456da813af046997da16613389f39dc084b99d8ce25
+t7	'=SUM(A1:A3 '	stored	'=SUM(A1:A3 )'	xlrecalc-20261204-145317-typed-completion-t7	612c54c7c33065ae2514b22de9511ea11195857b96e43b020c4874480368cca3
+t8	'=SUM(A1+'	box_open	None	xlrecalc-20261204-145318-typed-completion-t8	645cf302356cf0beae94c84ada93cb42200fe2ef9b9c1cbdd00d5a15f1d9fd3f
+t9	'=SUM(1,'	stored	'=SUM(1,)'	xlrecalc-20261204-145319-typed-completion-t9	bd80100919c5a88c26a6f10be2a6b3c9e11bf5e8c8be0d4a9603ce849f7d8fe4
+t10	'=IF(A1,'	stored	'=IF(A1,)'	xlrecalc-20261204-145320-typed-completion-t10	a7eab2234d1dda3c1044458ad346f12c0ce4d7e31c051544b107f914611e22ce
+t11	'="abc'	box_open	None	xlrecalc-20261204-145321-typed-completion-t11	0c83c8b3e4f3a5af972f51609ae85800e0a7ca69eef962c0ef71be8b3ba465b8
+t12	'=LEN("abc'	box_open	None	xlrecalc-20261204-145322-typed-completion-t12	b2537fa9c95ff4402947c4d45b3c33dc06d38f0c81c7e9d6f01e0d8a9bdb501a
+t13	'="abc"&"d'	box_open	None	xlrecalc-20261204-145323-typed-completion-t13	137be4d7bcc8d78aa0a566efcc9c75612303f1e5b8a0a9dd425c919609cf449f
+t14	'=CONCAT("a'	box_open	None	xlrecalc-20261204-145324-typed-completion-t14	20a1b6149665874e792b9be001d00d6d3b3e6a0c1e0a3cfcb782fe077e08755f
+t15	'={1,2,3'	box_open	None	xlrecalc-20261204-145325-typed-completion-t15	9d6565672cab4058d627a8d6ed3953a8fc760f3fcc746b1c5356eea049d4956e
+t16	'=SUM({1,2'	box_closed	None	xlrecalc-20261204-145326-typed-completion-t16	1b94b93eea8f3b2c75bd83b25ef77bf9ff8768d6754fa7632269d052c1c43f89
+t17	'={1,2;3,4'	box_open	None	xlrecalc-20261204-145327-typed-completion-t17	8779b6e2250372a12847d227a39ac47ef13047be84b147ada9238a234990b58b
+t18	'=SUM({1,2}'	stored	'=SUM({1,2})'	xlrecalc-20261204-145328-typed-completion-t18	b697a32d079ca7a173f16b4a53b70612f6e9f19f0b73718e4041d06a24585888
+t19	'=1+'	box_open	None	xlrecalc-20261204-145329-typed-completion-t19	c7cabc1849509c99b479b11ba9507e64b4e74496deedc911abf20a955f7f3399
+t20	'=1*'	box_open	None	xlrecalc-20261204-145330-typed-completion-t20	b2bd3426f6daa7c3ae8336bdac5869e1a3f172b3523ac50a1b77e490ed52009c
+t21	'=A1&'	box_open	None	xlrecalc-20261204-145332-typed-completion-t21	813fa0726023d2d754a975c5ba077b743a14bc83454f4edf8006ab105df07ad2
+t22	'=-'	box_closed	None	xlrecalc-20261204-145333-typed-completion-t22	5a7d143922193d1476520f7f4c13d62797f713a227ffe927f02628be846454e8
+t23	'=1+('	box_closed	None	xlrecalc-20261204-145334-typed-completion-t23	b3dea1c14f6d66a39d2e71f269b2b971a7213177c0961807bd4760c52e7901cb
+t24	'=1+2-'	box_open	None	xlrecalc-20261204-145335-typed-completion-t24	86ac0f051cb5c370f82fabc1e85d0322152d5b58135637f21c2cd039a1e66792
+t25	'=SUM(A1:A3))'	box_open	None	xlrecalc-20261204-145336-typed-completion-t25	4616e10e1163ce8df93506539691f19e60c05180582770a016164c866ad76188
+t26	'=1)'	box_open	None	xlrecalc-20261204-145337-typed-completion-t26	7205e229a4bbe292d93942a05deab178571822384764e7b9b20fd777eb92da4b
+t27	'=1+*2'	box_open	None	xlrecalc-20261204-145338-typed-completion-t27	b2caa32242a20bf95d328c6427d3b41d2649a8cfab2a9155a9ff164597369b79
+t28	'==1'	box_open	None	xlrecalc-20261204-145339-typed-completion-t28	8ef73033a0ccdf3025c758d06595e85ee7cf9072903364687990d6d417709e3d
+t29	'=2(3)'	box_open	None	xlrecalc-20261204-145340-typed-completion-t29	67ff7aa7aa7ba9a3d47c2e06a1d86a668b12465cfc91934619527534f559e339
+t30	'=SUM(A1 A3'	stored	'=SUM(A1 A3)'	xlrecalc-20261204-145341-typed-completion-t30	6af91384a120ec0d6b77a0e3179fc141b61fcc4e9be38e201dce28fdbbb43f46
+t31	'=1+1'	stored	'=1+1'	xlrecalc-20261204-145342-typed-completion-t31	49c56c4ad0feb4d3a14d051a26911713d65827705a2d5e7d6f4e945334fbd467
+t32	'=SUM(A1:A3)'	stored	'=SUM(A1:A3)'	xlrecalc-20261204-145343-typed-completion-t32	82046a59a606be718dc6b467864d9e27145ac189cc753b6445cea46544fa85b0
+t34	'=SUM(1'	stored	'=SUM(1)'	xlrecalc-20261204-160419-typed-completion-t34	d36a4d56f488d32cf26bf8fcbd7c981ad29ac5231237e0cfcd2e4ea366015651
+t35	'=SUM(A1,2'	stored	'=SUM(A1,2)'	xlrecalc-20261204-160420-typed-completion-t35	66e6dadfc32c4102be8d288c4276fc9103ec54639a85a029d8c37d2d8a15b2d8
+t36	'=ABS(A1'	stored	'=ABS(A1)'	xlrecalc-20261204-160421-typed-completion-t36	7f8e790f8125339e9e4583c4fac52b6a16fddca9735485e2ef334b3f8f8fee72
+t37	'=SUM(A1:A3,B1'	stored	'=SUM(A1:A3,B1)'	xlrecalc-20261204-160422-typed-completion-t37	c724be9dade06d22d9782823f6cc2466eba0406cb4ece8b2d539262f8f20b393
+t38	'=LEN(A1&"x"'	stored	'=LEN(A1&"x")'	xlrecalc-20261204-160423-typed-completion-t38	7b17283cbda4384580a081708be5f2536d08233fa7728091a87705c130b6aac2
+t39	'=SUM(TRUE'	stored	'=SUM(TRUE)'	xlrecalc-20261204-160424-typed-completion-t39	f50c0840c3abaa18b4713562cf0e57d46f821b6d3df5ffb75b8f7f92c29c6d6a
+t40	'=(A1'	box_open	None	xlrecalc-20261204-160425-typed-completion-t40	faa20bee8fb2261db75d95f2bd0786f0b32704907ecb493391c5ddfeba66ba1e
+t41	'=SUM(A1,MAX(B1)'	box_open	None	xlrecalc-20261204-160426-typed-completion-t41	b34f7b2e865f5f7d6f9fc529132aeb27a1f07c5f7f14e7a63e89a43a99635890
+t42	'=ROUND(A1,2'	stored	'=ROUND(A1,2)'	xlrecalc-20261204-160427-typed-completion-t42	cc01b104b3ea155022cb6608ed1912b9bfd61f4caf6eda5d996aaf24d4deceb7
+t43	'=ROUND(PI()'	box_closed	None	xlrecalc-20261204-160428-typed-completion-t43	cebab5210f10e438203f7798ea92946bc8b068e14911b0d2ab0abcf89866ae49
+t44	'=SUM(A1:A3)+SUM(B1'	box_open	None	xlrecalc-20261204-160429-typed-completion-t44	449a7f994202645df27a41541c8635a4ef2287188811d079d30e4ec6d288675f
+t45	'=SUM(-A1'	stored	'=SUM(-A1)'	xlrecalc-20261204-160430-typed-completion-t45	09b4e3a389baacee6fe5940dcace78dad0d61a2ee40dc7a47379085302a0a21a
+t46	'=SUM(A1%'	stored	'=SUM(A1%)'	xlrecalc-20261204-160431-typed-completion-t46	a757533270e0c18cfb4bd14015a29501c0ae3f6e57a317b0fbe704b7f2477c2c
+t47	'=SUM(Sheet1!A1'	stored	'=SUM(Sheet1!A1)'	xlrecalc-20261204-160432-typed-completion-t47	b723e0dd530033ba5c0ad65892d8bdef5ac862f930bc545006e97183a85040f1
+t48	'=SUM(1.5'	stored	'=SUM(1.5)'	xlrecalc-20261204-160433-typed-completion-t48	27592b3197ed2139bcf959da045195ecc86dc3afe6795e8f5997c056f44883c3
+t49	'=IF(A1>0,1'	stored	'=IF(A1>0,1)'	xlrecalc-20261204-160434-typed-completion-t49	b16a7dcb07ea59e6218be7e8c460a5d0831bd3736c1e828514ef3da6182de67b
+t50	'=SUM(A1:A3)*(A1'	box_open	None	xlrecalc-20261204-160435-typed-completion-t50	d48e4206637020bc35edbed5883f467c7d8afb3f7411afa5b38dfbdef2b8b6ae
+t51	'=SUM(A1,"x"'	stored	'=SUM(A1,"x")'	xlrecalc-20261204-160436-typed-completion-t51	25faf71fd3370158890706d3bb121172fd83cc1acb4eca8ab9400b2dc46c2533
+t52	'=SUM(A1'	stored	'=SUM(A1)'	xlrecalc-20261204-160437-typed-completion-t52	4a8e31d7f51ae6b15f93a5e5dd2c03d33a5123762760855e8673021508069816
+t53	'=MAX(B1,'	stored	'=MAX(B1,)'	xlrecalc-20261204-160439-typed-completion-t53	6420027c60f62eb098b3c038336f230d696c3ec9529d195f9d1c5e854ce3971c
+t54	'=SUM(#N/A'	stored	'=SUM(#N/A)'	xlrecalc-20261204-160440-typed-completion-t54	03e7708676910c57ffecd552da809e7e04b0348c41b3c8917bd925f490e5a2b7
+t55	'=LEN(""'	stored	'=LEN("")'	xlrecalc-20261204-160441-typed-completion-t55	4a5a94b88efe79de0af24d0c9a75d8144167375d4af1f562c2064ae08b7ff7ec
+t56	'=1+SUM(A1'	box_open	None	xlrecalc-20261204-162041-typed-completion-t56	690b02bf1eae63175150ec5256b11ac7f85e2b1b0a4fbbaef9b089efae303cf8
+t57	'=-SUM(A1'	stored	'=-SUM(A1)'	xlrecalc-20261204-162042-typed-completion-t57	c11f7d25da67b3c68d677ff19cf3f7c7573803b18279feedf77b0af71e7e5478
+t58	'=A1&LEN(B1'	box_open	None	xlrecalc-20261204-162043-typed-completion-t58	604d89199f7fcb81da193bae09c787a1615ee576a29c29b90d5de1f735b4a751
+t59	'=LEN("()"&A1'	stored	'=LEN("()"&A1)'	xlrecalc-20261204-162044-typed-completion-t59	410631f36231816fac03d17809a0729cfc3aa9462933e56e23e7390daf9a84ec
+t60	'=LEN(")"'	stored	'=LEN(")")'	xlrecalc-20261204-162045-typed-completion-t60	2890ed07b73369fec90e5c546baab9542f6a9cc9116c6795fc47f5e98a564961
+t61	'=SUM(A1,{1,2}'	stored	'=SUM(A1,{1,2})'	xlrecalc-20261204-162046-typed-completion-t61	830f5d870c9bf314b3018bfc4d922214052a71e31056e348e84b75108a51ecec
+t62	'=Sheet1!A1+SUM(B1'	box_open	None	xlrecalc-20261204-162047-typed-completion-t62	a6126eb78b90477c11c3eace54b4a36462d821ac1c165eb2d55fa61f2424fbc8

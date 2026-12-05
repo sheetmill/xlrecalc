@@ -117,6 +117,7 @@ def test_there_is_a_windows_capture() -> None:
         "three_d.tsv",
         "three_d_snap.tsv",
         "ties_tiny.tsv",
+        "typed_completion.tsv",
         "unions.tsv",
         "whole_columns.tsv",
         "workdays.tsv",
@@ -144,6 +145,9 @@ TWO_PHASE = {
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
     "formula_bar_ranges": "as formula_bar",
+    "typed_completion": "its jobs (one an input, made at their time) are written by "
+    "capture/typed_completion_probe.py's own job(); the rows are checked against the probe's "
+    "steps and every job's manifest as sent",
     "argument_counts": "its job is written by capture/formula_bar_probe.py's own job() (counts), "
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
@@ -217,6 +221,22 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         probe = import_module(f"capture.{path.stem}_probe")
         assert [(r[0], r[1]) for r in rows] == [(v, c) for v in probe.VARIANTS for c in probe.CELLS]
         assert not any(r[2].startswith("refused") for r in rows)
+        return
+    if path.stem == "typed_completion":  # a probe's: each input typed, each in its job
+        import hashlib
+
+        from capture.typed_completion_probe import cases, steps
+
+        manifests = json.loads(path.with_name("typed_completion.jobs.json").read_text("utf-8"))
+        manifests[_header(path)["job_id"]] = path.with_suffix(".job.json").read_text("utf-8")
+        typed = {key: text for key, _cell, text in cases()}
+        assert len(rows) == len(manifests) == 62
+        for key, text, _outcome, _stored, job_id, digest in rows:
+            assert ast.literal_eval(text) == typed[key]
+            sent = manifests[job_id]
+            assert hashlib.sha256(sent.encode("utf-8")).hexdigest() == digest
+            k = int(key[1:])
+            assert json.loads(sent)["workbooks"][0]["steps"] == steps(None if k == 0 else k)
         return
     if path.stem == "argument_counts":  # a probe's: each file
         from capture.formula_bar_probe import COUNT_FILES
@@ -297,6 +317,7 @@ COMPARED_ELSEWHERE = {
     "cf_cfvo": "tests/test_cf_display.py, on both platforms",
     "formula_bar": "tests/test_file_formula.py, on both platforms",
     "argument_counts": "tests/test_argument_counts.py, on both platforms",
+    "typed_completion": "tests/test_file_formula.py: what the package refuses, Windows only",
     "formula_bar_ranges": "tests/test_file_formula.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""

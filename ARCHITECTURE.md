@@ -311,13 +311,16 @@ argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and 
   and `#CALC!`, a tab between tokens, `SUM( )`, and a call with a number of arguments its
   function does not take (`ABS(1,1)`, `IFS` with an odd count), so `set_formula` refuses them
   too (`FormulaError`); it keeps leading whitespace, a tab inside a string literal, and the
-  rest. It makes no correction, one departure from the formula bar: a formula Excel would
-  complete or offer to correct is refused, including `=SUM(A1:A3`, whose closing parenthesis
-  Excel's formula bar adds without asking. A caller would not see a correction unless reading
-  the formula back, and Excel's rules for them would have to be reproduced. The counts are the registry's, but for four functions whose formula bar takes other
-  counts than a file's formula is evaluated with (`IF` and `ACCRINTM` need one more, `BYCOL` and
-  `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a number where
-  `COUNTIF` wants a range), and calls of functions the registry lacks, are not refused here.
+  rest. It makes no correction, one departure from the formula bar: a formula Excel would complete
+  or offer to correct is refused, including `=SUM(A1:A3`, whose closing parenthesis Excel's
+  formula bar adds without asking (capture `typed_completion`, Excel for Windows: of 62 inputs, 28
+  stored with a closing parenthesis added, 2 controls stored as typed, 32 answered with a box). A
+  caller would not see a correction unless reading the formula back, and Excel's rules for them
+  would have to be reproduced. The counts are the registry's, but for four functions whose formula
+  bar takes other counts than a file's formula is evaluated with (`IF` and `ACCRINTM` need one
+  more, `BYCOL` and `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a
+  number where `COUNTIF` wants a range), and calls of functions the registry lacks, are not
+  refused here.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
   know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.) Excel for
   Windows, given the same formulas through `Formula2` (the Windows twins of `formula_bar` and
