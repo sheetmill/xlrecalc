@@ -3,6 +3,8 @@
     uv run python -m capture.structure_copy_probe run          # Excel for Mac: every edit
     uv run python -m capture.structure_copy_probe run EDIT...  # only the edits named (a subset)
     uv run python -m capture.structure_copy_probe base OUT     # write the base workbook only
+    uv run python -m capture.structure_copy_probe job JOB OUT  # Windows: write the job
+    uv run python -m capture.structure_copy_probe read JOB_DIR RESULT  # Windows: the capture
 
 Non-interactive. The base is ``capture/structure_probe.py``'s (``build``): sheet ``S`` with numbers
 in B5:H10, a dynamic array at F5, a shared formula over G5:G10, formulas in column N, a merge, a
@@ -15,7 +17,10 @@ source selected, Command-C or Command-X, the destination selected, Command-V), o
 (``Worksheet.Copy`` before or after a sheet). Each copy is recorded as
 ``capture/structure_probe.py`` records its own (every place a reference lives), with every cell's
 style, type and value on the sheets the edit writes, and the sheets' order.
-Writes ``tests/captures/structure_copy.tsv``.
+Writes ``tests/captures/structure_copy.tsv``. On Windows the job makes each edit with the job
+format's ``copy_range``, ``cut_range`` and ``copy_sheet``, and the keyboard twins with
+``press_keys`` (Ctrl+C or Ctrl+X on the source, Go To through Ctrl+G, Ctrl+V); ``read`` writes
+``tests/captures/windows/structure_copy.tsv`` and the job beside it.
 """
 
 from __future__ import annotations
@@ -180,6 +185,130 @@ def _run(only: list[str]) -> None:
     print(f"{len(body)} rows -> {out_path}")
 
 
+def _steps(edit: Edit) -> list[dict[str, object]]:
+    """The job steps making ``edit`` (none for the unedited save)."""
+    if edit.op == "none":
+        return []
+    if edit.op in ("copy", "cut"):
+        source = edit.source  # whole rows as the job format takes them: their cells
+        if re.fullmatch(r"\d+:\d+", source):
+            first, last = source.split(":")
+            source = f"A{first}:XFD{last}"
+        return [
+            {
+                "op": f"{edit.op}_range",
+                "range": f"{edit.sheet}!{source}",
+                "destination": f"{edit.to_sheet}!{edit.to}",
+            }
+        ]
+    if edit.op == "copy_sheet":
+        return [{"op": "copy_sheet", "sheet": edit.sheet, edit.to: edit.to_sheet}]
+    letter = "c" if edit.op == "copy_keys" else "x"
+    goto = edit.to if edit.to_sheet == edit.sheet else f"{edit.to_sheet}!{edit.to}"
+    return [
+        {
+            "op": "press_keys",
+            "sheet": edit.sheet,
+            "select": edit.source,
+            "keys": [
+                {"chord": ["ctrl", letter]},
+                {"chord": ["ctrl", "g"]},
+                goto,
+                {"key": "enter"},
+                {"chord": ["ctrl", "v"]},
+                {"key": "escape"},
+            ],
+        }
+    ]
+
+
+def job(job_id: str, out: Path) -> Path:
+    """Windows: each edit on its own copy of the base, then saved as a copy."""
+    import json
+    import shutil
+    import tempfile
+
+    from capture.job import REQUIRES
+
+    folder = out / job_id
+    (folder / "files").mkdir(parents=True)
+    books = []
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp) / "base.xlsx"
+        structure.build(base)
+        for edit in EDITS:
+            file = f"{NAME}_{edit.id}.xlsx"
+            shutil.copyfile(base, folder / "files" / file)
+            steps: list[dict[str, object]] = [{"op": "open"}, *_steps(edit)]
+            steps += [
+                {"op": "save_as", "name": f"{edit.id}.saved.xlsx", "format": "xlsx"},
+                {"op": "close", "save": False},
+            ]
+            books.append({"file": file, "steps": steps})
+    manifest = {
+        "schema": 1,
+        "job_id": job_id,
+        "package": "xlrecalc",
+        "purpose": f"probe {NAME}: each copy, move or sheet copy made on a copy of one base, saved",
+        "requires": REQUIRES,
+        "limits": {"job_seconds": 3600, "step_seconds": 600},
+        "audit": False,
+        "workbooks": books,
+    }
+    (folder / "job.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    return folder
+
+
+def read(job_dir: Path, result: Path) -> Path:
+    """Windows: ``tests/captures/windows/structure_copy.tsv`` and the job beside it."""
+    import hashlib
+    import json
+    import shutil
+
+    from capture.pipeline import CAPTURES
+
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    header = outcome["header"]
+    digest = hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest()
+    if header["manifest_sha256"] != digest:
+        sys.exit("the result's manifest_sha256 is not this job's manifest")
+    body: list[str] = []
+    for edit, wb in zip(EDITS, outcome["workbooks"], strict=True):
+        steps = wb["steps"]
+        made = steps[1 : 1 + len(_steps(edit))]
+        refused = next((s for s in made if s["status"] == "refused"), None)
+        if refused is not None:
+            error = refused.get("error", {})
+            text = f"refused {error.get('number')} {error.get('description')}"
+            body.append("\t".join([edit.id, "result", "-", "-", text]))
+            continue
+        if any(s["status"] != "ok" for s in steps[:-1]):
+            sys.exit(f"{edit.id}: {[s['status'] for s in steps]}")
+        saved = result / "artifacts" / f"{edit.id}.saved.xlsx"
+        rows = structure.record(saved)
+        order = next(r[3] for r in rows if r[0] == "sheets").split(",")
+        body.append("\t".join([edit.id, "result", "-", "-", " ".join(["saved", *order])]))
+        rows += cells(saved, _written(edit, order))
+        body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in rows]
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    lines = [
+        f"# suite: {NAME}",
+        "# generator: capture/structure_copy_probe.py (job: each edit on a copy of the base)",
+        f"# method: the job beside this file ({NAME}.job.json)",
+        *(
+            f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.source}\t{e.to_sheet}\t{e.to}\t{e.question}"
+            for e in EDITS
+        ),
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        f"# columns: as tests/captures/{NAME}.tsv",
+    ]
+    path = CAPTURES / "windows" / f"{NAME}.tsv"
+    path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{NAME}.job.json")
+    return path
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named."""
     parser, actions = _cli.command("capture.structure_copy_probe", __doc__)
@@ -187,9 +316,19 @@ def main(argv: list[str] | None = None) -> None:
     running.add_argument("only", nargs="*", metavar="EDIT")
     based = _cli.action(actions, "base", "write the base workbook only")
     based.add_argument("out", type=Path, metavar="OUT")
+    jobs = _cli.action(actions, "job", "Windows: write the job")
+    jobs.add_argument("job_id", metavar="JOB")
+    jobs.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "Windows: the capture from the job's result")
+    reading.add_argument("job_dir", type=Path, metavar="JOB_DIR")
+    reading.add_argument("result", type=Path, metavar="RESULT")
     args = parser.parse_args(argv)
     if args.action == "run":
         _run(args.only)
+    elif args.action == "job":
+        print(job(args.job_id, args.out))
+    elif args.action == "read":
+        print(read(args.job_dir, args.result))
     else:
         structure.build(args.out)
 
