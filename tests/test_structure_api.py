@@ -85,9 +85,9 @@ def test_each_function_gives_the_private_layers_bytes(edit, parts):
     related = list(_rels(all_parts, edited).values())
     tables = [all_parts[p] for p in related if "/tables/" in p]
     pivots = [all_parts[p] for p in related if "/pivotTables/" in p]
-    assert structure.refusal(made_public, all_parts[edited], tables, pivots) == (
-        _structure.refusal(private, all_parts[edited], tables, pivots)
-    )
+    got = structure.refusal(made_public, all_parts[edited], tables, pivots)
+    private_got = _structure.refusal(private, all_parts[edited], tables, pivots)
+    assert (got.code, got.message) == private_got if got else private_got is None
     made, cells = structure.effective_edit(made_public, tables)
     made_private, cells_private = _structure.effective_edit(private, tables)
     assert made._edit == made_private
@@ -168,7 +168,7 @@ def test_the_xml_is_given_by_position():
 
 def test_it_is_public():
     assert set(structure.__all__) == {
-        "Edit", "edit_note_shapes", "edit_notes", "edit_sheet", "edit_table",
+        "Edit", "Refusal", "edit_note_shapes", "edit_notes", "edit_sheet", "edit_table",
         "edit_threaded_comments", "edit_workbook", "effective_edit", "move", "refusal",
     }  # fmt: skip
 
@@ -263,3 +263,26 @@ def test_the_notes_functions_give_the_private_layers_bytes(probe, tmp_path):
                     _structure.edit_threaded_comments(part, private)
                 )
     assert seen >= ({"notes", "shapes"} if probe == "structure_objects" else {"threaded"})
+
+
+_ARRAY_DOWN = '<row r="1"><c r="A1"><f t="array" ref="A1:A3">1</f></c></row>'
+_ARRAY_ACROSS = '<row r="1"><c r="A1"><f t="array" ref="A1:C1">1</f></c></row>'
+_LAST_ROW = '<row r="1048576"><c r="A1048576"><v>1</v></c></row>'
+
+
+@pytest.mark.parametrize(
+    ("make", "rows", "code"),
+    [
+        (lambda: Edit.insert_rows("S", 2), _ARRAY_DOWN, "rows.legacy_array"),
+        (lambda: Edit.delete_columns("S", 2), _ARRAY_ACROSS, "columns.legacy_array"),
+        (lambda: Edit.insert_rows("S", 1, span=(1, 1)), _LAST_ROW, "cells.off_grid"),
+    ],
+)
+def test_a_refusal_has_a_code_and_a_message(make, rows, code):
+    sheet = f"<worksheet><sheetData>{rows}</sheetData></worksheet>".encode()
+    got = structure.refusal(make(), sheet)
+    assert got is not None
+    assert got.code == code
+    assert str(got) == got.message
+    with pytest.raises(AttributeError):
+        got.code = "x"  # type: ignore[misc]

@@ -11,8 +11,9 @@ An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) 
 by part, in this order:
 
 1. ``reason = refusal(edit, sheet_xml, tables, pivots)``, with the edited sheet's XML, its table
-   parts and its pivot tables' parts. A reason means Excel refuses the edit or silently makes
-   none: change nothing. Renaming or deleting a sheet is never refused here.
+   parts and its pivot tables' parts. A :class:`Refusal` (its ``code`` and message) means
+   Excel refuses the edit or makes none: change nothing. Renaming or deleting a sheet is never
+   refused here.
 2. ``made, cells = effective_edit(edit, tables)``, with the edited sheet's table parts (for a
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
@@ -41,6 +42,7 @@ leaves behind.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 
 from xlrecalc import _structure
 from xlrecalc._grammar import _mover
@@ -48,6 +50,7 @@ from xlrecalc._grammar._mover import MAX_COL, MAX_ROW
 
 __all__ = [
     "Edit",
+    "Refusal",
     "edit_note_shapes",
     "edit_notes",
     "edit_sheet",
@@ -230,9 +233,27 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
     return Edit._of(made), cells
 
 
+@dataclass(frozen=True, slots=True)
+class Refusal:
+    """Why Excel makes no such edit: a code to act on and a message to show (``str()``).
+
+    ``code`` is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across
+    part of the sheet, then ``legacy_array`` (through part of a legacy array formula),
+    ``off_grid`` (cells with content pushed past the last row or column), ``pivot_table``,
+    ``table_header`` (rows deleted through a table's header but not the whole table) or ``table``
+    (cells shifted through a table).
+    """
+
+    code: str
+    message: str
+
+    def __str__(self) -> str:
+        return self.message
+
+
 def refusal(
     edit: Edit, sheet_xml: bytes, /, tables: Sequence[bytes] = (), pivots: Sequence[bytes] = ()
-) -> str | None:
+) -> Refusal | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
     Args:
@@ -244,9 +265,11 @@ def refusal(
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of
     a legacy array, of rows through a pivot table, or of rows through a table's header row but not
-    the whole table, is silently not made. Cells shifted through a table are refused here.
+    the whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for
+    some, without a message). Cells shifted through a table are refused here.
     """
-    return _structure.refusal(edit._edit, sheet_xml, tables, pivots)
+    got = _structure.refusal(edit._edit, sheet_xml, tables, pivots)
+    return None if got is None else Refusal(*got)
 
 
 def move(

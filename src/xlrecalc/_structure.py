@@ -146,8 +146,12 @@ def _area(text: str, edit: Edit, sheet: str) -> str | None:
 
 def refusal(
     edit: Edit, sheet_xml: bytes, tables: Sequence[bytes] = (), pivots: Sequence[bytes] = ()
-) -> str | None:
-    """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
+) -> tuple[str, str] | None:
+    """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
+
+    The code is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across a
+    span, then ``pivot_table``, ``table`` (cells shifted through a table), ``table_header``,
+    ``legacy_array`` or ``off_grid``.
 
     ``tables`` are the sheet's table parts and ``pivots`` its pivot tables' parts. Captured: an
     insertion through a legacy array (not at its first row or column), through a pivot table, or
@@ -160,6 +164,7 @@ def refusal(
     if edit.kind not in ("rows", "columns"):
         return None
     rows = edit.kind == "rows"
+    lines = "cells" if edit.span is not None else edit.kind
     for part in pivots:
         place = _pivot_place(part)
         if place is None:
@@ -169,19 +174,19 @@ def refusal(
         end = edit.at - edit.count - 1 if edit.count < 0 else edit.at
         through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
         if through and not (edit.count < 0 and edit.at <= lo and hi <= end):
-            return f"an edit through the pivot table at {place}"
+            return f"{lines}.pivot_table", f"an edit through the pivot table at {place}"
     for part in tables:
         t = _table(part.decode("utf-8"))
         end = edit.at - edit.count - 1
         if edit.span is not None:
             lo, hi = (t.c1, t.c2) if rows else (t.r1, t.r2)
             if not (edit.span[1] < lo or hi < edit.span[0]) and edit.at <= (t.r2 if rows else t.c2):
-                return f"cells shifted through the table {t.name} (not captured)"
+                return f"{lines}.table", f"cells shifted through the table {t.name} (not captured)"
         elif rows and edit.count < 0 and t.header and edit.at <= t.r1 <= end:
             if not (edit.at <= t.r1 and t.r2 <= end):
                 return (
-                    f"a deletion through the header row of the table {t.name} "
-                    "(Excel makes no change)"
+                    f"{lines}.table_header",
+                    f"a deletion through the header row of the table {t.name}",
                 )
     xml = sheet_xml.decode("utf-8")
     for m in _F.finditer(xml):
@@ -195,10 +200,10 @@ def refusal(
         if edit.span is not None and (edit.span[1] < lo or hi < edit.span[0]):
             continue
         if edit.count > 0 and a < edit.at <= b:
-            return f"an insertion through the legacy array {ref}"
+            return f"{lines}.legacy_array", f"an insertion through the legacy array {ref}"
         end = edit.at - edit.count - 1
         if edit.count < 0 and edit.at <= b and a <= end and not (edit.at <= a and b <= end):
-            return f"a deletion through part of the legacy array {ref} (Excel makes no change)"
+            return f"{lines}.legacy_array", f"a deletion through part of the legacy array {ref}"
     if edit.count > 0:
         last = MAX_ROW if rows else MAX_COL
         for m in _CELLS.finditer(xml):
@@ -209,7 +214,7 @@ def refusal(
             if edit.span is not None and not edit.span[0] <= (c if rows else r) <= edit.span[1]:
                 continue
             if (r if rows else c) > last - edit.count:
-                return f"{ref} would leave the grid"
+                return f"{lines}.off_grid", f"{ref} would leave the grid"
     return None
 
 
