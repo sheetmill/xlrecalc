@@ -1,0 +1,160 @@
+# suite: structure_ranges
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_ranges_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_above	insert_down	S	1:1	a row inserted above everything
+# edit: ins_row_inside	insert_down	S	3:3	a row inserted inside the data
+# edit: ins_row_end	insert_down	S	6:6	a row inserted just past the data
+# edit: del_row_data	delete_up	S	3:3	a data row and its sparkline deleted
+# edit: del_rows_first	delete_up	S	2:2	the first row, with H2's sparkline
+# edit: ins_col_inside	insert_right	S	C:C	a column inserted inside the data
+# edit: del_col_data	delete_left	S	C:C	a data column deleted
+# edit: del_col_spark	delete_left	S	F:F	the sparklines' column deleted
+# edit: del_col_first	delete_left	S	B:B	the data's first column deleted
+# edit: shift_down	insert_down	S	F3:F3	a sparkline's cell shifted down
+# edit: shift_right	insert_right	S	B3:E3	a data row shifted right
+# edit: del_cells_left	delete_left	S	C2:C5	data cells shifted left
+# columns: edit, kind, sheet, key, value; sparkline: key group:cell, value its data;
+#   ignored_error: key its kinds, value its sqref; protected_range: key its name, value
+#   its sqref
+none	result	-	-	saved
+none	sparkline	S	1:H2	S!B2:B5
+none	sparkline	S	2:F2	S!B2:E2
+none	sparkline	S	2:F3	S!B3:E3
+none	sparkline	S	2:F4	S!B4:E4
+none	sparkline	S	2:F5	S!B5:E5
+none	ignored_error	S	numberStoredAsText	A2:A5 C7
+none	ignored_error	S	formula	D7:E8
+none	protected_range	S	P1	B2:C3
+none	protected_range	S	P2	E2:E10 G1
+none	sparkline	T	1:B2	S!B2:E2
+ins_row_above	result	-	-	saved
+ins_row_above	sparkline	S	1:H3	S!B3:B6
+ins_row_above	sparkline	S	2:F3	S!B3:E3
+ins_row_above	sparkline	S	2:F4	S!B4:E4
+ins_row_above	sparkline	S	2:F5	S!B5:E5
+ins_row_above	sparkline	S	2:F6	S!B6:E6
+ins_row_above	ignored_error	S	numberStoredAsText	A3:A6 C8
+ins_row_above	ignored_error	S	formula	D8:E9
+ins_row_above	protected_range	S	P1	B3:C4
+ins_row_above	protected_range	S	P2	E3:E11 G2
+ins_row_above	sparkline	T	1:B2	S!B3:E3
+ins_row_inside	result	-	-	saved
+ins_row_inside	sparkline	S	1:H2	S!B2:B6
+ins_row_inside	sparkline	S	1:H3	S!B3:B7
+ins_row_inside	sparkline	S	2:F2	S!B2:E2
+ins_row_inside	sparkline	S	2:F3	S!B3:E3
+ins_row_inside	sparkline	S	2:F4	S!B4:E4
+ins_row_inside	sparkline	S	2:F5	S!B5:E5
+ins_row_inside	sparkline	S	2:F6	S!B6:E6
+ins_row_inside	ignored_error	S	numberStoredAsText	A4:A6 C8 A2
+ins_row_inside	ignored_error	S	formula	D8:E9
+ins_row_inside	protected_range	S	P1	B2:C4
+ins_row_inside	protected_range	S	P2	E2:E11 G1
+ins_row_inside	sparkline	T	1:B2	S!B2:E2
+ins_row_end	result	-	-	saved
+ins_row_end	sparkline	S	1:H2	S!B2:B5
+ins_row_end	sparkline	S	2:F2	S!B2:E2
+ins_row_end	sparkline	S	2:F3	S!B3:E3
+ins_row_end	sparkline	S	2:F4	S!B4:E4
+ins_row_end	sparkline	S	2:F5	S!B5:E5
+ins_row_end	sparkline	S	2:F6	S!B6:E6
+ins_row_end	ignored_error	S	numberStoredAsText	A2:A5 C8
+ins_row_end	ignored_error	S	formula	D8:E9
+ins_row_end	protected_range	S	P1	B2:C3
+ins_row_end	protected_range	S	P2	E2:E11 G1
+ins_row_end	sparkline	T	1:B2	S!B2:E2
+del_row_data	result	-	-	saved
+del_row_data	sparkline	S	1:H2	S!B2:B4
+del_row_data	sparkline	S	2:F2	S!B2:E2
+del_row_data	sparkline	S	2:F3	S!B3:E3
+del_row_data	sparkline	S	2:F4	S!B4:E4
+del_row_data	ignored_error	S	numberStoredAsText	A2 C6 A3:A4
+del_row_data	ignored_error	S	formula	D6:E7
+del_row_data	protected_range	S	P1	B2:C2
+del_row_data	protected_range	S	P2	G1 E2:E9
+del_row_data	sparkline	T	1:B2	S!B2:E2
+del_rows_first	result	-	-	saved
+del_rows_first	sparkline	S	1:F2	S!B2:E2
+del_rows_first	sparkline	S	1:F3	S!B3:E3
+del_rows_first	sparkline	S	1:F4	S!B4:E4
+del_rows_first	ignored_error	S	numberStoredAsText	A2:A4 C6
+del_rows_first	ignored_error	S	formula	D6:E7
+del_rows_first	protected_range	S	P1	B2:C2
+del_rows_first	protected_range	S	P2	E2:E9 G1
+ins_col_inside	result	-	-	saved
+ins_col_inside	sparkline	S	1:I2	S!B2:B5
+ins_col_inside	sparkline	S	2:G2	S!B2:F2
+ins_col_inside	sparkline	S	2:G3	S!B3:F3
+ins_col_inside	sparkline	S	2:G4	S!B4:F4
+ins_col_inside	sparkline	S	2:G5	S!B5:F5
+ins_col_inside	ignored_error	S	numberStoredAsText	A2:A5 D7
+ins_col_inside	ignored_error	S	formula	E7:F8
+ins_col_inside	protected_range	S	P1	B2:D3
+ins_col_inside	protected_range	S	P2	F2:F10 H1
+ins_col_inside	sparkline	T	1:B2	S!B2:F2
+del_col_data	result	-	-	saved
+del_col_data	sparkline	S	1:G2	S!B2:B5
+del_col_data	sparkline	S	2:E2	S!B2:D2
+del_col_data	sparkline	S	2:E3	S!B3:D3
+del_col_data	sparkline	S	2:E4	S!B4:D4
+del_col_data	sparkline	S	2:E5	S!B5:D5
+del_col_data	ignored_error	S	numberStoredAsText	A2:A5
+del_col_data	ignored_error	S	formula	C7:D8
+del_col_data	protected_range	S	P1	B2:B3
+del_col_data	protected_range	S	P2	D2:D10 F1
+del_col_data	sparkline	T	1:B2	S!B2:D2
+del_col_spark	result	-	-	saved
+del_col_spark	sparkline	S	1:G2	S!B2:B5
+del_col_spark	ignored_error	S	numberStoredAsText	A2:A5 C7
+del_col_spark	ignored_error	S	formula	D7:E8
+del_col_spark	protected_range	S	P1	B2:C3
+del_col_spark	protected_range	S	P2	E2:E10 F1
+del_col_spark	sparkline	T	1:B2	S!B2:E2
+del_col_first	result	-	-	saved
+del_col_first	sparkline	S	2:E2	S!B2:D2
+del_col_first	sparkline	S	2:E3	S!B3:D3
+del_col_first	sparkline	S	2:E4	S!B4:D4
+del_col_first	sparkline	S	2:E5	S!B5:D5
+del_col_first	ignored_error	S	numberStoredAsText	A2:A5 B7
+del_col_first	ignored_error	S	formula	C7:D8
+del_col_first	protected_range	S	P1	B2:B3
+del_col_first	protected_range	S	P2	D2:D10 F1
+del_col_first	sparkline	T	1:B2	S!B2:D2
+shift_down	result	-	-	saved
+shift_down	sparkline	S	1:H2	S!B2:B5
+shift_down	sparkline	S	2:F2	S!B2:E2
+shift_down	sparkline	S	2:F3	S!B3:E3
+shift_down	sparkline	S	2:F4	S!B3:E3
+shift_down	sparkline	S	2:F5	S!B4:E4
+shift_down	sparkline	S	2:F6	S!B5:E5
+shift_down	ignored_error	S	numberStoredAsText	A2:A5 C7
+shift_down	ignored_error	S	formula	D7:E8
+shift_down	protected_range	S	P1	B2:C3
+shift_down	protected_range	S	P2	E2:E10 G1
+shift_down	sparkline	T	1:B2	S!B2:E2
+shift_right	result	-	-	saved
+shift_right	sparkline	S	1:H2	S!B2:B5
+shift_right	sparkline	S	2:F2	S!B2:E2
+shift_right	sparkline	S	2:J3	S!F3:I3
+shift_right	sparkline	S	2:F4	S!B4:E4
+shift_right	sparkline	S	2:F5	S!B5:E5
+shift_right	ignored_error	S	numberStoredAsText	A2:A5 C7
+shift_right	ignored_error	S	formula	D7:E8
+shift_right	protected_range	S	P1	F3:G3 B2:C2
+shift_right	protected_range	S	P2	I3 G1 E2 E4:E10
+shift_right	sparkline	T	1:B2	S!B2:E2
+del_cells_left	result	-	-	saved
+del_cells_left	sparkline	S	1:G2	S!B2:B5
+del_cells_left	sparkline	S	2:E2	S!B2:D2
+del_cells_left	sparkline	S	2:E3	S!B3:D3
+del_cells_left	sparkline	S	2:E4	S!B4:D4
+del_cells_left	sparkline	S	2:E5	S!B5:D5
+del_cells_left	ignored_error	S	numberStoredAsText	A2:A5 C7
+del_cells_left	ignored_error	S	formula	D7:E8
+del_cells_left	protected_range	S	P1	B2:B3
+del_cells_left	protected_range	S	P2	D2:D5 G1 E6:E10
+del_cells_left	sparkline	T	1:B2	S!B2:D2

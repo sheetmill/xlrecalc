@@ -400,6 +400,20 @@ def edit_sheet(
             if new is None:
                 return ""
             attrs = _set_attr(attrs, "r", str(new))
+            if r == edit.at - 1 and edit.count > 0 and _attr(attrs, "customHeight") == "1":
+                # captured (structure_notes): rows inserted take the custom height of the row
+                # above them
+                made = _set_attr(_set_attr(attrs, "spans", None), "r", None)
+                keep = "".join(
+                    f' {k}="{v}"'
+                    for k in ("ht", "customHeight", "x14ac:dyDescent")
+                    if (v := _attr(made, k)) is not None
+                )
+                grown = "".join(f'<row r="{r + k}"{keep}/>' for k in range(1, edit.count + 1))
+                whole = f"<row{attrs}/>" if body is None else None
+                if whole is not None:
+                    return whole + grown
+                return f"<row{attrs}>{_CELLS.sub(cell, body)}</row>{grown}"
         elif renumber:
             attrs = _set_attr(attrs, "spans", None)  # the columns it spans have moved
         if body is None:
@@ -423,6 +437,9 @@ def edit_sheet(
     if moves and not renumber:
         xml = _regather(xml)
     xml = _formats(xml, edit, sheet, moves)
+    xml = _sparklines(xml, edit, sheet, moves)
+    if moves:
+        xml = _cell_ranges(xml, edit, sheet)
     if cells:
         xml = _set_cells(xml, cells)
     if not moves:
@@ -2253,3 +2270,101 @@ def _copy_sheet_book(xml: str, edit: Edit, relationship: str) -> str:
         return f'{m.group(1)}"{k + 1 if k >= at else k}"'
 
     return re.sub(r'(<workbookView\b[^>]*?\b(?:activeTab|firstSheet)=)"(\d+)"', tab, xml)
+
+
+# A sheet's sparklines, ignored errors and protected ranges (capture ``structure_ranges``)
+
+_SPARKLINE = re.compile(
+    r"<x14:sparkline>\s*<xm:f>(.*?)</xm:f>\s*<xm:sqref>(.*?)</xm:sqref>\s*</x14:sparkline>", re.S
+)
+
+
+def _sparklines(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
+    """Each sparkline's data moved as a reference, and on the edited sheet its cell.
+
+    Captured: a sparkline whose cell is deleted, or whose data is wholly deleted, goes; rows or
+    columns inserted, or cells shifted in, after a sparkline's cell give the new cells one each,
+    their data the one before's moved as far (as a cell's format is given).
+    """
+    if "<x14:sparkline>" not in xml:
+        return xml
+
+    def group(g: re.Match[str]) -> str:
+        out: list[str] = []
+        for s in _SPARKLINE.finditer(g.group(2)):
+            data, at = _unescape(s.group(1)), s.group(2).strip()
+            new_data = move(data, edit, host=None, legacy=False)
+            if "#REF!" in new_data:
+                continue
+            found = _cell_after(edit, *_pos(at)) if moves else _pos(at)
+            if found is None:
+                continue
+            place = found
+            out.append(_spark(new_data, place))
+            if moves and edit.count > 0 and edit.kind in ("rows", "columns"):
+                rows = edit.kind == "rows"
+                line, across = (place[0], place[1]) if rows else (place[1], place[0])
+                inside_span = edit.span is None or edit.span[0] <= across <= edit.span[1]
+                if line == edit.at - 1 and inside_span:
+                    for k in range(1, edit.count + 1):
+                        dr, dc = (k, 0) if rows else (0, k)
+                        grown = translate(new_data, 0, 0, dr, dc)
+                        out.append(_spark(grown, (place[0] + dr, place[1] + dc)))
+        if not out:
+            return ""
+        return f"{g.group(1)}{''.join(out)}{g.group(3)}"
+
+    xml = re.sub(
+        r"(<x14:sparklineGroup\b.*?<x14:sparklines>)(.*?)(</x14:sparklines>\s*"
+        r"</x14:sparklineGroup>)",
+        group,
+        xml,
+        flags=re.S,
+    )
+    xml = re.sub(
+        r"<ext\b[^>]*>\s*<x14:sparklineGroups\b[^>]*>\s*</x14:sparklineGroups>\s*</ext>", "", xml
+    )  # not captured: the extension of a sheet left with no sparkline goes
+    return re.sub(r"<extLst>\s*</extLst>", "", xml)
+
+
+def _spark(data: str, place: tuple[int, int]) -> str:
+    cell = f"{_letters(place[1])}{place[0]}"
+    return f"<x14:sparkline><xm:f>{_escape(data)}</xm:f><xm:sqref>{cell}</xm:sqref></x14:sparkline>"
+
+
+def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
+    """The edited sheet's ignored errors and protected ranges after its rows or columns move.
+
+    Captured: an ignored error's cells move one by one and never grow; a protected range moves
+    as a reference (an insertion inside it grows it), but where cells shifted across a span cut
+    it, cell by cell. A range left with no cell goes. Not reproduced: the order Excel lists a
+    range's pieces in.
+    """
+
+    def cells(sqref: str, grow: bool) -> str:
+        if grow and edit.span is None:
+            kept = [a for a in (_area(r, edit, sheet) for r in sqref.split()) if a is not None]
+            return " ".join(kept)
+        moved = set()
+        for r, c in _cells_of(sqref):
+            new = _cell_after(edit, r, c)
+            if new is not None:
+                moved.add(new)
+        return _rectangles(moved) if moved else ""
+
+    def ignored(m: re.Match[str]) -> str:
+        new = cells(_attr(m.group(1), "sqref") or "", grow=False)
+        return f"<ignoredError{_set_attr(m.group(1), 'sqref', new)}/>" if new else ""
+
+    def protected(m: re.Match[str]) -> str:
+        new = cells(_attr(m.group(1), "sqref") or "", grow=True)
+        if not new:
+            return ""
+        return f"<protectedRange{_set_attr(m.group(1), 'sqref', new)}{m.group(2)}"
+
+    xml = re.sub(r"<ignoredError\b([^>]*?)\s*/>", ignored, xml)
+    xml = re.sub(r"<ignoredErrors>\s*</ignoredErrors>", "", xml)
+    xml = re.sub(
+        r"<protectedRange\b([^>]*?)(\s*/>|>.*?</protectedRange>)", protected, xml, flags=re.S
+    )
+    return re.sub(r"<protectedRanges>\s*</protectedRanges>", "", xml)

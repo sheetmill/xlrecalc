@@ -1,0 +1,640 @@
+# suite: structure_notes
+# generator: capture/structure_notes_probe.py (job: each edit on a copy of the base, saved)
+# method: the job beside this file (structure_notes.job.json)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_top	insert_down	S	1:1	a row inserted above every note
+# edit: ins_rows_tall	insert_down	S	3:4	rows inserted below the tall row 2
+# edit: del_row_tall	delete_up	S	2:2	the tall row deleted above the notes
+# edit: del_row_short	delete_up	S	4:4	the short row deleted between notes
+# edit: del_row_hidden	delete_up	S	9:9	the hidden row deleted
+# edit: ins_col_wide	insert_right	S	B:B	a column inserted before the wide B
+# edit: del_col_wide	delete_left	S	B:B	the wide column deleted
+# edit: del_col_narrow	delete_left	S	D:D	the narrow column deleted
+# edit: shift_down	insert_down	S	B1:C2	cells shifted down over the notes
+# edit: shift_left_g7	delete_left	S	A7:A7	row 7's only cell shifted out
+# edit: shift_up_g7	delete_up	S	G6:G6	G7's note shifted up into row 6
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_notes_del_col_narrow.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_del_col_wide.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_del_row_hidden.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_del_row_short.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_del_row_tall.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_ins_col_wide.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_ins_row_top.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_ins_rows_tall.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_none.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_shift_down.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_shift_left_g7.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     },
+#     "structure_notes_shift_up_g7.xlsx": {
+#      "bytes": 4973,
+#      "sha256": "f8aaa8ffa9e0d4e8c7812be9b3add9e44f034bb6d014d1e5f88111459c535af3"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261205-143051-structure-notes",
+#    "manifest_sha256": "eeee5cb4af022f97544dfcf1a76390be41e684615a5fad80cfc5a6ec677a5696",
+#    "runner_version": "0.1.76"
+#   }
+# columns: as tests/captures/structure_notes.tsv
+none	result	-	-	saved
+none	row	S	1	|A1
+none	row	S	2	ht=60,customHeight=1|A2
+none	row	S	3	|A3
+none	row	S	4	ht=8.1,customHeight=1|A4
+none	row	S	5	|A5
+none	row	S	6	ht=30,customHeight=1|A6
+none	row	S	7	|A7
+none	row	S	8	|A8
+none	row	S	9	hidden=1|A9
+none	row	S	10	|A10
+none	row	S	11	|A11
+none	row	S	12	|A12
+none	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+none	note_style	S	2,1	
+none	note_anchor	S	4,2	3, 15, 3, 0, 6, 10, 6, 9
+none	note_style	S	4,2	
+none	note_anchor	S	7,4	5, 15, 6, 10, 7, 31, 11, 9
+none	note_style	S	7,4	
+none	note_anchor	S	10,1	2, 15, 9, 10, 5, 10, 13, 9
+none	note_style	S	10,1	
+none	note_anchor	S	6,6	7, 15, 5, 30, 9, 31, 10, 9
+none	note_style	S	6,6	
+ins_row_top	result	-	-	saved
+ins_row_top	row	S	2	|A2
+ins_row_top	row	S	3	ht=60,customHeight=1|A3
+ins_row_top	row	S	4	|A4
+ins_row_top	row	S	5	ht=8.1,customHeight=1|A5
+ins_row_top	row	S	6	|A6
+ins_row_top	row	S	7	ht=30,customHeight=1|A7
+ins_row_top	row	S	8	|A8
+ins_row_top	row	S	9	|A9
+ins_row_top	row	S	10	hidden=1|A10
+ins_row_top	row	S	11	|A11
+ins_row_top	row	S	12	|A12
+ins_row_top	row	S	13	|A13
+ins_row_top	note_anchor	S	3,1	2, 15, 2, 70, 5, 10, 6, 19
+ins_row_top	note_style	S	3,1	
+ins_row_top	note_anchor	S	5,2	3, 15, 4, 0, 6, 10, 7, 9
+ins_row_top	note_style	S	5,2	
+ins_row_top	note_anchor	S	8,4	5, 15, 7, 10, 7, 31, 12, 9
+ins_row_top	note_style	S	8,4	
+ins_row_top	note_anchor	S	11,1	2, 15, 10, 10, 5, 10, 14, 9
+ins_row_top	note_style	S	11,1	
+ins_row_top	note_anchor	S	7,6	7, 15, 6, 30, 9, 31, 11, 9
+ins_row_top	note_style	S	7,6	
+ins_rows_tall	result	-	-	saved
+ins_rows_tall	row	S	1	|A1
+ins_rows_tall	row	S	2	ht=60,customHeight=1|A2
+ins_rows_tall	row	S	3	ht=60,customHeight=1|
+ins_rows_tall	row	S	4	ht=60,customHeight=1|
+ins_rows_tall	row	S	5	|A5
+ins_rows_tall	row	S	6	ht=8.1,customHeight=1|A6
+ins_rows_tall	row	S	7	|A7
+ins_rows_tall	row	S	8	ht=30,customHeight=1|A8
+ins_rows_tall	row	S	9	|A9
+ins_rows_tall	row	S	10	|A10
+ins_rows_tall	row	S	11	hidden=1|A11
+ins_rows_tall	row	S	12	|A12
+ins_rows_tall	row	S	13	|A13
+ins_rows_tall	row	S	14	|A14
+ins_rows_tall	note_anchor	S	4,1	2, 15, 3, 70, 5, 10, 7, 19
+ins_rows_tall	note_style	S	4,1	
+ins_rows_tall	note_anchor	S	6,2	3, 15, 5, 0, 6, 10, 8, 9
+ins_rows_tall	note_style	S	6,2	
+ins_rows_tall	note_anchor	S	9,4	5, 15, 8, 10, 7, 31, 13, 9
+ins_rows_tall	note_style	S	9,4	
+ins_rows_tall	note_anchor	S	12,1	2, 15, 11, 10, 5, 10, 15, 9
+ins_rows_tall	note_style	S	12,1	
+ins_rows_tall	note_anchor	S	8,6	7, 15, 7, 30, 9, 31, 12, 9
+ins_rows_tall	note_style	S	8,6	
+del_row_tall	result	-	-	saved
+del_row_tall	row	S	1	|A1
+del_row_tall	row	S	2	|A2
+del_row_tall	row	S	3	ht=8.1,customHeight=1|A3
+del_row_tall	row	S	4	|A4
+del_row_tall	row	S	5	ht=30,customHeight=1|A5
+del_row_tall	row	S	6	|A6
+del_row_tall	row	S	7	|A7
+del_row_tall	row	S	8	hidden=1|A8
+del_row_tall	row	S	9	|A9
+del_row_tall	row	S	10	|A10
+del_row_tall	row	S	11	|A11
+del_row_tall	note_anchor	S	1,1	2, 15, 0, 70, 5, 10, 4, 19
+del_row_tall	note_style	S	1,1	
+del_row_tall	note_anchor	S	3,2	3, 15, 2, 0, 6, 10, 5, 9
+del_row_tall	note_style	S	3,2	
+del_row_tall	note_anchor	S	6,4	5, 15, 5, 10, 7, 31, 10, 9
+del_row_tall	note_style	S	6,4	
+del_row_tall	note_anchor	S	9,1	2, 15, 8, 10, 5, 10, 12, 9
+del_row_tall	note_style	S	9,1	
+del_row_tall	note_anchor	S	5,6	7, 15, 4, 30, 9, 31, 9, 9
+del_row_tall	note_style	S	5,6	
+del_row_short	result	-	-	saved
+del_row_short	row	S	1	|A1
+del_row_short	row	S	2	ht=60,customHeight=1|A2
+del_row_short	row	S	3	|A3
+del_row_short	row	S	4	|A4
+del_row_short	row	S	5	ht=30,customHeight=1|A5
+del_row_short	row	S	6	|A6
+del_row_short	row	S	7	|A7
+del_row_short	row	S	8	hidden=1|A8
+del_row_short	row	S	9	|A9
+del_row_short	row	S	10	|A10
+del_row_short	row	S	11	|A11
+del_row_short	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+del_row_short	note_style	S	2,1	
+del_row_short	note_anchor	S	3,2	3, 15, 2, 0, 6, 10, 5, 9
+del_row_short	note_style	S	3,2	
+del_row_short	note_anchor	S	6,4	5, 15, 5, 10, 7, 31, 10, 9
+del_row_short	note_style	S	6,4	
+del_row_short	note_anchor	S	9,1	2, 15, 8, 10, 5, 10, 12, 9
+del_row_short	note_style	S	9,1	
+del_row_short	note_anchor	S	5,6	7, 15, 4, 30, 9, 31, 9, 9
+del_row_short	note_style	S	5,6	
+del_row_hidden	result	-	-	saved
+del_row_hidden	row	S	1	|A1
+del_row_hidden	row	S	2	ht=60,customHeight=1|A2
+del_row_hidden	row	S	3	|A3
+del_row_hidden	row	S	4	ht=8.1,customHeight=1|A4
+del_row_hidden	row	S	5	|A5
+del_row_hidden	row	S	6	ht=30,customHeight=1|A6
+del_row_hidden	row	S	7	|A7
+del_row_hidden	row	S	8	|A8
+del_row_hidden	row	S	9	|A9
+del_row_hidden	row	S	10	|A10
+del_row_hidden	row	S	11	|A11
+del_row_hidden	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+del_row_hidden	note_style	S	2,1	
+del_row_hidden	note_anchor	S	4,2	3, 15, 3, 0, 6, 10, 6, 9
+del_row_hidden	note_style	S	4,2	
+del_row_hidden	note_anchor	S	7,4	5, 15, 6, 10, 7, 31, 11, 9
+del_row_hidden	note_style	S	7,4	
+del_row_hidden	note_anchor	S	9,1	2, 15, 8, 10, 5, 10, 12, 9
+del_row_hidden	note_style	S	9,1	
+del_row_hidden	note_anchor	S	6,6	7, 15, 5, 30, 9, 31, 10, 9
+del_row_hidden	note_style	S	6,6	
+ins_col_wide	result	-	-	saved
+ins_col_wide	row	S	1	|A1
+ins_col_wide	row	S	2	ht=60,customHeight=1|A2
+ins_col_wide	row	S	3	|A3
+ins_col_wide	row	S	4	ht=8.1,customHeight=1|A4
+ins_col_wide	row	S	5	|A5
+ins_col_wide	row	S	6	ht=30,customHeight=1|A6
+ins_col_wide	row	S	7	|A7
+ins_col_wide	row	S	8	|A8
+ins_col_wide	row	S	9	hidden=1|A9
+ins_col_wide	row	S	10	|A10
+ins_col_wide	row	S	11	|A11
+ins_col_wide	row	S	12	|A12
+ins_col_wide	note_anchor	S	2,2	3, 15, 1, 70, 6, 10, 5, 19
+ins_col_wide	note_style	S	2,2	
+ins_col_wide	note_anchor	S	4,3	4, 15, 3, 0, 7, 10, 6, 9
+ins_col_wide	note_style	S	4,3	
+ins_col_wide	note_anchor	S	7,5	6, 15, 6, 10, 8, 31, 11, 9
+ins_col_wide	note_style	S	7,5	
+ins_col_wide	note_anchor	S	10,2	3, 15, 9, 10, 6, 10, 13, 9
+ins_col_wide	note_style	S	10,2	
+ins_col_wide	note_anchor	S	6,7	8, 15, 5, 30, 10, 31, 10, 9
+ins_col_wide	note_style	S	6,7	
+del_col_wide	result	-	-	saved
+del_col_wide	row	S	1	|A1
+del_col_wide	row	S	2	ht=60,customHeight=1|A2
+del_col_wide	row	S	3	|A3
+del_col_wide	row	S	4	ht=8.1,customHeight=1|A4
+del_col_wide	row	S	5	|A5
+del_col_wide	row	S	6	ht=30,customHeight=1|A6
+del_col_wide	row	S	7	|A7
+del_col_wide	row	S	8	|A8
+del_col_wide	row	S	9	hidden=1|A9
+del_col_wide	row	S	10	|A10
+del_col_wide	row	S	11	|A11
+del_col_wide	row	S	12	|A12
+del_col_wide	note_anchor	S	4,1	2, 15, 3, 0, 5, 10, 6, 9
+del_col_wide	note_style	S	4,1	
+del_col_wide	note_anchor	S	7,3	4, 15, 6, 10, 6, 31, 11, 9
+del_col_wide	note_style	S	7,3	
+del_col_wide	note_anchor	S	6,5	6, 15, 5, 30, 8, 31, 10, 9
+del_col_wide	note_style	S	6,5	
+del_col_narrow	result	-	-	saved
+del_col_narrow	row	S	1	|A1
+del_col_narrow	row	S	2	ht=60,customHeight=1|A2
+del_col_narrow	row	S	3	|A3
+del_col_narrow	row	S	4	ht=8.1,customHeight=1|A4
+del_col_narrow	row	S	5	|A5
+del_col_narrow	row	S	6	ht=30,customHeight=1|A6
+del_col_narrow	row	S	7	|A7
+del_col_narrow	row	S	8	|A8
+del_col_narrow	row	S	9	hidden=1|A9
+del_col_narrow	row	S	10	|A10
+del_col_narrow	row	S	11	|A11
+del_col_narrow	row	S	12	|A12
+del_col_narrow	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+del_col_narrow	note_style	S	2,1	
+del_col_narrow	note_anchor	S	4,2	3, 15, 3, 0, 6, 10, 6, 9
+del_col_narrow	note_style	S	4,2	
+del_col_narrow	note_anchor	S	7,3	4, 15, 6, 10, 6, 31, 11, 9
+del_col_narrow	note_style	S	7,3	
+del_col_narrow	note_anchor	S	10,1	2, 15, 9, 10, 5, 10, 13, 9
+del_col_narrow	note_style	S	10,1	
+del_col_narrow	note_anchor	S	6,5	6, 15, 5, 30, 8, 31, 10, 9
+del_col_narrow	note_style	S	6,5	
+shift_down	result	-	-	saved
+shift_down	row	S	1	|A1
+shift_down	row	S	2	ht=60,customHeight=1|A2
+shift_down	row	S	3	|A3
+shift_down	row	S	4	ht=8.1,customHeight=1|A4
+shift_down	row	S	5	|A5
+shift_down	row	S	6	ht=30,customHeight=1|A6
+shift_down	row	S	7	|A7
+shift_down	row	S	8	|A8
+shift_down	row	S	9	hidden=1|A9
+shift_down	row	S	10	|A10
+shift_down	row	S	11	|A11
+shift_down	row	S	12	|A12
+shift_down	row	S	13	|
+shift_down	note_anchor	S	4,1	2, 15, 3, 70, 5, 10, 7, 19
+shift_down	note_style	S	4,1	
+shift_down	note_anchor	S	6,2	3, 15, 5, 0, 6, 10, 8, 9
+shift_down	note_style	S	6,2	
+shift_down	note_anchor	S	7,4	5, 15, 6, 10, 7, 31, 11, 9
+shift_down	note_style	S	7,4	
+shift_down	note_anchor	S	12,1	2, 15, 11, 10, 5, 10, 15, 9
+shift_down	note_style	S	12,1	
+shift_down	note_anchor	S	6,6	7, 15, 5, 30, 9, 31, 10, 9
+shift_down	note_style	S	6,6	
+shift_left_g7	result	-	-	saved
+shift_left_g7	row	S	1	|A1
+shift_left_g7	row	S	2	ht=60,customHeight=1|A2
+shift_left_g7	row	S	3	|A3
+shift_left_g7	row	S	4	ht=8.1,customHeight=1|A4
+shift_left_g7	row	S	5	|A5
+shift_left_g7	row	S	6	ht=30,customHeight=1|A6
+shift_left_g7	row	S	7	|
+shift_left_g7	row	S	8	|A8
+shift_left_g7	row	S	9	hidden=1|A9
+shift_left_g7	row	S	10	|A10
+shift_left_g7	row	S	11	|A11
+shift_left_g7	row	S	12	|A12
+shift_left_g7	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+shift_left_g7	note_style	S	2,1	
+shift_left_g7	note_anchor	S	4,2	3, 15, 3, 0, 6, 10, 6, 9
+shift_left_g7	note_style	S	4,2	
+shift_left_g7	note_anchor	S	7,4	5, 15, 6, 10, 7, 31, 11, 9
+shift_left_g7	note_style	S	7,4	
+shift_left_g7	note_anchor	S	10,1	2, 15, 9, 10, 5, 10, 13, 9
+shift_left_g7	note_style	S	10,1	
+shift_left_g7	note_anchor	S	6,5	6, 15, 5, 30, 8, 31, 10, 9
+shift_left_g7	note_style	S	6,5	
+shift_up_g7	result	-	-	saved
+shift_up_g7	row	S	1	|A1
+shift_up_g7	row	S	2	ht=60,customHeight=1|A2
+shift_up_g7	row	S	3	|A3
+shift_up_g7	row	S	4	ht=8.1,customHeight=1|A4
+shift_up_g7	row	S	5	|A5
+shift_up_g7	row	S	6	ht=30,customHeight=1|A6
+shift_up_g7	row	S	7	|A7
+shift_up_g7	row	S	8	|A8
+shift_up_g7	row	S	9	hidden=1|A9
+shift_up_g7	row	S	10	|A10
+shift_up_g7	row	S	11	|A11
+shift_up_g7	row	S	12	|A12
+shift_up_g7	note_anchor	S	2,1	2, 15, 1, 70, 5, 10, 5, 19
+shift_up_g7	note_style	S	2,1	
+shift_up_g7	note_anchor	S	4,2	3, 15, 3, 0, 6, 10, 6, 9
+shift_up_g7	note_style	S	4,2	
+shift_up_g7	note_anchor	S	7,4	5, 15, 6, 10, 7, 31, 11, 9
+shift_up_g7	note_style	S	7,4	
+shift_up_g7	note_anchor	S	10,1	2, 15, 9, 10, 5, 10, 13, 9
+shift_up_g7	note_style	S	10,1	
+shift_up_g7	note_anchor	S	5,6	7, 15, 4, 30, 9, 31, 9, 9
+shift_up_g7	note_style	S	5,6	

@@ -46,6 +46,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the sheet inside its span is kept); the copy's part and its charts are the sheet's with
   `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). The names
   Excel gives a copied sheet's tables are not reproduced yet.
+- **`structure.edit_sheet`** moves a sheet's sparklines (their data on every sheet; on the edited
+  sheet their cells, a sparkline whose cell or data is deleted going, and the new cells after a
+  sparkline's given one each), ignored errors (cell by cell, never grown) and protected ranges (as
+  references; cell by cell where shifted cells cut them), and gives rows inserted the custom height
+  of the row above (captures `structure_ranges` and `structure_notes`, both platforms). The order
+  Excel lists a range's pieces in is not reproduced, nor the empty record Excel keeps for a row that
+  holds a note after a shift. Capture `structure_notes` (notes Excel makes, over rows and columns of
+  other sizes): every note's box equals `edit_note_shapes`' on both platforms.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

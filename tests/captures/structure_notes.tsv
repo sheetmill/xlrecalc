@@ -1,0 +1,293 @@
+# suite: structure_notes
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_notes_probe.py (base: build, its notes added by
+#   capture/add_notes.applescript; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_top	insert_down	S	1:1	a row inserted above every note
+# edit: ins_rows_tall	insert_down	S	3:4	rows inserted below the tall row 2
+# edit: del_row_tall	delete_up	S	2:2	the tall row deleted above the notes
+# edit: del_row_short	delete_up	S	4:4	the short row deleted between notes
+# edit: del_row_hidden	delete_up	S	9:9	the hidden row deleted
+# edit: ins_col_wide	insert_right	S	B:B	a column inserted before the wide B
+# edit: del_col_wide	delete_left	S	B:B	the wide column deleted
+# edit: del_col_narrow	delete_left	S	D:D	the narrow column deleted
+# edit: shift_down	insert_down	S	B1:C2	cells shifted down over the notes
+# edit: shift_left_g7	delete_left	S	A7:A7	row 7's only cell shifted out
+# edit: shift_up_g7	delete_up	S	G6:G6	G7's note shifted up into row 6
+# columns: edit, kind (row: attributes|cells; note_anchor: the VML Anchor; note_style),
+#   sheet, key (row number, or the note's 0-based row,column), value
+none	result	-	-	saved
+none	row	S	1	|A1
+none	row	S	2	ht=60,customHeight=1|A2
+none	row	S	3	|A3
+none	row	S	4	ht=8,customHeight=1|A4
+none	row	S	5	|A5
+none	row	S	6	ht=30,customHeight=1|A6
+none	row	S	7	|A7
+none	row	S	8	|A8
+none	row	S	9	hidden=1|A9
+none	row	S	10	|A10
+none	row	S	11	|A11
+none	row	S	12	|A12
+none	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+none	note_style	S	2,1	
+none	note_anchor	S	4,2	3, 15, 2, 13, 5, 48, 6, 14
+none	note_style	S	4,2	
+none	note_anchor	S	7,4	5, 15, 6, 5, 7, 13, 11, 14
+none	note_style	S	7,4	
+none	note_anchor	S	10,1	2, 15, 9, 5, 4, 48, 13, 14
+none	note_style	S	10,1	
+none	note_anchor	S	6,6	7, 15, 5, 20, 9, 13, 10, 14
+none	note_style	S	6,6	
+ins_row_top	result	-	-	saved
+ins_row_top	row	S	2	|A2
+ins_row_top	row	S	3	ht=60,customHeight=1|A3
+ins_row_top	row	S	4	|A4
+ins_row_top	row	S	5	ht=8,customHeight=1|A5
+ins_row_top	row	S	6	|A6
+ins_row_top	row	S	7	ht=30,customHeight=1|A7
+ins_row_top	row	S	8	|A8
+ins_row_top	row	S	9	|A9
+ins_row_top	row	S	10	hidden=1|A10
+ins_row_top	row	S	11	|A11
+ins_row_top	row	S	12	|A12
+ins_row_top	row	S	13	|A13
+ins_row_top	note_anchor	S	3,1	2, 15, 2, 50, 4, 48, 6, 21
+ins_row_top	note_style	S	3,1	
+ins_row_top	note_anchor	S	5,2	3, 15, 3, 13, 5, 48, 7, 14
+ins_row_top	note_style	S	5,2	
+ins_row_top	note_anchor	S	8,4	5, 15, 7, 5, 7, 13, 12, 14
+ins_row_top	note_style	S	8,4	
+ins_row_top	note_anchor	S	11,1	2, 15, 10, 5, 4, 48, 14, 14
+ins_row_top	note_style	S	11,1	
+ins_row_top	note_anchor	S	7,6	7, 15, 6, 20, 9, 13, 11, 14
+ins_row_top	note_style	S	7,6	
+ins_rows_tall	result	-	-	saved
+ins_rows_tall	row	S	1	|A1
+ins_rows_tall	row	S	2	ht=60,customHeight=1|A2
+ins_rows_tall	row	S	3	ht=60,customHeight=1|
+ins_rows_tall	row	S	4	ht=60,customHeight=1|
+ins_rows_tall	row	S	5	|A5
+ins_rows_tall	row	S	6	ht=8,customHeight=1|A6
+ins_rows_tall	row	S	7	|A7
+ins_rows_tall	row	S	8	ht=30,customHeight=1|A8
+ins_rows_tall	row	S	9	|A9
+ins_rows_tall	row	S	10	|A10
+ins_rows_tall	row	S	11	hidden=1|A11
+ins_rows_tall	row	S	12	|A12
+ins_rows_tall	row	S	13	|A13
+ins_rows_tall	row	S	14	|A14
+ins_rows_tall	note_anchor	S	4,1	2, 15, 3, 50, 4, 48, 7, 21
+ins_rows_tall	note_style	S	4,1	
+ins_rows_tall	note_anchor	S	6,2	3, 15, 4, 13, 5, 48, 8, 14
+ins_rows_tall	note_style	S	6,2	
+ins_rows_tall	note_anchor	S	9,4	5, 15, 8, 5, 7, 13, 13, 14
+ins_rows_tall	note_style	S	9,4	
+ins_rows_tall	note_anchor	S	12,1	2, 15, 11, 5, 4, 48, 15, 14
+ins_rows_tall	note_style	S	12,1	
+ins_rows_tall	note_anchor	S	8,6	7, 15, 7, 20, 9, 13, 12, 14
+ins_rows_tall	note_style	S	8,6	
+del_row_tall	result	-	-	saved
+del_row_tall	row	S	1	|A1
+del_row_tall	row	S	2	|A2
+del_row_tall	row	S	3	ht=8,customHeight=1|A3
+del_row_tall	row	S	4	|A4
+del_row_tall	row	S	5	ht=30,customHeight=1|A5
+del_row_tall	row	S	6	|A6
+del_row_tall	row	S	7	|A7
+del_row_tall	row	S	8	hidden=1|A8
+del_row_tall	row	S	9	|A9
+del_row_tall	row	S	10	|A10
+del_row_tall	row	S	11	|A11
+del_row_tall	note_anchor	S	1,1	2, 15, 0, 50, 4, 48, 4, 21
+del_row_tall	note_style	S	1,1	
+del_row_tall	note_anchor	S	3,2	3, 15, 1, 13, 5, 48, 5, 14
+del_row_tall	note_style	S	3,2	
+del_row_tall	note_anchor	S	6,4	5, 15, 5, 5, 7, 13, 10, 14
+del_row_tall	note_style	S	6,4	
+del_row_tall	note_anchor	S	9,1	2, 15, 8, 5, 4, 48, 12, 14
+del_row_tall	note_style	S	9,1	
+del_row_tall	note_anchor	S	5,6	7, 15, 4, 20, 9, 13, 9, 14
+del_row_tall	note_style	S	5,6	
+del_row_short	result	-	-	saved
+del_row_short	row	S	1	|A1
+del_row_short	row	S	2	ht=60,customHeight=1|A2
+del_row_short	row	S	3	|A3
+del_row_short	row	S	4	|A4
+del_row_short	row	S	5	ht=30,customHeight=1|A5
+del_row_short	row	S	6	|A6
+del_row_short	row	S	7	|A7
+del_row_short	row	S	8	hidden=1|A8
+del_row_short	row	S	9	|A9
+del_row_short	row	S	10	|A10
+del_row_short	row	S	11	|A11
+del_row_short	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+del_row_short	note_style	S	2,1	
+del_row_short	note_anchor	S	3,2	3, 15, 1, 13, 5, 48, 5, 14
+del_row_short	note_style	S	3,2	
+del_row_short	note_anchor	S	6,4	5, 15, 5, 5, 7, 13, 10, 14
+del_row_short	note_style	S	6,4	
+del_row_short	note_anchor	S	9,1	2, 15, 8, 5, 4, 48, 12, 14
+del_row_short	note_style	S	9,1	
+del_row_short	note_anchor	S	5,6	7, 15, 4, 20, 9, 13, 9, 14
+del_row_short	note_style	S	5,6	
+del_row_hidden	result	-	-	saved
+del_row_hidden	row	S	1	|A1
+del_row_hidden	row	S	2	ht=60,customHeight=1|A2
+del_row_hidden	row	S	3	|A3
+del_row_hidden	row	S	4	ht=8,customHeight=1|A4
+del_row_hidden	row	S	5	|A5
+del_row_hidden	row	S	6	ht=30,customHeight=1|A6
+del_row_hidden	row	S	7	|A7
+del_row_hidden	row	S	8	|A8
+del_row_hidden	row	S	9	|A9
+del_row_hidden	row	S	10	|A10
+del_row_hidden	row	S	11	|A11
+del_row_hidden	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+del_row_hidden	note_style	S	2,1	
+del_row_hidden	note_anchor	S	4,2	3, 15, 2, 13, 5, 48, 6, 14
+del_row_hidden	note_style	S	4,2	
+del_row_hidden	note_anchor	S	7,4	5, 15, 6, 5, 7, 13, 11, 14
+del_row_hidden	note_style	S	7,4	
+del_row_hidden	note_anchor	S	9,1	2, 15, 8, 5, 4, 48, 12, 14
+del_row_hidden	note_style	S	9,1	
+del_row_hidden	note_anchor	S	6,6	7, 15, 5, 20, 9, 13, 10, 14
+del_row_hidden	note_style	S	6,6	
+ins_col_wide	result	-	-	saved
+ins_col_wide	row	S	1	|A1
+ins_col_wide	row	S	2	ht=60,customHeight=1|A2
+ins_col_wide	row	S	3	|A3
+ins_col_wide	row	S	4	ht=8,customHeight=1|A4
+ins_col_wide	row	S	5	|A5
+ins_col_wide	row	S	6	ht=30,customHeight=1|A6
+ins_col_wide	row	S	7	|A7
+ins_col_wide	row	S	8	|A8
+ins_col_wide	row	S	9	hidden=1|A9
+ins_col_wide	row	S	10	|A10
+ins_col_wide	row	S	11	|A11
+ins_col_wide	row	S	12	|A12
+ins_col_wide	note_anchor	S	2,2	3, 15, 1, 50, 5, 48, 5, 21
+ins_col_wide	note_style	S	2,2	
+ins_col_wide	note_anchor	S	4,3	4, 15, 2, 13, 6, 48, 6, 14
+ins_col_wide	note_style	S	4,3	
+ins_col_wide	note_anchor	S	7,5	6, 15, 6, 5, 8, 13, 11, 14
+ins_col_wide	note_style	S	7,5	
+ins_col_wide	note_anchor	S	10,2	3, 15, 9, 5, 5, 48, 13, 14
+ins_col_wide	note_style	S	10,2	
+ins_col_wide	note_anchor	S	6,7	8, 15, 5, 20, 10, 13, 10, 14
+ins_col_wide	note_style	S	6,7	
+del_col_wide	result	-	-	saved
+del_col_wide	row	S	1	|A1
+del_col_wide	row	S	2	ht=60,customHeight=1|A2
+del_col_wide	row	S	3	|A3
+del_col_wide	row	S	4	ht=8,customHeight=1|A4
+del_col_wide	row	S	5	|A5
+del_col_wide	row	S	6	ht=30,customHeight=1|A6
+del_col_wide	row	S	7	|A7
+del_col_wide	row	S	8	|A8
+del_col_wide	row	S	9	hidden=1|A9
+del_col_wide	row	S	10	|A10
+del_col_wide	row	S	11	|A11
+del_col_wide	row	S	12	|A12
+del_col_wide	note_anchor	S	4,1	2, 15, 2, 13, 4, 48, 6, 14
+del_col_wide	note_style	S	4,1	
+del_col_wide	note_anchor	S	7,3	4, 15, 6, 5, 6, 13, 11, 14
+del_col_wide	note_style	S	7,3	
+del_col_wide	note_anchor	S	6,5	6, 15, 5, 20, 8, 13, 10, 14
+del_col_wide	note_style	S	6,5	
+del_col_narrow	result	-	-	saved
+del_col_narrow	row	S	1	|A1
+del_col_narrow	row	S	2	ht=60,customHeight=1|A2
+del_col_narrow	row	S	3	|A3
+del_col_narrow	row	S	4	ht=8,customHeight=1|A4
+del_col_narrow	row	S	5	|A5
+del_col_narrow	row	S	6	ht=30,customHeight=1|A6
+del_col_narrow	row	S	7	|A7
+del_col_narrow	row	S	8	|A8
+del_col_narrow	row	S	9	hidden=1|A9
+del_col_narrow	row	S	10	|A10
+del_col_narrow	row	S	11	|A11
+del_col_narrow	row	S	12	|A12
+del_col_narrow	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+del_col_narrow	note_style	S	2,1	
+del_col_narrow	note_anchor	S	4,2	3, 15, 2, 13, 5, 48, 6, 14
+del_col_narrow	note_style	S	4,2	
+del_col_narrow	note_anchor	S	7,3	4, 15, 6, 5, 6, 13, 11, 14
+del_col_narrow	note_style	S	7,3	
+del_col_narrow	note_anchor	S	10,1	2, 15, 9, 5, 4, 48, 13, 14
+del_col_narrow	note_style	S	10,1	
+del_col_narrow	note_anchor	S	6,5	6, 15, 5, 20, 8, 13, 10, 14
+del_col_narrow	note_style	S	6,5	
+shift_down	result	-	-	saved
+shift_down	row	S	1	|A1
+shift_down	row	S	2	ht=60,customHeight=1|A2
+shift_down	row	S	3	|A3
+shift_down	row	S	4	ht=8,customHeight=1|A4
+shift_down	row	S	5	|A5
+shift_down	row	S	6	ht=30,customHeight=1|A6
+shift_down	row	S	7	|A7
+shift_down	row	S	8	|A8
+shift_down	row	S	9	hidden=1|A9
+shift_down	row	S	10	|A10
+shift_down	row	S	11	|A11
+shift_down	row	S	12	|A12
+shift_down	row	S	13	|
+shift_down	note_anchor	S	4,1	2, 15, 3, 50, 4, 48, 7, 21
+shift_down	note_style	S	4,1	
+shift_down	note_anchor	S	6,2	3, 15, 4, 13, 5, 48, 8, 14
+shift_down	note_style	S	6,2	
+shift_down	note_anchor	S	7,4	5, 15, 6, 5, 7, 13, 11, 14
+shift_down	note_style	S	7,4	
+shift_down	note_anchor	S	12,1	2, 15, 11, 5, 4, 48, 15, 14
+shift_down	note_style	S	12,1	
+shift_down	note_anchor	S	6,6	7, 15, 5, 20, 9, 13, 10, 14
+shift_down	note_style	S	6,6	
+shift_left_g7	result	-	-	saved
+shift_left_g7	row	S	1	|A1
+shift_left_g7	row	S	2	ht=60,customHeight=1|A2
+shift_left_g7	row	S	3	|A3
+shift_left_g7	row	S	4	ht=8,customHeight=1|A4
+shift_left_g7	row	S	5	|A5
+shift_left_g7	row	S	6	ht=30,customHeight=1|A6
+shift_left_g7	row	S	7	|
+shift_left_g7	row	S	8	|A8
+shift_left_g7	row	S	9	hidden=1|A9
+shift_left_g7	row	S	10	|A10
+shift_left_g7	row	S	11	|A11
+shift_left_g7	row	S	12	|A12
+shift_left_g7	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+shift_left_g7	note_style	S	2,1	
+shift_left_g7	note_anchor	S	4,2	3, 15, 2, 13, 5, 48, 6, 14
+shift_left_g7	note_style	S	4,2	
+shift_left_g7	note_anchor	S	7,4	5, 15, 6, 5, 7, 13, 11, 14
+shift_left_g7	note_style	S	7,4	
+shift_left_g7	note_anchor	S	10,1	2, 15, 9, 5, 4, 48, 13, 14
+shift_left_g7	note_style	S	10,1	
+shift_left_g7	note_anchor	S	6,5	6, 15, 5, 20, 8, 13, 10, 14
+shift_left_g7	note_style	S	6,5	
+shift_up_g7	result	-	-	saved
+shift_up_g7	row	S	1	|A1
+shift_up_g7	row	S	2	ht=60,customHeight=1|A2
+shift_up_g7	row	S	3	|A3
+shift_up_g7	row	S	4	ht=8,customHeight=1|A4
+shift_up_g7	row	S	5	|A5
+shift_up_g7	row	S	6	ht=30,customHeight=1|A6
+shift_up_g7	row	S	7	|A7
+shift_up_g7	row	S	8	|A8
+shift_up_g7	row	S	9	hidden=1|A9
+shift_up_g7	row	S	10	|A10
+shift_up_g7	row	S	11	|A11
+shift_up_g7	row	S	12	|A12
+shift_up_g7	note_anchor	S	2,1	2, 15, 1, 50, 4, 48, 5, 21
+shift_up_g7	note_style	S	2,1	
+shift_up_g7	note_anchor	S	4,2	3, 15, 2, 13, 5, 48, 6, 14
+shift_up_g7	note_style	S	4,2	
+shift_up_g7	note_anchor	S	7,4	5, 15, 6, 5, 7, 13, 11, 14
+shift_up_g7	note_style	S	7,4	
+shift_up_g7	note_anchor	S	10,1	2, 15, 9, 5, 4, 48, 13, 14
+shift_up_g7	note_style	S	10,1	
+shift_up_g7	note_anchor	S	5,6	7, 15, 4, 20, 9, 13, 9, 14
+shift_up_g7	note_style	S	5,6	

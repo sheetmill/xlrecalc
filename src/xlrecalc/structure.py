@@ -43,13 +43,12 @@ by part, in this order:
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
-Not edited by this module yet (the caller keeps them as they are, or edits them itself): the
-parts a deleted sheet or a removed table leaves behind, and the sheet-level elements
-:func:`edit_sheet` does not move yet (a sheet's sort state, sparklines, ignored errors and the
-like). Of a copy or move: the new box Excel lays out for a copied note, the table a whole table
-copied makes and the growth of a table a paste lands beside, the x14 form Excel gives a
-conditional format left naming another sheet, threaded comments copied or moved to another sheet,
-and drawings moved to another sheet.
+Not edited by this module yet (the caller keeps them as they are, or edits them itself): the parts a
+deleted sheet or a removed table leaves behind, and the sheet-level elements :func:`edit_sheet` does
+not move yet (a sheet's sort state, scenarios, cell watches and the like). Of a copy or move: the
+new box Excel lays out for a copied note, the table a whole table copied makes and the growth of a
+table a paste lands beside, the x14 form Excel gives a conditional format left naming another sheet,
+threaded comments copied or moved to another sheet, and drawings moved to another sheet.
 """
 
 from __future__ import annotations
@@ -464,7 +463,11 @@ def edit_sheet(
             into takes the sheet's default descent, and a merge cut by shifted cells is
             unmerged, its empty covered cells' records gone. On the edited sheet its own auto
             filter, its filtered columns and its page breaks move too (capture
-            ``structure_sheet``).
+            ``structure_sheet``), and its ignored errors and protected ranges; rows inserted
+            take the custom height of the row above them (capture ``structure_notes``). On
+            every sheet, sparklines' data moves; on the edited sheet their cells, a sparkline
+            whose cell or data is deleted going, and the new cells after a sparkline's given
+            one each (capture ``structure_ranges``).
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
         source: For a copy or move to another sheet, on the destination sheet: the source
             sheet's XML as it was before the edit.

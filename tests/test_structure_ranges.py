@@ -1,0 +1,121 @@
+"""A sheet's sparklines, ignored errors and protected ranges, and its notes' boxes and rows,
+after structural edits (``xlrecalc._structure``) against Excel's copies on both platforms
+(captures ``structure_ranges``, ``structure_notes``).
+
+The probes' bases are edited part by part (``tests/test_structure.py``'s ``apply``) and read back
+with the probes' recorders. A range is compared by its cells, not by the order Excel lists its
+pieces in; a sparkline by its cell and its data, not by its group's place.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+from capture import structure_notes_probe as notes_probe
+from capture import structure_ranges_probe as ranges_probe
+
+from tests.test_mover import to_edit
+from tests.test_structure import apply
+from xlrecalc._structure import _cells_of, edit_vml
+
+pytest.importorskip("openpyxl")  # the probes build their bases with it
+
+CAPTURES = Path(__file__).parent / "captures"
+PLATFORMS = ("mac", "windows")
+
+
+def _rows(name: str, platform: str) -> dict[str, list[tuple[str, ...]]]:
+    path = CAPTURES / (f"{name}.tsv" if platform == "mac" else f"windows/{name}.tsv")
+    out: dict[str, list[tuple[str, ...]]] = defaultdict(list)
+    for line in path.read_text("utf-8").splitlines():
+        if not line.startswith("#"):
+            edit, *rest = line.split("\t")
+            out[edit].append(tuple(rest))
+    return out
+
+
+def _ranges(rows) -> set[tuple[str, ...]]:
+    out = set()
+    for kind, sheet, key, value in rows:
+        if kind == "sparkline":
+            out.add((kind, sheet, key.split(":", 1)[1], value))
+        elif kind in ("ignored_error", "protected_range"):
+            out.add((kind, sheet, key, str(sorted(_cells_of(value)))))
+    return out
+
+
+@pytest.fixture(scope="module")
+def ranges_base(tmp_path_factory) -> Path:
+    path = tmp_path_factory.mktemp("structure_ranges") / "base.xlsx"
+    ranges_probe.build(path)
+    return path
+
+
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [(p, e) for p in PLATFORMS for e in ranges_probe.EDITS if e.id != "none"],
+    ids=lambda x: getattr(x, "id", x),
+)
+def test_sheet_ranges_are_excels(platform, edit, ranges_base, tmp_path):
+    rows = _rows("structure_ranges", platform)
+    assert _ranges(ranges_probe.range_items(ranges_base)) == _ranges(rows["none"])
+    out = tmp_path / "edited.xlsx"
+    apply(ranges_base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
+    assert _ranges(ranges_probe.range_items(out)) == _ranges(rows[edit.id])
+
+
+# Not reproduced, by edit: a row that holds a note after a shift keeps (or gets) a record, empty;
+# the sheet's notes are not among edit_sheet's inputs.
+NOTE_ROWS = {"shift_left_g7": {("row", "S", "7", "|")}, "shift_down": {("row", "S", "13", "|")}}
+
+
+@pytest.mark.parametrize(
+    ("platform", "edit"),
+    [(p, e) for p in PLATFORMS for e in notes_probe.EDITS if e.id != "none"],
+    ids=lambda x: getattr(x, "id", x),
+)
+def test_note_boxes_and_rows_are_excels(platform, edit, tmp_path):
+    rows = _rows("structure_notes", platform)
+    made = to_edit(edit.op, edit.sheet, edit.target)
+    # each note's box, as Excel laid it out, moved
+    shapes = "".join(
+        f'<v:shape id="s{k}"><x:ClientData ObjectType="Note"><x:Anchor>{v}</x:Anchor>'
+        f"<x:Row>{key.split(',')[0]}</x:Row><x:Column>{key.split(',')[1]}</x:Column>"
+        "</x:ClientData></v:shape>"
+        for k, (kind, _, key, v) in enumerate(rows["none"])
+        if kind == "note_anchor"
+    )
+    got = edit_vml(f"<xml>{shapes}</xml>".encode(), made).decode()
+    ours = {
+        (f"{r},{c}", a.strip())
+        for a, r, c in re.findall(
+            r"<x:Anchor>(.*?)</x:Anchor><x:Row>(\d+)</x:Row><x:Column>(\d+)</x:Column>", got
+        )
+    }
+    assert ours == {(key, v) for kind, _, key, v in rows[edit.id] if kind == "note_anchor"}
+    # the sheet's row records (its notes are Excel's, its cells the probe's)
+    base = tmp_path / "base.xlsx"
+    notes_probe.build(base)
+    if platform == "windows":  # Windows saves the 8-point row as 8.1 (its unedited save)
+        import zipfile
+
+        with zipfile.ZipFile(base) as z:
+            parts = {n: z.read(n) for n in z.namelist()}
+        sheet = "xl/worksheets/sheet1.xml"
+        parts[sheet] = parts[sheet].replace(b'ht="8"', b'ht="8.1"')
+        with zipfile.ZipFile(base, "w") as z:
+            for name, data in parts.items():
+                z.writestr(name, data)
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, made, platform=platform)
+    excel = {r for r in rows[edit.id] if r[0] == "row"}
+    ours_rows = {r for r in notes_probe.note_items(out) if r[0] == "row"}
+    start = {r for r in notes_probe.note_items(base) if r[0] == "row"} ^ {
+        r for r in rows["none"] if r[0] == "row"
+    }
+    assert not start
+    missing = NOTE_ROWS.get(edit.id, set())
+    assert ours_rows ^ excel == missing
