@@ -88,6 +88,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   warnings.
 
 ### Deprecated
+- `ConditionalFormula.cell_is`'s operators in the file's spelling (`notEqual`, `greaterThan`,
+  `greaterThanOrEqual`, `lessThan`, `lessThanOrEqual`, `notBetween`): it now takes
+  `"not_equal"`, `"greater_than"`, `"greater_than_or_equal"`, `"less_than"`,
+  `"less_than_or_equal"` and `"not_between"` (with `"equal"` and `"between"`). The file's
+  spellings still work, with a `DeprecationWarning` naming the new one, and will be removed in
+  1.0. `ConditionalFormula.from_rule`, which takes a rule's attributes as the file stores them,
+  keeps the file's spellings without a warning, and a rule's `operator` reads as the file spells
+  it.
 - `recalc_on_load="always"` and `recalc_on_load="never"`, the earlier words for `"full"` and
   `"off"`: they still work, with a `DeprecationWarning` naming the new word, and will be removed
   in 1.0.

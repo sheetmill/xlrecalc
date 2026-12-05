@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import warnings
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import ExitStack
 from typing import Any
@@ -47,6 +48,13 @@ _OPERATORS: dict[str, Op] = {
     "lessThanOrEqual": "<=",
 }
 _RANGES = ("between", "notBetween")
+_SPELLED = {
+    "equal": "equal", "not_equal": "notEqual", "greater_than": "greaterThan",
+    "greater_than_or_equal": "greaterThanOrEqual", "less_than": "lessThan",
+    "less_than_or_equal": "lessThanOrEqual", "between": "between", "not_between": "notBetween",
+}  # fmt: skip
+""":meth:`ConditionalFormula.cell_is`'s operators, each with the file's spelling of it."""
+_DEPRECATED = {file: name for name, file in _SPELLED.items() if file != name}
 _FORMULA_TYPES = (
     "containsText", "notContainsText", "beginsWith", "endsWith",
     "containsBlanks", "notContainsBlanks", "containsErrors", "notContainsErrors",
@@ -163,7 +171,7 @@ class ConditionalFormula:
         self._error_applies = error_applies
         self._stop = False
         self.operator = operator
-        """A ``cellIs`` rule's operator, or ``None`` for an expression rule."""
+        """A ``cellIs`` rule's operator as the file spells it (``notEqual``), or ``None``."""
         self._own = (
             Formula.parse(self.anchor, sheet=formulas[0].sheet, origin=self.anchor)
             if operator
@@ -221,9 +229,11 @@ class ConditionalFormula:
         their two bounds in either order (4 and 2 is 2 and 4).
 
         Args:
-            operator: As the file stores it: ``equal``, ``notEqual``, ``greaterThan``,
-                ``greaterThanOrEqual``, ``lessThan``, ``lessThanOrEqual`` (one bound),
-                ``between``, ``notBetween`` (two).
+            operator: ``"equal"``, ``"not_equal"``, ``"greater_than"``,
+                ``"greater_than_or_equal"``, ``"less_than"``, ``"less_than_or_equal"`` (one
+                bound), ``"between"``, ``"not_between"`` (two). The file's spellings
+                (``notEqual``, ``greaterThan``...) are deprecated here and will be removed in
+                1.0; :meth:`from_rule` takes them, as the file stores them.
             formulas: The bounds' formulas, as :meth:`parse` takes one.
             sqref: The range, as :meth:`parse` takes it.
             sheet: As :meth:`parse` takes it.
@@ -235,6 +245,35 @@ class ConditionalFormula:
             ValueError: An operator not listed, or the wrong number of bounds for it.
             FormulaError: As :meth:`parse`.
         """
+        if operator in _DEPRECATED:
+            warnings.warn(
+                f"ConditionalFormula.cell_is({operator!r}) is deprecated and will be removed in "
+                f"1.0: use {_DEPRECATED[operator]!r} (from_rule takes the file's spelling)",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+        elif operator in _SPELLED:
+            operator = _SPELLED[operator]
+        else:
+            raise ValueError(f"not a cellIs operator: {operator!r}")
+        return cls._cell_is(
+            operator, formulas, sqref=sqref, sheet=sheet, quirks=quirks, platform=platform,
+            regional_settings=regional_settings,
+        )  # fmt: skip
+
+    @classmethod
+    def _cell_is(
+        cls,
+        operator: str,
+        formulas: Sequence[str],
+        *,
+        sqref: str,
+        sheet: str | None,
+        quirks: Quirks | None,
+        platform: str | xlformat.Platform | None,
+        regional_settings: xlformat.RegionalSettings | None,
+    ) -> ConditionalFormula:
+        """A ``cellIs`` rule from the operator as the file spells it."""
         count = 2 if operator in _RANGES else 1 if operator in _OPERATORS else 0
         if not count:
             raise ValueError(f"not a cellIs operator: {operator!r}")
@@ -294,8 +333,9 @@ class ConditionalFormula:
                 ``timePeriod``.
             sqref: The range, as :meth:`parse` takes it.
             text: The text attribute of a text type, as stored (Excel does not read it).
-            operator: ``cellIs``'s operator, as :meth:`cell_is` takes it (and the text types'
-                own, as stored, not read).
+            operator: ``cellIs``'s operator as the file stores it (``equal``, ``notEqual``,
+                ``greaterThan``, ``greaterThanOrEqual``, ``lessThan``, ``lessThanOrEqual``,
+                ``between``, ``notBetween``), and the text types' own, as stored, not read.
             time_period: ``timePeriod``'s period, one of those above.
             sheet: As :meth:`parse` takes it.
             quirks: As :meth:`parse` takes it.
@@ -309,7 +349,7 @@ class ConditionalFormula:
         """
         del text  # stored beside the formula; Excel follows the formula
         if rule_type == "cellIs":
-            return cls.cell_is(
+            return cls._cell_is(
                 operator or "", formulas, sqref=sqref, sheet=sheet, quirks=quirks,
                 platform=platform, regional_settings=regional_settings,
             )  # fmt: skip

@@ -16,6 +16,7 @@ fill and bold applied or not). What the capture settles, which the class holds:
 
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -51,8 +52,8 @@ def _names(case: Case) -> dict[str, Any]:
 def _rule(case: Case, rule: Rule) -> ConditionalFormula:
     sheet = SHEET_OF[case.name]
     if rule.kind == "cellIs":
-        return ConditionalFormula.cell_is(
-            rule.operator or "", rule.formulas, sqref=rule.sqref, sheet=sheet
+        return ConditionalFormula.from_rule(
+            "cellIs", rule.formulas, sqref=rule.sqref, sheet=sheet, operator=rule.operator
         )
     return ConditionalFormula.parse(rule.formulas[0], sqref=rule.sqref, sheet=sheet)
 
@@ -170,9 +171,36 @@ def test_what_the_class_refuses() -> None:
 def test_cell_is() -> None:
     """Excel's comparison against bounds evaluated at the cell; an error compares as no format."""
     values = {"A1": 1.0, "A2": 3.0, "A3": "x"}
-    rule = ConditionalFormula.cell_is("notBetween", ["4", "2"], sqref="A1:A4")
+    rule = ConditionalFormula.cell_is("not_between", ["4", "2"], sqref="A1:A4")
     assert [rule.applies(f"A{r}", values) for r in (1, 2, 3)] == [True, False, True]
-    greater = ConditionalFormula.cell_is("greaterThan", ["B1*0+2"], sqref="A1:A3")
+    greater = ConditionalFormula.cell_is("greater_than", ["B1*0+2"], sqref="A1:A3")
     assert [greater.applies(f"A{r}", values) for r in (1, 2, 3)] == [False, True, True]
     error = ConditionalFormula.cell_is("equal", ["NA()"], sqref="A1")
     assert error.applies("A1", values) is False
+
+
+@pytest.mark.parametrize(
+    ("name", "file"),
+    [("not_equal", "notEqual"), ("greater_than", "greaterThan"),
+     ("greater_than_or_equal", "greaterThanOrEqual"), ("less_than", "lessThan"),
+     ("less_than_or_equal", "lessThanOrEqual"), ("not_between", "notBetween")],
+)  # fmt: skip
+def test_cell_is_spells_its_operators_in_snake_case(name, file) -> None:
+    bounds = ["2", "4"] if "between" in name else ["2"]
+    values = {"A1": 1.0, "A2": 2.0, "A3": 3.0, "A4": 5.0}
+    rule = ConditionalFormula.cell_is(name, bounds, sqref="A1:A4")
+    with pytest.warns(DeprecationWarning, match=f"use '{name}'"):
+        old = ConditionalFormula.cell_is(file, bounds, sqref="A1:A4")
+    from_file = ConditionalFormula.from_rule("cellIs", bounds, sqref="A1:A4", operator=file)
+    expected = [rule.applies(c, resolver=values.get) for c in values]
+    assert [old.applies(c, resolver=values.get) for c in values] == expected
+    assert [from_file.applies(c, resolver=values.get) for c in values] == expected
+    assert rule.operator == old.operator == from_file.operator == file
+
+
+def test_from_rule_takes_the_files_spelling_without_a_warning() -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        ConditionalFormula.from_rule("cellIs", ["1"], sqref="A1", operator="greaterThan")
+    with pytest.raises(ValueError, match="not a cellIs operator"):
+        ConditionalFormula.cell_is("greater-than", ["1"], sqref="A1")

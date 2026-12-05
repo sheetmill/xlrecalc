@@ -74,7 +74,7 @@ def _entry_points(tmp_path: object, existing: bool = False) -> dict[str, object]
             "A1>1", sqref="A1", **k
         ),
         "ConditionalFormula.cell_is": lambda **k: xlrecalc.ConditionalFormula.cell_is(
-            "greaterThan", ["1"], sqref="A1", **k
+            "greater_than", ["1"], sqref="A1", **k
         ),
     }
 
