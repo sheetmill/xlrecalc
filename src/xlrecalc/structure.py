@@ -40,8 +40,8 @@ by part, in this order:
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the
 parts a deleted sheet or a removed table leaves behind, and the sheet-level elements
-:func:`edit_sheet` does not move yet (a sheet's own auto filter and sort state, page breaks,
-sparklines, ignored errors and the like).
+:func:`edit_sheet` does not move yet (a sheet's sort state, sparklines, ignored errors and the
+like).
 """
 
 from __future__ import annotations
@@ -250,7 +250,8 @@ class Refusal:
 
     ``code`` is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across
     part of the sheet, then ``legacy_array`` (through part of a legacy array formula),
-    ``off_grid`` (cells with content pushed past the last row or column), ``pivot_table``,
+    ``off_grid`` (cells with content pushed past the last row or column), ``auto_filter`` (cells
+    shifted through the sheet's auto filter), ``pivot_table``,
     ``table_header`` (rows deleted through a table's header but not the whole table) or ``table``
     (cells shifted through a table).
     """
@@ -325,7 +326,9 @@ def edit_sheet(
             (capture ``structure_rows``): a row the edit empties goes unless it has a height or
             style of its own, the dimension is the box of the cells left, a row cells shifted
             into takes the sheet's default descent, and a merge cut by shifted cells is
-            unmerged, its empty covered cells' records gone.
+            unmerged, its empty covered cells' records gone. On the edited sheet its own auto
+            filter, its filtered columns and its page breaks move too (capture
+            ``structure_sheet``).
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
     """
     return _structure.edit_sheet(xml, edit._edit, sheet=sheet, edited=edited, cells=cells)

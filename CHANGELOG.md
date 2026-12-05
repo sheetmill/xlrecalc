@@ -19,8 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes, their
   boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes` for the
   platform viewing the file), `edit_chart`, `edit_pivot_table` and `edit_pivot_cache` move drawings'
-  anchors, charts' series, pivot tables' places and pivot caches' sources. A sheet's own auto
-  filter, page breaks, sparklines and other sheet-level elements are not moved yet.
+  anchors, charts' series, pivot tables' places and pivot caches' sources. A sheet's sort state,
+  sparklines and other sheet-level elements are not moved yet.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
@@ -46,6 +46,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hyperlinks and drawing anchors, with the edits it refuses or silently skips. Structural edits
   are computed from it, references and a workbook's parts moved as Excel moves them
   (`xlrecalc.structure`, `tests/test_structure_edits.py`, `tests/test_structure.py`).
+- The `structure_sheet` capture (47 rows, Excel for Mac, with its Windows twin): a sheet's own
+  auto filter and page breaks under structural edits. `edit_sheet` now moves them as Excel does: the
+  filter's range as a reference, a filtered column's place in it, and each break with the line it
+  falls before (a deleted line's break goes); `refusal` refuses cells shifted through the filter
+  (`cells.auto_filter`), as Excel refuses them.
 - The `structure_rows` capture (161 rows, Excel for Mac, with its Windows twin): which rows and cell
   records a saved copy holds after a structural edit, and its dimension. `edit_sheet` now saves as
   Excel does there: a row the edit empties goes unless it has a height or style of its own, the

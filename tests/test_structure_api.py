@@ -408,3 +408,49 @@ def test_rows_and_records_after_an_edit_are_excels(platform, tmp_path):
             z.writestr(name, xml)
         ours = ["\t".join(r) for r in rows(out)]
         assert norm(ours) == norm(captured[e.id]), e.id
+
+
+def _sheet_capture(platform: str) -> dict[str, list[str]]:
+    folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
+    out: dict[str, list[str]] = {}
+    for line in (folder / "structure_sheet.tsv").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            edit, kind, *rest = line.split("\t")
+            out.setdefault(edit, []).append("\t".join([kind, *rest]))
+    return out
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+def test_the_sheets_filter_and_breaks_after_an_edit_are_excels(platform, tmp_path):
+    # Capture structure_sheet: the sheet's own auto filter, its filtered columns and its page
+    # breaks; cells shifted through the filter are refused. (Excel keeps no sort state openpyxl
+    # writes, so none is compared.)
+    pytest.importorskip("openpyxl")
+    from capture.structure_sheet_probe import EDITS, build, sheet_items
+
+    captured = _sheet_capture(platform)
+    base = tmp_path / "base.xlsx"
+    build(base)
+    with zipfile.ZipFile(base) as z:
+        name = "xl/worksheets/sheet1.xml"
+        xml = z.read(name).decode()
+    xml = re.sub(r"<sortState\b.*?</sortState>", "", xml, flags=re.S)
+    xml = xml.replace(' min="0"', "")
+    for e in EDITS:
+        result = next(r for r in captured[e.id] if r.startswith("result"))
+        edit = public(e.op, e.sheet, e.target) if e.op != "none" else None
+        if edit is not None and result.split("\t")[-1].startswith("refused"):
+            got = structure.refusal(edit, xml.encode())
+            assert got is not None, e.id
+            assert got.code == "cells.auto_filter"
+            continue
+        out_xml = xml.encode()
+        if edit is not None:
+            assert structure.refusal(edit, out_xml) is None, e.id
+            made, _cells = structure.effective_edit(edit, [])
+            out_xml = structure.edit_sheet(out_xml, made, sheet="S", edited=True)
+        out = tmp_path / f"{e.id}.xlsx"
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr(name, out_xml)
+        ours = ["\t".join(r) for r in sheet_items(out)]
+        assert sorted(ours) == sorted(r for r in captured[e.id] if not r.startswith("result"))

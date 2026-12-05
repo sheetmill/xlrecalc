@@ -1,0 +1,63 @@
+# suite: structure_sheet
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_sheet_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: ins_row_inside	insert_down	S	4:4	a row inserted inside the filter
+# edit: del_rows_break	delete_up	S	5:6	rows deleted through a row break
+# edit: ins_row_end	insert_down	S	13:13	a row inserted just past the filter
+# edit: ins_col_before	insert_right	S	A:A	a column inserted before the filter
+# edit: del_col_inside	delete_left	S	B:B	the filtered column deleted
+# edit: del_col_break	delete_left	S	C:C	a column deleted at a column break
+# edit: shift_down	insert_down	S	B3:B4	cells shifted down inside the filter
+# columns: edit, kind (auto_filter, filter_column, sort_state, sort_condition,
+#   row_break, column_break), sheet, key, value
+none	result	-	-	saved
+none	auto_filter	S	-	A1:D12
+none	filter_column	S	1	22 32
+none	row_break	S	5	min=- max=16383
+none	row_break	S	8	min=- max=16383
+none	column_break	S	2	min=- max=16383
+none	column_break	S	4	min=- max=16383
+ins_row_inside	result	-	-	saved
+ins_row_inside	auto_filter	S	-	A1:D13
+ins_row_inside	filter_column	S	1	22 32
+ins_row_inside	row_break	S	6	min=- max=16383
+ins_row_inside	row_break	S	9	min=- max=16383
+ins_row_inside	column_break	S	2	min=- max=16383
+ins_row_inside	column_break	S	4	min=- max=16383
+del_rows_break	result	-	-	saved
+del_rows_break	auto_filter	S	-	A1:D10
+del_rows_break	filter_column	S	1	22 32
+del_rows_break	row_break	S	6	min=- max=16383
+del_rows_break	column_break	S	2	min=- max=16383
+del_rows_break	column_break	S	4	min=- max=16383
+ins_row_end	result	-	-	saved
+ins_row_end	auto_filter	S	-	A1:D12
+ins_row_end	filter_column	S	1	22 32
+ins_row_end	row_break	S	5	min=- max=16383
+ins_row_end	row_break	S	8	min=- max=16383
+ins_row_end	column_break	S	2	min=- max=16383
+ins_row_end	column_break	S	4	min=- max=16383
+ins_col_before	result	-	-	saved
+ins_col_before	auto_filter	S	-	B1:E12
+ins_col_before	filter_column	S	1	22 32
+ins_col_before	row_break	S	5	min=- max=16383
+ins_col_before	row_break	S	8	min=- max=16383
+ins_col_before	column_break	S	3	min=- max=16383
+ins_col_before	column_break	S	5	min=- max=16383
+del_col_inside	result	-	-	saved
+del_col_inside	auto_filter	S	-	A1:C12
+del_col_inside	row_break	S	5	min=- max=16383
+del_col_inside	row_break	S	8	min=- max=16383
+del_col_inside	column_break	S	1	min=- max=16383
+del_col_inside	column_break	S	3	min=- max=16383
+del_col_break	result	-	-	saved
+del_col_break	auto_filter	S	-	A1:C12
+del_col_break	filter_column	S	1	22 32
+del_col_break	row_break	S	5	min=- max=16383
+del_col_break	row_break	S	8	min=- max=16383
+del_col_break	column_break	S	3	min=- max=16383
+shift_down	result	-	-	refused -50 Microsoft Excel got an error: Parameter error.

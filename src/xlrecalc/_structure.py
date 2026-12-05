@@ -150,8 +150,8 @@ def refusal(
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
     The code is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across a
-    span, then ``pivot_table``, ``table`` (cells shifted through a table), ``table_header``,
-    ``legacy_array`` or ``off_grid``.
+    span, then ``pivot_table``, ``table`` (cells shifted through a table), ``auto_filter`` (cells
+    shifted through the sheet's auto filter), ``table_header``, ``legacy_array`` or ``off_grid``.
 
     ``tables`` are the sheet's table parts and ``pivots`` its pivot tables' parts. Captured: an
     insertion through a legacy array (not at its first row or column), through a pivot table, or
@@ -175,6 +175,17 @@ def refusal(
         through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
         if through and not (edit.count < 0 and edit.at <= lo and hi <= end):
             return f"{lines}.pivot_table", f"an edit through the pivot table at {place}"
+    sheet_text = sheet_xml.decode("utf-8")
+    sheet_filter = re.search(r'<autoFilter\b[^>]*?\bref="([^"]*)"', sheet_text)
+    if edit.span is not None and sheet_filter is not None and ":" in sheet_filter.group(1):
+        (r1, c1), (r2, c2) = (_pos(x) for x in sheet_filter.group(1).split(":"))
+        lo, hi = (c1, c2) if rows else (r1, r2)
+        if not (edit.span[1] < lo or hi < edit.span[0]) and edit.at <= (r2 if rows else c2):
+            # capture structure_sheet: cells shifted down inside the filter, refused
+            return (
+                f"{lines}.auto_filter",
+                f"cells shifted through the auto filter at {sheet_filter.group(1)}",
+            )
     for part in tables:
         t = _table(part.decode("utf-8"))
         end = edit.at - edit.count - 1
@@ -400,6 +411,9 @@ def edit_sheet(
 
     xml = re.sub(r"<hyperlink\b([^>]*?)\s*/>", hyperlink, xml)
     xml = re.sub(r"<hyperlinks>\s*</hyperlinks>", "", xml)
+    if renumber:
+        xml = _sheet_filter(xml, edit, sheet)
+        xml = _breaks(xml, edit)
     if renumber and edit.kind == "columns":
 
         def col(m: re.Match[str]) -> str:
@@ -449,6 +463,62 @@ def _regather(xml: str) -> str:
 
 _HELD = re.compile(r"<(?:v|f|is)\b")
 """What makes a cell record hold something: a value, a formula or inline text."""
+
+
+def _sheet_filter(xml: str, edit: Edit, sheet: str) -> str:
+    """The sheet's own auto filter after whole rows or columns move (capture ``structure_sheet``).
+
+    Its range moves as a reference (rows inserted inside grow it, just past its end not); a
+    filtered column's ``colId``, its place in the range, follows the columns inserted or deleted
+    before it in the range, and a deleted filtered column's ``filterColumn`` goes.
+    """
+    found = re.search(r'<autoFilter\b[^>]*?\bref="([^"]*)"[^>]*?(/>|>.*?</autoFilter>)', xml, re.S)
+    if found is None or ":" not in found.group(1):
+        return xml
+    whole = found.group(0)
+    new = _area(found.group(1), edit, sheet)
+    if new is None:
+        return xml[: found.start()] + xml[found.end() :]  # not captured: the filter wholly deleted
+    text = whole.replace(f'ref="{found.group(1)}"', f'ref="{new}"', 1)
+    if edit.kind == "columns":
+        first = _pos(found.group(1).split(":")[0])[1]
+
+        def column(m: re.Match[str]) -> str:
+            col = point(edit.at, edit.count, MAX_COL, first + int(_attr(m.group(1), "colId") or 0))
+            start = _pos(new.split(":")[0])[1]
+            if col is None:
+                return ""
+            return m.group(0).replace(
+                f'colId="{_attr(m.group(1), "colId")}"', f'colId="{col - start}"', 1
+            )
+
+        text = re.sub(r"<filterColumn\b([^>]*?)(/>|>.*?</filterColumn>)", column, text, flags=re.S)
+    return xml[: found.start()] + text + xml[found.end() :]
+
+
+def _breaks(xml: str, edit: Edit) -> str:
+    """Page breaks after whole rows or columns move (capture ``structure_sheet``).
+
+    A break's ``id`` is the line it falls before, counted from 0: it moves with the lines before
+    it, and goes with a deleted line it falls before.
+    """
+    tag = "rowBreaks" if edit.kind == "rows" else "colBreaks"
+    block = re.search(rf"<{tag}\b([^>]*)>(.*?)</{tag}>", xml, re.S)
+    if block is None:
+        return xml
+    last = MAX_ROW if edit.kind == "rows" else MAX_COL
+    kept = []
+    for b in re.finditer(r"<brk\b([^>]*?)/>", block.group(2)):
+        line = point(edit.at, edit.count, last, int(_attr(b.group(1), "id") or 0) + 1)
+        if line is not None:
+            kept.append(f"<brk{_set_attr(b.group(1), 'id', str(line - 1))}/>")
+    if not kept:
+        return xml[: block.start()] + xml[block.end() :]
+    attrs = block.group(1)
+    for name in ("count", "manualBreakCount"):
+        if _attr(attrs, name) is not None:
+            attrs = _set_attr(attrs, name, str(len(kept)))
+    return xml[: block.start()] + f"<{tag}{attrs}>{''.join(kept)}</{tag}>" + xml[block.end() :]
 
 
 def _plain(attrs: str) -> bool:
