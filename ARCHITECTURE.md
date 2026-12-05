@@ -311,7 +311,10 @@ argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and 
   and `#CALC!`, a tab between tokens, `SUM( )`, and a call with a number of arguments its
   function does not take (`ABS(1,1)`, `IFS` with an odd count), so `set_formula` refuses them
   too (`FormulaError`); it keeps leading whitespace, a tab inside a string literal, and the
-  rest. The counts are the registry's, but for four functions whose formula bar takes other
+  rest. It makes no correction, one departure from the formula bar: a formula Excel would
+  complete or offer to correct is refused, including `=SUM(A1:A3`, whose closing parenthesis
+  Excel's formula bar adds without asking. A caller would not see a correction unless reading
+  the formula back, and Excel's rules for them would have to be reproduced. The counts are the registry's, but for four functions whose formula bar takes other
   counts than a file's formula is evaluated with (`IF` and `ACCRINTM` need one more, `BYCOL` and
   `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a number where
   `COUNTIF` wants a range), and calls of functions the registry lacks, are not refused here.

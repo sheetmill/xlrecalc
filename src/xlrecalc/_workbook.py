@@ -360,10 +360,14 @@ class Workbook:
         The formula's dependents and the cell are evaluated when a value is next read, or at
         :meth:`recalculate` or :meth:`save`.
 
+        No correction is made: a formula Excel would complete or offer to correct is refused,
+        ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking.
+
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
                 not well formed, a tab, ``SUM( )``, a call with a number of arguments its
-                function does not take, the error literals ``#SPILL!`` and ``#CALC!``).
+                function does not take, the error literals ``#SPILL!`` and ``#CALC!``), or one
+                it would correct; nothing is changed.
             ValueError: The cell is part of an array formula or a data table.
         """
         self._engine.load_all()  # where cached values stand, dependents may be on any sheet
@@ -659,6 +663,8 @@ def file_formula(text: str, *, dynamic: bool = True) -> str:
             well formed, a tab, an argument list of spaces (``SUM( )``), a call with a number
             of arguments its function does not take (``ABS(1,1)``, ``IFS`` with an odd count),
             or the error literals ``#SPILL!`` and ``#CALC!``, which Excel refuses in a file.
+            No correction is made: a formula Excel would complete or offer to correct is
+            refused, ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking.
     """
     stored = _file_formula(text, dynamic)
     try:

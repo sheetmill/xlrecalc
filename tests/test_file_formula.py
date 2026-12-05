@@ -172,6 +172,25 @@ def test_a_call_with_a_count_excel_takes_is_not_refused(text):
     xlrecalc.file_formula(text)
 
 
+@pytest.mark.parametrize(
+    "text",
+    ["=SUM(A1:A3", "=-SUM(A1", "=IF(A1,", "=SUM(A1,MAX(B1", "=(1+2", '="abc', "={1,2", "=1+",
+     "=SUM(A1:A3))"],
+)  # fmt: skip
+def test_no_correction_is_made(text):
+    # A formula Excel would complete (=SUM(A1:A3, closed without asking) or offer to correct
+    # is refused, and a workbook keeps what the cell held
+    from tests.xlsx_files import package
+
+    with pytest.raises(xlrecalc.FormulaError):
+        xlrecalc.file_formula(text)
+    book = xlrecalc.load(io.BytesIO(package('<row r="1"><c r="A1"><v>1</v></c></row>')))
+    with pytest.raises(xlrecalc.FormulaError):
+        book.set_formula("B1", text)
+    assert book.formula("Data!B1") is None
+    assert book.value("Data!B1") is None
+
+
 def _marker_rows() -> list[tuple[str, str, str | None]]:
     out = []
     text = (CAPTURES / "marker_typed.tsv").read_text(encoding="utf-8")
