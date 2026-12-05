@@ -1,6 +1,6 @@
 """``Workbook.mark_changed``: cells another writer changed in the file read.
 
-The files here are as an editor leaves them: a cell's content changed in the file, the cached
+The files here are as another writer leaves them: a cell's content changed in the file, the cached
 values of the formulas that read it still the old ones. They are loaded trusting every cached
 value (``recalc_on_load="off"``), so nothing but ``mark_changed`` makes a value stale.
 """

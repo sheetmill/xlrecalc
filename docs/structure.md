@@ -2,7 +2,7 @@
 
 `xlrecalc.structure` makes structural edits as Excel makes them, on a workbook's parts: inserting
 and deleting rows and columns (whole, or cells shifted across part of a sheet), renaming and
-deleting sheets. It is for an editor that reads and writes a workbook's parts itself: each
+deleting sheets. It is for a program that reads and writes a workbook's parts itself: each
 function takes a part's XML and returns its new XML, and nothing here opens or writes a file.
 
 ```python

@@ -235,7 +235,7 @@ def details(path: Path) -> list[tuple[str, str, str, str]]:
                 if int(c.group(2)) > 25:
                     continue
                 kind = _attrs(c.group(3)).get("t", "n")
-                if kind == "inlineStr":  # an editor's; Excel writes shared strings
+                if kind == "inlineStr":  # another writer's; Excel writes shared strings
                     inline = "".join(re.findall(r"<t\b[^>]*>(.*?)</t>", c.group(4) or "", re.S))
                     rows.append(("value", name, c.group(1) + c.group(2), f"s:{_unescape(inline)}"))
                     continue

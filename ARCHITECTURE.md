@@ -50,7 +50,7 @@ Excel's results are captured for the tests. Measured numbers are in `bench/resul
 - Localized function names or separators: English names, `,` between arguments, `.` as the
   decimal point; locale-dependent parsing and formatting follow en-US.
 - Structural editing of a loaded `Workbook` (inserting rows or columns, moving ranges). The
-  package computes structural edits on a workbook's parts, as Excel makes them, for an editor
+  package computes structural edits on a workbook's parts, as Excel makes them, for a program
   that writes the parts itself (`xlrecalc.structure`, over `_grammar/_mover.py` and
   `_structure.py`); the model keeps change tracking (§9.2) and formulas that print back to their
   exact text (§5.2), so references can be rewritten.
@@ -262,7 +262,7 @@ back exactly, and every node of the syntax tree keeps its tokens, so printing th
 joining them: `parse(text).text() == text` for every formula (tests over a corpus written for
 this project, over formulas as Excel saved them, and over every formula of the benchmark
 workbooks). A reference rewrite changes only the reference token and leaves the rest of the
-text as it was, which is what a later editor needs to move ranges.
+text as it was, which is what moving ranges later needs.
 
 The parser is a precedence climber with Excel's precedence, tightest first: the spill operator
 `#`, range `:`, `@`, intersection (a space between two references), negation, `%`, `^`, `*` and
@@ -1455,7 +1455,7 @@ writer consumes; formula results need none, as above. A file Excel saved, with s
 and a calculation chain, given edits of every kind, opens in Excel and recalculates to the
 values written (`tests/test_excel_live.py`). Inserting or deleting rows and columns is not done
 through this API (structural edits are computed on a workbook's parts, `xlrecalc.structure`, for
-an editor to write); styles are not in scope.
+a caller to write); styles are not in scope.
 
 ### 9.3 Working with openpyxl
 
@@ -1597,7 +1597,7 @@ src/xlrecalc/
   structure.py     the public structural edits: `Edit` and its constructors, the refusal, the
                    edit as made on a sheet with tables, a formula, sheet, workbook and table
                    part moved; imports only the standard library, the grammar and _structure
-  _structure.py    a structural edit applied to a workbook's parts, for an editor to write:
+  _structure.py    a structural edit applied to a workbook's parts, for a caller to write:
                    renumbering (cells shifted across a span too), shared and array formulas,
                    names, rules, tables, drawing anchors, chart series, notes and threaded
                    comments, pivot caches' sources and pivot tables' places, refusals;

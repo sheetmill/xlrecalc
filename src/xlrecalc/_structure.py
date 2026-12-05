@@ -1,9 +1,9 @@
 """A structural edit applied to a sheet's XML and the workbook's, as Excel applies it.
 
-Internal: the layer an editor builds on (capture ``structure_edits``). Each function takes a
-part's bytes and returns its new bytes; nothing here opens or writes a package, so an editor
-writes the parts through its own part layer. Text outside what an edit changes is kept byte for
-byte.
+Internal: the layer under ``xlrecalc.structure`` (capture ``structure_edits``). Each function
+takes a part's bytes and returns its new bytes; nothing here opens or writes a package, so the
+caller writes the parts through its own part layer. Text outside what an edit changes is kept
+byte for byte.
 
 - :func:`refusal`: why Excel would not make an edit on a sheet (an insertion through a legacy
   array or pushing cells off the grid), or why it would silently make none (a deletion through
@@ -31,7 +31,7 @@ byte.
   :class:`Sizes`: a sheet's row heights and column widths on one platform, by which
   :func:`edit_drawing` places a ``oneCell`` anchor.
 
-Not here (the editor's later layers): the parts a deleted sheet or a removed table leaves; pivot
+Not here (the caller's to do): the parts a deleted sheet or a removed table leaves; pivot
 caches' records, which Excel refreshes.
 """
 

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`xlrecalc.structure`**: structural edits as Excel makes them, on a workbook's parts, bytes in
-  and bytes out, for an editor that writes the parts itself. An `Edit` is made by
+  and bytes out, for a program that writes the parts itself. An `Edit` is made by
   `Edit.insert_rows(sheet, at, count=1, span=None)`, `delete_rows`, `insert_columns`,
   `delete_columns` (`span` for cells shifted across part of the sheet), `Edit.rename_sheet(sheet,
   new)` and `Edit.delete_sheet(sheet, order)`; `refusal` says why Excel makes no such edit on a
@@ -27,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`Workbook.cached_updates()`** and **`CachedUpdates`**: what `Workbook.save` would write
   besides the parts it copies (the cells to write, each formula cell's cached value, the cells
   array formulas fill, the cells to mark for Excel's recalculation), in `xlio`'s public types,
-  for an editor that writes the file itself. Written through `xlio.patch` they give the file
+  for a program that writes the file itself. Written through `xlio.patch` they give the file
   `save` gives, part by part; where a cell written is a shared formula's master whose group
   keeps other members, `xlio.patch` also needs a `translate` function, which is not public yet.
 - Windows twins of the `formula_bar` and `formula_bar_ranges` captures (3,758 and 408 rows,

@@ -1,6 +1,6 @@
 """Structural edits as Excel makes them, on a workbook's parts: bytes in, bytes out.
 
-Inserting or deleting rows or columns, renaming or deleting a sheet: an editor that writes a
+Inserting or deleting rows or columns, renaming or deleting a sheet: a program that writes a
 workbook's parts itself asks this module for each part's new bytes. Nothing here opens, reads or
 writes a package; each function takes a part's XML as stored (UTF-8 bytes) and returns its new
 XML, keeping byte for byte the text the edit does not change. References move as Excel moves
@@ -19,15 +19,15 @@ by part, in this order:
 3. For every worksheet part: ``edit_sheet(xml, made, sheet=name, edited=name == edited_sheet,
    cells=cells if edited else None)``. Formulas move on every sheet, cells only on the edited
    one. When a sheet is deleted, drop its part instead (with its relationship, content type and
-   the parts only it uses: the editor's to do).
+   the parts only it uses: the caller's to do).
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
 5. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed.
 6. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
-:func:`move` moves one formula's references, for a formula an editor holds outside these parts.
+:func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
-Not edited by this module yet (an editor keeps them as they are, or edits them itself):
+Not edited by this module yet (the caller keeps them as they are, or edits them itself):
 drawings (the anchors of pictures, shapes and charts on the edited sheet), charts' series
 references (a renamed or deleted sheet in a series, rows or columns moved under it), notes and
 their shapes, threaded comments, pivot tables' places and pivot caches' sources, and the parts a

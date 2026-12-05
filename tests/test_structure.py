@@ -1,7 +1,7 @@
 """A structural edit applied to a workbook's parts (``xlrecalc._structure``) against Excel's copies.
 
 The capture's base workbook (``capture/structure_probe.py``'s ``build``) is edited part by part,
-written as a plain zip (an editor writes the parts through its part layer), and read back with the
+written as a plain zip (a program writes the parts through its part layer), and read back with the
 probe's own ``record``. Each kind (formulas with ``t``, ``ref`` and ``si``, merges, hyperlinks,
 defined names) must equal what Excel saved for the same edit, for every item whose starting value is
 Excel's unedited save's (``none``): the base is openpyxl's, which writes a few items as Excel does
@@ -70,9 +70,9 @@ def _drop_table(parts: dict[str, bytes], sheet_part: str, table_part: str) -> No
 
 
 def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> None:
-    """``source`` with ``edit`` made, written to ``target``: the editor's glue, here a plain zip.
+    """``source`` with ``edit`` made, written to ``target``: the caller's glue, here a plain zip.
 
-    The parts are rewritten by ``xlrecalc._structure`` and written with :mod:`zipfile`; an editor
+    The parts are rewritten by ``xlrecalc._structure`` and written with :mod:`zipfile`; a program
     writes them through its part layer instead (xlio's, which keeps every other part's stored
     bytes). Committed code uses only xlio's public names (``tests/test_io_boundary.py``). The
     edited sheet's tables decide the edit as made (``effective_edit``); its tables, drawing and

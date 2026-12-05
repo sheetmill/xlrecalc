@@ -337,7 +337,7 @@ class Workbook:
     def mark_changed(self, cells: str | CellRef | Iterable[str | CellRef]) -> None:
         """Cells another writer changed in the file this workbook was read from.
 
-        For an editor that writes cells itself and hands the edited file to xlrecalc: the cells
+        For a program that writes cells itself and hands the edited file to xlrecalc: the cells
         hold their new content in the file read (a value, a formula, or nothing), so their
         dependents' cached values are out of date, and a formula among them is evaluated rather
         than trusted. Each is addressed as :meth:`set` addresses a cell; one cell or several.
@@ -425,7 +425,7 @@ class Workbook:
         Computes first, as a save does (with iterative calculation on, the save's run of a loop
         included), then returns the cells to write, each formula cell's cached value, the cells
         array formulas fill and the cells to mark for Excel's recalculation, in ``xlio``'s public
-        types. An editor that writes the file itself, with :meth:`mark_changed` for the cells it
+        types. A program that writes the file itself, with :meth:`mark_changed` for the cells it
         changed, writes these instead of calling :meth:`save`; ``xlio.patch`` with them writes
         what :meth:`save` writes. Where a cell written is a shared formula's master whose group
         keeps other members, ``xlio.patch`` also needs its ``translate`` argument (moving a

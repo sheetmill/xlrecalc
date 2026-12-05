@@ -2,7 +2,7 @@
 
 For every edit Excel made, each tagged formula of the unedited base, moved by the mover, is the
 text Excel saved, and so is each defined name's. Excel refuses four edits and silently skips two
-(``tests/test_structure_edits.py``); whether an edit may be made is the editor's decision, not the
+(``tests/test_structure_edits.py``); whether an edit may be made is the caller's decision, not the
 mover's, so those are left out here.
 """
 
