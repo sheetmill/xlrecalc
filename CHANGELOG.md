@@ -61,6 +61,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`structure.edit_sheet`** moves a sheet's own sort state: its range and its conditions as
   references, and deleting a sorted column removes it (capture `structure_sort`, a sort Excel makes,
   both platforms).
+- **`structure.refusal(..., threaded_comments=, drawing=)`**: a copy or move Excel makes whose new
+  parts `structure` does not write is refused with a `copy.` code, the caller's to make:
+  `copy.table` (a copied block holding a table, or a copied sheet with tables), `copy.table_growth`
+  (a paste onto or beside a table, which Excel grows), `copy.pivot_table`, `copy.threaded_comments`,
+  `copy.hyperlink` and `copy.drawing` (a thread copied, or a thread, linked hyperlink or drawing
+  going to another sheet) and `copy.conditional_format` (a rule left reading another sheet, which
+  Excel writes in its x14 form). `edit_threaded_comments` and `edit_sheet` raise no `ValueError` for
+  these.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a

@@ -152,6 +152,8 @@ def refusal(
     *,
     destination: bytes | None = None,
     destination_tables: Sequence[bytes] = (),
+    threaded_comments: bytes | None = None,
+    drawing: bytes | None = None,
 ) -> tuple[str, str] | None:
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
@@ -168,7 +170,15 @@ def refusal(
     refused here.
     """
     if edit.kind in ("copy", "move"):
-        return _paste_refusal(edit, sheet_xml, destination)
+        return _paste_refusal(edit, sheet_xml, destination) or _paste_gap(
+            edit, sheet_xml, tables, destination, destination_tables, threaded_comments, drawing
+        )
+    if edit.kind == "copy_sheet":
+        if tables:
+            return "copy.table", "the sheet's tables are copied as new parts, not written here"
+        if pivots:
+            return "copy.pivot_table", "the sheet's pivot tables are not copied here"
+        return None
     if edit.kind not in ("rows", "columns"):
         return None
     rows = edit.kind == "rows"
@@ -1722,10 +1732,7 @@ def _paste_links(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
             ref = _attr(attrs, "ref")
             if ref and _within(_area_box(ref), box):
                 if _attr(attrs, "r:id") is not None and not is_source:
-                    raise ValueError(
-                        "a hyperlink to a file or address goes to another sheet with its "
-                        "relationship, which this function does not write"
-                    )
+                    continue  # refused (copy.hyperlink): its relationship is not written here
                 taken.append(attrs)
 
     def keep(attrs: str) -> bool:
@@ -2214,7 +2221,7 @@ def _paste_threads(xml_bytes: bytes, edit: Edit) -> bytes:
         r, c = _pos(m.group(3))
         if edit.kind == "move" and inside(box, r, c):
             if not same:
-                raise ValueError("threaded comments moved to another sheet are not written here")
+                return m.group(0)  # refused (copy.threaded_comments): left as it is
             return m.group(0).replace(m.group(2), f'ref="{_letters(c + dc)}{r + dr}"', 1)
         if same and inside(target, r, c):
             return ""
@@ -2446,3 +2453,73 @@ def _sort_state(xml: str, edit: Edit, sheet: str) -> str:
     if ref and new is not None:
         body = body.replace(f'ref="{ref}"', f'ref="{new}"', 1)
     return xml[:start] + body + xml[end:]
+
+
+def _paste_gap(
+    edit: Edit,
+    sheet_xml: bytes,
+    tables: Sequence[bytes],
+    destination: bytes | None,
+    destination_tables: Sequence[bytes],
+    threaded_comments: bytes | None,
+    drawing: bytes | None,
+) -> tuple[str, str] | None:
+    """A copy or move Excel makes whose new parts this module does not write (codes ``copy.``).
+
+    The caller makes these itself, or not at all: a table a copied block holds (Excel makes a new
+    one) or a paste onto or beside a table (Excel grows it); a threaded comment copied, or moved
+    to another sheet; a hyperlink to a file or address, or a drawing anchored in the block, going
+    to another sheet (a drawing copied too); a conditional format left naming another sheet,
+    which Excel writes in its x14 form.
+    """
+    assert edit.box is not None
+    box, target = edit.box, edit.target
+    same = _same(edit.sheet, edit.to_sheet)
+    for part in tables:
+        t = _table(part.decode("utf-8"))
+        if edit.kind == "copy" and _within((t.r1, t.c1, t.r2, t.c2), box):
+            return "copy.table", f"the copied cells hold the table {t.name}, a new part to make"
+    for part in destination_tables if destination is not None else tables:
+        t = _table(part.decode("utf-8"))
+        b = (t.r1, t.c1, t.r2, t.c2)
+        if edit.kind == "move" and same and _within(b, box):
+            continue  # the table moves whole
+        grown = (b[0], b[1], b[2] + 1, b[3] + 1)  # its cells, the row below and column after
+        if _meets(grown, target):
+            return "copy.table_growth", f"the target meets the table {t.name}, which Excel grows"
+    if threaded_comments is not None and (edit.kind == "copy" or not same):
+        for ref in re.findall(
+            r'<(?:\w+:)?threadedComment\b[^>]*?\bref="([A-Z]+\d+)"', threaded_comments.decode()
+        ):
+            if inside(box, *_pos(ref)):
+                return "copy.threaded_comments", f"the thread on {ref} is not copied or moved here"
+    source = sheet_xml.decode("utf-8")
+    if not same:
+        for attrs in re.findall(r"<hyperlink\b([^>]*?)\s*/>", source):
+            ref = _attr(attrs, "ref")
+            if ref and _attr(attrs, "r:id") is not None and _meets(_area_box(ref), box):
+                return (
+                    "copy.hyperlink",
+                    f"the link at {ref} needs a relationship on the other sheet",
+                )
+    if drawing is not None and (edit.kind == "copy" or not same):
+        for m in _ANCHOR.finditer(drawing.decode("utf-8")):
+            if m.group(2) == "absoluteAnchor" or _attr(m.group(3), "editAs") == "absolute":
+                continue
+            start = re.search(
+                r"<((?:\w+:)?)from>.*?<\1col>(\d+)<.*?<\1row>(\d+)<", m.group(4), re.S
+            )
+            if start and inside(box, int(start.group(3)) + 1, int(start.group(2)) + 1):
+                return (
+                    "copy.drawing",
+                    "a drawing anchored in the cells goes with them as a new part",
+                )
+    if edit.kind == "move" and not same:
+        for m in re.finditer(_FORMULA, source, re.S):
+            text = _unescape(m.group(3))
+            if move(text, edit, host=edit.sheet, legacy=False, absolute_only=True) != text:
+                return (
+                    "copy.conditional_format",
+                    "a rule or validation left reading the other sheet, which Excel writes as x14",
+                )
+    return None

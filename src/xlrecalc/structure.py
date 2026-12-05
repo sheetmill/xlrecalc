@@ -14,7 +14,8 @@ by part, in this order:
 1. ``reason = refusal(edit, sheet_xml, tables, pivots)``, with the edited sheet's XML, its table
    parts and its pivot tables' parts. A :class:`Refusal` (its ``code`` and message) means
    Excel refuses the edit or makes none: change nothing. Renaming or deleting a sheet is never
-   refused here. For a copy or move to another sheet, pass that sheet's XML as ``destination``.
+   refused here. For a copy or move to another sheet, pass that sheet's XML as ``destination``;
+   for a copy or move, the source sheet's threaded comments and drawing parts, if it has them.
 2. ``made, cells = effective_edit(edit, tables)``, with the edited sheet's table parts (for a
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
@@ -45,10 +46,10 @@ by part, in this order:
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the parts a
 deleted sheet or a removed table leaves behind, and the sheet-level elements :func:`edit_sheet` does
-not move yet (a sheet's custom sheet views, OLE objects' and controls' anchors). Of a copy or move:
-the new box Excel lays out for a copied note, the table a whole table copied makes and the growth of
-a table a paste lands beside, the x14 form Excel gives a conditional format left naming another
-sheet, threaded comments copied or moved to another sheet, and drawings moved to another sheet.
+not move yet (a sheet's custom sheet views, OLE objects' and controls' anchors). A copy or move
+whose new parts this module does not write is refused with a ``copy.`` code (:class:`Refusal`): a
+listed gap, the caller's to make; the new box Excel lays out for a copied note is not reproduced
+yet.
 """
 
 from __future__ import annotations
@@ -371,7 +372,14 @@ class Refusal:
     ``table_header`` (rows deleted through a table's header but not the whole table) or ``table``
     (cells shifted through a table). A copy's or move's is ``range.`` then ``merged`` (a copy
     onto part of a merge), ``legacy_array`` (onto, or moving, part of a legacy array) or
-    ``off_grid`` (a target past the grid).
+    ``off_grid`` (a target past the grid). ``copy.`` codes mark a copy or move Excel makes whose
+    new parts this module does not write (a gap, not a departure from Excel: the caller makes
+    them, or refuses): ``copy.table`` (a copied block holding a table, or a copied sheet with
+    tables), ``copy.table_growth`` (a paste onto or beside a table, which Excel grows),
+    ``copy.pivot_table`` (a copied sheet with pivot tables), ``copy.threaded_comments``,
+    ``copy.hyperlink`` and ``copy.drawing`` (a thread copied, or a thread, linked hyperlink or
+    drawing going to another sheet) and ``copy.conditional_format`` (a rule left reading
+    another sheet, which Excel writes in its x14 form).
     """
 
     code: str
@@ -390,6 +398,8 @@ def refusal(
     *,
     destination: bytes | None = None,
     destination_tables: Sequence[bytes] = (),
+    threaded_comments: bytes | None = None,
+    drawing: bytes | None = None,
 ) -> Refusal | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
@@ -400,6 +410,8 @@ def refusal(
         pivots: The sheet's pivot tables' parts.
         destination: For a copy or move to another sheet, that sheet's XML.
         destination_tables: That sheet's table parts.
+        threaded_comments: For a copy or move, the source sheet's threaded comments part.
+        drawing: For a copy or move, the source sheet's drawing part.
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of
@@ -414,6 +426,8 @@ def refusal(
         pivots,
         destination=destination,
         destination_tables=destination_tables,
+        threaded_comments=threaded_comments,
+        drawing=drawing,
     )
     return None if got is None else Refusal(*got)
 
@@ -550,11 +564,12 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = 
     :func:`edit_notes` and :func:`edit_note_shapes`.
 
     Cells moved on their sheet take their threads along; a thread on a cell written over goes.
-    A copy copies no thread yet, and threads moved to another sheet are not written here
-    (``source`` given, or a thread in the block of a move to another sheet: a ``ValueError``).
+    Threads copied, or moved to another sheet, are not written here: :func:`refusal` refuses
+    such an edit (``copy.threaded_comments``) when given the threaded comments part; with
+    ``source``, the part is returned as it is.
     """
     if source is not None:
-        raise ValueError("threaded comments moved or copied to another sheet are not written here")
+        return xml
     return _structure.edit_threaded_comments(xml, edit._edit)
 
 

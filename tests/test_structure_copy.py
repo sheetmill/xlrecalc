@@ -133,6 +133,12 @@ NOT_REPRODUCED = {
     ("m_spill", ("formula", "dyn")),
     *(("m_spill", ("cell", "S", f"Z{r}")) for r in range(6, 11)),
 }
+# Copies and moves Excel makes whose new parts this module does not write: refused with a code
+GAPS = {
+    "c_table": "copy.table",
+    "c_over_table": "copy.table_growth",
+    "m_to_sheet": "copy.conditional_format",
+}
 # Items of another sheet's notes part, which the test's glue does not create
 GLUE = {("m_to_sheet", ("note", "U", "C7")), ("m_to_sheet", ("note_vml", "U", "6,2"))}
 
@@ -186,10 +192,27 @@ def test_refusals_are_excels(platform, edit, bases):
     from tests.test_structure import _sheet_parts
 
     made = to_edit(edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
+    from capture.structure_probe import _rels
+
     base = bases[platform]
     parts = _sheet_parts(base)
     with zipfile.ZipFile(base) as z:
-        got = refusal(made, z.read(parts[edit.sheet]), destination=z.read(parts[edit.to_sheet]))
+        every = {n: z.read(n) for n in z.namelist()}
+    related = _rels(every, parts[edit.sheet]).values()
+    tables = [every[r] for r in related if "/tables/" in r]
+    drawing = next((every[r] for r in related if re.search(r"/drawing\d+\.xml$", r)), None)
+    other = parts[edit.to_sheet] != parts[edit.sheet]
+    got = refusal(
+        made,
+        every[parts[edit.sheet]],
+        tables,
+        destination=every[parts[edit.to_sheet]] if other else None,
+        drawing=drawing,
+    )
+    if edit.id in GAPS:  # Excel makes it; its new parts are the caller's
+        assert got is not None
+        assert got[0] == GAPS[edit.id]
+        return
     rows = ROWS[platform]
     result = rows[edit.id][0][3].split()[0]
     unchanged = {r for r in rows[edit.id] if r[0] != "result"} == {
@@ -311,3 +334,26 @@ def test_a_copied_sheets_charts_read_the_copy(platform, bases):
     excel = {r[3] for r in ROWS[platform]["s_after"] if r[:2] == ("series", "S (2)")}
     assert excel
     assert excel <= got
+
+
+def test_the_parts_not_written_here_are_refused_with_a_code():
+    from xlrecalc import structure
+
+    sheet = (
+        b'<worksheet xmlns:r="r"><sheetData/><hyperlinks>'
+        b'<hyperlink ref="B2" r:id="rId1"/></hyperlinks></worksheet>'
+    )
+    threads = b'<ThreadedComments><threadedComment ref="B3" id="{1}"/></ThreadedComments>'
+    copy = structure.Edit.copy_range("S", (2, 2, 3, 3), (10, 2))
+    away = structure.Edit.move_range("S", (2, 2, 3, 3), (10, 2), to_sheet="T")
+    got = structure.refusal(copy, sheet, threaded_comments=threads)
+    assert got is not None
+    assert got.code == "copy.threaded_comments"
+    got = structure.refusal(away, sheet, destination=b"<worksheet><sheetData/></worksheet>")
+    assert got is not None
+    assert got.code == "copy.hyperlink"
+    table = b'<table name="T1" displayName="T1" ref="A1:B3"><tableColumns/></table>'
+    sheet_copy = structure.Edit.copy_sheet("S", "S (2)", ["S", "S (2)"])
+    got = structure.refusal(sheet_copy, sheet, [table])
+    assert got is not None
+    assert got.code == "copy.table"
