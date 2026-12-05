@@ -158,16 +158,16 @@ def refusal(
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
     The code is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across a
-    span, then ``pivot_table``, ``table`` (cells shifted through a table), ``auto_filter`` (cells
-    shifted through the sheet's auto filter), ``table_header``, ``legacy_array`` or ``off_grid``.
+    span, then ``pivot_table``, ``table`` (cells shifted right in a table, or partly outside one),
+    ``auto_filter`` (cells shifted through the sheet's auto filter), ``table_header``,
+    ``legacy_array`` or ``off_grid``.
 
     ``tables`` are the sheet's table parts and ``pivots`` its pivot tables' parts. Captured: an
     insertion through a legacy array (not at its first row or column), through a pivot table, or
     one that pushes a cell with content off the grid is refused; a deletion of part of a legacy
     array, of rows through a pivot table, or of rows through a table's header row but not the
     whole table, is silently not made (Excel for Windows refuses the header's). Not captured: the
-    legacy arrays' rule for columns, which follows the rows'; cells shifted through a table,
-    refused here.
+    legacy arrays' rule for columns, which follows the rows'.
     """
     if edit.kind in ("copy", "move"):
         return _paste_refusal(edit, sheet_xml, destination) or _paste_gap(
@@ -209,8 +209,9 @@ def refusal(
         end = edit.at - edit.count - 1
         if edit.span is not None:
             lo, hi = (t.c1, t.c2) if rows else (t.r1, t.r2)
-            if not (edit.span[1] < lo or hi < edit.span[0]) and edit.at <= (t.r2 if rows else t.c2):
-                return f"{lines}.table", f"cells shifted through the table {t.name} (not captured)"
+            meets = not (edit.span[1] < lo or hi < edit.span[0])
+            if meets and edit.at <= (t.r2 if rows else t.c2) and _in_table(edit, t) is None:
+                return f"{lines}.table", f"cells shifted through the table {t.name}"
         elif rows and edit.count < 0 and t.header and edit.at <= t.r1 <= end:
             if not (edit.at <= t.r1 and t.r2 <= end):
                 return (
@@ -1012,6 +1013,18 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
     gone = set(edit.tables)
     columns = set(edit.columns)
     made = edit
+    if edit.kind in ("rows", "columns") and edit.span is not None:
+        for part in tables:  # cells shifted inside a table: its rows or a column (captured)
+            t = _table(part.decode("utf-8"))
+            widened = _in_table(edit, t)
+            if widened is not None:
+                made = replace(edit, span=widened)
+                if edit.kind == "columns":
+                    end = edit.at - edit.count - 1
+                    columns.update(
+                        (t.name, n) for k, n in enumerate(t.columns) if edit.at <= t.c1 + k <= end
+                    )
+                return replace(made, tables=frozenset(gone), columns=frozenset(columns)), cells
     whole = edit.kind in ("rows", "columns") and edit.span is None
     for part in tables:
         t = _table(part.decode("utf-8"))
@@ -1065,8 +1078,12 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
             return f'{m.group(1)}"{_box_text(_shifted(_area_box(m.group(2)), dr, dc))}"'
 
         return re.sub(r'(\bref=)"([A-Z]+\d+(?::[A-Z]+\d+)?)"', along, xml).encode("utf-8")
-    if edit.kind not in ("rows", "columns") or edit.span is not None:
+    if edit.kind not in ("rows", "columns"):
         return xml_bytes
+    if edit.span is not None:  # cells shifted across the table's whole width or height only
+        lo, hi = (t.c1, t.c2) if edit.kind == "rows" else (t.r1, t.r2)
+        if not (edit.span[0] <= lo and hi <= edit.span[1]):
+            return xml_bytes
     rows = edit.kind == "rows"
     ref = _area(f"{_letters(t.c1)}{t.r1}:{_letters(t.c2)}{t.r2}", edit, edit.sheet)
     if ref is None:
@@ -2534,4 +2551,29 @@ def _paste_gap(
                     "copy.conditional_format",
                     "a rule or validation left reading the other sheet, which Excel writes as x14",
                 )
+    return None
+
+
+def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:
+    """The span cells shifted inside table ``t`` take, as Excel makes them; ``None`` otherwise.
+
+    Captured (``structure_tables``): cells shifted down inside a table's data rows, its columns
+    or fewer, insert table rows (the person's Insert > Cells; across the table's width the object
+    model's too), and cells deleted with a shift up delete them: the span widens to the table's
+    columns. Cells deleted with a shift left inside its rows delete table columns: the span widens
+    to the table's rows. Cells shifted right, or partly outside the table, are not.
+    """
+    assert edit.span is not None
+    first, last = t.r1 + t.header, t.r2 - t.totals
+    end = edit.at - edit.count - 1
+    if edit.kind == "rows":
+        inside = t.c1 <= edit.span[0] and edit.span[1] <= t.c2
+        if edit.count > 0 and inside and first <= edit.at <= last:
+            return t.c1, t.c2
+        if edit.count < 0 and inside and first <= edit.at and end <= last:
+            return t.c1, t.c2
+        return None
+    inside = first <= edit.span[0] and edit.span[1] <= last
+    if edit.count < 0 and inside and t.c1 <= edit.at and end <= t.c2:
+        return t.r1, t.r2
     return None

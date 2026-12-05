@@ -356,7 +356,9 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
         row or column of which is deleted, or on a deleted sheet, is removed, and references to it
         become ``#REF!``, as do references to a deleted table column; a column inserted inside a
         table adds a table column named ``Column1``, written into its header cell; rows inserted
-        at a table's totals row grow the ranges that end on its last data row.
+        at a table's totals row grow the ranges that end on its last data row. Cells shifted down or
+        up inside a table insert or delete whole table rows, and left delete table columns (capture
+        ``structure_tables``).
     """
     made, cells = _structure.effective_edit(edit._edit, tables)
     return Edit._of(made), cells
@@ -367,20 +369,19 @@ class Refusal:
     """Why Excel makes no such edit: a code to act on and a message to show (``str()``).
 
     ``code`` is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across
-    part of the sheet, then ``legacy_array`` (through part of a legacy array formula),
-    ``off_grid`` (cells with content pushed past the last row or column), ``auto_filter`` (cells
-    shifted through the sheet's auto filter), ``pivot_table``,
-    ``table_header`` (rows deleted through a table's header but not the whole table) or ``table``
-    (cells shifted through a table). A copy's or move's is ``range.`` then ``merged`` (a copy
-    onto part of a merge), ``legacy_array`` (onto, or moving, part of a legacy array) or
-    ``off_grid`` (a target past the grid). ``copy.`` codes mark a copy or move Excel makes whose
-    new parts this module does not write (a gap, not a departure from Excel: the caller makes
-    them, or refuses): ``copy.table`` (a copied block holding a table, or a copied sheet with
-    tables), ``copy.table_growth`` (a paste onto or beside a table, which Excel grows),
-    ``copy.pivot_table`` (a copied sheet with pivot tables), ``copy.threaded_comments``,
-    ``copy.hyperlink`` and ``copy.drawing`` (a thread copied, or a thread, linked hyperlink or
-    drawing going to another sheet) and ``copy.conditional_format`` (a rule left reading
-    another sheet, which Excel writes in its x14 form).
+    part of the sheet, then ``legacy_array`` (through part of a legacy array formula), ``off_grid``
+    (cells with content pushed past the last row or column), ``auto_filter`` (cells shifted through
+    the sheet's auto filter), ``pivot_table``, ``table_header`` (rows deleted through a table's
+    header but not the whole table) or ``table`` (cells shifted right in a table, or partly outside
+    one). A copy's or move's is ``range.`` then ``merged`` (a copy onto part of a merge),
+    ``legacy_array`` (onto, or moving, part of a legacy array) or ``off_grid`` (a target past the
+    grid). ``copy.`` codes mark a copy or move Excel makes whose new parts this module does not
+    write (a gap, not a departure from Excel: the caller makes them, or refuses): ``copy.table`` (a
+    copied block holding a table, or a copied sheet with tables), ``copy.table_growth`` (a paste
+    onto or beside a table, which Excel grows), ``copy.pivot_table`` (a copied sheet with pivot
+    tables), ``copy.threaded_comments``, ``copy.hyperlink`` and ``copy.drawing`` (a thread copied,
+    or a thread, linked hyperlink or drawing going to another sheet) and ``copy.conditional_format``
+    (a rule left reading another sheet, which Excel writes in its x14 form).
     """
 
     code: str
@@ -415,10 +416,12 @@ def refusal(
         drawing: For a copy or move, the source sheet's drawing part.
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
-    table, or one that pushes a cell with content off the grid is refused; a deletion of part of
-    a legacy array, of rows through a pivot table, or of rows through a table's header row but not
-    the whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for
-    some, without a message). Cells shifted through a table are refused here.
+    table, or one that pushes a cell with content off the grid is refused; a deletion of part of a
+    legacy array, of rows through a pivot table, or of rows through a table's header row but not the
+    whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for some,
+    without a message). Cells shifted inside a table (capture ``structure_tables``): down or up,
+    they insert or delete table rows; left, they delete table columns (:func:`effective_edit` gives
+    the edit as made); shifted right, or partly outside the table, they are refused.
     """
     got = _structure.refusal(
         edit._edit,

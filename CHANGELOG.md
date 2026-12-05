@@ -70,6 +70,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   going to another sheet) and `copy.conditional_format` (a rule left reading another sheet, which
   Excel writes in its x14 form). `edit_threaded_comments` and `edit_sheet` raise no `ValueError` for
   these.
+- **Cells shifted inside a table** (`structure`): down or up, an `Edit.insert_rows`/`delete_rows`
+  with a `span` inside a table's columns inserts or deletes whole table rows (the table grows or
+  shrinks); left, a `delete_columns` with a span inside its rows deletes table columns; shifted
+  right, or partly outside the table, `refusal` gives `cells.table` (capture `structure_tables`,
+  both platforms, through the object model and a person's menus or ribbon keys). Before, every cell
+  shift through a table was refused.
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
