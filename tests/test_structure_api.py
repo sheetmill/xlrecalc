@@ -160,3 +160,41 @@ def test_it_is_public():
     assert set(structure.__all__) == {
         "Edit", "edit_sheet", "edit_table", "edit_workbook", "effective_edit", "move", "refusal",
     }  # fmt: skip
+
+
+_SHEET = (
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+    'xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac">'
+    '<dimension ref="{dim}"/><sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>'
+    "<sheetData>{rows}</sheetData></worksheet>"
+)
+
+
+def _sheet(dim: str, rows: str) -> bytes:
+    return _SHEET.format(dim=dim, rows=rows).encode()
+
+
+def test_a_row_the_delete_empties_goes_and_the_dimension_shrinks():
+    rows = (
+        '<row r="1" spans="1:5" x14ac:dyDescent="0.25">'
+        '<c r="A1"><v>1</v></c><c r="E1"><v>2</v></c></row>'
+        '<row r="9" x14ac:dyDescent="0.25"><c r="E9"><v>3</v></c></row>'
+        '<row r="10" ht="30" customHeight="1"><c r="E10"><v>4</v></c></row>'
+    )  # fmt: skip
+    edit = Edit.delete_columns("S", 5)
+    out = structure.edit_sheet(_sheet("A1:E10", rows), edit, sheet="S", edited=True).decode()
+    assert '<row r="9"' not in out  # emptied, nothing else held
+    assert '<row r="10" ht="30" customHeight="1"/>' in out  # its height kept
+    assert '<dimension ref="A1"/>' in out
+
+
+def test_a_row_a_shift_makes_takes_the_sheets_descent():
+    rows = (
+        '<row r="1" x14ac:dyDescent="0.25"><c r="A1"><v>1</v></c></row>'
+        '<row r="2" x14ac:dyDescent="0.25"><c r="A2"><v>2</v></c></row>'
+    )
+    edit = Edit.insert_rows("S", 1, 2, span=(1, 1))  # A1:A2 shifted down
+    out = structure.edit_sheet(_sheet("A1:A2", rows), edit, sheet="S", edited=True).decode()
+    assert '<row r="3" x14ac:dyDescent="0.25"><c r="A3">' in out
+    assert '<row r="4" x14ac:dyDescent="0.25"><c r="A4">' in out
+    assert '<dimension ref="A3:A4"/>' in out

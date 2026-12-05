@@ -342,7 +342,10 @@ def edit_sheet(
             attrs = _set_attr(attrs, "spans", None)  # the columns it spans have moved
         if body is None:
             return f"<row{attrs}/>"
-        return f"<row{attrs}>{_CELLS.sub(cell, body)}</row>"
+        new_body = _CELLS.sub(cell, body)
+        if moves and _CELLS.search(body) and not _CELLS.search(new_body) and _plain(attrs):
+            return ""  # a row the edit emptied, with nothing else to keep, goes
+        return f"<row{attrs}>{new_body}</row>" if new_body.strip() else f"<row{attrs}/>"
 
     xml = _ROW.sub(row, xml)
     if moves and not renumber:
@@ -365,6 +368,9 @@ def edit_sheet(
 
     if renumber:
         xml = re.sub(r'<dimension ref="([^"]*)"', dimension, xml)
+    box = _box(xml)  # after a move, the dimension is the box of the cells left
+    if box is not None:
+        xml = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="{box}"', xml, count=1)
     xml = re.sub(r'<mergeCell ref="([^"]*)"\s*/>', merge, xml)
     xml = re.sub(r"<mergeCells\b[^>]*>\s*</mergeCells>", "", xml)
     xml = re.sub(
@@ -405,19 +411,43 @@ def _regather(xml: str) -> str:
     if data is None:
         return xml
     rows: dict[int, str] = {}
+    held: set[int] = set()  # rows that held cells before the shift
     found: dict[int, list[tuple[int, str]]] = {}
     for m in _ROW.finditer(data.group(2)):
         r = int(_attr(m.group(1), "r") or 0)
         rows[r] = _set_attr(m.group(1), "spans", None)
         for c in _CELLS.finditer(m.group(3) or ""):
+            held.add(r)
             cr, cc = _pos(_attr(c.group(1), "r") or "A1")
             found.setdefault(cr, []).append((cc, c.group(0)))
+    # A row the shift makes takes the sheet's default descent (``sheetFormatPr``)
+    descent = re.search(r'<sheetFormatPr\b[^>]*?\bx14ac:dyDescent="([^"]*)"', xml)
+    made = f' x14ac:dyDescent="{descent.group(1)}"' if descent else ""
     out = []
     for r in sorted(rows.keys() | found.keys()):
-        attrs = rows.get(r, f' r="{r}"')
+        attrs = rows.get(r, f' r="{r}"{made}')
+        if r in held and r not in found and _plain(attrs):
+            continue  # a row the shift emptied, with nothing else to keep, goes
         body = "".join(text for _, text in sorted(found.get(r, [])))
         out.append(f"<row{attrs}>{body}</row>" if body else f"<row{attrs}/>")
     return xml[: data.start(2)] + "".join(out) + xml[data.end(2) :]
+
+
+def _plain(attrs: str) -> bool:
+    """Whether a row's attributes hold nothing but its number, spans and descent."""
+    rest = re.sub(r'\s(?:r|spans|x14ac:dyDescent)="[^"]*"', "", attrs)
+    return not rest.strip()
+
+
+def _box(xml: str) -> str | None:
+    """The box around every cell of a sheet's XML, as ``<dimension>`` gives it; ``None`` if none."""
+    places = [_pos(r) for r in re.findall(r'<c\b[^>]*?\br="([A-Z]+\d+)"', xml)]
+    if not places:
+        return None
+    r1, c1 = min(p[0] for p in places), min(p[1] for p in places)
+    r2, c2 = max(p[0] for p in places), max(p[1] for p in places)
+    first, last = f"{_letters(c1)}{r1}", f"{_letters(c2)}{r2}"
+    return first if first == last else f"{first}:{last}"
 
 
 def _cut(area: str, edit: Edit) -> bool:
