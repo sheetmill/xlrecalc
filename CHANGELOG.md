@@ -113,6 +113,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first column grows the table from there; a span otherwise partly outside the table gives
   `cells.table` (captures `structure_tables` and `structure_table_commands`, both platforms).
   Before, every cell shift through a table was refused.
+- **`structure.Edit.convert_to_range(sheet, table)`**, **`Edit.rename_table(sheet, table, new)`**
+  and **`Edit.rename_table_column(sheet, table, column, new)`**, with new keywords
+  `refusal(..., workbook=, table_names=)`. Converted, every structured reference to the table, in
+  cells, in defined names and in other tables' formulas, becomes the cells it names, the table's
+  sheet named and every part absolute but a this-row reference's row (`S!$C3`), and `edit_table`
+  drops the table's part; renamed, the table's or the column's name follows, escaped, and a
+  column's header cell holds the new name. A bare table name and text (`INDIRECT`'s) stay. Refused:
+  a table name Excel does not take (`table.name_invalid`: a cell or R1C1 reference, a space, a
+  leading digit, over 255 characters) or that a table or a defined name of any scope has, a
+  rename of only its case included (`table.name_taken`); another column's name
+  (`table.column_taken`) or an empty one (`table.column_empty`), which Excel changes into
+  `Rate2` or `Column1`. For an edit of a table, `edit_table` takes every table part of the
+  workbook. Capture `structure_table_names`, both platforms, through the object model and as a
+  person makes them (Table Design's key tips, a header typed).
+- **Rows inserted into a table take its calculated columns' formulas**, and a table part's
+  calculated column and total row formulas move with an edit as cells' formulas do (a deleted
+  column's reference becomes `#REF!` there too); capture `structure_table_names`, both platforms.
 - **`structure.edit_sheet`** moves a frozen pane's split with rows or columns inserted or deleted
   before its first unfrozen line; a view's cells and selections and the custom views stay, as Excel
   keeps them, and a custom view's own page breaks are no longer moved with the sheet's (capture

@@ -32,9 +32,13 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from xlrecalc._grammar._sheets import sheet_prefix
 from xlrecalc._grammar._tokens import Kind, Token, tokenize
+
+if TYPE_CHECKING:
+    from xlrecalc._grammar._structured import TableInfo
 
 __all__ = ["Edit", "move"]
 
@@ -62,6 +66,13 @@ class Edit:
     column) on ``sheet`` to ``to_sheet`` with their top-left at ``to`` (row, column); a copy is
     pasted ``repeat`` (down, across) times. ``"copy_sheet"`` copies ``sheet`` as ``name``,
     ``sheets`` being the order after the copy.
+
+    ``"convert_table"`` converts the table ``table`` on ``sheet`` to a range, ``"rename_table"``
+    renames it ``name`` and ``"rename_column"`` renames its column ``column`` to ``name``;
+    ``geometry`` is the table's place (:func:`xlrecalc._structure.effective_edit` fills it in),
+    which a conversion and a reference that names no table need. ``fills`` are the formulas the
+    edit writes on the edited sheet (row, column, file form): a calculated column's, in rows
+    inserted into a table.
     """
 
     kind: str
@@ -78,6 +89,10 @@ class Edit:
     to_sheet: str = ""
     to: tuple[int, int] = (0, 0)
     repeat: tuple[int, int] = (1, 1)
+    table: str = ""
+    column: str = ""
+    geometry: TableInfo | None = None
+    fills: tuple[tuple[int, int, str], ...] = ()
 
     @property
     def offset(self) -> tuple[int, int]:
@@ -352,6 +367,7 @@ def move(
     legacy: bool = True,
     in_name: bool = False,
     absolute_only: bool = False,
+    cell: tuple[int, int] | None = None,
 ) -> str:
     """``text`` (a formula in file form, no ``=``) with its references moved by ``edit``.
 
@@ -368,8 +384,13 @@ def move(
             (a rule's formula, whose relative parts follow its range instead: ``G5>$C5`` with
             column B deleted is ``G5>$B5``; captured); a range needs both ends absolute (not
             captured).
+        cell: The formula's cell (row, column, 1-based) on ``host``, which an edit of a table
+            needs: a this-row reference reads its row, and a reference naming no table reads the
+            table holding the cell.
     """
     tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
+    if edit.kind in TABLE_EDITS:
+        return _table_edit(text, tokens, edit, host, cell)
     pieces: list[tuple[int, int, str]] = []  # (start, end, replacement) in the text
     if edit.tables or edit.columns:
         pieces.extend(
@@ -603,3 +624,113 @@ def copied(text: str, sheet: str, new: str, order: tuple[str, ...]) -> tuple[str
     for s, e, piece in sorted(pieces, reverse=True):
         out = out[:s] + piece + out[e:]
     return out, reads
+
+
+TABLE_EDITS = frozenset({"convert_table", "rename_table", "rename_column"})
+
+
+def _table_edit(
+    text: str, tokens: list[Token], edit: Edit, host: str | None, cell: tuple[int, int] | None
+) -> str:
+    """``text`` with its structured references to the edit's table renamed or converted.
+
+    Captured (``structure_table_names``, both platforms): a table's bare name, which a file holds
+    as a defined name, and text (``INDIRECT``'s) stay as written. Converted to a range, a
+    reference becomes its box with the table's sheet named and every part absolute, but a this-row
+    reference's row, which is the formula's own row (the column absolute, the row relative); on a
+    row outside the table's data rows, a this-row reference becomes its data rows across the
+    table's width, the rows relative.
+    """
+    from xlrecalc._grammar._structured import box as resolve
+    from xlrecalc._grammar._structured import parse_structured
+
+    geometry = edit.geometry
+    pieces: list[tuple[int, int, str]] = []
+    for t in tokens:
+        if t.kind is not Kind.STRUCTURED:
+            continue
+        spec = parse_structured(t.text)
+        if spec is None:
+            continue
+        if spec.table is None:
+            if (
+                geometry is None
+                or host is None
+                or cell is None
+                or not _same(host, geometry.sheet)
+                or not (
+                    geometry.r1 <= cell[0] - 1 <= geometry.r2
+                    and geometry.c1 <= cell[1] - 1 <= geometry.c2
+                )
+            ):
+                continue
+        elif not _same(spec.table, edit.table):
+            continue
+        at = t.text.find("[")
+        if edit.kind == "rename_table":
+            if spec.table is not None:
+                pieces.append((t.pos, t.pos + at, edit.name))
+            continue
+        if edit.kind == "rename_column":
+            new = _renamed_columns(t.text[at:], edit.column, edit.name)
+            if new != t.text[at:]:
+                pieces.append((t.pos + at, t.pos + len(t.text), new))
+            continue
+        assert geometry is not None, "a conversion needs the table's place"
+        box = resolve(spec, {geometry.name.casefold(): geometry}, geometry)
+        if box is None:
+            pieces.append((t.pos, t.pos + len(t.text), "#REF!"))
+            continue
+        row = cell[0] if cell is not None else None
+        if box.this_row and (row is None or not box.r1 <= row - 1 <= box.r2):
+            ends = [f"${_letters(geometry.c1 + 1)}{box.r1 + 1}"]
+            ends.append(f"${_letters(geometry.c2 + 1)}{box.r2 + 1}")
+        elif box.this_row:
+            ends = [f"${_letters(c + 1)}{row}" for c in (box.c1, box.c2)]
+        else:
+            ends = [f"${_letters(c + 1)}${r + 1}" for r, c in ((box.r1, box.c1), (box.r2, box.c2))]
+        new_text = sheet_prefix(geometry.sheet) + ":".join(dict.fromkeys(ends))
+        pieces.append((t.pos, t.pos + len(t.text), new_text))
+    out = text
+    for start, end, new in sorted(pieces, reverse=True):
+        out = out[:start] + new + out[end:]
+    return out
+
+
+def _escape_column(name: str) -> str:
+    """A column name as a reference writes it: ``'``, ``[``, ``]`` and ``#`` escaped."""
+    return "".join("'" + ch if ch in "'[]#" else ch for ch in name)
+
+
+def _renamed_columns(body: str, old: str, new: str) -> str:
+    """A structured reference's brackets with each item naming the column ``old`` naming ``new``.
+
+    ``body`` starts at the first ``[``; an item may carry the typed this-row mark (``[@Old]``).
+    """
+    out: list[str] = []
+    i, n = 0, len(body)
+    while i < n:
+        if body[i] != "[":
+            out.append(body[i])
+            i += 1
+            continue
+        j = i + 1
+        while j < n and body[j] not in "[]":
+            j += 2 if body[j] == "'" else 1
+        if j < n and body[j] == "]":  # an innermost item
+            item = body[i + 1 : j]
+            mark = "@" if item.startswith("@") else ""
+            name = _unescaped(item[len(mark) :]).strip()
+            if name.casefold() == old.casefold():
+                item = mark + _escape_column(new)
+            out.append(f"[{item}]")
+            i = j + 1
+        else:
+            out.append("[")
+            i += 1
+    return "".join(out)
+
+
+def _unescaped(text: str) -> str:
+    """A column name as written in a reference, its ``'`` escapes undone."""
+    return re.sub(r"'(.)", r"\1", text)

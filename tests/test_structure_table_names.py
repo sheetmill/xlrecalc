@@ -1,0 +1,233 @@
+"""Tables converted and renamed, columns renamed (``xlrecalc._structure``) against Excel's copies
+on both platforms (capture ``structure_table_names``).
+
+Each captured edit is made by the ``Edit`` that names it on the probe's base, written as a plain zip
+(``tests.test_structure.apply``) and read back with the probe's own ``items``. Compared: every
+formula's stored text and attributes (not its value: nothing is recalculated here), the defined
+names, the tables (columns, calculated column and total row formulas) and the constants of the
+table's sheet. A rename Excel does not make as asked (the Windows name box leaves the table as it
+was, the Mac's object model takes another name, either one cuts a long name or changes another
+column's) is refused.
+"""
+
+from __future__ import annotations
+
+import re
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+from capture import structure_table_names_probe as probe
+from capture.structure_probe import _cell_text
+
+from tests.test_structure import _sheet_parts, apply
+from xlrecalc._grammar._mover import Edit
+from xlrecalc._structure import refusal
+
+pytest.importorskip("openpyxl")  # the probe builds its base with it
+
+CAPTURES = Path(__file__).parent / "captures"
+PLATFORMS = ("mac", "windows")
+
+
+def _rows(platform: str) -> dict[str, list[tuple[str, ...]]]:
+    name = f"{probe.NAME}.tsv"
+    path = CAPTURES / (name if platform == "mac" else f"windows/{name}")
+    out: dict[str, list[tuple[str, ...]]] = defaultdict(list)
+    for line in path.read_text("utf-8").splitlines():
+        if not line.startswith("#"):
+            edit, *rest = line.split("\t")
+            out[edit].append(tuple(rest))
+    return out
+
+
+def made_as(edit: probe.Edit) -> Edit | None:
+    """The structural edit a captured one is; ``None`` for a formula or value entered."""
+    if edit.op == "convert":
+        return Edit("convert_table", "S", table="Tb")
+    if edit.op == "rename_table":
+        return Edit("rename_table", "S", table="Tb", name=edit.value)
+    if edit.target == "C2" and edit.op in ("set_value", "clear"):
+        new = "" if edit.op == "clear" else edit.value
+        return Edit("rename_column", "S", table="Tb", column="Amount", name=new)
+    if edit.op == "insert_right":
+        return Edit("columns", "S", 5, 1)
+    if edit.op == "delete_left":
+        return Edit("columns", "S", 3, -1)
+    if edit.op == "insert_down":
+        return Edit("rows", "S", 4, 1)
+    if edit.op == "rename":
+        return Edit("rename", "S", name=edit.target)
+    if edit.op == "delete_sheet":
+        return Edit("delete_sheet", "S", sheets=("S", "O"))
+    return None
+
+
+def _key(rows) -> set[tuple[str, ...]]:
+    """The rows compared: a formula's attributes and text, names, tables, constants' text."""
+    out: set[tuple[str, ...]] = set()
+    for kind, where, key, value in rows:
+        if kind == "formula":
+            attrs, text = value.split("|")[:2]
+            out.add((kind, where, key, f"{attrs}|{text}"))
+        elif kind == "cell":
+            out.add((kind, where, key, value.split("|", 1)[1]))
+        elif kind in ("name", "scope", "table", "table_name"):
+            out.add((kind, where, key, value))
+    return out
+
+
+def _items(path: Path) -> set[tuple[str, ...]]:
+    """The probe's records of a workbook, as the capture writes them."""
+    return _key([tuple(map(_cell_text, r)) for r in probe.items(path)])
+
+
+@pytest.fixture(scope="module")
+def base(tmp_path_factory) -> Path:
+    path = tmp_path_factory.mktemp(probe.NAME) / "base.xlsx"
+    probe.build(path)
+    return path
+
+
+def _taken(edit: probe.Edit, rows) -> bool:
+    """Whether Excel made the rename as asked: the table or the column has the name given."""
+    value = _cell_text(edit.value)
+    if edit.op == "rename_table":
+        names = {(r[2], r[3]) for r in rows if r[0] == "table_name" and r[1] == "S"}
+        return names == {(value, value)}
+    if edit.op == "clear":
+        return False  # the column is named Column1
+    columns = next(r[3] for r in rows if r[0] == "table" and r[1] == "S").split(";", 3)[3]
+    names = [c.split("~")[0] for c in columns.split("|")]
+    return names[1] == value and names[2] == "Rate"
+
+
+CASES = [
+    (p, e)
+    for p in PLATFORMS
+    for e in probe.EDITS
+    if made_as(e) is not None and e.route in ("both", "mac" if p == "mac" else "windows")
+]
+
+
+@pytest.mark.parametrize(("platform", "edit"), CASES, ids=lambda x: getattr(x, "id", x))
+def test_table_edits_are_excels(platform, edit, base, tmp_path):
+    rows = _rows(platform)
+    saved = rows[edit.id][0][3].split()[0] == "saved"
+    made = made_as(edit)
+    assert made is not None
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheet = _sheet_parts(base)["S"]
+    tables = [v for k, v in parts.items() if "/tables/" in k]
+    names = [re.search(rb'displayName="([^"]*)"', t)[1].decode() for t in tables]  # type: ignore[index]
+    got = refusal(made, parts[sheet], tables, workbook=parts["xl/workbook.xml"], table_names=names)
+    if not saved or (
+        edit.op in ("rename_table", "set_value", "clear") and not _taken(edit, rows[edit.id])
+    ):
+        assert got is not None
+        assert got[0].startswith("table.")
+        return
+    assert got is None
+    out = tmp_path / "edited.xlsx"
+    apply(base, out, made, platform=platform)
+    start = _items(base) ^ _key(rows["none"])
+    ours, excel = _items(out), _key(rows[edit.id])
+    assert {r for r in ours ^ excel if r not in start} == set()
+
+
+TABLE = (
+    b'<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="1" name="Tb" '
+    b'displayName="Tb" ref="B2:D5" totalsRowCount="1"><autoFilter ref="B2:D4"/>'
+    b'<tableColumns count="3"><tableColumn id="1" name="Item"/>'
+    b'<tableColumn id="2" name="Amount"/><tableColumn id="3" name="Line_x000a_Two">'
+    b"<calculatedColumnFormula>Tb[[#This Row],[Amount]]*2</calculatedColumnFormula>"
+    b"</tableColumn></tableColumns></table>"
+)
+
+
+def _made(edit: Edit) -> Edit:
+    from xlrecalc._structure import effective_edit
+
+    return effective_edit(edit, [TABLE])[0]
+
+
+def test_an_unqualified_reference_reads_the_table_holding_its_cell():
+    """Another writer's ``[@Amount]`` or ``[Amount]`` in the table, where Excel names the table."""
+    from xlrecalc._grammar._mover import move
+
+    convert = _made(Edit("convert_table", "S", table="tb"))
+    assert move("[@Amount]*2", convert, host="S", cell=(3, 4)) == "S!$C3*2"
+    assert move("SUM([Amount])", convert, host="S", cell=(5, 3)) == "SUM(S!$C$3:$C$4)"
+    assert move("SUM([Amount])", convert, host="T", cell=(5, 3)) == "SUM([Amount])"  # no table
+    rename = _made(Edit("rename_column", "S", table="Tb", column="amount", name="Qty #"))
+    assert move("[@Amount]+[Item]", rename, host="S", cell=(3, 4)) == "[@Qty '#]+[Item]"
+    assert move("SUM(Tb[[Amount]:[Item]])", rename, host="T") == "SUM(Tb[[Qty '#]:[Item]])"
+
+
+def test_a_this_row_reference_without_its_cell_reads_the_data_rows():
+    """Captured outside the rows (I17: ``S!$B3:$G5``); a defined name has no cell (not captured)."""
+    from xlrecalc._grammar._mover import move
+
+    convert = _made(Edit("convert_table", "S", table="Tb"))
+    assert move("Tb[[#This Row],[Amount]]", convert, host=None) == "S!$B3:$D4"
+    assert move("Tb[#Totals]", _made(Edit("convert_table", "S", table="Tb")), host=None) == (
+        "S!$B$5:$D$5"
+    )
+
+
+def test_a_column_name_with_a_line_break_is_found_and_written_escaped():
+    from xlrecalc._structure import edit_table
+
+    made = _made(Edit("rename_column", "S", table="Tb", column="Line\nTwo", name="One\nLine"))
+    xml = edit_table(TABLE, made)
+    assert xml is not None
+    assert b'name="One_x000a_Line"' in xml
+    assert b'name="Amount"' in xml
+
+
+def test_a_pivot_cache_reading_the_table_follows_it():
+    """Not captured: a pivot table's source given by the table's name."""
+    from xlrecalc._structure import edit_pivot_cache
+
+    cache = b'<cacheSource type="worksheet"><worksheetSource name="Tb"/></cacheSource>'
+    renamed = edit_pivot_cache(cache, _made(Edit("rename_table", "S", table="Tb", name="Sales")))
+    assert renamed == b'<cacheSource type="worksheet"><worksheetSource name="Sales"/></cacheSource>'
+    converted = edit_pivot_cache(cache, _made(Edit("convert_table", "S", table="Tb")))
+    assert converted == (
+        b'<cacheSource type="worksheet"><worksheetSource ref="B2:D4" sheet="S"/></cacheSource>'
+    )
+
+
+def test_the_public_edits_name_themselves():
+    from xlrecalc.structure import Edit as Public
+
+    assert repr(Public.convert_to_range("S", "Tb")) == "Edit.convert_to_range('S', 'Tb')"
+    assert repr(Public.rename_table("S", "Tb", "Sales")) == "Edit.rename_table('S', 'Tb', 'Sales')"
+    assert repr(Public.rename_table_column("S", "Tb", "A", "B")) == (
+        "Edit.rename_table_column('S', 'Tb', 'A', 'B')"
+    )
+    with pytest.raises(ValueError, match="non-empty"):
+        Public.rename_table("S", "Tb", "")
+
+
+def test_a_table_or_column_the_sheet_lacks_is_an_error():
+    from xlrecalc._structure import effective_edit
+
+    with pytest.raises(ValueError, match="no table 'Nope'"):
+        effective_edit(Edit("convert_table", "S", table="Nope"), [TABLE])
+    with pytest.raises(ValueError, match="no column 'Nope'"):
+        refusal(Edit("rename_column", "S", table="Tb", column="Nope", name="X"), b"", [TABLE])
+
+
+def test_rows_inserted_into_a_table_take_its_calculated_columns():
+    """Captured (insert_row); a row past the table's data rows takes none."""
+    from xlrecalc._structure import effective_edit
+
+    inside = effective_edit(Edit("rows", "S", 4, 2), [TABLE])[0]
+    assert inside.fills == (
+        (4, 4, "Tb[[#This Row],[Amount]]*2"),
+        (5, 4, "Tb[[#This Row],[Amount]]*2"),
+    )
+    assert effective_edit(Edit("rows", "S", 7, 1), [TABLE])[0].fills == ()

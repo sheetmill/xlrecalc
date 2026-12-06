@@ -1,0 +1,1368 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261206-082704-structure-table-names",
+  "package": "xlrecalc",
+  "purpose": "probe structure_table_names: each table edit made on a copy of one base, then saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structure_table_names_none.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_convert.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "convert_to_range",
+          "table": "Tb"
+        },
+        {
+          "op": "save_as",
+          "name": "convert.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_convert_keys.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "g",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "convert_keys.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "Sales_2"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_case.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "TB"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_case.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_table.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "OTHER"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_table.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_name.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "TAKEN"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_name.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_local.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "Hdr"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_local.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_cell.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "A1"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_cell.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_rc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "R1C1"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_rc.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_tb2.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "Tb2"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_tb2.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_c.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "c"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_c.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_space.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "a b"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_space.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_digit.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "1x"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_digit.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_dot.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "a.b_c\\d"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_dot.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_long.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_long.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_255.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C3",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "j",
+            "t",
+            "a",
+            {
+              "wait": 1
+            },
+            {
+              "chord": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "paste": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "rename_255.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "Qty"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_om.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "set_text",
+          "range": "S!C2",
+          "text": [
+            [
+              "Qty"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_om.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_escape.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "a'[b]#"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_escape.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_taken.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "Rate"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_taken.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_taken_case.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "RATE"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_taken_case.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_case.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "AMOUNT"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_case.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_empty.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C2",
+          "keys": [
+            {
+              "key": "delete"
+            },
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_empty.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_column_number.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!C2",
+          "text": [
+            {
+              "paste": "5"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "column_number.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_empty.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!F4",
+          "text": [
+            "=",
+            {
+              "paste": "[@Amount]*3"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_empty.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_empty_om.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "set_text",
+          "range": "S!F4",
+          "text": [
+            [
+              "=[@Amount]*3"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_empty_om.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_a1.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!F4",
+          "text": [
+            "=",
+            {
+              "paste": "C4*3"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_a1.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_values.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!D4",
+          "text": [
+            "=",
+            {
+              "paste": "[@Amount]/10"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_values.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_calc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!E4",
+          "text": [
+            "=",
+            {
+              "paste": "[@Amount]+1"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_calc.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_calc_om.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "set_text",
+          "range": "S!E4",
+          "text": [
+            [
+              "=[@Amount]+1"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_calc_om.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_constant.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!E4",
+          "text": [
+            {
+              "paste": "7"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_constant.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_partly.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!G5",
+          "text": [
+            "=",
+            {
+              "paste": "[@Rate]*2"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_partly.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_fill_outside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "range": "S!F8",
+          "text": [
+            "=",
+            {
+              "paste": "Tb[[#Totals],[Amount]]"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "fill_outside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_insert_column.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!E:E",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "insert_column.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_delete_column.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!C:C",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "delete_column.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_insert_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!4:4",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "insert_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_rename_sheet.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "Data 2"
+        },
+        {
+          "op": "save_as",
+          "name": "rename_sheet.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_names_delete_sheet.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "S"
+        },
+        {
+          "op": "save_as",
+          "name": "delete_sheet.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

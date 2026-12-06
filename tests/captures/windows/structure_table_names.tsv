@@ -1,0 +1,3010 @@
+# suite: structure_table_names
+# generator: capture/structure_table_names_probe.py (job: each edit on a copy of the base, saved)
+# method: the job beside this file (structure_table_names.job.json)
+# edit: none	none	S	-	-	both	the base as Excel saves it, unedited
+# edit: convert	convert	S	Tb	-	both	Convert to Range (ListObject.Unlist)
+# edit: convert_keys	convert	S	Tb	keys	windows	Convert to Range, by keys
+# edit: rename	rename_table	S	Tb	Sales_2	both	the table renamed
+# edit: rename_case	rename_table	S	Tb	TB	both	renamed to its name's case
+# edit: rename_table	rename_table	S	Tb	OTHER	both	another table's name
+# edit: rename_name	rename_table	S	Tb	TAKEN	both	a workbook name's name
+# edit: rename_local	rename_table	S	Tb	Hdr	both	a sheet's local name
+# edit: rename_cell	rename_table	S	Tb	A1	both	a cell reference
+# edit: rename_rc	rename_table	S	Tb	R1C1	both	an R1C1 reference
+# edit: rename_tb2	rename_table	S	Tb	Tb2	both	a name read as a cell
+# edit: rename_c	rename_table	S	Tb	c	both	the letter c
+# edit: rename_space	rename_table	S	Tb	a b	both	a name with a space
+# edit: rename_digit	rename_table	S	Tb	1x	both	a name starting with a digit
+# edit: rename_dot	rename_table	S	Tb	a.b_c\d	both	dots, backslash
+# edit: rename_long	rename_table	S	Tb	x*256	both	256 characters
+# edit: rename_255	rename_table	S	Tb	y*255	both	255 characters
+# edit: column	set_value	S	C2	Qty	both	a column renamed by its header
+# edit: column_om	set_value	S	C2	Qty	windows	the same, Range.Formula2
+# edit: column_escape	set_value	S	C2	a'[b]#	both	a name needing escapes
+# edit: column_taken	set_value	S	C2	Rate	both	another column's name
+# edit: column_taken_case	set_value	S	C2	RATE	both	another's, other case
+# edit: column_case	set_value	S	C2	AMOUNT	both	its own name, other case
+# edit: column_empty	clear	S	C2	-	both	the header cell cleared
+# edit: column_number	set_value	S	C2	5	both	a number typed as header
+# edit: fill_empty	set_formula	S	F4	=[@Amount]*3	both	into an empty column
+# edit: fill_empty_om	set_formula	S	F4	=[@Amount]*3	windows	Formula2
+# edit: fill_a1	set_formula	S	F4	=C4*3	both	an A1 formula, empty column
+# edit: fill_values	set_formula	S	D4	=[@Amount]/10	both	over values
+# edit: fill_calc	set_formula	S	E4	=[@Amount]+1	both	calculated column
+# edit: fill_calc_om	set_formula	S	E4	=[@Amount]+1	windows	Formula2
+# edit: fill_constant	set_value	S	E4	7	both	a constant, calculated column
+# edit: fill_partly	set_formula	S	G5	=[@Rate]*2	both	a column with a text
+# edit: fill_outside	set_formula	S	F8	=Tb[[#Totals],[Amount]]	both	below
+# edit: insert_column	insert_right	S	E:E	-	both	a sheet column inserted
+# edit: delete_column	delete_left	S	C:C	-	both	a sheet column deleted
+# edit: insert_row	insert_down	S	4:4	-	both	a sheet row inside the table
+# edit: rename_sheet	rename	S	Data 2	-	both	the table's sheet renamed
+# edit: delete_sheet	delete_sheet	S	-	-	both	the table's sheet deleted
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_points": [
+#        -5.0,
+#        -6.0,
+#        1932.0,
+#        1056.0
+#       ],
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_table_names_column.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_case.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_empty.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_escape.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_number.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_om.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_taken.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_column_taken_case.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_convert.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_convert_keys.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_delete_column.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_delete_sheet.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_a1.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_calc.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_calc_om.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_constant.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_empty.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_empty_om.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_outside.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_partly.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_fill_values.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_insert_column.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_insert_row.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_none.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_255.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_c.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_case.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_cell.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_digit.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_dot.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_local.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_long.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_name.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_rc.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_sheet.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_space.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_table.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     },
+#     "structure_table_names_rename_tb2.xlsx": {
+#      "bytes": 7402,
+#      "sha256": "81dcc3312854ab1bb594619a0b6466ba36460c6cb98e7ca99088b4a4774c7e28"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261206-082704-structure-table-names",
+#    "manifest_sha256": "209451be9406ed103b0abbe709a75e4e0fe5ec44c780e2f973288813c7e25619",
+#    "runner_version": "0.1.83"
+#   }
+# columns: copy, kind, sheet, key, value; kind result: saved, or refused with Excel's
+#   message; name, formula, table: as tests/captures/structured_refs.tsv; scope (a defined
+#   name's scope, book or a sheet); table_name (displayName; name); cell (a constant of
+#   the table's sheet: t=type|value, shared strings resolved)
+none	result	-	-	saved
+none	name	-	Amt	Tb[Amount]
+none	name	-	AmtAll	Tb[[#All],[Amount]]
+none	name	-	Hdr	Tb[#Headers]
+none	name	-	Taken	1
+none	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+none	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+none	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+none	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+none	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+none	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+none	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+none	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+none	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+none	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+none	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+none	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+none	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+none	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+none	formula	S	I10	|COUNTA(Tb)|t=n|1|
+none	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+none	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+none	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+none	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+none	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+none	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+none	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+none	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+none	formula	S	I19	|SUM(Amt)|t=n|60|
+none	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+none	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+none	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+none	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+none	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+none	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+none	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+none	formula	O	A4	|SUM(Amt)|t=n|60|
+none	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+none	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+none	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+none	formula	O	A8	|SUM(Other[X])|t=n|5|
+none	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+none	scope	book	Amt	Tb[Amount]
+none	scope	book	AmtAll	Tb[[#All],[Amount]]
+none	scope	O	Hdr	Tb[#Headers]
+none	scope	book	Taken	1
+none	table_name	S	Tb	Tb
+none	cell	S	B2	t=s|Item
+none	cell	S	C2	t=s|Amount
+none	cell	S	D2	t=s|Rate
+none	cell	S	E2	t=s|Total
+none	cell	S	F2	t=s|Extra
+none	cell	S	G2	t=s|Note
+none	cell	S	B3	t=s|i1
+none	cell	S	C3	t=n|10
+none	cell	S	D3	t=n|1.5
+none	cell	S	G3	t=s|kept
+none	cell	S	B4	t=s|i2
+none	cell	S	C4	t=n|20
+none	cell	S	D4	t=n|2
+none	cell	S	B5	t=s|i3
+none	cell	S	C5	t=n|30
+none	cell	S	D5	t=n|2.5
+none	cell	S	B6	t=s|Total
+none	table_name	O	Other	Other
+convert	result	-	-	saved
+convert	name	-	Amt	S!$C$3:$C$5
+convert	name	-	AmtAll	S!$C$2:$C$6
+convert	name	-	Hdr	S!$B$2:$G$2
+convert	name	-	Taken	1
+convert	formula	S	I2	|COUNTA(S!$B$2:$G$2)|t=n|6|
+convert	formula	S	E3	|S!$C3*S!$D3|t=n|15|
+convert	formula	S	I3	|S!$C3|t=n|10|
+convert	formula	S	E4	|S!$C4*S!$D4|t=n|40|
+convert	formula	S	I4	|SUM(S!$C4:$D4)|t=n|22|
+convert	formula	S	E5	|S!$C5*S!$D5|t=n|75|
+convert	formula	S	I5	|COUNTA(S!$B5:$G5)|t=n|4|
+convert	formula	S	C6	|SUBTOTAL(109,S!$C$3:$C$5)|t=n|60|
+convert	formula	S	D6	|SUBTOTAL(101,S!$D$3:$D$5)|t=n|2|
+convert	formula	S	E6	|SUBTOTAL(109,S!$E$3:$E$5)|t=n|130|
+convert	formula	S	I6	|SUM(S!$C$3:$C$5)|t=n|60|
+convert	formula	S	I7	|SUM(S!$C$2:$C$6)|t=n|120|
+convert	formula	S	I8	|SUM(S!$B$6:$G$6)|t=n|192|
+convert	formula	S	I9	|SUM(S!$B$3:$G$5)|t=n|196|
+convert	formula	S	I10	|COUNTA(Tb)|t=n|1|
+convert	formula	S	I11	|SUM(S!$C$3:$D$5)|t=n|66|
+convert	formula	S	I12	|S!$D$2|t=str|Rate|
+convert	formula	S	I13	|SUM(S!$C$3:$C$6)|t=n|120|
+convert	formula	S	I14	|COUNTA(S!$B$3:$G$5)|t=n|13|
+convert	formula	S	I15	|ROWS(S!$B$2:$G$6)|t=n|5|
+convert	formula	S	I16	|SUM(S!$C$6:$D$6)|t=n|62|
+convert	formula	S	I17	|S!$B3:$G5|t=e|#VALUE!|
+convert	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+convert	formula	S	I19	|SUM(Amt)|t=n|60|
+convert	formula	S	I20	|COUNTA(S!$C$2:$C$5)|t=n|4|
+convert	formula	S	I21	|SUM(S!$E$3:$E$5)|t=n|130|
+convert	formula	S	I22	|COUNTA(S!$B$2:$G$6)|t=n|23|
+convert	formula	O	A1	|SUM(S!$C$3:$C$5)|t=n|60|
+convert	formula	O	A2	|S!$C$6|t=n|60|
+convert	formula	O	A3	|COUNTA(S!$B$2:$G$6)|t=n|23|
+convert	formula	O	A4	|SUM(Amt)|t=n|60|
+convert	formula	O	A5	|SUM(S!$C$3:$D$5)|t=n|66|
+convert	formula	O	A6	|S!$E$2|t=str|Total|
+convert	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+convert	formula	O	A8	|SUM(Other[X])|t=n|5|
+convert	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+convert	scope	book	Amt	S!$C$3:$C$5
+convert	scope	book	AmtAll	S!$C$2:$C$6
+convert	scope	O	Hdr	S!$B$2:$G$2
+convert	scope	book	Taken	1
+convert	cell	S	B2	t=s|Item
+convert	cell	S	C2	t=s|Amount
+convert	cell	S	D2	t=s|Rate
+convert	cell	S	E2	t=s|Total
+convert	cell	S	F2	t=s|Extra
+convert	cell	S	G2	t=s|Note
+convert	cell	S	B3	t=s|i1
+convert	cell	S	C3	t=n|10
+convert	cell	S	D3	t=n|1.5
+convert	cell	S	G3	t=s|kept
+convert	cell	S	B4	t=s|i2
+convert	cell	S	C4	t=n|20
+convert	cell	S	D4	t=n|2
+convert	cell	S	B5	t=s|i3
+convert	cell	S	C5	t=n|30
+convert	cell	S	D5	t=n|2.5
+convert	cell	S	B6	t=s|Total
+convert	table_name	O	Other	Other
+convert_keys	result	-	-	saved
+convert_keys	name	-	Amt	S!$C$3:$C$5
+convert_keys	name	-	AmtAll	S!$C$2:$C$6
+convert_keys	name	-	Hdr	S!$B$2:$G$2
+convert_keys	name	-	Taken	1
+convert_keys	formula	S	I2	|COUNTA(S!$B$2:$G$2)|t=n|6|
+convert_keys	formula	S	E3	|S!$C3*S!$D3|t=n|15|
+convert_keys	formula	S	I3	|S!$C3|t=n|10|
+convert_keys	formula	S	E4	|S!$C4*S!$D4|t=n|40|
+convert_keys	formula	S	I4	|SUM(S!$C4:$D4)|t=n|22|
+convert_keys	formula	S	E5	|S!$C5*S!$D5|t=n|75|
+convert_keys	formula	S	I5	|COUNTA(S!$B5:$G5)|t=n|4|
+convert_keys	formula	S	C6	|SUBTOTAL(109,S!$C$3:$C$5)|t=n|60|
+convert_keys	formula	S	D6	|SUBTOTAL(101,S!$D$3:$D$5)|t=n|2|
+convert_keys	formula	S	E6	|SUBTOTAL(109,S!$E$3:$E$5)|t=n|130|
+convert_keys	formula	S	I6	|SUM(S!$C$3:$C$5)|t=n|60|
+convert_keys	formula	S	I7	|SUM(S!$C$2:$C$6)|t=n|120|
+convert_keys	formula	S	I8	|SUM(S!$B$6:$G$6)|t=n|192|
+convert_keys	formula	S	I9	|SUM(S!$B$3:$G$5)|t=n|196|
+convert_keys	formula	S	I10	|COUNTA(Tb)|t=n|1|
+convert_keys	formula	S	I11	|SUM(S!$C$3:$D$5)|t=n|66|
+convert_keys	formula	S	I12	|S!$D$2|t=str|Rate|
+convert_keys	formula	S	I13	|SUM(S!$C$3:$C$6)|t=n|120|
+convert_keys	formula	S	I14	|COUNTA(S!$B$3:$G$5)|t=n|13|
+convert_keys	formula	S	I15	|ROWS(S!$B$2:$G$6)|t=n|5|
+convert_keys	formula	S	I16	|SUM(S!$C$6:$D$6)|t=n|62|
+convert_keys	formula	S	I17	|S!$B3:$G5|t=e|#VALUE!|
+convert_keys	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+convert_keys	formula	S	I19	|SUM(Amt)|t=n|60|
+convert_keys	formula	S	I20	|COUNTA(S!$C$2:$C$5)|t=n|4|
+convert_keys	formula	S	I21	|SUM(S!$E$3:$E$5)|t=n|130|
+convert_keys	formula	S	I22	|COUNTA(S!$B$2:$G$6)|t=n|23|
+convert_keys	formula	O	A1	|SUM(S!$C$3:$C$5)|t=n|60|
+convert_keys	formula	O	A2	|S!$C$6|t=n|60|
+convert_keys	formula	O	A3	|COUNTA(S!$B$2:$G$6)|t=n|23|
+convert_keys	formula	O	A4	|SUM(Amt)|t=n|60|
+convert_keys	formula	O	A5	|SUM(S!$C$3:$D$5)|t=n|66|
+convert_keys	formula	O	A6	|S!$E$2|t=str|Total|
+convert_keys	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+convert_keys	formula	O	A8	|SUM(Other[X])|t=n|5|
+convert_keys	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+convert_keys	scope	book	Amt	S!$C$3:$C$5
+convert_keys	scope	book	AmtAll	S!$C$2:$C$6
+convert_keys	scope	O	Hdr	S!$B$2:$G$2
+convert_keys	scope	book	Taken	1
+convert_keys	cell	S	B2	t=s|Item
+convert_keys	cell	S	C2	t=s|Amount
+convert_keys	cell	S	D2	t=s|Rate
+convert_keys	cell	S	E2	t=s|Total
+convert_keys	cell	S	F2	t=s|Extra
+convert_keys	cell	S	G2	t=s|Note
+convert_keys	cell	S	B3	t=s|i1
+convert_keys	cell	S	C3	t=n|10
+convert_keys	cell	S	D3	t=n|1.5
+convert_keys	cell	S	G3	t=s|kept
+convert_keys	cell	S	B4	t=s|i2
+convert_keys	cell	S	C4	t=n|20
+convert_keys	cell	S	D4	t=n|2
+convert_keys	cell	S	B5	t=s|i3
+convert_keys	cell	S	C5	t=n|30
+convert_keys	cell	S	D5	t=n|2.5
+convert_keys	cell	S	B6	t=s|Total
+convert_keys	table_name	O	Other	Other
+rename	result	-	-	saved
+rename	name	-	Amt	Sales_2[Amount]
+rename	name	-	AmtAll	Sales_2[[#All],[Amount]]
+rename	name	-	Hdr	Sales_2[#Headers]
+rename	name	-	Taken	1
+rename	formula	S	I2	|COUNTA(Sales_2[#Headers])|t=n|6|
+rename	formula	S	E3	|Sales_2[[#This Row],[Amount]]*Sales_2[[#This Row],[Rate]]|t=n|15|
+rename	formula	S	I3	|Sales_2[[#This Row],[Amount]]|t=n|10|
+rename	formula	S	E4	|Sales_2[[#This Row],[Amount]]*Sales_2[[#This Row],[Rate]]|t=n|40|
+rename	formula	S	I4	|SUM(Sales_2[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename	formula	S	E5	|Sales_2[[#This Row],[Amount]]*Sales_2[[#This Row],[Rate]]|t=n|75|
+rename	formula	S	I5	|COUNTA(Sales_2[[#This Row],[Item]:[Note]])|t=n|4|
+rename	formula	S	C6	|SUBTOTAL(109,Sales_2[Amount])|t=n|60|
+rename	formula	S	D6	|SUBTOTAL(101,Sales_2[Rate])|t=n|2|
+rename	formula	S	E6	|SUBTOTAL(109,Sales_2[Total])|t=n|130|
+rename	formula	S	I6	|SUM(Sales_2[Amount])|t=n|60|
+rename	formula	S	I7	|SUM(Sales_2[[#All],[Amount]])|t=n|120|
+rename	formula	S	I8	|SUM(Sales_2[#Totals])|t=n|192|
+rename	formula	S	I9	|SUM(Sales_2[#Data])|t=n|196|
+rename	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename	formula	S	I11	|SUM(Sales_2[[Amount]:[Rate]])|t=n|66|
+rename	formula	S	I12	|Sales_2[[#Headers],[Rate]]|t=str|Rate|
+rename	formula	S	I13	|SUM(Sales_2[[#Data],[#Totals],[Amount]])|t=n|120|
+rename	formula	S	I14	|COUNTA(Sales_2[])|t=n|13|
+rename	formula	S	I15	|ROWS(Sales_2[#All])|t=n|5|
+rename	formula	S	I16	|SUM(Sales_2[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename	formula	S	I17	|Sales_2[[#This Row],[Amount]]|t=e|#VALUE!|
+rename	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename	formula	S	I19	|SUM(Amt)|t=n|60|
+rename	formula	S	I20	|COUNTA(Sales_2[[#Headers],[#Data],[Amount]])|t=n|4|
+rename	formula	S	I21	|SUM(Sales_2[Total])|t=n|130|
+rename	formula	S	I22	|COUNTA(Sales_2[#All])|t=n|23|
+rename	table	S	Sales_2	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Sales_2[[#This Row],[Amount]]*Sales_2[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename	formula	O	A1	|SUM(Sales_2[Amount])|t=n|60|
+rename	formula	O	A2	|Sales_2[[#Totals],[Amount]]|t=n|60|
+rename	formula	O	A3	|COUNTA(Sales_2[#All])|t=n|23|
+rename	formula	O	A4	|SUM(Amt)|t=n|60|
+rename	formula	O	A5	|SUM(Sales_2[[Amount]:[Rate]])|t=n|66|
+rename	formula	O	A6	|Sales_2[[#Headers],[Total]]|t=str|Total|
+rename	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename	scope	book	Amt	Sales_2[Amount]
+rename	scope	book	AmtAll	Sales_2[[#All],[Amount]]
+rename	scope	O	Hdr	Sales_2[#Headers]
+rename	scope	book	Taken	1
+rename	table_name	S	Sales_2	Sales_2
+rename	cell	S	B2	t=s|Item
+rename	cell	S	C2	t=s|Amount
+rename	cell	S	D2	t=s|Rate
+rename	cell	S	E2	t=s|Total
+rename	cell	S	F2	t=s|Extra
+rename	cell	S	G2	t=s|Note
+rename	cell	S	B3	t=s|i1
+rename	cell	S	C3	t=n|10
+rename	cell	S	D3	t=n|1.5
+rename	cell	S	G3	t=s|kept
+rename	cell	S	B4	t=s|i2
+rename	cell	S	C4	t=n|20
+rename	cell	S	D4	t=n|2
+rename	cell	S	B5	t=s|i3
+rename	cell	S	C5	t=n|30
+rename	cell	S	D5	t=n|2.5
+rename	cell	S	B6	t=s|Total
+rename	table_name	O	Other	Other
+rename_case	result	-	-	saved
+rename_case	name	-	Amt	Tb[Amount]
+rename_case	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_case	name	-	Hdr	Tb[#Headers]
+rename_case	name	-	Taken	1
+rename_case	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_case	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_case	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_case	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_case	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_case	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_case	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_case	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_case	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_case	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_case	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_case	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_case	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_case	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_case	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_case	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_case	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_case	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_case	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_case	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_case	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_case	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_case	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_case	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_case	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_case	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_case	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_case	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_case	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_case	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_case	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_case	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_case	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_case	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_case	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_case	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_case	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_case	scope	book	Amt	Tb[Amount]
+rename_case	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_case	scope	O	Hdr	Tb[#Headers]
+rename_case	scope	book	Taken	1
+rename_case	table_name	S	Tb	Tb
+rename_case	cell	S	B2	t=s|Item
+rename_case	cell	S	C2	t=s|Amount
+rename_case	cell	S	D2	t=s|Rate
+rename_case	cell	S	E2	t=s|Total
+rename_case	cell	S	F2	t=s|Extra
+rename_case	cell	S	G2	t=s|Note
+rename_case	cell	S	B3	t=s|i1
+rename_case	cell	S	C3	t=n|10
+rename_case	cell	S	D3	t=n|1.5
+rename_case	cell	S	G3	t=s|kept
+rename_case	cell	S	B4	t=s|i2
+rename_case	cell	S	C4	t=n|20
+rename_case	cell	S	D4	t=n|2
+rename_case	cell	S	B5	t=s|i3
+rename_case	cell	S	C5	t=n|30
+rename_case	cell	S	D5	t=n|2.5
+rename_case	cell	S	B6	t=s|Total
+rename_case	table_name	O	Other	Other
+rename_table	result	-	-	saved
+rename_table	name	-	Amt	Tb[Amount]
+rename_table	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_table	name	-	Hdr	Tb[#Headers]
+rename_table	name	-	Taken	1
+rename_table	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_table	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_table	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_table	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_table	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_table	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_table	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_table	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_table	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_table	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_table	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_table	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_table	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_table	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_table	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_table	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_table	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_table	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_table	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_table	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_table	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_table	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_table	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_table	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_table	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_table	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_table	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_table	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_table	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_table	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_table	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_table	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_table	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_table	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_table	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_table	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_table	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_table	scope	book	Amt	Tb[Amount]
+rename_table	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_table	scope	O	Hdr	Tb[#Headers]
+rename_table	scope	book	Taken	1
+rename_table	table_name	S	Tb	Tb
+rename_table	cell	S	B2	t=s|Item
+rename_table	cell	S	C2	t=s|Amount
+rename_table	cell	S	D2	t=s|Rate
+rename_table	cell	S	E2	t=s|Total
+rename_table	cell	S	F2	t=s|Extra
+rename_table	cell	S	G2	t=s|Note
+rename_table	cell	S	B3	t=s|i1
+rename_table	cell	S	C3	t=n|10
+rename_table	cell	S	D3	t=n|1.5
+rename_table	cell	S	G3	t=s|kept
+rename_table	cell	S	B4	t=s|i2
+rename_table	cell	S	C4	t=n|20
+rename_table	cell	S	D4	t=n|2
+rename_table	cell	S	B5	t=s|i3
+rename_table	cell	S	C5	t=n|30
+rename_table	cell	S	D5	t=n|2.5
+rename_table	cell	S	B6	t=s|Total
+rename_table	table_name	O	Other	Other
+rename_name	result	-	-	saved
+rename_name	name	-	Amt	Tb[Amount]
+rename_name	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_name	name	-	Hdr	Tb[#Headers]
+rename_name	name	-	Taken	1
+rename_name	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_name	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_name	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_name	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_name	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_name	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_name	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_name	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_name	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_name	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_name	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_name	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_name	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_name	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_name	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_name	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_name	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_name	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_name	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_name	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_name	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_name	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_name	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_name	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_name	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_name	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_name	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_name	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_name	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_name	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_name	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_name	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_name	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_name	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_name	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_name	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_name	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_name	scope	book	Amt	Tb[Amount]
+rename_name	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_name	scope	O	Hdr	Tb[#Headers]
+rename_name	scope	book	Taken	1
+rename_name	table_name	S	Tb	Tb
+rename_name	cell	S	B2	t=s|Item
+rename_name	cell	S	C2	t=s|Amount
+rename_name	cell	S	D2	t=s|Rate
+rename_name	cell	S	E2	t=s|Total
+rename_name	cell	S	F2	t=s|Extra
+rename_name	cell	S	G2	t=s|Note
+rename_name	cell	S	B3	t=s|i1
+rename_name	cell	S	C3	t=n|10
+rename_name	cell	S	D3	t=n|1.5
+rename_name	cell	S	G3	t=s|kept
+rename_name	cell	S	B4	t=s|i2
+rename_name	cell	S	C4	t=n|20
+rename_name	cell	S	D4	t=n|2
+rename_name	cell	S	B5	t=s|i3
+rename_name	cell	S	C5	t=n|30
+rename_name	cell	S	D5	t=n|2.5
+rename_name	cell	S	B6	t=s|Total
+rename_name	table_name	O	Other	Other
+rename_local	result	-	-	saved
+rename_local	name	-	Amt	Tb[Amount]
+rename_local	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_local	name	-	Hdr	Tb[#Headers]
+rename_local	name	-	Taken	1
+rename_local	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_local	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_local	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_local	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_local	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_local	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_local	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_local	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_local	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_local	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_local	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_local	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_local	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_local	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_local	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_local	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_local	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_local	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_local	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_local	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_local	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_local	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_local	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_local	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_local	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_local	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_local	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_local	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_local	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_local	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_local	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_local	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_local	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_local	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_local	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_local	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_local	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_local	scope	book	Amt	Tb[Amount]
+rename_local	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_local	scope	O	Hdr	Tb[#Headers]
+rename_local	scope	book	Taken	1
+rename_local	table_name	S	Tb	Tb
+rename_local	cell	S	B2	t=s|Item
+rename_local	cell	S	C2	t=s|Amount
+rename_local	cell	S	D2	t=s|Rate
+rename_local	cell	S	E2	t=s|Total
+rename_local	cell	S	F2	t=s|Extra
+rename_local	cell	S	G2	t=s|Note
+rename_local	cell	S	B3	t=s|i1
+rename_local	cell	S	C3	t=n|10
+rename_local	cell	S	D3	t=n|1.5
+rename_local	cell	S	G3	t=s|kept
+rename_local	cell	S	B4	t=s|i2
+rename_local	cell	S	C4	t=n|20
+rename_local	cell	S	D4	t=n|2
+rename_local	cell	S	B5	t=s|i3
+rename_local	cell	S	C5	t=n|30
+rename_local	cell	S	D5	t=n|2.5
+rename_local	cell	S	B6	t=s|Total
+rename_local	table_name	O	Other	Other
+rename_cell	result	-	-	saved
+rename_cell	name	-	Amt	Tb[Amount]
+rename_cell	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_cell	name	-	Hdr	Tb[#Headers]
+rename_cell	name	-	Taken	1
+rename_cell	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_cell	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_cell	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_cell	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_cell	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_cell	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_cell	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_cell	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_cell	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_cell	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_cell	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_cell	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_cell	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_cell	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_cell	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_cell	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_cell	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_cell	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_cell	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_cell	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_cell	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_cell	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_cell	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_cell	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_cell	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_cell	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_cell	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_cell	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_cell	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_cell	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_cell	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_cell	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_cell	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_cell	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_cell	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_cell	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_cell	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_cell	scope	book	Amt	Tb[Amount]
+rename_cell	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_cell	scope	O	Hdr	Tb[#Headers]
+rename_cell	scope	book	Taken	1
+rename_cell	table_name	S	Tb	Tb
+rename_cell	cell	S	B2	t=s|Item
+rename_cell	cell	S	C2	t=s|Amount
+rename_cell	cell	S	D2	t=s|Rate
+rename_cell	cell	S	E2	t=s|Total
+rename_cell	cell	S	F2	t=s|Extra
+rename_cell	cell	S	G2	t=s|Note
+rename_cell	cell	S	B3	t=s|i1
+rename_cell	cell	S	C3	t=n|10
+rename_cell	cell	S	D3	t=n|1.5
+rename_cell	cell	S	G3	t=s|kept
+rename_cell	cell	S	B4	t=s|i2
+rename_cell	cell	S	C4	t=n|20
+rename_cell	cell	S	D4	t=n|2
+rename_cell	cell	S	B5	t=s|i3
+rename_cell	cell	S	C5	t=n|30
+rename_cell	cell	S	D5	t=n|2.5
+rename_cell	cell	S	B6	t=s|Total
+rename_cell	table_name	O	Other	Other
+rename_rc	result	-	-	saved
+rename_rc	name	-	Amt	Tb[Amount]
+rename_rc	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_rc	name	-	Hdr	Tb[#Headers]
+rename_rc	name	-	Taken	1
+rename_rc	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_rc	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_rc	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_rc	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_rc	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_rc	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_rc	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_rc	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_rc	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_rc	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_rc	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_rc	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_rc	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_rc	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_rc	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_rc	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_rc	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_rc	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_rc	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_rc	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_rc	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_rc	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_rc	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_rc	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_rc	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_rc	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_rc	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_rc	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_rc	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_rc	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_rc	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_rc	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_rc	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_rc	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_rc	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_rc	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_rc	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_rc	scope	book	Amt	Tb[Amount]
+rename_rc	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_rc	scope	O	Hdr	Tb[#Headers]
+rename_rc	scope	book	Taken	1
+rename_rc	table_name	S	Tb	Tb
+rename_rc	cell	S	B2	t=s|Item
+rename_rc	cell	S	C2	t=s|Amount
+rename_rc	cell	S	D2	t=s|Rate
+rename_rc	cell	S	E2	t=s|Total
+rename_rc	cell	S	F2	t=s|Extra
+rename_rc	cell	S	G2	t=s|Note
+rename_rc	cell	S	B3	t=s|i1
+rename_rc	cell	S	C3	t=n|10
+rename_rc	cell	S	D3	t=n|1.5
+rename_rc	cell	S	G3	t=s|kept
+rename_rc	cell	S	B4	t=s|i2
+rename_rc	cell	S	C4	t=n|20
+rename_rc	cell	S	D4	t=n|2
+rename_rc	cell	S	B5	t=s|i3
+rename_rc	cell	S	C5	t=n|30
+rename_rc	cell	S	D5	t=n|2.5
+rename_rc	cell	S	B6	t=s|Total
+rename_rc	table_name	O	Other	Other
+rename_tb2	result	-	-	saved
+rename_tb2	name	-	Amt	Tb[Amount]
+rename_tb2	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_tb2	name	-	Hdr	Tb[#Headers]
+rename_tb2	name	-	Taken	1
+rename_tb2	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_tb2	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_tb2	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_tb2	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_tb2	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_tb2	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_tb2	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_tb2	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_tb2	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_tb2	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_tb2	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_tb2	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_tb2	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_tb2	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_tb2	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_tb2	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_tb2	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_tb2	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_tb2	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_tb2	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_tb2	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_tb2	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_tb2	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_tb2	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_tb2	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_tb2	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_tb2	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_tb2	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_tb2	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_tb2	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_tb2	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_tb2	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_tb2	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_tb2	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_tb2	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_tb2	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_tb2	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_tb2	scope	book	Amt	Tb[Amount]
+rename_tb2	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_tb2	scope	O	Hdr	Tb[#Headers]
+rename_tb2	scope	book	Taken	1
+rename_tb2	table_name	S	Tb	Tb
+rename_tb2	cell	S	B2	t=s|Item
+rename_tb2	cell	S	C2	t=s|Amount
+rename_tb2	cell	S	D2	t=s|Rate
+rename_tb2	cell	S	E2	t=s|Total
+rename_tb2	cell	S	F2	t=s|Extra
+rename_tb2	cell	S	G2	t=s|Note
+rename_tb2	cell	S	B3	t=s|i1
+rename_tb2	cell	S	C3	t=n|10
+rename_tb2	cell	S	D3	t=n|1.5
+rename_tb2	cell	S	G3	t=s|kept
+rename_tb2	cell	S	B4	t=s|i2
+rename_tb2	cell	S	C4	t=n|20
+rename_tb2	cell	S	D4	t=n|2
+rename_tb2	cell	S	B5	t=s|i3
+rename_tb2	cell	S	C5	t=n|30
+rename_tb2	cell	S	D5	t=n|2.5
+rename_tb2	cell	S	B6	t=s|Total
+rename_tb2	table_name	O	Other	Other
+rename_c	result	-	-	saved
+rename_c	name	-	Amt	Tb[Amount]
+rename_c	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_c	name	-	Hdr	Tb[#Headers]
+rename_c	name	-	Taken	1
+rename_c	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_c	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_c	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_c	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_c	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_c	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_c	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_c	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_c	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_c	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_c	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_c	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_c	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_c	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_c	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_c	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_c	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_c	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_c	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_c	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_c	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_c	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_c	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_c	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_c	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_c	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_c	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_c	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_c	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_c	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_c	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_c	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_c	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_c	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_c	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_c	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_c	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_c	scope	book	Amt	Tb[Amount]
+rename_c	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_c	scope	O	Hdr	Tb[#Headers]
+rename_c	scope	book	Taken	1
+rename_c	table_name	S	Tb	Tb
+rename_c	cell	S	B2	t=s|Item
+rename_c	cell	S	C2	t=s|Amount
+rename_c	cell	S	D2	t=s|Rate
+rename_c	cell	S	E2	t=s|Total
+rename_c	cell	S	F2	t=s|Extra
+rename_c	cell	S	G2	t=s|Note
+rename_c	cell	S	B3	t=s|i1
+rename_c	cell	S	C3	t=n|10
+rename_c	cell	S	D3	t=n|1.5
+rename_c	cell	S	G3	t=s|kept
+rename_c	cell	S	B4	t=s|i2
+rename_c	cell	S	C4	t=n|20
+rename_c	cell	S	D4	t=n|2
+rename_c	cell	S	B5	t=s|i3
+rename_c	cell	S	C5	t=n|30
+rename_c	cell	S	D5	t=n|2.5
+rename_c	cell	S	B6	t=s|Total
+rename_c	table_name	O	Other	Other
+rename_space	result	-	-	saved
+rename_space	name	-	Amt	Tb[Amount]
+rename_space	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_space	name	-	Hdr	Tb[#Headers]
+rename_space	name	-	Taken	1
+rename_space	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_space	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_space	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_space	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_space	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_space	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_space	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_space	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_space	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_space	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_space	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_space	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_space	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_space	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_space	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_space	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_space	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_space	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_space	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_space	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_space	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_space	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_space	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_space	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_space	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_space	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_space	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_space	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_space	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_space	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_space	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_space	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_space	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_space	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_space	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_space	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_space	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_space	scope	book	Amt	Tb[Amount]
+rename_space	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_space	scope	O	Hdr	Tb[#Headers]
+rename_space	scope	book	Taken	1
+rename_space	table_name	S	Tb	Tb
+rename_space	cell	S	B2	t=s|Item
+rename_space	cell	S	C2	t=s|Amount
+rename_space	cell	S	D2	t=s|Rate
+rename_space	cell	S	E2	t=s|Total
+rename_space	cell	S	F2	t=s|Extra
+rename_space	cell	S	G2	t=s|Note
+rename_space	cell	S	B3	t=s|i1
+rename_space	cell	S	C3	t=n|10
+rename_space	cell	S	D3	t=n|1.5
+rename_space	cell	S	G3	t=s|kept
+rename_space	cell	S	B4	t=s|i2
+rename_space	cell	S	C4	t=n|20
+rename_space	cell	S	D4	t=n|2
+rename_space	cell	S	B5	t=s|i3
+rename_space	cell	S	C5	t=n|30
+rename_space	cell	S	D5	t=n|2.5
+rename_space	cell	S	B6	t=s|Total
+rename_space	table_name	O	Other	Other
+rename_digit	result	-	-	saved
+rename_digit	name	-	Amt	Tb[Amount]
+rename_digit	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_digit	name	-	Hdr	Tb[#Headers]
+rename_digit	name	-	Taken	1
+rename_digit	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_digit	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_digit	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_digit	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_digit	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_digit	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_digit	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_digit	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_digit	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_digit	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_digit	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+rename_digit	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_digit	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_digit	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+rename_digit	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_digit	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_digit	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_digit	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_digit	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+rename_digit	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+rename_digit	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_digit	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_digit	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_digit	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_digit	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_digit	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+rename_digit	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_digit	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_digit	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_digit	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_digit	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_digit	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_digit	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_digit	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_digit	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_digit	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_digit	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_digit	scope	book	Amt	Tb[Amount]
+rename_digit	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_digit	scope	O	Hdr	Tb[#Headers]
+rename_digit	scope	book	Taken	1
+rename_digit	table_name	S	Tb	Tb
+rename_digit	cell	S	B2	t=s|Item
+rename_digit	cell	S	C2	t=s|Amount
+rename_digit	cell	S	D2	t=s|Rate
+rename_digit	cell	S	E2	t=s|Total
+rename_digit	cell	S	F2	t=s|Extra
+rename_digit	cell	S	G2	t=s|Note
+rename_digit	cell	S	B3	t=s|i1
+rename_digit	cell	S	C3	t=n|10
+rename_digit	cell	S	D3	t=n|1.5
+rename_digit	cell	S	G3	t=s|kept
+rename_digit	cell	S	B4	t=s|i2
+rename_digit	cell	S	C4	t=n|20
+rename_digit	cell	S	D4	t=n|2
+rename_digit	cell	S	B5	t=s|i3
+rename_digit	cell	S	C5	t=n|30
+rename_digit	cell	S	D5	t=n|2.5
+rename_digit	cell	S	B6	t=s|Total
+rename_digit	table_name	O	Other	Other
+rename_dot	result	-	-	saved
+rename_dot	name	-	Amt	a.b_c\\d[Amount]
+rename_dot	name	-	AmtAll	a.b_c\\d[[#All],[Amount]]
+rename_dot	name	-	Hdr	a.b_c\\d[#Headers]
+rename_dot	name	-	Taken	1
+rename_dot	formula	S	I2	|COUNTA(a.b_c\\d[#Headers])|t=n|6|
+rename_dot	formula	S	E3	|a.b_c\\d[[#This Row],[Amount]]*a.b_c\\d[[#This Row],[Rate]]|t=n|15|
+rename_dot	formula	S	I3	|a.b_c\\d[[#This Row],[Amount]]|t=n|10|
+rename_dot	formula	S	E4	|a.b_c\\d[[#This Row],[Amount]]*a.b_c\\d[[#This Row],[Rate]]|t=n|40|
+rename_dot	formula	S	I4	|SUM(a.b_c\\d[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_dot	formula	S	E5	|a.b_c\\d[[#This Row],[Amount]]*a.b_c\\d[[#This Row],[Rate]]|t=n|75|
+rename_dot	formula	S	I5	|COUNTA(a.b_c\\d[[#This Row],[Item]:[Note]])|t=n|4|
+rename_dot	formula	S	C6	|SUBTOTAL(109,a.b_c\\d[Amount])|t=n|60|
+rename_dot	formula	S	D6	|SUBTOTAL(101,a.b_c\\d[Rate])|t=n|2|
+rename_dot	formula	S	E6	|SUBTOTAL(109,a.b_c\\d[Total])|t=n|130|
+rename_dot	formula	S	I6	|SUM(a.b_c\\d[Amount])|t=n|60|
+rename_dot	formula	S	I7	|SUM(a.b_c\\d[[#All],[Amount]])|t=n|120|
+rename_dot	formula	S	I8	|SUM(a.b_c\\d[#Totals])|t=n|192|
+rename_dot	formula	S	I9	|SUM(a.b_c\\d[#Data])|t=n|196|
+rename_dot	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_dot	formula	S	I11	|SUM(a.b_c\\d[[Amount]:[Rate]])|t=n|66|
+rename_dot	formula	S	I12	|a.b_c\\d[[#Headers],[Rate]]|t=str|Rate|
+rename_dot	formula	S	I13	|SUM(a.b_c\\d[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_dot	formula	S	I14	|COUNTA(a.b_c\\d[])|t=n|13|
+rename_dot	formula	S	I15	|ROWS(a.b_c\\d[#All])|t=n|5|
+rename_dot	formula	S	I16	|SUM(a.b_c\\d[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_dot	formula	S	I17	|a.b_c\\d[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_dot	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_dot	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_dot	formula	S	I20	|COUNTA(a.b_c\\d[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_dot	formula	S	I21	|SUM(a.b_c\\d[Total])|t=n|130|
+rename_dot	formula	S	I22	|COUNTA(a.b_c\\d[#All])|t=n|23|
+rename_dot	table	S	a.b_c\\d	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~a.b_c\\d[[#This Row],[Amount]]*a.b_c\\d[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_dot	formula	O	A1	|SUM(a.b_c\\d[Amount])|t=n|60|
+rename_dot	formula	O	A2	|a.b_c\\d[[#Totals],[Amount]]|t=n|60|
+rename_dot	formula	O	A3	|COUNTA(a.b_c\\d[#All])|t=n|23|
+rename_dot	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_dot	formula	O	A5	|SUM(a.b_c\\d[[Amount]:[Rate]])|t=n|66|
+rename_dot	formula	O	A6	|a.b_c\\d[[#Headers],[Total]]|t=str|Total|
+rename_dot	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_dot	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_dot	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_dot	scope	book	Amt	a.b_c\\d[Amount]
+rename_dot	scope	book	AmtAll	a.b_c\\d[[#All],[Amount]]
+rename_dot	scope	O	Hdr	a.b_c\\d[#Headers]
+rename_dot	scope	book	Taken	1
+rename_dot	table_name	S	a.b_c\\d	a.b_c\\d
+rename_dot	cell	S	B2	t=s|Item
+rename_dot	cell	S	C2	t=s|Amount
+rename_dot	cell	S	D2	t=s|Rate
+rename_dot	cell	S	E2	t=s|Total
+rename_dot	cell	S	F2	t=s|Extra
+rename_dot	cell	S	G2	t=s|Note
+rename_dot	cell	S	B3	t=s|i1
+rename_dot	cell	S	C3	t=n|10
+rename_dot	cell	S	D3	t=n|1.5
+rename_dot	cell	S	G3	t=s|kept
+rename_dot	cell	S	B4	t=s|i2
+rename_dot	cell	S	C4	t=n|20
+rename_dot	cell	S	D4	t=n|2
+rename_dot	cell	S	B5	t=s|i3
+rename_dot	cell	S	C5	t=n|30
+rename_dot	cell	S	D5	t=n|2.5
+rename_dot	cell	S	B6	t=s|Total
+rename_dot	table_name	O	Other	Other
+rename_long	result	-	-	saved
+rename_long	name	-	Amt	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Amount]
+rename_long	name	-	AmtAll	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#All],[Amount]]
+rename_long	name	-	Hdr	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#Headers]
+rename_long	name	-	Taken	1
+rename_long	formula	S	I2	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#Headers])|t=n|6|
+rename_long	formula	S	E3	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Rate]]|t=n|15|
+rename_long	formula	S	I3	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]|t=n|10|
+rename_long	formula	S	E4	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Rate]]|t=n|40|
+rename_long	formula	S	I4	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_long	formula	S	E5	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Rate]]|t=n|75|
+rename_long	formula	S	I5	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Item]:[Note]])|t=n|4|
+rename_long	formula	S	C6	|SUBTOTAL(109,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Amount])|t=n|60|
+rename_long	formula	S	D6	|SUBTOTAL(101,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Rate])|t=n|2|
+rename_long	formula	S	E6	|SUBTOTAL(109,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Total])|t=n|130|
+rename_long	formula	S	I6	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Amount])|t=n|60|
+rename_long	formula	S	I7	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#All],[Amount]])|t=n|120|
+rename_long	formula	S	I8	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#Totals])|t=n|192|
+rename_long	formula	S	I9	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#Data])|t=n|196|
+rename_long	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_long	formula	S	I11	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[Amount]:[Rate]])|t=n|66|
+rename_long	formula	S	I12	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Headers],[Rate]]|t=str|Rate|
+rename_long	formula	S	I13	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_long	formula	S	I14	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[])|t=n|13|
+rename_long	formula	S	I15	|ROWS(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#All])|t=n|5|
+rename_long	formula	S	I16	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_long	formula	S	I17	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_long	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_long	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_long	formula	S	I20	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_long	formula	S	I21	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Total])|t=n|130|
+rename_long	formula	S	I22	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#All])|t=n|23|
+rename_long	table	S	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Amount]]*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_long	formula	O	A1	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Amount])|t=n|60|
+rename_long	formula	O	A2	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Totals],[Amount]]|t=n|60|
+rename_long	formula	O	A3	|COUNTA(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#All])|t=n|23|
+rename_long	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_long	formula	O	A5	|SUM(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[Amount]:[Rate]])|t=n|66|
+rename_long	formula	O	A6	|xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#Headers],[Total]]|t=str|Total|
+rename_long	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_long	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_long	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_long	scope	book	Amt	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[Amount]
+rename_long	scope	book	AmtAll	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[[#All],[Amount]]
+rename_long	scope	O	Hdr	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[#Headers]
+rename_long	scope	book	Taken	1
+rename_long	table_name	S	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+rename_long	cell	S	B2	t=s|Item
+rename_long	cell	S	C2	t=s|Amount
+rename_long	cell	S	D2	t=s|Rate
+rename_long	cell	S	E2	t=s|Total
+rename_long	cell	S	F2	t=s|Extra
+rename_long	cell	S	G2	t=s|Note
+rename_long	cell	S	B3	t=s|i1
+rename_long	cell	S	C3	t=n|10
+rename_long	cell	S	D3	t=n|1.5
+rename_long	cell	S	G3	t=s|kept
+rename_long	cell	S	B4	t=s|i2
+rename_long	cell	S	C4	t=n|20
+rename_long	cell	S	D4	t=n|2
+rename_long	cell	S	B5	t=s|i3
+rename_long	cell	S	C5	t=n|30
+rename_long	cell	S	D5	t=n|2.5
+rename_long	cell	S	B6	t=s|Total
+rename_long	table_name	O	Other	Other
+rename_255	result	-	-	saved
+rename_255	name	-	Amt	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Amount]
+rename_255	name	-	AmtAll	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#All],[Amount]]
+rename_255	name	-	Hdr	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#Headers]
+rename_255	name	-	Taken	1
+rename_255	formula	S	I2	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#Headers])|t=n|6|
+rename_255	formula	S	E3	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]*yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Rate]]|t=n|15|
+rename_255	formula	S	I3	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]|t=n|10|
+rename_255	formula	S	E4	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]*yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Rate]]|t=n|40|
+rename_255	formula	S	I4	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_255	formula	S	E5	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]*yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Rate]]|t=n|75|
+rename_255	formula	S	I5	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Item]:[Note]])|t=n|4|
+rename_255	formula	S	C6	|SUBTOTAL(109,yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Amount])|t=n|60|
+rename_255	formula	S	D6	|SUBTOTAL(101,yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Rate])|t=n|2|
+rename_255	formula	S	E6	|SUBTOTAL(109,yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Total])|t=n|130|
+rename_255	formula	S	I6	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Amount])|t=n|60|
+rename_255	formula	S	I7	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#All],[Amount]])|t=n|120|
+rename_255	formula	S	I8	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#Totals])|t=n|192|
+rename_255	formula	S	I9	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#Data])|t=n|196|
+rename_255	formula	S	I10	|COUNTA(Tb)|t=n|1|
+rename_255	formula	S	I11	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[Amount]:[Rate]])|t=n|66|
+rename_255	formula	S	I12	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Headers],[Rate]]|t=str|Rate|
+rename_255	formula	S	I13	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_255	formula	S	I14	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[])|t=n|13|
+rename_255	formula	S	I15	|ROWS(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#All])|t=n|5|
+rename_255	formula	S	I16	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_255	formula	S	I17	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_255	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_255	formula	S	I19	|SUM(Amt)|t=n|60|
+rename_255	formula	S	I20	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_255	formula	S	I21	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Total])|t=n|130|
+rename_255	formula	S	I22	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#All])|t=n|23|
+rename_255	table	S	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Amount]]*yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_255	formula	O	A1	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Amount])|t=n|60|
+rename_255	formula	O	A2	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Totals],[Amount]]|t=n|60|
+rename_255	formula	O	A3	|COUNTA(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#All])|t=n|23|
+rename_255	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_255	formula	O	A5	|SUM(yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[Amount]:[Rate]])|t=n|66|
+rename_255	formula	O	A6	|yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#Headers],[Total]]|t=str|Total|
+rename_255	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_255	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_255	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_255	scope	book	Amt	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[Amount]
+rename_255	scope	book	AmtAll	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[[#All],[Amount]]
+rename_255	scope	O	Hdr	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy[#Headers]
+rename_255	scope	book	Taken	1
+rename_255	table_name	S	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy	yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+rename_255	cell	S	B2	t=s|Item
+rename_255	cell	S	C2	t=s|Amount
+rename_255	cell	S	D2	t=s|Rate
+rename_255	cell	S	E2	t=s|Total
+rename_255	cell	S	F2	t=s|Extra
+rename_255	cell	S	G2	t=s|Note
+rename_255	cell	S	B3	t=s|i1
+rename_255	cell	S	C3	t=n|10
+rename_255	cell	S	D3	t=n|1.5
+rename_255	cell	S	G3	t=s|kept
+rename_255	cell	S	B4	t=s|i2
+rename_255	cell	S	C4	t=n|20
+rename_255	cell	S	D4	t=n|2
+rename_255	cell	S	B5	t=s|i3
+rename_255	cell	S	C5	t=n|30
+rename_255	cell	S	D5	t=n|2.5
+rename_255	cell	S	B6	t=s|Total
+rename_255	table_name	O	Other	Other
+column	result	-	-	saved
+column	name	-	Amt	Tb[Qty]
+column	name	-	AmtAll	Tb[[#All],[Qty]]
+column	name	-	Hdr	Tb[#Headers]
+column	name	-	Taken	1
+column	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column	formula	S	E3	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|15|
+column	formula	S	I3	|Tb[[#This Row],[Qty]]|t=n|10|
+column	formula	S	E4	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|40|
+column	formula	S	I4	|SUM(Tb[[#This Row],[Qty]:[Rate]])|t=n|22|
+column	formula	S	E5	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|75|
+column	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column	formula	S	C6	|SUBTOTAL(109,Tb[Qty])|t=n|60|
+column	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column	formula	S	I6	|SUM(Tb[Qty])|t=n|60|
+column	formula	S	I7	|SUM(Tb[[#All],[Qty]])|t=n|120|
+column	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column	formula	S	I11	|SUM(Tb[[Qty]:[Rate]])|t=n|66|
+column	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Qty]])|t=n|120|
+column	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column	formula	S	I16	|SUM(Tb[[#Totals],[Qty]:[Rate]])|t=n|62|
+column	formula	S	I17	|Tb[[#This Row],[Qty]]|t=e|#VALUE!|
+column	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+column	formula	S	I19	|SUM(Amt)|t=n|60|
+column	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Qty]])|t=n|4|
+column	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Qty~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column	formula	O	A1	|SUM(Tb[Qty])|t=n|60|
+column	formula	O	A2	|Tb[[#Totals],[Qty]]|t=n|60|
+column	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column	formula	O	A4	|SUM(Amt)|t=n|60|
+column	formula	O	A5	|SUM(Tb[[Qty]:[Rate]])|t=n|66|
+column	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column	formula	O	A8	|SUM(Other[X])|t=n|5|
+column	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column	scope	book	Amt	Tb[Qty]
+column	scope	book	AmtAll	Tb[[#All],[Qty]]
+column	scope	O	Hdr	Tb[#Headers]
+column	scope	book	Taken	1
+column	table_name	S	Tb	Tb
+column	cell	S	B2	t=s|Item
+column	cell	S	C2	t=s|Qty
+column	cell	S	D2	t=s|Rate
+column	cell	S	E2	t=s|Total
+column	cell	S	F2	t=s|Extra
+column	cell	S	G2	t=s|Note
+column	cell	S	B3	t=s|i1
+column	cell	S	C3	t=n|10
+column	cell	S	D3	t=n|1.5
+column	cell	S	G3	t=s|kept
+column	cell	S	B4	t=s|i2
+column	cell	S	C4	t=n|20
+column	cell	S	D4	t=n|2
+column	cell	S	B5	t=s|i3
+column	cell	S	C5	t=n|30
+column	cell	S	D5	t=n|2.5
+column	cell	S	B6	t=s|Total
+column	table_name	O	Other	Other
+column_om	result	-	-	saved
+column_om	name	-	Amt	Tb[Qty]
+column_om	name	-	AmtAll	Tb[[#All],[Qty]]
+column_om	name	-	Hdr	Tb[#Headers]
+column_om	name	-	Taken	1
+column_om	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_om	formula	S	E3	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|15|
+column_om	formula	S	I3	|Tb[[#This Row],[Qty]]|t=n|10|
+column_om	formula	S	E4	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|40|
+column_om	formula	S	I4	|SUM(Tb[[#This Row],[Qty]:[Rate]])|t=n|22|
+column_om	formula	S	E5	|Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]|t=n|75|
+column_om	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_om	formula	S	C6	|SUBTOTAL(109,Tb[Qty])|t=n|60|
+column_om	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column_om	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_om	formula	S	I6	|SUM(Tb[Qty])|t=n|60|
+column_om	formula	S	I7	|SUM(Tb[[#All],[Qty]])|t=n|120|
+column_om	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_om	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_om	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_om	formula	S	I11	|SUM(Tb[[Qty]:[Rate]])|t=n|66|
+column_om	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column_om	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Qty]])|t=n|120|
+column_om	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_om	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_om	formula	S	I16	|SUM(Tb[[#Totals],[Qty]:[Rate]])|t=n|62|
+column_om	formula	S	I17	|Tb[[#This Row],[Qty]]|t=e|#VALUE!|
+column_om	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+column_om	formula	S	I19	|SUM(Amt)|t=n|60|
+column_om	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Qty]])|t=n|4|
+column_om	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_om	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_om	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Qty~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Qty]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column_om	formula	O	A1	|SUM(Tb[Qty])|t=n|60|
+column_om	formula	O	A2	|Tb[[#Totals],[Qty]]|t=n|60|
+column_om	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_om	formula	O	A4	|SUM(Amt)|t=n|60|
+column_om	formula	O	A5	|SUM(Tb[[Qty]:[Rate]])|t=n|66|
+column_om	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_om	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_om	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_om	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_om	scope	book	Amt	Tb[Qty]
+column_om	scope	book	AmtAll	Tb[[#All],[Qty]]
+column_om	scope	O	Hdr	Tb[#Headers]
+column_om	scope	book	Taken	1
+column_om	table_name	S	Tb	Tb
+column_om	cell	S	B2	t=s|Item
+column_om	cell	S	C2	t=s|Qty
+column_om	cell	S	D2	t=s|Rate
+column_om	cell	S	E2	t=s|Total
+column_om	cell	S	F2	t=s|Extra
+column_om	cell	S	G2	t=s|Note
+column_om	cell	S	B3	t=s|i1
+column_om	cell	S	C3	t=n|10
+column_om	cell	S	D3	t=n|1.5
+column_om	cell	S	G3	t=s|kept
+column_om	cell	S	B4	t=s|i2
+column_om	cell	S	C4	t=n|20
+column_om	cell	S	D4	t=n|2
+column_om	cell	S	B5	t=s|i3
+column_om	cell	S	C5	t=n|30
+column_om	cell	S	D5	t=n|2.5
+column_om	cell	S	B6	t=s|Total
+column_om	table_name	O	Other	Other
+column_escape	result	-	-	saved
+column_escape	name	-	Amt	Tb[a'''[b']'#]
+column_escape	name	-	AmtAll	Tb[[#All],[a'''[b']'#]]
+column_escape	name	-	Hdr	Tb[#Headers]
+column_escape	name	-	Taken	1
+column_escape	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_escape	formula	S	E3	|Tb[[#This Row],[a'''[b']'#]]*Tb[[#This Row],[Rate]]|t=n|15|
+column_escape	formula	S	I3	|Tb[[#This Row],[a'''[b']'#]]|t=n|10|
+column_escape	formula	S	E4	|Tb[[#This Row],[a'''[b']'#]]*Tb[[#This Row],[Rate]]|t=n|40|
+column_escape	formula	S	I4	|SUM(Tb[[#This Row],[a'''[b']'#]:[Rate]])|t=n|22|
+column_escape	formula	S	E5	|Tb[[#This Row],[a'''[b']'#]]*Tb[[#This Row],[Rate]]|t=n|75|
+column_escape	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_escape	formula	S	C6	|SUBTOTAL(109,Tb[a'''[b']'#])|t=n|60|
+column_escape	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column_escape	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_escape	formula	S	I6	|SUM(Tb[a'''[b']'#])|t=n|60|
+column_escape	formula	S	I7	|SUM(Tb[[#All],[a'''[b']'#]])|t=n|120|
+column_escape	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_escape	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_escape	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_escape	formula	S	I11	|SUM(Tb[[a'''[b']'#]:[Rate]])|t=n|66|
+column_escape	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column_escape	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[a'''[b']'#]])|t=n|120|
+column_escape	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_escape	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_escape	formula	S	I16	|SUM(Tb[[#Totals],[a'''[b']'#]:[Rate]])|t=n|62|
+column_escape	formula	S	I17	|Tb[[#This Row],[a'''[b']'#]]|t=e|#VALUE!|
+column_escape	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+column_escape	formula	S	I19	|SUM(Amt)|t=n|60|
+column_escape	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[a'''[b']'#]])|t=n|4|
+column_escape	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_escape	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_escape	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|a'[b]#~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[a'''[b']'#]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column_escape	formula	O	A1	|SUM(Tb[a'''[b']'#])|t=n|60|
+column_escape	formula	O	A2	|Tb[[#Totals],[a'''[b']'#]]|t=n|60|
+column_escape	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_escape	formula	O	A4	|SUM(Amt)|t=n|60|
+column_escape	formula	O	A5	|SUM(Tb[[a'''[b']'#]:[Rate]])|t=n|66|
+column_escape	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_escape	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_escape	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_escape	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_escape	scope	book	Amt	Tb[a'''[b']'#]
+column_escape	scope	book	AmtAll	Tb[[#All],[a'''[b']'#]]
+column_escape	scope	O	Hdr	Tb[#Headers]
+column_escape	scope	book	Taken	1
+column_escape	table_name	S	Tb	Tb
+column_escape	cell	S	B2	t=s|Item
+column_escape	cell	S	C2	t=s|a'[b]#
+column_escape	cell	S	D2	t=s|Rate
+column_escape	cell	S	E2	t=s|Total
+column_escape	cell	S	F2	t=s|Extra
+column_escape	cell	S	G2	t=s|Note
+column_escape	cell	S	B3	t=s|i1
+column_escape	cell	S	C3	t=n|10
+column_escape	cell	S	D3	t=n|1.5
+column_escape	cell	S	G3	t=s|kept
+column_escape	cell	S	B4	t=s|i2
+column_escape	cell	S	C4	t=n|20
+column_escape	cell	S	D4	t=n|2
+column_escape	cell	S	B5	t=s|i3
+column_escape	cell	S	C5	t=n|30
+column_escape	cell	S	D5	t=n|2.5
+column_escape	cell	S	B6	t=s|Total
+column_escape	table_name	O	Other	Other
+column_taken	result	-	-	saved
+column_taken	name	-	Amt	Tb[Rate]
+column_taken	name	-	AmtAll	Tb[[#All],[Rate]]
+column_taken	name	-	Hdr	Tb[#Headers]
+column_taken	name	-	Taken	1
+column_taken	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_taken	formula	S	E3	|Tb[[#This Row],[Rate]]*Tb[[#This Row],[Rate2]]|t=n|15|
+column_taken	formula	S	I3	|Tb[[#This Row],[Rate]]|t=n|10|
+column_taken	formula	S	E4	|Tb[[#This Row],[Rate]]*Tb[[#This Row],[Rate2]]|t=n|40|
+column_taken	formula	S	I4	|SUM(Tb[[#This Row],[Rate]:[Rate2]])|t=n|22|
+column_taken	formula	S	E5	|Tb[[#This Row],[Rate]]*Tb[[#This Row],[Rate2]]|t=n|75|
+column_taken	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_taken	formula	S	C6	|SUBTOTAL(109,Tb[Rate])|t=n|60|
+column_taken	formula	S	D6	|SUBTOTAL(101,Tb[Rate2])|t=n|2|
+column_taken	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_taken	formula	S	I6	|SUM(Tb[Rate])|t=n|60|
+column_taken	formula	S	I7	|SUM(Tb[[#All],[Rate]])|t=n|120|
+column_taken	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_taken	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_taken	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_taken	formula	S	I11	|SUM(Tb[[Rate]:[Rate2]])|t=n|66|
+column_taken	formula	S	I12	|Tb[[#Headers],[Rate2]]|t=str|Rate2|
+column_taken	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Rate]])|t=n|120|
+column_taken	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_taken	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_taken	formula	S	I16	|SUM(Tb[[#Totals],[Rate]:[Rate2]])|t=n|62|
+column_taken	formula	S	I17	|Tb[[#This Row],[Rate]]|t=e|#VALUE!|
+column_taken	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+column_taken	formula	S	I19	|SUM(Amt)|t=n|60|
+column_taken	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Rate]])|t=n|4|
+column_taken	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_taken	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_taken	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Rate~sum~~|Rate2~average~~|Total~sum~Tb[[#This Row],[Rate]]*Tb[[#This Row],[Rate2]]~|Extra~~~|Note~~~
+column_taken	formula	O	A1	|SUM(Tb[Rate])|t=n|60|
+column_taken	formula	O	A2	|Tb[[#Totals],[Rate]]|t=n|60|
+column_taken	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_taken	formula	O	A4	|SUM(Amt)|t=n|60|
+column_taken	formula	O	A5	|SUM(Tb[[Rate]:[Rate2]])|t=n|66|
+column_taken	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_taken	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_taken	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_taken	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_taken	scope	book	Amt	Tb[Rate]
+column_taken	scope	book	AmtAll	Tb[[#All],[Rate]]
+column_taken	scope	O	Hdr	Tb[#Headers]
+column_taken	scope	book	Taken	1
+column_taken	table_name	S	Tb	Tb
+column_taken	cell	S	B2	t=s|Item
+column_taken	cell	S	C2	t=s|Rate
+column_taken	cell	S	D2	t=s|Rate2
+column_taken	cell	S	E2	t=s|Total
+column_taken	cell	S	F2	t=s|Extra
+column_taken	cell	S	G2	t=s|Note
+column_taken	cell	S	B3	t=s|i1
+column_taken	cell	S	C3	t=n|10
+column_taken	cell	S	D3	t=n|1.5
+column_taken	cell	S	G3	t=s|kept
+column_taken	cell	S	B4	t=s|i2
+column_taken	cell	S	C4	t=n|20
+column_taken	cell	S	D4	t=n|2
+column_taken	cell	S	B5	t=s|i3
+column_taken	cell	S	C5	t=n|30
+column_taken	cell	S	D5	t=n|2.5
+column_taken	cell	S	B6	t=s|Total
+column_taken	table_name	O	Other	Other
+column_taken_case	result	-	-	saved
+column_taken_case	name	-	Amt	Tb[RATE]
+column_taken_case	name	-	AmtAll	Tb[[#All],[RATE]]
+column_taken_case	name	-	Hdr	Tb[#Headers]
+column_taken_case	name	-	Taken	1
+column_taken_case	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_taken_case	formula	S	E3	|Tb[[#This Row],[RATE]]*Tb[[#This Row],[Rate2]]|t=n|15|
+column_taken_case	formula	S	I3	|Tb[[#This Row],[RATE]]|t=n|10|
+column_taken_case	formula	S	E4	|Tb[[#This Row],[RATE]]*Tb[[#This Row],[Rate2]]|t=n|40|
+column_taken_case	formula	S	I4	|SUM(Tb[[#This Row],[RATE]:[Rate2]])|t=n|22|
+column_taken_case	formula	S	E5	|Tb[[#This Row],[RATE]]*Tb[[#This Row],[Rate2]]|t=n|75|
+column_taken_case	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_taken_case	formula	S	C6	|SUBTOTAL(109,Tb[RATE])|t=n|60|
+column_taken_case	formula	S	D6	|SUBTOTAL(101,Tb[Rate2])|t=n|2|
+column_taken_case	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_taken_case	formula	S	I6	|SUM(Tb[RATE])|t=n|60|
+column_taken_case	formula	S	I7	|SUM(Tb[[#All],[RATE]])|t=n|120|
+column_taken_case	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_taken_case	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_taken_case	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_taken_case	formula	S	I11	|SUM(Tb[[RATE]:[Rate2]])|t=n|66|
+column_taken_case	formula	S	I12	|Tb[[#Headers],[Rate2]]|t=str|Rate2|
+column_taken_case	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[RATE]])|t=n|120|
+column_taken_case	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_taken_case	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_taken_case	formula	S	I16	|SUM(Tb[[#Totals],[RATE]:[Rate2]])|t=n|62|
+column_taken_case	formula	S	I17	|Tb[[#This Row],[RATE]]|t=e|#VALUE!|
+column_taken_case	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+column_taken_case	formula	S	I19	|SUM(Amt)|t=n|60|
+column_taken_case	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[RATE]])|t=n|4|
+column_taken_case	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_taken_case	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_taken_case	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|RATE~sum~~|Rate2~average~~|Total~sum~Tb[[#This Row],[RATE]]*Tb[[#This Row],[Rate2]]~|Extra~~~|Note~~~
+column_taken_case	formula	O	A1	|SUM(Tb[RATE])|t=n|60|
+column_taken_case	formula	O	A2	|Tb[[#Totals],[RATE]]|t=n|60|
+column_taken_case	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_taken_case	formula	O	A4	|SUM(Amt)|t=n|60|
+column_taken_case	formula	O	A5	|SUM(Tb[[RATE]:[Rate2]])|t=n|66|
+column_taken_case	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_taken_case	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_taken_case	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_taken_case	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_taken_case	scope	book	Amt	Tb[RATE]
+column_taken_case	scope	book	AmtAll	Tb[[#All],[RATE]]
+column_taken_case	scope	O	Hdr	Tb[#Headers]
+column_taken_case	scope	book	Taken	1
+column_taken_case	table_name	S	Tb	Tb
+column_taken_case	cell	S	B2	t=s|Item
+column_taken_case	cell	S	C2	t=s|RATE
+column_taken_case	cell	S	D2	t=s|Rate2
+column_taken_case	cell	S	E2	t=s|Total
+column_taken_case	cell	S	F2	t=s|Extra
+column_taken_case	cell	S	G2	t=s|Note
+column_taken_case	cell	S	B3	t=s|i1
+column_taken_case	cell	S	C3	t=n|10
+column_taken_case	cell	S	D3	t=n|1.5
+column_taken_case	cell	S	G3	t=s|kept
+column_taken_case	cell	S	B4	t=s|i2
+column_taken_case	cell	S	C4	t=n|20
+column_taken_case	cell	S	D4	t=n|2
+column_taken_case	cell	S	B5	t=s|i3
+column_taken_case	cell	S	C5	t=n|30
+column_taken_case	cell	S	D5	t=n|2.5
+column_taken_case	cell	S	B6	t=s|Total
+column_taken_case	table_name	O	Other	Other
+column_case	result	-	-	saved
+column_case	name	-	Amt	Tb[AMOUNT]
+column_case	name	-	AmtAll	Tb[[#All],[AMOUNT]]
+column_case	name	-	Hdr	Tb[#Headers]
+column_case	name	-	Taken	1
+column_case	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_case	formula	S	E3	|Tb[[#This Row],[AMOUNT]]*Tb[[#This Row],[Rate]]|t=n|15|
+column_case	formula	S	I3	|Tb[[#This Row],[AMOUNT]]|t=n|10|
+column_case	formula	S	E4	|Tb[[#This Row],[AMOUNT]]*Tb[[#This Row],[Rate]]|t=n|40|
+column_case	formula	S	I4	|SUM(Tb[[#This Row],[AMOUNT]:[Rate]])|t=n|22|
+column_case	formula	S	E5	|Tb[[#This Row],[AMOUNT]]*Tb[[#This Row],[Rate]]|t=n|75|
+column_case	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_case	formula	S	C6	|SUBTOTAL(109,Tb[AMOUNT])|t=n|60|
+column_case	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column_case	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_case	formula	S	I6	|SUM(Tb[AMOUNT])|t=n|60|
+column_case	formula	S	I7	|SUM(Tb[[#All],[AMOUNT]])|t=n|120|
+column_case	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_case	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_case	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_case	formula	S	I11	|SUM(Tb[[AMOUNT]:[Rate]])|t=n|66|
+column_case	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column_case	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[AMOUNT]])|t=n|120|
+column_case	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_case	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_case	formula	S	I16	|SUM(Tb[[#Totals],[AMOUNT]:[Rate]])|t=n|62|
+column_case	formula	S	I17	|Tb[[#This Row],[AMOUNT]]|t=e|#VALUE!|
+column_case	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+column_case	formula	S	I19	|SUM(Amt)|t=n|60|
+column_case	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[AMOUNT]])|t=n|4|
+column_case	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_case	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_case	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|AMOUNT~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[AMOUNT]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column_case	formula	O	A1	|SUM(Tb[AMOUNT])|t=n|60|
+column_case	formula	O	A2	|Tb[[#Totals],[AMOUNT]]|t=n|60|
+column_case	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_case	formula	O	A4	|SUM(Amt)|t=n|60|
+column_case	formula	O	A5	|SUM(Tb[[AMOUNT]:[Rate]])|t=n|66|
+column_case	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_case	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_case	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_case	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_case	scope	book	Amt	Tb[AMOUNT]
+column_case	scope	book	AmtAll	Tb[[#All],[AMOUNT]]
+column_case	scope	O	Hdr	Tb[#Headers]
+column_case	scope	book	Taken	1
+column_case	table_name	S	Tb	Tb
+column_case	cell	S	B2	t=s|Item
+column_case	cell	S	C2	t=s|AMOUNT
+column_case	cell	S	D2	t=s|Rate
+column_case	cell	S	E2	t=s|Total
+column_case	cell	S	F2	t=s|Extra
+column_case	cell	S	G2	t=s|Note
+column_case	cell	S	B3	t=s|i1
+column_case	cell	S	C3	t=n|10
+column_case	cell	S	D3	t=n|1.5
+column_case	cell	S	G3	t=s|kept
+column_case	cell	S	B4	t=s|i2
+column_case	cell	S	C4	t=n|20
+column_case	cell	S	D4	t=n|2
+column_case	cell	S	B5	t=s|i3
+column_case	cell	S	C5	t=n|30
+column_case	cell	S	D5	t=n|2.5
+column_case	cell	S	B6	t=s|Total
+column_case	table_name	O	Other	Other
+column_empty	result	-	-	saved
+column_empty	name	-	Amt	Tb[Column1]
+column_empty	name	-	AmtAll	Tb[[#All],[Column1]]
+column_empty	name	-	Hdr	Tb[#Headers]
+column_empty	name	-	Taken	1
+column_empty	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_empty	formula	S	E3	|Tb[[#This Row],[Column1]]*Tb[[#This Row],[Rate]]|t=n|15|
+column_empty	formula	S	I3	|Tb[[#This Row],[Column1]]|t=n|10|
+column_empty	formula	S	E4	|Tb[[#This Row],[Column1]]*Tb[[#This Row],[Rate]]|t=n|40|
+column_empty	formula	S	I4	|SUM(Tb[[#This Row],[Column1]:[Rate]])|t=n|22|
+column_empty	formula	S	E5	|Tb[[#This Row],[Column1]]*Tb[[#This Row],[Rate]]|t=n|75|
+column_empty	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_empty	formula	S	C6	|SUBTOTAL(109,Tb[Column1])|t=n|60|
+column_empty	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column_empty	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_empty	formula	S	I6	|SUM(Tb[Column1])|t=n|60|
+column_empty	formula	S	I7	|SUM(Tb[[#All],[Column1]])|t=n|120|
+column_empty	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_empty	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_empty	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_empty	formula	S	I11	|SUM(Tb[[Column1]:[Rate]])|t=n|66|
+column_empty	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column_empty	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Column1]])|t=n|120|
+column_empty	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_empty	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_empty	formula	S	I16	|SUM(Tb[[#Totals],[Column1]:[Rate]])|t=n|62|
+column_empty	formula	S	I17	|Tb[[#This Row],[Column1]]|t=e|#VALUE!|
+column_empty	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+column_empty	formula	S	I19	|SUM(Amt)|t=n|60|
+column_empty	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Column1]])|t=n|4|
+column_empty	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_empty	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_empty	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Column1~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Column1]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column_empty	formula	O	A1	|SUM(Tb[Column1])|t=n|60|
+column_empty	formula	O	A2	|Tb[[#Totals],[Column1]]|t=n|60|
+column_empty	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_empty	formula	O	A4	|SUM(Amt)|t=n|60|
+column_empty	formula	O	A5	|SUM(Tb[[Column1]:[Rate]])|t=n|66|
+column_empty	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_empty	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_empty	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_empty	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_empty	scope	book	Amt	Tb[Column1]
+column_empty	scope	book	AmtAll	Tb[[#All],[Column1]]
+column_empty	scope	O	Hdr	Tb[#Headers]
+column_empty	scope	book	Taken	1
+column_empty	table_name	S	Tb	Tb
+column_empty	cell	S	B2	t=s|Item
+column_empty	cell	S	C2	t=s|Column1
+column_empty	cell	S	D2	t=s|Rate
+column_empty	cell	S	E2	t=s|Total
+column_empty	cell	S	F2	t=s|Extra
+column_empty	cell	S	G2	t=s|Note
+column_empty	cell	S	B3	t=s|i1
+column_empty	cell	S	C3	t=n|10
+column_empty	cell	S	D3	t=n|1.5
+column_empty	cell	S	G3	t=s|kept
+column_empty	cell	S	B4	t=s|i2
+column_empty	cell	S	C4	t=n|20
+column_empty	cell	S	D4	t=n|2
+column_empty	cell	S	B5	t=s|i3
+column_empty	cell	S	C5	t=n|30
+column_empty	cell	S	D5	t=n|2.5
+column_empty	cell	S	B6	t=s|Total
+column_empty	table_name	O	Other	Other
+column_number	result	-	-	saved
+column_number	name	-	Amt	Tb[5]
+column_number	name	-	AmtAll	Tb[[#All],[5]]
+column_number	name	-	Hdr	Tb[#Headers]
+column_number	name	-	Taken	1
+column_number	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+column_number	formula	S	E3	|Tb[[#This Row],[5]]*Tb[[#This Row],[Rate]]|t=n|15|
+column_number	formula	S	I3	|Tb[[#This Row],[5]]|t=n|10|
+column_number	formula	S	E4	|Tb[[#This Row],[5]]*Tb[[#This Row],[Rate]]|t=n|40|
+column_number	formula	S	I4	|SUM(Tb[[#This Row],[5]:[Rate]])|t=n|22|
+column_number	formula	S	E5	|Tb[[#This Row],[5]]*Tb[[#This Row],[Rate]]|t=n|75|
+column_number	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+column_number	formula	S	C6	|SUBTOTAL(109,Tb[5])|t=n|60|
+column_number	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+column_number	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+column_number	formula	S	I6	|SUM(Tb[5])|t=n|60|
+column_number	formula	S	I7	|SUM(Tb[[#All],[5]])|t=n|120|
+column_number	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+column_number	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+column_number	formula	S	I10	|COUNTA(Tb)|t=n|1|
+column_number	formula	S	I11	|SUM(Tb[[5]:[Rate]])|t=n|66|
+column_number	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+column_number	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[5]])|t=n|120|
+column_number	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+column_number	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+column_number	formula	S	I16	|SUM(Tb[[#Totals],[5]:[Rate]])|t=n|62|
+column_number	formula	S	I17	|Tb[[#This Row],[5]]|t=e|#VALUE!|
+column_number	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+column_number	formula	S	I19	|SUM(Amt)|t=n|60|
+column_number	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[5]])|t=n|4|
+column_number	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+column_number	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+column_number	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|5~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[5]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+column_number	formula	O	A1	|SUM(Tb[5])|t=n|60|
+column_number	formula	O	A2	|Tb[[#Totals],[5]]|t=n|60|
+column_number	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+column_number	formula	O	A4	|SUM(Amt)|t=n|60|
+column_number	formula	O	A5	|SUM(Tb[[5]:[Rate]])|t=n|66|
+column_number	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+column_number	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+column_number	formula	O	A8	|SUM(Other[X])|t=n|5|
+column_number	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+column_number	scope	book	Amt	Tb[5]
+column_number	scope	book	AmtAll	Tb[[#All],[5]]
+column_number	scope	O	Hdr	Tb[#Headers]
+column_number	scope	book	Taken	1
+column_number	table_name	S	Tb	Tb
+column_number	cell	S	B2	t=s|Item
+column_number	cell	S	C2	t=s|5
+column_number	cell	S	D2	t=s|Rate
+column_number	cell	S	E2	t=s|Total
+column_number	cell	S	F2	t=s|Extra
+column_number	cell	S	G2	t=s|Note
+column_number	cell	S	B3	t=s|i1
+column_number	cell	S	C3	t=n|10
+column_number	cell	S	D3	t=n|1.5
+column_number	cell	S	G3	t=s|kept
+column_number	cell	S	B4	t=s|i2
+column_number	cell	S	C4	t=n|20
+column_number	cell	S	D4	t=n|2
+column_number	cell	S	B5	t=s|i3
+column_number	cell	S	C5	t=n|30
+column_number	cell	S	D5	t=n|2.5
+column_number	cell	S	B6	t=s|Total
+column_number	table_name	O	Other	Other
+fill_empty	result	-	-	saved
+fill_empty	name	-	Amt	Tb[Amount]
+fill_empty	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_empty	name	-	Hdr	Tb[#Headers]
+fill_empty	name	-	Taken	1
+fill_empty	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_empty	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_empty	formula	S	F3	|Tb[[#This Row],[Amount]]*3|t=n|30|
+fill_empty	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_empty	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_empty	formula	S	F4	|Tb[[#This Row],[Amount]]*3|t=n|60|
+fill_empty	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_empty	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_empty	formula	S	F5	|Tb[[#This Row],[Amount]]*3|t=n|90|
+fill_empty	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|5|
+fill_empty	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_empty	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_empty	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_empty	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_empty	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_empty	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_empty	formula	S	I9	|SUM(Tb[#Data])|t=n|376|
+fill_empty	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_empty	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_empty	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_empty	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_empty	formula	S	I14	|COUNTA(Tb[])|t=n|16|
+fill_empty	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_empty	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_empty	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_empty	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_empty	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_empty	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_empty	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_empty	formula	S	I22	|COUNTA(Tb[#All])|t=n|26|
+fill_empty	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~Tb[[#This Row],[Amount]]*3~|Note~~~
+fill_empty	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_empty	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_empty	formula	O	A3	|COUNTA(Tb[#All])|t=n|26|
+fill_empty	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_empty	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_empty	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_empty	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_empty	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_empty	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_empty	scope	book	Amt	Tb[Amount]
+fill_empty	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_empty	scope	O	Hdr	Tb[#Headers]
+fill_empty	scope	book	Taken	1
+fill_empty	table_name	S	Tb	Tb
+fill_empty	cell	S	B2	t=s|Item
+fill_empty	cell	S	C2	t=s|Amount
+fill_empty	cell	S	D2	t=s|Rate
+fill_empty	cell	S	E2	t=s|Total
+fill_empty	cell	S	F2	t=s|Extra
+fill_empty	cell	S	G2	t=s|Note
+fill_empty	cell	S	B3	t=s|i1
+fill_empty	cell	S	C3	t=n|10
+fill_empty	cell	S	D3	t=n|1.5
+fill_empty	cell	S	G3	t=s|kept
+fill_empty	cell	S	B4	t=s|i2
+fill_empty	cell	S	C4	t=n|20
+fill_empty	cell	S	D4	t=n|2
+fill_empty	cell	S	B5	t=s|i3
+fill_empty	cell	S	C5	t=n|30
+fill_empty	cell	S	D5	t=n|2.5
+fill_empty	cell	S	B6	t=s|Total
+fill_empty	table_name	O	Other	Other
+fill_empty_om	result	-	-	saved
+fill_empty_om	name	-	Amt	Tb[Amount]
+fill_empty_om	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_empty_om	name	-	Hdr	Tb[#Headers]
+fill_empty_om	name	-	Taken	1
+fill_empty_om	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_empty_om	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_empty_om	formula	S	F3	|Tb[[#This Row],[Amount]]*3|t=n|30|
+fill_empty_om	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_empty_om	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_empty_om	formula	S	F4	|Tb[[#This Row],[Amount]]*3|t=n|60|
+fill_empty_om	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_empty_om	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_empty_om	formula	S	F5	|Tb[[#This Row],[Amount]]*3|t=n|90|
+fill_empty_om	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|5|
+fill_empty_om	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_empty_om	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_empty_om	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_empty_om	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_empty_om	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_empty_om	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_empty_om	formula	S	I9	|SUM(Tb[#Data])|t=n|376|
+fill_empty_om	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_empty_om	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_empty_om	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_empty_om	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_empty_om	formula	S	I14	|COUNTA(Tb[])|t=n|16|
+fill_empty_om	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_empty_om	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_empty_om	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_empty_om	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_empty_om	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_empty_om	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_empty_om	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_empty_om	formula	S	I22	|COUNTA(Tb[#All])|t=n|26|
+fill_empty_om	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~Tb[[#This Row],[Amount]]*3~|Note~~~
+fill_empty_om	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_empty_om	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_empty_om	formula	O	A3	|COUNTA(Tb[#All])|t=n|26|
+fill_empty_om	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_empty_om	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_empty_om	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_empty_om	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_empty_om	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_empty_om	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_empty_om	scope	book	Amt	Tb[Amount]
+fill_empty_om	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_empty_om	scope	O	Hdr	Tb[#Headers]
+fill_empty_om	scope	book	Taken	1
+fill_empty_om	table_name	S	Tb	Tb
+fill_empty_om	cell	S	B2	t=s|Item
+fill_empty_om	cell	S	C2	t=s|Amount
+fill_empty_om	cell	S	D2	t=s|Rate
+fill_empty_om	cell	S	E2	t=s|Total
+fill_empty_om	cell	S	F2	t=s|Extra
+fill_empty_om	cell	S	G2	t=s|Note
+fill_empty_om	cell	S	B3	t=s|i1
+fill_empty_om	cell	S	C3	t=n|10
+fill_empty_om	cell	S	D3	t=n|1.5
+fill_empty_om	cell	S	G3	t=s|kept
+fill_empty_om	cell	S	B4	t=s|i2
+fill_empty_om	cell	S	C4	t=n|20
+fill_empty_om	cell	S	D4	t=n|2
+fill_empty_om	cell	S	B5	t=s|i3
+fill_empty_om	cell	S	C5	t=n|30
+fill_empty_om	cell	S	D5	t=n|2.5
+fill_empty_om	cell	S	B6	t=s|Total
+fill_empty_om	table_name	O	Other	Other
+fill_a1	result	-	-	saved
+fill_a1	name	-	Amt	Tb[Amount]
+fill_a1	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_a1	name	-	Hdr	Tb[#Headers]
+fill_a1	name	-	Taken	1
+fill_a1	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_a1	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_a1	formula	S	F3	t=shared,ref=F3:F5,si=0|C3*3|t=n|30|
+fill_a1	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_a1	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_a1	formula	S	F4	t=shared,si=0||t=n|60|
+fill_a1	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_a1	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_a1	formula	S	F5	t=shared,si=0||t=n|90|
+fill_a1	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|5|
+fill_a1	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_a1	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_a1	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_a1	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_a1	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_a1	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_a1	formula	S	I9	|SUM(Tb[#Data])|t=n|376|
+fill_a1	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_a1	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_a1	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_a1	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_a1	formula	S	I14	|COUNTA(Tb[])|t=n|16|
+fill_a1	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_a1	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_a1	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_a1	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_a1	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_a1	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_a1	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_a1	formula	S	I22	|COUNTA(Tb[#All])|t=n|26|
+fill_a1	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~C3*3~|Note~~~
+fill_a1	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_a1	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_a1	formula	O	A3	|COUNTA(Tb[#All])|t=n|26|
+fill_a1	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_a1	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_a1	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_a1	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_a1	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_a1	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_a1	scope	book	Amt	Tb[Amount]
+fill_a1	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_a1	scope	O	Hdr	Tb[#Headers]
+fill_a1	scope	book	Taken	1
+fill_a1	table_name	S	Tb	Tb
+fill_a1	cell	S	B2	t=s|Item
+fill_a1	cell	S	C2	t=s|Amount
+fill_a1	cell	S	D2	t=s|Rate
+fill_a1	cell	S	E2	t=s|Total
+fill_a1	cell	S	F2	t=s|Extra
+fill_a1	cell	S	G2	t=s|Note
+fill_a1	cell	S	B3	t=s|i1
+fill_a1	cell	S	C3	t=n|10
+fill_a1	cell	S	D3	t=n|1.5
+fill_a1	cell	S	G3	t=s|kept
+fill_a1	cell	S	B4	t=s|i2
+fill_a1	cell	S	C4	t=n|20
+fill_a1	cell	S	D4	t=n|2
+fill_a1	cell	S	B5	t=s|i3
+fill_a1	cell	S	C5	t=n|30
+fill_a1	cell	S	D5	t=n|2.5
+fill_a1	cell	S	B6	t=s|Total
+fill_a1	table_name	O	Other	Other
+fill_values	result	-	-	saved
+fill_values	name	-	Amt	Tb[Amount]
+fill_values	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_values	name	-	Hdr	Tb[#Headers]
+fill_values	name	-	Taken	1
+fill_values	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_values	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_values	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_values	formula	S	D4	|Tb[[#This Row],[Amount]]/10|t=n|2|
+fill_values	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_values	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_values	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_values	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+fill_values	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_values	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_values	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_values	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_values	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_values	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_values	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+fill_values	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_values	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_values	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_values	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_values	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+fill_values	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_values	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_values	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_values	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_values	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_values	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_values	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_values	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+fill_values	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+fill_values	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_values	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_values	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+fill_values	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_values	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_values	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_values	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_values	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_values	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_values	scope	book	Amt	Tb[Amount]
+fill_values	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_values	scope	O	Hdr	Tb[#Headers]
+fill_values	scope	book	Taken	1
+fill_values	table_name	S	Tb	Tb
+fill_values	cell	S	B2	t=s|Item
+fill_values	cell	S	C2	t=s|Amount
+fill_values	cell	S	D2	t=s|Rate
+fill_values	cell	S	E2	t=s|Total
+fill_values	cell	S	F2	t=s|Extra
+fill_values	cell	S	G2	t=s|Note
+fill_values	cell	S	B3	t=s|i1
+fill_values	cell	S	C3	t=n|10
+fill_values	cell	S	D3	t=n|1.5
+fill_values	cell	S	G3	t=s|kept
+fill_values	cell	S	B4	t=s|i2
+fill_values	cell	S	C4	t=n|20
+fill_values	cell	S	B5	t=s|i3
+fill_values	cell	S	C5	t=n|30
+fill_values	cell	S	D5	t=n|2.5
+fill_values	cell	S	B6	t=s|Total
+fill_values	table_name	O	Other	Other
+fill_calc	result	-	-	saved
+fill_calc	name	-	Amt	Tb[Amount]
+fill_calc	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_calc	name	-	Hdr	Tb[#Headers]
+fill_calc	name	-	Taken	1
+fill_calc	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_calc	formula	S	E3	|Tb[[#This Row],[Amount]]+1|t=n|11|
+fill_calc	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_calc	formula	S	E4	|Tb[[#This Row],[Amount]]+1|t=n|21|
+fill_calc	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_calc	formula	S	E5	|Tb[[#This Row],[Amount]]+1|t=n|31|
+fill_calc	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+fill_calc	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_calc	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_calc	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|63|
+fill_calc	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_calc	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_calc	formula	S	I8	|SUM(Tb[#Totals])|t=n|125|
+fill_calc	formula	S	I9	|SUM(Tb[#Data])|t=n|129|
+fill_calc	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_calc	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_calc	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_calc	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_calc	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+fill_calc	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_calc	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_calc	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_calc	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_calc	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_calc	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_calc	formula	S	I21	|SUM(Tb[Total])|t=n|63|
+fill_calc	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+fill_calc	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]+1~|Extra~~~|Note~~~
+fill_calc	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_calc	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_calc	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+fill_calc	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_calc	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_calc	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_calc	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_calc	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_calc	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_calc	scope	book	Amt	Tb[Amount]
+fill_calc	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_calc	scope	O	Hdr	Tb[#Headers]
+fill_calc	scope	book	Taken	1
+fill_calc	table_name	S	Tb	Tb
+fill_calc	cell	S	B2	t=s|Item
+fill_calc	cell	S	C2	t=s|Amount
+fill_calc	cell	S	D2	t=s|Rate
+fill_calc	cell	S	E2	t=s|Total
+fill_calc	cell	S	F2	t=s|Extra
+fill_calc	cell	S	G2	t=s|Note
+fill_calc	cell	S	B3	t=s|i1
+fill_calc	cell	S	C3	t=n|10
+fill_calc	cell	S	D3	t=n|1.5
+fill_calc	cell	S	G3	t=s|kept
+fill_calc	cell	S	B4	t=s|i2
+fill_calc	cell	S	C4	t=n|20
+fill_calc	cell	S	D4	t=n|2
+fill_calc	cell	S	B5	t=s|i3
+fill_calc	cell	S	C5	t=n|30
+fill_calc	cell	S	D5	t=n|2.5
+fill_calc	cell	S	B6	t=s|Total
+fill_calc	table_name	O	Other	Other
+fill_calc_om	result	-	-	saved
+fill_calc_om	name	-	Amt	Tb[Amount]
+fill_calc_om	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_calc_om	name	-	Hdr	Tb[#Headers]
+fill_calc_om	name	-	Taken	1
+fill_calc_om	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_calc_om	formula	S	E3	|Tb[[#This Row],[Amount]]+1|t=n|11|
+fill_calc_om	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_calc_om	formula	S	E4	|Tb[[#This Row],[Amount]]+1|t=n|21|
+fill_calc_om	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_calc_om	formula	S	E5	|Tb[[#This Row],[Amount]]+1|t=n|31|
+fill_calc_om	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+fill_calc_om	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_calc_om	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_calc_om	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|63|
+fill_calc_om	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_calc_om	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_calc_om	formula	S	I8	|SUM(Tb[#Totals])|t=n|125|
+fill_calc_om	formula	S	I9	|SUM(Tb[#Data])|t=n|129|
+fill_calc_om	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_calc_om	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_calc_om	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_calc_om	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_calc_om	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+fill_calc_om	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_calc_om	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_calc_om	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_calc_om	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_calc_om	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_calc_om	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_calc_om	formula	S	I21	|SUM(Tb[Total])|t=n|63|
+fill_calc_om	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+fill_calc_om	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]+1~|Extra~~~|Note~~~
+fill_calc_om	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_calc_om	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_calc_om	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+fill_calc_om	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_calc_om	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_calc_om	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_calc_om	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_calc_om	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_calc_om	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_calc_om	scope	book	Amt	Tb[Amount]
+fill_calc_om	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_calc_om	scope	O	Hdr	Tb[#Headers]
+fill_calc_om	scope	book	Taken	1
+fill_calc_om	table_name	S	Tb	Tb
+fill_calc_om	cell	S	B2	t=s|Item
+fill_calc_om	cell	S	C2	t=s|Amount
+fill_calc_om	cell	S	D2	t=s|Rate
+fill_calc_om	cell	S	E2	t=s|Total
+fill_calc_om	cell	S	F2	t=s|Extra
+fill_calc_om	cell	S	G2	t=s|Note
+fill_calc_om	cell	S	B3	t=s|i1
+fill_calc_om	cell	S	C3	t=n|10
+fill_calc_om	cell	S	D3	t=n|1.5
+fill_calc_om	cell	S	G3	t=s|kept
+fill_calc_om	cell	S	B4	t=s|i2
+fill_calc_om	cell	S	C4	t=n|20
+fill_calc_om	cell	S	D4	t=n|2
+fill_calc_om	cell	S	B5	t=s|i3
+fill_calc_om	cell	S	C5	t=n|30
+fill_calc_om	cell	S	D5	t=n|2.5
+fill_calc_om	cell	S	B6	t=s|Total
+fill_calc_om	table_name	O	Other	Other
+fill_constant	result	-	-	saved
+fill_constant	name	-	Amt	Tb[Amount]
+fill_constant	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_constant	name	-	Hdr	Tb[#Headers]
+fill_constant	name	-	Taken	1
+fill_constant	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_constant	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_constant	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_constant	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_constant	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_constant	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+fill_constant	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_constant	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_constant	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|97|
+fill_constant	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_constant	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_constant	formula	S	I8	|SUM(Tb[#Totals])|t=n|159|
+fill_constant	formula	S	I9	|SUM(Tb[#Data])|t=n|163|
+fill_constant	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_constant	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_constant	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_constant	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_constant	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+fill_constant	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_constant	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_constant	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_constant	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_constant	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_constant	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_constant	formula	S	I21	|SUM(Tb[Total])|t=n|97|
+fill_constant	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+fill_constant	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+fill_constant	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_constant	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_constant	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+fill_constant	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_constant	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_constant	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_constant	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_constant	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_constant	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_constant	scope	book	Amt	Tb[Amount]
+fill_constant	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_constant	scope	O	Hdr	Tb[#Headers]
+fill_constant	scope	book	Taken	1
+fill_constant	table_name	S	Tb	Tb
+fill_constant	cell	S	B2	t=s|Item
+fill_constant	cell	S	C2	t=s|Amount
+fill_constant	cell	S	D2	t=s|Rate
+fill_constant	cell	S	E2	t=s|Total
+fill_constant	cell	S	F2	t=s|Extra
+fill_constant	cell	S	G2	t=s|Note
+fill_constant	cell	S	B3	t=s|i1
+fill_constant	cell	S	C3	t=n|10
+fill_constant	cell	S	D3	t=n|1.5
+fill_constant	cell	S	G3	t=s|kept
+fill_constant	cell	S	B4	t=s|i2
+fill_constant	cell	S	C4	t=n|20
+fill_constant	cell	S	D4	t=n|2
+fill_constant	cell	S	E4	t=n|7
+fill_constant	cell	S	B5	t=s|i3
+fill_constant	cell	S	C5	t=n|30
+fill_constant	cell	S	D5	t=n|2.5
+fill_constant	cell	S	B6	t=s|Total
+fill_constant	table_name	O	Other	Other
+fill_partly	result	-	-	saved
+fill_partly	name	-	Amt	Tb[Amount]
+fill_partly	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_partly	name	-	Hdr	Tb[#Headers]
+fill_partly	name	-	Taken	1
+fill_partly	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_partly	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_partly	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_partly	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_partly	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_partly	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_partly	formula	S	G5	|Tb[[#This Row],[Rate]]*2|t=n|5|
+fill_partly	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|5|
+fill_partly	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_partly	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_partly	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_partly	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_partly	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_partly	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_partly	formula	S	I9	|SUM(Tb[#Data])|t=n|201|
+fill_partly	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_partly	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_partly	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_partly	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_partly	formula	S	I14	|COUNTA(Tb[])|t=n|14|
+fill_partly	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_partly	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_partly	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_partly	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_partly	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_partly	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_partly	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_partly	formula	S	I22	|COUNTA(Tb[#All])|t=n|24|
+fill_partly	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+fill_partly	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_partly	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_partly	formula	O	A3	|COUNTA(Tb[#All])|t=n|24|
+fill_partly	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_partly	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_partly	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_partly	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_partly	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_partly	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_partly	scope	book	Amt	Tb[Amount]
+fill_partly	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_partly	scope	O	Hdr	Tb[#Headers]
+fill_partly	scope	book	Taken	1
+fill_partly	table_name	S	Tb	Tb
+fill_partly	cell	S	B2	t=s|Item
+fill_partly	cell	S	C2	t=s|Amount
+fill_partly	cell	S	D2	t=s|Rate
+fill_partly	cell	S	E2	t=s|Total
+fill_partly	cell	S	F2	t=s|Extra
+fill_partly	cell	S	G2	t=s|Note
+fill_partly	cell	S	B3	t=s|i1
+fill_partly	cell	S	C3	t=n|10
+fill_partly	cell	S	D3	t=n|1.5
+fill_partly	cell	S	G3	t=s|kept
+fill_partly	cell	S	B4	t=s|i2
+fill_partly	cell	S	C4	t=n|20
+fill_partly	cell	S	D4	t=n|2
+fill_partly	cell	S	B5	t=s|i3
+fill_partly	cell	S	C5	t=n|30
+fill_partly	cell	S	D5	t=n|2.5
+fill_partly	cell	S	B6	t=s|Total
+fill_partly	table_name	O	Other	Other
+fill_outside	result	-	-	saved
+fill_outside	name	-	Amt	Tb[Amount]
+fill_outside	name	-	AmtAll	Tb[[#All],[Amount]]
+fill_outside	name	-	Hdr	Tb[#Headers]
+fill_outside	name	-	Taken	1
+fill_outside	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+fill_outside	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+fill_outside	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+fill_outside	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+fill_outside	formula	S	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+fill_outside	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+fill_outside	formula	S	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+fill_outside	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+fill_outside	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+fill_outside	formula	S	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+fill_outside	formula	S	I6	|SUM(Tb[Amount])|t=n|60|
+fill_outside	formula	S	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+fill_outside	formula	S	F8	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_outside	formula	S	I8	|SUM(Tb[#Totals])|t=n|192|
+fill_outside	formula	S	I9	|SUM(Tb[#Data])|t=n|196|
+fill_outside	formula	S	I10	|COUNTA(Tb)|t=n|1|
+fill_outside	formula	S	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_outside	formula	S	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+fill_outside	formula	S	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+fill_outside	formula	S	I14	|COUNTA(Tb[])|t=n|13|
+fill_outside	formula	S	I15	|ROWS(Tb[#All])|t=n|5|
+fill_outside	formula	S	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+fill_outside	formula	S	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+fill_outside	formula	S	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+fill_outside	formula	S	I19	|SUM(Amt)|t=n|60|
+fill_outside	formula	S	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+fill_outside	formula	S	I21	|SUM(Tb[Total])|t=n|130|
+fill_outside	formula	S	I22	|COUNTA(Tb[#All])|t=n|23|
+fill_outside	table	S	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+fill_outside	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+fill_outside	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+fill_outside	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+fill_outside	formula	O	A4	|SUM(Amt)|t=n|60|
+fill_outside	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+fill_outside	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+fill_outside	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+fill_outside	formula	O	A8	|SUM(Other[X])|t=n|5|
+fill_outside	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+fill_outside	scope	book	Amt	Tb[Amount]
+fill_outside	scope	book	AmtAll	Tb[[#All],[Amount]]
+fill_outside	scope	O	Hdr	Tb[#Headers]
+fill_outside	scope	book	Taken	1
+fill_outside	table_name	S	Tb	Tb
+fill_outside	cell	S	B2	t=s|Item
+fill_outside	cell	S	C2	t=s|Amount
+fill_outside	cell	S	D2	t=s|Rate
+fill_outside	cell	S	E2	t=s|Total
+fill_outside	cell	S	F2	t=s|Extra
+fill_outside	cell	S	G2	t=s|Note
+fill_outside	cell	S	B3	t=s|i1
+fill_outside	cell	S	C3	t=n|10
+fill_outside	cell	S	D3	t=n|1.5
+fill_outside	cell	S	G3	t=s|kept
+fill_outside	cell	S	B4	t=s|i2
+fill_outside	cell	S	C4	t=n|20
+fill_outside	cell	S	D4	t=n|2
+fill_outside	cell	S	B5	t=s|i3
+fill_outside	cell	S	C5	t=n|30
+fill_outside	cell	S	D5	t=n|2.5
+fill_outside	cell	S	B6	t=s|Total
+fill_outside	table_name	O	Other	Other
+insert_column	result	-	-	saved
+insert_column	name	-	Amt	Tb[Amount]
+insert_column	name	-	AmtAll	Tb[[#All],[Amount]]
+insert_column	name	-	Hdr	Tb[#Headers]
+insert_column	name	-	Taken	1
+insert_column	formula	S	J2	|COUNTA(Tb[#Headers])|t=n|7|
+insert_column	formula	S	F3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+insert_column	formula	S	J3	|Tb[[#This Row],[Amount]]|t=n|10|
+insert_column	formula	S	F4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+insert_column	formula	S	J4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+insert_column	formula	S	F5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+insert_column	formula	S	J5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+insert_column	formula	S	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+insert_column	formula	S	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+insert_column	formula	S	F6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+insert_column	formula	S	J6	|SUM(Tb[Amount])|t=n|60|
+insert_column	formula	S	J7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+insert_column	formula	S	J8	|SUM(Tb[#Totals])|t=n|192|
+insert_column	formula	S	J9	|SUM(Tb[#Data])|t=n|196|
+insert_column	formula	S	J10	|COUNTA(Tb)|t=n|1|
+insert_column	formula	S	J11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+insert_column	formula	S	J12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+insert_column	formula	S	J13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+insert_column	formula	S	J14	|COUNTA(Tb[])|t=n|13|
+insert_column	formula	S	J15	|ROWS(Tb[#All])|t=n|5|
+insert_column	formula	S	J16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+insert_column	formula	S	J17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+insert_column	formula	S	J18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+insert_column	formula	S	J19	|SUM(Amt)|t=n|60|
+insert_column	formula	S	J20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+insert_column	formula	S	J21	|SUM(Tb[Total])|t=n|130|
+insert_column	formula	S	J22	|COUNTA(Tb[#All])|t=n|24|
+insert_column	table	S	Tb	ref=B2:H6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Column1~~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+insert_column	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+insert_column	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+insert_column	formula	O	A3	|COUNTA(Tb[#All])|t=n|24|
+insert_column	formula	O	A4	|SUM(Amt)|t=n|60|
+insert_column	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+insert_column	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+insert_column	formula	O	A7	|COUNTA(Hdr)|t=n|7|
+insert_column	formula	O	A8	|SUM(Other[X])|t=n|5|
+insert_column	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+insert_column	scope	book	Amt	Tb[Amount]
+insert_column	scope	book	AmtAll	Tb[[#All],[Amount]]
+insert_column	scope	O	Hdr	Tb[#Headers]
+insert_column	scope	book	Taken	1
+insert_column	table_name	S	Tb	Tb
+insert_column	cell	S	B2	t=s|Item
+insert_column	cell	S	C2	t=s|Amount
+insert_column	cell	S	D2	t=s|Rate
+insert_column	cell	S	E2	t=s|Column1
+insert_column	cell	S	F2	t=s|Total
+insert_column	cell	S	G2	t=s|Extra
+insert_column	cell	S	H2	t=s|Note
+insert_column	cell	S	B3	t=s|i1
+insert_column	cell	S	C3	t=n|10
+insert_column	cell	S	D3	t=n|1.5
+insert_column	cell	S	H3	t=s|kept
+insert_column	cell	S	B4	t=s|i2
+insert_column	cell	S	C4	t=n|20
+insert_column	cell	S	D4	t=n|2
+insert_column	cell	S	B5	t=s|i3
+insert_column	cell	S	C5	t=n|30
+insert_column	cell	S	D5	t=n|2.5
+insert_column	cell	S	B6	t=s|Total
+insert_column	table_name	O	Other	Other
+delete_column	result	-	-	saved
+delete_column	name	-	Amt	#REF!
+delete_column	name	-	AmtAll	#REF!
+delete_column	name	-	Hdr	Tb[#Headers]
+delete_column	name	-	Taken	1
+delete_column	formula	S	H2	|COUNTA(Tb[#Headers])|t=n|5|
+delete_column	formula	S	D3	|#REF!*Tb[[#This Row],[Rate]]|t=e|#REF!|
+delete_column	formula	S	H3	|#REF!|t=e|#REF!|
+delete_column	formula	S	D4	|#REF!*Tb[[#This Row],[Rate]]|t=e|#REF!|
+delete_column	formula	S	H4	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	D5	|#REF!*Tb[[#This Row],[Rate]]|t=e|#REF!|
+delete_column	formula	S	H5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|3|
+delete_column	formula	S	C6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+delete_column	formula	S	D6	|SUBTOTAL(109,Tb[Total])|t=e|#REF!|
+delete_column	formula	S	H6	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	H7	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	H8	|SUM(Tb[#Totals])|t=e|#REF!|
+delete_column	formula	S	H9	|SUM(Tb[#Data])|t=e|#REF!|
+delete_column	formula	S	H10	|COUNTA(Tb)|t=n|1|
+delete_column	formula	S	H11	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	H12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+delete_column	formula	S	H13	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	H14	|COUNTA(Tb[])|t=n|10|
+delete_column	formula	S	H15	|ROWS(Tb[#All])|t=n|5|
+delete_column	formula	S	H16	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	S	H17	|#REF!|t=e|#REF!|
+delete_column	formula	S	H18	|SUM(INDIRECT("Tb[Amount]"))|t=e|#REF!|
+delete_column	formula	S	H19	|SUM(Amt)|t=e|#REF!|
+delete_column	formula	S	H20	|COUNTA(#REF!)|t=n|1|
+delete_column	formula	S	H21	|SUM(Tb[Total])|t=e|#REF!|
+delete_column	formula	S	H22	|COUNTA(Tb[#All])|t=n|18|
+delete_column	table	S	Tb	ref=B2:F6;header=1;totals=1;Item~~~|Rate~average~~|Total~sum~#REF!*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+delete_column	formula	O	A1	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	O	A2	|#REF!|t=e|#REF!|
+delete_column	formula	O	A3	|COUNTA(Tb[#All])|t=n|18|
+delete_column	formula	O	A4	|SUM(Amt)|t=e|#REF!|
+delete_column	formula	O	A5	|SUM(#REF!)|t=e|#REF!|
+delete_column	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+delete_column	formula	O	A7	|COUNTA(Hdr)|t=n|5|
+delete_column	formula	O	A8	|SUM(Other[X])|t=n|5|
+delete_column	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+delete_column	scope	book	Amt	#REF!
+delete_column	scope	book	AmtAll	#REF!
+delete_column	scope	O	Hdr	Tb[#Headers]
+delete_column	scope	book	Taken	1
+delete_column	table_name	S	Tb	Tb
+delete_column	cell	S	B2	t=s|Item
+delete_column	cell	S	C2	t=s|Rate
+delete_column	cell	S	D2	t=s|Total
+delete_column	cell	S	E2	t=s|Extra
+delete_column	cell	S	F2	t=s|Note
+delete_column	cell	S	B3	t=s|i1
+delete_column	cell	S	C3	t=n|1.5
+delete_column	cell	S	F3	t=s|kept
+delete_column	cell	S	B4	t=s|i2
+delete_column	cell	S	C4	t=n|2
+delete_column	cell	S	B5	t=s|i3
+delete_column	cell	S	C5	t=n|2.5
+delete_column	cell	S	B6	t=s|Total
+delete_column	table_name	O	Other	Other
+insert_row	result	-	-	saved
+insert_row	name	-	Amt	Tb[Amount]
+insert_row	name	-	AmtAll	Tb[[#All],[Amount]]
+insert_row	name	-	Hdr	Tb[#Headers]
+insert_row	name	-	Taken	1
+insert_row	formula	S	I2	|COUNTA(Tb[#Headers])|t=n|6|
+insert_row	formula	S	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+insert_row	formula	S	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+insert_row	formula	S	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|0|
+insert_row	formula	S	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+insert_row	formula	S	I5	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+insert_row	formula	S	E6	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+insert_row	formula	S	I6	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+insert_row	formula	S	C7	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+insert_row	formula	S	D7	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+insert_row	formula	S	E7	|SUBTOTAL(109,Tb[Total])|t=n|130|
+insert_row	formula	S	I7	|SUM(Tb[Amount])|t=n|60|
+insert_row	formula	S	I8	|SUM(Tb[[#All],[Amount]])|t=n|120|
+insert_row	formula	S	I9	|SUM(Tb[#Totals])|t=n|192|
+insert_row	formula	S	I10	|SUM(Tb[#Data])|t=n|196|
+insert_row	formula	S	I11	|COUNTA(Tb)|t=n|1|
+insert_row	formula	S	I12	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+insert_row	formula	S	I13	|Tb[[#Headers],[Rate]]|t=str|Rate|
+insert_row	formula	S	I14	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+insert_row	formula	S	I15	|COUNTA(Tb[])|t=n|14|
+insert_row	formula	S	I16	|ROWS(Tb[#All])|t=n|6|
+insert_row	formula	S	I17	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+insert_row	formula	S	I18	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+insert_row	formula	S	I19	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+insert_row	formula	S	I20	|SUM(Amt)|t=n|60|
+insert_row	formula	S	I21	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+insert_row	formula	S	I22	|SUM(Tb[Total])|t=n|130|
+insert_row	formula	S	I23	|COUNTA(Tb[#All])|t=n|24|
+insert_row	table	S	Tb	ref=B2:G7;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+insert_row	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+insert_row	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+insert_row	formula	O	A3	|COUNTA(Tb[#All])|t=n|24|
+insert_row	formula	O	A4	|SUM(Amt)|t=n|60|
+insert_row	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+insert_row	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+insert_row	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+insert_row	formula	O	A8	|SUM(Other[X])|t=n|5|
+insert_row	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+insert_row	scope	book	Amt	Tb[Amount]
+insert_row	scope	book	AmtAll	Tb[[#All],[Amount]]
+insert_row	scope	O	Hdr	Tb[#Headers]
+insert_row	scope	book	Taken	1
+insert_row	table_name	S	Tb	Tb
+insert_row	cell	S	B2	t=s|Item
+insert_row	cell	S	C2	t=s|Amount
+insert_row	cell	S	D2	t=s|Rate
+insert_row	cell	S	E2	t=s|Total
+insert_row	cell	S	F2	t=s|Extra
+insert_row	cell	S	G2	t=s|Note
+insert_row	cell	S	B3	t=s|i1
+insert_row	cell	S	C3	t=n|10
+insert_row	cell	S	D3	t=n|1.5
+insert_row	cell	S	G3	t=s|kept
+insert_row	cell	S	B5	t=s|i2
+insert_row	cell	S	C5	t=n|20
+insert_row	cell	S	D5	t=n|2
+insert_row	cell	S	B6	t=s|i3
+insert_row	cell	S	C6	t=n|30
+insert_row	cell	S	D6	t=n|2.5
+insert_row	cell	S	B7	t=s|Total
+insert_row	table_name	O	Other	Other
+rename_sheet	result	-	-	saved
+rename_sheet	name	-	Amt	Tb[Amount]
+rename_sheet	name	-	AmtAll	Tb[[#All],[Amount]]
+rename_sheet	name	-	Hdr	Tb[#Headers]
+rename_sheet	name	-	Taken	1
+rename_sheet	formula	Data 2	I2	|COUNTA(Tb[#Headers])|t=n|6|
+rename_sheet	formula	Data 2	E3	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|15|
+rename_sheet	formula	Data 2	I3	|Tb[[#This Row],[Amount]]|t=n|10|
+rename_sheet	formula	Data 2	E4	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|40|
+rename_sheet	formula	Data 2	I4	|SUM(Tb[[#This Row],[Amount]:[Rate]])|t=n|22|
+rename_sheet	formula	Data 2	E5	|Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]|t=n|75|
+rename_sheet	formula	Data 2	I5	|COUNTA(Tb[[#This Row],[Item]:[Note]])|t=n|4|
+rename_sheet	formula	Data 2	C6	|SUBTOTAL(109,Tb[Amount])|t=n|60|
+rename_sheet	formula	Data 2	D6	|SUBTOTAL(101,Tb[Rate])|t=n|2|
+rename_sheet	formula	Data 2	E6	|SUBTOTAL(109,Tb[Total])|t=n|130|
+rename_sheet	formula	Data 2	I6	|SUM(Tb[Amount])|t=n|60|
+rename_sheet	formula	Data 2	I7	|SUM(Tb[[#All],[Amount]])|t=n|120|
+rename_sheet	formula	Data 2	I8	|SUM(Tb[#Totals])|t=n|192|
+rename_sheet	formula	Data 2	I9	|SUM(Tb[#Data])|t=n|196|
+rename_sheet	formula	Data 2	I10	|COUNTA(Tb)|t=n|1|
+rename_sheet	formula	Data 2	I11	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_sheet	formula	Data 2	I12	|Tb[[#Headers],[Rate]]|t=str|Rate|
+rename_sheet	formula	Data 2	I13	|SUM(Tb[[#Data],[#Totals],[Amount]])|t=n|120|
+rename_sheet	formula	Data 2	I14	|COUNTA(Tb[])|t=n|13|
+rename_sheet	formula	Data 2	I15	|ROWS(Tb[#All])|t=n|5|
+rename_sheet	formula	Data 2	I16	|SUM(Tb[[#Totals],[Amount]:[Rate]])|t=n|62|
+rename_sheet	formula	Data 2	I17	|Tb[[#This Row],[Amount]]|t=e|#VALUE!|
+rename_sheet	formula	Data 2	I18	|SUM(INDIRECT("Tb[Amount]"))|t=n|60|
+rename_sheet	formula	Data 2	I19	|SUM(Amt)|t=n|60|
+rename_sheet	formula	Data 2	I20	|COUNTA(Tb[[#Headers],[#Data],[Amount]])|t=n|4|
+rename_sheet	formula	Data 2	I21	|SUM(Tb[Total])|t=n|130|
+rename_sheet	formula	Data 2	I22	|COUNTA(Tb[#All])|t=n|23|
+rename_sheet	table	Data 2	Tb	ref=B2:G6;header=1;totals=1;Item~~~|Amount~sum~~|Rate~average~~|Total~sum~Tb[[#This Row],[Amount]]*Tb[[#This Row],[Rate]]~|Extra~~~|Note~~~
+rename_sheet	formula	O	A1	|SUM(Tb[Amount])|t=n|60|
+rename_sheet	formula	O	A2	|Tb[[#Totals],[Amount]]|t=n|60|
+rename_sheet	formula	O	A3	|COUNTA(Tb[#All])|t=n|23|
+rename_sheet	formula	O	A4	|SUM(Amt)|t=n|60|
+rename_sheet	formula	O	A5	|SUM(Tb[[Amount]:[Rate]])|t=n|66|
+rename_sheet	formula	O	A6	|Tb[[#Headers],[Total]]|t=str|Total|
+rename_sheet	formula	O	A7	|COUNTA(Hdr)|t=n|6|
+rename_sheet	formula	O	A8	|SUM(Other[X])|t=n|5|
+rename_sheet	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+rename_sheet	scope	book	Amt	Tb[Amount]
+rename_sheet	scope	book	AmtAll	Tb[[#All],[Amount]]
+rename_sheet	scope	O	Hdr	Tb[#Headers]
+rename_sheet	scope	book	Taken	1
+rename_sheet	table_name	Data 2	Tb	Tb
+rename_sheet	cell	Data 2	B2	t=s|Item
+rename_sheet	cell	Data 2	C2	t=s|Amount
+rename_sheet	cell	Data 2	D2	t=s|Rate
+rename_sheet	cell	Data 2	E2	t=s|Total
+rename_sheet	cell	Data 2	F2	t=s|Extra
+rename_sheet	cell	Data 2	G2	t=s|Note
+rename_sheet	cell	Data 2	B3	t=s|i1
+rename_sheet	cell	Data 2	C3	t=n|10
+rename_sheet	cell	Data 2	D3	t=n|1.5
+rename_sheet	cell	Data 2	G3	t=s|kept
+rename_sheet	cell	Data 2	B4	t=s|i2
+rename_sheet	cell	Data 2	C4	t=n|20
+rename_sheet	cell	Data 2	D4	t=n|2
+rename_sheet	cell	Data 2	B5	t=s|i3
+rename_sheet	cell	Data 2	C5	t=n|30
+rename_sheet	cell	Data 2	D5	t=n|2.5
+rename_sheet	cell	Data 2	B6	t=s|Total
+rename_sheet	table_name	O	Other	Other
+delete_sheet	result	-	-	saved
+delete_sheet	name	-	Amt	#REF!
+delete_sheet	name	-	AmtAll	#REF!
+delete_sheet	name	-	Hdr	#REF!
+delete_sheet	name	-	Taken	1
+delete_sheet	formula	O	A1	|SUM(#REF!)|t=e|#REF!|
+delete_sheet	formula	O	A2	|#REF!|t=e|#REF!|
+delete_sheet	formula	O	A3	|COUNTA(#REF!)|t=n|1|
+delete_sheet	formula	O	A4	|SUM(Amt)|t=e|#REF!|
+delete_sheet	formula	O	A5	|SUM(#REF!)|t=e|#REF!|
+delete_sheet	formula	O	A6	|#REF!|t=e|#REF!|
+delete_sheet	formula	O	A7	|COUNTA(Hdr)|t=n|1|
+delete_sheet	formula	O	A8	|SUM(Other[X])|t=n|5|
+delete_sheet	table	O	Other	ref=D1:E3;header=1;totals=0;X~~~|Y~~~
+delete_sheet	scope	book	Amt	#REF!
+delete_sheet	scope	book	AmtAll	#REF!
+delete_sheet	scope	O	Hdr	#REF!
+delete_sheet	scope	book	Taken	1
+delete_sheet	table_name	O	Other	Other

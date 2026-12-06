@@ -490,7 +490,8 @@ levels; string literals and sheet names must reach the compiled function unchang
 
 ### 5.5 Structured references
 
-`_formula/_tables.py`. A structured reference names cells of a table by its parts; given the
+`_grammar/_structured.py` (parsing and placing) and `_formula/_tables.py` (resolving, storing
+and showing). A structured reference names cells of a table by its parts; given the
 table's place it is a box on the table's sheet, fixed but for the this-row forms, whose row is the
 formula's own. So the code generator resolves each one into an ordinary reference when it
 compiles a template, and the dependency index (§6.1), evaluation, spilling and a legacy formula's
@@ -510,6 +511,11 @@ implicit intersection (§7.7) treat it as an A1 box:
 - Typed formulas (`Workbook.set_formula`) are stored as Excel stores them: every reference names
   its table (an unqualified one, inside the table holding the cell; outside every table it is
   refused), with the table's own spelling of its name, columns and row parts.
+- Edits of a table (`xlrecalc.structure`: Convert to Range, a table or a column renamed) rewrite
+  the references to it through the same parsing (capture `structure_table_names`, both
+  platforms): converted, each becomes its box, its sheet named and every part absolute but a
+  this-row reference's row (`S!$C3`); renamed, the table's or column's name follows, escaped. A
+  bare name and text are left as they are.
   `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
   and without the table's name for the table holding the cell (`[@Amount]*2`).
 - An unqualified reference (`[@Amount]`, `SUBTOTAL(109,[Amount])`), which Excel never stores but
@@ -1627,7 +1633,8 @@ src/xlrecalc/
                    one cell to another, as Excel fills it (`translate`); and the reference
                    mover: a formula's references moved by a structural edit as Excel moves
                    them (captures `structure_edits`, `structure_objects`, `structure_more`,
-                   `structure_places`)
+                   `structure_places`, `structure_table_names`); structured references parsed
+                   and placed on their table (§5.5)
   structure.py     the public structural edits: `Edit` and its constructors, the refusal, the
                    edit as made on a sheet with tables, a formula, sheet, workbook, table,
                    notes, drawing, chart and pivot part moved; imports only the standard

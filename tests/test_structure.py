@@ -18,7 +18,7 @@ from capture.structure_probe import EDITS, _rels, record
 
 from tests.test_mover import SKIPPED, _mover
 from tests.test_structure_edits import BY_EDIT
-from xlrecalc._grammar._mover import Edit
+from xlrecalc._grammar._mover import TABLE_EDITS, Edit
 from xlrecalc._sheet_sizes import sheet_sizes
 from xlrecalc._structure import (
     edit_chart,
@@ -116,6 +116,13 @@ def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> 
                 parts[p] = edit_vml(parts[p], made)
             elif re.search(r"/drawings/drawing\d+\.xml$", p):
                 parts[p] = edit_drawing(parts[p], made)
+    if made.kind in TABLE_EDITS:  # every table part of the workbook: its formulas may name it
+        for p in [p for p in parts if re.fullmatch(r"xl/tables/table\d+\.xml", p)]:
+            new = edit_table(parts[p], made)
+            if new is None:
+                _drop_table(parts, edited, p)
+            else:
+                parts[p] = new
     if made.kind in ("rows", "columns") and edited:
         for p in tables:
             new = edit_table(parts[p], made)

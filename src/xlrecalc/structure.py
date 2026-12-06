@@ -1,12 +1,13 @@
 """Structural edits as Excel makes them, on a workbook's parts: bytes in, bytes out.
 
 Inserting or deleting rows or columns, copying or moving a range, renaming, deleting or copying a
-sheet: a program that writes a workbook's parts itself asks this module for each part's new bytes.
-Nothing here opens, reads or writes a package; each function takes a part's XML as stored (UTF-8
-bytes) and returns its new XML, keeping byte for byte the text the edit does not change. References
-move as Excel moves them, captured from Excel for Mac and Excel for Windows (captures
-``structure_edits``, ``structure_objects``, ``structure_more``, ``structure_places``,
-``structure_formats``, ``structure_copy``, ``structure_paste``).
+sheet, converting a table to a range, renaming a table or a table's column: a program that writes a
+workbook's parts itself asks this module for each part's new bytes. Nothing here opens, reads or
+writes a package; each function takes a part's XML as stored (UTF-8 bytes) and returns its new XML,
+keeping byte for byte the text the edit does not change. References move as Excel moves them,
+captured from Excel for Mac and Excel for Windows (captures ``structure_edits``,
+``structure_objects``, ``structure_more``, ``structure_places``, ``structure_formats``,
+``structure_copy``, ``structure_paste``, ``structure_table_names``).
 
 An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) and applied part
 by part, in this order:
@@ -16,7 +17,8 @@ by part, in this order:
    Excel refuses the edit or makes none: change nothing. Renaming or deleting a sheet is never
    refused here. For a copy or move to another sheet, pass that sheet's XML as ``destination``;
    for a copy or move, the source sheet's threaded comments and drawing parts, if it has them,
-   and for a sheet's copy its threaded comments part.
+   and for a sheet's copy its threaded comments part; for a table renamed, ``workbook`` (the
+   workbook's XML) and ``table_names`` (every table's name).
 2. ``made, cells = effective_edit(edit, tables)``, with the edited sheet's table parts (for a
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
@@ -28,8 +30,10 @@ by part, in this order:
    the source sheet's XML as it was before the edit. For a sheet's copy, the copy's part is
    ``edit_sheet(source_xml, made, sheet=new, edited=False)``, the source sheet's XML given for
    the copy's name (:meth:`Edit.copy_sheet`).
-4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
-   removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
+4. For each table part of the edited sheet: ``edit_table(xml, made)``; for an edit of a table
+   (:meth:`Edit.convert_to_range`, :meth:`Edit.rename_table`, :meth:`Edit.rename_table_column`),
+   for every table part of the workbook, whose formulas may read the table. ``None`` means the
+   edit removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
 5. For the edited sheet's drawing, when its rows or columns change or cells move on it: ``sizes =
    sheet_sizes(sheet_xml, styles_xml, platform=...)`` from the sheet's XML before step 3 (pass it to
    the edited sheet's ``edit_sheet`` too, for its OLE objects and controls), then
@@ -105,7 +109,8 @@ class Edit:
         raise TypeError(
             "an Edit is made by its constructors: Edit.insert_rows, Edit.delete_rows, "
             "Edit.insert_columns, Edit.delete_columns, Edit.copy_range, Edit.move_range, "
-            "Edit.rename_sheet, Edit.delete_sheet, Edit.copy_sheet"
+            "Edit.rename_sheet, Edit.delete_sheet, Edit.copy_sheet, Edit.convert_to_range, "
+            "Edit.rename_table, Edit.rename_table_column"
         )
 
     @classmethod
@@ -134,6 +139,12 @@ class Edit:
             return f"Edit.delete_sheet({e.sheet!r}, {list(e.sheets)!r})"
         if e.kind == "copy_sheet":
             return f"Edit.copy_sheet({e.sheet!r}, {e.name!r}, {list(e.sheets)!r})"
+        if e.kind == "convert_table":
+            return f"Edit.convert_to_range({e.sheet!r}, {e.table!r})"
+        if e.kind == "rename_table":
+            return f"Edit.rename_table({e.sheet!r}, {e.table!r}, {e.name!r})"
+        if e.kind == "rename_column":
+            return f"Edit.rename_table_column({e.sheet!r}, {e.table!r}, {e.column!r}, {e.name!r})"
         if e.kind in ("copy", "move"):
             verb = "copy_range" if e.kind == "copy" else "move_range"
             to_sheet = "" if e.to_sheet == e.sheet else f", to_sheet={e.to_sheet!r}"
@@ -322,6 +333,65 @@ class Edit:
         return cls._of(_mover.Edit("copy_sheet", sheet, name=new, sheets=names))
 
     @classmethod
+    def convert_to_range(cls, sheet: str, table: str) -> Edit:
+        """The table ``table`` on ``sheet`` converted to a range: Table Design > Convert to Range.
+
+        Every structured reference to the table, in formulas on every sheet, in the table's own
+        cells and in defined names, becomes the cells it names: the table's sheet named and every
+        part absolute, but a this-row reference's row, which is the formula's own (``S!$C3``),
+        as Excel writes them on both platforms (capture ``structure_table_names``). A table's bare
+        name, which a file holds as a defined name, and text (``INDIRECT("Tb[Amount]")``) stay as
+        they are. :func:`edit_table` returns ``None`` for the table's part: the caller drops it,
+        its relationship and the sheet's ``<tablePart>``; the cells keep their values. The table
+        style's look in the cells' own formats is the caller's (Excel writes it).
+
+        Raises:
+            ValueError: ``sheet`` or ``table`` is empty.
+        """
+        _name(sheet)
+        _table_name(table)
+        return cls._of(_mover.Edit("convert_table", sheet, table=table))
+
+    @classmethod
+    def rename_table(cls, sheet: str, table: str, new: str) -> Edit:
+        """The table ``table`` on ``sheet`` renamed ``new``, as Table Design's Table Name box.
+
+        Every structured reference to the table, on every sheet and in defined names, names it
+        ``new``; a bare name and text stay (capture ``structure_table_names``). :func:`refusal`
+        refuses a name Excel does not take (``table.name_invalid``) or that a table or a defined
+        name has (``table.name_taken``, a rename changing only the case included).
+
+        Raises:
+            ValueError: ``sheet``, ``table`` or ``new`` is empty.
+        """
+        _name(sheet)
+        _table_name(table)
+        _table_name(new)
+        return cls._of(_mover.Edit("rename_table", sheet, table=table, name=new))
+
+    @classmethod
+    def rename_table_column(cls, sheet: str, table: str, column: str, new: str) -> Edit:
+        """The column ``column`` of the table ``table`` on ``sheet`` renamed ``new``.
+
+        As typing the name into the column's header cell (Excel for Windows) or setting its value
+        (Excel for Mac): the header cell holds ``new`` (:func:`effective_edit`'s cells) and every
+        structured reference to the column follows, escaped as needed (``Tb[a'''['b']'#]``),
+        the table's calculated column formulas included (capture ``structure_table_names``).
+        :func:`refusal` refuses another column's name (``table.column_taken``) and an empty one
+        (``table.column_empty``), which Excel changes; another case of the column's own name is
+        a rename.
+
+        Raises:
+            ValueError: ``sheet``, ``table`` or ``column`` is empty, or ``new`` not a text.
+        """
+        _name(sheet)
+        _table_name(table)
+        _table_name(column)
+        if not isinstance(new, str):
+            raise ValueError(f"a column's name is a text: {new!r}")
+        return cls._of(_mover.Edit("rename_column", sheet, table=table, column=column, name=new))
+
+    @classmethod
     def _lines(
         cls,
         sheet: str,
@@ -346,6 +416,11 @@ class Edit:
 
 def _whole(n: object) -> bool:
     return isinstance(n, int) and not isinstance(n, bool)
+
+
+def _table_name(name: object) -> None:
+    if not isinstance(name, str) or not name:
+        raise ValueError(f"a table's or a column's name is a non-empty text: {name!r}")
 
 
 def _name(sheet: object) -> None:
@@ -397,6 +472,15 @@ class Refusal:
     to another sheet), ``copy.hyperlink`` and ``copy.drawing`` (a linked hyperlink or a drawing
     going to another sheet) and ``copy.conditional_format``
     (a rule left reading another sheet, which Excel writes in its x14 form).
+
+    A table renamed (:meth:`Edit.rename_table`) is refused with ``table.name_invalid`` (a cell or
+    an R1C1 reference, a space, a leading digit or any character but letters, digits, ``_``,
+    ``.`` and a backslash, more than 255 characters) or ``table.name_taken`` (another table's
+    name, a defined name of any scope, or the table's own in another case, ignoring case): Excel's
+    name box leaves the table as it was, or silently takes another name. A column renamed
+    (:meth:`Edit.rename_table_column`) is refused with ``table.column_taken`` (another column's
+    name, ignoring case: Excel renames that column ``Name2``) or ``table.column_empty`` (Excel
+    names the column ``Column1``).
     """
 
     code: str
@@ -417,6 +501,8 @@ def refusal(
     destination_tables: Sequence[bytes] = (),
     threaded_comments: bytes | None = None,
     drawing: bytes | None = None,
+    workbook: bytes | None = None,
+    table_names: Sequence[str] = (),
 ) -> Refusal | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
 
@@ -430,6 +516,9 @@ def refusal(
         threaded_comments: For a copy or move, or a sheet's copy, the source sheet's threaded
             comments part.
         drawing: For a copy or move, the source sheet's drawing part.
+        workbook: For a table renamed, ``xl/workbook.xml``, whose defined names a table's name
+            may not take.
+        table_names: For a table renamed, the names of every table of the workbook.
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of a
@@ -440,7 +529,12 @@ def refusal(
     Above; right, Insert Table Columns to the Left; up, Delete Table Rows; left, Delete Table
     Columns (:func:`effective_edit` gives the edit as made). A range from inside the table past its
     last column inserts as many table columns (captured); cells partly outside the table otherwise
-    are refused.
+    are refused. A table renamed or a column renamed (capture ``structure_table_names``, both
+    platforms): see :class:`Refusal`'s ``table.`` codes.
+
+    Raises:
+        ValueError: The table an edit of a table names is not among ``tables``, or its column not
+            in it.
     """
     got = _structure.refusal(
         edit._edit,
@@ -451,6 +545,8 @@ def refusal(
         destination_tables=destination_tables,
         threaded_comments=threaded_comments,
         drawing=drawing,
+        workbook=workbook,
+        table_names=table_names,
     )
     return None if got is None else Refusal(*got)
 

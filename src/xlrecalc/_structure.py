@@ -41,7 +41,18 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from xlrecalc._grammar._mover import MAX_COL, MAX_ROW, Edit, copied, inside, move, point, span
+from xlrecalc._grammar._mover import (
+    MAX_COL,
+    MAX_ROW,
+    TABLE_EDITS,
+    Edit,
+    copied,
+    inside,
+    move,
+    point,
+    span,
+)
+from xlrecalc._grammar._structured import TableInfo
 from xlrecalc._grammar._translate import translate
 
 __all__ = [
@@ -78,7 +89,7 @@ def _set_attr(attrs: str, name: str, value: str | None) -> str:
         return re.sub(r"\s+" + name + r'="[^"]*"', "", attrs)
     if _attr(attrs, name) is None:
         return f'{attrs} {name}="{value}"'
-    return re.sub(_ATTR.format(name), f'{name}="{value}"', attrs, count=1)
+    return re.sub(_ATTR.format(name), lambda _: f'{name}="{value}"', attrs, count=1)
 
 
 def _unescape(text: str) -> str:
@@ -154,6 +165,8 @@ def refusal(
     destination_tables: Sequence[bytes] = (),
     threaded_comments: bytes | None = None,
     drawing: bytes | None = None,
+    workbook: bytes | None = None,
+    table_names: Sequence[str] = (),
 ) -> tuple[str, str] | None:
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
@@ -169,6 +182,8 @@ def refusal(
     whole table, is silently not made (Excel for Windows refuses the header's). Not captured: the
     legacy arrays' rule for columns, which follows the rows'.
     """
+    if edit.kind in TABLE_EDITS:
+        return _table_refusal(edit, tables, workbook, table_names)
     if edit.kind in ("copy", "move"):
         return _paste_refusal(edit, sheet_xml, destination) or _paste_gap(
             edit, sheet_xml, tables, destination, destination_tables, threaded_comments, drawing
@@ -292,7 +307,7 @@ def _plan_shared(
             if new is None:
                 continue
             own = translate(g.text, g.master[0] - 1, g.master[1] - 1, pos[0] - 1, pos[1] - 1)
-            moved.append((pos, new, move(own, edit, host=sheet)))
+            moved.append((pos, new, move(own, edit, host=sheet, cell=pos)))
         if not moved:
             continue
         if edit.kind in ("rows", "columns") and edit.span is not None:
@@ -353,10 +368,12 @@ def _plan_shared(
     return out
 
 
-def _formula(f_attrs: str, f_text: str | None, edit: Edit, sheet: str) -> str | None:
+def _formula(
+    f_attrs: str, f_text: str | None, edit: Edit, sheet: str, cell: tuple[int, int]
+) -> str | None:
     """A cell's ``<f>`` with its references moved, or ``None`` when unchanged."""
     text = _unescape(f_text or "")
-    new_text = move(text, edit, host=sheet) if text else text
+    new_text = move(text, edit, host=sheet, cell=cell) if text else text
     ref = _attr(f_attrs, "ref")
     new_attrs = f_attrs
     if ref is not None:
@@ -430,7 +447,7 @@ def edit_sheet(
                 if old in shared:
                     replacement: str | None = shared[old]
                 else:
-                    replacement = _formula(f.group(1), f.group(3), edit, sheet)
+                    replacement = _formula(f.group(1), f.group(3), edit, sheet, old)
                 if replacement is not None:
                     body = body[: f.start()] + replacement + body[f.end() :]
             return f"<c{attrs}>{body}</c>"
@@ -490,6 +507,8 @@ def edit_sheet(
         xml = _sheet_objects(xml, edit, sizes)
     if cells:
         xml = _set_cells(xml, cells)
+    if edited and edit.fills:
+        xml = _set_cells(xml, {f"{_letters(c)}{r}": _Formula(text) for r, c, text in edit.fills})
     if not moves:
         return xml.encode("utf-8")
 
@@ -927,11 +946,24 @@ def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None)
     return xml.encode("utf-8")
 
 
-def _set_cells(xml: str, cells: Mapping[str, str | None]) -> str:
-    """Cells emptied or given a text.
+@dataclass(frozen=True)
+class _Formula:
+    """A formula a cell is given (file form), without a value: it is computed when next read."""
+
+    text: str
+
+
+def _content(ref: str, value: str | _Formula) -> str:
+    if isinstance(value, _Formula):
+        return f'<c r="{ref}"><f>{_escape(value.text)}</f></c>'
+    return f'<c r="{ref}" t="inlineStr"><is><t>{_escape(value)}</t></is></c>'
+
+
+def _set_cells(xml: str, cells: Mapping[str, str | _Formula | None]) -> str:
+    """Cells emptied or given a text or a formula.
 
     ``None`` empties a cell (value, formula and type gone, style kept); a text is written inline,
-    a new cell taking the style of the cell before it in its row.
+    a formula without a value; a new cell takes the style of the cell before it in its row.
     """
     todo = dict(cells)
 
@@ -943,6 +975,8 @@ def _set_cells(xml: str, cells: Mapping[str, str | None]) -> str:
         attrs = _set_attr(m.group(1), "t", None)
         if text is None:
             return f"<c{attrs}/>"
+        if isinstance(text, _Formula):
+            return f"<c{attrs}><f>{_escape(text.text)}</f></c>"
         return f"<c{_set_attr(attrs, 't', 'inlineStr')}><is><t>{_escape(text)}</t></is></c>"
 
     xml = _CELLS.sub(cell, xml)
@@ -950,7 +984,7 @@ def _set_cells(xml: str, cells: Mapping[str, str | None]) -> str:
         if text is None:
             continue
         r, c = _pos(ref)
-        new = f'<c r="{ref}" t="inlineStr"><is><t>{_escape(text)}</t></is></c>'
+        new = _content(ref, text)
         row = re.search(rf'<row\b[^>]*?\br="{r}"[^>]*?(/>|>(.*?)</row>)', xml, re.S)
         if row is None:
             later = next(
@@ -1004,8 +1038,96 @@ def _table(xml: str) -> _Table:
         c2,
         int(_attr(attrs, "headerRowCount") or 1),
         int(_attr(attrs, "totalsRowCount") or 0),
-        [_unescape(n) for n in names],
+        [_xdecode(_unescape(n)) for n in names],
     )
+
+
+def _xdecode(text: str) -> str:
+    """A name as a part stores it, its ``_xHHHH_`` escapes decoded (a line break is ``_x000a_``)."""
+    return re.sub(r"_x([0-9A-Fa-f]{4})_", lambda m: chr(int(m.group(1), 16)), text)
+
+
+def _xencode(text: str) -> str:
+    """A name as a part stores it: control characters, and text read as an escape, escaped."""
+    text = re.sub(r"_(x[0-9A-Fa-f]{4}_)", r"_x005F_\1", text)
+    return re.sub(r"[\x00-\x1f]", lambda m: f"_x{ord(m.group(0)):04x}_", text)
+
+
+def _attr_text(text: str) -> str:
+    """A text as an attribute's value."""
+    return _escape(text).replace('"', "&quot;")
+
+
+def _find_table(edit: Edit, tables: Sequence[bytes]) -> tuple[_Table, bytes]:
+    """The edited table among the sheet's table parts.
+
+    Raises:
+        ValueError: No table of that name (compared ignoring case) on the sheet.
+    """
+    for part in tables:
+        t = _table(part.decode("utf-8"))
+        if _same(t.name, edit.table):
+            return t, part
+    raise ValueError(f"no table {edit.table!r} on the sheet {edit.sheet!r}")
+
+
+def _geometry(t: _Table, sheet: str) -> TableInfo:
+    return TableInfo(
+        t.name, sheet, t.r1 - 1, t.c1 - 1, t.r2 - 1, t.c2 - 1, t.header, t.totals, tuple(t.columns)
+    )
+
+
+_NAME = re.compile(r"(?:[^\W\d]|[_\\])[\w.\\]*")
+_R1C1_NAME = re.compile(r"[Rr]\d*(?:[Cc]\d*)?|[Cc]\d*")
+
+
+def _cell_like(name: str) -> bool:
+    """Whether a name reads as a cell of the grid (``A1``, ``Tb2``, ``XFD1048576``)."""
+    m = re.fullmatch(r"([A-Za-z]{1,3})(\d+)", name)
+    return m is not None and _col(m[1].upper()) <= MAX_COL and 1 <= int(m[2]) <= MAX_ROW
+
+
+def _table_refusal(
+    edit: Edit, tables: Sequence[bytes], workbook: bytes | None, table_names: Sequence[str]
+) -> tuple[str, str] | None:
+    """Why a table is not renamed, or its column (capture ``structure_table_names``).
+
+    Captured, both platforms: Excel takes no table name that is a cell reference (``A1``,
+    ``Tb2``), an R1C1 one (``R1C1``, ``c``), holds a space, starts with a digit or is longer than
+    255 characters, nor one another table or a defined name of any scope has (ignoring case); a
+    rename that changes only the case is not made. Its name box (Windows) leaves the table as it
+    was, its object model (the Mac) silently gives another name (``A1_``, ``OTHER_1``) and the
+    name box cuts a long name to 255 characters: each is refused here, as is the case-only rename,
+    which Excel does not make. A column renamed through its header cell to another column's name
+    (ignoring case) is kept and the other column becomes ``Rate2``, and an emptied header names
+    the column ``Column1``: both are refused here (``table.column_taken``,
+    ``table.column_empty``).
+    """
+    t, _ = _find_table(edit, tables)
+    if edit.kind == "convert_table":
+        return None
+    new = edit.name
+    if edit.kind == "rename_column":
+        folded = [c.casefold() for c in t.columns]
+        if edit.column.casefold() not in folded:
+            raise ValueError(f"no column {edit.column!r} in the table {t.name!r}")
+        if not new:
+            return "table.column_empty", "an empty header names the column Column1 in Excel"
+        if any(f == new.casefold() and f != edit.column.casefold() for f in folded):
+            return (
+                "table.column_taken",
+                f"the table has a column {new!r}; Excel would rename that one",
+            )
+        return None
+    if len(new) > 255 or not _NAME.fullmatch(new) or _R1C1_NAME.fullmatch(new) or _cell_like(new):
+        return "table.name_invalid", f"{new!r} is not a name Excel takes for a table"
+    taken = {n.casefold() for n in table_names} | {t.name.casefold()}
+    if workbook is not None:
+        found = re.findall(r'<(?:\w+:)?definedName\b[^>]*?\bname="([^"]*)"', workbook.decode())
+        taken |= {_unescape(n).casefold() for n in found}
+    if new.casefold() in taken:
+        return "table.name_taken", f"a table or a defined name is already named {new!r}"
+    return None
 
 
 def _new_names(t: _Table, count: int, at: int | None = None) -> list[str]:
@@ -1032,6 +1154,54 @@ def _new_names(t: _Table, count: int, at: int | None = None) -> list[str]:
 def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str, str | None]]:
     """The edit as Excel makes it on a sheet with these table parts, and the cells it then sets.
 
+    :func:`_effective`'s, with the calculated columns' formulas in rows inserted into a table
+    (the edit's ``fills``; capture ``structure_table_names``).
+    """
+    made, cells = _effective(edit, tables)
+    fills = _calculated_fills(made, tables)
+    return (replace(made, fills=fills) if fills else made), cells
+
+
+_CALCULATED = re.compile(
+    r"<((?:\w+:)?)tableColumn\b[^>]*?(?:/>|>(.*?)</\1tableColumn>)",
+    re.S,
+)
+
+
+def _calculated_fills(edit: Edit, tables: Sequence[bytes]) -> tuple[tuple[int, int, str], ...]:
+    """The formulas Excel writes into a table's calculated columns in rows inserted into it.
+
+    Captured (``structure_table_names``): a row inserted inside a table's data rows takes each
+    calculated column's formula, read for its own row. Not captured: rows at the totals row, or
+    by a span (Insert Table Rows Above), which grow the table the same way.
+    """
+    if edit.kind != "rows" or edit.count <= 0:
+        return ()
+    out: list[tuple[int, int, str]] = []
+    for part in tables:
+        xml = part.decode("utf-8")
+        t = _table(xml)
+        if edit.span is not None and not (edit.span[0] <= t.c1 and t.c2 <= edit.span[1]):
+            continue
+        first, last = t.r1 + t.header, t.r2 - t.totals
+        if not t.r1 < edit.at <= last + 1:
+            continue
+        for k, m in enumerate(_CALCULATED.finditer(xml)):
+            found = re.search(r"<(?:\w+:)?calculatedColumnFormula\b[^>]*>(.*?)</", m.group(2) or "")
+            if found is None:
+                continue
+            col = t.c1 + k
+            text = move(_unescape(found.group(1)), edit, host=edit.sheet, cell=(first, col))
+            out.extend(
+                (r, col, translate(text, first - 1, col - 1, r - 1, col - 1))
+                for r in range(edit.at, edit.at + edit.count)
+            )
+    return tuple(out)
+
+
+def _effective(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str, str | None]]:
+    """The edit as Excel makes it on a sheet with these table parts, and the cells it then sets.
+
     ``tables`` are the edited sheet's table parts (a deleted sheet's, for ``delete_sheet``).
     Captured: deleting every data row of a table keeps its first row, emptied, and deletes the
     rest; a table every row or column of which is deleted, or that is on a deleted sheet, is
@@ -1047,6 +1217,12 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
         text, or ``None`` to empty).
     """
     cells: dict[str, str | None] = {}
+    if edit.kind in TABLE_EDITS:
+        t, _ = _find_table(edit, tables)
+        if edit.kind == "rename_column" and t.header:
+            k = [c.casefold() for c in t.columns].index(edit.column.casefold())
+            cells[f"{_letters(t.c1 + k)}{t.r1}"] = edit.name
+        return replace(edit, table=t.name, geometry=_geometry(t, edit.sheet)), cells
     gone = set(edit.tables)
     columns = set(edit.columns)
     made = edit
@@ -1109,6 +1285,8 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
     t = _table(xml)
     if t.name.casefold() in {n.casefold() for n in edit.tables}:
         return None
+    if edit.kind in TABLE_EDITS:
+        return _table_part_edit(xml, t, edit)
     if edit.kind == "move" and edit.box is not None and _same(edit.sheet, edit.to_sheet):
         if not _within((t.r1, t.c1, t.r2, t.c2), edit.box):
             return xml_bytes  # captured: cells moved out of a table leave it where it is
@@ -1147,7 +1325,7 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
     filtered = f"{_letters(c1)}{r1}:{_letters(c2)}{r2 - totals}"
     xml = re.sub(r'(<(?:\w+:)?autoFilter\b[^>]*?\bref=")[^"]*"', rf'\g<1>{filtered}"', xml, count=1)
     if rows:
-        return xml.encode("utf-8")
+        return _column_formulas(xml, t, edit, edit.sheet, False).encode("utf-8")
     gone = {n.casefold() for tb, n in edit.columns if tb.casefold() == t.name.casefold()}
     column = re.compile(
         r'<((?:\w+:)?)tableColumn\b[^>]*?\sname="([^"]*)"[^>]*?(?:/>|>.*?</\1tableColumn>)', re.S
@@ -1169,7 +1347,70 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
         xml = re.sub(
             r'(<(?:\w+:)?tableColumns\b[^>]*?\bcount=")\d+"', rf'\g<1>{len(pieces)}"', xml, count=1
         )
-    return xml.encode("utf-8")
+    return _column_formulas(xml, t, edit, edit.sheet, False).encode("utf-8")
+
+
+def _table_part_edit(xml: str, t: _Table, edit: Edit) -> bytes | None:
+    """A table part after a table's conversion or rename (capture ``structure_table_names``).
+
+    The converted table's part goes (``None``); the renamed table takes its new name as ``name``
+    and ``displayName``, the renamed column as its ``name``. In every table part, the calculated
+    column formulas and total row formulas read the edited table as the sheet's formulas do, each
+    in the form of the table's first data row, as the part stores it.
+    """
+    own = _same(t.name, edit.table)
+    if own and edit.kind == "convert_table":
+        return None
+    if own and edit.kind == "rename_table":
+        new = _attr_text(_xencode(edit.name))
+
+        def head(m: re.Match[str]) -> str:
+            attrs = m.group(2)
+            for key in ("name", "displayName"):
+                if _attr(attrs, key) is not None:
+                    attrs = _set_attr(attrs, key, new)
+            return f"<{m.group(1)}table{attrs}>"
+
+        xml = re.sub(r"<((?:\w+:)?)table\b([^>]*)>", head, xml, count=1)
+    return _column_formulas(xml, t, edit, edit.sheet if own else None, own).encode("utf-8")
+
+
+def _column_formulas(xml: str, t: _Table, edit: Edit, host: str | None, own: bool) -> str:
+    """A table part's calculated column and total row formulas moved by ``edit``.
+
+    Each is read as the table's first data row reads it, as the part stores it (capture
+    ``structure_table_names``: a deleted column's reference is ``#REF!`` there too). ``own``: the
+    table is the one a column renamed belongs to, whose column takes its new name.
+    """
+    columns = re.compile(
+        r'(<((?:\w+:)?)tableColumn\b[^>]*?\sname=")([^"]*)("[^>]*?(?:/>|>(.*?)</\2tableColumn>))',
+        re.S,
+    )
+    first = t.r1 + t.header
+
+    def column(m: re.Match[str]) -> str:
+        k = next(index)
+        name = m.group(3)
+        if own and edit.kind == "rename_column" and _same(_xdecode(_unescape(name)), edit.column):
+            name = _attr_text(_xencode(edit.name))
+        tail = m.group(4)
+        if m.group(5):
+            cell = (first, t.c1 + k)
+
+            def formula(f: re.Match[str]) -> str:
+                text = _unescape(f.group(3))
+                return f"{f.group(1)}{_escape(move(text, edit, host=host, cell=cell))}{f.group(4)}"
+
+            tail = re.sub(
+                r"(<((?:\w+:)?)(?:calculatedColumnFormula|totalsRowFormula)\b[^>]*>)(.*?)(</)",
+                formula,
+                tail,
+                flags=re.S,
+            )
+        return f"{m.group(1)}{name}{tail}"
+
+    index = iter(range(len(t.columns) + MAX_COL))
+    return columns.sub(column, xml)
 
 
 # Drawings, charts and notes, as captured (structure_edits, structure_objects)
@@ -1621,6 +1862,20 @@ def edit_pivot_cache(xml_bytes: bytes, edit: Edit) -> bytes:
     def source(m: re.Match[str]) -> str:
         attrs = m.group(2)
         ref, where = _attr(attrs, "ref"), _attr(attrs, "sheet")
+        table = _attr(attrs, "name")
+        if edit.kind in TABLE_EDITS and table is not None and edit.geometry is not None:
+            if not _same(_unescape(table), edit.table):
+                return m.group(0)
+            if edit.kind == "rename_table":  # not captured
+                renamed = _attr_text(edit.name)
+                return f"<{m.group(1)}worksheetSource{_set_attr(attrs, 'name', renamed)}"
+            if edit.kind == "convert_table":  # not captured: the header and data rows
+                g = edit.geometry
+                box = _box_text((g.r1 + 1, g.c1 + 1, g.r2 + 1 - g.totals, g.c2 + 1))
+                attrs = _set_attr(_set_attr(attrs, "name", None), "ref", box)
+                attrs = _set_attr(attrs, "sheet", _attr_text(g.sheet))
+                return f"<{m.group(1)}worksheetSource{attrs}"
+            return m.group(0)
         if ref is None or where is None:
             return m.group(0)
         if _unescape(where).casefold() != edit.sheet.casefold():

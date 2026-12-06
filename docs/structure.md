@@ -2,7 +2,8 @@
 
 `xlrecalc.structure` makes structural edits as Excel makes them, on a workbook's parts: inserting
 and deleting rows and columns (whole, or cells shifted across part of a sheet), copying and
-moving ranges, renaming, deleting and copying sheets. It is for a program that reads and writes a workbook's parts itself: each
+moving ranges, renaming, deleting and copying sheets, converting a table to a range and renaming a
+table or one of its columns. It is for a program that reads and writes a workbook's parts itself: each
 function takes a part's XML and returns its new XML, and nothing here opens or writes a file.
 
 ```python
@@ -27,7 +28,7 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 .. autoclass:: xlrecalc.structure.Edit
    :members: insert_rows, delete_rows, insert_columns, delete_columns, copy_range, move_range,
-      rename_sheet, delete_sheet, copy_sheet
+      rename_sheet, delete_sheet, copy_sheet, convert_to_range, rename_table, rename_table_column
 
 .. autoclass:: xlrecalc.structure.Refusal
 
