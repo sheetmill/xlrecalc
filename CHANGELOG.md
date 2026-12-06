@@ -40,7 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   array over its new cells (its formula the array's, from its first cell to the part's), a copied
   part of a merge is merged again, a row a move empties loses its record, a move of part of a
   merge is refused (`range.merged`), and a note's shape copied or moved to another sheet takes an
-  id of the block its drawing declares. Not reproduced yet: a copied note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
+  id of the block its drawing declares. A known deviation (`QUIRKS.md`): `edit_chart` writes `#REF!` in each
+  reference a series loses, where Excel rewrites some in other forms. Not reproduced yet: a copied note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
   form of a conditional format left naming another sheet.
 - **`structure.Edit.copy_sheet(sheet, new, order)`** and **`edit_workbook(..., relationship=)`**: a
   sheet copied as Excel's `Worksheet.Copy` copies it. `edit_workbook` enters the copy where `order`
@@ -48,10 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their sheets, and gives the copy the sheet's own names and the workbook's names that read the
   sheet, each reading the copy (a 3-D reference with the sheet at an end becomes `#REF!`, one with
   the sheet inside its span is kept); the copy's part and its charts are the sheet's with
-  `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). A sheet
-  with threaded comments is refused (`copy.threaded_comments`). Not reproduced yet: the names
-  Excel gives a copied sheet's tables, and the copy's merges in row order and its ignored errors,
-  which Excel's copy drops (capture `structure_paste`).
+  `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). The
+  copy's part is `edit_sheet(source_xml, edit, sheet=new, edited=False)`: the sheet's with its
+  formulas reading the copy, no ignored errors and its merges listed row by row, as Excel's copy
+  writes it (capture `structure_paste`). A sheet with threaded comments is refused
+  (`copy.threaded_comments`). Not reproduced yet: the names Excel gives a copied sheet's tables.
+  A known deviation (`QUIRKS.md`): the copy keeps the sheet's formulas in the sheet's form, where
+  Excel's copy may write a run of like formulas as one shared formula.
 - **`structure.edit_sheet`** moves a sheet's sparklines (their data on every sheet; on the edited
   sheet their cells, a sparkline whose cell or data is deleted going, and the new cells after a
   sparkline's given one each), ignored errors (split where the edit cuts them, never grown, the

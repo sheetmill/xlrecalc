@@ -141,6 +141,18 @@ not). An empty argument is `#N/A`.
   (capture `windows/note_fit`: 3 of 5 boxes differ, pinned in `tests/test_structure_ranges.py`). A
   note's box shows only while the note is displayed.
 
+- A chart series whose references an edit loses: `structure.edit_chart` writes `#REF!` in each
+  reference, its form and caches kept. Excel rewrites the caches, writes categories that read a
+  deleted sheet as a multi-level reference (capture `structure_paste`, both platforms, pinned in
+  `tests/test_structure_paste.py`), and in a chart left with no series that reads cells moves the
+  series' title and categories into the chart's extensions. The series reads `#REF!` either way.
+
+- A sheet's copy (`structure.Edit.copy_sheet`) keeps the sheet's formulas in the form the sheet
+  writes them, where Excel's copy may write a run of formulas alike in R1C1 form, written one by
+  one on the sheet, as one shared formula. Excel's own save writes such runs shared (capture
+  `structure_paste`: the unedited save shares B21:B26, C30:H30 and J21:K23 and keeps the pairs,
+  the run of three absolute references and the lone formula as written). The formulas read the same.
+
 - `Workbook.set_formula` and `xlrecalc.file_formula` make no correction to a typed formula: one
   Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel adds the
   closing parenthesis without asking to some formulas left open (`=SUM(A1:A3` is stored as

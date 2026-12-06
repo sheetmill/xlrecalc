@@ -258,8 +258,7 @@ def _copy_sheet(base: Path, out: Path, edit, rows) -> tuple[str, list[str]]:
         parts = {n: z.read(n) for n in z.namelist()}
     source = sheets[edit.sheet]
     part = "xl/worksheets/sheet99.xml"
-    rename = structure.Edit.rename_sheet(edit.sheet, new)
-    parts[part] = structure.edit_sheet(parts[source], rename, sheet=new, edited=False)
+    parts[part] = structure.edit_sheet(parts[source], made, sheet=new, edited=False)
     rels = source.replace("worksheets/", "worksheets/_rels/") + ".rels"
     if rels in parts:
         parts[part.replace("worksheets/", "worksheets/_rels/") + ".rels"] = parts[rels]

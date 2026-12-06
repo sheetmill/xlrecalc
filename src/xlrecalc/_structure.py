@@ -382,7 +382,11 @@ def edit_sheet(
     On the edited sheet, cells move (whole rows or columns renumbered, or cells shifted across a
     span), with merges and hyperlinks; on every sheet, formulas move.
     ``cells`` are set afterwards (:func:`effective_edit`'s): a text written, or ``None`` emptied.
+    For a sheet's copy, ``sheet`` the copy's name and ``xml_bytes`` the source sheet's XML: the
+    copy's part (:func:`_sheet_copy`).
     """
+    if edit.kind == "copy_sheet" and _same(sheet, edit.name):
+        return _sheet_copy(xml_bytes, edit)
     xml = xml_bytes.decode("utf-8")
     before = xml
     paste = edit.kind in ("copy", "move") and (
@@ -2377,6 +2381,27 @@ def _paste_threads(xml_bytes: bytes, edit: Edit) -> bytes:
         xml_bytes.decode("utf-8"),
         flags=re.S,
     )
+    return xml.encode("utf-8")
+
+
+def _sheet_copy(xml_bytes: bytes, edit: Edit) -> bytes:
+    """A sheet's copy's part: the source's with the sheet renamed the copy in its formulas.
+
+    Captured (``structure_paste``, both platforms): Excel's copy keeps none of the sheet's ignored
+    errors, and lists its merges by their first cell, row by row.
+    """
+    rename = Edit("rename", edit.sheet, name=edit.name)
+    xml = edit_sheet(xml_bytes, rename, sheet=edit.name, edited=False).decode("utf-8")
+    xml = re.sub(
+        r"<ignoredErrors\b.*?</ignoredErrors>|<ignoredErrors\b[^>]*/>", "", xml, flags=re.S
+    )
+    merges = re.findall(r'<mergeCell ref="([^"]*)"\s*/>', xml)
+    if merges:
+        ordered = sorted(merges, key=lambda a: _area_box(a)[:2])
+        it = iter(ordered)
+        xml = re.sub(
+            r'<mergeCell ref="[^"]*"\s*/>', lambda _: f'<mergeCell ref="{next(it)}"/>', xml
+        )
     return xml.encode("utf-8")
 
 

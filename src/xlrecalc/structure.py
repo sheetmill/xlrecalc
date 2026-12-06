@@ -25,7 +25,9 @@ by part, in this order:
    Formulas move on every sheet, cells only on the edited one. When a sheet is deleted, drop its
    part instead (with its relationship, content type and the parts only it uses: the caller's to
    do). A copy or move to another sheet writes its cells there: that sheet's call takes ``source``,
-   the source sheet's XML as it was before the edit.
+   the source sheet's XML as it was before the edit. For a sheet's copy, the copy's part is
+   ``edit_sheet(source_xml, made, sheet=new, edited=False)``, the source sheet's XML given for
+   the copy's name (:meth:`Edit.copy_sheet`).
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
 5. For the edited sheet's drawing, when its rows or columns change or cells move on it:
@@ -293,12 +295,16 @@ class Edit:
 
         Excel's ``Worksheet.Copy`` before or after a sheet (capture ``structure_copy``; the copy's
         name, such as ``Data (2)``, and its place are the caller's). No reference elsewhere moves.
-        The copy's part is the sheet's with ``Edit.rename_sheet(sheet, new)`` applied by
-        :func:`edit_sheet` (its formulas naming the sheet read the copy; hyperlinks' locations are
-        kept), and its own charts are the sheet's with the same edit applied by :func:`edit_chart`;
-        :func:`edit_workbook` enters the copy and gives it the sheet's names and the workbook's
-        names that read the sheet, each reading the copy. Not reproduced yet: the names Excel
-        gives a copied sheet's tables.
+        The copy's part is ``edit_sheet(source_xml, edit, sheet=new, edited=False)``: the sheet's
+        with its formulas naming the sheet reading the copy (hyperlinks' locations are kept), no
+        ignored errors and its merges listed row by row, as Excel's copy writes it (capture
+        ``structure_paste``). Its own charts are the sheet's with ``Edit.rename_sheet(sheet, new)``
+        applied by :func:`edit_chart`; :func:`edit_workbook` enters the copy and gives it the
+        sheet's names and the workbook's names that read the sheet, each reading the copy. Not
+        reproduced yet: the names Excel gives a copied sheet's tables. A known deviation
+        (``QUIRKS.md``): Excel's copy may write runs of formulas alike in R1C1 form as one shared
+        formula where the sheet writes them one by one; the copy keeps the sheet's form, which reads
+        the same.
 
         Raises:
             ValueError: ``sheet`` is not in ``order``, or ``new`` not once in it.
@@ -482,7 +488,8 @@ def edit_sheet(
     Args:
         xml: The worksheet part.
         edit: The edit as made (:func:`effective_edit`'s).
-        sheet: This sheet's name.
+        sheet: This sheet's name; for a sheet's copy (:meth:`Edit.copy_sheet`), the copy's name,
+            with ``xml`` the source sheet's part: the copy's part.
         edited: Whether this is the edited sheet: there cells, merges, hyperlinks' cells, column
             widths and the dimension move; on every sheet formulas, array and shared formulas,
             conditional formats and data validation move. As Excel saves the sheet (capture
@@ -651,10 +658,10 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
 
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
-    references become ``#REF!``. Not reproduced: Excel also rewrites the cached values of a
-    series whose references are lost, writes its categories reading a deleted sheet as a
-    multi-level reference (capture ``structure_paste``), and, in a chart left with no series that
-    reads cells, moves the series' title and categories into its extensions.
+    references become ``#REF!``. A known deviation (``QUIRKS.md``): Excel also rewrites the
+    cached values of a series whose references are lost, writes its categories reading a deleted
+    sheet as a multi-level reference (capture ``structure_paste``), and, in a chart left with no
+    series that reads cells, moves the series' title and categories into its extensions.
     """
     return _structure.edit_chart(xml, edit._edit)
 
