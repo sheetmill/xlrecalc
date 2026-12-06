@@ -66,6 +66,28 @@ KEY_MASK = (1 << SHEET_SHIFT) - 1
 NAME, REF, VALUE = ErrorValue.NAME, ErrorValue.REF, ErrorValue.VALUE
 
 
+def _unqualified(raw: str) -> bool:
+    """Whether a formula's raw key holds an unqualified structured reference (``[@Col]``).
+
+    A ``[`` outside strings, quotes and brackets that follows no name, digit or closing bracket.
+    """
+    depth, quote, before = 0, "", ""
+    for ch in raw:
+        if quote:
+            if ch == quote:
+                quote = ""
+        elif ch in "\"'":
+            quote = ch
+        elif ch == "[":
+            if depth == 0 and not (before.isalnum() or before in "_.]"):
+                return True
+            depth += 1
+        elif ch == "]":
+            depth = max(0, depth - 1)
+        before = ch
+    return False
+
+
 def _xstring(text: str) -> str:
     """A name as a part stores it, its ``_xHHHH_`` escapes decoded (a line break is ``_x000a_``)."""
     return re.sub(r"_x([0-9A-Fa-f]{4})_", lambda m: chr(int(m.group(1), 16)), text)
@@ -505,7 +527,13 @@ class Engine:
         self._formulas_changed()
 
     def template_for(
-        self, text: str, row: int, col: int, raw: str | None = None, array_mode: bool = False
+        self,
+        text: str,
+        row: int,
+        col: int,
+        raw: str | None = None,
+        array_mode: bool = False,
+        sheet: int | None = None,
     ) -> int:
         """The id of the template of a formula (file form) in (row, col); raises on bad syntax.
 
@@ -514,11 +542,16 @@ class Engine:
         """
         if raw is None:
             raw = raw_key(text, row, col)
+        host = None
+        if sheet is not None and self.tables and _unqualified(raw):
+            # an unqualified structured reference reads the table holding the cell (§5.5)
+            host = self.table_at(sheet, row, col)
+            raw += "\x1dT" + (host.name if host is not None else "")
         if array_mode:
             raw = "\x1dA" + raw
         tid = self._raw_ids.get(raw)
         if tid is None:
-            tid = self._parsed_template(text, row, col, array_mode)
+            tid = self._parsed_template(text, row, col, array_mode, host)
             if self._spellings.setdefault(tid, raw) != raw:
                 # The same formula spelled otherwise (its spaces): computed alike, and shown as
                 # written (capture formula_bar) whatever cell was compiled first.
@@ -539,14 +572,23 @@ class Engine:
             self._volatility = Volatility((name, text) for (_, name), text in self.names.items())
         return self._volatility
 
-    def _parsed_template(self, text: str, row: int, col: int, array_mode: bool = False) -> int:
+    def _parsed_template(
+        self,
+        text: str,
+        row: int,
+        col: int,
+        array_mode: bool = False,
+        host: TableInfo | None = None,
+    ) -> int:
         formula = parse(text)
         key = _template_key(formula, row, col)
         if array_mode:
             key = "{array}" + key
+        if host is not None:
+            key += "\x1dT" + host.name
         tid = self._template_ids.get(key)
         if tid is None:
-            tid = self._compile(formula, key, row, col, array_mode)
+            tid = self._compile(formula, key, row, col, array_mode, host=host)
         return tid
 
     def _compile(
@@ -557,6 +599,7 @@ class Engine:
         col: int,
         array_mode: bool = False,
         as_reference: bool = False,
+        host: TableInfo | None = None,
     ) -> int:
         compiled = compile_formula(
             formula,
@@ -568,6 +611,7 @@ class Engine:
             array_mode,
             as_reference,
             tables=self.tables,
+            host_table=host,
         )
         unsupported = {
             bare_label(c, self.saved_by_excel)
@@ -715,7 +759,7 @@ class Engine:
         if template is not None:
             tid = template
         else:
-            tid = self.template_for(text or "", row, col, array_mode=array is not None)
+            tid = self.template_for(text or "", row, col, array_mode=array is not None, sheet=sheet)
         s = self.sheets[sheet]
         n = node(sheet, row, col)
         if n in self.anchors:

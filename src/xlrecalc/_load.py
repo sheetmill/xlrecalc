@@ -1198,7 +1198,7 @@ def _compile_sheet(state: _SheetLoad) -> None:
             marked = not isinstance(entry, str)
             common = entry if isinstance(entry, str) else entry[0]
             # a key queued before with its text, and compiled: found without the text
-            tid = template_for("", row, col, common)
+            tid = template_for("", row, col, common, sheet=index)
             set_formula(index, row, col, template=tid, cached=cached, stale=full)
             if marked:
                 if seen.marked_stale:
@@ -1234,9 +1234,9 @@ def _compile_sheet(state: _SheetLoad) -> None:
         marked = f.attributes.get("ca") in ("1", "true")
         try:
             if f.kind == "array" and box is not None:
-                tid = template_for(f.text, row, col, array_mode=True)
+                tid = template_for(f.text, row, col, array_mode=True, sheet=index)
             else:
-                tid = template_for(f.text, row, col, raw)
+                tid = template_for(f.text, row, col, raw, sheet=index)
         except (FormulaSyntaxError, TokenizeError) as exc:
             report.refused[where] = str(exc)
             s.set(row, col, BLANK if cached is None else cached)

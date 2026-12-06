@@ -269,7 +269,7 @@ values rule follows:
 - **Not yet**: the functions the
   [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; arrays
   of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no capture shows
-  reading one; a structured reference without its table's name; a regular-expression search whose estimated worst
+  reading one; a structured reference without its table's name outside every table; a regular-expression search whose estimated worst
   case passes Excel's match limit (Excel gives `#VALUE!` past about 1,000,000 PCRE2 steps; the
   estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not
   decide (a date format with a locale tag, a formula's prefix, a width under a default font other

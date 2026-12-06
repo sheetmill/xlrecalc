@@ -16,7 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   lacks keeps the formula's value, reported. Before, every structured reference was reported and
   kept its value. `Workbook.set_formula` stores a typed structured reference as Excel does (its
   table named, the table's spelling, a bare table name as `Table[]`) and `Workbook.formula` shows
-  it as the formula bar does (`[@Amount]`); capture `structured_refs`, both platforms.
+  it as the formula bar does (`[@Amount]`); capture `structured_refs`, both platforms. An
+  unqualified reference stored by another writer (`SUBTOTAL(109,[Amount])`) reads the table
+  holding the cell.
 - **`xlrecalc.structure`**: structural edits as Excel makes them, on a workbook's parts, bytes in
   and bytes out, for a program that writes the parts itself. An `Edit` is made by
   `Edit.insert_rows(sheet, at, count=1, span=None)`, `delete_rows`, `insert_columns`,

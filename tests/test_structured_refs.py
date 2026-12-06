@@ -107,3 +107,24 @@ def test_a_formula_is_shown_as_the_formula_bar_shows_it(tmp_path):
         wb.set_formula(cell, "=" + text)
     wrong = {c: (wb.formula(c), shown[c]) for c, _ in TYPED if wb.formula(c) != shown[c]}
     assert wrong == {}
+
+
+def test_an_unqualified_reference_reads_the_table_holding_the_cell(tmp_path):
+    """Excel stores every reference with its table's name; another writer may leave it out, as
+    in a total row's ``SUBTOTAL(109,[Amount])``: it reads the table holding the cell."""
+    from capture.structured_refs_probe import build
+    from openpyxl import load_workbook
+
+    path = tmp_path / "base.xlsx"
+    build(path)
+    book = load_workbook(path)
+    data = book["Data"]
+    data["C8"] = "=SUBTOTAL(109,[Amount])"
+    data["E3"] = "=[[#This Row],[Amount]]/[[#This Row],[Qty]]"
+    book["Calc"]["H2"] = "=SUM([Amount])"  # in no table: not computed
+    book.save(path)
+    wb = xlrecalc.load(path, recalc_on_load="full")
+    assert wb.value("Data!C8") == 150.0
+    assert wb.value("Data!E3") == 10.0
+    assert wb.value("Calc!H2") == ErrorValue("#NAME?")
+    assert wb.report.unsupported == {"structured reference": 1}

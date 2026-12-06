@@ -512,8 +512,10 @@ implicit intersection (§7.7) treat it as an A1 box:
   refused), with the table's own spelling of its name, columns and row parts.
   `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
   and without the table's name for the table holding the cell (`[@Amount]*2`).
-- A reference to a table the workbook lacks is not computed, as a function not implemented
-  (§7.6); `evaluate` outside a workbook has no tables.
+- An unqualified reference (`[@Amount]`, `SUBTOTAL(109,[Amount])`), which Excel never stores but
+  another writer may, reads the table holding the cell; the template's key then names that table.
+  Outside every table, and for a table the workbook lacks, a reference is not computed, as a
+  function not implemented (§7.6); `evaluate` outside a workbook has no tables.
 
 The loader reads every sheet's tables before any formula compiles (only on sheets whose
 relationships hold a table part, since a sheet's table list takes a pass over its part). A

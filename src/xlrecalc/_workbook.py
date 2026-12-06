@@ -393,7 +393,7 @@ class Workbook:
             # As Excel 365 takes a typed formula: a dynamic array, which spills (§7.7). Its
             # text read as a legacy formula (an @ written out as _xlfn.SINGLE) tells whether
             # the file needs the dynamic-array marker: an implicit intersection anywhere else.
-            template = engine.templates[engine.template_for(text, row, col)]
+            template = engine.templates[engine.template_for(text, row, col, sheet=sheet)]
             intersects = template.intersects or _may_be_array(
                 text, lambda name: engine._name_text(name, sheet)
             )

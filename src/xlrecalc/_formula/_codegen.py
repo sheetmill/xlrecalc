@@ -190,6 +190,7 @@ def compile_formula(
     array_mode: bool = False,
     as_reference: bool = False,
     tables: Mapping[str, TableInfo] | None = None,
+    host_table: TableInfo | None = None,
 ) -> Compiled:
     """Compile a formula in the cell (row, col), 0-based.
 
@@ -211,9 +212,12 @@ def compile_formula(
             compiles to the box it names (``_tables.resolve``); without, it is reported as not
             computed. A table's bare name in a file is a name, ``#NAME?`` (capture
             ``structured_refs``): Excel stores a typed one as ``Table[]``.
+        host_table: The table holding the cell, for an unqualified structured reference
+            (``[@Col]``), which another writer may store; ``None``: reported as not computed.
     """
     gen = _Generator(row, col, functions, quirks)
     gen.tables = tables
+    gen.host_table = host_table
     gen.arrays = 1 if array_mode else 0
     gen.array_formula = array_mode
     if as_reference:
@@ -289,6 +293,7 @@ class _Generator:
         self.let_names = 0  # LET names the innermost LAMBDA body binds (its cost a call)
         self.yields = False  # the function being generated calls a function value
         self.tables: Mapping[str, TableInfo] | None = None
+        self.host_table: TableInfo | None = None  # the table holding the cell, if any
 
     def ranged(self, node: Node) -> bool:
         """A range a legacy formula intersects; a ``LET`` name is what it is bound to."""
@@ -483,6 +488,9 @@ class _Generator:
             )
         if token.kind is Kind.STRUCTURED:
             named = parse_structured(token.text) if self.tables is not None else None
+            if named is not None and named.table is None and self.host_table is not None:
+                assert self.tables is not None
+                return self.table_box(resolve(named, self.tables, self.host_table))
             if (
                 named is None
                 or named.table is None
