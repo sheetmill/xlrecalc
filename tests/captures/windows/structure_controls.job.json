@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261205-205347-structure-controls",
+  "package": "xlrecalc",
+  "purpose": "probe structure_controls: each structural edit made on a copy of one base with OLE objects and controls",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structure_controls_none.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_rows_above.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!1:1",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_rows_above.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_row_ole.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!14:14",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_row_ole.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_del_row_ole.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!14:14",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_row_ole.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_del_rows_ole.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!11:18",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_rows_ole.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_col_before.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!A:A",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_col_before.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_del_col_ctrl.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!F:F",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_col_ctrl.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_col_ctrl.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!G:G",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_col_ctrl.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_cells_down.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!F2:G2",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_cells_down.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_del_link_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!3:3",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "del_link_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_del_link_col.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!H:H",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_link_col.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_ins_list_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "T!2:2",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ins_list_rows.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_rename_t.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "T",
+          "name": "Items"
+        },
+        {
+          "op": "save_as",
+          "name": "rename_t.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_controls_delete_t.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "T"
+        },
+        {
+          "op": "save_as",
+          "name": "delete_t.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

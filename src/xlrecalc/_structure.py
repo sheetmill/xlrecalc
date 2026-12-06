@@ -376,6 +376,7 @@ def edit_sheet(
     cells: Mapping[str, str | None] | None = None,
     source: bytes | None = None,
     notes: bytes | None = None,
+    sizes: Sizes | None = None,
 ) -> bytes:
     """A sheet's XML after ``edit``; ``edited`` when the edit is on this sheet (``sheet``).
 
@@ -486,6 +487,7 @@ def edit_sheet(
     if moves:
         xml = _cell_ranges(xml, edit, sheet)
         xml = _sort_state(xml, edit, sheet)
+        xml = _sheet_objects(xml, edit, sizes)
     if cells:
         xml = _set_cells(xml, cells)
     if not moves:
@@ -1277,8 +1279,10 @@ def edit_drawing(xml_bytes: bytes, edit: Edit, *, sizes: Sizes | None = None) ->
     """
     if edit.kind == "move" and _same(edit.sheet, edit.to_sheet):
         return _moved_anchors(xml_bytes, edit)
-    if edit.kind not in ("rows", "columns") or edit.span is not None or edit.count == 0:
+    if edit.kind not in ("rows", "columns") or edit.count == 0:
         return xml_bytes
+    if edit.span is not None:
+        return _within_span(xml_bytes, edit, sizes)
     line, off = ("row", "rowOff") if edit.kind == "rows" else ("col", "colOff")
     marker = re.compile(
         rf"(<((?:\w+:)?)(from|to)>.*?<\2{line}>)(\d+)(</\2{line}>.*?<\2{off}>)(-?\d+)(</\2{off}>)",
@@ -1341,6 +1345,160 @@ def edit_drawing(xml_bytes: bytes, edit: Edit, *, sizes: Sizes | None = None) ->
     return _ANCHOR.sub(anchor, xml_bytes.decode("utf-8")).encode("utf-8")
 
 
+def _within_span(xml_bytes: bytes, edit: Edit, sizes: Sizes | None) -> bytes:
+    """A drawing after cells shifted across a span.
+
+    Each anchor whose columns (for rows; rows for columns) lie within the span moves as if whole
+    lines moved, the others stay (captured, ``structure_controls``: controls over the span's
+    columns move with its cells).
+    """
+    assert edit.span is not None
+    other, other_off = ("col", "colOff") if edit.kind == "rows" else ("row", "rowOff")
+    whole = replace(edit, span=None)
+
+    def anchor(m: re.Match[str]) -> str:
+        ends = {
+            x.group(1): (int(x.group(2)), int(x.group(3)))
+            for x in re.finditer(
+                rf"<(?:\w+:)?(from|to)>.*?<(?:\w+:)?{other}>(\d+)<.*?<(?:\w+:)?{other_off}>(-?\d+)<",
+                m.group(4),
+                re.S,
+            )
+        }
+        if "from" not in ends:
+            return m.group(0)
+        first = ends["from"][0] + 1
+        last = first
+        if "to" in ends:
+            line, offset = ends["to"]
+            last = line + 1 if offset > 0 else max(line, ends["from"][0] + 1)
+        span = edit.span or (0, 0)
+        if not (span[0] <= first and last <= span[1]):
+            return m.group(0)
+        return edit_drawing(m.group(0).encode("utf-8"), whole, sizes=sizes).decode("utf-8")
+
+    return _ANCHOR.sub(anchor, xml_bytes.decode("utf-8")).encode("utf-8")
+
+
+def _object_anchor(body: str, mode: str, edit: Edit, sizes: Sizes | None) -> str:
+    """An object's or control's ``from`` and ``to`` markers after an edit of rows or columns.
+
+    Captured (``structure_controls``, both platforms): placed as a drawing's anchor of the same
+    mode is (``twoCell`` moves and sizes, ``oneCell`` moves keeping its size through the lines'
+    sizes, ``absolute`` stays), the drawing part Excel writes for the controls moving alike.
+    """
+    if mode == "absolute":
+        return body
+    # the sheet writes <from> around xdr: markers; the drawing's pattern wants one prefix
+    bare = re.search(r"<(from|to)>", body) is not None
+    if bare:
+        body = re.sub(r"<(/?)(from|to)>", r"<\1xdr:\2>", body)
+    fake = f'<xdr:twoCellAnchor editAs="{mode}">{body}</xdr:twoCellAnchor>'
+    made = edit_drawing(fake.encode("utf-8"), edit, sizes=sizes).decode("utf-8")
+    made = made[made.index(">") + 1 : made.rindex("</xdr:twoCellAnchor>")]
+    return re.sub(r"<(/?)xdr:(from|to)>", r"<\1\2>", made) if bare else made
+
+
+def _sheet_objects(xml: str, edit: Edit, sizes: Sizes | None) -> str:
+    """The anchors of a sheet's OLE objects and controls (``<oleObject>``, ``<control>``).
+
+    The anchor's ``sizeWithCells`` makes it move and size, ``moveWithCells`` move only, neither
+    stay (as ``editAs`` ``twoCell``, ``oneCell`` and ``absolute``).
+    """
+
+    def anchor(a: re.Match[str]) -> str:
+        attrs = a.group(3)
+        mode = (
+            "twoCell"
+            if _attr(attrs, "sizeWithCells") in ("1", "true")
+            else "oneCell"
+            if _attr(attrs, "moveWithCells") in ("1", "true")
+            else "absolute"
+        )
+        return a.group(1) + _object_anchor(a.group(4), mode, edit, sizes) + a.group(5)
+
+    def holder(m: re.Match[str]) -> str:
+        return re.sub(
+            r"(<((?:\w+:)?)anchor\b([^>]*)>)(.*?)(</\2anchor>)", anchor, m.group(0), flags=re.S
+        )
+
+    return re.sub(r"<(oleObjects|controls)\b.*?</\1>", holder, xml, flags=re.S)
+
+
+def _vml_object(whole: str, x: str, edit: Edit, sizes: Sizes | None) -> str:
+    """A legacy drawing's object or control shape after an edit of rows or columns.
+
+    Its ``Anchor`` (offsets in pixels on Windows, points on the Mac) is placed as the sheet's.
+
+    ``<x:MoveWithCells/>`` keeps it where it is and ``<x:SizeWithCells/>`` keeps its size.
+    """
+    found = re.search(rf"(<{x}:Anchor>\s*)([^<]*?)(\s*</{x}:Anchor>)", whole)
+    if found is None:
+        return whole
+    v = [int(p) for p in found.group(2).split(",")]
+    if len(v) != 8:
+        return whole
+    if re.search(rf"<{x}:MoveWithCells\b", whole):
+        return whole
+    mode = "oneCell" if re.search(rf"<{x}:SizeWithCells\b", whole) else "twoCell"
+    unit = 12700 if sizes is not None and sizes.platform == "mac" else 9525
+
+    def mark(tag: str, c: int, co: int, r: int, ro: int) -> str:
+        return (
+            f"<xdr:{tag}><xdr:col>{c}</xdr:col><xdr:colOff>{co * unit}</xdr:colOff>"
+            f"<xdr:row>{r}</xdr:row><xdr:rowOff>{ro * unit}</xdr:rowOff></xdr:{tag}>"
+        )
+
+    body = mark("from", *v[:4]) + mark("to", *v[4:])
+    if edit.span is not None:
+        fake = f'<xdr:twoCellAnchor editAs="{mode}">{body}</xdr:twoCellAnchor>'
+        made = _within_span(fake.encode("utf-8"), edit, sizes).decode("utf-8")
+    else:
+        made = _object_anchor(body, mode, edit, sizes)
+    nums = [int(n) for n in re.findall(r">(-?\d+)<", made)]
+    new = [nums[0], round(nums[1] / unit), nums[2], round(nums[3] / unit)]
+    new += [nums[4], round(nums[5] / unit), nums[6], round(nums[7] / unit)]
+    text = ", ".join(map(str, new))
+    return whole[: found.start(2)] + text + whole[found.end(2) :]
+
+
+_LINKS = ("FmlaLink", "FmlaRange", "FmlaMacro", "FmlaPict", "FmlaGroup", "FmlaTxbx")
+
+
+def _vml_links(xml: str, edit: Edit, host: str) -> str:
+    """A legacy drawing's controls' links (``FmlaLink``, ``FmlaRange``...) after ``edit``.
+
+    Moved as references on ``host``'s sheet (captured, ``structure_controls``: a deleted cell's
+    link is ``#REF!``).
+    """
+
+    def link(m: re.Match[str]) -> str:
+        text = _unescape(m.group(3))
+        moved = move(text, edit, host=host) if text else text
+        return m.group(0) if moved == text else f"{m.group(1)}{_escape(moved)}{m.group(4)}"
+
+    names = "|".join(_LINKS)
+    return re.sub(rf"(<(\w+):(?:{names})>)(.*?)(</\2:(?:{names})>)", link, xml, flags=re.S)
+
+
+def edit_control_properties(xml_bytes: bytes, edit: Edit, host: str) -> bytes:
+    """A control's properties part (``formControlPr``) after ``edit``.
+
+    Its links (``fmlaLink``, ``fmlaRange``, ``fmlaGroup``, ``fmlaTxbx``) move as references on
+    ``host``, the sheet holding the control (captured, ``structure_controls``).
+    """
+    xml = xml_bytes.decode("utf-8")
+
+    def link(m: re.Match[str]) -> str:
+        text = _unescape(m.group(2))
+        moved = move(text, edit, host=host) if text else text
+        quoted = _escape(moved).replace('"', "&quot;")
+        return m.group(0) if moved == text else f'{m.group(1)}"{quoted}"'
+
+    new = re.sub(r'(\bfmla(?:Link|Range|Group|Txbx)=)"([^"]*)"', link, xml)
+    return new.encode("utf-8")
+
+
 def edit_chart(xml_bytes: bytes, edit: Edit) -> bytes:
     """A chart part after ``edit``, on any sheet: its series formulas moved.
 
@@ -1390,15 +1548,29 @@ def edit_comments(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> 
     return xml.encode("utf-8")
 
 
-def edit_vml(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> bytes:
-    """The edited sheet's legacy drawing (VML) after ``edit``.
+def edit_vml(
+    xml_bytes: bytes,
+    edit: Edit,
+    source: bytes | None = None,
+    *,
+    sizes: Sizes | None = None,
+    host: str | None = None,
+) -> bytes:
+    """A sheet's legacy drawing (VML) after ``edit``; ``host`` the sheet it belongs to.
 
-    Each note's shape follows its cell (``Row``, ``Column``) and its box moves as far as the cell,
-    its size kept, stopping at the grid's top or left edge (captured); a deleted cell's shape goes.
-    Other shapes are kept. For a copy or move, see :func:`_paste_notes`.
+    On the edited sheet (``host`` omitted, or the edit's), each note's shape follows its cell
+    (``Row``, ``Column``) and its box moves as far as the cell, its size kept, stopping at the
+    grid's top or left edge (captured); a deleted cell's shape goes; an object's or control's shape
+    is placed as its anchor in the sheet (:func:`_vml_object`). With ``host``, on any sheet, the
+    controls' links move as references (:func:`_vml_links`). For a copy or move, see
+    :func:`_paste_notes`.
     """
     if edit.kind in ("copy", "move"):
         return _paste_notes(xml_bytes, edit, source, vml=True)
+    if host is not None:
+        xml_bytes = _vml_links(xml_bytes.decode("utf-8"), edit, host).encode("utf-8")
+        if not _same(host, edit.sheet):
+            return xml_bytes
     if edit.kind not in ("rows", "columns"):
         return xml_bytes
 
@@ -1406,7 +1578,8 @@ def edit_vml(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> bytes
         whole = m.group(0)
         client = re.search(r'<(\w+):ClientData\b[^>]*?ObjectType="Note"', whole)
         if client is None:
-            return whole
+            other = re.search(r"<(\w+):ClientData\b", whole)
+            return whole if other is None else _vml_object(whole, other.group(1), edit, sizes)
         x = client.group(1)
         row = re.search(rf"<{x}:Row>(\d+)</{x}:Row>", whole)
         col = re.search(rf"<{x}:Column>(\d+)</{x}:Column>", whole)

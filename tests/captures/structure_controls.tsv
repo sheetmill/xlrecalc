@@ -1,0 +1,223 @@
+# suite: structure_controls
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_controls_probe.py (base: build; edits: EDITS; each made on a
+#   fresh open of the base by capture/structure_copy.applescript or
+#   capture/structure_edit.applescript, then saved as a copy)
+# edit: none	none	S	-	S	-	the base as Excel saves it, unedited
+# edit: ins_rows_above	insert_down	S	1:1	S	-	a row above everything
+# edit: ins_row_ole	insert_down	S	14:14	S	-	a row inside the object's rows
+# edit: del_row_ole	delete_up	S	14:14	S	-	a row inside the object deleted
+# edit: del_rows_ole	delete_up	S	11:18	S	-	every row of the object deleted
+# edit: ins_col_before	insert_right	S	A:A	S	-	a column before everything
+# edit: del_col_ctrl	delete_left	S	F:F	S	-	the controls' first column
+# edit: ins_col_ctrl	insert_right	S	G:G	S	-	a column inside the controls
+# edit: ins_cells_down	insert_down	S	F2:G2	S	-	cells above controls shifted
+# edit: del_link_row	delete_up	S	3:3	S	-	the check box's link's row
+# edit: del_link_col	delete_left	S	H:H	S	-	the controls' links' column
+# edit: ins_list_rows	insert_down	T	2:2	T	-	a row inside the list's items
+# edit: rename_t	rename	T	Items	T	-	the list's sheet renamed
+# edit: delete_t	delete_sheet	T	-	T	-	the list's sheet deleted
+# columns: edit, kind, sheet, key, value; kind result: saved, or refused with Excel's error
+#   number and message; the other kinds in the order the file lists them: sheets, ole
+#   (progId; its anchor's attributes|from and to as col,colOff,row,rowOff), control (name;
+#   the same), control_pr (name; its properties' fmlaLink and fmlaRange), shape (the legacy
+#   drawing's ObjectType; its Anchor|FmlaLink and FmlaRange), anchor (the drawing part's:
+#   number:kind:editAs; from and to as col,colOff,row,rowOff)
+none	result	-	-	saved
+none	sheets	-	order	S,T
+none	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+none	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+none	control_pr	S	Check Box 1	fmlaLink=$H$3
+none	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+none	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$4
+none	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,66,127000
+none	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+none	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+none	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+none	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+none	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+none	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$4
+ins_rows_above	result	-	-	saved
+ins_rows_above	sheets	-	order	S,T
+ins_rows_above	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,12,0 to:4,0,17,0
+ins_rows_above	control	S	Check Box 1	moveWithCells=1|from:5,25400,3,25400 to:7,0,5,0
+ins_rows_above	control_pr	S	Check Box 1	fmlaLink=$H$4
+ins_rows_above	control	S	List Box 1	moveWithCells=1|from:5,0,8,0 to:7,0,13,0
+ins_rows_above	control_pr	S	List Box 1	fmlaLink=$H$9,fmlaRange=T!$A$1:$A$4
+ins_rows_above	anchor	S	1:twoCellAnchor:	from:0,0,1,0 to:18,584200,67,127000
+ins_rows_above	anchor	S	2:twoCellAnchor:oneCell	from:1,0,12,0 to:4,0,17,0
+ins_rows_above	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,3,25400 to:7,0,5,0
+ins_rows_above	anchor	S	4:twoCellAnchor:oneCell	from:5,0,8,0 to:7,0,13,0
+ins_rows_above	shape	S	Pict	1, 0, 12, 0, 4, 0, 17, 0|
+ins_rows_above	shape	S	Checkbox	5, 2, 3, 2, 7, 0, 5, 0|FmlaLink=$H$4
+ins_rows_above	shape	S	List	5, 0, 8, 0, 7, 0, 13, 0|FmlaLink=$H$9,FmlaRange=T!$A$1:$A$4
+ins_row_ole	result	-	-	saved
+ins_row_ole	sheets	-	order	S,T
+ins_row_ole	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+ins_row_ole	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+ins_row_ole	control_pr	S	Check Box 1	fmlaLink=$H$3
+ins_row_ole	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+ins_row_ole	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$4
+ins_row_ole	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,67,127000
+ins_row_ole	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+ins_row_ole	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+ins_row_ole	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+ins_row_ole	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+ins_row_ole	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+ins_row_ole	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$4
+del_row_ole	result	-	-	saved
+del_row_ole	sheets	-	order	S,T
+del_row_ole	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+del_row_ole	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+del_row_ole	control_pr	S	Check Box 1	fmlaLink=$H$3
+del_row_ole	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+del_row_ole	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$4
+del_row_ole	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,65,127000
+del_row_ole	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+del_row_ole	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+del_row_ole	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+del_row_ole	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+del_row_ole	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+del_row_ole	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$4
+del_rows_ole	result	-	-	saved
+del_rows_ole	sheets	-	order	S,T
+del_rows_ole	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,10,0 to:4,0,15,0
+del_rows_ole	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+del_rows_ole	control_pr	S	Check Box 1	fmlaLink=$H$3
+del_rows_ole	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+del_rows_ole	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$4
+del_rows_ole	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,58,127000
+del_rows_ole	anchor	S	2:twoCellAnchor:oneCell	from:1,0,10,0 to:4,0,15,0
+del_rows_ole	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+del_rows_ole	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+del_rows_ole	shape	S	Pict	1, 0, 10, 0, 4, 0, 15, 0|
+del_rows_ole	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+del_rows_ole	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$4
+ins_col_before	result	-	-	saved
+ins_col_before	sheets	-	order	S,T
+ins_col_before	ole	S	Excel.Sheet.12	moveWithCells=1|from:2,0,11,0 to:5,0,16,0
+ins_col_before	control	S	Check Box 1	moveWithCells=1|from:6,25400,2,25400 to:8,0,4,0
+ins_col_before	control_pr	S	Check Box 1	fmlaLink=$I$3
+ins_col_before	control	S	List Box 1	moveWithCells=1|from:6,0,7,0 to:8,0,12,0
+ins_col_before	control_pr	S	List Box 1	fmlaLink=$I$8,fmlaRange=T!$A$1:$A$4
+ins_col_before	anchor	S	1:twoCellAnchor:	from:1,0,0,0 to:19,584200,66,127000
+ins_col_before	anchor	S	2:twoCellAnchor:oneCell	from:2,0,11,0 to:5,0,16,0
+ins_col_before	anchor	S	3:twoCellAnchor:oneCell	from:6,25400,2,25400 to:8,0,4,0
+ins_col_before	anchor	S	4:twoCellAnchor:oneCell	from:6,0,7,0 to:8,0,12,0
+ins_col_before	shape	S	Pict	2, 0, 11, 0, 5, 0, 16, 0|
+ins_col_before	shape	S	Checkbox	6, 2, 2, 2, 8, 0, 4, 0|FmlaLink=$I$3
+ins_col_before	shape	S	List	6, 0, 7, 0, 8, 0, 12, 0|FmlaLink=$I$8,FmlaRange=T!$A$1:$A$4
+del_col_ctrl	result	-	-	saved
+del_col_ctrl	sheets	-	order	S,T
+del_col_ctrl	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+del_col_ctrl	control	S	Check Box 1	moveWithCells=1|from:5,0,2,25400 to:6,647700,4,0
+del_col_ctrl	control_pr	S	Check Box 1	fmlaLink=$G$3
+del_col_ctrl	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+del_col_ctrl	control_pr	S	List Box 1	fmlaLink=$G$8,fmlaRange=T!$A$1:$A$4
+del_col_ctrl	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:17,584200,66,127000
+del_col_ctrl	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+del_col_ctrl	anchor	S	3:twoCellAnchor:oneCell	from:5,0,2,25400 to:6,647700,4,0
+del_col_ctrl	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+del_col_ctrl	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+del_col_ctrl	shape	S	Checkbox	5, 0, 2, 2, 6, 51, 4, 0|FmlaLink=$G$3
+del_col_ctrl	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$G$8,FmlaRange=T!$A$1:$A$4
+ins_col_ctrl	result	-	-	saved
+ins_col_ctrl	sheets	-	order	S,T
+ins_col_ctrl	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+ins_col_ctrl	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+ins_col_ctrl	control_pr	S	Check Box 1	fmlaLink=$I$3
+ins_col_ctrl	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+ins_col_ctrl	control_pr	S	List Box 1	fmlaLink=$I$8,fmlaRange=T!$A$1:$A$4
+ins_col_ctrl	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:19,584200,66,127000
+ins_col_ctrl	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+ins_col_ctrl	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+ins_col_ctrl	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+ins_col_ctrl	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+ins_col_ctrl	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$I$3
+ins_col_ctrl	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$I$8,FmlaRange=T!$A$1:$A$4
+ins_cells_down	result	-	-	saved
+ins_cells_down	sheets	-	order	S,T
+ins_cells_down	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+ins_cells_down	control	S	Check Box 1	moveWithCells=1|from:5,25400,3,25400 to:7,0,5,0
+ins_cells_down	control_pr	S	Check Box 1	fmlaLink=$H$3
+ins_cells_down	control	S	List Box 1	moveWithCells=1|from:5,0,8,0 to:7,0,13,0
+ins_cells_down	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$4
+ins_cells_down	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,66,127000
+ins_cells_down	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+ins_cells_down	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,3,25400 to:7,0,5,0
+ins_cells_down	anchor	S	4:twoCellAnchor:oneCell	from:5,0,8,0 to:7,0,13,0
+ins_cells_down	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+ins_cells_down	shape	S	Checkbox	5, 2, 3, 2, 7, 0, 5, 0|FmlaLink=$H$3
+ins_cells_down	shape	S	List	5, 0, 8, 0, 7, 0, 13, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$4
+del_link_row	result	-	-	saved
+del_link_row	sheets	-	order	S,T
+del_link_row	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,10,0 to:4,0,15,0
+del_link_row	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,0 to:7,0,3,165100
+del_link_row	control_pr	S	Check Box 1	fmlaLink=#REF!
+del_link_row	control	S	List Box 1	moveWithCells=1|from:5,0,6,0 to:7,0,11,0
+del_link_row	control_pr	S	List Box 1	fmlaLink=$H$7,fmlaRange=T!$A$1:$A$4
+del_link_row	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,65,127000
+del_link_row	anchor	S	2:twoCellAnchor:oneCell	from:1,0,10,0 to:4,0,15,0
+del_link_row	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,0 to:7,0,3,165100
+del_link_row	anchor	S	4:twoCellAnchor:oneCell	from:5,0,6,0 to:7,0,11,0
+del_link_row	shape	S	Pict	1, 0, 10, 0, 4, 0, 15, 0|
+del_link_row	shape	S	Checkbox	5, 2, 2, 0, 7, 0, 3, 13|FmlaLink=#REF!
+del_link_row	shape	S	List	5, 0, 6, 0, 7, 0, 11, 0|FmlaLink=$H$7,FmlaRange=T!$A$1:$A$4
+del_link_col	result	-	-	saved
+del_link_col	sheets	-	order	S,T
+del_link_col	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+del_link_col	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+del_link_col	control_pr	S	Check Box 1	fmlaLink=#REF!
+del_link_col	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+del_link_col	control_pr	S	List Box 1	fmlaLink=#REF!,fmlaRange=T!$A$1:$A$4
+del_link_col	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:17,584200,66,127000
+del_link_col	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+del_link_col	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+del_link_col	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+del_link_col	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+del_link_col	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=#REF!
+del_link_col	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=#REF!,FmlaRange=T!$A$1:$A$4
+ins_list_rows	result	-	-	saved
+ins_list_rows	sheets	-	order	S,T
+ins_list_rows	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+ins_list_rows	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+ins_list_rows	control_pr	S	Check Box 1	fmlaLink=$H$3
+ins_list_rows	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+ins_list_rows	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=T!$A$1:$A$5
+ins_list_rows	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,66,127000
+ins_list_rows	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+ins_list_rows	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+ins_list_rows	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+ins_list_rows	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+ins_list_rows	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+ins_list_rows	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=T!$A$1:$A$5
+rename_t	result	-	-	saved
+rename_t	sheets	-	order	S,Items
+rename_t	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+rename_t	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+rename_t	control_pr	S	Check Box 1	fmlaLink=$H$3
+rename_t	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+rename_t	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=Items!$A$1:$A$4
+rename_t	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,66,127000
+rename_t	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+rename_t	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+rename_t	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+rename_t	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+rename_t	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+rename_t	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=Items!$A$1:$A$4
+delete_t	result	-	-	saved
+delete_t	sheets	-	order	S
+delete_t	ole	S	Excel.Sheet.12	moveWithCells=1|from:1,0,11,0 to:4,0,16,0
+delete_t	control	S	Check Box 1	moveWithCells=1|from:5,25400,2,25400 to:7,0,4,0
+delete_t	control_pr	S	Check Box 1	fmlaLink=$H$3
+delete_t	control	S	List Box 1	moveWithCells=1|from:5,0,7,0 to:7,0,12,0
+delete_t	control_pr	S	List Box 1	fmlaLink=$H$8,fmlaRange=#REF!
+delete_t	anchor	S	1:twoCellAnchor:	from:0,0,0,0 to:18,584200,66,127000
+delete_t	anchor	S	2:twoCellAnchor:oneCell	from:1,0,11,0 to:4,0,16,0
+delete_t	anchor	S	3:twoCellAnchor:oneCell	from:5,25400,2,25400 to:7,0,4,0
+delete_t	anchor	S	4:twoCellAnchor:oneCell	from:5,0,7,0 to:7,0,12,0
+delete_t	shape	S	Pict	1, 0, 11, 0, 4, 0, 16, 0|
+delete_t	shape	S	Checkbox	5, 2, 2, 2, 7, 0, 4, 0|FmlaLink=$H$3
+delete_t	shape	S	List	5, 0, 7, 0, 7, 0, 12, 0|FmlaLink=$H$8,FmlaRange=#REF!

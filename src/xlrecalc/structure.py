@@ -49,10 +49,12 @@ by part, in this order:
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the parts a
-deleted sheet or a removed table leaves behind, and the sheet-level elements :func:`edit_sheet` does
-not move yet (a anchors of a sheet's OLE objects and controls). A copy or move whose new parts this
-module does not write is refused with a ``copy.`` code (:class:`Refusal`): a listed gap, the
-caller's to make; the new box Excel lays out for a copied note is not reproduced yet.
+deleted sheet or a removed table leaves behind, and the links of a sheet's form controls (in their
+properties parts and the legacy drawing). :func:`edit_sheet` moves the anchors of a sheet's OLE
+objects and controls and :func:`edit_note_shapes` their shapes, rows and columns counted alike. A
+copy or move whose new parts this module does not write is refused with a ``copy.`` code
+(:class:`Refusal`): a listed gap, the caller's to make; the new box Excel lays out for a copied note
+is not reproduced yet.
 """
 
 from __future__ import annotations
@@ -649,7 +651,9 @@ def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> by
     two-cell one Excel moves without sizing (``editAs="oneCell"``), moves with its top-left
     corner and keeps its size: with ``sizes``, its other corner is placed as that platform's
     Excel places it; without, rows and columns are counted alike. An absolute anchor stays.
-    Cells shifted across part of the sheet move no anchor.
+    Cells shifted across part of the sheet move an anchor only when its columns (for cells shifted
+    up or down; rows for left or right) lie within the shifted ones, as whole rows or columns
+    would (capture ``structure_controls``).
     """
     return _structure.edit_drawing(xml, edit._edit, sizes=None if sizes is None else sizes._sizes)
 

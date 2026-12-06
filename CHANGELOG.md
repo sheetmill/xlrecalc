@@ -68,6 +68,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   change is written plainly, even when every member changes alike (capture `structure_paste`).
   Capture `structure_notes` (notes Excel makes, over rows and columns of other sizes): every note's
   box equals `edit_note_shapes`' on both platforms.
+- **`structure.edit_sheet`** moves the anchors of a sheet's OLE objects and form controls
+  (`<oleObjects>`, `<controls>`) as `edit_drawing` moves a drawing's of the same mode, and
+  `edit_note_shapes` their shapes in the legacy drawing (rows and columns counted alike);
+  `edit_drawing` moves an anchor whose columns lie within cells shifted across part of the sheet,
+  as whole rows would (capture `structure_controls`, both platforms: an embedded workbook, a check
+  box and a list box written into the base by hand). The controls' links are not moved yet.
 - **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it
   was), scenarios' input cells (a deleted one leaves its scenario) and web publish items' source
   ranges (as references); the scenarios' result cells and the data consolidation's references stay,
