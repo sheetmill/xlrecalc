@@ -30,31 +30,32 @@ by part, in this order:
    the copy's name (:meth:`Edit.copy_sheet`).
 4. For each table part of the edited sheet: ``edit_table(xml, made)``. ``None`` means the edit
    removes the table: drop the part, its relationship and the sheet's ``<tablePart>`` for it.
-5. For the edited sheet's drawing, when its rows or columns change or cells move on it:
-   ``sizes = sheet_sizes(sheet_xml, styles_xml, platform=...)`` from the sheet's XML before
-   step 3, then ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables,
-   ``edit_pivot_table(xml, made)``. For every chart part of the workbook, ``edit_chart(xml,
-   made)``, and for every pivot cache definition, ``edit_pivot_cache(xml, made)``, whatever the
-   edit (a chart or a cache may name the edited sheet from anywhere).
+5. For the edited sheet's drawing, when its rows or columns change or cells move on it: ``sizes =
+   sheet_sizes(sheet_xml, styles_xml, platform=...)`` from the sheet's XML before step 3 (pass it to
+   the edited sheet's ``edit_sheet`` too, for its OLE objects and controls), then
+   ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables, ``edit_pivot_table(xml,
+   made)``. For every chart part of the workbook, ``edit_chart(xml, made)``, and for every pivot
+   cache definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name
+   the edited sheet from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
-   for its comments part, ``edit_note_shapes(xml, made)`` for its legacy drawing (the VML part its
-   ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)`` for its threaded comments
-   part, each found through the sheet's relationships.
+   for its comments part, ``edit_note_shapes(xml, made, sizes=sizes, sheet=name)`` for its legacy
+   drawing (the VML part its ``<legacyDrawing>`` names) and ``edit_threaded_comments(xml, made)``
+   for its threaded comments part, each found through the sheet's relationships. On every other
+   sheet, whatever the edit: ``edit_note_shapes(xml, made, sheet=name)`` for its legacy drawing
+   (its controls' links), and on every sheet ``edit_control_properties(xml, made, sheet=name)`` for
+   each control's properties part its ``<controls>`` name.
 7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed; for a
-   sheet's copy, ``relationship=`` the id of the workbook's relationship to the copy's part, which
-   is the sheet's with ``Edit.rename_sheet(sheet, new)`` applied (:meth:`Edit.copy_sheet`).
+   sheet's copy, ``relationship=`` the id of the workbook's relationship to the copy's part (step
+   3, :meth:`Edit.copy_sheet`).
 8. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
 
 Not edited by this module yet (the caller keeps them as they are, or edits them itself): the parts a
-deleted sheet or a removed table leaves behind, and the links of a sheet's form controls (in their
-properties parts and the legacy drawing). :func:`edit_sheet` moves the anchors of a sheet's OLE
-objects and controls and :func:`edit_note_shapes` their shapes, rows and columns counted alike. A
-copy or move whose new parts this module does not write is refused with a ``copy.`` code
-(:class:`Refusal`): a listed gap, the caller's to make; the new box Excel lays out for a copied note
-is not reproduced yet.
+deleted sheet or a removed table leaves behind. A copy or move whose new parts this module does not
+write is refused with a ``copy.`` code (:class:`Refusal`): a listed gap, the caller's to make; the
+new box Excel lays out for a copied note is not reproduced yet.
 """
 
 from __future__ import annotations
@@ -71,6 +72,7 @@ __all__ = [
     "Refusal",
     "Sizes",
     "edit_chart",
+    "edit_control_properties",
     "edit_drawing",
     "edit_note_shapes",
     "edit_notes",
@@ -484,6 +486,7 @@ def edit_sheet(
     cells: Mapping[str, str | None] | None = None,
     source: bytes | None = None,
     notes: bytes | None = None,
+    sizes: Sizes | None = None,
 ) -> bytes:
     """A worksheet's XML after ``edit``.
 
@@ -516,6 +519,9 @@ def edit_sheet(
         notes: On the edited sheet, its comments part (its notes) as it was before the edit: a
             row that holds a note after cells shifted across a span keeps, or gets, an empty
             record, as Excel saves it (capture ``structure_notes``).
+        sizes: On the edited sheet, its sizes before the edit (:func:`sheet_sizes`): its OLE
+            objects' and controls' anchors are placed through them, as :func:`edit_drawing`
+            places a drawing's; without, rows and columns are counted alike.
 
     A copy or move (capture ``structure_copy``) writes its block over the target on the
     destination sheet, cells, merges, hyperlinks, conditional formats and validation with it,
@@ -526,7 +532,14 @@ def edit_sheet(
     with is kept.
     """
     return _structure.edit_sheet(
-        xml, edit._edit, sheet=sheet, edited=edited, cells=cells, source=source, notes=notes
+        xml,
+        edit._edit,
+        sheet=sheet,
+        edited=edited,
+        cells=cells,
+        source=source,
+        notes=notes,
+        sizes=None if sizes is None else sizes._sizes,
     )
 
 
@@ -571,19 +584,49 @@ def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> byt
     return _structure.edit_comments(xml, edit._edit, source)
 
 
-def edit_note_shapes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
-    """The edited sheet's legacy drawing (the VML part of its notes' boxes) after ``edit``.
+def edit_note_shapes(
+    xml: bytes,
+    edit: Edit,
+    /,
+    *,
+    source: bytes | None = None,
+    sizes: Sizes | None = None,
+    sheet: str | None = None,
+) -> bytes:
+    """A sheet's legacy drawing (the VML part of its notes' boxes and its controls) after ``edit``.
 
-    Each note's shape follows its cell and its box moves as far as the cell, its size kept,
-    stopping at the grid's top or left edge; a deleted cell's shape goes. Other shapes in the
-    part are kept as they are.
+    ``sheet`` names the sheet the part belongs to; without it, the part is the edited sheet's. On
+    the edited sheet each note's shape follows its cell and its box moves as far as the cell, its
+    size kept, stopping at the grid's top or left edge; a deleted cell's shape goes. An OLE
+    object's or a control's shape is placed as its anchor is (:func:`edit_sheet`), through
+    ``sizes`` (the sheet's before the edit, :func:`sheet_sizes`) when given. With ``sheet``, on
+    any sheet, the controls' links (``FmlaLink``, ``FmlaRange``...) move as references read on
+    that sheet, a deleted cell's or sheet's to ``#REF!`` (capture ``structure_controls``). Other
+    shapes are kept as they are.
 
     A copy or move: each note's shape follows its cell, its box moved as far (captured for a
     move; Excel gives a copied note a new box, which is not reproduced yet); ``source`` as for
     :func:`edit_notes`. A shape copied, or moved to another sheet, takes a new id of the block of
     1024 the part declares (``o:idmap``), as Excel numbers each drawing's shapes.
     """
-    return _structure.edit_vml(xml, edit._edit, source)
+    return _structure.edit_vml(
+        xml,
+        edit._edit,
+        source,
+        sizes=None if sizes is None else sizes._sizes,
+        host=sheet,
+    )
+
+
+def edit_control_properties(xml: bytes, edit: Edit, /, *, sheet: str) -> bytes:
+    """A form control's properties part (``xl/ctrlProps/ctrlPropN.xml``) after ``edit``.
+
+    Its links (``fmlaLink``, ``fmlaRange``, ``fmlaGroup``, ``fmlaTxbx``) move as references read
+    on ``sheet``, the sheet holding the control, a deleted cell's or sheet's to ``#REF!``
+    (capture ``structure_controls``, both platforms). Call it for every sheet's controls,
+    whatever the edit.
+    """
+    return _structure.edit_control_properties(xml, edit._edit, sheet)
 
 
 def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:

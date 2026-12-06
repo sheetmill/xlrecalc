@@ -73,7 +73,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `edit_note_shapes` their shapes in the legacy drawing (rows and columns counted alike);
   `edit_drawing` moves an anchor whose columns lie within cells shifted across part of the sheet,
   as whole rows would (capture `structure_controls`, both platforms: an embedded workbook, a check
-  box and a list box written into the base by hand). The controls' links are not moved yet.
+  box and a list box written into the base by hand). New keywords `edit_sheet(..., sizes=)` and
+  `edit_note_shapes(..., sizes=, sheet=)` place them through the sheet's sizes; with `sheet=`,
+  `edit_note_shapes` moves the controls' links on any sheet, and the new
+  **`structure.edit_control_properties(xml, edit, /, *, sheet)`** moves them in each control's
+  properties part (a deleted cell's or sheet's to `#REF!`).
 - **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it
   was), scenarios' input cells (a deleted one leaves its scenario) and web publish items' source
   ranges (as references); the scenarios' result cells and the data consolidation's references stay,

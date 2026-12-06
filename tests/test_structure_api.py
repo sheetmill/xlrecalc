@@ -170,7 +170,8 @@ def test_the_xml_is_given_by_position():
 
 def test_it_is_public():
     assert set(structure.__all__) == {
-        "Edit", "Refusal", "Sizes", "edit_chart", "edit_drawing", "edit_note_shapes", "edit_notes",
+        "Edit", "Refusal", "Sizes", "edit_chart", "edit_control_properties", "edit_drawing",
+        "edit_note_shapes", "edit_notes",
         "edit_pivot_cache", "edit_pivot_table", "edit_sheet", "edit_table",
         "edit_threaded_comments", "edit_workbook", "effective_edit", "move", "refusal",
         "sheet_sizes",

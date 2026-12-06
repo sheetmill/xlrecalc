@@ -21,14 +21,6 @@ from capture.structure_probe import _rels
 from tests.test_structure import _sheet_parts
 from tests.test_structure_paste import to_edit
 from xlrecalc import structure
-from xlrecalc._sheet_sizes import sheet_sizes
-from xlrecalc._structure import (
-    edit_control_properties,
-    edit_drawing,
-    edit_sheet,
-    edit_vml,
-    edit_workbook,
-)
 
 CAPTURES = Path(__file__).parent / "captures"
 PLATFORMS = ("mac", "windows")
@@ -55,37 +47,39 @@ ROWS = {
 
 
 def apply(source: Path, target: Path, e, platform: str) -> None:
-    """``source`` with the probe's edit ``e`` made: the caller's glue, a plain zip."""
+    """``source`` with the probe's edit ``e`` made, through the public steps: a plain zip."""
     made = (
-        structure.Edit.rename_sheet(e.sheet, e.source)._edit
+        structure.Edit.rename_sheet(e.sheet, e.source)
         if e.op == "rename"
-        else structure.Edit.delete_sheet(e.sheet, ["S", "T"])._edit
+        else structure.Edit.delete_sheet(e.sheet, ["S", "T"])
         if e.op == "delete_sheet"
-        else to_edit(e)
+        else structure.Edit._of(to_edit(e))
     )
-    assert made is not None
     sheets = _sheet_parts(source)
     with zipfile.ZipFile(source) as z:
         parts = {n: z.read(n) for n in z.namelist()}
-    edited = sheets[made.sheet]
-    sizes = sheet_sizes(parts[edited], parts.get("xl/styles.xml"), platform=platform)
+    edited = sheets[e.sheet]
+    sizes = structure.sheet_sizes(parts[edited], parts.get("xl/styles.xml"), platform=platform)
+    lines = re.match(r"(?:insert|delete)_", e.op) is not None
     for name, part in sheets.items():
-        if made.kind == "delete_sheet" and name == made.sheet:
+        if e.op == "delete_sheet" and name == e.sheet:
             del parts[part]
             continue
-        here = name == made.sheet
+        here = name == e.sheet
         related = _rels(parts, part).values()
-        parts[part] = edit_sheet(
+        parts[part] = structure.edit_sheet(
             parts[part], made, sheet=name, edited=here, sizes=sizes if here else None
         )
         for p in related:
             if p.endswith(".vml"):
-                parts[p] = edit_vml(parts[p], made, sizes=sizes if here else None, host=name)
+                parts[p] = structure.edit_note_shapes(
+                    parts[p], made, sizes=sizes if here else None, sheet=name
+                )
             elif "/ctrlProps/" in p:
-                parts[p] = edit_control_properties(parts[p], made, name)
-            elif here and made.kind in ("rows", "columns") and re.search(r"drawing\d+\.xml$", p):
-                parts[p] = edit_drawing(parts[p], made, sizes=sizes)
-    parts["xl/workbook.xml"] = edit_workbook(parts["xl/workbook.xml"], made)
+                parts[p] = structure.edit_control_properties(parts[p], made, sheet=name)
+            elif here and lines and re.search(r"drawing\d+\.xml$", p):
+                parts[p] = structure.edit_drawing(parts[p], made, sizes=sizes)
+    parts["xl/workbook.xml"] = structure.edit_workbook(parts["xl/workbook.xml"], made)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             z.writestr(name, data)
@@ -106,7 +100,7 @@ def test_objects_and_controls_move_as_excel_moves_them(platform, edit, tmp_path)
 
 
 def test_a_control_links_moves_as_a_reference():
-    made = structure.Edit.delete_rows("S", 3)._edit
+    made = structure.Edit.delete_rows("S", 3)
     xml = b'<formControlPr objectType="List" fmlaLink="$H$8" fmlaRange="S!$A$1:$A$4"/>'
-    got = edit_control_properties(xml, made, "S")
+    got = structure.edit_control_properties(xml, made, sheet="S")
     assert got == b'<formControlPr objectType="List" fmlaLink="$H$7" fmlaRange="S!$A$1:$A$3"/>'
