@@ -479,6 +479,9 @@ def functions() -> list[Case]:
         "INDEX({1,2;3,4},1,1,1)", "INDEX(5,1,1,1)", "INDEX(5,1,1,2)",
     ):  # fmt: skip
         add(Case("index", formula))
+    # SUBTOTAL over a range holding errors: which codes count them, pass them over or give them
+    for code in (1.0, 2.0, 3.0, 4.0, 9.0, 102.0, 103.0, 109.0):
+        add(Case("subtotal", "SUBTOTAL({6},{1}:{5})", (*errors, code)))
     return cases
 
 
