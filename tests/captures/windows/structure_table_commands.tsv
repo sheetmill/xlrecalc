@@ -1,0 +1,976 @@
+# suite: structure_table_commands
+# generator: capture/structure_table_commands_probe.py (job: each edit on a copy of the base, by keys)
+# method: the job beside this file (structure_table_commands.job.json)
+# edit: none	none	S	-	the base as Excel saves it, unedited
+# edit: rows_above	rows_above	S	C4:D6	Insert Table Rows Above, 3 rows by 2
+# edit: columns_left	columns_left	S	C4:D6	Insert Table Columns to the Left
+# edit: delete_rows	delete_rows	S	C4:D6	Delete Table Rows, 3 rows by 2
+# edit: delete_columns	delete_columns	S	C4:D6	Delete Table Columns, 3 by 2
+# edit: rows_above_partly	rows_above	S	A4:C6	Insert Table Rows Above, partly
+# edit: columns_left_partly	columns_left	S	A4:C6	Insert Table Columns, partly
+# edit: delete_rows_partly	delete_rows	S	A4:C6	Delete Table Rows, partly
+# edit: delete_columns_partly	delete_columns	S	A4:C6	Delete Table Columns, partly
+# edit: cells_square	cells	S	C4:D5	Insert > Cells on a square selection
+# header (the job's result, copied whole):
+#   {
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_points": [
+#        -5.0,
+#        -6.0,
+#        1932.0,
+#        1056.0
+#       ],
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_table_commands_cells_square.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_columns_left.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_columns_left_partly.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_delete_columns.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_delete_columns_partly.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_delete_rows.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_delete_rows_partly.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_none.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_rows_above.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     },
+#     "structure_table_commands_rows_above_partly.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261205-171901-structure-table-commands",
+#    "manifest_sha256": "518ad2f258f04b21ca3e4c584584da52385686cec55e69e50979a0953ad5c545",
+#    "runner_version": "0.1.78"
+#   }
+# columns: as tests/captures/structure_table_commands.tsv
+none	result	-	-	saved
+none	sheets	-	order	S,T
+none	formula	S	H4	|C4+N("h4")
+none	formula	S	H5	|SUM(B3:D8)+N("h5")
+none	formula	S	H6	|SUM(C3:C8)+N("h6")
+none	table	S	Tb	B2:D8
+none	formula	T	A1	|S!C5+N("t1")
+none	formula	T	A2	|SUM(S!B3:D8)+N("t2")
+none	formula	T	A3	|SUM(Tb[C2])+N("t3")
+none	formula	T	A4	|S!F5+N("t4")
+none	formula	T	A5	|S!A5+N("t5")
+none	table_detail	S	Tb	ref=B2:D8;autoFilter=B2:D8;header=1;totals=0;columns=C1,C2,C3
+none	value	S	A1	n:1
+none	value	S	F1	n:101
+none	value	S	A2	n:2
+none	value	S	B2	s:C1
+none	value	S	C2	s:C2
+none	value	S	D2	s:C3
+none	value	S	F2	n:102
+none	value	S	A3	n:3
+none	value	S	B3	n:32
+none	value	S	C3	n:33
+none	value	S	D3	n:34
+none	value	S	F3	n:103
+none	value	S	A4	n:4
+none	value	S	B4	n:42
+none	value	S	C4	n:43
+none	value	S	D4	n:44
+none	value	S	F4	n:104
+none	value	S	H4	n:43
+none	value	S	A5	n:5
+none	value	S	B5	n:52
+none	value	S	C5	n:53
+none	value	S	D5	n:54
+none	value	S	F5	n:105
+none	value	S	H5	n:1044
+none	value	S	A6	n:6
+none	value	S	B6	n:62
+none	value	S	C6	n:63
+none	value	S	D6	n:64
+none	value	S	F6	n:106
+none	value	S	H6	n:348
+none	value	S	A7	n:7
+none	value	S	B7	n:72
+none	value	S	C7	n:73
+none	value	S	D7	n:74
+none	value	S	F7	n:107
+none	value	S	A8	n:8
+none	value	S	B8	n:82
+none	value	S	C8	n:83
+none	value	S	D8	n:84
+none	value	S	F8	n:108
+none	value	S	A9	n:9
+none	value	S	F9	n:109
+none	value	S	A10	n:10
+none	value	S	F10	n:110
+none	value	S	A11	n:11
+none	value	S	F11	n:111
+none	value	S	A12	n:12
+none	value	S	F12	n:112
+none	cell	S	A1	s=0|t=n|1
+none	cell	S	F1	s=0|t=n|101
+none	cell	S	A2	s=0|t=n|2
+none	cell	S	B2	s=0|t=s|0
+none	cell	S	C2	s=0|t=s|1
+none	cell	S	D2	s=0|t=s|2
+none	cell	S	F2	s=0|t=n|102
+none	cell	S	A3	s=0|t=n|3
+none	cell	S	B3	s=0|t=n|32
+none	cell	S	C3	s=0|t=n|33
+none	cell	S	D3	s=0|t=n|34
+none	cell	S	F3	s=0|t=n|103
+none	cell	S	A4	s=0|t=n|4
+none	cell	S	B4	s=0|t=n|42
+none	cell	S	C4	s=0|t=n|43
+none	cell	S	D4	s=0|t=n|44
+none	cell	S	F4	s=0|t=n|104
+none	cell	S	H4	s=0|t=n|43
+none	cell	S	A5	s=0|t=n|5
+none	cell	S	B5	s=0|t=n|52
+none	cell	S	C5	s=0|t=n|53
+none	cell	S	D5	s=0|t=n|54
+none	cell	S	F5	s=0|t=n|105
+none	cell	S	H5	s=0|t=n|1044
+none	cell	S	A6	s=0|t=n|6
+none	cell	S	B6	s=0|t=n|62
+none	cell	S	C6	s=0|t=n|63
+none	cell	S	D6	s=0|t=n|64
+none	cell	S	F6	s=0|t=n|106
+none	cell	S	H6	s=0|t=n|348
+none	cell	S	A7	s=0|t=n|7
+none	cell	S	B7	s=0|t=n|72
+none	cell	S	C7	s=0|t=n|73
+none	cell	S	D7	s=0|t=n|74
+none	cell	S	F7	s=0|t=n|107
+none	cell	S	A8	s=0|t=n|8
+none	cell	S	B8	s=0|t=n|82
+none	cell	S	C8	s=0|t=n|83
+none	cell	S	D8	s=0|t=n|84
+none	cell	S	F8	s=0|t=n|108
+none	cell	S	A9	s=0|t=n|9
+none	cell	S	F9	s=0|t=n|109
+none	cell	S	A10	s=0|t=n|10
+none	cell	S	F10	s=0|t=n|110
+none	cell	S	A11	s=0|t=n|11
+none	cell	S	F11	s=0|t=n|111
+none	cell	S	A12	s=0|t=n|12
+none	cell	S	F12	s=0|t=n|112
+rows_above	result	-	-	saved
+rows_above	sheets	-	order	S,T
+rows_above	formula	S	H4	|C7+N("h4")
+rows_above	formula	S	H5	|SUM(B3:D11)+N("h5")
+rows_above	formula	S	H6	|SUM(C3:C11)+N("h6")
+rows_above	table	S	Tb	B2:D11
+rows_above	formula	T	A1	|S!C8+N("t1")
+rows_above	formula	T	A2	|SUM(S!B3:D11)+N("t2")
+rows_above	formula	T	A3	|SUM(Tb[C2])+N("t3")
+rows_above	formula	T	A4	|S!F5+N("t4")
+rows_above	formula	T	A5	|S!A5+N("t5")
+rows_above	table_detail	S	Tb	ref=B2:D11;autoFilter=B2:D11;header=1;totals=0;columns=C1,C2,C3
+rows_above	value	S	A1	n:1
+rows_above	value	S	F1	n:101
+rows_above	value	S	A2	n:2
+rows_above	value	S	B2	s:C1
+rows_above	value	S	C2	s:C2
+rows_above	value	S	D2	s:C3
+rows_above	value	S	F2	n:102
+rows_above	value	S	A3	n:3
+rows_above	value	S	B3	n:32
+rows_above	value	S	C3	n:33
+rows_above	value	S	D3	n:34
+rows_above	value	S	F3	n:103
+rows_above	value	S	A4	n:4
+rows_above	value	S	F4	n:104
+rows_above	value	S	H4	n:43
+rows_above	value	S	A5	n:5
+rows_above	value	S	F5	n:105
+rows_above	value	S	H5	n:1044
+rows_above	value	S	A6	n:6
+rows_above	value	S	F6	n:106
+rows_above	value	S	H6	n:348
+rows_above	value	S	A7	n:7
+rows_above	value	S	B7	n:42
+rows_above	value	S	C7	n:43
+rows_above	value	S	D7	n:44
+rows_above	value	S	F7	n:107
+rows_above	value	S	A8	n:8
+rows_above	value	S	B8	n:52
+rows_above	value	S	C8	n:53
+rows_above	value	S	D8	n:54
+rows_above	value	S	F8	n:108
+rows_above	value	S	A9	n:9
+rows_above	value	S	B9	n:62
+rows_above	value	S	C9	n:63
+rows_above	value	S	D9	n:64
+rows_above	value	S	F9	n:109
+rows_above	value	S	A10	n:10
+rows_above	value	S	B10	n:72
+rows_above	value	S	C10	n:73
+rows_above	value	S	D10	n:74
+rows_above	value	S	F10	n:110
+rows_above	value	S	A11	n:11
+rows_above	value	S	B11	n:82
+rows_above	value	S	C11	n:83
+rows_above	value	S	D11	n:84
+rows_above	value	S	F11	n:111
+rows_above	value	S	A12	n:12
+rows_above	value	S	F12	n:112
+rows_above	cell	S	A1	s=0|t=n|1
+rows_above	cell	S	F1	s=0|t=n|101
+rows_above	cell	S	A2	s=0|t=n|2
+rows_above	cell	S	B2	s=0|t=s|0
+rows_above	cell	S	C2	s=0|t=s|1
+rows_above	cell	S	D2	s=0|t=s|2
+rows_above	cell	S	F2	s=0|t=n|102
+rows_above	cell	S	A3	s=0|t=n|3
+rows_above	cell	S	B3	s=0|t=n|32
+rows_above	cell	S	C3	s=0|t=n|33
+rows_above	cell	S	D3	s=0|t=n|34
+rows_above	cell	S	F3	s=0|t=n|103
+rows_above	cell	S	A4	s=0|t=n|4
+rows_above	cell	S	F4	s=0|t=n|104
+rows_above	cell	S	H4	s=0|t=n|43
+rows_above	cell	S	A5	s=0|t=n|5
+rows_above	cell	S	F5	s=0|t=n|105
+rows_above	cell	S	H5	s=0|t=n|1044
+rows_above	cell	S	A6	s=0|t=n|6
+rows_above	cell	S	F6	s=0|t=n|106
+rows_above	cell	S	H6	s=0|t=n|348
+rows_above	cell	S	A7	s=0|t=n|7
+rows_above	cell	S	B7	s=0|t=n|42
+rows_above	cell	S	C7	s=0|t=n|43
+rows_above	cell	S	D7	s=0|t=n|44
+rows_above	cell	S	F7	s=0|t=n|107
+rows_above	cell	S	A8	s=0|t=n|8
+rows_above	cell	S	B8	s=0|t=n|52
+rows_above	cell	S	C8	s=0|t=n|53
+rows_above	cell	S	D8	s=0|t=n|54
+rows_above	cell	S	F8	s=0|t=n|108
+rows_above	cell	S	A9	s=0|t=n|9
+rows_above	cell	S	B9	s=0|t=n|62
+rows_above	cell	S	C9	s=0|t=n|63
+rows_above	cell	S	D9	s=0|t=n|64
+rows_above	cell	S	F9	s=0|t=n|109
+rows_above	cell	S	A10	s=0|t=n|10
+rows_above	cell	S	B10	s=0|t=n|72
+rows_above	cell	S	C10	s=0|t=n|73
+rows_above	cell	S	D10	s=0|t=n|74
+rows_above	cell	S	F10	s=0|t=n|110
+rows_above	cell	S	A11	s=0|t=n|11
+rows_above	cell	S	B11	s=0|t=n|82
+rows_above	cell	S	C11	s=0|t=n|83
+rows_above	cell	S	D11	s=0|t=n|84
+rows_above	cell	S	F11	s=0|t=n|111
+rows_above	cell	S	A12	s=0|t=n|12
+rows_above	cell	S	F12	s=0|t=n|112
+columns_left	result	-	-	saved
+columns_left	sheets	-	order	S,T
+columns_left	formula	S	J4	|E4+N("h4")
+columns_left	formula	S	J5	|SUM(B3:F8)+N("h5")
+columns_left	formula	S	J6	|SUM(E3:E8)+N("h6")
+columns_left	table	S	Tb	B2:F8
+columns_left	formula	T	A1	|S!E5+N("t1")
+columns_left	formula	T	A2	|SUM(S!B3:F8)+N("t2")
+columns_left	formula	T	A3	|SUM(Tb[C2])+N("t3")
+columns_left	formula	T	A4	|S!H5+N("t4")
+columns_left	formula	T	A5	|S!A5+N("t5")
+columns_left	table_detail	S	Tb	ref=B2:F8;autoFilter=B2:F8;header=1;totals=0;columns=C1,C12,C13,C2,C3
+columns_left	value	S	A1	n:1
+columns_left	value	S	F1	n:101
+columns_left	value	S	A2	n:2
+columns_left	value	S	B2	s:C1
+columns_left	value	S	C2	s:C12
+columns_left	value	S	D2	s:C13
+columns_left	value	S	E2	s:C2
+columns_left	value	S	F2	s:C3
+columns_left	value	S	H2	n:102
+columns_left	value	S	A3	n:3
+columns_left	value	S	B3	n:32
+columns_left	value	S	E3	n:33
+columns_left	value	S	F3	n:34
+columns_left	value	S	H3	n:103
+columns_left	value	S	A4	n:4
+columns_left	value	S	B4	n:42
+columns_left	value	S	E4	n:43
+columns_left	value	S	F4	n:44
+columns_left	value	S	H4	n:104
+columns_left	value	S	A5	n:5
+columns_left	value	S	B5	n:52
+columns_left	value	S	E5	n:53
+columns_left	value	S	F5	n:54
+columns_left	value	S	H5	n:105
+columns_left	value	S	A6	n:6
+columns_left	value	S	B6	n:62
+columns_left	value	S	E6	n:63
+columns_left	value	S	F6	n:64
+columns_left	value	S	H6	n:106
+columns_left	value	S	A7	n:7
+columns_left	value	S	B7	n:72
+columns_left	value	S	E7	n:73
+columns_left	value	S	F7	n:74
+columns_left	value	S	H7	n:107
+columns_left	value	S	A8	n:8
+columns_left	value	S	B8	n:82
+columns_left	value	S	E8	n:83
+columns_left	value	S	F8	n:84
+columns_left	value	S	H8	n:108
+columns_left	value	S	A9	n:9
+columns_left	value	S	F9	n:109
+columns_left	value	S	A10	n:10
+columns_left	value	S	F10	n:110
+columns_left	value	S	A11	n:11
+columns_left	value	S	F11	n:111
+columns_left	value	S	A12	n:12
+columns_left	value	S	F12	n:112
+columns_left	cell	S	A1	s=0|t=n|1
+columns_left	cell	S	F1	s=0|t=n|101
+columns_left	cell	S	A2	s=0|t=n|2
+columns_left	cell	S	B2	s=0|t=s|0
+columns_left	cell	S	C2	s=0|t=s|3
+columns_left	cell	S	D2	s=0|t=s|4
+columns_left	cell	S	E2	s=0|t=s|1
+columns_left	cell	S	F2	s=0|t=s|2
+columns_left	cell	S	H2	s=0|t=n|102
+columns_left	cell	S	A3	s=0|t=n|3
+columns_left	cell	S	B3	s=0|t=n|32
+columns_left	cell	S	E3	s=0|t=n|33
+columns_left	cell	S	F3	s=0|t=n|34
+columns_left	cell	S	H3	s=0|t=n|103
+columns_left	cell	S	A4	s=0|t=n|4
+columns_left	cell	S	B4	s=0|t=n|42
+columns_left	cell	S	E4	s=0|t=n|43
+columns_left	cell	S	F4	s=0|t=n|44
+columns_left	cell	S	H4	s=0|t=n|104
+columns_left	cell	S	J4	s=0|t=n|43
+columns_left	cell	S	A5	s=0|t=n|5
+columns_left	cell	S	B5	s=0|t=n|52
+columns_left	cell	S	E5	s=0|t=n|53
+columns_left	cell	S	F5	s=0|t=n|54
+columns_left	cell	S	H5	s=0|t=n|105
+columns_left	cell	S	J5	s=0|t=n|1044
+columns_left	cell	S	A6	s=0|t=n|6
+columns_left	cell	S	B6	s=0|t=n|62
+columns_left	cell	S	E6	s=0|t=n|63
+columns_left	cell	S	F6	s=0|t=n|64
+columns_left	cell	S	H6	s=0|t=n|106
+columns_left	cell	S	J6	s=0|t=n|348
+columns_left	cell	S	A7	s=0|t=n|7
+columns_left	cell	S	B7	s=0|t=n|72
+columns_left	cell	S	E7	s=0|t=n|73
+columns_left	cell	S	F7	s=0|t=n|74
+columns_left	cell	S	H7	s=0|t=n|107
+columns_left	cell	S	A8	s=0|t=n|8
+columns_left	cell	S	B8	s=0|t=n|82
+columns_left	cell	S	E8	s=0|t=n|83
+columns_left	cell	S	F8	s=0|t=n|84
+columns_left	cell	S	H8	s=0|t=n|108
+columns_left	cell	S	A9	s=0|t=n|9
+columns_left	cell	S	F9	s=0|t=n|109
+columns_left	cell	S	A10	s=0|t=n|10
+columns_left	cell	S	F10	s=0|t=n|110
+columns_left	cell	S	A11	s=0|t=n|11
+columns_left	cell	S	F11	s=0|t=n|111
+columns_left	cell	S	A12	s=0|t=n|12
+columns_left	cell	S	F12	s=0|t=n|112
+delete_rows	result	-	-	saved
+delete_rows	sheets	-	order	S,T
+delete_rows	formula	S	H4	|#REF!+N("h4")
+delete_rows	formula	S	H5	|SUM(B3:D5)+N("h5")
+delete_rows	formula	S	H6	|SUM(C3:C5)+N("h6")
+delete_rows	table	S	Tb	B2:D5
+delete_rows	formula	T	A1	|S!#REF!+N("t1")
+delete_rows	formula	T	A2	|SUM(S!B3:D5)+N("t2")
+delete_rows	formula	T	A3	|SUM(Tb[C2])+N("t3")
+delete_rows	formula	T	A4	|S!F5+N("t4")
+delete_rows	formula	T	A5	|S!A5+N("t5")
+delete_rows	table_detail	S	Tb	ref=B2:D5;autoFilter=B2:D5;header=1;totals=0;columns=C1,C2,C3
+delete_rows	value	S	A1	n:1
+delete_rows	value	S	F1	n:101
+delete_rows	value	S	A2	n:2
+delete_rows	value	S	B2	s:C1
+delete_rows	value	S	C2	s:C2
+delete_rows	value	S	D2	s:C3
+delete_rows	value	S	F2	n:102
+delete_rows	value	S	A3	n:3
+delete_rows	value	S	B3	n:32
+delete_rows	value	S	C3	n:33
+delete_rows	value	S	D3	n:34
+delete_rows	value	S	F3	n:103
+delete_rows	value	S	A4	n:4
+delete_rows	value	S	B4	n:72
+delete_rows	value	S	C4	n:73
+delete_rows	value	S	D4	n:74
+delete_rows	value	S	F4	n:104
+delete_rows	value	S	H4	e:#REF!
+delete_rows	value	S	A5	n:5
+delete_rows	value	S	B5	n:82
+delete_rows	value	S	C5	n:83
+delete_rows	value	S	D5	n:84
+delete_rows	value	S	F5	n:105
+delete_rows	value	S	H5	n:567
+delete_rows	value	S	A6	n:6
+delete_rows	value	S	F6	n:106
+delete_rows	value	S	H6	n:189
+delete_rows	value	S	A7	n:7
+delete_rows	value	S	F7	n:107
+delete_rows	value	S	A8	n:8
+delete_rows	value	S	F8	n:108
+delete_rows	value	S	A9	n:9
+delete_rows	value	S	F9	n:109
+delete_rows	value	S	A10	n:10
+delete_rows	value	S	F10	n:110
+delete_rows	value	S	A11	n:11
+delete_rows	value	S	F11	n:111
+delete_rows	value	S	A12	n:12
+delete_rows	value	S	F12	n:112
+delete_rows	cell	S	A1	s=0|t=n|1
+delete_rows	cell	S	F1	s=0|t=n|101
+delete_rows	cell	S	A2	s=0|t=n|2
+delete_rows	cell	S	B2	s=0|t=s|0
+delete_rows	cell	S	C2	s=0|t=s|1
+delete_rows	cell	S	D2	s=0|t=s|2
+delete_rows	cell	S	F2	s=0|t=n|102
+delete_rows	cell	S	A3	s=0|t=n|3
+delete_rows	cell	S	B3	s=0|t=n|32
+delete_rows	cell	S	C3	s=0|t=n|33
+delete_rows	cell	S	D3	s=0|t=n|34
+delete_rows	cell	S	F3	s=0|t=n|103
+delete_rows	cell	S	A4	s=0|t=n|4
+delete_rows	cell	S	B4	s=0|t=n|72
+delete_rows	cell	S	C4	s=0|t=n|73
+delete_rows	cell	S	D4	s=0|t=n|74
+delete_rows	cell	S	F4	s=0|t=n|104
+delete_rows	cell	S	H4	s=0|t=e|#REF!
+delete_rows	cell	S	A5	s=0|t=n|5
+delete_rows	cell	S	B5	s=0|t=n|82
+delete_rows	cell	S	C5	s=0|t=n|83
+delete_rows	cell	S	D5	s=0|t=n|84
+delete_rows	cell	S	F5	s=0|t=n|105
+delete_rows	cell	S	H5	s=0|t=n|567
+delete_rows	cell	S	A6	s=0|t=n|6
+delete_rows	cell	S	F6	s=0|t=n|106
+delete_rows	cell	S	H6	s=0|t=n|189
+delete_rows	cell	S	A7	s=0|t=n|7
+delete_rows	cell	S	F7	s=0|t=n|107
+delete_rows	cell	S	A8	s=0|t=n|8
+delete_rows	cell	S	F8	s=0|t=n|108
+delete_rows	cell	S	A9	s=0|t=n|9
+delete_rows	cell	S	F9	s=0|t=n|109
+delete_rows	cell	S	A10	s=0|t=n|10
+delete_rows	cell	S	F10	s=0|t=n|110
+delete_rows	cell	S	A11	s=0|t=n|11
+delete_rows	cell	S	F11	s=0|t=n|111
+delete_rows	cell	S	A12	s=0|t=n|12
+delete_rows	cell	S	F12	s=0|t=n|112
+delete_columns	result	-	-	saved
+delete_columns	sheets	-	order	S,T
+delete_columns	formula	S	F4	|#REF!+N("h4")
+delete_columns	formula	S	F5	|SUM(B3:B8)+N("h5")
+delete_columns	formula	S	F6	|SUM(#REF!)+N("h6")
+delete_columns	table	S	Tb	B2:B8
+delete_columns	formula	T	A1	|S!#REF!+N("t1")
+delete_columns	formula	T	A2	|SUM(S!B3:B8)+N("t2")
+delete_columns	formula	T	A3	|SUM(#REF!)+N("t3")
+delete_columns	formula	T	A4	|S!D5+N("t4")
+delete_columns	formula	T	A5	|S!A5+N("t5")
+delete_columns	table_detail	S	Tb	ref=B2:B8;autoFilter=B2:B8;header=1;totals=0;columns=C1
+delete_columns	value	S	A1	n:1
+delete_columns	value	S	F1	n:101
+delete_columns	value	S	A2	n:2
+delete_columns	value	S	B2	s:C1
+delete_columns	value	S	D2	n:102
+delete_columns	value	S	A3	n:3
+delete_columns	value	S	B3	n:32
+delete_columns	value	S	D3	n:103
+delete_columns	value	S	A4	n:4
+delete_columns	value	S	B4	n:42
+delete_columns	value	S	D4	n:104
+delete_columns	value	S	F4	e:#REF!
+delete_columns	value	S	A5	n:5
+delete_columns	value	S	B5	n:52
+delete_columns	value	S	D5	n:105
+delete_columns	value	S	F5	n:342
+delete_columns	value	S	A6	n:6
+delete_columns	value	S	B6	n:62
+delete_columns	value	S	D6	n:106
+delete_columns	value	S	F6	e:#REF!
+delete_columns	value	S	A7	n:7
+delete_columns	value	S	B7	n:72
+delete_columns	value	S	D7	n:107
+delete_columns	value	S	A8	n:8
+delete_columns	value	S	B8	n:82
+delete_columns	value	S	D8	n:108
+delete_columns	value	S	A9	n:9
+delete_columns	value	S	F9	n:109
+delete_columns	value	S	A10	n:10
+delete_columns	value	S	F10	n:110
+delete_columns	value	S	A11	n:11
+delete_columns	value	S	F11	n:111
+delete_columns	value	S	A12	n:12
+delete_columns	value	S	F12	n:112
+delete_columns	cell	S	A1	s=0|t=n|1
+delete_columns	cell	S	F1	s=0|t=n|101
+delete_columns	cell	S	A2	s=0|t=n|2
+delete_columns	cell	S	B2	s=0|t=s|0
+delete_columns	cell	S	D2	s=0|t=n|102
+delete_columns	cell	S	A3	s=0|t=n|3
+delete_columns	cell	S	B3	s=0|t=n|32
+delete_columns	cell	S	D3	s=0|t=n|103
+delete_columns	cell	S	A4	s=0|t=n|4
+delete_columns	cell	S	B4	s=0|t=n|42
+delete_columns	cell	S	D4	s=0|t=n|104
+delete_columns	cell	S	F4	s=0|t=e|#REF!
+delete_columns	cell	S	A5	s=0|t=n|5
+delete_columns	cell	S	B5	s=0|t=n|52
+delete_columns	cell	S	D5	s=0|t=n|105
+delete_columns	cell	S	F5	s=0|t=n|342
+delete_columns	cell	S	A6	s=0|t=n|6
+delete_columns	cell	S	B6	s=0|t=n|62
+delete_columns	cell	S	D6	s=0|t=n|106
+delete_columns	cell	S	F6	s=0|t=e|#REF!
+delete_columns	cell	S	A7	s=0|t=n|7
+delete_columns	cell	S	B7	s=0|t=n|72
+delete_columns	cell	S	D7	s=0|t=n|107
+delete_columns	cell	S	A8	s=0|t=n|8
+delete_columns	cell	S	B8	s=0|t=n|82
+delete_columns	cell	S	D8	s=0|t=n|108
+delete_columns	cell	S	A9	s=0|t=n|9
+delete_columns	cell	S	F9	s=0|t=n|109
+delete_columns	cell	S	A10	s=0|t=n|10
+delete_columns	cell	S	F10	s=0|t=n|110
+delete_columns	cell	S	A11	s=0|t=n|11
+delete_columns	cell	S	F11	s=0|t=n|111
+delete_columns	cell	S	A12	s=0|t=n|12
+delete_columns	cell	S	F12	s=0|t=n|112
+rows_above_partly	result	-	-	refused the ribbon's key tips were left open at the end of the step; Escape pressed 3 times
+columns_left_partly	result	-	-	refused the ribbon's key tips were left open at the end of the step; Escape pressed 3 times
+delete_rows_partly	result	-	-	refused the ribbon's key tips were left open at the end of the step; Escape pressed 3 times
+delete_columns_partly	result	-	-	refused the ribbon's key tips were left open at the end of the step; Escape pressed 3 times
+cells_square	result	-	-	saved
+cells_square	sheets	-	order	S,T
+cells_square	formula	S	H4	|C6+N("h4")
+cells_square	formula	S	H5	|SUM(B3:D10)+N("h5")
+cells_square	formula	S	H6	|SUM(C3:C10)+N("h6")
+cells_square	table	S	Tb	B2:D10
+cells_square	formula	T	A1	|S!C7+N("t1")
+cells_square	formula	T	A2	|SUM(S!B3:D10)+N("t2")
+cells_square	formula	T	A3	|SUM(Tb[C2])+N("t3")
+cells_square	formula	T	A4	|S!F5+N("t4")
+cells_square	formula	T	A5	|S!A5+N("t5")
+cells_square	table_detail	S	Tb	ref=B2:D10;autoFilter=B2:D10;header=1;totals=0;columns=C1,C2,C3
+cells_square	value	S	A1	n:1
+cells_square	value	S	F1	n:101
+cells_square	value	S	A2	n:2
+cells_square	value	S	B2	s:C1
+cells_square	value	S	C2	s:C2
+cells_square	value	S	D2	s:C3
+cells_square	value	S	F2	n:102
+cells_square	value	S	A3	n:3
+cells_square	value	S	B3	n:32
+cells_square	value	S	C3	n:33
+cells_square	value	S	D3	n:34
+cells_square	value	S	F3	n:103
+cells_square	value	S	A4	n:4
+cells_square	value	S	F4	n:104
+cells_square	value	S	H4	n:43
+cells_square	value	S	A5	n:5
+cells_square	value	S	F5	n:105
+cells_square	value	S	H5	n:1044
+cells_square	value	S	A6	n:6
+cells_square	value	S	B6	n:42
+cells_square	value	S	C6	n:43
+cells_square	value	S	D6	n:44
+cells_square	value	S	F6	n:106
+cells_square	value	S	H6	n:348
+cells_square	value	S	A7	n:7
+cells_square	value	S	B7	n:52
+cells_square	value	S	C7	n:53
+cells_square	value	S	D7	n:54
+cells_square	value	S	F7	n:107
+cells_square	value	S	A8	n:8
+cells_square	value	S	B8	n:62
+cells_square	value	S	C8	n:63
+cells_square	value	S	D8	n:64
+cells_square	value	S	F8	n:108
+cells_square	value	S	A9	n:9
+cells_square	value	S	B9	n:72
+cells_square	value	S	C9	n:73
+cells_square	value	S	D9	n:74
+cells_square	value	S	F9	n:109
+cells_square	value	S	A10	n:10
+cells_square	value	S	B10	n:82
+cells_square	value	S	C10	n:83
+cells_square	value	S	D10	n:84
+cells_square	value	S	F10	n:110
+cells_square	value	S	A11	n:11
+cells_square	value	S	F11	n:111
+cells_square	value	S	A12	n:12
+cells_square	value	S	F12	n:112
+cells_square	cell	S	A1	s=0|t=n|1
+cells_square	cell	S	F1	s=0|t=n|101
+cells_square	cell	S	A2	s=0|t=n|2
+cells_square	cell	S	B2	s=0|t=s|0
+cells_square	cell	S	C2	s=0|t=s|1
+cells_square	cell	S	D2	s=0|t=s|2
+cells_square	cell	S	F2	s=0|t=n|102
+cells_square	cell	S	A3	s=0|t=n|3
+cells_square	cell	S	B3	s=0|t=n|32
+cells_square	cell	S	C3	s=0|t=n|33
+cells_square	cell	S	D3	s=0|t=n|34
+cells_square	cell	S	F3	s=0|t=n|103
+cells_square	cell	S	A4	s=0|t=n|4
+cells_square	cell	S	F4	s=0|t=n|104
+cells_square	cell	S	H4	s=0|t=n|43
+cells_square	cell	S	A5	s=0|t=n|5
+cells_square	cell	S	F5	s=0|t=n|105
+cells_square	cell	S	H5	s=0|t=n|1044
+cells_square	cell	S	A6	s=0|t=n|6
+cells_square	cell	S	B6	s=0|t=n|42
+cells_square	cell	S	C6	s=0|t=n|43
+cells_square	cell	S	D6	s=0|t=n|44
+cells_square	cell	S	F6	s=0|t=n|106
+cells_square	cell	S	H6	s=0|t=n|348
+cells_square	cell	S	A7	s=0|t=n|7
+cells_square	cell	S	B7	s=0|t=n|52
+cells_square	cell	S	C7	s=0|t=n|53
+cells_square	cell	S	D7	s=0|t=n|54
+cells_square	cell	S	F7	s=0|t=n|107
+cells_square	cell	S	A8	s=0|t=n|8
+cells_square	cell	S	B8	s=0|t=n|62
+cells_square	cell	S	C8	s=0|t=n|63
+cells_square	cell	S	D8	s=0|t=n|64
+cells_square	cell	S	F8	s=0|t=n|108
+cells_square	cell	S	A9	s=0|t=n|9
+cells_square	cell	S	B9	s=0|t=n|72
+cells_square	cell	S	C9	s=0|t=n|73
+cells_square	cell	S	D9	s=0|t=n|74
+cells_square	cell	S	F9	s=0|t=n|109
+cells_square	cell	S	A10	s=0|t=n|10
+cells_square	cell	S	B10	s=0|t=n|82
+cells_square	cell	S	C10	s=0|t=n|83
+cells_square	cell	S	D10	s=0|t=n|84
+cells_square	cell	S	F10	s=0|t=n|110
+cells_square	cell	S	A11	s=0|t=n|11
+cells_square	cell	S	F11	s=0|t=n|111
+cells_square	cell	S	A12	s=0|t=n|12
+cells_square	cell	S	F12	s=0|t=n|112

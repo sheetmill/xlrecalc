@@ -119,22 +119,46 @@ def _as_saves() -> tuple[Edit, ...]:
 
 
 def read(job_dir: Path, result: Path) -> Path:
-    """Windows: the capture (``structure_probe.read``), each edit named as it was made."""
-    path = structure.read(
-        job_dir,
-        result,
-        name=NAME,
-        edits=_as_saves(),
-        recorders=RECORDERS,
-        generator=f"capture/{NAME}_probe.py",
-    )
-    text = path.read_text(encoding="utf-8")
-    for edit, saved in zip(EDITS, _as_saves(), strict=True):
-        if edit != saved:
-            text = text.replace(
-                f"# edit: {saved.id}\t{saved.op}\t", f"# edit: {edit.id}\t{edit.op} (keys)\t", 1
-            )
-    path.write_text(text, encoding="utf-8")
+    """Windows: ``tests/captures/windows/structure_table_commands.tsv`` and the job beside it.
+
+    A command the ribbon does not offer leaves its key tips open, and the step fails: recorded as
+    refused, with the runner's message.
+    """
+    import hashlib
+    import json
+    import shutil
+    import sys
+
+    from capture.pipeline import CAPTURES
+
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    header = outcome["header"]
+    if header["manifest_sha256"] != hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest():
+        sys.exit("the result's manifest_sha256 is not this job's manifest")
+    body: list[str] = []
+    for edit, wb in zip(EDITS, outcome["workbooks"], strict=True):
+        steps = wb["steps"]
+        failed = next((s for s in steps[1:] if s["status"] != "ok"), None)
+        if failed is not None:
+            message = str((failed.get("error") or {}).get("message", failed["status"]))
+            body.append("\t".join([edit.id, "result", "-", "-", f"refused {message}"]))
+            continue
+        saved = result / "artifacts" / f"{edit.id}.saved.xlsx"
+        body.append("\t".join([edit.id, "result", "-", "-", "saved"]))
+        body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in table_items(saved)]
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    lines = [
+        f"# suite: {NAME}",
+        f"# generator: capture/{NAME}_probe.py (job: each edit on a copy of the base, by keys)",
+        f"# method: the job beside this file ({NAME}.job.json)",
+        *(f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.target}\t{e.question}" for e in EDITS),
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        f"# columns: as tests/captures/{NAME}.tsv",
+    ]
+    path = CAPTURES / "windows" / f"{NAME}.tsv"
+    path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{NAME}.job.json")
     return path
 
 

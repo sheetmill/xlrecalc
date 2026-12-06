@@ -351,13 +351,13 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
         The edit for every later step (:func:`edit_sheet`, :func:`edit_table`,
         :func:`edit_workbook`, :func:`move`), and the cells :func:`edit_sheet` sets on the edited
         sheet afterwards, by reference (``"J31"``): a text written, or ``None`` emptied.
-        Captured: deleting every data row of a table keeps its first row, emptied; a table every
-        row or column of which is deleted, or on a deleted sheet, is removed, and references to it
+        Captured: deleting every data row of a table keeps its first row, emptied; a table every row
+        or column of which is deleted, or on a deleted sheet, is removed, and references to it
         become ``#REF!``, as do references to a deleted table column; a column inserted inside a
-        table adds a table column named ``Column1``, written into its header cell; rows inserted
-        at a table's totals row grow the ranges that end on its last data row. Cells shifted down or
-        up inside a table insert or delete whole table rows, and left delete table columns (capture
-        ``structure_tables``).
+        table adds a table column named ``Column1``, written into its header cell; rows inserted at
+        a table's totals row grow the ranges that end on its last data row. Cells shifted inside a
+        table insert or delete whole table rows (down, up) or table columns (right, left), as
+        Excel's table commands do (captures ``structure_tables``, ``structure_table_commands``).
     """
     made, cells = _structure.effective_edit(edit._edit, tables)
     return Edit._of(made), cells
@@ -418,9 +418,11 @@ def refusal(
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of a
     legacy array, of rows through a pivot table, or of rows through a table's header row but not the
     whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for some,
-    without a message). Cells shifted inside a table (capture ``structure_tables``): down or up,
-    they insert or delete table rows; left, they delete table columns (:func:`effective_edit` gives
-    the edit as made); shifted right, or partly outside the table, they are refused.
+    without a message). Cells shifted inside a table follow Excel's table commands, the range giving
+    the count (captures ``structure_tables``, ``structure_table_commands``): down, Insert Table Rows
+    Above; right, Insert Table Columns to the Left; up, Delete Table Rows; left, Delete Table
+    Columns (:func:`effective_edit` gives the edit as made). Cells partly outside the table are
+    refused.
     """
     got = _structure.refusal(
         edit._edit,

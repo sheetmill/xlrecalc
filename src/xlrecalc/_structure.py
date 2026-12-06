@@ -158,9 +158,9 @@ def refusal(
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
     The code is ``<lines>.<what>``: ``rows``, ``columns``, or ``cells`` for cells shifted across a
-    span, then ``pivot_table``, ``table`` (cells shifted right in a table, or partly outside one),
-    ``auto_filter`` (cells shifted through the sheet's auto filter), ``table_header``,
-    ``legacy_array`` or ``off_grid``.
+    span, then ``pivot_table``, ``table`` (cells shifted partly inside a table), ``auto_filter``
+    (cells shifted through the sheet's auto filter), ``table_header``, ``legacy_array`` or
+    ``off_grid``.
 
     ``tables`` are the sheet's table parts and ``pivots`` its pivot tables' parts. Captured: an
     insertion through a legacy array (not at its first row or column), through a pivot table, or
@@ -983,18 +983,23 @@ def _table(xml: str) -> _Table:
     )
 
 
-def _new_names(t: _Table, count: int) -> list[str]:
+def _new_names(t: _Table, count: int, at: int | None = None) -> list[str]:
     """The names of ``count`` table columns inserted into ``t``.
 
-    ``Column1``, ``Column2``... past those taken (captured: ``Column1`` for one; the numbering past
-    it is not captured).
+    Whole columns inserted: ``Column1``, ``Column2``... past those taken (captured: ``Column1`` for
+    one; the numbering past it is not captured). Table columns inserted to the left of the column
+    at ``at`` (Excel's Insert Table Columns to the Left): the name of the column before them and
+    2, 3... past those taken (captured: ``C1`` gives ``C12`` and ``C13``, capture
+    ``structure_table_commands``); at the table's first column, as whole columns (not captured).
     """
     taken = {n.casefold() for n in t.columns}
+    base, k = "Column", 1
+    if at is not None and at > t.c1:
+        base, k = t.columns[at - t.c1 - 1], 2
     out: list[str] = []
-    k = 1
     while len(out) < count:
-        if f"column{k}" not in taken:
-            out.append(f"Column{k}")
+        if f"{base}{k}".casefold() not in taken:
+            out.append(f"{base}{k}")
         k += 1
     return out
 
@@ -1026,7 +1031,10 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
             widened = _in_table(edit, t)
             if widened is not None:
                 made = replace(edit, span=widened)
-                if edit.kind == "columns":
+                if edit.kind == "columns" and edit.count > 0 and t.header:
+                    for k, name in enumerate(_new_names(t, edit.count, edit.at)):
+                        cells[f"{_letters(edit.at + k)}{t.r1}"] = name
+                elif edit.kind == "columns":
                     end = edit.at - edit.count - 1
                     columns.update(
                         (t.name, n) for k, n in enumerate(t.columns) if edit.at <= t.c1 + k <= end
@@ -1057,7 +1065,7 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
         elif rows and t.totals and edit.at == t.r2 - t.totals + 1 and made.grows is None:
             made = replace(made, grows=(t.c1, t.c2))
         elif not rows and t.c1 < edit.at <= t.c2 and t.header:
-            for k, name in enumerate(_new_names(t, edit.count)):
+            for k, name in enumerate(_new_names(t, edit.count, edit.at if edit.span else None)):
                 cells[f"{_letters(edit.at + k)}{t.r1}"] = name
     return replace(made, tables=frozenset(gone), columns=frozenset(columns)), cells
 
@@ -1117,12 +1125,12 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
     )
     found = list(column.finditer(xml))
     pieces = [m.group(0) for m in found if _unescape(m.group(2)).casefold() not in gone]
-    if edit.count > 0 and t.c1 < edit.at <= t.c2:
+    if edit.count > 0 and (t.c1 < edit.at <= t.c2 or (edit.span and edit.at == t.c1)):
         ids = [int(x) for x in re.findall(r'<(?:\w+:)?tableColumn\b[^>]*?\sid="(\d+)"', xml)]
         prefix = found[0].group(1) if found else ""
         new = [
             f'<{prefix}tableColumn id="{max(ids, default=0) + 1 + k}" name="{_escape(n)}"/>'
-            for k, n in enumerate(_new_names(t, edit.count))
+            for k, n in enumerate(_new_names(t, edit.count, edit.at if edit.span else None))
         ]
         at = edit.at - t.c1
         pieces = pieces[:at] + new + pieces[at:]
@@ -2567,8 +2575,10 @@ def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:
     Captured (``structure_tables``): cells shifted down inside a table's data rows, its columns
     or fewer, insert table rows (the person's Insert > Cells; across the table's width the object
     model's too), and cells deleted with a shift up delete them: the span widens to the table's
-    columns. Cells deleted with a shift left inside its rows delete table columns: the span widens
-    to the table's rows. Cells shifted right, or partly outside the table, are not.
+    columns. Cells shifted right inside its rows insert table columns, and cells deleted with a
+    shift left delete them: the span widens to the table's rows (Excel's Insert Table Rows Above,
+    Insert Table Columns to the Left, Delete Table Rows and Delete Table Columns, the range giving
+    the count: capture ``structure_table_commands``). Cells partly outside the table are not.
     """
     assert edit.span is not None
     first, last = t.r1 + t.header, t.r2 - t.totals
@@ -2583,6 +2593,8 @@ def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:
     inside = first <= edit.span[0] and edit.span[1] <= last
     if edit.count < 0 and inside and t.c1 <= edit.at and end <= t.c2:
         return t.r1, t.r2
+    if edit.count > 0 and inside and t.c1 <= edit.at <= t.c2:
+        return t.r1, t.r2  # Insert Table Columns to the Left (capture structure_table_commands)
     return None
 
 

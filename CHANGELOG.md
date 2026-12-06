@@ -70,12 +70,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   going to another sheet) and `copy.conditional_format` (a rule left reading another sheet, which
   Excel writes in its x14 form). `edit_threaded_comments` and `edit_sheet` raise no `ValueError` for
   these.
-- **Cells shifted inside a table** (`structure`): down or up, an `Edit.insert_rows`/`delete_rows`
-  with a `span` inside a table's columns inserts or deletes whole table rows (the table grows or
-  shrinks); left, a `delete_columns` with a span inside its rows deletes table columns; shifted
-  right, or partly outside the table, `refusal` gives `cells.table` (capture `structure_tables`,
-  both platforms, through the object model and a person's menus or ribbon keys). Before, every cell
-  shift through a table was refused.
+- **Cells shifted inside a table** (`structure`) follow Excel's table commands, the range giving the
+  count: an `Edit.insert_rows`/`delete_rows` with a `span` inside a table's columns inserts or
+  deletes whole table rows (Insert Table Rows Above, Delete Table Rows), an
+  `insert_columns`/`delete_columns` with a span inside its rows inserts or deletes table columns
+  (Insert Table Columns to the Left, named after the column before them; Delete Table Columns); a
+  span partly outside the table gives `cells.table` (captures `structure_tables` and
+  `structure_table_commands`, both platforms). Before, every cell shift through a table was refused.
 - **`structure.edit_sheet`** moves a frozen pane's split with rows or columns inserted or deleted
   before its first unfrozen line; a view's cells and selections and the custom views stay, as Excel
   keeps them, and a custom view's own page breaks are no longer moved with the sheet's (capture
