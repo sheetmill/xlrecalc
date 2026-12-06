@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261205-195258-structure-paste",
+  "package": "xlrecalc",
+  "purpose": "probe structure_paste: each copy, move or structural edit made on a copy of one base",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structure_paste_none.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_array_part.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!E2",
+          "destination": "S!G40"
+        },
+        {
+          "op": "save_as",
+          "name": "c_array_part.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_array_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!E1",
+          "destination": "S!G41"
+        },
+        {
+          "op": "save_as",
+          "name": "c_array_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_array_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!E2:E3",
+          "destination": "S!G43"
+        },
+        {
+          "op": "save_as",
+          "name": "c_array_two.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_covered.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!I2",
+          "destination": "S!G45"
+        },
+        {
+          "op": "save_as",
+          "name": "c_covered.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_covered_over.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!I2",
+          "destination": "S!A10"
+        },
+        {
+          "op": "save_as",
+          "name": "c_covered_over.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_merge_half.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!H1:H2",
+          "destination": "S!G47"
+        },
+        {
+          "op": "save_as",
+          "name": "c_merge_half.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_m_into_merge.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "cut_range",
+          "range": "S!A1:A2",
+          "destination": "S!N5"
+        },
+        {
+          "op": "save_as",
+          "name": "m_into_merge.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_m_into_value.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "cut_range",
+          "range": "S!A3",
+          "destination": "S!Q6"
+        },
+        {
+          "op": "save_as",
+          "name": "m_into_value.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_m_merge_half.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "cut_range",
+          "range": "S!H1:H2",
+          "destination": "S!G50"
+        },
+        {
+          "op": "save_as",
+          "name": "m_merge_half.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_m_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "cut_range",
+          "range": "S!A4:XFD4",
+          "destination": "S!A70"
+        },
+        {
+          "op": "save_as",
+          "name": "m_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_m_cells_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "cut_range",
+          "range": "S!X60:Y60",
+          "destination": "S!X62"
+        },
+        {
+          "op": "save_as",
+          "name": "m_cells_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_c_run.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_range",
+          "range": "S!B21:B26",
+          "destination": "S!D90"
+        },
+        {
+          "op": "save_as",
+          "name": "c_run.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_s_copy.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "copy_sheet",
+          "sheet": "S",
+          "after": "S"
+        },
+        {
+          "op": "save_as",
+          "name": "s_copy.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_del_col_f.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!F:F",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "del_col_f.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_del_sheet_u.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "U"
+        },
+        {
+          "op": "save_as",
+          "name": "del_sheet_u.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_right.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!A12:A13",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_right.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_right_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!A13:A13",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_right_mid.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_down_2d.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!17:17",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_down_2d.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_right_2d.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!D:D",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_right_2d.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_up_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!A13:A13",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_up_mid.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_up_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!17:17",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_up_rows.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_paste_ign_left_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!C17:C17",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "ign_left_mid.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

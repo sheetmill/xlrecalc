@@ -35,8 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   destination_tables=)`, whose codes for a copy or move are `range.merged`, `range.legacy_array` and
   `range.off_grid`. Capture `structure_copy`, on both platforms: 27 copies and moves through the
   object model, four of them through the keyboard too, with the same result; a move of part of a
-  legacy array is refused on Windows and makes no change on the Mac. Not reproduced yet: a copied
-  note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
+  legacy array is refused on Windows and makes no change on the Mac. Capture `structure_paste`,
+  on both platforms, on Excel's own save of its base: a copied part of a legacy array becomes one
+  array over its new cells (its formula the array's, from its first cell to the part's), a copied
+  part of a merge is merged again, a row a move empties loses its record, a move of part of a
+  merge is refused (`range.merged`), and a note's shape copied or moved to another sheet takes an
+  id of the block its drawing declares. Not reproduced yet: a copied note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
   form of a conditional format left naming another sheet.
 - **`structure.Edit.copy_sheet(sheet, new, order)`** and **`edit_workbook(..., relationship=)`**: a
   sheet copied as Excel's `Worksheet.Copy` copies it. `edit_workbook` enters the copy where `order`
@@ -44,15 +48,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their sheets, and gives the copy the sheet's own names and the workbook's names that read the
   sheet, each reading the copy (a 3-D reference with the sheet at an end becomes `#REF!`, one with
   the sheet inside its span is kept); the copy's part and its charts are the sheet's with
-  `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). The names
-  Excel gives a copied sheet's tables are not reproduced yet.
+  `Edit.rename_sheet(sheet, new)` applied (capture `structure_copy`, four sheet copies). A sheet
+  with threaded comments is refused (`copy.threaded_comments`). Not reproduced yet: the names
+  Excel gives a copied sheet's tables, and the copy's merges in row order and its ignored errors,
+  which Excel's copy drops (capture `structure_paste`).
 - **`structure.edit_sheet`** moves a sheet's sparklines (their data on every sheet; on the edited
   sheet their cells, a sparkline whose cell or data is deleted going, and the new cells after a
-  sparkline's given one each), ignored errors (cell by cell, never grown) and protected ranges (as
-  references; cell by cell where shifted cells cut them), and gives rows inserted the custom height
+  sparkline's given one each), ignored errors (split where the edit cuts them, never grown, the
+  pieces in Excel's order: capture `structure_paste`) and protected ranges (as references; cell by
+  cell where shifted cells cut them), and gives rows inserted the custom height
   of the row above (captures `structure_ranges` and `structure_notes`, both platforms). With
   `notes=` (the sheet's comments part), a row that holds a note after a shift keeps, or gets, an
-  empty record, as Excel saves it. The order Excel lists a range's pieces in is not reproduced.
+  empty record, as Excel saves it. The order Excel lists a protected range's pieces in is not
+  reproduced. A shared formula's member whose references cells shifted across part of the sheet
+  change is written plainly, even when every member changes alike (capture `structure_paste`).
   Capture `structure_notes` (notes Excel makes, over rows and columns of other sizes): every note's
   box equals `edit_note_shapes`' on both platforms.
 - **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it

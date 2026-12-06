@@ -1,0 +1,3625 @@
+# suite: structure_paste
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structure_paste_probe.py (base: build; edits: EDITS; each made on a
+#   fresh open of the base by capture/structure_copy.applescript or
+#   capture/structure_edit.applescript, then saved as a copy)
+# edit: none	none	S	-	S	-	the base as Excel saves it, unedited
+# edit: c_array_part	copy	S	E2	S	G40	a legacy array's second cell copied
+# edit: c_array_first	copy	S	E1	S	G41	a legacy array's first cell copied
+# edit: c_array_two	copy	S	E2:E3	S	G43	two cells of a legacy array copied
+# edit: c_covered	copy	S	I2	S	G45	a cell a merge covers, onto an empty cell
+# edit: c_covered_over	copy	S	I2	S	A10	the same onto a number
+# edit: c_merge_half	copy	S	H1:H2	S	G47	half of a merge copied
+# edit: m_into_merge	cut	S	A1:A2	S	N5	moved onto part of an empty merge
+# edit: m_into_value	cut	S	A3	S	Q6	moved onto part of a merge with a value
+# edit: m_merge_half	cut	S	H1:H2	S	G50	half of a merge moved
+# edit: m_row	cut	S	4:4	S	A70	a whole row moved
+# edit: m_cells_row	cut	S	X60:Y60	S	X62	a row's only cells moved
+# edit: c_run	copy	S	B21:B26	S	D90	a column of like formulas copied
+# edit: s_copy	copy_sheet	S	-	S	after	the sheet copied after itself
+# edit: del_col_f	delete_left	S	F:F	S	-	the column of a series' title deleted
+# edit: del_sheet_u	delete_sheet	U	-	U	-	the sheet a series reads deleted
+# edit: ign_right	insert_right	S	A12:A13	S	-	a range's first cells right
+# edit: ign_right_mid	insert_right	S	A13:A13	S	-	a range's middle cell right
+# edit: ign_down_2d	insert_down	S	17:17	S	-	a row inserted inside a block
+# edit: ign_right_2d	insert_right	S	D:D	S	-	a column inserted in a block
+# edit: ign_up_mid	delete_up	S	A13:A13	S	-	a range's middle cell deleted up
+# edit: ign_up_rows	delete_up	S	17:17	S	-	a block's middle row deleted
+# edit: ign_left_mid	delete_left	S	C17:C17	S	-	a block's cell deleted left
+# columns: edit, kind, sheet, key, value; kind result: saved and the sheets in order, or
+#   refused with Excel's error number and message; the other kinds in the order the file
+#   lists them: sheets, dimension, row (its attributes but r and spans), cell
+#   (format|t=type|value|formula's t,ref,si|its text|cm,vm; the format as what it applies
+#   beyond the first format, - for nothing), merges, ignored (sqref|kinds),
+#   series (chart.series: tx, cat and val, each form=formula[cached values])
+none	result	-	-	saved
+none	sheets	-	order	S,T,U
+none	dimension	S	-	A1:Y60
+none	row	S	1	dyDescent=0.2
+none	row	S	2	dyDescent=0.2
+none	row	S	3	dyDescent=0.2
+none	row	S	4	dyDescent=0.2
+none	row	S	5	dyDescent=0.2
+none	row	S	6	dyDescent=0.2
+none	row	S	7	dyDescent=0.2
+none	row	S	8	dyDescent=0.2
+none	row	S	9	dyDescent=0.2
+none	row	S	10	dyDescent=0.2
+none	row	S	11	dyDescent=0.2
+none	row	S	12	dyDescent=0.2
+none	row	S	13	dyDescent=0.2
+none	row	S	14	dyDescent=0.2
+none	row	S	15	dyDescent=0.2
+none	row	S	16	dyDescent=0.2
+none	row	S	17	dyDescent=0.2
+none	row	S	18	dyDescent=0.2
+none	row	S	19	dyDescent=0.2
+none	row	S	20	dyDescent=0.2
+none	row	S	21	dyDescent=0.2
+none	row	S	22	dyDescent=0.2
+none	row	S	23	dyDescent=0.2
+none	row	S	24	dyDescent=0.2
+none	row	S	25	dyDescent=0.2
+none	row	S	26	dyDescent=0.2
+none	row	S	27	dyDescent=0.2
+none	row	S	28	dyDescent=0.2
+none	row	S	29	dyDescent=0.2
+none	row	S	30	dyDescent=0.2
+none	row	S	60	dyDescent=0.2
+none	cell	S	A1	-|t=n|1||
+none	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+none	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+none	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	A2	-|t=n|2||
+none	cell	S	E2	-|t=n|20||
+none	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	A3	-|t=n|3||
+none	cell	S	E3	-|t=n|30||
+none	cell	S	A4	-|t=n|4||
+none	cell	S	A5	-|t=n|5||
+none	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+none	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	A6	-|t=n|6||
+none	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+none	cell	S	A7	-|t=n|7||
+none	cell	S	A8	-|t=n|8||
+none	cell	S	A9	-|t=n|9||
+none	cell	S	A10	-|t=n|10||
+none	cell	S	A11	-|t=n|11||
+none	cell	S	A12	-|t=n|12||
+none	cell	S	A13	-|t=n|13||
+none	cell	S	A14	-|t=n|14||
+none	cell	S	A15	-|t=n|15||
+none	cell	S	A16	-|t=n|16||
+none	cell	S	A17	-|t=n|17||
+none	cell	S	A18	-|t=n|18||
+none	cell	S	A19	-|t=n|19||
+none	cell	S	A20	-|t=n|20||
+none	cell	S	F20	-|t=s|first||
+none	cell	S	G20	-|t=s|second||
+none	cell	S	J20	-|t=n|100||
+none	cell	S	K20	-|t=n|200||
+none	cell	S	A21	-|t=n|21||
+none	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+none	cell	S	E21	-|t=s|item 1||
+none	cell	S	F21	-|t=n|10||
+none	cell	S	G21	-|t=n|7||
+none	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+none	cell	S	K21	-|t=n|221|t=shared,si=1||
+none	cell	S	M21	-|t=n|121||A21+100|
+none	cell	S	O21	-|t=n|22||A21+1|
+none	cell	S	Q21	-|t=n|2||$A$1*2|
+none	cell	S	R21	-|t=n|105||A21*5|
+none	cell	S	A22	-|t=n|22||
+none	cell	S	B22	-|t=n|44|t=shared,si=0||
+none	cell	S	E22	-|t=s|item 2||
+none	cell	S	F22	-|t=n|20||
+none	cell	S	G22	-|t=n|14||
+none	cell	S	J22	-|t=n|122|t=shared,si=1||
+none	cell	S	K22	-|t=n|222|t=shared,si=1||
+none	cell	S	M22	-|t=n|122||A22+100|
+none	cell	S	O22	-|t=n|23||A22+1|
+none	cell	S	Q22	-|t=n|2||$A$1*2|
+none	cell	S	A23	-|t=n|23||
+none	cell	S	B23	-|t=n|46|t=shared,si=0||
+none	cell	S	E23	-|t=s|item 3||
+none	cell	S	F23	-|t=n|30||
+none	cell	S	G23	-|t=n|21||
+none	cell	S	J23	-|t=n|123|t=shared,si=1||
+none	cell	S	K23	-|t=n|223|t=shared,si=1||
+none	cell	S	O23	-|t=n|25||A23+2|
+none	cell	S	Q23	-|t=n|2||$A$1*2|
+none	cell	S	A24	-|t=n|24||
+none	cell	S	B24	-|t=n|48|t=shared,si=0||
+none	cell	S	E24	-|t=s|item 4||
+none	cell	S	F24	-|t=n|40||
+none	cell	S	G24	-|t=n|28||
+none	cell	S	O24	-|t=n|25||A24+1|
+none	cell	S	A25	-|t=n|25||
+none	cell	S	B25	-|t=n|50|t=shared,si=0||
+none	cell	S	E25	-|t=s|item 5||
+none	cell	S	F25	-|t=n|50||
+none	cell	S	G25	-|t=n|35||
+none	cell	S	O25	-|t=n|26||A25+1|
+none	cell	S	A26	-|t=n|26||
+none	cell	S	B26	-|t=n|52|t=shared,si=0||
+none	cell	S	A27	-|t=n|27||
+none	cell	S	A28	-|t=n|28||
+none	cell	S	A29	-|t=n|29||
+none	cell	S	C29	-|t=n|3||
+none	cell	S	D29	-|t=n|4||
+none	cell	S	E29	-|t=n|5||
+none	cell	S	F29	-|t=n|6||
+none	cell	S	G29	-|t=n|7||
+none	cell	S	H29	-|t=n|8||
+none	cell	S	A30	-|t=n|30||
+none	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+none	cell	S	D30	-|t=n|5|t=shared,si=2||
+none	cell	S	E30	-|t=n|6|t=shared,si=2||
+none	cell	S	F30	-|t=n|7|t=shared,si=2||
+none	cell	S	G30	-|t=n|8|t=shared,si=2||
+none	cell	S	H30	-|t=n|9|t=shared,si=2||
+none	cell	S	X60	-|t=n|1||
+none	cell	S	Y60	-|t=n|2||
+none	merges	S	-	M5:N6 H1:I2 P5:Q6
+none	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+none	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+none	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+none	dimension	T	-	A1
+none	merges	T	-	
+none	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+none	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+none	dimension	U	-	A1:B4
+none	row	U	1	dyDescent=0.2
+none	row	U	2	dyDescent=0.2
+none	row	U	3	dyDescent=0.2
+none	row	U	4	dyDescent=0.2
+none	cell	U	A1	-|t=s|u||
+none	cell	U	B1	-|t=s|from u||
+none	cell	U	A2	-|t=s|u2||
+none	cell	U	B2	-|t=n|6||
+none	cell	U	A3	-|t=s|u3||
+none	cell	U	B3	-|t=n|9||
+none	cell	U	A4	-|t=s|u4||
+none	cell	U	B4	-|t=n|12||
+none	merges	U	-	
+c_array_part	result	-	-	saved
+c_array_part	sheets	-	order	S,T,U
+c_array_part	dimension	S	-	A1:Y60
+c_array_part	row	S	1	dyDescent=0.2
+c_array_part	row	S	2	dyDescent=0.2
+c_array_part	row	S	3	dyDescent=0.2
+c_array_part	row	S	4	dyDescent=0.2
+c_array_part	row	S	5	dyDescent=0.2
+c_array_part	row	S	6	dyDescent=0.2
+c_array_part	row	S	7	dyDescent=0.2
+c_array_part	row	S	8	dyDescent=0.2
+c_array_part	row	S	9	dyDescent=0.2
+c_array_part	row	S	10	dyDescent=0.2
+c_array_part	row	S	11	dyDescent=0.2
+c_array_part	row	S	12	dyDescent=0.2
+c_array_part	row	S	13	dyDescent=0.2
+c_array_part	row	S	14	dyDescent=0.2
+c_array_part	row	S	15	dyDescent=0.2
+c_array_part	row	S	16	dyDescent=0.2
+c_array_part	row	S	17	dyDescent=0.2
+c_array_part	row	S	18	dyDescent=0.2
+c_array_part	row	S	19	dyDescent=0.2
+c_array_part	row	S	20	dyDescent=0.2
+c_array_part	row	S	21	dyDescent=0.2
+c_array_part	row	S	22	dyDescent=0.2
+c_array_part	row	S	23	dyDescent=0.2
+c_array_part	row	S	24	dyDescent=0.2
+c_array_part	row	S	25	dyDescent=0.2
+c_array_part	row	S	26	dyDescent=0.2
+c_array_part	row	S	27	dyDescent=0.2
+c_array_part	row	S	28	dyDescent=0.2
+c_array_part	row	S	29	dyDescent=0.2
+c_array_part	row	S	30	dyDescent=0.2
+c_array_part	row	S	40	dyDescent=0.2
+c_array_part	row	S	60	dyDescent=0.2
+c_array_part	cell	S	A1	-|t=n|1||
+c_array_part	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_array_part	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_array_part	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	A2	-|t=n|2||
+c_array_part	cell	S	E2	-|t=n|20||
+c_array_part	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	A3	-|t=n|3||
+c_array_part	cell	S	E3	-|t=n|30||
+c_array_part	cell	S	A4	-|t=n|4||
+c_array_part	cell	S	A5	-|t=n|5||
+c_array_part	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_array_part	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	A6	-|t=n|6||
+c_array_part	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_part	cell	S	A7	-|t=n|7||
+c_array_part	cell	S	A8	-|t=n|8||
+c_array_part	cell	S	A9	-|t=n|9||
+c_array_part	cell	S	A10	-|t=n|10||
+c_array_part	cell	S	A11	-|t=n|11||
+c_array_part	cell	S	A12	-|t=n|12||
+c_array_part	cell	S	A13	-|t=n|13||
+c_array_part	cell	S	A14	-|t=n|14||
+c_array_part	cell	S	A15	-|t=n|15||
+c_array_part	cell	S	A16	-|t=n|16||
+c_array_part	cell	S	A17	-|t=n|17||
+c_array_part	cell	S	A18	-|t=n|18||
+c_array_part	cell	S	A19	-|t=n|19||
+c_array_part	cell	S	A20	-|t=n|20||
+c_array_part	cell	S	F20	-|t=s|first||
+c_array_part	cell	S	G20	-|t=s|second||
+c_array_part	cell	S	J20	-|t=n|100||
+c_array_part	cell	S	K20	-|t=n|200||
+c_array_part	cell	S	A21	-|t=n|21||
+c_array_part	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_array_part	cell	S	E21	-|t=s|item 1||
+c_array_part	cell	S	F21	-|t=n|10||
+c_array_part	cell	S	G21	-|t=n|7||
+c_array_part	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_array_part	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_array_part	cell	S	M21	-|t=n|121||A21+100|
+c_array_part	cell	S	O21	-|t=n|22||A21+1|
+c_array_part	cell	S	Q21	-|t=n|2||$A$1*2|
+c_array_part	cell	S	R21	-|t=n|105||A21*5|
+c_array_part	cell	S	A22	-|t=n|22||
+c_array_part	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_array_part	cell	S	E22	-|t=s|item 2||
+c_array_part	cell	S	F22	-|t=n|20||
+c_array_part	cell	S	G22	-|t=n|14||
+c_array_part	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_array_part	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_array_part	cell	S	M22	-|t=n|122||A22+100|
+c_array_part	cell	S	O22	-|t=n|23||A22+1|
+c_array_part	cell	S	Q22	-|t=n|2||$A$1*2|
+c_array_part	cell	S	A23	-|t=n|23||
+c_array_part	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_array_part	cell	S	E23	-|t=s|item 3||
+c_array_part	cell	S	F23	-|t=n|30||
+c_array_part	cell	S	G23	-|t=n|21||
+c_array_part	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_array_part	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_array_part	cell	S	O23	-|t=n|25||A23+2|
+c_array_part	cell	S	Q23	-|t=n|2||$A$1*2|
+c_array_part	cell	S	A24	-|t=n|24||
+c_array_part	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_array_part	cell	S	E24	-|t=s|item 4||
+c_array_part	cell	S	F24	-|t=n|40||
+c_array_part	cell	S	G24	-|t=n|28||
+c_array_part	cell	S	O24	-|t=n|25||A24+1|
+c_array_part	cell	S	A25	-|t=n|25||
+c_array_part	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_array_part	cell	S	E25	-|t=s|item 5||
+c_array_part	cell	S	F25	-|t=n|50||
+c_array_part	cell	S	G25	-|t=n|35||
+c_array_part	cell	S	O25	-|t=n|26||A25+1|
+c_array_part	cell	S	A26	-|t=n|26||
+c_array_part	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_array_part	cell	S	A27	-|t=n|27||
+c_array_part	cell	S	A28	-|t=n|28||
+c_array_part	cell	S	A29	-|t=n|29||
+c_array_part	cell	S	C29	-|t=n|3||
+c_array_part	cell	S	D29	-|t=n|4||
+c_array_part	cell	S	E29	-|t=n|5||
+c_array_part	cell	S	F29	-|t=n|6||
+c_array_part	cell	S	G29	-|t=n|7||
+c_array_part	cell	S	H29	-|t=n|8||
+c_array_part	cell	S	A30	-|t=n|30||
+c_array_part	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_array_part	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_array_part	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_array_part	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_array_part	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_array_part	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_array_part	cell	S	G40	-|t=n|0|t=array,ref=G40|C40:C42*10|
+c_array_part	cell	S	X60	-|t=n|1||
+c_array_part	cell	S	Y60	-|t=n|2||
+c_array_part	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_array_part	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_array_part	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_array_part	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_part	dimension	T	-	A1
+c_array_part	merges	T	-	
+c_array_part	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_array_part	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_part	dimension	U	-	A1:B4
+c_array_part	row	U	1	dyDescent=0.2
+c_array_part	row	U	2	dyDescent=0.2
+c_array_part	row	U	3	dyDescent=0.2
+c_array_part	row	U	4	dyDescent=0.2
+c_array_part	cell	U	A1	-|t=s|u||
+c_array_part	cell	U	B1	-|t=s|from u||
+c_array_part	cell	U	A2	-|t=s|u2||
+c_array_part	cell	U	B2	-|t=n|6||
+c_array_part	cell	U	A3	-|t=s|u3||
+c_array_part	cell	U	B3	-|t=n|9||
+c_array_part	cell	U	A4	-|t=s|u4||
+c_array_part	cell	U	B4	-|t=n|12||
+c_array_part	merges	U	-	
+c_array_first	result	-	-	saved
+c_array_first	sheets	-	order	S,T,U
+c_array_first	dimension	S	-	A1:Y60
+c_array_first	row	S	1	dyDescent=0.2
+c_array_first	row	S	2	dyDescent=0.2
+c_array_first	row	S	3	dyDescent=0.2
+c_array_first	row	S	4	dyDescent=0.2
+c_array_first	row	S	5	dyDescent=0.2
+c_array_first	row	S	6	dyDescent=0.2
+c_array_first	row	S	7	dyDescent=0.2
+c_array_first	row	S	8	dyDescent=0.2
+c_array_first	row	S	9	dyDescent=0.2
+c_array_first	row	S	10	dyDescent=0.2
+c_array_first	row	S	11	dyDescent=0.2
+c_array_first	row	S	12	dyDescent=0.2
+c_array_first	row	S	13	dyDescent=0.2
+c_array_first	row	S	14	dyDescent=0.2
+c_array_first	row	S	15	dyDescent=0.2
+c_array_first	row	S	16	dyDescent=0.2
+c_array_first	row	S	17	dyDescent=0.2
+c_array_first	row	S	18	dyDescent=0.2
+c_array_first	row	S	19	dyDescent=0.2
+c_array_first	row	S	20	dyDescent=0.2
+c_array_first	row	S	21	dyDescent=0.2
+c_array_first	row	S	22	dyDescent=0.2
+c_array_first	row	S	23	dyDescent=0.2
+c_array_first	row	S	24	dyDescent=0.2
+c_array_first	row	S	25	dyDescent=0.2
+c_array_first	row	S	26	dyDescent=0.2
+c_array_first	row	S	27	dyDescent=0.2
+c_array_first	row	S	28	dyDescent=0.2
+c_array_first	row	S	29	dyDescent=0.2
+c_array_first	row	S	30	dyDescent=0.2
+c_array_first	row	S	41	dyDescent=0.2
+c_array_first	row	S	60	dyDescent=0.2
+c_array_first	cell	S	A1	-|t=n|1||
+c_array_first	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_array_first	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_array_first	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	A2	-|t=n|2||
+c_array_first	cell	S	E2	-|t=n|20||
+c_array_first	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	A3	-|t=n|3||
+c_array_first	cell	S	E3	-|t=n|30||
+c_array_first	cell	S	A4	-|t=n|4||
+c_array_first	cell	S	A5	-|t=n|5||
+c_array_first	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_array_first	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	A6	-|t=n|6||
+c_array_first	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_first	cell	S	A7	-|t=n|7||
+c_array_first	cell	S	A8	-|t=n|8||
+c_array_first	cell	S	A9	-|t=n|9||
+c_array_first	cell	S	A10	-|t=n|10||
+c_array_first	cell	S	A11	-|t=n|11||
+c_array_first	cell	S	A12	-|t=n|12||
+c_array_first	cell	S	A13	-|t=n|13||
+c_array_first	cell	S	A14	-|t=n|14||
+c_array_first	cell	S	A15	-|t=n|15||
+c_array_first	cell	S	A16	-|t=n|16||
+c_array_first	cell	S	A17	-|t=n|17||
+c_array_first	cell	S	A18	-|t=n|18||
+c_array_first	cell	S	A19	-|t=n|19||
+c_array_first	cell	S	A20	-|t=n|20||
+c_array_first	cell	S	F20	-|t=s|first||
+c_array_first	cell	S	G20	-|t=s|second||
+c_array_first	cell	S	J20	-|t=n|100||
+c_array_first	cell	S	K20	-|t=n|200||
+c_array_first	cell	S	A21	-|t=n|21||
+c_array_first	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_array_first	cell	S	E21	-|t=s|item 1||
+c_array_first	cell	S	F21	-|t=n|10||
+c_array_first	cell	S	G21	-|t=n|7||
+c_array_first	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_array_first	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_array_first	cell	S	M21	-|t=n|121||A21+100|
+c_array_first	cell	S	O21	-|t=n|22||A21+1|
+c_array_first	cell	S	Q21	-|t=n|2||$A$1*2|
+c_array_first	cell	S	R21	-|t=n|105||A21*5|
+c_array_first	cell	S	A22	-|t=n|22||
+c_array_first	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_array_first	cell	S	E22	-|t=s|item 2||
+c_array_first	cell	S	F22	-|t=n|20||
+c_array_first	cell	S	G22	-|t=n|14||
+c_array_first	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_array_first	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_array_first	cell	S	M22	-|t=n|122||A22+100|
+c_array_first	cell	S	O22	-|t=n|23||A22+1|
+c_array_first	cell	S	Q22	-|t=n|2||$A$1*2|
+c_array_first	cell	S	A23	-|t=n|23||
+c_array_first	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_array_first	cell	S	E23	-|t=s|item 3||
+c_array_first	cell	S	F23	-|t=n|30||
+c_array_first	cell	S	G23	-|t=n|21||
+c_array_first	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_array_first	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_array_first	cell	S	O23	-|t=n|25||A23+2|
+c_array_first	cell	S	Q23	-|t=n|2||$A$1*2|
+c_array_first	cell	S	A24	-|t=n|24||
+c_array_first	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_array_first	cell	S	E24	-|t=s|item 4||
+c_array_first	cell	S	F24	-|t=n|40||
+c_array_first	cell	S	G24	-|t=n|28||
+c_array_first	cell	S	O24	-|t=n|25||A24+1|
+c_array_first	cell	S	A25	-|t=n|25||
+c_array_first	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_array_first	cell	S	E25	-|t=s|item 5||
+c_array_first	cell	S	F25	-|t=n|50||
+c_array_first	cell	S	G25	-|t=n|35||
+c_array_first	cell	S	O25	-|t=n|26||A25+1|
+c_array_first	cell	S	A26	-|t=n|26||
+c_array_first	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_array_first	cell	S	A27	-|t=n|27||
+c_array_first	cell	S	A28	-|t=n|28||
+c_array_first	cell	S	A29	-|t=n|29||
+c_array_first	cell	S	C29	-|t=n|3||
+c_array_first	cell	S	D29	-|t=n|4||
+c_array_first	cell	S	E29	-|t=n|5||
+c_array_first	cell	S	F29	-|t=n|6||
+c_array_first	cell	S	G29	-|t=n|7||
+c_array_first	cell	S	H29	-|t=n|8||
+c_array_first	cell	S	A30	-|t=n|30||
+c_array_first	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_array_first	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_array_first	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_array_first	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_array_first	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_array_first	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_array_first	cell	S	G41	-|t=n|0|t=array,ref=G41|C41:C43*10|
+c_array_first	cell	S	X60	-|t=n|1||
+c_array_first	cell	S	Y60	-|t=n|2||
+c_array_first	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_array_first	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_array_first	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_array_first	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_first	dimension	T	-	A1
+c_array_first	merges	T	-	
+c_array_first	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_array_first	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_first	dimension	U	-	A1:B4
+c_array_first	row	U	1	dyDescent=0.2
+c_array_first	row	U	2	dyDescent=0.2
+c_array_first	row	U	3	dyDescent=0.2
+c_array_first	row	U	4	dyDescent=0.2
+c_array_first	cell	U	A1	-|t=s|u||
+c_array_first	cell	U	B1	-|t=s|from u||
+c_array_first	cell	U	A2	-|t=s|u2||
+c_array_first	cell	U	B2	-|t=n|6||
+c_array_first	cell	U	A3	-|t=s|u3||
+c_array_first	cell	U	B3	-|t=n|9||
+c_array_first	cell	U	A4	-|t=s|u4||
+c_array_first	cell	U	B4	-|t=n|12||
+c_array_first	merges	U	-	
+c_array_two	result	-	-	saved
+c_array_two	sheets	-	order	S,T,U
+c_array_two	dimension	S	-	A1:Y60
+c_array_two	row	S	1	dyDescent=0.2
+c_array_two	row	S	2	dyDescent=0.2
+c_array_two	row	S	3	dyDescent=0.2
+c_array_two	row	S	4	dyDescent=0.2
+c_array_two	row	S	5	dyDescent=0.2
+c_array_two	row	S	6	dyDescent=0.2
+c_array_two	row	S	7	dyDescent=0.2
+c_array_two	row	S	8	dyDescent=0.2
+c_array_two	row	S	9	dyDescent=0.2
+c_array_two	row	S	10	dyDescent=0.2
+c_array_two	row	S	11	dyDescent=0.2
+c_array_two	row	S	12	dyDescent=0.2
+c_array_two	row	S	13	dyDescent=0.2
+c_array_two	row	S	14	dyDescent=0.2
+c_array_two	row	S	15	dyDescent=0.2
+c_array_two	row	S	16	dyDescent=0.2
+c_array_two	row	S	17	dyDescent=0.2
+c_array_two	row	S	18	dyDescent=0.2
+c_array_two	row	S	19	dyDescent=0.2
+c_array_two	row	S	20	dyDescent=0.2
+c_array_two	row	S	21	dyDescent=0.2
+c_array_two	row	S	22	dyDescent=0.2
+c_array_two	row	S	23	dyDescent=0.2
+c_array_two	row	S	24	dyDescent=0.2
+c_array_two	row	S	25	dyDescent=0.2
+c_array_two	row	S	26	dyDescent=0.2
+c_array_two	row	S	27	dyDescent=0.2
+c_array_two	row	S	28	dyDescent=0.2
+c_array_two	row	S	29	dyDescent=0.2
+c_array_two	row	S	30	dyDescent=0.2
+c_array_two	row	S	43	dyDescent=0.2
+c_array_two	row	S	44	dyDescent=0.2
+c_array_two	row	S	60	dyDescent=0.2
+c_array_two	cell	S	A1	-|t=n|1||
+c_array_two	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_array_two	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_array_two	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	A2	-|t=n|2||
+c_array_two	cell	S	E2	-|t=n|20||
+c_array_two	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	A3	-|t=n|3||
+c_array_two	cell	S	E3	-|t=n|30||
+c_array_two	cell	S	A4	-|t=n|4||
+c_array_two	cell	S	A5	-|t=n|5||
+c_array_two	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_array_two	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	A6	-|t=n|6||
+c_array_two	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_array_two	cell	S	A7	-|t=n|7||
+c_array_two	cell	S	A8	-|t=n|8||
+c_array_two	cell	S	A9	-|t=n|9||
+c_array_two	cell	S	A10	-|t=n|10||
+c_array_two	cell	S	A11	-|t=n|11||
+c_array_two	cell	S	A12	-|t=n|12||
+c_array_two	cell	S	A13	-|t=n|13||
+c_array_two	cell	S	A14	-|t=n|14||
+c_array_two	cell	S	A15	-|t=n|15||
+c_array_two	cell	S	A16	-|t=n|16||
+c_array_two	cell	S	A17	-|t=n|17||
+c_array_two	cell	S	A18	-|t=n|18||
+c_array_two	cell	S	A19	-|t=n|19||
+c_array_two	cell	S	A20	-|t=n|20||
+c_array_two	cell	S	F20	-|t=s|first||
+c_array_two	cell	S	G20	-|t=s|second||
+c_array_two	cell	S	J20	-|t=n|100||
+c_array_two	cell	S	K20	-|t=n|200||
+c_array_two	cell	S	A21	-|t=n|21||
+c_array_two	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_array_two	cell	S	E21	-|t=s|item 1||
+c_array_two	cell	S	F21	-|t=n|10||
+c_array_two	cell	S	G21	-|t=n|7||
+c_array_two	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_array_two	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_array_two	cell	S	M21	-|t=n|121||A21+100|
+c_array_two	cell	S	O21	-|t=n|22||A21+1|
+c_array_two	cell	S	Q21	-|t=n|2||$A$1*2|
+c_array_two	cell	S	R21	-|t=n|105||A21*5|
+c_array_two	cell	S	A22	-|t=n|22||
+c_array_two	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_array_two	cell	S	E22	-|t=s|item 2||
+c_array_two	cell	S	F22	-|t=n|20||
+c_array_two	cell	S	G22	-|t=n|14||
+c_array_two	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_array_two	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_array_two	cell	S	M22	-|t=n|122||A22+100|
+c_array_two	cell	S	O22	-|t=n|23||A22+1|
+c_array_two	cell	S	Q22	-|t=n|2||$A$1*2|
+c_array_two	cell	S	A23	-|t=n|23||
+c_array_two	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_array_two	cell	S	E23	-|t=s|item 3||
+c_array_two	cell	S	F23	-|t=n|30||
+c_array_two	cell	S	G23	-|t=n|21||
+c_array_two	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_array_two	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_array_two	cell	S	O23	-|t=n|25||A23+2|
+c_array_two	cell	S	Q23	-|t=n|2||$A$1*2|
+c_array_two	cell	S	A24	-|t=n|24||
+c_array_two	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_array_two	cell	S	E24	-|t=s|item 4||
+c_array_two	cell	S	F24	-|t=n|40||
+c_array_two	cell	S	G24	-|t=n|28||
+c_array_two	cell	S	O24	-|t=n|25||A24+1|
+c_array_two	cell	S	A25	-|t=n|25||
+c_array_two	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_array_two	cell	S	E25	-|t=s|item 5||
+c_array_two	cell	S	F25	-|t=n|50||
+c_array_two	cell	S	G25	-|t=n|35||
+c_array_two	cell	S	O25	-|t=n|26||A25+1|
+c_array_two	cell	S	A26	-|t=n|26||
+c_array_two	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_array_two	cell	S	A27	-|t=n|27||
+c_array_two	cell	S	A28	-|t=n|28||
+c_array_two	cell	S	A29	-|t=n|29||
+c_array_two	cell	S	C29	-|t=n|3||
+c_array_two	cell	S	D29	-|t=n|4||
+c_array_two	cell	S	E29	-|t=n|5||
+c_array_two	cell	S	F29	-|t=n|6||
+c_array_two	cell	S	G29	-|t=n|7||
+c_array_two	cell	S	H29	-|t=n|8||
+c_array_two	cell	S	A30	-|t=n|30||
+c_array_two	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_array_two	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_array_two	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_array_two	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_array_two	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_array_two	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_array_two	cell	S	G43	-|t=n|0|t=array,ref=G43:G44|C43:C45*10|
+c_array_two	cell	S	G44	-|t=n|0||
+c_array_two	cell	S	X60	-|t=n|1||
+c_array_two	cell	S	Y60	-|t=n|2||
+c_array_two	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_array_two	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_array_two	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_array_two	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_two	dimension	T	-	A1
+c_array_two	merges	T	-	
+c_array_two	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_array_two	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_array_two	dimension	U	-	A1:B4
+c_array_two	row	U	1	dyDescent=0.2
+c_array_two	row	U	2	dyDescent=0.2
+c_array_two	row	U	3	dyDescent=0.2
+c_array_two	row	U	4	dyDescent=0.2
+c_array_two	cell	U	A1	-|t=s|u||
+c_array_two	cell	U	B1	-|t=s|from u||
+c_array_two	cell	U	A2	-|t=s|u2||
+c_array_two	cell	U	B2	-|t=n|6||
+c_array_two	cell	U	A3	-|t=s|u3||
+c_array_two	cell	U	B3	-|t=n|9||
+c_array_two	cell	U	A4	-|t=s|u4||
+c_array_two	cell	U	B4	-|t=n|12||
+c_array_two	merges	U	-	
+c_covered	result	-	-	saved
+c_covered	sheets	-	order	S,T,U
+c_covered	dimension	S	-	A1:Y60
+c_covered	row	S	1	dyDescent=0.2
+c_covered	row	S	2	dyDescent=0.2
+c_covered	row	S	3	dyDescent=0.2
+c_covered	row	S	4	dyDescent=0.2
+c_covered	row	S	5	dyDescent=0.2
+c_covered	row	S	6	dyDescent=0.2
+c_covered	row	S	7	dyDescent=0.2
+c_covered	row	S	8	dyDescent=0.2
+c_covered	row	S	9	dyDescent=0.2
+c_covered	row	S	10	dyDescent=0.2
+c_covered	row	S	11	dyDescent=0.2
+c_covered	row	S	12	dyDescent=0.2
+c_covered	row	S	13	dyDescent=0.2
+c_covered	row	S	14	dyDescent=0.2
+c_covered	row	S	15	dyDescent=0.2
+c_covered	row	S	16	dyDescent=0.2
+c_covered	row	S	17	dyDescent=0.2
+c_covered	row	S	18	dyDescent=0.2
+c_covered	row	S	19	dyDescent=0.2
+c_covered	row	S	20	dyDescent=0.2
+c_covered	row	S	21	dyDescent=0.2
+c_covered	row	S	22	dyDescent=0.2
+c_covered	row	S	23	dyDescent=0.2
+c_covered	row	S	24	dyDescent=0.2
+c_covered	row	S	25	dyDescent=0.2
+c_covered	row	S	26	dyDescent=0.2
+c_covered	row	S	27	dyDescent=0.2
+c_covered	row	S	28	dyDescent=0.2
+c_covered	row	S	29	dyDescent=0.2
+c_covered	row	S	30	dyDescent=0.2
+c_covered	row	S	45	dyDescent=0.2
+c_covered	row	S	60	dyDescent=0.2
+c_covered	cell	S	A1	-|t=n|1||
+c_covered	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_covered	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_covered	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	A2	-|t=n|2||
+c_covered	cell	S	E2	-|t=n|20||
+c_covered	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	A3	-|t=n|3||
+c_covered	cell	S	E3	-|t=n|30||
+c_covered	cell	S	A4	-|t=n|4||
+c_covered	cell	S	A5	-|t=n|5||
+c_covered	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_covered	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	A6	-|t=n|6||
+c_covered	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	A7	-|t=n|7||
+c_covered	cell	S	A8	-|t=n|8||
+c_covered	cell	S	A9	-|t=n|9||
+c_covered	cell	S	A10	-|t=n|10||
+c_covered	cell	S	A11	-|t=n|11||
+c_covered	cell	S	A12	-|t=n|12||
+c_covered	cell	S	A13	-|t=n|13||
+c_covered	cell	S	A14	-|t=n|14||
+c_covered	cell	S	A15	-|t=n|15||
+c_covered	cell	S	A16	-|t=n|16||
+c_covered	cell	S	A17	-|t=n|17||
+c_covered	cell	S	A18	-|t=n|18||
+c_covered	cell	S	A19	-|t=n|19||
+c_covered	cell	S	A20	-|t=n|20||
+c_covered	cell	S	F20	-|t=s|first||
+c_covered	cell	S	G20	-|t=s|second||
+c_covered	cell	S	J20	-|t=n|100||
+c_covered	cell	S	K20	-|t=n|200||
+c_covered	cell	S	A21	-|t=n|21||
+c_covered	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_covered	cell	S	E21	-|t=s|item 1||
+c_covered	cell	S	F21	-|t=n|10||
+c_covered	cell	S	G21	-|t=n|7||
+c_covered	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_covered	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_covered	cell	S	M21	-|t=n|121||A21+100|
+c_covered	cell	S	O21	-|t=n|22||A21+1|
+c_covered	cell	S	Q21	-|t=n|2||$A$1*2|
+c_covered	cell	S	R21	-|t=n|105||A21*5|
+c_covered	cell	S	A22	-|t=n|22||
+c_covered	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_covered	cell	S	E22	-|t=s|item 2||
+c_covered	cell	S	F22	-|t=n|20||
+c_covered	cell	S	G22	-|t=n|14||
+c_covered	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_covered	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_covered	cell	S	M22	-|t=n|122||A22+100|
+c_covered	cell	S	O22	-|t=n|23||A22+1|
+c_covered	cell	S	Q22	-|t=n|2||$A$1*2|
+c_covered	cell	S	A23	-|t=n|23||
+c_covered	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_covered	cell	S	E23	-|t=s|item 3||
+c_covered	cell	S	F23	-|t=n|30||
+c_covered	cell	S	G23	-|t=n|21||
+c_covered	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_covered	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_covered	cell	S	O23	-|t=n|25||A23+2|
+c_covered	cell	S	Q23	-|t=n|2||$A$1*2|
+c_covered	cell	S	A24	-|t=n|24||
+c_covered	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_covered	cell	S	E24	-|t=s|item 4||
+c_covered	cell	S	F24	-|t=n|40||
+c_covered	cell	S	G24	-|t=n|28||
+c_covered	cell	S	O24	-|t=n|25||A24+1|
+c_covered	cell	S	A25	-|t=n|25||
+c_covered	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_covered	cell	S	E25	-|t=s|item 5||
+c_covered	cell	S	F25	-|t=n|50||
+c_covered	cell	S	G25	-|t=n|35||
+c_covered	cell	S	O25	-|t=n|26||A25+1|
+c_covered	cell	S	A26	-|t=n|26||
+c_covered	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_covered	cell	S	A27	-|t=n|27||
+c_covered	cell	S	A28	-|t=n|28||
+c_covered	cell	S	A29	-|t=n|29||
+c_covered	cell	S	C29	-|t=n|3||
+c_covered	cell	S	D29	-|t=n|4||
+c_covered	cell	S	E29	-|t=n|5||
+c_covered	cell	S	F29	-|t=n|6||
+c_covered	cell	S	G29	-|t=n|7||
+c_covered	cell	S	H29	-|t=n|8||
+c_covered	cell	S	A30	-|t=n|30||
+c_covered	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_covered	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_covered	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_covered	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_covered	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_covered	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_covered	cell	S	G45	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered	cell	S	X60	-|t=n|1||
+c_covered	cell	S	Y60	-|t=n|2||
+c_covered	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_covered	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_covered	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_covered	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_covered	dimension	T	-	A1
+c_covered	merges	T	-	
+c_covered	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_covered	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_covered	dimension	U	-	A1:B4
+c_covered	row	U	1	dyDescent=0.2
+c_covered	row	U	2	dyDescent=0.2
+c_covered	row	U	3	dyDescent=0.2
+c_covered	row	U	4	dyDescent=0.2
+c_covered	cell	U	A1	-|t=s|u||
+c_covered	cell	U	B1	-|t=s|from u||
+c_covered	cell	U	A2	-|t=s|u2||
+c_covered	cell	U	B2	-|t=n|6||
+c_covered	cell	U	A3	-|t=s|u3||
+c_covered	cell	U	B3	-|t=n|9||
+c_covered	cell	U	A4	-|t=s|u4||
+c_covered	cell	U	B4	-|t=n|12||
+c_covered	merges	U	-	
+c_covered_over	result	-	-	saved
+c_covered_over	sheets	-	order	S,T,U
+c_covered_over	dimension	S	-	A1:Y60
+c_covered_over	row	S	1	dyDescent=0.2
+c_covered_over	row	S	2	dyDescent=0.2
+c_covered_over	row	S	3	dyDescent=0.2
+c_covered_over	row	S	4	dyDescent=0.2
+c_covered_over	row	S	5	dyDescent=0.2
+c_covered_over	row	S	6	dyDescent=0.2
+c_covered_over	row	S	7	dyDescent=0.2
+c_covered_over	row	S	8	dyDescent=0.2
+c_covered_over	row	S	9	dyDescent=0.2
+c_covered_over	row	S	10	dyDescent=0.2
+c_covered_over	row	S	11	dyDescent=0.2
+c_covered_over	row	S	12	dyDescent=0.2
+c_covered_over	row	S	13	dyDescent=0.2
+c_covered_over	row	S	14	dyDescent=0.2
+c_covered_over	row	S	15	dyDescent=0.2
+c_covered_over	row	S	16	dyDescent=0.2
+c_covered_over	row	S	17	dyDescent=0.2
+c_covered_over	row	S	18	dyDescent=0.2
+c_covered_over	row	S	19	dyDescent=0.2
+c_covered_over	row	S	20	dyDescent=0.2
+c_covered_over	row	S	21	dyDescent=0.2
+c_covered_over	row	S	22	dyDescent=0.2
+c_covered_over	row	S	23	dyDescent=0.2
+c_covered_over	row	S	24	dyDescent=0.2
+c_covered_over	row	S	25	dyDescent=0.2
+c_covered_over	row	S	26	dyDescent=0.2
+c_covered_over	row	S	27	dyDescent=0.2
+c_covered_over	row	S	28	dyDescent=0.2
+c_covered_over	row	S	29	dyDescent=0.2
+c_covered_over	row	S	30	dyDescent=0.2
+c_covered_over	row	S	60	dyDescent=0.2
+c_covered_over	cell	S	A1	-|t=n|1||
+c_covered_over	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_covered_over	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_covered_over	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	A2	-|t=n|2||
+c_covered_over	cell	S	E2	-|t=n|20||
+c_covered_over	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	A3	-|t=n|3||
+c_covered_over	cell	S	E3	-|t=n|30||
+c_covered_over	cell	S	A4	-|t=n|4||
+c_covered_over	cell	S	A5	-|t=n|5||
+c_covered_over	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_covered_over	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	A6	-|t=n|6||
+c_covered_over	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	A7	-|t=n|7||
+c_covered_over	cell	S	A8	-|t=n|8||
+c_covered_over	cell	S	A9	-|t=n|9||
+c_covered_over	cell	S	A10	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_covered_over	cell	S	A11	-|t=n|11||
+c_covered_over	cell	S	A12	-|t=n|12||
+c_covered_over	cell	S	A13	-|t=n|13||
+c_covered_over	cell	S	A14	-|t=n|14||
+c_covered_over	cell	S	A15	-|t=n|15||
+c_covered_over	cell	S	A16	-|t=n|16||
+c_covered_over	cell	S	A17	-|t=n|17||
+c_covered_over	cell	S	A18	-|t=n|18||
+c_covered_over	cell	S	A19	-|t=n|19||
+c_covered_over	cell	S	A20	-|t=n|20||
+c_covered_over	cell	S	F20	-|t=s|first||
+c_covered_over	cell	S	G20	-|t=s|second||
+c_covered_over	cell	S	J20	-|t=n|100||
+c_covered_over	cell	S	K20	-|t=n|200||
+c_covered_over	cell	S	A21	-|t=n|21||
+c_covered_over	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_covered_over	cell	S	E21	-|t=s|item 1||
+c_covered_over	cell	S	F21	-|t=n|10||
+c_covered_over	cell	S	G21	-|t=n|7||
+c_covered_over	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_covered_over	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_covered_over	cell	S	M21	-|t=n|121||A21+100|
+c_covered_over	cell	S	O21	-|t=n|22||A21+1|
+c_covered_over	cell	S	Q21	-|t=n|2||$A$1*2|
+c_covered_over	cell	S	R21	-|t=n|105||A21*5|
+c_covered_over	cell	S	A22	-|t=n|22||
+c_covered_over	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_covered_over	cell	S	E22	-|t=s|item 2||
+c_covered_over	cell	S	F22	-|t=n|20||
+c_covered_over	cell	S	G22	-|t=n|14||
+c_covered_over	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_covered_over	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_covered_over	cell	S	M22	-|t=n|122||A22+100|
+c_covered_over	cell	S	O22	-|t=n|23||A22+1|
+c_covered_over	cell	S	Q22	-|t=n|2||$A$1*2|
+c_covered_over	cell	S	A23	-|t=n|23||
+c_covered_over	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_covered_over	cell	S	E23	-|t=s|item 3||
+c_covered_over	cell	S	F23	-|t=n|30||
+c_covered_over	cell	S	G23	-|t=n|21||
+c_covered_over	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_covered_over	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_covered_over	cell	S	O23	-|t=n|25||A23+2|
+c_covered_over	cell	S	Q23	-|t=n|2||$A$1*2|
+c_covered_over	cell	S	A24	-|t=n|24||
+c_covered_over	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_covered_over	cell	S	E24	-|t=s|item 4||
+c_covered_over	cell	S	F24	-|t=n|40||
+c_covered_over	cell	S	G24	-|t=n|28||
+c_covered_over	cell	S	O24	-|t=n|25||A24+1|
+c_covered_over	cell	S	A25	-|t=n|25||
+c_covered_over	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_covered_over	cell	S	E25	-|t=s|item 5||
+c_covered_over	cell	S	F25	-|t=n|50||
+c_covered_over	cell	S	G25	-|t=n|35||
+c_covered_over	cell	S	O25	-|t=n|26||A25+1|
+c_covered_over	cell	S	A26	-|t=n|26||
+c_covered_over	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_covered_over	cell	S	A27	-|t=n|27||
+c_covered_over	cell	S	A28	-|t=n|28||
+c_covered_over	cell	S	A29	-|t=n|29||
+c_covered_over	cell	S	C29	-|t=n|3||
+c_covered_over	cell	S	D29	-|t=n|4||
+c_covered_over	cell	S	E29	-|t=n|5||
+c_covered_over	cell	S	F29	-|t=n|6||
+c_covered_over	cell	S	G29	-|t=n|7||
+c_covered_over	cell	S	H29	-|t=n|8||
+c_covered_over	cell	S	A30	-|t=n|30||
+c_covered_over	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_covered_over	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_covered_over	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_covered_over	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_covered_over	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_covered_over	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_covered_over	cell	S	X60	-|t=n|1||
+c_covered_over	cell	S	Y60	-|t=n|2||
+c_covered_over	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_covered_over	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_covered_over	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_covered_over	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_covered_over	dimension	T	-	A1
+c_covered_over	merges	T	-	
+c_covered_over	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_covered_over	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_covered_over	dimension	U	-	A1:B4
+c_covered_over	row	U	1	dyDescent=0.2
+c_covered_over	row	U	2	dyDescent=0.2
+c_covered_over	row	U	3	dyDescent=0.2
+c_covered_over	row	U	4	dyDescent=0.2
+c_covered_over	cell	U	A1	-|t=s|u||
+c_covered_over	cell	U	B1	-|t=s|from u||
+c_covered_over	cell	U	A2	-|t=s|u2||
+c_covered_over	cell	U	B2	-|t=n|6||
+c_covered_over	cell	U	A3	-|t=s|u3||
+c_covered_over	cell	U	B3	-|t=n|9||
+c_covered_over	cell	U	A4	-|t=s|u4||
+c_covered_over	cell	U	B4	-|t=n|12||
+c_covered_over	merges	U	-	
+c_merge_half	result	-	-	saved
+c_merge_half	sheets	-	order	S,T,U
+c_merge_half	dimension	S	-	A1:Y60
+c_merge_half	row	S	1	dyDescent=0.2
+c_merge_half	row	S	2	dyDescent=0.2
+c_merge_half	row	S	3	dyDescent=0.2
+c_merge_half	row	S	4	dyDescent=0.2
+c_merge_half	row	S	5	dyDescent=0.2
+c_merge_half	row	S	6	dyDescent=0.2
+c_merge_half	row	S	7	dyDescent=0.2
+c_merge_half	row	S	8	dyDescent=0.2
+c_merge_half	row	S	9	dyDescent=0.2
+c_merge_half	row	S	10	dyDescent=0.2
+c_merge_half	row	S	11	dyDescent=0.2
+c_merge_half	row	S	12	dyDescent=0.2
+c_merge_half	row	S	13	dyDescent=0.2
+c_merge_half	row	S	14	dyDescent=0.2
+c_merge_half	row	S	15	dyDescent=0.2
+c_merge_half	row	S	16	dyDescent=0.2
+c_merge_half	row	S	17	dyDescent=0.2
+c_merge_half	row	S	18	dyDescent=0.2
+c_merge_half	row	S	19	dyDescent=0.2
+c_merge_half	row	S	20	dyDescent=0.2
+c_merge_half	row	S	21	dyDescent=0.2
+c_merge_half	row	S	22	dyDescent=0.2
+c_merge_half	row	S	23	dyDescent=0.2
+c_merge_half	row	S	24	dyDescent=0.2
+c_merge_half	row	S	25	dyDescent=0.2
+c_merge_half	row	S	26	dyDescent=0.2
+c_merge_half	row	S	27	dyDescent=0.2
+c_merge_half	row	S	28	dyDescent=0.2
+c_merge_half	row	S	29	dyDescent=0.2
+c_merge_half	row	S	30	dyDescent=0.2
+c_merge_half	row	S	47	dyDescent=0.2
+c_merge_half	row	S	48	dyDescent=0.2
+c_merge_half	row	S	60	dyDescent=0.2
+c_merge_half	cell	S	A1	-|t=n|1||
+c_merge_half	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_merge_half	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_merge_half	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	A2	-|t=n|2||
+c_merge_half	cell	S	E2	-|t=n|20||
+c_merge_half	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	A3	-|t=n|3||
+c_merge_half	cell	S	E3	-|t=n|30||
+c_merge_half	cell	S	A4	-|t=n|4||
+c_merge_half	cell	S	A5	-|t=n|5||
+c_merge_half	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_merge_half	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	A6	-|t=n|6||
+c_merge_half	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	A7	-|t=n|7||
+c_merge_half	cell	S	A8	-|t=n|8||
+c_merge_half	cell	S	A9	-|t=n|9||
+c_merge_half	cell	S	A10	-|t=n|10||
+c_merge_half	cell	S	A11	-|t=n|11||
+c_merge_half	cell	S	A12	-|t=n|12||
+c_merge_half	cell	S	A13	-|t=n|13||
+c_merge_half	cell	S	A14	-|t=n|14||
+c_merge_half	cell	S	A15	-|t=n|15||
+c_merge_half	cell	S	A16	-|t=n|16||
+c_merge_half	cell	S	A17	-|t=n|17||
+c_merge_half	cell	S	A18	-|t=n|18||
+c_merge_half	cell	S	A19	-|t=n|19||
+c_merge_half	cell	S	A20	-|t=n|20||
+c_merge_half	cell	S	F20	-|t=s|first||
+c_merge_half	cell	S	G20	-|t=s|second||
+c_merge_half	cell	S	J20	-|t=n|100||
+c_merge_half	cell	S	K20	-|t=n|200||
+c_merge_half	cell	S	A21	-|t=n|21||
+c_merge_half	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_merge_half	cell	S	E21	-|t=s|item 1||
+c_merge_half	cell	S	F21	-|t=n|10||
+c_merge_half	cell	S	G21	-|t=n|7||
+c_merge_half	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_merge_half	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_merge_half	cell	S	M21	-|t=n|121||A21+100|
+c_merge_half	cell	S	O21	-|t=n|22||A21+1|
+c_merge_half	cell	S	Q21	-|t=n|2||$A$1*2|
+c_merge_half	cell	S	R21	-|t=n|105||A21*5|
+c_merge_half	cell	S	A22	-|t=n|22||
+c_merge_half	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_merge_half	cell	S	E22	-|t=s|item 2||
+c_merge_half	cell	S	F22	-|t=n|20||
+c_merge_half	cell	S	G22	-|t=n|14||
+c_merge_half	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_merge_half	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_merge_half	cell	S	M22	-|t=n|122||A22+100|
+c_merge_half	cell	S	O22	-|t=n|23||A22+1|
+c_merge_half	cell	S	Q22	-|t=n|2||$A$1*2|
+c_merge_half	cell	S	A23	-|t=n|23||
+c_merge_half	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_merge_half	cell	S	E23	-|t=s|item 3||
+c_merge_half	cell	S	F23	-|t=n|30||
+c_merge_half	cell	S	G23	-|t=n|21||
+c_merge_half	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_merge_half	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_merge_half	cell	S	O23	-|t=n|25||A23+2|
+c_merge_half	cell	S	Q23	-|t=n|2||$A$1*2|
+c_merge_half	cell	S	A24	-|t=n|24||
+c_merge_half	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_merge_half	cell	S	E24	-|t=s|item 4||
+c_merge_half	cell	S	F24	-|t=n|40||
+c_merge_half	cell	S	G24	-|t=n|28||
+c_merge_half	cell	S	O24	-|t=n|25||A24+1|
+c_merge_half	cell	S	A25	-|t=n|25||
+c_merge_half	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_merge_half	cell	S	E25	-|t=s|item 5||
+c_merge_half	cell	S	F25	-|t=n|50||
+c_merge_half	cell	S	G25	-|t=n|35||
+c_merge_half	cell	S	O25	-|t=n|26||A25+1|
+c_merge_half	cell	S	A26	-|t=n|26||
+c_merge_half	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_merge_half	cell	S	A27	-|t=n|27||
+c_merge_half	cell	S	A28	-|t=n|28||
+c_merge_half	cell	S	A29	-|t=n|29||
+c_merge_half	cell	S	C29	-|t=n|3||
+c_merge_half	cell	S	D29	-|t=n|4||
+c_merge_half	cell	S	E29	-|t=n|5||
+c_merge_half	cell	S	F29	-|t=n|6||
+c_merge_half	cell	S	G29	-|t=n|7||
+c_merge_half	cell	S	H29	-|t=n|8||
+c_merge_half	cell	S	A30	-|t=n|30||
+c_merge_half	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_merge_half	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_merge_half	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_merge_half	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_merge_half	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_merge_half	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_merge_half	cell	S	G47	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_merge_half	cell	S	G48	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_merge_half	cell	S	X60	-|t=n|1||
+c_merge_half	cell	S	Y60	-|t=n|2||
+c_merge_half	merges	S	-	M5:N6 H1:I2 P5:Q6 G47:G48
+c_merge_half	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_merge_half	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_merge_half	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_merge_half	dimension	T	-	A1
+c_merge_half	merges	T	-	
+c_merge_half	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_merge_half	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_merge_half	dimension	U	-	A1:B4
+c_merge_half	row	U	1	dyDescent=0.2
+c_merge_half	row	U	2	dyDescent=0.2
+c_merge_half	row	U	3	dyDescent=0.2
+c_merge_half	row	U	4	dyDescent=0.2
+c_merge_half	cell	U	A1	-|t=s|u||
+c_merge_half	cell	U	B1	-|t=s|from u||
+c_merge_half	cell	U	A2	-|t=s|u2||
+c_merge_half	cell	U	B2	-|t=n|6||
+c_merge_half	cell	U	A3	-|t=s|u3||
+c_merge_half	cell	U	B3	-|t=n|9||
+c_merge_half	cell	U	A4	-|t=s|u4||
+c_merge_half	cell	U	B4	-|t=n|12||
+c_merge_half	merges	U	-	
+m_into_merge	result	-	-	saved
+m_into_merge	sheets	-	order	S,T,U
+m_into_merge	dimension	S	-	A1:Y60
+m_into_merge	row	S	1	dyDescent=0.2
+m_into_merge	row	S	2	dyDescent=0.2
+m_into_merge	row	S	3	dyDescent=0.2
+m_into_merge	row	S	4	dyDescent=0.2
+m_into_merge	row	S	5	dyDescent=0.2
+m_into_merge	row	S	6	dyDescent=0.2
+m_into_merge	row	S	7	dyDescent=0.2
+m_into_merge	row	S	8	dyDescent=0.2
+m_into_merge	row	S	9	dyDescent=0.2
+m_into_merge	row	S	10	dyDescent=0.2
+m_into_merge	row	S	11	dyDescent=0.2
+m_into_merge	row	S	12	dyDescent=0.2
+m_into_merge	row	S	13	dyDescent=0.2
+m_into_merge	row	S	14	dyDescent=0.2
+m_into_merge	row	S	15	dyDescent=0.2
+m_into_merge	row	S	16	dyDescent=0.2
+m_into_merge	row	S	17	dyDescent=0.2
+m_into_merge	row	S	18	dyDescent=0.2
+m_into_merge	row	S	19	dyDescent=0.2
+m_into_merge	row	S	20	dyDescent=0.2
+m_into_merge	row	S	21	dyDescent=0.2
+m_into_merge	row	S	22	dyDescent=0.2
+m_into_merge	row	S	23	dyDescent=0.2
+m_into_merge	row	S	24	dyDescent=0.2
+m_into_merge	row	S	25	dyDescent=0.2
+m_into_merge	row	S	26	dyDescent=0.2
+m_into_merge	row	S	27	dyDescent=0.2
+m_into_merge	row	S	28	dyDescent=0.2
+m_into_merge	row	S	29	dyDescent=0.2
+m_into_merge	row	S	30	dyDescent=0.2
+m_into_merge	row	S	60	dyDescent=0.2
+m_into_merge	cell	S	E1	-|t=n|0|t=array,ref=E1:E3|A1:A3*10|
+m_into_merge	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+m_into_merge	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	E2	-|t=n|0||
+m_into_merge	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	A3	-|t=n|3||
+m_into_merge	cell	S	E3	-|t=n|30||
+m_into_merge	cell	S	A4	-|t=n|4||
+m_into_merge	cell	S	A5	-|t=n|5||
+m_into_merge	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	N5	-|t=n|1||
+m_into_merge	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+m_into_merge	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	A6	-|t=n|6||
+m_into_merge	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	N6	-|t=n|2||
+m_into_merge	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_merge	cell	S	A7	-|t=n|7||
+m_into_merge	cell	S	A8	-|t=n|8||
+m_into_merge	cell	S	A9	-|t=n|9||
+m_into_merge	cell	S	A10	-|t=n|10||
+m_into_merge	cell	S	A11	-|t=n|11||
+m_into_merge	cell	S	A12	-|t=n|12||
+m_into_merge	cell	S	A13	-|t=n|13||
+m_into_merge	cell	S	A14	-|t=n|14||
+m_into_merge	cell	S	A15	-|t=n|15||
+m_into_merge	cell	S	A16	-|t=n|16||
+m_into_merge	cell	S	A17	-|t=n|17||
+m_into_merge	cell	S	A18	-|t=n|18||
+m_into_merge	cell	S	A19	-|t=n|19||
+m_into_merge	cell	S	A20	-|t=n|20||
+m_into_merge	cell	S	F20	-|t=s|first||
+m_into_merge	cell	S	G20	-|t=s|second||
+m_into_merge	cell	S	J20	-|t=n|100||
+m_into_merge	cell	S	K20	-|t=n|200||
+m_into_merge	cell	S	A21	-|t=n|21||
+m_into_merge	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+m_into_merge	cell	S	E21	-|t=s|item 1||
+m_into_merge	cell	S	F21	-|t=n|10||
+m_into_merge	cell	S	G21	-|t=n|7||
+m_into_merge	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+m_into_merge	cell	S	K21	-|t=n|221|t=shared,si=1||
+m_into_merge	cell	S	M21	-|t=n|121||A21+100|
+m_into_merge	cell	S	O21	-|t=n|22||A21+1|
+m_into_merge	cell	S	Q21	-|t=n|2||$N$5*2|
+m_into_merge	cell	S	R21	-|t=n|105||A21*5|
+m_into_merge	cell	S	A22	-|t=n|22||
+m_into_merge	cell	S	B22	-|t=n|44|t=shared,si=0||
+m_into_merge	cell	S	E22	-|t=s|item 2||
+m_into_merge	cell	S	F22	-|t=n|20||
+m_into_merge	cell	S	G22	-|t=n|14||
+m_into_merge	cell	S	J22	-|t=n|122|t=shared,si=1||
+m_into_merge	cell	S	K22	-|t=n|222|t=shared,si=1||
+m_into_merge	cell	S	M22	-|t=n|122||A22+100|
+m_into_merge	cell	S	O22	-|t=n|23||A22+1|
+m_into_merge	cell	S	Q22	-|t=n|2||$N$5*2|
+m_into_merge	cell	S	A23	-|t=n|23||
+m_into_merge	cell	S	B23	-|t=n|46|t=shared,si=0||
+m_into_merge	cell	S	E23	-|t=s|item 3||
+m_into_merge	cell	S	F23	-|t=n|30||
+m_into_merge	cell	S	G23	-|t=n|21||
+m_into_merge	cell	S	J23	-|t=n|123|t=shared,si=1||
+m_into_merge	cell	S	K23	-|t=n|223|t=shared,si=1||
+m_into_merge	cell	S	O23	-|t=n|25||A23+2|
+m_into_merge	cell	S	Q23	-|t=n|2||$N$5*2|
+m_into_merge	cell	S	A24	-|t=n|24||
+m_into_merge	cell	S	B24	-|t=n|48|t=shared,si=0||
+m_into_merge	cell	S	E24	-|t=s|item 4||
+m_into_merge	cell	S	F24	-|t=n|40||
+m_into_merge	cell	S	G24	-|t=n|28||
+m_into_merge	cell	S	O24	-|t=n|25||A24+1|
+m_into_merge	cell	S	A25	-|t=n|25||
+m_into_merge	cell	S	B25	-|t=n|50|t=shared,si=0||
+m_into_merge	cell	S	E25	-|t=s|item 5||
+m_into_merge	cell	S	F25	-|t=n|50||
+m_into_merge	cell	S	G25	-|t=n|35||
+m_into_merge	cell	S	O25	-|t=n|26||A25+1|
+m_into_merge	cell	S	A26	-|t=n|26||
+m_into_merge	cell	S	B26	-|t=n|52|t=shared,si=0||
+m_into_merge	cell	S	A27	-|t=n|27||
+m_into_merge	cell	S	A28	-|t=n|28||
+m_into_merge	cell	S	A29	-|t=n|29||
+m_into_merge	cell	S	C29	-|t=n|3||
+m_into_merge	cell	S	D29	-|t=n|4||
+m_into_merge	cell	S	E29	-|t=n|5||
+m_into_merge	cell	S	F29	-|t=n|6||
+m_into_merge	cell	S	G29	-|t=n|7||
+m_into_merge	cell	S	H29	-|t=n|8||
+m_into_merge	cell	S	A30	-|t=n|30||
+m_into_merge	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+m_into_merge	cell	S	D30	-|t=n|5|t=shared,si=2||
+m_into_merge	cell	S	E30	-|t=n|6|t=shared,si=2||
+m_into_merge	cell	S	F30	-|t=n|7|t=shared,si=2||
+m_into_merge	cell	S	G30	-|t=n|8|t=shared,si=2||
+m_into_merge	cell	S	H30	-|t=n|9|t=shared,si=2||
+m_into_merge	cell	S	X60	-|t=n|1||
+m_into_merge	cell	S	Y60	-|t=n|2||
+m_into_merge	merges	S	-	H1:I2 P5:Q6
+m_into_merge	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+m_into_merge	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+m_into_merge	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_into_merge	dimension	T	-	A1
+m_into_merge	merges	T	-	
+m_into_merge	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+m_into_merge	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_into_merge	dimension	U	-	A1:B4
+m_into_merge	row	U	1	dyDescent=0.2
+m_into_merge	row	U	2	dyDescent=0.2
+m_into_merge	row	U	3	dyDescent=0.2
+m_into_merge	row	U	4	dyDescent=0.2
+m_into_merge	cell	U	A1	-|t=s|u||
+m_into_merge	cell	U	B1	-|t=s|from u||
+m_into_merge	cell	U	A2	-|t=s|u2||
+m_into_merge	cell	U	B2	-|t=n|6||
+m_into_merge	cell	U	A3	-|t=s|u3||
+m_into_merge	cell	U	B3	-|t=n|9||
+m_into_merge	cell	U	A4	-|t=s|u4||
+m_into_merge	cell	U	B4	-|t=n|12||
+m_into_merge	merges	U	-	
+m_into_value	result	-	-	saved
+m_into_value	sheets	-	order	S,T,U
+m_into_value	dimension	S	-	A1:Y60
+m_into_value	row	S	1	dyDescent=0.2
+m_into_value	row	S	2	dyDescent=0.2
+m_into_value	row	S	3	dyDescent=0.2
+m_into_value	row	S	4	dyDescent=0.2
+m_into_value	row	S	5	dyDescent=0.2
+m_into_value	row	S	6	dyDescent=0.2
+m_into_value	row	S	7	dyDescent=0.2
+m_into_value	row	S	8	dyDescent=0.2
+m_into_value	row	S	9	dyDescent=0.2
+m_into_value	row	S	10	dyDescent=0.2
+m_into_value	row	S	11	dyDescent=0.2
+m_into_value	row	S	12	dyDescent=0.2
+m_into_value	row	S	13	dyDescent=0.2
+m_into_value	row	S	14	dyDescent=0.2
+m_into_value	row	S	15	dyDescent=0.2
+m_into_value	row	S	16	dyDescent=0.2
+m_into_value	row	S	17	dyDescent=0.2
+m_into_value	row	S	18	dyDescent=0.2
+m_into_value	row	S	19	dyDescent=0.2
+m_into_value	row	S	20	dyDescent=0.2
+m_into_value	row	S	21	dyDescent=0.2
+m_into_value	row	S	22	dyDescent=0.2
+m_into_value	row	S	23	dyDescent=0.2
+m_into_value	row	S	24	dyDescent=0.2
+m_into_value	row	S	25	dyDescent=0.2
+m_into_value	row	S	26	dyDescent=0.2
+m_into_value	row	S	27	dyDescent=0.2
+m_into_value	row	S	28	dyDescent=0.2
+m_into_value	row	S	29	dyDescent=0.2
+m_into_value	row	S	30	dyDescent=0.2
+m_into_value	row	S	60	dyDescent=0.2
+m_into_value	cell	S	A1	-|t=n|1||
+m_into_value	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+m_into_value	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+m_into_value	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	A2	-|t=n|2||
+m_into_value	cell	S	E2	-|t=n|20||
+m_into_value	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	E3	-|t=n|0||
+m_into_value	cell	S	A4	-|t=n|4||
+m_into_value	cell	S	A5	-|t=n|5||
+m_into_value	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+m_into_value	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	A6	-|t=n|6||
+m_into_value	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_into_value	cell	S	Q6	-|t=n|3||
+m_into_value	cell	S	A7	-|t=n|7||
+m_into_value	cell	S	A8	-|t=n|8||
+m_into_value	cell	S	A9	-|t=n|9||
+m_into_value	cell	S	A10	-|t=n|10||
+m_into_value	cell	S	A11	-|t=n|11||
+m_into_value	cell	S	A12	-|t=n|12||
+m_into_value	cell	S	A13	-|t=n|13||
+m_into_value	cell	S	A14	-|t=n|14||
+m_into_value	cell	S	A15	-|t=n|15||
+m_into_value	cell	S	A16	-|t=n|16||
+m_into_value	cell	S	A17	-|t=n|17||
+m_into_value	cell	S	A18	-|t=n|18||
+m_into_value	cell	S	A19	-|t=n|19||
+m_into_value	cell	S	A20	-|t=n|20||
+m_into_value	cell	S	F20	-|t=s|first||
+m_into_value	cell	S	G20	-|t=s|second||
+m_into_value	cell	S	J20	-|t=n|100||
+m_into_value	cell	S	K20	-|t=n|200||
+m_into_value	cell	S	A21	-|t=n|21||
+m_into_value	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+m_into_value	cell	S	E21	-|t=s|item 1||
+m_into_value	cell	S	F21	-|t=n|10||
+m_into_value	cell	S	G21	-|t=n|7||
+m_into_value	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+m_into_value	cell	S	K21	-|t=n|221|t=shared,si=1||
+m_into_value	cell	S	M21	-|t=n|121||A21+100|
+m_into_value	cell	S	O21	-|t=n|22||A21+1|
+m_into_value	cell	S	Q21	-|t=n|2||$A$1*2|
+m_into_value	cell	S	R21	-|t=n|105||A21*5|
+m_into_value	cell	S	A22	-|t=n|22||
+m_into_value	cell	S	B22	-|t=n|44|t=shared,si=0||
+m_into_value	cell	S	E22	-|t=s|item 2||
+m_into_value	cell	S	F22	-|t=n|20||
+m_into_value	cell	S	G22	-|t=n|14||
+m_into_value	cell	S	J22	-|t=n|122|t=shared,si=1||
+m_into_value	cell	S	K22	-|t=n|222|t=shared,si=1||
+m_into_value	cell	S	M22	-|t=n|122||A22+100|
+m_into_value	cell	S	O22	-|t=n|23||A22+1|
+m_into_value	cell	S	Q22	-|t=n|2||$A$1*2|
+m_into_value	cell	S	A23	-|t=n|23||
+m_into_value	cell	S	B23	-|t=n|46|t=shared,si=0||
+m_into_value	cell	S	E23	-|t=s|item 3||
+m_into_value	cell	S	F23	-|t=n|30||
+m_into_value	cell	S	G23	-|t=n|21||
+m_into_value	cell	S	J23	-|t=n|123|t=shared,si=1||
+m_into_value	cell	S	K23	-|t=n|223|t=shared,si=1||
+m_into_value	cell	S	O23	-|t=n|25||A23+2|
+m_into_value	cell	S	Q23	-|t=n|2||$A$1*2|
+m_into_value	cell	S	A24	-|t=n|24||
+m_into_value	cell	S	B24	-|t=n|48|t=shared,si=0||
+m_into_value	cell	S	E24	-|t=s|item 4||
+m_into_value	cell	S	F24	-|t=n|40||
+m_into_value	cell	S	G24	-|t=n|28||
+m_into_value	cell	S	O24	-|t=n|25||A24+1|
+m_into_value	cell	S	A25	-|t=n|25||
+m_into_value	cell	S	B25	-|t=n|50|t=shared,si=0||
+m_into_value	cell	S	E25	-|t=s|item 5||
+m_into_value	cell	S	F25	-|t=n|50||
+m_into_value	cell	S	G25	-|t=n|35||
+m_into_value	cell	S	O25	-|t=n|26||A25+1|
+m_into_value	cell	S	A26	-|t=n|26||
+m_into_value	cell	S	B26	-|t=n|52|t=shared,si=0||
+m_into_value	cell	S	A27	-|t=n|27||
+m_into_value	cell	S	A28	-|t=n|28||
+m_into_value	cell	S	A29	-|t=n|29||
+m_into_value	cell	S	C29	-|t=n|3||
+m_into_value	cell	S	D29	-|t=n|4||
+m_into_value	cell	S	E29	-|t=n|5||
+m_into_value	cell	S	F29	-|t=n|6||
+m_into_value	cell	S	G29	-|t=n|7||
+m_into_value	cell	S	H29	-|t=n|8||
+m_into_value	cell	S	A30	-|t=n|30||
+m_into_value	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+m_into_value	cell	S	D30	-|t=n|5|t=shared,si=2||
+m_into_value	cell	S	E30	-|t=n|6|t=shared,si=2||
+m_into_value	cell	S	F30	-|t=n|7|t=shared,si=2||
+m_into_value	cell	S	G30	-|t=n|8|t=shared,si=2||
+m_into_value	cell	S	H30	-|t=n|9|t=shared,si=2||
+m_into_value	cell	S	X60	-|t=n|1||
+m_into_value	cell	S	Y60	-|t=n|2||
+m_into_value	merges	S	-	M5:N6 H1:I2
+m_into_value	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+m_into_value	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+m_into_value	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_into_value	dimension	T	-	A1
+m_into_value	merges	T	-	
+m_into_value	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+m_into_value	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_into_value	dimension	U	-	A1:B4
+m_into_value	row	U	1	dyDescent=0.2
+m_into_value	row	U	2	dyDescent=0.2
+m_into_value	row	U	3	dyDescent=0.2
+m_into_value	row	U	4	dyDescent=0.2
+m_into_value	cell	U	A1	-|t=s|u||
+m_into_value	cell	U	B1	-|t=s|from u||
+m_into_value	cell	U	A2	-|t=s|u2||
+m_into_value	cell	U	B2	-|t=n|6||
+m_into_value	cell	U	A3	-|t=s|u3||
+m_into_value	cell	U	B3	-|t=n|9||
+m_into_value	cell	U	A4	-|t=s|u4||
+m_into_value	cell	U	B4	-|t=n|12||
+m_into_value	merges	U	-	
+m_merge_half	result	-	-	refused -50 Microsoft Excel got an error: Parameter error.
+m_row	result	-	-	saved
+m_row	sheets	-	order	S,T,U
+m_row	dimension	S	-	A1:Y70
+m_row	row	S	1	dyDescent=0.2
+m_row	row	S	2	dyDescent=0.2
+m_row	row	S	3	dyDescent=0.2
+m_row	row	S	5	dyDescent=0.2
+m_row	row	S	6	dyDescent=0.2
+m_row	row	S	7	dyDescent=0.2
+m_row	row	S	8	dyDescent=0.2
+m_row	row	S	9	dyDescent=0.2
+m_row	row	S	10	dyDescent=0.2
+m_row	row	S	11	dyDescent=0.2
+m_row	row	S	12	dyDescent=0.2
+m_row	row	S	13	dyDescent=0.2
+m_row	row	S	14	dyDescent=0.2
+m_row	row	S	15	dyDescent=0.2
+m_row	row	S	16	dyDescent=0.2
+m_row	row	S	17	dyDescent=0.2
+m_row	row	S	18	dyDescent=0.2
+m_row	row	S	19	dyDescent=0.2
+m_row	row	S	20	dyDescent=0.2
+m_row	row	S	21	dyDescent=0.2
+m_row	row	S	22	dyDescent=0.2
+m_row	row	S	23	dyDescent=0.2
+m_row	row	S	24	dyDescent=0.2
+m_row	row	S	25	dyDescent=0.2
+m_row	row	S	26	dyDescent=0.2
+m_row	row	S	27	dyDescent=0.2
+m_row	row	S	28	dyDescent=0.2
+m_row	row	S	29	dyDescent=0.2
+m_row	row	S	30	dyDescent=0.2
+m_row	row	S	60	dyDescent=0.2
+m_row	row	S	70	dyDescent=0.2
+m_row	cell	S	A1	-|t=n|1||
+m_row	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+m_row	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+m_row	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	A2	-|t=n|2||
+m_row	cell	S	E2	-|t=n|20||
+m_row	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	A3	-|t=n|3||
+m_row	cell	S	E3	-|t=n|30||
+m_row	cell	S	A5	-|t=n|5||
+m_row	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+m_row	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	A6	-|t=n|6||
+m_row	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_row	cell	S	A7	-|t=n|7||
+m_row	cell	S	A8	-|t=n|8||
+m_row	cell	S	A9	-|t=n|9||
+m_row	cell	S	A10	-|t=n|10||
+m_row	cell	S	A11	-|t=n|11||
+m_row	cell	S	A12	-|t=n|12||
+m_row	cell	S	A13	-|t=n|13||
+m_row	cell	S	A14	-|t=n|14||
+m_row	cell	S	A15	-|t=n|15||
+m_row	cell	S	A16	-|t=n|16||
+m_row	cell	S	A17	-|t=n|17||
+m_row	cell	S	A18	-|t=n|18||
+m_row	cell	S	A19	-|t=n|19||
+m_row	cell	S	A20	-|t=n|20||
+m_row	cell	S	F20	-|t=s|first||
+m_row	cell	S	G20	-|t=s|second||
+m_row	cell	S	J20	-|t=n|100||
+m_row	cell	S	K20	-|t=n|200||
+m_row	cell	S	A21	-|t=n|21||
+m_row	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+m_row	cell	S	E21	-|t=s|item 1||
+m_row	cell	S	F21	-|t=n|10||
+m_row	cell	S	G21	-|t=n|7||
+m_row	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+m_row	cell	S	K21	-|t=n|221|t=shared,si=1||
+m_row	cell	S	M21	-|t=n|121||A21+100|
+m_row	cell	S	O21	-|t=n|22||A21+1|
+m_row	cell	S	Q21	-|t=n|2||$A$1*2|
+m_row	cell	S	R21	-|t=n|105||A21*5|
+m_row	cell	S	A22	-|t=n|22||
+m_row	cell	S	B22	-|t=n|44|t=shared,si=0||
+m_row	cell	S	E22	-|t=s|item 2||
+m_row	cell	S	F22	-|t=n|20||
+m_row	cell	S	G22	-|t=n|14||
+m_row	cell	S	J22	-|t=n|122|t=shared,si=1||
+m_row	cell	S	K22	-|t=n|222|t=shared,si=1||
+m_row	cell	S	M22	-|t=n|122||A22+100|
+m_row	cell	S	O22	-|t=n|23||A22+1|
+m_row	cell	S	Q22	-|t=n|2||$A$1*2|
+m_row	cell	S	A23	-|t=n|23||
+m_row	cell	S	B23	-|t=n|46|t=shared,si=0||
+m_row	cell	S	E23	-|t=s|item 3||
+m_row	cell	S	F23	-|t=n|30||
+m_row	cell	S	G23	-|t=n|21||
+m_row	cell	S	J23	-|t=n|123|t=shared,si=1||
+m_row	cell	S	K23	-|t=n|223|t=shared,si=1||
+m_row	cell	S	O23	-|t=n|25||A23+2|
+m_row	cell	S	Q23	-|t=n|2||$A$1*2|
+m_row	cell	S	A24	-|t=n|24||
+m_row	cell	S	B24	-|t=n|48|t=shared,si=0||
+m_row	cell	S	E24	-|t=s|item 4||
+m_row	cell	S	F24	-|t=n|40||
+m_row	cell	S	G24	-|t=n|28||
+m_row	cell	S	O24	-|t=n|25||A24+1|
+m_row	cell	S	A25	-|t=n|25||
+m_row	cell	S	B25	-|t=n|50|t=shared,si=0||
+m_row	cell	S	E25	-|t=s|item 5||
+m_row	cell	S	F25	-|t=n|50||
+m_row	cell	S	G25	-|t=n|35||
+m_row	cell	S	O25	-|t=n|26||A25+1|
+m_row	cell	S	A26	-|t=n|26||
+m_row	cell	S	B26	-|t=n|52|t=shared,si=0||
+m_row	cell	S	A27	-|t=n|27||
+m_row	cell	S	A28	-|t=n|28||
+m_row	cell	S	A29	-|t=n|29||
+m_row	cell	S	C29	-|t=n|3||
+m_row	cell	S	D29	-|t=n|4||
+m_row	cell	S	E29	-|t=n|5||
+m_row	cell	S	F29	-|t=n|6||
+m_row	cell	S	G29	-|t=n|7||
+m_row	cell	S	H29	-|t=n|8||
+m_row	cell	S	A30	-|t=n|30||
+m_row	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+m_row	cell	S	D30	-|t=n|5|t=shared,si=2||
+m_row	cell	S	E30	-|t=n|6|t=shared,si=2||
+m_row	cell	S	F30	-|t=n|7|t=shared,si=2||
+m_row	cell	S	G30	-|t=n|8|t=shared,si=2||
+m_row	cell	S	H30	-|t=n|9|t=shared,si=2||
+m_row	cell	S	X60	-|t=n|1||
+m_row	cell	S	Y60	-|t=n|2||
+m_row	cell	S	A70	-|t=n|4||
+m_row	merges	S	-	M5:N6 H1:I2 P5:Q6
+m_row	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+m_row	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+m_row	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_row	dimension	T	-	A1
+m_row	merges	T	-	
+m_row	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+m_row	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_row	dimension	U	-	A1:B4
+m_row	row	U	1	dyDescent=0.2
+m_row	row	U	2	dyDescent=0.2
+m_row	row	U	3	dyDescent=0.2
+m_row	row	U	4	dyDescent=0.2
+m_row	cell	U	A1	-|t=s|u||
+m_row	cell	U	B1	-|t=s|from u||
+m_row	cell	U	A2	-|t=s|u2||
+m_row	cell	U	B2	-|t=n|6||
+m_row	cell	U	A3	-|t=s|u3||
+m_row	cell	U	B3	-|t=n|9||
+m_row	cell	U	A4	-|t=s|u4||
+m_row	cell	U	B4	-|t=n|12||
+m_row	merges	U	-	
+m_cells_row	result	-	-	saved
+m_cells_row	sheets	-	order	S,T,U
+m_cells_row	dimension	S	-	A1:Y62
+m_cells_row	row	S	1	dyDescent=0.2
+m_cells_row	row	S	2	dyDescent=0.2
+m_cells_row	row	S	3	dyDescent=0.2
+m_cells_row	row	S	4	dyDescent=0.2
+m_cells_row	row	S	5	dyDescent=0.2
+m_cells_row	row	S	6	dyDescent=0.2
+m_cells_row	row	S	7	dyDescent=0.2
+m_cells_row	row	S	8	dyDescent=0.2
+m_cells_row	row	S	9	dyDescent=0.2
+m_cells_row	row	S	10	dyDescent=0.2
+m_cells_row	row	S	11	dyDescent=0.2
+m_cells_row	row	S	12	dyDescent=0.2
+m_cells_row	row	S	13	dyDescent=0.2
+m_cells_row	row	S	14	dyDescent=0.2
+m_cells_row	row	S	15	dyDescent=0.2
+m_cells_row	row	S	16	dyDescent=0.2
+m_cells_row	row	S	17	dyDescent=0.2
+m_cells_row	row	S	18	dyDescent=0.2
+m_cells_row	row	S	19	dyDescent=0.2
+m_cells_row	row	S	20	dyDescent=0.2
+m_cells_row	row	S	21	dyDescent=0.2
+m_cells_row	row	S	22	dyDescent=0.2
+m_cells_row	row	S	23	dyDescent=0.2
+m_cells_row	row	S	24	dyDescent=0.2
+m_cells_row	row	S	25	dyDescent=0.2
+m_cells_row	row	S	26	dyDescent=0.2
+m_cells_row	row	S	27	dyDescent=0.2
+m_cells_row	row	S	28	dyDescent=0.2
+m_cells_row	row	S	29	dyDescent=0.2
+m_cells_row	row	S	30	dyDescent=0.2
+m_cells_row	row	S	62	dyDescent=0.2
+m_cells_row	cell	S	A1	-|t=n|1||
+m_cells_row	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+m_cells_row	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+m_cells_row	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	A2	-|t=n|2||
+m_cells_row	cell	S	E2	-|t=n|20||
+m_cells_row	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	A3	-|t=n|3||
+m_cells_row	cell	S	E3	-|t=n|30||
+m_cells_row	cell	S	A4	-|t=n|4||
+m_cells_row	cell	S	A5	-|t=n|5||
+m_cells_row	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+m_cells_row	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	A6	-|t=n|6||
+m_cells_row	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+m_cells_row	cell	S	A7	-|t=n|7||
+m_cells_row	cell	S	A8	-|t=n|8||
+m_cells_row	cell	S	A9	-|t=n|9||
+m_cells_row	cell	S	A10	-|t=n|10||
+m_cells_row	cell	S	A11	-|t=n|11||
+m_cells_row	cell	S	A12	-|t=n|12||
+m_cells_row	cell	S	A13	-|t=n|13||
+m_cells_row	cell	S	A14	-|t=n|14||
+m_cells_row	cell	S	A15	-|t=n|15||
+m_cells_row	cell	S	A16	-|t=n|16||
+m_cells_row	cell	S	A17	-|t=n|17||
+m_cells_row	cell	S	A18	-|t=n|18||
+m_cells_row	cell	S	A19	-|t=n|19||
+m_cells_row	cell	S	A20	-|t=n|20||
+m_cells_row	cell	S	F20	-|t=s|first||
+m_cells_row	cell	S	G20	-|t=s|second||
+m_cells_row	cell	S	J20	-|t=n|100||
+m_cells_row	cell	S	K20	-|t=n|200||
+m_cells_row	cell	S	A21	-|t=n|21||
+m_cells_row	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+m_cells_row	cell	S	E21	-|t=s|item 1||
+m_cells_row	cell	S	F21	-|t=n|10||
+m_cells_row	cell	S	G21	-|t=n|7||
+m_cells_row	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+m_cells_row	cell	S	K21	-|t=n|221|t=shared,si=1||
+m_cells_row	cell	S	M21	-|t=n|121||A21+100|
+m_cells_row	cell	S	O21	-|t=n|22||A21+1|
+m_cells_row	cell	S	Q21	-|t=n|2||$A$1*2|
+m_cells_row	cell	S	R21	-|t=n|105||A21*5|
+m_cells_row	cell	S	A22	-|t=n|22||
+m_cells_row	cell	S	B22	-|t=n|44|t=shared,si=0||
+m_cells_row	cell	S	E22	-|t=s|item 2||
+m_cells_row	cell	S	F22	-|t=n|20||
+m_cells_row	cell	S	G22	-|t=n|14||
+m_cells_row	cell	S	J22	-|t=n|122|t=shared,si=1||
+m_cells_row	cell	S	K22	-|t=n|222|t=shared,si=1||
+m_cells_row	cell	S	M22	-|t=n|122||A22+100|
+m_cells_row	cell	S	O22	-|t=n|23||A22+1|
+m_cells_row	cell	S	Q22	-|t=n|2||$A$1*2|
+m_cells_row	cell	S	A23	-|t=n|23||
+m_cells_row	cell	S	B23	-|t=n|46|t=shared,si=0||
+m_cells_row	cell	S	E23	-|t=s|item 3||
+m_cells_row	cell	S	F23	-|t=n|30||
+m_cells_row	cell	S	G23	-|t=n|21||
+m_cells_row	cell	S	J23	-|t=n|123|t=shared,si=1||
+m_cells_row	cell	S	K23	-|t=n|223|t=shared,si=1||
+m_cells_row	cell	S	O23	-|t=n|25||A23+2|
+m_cells_row	cell	S	Q23	-|t=n|2||$A$1*2|
+m_cells_row	cell	S	A24	-|t=n|24||
+m_cells_row	cell	S	B24	-|t=n|48|t=shared,si=0||
+m_cells_row	cell	S	E24	-|t=s|item 4||
+m_cells_row	cell	S	F24	-|t=n|40||
+m_cells_row	cell	S	G24	-|t=n|28||
+m_cells_row	cell	S	O24	-|t=n|25||A24+1|
+m_cells_row	cell	S	A25	-|t=n|25||
+m_cells_row	cell	S	B25	-|t=n|50|t=shared,si=0||
+m_cells_row	cell	S	E25	-|t=s|item 5||
+m_cells_row	cell	S	F25	-|t=n|50||
+m_cells_row	cell	S	G25	-|t=n|35||
+m_cells_row	cell	S	O25	-|t=n|26||A25+1|
+m_cells_row	cell	S	A26	-|t=n|26||
+m_cells_row	cell	S	B26	-|t=n|52|t=shared,si=0||
+m_cells_row	cell	S	A27	-|t=n|27||
+m_cells_row	cell	S	A28	-|t=n|28||
+m_cells_row	cell	S	A29	-|t=n|29||
+m_cells_row	cell	S	C29	-|t=n|3||
+m_cells_row	cell	S	D29	-|t=n|4||
+m_cells_row	cell	S	E29	-|t=n|5||
+m_cells_row	cell	S	F29	-|t=n|6||
+m_cells_row	cell	S	G29	-|t=n|7||
+m_cells_row	cell	S	H29	-|t=n|8||
+m_cells_row	cell	S	A30	-|t=n|30||
+m_cells_row	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+m_cells_row	cell	S	D30	-|t=n|5|t=shared,si=2||
+m_cells_row	cell	S	E30	-|t=n|6|t=shared,si=2||
+m_cells_row	cell	S	F30	-|t=n|7|t=shared,si=2||
+m_cells_row	cell	S	G30	-|t=n|8|t=shared,si=2||
+m_cells_row	cell	S	H30	-|t=n|9|t=shared,si=2||
+m_cells_row	cell	S	X62	-|t=n|1||
+m_cells_row	cell	S	Y62	-|t=n|2||
+m_cells_row	merges	S	-	M5:N6 H1:I2 P5:Q6
+m_cells_row	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+m_cells_row	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+m_cells_row	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_cells_row	dimension	T	-	A1
+m_cells_row	merges	T	-	
+m_cells_row	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+m_cells_row	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+m_cells_row	dimension	U	-	A1:B4
+m_cells_row	row	U	1	dyDescent=0.2
+m_cells_row	row	U	2	dyDescent=0.2
+m_cells_row	row	U	3	dyDescent=0.2
+m_cells_row	row	U	4	dyDescent=0.2
+m_cells_row	cell	U	A1	-|t=s|u||
+m_cells_row	cell	U	B1	-|t=s|from u||
+m_cells_row	cell	U	A2	-|t=s|u2||
+m_cells_row	cell	U	B2	-|t=n|6||
+m_cells_row	cell	U	A3	-|t=s|u3||
+m_cells_row	cell	U	B3	-|t=n|9||
+m_cells_row	cell	U	A4	-|t=s|u4||
+m_cells_row	cell	U	B4	-|t=n|12||
+m_cells_row	merges	U	-	
+c_run	result	-	-	saved
+c_run	sheets	-	order	S,T,U
+c_run	dimension	S	-	A1:Y95
+c_run	row	S	1	dyDescent=0.2
+c_run	row	S	2	dyDescent=0.2
+c_run	row	S	3	dyDescent=0.2
+c_run	row	S	4	dyDescent=0.2
+c_run	row	S	5	dyDescent=0.2
+c_run	row	S	6	dyDescent=0.2
+c_run	row	S	7	dyDescent=0.2
+c_run	row	S	8	dyDescent=0.2
+c_run	row	S	9	dyDescent=0.2
+c_run	row	S	10	dyDescent=0.2
+c_run	row	S	11	dyDescent=0.2
+c_run	row	S	12	dyDescent=0.2
+c_run	row	S	13	dyDescent=0.2
+c_run	row	S	14	dyDescent=0.2
+c_run	row	S	15	dyDescent=0.2
+c_run	row	S	16	dyDescent=0.2
+c_run	row	S	17	dyDescent=0.2
+c_run	row	S	18	dyDescent=0.2
+c_run	row	S	19	dyDescent=0.2
+c_run	row	S	20	dyDescent=0.2
+c_run	row	S	21	dyDescent=0.2
+c_run	row	S	22	dyDescent=0.2
+c_run	row	S	23	dyDescent=0.2
+c_run	row	S	24	dyDescent=0.2
+c_run	row	S	25	dyDescent=0.2
+c_run	row	S	26	dyDescent=0.2
+c_run	row	S	27	dyDescent=0.2
+c_run	row	S	28	dyDescent=0.2
+c_run	row	S	29	dyDescent=0.2
+c_run	row	S	30	dyDescent=0.2
+c_run	row	S	60	dyDescent=0.2
+c_run	row	S	90	dyDescent=0.2
+c_run	row	S	91	dyDescent=0.2
+c_run	row	S	92	dyDescent=0.2
+c_run	row	S	93	dyDescent=0.2
+c_run	row	S	94	dyDescent=0.2
+c_run	row	S	95	dyDescent=0.2
+c_run	cell	S	A1	-|t=n|1||
+c_run	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+c_run	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+c_run	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	A2	-|t=n|2||
+c_run	cell	S	E2	-|t=n|20||
+c_run	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	A3	-|t=n|3||
+c_run	cell	S	E3	-|t=n|30||
+c_run	cell	S	A4	-|t=n|4||
+c_run	cell	S	A5	-|t=n|5||
+c_run	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+c_run	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	A6	-|t=n|6||
+c_run	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+c_run	cell	S	A7	-|t=n|7||
+c_run	cell	S	A8	-|t=n|8||
+c_run	cell	S	A9	-|t=n|9||
+c_run	cell	S	A10	-|t=n|10||
+c_run	cell	S	A11	-|t=n|11||
+c_run	cell	S	A12	-|t=n|12||
+c_run	cell	S	A13	-|t=n|13||
+c_run	cell	S	A14	-|t=n|14||
+c_run	cell	S	A15	-|t=n|15||
+c_run	cell	S	A16	-|t=n|16||
+c_run	cell	S	A17	-|t=n|17||
+c_run	cell	S	A18	-|t=n|18||
+c_run	cell	S	A19	-|t=n|19||
+c_run	cell	S	A20	-|t=n|20||
+c_run	cell	S	F20	-|t=s|first||
+c_run	cell	S	G20	-|t=s|second||
+c_run	cell	S	J20	-|t=n|100||
+c_run	cell	S	K20	-|t=n|200||
+c_run	cell	S	A21	-|t=n|21||
+c_run	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+c_run	cell	S	E21	-|t=s|item 1||
+c_run	cell	S	F21	-|t=n|10||
+c_run	cell	S	G21	-|t=n|7||
+c_run	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+c_run	cell	S	K21	-|t=n|221|t=shared,si=1||
+c_run	cell	S	M21	-|t=n|121||A21+100|
+c_run	cell	S	O21	-|t=n|22||A21+1|
+c_run	cell	S	Q21	-|t=n|2||$A$1*2|
+c_run	cell	S	R21	-|t=n|105||A21*5|
+c_run	cell	S	A22	-|t=n|22||
+c_run	cell	S	B22	-|t=n|44|t=shared,si=0||
+c_run	cell	S	E22	-|t=s|item 2||
+c_run	cell	S	F22	-|t=n|20||
+c_run	cell	S	G22	-|t=n|14||
+c_run	cell	S	J22	-|t=n|122|t=shared,si=1||
+c_run	cell	S	K22	-|t=n|222|t=shared,si=1||
+c_run	cell	S	M22	-|t=n|122||A22+100|
+c_run	cell	S	O22	-|t=n|23||A22+1|
+c_run	cell	S	Q22	-|t=n|2||$A$1*2|
+c_run	cell	S	A23	-|t=n|23||
+c_run	cell	S	B23	-|t=n|46|t=shared,si=0||
+c_run	cell	S	E23	-|t=s|item 3||
+c_run	cell	S	F23	-|t=n|30||
+c_run	cell	S	G23	-|t=n|21||
+c_run	cell	S	J23	-|t=n|123|t=shared,si=1||
+c_run	cell	S	K23	-|t=n|223|t=shared,si=1||
+c_run	cell	S	O23	-|t=n|25||A23+2|
+c_run	cell	S	Q23	-|t=n|2||$A$1*2|
+c_run	cell	S	A24	-|t=n|24||
+c_run	cell	S	B24	-|t=n|48|t=shared,si=0||
+c_run	cell	S	E24	-|t=s|item 4||
+c_run	cell	S	F24	-|t=n|40||
+c_run	cell	S	G24	-|t=n|28||
+c_run	cell	S	O24	-|t=n|25||A24+1|
+c_run	cell	S	A25	-|t=n|25||
+c_run	cell	S	B25	-|t=n|50|t=shared,si=0||
+c_run	cell	S	E25	-|t=s|item 5||
+c_run	cell	S	F25	-|t=n|50||
+c_run	cell	S	G25	-|t=n|35||
+c_run	cell	S	O25	-|t=n|26||A25+1|
+c_run	cell	S	A26	-|t=n|26||
+c_run	cell	S	B26	-|t=n|52|t=shared,si=0||
+c_run	cell	S	A27	-|t=n|27||
+c_run	cell	S	A28	-|t=n|28||
+c_run	cell	S	A29	-|t=n|29||
+c_run	cell	S	C29	-|t=n|3||
+c_run	cell	S	D29	-|t=n|4||
+c_run	cell	S	E29	-|t=n|5||
+c_run	cell	S	F29	-|t=n|6||
+c_run	cell	S	G29	-|t=n|7||
+c_run	cell	S	H29	-|t=n|8||
+c_run	cell	S	A30	-|t=n|30||
+c_run	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+c_run	cell	S	D30	-|t=n|5|t=shared,si=2||
+c_run	cell	S	E30	-|t=n|6|t=shared,si=2||
+c_run	cell	S	F30	-|t=n|7|t=shared,si=2||
+c_run	cell	S	G30	-|t=n|8|t=shared,si=2||
+c_run	cell	S	H30	-|t=n|9|t=shared,si=2||
+c_run	cell	S	X60	-|t=n|1||
+c_run	cell	S	Y60	-|t=n|2||
+c_run	cell	S	D90	-|t=n|0|t=shared,ref=D90:D95,si=3|C90*2|
+c_run	cell	S	D91	-|t=n|0|t=shared,si=3||
+c_run	cell	S	D92	-|t=n|0|t=shared,si=3||
+c_run	cell	S	D93	-|t=n|0|t=shared,si=3||
+c_run	cell	S	D94	-|t=n|0|t=shared,si=3||
+c_run	cell	S	D95	-|t=n|0|t=shared,si=3||
+c_run	merges	S	-	M5:N6 H1:I2 P5:Q6
+c_run	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+c_run	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+c_run	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_run	dimension	T	-	A1
+c_run	merges	T	-	
+c_run	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+c_run	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+c_run	dimension	U	-	A1:B4
+c_run	row	U	1	dyDescent=0.2
+c_run	row	U	2	dyDescent=0.2
+c_run	row	U	3	dyDescent=0.2
+c_run	row	U	4	dyDescent=0.2
+c_run	cell	U	A1	-|t=s|u||
+c_run	cell	U	B1	-|t=s|from u||
+c_run	cell	U	A2	-|t=s|u2||
+c_run	cell	U	B2	-|t=n|6||
+c_run	cell	U	A3	-|t=s|u3||
+c_run	cell	U	B3	-|t=n|9||
+c_run	cell	U	A4	-|t=s|u4||
+c_run	cell	U	B4	-|t=n|12||
+c_run	merges	U	-	
+s_copy	result	-	-	saved
+s_copy	sheets	-	order	S,S (2),T,U
+s_copy	dimension	S	-	A1:Y60
+s_copy	row	S	1	dyDescent=0.2
+s_copy	row	S	2	dyDescent=0.2
+s_copy	row	S	3	dyDescent=0.2
+s_copy	row	S	4	dyDescent=0.2
+s_copy	row	S	5	dyDescent=0.2
+s_copy	row	S	6	dyDescent=0.2
+s_copy	row	S	7	dyDescent=0.2
+s_copy	row	S	8	dyDescent=0.2
+s_copy	row	S	9	dyDescent=0.2
+s_copy	row	S	10	dyDescent=0.2
+s_copy	row	S	11	dyDescent=0.2
+s_copy	row	S	12	dyDescent=0.2
+s_copy	row	S	13	dyDescent=0.2
+s_copy	row	S	14	dyDescent=0.2
+s_copy	row	S	15	dyDescent=0.2
+s_copy	row	S	16	dyDescent=0.2
+s_copy	row	S	17	dyDescent=0.2
+s_copy	row	S	18	dyDescent=0.2
+s_copy	row	S	19	dyDescent=0.2
+s_copy	row	S	20	dyDescent=0.2
+s_copy	row	S	21	dyDescent=0.2
+s_copy	row	S	22	dyDescent=0.2
+s_copy	row	S	23	dyDescent=0.2
+s_copy	row	S	24	dyDescent=0.2
+s_copy	row	S	25	dyDescent=0.2
+s_copy	row	S	26	dyDescent=0.2
+s_copy	row	S	27	dyDescent=0.2
+s_copy	row	S	28	dyDescent=0.2
+s_copy	row	S	29	dyDescent=0.2
+s_copy	row	S	30	dyDescent=0.2
+s_copy	row	S	60	dyDescent=0.2
+s_copy	cell	S	A1	-|t=n|1||
+s_copy	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+s_copy	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+s_copy	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	A2	-|t=n|2||
+s_copy	cell	S	E2	-|t=n|20||
+s_copy	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	A3	-|t=n|3||
+s_copy	cell	S	E3	-|t=n|30||
+s_copy	cell	S	A4	-|t=n|4||
+s_copy	cell	S	A5	-|t=n|5||
+s_copy	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+s_copy	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	A6	-|t=n|6||
+s_copy	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S	A7	-|t=n|7||
+s_copy	cell	S	A8	-|t=n|8||
+s_copy	cell	S	A9	-|t=n|9||
+s_copy	cell	S	A10	-|t=n|10||
+s_copy	cell	S	A11	-|t=n|11||
+s_copy	cell	S	A12	-|t=n|12||
+s_copy	cell	S	A13	-|t=n|13||
+s_copy	cell	S	A14	-|t=n|14||
+s_copy	cell	S	A15	-|t=n|15||
+s_copy	cell	S	A16	-|t=n|16||
+s_copy	cell	S	A17	-|t=n|17||
+s_copy	cell	S	A18	-|t=n|18||
+s_copy	cell	S	A19	-|t=n|19||
+s_copy	cell	S	A20	-|t=n|20||
+s_copy	cell	S	F20	-|t=s|first||
+s_copy	cell	S	G20	-|t=s|second||
+s_copy	cell	S	J20	-|t=n|100||
+s_copy	cell	S	K20	-|t=n|200||
+s_copy	cell	S	A21	-|t=n|21||
+s_copy	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+s_copy	cell	S	E21	-|t=s|item 1||
+s_copy	cell	S	F21	-|t=n|10||
+s_copy	cell	S	G21	-|t=n|7||
+s_copy	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+s_copy	cell	S	K21	-|t=n|221|t=shared,si=1||
+s_copy	cell	S	M21	-|t=n|121||A21+100|
+s_copy	cell	S	O21	-|t=n|22||A21+1|
+s_copy	cell	S	Q21	-|t=n|2||$A$1*2|
+s_copy	cell	S	R21	-|t=n|105||A21*5|
+s_copy	cell	S	A22	-|t=n|22||
+s_copy	cell	S	B22	-|t=n|44|t=shared,si=0||
+s_copy	cell	S	E22	-|t=s|item 2||
+s_copy	cell	S	F22	-|t=n|20||
+s_copy	cell	S	G22	-|t=n|14||
+s_copy	cell	S	J22	-|t=n|122|t=shared,si=1||
+s_copy	cell	S	K22	-|t=n|222|t=shared,si=1||
+s_copy	cell	S	M22	-|t=n|122||A22+100|
+s_copy	cell	S	O22	-|t=n|23||A22+1|
+s_copy	cell	S	Q22	-|t=n|2||$A$1*2|
+s_copy	cell	S	A23	-|t=n|23||
+s_copy	cell	S	B23	-|t=n|46|t=shared,si=0||
+s_copy	cell	S	E23	-|t=s|item 3||
+s_copy	cell	S	F23	-|t=n|30||
+s_copy	cell	S	G23	-|t=n|21||
+s_copy	cell	S	J23	-|t=n|123|t=shared,si=1||
+s_copy	cell	S	K23	-|t=n|223|t=shared,si=1||
+s_copy	cell	S	O23	-|t=n|25||A23+2|
+s_copy	cell	S	Q23	-|t=n|2||$A$1*2|
+s_copy	cell	S	A24	-|t=n|24||
+s_copy	cell	S	B24	-|t=n|48|t=shared,si=0||
+s_copy	cell	S	E24	-|t=s|item 4||
+s_copy	cell	S	F24	-|t=n|40||
+s_copy	cell	S	G24	-|t=n|28||
+s_copy	cell	S	O24	-|t=n|25||A24+1|
+s_copy	cell	S	A25	-|t=n|25||
+s_copy	cell	S	B25	-|t=n|50|t=shared,si=0||
+s_copy	cell	S	E25	-|t=s|item 5||
+s_copy	cell	S	F25	-|t=n|50||
+s_copy	cell	S	G25	-|t=n|35||
+s_copy	cell	S	O25	-|t=n|26||A25+1|
+s_copy	cell	S	A26	-|t=n|26||
+s_copy	cell	S	B26	-|t=n|52|t=shared,si=0||
+s_copy	cell	S	A27	-|t=n|27||
+s_copy	cell	S	A28	-|t=n|28||
+s_copy	cell	S	A29	-|t=n|29||
+s_copy	cell	S	C29	-|t=n|3||
+s_copy	cell	S	D29	-|t=n|4||
+s_copy	cell	S	E29	-|t=n|5||
+s_copy	cell	S	F29	-|t=n|6||
+s_copy	cell	S	G29	-|t=n|7||
+s_copy	cell	S	H29	-|t=n|8||
+s_copy	cell	S	A30	-|t=n|30||
+s_copy	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+s_copy	cell	S	D30	-|t=n|5|t=shared,si=2||
+s_copy	cell	S	E30	-|t=n|6|t=shared,si=2||
+s_copy	cell	S	F30	-|t=n|7|t=shared,si=2||
+s_copy	cell	S	G30	-|t=n|8|t=shared,si=2||
+s_copy	cell	S	H30	-|t=n|9|t=shared,si=2||
+s_copy	cell	S	X60	-|t=n|1||
+s_copy	cell	S	Y60	-|t=n|2||
+s_copy	merges	S	-	M5:N6 H1:I2 P5:Q6
+s_copy	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+s_copy	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+s_copy	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+s_copy	dimension	S (2)	-	A1:Y60
+s_copy	row	S (2)	1	dyDescent=0.2
+s_copy	row	S (2)	2	dyDescent=0.2
+s_copy	row	S (2)	3	dyDescent=0.2
+s_copy	row	S (2)	4	dyDescent=0.2
+s_copy	row	S (2)	5	dyDescent=0.2
+s_copy	row	S (2)	6	dyDescent=0.2
+s_copy	row	S (2)	7	dyDescent=0.2
+s_copy	row	S (2)	8	dyDescent=0.2
+s_copy	row	S (2)	9	dyDescent=0.2
+s_copy	row	S (2)	10	dyDescent=0.2
+s_copy	row	S (2)	11	dyDescent=0.2
+s_copy	row	S (2)	12	dyDescent=0.2
+s_copy	row	S (2)	13	dyDescent=0.2
+s_copy	row	S (2)	14	dyDescent=0.2
+s_copy	row	S (2)	15	dyDescent=0.2
+s_copy	row	S (2)	16	dyDescent=0.2
+s_copy	row	S (2)	17	dyDescent=0.2
+s_copy	row	S (2)	18	dyDescent=0.2
+s_copy	row	S (2)	19	dyDescent=0.2
+s_copy	row	S (2)	20	dyDescent=0.2
+s_copy	row	S (2)	21	dyDescent=0.2
+s_copy	row	S (2)	22	dyDescent=0.2
+s_copy	row	S (2)	23	dyDescent=0.2
+s_copy	row	S (2)	24	dyDescent=0.2
+s_copy	row	S (2)	25	dyDescent=0.2
+s_copy	row	S (2)	26	dyDescent=0.2
+s_copy	row	S (2)	27	dyDescent=0.2
+s_copy	row	S (2)	28	dyDescent=0.2
+s_copy	row	S (2)	29	dyDescent=0.2
+s_copy	row	S (2)	30	dyDescent=0.2
+s_copy	row	S (2)	60	dyDescent=0.2
+s_copy	cell	S (2)	A1	-|t=n|1||
+s_copy	cell	S (2)	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+s_copy	cell	S (2)	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+s_copy	cell	S (2)	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	A2	-|t=n|2||
+s_copy	cell	S (2)	E2	-|t=n|20||
+s_copy	cell	S (2)	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	A3	-|t=n|3||
+s_copy	cell	S (2)	E3	-|t=n|30||
+s_copy	cell	S (2)	A4	-|t=n|4||
+s_copy	cell	S (2)	A5	-|t=n|5||
+s_copy	cell	S (2)	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+s_copy	cell	S (2)	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	A6	-|t=n|6||
+s_copy	cell	S (2)	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+s_copy	cell	S (2)	A7	-|t=n|7||
+s_copy	cell	S (2)	A8	-|t=n|8||
+s_copy	cell	S (2)	A9	-|t=n|9||
+s_copy	cell	S (2)	A10	-|t=n|10||
+s_copy	cell	S (2)	A11	-|t=n|11||
+s_copy	cell	S (2)	A12	-|t=n|12||
+s_copy	cell	S (2)	A13	-|t=n|13||
+s_copy	cell	S (2)	A14	-|t=n|14||
+s_copy	cell	S (2)	A15	-|t=n|15||
+s_copy	cell	S (2)	A16	-|t=n|16||
+s_copy	cell	S (2)	A17	-|t=n|17||
+s_copy	cell	S (2)	A18	-|t=n|18||
+s_copy	cell	S (2)	A19	-|t=n|19||
+s_copy	cell	S (2)	A20	-|t=n|20||
+s_copy	cell	S (2)	F20	-|t=s|first||
+s_copy	cell	S (2)	G20	-|t=s|second||
+s_copy	cell	S (2)	J20	-|t=n|100||
+s_copy	cell	S (2)	K20	-|t=n|200||
+s_copy	cell	S (2)	A21	-|t=n|21||
+s_copy	cell	S (2)	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+s_copy	cell	S (2)	E21	-|t=s|item 1||
+s_copy	cell	S (2)	F21	-|t=n|10||
+s_copy	cell	S (2)	G21	-|t=n|7||
+s_copy	cell	S (2)	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+s_copy	cell	S (2)	K21	-|t=n|221|t=shared,si=1||
+s_copy	cell	S (2)	M21	-|t=n|121||A21+100|
+s_copy	cell	S (2)	O21	-|t=n|22||A21+1|
+s_copy	cell	S (2)	Q21	-|t=n|2||$A$1*2|
+s_copy	cell	S (2)	R21	-|t=n|105||A21*5|
+s_copy	cell	S (2)	A22	-|t=n|22||
+s_copy	cell	S (2)	B22	-|t=n|44|t=shared,si=0||
+s_copy	cell	S (2)	E22	-|t=s|item 2||
+s_copy	cell	S (2)	F22	-|t=n|20||
+s_copy	cell	S (2)	G22	-|t=n|14||
+s_copy	cell	S (2)	J22	-|t=n|122|t=shared,si=1||
+s_copy	cell	S (2)	K22	-|t=n|222|t=shared,si=1||
+s_copy	cell	S (2)	M22	-|t=n|122||A22+100|
+s_copy	cell	S (2)	O22	-|t=n|23||A22+1|
+s_copy	cell	S (2)	Q22	-|t=n|2||$A$1*2|
+s_copy	cell	S (2)	A23	-|t=n|23||
+s_copy	cell	S (2)	B23	-|t=n|46|t=shared,si=0||
+s_copy	cell	S (2)	E23	-|t=s|item 3||
+s_copy	cell	S (2)	F23	-|t=n|30||
+s_copy	cell	S (2)	G23	-|t=n|21||
+s_copy	cell	S (2)	J23	-|t=n|123|t=shared,si=1||
+s_copy	cell	S (2)	K23	-|t=n|223|t=shared,si=1||
+s_copy	cell	S (2)	O23	-|t=n|25||A23+2|
+s_copy	cell	S (2)	Q23	-|t=n|2||$A$1*2|
+s_copy	cell	S (2)	A24	-|t=n|24||
+s_copy	cell	S (2)	B24	-|t=n|48|t=shared,si=0||
+s_copy	cell	S (2)	E24	-|t=s|item 4||
+s_copy	cell	S (2)	F24	-|t=n|40||
+s_copy	cell	S (2)	G24	-|t=n|28||
+s_copy	cell	S (2)	O24	-|t=n|25||A24+1|
+s_copy	cell	S (2)	A25	-|t=n|25||
+s_copy	cell	S (2)	B25	-|t=n|50|t=shared,si=0||
+s_copy	cell	S (2)	E25	-|t=s|item 5||
+s_copy	cell	S (2)	F25	-|t=n|50||
+s_copy	cell	S (2)	G25	-|t=n|35||
+s_copy	cell	S (2)	O25	-|t=n|26||A25+1|
+s_copy	cell	S (2)	A26	-|t=n|26||
+s_copy	cell	S (2)	B26	-|t=n|52|t=shared,si=0||
+s_copy	cell	S (2)	A27	-|t=n|27||
+s_copy	cell	S (2)	A28	-|t=n|28||
+s_copy	cell	S (2)	A29	-|t=n|29||
+s_copy	cell	S (2)	C29	-|t=n|3||
+s_copy	cell	S (2)	D29	-|t=n|4||
+s_copy	cell	S (2)	E29	-|t=n|5||
+s_copy	cell	S (2)	F29	-|t=n|6||
+s_copy	cell	S (2)	G29	-|t=n|7||
+s_copy	cell	S (2)	H29	-|t=n|8||
+s_copy	cell	S (2)	A30	-|t=n|30||
+s_copy	cell	S (2)	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+s_copy	cell	S (2)	D30	-|t=n|5|t=shared,si=2||
+s_copy	cell	S (2)	E30	-|t=n|6|t=shared,si=2||
+s_copy	cell	S (2)	F30	-|t=n|7|t=shared,si=2||
+s_copy	cell	S (2)	G30	-|t=n|8|t=shared,si=2||
+s_copy	cell	S (2)	H30	-|t=n|9|t=shared,si=2||
+s_copy	cell	S (2)	X60	-|t=n|1||
+s_copy	cell	S (2)	Y60	-|t=n|2||
+s_copy	merges	S (2)	-	H1:I2 M5:N6 P5:Q6
+s_copy	series	S (2)	1.1	tx:strRef='S (2)'!$F$20[first] cat:strRef='S (2)'!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef='S (2)'!$F$21:$F$25[10,20,30,40,50]
+s_copy	series	S (2)	1.2	tx:strRef='S (2)'!$G$20[second] cat:strRef='S (2)'!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef='S (2)'!$G$21:$G$25[7,14,21,28,35]
+s_copy	dimension	T	-	A1
+s_copy	merges	T	-	
+s_copy	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+s_copy	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+s_copy	dimension	U	-	A1:B4
+s_copy	row	U	1	dyDescent=0.2
+s_copy	row	U	2	dyDescent=0.2
+s_copy	row	U	3	dyDescent=0.2
+s_copy	row	U	4	dyDescent=0.2
+s_copy	cell	U	A1	-|t=s|u||
+s_copy	cell	U	B1	-|t=s|from u||
+s_copy	cell	U	A2	-|t=s|u2||
+s_copy	cell	U	B2	-|t=n|6||
+s_copy	cell	U	A3	-|t=s|u3||
+s_copy	cell	U	B3	-|t=n|9||
+s_copy	cell	U	A4	-|t=s|u4||
+s_copy	cell	U	B4	-|t=n|12||
+s_copy	merges	U	-	
+del_col_f	result	-	-	saved
+del_col_f	sheets	-	order	S,T,U
+del_col_f	dimension	S	-	A1:X60
+del_col_f	row	S	1	dyDescent=0.2
+del_col_f	row	S	2	dyDescent=0.2
+del_col_f	row	S	3	dyDescent=0.2
+del_col_f	row	S	4	dyDescent=0.2
+del_col_f	row	S	5	dyDescent=0.2
+del_col_f	row	S	6	dyDescent=0.2
+del_col_f	row	S	7	dyDescent=0.2
+del_col_f	row	S	8	dyDescent=0.2
+del_col_f	row	S	9	dyDescent=0.2
+del_col_f	row	S	10	dyDescent=0.2
+del_col_f	row	S	11	dyDescent=0.2
+del_col_f	row	S	12	dyDescent=0.2
+del_col_f	row	S	13	dyDescent=0.2
+del_col_f	row	S	14	dyDescent=0.2
+del_col_f	row	S	15	dyDescent=0.2
+del_col_f	row	S	16	dyDescent=0.2
+del_col_f	row	S	17	dyDescent=0.2
+del_col_f	row	S	18	dyDescent=0.2
+del_col_f	row	S	19	dyDescent=0.2
+del_col_f	row	S	20	dyDescent=0.2
+del_col_f	row	S	21	dyDescent=0.2
+del_col_f	row	S	22	dyDescent=0.2
+del_col_f	row	S	23	dyDescent=0.2
+del_col_f	row	S	24	dyDescent=0.2
+del_col_f	row	S	25	dyDescent=0.2
+del_col_f	row	S	26	dyDescent=0.2
+del_col_f	row	S	27	dyDescent=0.2
+del_col_f	row	S	28	dyDescent=0.2
+del_col_f	row	S	29	dyDescent=0.2
+del_col_f	row	S	30	dyDescent=0.2
+del_col_f	row	S	60	dyDescent=0.2
+del_col_f	cell	S	A1	-|t=n|1||
+del_col_f	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+del_col_f	cell	S	G1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+del_col_f	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	A2	-|t=n|2||
+del_col_f	cell	S	E2	-|t=n|20||
+del_col_f	cell	S	G2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	A3	-|t=n|3||
+del_col_f	cell	S	E3	-|t=n|30||
+del_col_f	cell	S	A4	-|t=n|4||
+del_col_f	cell	S	A5	-|t=n|5||
+del_col_f	cell	S	L5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	O5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+del_col_f	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	A6	-|t=n|6||
+del_col_f	cell	S	L6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	O6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_col_f	cell	S	A7	-|t=n|7||
+del_col_f	cell	S	A8	-|t=n|8||
+del_col_f	cell	S	A9	-|t=n|9||
+del_col_f	cell	S	A10	-|t=n|10||
+del_col_f	cell	S	A11	-|t=n|11||
+del_col_f	cell	S	A12	-|t=n|12||
+del_col_f	cell	S	A13	-|t=n|13||
+del_col_f	cell	S	A14	-|t=n|14||
+del_col_f	cell	S	A15	-|t=n|15||
+del_col_f	cell	S	A16	-|t=n|16||
+del_col_f	cell	S	A17	-|t=n|17||
+del_col_f	cell	S	A18	-|t=n|18||
+del_col_f	cell	S	A19	-|t=n|19||
+del_col_f	cell	S	A20	-|t=n|20||
+del_col_f	cell	S	F20	-|t=s|second||
+del_col_f	cell	S	I20	-|t=n|100||
+del_col_f	cell	S	J20	-|t=n|200||
+del_col_f	cell	S	A21	-|t=n|21||
+del_col_f	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+del_col_f	cell	S	E21	-|t=s|item 1||
+del_col_f	cell	S	F21	-|t=n|7||
+del_col_f	cell	S	I21	-|t=n|121|t=shared,ref=I21:J23,si=1|$A21+I$20|
+del_col_f	cell	S	J21	-|t=n|221|t=shared,si=1||
+del_col_f	cell	S	L21	-|t=n|121||A21+100|
+del_col_f	cell	S	N21	-|t=n|22||A21+1|
+del_col_f	cell	S	P21	-|t=n|2||$A$1*2|
+del_col_f	cell	S	Q21	-|t=n|105||A21*5|
+del_col_f	cell	S	A22	-|t=n|22||
+del_col_f	cell	S	B22	-|t=n|44|t=shared,si=0||
+del_col_f	cell	S	E22	-|t=s|item 2||
+del_col_f	cell	S	F22	-|t=n|14||
+del_col_f	cell	S	I22	-|t=n|122|t=shared,si=1||
+del_col_f	cell	S	J22	-|t=n|222|t=shared,si=1||
+del_col_f	cell	S	L22	-|t=n|122||A22+100|
+del_col_f	cell	S	N22	-|t=n|23||A22+1|
+del_col_f	cell	S	P22	-|t=n|2||$A$1*2|
+del_col_f	cell	S	A23	-|t=n|23||
+del_col_f	cell	S	B23	-|t=n|46|t=shared,si=0||
+del_col_f	cell	S	E23	-|t=s|item 3||
+del_col_f	cell	S	F23	-|t=n|21||
+del_col_f	cell	S	I23	-|t=n|123|t=shared,si=1||
+del_col_f	cell	S	J23	-|t=n|223|t=shared,si=1||
+del_col_f	cell	S	N23	-|t=n|25||A23+2|
+del_col_f	cell	S	P23	-|t=n|2||$A$1*2|
+del_col_f	cell	S	A24	-|t=n|24||
+del_col_f	cell	S	B24	-|t=n|48|t=shared,si=0||
+del_col_f	cell	S	E24	-|t=s|item 4||
+del_col_f	cell	S	F24	-|t=n|28||
+del_col_f	cell	S	N24	-|t=n|25||A24+1|
+del_col_f	cell	S	A25	-|t=n|25||
+del_col_f	cell	S	B25	-|t=n|50|t=shared,si=0||
+del_col_f	cell	S	E25	-|t=s|item 5||
+del_col_f	cell	S	F25	-|t=n|35||
+del_col_f	cell	S	N25	-|t=n|26||A25+1|
+del_col_f	cell	S	A26	-|t=n|26||
+del_col_f	cell	S	B26	-|t=n|52|t=shared,si=0||
+del_col_f	cell	S	A27	-|t=n|27||
+del_col_f	cell	S	A28	-|t=n|28||
+del_col_f	cell	S	A29	-|t=n|29||
+del_col_f	cell	S	C29	-|t=n|3||
+del_col_f	cell	S	D29	-|t=n|4||
+del_col_f	cell	S	E29	-|t=n|5||
+del_col_f	cell	S	F29	-|t=n|7||
+del_col_f	cell	S	G29	-|t=n|8||
+del_col_f	cell	S	A30	-|t=n|30||
+del_col_f	cell	S	C30	-|t=n|4|t=shared,ref=C30:G30,si=2|C29+1|
+del_col_f	cell	S	D30	-|t=n|5|t=shared,si=2||
+del_col_f	cell	S	E30	-|t=n|6|t=shared,si=2||
+del_col_f	cell	S	F30	-|t=n|8|t=shared,si=2||
+del_col_f	cell	S	G30	-|t=n|9|t=shared,si=2||
+del_col_f	cell	S	W60	-|t=n|1||
+del_col_f	cell	S	X60	-|t=n|2||
+del_col_f	merges	S	-	L5:M6 G1:H2 O5:P6
+del_col_f	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+del_col_f	series	S	1.1	tx:strRef=S!#REF![#REF!] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!#REF![1]
+del_col_f	series	S	1.2	tx:strRef=S!$F$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[7,14,21,28,35]
+del_col_f	dimension	T	-	A1
+del_col_f	merges	T	-	
+del_col_f	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+del_col_f	series	T	1.2	tx:strRef=S!$F$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[7,14,21,28,35]
+del_col_f	dimension	U	-	A1:B4
+del_col_f	row	U	1	dyDescent=0.2
+del_col_f	row	U	2	dyDescent=0.2
+del_col_f	row	U	3	dyDescent=0.2
+del_col_f	row	U	4	dyDescent=0.2
+del_col_f	cell	U	A1	-|t=s|u||
+del_col_f	cell	U	B1	-|t=s|from u||
+del_col_f	cell	U	A2	-|t=s|u2||
+del_col_f	cell	U	B2	-|t=n|6||
+del_col_f	cell	U	A3	-|t=s|u3||
+del_col_f	cell	U	B3	-|t=n|9||
+del_col_f	cell	U	A4	-|t=s|u4||
+del_col_f	cell	U	B4	-|t=n|12||
+del_col_f	merges	U	-	
+del_sheet_u	result	-	-	saved
+del_sheet_u	sheets	-	order	S,T
+del_sheet_u	dimension	S	-	A1:Y60
+del_sheet_u	row	S	1	dyDescent=0.2
+del_sheet_u	row	S	2	dyDescent=0.2
+del_sheet_u	row	S	3	dyDescent=0.2
+del_sheet_u	row	S	4	dyDescent=0.2
+del_sheet_u	row	S	5	dyDescent=0.2
+del_sheet_u	row	S	6	dyDescent=0.2
+del_sheet_u	row	S	7	dyDescent=0.2
+del_sheet_u	row	S	8	dyDescent=0.2
+del_sheet_u	row	S	9	dyDescent=0.2
+del_sheet_u	row	S	10	dyDescent=0.2
+del_sheet_u	row	S	11	dyDescent=0.2
+del_sheet_u	row	S	12	dyDescent=0.2
+del_sheet_u	row	S	13	dyDescent=0.2
+del_sheet_u	row	S	14	dyDescent=0.2
+del_sheet_u	row	S	15	dyDescent=0.2
+del_sheet_u	row	S	16	dyDescent=0.2
+del_sheet_u	row	S	17	dyDescent=0.2
+del_sheet_u	row	S	18	dyDescent=0.2
+del_sheet_u	row	S	19	dyDescent=0.2
+del_sheet_u	row	S	20	dyDescent=0.2
+del_sheet_u	row	S	21	dyDescent=0.2
+del_sheet_u	row	S	22	dyDescent=0.2
+del_sheet_u	row	S	23	dyDescent=0.2
+del_sheet_u	row	S	24	dyDescent=0.2
+del_sheet_u	row	S	25	dyDescent=0.2
+del_sheet_u	row	S	26	dyDescent=0.2
+del_sheet_u	row	S	27	dyDescent=0.2
+del_sheet_u	row	S	28	dyDescent=0.2
+del_sheet_u	row	S	29	dyDescent=0.2
+del_sheet_u	row	S	30	dyDescent=0.2
+del_sheet_u	row	S	60	dyDescent=0.2
+del_sheet_u	cell	S	A1	-|t=n|1||
+del_sheet_u	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+del_sheet_u	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+del_sheet_u	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	A2	-|t=n|2||
+del_sheet_u	cell	S	E2	-|t=n|20||
+del_sheet_u	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	A3	-|t=n|3||
+del_sheet_u	cell	S	E3	-|t=n|30||
+del_sheet_u	cell	S	A4	-|t=n|4||
+del_sheet_u	cell	S	A5	-|t=n|5||
+del_sheet_u	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+del_sheet_u	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	A6	-|t=n|6||
+del_sheet_u	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+del_sheet_u	cell	S	A7	-|t=n|7||
+del_sheet_u	cell	S	A8	-|t=n|8||
+del_sheet_u	cell	S	A9	-|t=n|9||
+del_sheet_u	cell	S	A10	-|t=n|10||
+del_sheet_u	cell	S	A11	-|t=n|11||
+del_sheet_u	cell	S	A12	-|t=n|12||
+del_sheet_u	cell	S	A13	-|t=n|13||
+del_sheet_u	cell	S	A14	-|t=n|14||
+del_sheet_u	cell	S	A15	-|t=n|15||
+del_sheet_u	cell	S	A16	-|t=n|16||
+del_sheet_u	cell	S	A17	-|t=n|17||
+del_sheet_u	cell	S	A18	-|t=n|18||
+del_sheet_u	cell	S	A19	-|t=n|19||
+del_sheet_u	cell	S	A20	-|t=n|20||
+del_sheet_u	cell	S	F20	-|t=s|first||
+del_sheet_u	cell	S	G20	-|t=s|second||
+del_sheet_u	cell	S	J20	-|t=n|100||
+del_sheet_u	cell	S	K20	-|t=n|200||
+del_sheet_u	cell	S	A21	-|t=n|21||
+del_sheet_u	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+del_sheet_u	cell	S	E21	-|t=s|item 1||
+del_sheet_u	cell	S	F21	-|t=n|10||
+del_sheet_u	cell	S	G21	-|t=n|7||
+del_sheet_u	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+del_sheet_u	cell	S	K21	-|t=n|221|t=shared,si=1||
+del_sheet_u	cell	S	M21	-|t=n|121||A21+100|
+del_sheet_u	cell	S	O21	-|t=n|22||A21+1|
+del_sheet_u	cell	S	Q21	-|t=n|2||$A$1*2|
+del_sheet_u	cell	S	R21	-|t=n|105||A21*5|
+del_sheet_u	cell	S	A22	-|t=n|22||
+del_sheet_u	cell	S	B22	-|t=n|44|t=shared,si=0||
+del_sheet_u	cell	S	E22	-|t=s|item 2||
+del_sheet_u	cell	S	F22	-|t=n|20||
+del_sheet_u	cell	S	G22	-|t=n|14||
+del_sheet_u	cell	S	J22	-|t=n|122|t=shared,si=1||
+del_sheet_u	cell	S	K22	-|t=n|222|t=shared,si=1||
+del_sheet_u	cell	S	M22	-|t=n|122||A22+100|
+del_sheet_u	cell	S	O22	-|t=n|23||A22+1|
+del_sheet_u	cell	S	Q22	-|t=n|2||$A$1*2|
+del_sheet_u	cell	S	A23	-|t=n|23||
+del_sheet_u	cell	S	B23	-|t=n|46|t=shared,si=0||
+del_sheet_u	cell	S	E23	-|t=s|item 3||
+del_sheet_u	cell	S	F23	-|t=n|30||
+del_sheet_u	cell	S	G23	-|t=n|21||
+del_sheet_u	cell	S	J23	-|t=n|123|t=shared,si=1||
+del_sheet_u	cell	S	K23	-|t=n|223|t=shared,si=1||
+del_sheet_u	cell	S	O23	-|t=n|25||A23+2|
+del_sheet_u	cell	S	Q23	-|t=n|2||$A$1*2|
+del_sheet_u	cell	S	A24	-|t=n|24||
+del_sheet_u	cell	S	B24	-|t=n|48|t=shared,si=0||
+del_sheet_u	cell	S	E24	-|t=s|item 4||
+del_sheet_u	cell	S	F24	-|t=n|40||
+del_sheet_u	cell	S	G24	-|t=n|28||
+del_sheet_u	cell	S	O24	-|t=n|25||A24+1|
+del_sheet_u	cell	S	A25	-|t=n|25||
+del_sheet_u	cell	S	B25	-|t=n|50|t=shared,si=0||
+del_sheet_u	cell	S	E25	-|t=s|item 5||
+del_sheet_u	cell	S	F25	-|t=n|50||
+del_sheet_u	cell	S	G25	-|t=n|35||
+del_sheet_u	cell	S	O25	-|t=n|26||A25+1|
+del_sheet_u	cell	S	A26	-|t=n|26||
+del_sheet_u	cell	S	B26	-|t=n|52|t=shared,si=0||
+del_sheet_u	cell	S	A27	-|t=n|27||
+del_sheet_u	cell	S	A28	-|t=n|28||
+del_sheet_u	cell	S	A29	-|t=n|29||
+del_sheet_u	cell	S	C29	-|t=n|3||
+del_sheet_u	cell	S	D29	-|t=n|4||
+del_sheet_u	cell	S	E29	-|t=n|5||
+del_sheet_u	cell	S	F29	-|t=n|6||
+del_sheet_u	cell	S	G29	-|t=n|7||
+del_sheet_u	cell	S	H29	-|t=n|8||
+del_sheet_u	cell	S	A30	-|t=n|30||
+del_sheet_u	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+del_sheet_u	cell	S	D30	-|t=n|5|t=shared,si=2||
+del_sheet_u	cell	S	E30	-|t=n|6|t=shared,si=2||
+del_sheet_u	cell	S	F30	-|t=n|7|t=shared,si=2||
+del_sheet_u	cell	S	G30	-|t=n|8|t=shared,si=2||
+del_sheet_u	cell	S	H30	-|t=n|9|t=shared,si=2||
+del_sheet_u	cell	S	X60	-|t=n|1||
+del_sheet_u	cell	S	Y60	-|t=n|2||
+del_sheet_u	merges	S	-	M5:N6 H1:I2 P5:Q6
+del_sheet_u	ignored	S	1	A12:A14 C16:D18|numberStoredAsText
+del_sheet_u	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+del_sheet_u	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+del_sheet_u	dimension	T	-	A1
+del_sheet_u	merges	T	-	
+del_sheet_u	series	T	1.1	tx:strRef=#REF![#REF!] cat:multiLvlStrRef=#REF![] val:numRef=#REF![1]
+del_sheet_u	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_right	result	-	-	saved
+ign_right	sheets	-	order	S,T,U
+ign_right	dimension	S	-	A1:Y60
+ign_right	row	S	1	dyDescent=0.2
+ign_right	row	S	2	dyDescent=0.2
+ign_right	row	S	3	dyDescent=0.2
+ign_right	row	S	4	dyDescent=0.2
+ign_right	row	S	5	dyDescent=0.2
+ign_right	row	S	6	dyDescent=0.2
+ign_right	row	S	7	dyDescent=0.2
+ign_right	row	S	8	dyDescent=0.2
+ign_right	row	S	9	dyDescent=0.2
+ign_right	row	S	10	dyDescent=0.2
+ign_right	row	S	11	dyDescent=0.2
+ign_right	row	S	12	dyDescent=0.2
+ign_right	row	S	13	dyDescent=0.2
+ign_right	row	S	14	dyDescent=0.2
+ign_right	row	S	15	dyDescent=0.2
+ign_right	row	S	16	dyDescent=0.2
+ign_right	row	S	17	dyDescent=0.2
+ign_right	row	S	18	dyDescent=0.2
+ign_right	row	S	19	dyDescent=0.2
+ign_right	row	S	20	dyDescent=0.2
+ign_right	row	S	21	dyDescent=0.2
+ign_right	row	S	22	dyDescent=0.2
+ign_right	row	S	23	dyDescent=0.2
+ign_right	row	S	24	dyDescent=0.2
+ign_right	row	S	25	dyDescent=0.2
+ign_right	row	S	26	dyDescent=0.2
+ign_right	row	S	27	dyDescent=0.2
+ign_right	row	S	28	dyDescent=0.2
+ign_right	row	S	29	dyDescent=0.2
+ign_right	row	S	30	dyDescent=0.2
+ign_right	row	S	60	dyDescent=0.2
+ign_right	cell	S	A1	-|t=n|1||
+ign_right	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_right	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_right	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	A2	-|t=n|2||
+ign_right	cell	S	E2	-|t=n|20||
+ign_right	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	A3	-|t=n|3||
+ign_right	cell	S	E3	-|t=n|30||
+ign_right	cell	S	A4	-|t=n|4||
+ign_right	cell	S	A5	-|t=n|5||
+ign_right	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_right	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	A6	-|t=n|6||
+ign_right	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right	cell	S	A7	-|t=n|7||
+ign_right	cell	S	A8	-|t=n|8||
+ign_right	cell	S	A9	-|t=n|9||
+ign_right	cell	S	A10	-|t=n|10||
+ign_right	cell	S	A11	-|t=n|11||
+ign_right	cell	S	B12	-|t=n|12||
+ign_right	cell	S	B13	-|t=n|13||
+ign_right	cell	S	A14	-|t=n|14||
+ign_right	cell	S	A15	-|t=n|15||
+ign_right	cell	S	A16	-|t=n|16||
+ign_right	cell	S	A17	-|t=n|17||
+ign_right	cell	S	A18	-|t=n|18||
+ign_right	cell	S	A19	-|t=n|19||
+ign_right	cell	S	A20	-|t=n|20||
+ign_right	cell	S	F20	-|t=s|first||
+ign_right	cell	S	G20	-|t=s|second||
+ign_right	cell	S	J20	-|t=n|100||
+ign_right	cell	S	K20	-|t=n|200||
+ign_right	cell	S	A21	-|t=n|21||
+ign_right	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+ign_right	cell	S	E21	-|t=s|item 1||
+ign_right	cell	S	F21	-|t=n|10||
+ign_right	cell	S	G21	-|t=n|7||
+ign_right	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+ign_right	cell	S	K21	-|t=n|221|t=shared,si=1||
+ign_right	cell	S	M21	-|t=n|121||A21+100|
+ign_right	cell	S	O21	-|t=n|22||A21+1|
+ign_right	cell	S	Q21	-|t=n|2||$A$1*2|
+ign_right	cell	S	R21	-|t=n|105||A21*5|
+ign_right	cell	S	A22	-|t=n|22||
+ign_right	cell	S	B22	-|t=n|44|t=shared,si=0||
+ign_right	cell	S	E22	-|t=s|item 2||
+ign_right	cell	S	F22	-|t=n|20||
+ign_right	cell	S	G22	-|t=n|14||
+ign_right	cell	S	J22	-|t=n|122|t=shared,si=1||
+ign_right	cell	S	K22	-|t=n|222|t=shared,si=1||
+ign_right	cell	S	M22	-|t=n|122||A22+100|
+ign_right	cell	S	O22	-|t=n|23||A22+1|
+ign_right	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_right	cell	S	A23	-|t=n|23||
+ign_right	cell	S	B23	-|t=n|46|t=shared,si=0||
+ign_right	cell	S	E23	-|t=s|item 3||
+ign_right	cell	S	F23	-|t=n|30||
+ign_right	cell	S	G23	-|t=n|21||
+ign_right	cell	S	J23	-|t=n|123|t=shared,si=1||
+ign_right	cell	S	K23	-|t=n|223|t=shared,si=1||
+ign_right	cell	S	O23	-|t=n|25||A23+2|
+ign_right	cell	S	Q23	-|t=n|2||$A$1*2|
+ign_right	cell	S	A24	-|t=n|24||
+ign_right	cell	S	B24	-|t=n|48|t=shared,si=0||
+ign_right	cell	S	E24	-|t=s|item 4||
+ign_right	cell	S	F24	-|t=n|40||
+ign_right	cell	S	G24	-|t=n|28||
+ign_right	cell	S	O24	-|t=n|25||A24+1|
+ign_right	cell	S	A25	-|t=n|25||
+ign_right	cell	S	B25	-|t=n|50|t=shared,si=0||
+ign_right	cell	S	E25	-|t=s|item 5||
+ign_right	cell	S	F25	-|t=n|50||
+ign_right	cell	S	G25	-|t=n|35||
+ign_right	cell	S	O25	-|t=n|26||A25+1|
+ign_right	cell	S	A26	-|t=n|26||
+ign_right	cell	S	B26	-|t=n|52|t=shared,si=0||
+ign_right	cell	S	A27	-|t=n|27||
+ign_right	cell	S	A28	-|t=n|28||
+ign_right	cell	S	A29	-|t=n|29||
+ign_right	cell	S	C29	-|t=n|3||
+ign_right	cell	S	D29	-|t=n|4||
+ign_right	cell	S	E29	-|t=n|5||
+ign_right	cell	S	F29	-|t=n|6||
+ign_right	cell	S	G29	-|t=n|7||
+ign_right	cell	S	H29	-|t=n|8||
+ign_right	cell	S	A30	-|t=n|30||
+ign_right	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+ign_right	cell	S	D30	-|t=n|5|t=shared,si=2||
+ign_right	cell	S	E30	-|t=n|6|t=shared,si=2||
+ign_right	cell	S	F30	-|t=n|7|t=shared,si=2||
+ign_right	cell	S	G30	-|t=n|8|t=shared,si=2||
+ign_right	cell	S	H30	-|t=n|9|t=shared,si=2||
+ign_right	cell	S	X60	-|t=n|1||
+ign_right	cell	S	Y60	-|t=n|2||
+ign_right	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_right	ignored	S	1	B12:B13 C16:D18 A14|numberStoredAsText
+ign_right	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+ign_right	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_right	dimension	T	-	A1
+ign_right	merges	T	-	
+ign_right	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_right	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_right	dimension	U	-	A1:B4
+ign_right	row	U	1	dyDescent=0.2
+ign_right	row	U	2	dyDescent=0.2
+ign_right	row	U	3	dyDescent=0.2
+ign_right	row	U	4	dyDescent=0.2
+ign_right	cell	U	A1	-|t=s|u||
+ign_right	cell	U	B1	-|t=s|from u||
+ign_right	cell	U	A2	-|t=s|u2||
+ign_right	cell	U	B2	-|t=n|6||
+ign_right	cell	U	A3	-|t=s|u3||
+ign_right	cell	U	B3	-|t=n|9||
+ign_right	cell	U	A4	-|t=s|u4||
+ign_right	cell	U	B4	-|t=n|12||
+ign_right	merges	U	-	
+ign_right_mid	result	-	-	saved
+ign_right_mid	sheets	-	order	S,T,U
+ign_right_mid	dimension	S	-	A1:Y60
+ign_right_mid	row	S	1	dyDescent=0.2
+ign_right_mid	row	S	2	dyDescent=0.2
+ign_right_mid	row	S	3	dyDescent=0.2
+ign_right_mid	row	S	4	dyDescent=0.2
+ign_right_mid	row	S	5	dyDescent=0.2
+ign_right_mid	row	S	6	dyDescent=0.2
+ign_right_mid	row	S	7	dyDescent=0.2
+ign_right_mid	row	S	8	dyDescent=0.2
+ign_right_mid	row	S	9	dyDescent=0.2
+ign_right_mid	row	S	10	dyDescent=0.2
+ign_right_mid	row	S	11	dyDescent=0.2
+ign_right_mid	row	S	12	dyDescent=0.2
+ign_right_mid	row	S	13	dyDescent=0.2
+ign_right_mid	row	S	14	dyDescent=0.2
+ign_right_mid	row	S	15	dyDescent=0.2
+ign_right_mid	row	S	16	dyDescent=0.2
+ign_right_mid	row	S	17	dyDescent=0.2
+ign_right_mid	row	S	18	dyDescent=0.2
+ign_right_mid	row	S	19	dyDescent=0.2
+ign_right_mid	row	S	20	dyDescent=0.2
+ign_right_mid	row	S	21	dyDescent=0.2
+ign_right_mid	row	S	22	dyDescent=0.2
+ign_right_mid	row	S	23	dyDescent=0.2
+ign_right_mid	row	S	24	dyDescent=0.2
+ign_right_mid	row	S	25	dyDescent=0.2
+ign_right_mid	row	S	26	dyDescent=0.2
+ign_right_mid	row	S	27	dyDescent=0.2
+ign_right_mid	row	S	28	dyDescent=0.2
+ign_right_mid	row	S	29	dyDescent=0.2
+ign_right_mid	row	S	30	dyDescent=0.2
+ign_right_mid	row	S	60	dyDescent=0.2
+ign_right_mid	cell	S	A1	-|t=n|1||
+ign_right_mid	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_right_mid	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_right_mid	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	A2	-|t=n|2||
+ign_right_mid	cell	S	E2	-|t=n|20||
+ign_right_mid	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	A3	-|t=n|3||
+ign_right_mid	cell	S	E3	-|t=n|30||
+ign_right_mid	cell	S	A4	-|t=n|4||
+ign_right_mid	cell	S	A5	-|t=n|5||
+ign_right_mid	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_right_mid	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	A6	-|t=n|6||
+ign_right_mid	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_mid	cell	S	A7	-|t=n|7||
+ign_right_mid	cell	S	A8	-|t=n|8||
+ign_right_mid	cell	S	A9	-|t=n|9||
+ign_right_mid	cell	S	A10	-|t=n|10||
+ign_right_mid	cell	S	A11	-|t=n|11||
+ign_right_mid	cell	S	A12	-|t=n|12||
+ign_right_mid	cell	S	B13	-|t=n|13||
+ign_right_mid	cell	S	A14	-|t=n|14||
+ign_right_mid	cell	S	A15	-|t=n|15||
+ign_right_mid	cell	S	A16	-|t=n|16||
+ign_right_mid	cell	S	A17	-|t=n|17||
+ign_right_mid	cell	S	A18	-|t=n|18||
+ign_right_mid	cell	S	A19	-|t=n|19||
+ign_right_mid	cell	S	A20	-|t=n|20||
+ign_right_mid	cell	S	F20	-|t=s|first||
+ign_right_mid	cell	S	G20	-|t=s|second||
+ign_right_mid	cell	S	J20	-|t=n|100||
+ign_right_mid	cell	S	K20	-|t=n|200||
+ign_right_mid	cell	S	A21	-|t=n|21||
+ign_right_mid	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+ign_right_mid	cell	S	E21	-|t=s|item 1||
+ign_right_mid	cell	S	F21	-|t=n|10||
+ign_right_mid	cell	S	G21	-|t=n|7||
+ign_right_mid	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+ign_right_mid	cell	S	K21	-|t=n|221|t=shared,si=1||
+ign_right_mid	cell	S	M21	-|t=n|121||A21+100|
+ign_right_mid	cell	S	O21	-|t=n|22||A21+1|
+ign_right_mid	cell	S	Q21	-|t=n|2||$A$1*2|
+ign_right_mid	cell	S	R21	-|t=n|105||A21*5|
+ign_right_mid	cell	S	A22	-|t=n|22||
+ign_right_mid	cell	S	B22	-|t=n|44|t=shared,si=0||
+ign_right_mid	cell	S	E22	-|t=s|item 2||
+ign_right_mid	cell	S	F22	-|t=n|20||
+ign_right_mid	cell	S	G22	-|t=n|14||
+ign_right_mid	cell	S	J22	-|t=n|122|t=shared,si=1||
+ign_right_mid	cell	S	K22	-|t=n|222|t=shared,si=1||
+ign_right_mid	cell	S	M22	-|t=n|122||A22+100|
+ign_right_mid	cell	S	O22	-|t=n|23||A22+1|
+ign_right_mid	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_right_mid	cell	S	A23	-|t=n|23||
+ign_right_mid	cell	S	B23	-|t=n|46|t=shared,si=0||
+ign_right_mid	cell	S	E23	-|t=s|item 3||
+ign_right_mid	cell	S	F23	-|t=n|30||
+ign_right_mid	cell	S	G23	-|t=n|21||
+ign_right_mid	cell	S	J23	-|t=n|123|t=shared,si=1||
+ign_right_mid	cell	S	K23	-|t=n|223|t=shared,si=1||
+ign_right_mid	cell	S	O23	-|t=n|25||A23+2|
+ign_right_mid	cell	S	Q23	-|t=n|2||$A$1*2|
+ign_right_mid	cell	S	A24	-|t=n|24||
+ign_right_mid	cell	S	B24	-|t=n|48|t=shared,si=0||
+ign_right_mid	cell	S	E24	-|t=s|item 4||
+ign_right_mid	cell	S	F24	-|t=n|40||
+ign_right_mid	cell	S	G24	-|t=n|28||
+ign_right_mid	cell	S	O24	-|t=n|25||A24+1|
+ign_right_mid	cell	S	A25	-|t=n|25||
+ign_right_mid	cell	S	B25	-|t=n|50|t=shared,si=0||
+ign_right_mid	cell	S	E25	-|t=s|item 5||
+ign_right_mid	cell	S	F25	-|t=n|50||
+ign_right_mid	cell	S	G25	-|t=n|35||
+ign_right_mid	cell	S	O25	-|t=n|26||A25+1|
+ign_right_mid	cell	S	A26	-|t=n|26||
+ign_right_mid	cell	S	B26	-|t=n|52|t=shared,si=0||
+ign_right_mid	cell	S	A27	-|t=n|27||
+ign_right_mid	cell	S	A28	-|t=n|28||
+ign_right_mid	cell	S	A29	-|t=n|29||
+ign_right_mid	cell	S	C29	-|t=n|3||
+ign_right_mid	cell	S	D29	-|t=n|4||
+ign_right_mid	cell	S	E29	-|t=n|5||
+ign_right_mid	cell	S	F29	-|t=n|6||
+ign_right_mid	cell	S	G29	-|t=n|7||
+ign_right_mid	cell	S	H29	-|t=n|8||
+ign_right_mid	cell	S	A30	-|t=n|30||
+ign_right_mid	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+ign_right_mid	cell	S	D30	-|t=n|5|t=shared,si=2||
+ign_right_mid	cell	S	E30	-|t=n|6|t=shared,si=2||
+ign_right_mid	cell	S	F30	-|t=n|7|t=shared,si=2||
+ign_right_mid	cell	S	G30	-|t=n|8|t=shared,si=2||
+ign_right_mid	cell	S	H30	-|t=n|9|t=shared,si=2||
+ign_right_mid	cell	S	X60	-|t=n|1||
+ign_right_mid	cell	S	Y60	-|t=n|2||
+ign_right_mid	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_right_mid	ignored	S	1	B13 C16:D18 A12 A14|numberStoredAsText
+ign_right_mid	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+ign_right_mid	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_right_mid	dimension	T	-	A1
+ign_right_mid	merges	T	-	
+ign_right_mid	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_right_mid	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_right_mid	dimension	U	-	A1:B4
+ign_right_mid	row	U	1	dyDescent=0.2
+ign_right_mid	row	U	2	dyDescent=0.2
+ign_right_mid	row	U	3	dyDescent=0.2
+ign_right_mid	row	U	4	dyDescent=0.2
+ign_right_mid	cell	U	A1	-|t=s|u||
+ign_right_mid	cell	U	B1	-|t=s|from u||
+ign_right_mid	cell	U	A2	-|t=s|u2||
+ign_right_mid	cell	U	B2	-|t=n|6||
+ign_right_mid	cell	U	A3	-|t=s|u3||
+ign_right_mid	cell	U	B3	-|t=n|9||
+ign_right_mid	cell	U	A4	-|t=s|u4||
+ign_right_mid	cell	U	B4	-|t=n|12||
+ign_right_mid	merges	U	-	
+ign_down_2d	result	-	-	saved
+ign_down_2d	sheets	-	order	S,T,U
+ign_down_2d	dimension	S	-	A1:Y61
+ign_down_2d	row	S	1	dyDescent=0.2
+ign_down_2d	row	S	2	dyDescent=0.2
+ign_down_2d	row	S	3	dyDescent=0.2
+ign_down_2d	row	S	4	dyDescent=0.2
+ign_down_2d	row	S	5	dyDescent=0.2
+ign_down_2d	row	S	6	dyDescent=0.2
+ign_down_2d	row	S	7	dyDescent=0.2
+ign_down_2d	row	S	8	dyDescent=0.2
+ign_down_2d	row	S	9	dyDescent=0.2
+ign_down_2d	row	S	10	dyDescent=0.2
+ign_down_2d	row	S	11	dyDescent=0.2
+ign_down_2d	row	S	12	dyDescent=0.2
+ign_down_2d	row	S	13	dyDescent=0.2
+ign_down_2d	row	S	14	dyDescent=0.2
+ign_down_2d	row	S	15	dyDescent=0.2
+ign_down_2d	row	S	16	dyDescent=0.2
+ign_down_2d	row	S	18	dyDescent=0.2
+ign_down_2d	row	S	19	dyDescent=0.2
+ign_down_2d	row	S	20	dyDescent=0.2
+ign_down_2d	row	S	21	dyDescent=0.2
+ign_down_2d	row	S	22	dyDescent=0.2
+ign_down_2d	row	S	23	dyDescent=0.2
+ign_down_2d	row	S	24	dyDescent=0.2
+ign_down_2d	row	S	25	dyDescent=0.2
+ign_down_2d	row	S	26	dyDescent=0.2
+ign_down_2d	row	S	27	dyDescent=0.2
+ign_down_2d	row	S	28	dyDescent=0.2
+ign_down_2d	row	S	29	dyDescent=0.2
+ign_down_2d	row	S	30	dyDescent=0.2
+ign_down_2d	row	S	31	dyDescent=0.2
+ign_down_2d	row	S	61	dyDescent=0.2
+ign_down_2d	cell	S	A1	-|t=n|1||
+ign_down_2d	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_down_2d	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_down_2d	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	A2	-|t=n|2||
+ign_down_2d	cell	S	E2	-|t=n|20||
+ign_down_2d	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	A3	-|t=n|3||
+ign_down_2d	cell	S	E3	-|t=n|30||
+ign_down_2d	cell	S	A4	-|t=n|4||
+ign_down_2d	cell	S	A5	-|t=n|5||
+ign_down_2d	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_down_2d	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	A6	-|t=n|6||
+ign_down_2d	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_down_2d	cell	S	A7	-|t=n|7||
+ign_down_2d	cell	S	A8	-|t=n|8||
+ign_down_2d	cell	S	A9	-|t=n|9||
+ign_down_2d	cell	S	A10	-|t=n|10||
+ign_down_2d	cell	S	A11	-|t=n|11||
+ign_down_2d	cell	S	A12	-|t=n|12||
+ign_down_2d	cell	S	A13	-|t=n|13||
+ign_down_2d	cell	S	A14	-|t=n|14||
+ign_down_2d	cell	S	A15	-|t=n|15||
+ign_down_2d	cell	S	A16	-|t=n|16||
+ign_down_2d	cell	S	A18	-|t=n|17||
+ign_down_2d	cell	S	A19	-|t=n|18||
+ign_down_2d	cell	S	A20	-|t=n|19||
+ign_down_2d	cell	S	A21	-|t=n|20||
+ign_down_2d	cell	S	F21	-|t=s|first||
+ign_down_2d	cell	S	G21	-|t=s|second||
+ign_down_2d	cell	S	J21	-|t=n|100||
+ign_down_2d	cell	S	K21	-|t=n|200||
+ign_down_2d	cell	S	A22	-|t=n|21||
+ign_down_2d	cell	S	B22	-|t=n|42|t=shared,ref=B22:B27,si=0|A22*2|
+ign_down_2d	cell	S	E22	-|t=s|item 1||
+ign_down_2d	cell	S	F22	-|t=n|10||
+ign_down_2d	cell	S	G22	-|t=n|7||
+ign_down_2d	cell	S	J22	-|t=n|121|t=shared,ref=J22:K24,si=1|$A22+J$21|
+ign_down_2d	cell	S	K22	-|t=n|221|t=shared,si=1||
+ign_down_2d	cell	S	M22	-|t=n|121||A22+100|
+ign_down_2d	cell	S	O22	-|t=n|22||A22+1|
+ign_down_2d	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_down_2d	cell	S	R22	-|t=n|105||A22*5|
+ign_down_2d	cell	S	A23	-|t=n|22||
+ign_down_2d	cell	S	B23	-|t=n|44|t=shared,si=0||
+ign_down_2d	cell	S	E23	-|t=s|item 2||
+ign_down_2d	cell	S	F23	-|t=n|20||
+ign_down_2d	cell	S	G23	-|t=n|14||
+ign_down_2d	cell	S	J23	-|t=n|122|t=shared,si=1||
+ign_down_2d	cell	S	K23	-|t=n|222|t=shared,si=1||
+ign_down_2d	cell	S	M23	-|t=n|122||A23+100|
+ign_down_2d	cell	S	O23	-|t=n|23||A23+1|
+ign_down_2d	cell	S	Q23	-|t=n|2||$A$1*2|
+ign_down_2d	cell	S	A24	-|t=n|23||
+ign_down_2d	cell	S	B24	-|t=n|46|t=shared,si=0||
+ign_down_2d	cell	S	E24	-|t=s|item 3||
+ign_down_2d	cell	S	F24	-|t=n|30||
+ign_down_2d	cell	S	G24	-|t=n|21||
+ign_down_2d	cell	S	J24	-|t=n|123|t=shared,si=1||
+ign_down_2d	cell	S	K24	-|t=n|223|t=shared,si=1||
+ign_down_2d	cell	S	O24	-|t=n|25||A24+2|
+ign_down_2d	cell	S	Q24	-|t=n|2||$A$1*2|
+ign_down_2d	cell	S	A25	-|t=n|24||
+ign_down_2d	cell	S	B25	-|t=n|48|t=shared,si=0||
+ign_down_2d	cell	S	E25	-|t=s|item 4||
+ign_down_2d	cell	S	F25	-|t=n|40||
+ign_down_2d	cell	S	G25	-|t=n|28||
+ign_down_2d	cell	S	O25	-|t=n|25||A25+1|
+ign_down_2d	cell	S	A26	-|t=n|25||
+ign_down_2d	cell	S	B26	-|t=n|50|t=shared,si=0||
+ign_down_2d	cell	S	E26	-|t=s|item 5||
+ign_down_2d	cell	S	F26	-|t=n|50||
+ign_down_2d	cell	S	G26	-|t=n|35||
+ign_down_2d	cell	S	O26	-|t=n|26||A26+1|
+ign_down_2d	cell	S	A27	-|t=n|26||
+ign_down_2d	cell	S	B27	-|t=n|52|t=shared,si=0||
+ign_down_2d	cell	S	A28	-|t=n|27||
+ign_down_2d	cell	S	A29	-|t=n|28||
+ign_down_2d	cell	S	A30	-|t=n|29||
+ign_down_2d	cell	S	C30	-|t=n|3||
+ign_down_2d	cell	S	D30	-|t=n|4||
+ign_down_2d	cell	S	E30	-|t=n|5||
+ign_down_2d	cell	S	F30	-|t=n|6||
+ign_down_2d	cell	S	G30	-|t=n|7||
+ign_down_2d	cell	S	H30	-|t=n|8||
+ign_down_2d	cell	S	A31	-|t=n|30||
+ign_down_2d	cell	S	C31	-|t=n|4|t=shared,ref=C31:H31,si=2|C30+1|
+ign_down_2d	cell	S	D31	-|t=n|5|t=shared,si=2||
+ign_down_2d	cell	S	E31	-|t=n|6|t=shared,si=2||
+ign_down_2d	cell	S	F31	-|t=n|7|t=shared,si=2||
+ign_down_2d	cell	S	G31	-|t=n|8|t=shared,si=2||
+ign_down_2d	cell	S	H31	-|t=n|9|t=shared,si=2||
+ign_down_2d	cell	S	X61	-|t=n|1||
+ign_down_2d	cell	S	Y61	-|t=n|2||
+ign_down_2d	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_down_2d	ignored	S	1	A12:A14 C18:D19 C16:D16|numberStoredAsText
+ign_down_2d	series	S	1.1	tx:strRef=S!$F$21[first] cat:strRef=S!$E$22:$E$26[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$22:$F$26[10,20,30,40,50]
+ign_down_2d	series	S	1.2	tx:strRef=S!$G$21[second] cat:strRef=S!$E$22:$E$26[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$22:$G$26[7,14,21,28,35]
+ign_down_2d	dimension	T	-	A1
+ign_down_2d	merges	T	-	
+ign_down_2d	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_down_2d	series	T	1.2	tx:strRef=S!$G$21[second] cat:strRef=S!$E$22:$E$26[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$22:$G$26[7,14,21,28,35]
+ign_down_2d	dimension	U	-	A1:B4
+ign_down_2d	row	U	1	dyDescent=0.2
+ign_down_2d	row	U	2	dyDescent=0.2
+ign_down_2d	row	U	3	dyDescent=0.2
+ign_down_2d	row	U	4	dyDescent=0.2
+ign_down_2d	cell	U	A1	-|t=s|u||
+ign_down_2d	cell	U	B1	-|t=s|from u||
+ign_down_2d	cell	U	A2	-|t=s|u2||
+ign_down_2d	cell	U	B2	-|t=n|6||
+ign_down_2d	cell	U	A3	-|t=s|u3||
+ign_down_2d	cell	U	B3	-|t=n|9||
+ign_down_2d	cell	U	A4	-|t=s|u4||
+ign_down_2d	cell	U	B4	-|t=n|12||
+ign_down_2d	merges	U	-	
+ign_right_2d	result	-	-	saved
+ign_right_2d	sheets	-	order	S,T,U
+ign_right_2d	dimension	S	-	A1:Z60
+ign_right_2d	row	S	1	dyDescent=0.2
+ign_right_2d	row	S	2	dyDescent=0.2
+ign_right_2d	row	S	3	dyDescent=0.2
+ign_right_2d	row	S	4	dyDescent=0.2
+ign_right_2d	row	S	5	dyDescent=0.2
+ign_right_2d	row	S	6	dyDescent=0.2
+ign_right_2d	row	S	7	dyDescent=0.2
+ign_right_2d	row	S	8	dyDescent=0.2
+ign_right_2d	row	S	9	dyDescent=0.2
+ign_right_2d	row	S	10	dyDescent=0.2
+ign_right_2d	row	S	11	dyDescent=0.2
+ign_right_2d	row	S	12	dyDescent=0.2
+ign_right_2d	row	S	13	dyDescent=0.2
+ign_right_2d	row	S	14	dyDescent=0.2
+ign_right_2d	row	S	15	dyDescent=0.2
+ign_right_2d	row	S	16	dyDescent=0.2
+ign_right_2d	row	S	17	dyDescent=0.2
+ign_right_2d	row	S	18	dyDescent=0.2
+ign_right_2d	row	S	19	dyDescent=0.2
+ign_right_2d	row	S	20	dyDescent=0.2
+ign_right_2d	row	S	21	dyDescent=0.2
+ign_right_2d	row	S	22	dyDescent=0.2
+ign_right_2d	row	S	23	dyDescent=0.2
+ign_right_2d	row	S	24	dyDescent=0.2
+ign_right_2d	row	S	25	dyDescent=0.2
+ign_right_2d	row	S	26	dyDescent=0.2
+ign_right_2d	row	S	27	dyDescent=0.2
+ign_right_2d	row	S	28	dyDescent=0.2
+ign_right_2d	row	S	29	dyDescent=0.2
+ign_right_2d	row	S	30	dyDescent=0.2
+ign_right_2d	row	S	60	dyDescent=0.2
+ign_right_2d	cell	S	A1	-|t=n|1||
+ign_right_2d	cell	S	F1	-|t=n|10|t=array,ref=F1:F3|A1:A3*10|
+ign_right_2d	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_right_2d	cell	S	J1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	A2	-|t=n|2||
+ign_right_2d	cell	S	F2	-|t=n|20||
+ign_right_2d	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	J2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	A3	-|t=n|3||
+ign_right_2d	cell	S	F3	-|t=n|30||
+ign_right_2d	cell	S	A4	-|t=n|4||
+ign_right_2d	cell	S	A5	-|t=n|5||
+ign_right_2d	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	O5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_right_2d	cell	S	R5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	A6	-|t=n|6||
+ign_right_2d	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	O6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	R6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_right_2d	cell	S	A7	-|t=n|7||
+ign_right_2d	cell	S	A8	-|t=n|8||
+ign_right_2d	cell	S	A9	-|t=n|9||
+ign_right_2d	cell	S	A10	-|t=n|10||
+ign_right_2d	cell	S	A11	-|t=n|11||
+ign_right_2d	cell	S	A12	-|t=n|12||
+ign_right_2d	cell	S	A13	-|t=n|13||
+ign_right_2d	cell	S	A14	-|t=n|14||
+ign_right_2d	cell	S	A15	-|t=n|15||
+ign_right_2d	cell	S	A16	-|t=n|16||
+ign_right_2d	cell	S	A17	-|t=n|17||
+ign_right_2d	cell	S	A18	-|t=n|18||
+ign_right_2d	cell	S	A19	-|t=n|19||
+ign_right_2d	cell	S	A20	-|t=n|20||
+ign_right_2d	cell	S	G20	-|t=s|first||
+ign_right_2d	cell	S	H20	-|t=s|second||
+ign_right_2d	cell	S	K20	-|t=n|100||
+ign_right_2d	cell	S	L20	-|t=n|200||
+ign_right_2d	cell	S	A21	-|t=n|21||
+ign_right_2d	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+ign_right_2d	cell	S	F21	-|t=s|item 1||
+ign_right_2d	cell	S	G21	-|t=n|10||
+ign_right_2d	cell	S	H21	-|t=n|7||
+ign_right_2d	cell	S	K21	-|t=n|121|t=shared,ref=K21:L23,si=1|$A21+K$20|
+ign_right_2d	cell	S	L21	-|t=n|221|t=shared,si=1||
+ign_right_2d	cell	S	N21	-|t=n|121||A21+100|
+ign_right_2d	cell	S	P21	-|t=n|22||A21+1|
+ign_right_2d	cell	S	R21	-|t=n|2||$A$1*2|
+ign_right_2d	cell	S	S21	-|t=n|105||A21*5|
+ign_right_2d	cell	S	A22	-|t=n|22||
+ign_right_2d	cell	S	B22	-|t=n|44|t=shared,si=0||
+ign_right_2d	cell	S	F22	-|t=s|item 2||
+ign_right_2d	cell	S	G22	-|t=n|20||
+ign_right_2d	cell	S	H22	-|t=n|14||
+ign_right_2d	cell	S	K22	-|t=n|122|t=shared,si=1||
+ign_right_2d	cell	S	L22	-|t=n|222|t=shared,si=1||
+ign_right_2d	cell	S	N22	-|t=n|122||A22+100|
+ign_right_2d	cell	S	P22	-|t=n|23||A22+1|
+ign_right_2d	cell	S	R22	-|t=n|2||$A$1*2|
+ign_right_2d	cell	S	A23	-|t=n|23||
+ign_right_2d	cell	S	B23	-|t=n|46|t=shared,si=0||
+ign_right_2d	cell	S	F23	-|t=s|item 3||
+ign_right_2d	cell	S	G23	-|t=n|30||
+ign_right_2d	cell	S	H23	-|t=n|21||
+ign_right_2d	cell	S	K23	-|t=n|123|t=shared,si=1||
+ign_right_2d	cell	S	L23	-|t=n|223|t=shared,si=1||
+ign_right_2d	cell	S	P23	-|t=n|25||A23+2|
+ign_right_2d	cell	S	R23	-|t=n|2||$A$1*2|
+ign_right_2d	cell	S	A24	-|t=n|24||
+ign_right_2d	cell	S	B24	-|t=n|48|t=shared,si=0||
+ign_right_2d	cell	S	F24	-|t=s|item 4||
+ign_right_2d	cell	S	G24	-|t=n|40||
+ign_right_2d	cell	S	H24	-|t=n|28||
+ign_right_2d	cell	S	P24	-|t=n|25||A24+1|
+ign_right_2d	cell	S	A25	-|t=n|25||
+ign_right_2d	cell	S	B25	-|t=n|50|t=shared,si=0||
+ign_right_2d	cell	S	F25	-|t=s|item 5||
+ign_right_2d	cell	S	G25	-|t=n|50||
+ign_right_2d	cell	S	H25	-|t=n|35||
+ign_right_2d	cell	S	P25	-|t=n|26||A25+1|
+ign_right_2d	cell	S	A26	-|t=n|26||
+ign_right_2d	cell	S	B26	-|t=n|52|t=shared,si=0||
+ign_right_2d	cell	S	A27	-|t=n|27||
+ign_right_2d	cell	S	A28	-|t=n|28||
+ign_right_2d	cell	S	A29	-|t=n|29||
+ign_right_2d	cell	S	C29	-|t=n|3||
+ign_right_2d	cell	S	E29	-|t=n|4||
+ign_right_2d	cell	S	F29	-|t=n|5||
+ign_right_2d	cell	S	G29	-|t=n|6||
+ign_right_2d	cell	S	H29	-|t=n|7||
+ign_right_2d	cell	S	I29	-|t=n|8||
+ign_right_2d	cell	S	A30	-|t=n|30||
+ign_right_2d	cell	S	C30	-|t=n|4|t=shared,ref=C30:I30,si=2|C29+1|
+ign_right_2d	cell	S	E30	-|t=n|5|t=shared,si=2||
+ign_right_2d	cell	S	F30	-|t=n|6|t=shared,si=2||
+ign_right_2d	cell	S	G30	-|t=n|7|t=shared,si=2||
+ign_right_2d	cell	S	H30	-|t=n|8|t=shared,si=2||
+ign_right_2d	cell	S	I30	-|t=n|9|t=shared,si=2||
+ign_right_2d	cell	S	Y60	-|t=n|1||
+ign_right_2d	cell	S	Z60	-|t=n|2||
+ign_right_2d	merges	S	-	N5:O6 I1:J2 Q5:R6
+ign_right_2d	ignored	S	1	A12:A14 E16:E18 C16:C18|numberStoredAsText
+ign_right_2d	series	S	1.1	tx:strRef=S!$G$20[first] cat:strRef=S!$F$21:$F$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[10,20,30,40,50]
+ign_right_2d	series	S	1.2	tx:strRef=S!$H$20[second] cat:strRef=S!$F$21:$F$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$H$21:$H$25[7,14,21,28,35]
+ign_right_2d	dimension	T	-	A1
+ign_right_2d	merges	T	-	
+ign_right_2d	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_right_2d	series	T	1.2	tx:strRef=S!$H$20[second] cat:strRef=S!$F$21:$F$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$H$21:$H$25[7,14,21,28,35]
+ign_right_2d	dimension	U	-	A1:B4
+ign_right_2d	row	U	1	dyDescent=0.2
+ign_right_2d	row	U	2	dyDescent=0.2
+ign_right_2d	row	U	3	dyDescent=0.2
+ign_right_2d	row	U	4	dyDescent=0.2
+ign_right_2d	cell	U	A1	-|t=s|u||
+ign_right_2d	cell	U	B1	-|t=s|from u||
+ign_right_2d	cell	U	A2	-|t=s|u2||
+ign_right_2d	cell	U	B2	-|t=n|6||
+ign_right_2d	cell	U	A3	-|t=s|u3||
+ign_right_2d	cell	U	B3	-|t=n|9||
+ign_right_2d	cell	U	A4	-|t=s|u4||
+ign_right_2d	cell	U	B4	-|t=n|12||
+ign_right_2d	merges	U	-	
+ign_up_mid	result	-	-	saved
+ign_up_mid	sheets	-	order	S,T,U
+ign_up_mid	dimension	S	-	A1:Y60
+ign_up_mid	row	S	1	dyDescent=0.2
+ign_up_mid	row	S	2	dyDescent=0.2
+ign_up_mid	row	S	3	dyDescent=0.2
+ign_up_mid	row	S	4	dyDescent=0.2
+ign_up_mid	row	S	5	dyDescent=0.2
+ign_up_mid	row	S	6	dyDescent=0.2
+ign_up_mid	row	S	7	dyDescent=0.2
+ign_up_mid	row	S	8	dyDescent=0.2
+ign_up_mid	row	S	9	dyDescent=0.2
+ign_up_mid	row	S	10	dyDescent=0.2
+ign_up_mid	row	S	11	dyDescent=0.2
+ign_up_mid	row	S	12	dyDescent=0.2
+ign_up_mid	row	S	13	dyDescent=0.2
+ign_up_mid	row	S	14	dyDescent=0.2
+ign_up_mid	row	S	15	dyDescent=0.2
+ign_up_mid	row	S	16	dyDescent=0.2
+ign_up_mid	row	S	17	dyDescent=0.2
+ign_up_mid	row	S	18	dyDescent=0.2
+ign_up_mid	row	S	19	dyDescent=0.2
+ign_up_mid	row	S	20	dyDescent=0.2
+ign_up_mid	row	S	21	dyDescent=0.2
+ign_up_mid	row	S	22	dyDescent=0.2
+ign_up_mid	row	S	23	dyDescent=0.2
+ign_up_mid	row	S	24	dyDescent=0.2
+ign_up_mid	row	S	25	dyDescent=0.2
+ign_up_mid	row	S	26	dyDescent=0.2
+ign_up_mid	row	S	27	dyDescent=0.2
+ign_up_mid	row	S	28	dyDescent=0.2
+ign_up_mid	row	S	29	dyDescent=0.2
+ign_up_mid	row	S	30	dyDescent=0.2
+ign_up_mid	row	S	60	dyDescent=0.2
+ign_up_mid	cell	S	A1	-|t=n|1||
+ign_up_mid	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_up_mid	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_up_mid	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	A2	-|t=n|2||
+ign_up_mid	cell	S	E2	-|t=n|20||
+ign_up_mid	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	A3	-|t=n|3||
+ign_up_mid	cell	S	E3	-|t=n|30||
+ign_up_mid	cell	S	A4	-|t=n|4||
+ign_up_mid	cell	S	A5	-|t=n|5||
+ign_up_mid	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_up_mid	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	A6	-|t=n|6||
+ign_up_mid	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_mid	cell	S	A7	-|t=n|7||
+ign_up_mid	cell	S	A8	-|t=n|8||
+ign_up_mid	cell	S	A9	-|t=n|9||
+ign_up_mid	cell	S	A10	-|t=n|10||
+ign_up_mid	cell	S	A11	-|t=n|11||
+ign_up_mid	cell	S	A12	-|t=n|12||
+ign_up_mid	cell	S	A13	-|t=n|14||
+ign_up_mid	cell	S	A14	-|t=n|15||
+ign_up_mid	cell	S	A15	-|t=n|16||
+ign_up_mid	cell	S	A16	-|t=n|17||
+ign_up_mid	cell	S	A17	-|t=n|18||
+ign_up_mid	cell	S	A18	-|t=n|19||
+ign_up_mid	cell	S	A19	-|t=n|20||
+ign_up_mid	cell	S	A20	-|t=n|21||
+ign_up_mid	cell	S	F20	-|t=s|first||
+ign_up_mid	cell	S	G20	-|t=s|second||
+ign_up_mid	cell	S	J20	-|t=n|100||
+ign_up_mid	cell	S	K20	-|t=n|200||
+ign_up_mid	cell	S	A21	-|t=n|22||
+ign_up_mid	cell	S	B21	-|t=n|42||A20*2|
+ign_up_mid	cell	S	E21	-|t=s|item 1||
+ign_up_mid	cell	S	F21	-|t=n|10||
+ign_up_mid	cell	S	G21	-|t=n|7||
+ign_up_mid	cell	S	J21	-|t=n|121||$A20+J$20|
+ign_up_mid	cell	S	K21	-|t=n|221||$A20+K$20|
+ign_up_mid	cell	S	M21	-|t=n|121||A20+100|
+ign_up_mid	cell	S	O21	-|t=n|22||A20+1|
+ign_up_mid	cell	S	Q21	-|t=n|2||$A$1*2|
+ign_up_mid	cell	S	R21	-|t=n|105||A20*5|
+ign_up_mid	cell	S	A22	-|t=n|23||
+ign_up_mid	cell	S	B22	-|t=n|44||A21*2|
+ign_up_mid	cell	S	E22	-|t=s|item 2||
+ign_up_mid	cell	S	F22	-|t=n|20||
+ign_up_mid	cell	S	G22	-|t=n|14||
+ign_up_mid	cell	S	J22	-|t=n|122||$A21+J$20|
+ign_up_mid	cell	S	K22	-|t=n|222||$A21+K$20|
+ign_up_mid	cell	S	M22	-|t=n|122||A21+100|
+ign_up_mid	cell	S	O22	-|t=n|23||A21+1|
+ign_up_mid	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_up_mid	cell	S	A23	-|t=n|24||
+ign_up_mid	cell	S	B23	-|t=n|46||A22*2|
+ign_up_mid	cell	S	E23	-|t=s|item 3||
+ign_up_mid	cell	S	F23	-|t=n|30||
+ign_up_mid	cell	S	G23	-|t=n|21||
+ign_up_mid	cell	S	J23	-|t=n|123||$A22+J$20|
+ign_up_mid	cell	S	K23	-|t=n|223||$A22+K$20|
+ign_up_mid	cell	S	O23	-|t=n|25||A22+2|
+ign_up_mid	cell	S	Q23	-|t=n|2||$A$1*2|
+ign_up_mid	cell	S	A24	-|t=n|25||
+ign_up_mid	cell	S	B24	-|t=n|48||A23*2|
+ign_up_mid	cell	S	E24	-|t=s|item 4||
+ign_up_mid	cell	S	F24	-|t=n|40||
+ign_up_mid	cell	S	G24	-|t=n|28||
+ign_up_mid	cell	S	O24	-|t=n|25||A23+1|
+ign_up_mid	cell	S	A25	-|t=n|26||
+ign_up_mid	cell	S	B25	-|t=n|50||A24*2|
+ign_up_mid	cell	S	E25	-|t=s|item 5||
+ign_up_mid	cell	S	F25	-|t=n|50||
+ign_up_mid	cell	S	G25	-|t=n|35||
+ign_up_mid	cell	S	O25	-|t=n|26||A24+1|
+ign_up_mid	cell	S	A26	-|t=n|27||
+ign_up_mid	cell	S	B26	-|t=n|52||A25*2|
+ign_up_mid	cell	S	A27	-|t=n|28||
+ign_up_mid	cell	S	A28	-|t=n|29||
+ign_up_mid	cell	S	A29	-|t=n|30||
+ign_up_mid	cell	S	C29	-|t=n|3||
+ign_up_mid	cell	S	D29	-|t=n|4||
+ign_up_mid	cell	S	E29	-|t=n|5||
+ign_up_mid	cell	S	F29	-|t=n|6||
+ign_up_mid	cell	S	G29	-|t=n|7||
+ign_up_mid	cell	S	H29	-|t=n|8||
+ign_up_mid	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=0|C29+1|
+ign_up_mid	cell	S	D30	-|t=n|5|t=shared,si=0||
+ign_up_mid	cell	S	E30	-|t=n|6|t=shared,si=0||
+ign_up_mid	cell	S	F30	-|t=n|7|t=shared,si=0||
+ign_up_mid	cell	S	G30	-|t=n|8|t=shared,si=0||
+ign_up_mid	cell	S	H30	-|t=n|9|t=shared,si=0||
+ign_up_mid	cell	S	X60	-|t=n|1||
+ign_up_mid	cell	S	Y60	-|t=n|2||
+ign_up_mid	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_up_mid	ignored	S	1	A12 C16:D18 A13|numberStoredAsText
+ign_up_mid	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+ign_up_mid	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_up_mid	dimension	T	-	A1
+ign_up_mid	merges	T	-	
+ign_up_mid	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_up_mid	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_up_mid	dimension	U	-	A1:B4
+ign_up_mid	row	U	1	dyDescent=0.2
+ign_up_mid	row	U	2	dyDescent=0.2
+ign_up_mid	row	U	3	dyDescent=0.2
+ign_up_mid	row	U	4	dyDescent=0.2
+ign_up_mid	cell	U	A1	-|t=s|u||
+ign_up_mid	cell	U	B1	-|t=s|from u||
+ign_up_mid	cell	U	A2	-|t=s|u2||
+ign_up_mid	cell	U	B2	-|t=n|6||
+ign_up_mid	cell	U	A3	-|t=s|u3||
+ign_up_mid	cell	U	B3	-|t=n|9||
+ign_up_mid	cell	U	A4	-|t=s|u4||
+ign_up_mid	cell	U	B4	-|t=n|12||
+ign_up_mid	merges	U	-	
+ign_up_rows	result	-	-	saved
+ign_up_rows	sheets	-	order	S,T,U
+ign_up_rows	dimension	S	-	A1:Y59
+ign_up_rows	row	S	1	dyDescent=0.2
+ign_up_rows	row	S	2	dyDescent=0.2
+ign_up_rows	row	S	3	dyDescent=0.2
+ign_up_rows	row	S	4	dyDescent=0.2
+ign_up_rows	row	S	5	dyDescent=0.2
+ign_up_rows	row	S	6	dyDescent=0.2
+ign_up_rows	row	S	7	dyDescent=0.2
+ign_up_rows	row	S	8	dyDescent=0.2
+ign_up_rows	row	S	9	dyDescent=0.2
+ign_up_rows	row	S	10	dyDescent=0.2
+ign_up_rows	row	S	11	dyDescent=0.2
+ign_up_rows	row	S	12	dyDescent=0.2
+ign_up_rows	row	S	13	dyDescent=0.2
+ign_up_rows	row	S	14	dyDescent=0.2
+ign_up_rows	row	S	15	dyDescent=0.2
+ign_up_rows	row	S	16	dyDescent=0.2
+ign_up_rows	row	S	17	dyDescent=0.2
+ign_up_rows	row	S	18	dyDescent=0.2
+ign_up_rows	row	S	19	dyDescent=0.2
+ign_up_rows	row	S	20	dyDescent=0.2
+ign_up_rows	row	S	21	dyDescent=0.2
+ign_up_rows	row	S	22	dyDescent=0.2
+ign_up_rows	row	S	23	dyDescent=0.2
+ign_up_rows	row	S	24	dyDescent=0.2
+ign_up_rows	row	S	25	dyDescent=0.2
+ign_up_rows	row	S	26	dyDescent=0.2
+ign_up_rows	row	S	27	dyDescent=0.2
+ign_up_rows	row	S	28	dyDescent=0.2
+ign_up_rows	row	S	29	dyDescent=0.2
+ign_up_rows	row	S	59	dyDescent=0.2
+ign_up_rows	cell	S	A1	-|t=n|1||
+ign_up_rows	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_up_rows	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_up_rows	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	A2	-|t=n|2||
+ign_up_rows	cell	S	E2	-|t=n|20||
+ign_up_rows	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	A3	-|t=n|3||
+ign_up_rows	cell	S	E3	-|t=n|30||
+ign_up_rows	cell	S	A4	-|t=n|4||
+ign_up_rows	cell	S	A5	-|t=n|5||
+ign_up_rows	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_up_rows	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	A6	-|t=n|6||
+ign_up_rows	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_up_rows	cell	S	A7	-|t=n|7||
+ign_up_rows	cell	S	A8	-|t=n|8||
+ign_up_rows	cell	S	A9	-|t=n|9||
+ign_up_rows	cell	S	A10	-|t=n|10||
+ign_up_rows	cell	S	A11	-|t=n|11||
+ign_up_rows	cell	S	A12	-|t=n|12||
+ign_up_rows	cell	S	A13	-|t=n|13||
+ign_up_rows	cell	S	A14	-|t=n|14||
+ign_up_rows	cell	S	A15	-|t=n|15||
+ign_up_rows	cell	S	A16	-|t=n|16||
+ign_up_rows	cell	S	A17	-|t=n|18||
+ign_up_rows	cell	S	A18	-|t=n|19||
+ign_up_rows	cell	S	A19	-|t=n|20||
+ign_up_rows	cell	S	F19	-|t=s|first||
+ign_up_rows	cell	S	G19	-|t=s|second||
+ign_up_rows	cell	S	J19	-|t=n|100||
+ign_up_rows	cell	S	K19	-|t=n|200||
+ign_up_rows	cell	S	A20	-|t=n|21||
+ign_up_rows	cell	S	B20	-|t=n|42|t=shared,ref=B20:B25,si=0|A20*2|
+ign_up_rows	cell	S	E20	-|t=s|item 1||
+ign_up_rows	cell	S	F20	-|t=n|10||
+ign_up_rows	cell	S	G20	-|t=n|7||
+ign_up_rows	cell	S	J20	-|t=n|121|t=shared,ref=J20:K22,si=1|$A20+J$19|
+ign_up_rows	cell	S	K20	-|t=n|221|t=shared,si=1||
+ign_up_rows	cell	S	M20	-|t=n|121||A20+100|
+ign_up_rows	cell	S	O20	-|t=n|22||A20+1|
+ign_up_rows	cell	S	Q20	-|t=n|2||$A$1*2|
+ign_up_rows	cell	S	R20	-|t=n|105||A20*5|
+ign_up_rows	cell	S	A21	-|t=n|22||
+ign_up_rows	cell	S	B21	-|t=n|44|t=shared,si=0||
+ign_up_rows	cell	S	E21	-|t=s|item 2||
+ign_up_rows	cell	S	F21	-|t=n|20||
+ign_up_rows	cell	S	G21	-|t=n|14||
+ign_up_rows	cell	S	J21	-|t=n|122|t=shared,si=1||
+ign_up_rows	cell	S	K21	-|t=n|222|t=shared,si=1||
+ign_up_rows	cell	S	M21	-|t=n|122||A21+100|
+ign_up_rows	cell	S	O21	-|t=n|23||A21+1|
+ign_up_rows	cell	S	Q21	-|t=n|2||$A$1*2|
+ign_up_rows	cell	S	A22	-|t=n|23||
+ign_up_rows	cell	S	B22	-|t=n|46|t=shared,si=0||
+ign_up_rows	cell	S	E22	-|t=s|item 3||
+ign_up_rows	cell	S	F22	-|t=n|30||
+ign_up_rows	cell	S	G22	-|t=n|21||
+ign_up_rows	cell	S	J22	-|t=n|123|t=shared,si=1||
+ign_up_rows	cell	S	K22	-|t=n|223|t=shared,si=1||
+ign_up_rows	cell	S	O22	-|t=n|25||A22+2|
+ign_up_rows	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_up_rows	cell	S	A23	-|t=n|24||
+ign_up_rows	cell	S	B23	-|t=n|48|t=shared,si=0||
+ign_up_rows	cell	S	E23	-|t=s|item 4||
+ign_up_rows	cell	S	F23	-|t=n|40||
+ign_up_rows	cell	S	G23	-|t=n|28||
+ign_up_rows	cell	S	O23	-|t=n|25||A23+1|
+ign_up_rows	cell	S	A24	-|t=n|25||
+ign_up_rows	cell	S	B24	-|t=n|50|t=shared,si=0||
+ign_up_rows	cell	S	E24	-|t=s|item 5||
+ign_up_rows	cell	S	F24	-|t=n|50||
+ign_up_rows	cell	S	G24	-|t=n|35||
+ign_up_rows	cell	S	O24	-|t=n|26||A24+1|
+ign_up_rows	cell	S	A25	-|t=n|26||
+ign_up_rows	cell	S	B25	-|t=n|52|t=shared,si=0||
+ign_up_rows	cell	S	A26	-|t=n|27||
+ign_up_rows	cell	S	A27	-|t=n|28||
+ign_up_rows	cell	S	A28	-|t=n|29||
+ign_up_rows	cell	S	C28	-|t=n|3||
+ign_up_rows	cell	S	D28	-|t=n|4||
+ign_up_rows	cell	S	E28	-|t=n|5||
+ign_up_rows	cell	S	F28	-|t=n|6||
+ign_up_rows	cell	S	G28	-|t=n|7||
+ign_up_rows	cell	S	H28	-|t=n|8||
+ign_up_rows	cell	S	A29	-|t=n|30||
+ign_up_rows	cell	S	C29	-|t=n|4|t=shared,ref=C29:H29,si=2|C28+1|
+ign_up_rows	cell	S	D29	-|t=n|5|t=shared,si=2||
+ign_up_rows	cell	S	E29	-|t=n|6|t=shared,si=2||
+ign_up_rows	cell	S	F29	-|t=n|7|t=shared,si=2||
+ign_up_rows	cell	S	G29	-|t=n|8|t=shared,si=2||
+ign_up_rows	cell	S	H29	-|t=n|9|t=shared,si=2||
+ign_up_rows	cell	S	X59	-|t=n|1||
+ign_up_rows	cell	S	Y59	-|t=n|2||
+ign_up_rows	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_up_rows	ignored	S	1	A12:A14 C16:D16 C17:D17|numberStoredAsText
+ign_up_rows	series	S	1.1	tx:strRef=S!$F$19[first] cat:strRef=S!$E$20:$E$24[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$20:$F$24[10,20,30,40,50]
+ign_up_rows	series	S	1.2	tx:strRef=S!$G$19[second] cat:strRef=S!$E$20:$E$24[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$20:$G$24[7,14,21,28,35]
+ign_up_rows	dimension	T	-	A1
+ign_up_rows	merges	T	-	
+ign_up_rows	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_up_rows	series	T	1.2	tx:strRef=S!$G$19[second] cat:strRef=S!$E$20:$E$24[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$20:$G$24[7,14,21,28,35]
+ign_up_rows	dimension	U	-	A1:B4
+ign_up_rows	row	U	1	dyDescent=0.2
+ign_up_rows	row	U	2	dyDescent=0.2
+ign_up_rows	row	U	3	dyDescent=0.2
+ign_up_rows	row	U	4	dyDescent=0.2
+ign_up_rows	cell	U	A1	-|t=s|u||
+ign_up_rows	cell	U	B1	-|t=s|from u||
+ign_up_rows	cell	U	A2	-|t=s|u2||
+ign_up_rows	cell	U	B2	-|t=n|6||
+ign_up_rows	cell	U	A3	-|t=s|u3||
+ign_up_rows	cell	U	B3	-|t=n|9||
+ign_up_rows	cell	U	A4	-|t=s|u4||
+ign_up_rows	cell	U	B4	-|t=n|12||
+ign_up_rows	merges	U	-	
+ign_left_mid	result	-	-	saved
+ign_left_mid	sheets	-	order	S,T,U
+ign_left_mid	dimension	S	-	A1:Y60
+ign_left_mid	row	S	1	dyDescent=0.2
+ign_left_mid	row	S	2	dyDescent=0.2
+ign_left_mid	row	S	3	dyDescent=0.2
+ign_left_mid	row	S	4	dyDescent=0.2
+ign_left_mid	row	S	5	dyDescent=0.2
+ign_left_mid	row	S	6	dyDescent=0.2
+ign_left_mid	row	S	7	dyDescent=0.2
+ign_left_mid	row	S	8	dyDescent=0.2
+ign_left_mid	row	S	9	dyDescent=0.2
+ign_left_mid	row	S	10	dyDescent=0.2
+ign_left_mid	row	S	11	dyDescent=0.2
+ign_left_mid	row	S	12	dyDescent=0.2
+ign_left_mid	row	S	13	dyDescent=0.2
+ign_left_mid	row	S	14	dyDescent=0.2
+ign_left_mid	row	S	15	dyDescent=0.2
+ign_left_mid	row	S	16	dyDescent=0.2
+ign_left_mid	row	S	17	dyDescent=0.2
+ign_left_mid	row	S	18	dyDescent=0.2
+ign_left_mid	row	S	19	dyDescent=0.2
+ign_left_mid	row	S	20	dyDescent=0.2
+ign_left_mid	row	S	21	dyDescent=0.2
+ign_left_mid	row	S	22	dyDescent=0.2
+ign_left_mid	row	S	23	dyDescent=0.2
+ign_left_mid	row	S	24	dyDescent=0.2
+ign_left_mid	row	S	25	dyDescent=0.2
+ign_left_mid	row	S	26	dyDescent=0.2
+ign_left_mid	row	S	27	dyDescent=0.2
+ign_left_mid	row	S	28	dyDescent=0.2
+ign_left_mid	row	S	29	dyDescent=0.2
+ign_left_mid	row	S	30	dyDescent=0.2
+ign_left_mid	row	S	60	dyDescent=0.2
+ign_left_mid	cell	S	A1	-|t=n|1||
+ign_left_mid	cell	S	E1	-|t=n|10|t=array,ref=E1:E3|A1:A3*10|
+ign_left_mid	cell	S	H1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=s|m||
+ign_left_mid	cell	S	I1	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	A2	-|t=n|2||
+ign_left_mid	cell	S	E2	-|t=n|20||
+ign_left_mid	cell	S	H2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	I2	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	A3	-|t=n|3||
+ign_left_mid	cell	S	E3	-|t=n|30||
+ign_left_mid	cell	S	A4	-|t=n|4||
+ign_left_mid	cell	S	A5	-|t=n|5||
+ign_left_mid	cell	S	M5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	N5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	P5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|55||
+ign_left_mid	cell	S	Q5	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	A6	-|t=n|6||
+ign_left_mid	cell	S	M6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	N6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	P6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	Q6	fill=<fill><patternFill patternType="solid"><fgColor rgb="FFFFCC00"/></patternFill></fill>|t=n|||
+ign_left_mid	cell	S	A7	-|t=n|7||
+ign_left_mid	cell	S	A8	-|t=n|8||
+ign_left_mid	cell	S	A9	-|t=n|9||
+ign_left_mid	cell	S	A10	-|t=n|10||
+ign_left_mid	cell	S	A11	-|t=n|11||
+ign_left_mid	cell	S	A12	-|t=n|12||
+ign_left_mid	cell	S	A13	-|t=n|13||
+ign_left_mid	cell	S	A14	-|t=n|14||
+ign_left_mid	cell	S	A15	-|t=n|15||
+ign_left_mid	cell	S	A16	-|t=n|16||
+ign_left_mid	cell	S	A17	-|t=n|17||
+ign_left_mid	cell	S	A18	-|t=n|18||
+ign_left_mid	cell	S	A19	-|t=n|19||
+ign_left_mid	cell	S	A20	-|t=n|20||
+ign_left_mid	cell	S	F20	-|t=s|first||
+ign_left_mid	cell	S	G20	-|t=s|second||
+ign_left_mid	cell	S	J20	-|t=n|100||
+ign_left_mid	cell	S	K20	-|t=n|200||
+ign_left_mid	cell	S	A21	-|t=n|21||
+ign_left_mid	cell	S	B21	-|t=n|42|t=shared,ref=B21:B26,si=0|A21*2|
+ign_left_mid	cell	S	E21	-|t=s|item 1||
+ign_left_mid	cell	S	F21	-|t=n|10||
+ign_left_mid	cell	S	G21	-|t=n|7||
+ign_left_mid	cell	S	J21	-|t=n|121|t=shared,ref=J21:K23,si=1|$A21+J$20|
+ign_left_mid	cell	S	K21	-|t=n|221|t=shared,si=1||
+ign_left_mid	cell	S	M21	-|t=n|121||A21+100|
+ign_left_mid	cell	S	O21	-|t=n|22||A21+1|
+ign_left_mid	cell	S	Q21	-|t=n|2||$A$1*2|
+ign_left_mid	cell	S	R21	-|t=n|105||A21*5|
+ign_left_mid	cell	S	A22	-|t=n|22||
+ign_left_mid	cell	S	B22	-|t=n|44|t=shared,si=0||
+ign_left_mid	cell	S	E22	-|t=s|item 2||
+ign_left_mid	cell	S	F22	-|t=n|20||
+ign_left_mid	cell	S	G22	-|t=n|14||
+ign_left_mid	cell	S	J22	-|t=n|122|t=shared,si=1||
+ign_left_mid	cell	S	K22	-|t=n|222|t=shared,si=1||
+ign_left_mid	cell	S	M22	-|t=n|122||A22+100|
+ign_left_mid	cell	S	O22	-|t=n|23||A22+1|
+ign_left_mid	cell	S	Q22	-|t=n|2||$A$1*2|
+ign_left_mid	cell	S	A23	-|t=n|23||
+ign_left_mid	cell	S	B23	-|t=n|46|t=shared,si=0||
+ign_left_mid	cell	S	E23	-|t=s|item 3||
+ign_left_mid	cell	S	F23	-|t=n|30||
+ign_left_mid	cell	S	G23	-|t=n|21||
+ign_left_mid	cell	S	J23	-|t=n|123|t=shared,si=1||
+ign_left_mid	cell	S	K23	-|t=n|223|t=shared,si=1||
+ign_left_mid	cell	S	O23	-|t=n|25||A23+2|
+ign_left_mid	cell	S	Q23	-|t=n|2||$A$1*2|
+ign_left_mid	cell	S	A24	-|t=n|24||
+ign_left_mid	cell	S	B24	-|t=n|48|t=shared,si=0||
+ign_left_mid	cell	S	E24	-|t=s|item 4||
+ign_left_mid	cell	S	F24	-|t=n|40||
+ign_left_mid	cell	S	G24	-|t=n|28||
+ign_left_mid	cell	S	O24	-|t=n|25||A24+1|
+ign_left_mid	cell	S	A25	-|t=n|25||
+ign_left_mid	cell	S	B25	-|t=n|50|t=shared,si=0||
+ign_left_mid	cell	S	E25	-|t=s|item 5||
+ign_left_mid	cell	S	F25	-|t=n|50||
+ign_left_mid	cell	S	G25	-|t=n|35||
+ign_left_mid	cell	S	O25	-|t=n|26||A25+1|
+ign_left_mid	cell	S	A26	-|t=n|26||
+ign_left_mid	cell	S	B26	-|t=n|52|t=shared,si=0||
+ign_left_mid	cell	S	A27	-|t=n|27||
+ign_left_mid	cell	S	A28	-|t=n|28||
+ign_left_mid	cell	S	A29	-|t=n|29||
+ign_left_mid	cell	S	C29	-|t=n|3||
+ign_left_mid	cell	S	D29	-|t=n|4||
+ign_left_mid	cell	S	E29	-|t=n|5||
+ign_left_mid	cell	S	F29	-|t=n|6||
+ign_left_mid	cell	S	G29	-|t=n|7||
+ign_left_mid	cell	S	H29	-|t=n|8||
+ign_left_mid	cell	S	A30	-|t=n|30||
+ign_left_mid	cell	S	C30	-|t=n|4|t=shared,ref=C30:H30,si=2|C29+1|
+ign_left_mid	cell	S	D30	-|t=n|5|t=shared,si=2||
+ign_left_mid	cell	S	E30	-|t=n|6|t=shared,si=2||
+ign_left_mid	cell	S	F30	-|t=n|7|t=shared,si=2||
+ign_left_mid	cell	S	G30	-|t=n|8|t=shared,si=2||
+ign_left_mid	cell	S	H30	-|t=n|9|t=shared,si=2||
+ign_left_mid	cell	S	X60	-|t=n|1||
+ign_left_mid	cell	S	Y60	-|t=n|2||
+ign_left_mid	merges	S	-	M5:N6 H1:I2 P5:Q6
+ign_left_mid	ignored	S	1	A12:A14 C16:D16 C18:D18 C17|numberStoredAsText
+ign_left_mid	series	S	1.1	tx:strRef=S!$F$20[first] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$F$21:$F$25[10,20,30,40,50]
+ign_left_mid	series	S	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_left_mid	dimension	T	-	A1
+ign_left_mid	merges	T	-	
+ign_left_mid	series	T	1.1	tx:strRef=U!$B$1[from u] cat:strRef=U!$A$2:$A$4[u2,u3,u4] val:numRef=U!$B$2:$B$4[6,9,12]
+ign_left_mid	series	T	1.2	tx:strRef=S!$G$20[second] cat:strRef=S!$E$21:$E$25[item 1,item 2,item 3,item 4,item 5] val:numRef=S!$G$21:$G$25[7,14,21,28,35]
+ign_left_mid	dimension	U	-	A1:B4
+ign_left_mid	row	U	1	dyDescent=0.2
+ign_left_mid	row	U	2	dyDescent=0.2
+ign_left_mid	row	U	3	dyDescent=0.2
+ign_left_mid	row	U	4	dyDescent=0.2
+ign_left_mid	cell	U	A1	-|t=s|u||
+ign_left_mid	cell	U	B1	-|t=s|from u||
+ign_left_mid	cell	U	A2	-|t=s|u2||
+ign_left_mid	cell	U	B2	-|t=n|6||
+ign_left_mid	cell	U	A3	-|t=s|u3||
+ign_left_mid	cell	U	B3	-|t=n|9||
+ign_left_mid	cell	U	A4	-|t=s|u4||
+ign_left_mid	cell	U	B4	-|t=n|12||
+ign_left_mid	merges	U	-	

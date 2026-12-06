@@ -178,6 +178,10 @@ def refusal(
             return "copy.table", "the sheet's tables are copied as new parts, not written here"
         if pivots:
             return "copy.pivot_table", "the sheet's pivot tables are not copied here"
+        if threaded_comments is not None and re.search(
+            r"<(?:\w+:)?threadedComment\b", threaded_comments.decode("utf-8")
+        ):
+            return "copy.threaded_comments", "the sheet's threads are not copied here"
         return None
     if edit.kind not in ("rows", "columns"):
         return None
@@ -291,6 +295,21 @@ def _plan_shared(
             moved.append((pos, new, move(own, edit, host=sheet)))
         if not moved:
             continue
+        if edit.kind in ("rows", "columns") and edit.span is not None:
+            # captured (structure_edits, structure_paste): a member whose references cells
+            # shifted across part of the sheet change is written plainly, even when every
+            # member changes alike
+            changed = [
+                x
+                for x in moved
+                if x[2]
+                != translate(g.text, g.master[0] - 1, g.master[1] - 1, x[0][0] - 1, x[0][1] - 1)
+            ]
+            for old, _, text in changed:
+                out[old] = f"<f>{_escape(text)}</f>"
+            moved = [x for x in moved if x not in changed]
+            if not moved:
+                continue
         if edit.kind == "move":
             # captured: a member that stays where it is and now reads otherwise is written plainly
             assert edit.box is not None
@@ -1690,10 +1709,12 @@ def _paste_cells(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
         block = _block_cells(raw, box)
         if edit.kind == "move" and not is_source:
             block = [(r, c, a, b if b == "\0" else _moved_body(b, edit)) for r, c, a, b in block]
+    vacated: set[int] = set()
     if is_source and edit.kind == "move":
+        vacated = {r for r, _, _, _ in _block_cells(xml, box)}
         xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
     if not is_dest:
-        return _regather(xml)
+        return _drop_emptied_rows(_regather(xml), vacated)
     xml = _drop_cells(xml, lambda r, c: not inside(target, r, c))
     used = [int(x) for x in re.findall(r'<f\b[^>]*?\bsi="(\d+)"', xml)]
     found = [f for _, _, _, b in block if (f := _F.search(b)) is not None]
@@ -1721,7 +1742,71 @@ def _paste_cells(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
                     r'(<f\b[^>]*?\bref=")[^"]*"', rf'\g<1>{_letters(c + dc)}{r + dr}"', text
                 )
             cells.append((r + dr, c + dc, text))
-    return _regather(_add_cells(xml, cells))
+    if edit.kind == "copy":
+        cells = _array_parts(cells, raw or "", edit)
+    xml = _regather(_add_cells(xml, cells))
+    return _drop_emptied_rows(xml, vacated)
+
+
+def _array_parts(
+    cells: list[tuple[int, int, str]], raw: str, edit: Edit
+) -> list[tuple[int, int, str]]:
+    """Pasted cells with each copied part of a legacy array made one array of its own.
+
+    Captured (``structure_paste``): the part's cells become one array formula over their places,
+    its formula the array's translated from the array's first cell to the part's first cell; the
+    part's other cells keep their values.
+    """
+    assert edit.box is not None
+    parts = []
+    for m in _CELLS.finditer(raw):
+        f = _F.search(m.group(3) or "")
+        if f is None or _attr(f.group(1), "t") != "array" or _attr(m.group(1), "cm") is not None:
+            continue
+        a = _area_box(_attr(f.group(1), "ref") or _attr(m.group(1), "r") or "A1")
+        if not _meets(a, edit.box) or _within(a, edit.box):
+            continue
+        part = (
+            max(a[0], edit.box[0]),
+            max(a[1], edit.box[1]),
+            min(a[2], edit.box[2]),
+            min(a[3], edit.box[3]),
+        )
+        parts.append((a, part, _unescape(f.group(3) or "")))
+    if not parts:
+        return cells
+    out = list(cells)
+    for dr, dc in _tiles(edit):
+        for a, part, text in parts:
+            r, c = part[0] + dr, part[1] + dc
+            moved = translate(text, a[0] - 1, a[1] - 1, r - 1, c - 1)
+            made = f'<f t="array" ref="{_box_text(_shifted(part, dr, dc))}">{_escape(moved)}</f>'
+            at = next((k for k, x in enumerate(out) if x[:2] == (r, c)), None)
+            if at is None:
+                out.append((r, c, f'<c r="{_letters(c)}{r}">{made}</c>'))
+                continue
+            whole = re.sub(r"<f\b[^>]*?(?:/>|>.*?</f>)", "", out[at][2], flags=re.S)
+            record = re.match(r"<c\b([^>]*?)(?:/>|>(.*)</c>)$", whole, re.S)
+            assert record is not None
+            out[at] = (r, c, f"<c{record.group(1)}>{made}{record.group(2) or ''}</c>")
+    return out
+
+
+def _drop_emptied_rows(xml: str, rows: set[int]) -> str:
+    """``xml`` without the records of ``rows`` a move emptied that keep nothing else.
+
+    Captured (``structure_paste``): a row whose cells all move away goes, as when cells shifted
+    across a span empty it (``structure_rows``).
+    """
+    if not rows:
+        return xml
+
+    def row(m: re.Match[str]) -> str:
+        r = int(_attr(m.group(1), "r") or 0)
+        empty = m.group(3) is None or not _CELLS.search(m.group(3))
+        return "" if r in rows and empty and _plain(m.group(1)) else m.group(0)
+
+    return _ROW.sub(row, xml)
 
 
 def _attrs_of(attrs: str) -> dict[str, str]:
@@ -1734,15 +1819,15 @@ def _paste_merges(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
     box, target = edit.box, edit.target
     is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
     raw = xml if is_source else source
-    taken = (
-        [
-            _area_box(a)
-            for a in re.findall(r'<mergeCell ref="([^"]*)"', raw or "")
-            if _within(_area_box(a), box)
-        ]
-        if is_dest
-        else []
-    )
+    # captured (structure_paste): the part of a merge a copy takes, if more than one cell, is
+    # merged at the target
+    taken = []
+    for a in re.findall(r'<mergeCell ref="([^"]*)"', (raw or "") if is_dest else ""):
+        b = _area_box(a)
+        if _meets(b, box):
+            part = (max(b[0], box[0]), max(b[1], box[1]), min(b[2], box[2]), min(b[3], box[3]))
+            if part[:2] != part[2:]:
+                taken.append(part)
 
     def keep(area: str) -> bool:
         b = _area_box(area)
@@ -2122,7 +2207,12 @@ def _paste_notes(xml_bytes: bytes, edit: Edit, source: bytes | None, vml: bool) 
     if not block:
         return xml.encode("utf-8")
     ids = [int(i) for i in re.findall(r'\bid="_x0000_s(\d+)"', xml)]
-    nxt = max(ids, default=1024) + 1
+    # a new shape takes an id of the block of 1024 the drawing declares (``o:idmap``), as Excel
+    # numbers each drawing's shapes, past the ids of that block already taken
+    idmap = re.search(r'<o:idmap\b[^>]*?\bdata="(\d+)', xml)
+    declared = int(idmap.group(1)) if idmap else None
+    own = [i for i in ids if declared is None or i // 1024 == declared]
+    nxt = max(own, default=1024 if declared is None else declared * 1024) + 1
     added = []
     for dr, dc in _tiles(edit):
         for whole in block:
@@ -2250,6 +2340,11 @@ def _paste_refusal(
             if _meets(b, target) and not _within(b, target):
                 return "range.merged", f"the target meets part of the merged cells {area}"
     else:
+        # captured (structure_paste, both platforms): "We can't do that to a merged cell"
+        for area in re.findall(r'<mergeCell ref="([^"]*)"', source):
+            b = _area_box(area)
+            if _meets(b, edit.box) and not _within(b, edit.box):
+                return "range.merged", f"the cells moved hold part of the merged cells {area}"
         for a in _legacy_arrays(source):
             if _meets(a, edit.box) and not _within(a, edit.box):
                 return (
@@ -2391,14 +2486,14 @@ def _spark(data: str, place: tuple[int, int]) -> str:
 def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
     """The edited sheet's ignored errors and protected ranges after its rows or columns move.
 
-    Captured: an ignored error's cells move one by one and never grow; a protected range moves
-    as a reference (an insertion inside it grows it), but where cells shifted across a span cut
-    it, cell by cell. A range left with no cell goes. Not reproduced: the order Excel lists a
-    range's pieces in.
+    Captured: an ignored error's ranges are split where the edit cuts them and never grow (see
+    :func:`_pieces`); a protected range moves as a reference (an insertion inside it grows it),
+    but where cells shifted across a span cut it, cell by cell. A range left with no cell goes.
+    Not reproduced: the order Excel lists a protected range's pieces in.
     """
 
-    def cells(sqref: str, grow: bool) -> str:
-        if grow and edit.span is None:
+    def cells(sqref: str) -> str:
+        if edit.span is None:
             kept = [a for a in (_area(r, edit, sheet) for r in sqref.split()) if a is not None]
             return " ".join(kept)
         moved = set()
@@ -2409,11 +2504,11 @@ def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
         return _rectangles(moved) if moved else ""
 
     def ignored(m: re.Match[str]) -> str:
-        new = cells(_attr(m.group(1), "sqref") or "", grow=False)
+        new = _pieces(_attr(m.group(1), "sqref") or "", edit)
         return f"<ignoredError{_set_attr(m.group(1), 'sqref', new)}/>" if new else ""
 
     def protected(m: re.Match[str]) -> str:
-        new = cells(_attr(m.group(1), "sqref") or "", grow=True)
+        new = cells(_attr(m.group(1), "sqref") or "")
         if not new:
             return ""
         return f"<protectedRange{_set_attr(m.group(1), 'sqref', new)}{m.group(2)}"
@@ -2425,6 +2520,70 @@ def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
     )
     xml = re.sub(r"<protectedRanges>\s*</protectedRanges>", "", xml)
     return _watches_and_scenarios(xml, edit, sheet)
+
+
+Rect = tuple[int, int, int, int]
+
+
+def _minus(a: Rect, b: Rect) -> list[Rect]:
+    """``a`` without ``b``: the pieces above, below, left and right of it, in that order."""
+    if not _meets(a, b):
+        return [a]
+    r1, r2 = max(a[0], b[0]), min(a[2], b[2])
+    pieces = [
+        (a[0], a[1], b[0] - 1, a[3]),
+        (b[2] + 1, a[1], a[2], a[3]),
+        (r1, a[1], r2, b[1] - 1),
+        (r1, b[3] + 1, r2, a[3]),
+    ]
+    return [p for p in pieces if p[0] <= p[2] and p[1] <= p[3]]
+
+
+def _pieces(sqref: str, edit: Edit) -> str:
+    """An ignored error's ranges after rows or columns, or cells across a span, move.
+
+    Captured (``structure_ranges``, ``structure_paste``), range by range: deleted cells are taken
+    out first, leaving the pieces above, below, left and right of them; then the part of each
+    piece that moves is moved. The first piece, or the moved part, keeps the range's place in the
+    list; every other piece goes to its end, in that order. Pieces are never joined.
+    """
+    rows = edit.kind == "rows"
+    lo, hi = edit.span or (1, MAX_COL if rows else MAX_ROW)
+    last = MAX_ROW if rows else MAX_COL
+
+    def region(first: int) -> Rect:
+        return (first, lo, last, hi) if rows else (lo, first, hi, last)
+
+    deleted = region(edit.at) if edit.count < 0 else None
+    if deleted is not None:
+        end = edit.at - edit.count - 1
+        deleted = (edit.at, lo, end, hi) if rows else (lo, edit.at, hi, end)
+    shifting = region(edit.at - edit.count if edit.count < 0 else edit.at)
+    kept: list[Rect] = []
+    later: list[Rect] = []
+    for area in sqref.split():
+        b = _area_box(area)
+        pieces = _minus(b, deleted) if deleted is not None else [b]
+        for k, piece in enumerate(pieces):
+            if _meets(piece, shifting):
+                moved = (
+                    max(piece[0], shifting[0]),
+                    max(piece[1], shifting[1]),
+                    min(piece[2], shifting[2]),
+                    min(piece[3], shifting[3]),
+                )
+                d = edit.count
+                new = (
+                    (moved[0] + d, moved[1], moved[2] + d, moved[3])
+                    if rows
+                    else (moved[0], moved[1] + d, moved[2], moved[3] + d)
+                )
+                (kept if k == 0 else later).append(new)
+                later += _minus(piece, shifting)
+            else:
+                (kept if k == 0 else later).append(piece)
+    out = [p for p in kept + later if p[2] <= MAX_ROW and p[3] <= MAX_COL]
+    return " ".join(_box_text(p) for p in out)
 
 
 def _watches_and_scenarios(xml: str, edit: Edit, sheet: str) -> str:

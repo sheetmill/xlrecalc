@@ -6,7 +6,7 @@ Nothing here opens, reads or writes a package; each function takes a part's XML 
 bytes) and returns its new XML, keeping byte for byte the text the edit does not change. References
 move as Excel moves them, captured from Excel for Mac and Excel for Windows (captures
 ``structure_edits``, ``structure_objects``, ``structure_more``, ``structure_places``,
-``structure_formats``, ``structure_copy``).
+``structure_formats``, ``structure_copy``, ``structure_paste``).
 
 An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) and applied part
 by part, in this order:
@@ -15,7 +15,8 @@ by part, in this order:
    parts and its pivot tables' parts. A :class:`Refusal` (its ``code`` and message) means
    Excel refuses the edit or makes none: change nothing. Renaming or deleting a sheet is never
    refused here. For a copy or move to another sheet, pass that sheet's XML as ``destination``;
-   for a copy or move, the source sheet's threaded comments and drawing parts, if it has them.
+   for a copy or move, the source sheet's threaded comments and drawing parts, if it has them,
+   and for a sheet's copy its threaded comments part.
 2. ``made, cells = effective_edit(edit, tables)``, with the edited sheet's table parts (for a
    deleted sheet, that sheet's): the edit as Excel makes it on a sheet with those tables, and the
    cells it then sets. Pass ``made`` to every later step, never ``edit``.
@@ -198,7 +199,10 @@ class Edit:
         column); ``to`` (row, column) on ``to_sheet``, ``sheet`` itself by default. ``repeat``
         (down, across) pastes the block that many times side by side, as Excel fills a
         destination a whole multiple of the block's size. Formulas copied shift their relative
-        parts, as Excel fills them (past the grid ``#REF!``), and no other reference moves.
+        parts, as Excel fills them (past the grid ``#REF!``), and no other reference moves. A
+        copied part of a legacy array becomes one array over its new cells, its formula the
+        array's from the array's first cell to the part's; a copied part of a merge, if more than
+        one cell, is merged again (capture ``structure_paste``).
 
         Raises:
             ValueError: ``box``, ``to`` or ``repeat`` outside the sheet's rows and columns.
@@ -220,7 +224,7 @@ class Edit:
         Windows), and ``Range.Cut`` with a destination, which make the same move (capture
         ``structure_copy``). Every reference to the moved cells follows them, on every sheet
         and in names; formulas moved keep their targets; references to the cells written over
-        become ``#REF!``.
+        become ``#REF!``. A row the move empties loses its record (capture ``structure_paste``).
 
         Raises:
             ValueError: ``box`` or ``to`` outside the sheet's rows and columns.
@@ -372,14 +376,16 @@ class Refusal:
     (cells with content pushed past the last row or column), ``auto_filter`` (cells shifted through
     the sheet's auto filter), ``pivot_table``, ``table_header`` (rows deleted through a table's
     header but not the whole table) or ``table`` (cells shifted right in a table, or partly outside
-    one). A copy's or move's is ``range.`` then ``merged`` (a copy onto part of a merge),
+    one). A copy's or move's is ``range.`` then ``merged`` (a copy onto, or a move of, part of a
+    merge),
     ``legacy_array`` (onto, or moving, part of a legacy array) or ``off_grid`` (a target past the
     grid). ``copy.`` codes mark a copy or move Excel makes whose new parts this module does not
     write (a gap, not a departure from Excel: the caller makes them, or refuses): ``copy.table`` (a
     copied block holding a table, or a copied sheet with tables), ``copy.table_growth`` (a paste
     onto or beside a table, which Excel grows), ``copy.pivot_table`` (a copied sheet with pivot
-    tables), ``copy.threaded_comments``, ``copy.hyperlink`` and ``copy.drawing`` (a thread copied,
-    or a thread, linked hyperlink or drawing going to another sheet) and ``copy.conditional_format``
+    tables), ``copy.threaded_comments`` (a thread copied, with cells or with its sheet, or moved
+    to another sheet), ``copy.hyperlink`` and ``copy.drawing`` (a linked hyperlink or a drawing
+    going to another sheet) and ``copy.conditional_format``
     (a rule left reading another sheet, which Excel writes in its x14 form).
     """
 
@@ -411,7 +417,8 @@ def refusal(
         pivots: The sheet's pivot tables' parts.
         destination: For a copy or move to another sheet, that sheet's XML.
         destination_tables: That sheet's table parts.
-        threaded_comments: For a copy or move, the source sheet's threaded comments part.
+        threaded_comments: For a copy or move, or a sheet's copy, the source sheet's threaded
+            comments part.
         drawing: For a copy or move, the source sheet's drawing part.
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
@@ -476,23 +483,24 @@ def edit_sheet(
         xml: The worksheet part.
         edit: The edit as made (:func:`effective_edit`'s).
         sheet: This sheet's name.
-        edited: Whether this is the edited sheet: there cells, merges, hyperlinks' cells,
-            column widths and the dimension move; on every sheet formulas, array and shared
-            formulas, conditional formats and data validation move. As Excel saves the sheet
-            (capture ``structure_rows``): a row the edit empties goes unless it has a height or
-            style of its own, the dimension is the box of the cells left, a row cells shifted
-            into takes the sheet's default descent, and a merge cut by shifted cells is
-            unmerged, its empty covered cells' records gone. On the edited sheet its own auto
-            filter, its filtered columns and its page breaks move too (capture
-            ``structure_sheet``), and its ignored errors and protected ranges; rows inserted
-            take the custom height of the row above them (capture ``structure_notes``). On
-            every sheet, sparklines' data moves; on the edited sheet their cells, a sparkline
-            whose cell or data is deleted going, and the new cells after a sparkline's given
-            one each (capture ``structure_ranges``); its cell watches, scenarios' input cells
-            and web publish items' sources too (capture ``structure_extras``), and its own sort
-            state, its range and conditions as references (capture ``structure_sort``), and its
-            frozen panes' split; its views' cells and selections, and its custom views, are
-            kept as Excel keeps them (capture ``structure_views``).
+        edited: Whether this is the edited sheet: there cells, merges, hyperlinks' cells, column
+            widths and the dimension move; on every sheet formulas, array and shared formulas,
+            conditional formats and data validation move. As Excel saves the sheet (capture
+            ``structure_rows``): a row the edit empties goes unless it has a height or style of its
+            own, the dimension is the box of the cells left, a row cells shifted into takes the
+            sheet's default descent, and a merge cut by shifted cells is unmerged, its empty covered
+            cells' records gone. On the edited sheet its own auto filter, its filtered columns and
+            its page breaks move too (capture ``structure_sheet``), and its ignored errors (their
+            pieces in Excel's order, capture ``structure_paste``) and protected ranges; a shared
+            formula's member whose references cells shifted across part of the sheet change is
+            written plainly; rows inserted take the custom height of the row above them (capture
+            ``structure_notes``). On every sheet, sparklines' data moves; on the edited sheet their
+            cells, a sparkline whose cell or data is deleted going, and the new cells after a
+            sparkline's given one each (capture ``structure_ranges``); its cell watches, scenarios'
+            input cells and web publish items' sources too (capture ``structure_extras``), and its
+            own sort state, its range and conditions as references (capture ``structure_sort``), and
+            its frozen panes' split; its views' cells and selections, and its custom views, are kept
+            as Excel keeps them (capture ``structure_views``).
         cells: On the edited sheet, the cells :func:`effective_edit` gave, set after the move.
         source: For a copy or move to another sheet, on the destination sheet: the source
             sheet's XML as it was before the edit.
@@ -563,7 +571,8 @@ def edit_note_shapes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) 
 
     A copy or move: each note's shape follows its cell, its box moved as far (captured for a
     move; Excel gives a copied note a new box, which is not reproduced yet); ``source`` as for
-    :func:`edit_notes`.
+    :func:`edit_notes`. A shape copied, or moved to another sheet, takes a new id of the block of
+    1024 the part declares (``o:idmap``), as Excel numbers each drawing's shapes.
     """
     return _structure.edit_vml(xml, edit._edit, source)
 
@@ -642,8 +651,10 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
 
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
-    references become ``#REF!``. Not reproduced: for a deleted sheet Excel also rewrites a
-    series' cached values.
+    references become ``#REF!``. Not reproduced: Excel also rewrites the cached values of a
+    series whose references are lost, writes its categories reading a deleted sheet as a
+    multi-level reference (capture ``structure_paste``), and, in a chart left with no series that
+    reads cells, moves the series' title and categories into its extensions.
     """
     return _structure.edit_chart(xml, edit._edit)
 
