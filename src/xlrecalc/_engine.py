@@ -617,6 +617,14 @@ class Engine:
             tuple(_xstring(c.name) for c in table.columns),
         )
 
+    def table_at(self, sheet: int, row: int, col: int) -> TableInfo | None:
+        """The table holding a cell, header and total rows included, or ``None``."""
+        name = self.sheets[sheet].name.casefold()
+        for t in self.tables.values():
+            if t.sheet.casefold() == name and t.r1 <= row <= t.r2 and t.c1 <= col <= t.c2:
+                return t
+        return None
+
     def _defined(self, call: str) -> bool:
         """A call of a defined name (a ``LAMBDA`` it holds, when evaluated), in any scope."""
         folded = call.casefold()

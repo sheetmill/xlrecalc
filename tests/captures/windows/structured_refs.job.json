@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261205-222525-structured-refs",
+  "package": "xlrecalc",
+  "purpose": "probe structured_refs: tables read by formulas, saved; formulas typed and assigned",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 1800,
+    "step_seconds": 300
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structured_refs_values.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "values.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structured_refs_typed.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "type_keys",
+          "id": "t0",
+          "range": "Calc!F2",
+          "text": [
+            "=",
+            {
+              "paste": "SUM(Sales[Amount])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t1",
+          "range": "Calc!F3",
+          "text": [
+            "=",
+            {
+              "paste": "Sales[@Amount]"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t2",
+          "range": "Calc!F4",
+          "text": [
+            "=",
+            {
+              "paste": "Sales[[#Headers],[Amount]]"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t3",
+          "range": "Calc!F5",
+          "text": [
+            "=",
+            {
+              "paste": "SUM(sales[amount])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t4",
+          "range": "Calc!F6",
+          "text": [
+            "=",
+            {
+              "paste": "SUM(Sales[[Amount]:[Qty]])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t5",
+          "range": "Calc!F7",
+          "text": [
+            "=",
+            {
+              "paste": "SUM(Sales[Odd'''['#']])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t6",
+          "range": "Calc!F8",
+          "text": [
+            "=",
+            {
+              "paste": "Sales[@[Unit Price]]"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t7",
+          "range": "Calc!F9",
+          "text": [
+            "=",
+            {
+              "paste": "ROWS(Sales[#Data])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t8",
+          "range": "Calc!F10",
+          "text": [
+            "=",
+            {
+              "paste": "SUM(Sales)"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t9",
+          "range": "Calc!F11",
+          "text": [
+            "=",
+            {
+              "paste": "Sales[Amount]"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t10",
+          "range": "Data!E4",
+          "text": [
+            "=",
+            {
+              "paste": "[@Amount]*2"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "type_keys",
+          "id": "t11",
+          "range": "Data!C8",
+          "text": [
+            "=",
+            {
+              "paste": "SUBTOTAL(109,[Amount])"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "typed.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structured_refs_set_text.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "set_text",
+          "id": "s0",
+          "range": "Calc!F2",
+          "text": [
+            [
+              "=SUM(Sales[Amount])"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s1",
+          "range": "Calc!F3",
+          "text": [
+            [
+              "=Sales[@Amount]"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s2",
+          "range": "Calc!F4",
+          "text": [
+            [
+              "=Sales[[#Headers],[Amount]]"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s3",
+          "range": "Calc!F5",
+          "text": [
+            [
+              "=SUM(sales[amount])"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s4",
+          "range": "Calc!F6",
+          "text": [
+            [
+              "=SUM(Sales[[Amount]:[Qty]])"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s5",
+          "range": "Calc!F7",
+          "text": [
+            [
+              "=SUM(Sales[Odd'''['#']])"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s6",
+          "range": "Calc!F8",
+          "text": [
+            [
+              "=Sales[@[Unit Price]]"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s7",
+          "range": "Calc!F9",
+          "text": [
+            [
+              "=ROWS(Sales[#Data])"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s8",
+          "range": "Calc!F10",
+          "text": [
+            [
+              "=SUM(Sales)"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s9",
+          "range": "Calc!F11",
+          "text": [
+            [
+              "=Sales[Amount]"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s10",
+          "range": "Data!E4",
+          "text": [
+            [
+              "=[@Amount]*2"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "id": "s11",
+          "range": "Data!C8",
+          "text": [
+            [
+              "=SUBTOTAL(109,[Amount])"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "set_text.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

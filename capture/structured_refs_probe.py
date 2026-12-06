@@ -219,7 +219,8 @@ _COLUMNS = [
     "# columns: copy, kind, sheet, key, value; kind result: saved, or the step's outcome; name",
     "#   (a defined name and its text); formula (cell; t,ref,si,aca|stored text|t=type|cached",
     "#   value|cm,vm); table (display name; ref, header and totals counts; each column name~totals",
-    "#   function~calculated column formula~totals formula)",
+    "#   function~calculated column formula~totals formula); formula2 (Windows, set_text: the",
+    "#   cell's Range.Formula2 after the assignment, as the formula bar shows it)",
 ]
 
 
@@ -326,6 +327,12 @@ def read(job_dir: Path, result: Path) -> Path:
         steps = wb["steps"]
         statuses = " ".join(f"{s.get('id', s['op'])}={s['status']}" for s in steps)
         body.append("\t".join([copy, "result", "-", "-", statuses]))
+        for step in steps:  # the formula bar's text of each formula assigned (Range.Formula2)
+            sid = str(step.get("id", ""))
+            if copy == "set_text" and sid.startswith("s") and step["status"] == "ok":
+                sheet, _, ref = TYPED[int(sid[1:])][0].partition("!")
+                shown = step["result"]["cells"][0][0]["formula2"]
+                body.append("\t".join([copy, "formula2", sheet, ref, _cell_text(shown)]))
         saved = result / "artifacts" / f"{copy}.saved.xlsx"
         if saved.exists():
             body += ["\t".join([copy, *map(_cell_text, r)]) for r in items(saved)]

@@ -207,9 +207,10 @@ def compile_formula(
             formula): ranges are arrays everywhere, and the result may be an array.
         as_reference: Compile a defined name's definition: one cell gives a reference, as a
             function argument does, not its value (capture ``names``).
-        tables: The workbook's tables by case-folded name: a structured reference to one, and
-            a table's bare name, compile to the box they name (``_tables.resolve``); without,
-            a structured reference is reported as not computed.
+        tables: The workbook's tables by case-folded name: a structured reference to one
+            compiles to the box it names (``_tables.resolve``); without, it is reported as not
+            computed. A table's bare name in a file is a name, ``#NAME?`` (capture
+            ``structured_refs``): Excel stores a typed one as ``Table[]``.
     """
     gen = _Generator(row, col, functions, quirks)
     gen.tables = tables
@@ -491,15 +492,6 @@ class _Generator:
                 self.forms.add("structured reference")
                 return self.emit(f"ctx.structured({self.constant(token.text)})")
             return self.table_box(resolve(named, self.tables))
-        if (
-            prefix is None
-            and token.kind is Kind.NAME
-            and self.tables is not None
-            and token.text.casefold() in self.tables
-        ):  # a table's bare name: its data rows (Excel allows no defined name of that name)
-            body = parse_structured(f"{token.text}[]")
-            assert body is not None
-            return self.table_box(resolve(body, self.tables))
         if token.kind is Kind.ERROR:
             return self.constant(ErrorValue(token.text))
         if prefix is None and token.text[:6].casefold() == _PARAM:

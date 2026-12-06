@@ -123,6 +123,7 @@ def test_there_is_a_windows_capture() -> None:
         "structure_table_commands.tsv",
         "structure_tables.tsv",
         "structure_views.tsv",
+        "structured_refs.tsv",
         "sums.tsv",
         "text_family.tsv",
         "text_number.tsv",
@@ -167,6 +168,7 @@ TWO_PHASE = {
     "structure_views": "as structure_edits, by capture/structure_views_probe.py",
     "structure_paste": "by capture/structure_paste_probe.py's own job and read",
     "structure_controls": "by capture/structure_controls_probe.py's own job and read",
+    "structured_refs": "by capture/structured_refs_probe.py's own job and read",
     "note_fit": "as structure_edits, by capture/note_fit_probe.py, on a base Excel saved",
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
@@ -233,6 +235,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         probe = import_module(f"capture.{name}")
         results = [r[0] for r in rows if r[1] == "result"]
         assert results == [e.id for e in probe.EDITS]
+        return
+    if path.stem == "structured_refs":  # a probe of its own: one base saved in three copies
+        from capture.structured_refs_probe import COPIES
+
+        assert [r[0] for r in rows if r[1] == "result"] == list(COPIES)
         return
     if path.stem == "clock_marks":  # a probe of its own: each marked cell, then the clock
         from capture.clock_marks_probe import MARKED
@@ -349,6 +356,7 @@ COMPARED_ELSEWHERE = {
     "structure_views": "tests/test_structure_ranges.py, on both platforms",
     "structure_paste": "tests/test_structure_paste.py, on both platforms",
     "structure_controls": "tests/test_structure_controls.py, on both platforms",
+    "structured_refs": "tests/test_structured_refs.py, on both platforms",
     "note_fit": "tests/test_structure_ranges.py (a known deviation), Windows only",
     "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",

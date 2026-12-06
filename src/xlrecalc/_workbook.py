@@ -20,6 +20,7 @@ from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
 from xlrecalc._formula._forms import display_form, file_form
+from xlrecalc._formula._tables import display, qualify
 from xlrecalc._functions import REGISTRY, SPECS
 from xlrecalc._functions._registry import _LIFTED
 from xlrecalc._grammar._nodes import (
@@ -303,7 +304,11 @@ class Workbook:
         """The cell's formula as the formula bar shows it (``"=B7*2"``), or ``None``."""
         sheet, row, col = self._cell(ref)
         text = self._engine.formula_text(sheet, row, col)
-        return None if text is None else "=" + display_form(text)
+        if text is None:
+            return None
+        if self._engine.tables and "[" in text:
+            text = display(text, self._engine.table_at(sheet, row, col))
+        return "=" + display_form(text)
 
     # Changing ---------------------------------------------------------------------------------
 
@@ -377,6 +382,13 @@ class Workbook:
         legacy = _file_formula(formula)
         text = _file_formula(formula, dynamic=True)
         engine = self._engine
+        if engine.tables:  # structured references stored as Excel stores them (§5.5)
+            host = engine.table_at(sheet, row, col)
+            try:
+                legacy = qualify(legacy, engine.tables, host)
+                text = qualify(text, engine.tables, host)
+            except ValueError as exc:
+                raise FormulaError(f"{formula!r}: {exc}") from exc
         try:
             # As Excel 365 takes a typed formula: a dynamic array, which spills (§7.7). Its
             # text read as a legacy formula (an @ written out as _xlfn.SINGLE) tells whether

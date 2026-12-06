@@ -1,0 +1,84 @@
+# suite: structured_refs
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-05
+# generator: capture/structured_refs_probe.py (base: build; Excel opens it and saves a
+#   copy: capture/structure_edit.applescript, edit none)
+# columns: copy, kind, sheet, key, value; kind result: saved, or the step's outcome; name
+#   (a defined name and its text); formula (cell; t,ref,si,aca|stored text|t=type|cached
+#   value|cm,vm); table (display name; ref, header and totals counts; each column name~totals
+#   function~calculated column formula~totals formula)
+values	result	-	-	saved
+values	name	-	TotalAmt	Sales[Amount]
+values	formula	Data	N2	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Data	O2	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=e|#VALUE!|
+values	formula	Data	E3	|Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]|t=n|10|
+values	formula	Data	N3	|Sales[[#This Row],[Amount]]|t=n|10|
+values	formula	Data	O3	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=n|11|
+values	formula	Data	E4	|Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]|t=n|10|
+values	formula	Data	N4	|Sales[[#This Row],[Amount]]|t=n|20|
+values	formula	Data	O4	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=n|22|
+values	formula	Data	E5	|Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]|t=n|10|
+values	formula	Data	N5	|Sales[[#This Row],[Amount]]|t=n|30|
+values	formula	Data	O5	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=n|33|
+values	formula	Data	E6	|Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]|t=n|10|
+values	formula	Data	N6	|Sales[[#This Row],[Amount]]|t=n|40|
+values	formula	Data	O6	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=n|44|
+values	formula	Data	E7	|Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]|t=n|10|
+values	formula	Data	N7	|Sales[[#This Row],[Amount]]|t=n|50|
+values	formula	Data	O7	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=n|55|
+values	formula	Data	C8	|SUBTOTAL(109,Sales[Amount])|t=n|150|
+values	formula	Data	D8	|SUBTOTAL(101,Sales[Qty])|t=n|3|
+values	formula	Data	F8	|SUBTOTAL(109,Sales[Odd'''['#']])|t=n|510|
+values	formula	Data	N8	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Data	O8	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=e|#VALUE!|
+values	formula	Data	N9	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Data	O9	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=e|#VALUE!|
+values	formula	Data	N10	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Data	O10	|SUM(Sales[[#This Row],[Amount]:[Qty]])|t=e|#VALUE!|
+values	table	Data	Sales	ref=B2:F8;header=1;totals=1;Region~~~|Amount~sum~~|Qty~average~~|Unit Price~~Sales[[#This Row],[Amount]]/Sales[[#This Row],[Qty]]~|Odd'[#]~sum~~
+values	table	Data	NoHead	ref=H3:I6;header=0;totals=0;Column1~~~|Column2~~~
+values	table	Data	One	ref=K2:K3;header=1;totals=0;Only~~~
+values	formula	Calc	B2	|SUM(Sales[Amount])|t=n|150|
+values	formula	Calc	D2	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Calc	B3	|SUM(Sales[[#Data],[Amount]])|t=n|150|
+values	formula	Calc	D3	|Sales[[#This Row],[Amount]]|t=n|10|
+values	formula	Calc	B4	|COUNTA(Sales[[#All],[Amount]])|t=n|7|
+values	formula	Calc	D4	|Sales[[#This Row],[Amount]]|t=n|20|
+values	formula	Calc	B5	|Sales[[#Headers],[Amount]]|t=str|Amount|
+values	formula	Calc	D5	|Sales[[#This Row],[Amount]]|t=n|30|
+values	formula	Calc	B6	|Sales[[#Totals],[Amount]]|t=n|150|
+values	formula	Calc	D6	|Sales[[#This Row],[Amount]]|t=n|40|
+values	formula	Calc	B7	|ROWS(Sales[#All])|t=n|7|
+values	formula	Calc	D7	|Sales[[#This Row],[Amount]]|t=n|50|
+values	formula	Calc	B8	|ROWS(Sales[#Data])|t=n|5|
+values	formula	Calc	D8	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Calc	B9	|ROWS(Sales[#Headers])|t=n|1|
+values	formula	Calc	D9	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Calc	B10	|ROWS(Sales[#Totals])|t=n|1|
+values	formula	Calc	D10	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Calc	B11	|COLUMNS(Sales[#All])|t=n|5|
+values	formula	Calc	B12	|ROWS(Sales[])|t=n|5|
+values	formula	Calc	B13	|SUM(Sales)|t=e|#NAME?|
+values	formula	Calc	B14	|COLUMNS(Sales)|t=e|#NAME?|
+values	formula	Calc	B15	|SUM(Sales[[Amount]:[Qty]])|t=n|165|
+values	formula	Calc	B16	|COLUMNS(Sales[[#All],[Amount]:[Qty]])|t=n|2|
+values	formula	Calc	B17	|SUM(Sales[[#Data],[#Totals],[Amount]])|t=n|300|
+values	formula	Calc	B18	|COUNTA(Sales[[#Headers],[#Data],[Amount]])|t=n|6|
+values	formula	Calc	B19	|SUM(Sales[Odd'''['#']])|t=n|510|
+values	formula	Calc	B20	|SUM(Sales[Amount])|t=n|150|
+values	formula	Calc	B21	|NoHead[#Headers]|t=e|#REF!|
+values	formula	Calc	B22	|ROWS(NoHead[#All])|t=n|4|
+values	formula	Calc	B23	|SUM(NoHead[Column2])|t=n|180|
+values	formula	Calc	B24	|One[#Totals]|t=e|#REF!|
+values	formula	Calc	B25	|One[Only]|t=n|7|
+values	formula	Calc	B26	|SUM(TotalAmt)|t=n|150|
+values	formula	Calc	B27	|SUM(INDIRECT("Sales[Amount]"))|t=n|150|
+values	formula	Calc	B28	|ROW(Sales[#Headers])|t=n|2|
+values	formula	Calc	B29	|INDEX(Sales[#Headers],1,2)|t=str|Amount|
+values	formula	Calc	B30	|Sales[[#This Row],[Amount]]|t=e|#VALUE!|
+values	formula	Calc	B31	|SUM(Sales[[#Totals],[Amount]:[Qty]])|t=n|153|
+values	formula	Calc	B32	|Sales[[#This Row],[Unit Price]]|t=e|#VALUE!|
+values	formula	Calc	B33	|SUM(Sales[Unit Price])|t=n|50|
+values	formula	Calc	B34	|COUNTA(Sales[#Totals])|t=n|4|
+values	formula	Calc	B35	|SUM(Sales[[#Data],[Unit Price]])|t=n|50|

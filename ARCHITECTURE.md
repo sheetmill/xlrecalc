@@ -504,8 +504,14 @@ implicit intersection (§7.7) treat it as an A1 box:
 - `Sales[[#This Row],[Amount]]` (typed `Sales[@Amount]`) is the column's cell in the formula's
   row, on any sheet, and `#VALUE!` outside the table's data rows; its dependency is a box at
   offset 0 in the row, absolute in the columns.
-- A table's bare name (`SUM(Sales)`) is its data rows; Excel allows no defined name of a table's
-  name. `INDIRECT` reads a structured reference's text the same way, at run time (§6.3).
+- A table's bare name in a file (`SUM(Sales)` as stored) is a name, `#NAME?` in Excel; a typed bare
+  name is stored as `Sales[]` and shown bare (capture `structured_refs`). `INDIRECT` reads a
+  structured reference's text as a formula does, at run time (§6.3).
+- Typed formulas (`Workbook.set_formula`) are stored as Excel stores them: every reference names
+  its table (an unqualified one, inside the table holding the cell; outside every table it is
+  refused), with the table's own spelling of its name, columns and row parts.
+  `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
+  and without the table's name for the table holding the cell (`[@Amount]*2`).
 - A reference to a table the workbook lacks is not computed, as a function not implemented
   (§7.6); `evaluate` outside a workbook has no tables.
 
