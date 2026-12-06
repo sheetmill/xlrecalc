@@ -17,7 +17,7 @@
 on run argv
 	set xlPath to item 1 of argv
 	set xlCopy to item 2 of argv
-	set xlEdit to item 3 of argv
+	set editKind to item 3 of argv
 	set xlSheet to item 4 of argv
 	set xlTarget to item 5 of argv
 	set US to ASCII character 31
@@ -36,20 +36,20 @@ on run argv
 		end try
 		try
 			try
-				if xlEdit is "insert_down" then
+				if editKind is "insert_down" then
 					insert into range (range xlTarget of worksheet xlSheet of xlWb) shift shift down
-				else if xlEdit is "insert_right" then
+				else if editKind is "insert_right" then
 					insert into range (range xlTarget of worksheet xlSheet of xlWb) shift shift to right
-				else if xlEdit is "delete_up" then
+				else if editKind is "delete_up" then
 					delete range (range xlTarget of worksheet xlSheet of xlWb) shift shift up
-				else if xlEdit is "delete_left" then
+				else if editKind is "delete_left" then
 					delete range (range xlTarget of worksheet xlSheet of xlWb) shift shift to left
-				else if xlEdit is "rename" then
+				else if editKind is "rename" then
 					set name of worksheet xlSheet of xlWb to xlTarget
-				else if xlEdit is "delete_sheet" then
+				else if editKind is "delete_sheet" then
 					delete worksheet xlSheet of xlWb
-				else if xlEdit is not "none" then
-					error "unknown edit: " & xlEdit number -1
+				else if editKind is not "none" then
+					error "unknown edit: " & editKind number -1
 				end if
 			on error errMsg number errNum
 				if errNum is -1 then error errMsg number errNum
