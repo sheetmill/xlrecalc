@@ -135,7 +135,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to create calculated columns", on by default; `False` is Excel with it off) fills every data cell
   of the column, each reading its own row, when the column's other data cells are empty or it is a
   calculated column, and sets the one cell in a column holding values or a text, a header or a
-  total row; the saved table part does not yet mark the column as calculated.
+  total row; the saved table part marks the column as a calculated column, its data format the
+  typed cell's number format, as Excel records it (xlio's captures `table_calc` and `table_dxf`).
+  Not yet: filled cells without a number format of their own taking the typed cell's.
   `structure.fill_table_column(sheet_xml, table_xml, cell, formula, /, *, sheet)` does the same on
   the parts, the column's calculated column formula included (an A1 formula shared over the
   column, as Excel writes it). Capture `structure_table_names`, both platforms, typed and through

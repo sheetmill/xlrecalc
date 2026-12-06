@@ -16,6 +16,7 @@ import xlformat
 import xlio
 from xlio import CellEdit
 
+from xlrecalc._cellinfo import CellStyles
 from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
@@ -44,7 +45,7 @@ from xlrecalc._load import load as _load_engine
 from xlrecalc._opening import Opening
 from xlrecalc._platform import PlatformName, resolve
 from xlrecalc._quirks import Quirks
-from xlrecalc._report import CellRef, CellStatus, Report
+from xlrecalc._report import CellRef, CellStatus, Report, column_letters
 from xlrecalc._save import array_edits, file_value, lookups, recalc_marks
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Value, from_xlformat
@@ -154,6 +155,9 @@ class Workbook:
         self._formula_removed = False
         # formulas set: (legacy reading intersects, legacy file form)
         self._marked: dict[tuple[int, int, int], tuple[bool, str]] = {}
+        # table name -> column name -> the calculated formula a fill made, for the table's part,
+        # and the typed cell (sheet, row, col), whose number format the column takes
+        self._calculated: dict[str, dict[str, tuple[str, int, int, int]]] = {}
 
     @property
     def report(self) -> Report:
@@ -375,8 +379,11 @@ class Workbook:
         (on by default; ``fill_table_column=False`` is Excel with it off), a formula entered in a
         column whose other data cells are empty, or in a calculated column, fills every data cell
         of the column, each reading its own row; in a column holding anything else it sets the
-        one cell (capture ``structure_table_names``, both platforms). The saved file does not mark
-        the column as a calculated column yet (Excel does, in the table's part).
+        one cell (capture ``structure_table_names``, both platforms). The saved file marks the
+        column as a calculated column, its formula in the table's first data row's form, and gives
+        it the typed cell's number format as its data format, as Excel does (xlio's captures
+        ``table_calc`` and ``table_dxf``). Not yet: the filled cells that have no number format
+        of their own taking the typed cell's, as Excel gives them.
 
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
@@ -414,7 +421,10 @@ class Workbook:
             raise FormulaError(f"{formula!r}: {exc}") from exc
         if len(rows) > 1 and host is not None:
             key = host.name.casefold(), col - host.c1
-            engine.calculated[key] = translate(legacy, row, col, rows[0], col)
+            stored = translate(legacy, row, col, rows[0], col)
+            engine.calculated[key] = stored
+            column = host.columns[col - host.c1]
+            self._calculated.setdefault(host.name, {})[column] = (stored, sheet, row, col)
 
     def _filled_rows(self, sheet: int, row: int, col: int, host: TableInfo) -> list[int] | None:
         """The rows a formula entered at (row, col) fills in ``host``, or ``None`` for the cell.
@@ -569,7 +579,42 @@ class Workbook:
             full_calc_on_load=full_calc_on_load,
             recalculate=updates.recalculate,
             limits=io_limits(self._limits),
+            calculated_formulas=self._calculated_columns(source) or None,
         )
+
+    def _calculated_columns(
+        self, source: str | os.PathLike[str] | BinaryIO
+    ) -> dict[str, dict[str, xlio.CalculatedColumn]]:
+        """The calculated columns fills made, each with the typed cell's number format.
+
+        Excel records the typed cell's number format as the column's data format (xlio's capture
+        ``table_dxf``), read here from the source the save copies.
+        """
+        if not self._calculated:
+            return {}
+        engine = self._engine
+        with xlio.open(source) as book:
+            formats = CellStyles.of(book, self.platform, engine.regional_settings)
+            styles = {
+                (sheet, row, col): next(
+                    (
+                        c.style
+                        for c in book.sheets[sheet].cells(f"{column_letters(col + 1)}{row + 1}")
+                    ),
+                    0,
+                )
+                for columns in self._calculated.values()
+                for _, sheet, row, col in columns.values()
+            }
+        if not isinstance(source, (str, os.PathLike)):
+            source.seek(0)
+        return {
+            table: {
+                name: xlio.CalculatedColumn(formula, formats.number_format(styles[s, r, c] or 0))
+                for name, (formula, s, r, c) in columns.items()
+            }
+            for table, columns in self._calculated.items()
+        }
 
 
 # Arguments that carry an array to the result although the registry does not lift them: N's

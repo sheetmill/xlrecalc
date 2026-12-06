@@ -384,3 +384,51 @@ def test_qualify_refuses_a_reference_naming_no_table_outside_every_table(base):
         qualify("[[#This Row],[Amount]]", _workbook_tables(base), sheet="S", cell="K20")
     with pytest.raises(ValueError, match="address"):
         qualify("1", [], sheet="S", cell="20K")
+
+
+@pytest.mark.parametrize(("platform", "edit"), FILLS, ids=lambda x: getattr(x, "id", x))
+def test_workbook_save_marks_the_filled_column_as_excel(platform, edit, base, tmp_path):
+    """The saved table part's columns: the calculated column formula Excel recorded."""
+    import xlrecalc
+
+    wb = xlrecalc.load(base, platform=platform)
+    wb.set_formula(f"S!{edit.target}", edit.value)
+    out = tmp_path / "set.xlsx"
+    wb.save(out)
+    tables = {r for r in _items(out) if r[0] == "table"}
+    assert tables == {r for r in _key(_rows(platform)[edit.id]) if r[0] == "table"}
+
+
+def test_the_column_takes_the_typed_cells_number_format(tmp_path):
+    """xlio's capture ``table_dxf``: the column's data format is the typed cell's number format."""
+    import openpyxl
+    from openpyxl.worksheet.table import Table
+
+    import xlrecalc
+
+    path = tmp_path / "fmt.xlsx"
+    book = openpyxl.Workbook()
+    ws = book.active
+    ws.title = "S"
+    ws["A1"], ws["B1"] = "Amount", "Share"
+    for r in (2, 3, 4):
+        ws.cell(r, 1, float(r))
+    ws["B3"].number_format = "0.00%"
+    ws.add_table(Table(displayName="Tb", ref="A1:B4"))
+    book.save(path)
+    wb = xlrecalc.load(path)
+    wb.set_formula("S!B3", "=[@Amount]/10")
+    out = tmp_path / "out.xlsx"
+    wb.save(out)
+    with zipfile.ZipFile(out) as z:
+        table = z.read("xl/tables/table1.xml").decode()
+        styles = z.read("xl/styles.xml").decode()
+    assert "<calculatedColumnFormula>Tb[[#This Row],[Amount]]/10</calculatedColumnFormula>" in table
+    dxf = int(
+        re.search(
+            r'name="Share"[^>]*?dataDxfId="(\d+)"|dataDxfId="(\d+)"[^>]*?name="Share"', table
+        ).group(1)
+        or 0
+    )  # type: ignore[union-attr]
+    dxfs = re.findall(r"<dxf>.*?</dxf>", styles, re.S)
+    assert 'formatCode="0.00%"' in dxfs[dxf]

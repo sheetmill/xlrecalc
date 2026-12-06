@@ -1847,9 +1847,9 @@ In this order: an order, not a promise or a date.
    whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
    structured references given table definitions (Excel refuses them in a rule, but not
    elsewhere), and `Workbook.evaluate`; then callbacks (§12).
-8. `Workbook.save` marking a table column `Workbook.set_formula` filled as a calculated column in
-   the table's part, as Excel does (`structure.fill_table_column` writes it on the parts), once
-   the I/O layer writes a table column's calculated formula.
+8. The cells a formula typed into a table fills taking the typed cell's number format where they
+   have none, as Excel gives it (xlio's capture `table_dxf`), in `Workbook.save` and
+   `structure.fill_table_column`, once the I/O layer writes a cell's number format.
 9. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.
