@@ -156,8 +156,9 @@ class Workbook:
         # formulas set: (legacy reading intersects, legacy file form)
         self._marked: dict[tuple[int, int, int], tuple[bool, str]] = {}
         # table name -> column name -> the calculated formula a fill made, for the table's part,
-        # and the typed cell (sheet, row, col), whose number format the column takes
-        self._calculated: dict[str, dict[str, tuple[str, int, int, int]]] = {}
+        # the typed cell (sheet, row, col), whose number format the column takes, and the rows
+        # the fill wrote, whose cells without a number format of their own take it too
+        self._calculated: dict[str, dict[str, tuple[str, int, int, int, tuple[int, ...]]]] = {}
 
     @property
     def report(self) -> Report:
@@ -382,8 +383,8 @@ class Workbook:
         one cell (capture ``structure_table_names``, both platforms). The saved file marks the
         column as a calculated column, its formula in the table's first data row's form, and gives
         it the typed cell's number format as its data format, as Excel does (xlio's captures
-        ``table_calc`` and ``table_dxf``). Not yet: the filled cells that have no number format
-        of their own taking the typed cell's, as Excel gives them.
+        ``table_calc`` and ``table_dxf``), and each filled cell with no number format of its own
+        takes the typed cell's, its other formatting kept.
 
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
@@ -424,7 +425,13 @@ class Workbook:
             stored = translate(legacy, row, col, rows[0], col)
             engine.calculated[key] = stored
             column = host.columns[col - host.c1]
-            self._calculated.setdefault(host.name, {})[column] = (stored, sheet, row, col)
+            self._calculated.setdefault(host.name, {})[column] = (
+                stored,
+                sheet,
+                row,
+                col,
+                tuple(rows),
+            )
 
     def _filled_rows(self, sheet: int, row: int, col: int, host: TableInfo) -> list[int] | None:
         """The rows a formula entered at (row, col) fills in ``host``, or ``None`` for the cell.
@@ -579,42 +586,60 @@ class Workbook:
             full_calc_on_load=full_calc_on_load,
             recalculate=updates.recalculate,
             limits=io_limits(self._limits),
-            calculated_formulas=self._calculated_columns(source) or None,
+            calculated_formulas=self._calculated_columns(source, updates.cells) or None,
         )
 
     def _calculated_columns(
-        self, source: str | os.PathLike[str] | BinaryIO
+        self,
+        source: str | os.PathLike[str] | BinaryIO,
+        cells: dict[str, dict[tuple[int, int], CellEdit]],
     ) -> dict[str, dict[str, xlio.CalculatedColumn]]:
-        """The calculated columns fills made, each with the typed cell's number format.
+        """The calculated columns fills made, and their cells' number formats in ``cells``.
 
-        Excel records the typed cell's number format as the column's data format (xlio's capture
-        ``table_dxf``), read here from the source the save copies.
+        As Excel records a column a typed formula fills (xlio's captures ``table_calc`` and
+        ``table_dxf``, both platforms): the column's data format is the typed cell's number
+        format, and each filled cell with no number format of its own takes it, its other
+        formatting kept. Read from the source the save copies.
         """
         if not self._calculated:
             return {}
         engine = self._engine
+        wanted = {
+            (sheet, r, col)
+            for columns in self._calculated.values()
+            for _, sheet, _, col, rows in columns.values()
+            for r in rows
+        }
         with xlio.open(source) as book:
             formats = CellStyles.of(book, self.platform, engine.regional_settings)
-            styles = {
-                (sheet, row, col): next(
-                    (
-                        c.style
-                        for c in book.sheets[sheet].cells(f"{column_letters(col + 1)}{row + 1}")
-                    ),
-                    0,
-                )
-                for columns in self._calculated.values()
-                for _, sheet, row, col in columns.values()
-            }
+            ids = [xf.number_format_id for xf in book.styles.cell_formats]
+            styles: dict[tuple[int, int, int], int] = {}
+            for sheet, r, c in wanted:
+                found = book.sheets[sheet].cells(f"{column_letters(c + 1)}{r + 1}")
+                styles[sheet, r, c] = next((x.style for x in found), 0) or 0
         if not isinstance(source, (str, os.PathLike)):
             source.seek(0)
-        return {
-            table: {
-                name: xlio.CalculatedColumn(formula, formats.number_format(styles[s, r, c] or 0))
-                for name, (formula, s, r, c) in columns.items()
-            }
-            for table, columns in self._calculated.items()
-        }
+        out: dict[str, dict[str, xlio.CalculatedColumn]] = {}
+        for table, columns in self._calculated.items():
+            for name, (formula, sheet, row, col, rows) in columns.items():
+                typed = styles[sheet, row, col]
+                code = formats.number_format(typed)
+                out.setdefault(table, {})[name] = xlio.CalculatedColumn(formula, code)
+                if code == "General":
+                    continue
+                given: str | int = (
+                    ids[typed] if 0 <= typed < len(ids) and ids[typed] < 164 else code
+                )
+                edits = cells.get(engine.sheets[sheet].name, {})
+                for r in rows:
+                    edit = edits.get((r + 1, col + 1))
+                    if (
+                        r != row
+                        and edit is not None
+                        and formats.number_format(styles[sheet, r, col]) == "General"
+                    ):
+                        edits[r + 1, col + 1] = edit._replace(number_format=given)
+        return out
 
 
 # Arguments that carry an array to the result although the registry does not lift them: N's

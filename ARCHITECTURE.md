@@ -1847,12 +1847,9 @@ In this order: an order, not a promise or a date.
    whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
    structured references given table definitions (Excel refuses them in a rule, but not
    elsewhere), and `Workbook.evaluate`; then callbacks (§12).
-8. The cells a formula typed into a table fills taking the typed cell's number format where they
-   have none, as Excel gives it (xlio's capture `table_dxf`), in `Workbook.save` and
-   `structure.fill_table_column`, once the I/O layer writes a cell's number format.
-9. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
+8. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.
-10. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
+9. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
    backend, parallel evaluation of independent template columns on free-threaded Python, and a
    compiled core only if profiling demands it.

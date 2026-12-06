@@ -399,36 +399,71 @@ def test_workbook_save_marks_the_filled_column_as_excel(platform, edit, base, tm
     assert tables == {r for r in _key(_rows(platform)[edit.id]) if r[0] == "table"}
 
 
-def test_the_column_takes_the_typed_cells_number_format(tmp_path):
-    """xlio's capture ``table_dxf``: the column's data format is the typed cell's number format."""
+# xlio's capture table_dxf, alike on Excel for Mac and Excel for Windows: a formula typed into an
+# empty table column (B2:E7, E the column) whose blank cells carry formats of their own (each
+# "cell format", "bold" added to the font). Expected: each cell's number format after the fill
+# (+b where bold), and the column's data format (its dxf's number format).
+TABLE_DXF = {
+    "typed later": (
+        ("E3 0.000", "E5 0.00"),
+        "E5",
+        ("0.000", "0.00", "0.00", "0.00", "0.00"),
+        "0.00",
+    ),
+    "typed first": (
+        ("E3 0.00", "E5 0.000"),
+        "E3",
+        ("0.00", "0.00", "0.000", "0.00", "0.00"),
+        "0.00",
+    ),
+    "typed bold": (("E3 bold 0.00",), "E3", ("0.00+b", "0.00", "0.00", "0.00", "0.00"), "0.00"),
+    "built-in": (("E3 0%",), "E3", ("0%", "0%", "0%", "0%", "0%"), "0%"),
+    "every row": (tuple(f"E{r} 0.00" for r in range(3, 8)), "E3", ("0.00",) * 5, "0.00"),
+}
+
+
+@pytest.mark.parametrize("case", list(TABLE_DXF))
+def test_a_fill_gives_its_cells_and_column_the_typed_cells_number_format(case, tmp_path):
+    """xlio's capture ``table_dxf`` (both platforms): ``Workbook.set_formula``, then ``save``."""
     import openpyxl
+    from openpyxl.styles import Font
     from openpyxl.worksheet.table import Table
 
     import xlrecalc
 
-    path = tmp_path / "fmt.xlsx"
+    formats, typed, expected, column_format = TABLE_DXF[case]
+    path = tmp_path / "base.xlsx"
     book = openpyxl.Workbook()
     ws = book.active
-    ws.title = "S"
-    ws["A1"], ws["B1"] = "Amount", "Share"
-    for r in (2, 3, 4):
-        ws.cell(r, 1, float(r))
-    ws["B3"].number_format = "0.00%"
-    ws.add_table(Table(displayName="Tb", ref="A1:B4"))
+    ws.title = "Data"
+    for k, head in enumerate(("Item", "Qty", "Price", "Total")):
+        ws.cell(2, 2 + k, head)
+    for r in range(3, 8):
+        ws.cell(r, 2, f"i{r}")
+        ws.cell(r, 3, float(r))
+        ws.cell(r, 4, r / 2)
+    for spec in formats:
+        ref, *rest = spec.split()
+        ws[ref].number_format = rest[-1]
+        if "bold" in rest:
+            ws[ref].font = Font(bold=True)
+    ws.add_table(Table(displayName="Tb", ref="B2:E7"))
     book.save(path)
     wb = xlrecalc.load(path)
-    wb.set_formula("S!B3", "=[@Amount]/10")
+    wb.set_formula(f"Data!{typed}", f"=C{typed[1:]}*D{typed[1:]}")
     out = tmp_path / "out.xlsx"
     wb.save(out)
+    saved = openpyxl.load_workbook(out)["Data"]
+    got = tuple(
+        saved[f"E{r}"].number_format + ("+b" if saved[f"E{r}"].font.b else "") for r in range(3, 8)
+    )
+    assert got == expected
     with zipfile.ZipFile(out) as z:
         table = z.read("xl/tables/table1.xml").decode()
         styles = z.read("xl/styles.xml").decode()
-    assert "<calculatedColumnFormula>Tb[[#This Row],[Amount]]/10</calculatedColumnFormula>" in table
-    dxf = int(
-        re.search(
-            r'name="Share"[^>]*?dataDxfId="(\d+)"|dataDxfId="(\d+)"[^>]*?name="Share"', table
-        ).group(1)
-        or 0
-    )  # type: ignore[union-attr]
-    dxfs = re.findall(r"<dxf>.*?</dxf>", styles, re.S)
-    assert 'formatCode="0.00%"' in dxfs[dxf]
+    dxf = re.search(r'name="Total"[^>]*?dataDxfId="(\d+)"', table)
+    assert dxf is not None
+    dxfs = re.findall(r"<dxf>(.*?)</dxf>", styles, re.S)
+    code = re.search(r'formatCode="([^"]*)"', dxfs[int(dxf[1])])
+    assert code is not None
+    assert code[1] == column_format
