@@ -310,3 +310,15 @@ def test_with_the_option_off_only_the_cell_is_set(base):
     wb.set_formula("S!F4", "=[@Amount]*3", fill_table_column=False)
     assert wb.formula("S!F4") == "=[@Amount]*3"
     assert wb.formula("S!F3") is None
+
+
+def test_the_public_move_takes_the_formulas_cell():
+    from xlrecalc.structure import Edit as Public
+    from xlrecalc.structure import effective_edit, move
+
+    made, _ = effective_edit(Public.convert_to_range("S", "Tb"), [TABLE])
+    assert move("Tb[[#This Row],[Amount]]*2", made, host="S", cell="E4") == "S!$C4*2"
+    assert move("Tb[[#This Row],[Amount]]*2", made, host="S") == "S!$B3:$D4*2"
+    assert move("[@Amount]", made, host="S", cell="C3") == "S!$C3"
+    with pytest.raises(ValueError, match="address"):
+        move("1", made, host="S", cell="3C")

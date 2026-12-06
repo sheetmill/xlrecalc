@@ -64,6 +64,7 @@ new box Excel lays out for a copied note is not reproduced yet.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
@@ -585,7 +586,13 @@ def fill_table_column(
 
 
 def move(
-    text: str, edit: Edit, *, host: str | None, legacy: bool = True, in_name: bool = False
+    text: str,
+    edit: Edit,
+    *,
+    host: str | None,
+    legacy: bool = True,
+    in_name: bool = False,
+    cell: str | None = None,
 ) -> str:
     """A formula's references moved by ``edit``.
 
@@ -598,11 +605,31 @@ def move(
             implicit intersection in it.
         in_name: Whether the text is a defined name's, where a reference with a relative part
             does not move.
+        cell: The formula's cell on ``host`` (``"E4"``), for an edit of a table: a this-row
+            reference converted to a range reads the formula's own row (``S!$C4``), and a
+            structured reference naming no table reads the table holding the cell. Without it, a
+            this-row reference converted becomes the table's data rows across its width, the rows
+            relative (``S!$B3:$G5``), as Excel converts one on a row outside the table (capture
+            ``structure_table_names``), and one naming no table is left as written.
 
     Returns:
         The formula with its references moved, the rest of its text as it was.
+
+    Raises:
+        ValueError: ``cell`` is not a cell's address.
     """
-    return _mover.move(text, edit._edit, host=host, legacy=legacy, in_name=in_name)
+    at = None
+    if cell is not None:
+        found = re.fullmatch(r"\$?([A-Za-z]{1,3})\$?(\d+)", cell)
+        if found is None:
+            raise ValueError(f"not a cell's address: {cell!r}")
+        column = 0
+        for ch in found[1].upper():
+            column = column * 26 + ord(ch) - 64
+        at = (int(found[2]), column)
+        if not (1 <= at[0] <= MAX_ROW and 1 <= column <= MAX_COL):
+            raise ValueError(f"not a cell of the grid: {cell!r}")
+    return _mover.move(text, edit._edit, host=host, legacy=legacy, in_name=in_name, cell=at)
 
 
 def edit_sheet(

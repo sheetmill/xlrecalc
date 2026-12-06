@@ -116,7 +116,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Before, every cell shift through a table was refused.
 - **`structure.Edit.convert_to_range(sheet, table)`**, **`Edit.rename_table(sheet, table, new)`**
   and **`Edit.rename_table_column(sheet, table, column, new)`**, with new keywords
-  `refusal(..., workbook=, table_names=)`. Converted, every structured reference to the table, in
+  `refusal(..., workbook=, table_names=)` and `move(..., cell=)` (the formula's cell, which a
+  this-row reference converted reads; without it, the table's data rows, as Excel converts one on a
+  row outside the table). Converted, every structured reference to the table, in
   cells, in defined names and in other tables' formulas, becomes the cells it names, the table's
   sheet named and every part absolute but a this-row reference's row (`S!$C3`), and `edit_table`
   drops the table's part; renamed, the table's or the column's name follows, escaped, and a
