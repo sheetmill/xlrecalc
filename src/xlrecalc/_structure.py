@@ -1101,6 +1101,10 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
             return xml_bytes
     rows = edit.kind == "rows"
     ref = _area(f"{_letters(t.c1)}{t.r1}:{_letters(t.c2)}{t.r2}", edit, edit.sheet)
+    if edit.kind == "columns" and edit.span is not None and edit.count > 0 and edit.at == t.c1:
+        # captured (structure_table_commands): Insert Table Columns to the Left at the table's
+        # first column grows the table from there, its start kept
+        ref = f"{_letters(t.c1)}{t.r1}:{_letters(t.c2 + edit.count)}{t.r2}"
     if ref is None:
         return None
     (r1, c1), (r2, c2) = (_pos(x) for x in ref.split(":"))
@@ -2578,7 +2582,10 @@ def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:
     columns. Cells shifted right inside its rows insert table columns, and cells deleted with a
     shift left delete them: the span widens to the table's rows (Excel's Insert Table Rows Above,
     Insert Table Columns to the Left, Delete Table Rows and Delete Table Columns, the range giving
-    the count: capture ``structure_table_commands``). Cells partly outside the table are not.
+    the count: capture ``structure_table_commands``); a range from inside the table past its last
+    column inserts as many table columns, and one at its first column grows it from there. Cells
+    partly outside it otherwise (starting before it, or across its header or past its last data
+    row) are not.
     """
     assert edit.span is not None
     first, last = t.r1 + t.header, t.r2 - t.totals

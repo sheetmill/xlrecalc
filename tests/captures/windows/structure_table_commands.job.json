@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "job_id": "xlrecalc-20261205-171901-structure-table-commands",
+  "job_id": "xlrecalc-20261205-193443-structure-table-commands",
   "package": "xlrecalc",
   "purpose": "probe structure_table_commands: each structural edit made on a copy of one base, then saved",
   "requires": {
@@ -321,6 +321,72 @@
         {
           "op": "save_as",
           "name": "cells_square.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_commands_columns_left_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "B4:B5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "h",
+            "i",
+            "l",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "columns_left_first.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_table_commands_columns_left_past.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "S",
+          "select": "C4:E5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            "h",
+            "i",
+            "l",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "columns_left_past.saved.xlsx",
           "format": "xlsx"
         },
         {

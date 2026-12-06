@@ -421,8 +421,9 @@ def refusal(
     without a message). Cells shifted inside a table follow Excel's table commands, the range giving
     the count (captures ``structure_tables``, ``structure_table_commands``): down, Insert Table Rows
     Above; right, Insert Table Columns to the Left; up, Delete Table Rows; left, Delete Table
-    Columns (:func:`effective_edit` gives the edit as made). Cells partly outside the table are
-    refused.
+    Columns (:func:`effective_edit` gives the edit as made). A range from inside the table past its
+    last column inserts as many table columns (captured); cells partly outside the table otherwise
+    are refused.
     """
     got = _structure.refusal(
         edit._edit,

@@ -11,6 +11,8 @@
 # edit: delete_rows_partly	delete_rows	S	A4:C6	Delete Table Rows, partly
 # edit: delete_columns_partly	delete_columns	S	A4:C6	Delete Table Columns, partly
 # edit: cells_square	cells	S	C4:D5	Insert > Cells on a square selection
+# edit: columns_left_first	columns_left	S	B4:B5	Insert Table Columns, first column
+# edit: columns_left_past	columns_left	S	C4:E5	Insert Table Columns, past its edge
 # header (the job's result, copied whole):
 #   {
 #    "environment": {
@@ -323,48 +325,56 @@
 #    "inputs": {
 #     "structure_table_commands_cells_square.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_columns_left.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
+#     },
+#     "structure_table_commands_columns_left_first.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_columns_left_partly.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
+#     },
+#     "structure_table_commands_columns_left_past.xlsx": {
+#      "bytes": 6304,
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_delete_columns.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_delete_columns_partly.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_delete_rows.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_delete_rows_partly.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_none.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_rows_above.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     },
 #     "structure_table_commands_rows_above_partly.xlsx": {
 #      "bytes": 6304,
-#      "sha256": "02d1df9b0793ba15ad79024797d7c0c2f983828e75cc0ad81a04871db76ff4f3"
+#      "sha256": "9646c738f50594ce6cacf311f78fcb63eee19b3214923d8377630459040c6c42"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261205-171901-structure-table-commands",
-#    "manifest_sha256": "518ad2f258f04b21ca3e4c584584da52385686cec55e69e50979a0953ad5c545",
-#    "runner_version": "0.1.78"
+#    "job_id": "xlrecalc-20261205-193443-structure-table-commands",
+#    "manifest_sha256": "701b452a557fd5245adc7f7b8edfd113b26039c6b51bf1937246cc9610399c11",
+#    "runner_version": "0.1.81"
 #   }
 # columns: as tests/captures/structure_table_commands.tsv
 none	result	-	-	saved
@@ -974,3 +984,214 @@ cells_square	cell	S	A11	s=0|t=n|11
 cells_square	cell	S	F11	s=0|t=n|111
 cells_square	cell	S	A12	s=0|t=n|12
 cells_square	cell	S	F12	s=0|t=n|112
+columns_left_first	result	-	-	saved
+columns_left_first	sheets	-	order	S,T
+columns_left_first	formula	S	I4	|D4+N("h4")
+columns_left_first	formula	S	I5	|SUM(C3:E8)+N("h5")
+columns_left_first	formula	S	I6	|SUM(D3:D8)+N("h6")
+columns_left_first	table	S	Tb	B2:E8
+columns_left_first	formula	T	A1	|S!D5+N("t1")
+columns_left_first	formula	T	A2	|SUM(S!C3:E8)+N("t2")
+columns_left_first	formula	T	A3	|SUM(Tb[C2])+N("t3")
+columns_left_first	formula	T	A4	|S!G5+N("t4")
+columns_left_first	formula	T	A5	|S!A5+N("t5")
+columns_left_first	table_detail	S	Tb	ref=B2:E8;autoFilter=B2:E8;header=1;totals=0;columns=Column1,C1,C2,C3
+columns_left_first	value	S	A1	n:1
+columns_left_first	value	S	F1	n:101
+columns_left_first	value	S	A2	n:2
+columns_left_first	value	S	B2	s:Column1
+columns_left_first	value	S	C2	s:C1
+columns_left_first	value	S	D2	s:C2
+columns_left_first	value	S	E2	s:C3
+columns_left_first	value	S	G2	n:102
+columns_left_first	value	S	A3	n:3
+columns_left_first	value	S	C3	n:32
+columns_left_first	value	S	D3	n:33
+columns_left_first	value	S	E3	n:34
+columns_left_first	value	S	G3	n:103
+columns_left_first	value	S	A4	n:4
+columns_left_first	value	S	C4	n:42
+columns_left_first	value	S	D4	n:43
+columns_left_first	value	S	E4	n:44
+columns_left_first	value	S	G4	n:104
+columns_left_first	value	S	A5	n:5
+columns_left_first	value	S	C5	n:52
+columns_left_first	value	S	D5	n:53
+columns_left_first	value	S	E5	n:54
+columns_left_first	value	S	G5	n:105
+columns_left_first	value	S	A6	n:6
+columns_left_first	value	S	C6	n:62
+columns_left_first	value	S	D6	n:63
+columns_left_first	value	S	E6	n:64
+columns_left_first	value	S	G6	n:106
+columns_left_first	value	S	A7	n:7
+columns_left_first	value	S	C7	n:72
+columns_left_first	value	S	D7	n:73
+columns_left_first	value	S	E7	n:74
+columns_left_first	value	S	G7	n:107
+columns_left_first	value	S	A8	n:8
+columns_left_first	value	S	C8	n:82
+columns_left_first	value	S	D8	n:83
+columns_left_first	value	S	E8	n:84
+columns_left_first	value	S	G8	n:108
+columns_left_first	value	S	A9	n:9
+columns_left_first	value	S	F9	n:109
+columns_left_first	value	S	A10	n:10
+columns_left_first	value	S	F10	n:110
+columns_left_first	value	S	A11	n:11
+columns_left_first	value	S	F11	n:111
+columns_left_first	value	S	A12	n:12
+columns_left_first	value	S	F12	n:112
+columns_left_first	cell	S	A1	s=0|t=n|1
+columns_left_first	cell	S	F1	s=0|t=n|101
+columns_left_first	cell	S	A2	s=0|t=n|2
+columns_left_first	cell	S	B2	s=0|t=s|3
+columns_left_first	cell	S	C2	s=0|t=s|0
+columns_left_first	cell	S	D2	s=0|t=s|1
+columns_left_first	cell	S	E2	s=0|t=s|2
+columns_left_first	cell	S	G2	s=0|t=n|102
+columns_left_first	cell	S	A3	s=0|t=n|3
+columns_left_first	cell	S	C3	s=0|t=n|32
+columns_left_first	cell	S	D3	s=0|t=n|33
+columns_left_first	cell	S	E3	s=0|t=n|34
+columns_left_first	cell	S	G3	s=0|t=n|103
+columns_left_first	cell	S	A4	s=0|t=n|4
+columns_left_first	cell	S	C4	s=0|t=n|42
+columns_left_first	cell	S	D4	s=0|t=n|43
+columns_left_first	cell	S	E4	s=0|t=n|44
+columns_left_first	cell	S	G4	s=0|t=n|104
+columns_left_first	cell	S	I4	s=0|t=n|43
+columns_left_first	cell	S	A5	s=0|t=n|5
+columns_left_first	cell	S	C5	s=0|t=n|52
+columns_left_first	cell	S	D5	s=0|t=n|53
+columns_left_first	cell	S	E5	s=0|t=n|54
+columns_left_first	cell	S	G5	s=0|t=n|105
+columns_left_first	cell	S	I5	s=0|t=n|1044
+columns_left_first	cell	S	A6	s=0|t=n|6
+columns_left_first	cell	S	C6	s=0|t=n|62
+columns_left_first	cell	S	D6	s=0|t=n|63
+columns_left_first	cell	S	E6	s=0|t=n|64
+columns_left_first	cell	S	G6	s=0|t=n|106
+columns_left_first	cell	S	I6	s=0|t=n|348
+columns_left_first	cell	S	A7	s=0|t=n|7
+columns_left_first	cell	S	C7	s=0|t=n|72
+columns_left_first	cell	S	D7	s=0|t=n|73
+columns_left_first	cell	S	E7	s=0|t=n|74
+columns_left_first	cell	S	G7	s=0|t=n|107
+columns_left_first	cell	S	A8	s=0|t=n|8
+columns_left_first	cell	S	C8	s=0|t=n|82
+columns_left_first	cell	S	D8	s=0|t=n|83
+columns_left_first	cell	S	E8	s=0|t=n|84
+columns_left_first	cell	S	G8	s=0|t=n|108
+columns_left_first	cell	S	A9	s=0|t=n|9
+columns_left_first	cell	S	F9	s=0|t=n|109
+columns_left_first	cell	S	A10	s=0|t=n|10
+columns_left_first	cell	S	F10	s=0|t=n|110
+columns_left_first	cell	S	A11	s=0|t=n|11
+columns_left_first	cell	S	F11	s=0|t=n|111
+columns_left_first	cell	S	A12	s=0|t=n|12
+columns_left_first	cell	S	F12	s=0|t=n|112
+columns_left_past	result	-	-	saved
+columns_left_past	sheets	-	order	S,T
+columns_left_past	formula	S	K4	|F4+N("h4")
+columns_left_past	formula	S	K5	|SUM(B3:G8)+N("h5")
+columns_left_past	formula	S	K6	|SUM(F3:F8)+N("h6")
+columns_left_past	table	S	Tb	B2:G8
+columns_left_past	formula	T	A1	|S!F5+N("t1")
+columns_left_past	formula	T	A2	|SUM(S!B3:G8)+N("t2")
+columns_left_past	formula	T	A3	|SUM(Tb[C2])+N("t3")
+columns_left_past	formula	T	A4	|S!I5+N("t4")
+columns_left_past	formula	T	A5	|S!A5+N("t5")
+columns_left_past	table_detail	S	Tb	ref=B2:G8;autoFilter=B2:G8;header=1;totals=0;columns=C1,C12,C13,C14,C2,C3
+columns_left_past	value	S	A1	n:1
+columns_left_past	value	S	F1	n:101
+columns_left_past	value	S	A2	n:2
+columns_left_past	value	S	B2	s:C1
+columns_left_past	value	S	C2	s:C12
+columns_left_past	value	S	D2	s:C13
+columns_left_past	value	S	E2	s:C14
+columns_left_past	value	S	F2	s:C2
+columns_left_past	value	S	G2	s:C3
+columns_left_past	value	S	A3	n:3
+columns_left_past	value	S	B3	n:32
+columns_left_past	value	S	F3	n:33
+columns_left_past	value	S	G3	n:34
+columns_left_past	value	S	A4	n:4
+columns_left_past	value	S	B4	n:42
+columns_left_past	value	S	F4	n:43
+columns_left_past	value	S	G4	n:44
+columns_left_past	value	S	A5	n:5
+columns_left_past	value	S	B5	n:52
+columns_left_past	value	S	F5	n:53
+columns_left_past	value	S	G5	n:54
+columns_left_past	value	S	A6	n:6
+columns_left_past	value	S	B6	n:62
+columns_left_past	value	S	F6	n:63
+columns_left_past	value	S	G6	n:64
+columns_left_past	value	S	A7	n:7
+columns_left_past	value	S	B7	n:72
+columns_left_past	value	S	F7	n:73
+columns_left_past	value	S	G7	n:74
+columns_left_past	value	S	A8	n:8
+columns_left_past	value	S	B8	n:82
+columns_left_past	value	S	F8	n:83
+columns_left_past	value	S	G8	n:84
+columns_left_past	value	S	A9	n:9
+columns_left_past	value	S	F9	n:109
+columns_left_past	value	S	A10	n:10
+columns_left_past	value	S	F10	n:110
+columns_left_past	value	S	A11	n:11
+columns_left_past	value	S	F11	n:111
+columns_left_past	value	S	A12	n:12
+columns_left_past	value	S	F12	n:112
+columns_left_past	cell	S	A1	s=0|t=n|1
+columns_left_past	cell	S	F1	s=0|t=n|101
+columns_left_past	cell	S	A2	s=0|t=n|2
+columns_left_past	cell	S	B2	s=0|t=s|0
+columns_left_past	cell	S	C2	s=0|t=s|3
+columns_left_past	cell	S	D2	s=0|t=s|4
+columns_left_past	cell	S	E2	s=0|t=s|5
+columns_left_past	cell	S	F2	s=0|t=s|1
+columns_left_past	cell	S	G2	s=0|t=s|2
+columns_left_past	cell	S	I2	s=0|t=n|102
+columns_left_past	cell	S	A3	s=0|t=n|3
+columns_left_past	cell	S	B3	s=0|t=n|32
+columns_left_past	cell	S	F3	s=0|t=n|33
+columns_left_past	cell	S	G3	s=0|t=n|34
+columns_left_past	cell	S	I3	s=0|t=n|103
+columns_left_past	cell	S	A4	s=0|t=n|4
+columns_left_past	cell	S	B4	s=0|t=n|42
+columns_left_past	cell	S	F4	s=0|t=n|43
+columns_left_past	cell	S	G4	s=0|t=n|44
+columns_left_past	cell	S	I4	s=0|t=n|104
+columns_left_past	cell	S	K4	s=0|t=n|43
+columns_left_past	cell	S	A5	s=0|t=n|5
+columns_left_past	cell	S	B5	s=0|t=n|52
+columns_left_past	cell	S	F5	s=0|t=n|53
+columns_left_past	cell	S	G5	s=0|t=n|54
+columns_left_past	cell	S	I5	s=0|t=n|105
+columns_left_past	cell	S	K5	s=0|t=n|1044
+columns_left_past	cell	S	A6	s=0|t=n|6
+columns_left_past	cell	S	B6	s=0|t=n|62
+columns_left_past	cell	S	F6	s=0|t=n|63
+columns_left_past	cell	S	G6	s=0|t=n|64
+columns_left_past	cell	S	I6	s=0|t=n|106
+columns_left_past	cell	S	K6	s=0|t=n|348
+columns_left_past	cell	S	A7	s=0|t=n|7
+columns_left_past	cell	S	B7	s=0|t=n|72
+columns_left_past	cell	S	F7	s=0|t=n|73
+columns_left_past	cell	S	G7	s=0|t=n|74
+columns_left_past	cell	S	I7	s=0|t=n|107
+columns_left_past	cell	S	A8	s=0|t=n|8
+columns_left_past	cell	S	B8	s=0|t=n|82
+columns_left_past	cell	S	F8	s=0|t=n|83
+columns_left_past	cell	S	G8	s=0|t=n|84
+columns_left_past	cell	S	I8	s=0|t=n|108
+columns_left_past	cell	S	A9	s=0|t=n|9
+columns_left_past	cell	S	F9	s=0|t=n|109
+columns_left_past	cell	S	A10	s=0|t=n|10
+columns_left_past	cell	S	F10	s=0|t=n|110
+columns_left_past	cell	S	A11	s=0|t=n|11
+columns_left_past	cell	S	F11	s=0|t=n|111
+columns_left_past	cell	S	A12	s=0|t=n|12
+columns_left_past	cell	S	F12	s=0|t=n|112

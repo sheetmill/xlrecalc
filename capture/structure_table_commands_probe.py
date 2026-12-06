@@ -38,6 +38,8 @@ EDITS: tuple[Edit, ...] = (
     Edit("delete_rows_partly", "delete_rows", "S", "A4:C6", "Delete Table Rows, partly"),
     Edit("delete_columns_partly", "delete_columns", "S", "A4:C6", "Delete Table Columns, partly"),
     Edit("cells_square", "cells", "S", "C4:D5", "Insert > Cells on a square selection"),
+    Edit("columns_left_first", "columns_left", "S", "B4:B5", "Insert Table Columns, first column"),
+    Edit("columns_left_past", "columns_left", "S", "C4:E5", "Insert Table Columns, past its edge"),
 )
 # The Mac's menu bar has no table commands by name: inside a table its Insert > Rows and Columns
 # and Edit > Delete Row are the table's; there is no Delete Column (reported as missing)

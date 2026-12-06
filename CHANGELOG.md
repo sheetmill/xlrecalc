@@ -75,8 +75,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   deletes whole table rows (Insert Table Rows Above, Delete Table Rows), an
   `insert_columns`/`delete_columns` with a span inside its rows inserts or deletes table columns
   (Insert Table Columns to the Left, named after the column before them; Delete Table Columns); a
-  span partly outside the table gives `cells.table` (captures `structure_tables` and
-  `structure_table_commands`, both platforms). Before, every cell shift through a table was refused.
+  range from inside the table past its last column inserts as many table columns, and one at its
+  first column grows the table from there; a span otherwise partly outside the table gives
+  `cells.table` (captures `structure_tables` and `structure_table_commands`, both platforms).
+  Before, every cell shift through a table was refused.
 - **`structure.edit_sheet`** moves a frozen pane's split with rows or columns inserted or deleted
   before its first unfrozen line; a view's cells and selections and the custom views stay, as Excel
   keeps them, and a custom view's own page breaks are no longer moved with the sheet's (capture
