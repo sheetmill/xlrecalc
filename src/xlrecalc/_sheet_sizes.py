@@ -3,14 +3,14 @@
 Internal: what :func:`xlrecalc._structure.edit_drawing` places a ``oneCell`` anchor through
 (captures ``structure_places``, Mac and Windows). Kept apart from ``xlrecalc._structure``, which
 imports only the standard library and the grammar: the sizes come from ``xlformat``, in the
-workbook's Normal font. Excel for Windows lays out in whole pixels (0.75 points at 96 dpi), Excel
-for Mac in whole points.
+workbook's Normal font, through ``xlformat.SheetGrid``. Excel for Windows lays out in whole pixels
+(0.75 points at 96 dpi), Excel for Mac in whole points.
 """
 
 from __future__ import annotations
 
-import math
 import re
+from typing import Any
 
 import xlformat
 
@@ -20,6 +20,7 @@ from xlrecalc._structure import Sizes
 __all__ = ["normal_font", "sheet_sizes"]
 
 _EMU_PER_POINT = 12700
+LAST_COLUMN, LAST_ROW = 16384, 1048576
 _ATTR = r'\b{}="([^"]*)"'
 
 
@@ -50,20 +51,14 @@ def normal_font(styles_xml: bytes | None) -> xlformat.Font:
     return xlformat.Font(name.group(1) if name else "Calibri", float(size.group(1)) if size else 11)
 
 
-def _height(points: float, platform: str) -> int:
-    """A stored row height as the platform draws it, in EMU.
-
-    Windows: whole pixels; the Mac: whole points, rounded down (captured: 7.5 points drawn as 7).
-    """
-    if platform == "mac":
-        return math.floor(points) * _EMU_PER_POINT
-    return round(round(points / 0.75) * 0.75 * _EMU_PER_POINT)
-
-
 def sheet_sizes(
     sheet_xml: bytes, styles_xml: bytes | None = None, *, platform: object = None
 ) -> Sizes:
     """A sheet's row heights and column widths on ``platform``, from its XML and the workbook's.
+
+    As ``xlformat.SheetGrid`` walks them to place a drawing: a column's width and a row's height in
+    whole device units (pixels on Windows, points on the Mac), a row's height cut, not rounded, and
+    a hidden column or row taking no space.
 
     Args:
         sheet_xml: The sheet's part, before the edit.
@@ -76,33 +71,53 @@ def sheet_sizes(
     xml = sheet_xml.decode("utf-8")
     fmt = re.search(r"<(?:\w+:)?sheetFormatPr\b([^>]*)>", xml)
     attrs = fmt.group(1) if fmt else ""
+    stated_row = _attr(attrs, "defaultRowHeight")
+    stated_width = _attr(attrs, "defaultColWidth")
     base = float(_attr(attrs, "baseColWidth") or 8)
-    default_width = _attr(attrs, "defaultColWidth")
 
-    def width(file_width: float | None) -> int:
-        metrics = xlformat.file_column_metrics(
-            file_width,
+    def grid(**lines: Any) -> xlformat.SheetGrid:
+        return xlformat.SheetGrid(
             base_col_width=base,
-            default_col_width=float(default_width) if default_width else None,
+            default_col_width=float(stated_width) if stated_width else None,
+            default_row_height=float(stated_row) if stated_row else None,
             normal_font=font,
             platform=name,
+            **lines,
         )
-        return round(metrics.points * _EMU_PER_POINT)
 
-    stated = _attr(attrs, "defaultRowHeight")
-    row_points = float(stated) if stated else xlformat.row_metrics(font, platform=name).height
-    rows = {
-        int(_attr(m.group(1), "r") or 0) - 1: _height(float(_attr(m.group(1), "ht") or 0), name)
-        for m in re.finditer(r"<(?:\w+:)?row\b([^>]*)>", xml)
-        if _attr(m.group(1), "ht") is not None
-    }
-    columns: dict[int, int] = {}
+    widths: dict[int, float] = {}
+    hidden_columns: set[int] = set()
     for m in re.finditer(r"<(?:\w+:)?col\b([^>]*?)/?>", xml):
-        stated_width = _attr(m.group(1), "width")
-        if stated_width is None:
-            continue
         lo, hi = int(_attr(m.group(1), "min") or 1), int(_attr(m.group(1), "max") or 0)
-        size = width(float(stated_width))
-        for c in range(lo, min(hi, lo + 16384) + 1):
-            columns[c - 1] = size
-    return Sizes(rows, columns, _height(row_points, name), width(None), name)
+        width = _attr(m.group(1), "width")
+        hidden = _attr(m.group(1), "hidden") in ("1", "true")
+        for c in range(lo, min(hi, LAST_COLUMN) + 1):
+            if hidden:
+                hidden_columns.add(c)
+            elif width is not None:
+                widths[c] = float(width)
+    heights: dict[int, float] = {}
+    hidden_rows: set[int] = set()
+    for m in re.finditer(r"<(?:\w+:)?row\b([^>]*)>", xml):
+        r = int(_attr(m.group(1), "r") or 0)
+        if _attr(m.group(1), "hidden") in ("1", "true"):
+            hidden_rows.add(r)
+        elif (height := _attr(m.group(1), "ht")) is not None:
+            heights[r] = float(height)
+    sized = grid(
+        column_widths=widths,
+        row_heights=heights,
+        hidden_columns=hidden_columns,
+        hidden_rows=hidden_rows,
+    )
+    plain = grid()
+
+    def column(g: xlformat.SheetGrid, c: int) -> int:  # 1-based, in EMU
+        return round((g.column_left(c + 1) - g.column_left(c)) * _EMU_PER_POINT)
+
+    def row(g: xlformat.SheetGrid, r: int) -> int:
+        return round((g.row_top(r + 1) - g.row_top(r)) * _EMU_PER_POINT)
+
+    columns = {c - 1: column(sized, c) for c in {*widths, *hidden_columns} if c < LAST_COLUMN}
+    rows = {r - 1: row(sized, r) for r in {*heights, *hidden_rows} if 1 <= r < LAST_ROW}
+    return Sizes(rows, columns, row(plain, 1), column(plain, 1), name)

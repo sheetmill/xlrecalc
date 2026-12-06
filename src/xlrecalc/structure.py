@@ -858,6 +858,10 @@ def sheet_sizes(
 ) -> Sizes:
     """A sheet's row heights and column widths, for :func:`edit_drawing`.
 
+    As ``xlformat.SheetGrid`` walks them to place a drawing: each line in whole device units of the
+    platform (pixels on Windows, points on the Mac), a row's height cut to them, not rounded, and
+    a hidden row or column taking no space.
+
     Args:
         sheet_xml: The edited sheet's XML before the edit.
         styles_xml: ``xl/styles.xml``, whose Normal font sets the column units and the default

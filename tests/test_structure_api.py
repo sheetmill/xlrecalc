@@ -350,6 +350,37 @@ def test_sizes_are_made_by_sheet_sizes():
         sizes.rows = {}  # type: ignore[attr-defined]
 
 
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+def test_sizes_are_the_sheet_grids(platform):
+    """xlformat's SheetGrid walks the lines: heights cut to whole device units, hidden lines 0."""
+    import xlformat
+
+    from xlrecalc._sheet_sizes import sheet_sizes as private_sizes
+
+    xml = (
+        b'<worksheet><sheetFormatPr defaultRowHeight="15"/><cols><col min="2" max="2" width="20"/>'
+        b'<col min="3" max="4" width="9" hidden="1"/></cols><sheetData><row r="2" ht="14.7"/>'
+        b'<row r="3" ht="30" hidden="1"/><row r="5" hidden="1"/></sheetData></worksheet>'
+    )
+    got = private_sizes(xml, None, platform=platform)
+    grid = xlformat.SheetGrid(
+        column_widths={2: 20.0},
+        row_heights={2: 14.7},
+        hidden_columns=[3, 4],
+        hidden_rows=[3, 5],
+        default_row_height=15.0,
+        normal_font=("Calibri", 11),
+        platform=platform,
+    )
+    assert got.rows[1] == round((grid.row_top(3) - grid.row_top(2)) * 12700)
+    # 14.7 points: 19.6 pixels drawn 19 on Windows, 14 points on the Mac (cut, not rounded)
+    assert got.rows[1] == (19 * 9525 if platform == "windows" else 14 * 12700)
+    assert got.rows[2] == got.rows[4] == 0
+    assert got.columns[2] == got.columns[3] == 0
+    assert got.columns[1] == round((grid.column_left(3) - grid.column_left(2)) * 12700)
+    assert got.row == round(grid.row_top(2) * 12700)
+
+
 def _rows_capture(platform: str) -> dict[str, list[str]]:
     folder = CAPTURES if platform == "mac" else CAPTURES / "windows"
     out: dict[str, list[str]] = {}

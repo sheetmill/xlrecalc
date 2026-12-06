@@ -213,6 +213,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`tests/test_structure.py`).
 
 ### Changed
+- **`structure.sheet_sizes` measures a sheet through `xlformat.SheetGrid`**: a row's height is cut
+  to whole device units, not rounded (14.7 points is 19 pixels on Windows, as Excel draws it, where
+  20 was used), and a hidden row or column takes no space, as Excel walks the sheet to place a
+  drawing (xlformat's captures of pictures Excel inserts, both platforms).
 - **`Workbook.set_formula` and `xlrecalc.file_formula` refuse a call with a number of arguments
   its function does not take** (`=ABS(1,1)`, `=SUM()`, `=IFS(A1,1,A2)`), raising `FormulaError`
   as Excel's formula bar refuses them; they took such formulas before. Checked against captures
