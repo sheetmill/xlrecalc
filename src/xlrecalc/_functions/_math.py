@@ -730,15 +730,17 @@ def SUBTOTAL(ctx: Context, kind: float, *refs: Any) -> float | ErrorValue:
                 continue
             values.append(v)
     nums = [v for v in values if isinstance(v, float) and not isinstance(v, bool)]
+    # captured (functions): COUNT passes errors over and COUNTA counts them; the others give
+    # the first one
+    if name == "COUNT":
+        return float(len(nums))
+    if name == "COUNTA":
+        return float(sum(1 for v in values if v is not BLANK))
     errors = [v for v in values if isinstance(v, ErrorValue)]
     if errors:
         return errors[0]
     if name == "SUM":
         return _total(nums, ctx)
-    if name == "COUNT":
-        return float(len(nums))
-    if name == "COUNTA":
-        return float(sum(1 for v in values if v is not BLANK))
     if name == "AVERAGE":
         return _total(nums, ctx) / len(nums) if nums else DIV0  # type: ignore[operator]
     if name in ("MAX", "MIN"):

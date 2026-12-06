@@ -244,7 +244,7 @@ values rule follows:
   functions, the database functions, complex numbers, Bessel functions, unit conversion.
   The [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists every
   Excel function, whether it is computed, and the captured evidence for it.
-- **Evidence**: 126,417 formulas computed by Excel and compared with xlrecalc's results: 125,564
+- **Evidence**: 126,425 formulas computed by Excel and compared with xlrecalc's results: 125,572
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,
   `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t

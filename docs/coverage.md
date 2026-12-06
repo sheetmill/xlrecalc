@@ -457,7 +457,7 @@ platform.
 | `STEYX` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `STOCKHISTORY` | | absent | | | | | |
 | `SUBSTITUTE` | text | implemented | 521 | 521 | 0 |  |  |
-| `SUBTOTAL` | math | implemented | 21 | 21 | 0 |  |  |
+| `SUBTOTAL` | math | implemented | 29 | 29 | 0 |  |  |
 | `SUM` | math | implemented | 186 | 186 | 0 |  |  |
 | `SUMIF` | math | implemented | 105 | 105 | 0 |  |  |
 | `SUMIFS` | math | implemented | 60 | 60 | 0 |  |  |

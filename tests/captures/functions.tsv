@@ -2,13 +2,15 @@
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
 # date_system: 1900
-# captured: 2026-11-11
+# captured: 2026-12-06
 # generator: capture/suites.py:functions
 # method: openpyxl writes the formula in column A and the inputs in B onward (floats as
 #   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
 #   and type of A are read from the copy's XML (n: number, str: text, b: logical,
-#   e: error); inputs and expected_repr are Python repr, with ErrorValue('#N/A') for an
-#   error input and FormulaInput('=""') for an input cell holding that formula
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
 # fixed: {'Z1': 'a', 'AA1': 1.0, 'Z2': 'b', 'AA2': 2.0, 'Z3': 'c', 'AA3': 3.0, 'Z4': 1.0, 'AA4': 'one', 'Z5': 2.0, 'AA5': 'two', 'Z6': 'B', 'AA6': 'upper b', 'AC1': 1.0, 'AD1': 'x1', 'AC2': 3.0, 'AD2': 'x3', 'AC3': 5.0, 'AD3': 'x5', 'AC4': 7.0, 'AD4': 'x7', 'AC5': 9.0, 'AD5': 'x9', 'AF1': 9.0, 'AF2': 7.0, 'AF3': 5.0, 'AF4': 3.0, 'AF5': 1.0}
 # columns: suite tag case formula inputs expected_type expected_repr
 functions	abs	1	ABS({1})	(2.5,)	n	2.5
@@ -20,7 +22,7 @@ functions	abs	6	ABS({1})	(True,)	n	1.0
 functions	abs	7	ABS({1})	(False,)	n	0.0
 functions	abs	8	ABS({1})	(None,)	n	0.0
 functions	abs	9	ABS({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	abs	10	ABS({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	abs	10	ABS({1})	(ErrorValue.NA,)	e	#N/A
 functions	abs	11	ABS({1})	(2.5,)	n	2.5
 functions	abs	12	ABS({1})	(-2.5,)	n	2.5
 functions	abs	13	ABS({1})	(0.5,)	n	0.5
@@ -36,7 +38,7 @@ functions	int	22	INT({1})	(True,)	n	1.0
 functions	int	23	INT({1})	(False,)	n	0.0
 functions	int	24	INT({1})	(None,)	n	0.0
 functions	int	25	INT({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	int	26	INT({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	int	26	INT({1})	(ErrorValue.NA,)	e	#N/A
 functions	int	27	INT({1})	(2.5,)	n	2.0
 functions	int	28	INT({1})	(-2.5,)	n	-3.0
 functions	int	29	INT({1})	(0.5,)	n	0.0
@@ -52,7 +54,7 @@ functions	sqrt	38	SQRT({1})	(True,)	n	1.0
 functions	sqrt	39	SQRT({1})	(False,)	n	0.0
 functions	sqrt	40	SQRT({1})	(None,)	n	0.0
 functions	sqrt	41	SQRT({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	sqrt	42	SQRT({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	sqrt	42	SQRT({1})	(ErrorValue.NA,)	e	#N/A
 functions	sqrt	43	SQRT({1})	(2.5,)	n	1.5811388300841898
 functions	sqrt	44	SQRT({1})	(-2.5,)	e	#NUM!
 functions	sqrt	45	SQRT({1})	(0.5,)	n	0.7071067811865476
@@ -68,7 +70,7 @@ functions	ln	54	LN({1})	(True,)	n	0.0
 functions	ln	55	LN({1})	(False,)	e	#NUM!
 functions	ln	56	LN({1})	(None,)	e	#NUM!
 functions	ln	57	LN({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	ln	58	LN({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	ln	58	LN({1})	(ErrorValue.NA,)	e	#N/A
 functions	ln	59	LN({1})	(2.5,)	n	0.9162907318741551
 functions	ln	60	LN({1})	(-2.5,)	e	#NUM!
 functions	ln	61	LN({1})	(0.5,)	n	-0.6931471805599453
@@ -84,7 +86,7 @@ functions	exp	70	EXP({1})	(True,)	n	2.718281828459045
 functions	exp	71	EXP({1})	(False,)	n	1.0
 functions	exp	72	EXP({1})	(None,)	n	1.0
 functions	exp	73	EXP({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	exp	74	EXP({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	exp	74	EXP({1})	(ErrorValue.NA,)	e	#N/A
 functions	exp	75	EXP({1})	(2.5,)	n	12.182493960703473
 functions	exp	76	EXP({1})	(-2.5,)	n	0.0820849986238988
 functions	exp	77	EXP({1})	(0.5,)	n	1.6487212707001282
@@ -100,7 +102,7 @@ functions	isnumber	86	ISNUMBER({1})	(True,)	b	False
 functions	isnumber	87	ISNUMBER({1})	(False,)	b	False
 functions	isnumber	88	ISNUMBER({1})	(None,)	b	False
 functions	isnumber	89	ISNUMBER({1})	(FormulaInput('=""'),)	b	False
-functions	isnumber	90	ISNUMBER({1})	(ErrorValue('#N/A'),)	b	False
+functions	isnumber	90	ISNUMBER({1})	(ErrorValue.NA,)	b	False
 functions	isnumber	91	ISNUMBER({1})	(2.5,)	b	True
 functions	isnumber	92	ISNUMBER({1})	(-2.5,)	b	True
 functions	isnumber	93	ISNUMBER({1})	(0.5,)	b	True
@@ -116,7 +118,7 @@ functions	istext	102	ISTEXT({1})	(True,)	b	False
 functions	istext	103	ISTEXT({1})	(False,)	b	False
 functions	istext	104	ISTEXT({1})	(None,)	b	False
 functions	istext	105	ISTEXT({1})	(FormulaInput('=""'),)	b	True
-functions	istext	106	ISTEXT({1})	(ErrorValue('#N/A'),)	b	False
+functions	istext	106	ISTEXT({1})	(ErrorValue.NA,)	b	False
 functions	istext	107	ISTEXT({1})	(2.5,)	b	False
 functions	istext	108	ISTEXT({1})	(-2.5,)	b	False
 functions	istext	109	ISTEXT({1})	(0.5,)	b	False
@@ -132,7 +134,7 @@ functions	isblank	118	ISBLANK({1})	(True,)	b	False
 functions	isblank	119	ISBLANK({1})	(False,)	b	False
 functions	isblank	120	ISBLANK({1})	(None,)	b	True
 functions	isblank	121	ISBLANK({1})	(FormulaInput('=""'),)	b	False
-functions	isblank	122	ISBLANK({1})	(ErrorValue('#N/A'),)	b	False
+functions	isblank	122	ISBLANK({1})	(ErrorValue.NA,)	b	False
 functions	isblank	123	ISBLANK({1})	(2.5,)	b	False
 functions	isblank	124	ISBLANK({1})	(-2.5,)	b	False
 functions	isblank	125	ISBLANK({1})	(0.5,)	b	False
@@ -148,7 +150,7 @@ functions	iserror	134	ISERROR({1})	(True,)	b	False
 functions	iserror	135	ISERROR({1})	(False,)	b	False
 functions	iserror	136	ISERROR({1})	(None,)	b	False
 functions	iserror	137	ISERROR({1})	(FormulaInput('=""'),)	b	False
-functions	iserror	138	ISERROR({1})	(ErrorValue('#N/A'),)	b	True
+functions	iserror	138	ISERROR({1})	(ErrorValue.NA,)	b	True
 functions	iserror	139	ISERROR({1})	(2.5,)	b	False
 functions	iserror	140	ISERROR({1})	(-2.5,)	b	False
 functions	iserror	141	ISERROR({1})	(0.5,)	b	False
@@ -164,7 +166,7 @@ functions	iserr	150	ISERR({1})	(True,)	b	False
 functions	iserr	151	ISERR({1})	(False,)	b	False
 functions	iserr	152	ISERR({1})	(None,)	b	False
 functions	iserr	153	ISERR({1})	(FormulaInput('=""'),)	b	False
-functions	iserr	154	ISERR({1})	(ErrorValue('#N/A'),)	b	False
+functions	iserr	154	ISERR({1})	(ErrorValue.NA,)	b	False
 functions	iserr	155	ISERR({1})	(2.5,)	b	False
 functions	iserr	156	ISERR({1})	(-2.5,)	b	False
 functions	iserr	157	ISERR({1})	(0.5,)	b	False
@@ -180,7 +182,7 @@ functions	isna	166	ISNA({1})	(True,)	b	False
 functions	isna	167	ISNA({1})	(False,)	b	False
 functions	isna	168	ISNA({1})	(None,)	b	False
 functions	isna	169	ISNA({1})	(FormulaInput('=""'),)	b	False
-functions	isna	170	ISNA({1})	(ErrorValue('#N/A'),)	b	True
+functions	isna	170	ISNA({1})	(ErrorValue.NA,)	b	True
 functions	isna	171	ISNA({1})	(2.5,)	b	False
 functions	isna	172	ISNA({1})	(-2.5,)	b	False
 functions	isna	173	ISNA({1})	(0.5,)	b	False
@@ -196,7 +198,7 @@ functions	islogical	182	ISLOGICAL({1})	(True,)	b	True
 functions	islogical	183	ISLOGICAL({1})	(False,)	b	True
 functions	islogical	184	ISLOGICAL({1})	(None,)	b	False
 functions	islogical	185	ISLOGICAL({1})	(FormulaInput('=""'),)	b	False
-functions	islogical	186	ISLOGICAL({1})	(ErrorValue('#N/A'),)	b	False
+functions	islogical	186	ISLOGICAL({1})	(ErrorValue.NA,)	b	False
 functions	islogical	187	ISLOGICAL({1})	(2.5,)	b	False
 functions	islogical	188	ISLOGICAL({1})	(-2.5,)	b	False
 functions	islogical	189	ISLOGICAL({1})	(0.5,)	b	False
@@ -212,7 +214,7 @@ functions	not	198	NOT({1})	(True,)	b	False
 functions	not	199	NOT({1})	(False,)	b	True
 functions	not	200	NOT({1})	(None,)	b	True
 functions	not	201	NOT({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	not	202	NOT({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	not	202	NOT({1})	(ErrorValue.NA,)	e	#N/A
 functions	not	203	NOT({1})	(2.5,)	b	False
 functions	not	204	NOT({1})	(-2.5,)	b	False
 functions	not	205	NOT({1})	(0.5,)	b	False
@@ -228,7 +230,7 @@ functions	len	214	LEN({1})	(True,)	n	4.0
 functions	len	215	LEN({1})	(False,)	n	5.0
 functions	len	216	LEN({1})	(None,)	n	0.0
 functions	len	217	LEN({1})	(FormulaInput('=""'),)	n	0.0
-functions	len	218	LEN({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	len	218	LEN({1})	(ErrorValue.NA,)	e	#N/A
 functions	len	219	LEN({1})	(2.5,)	n	3.0
 functions	len	220	LEN({1})	(-2.5,)	n	4.0
 functions	len	221	LEN({1})	(0.5,)	n	3.0
@@ -244,7 +246,7 @@ functions	trim	230	TRIM({1})	(True,)	str	'TRUE'
 functions	trim	231	TRIM({1})	(False,)	str	'FALSE'
 functions	trim	232	TRIM({1})	(None,)	str	''
 functions	trim	233	TRIM({1})	(FormulaInput('=""'),)	str	''
-functions	trim	234	TRIM({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	trim	234	TRIM({1})	(ErrorValue.NA,)	e	#N/A
 functions	trim	235	TRIM({1})	(2.5,)	str	'2.5'
 functions	trim	236	TRIM({1})	(-2.5,)	str	'-2.5'
 functions	trim	237	TRIM({1})	(0.5,)	str	'0.5'
@@ -260,7 +262,7 @@ functions	upper	246	UPPER({1})	(True,)	str	'TRUE'
 functions	upper	247	UPPER({1})	(False,)	str	'FALSE'
 functions	upper	248	UPPER({1})	(None,)	str	''
 functions	upper	249	UPPER({1})	(FormulaInput('=""'),)	str	''
-functions	upper	250	UPPER({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	upper	250	UPPER({1})	(ErrorValue.NA,)	e	#N/A
 functions	upper	251	UPPER({1})	(2.5,)	str	'2.5'
 functions	upper	252	UPPER({1})	(-2.5,)	str	'-2.5'
 functions	upper	253	UPPER({1})	(0.5,)	str	'0.5'
@@ -276,7 +278,7 @@ functions	lower	262	LOWER({1})	(True,)	str	'true'
 functions	lower	263	LOWER({1})	(False,)	str	'false'
 functions	lower	264	LOWER({1})	(None,)	str	''
 functions	lower	265	LOWER({1})	(FormulaInput('=""'),)	str	''
-functions	lower	266	LOWER({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	lower	266	LOWER({1})	(ErrorValue.NA,)	e	#N/A
 functions	lower	267	LOWER({1})	(2.5,)	str	'2.5'
 functions	lower	268	LOWER({1})	(-2.5,)	str	'-2.5'
 functions	lower	269	LOWER({1})	(0.5,)	str	'0.5'
@@ -292,7 +294,7 @@ functions	value	278	VALUE({1})	(True,)	e	#VALUE!
 functions	value	279	VALUE({1})	(False,)	e	#VALUE!
 functions	value	280	VALUE({1})	(None,)	n	0.0
 functions	value	281	VALUE({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	value	282	VALUE({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	value	282	VALUE({1})	(ErrorValue.NA,)	e	#N/A
 functions	value	283	VALUE({1})	(2.5,)	n	2.5
 functions	value	284	VALUE({1})	(-2.5,)	n	-2.5
 functions	value	285	VALUE({1})	(0.5,)	n	0.5
@@ -308,7 +310,7 @@ functions	year	294	YEAR({1})	(True,)	n	1900.0
 functions	year	295	YEAR({1})	(False,)	n	1900.0
 functions	year	296	YEAR({1})	(None,)	n	1900.0
 functions	year	297	YEAR({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	year	298	YEAR({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	year	298	YEAR({1})	(ErrorValue.NA,)	e	#N/A
 functions	year	299	YEAR({1})	(2.5,)	n	1900.0
 functions	year	300	YEAR({1})	(-2.5,)	e	#NUM!
 functions	year	301	YEAR({1})	(0.5,)	n	1900.0
@@ -324,7 +326,7 @@ functions	month	310	MONTH({1})	(True,)	n	1.0
 functions	month	311	MONTH({1})	(False,)	n	1.0
 functions	month	312	MONTH({1})	(None,)	n	1.0
 functions	month	313	MONTH({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	month	314	MONTH({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	month	314	MONTH({1})	(ErrorValue.NA,)	e	#N/A
 functions	month	315	MONTH({1})	(2.5,)	n	1.0
 functions	month	316	MONTH({1})	(-2.5,)	e	#NUM!
 functions	month	317	MONTH({1})	(0.5,)	n	1.0
@@ -340,7 +342,7 @@ functions	day	326	DAY({1})	(True,)	n	1.0
 functions	day	327	DAY({1})	(False,)	n	0.0
 functions	day	328	DAY({1})	(None,)	n	0.0
 functions	day	329	DAY({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	day	330	DAY({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	day	330	DAY({1})	(ErrorValue.NA,)	e	#N/A
 functions	day	331	DAY({1})	(2.5,)	n	2.0
 functions	day	332	DAY({1})	(-2.5,)	e	#NUM!
 functions	day	333	DAY({1})	(0.5,)	n	0.0
@@ -356,7 +358,7 @@ functions	weekday	342	WEEKDAY({1})	(True,)	n	1.0
 functions	weekday	343	WEEKDAY({1})	(False,)	n	7.0
 functions	weekday	344	WEEKDAY({1})	(None,)	n	7.0
 functions	weekday	345	WEEKDAY({1})	(FormulaInput('=""'),)	e	#VALUE!
-functions	weekday	346	WEEKDAY({1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	weekday	346	WEEKDAY({1})	(ErrorValue.NA,)	e	#N/A
 functions	weekday	347	WEEKDAY({1})	(2.5,)	n	2.0
 functions	weekday	348	WEEKDAY({1})	(-2.5,)	e	#NUM!
 functions	weekday	349	WEEKDAY({1})	(0.5,)	n	7.0
@@ -424,7 +426,7 @@ functions	round	410	ROUND({1},{2})	(1000000000000000.5, 2.0)	n	1000000000000000.
 functions	round	411	ROUND({1},{2})	(1000000000000000.5, -1.0)	n	1000000000000000.0
 functions	round	412	ROUND({1},{2})	(1000000000000000.5, -2.0)	n	1000000000000000.0
 functions	round	413	ROUND({1},{2})	('2.5', True)	n	2.5
-functions	round	414	ROUND({1},{2})	(ErrorValue('#N/A'), 1.0)	e	#N/A
+functions	round	414	ROUND({1},{2})	(ErrorValue.NA, 1.0)	e	#N/A
 functions	roundup	415	ROUNDUP({1},{2})	(0.0, 0.0)	n	0.0
 functions	roundup	416	ROUNDUP({1},{2})	(0.0, 1.0)	n	0.0
 functions	roundup	417	ROUNDUP({1},{2})	(0.0, 2.0)	n	0.0
@@ -486,7 +488,7 @@ functions	roundup	472	ROUNDUP({1},{2})	(1000000000000000.5, 2.0)	n	1000000000000
 functions	roundup	473	ROUNDUP({1},{2})	(1000000000000000.5, -1.0)	n	1000000000000000.0
 functions	roundup	474	ROUNDUP({1},{2})	(1000000000000000.5, -2.0)	n	1000000000000000.0
 functions	roundup	475	ROUNDUP({1},{2})	('2.5', True)	n	2.5
-functions	roundup	476	ROUNDUP({1},{2})	(ErrorValue('#N/A'), 1.0)	e	#N/A
+functions	roundup	476	ROUNDUP({1},{2})	(ErrorValue.NA, 1.0)	e	#N/A
 functions	rounddown	477	ROUNDDOWN({1},{2})	(0.0, 0.0)	n	0.0
 functions	rounddown	478	ROUNDDOWN({1},{2})	(0.0, 1.0)	n	0.0
 functions	rounddown	479	ROUNDDOWN({1},{2})	(0.0, 2.0)	n	0.0
@@ -548,7 +550,7 @@ functions	rounddown	534	ROUNDDOWN({1},{2})	(1000000000000000.5, 2.0)	n	100000000
 functions	rounddown	535	ROUNDDOWN({1},{2})	(1000000000000000.5, -1.0)	n	1000000000000000.0
 functions	rounddown	536	ROUNDDOWN({1},{2})	(1000000000000000.5, -2.0)	n	1000000000000000.0
 functions	rounddown	537	ROUNDDOWN({1},{2})	('2.5', True)	n	2.5
-functions	rounddown	538	ROUNDDOWN({1},{2})	(ErrorValue('#N/A'), 1.0)	e	#N/A
+functions	rounddown	538	ROUNDDOWN({1},{2})	(ErrorValue.NA, 1.0)	e	#N/A
 functions	mod	539	MOD({1},{2})	(10.0, 3.0)	n	1.0
 functions	power	540	POWER({1},{2})	(10.0, 3.0)	n	1000.0
 functions	mod	541	MOD({1},{2})	(-10.0, 3.0)	n	2.0
@@ -576,43 +578,43 @@ functions	sum	562	SUM({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaI
 functions	sum	563	SUM({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	sum	564	SUM({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	5.0
 functions	sum	565	SUM({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#VALUE!
-functions	sum	566	SUM({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	e	#N/A
+functions	sum	566	SUM({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	e	#N/A
 functions	sum	567	SUM({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	average	568	AVERAGE({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	1.2
 functions	average	569	AVERAGE({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#DIV/0!
 functions	average	570	AVERAGE({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	1.6666666666666667
 functions	average	571	AVERAGE({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#VALUE!
-functions	average	572	AVERAGE({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	e	#N/A
+functions	average	572	AVERAGE({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	e	#N/A
 functions	average	573	AVERAGE({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#DIV/0!
 functions	min	574	MIN({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	-1.5
 functions	min	575	MIN({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	min	576	MIN({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	1.0
 functions	min	577	MIN({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#VALUE!
-functions	min	578	MIN({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	e	#N/A
+functions	min	578	MIN({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	e	#N/A
 functions	min	579	MIN({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	max	580	MAX({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	4.5
 functions	max	581	MAX({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	max	582	MAX({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	3.0
 functions	max	583	MAX({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#VALUE!
-functions	max	584	MAX({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	e	#N/A
+functions	max	584	MAX({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	e	#N/A
 functions	max	585	MAX({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	count	586	COUNT({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	5.0
 functions	count	587	COUNT({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	count	588	COUNT({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	3.0
 functions	count	589	COUNT({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	1.0
-functions	count	590	COUNT({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	n	2.0
+functions	count	590	COUNT({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	n	2.0
 functions	count	591	COUNT({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	counta	592	COUNTA({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	9.0
 functions	counta	593	COUNTA({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	counta	594	COUNTA({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	3.0
 functions	counta	595	COUNTA({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	2.0
-functions	counta	596	COUNTA({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	n	4.0
+functions	counta	596	COUNTA({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	n	4.0
 functions	counta	597	COUNTA({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	2.0
 functions	product	598	PRODUCT({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	product	599	PRODUCT({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	product	600	PRODUCT({1},"3",TRUE)	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	3.0
 functions	product	601	PRODUCT({1},"abc")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	e	#VALUE!
-functions	product	602	PRODUCT({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue('#N/A'))	e	#N/A
+functions	product	602	PRODUCT({1}:{3},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, ErrorValue.NA)	e	#N/A
 functions	product	603	PRODUCT({4},{5},{8})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	0.0
 functions	countblank	604	COUNTBLANK({1}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	2.0
 functions	countblank	605	COUNTBLANK({5}:{5})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5)	n	1.0
@@ -688,7 +690,7 @@ functions	if	674	IF({1},"yes","no")	(True,)	str	'yes'
 functions	if	675	IF({1},"yes","no")	(False,)	str	'no'
 functions	if	676	IF({1},"yes","no")	(None,)	str	'no'
 functions	if	677	IF({1},"yes","no")	(FormulaInput('=""'),)	e	#VALUE!
-functions	if	678	IF({1},"yes","no")	(ErrorValue('#N/A'),)	e	#N/A
+functions	if	678	IF({1},"yes","no")	(ErrorValue.NA,)	e	#N/A
 functions	if	679	IF({1},"yes","no")	('TRUE',)	str	'yes'
 functions	if	680	IF({1},"yes","no")	('false',)	str	'no'
 functions	if	681	IF({1},"yes","no")	(1.0,)	str	'yes'
@@ -708,8 +710,8 @@ functions	and	694	AND({1},{2})	('x', True)	b	True
 functions	and	695	AND({1}:{2})	('x', True)	b	True
 functions	and	696	AND({1},{2})	(None, True)	b	True
 functions	and	697	AND({1}:{2})	(None, True)	b	True
-functions	and	698	AND({1},{2})	(ErrorValue('#N/A'), True)	e	#N/A
-functions	and	699	AND({1}:{2})	(ErrorValue('#N/A'), True)	e	#N/A
+functions	and	698	AND({1},{2})	(ErrorValue.NA, True)	e	#N/A
+functions	and	699	AND({1}:{2})	(ErrorValue.NA, True)	e	#N/A
 functions	and	700	AND({1},{2})	(2.5, 'abc')	b	True
 functions	and	701	AND({1}:{2})	(2.5, 'abc')	b	True
 functions	or	702	OR({1},{2})	(True, True)	b	True
@@ -724,8 +726,8 @@ functions	or	710	OR({1},{2})	('x', True)	b	True
 functions	or	711	OR({1}:{2})	('x', True)	b	True
 functions	or	712	OR({1},{2})	(None, True)	b	True
 functions	or	713	OR({1}:{2})	(None, True)	b	True
-functions	or	714	OR({1},{2})	(ErrorValue('#N/A'), True)	e	#N/A
-functions	or	715	OR({1}:{2})	(ErrorValue('#N/A'), True)	e	#N/A
+functions	or	714	OR({1},{2})	(ErrorValue.NA, True)	e	#N/A
+functions	or	715	OR({1}:{2})	(ErrorValue.NA, True)	e	#N/A
 functions	or	716	OR({1},{2})	(2.5, 'abc')	b	True
 functions	or	717	OR({1}:{2})	(2.5, 'abc')	b	True
 functions	iferror	718	IFERROR({1},"alt")	(2.5,)	n	2.5
@@ -746,8 +748,8 @@ functions	iferror	732	IFERROR({1},"alt")	(None,)	n	0.0
 functions	ifna	733	_xlfn.IFNA({1},"alt")	(None,)	n	0.0
 functions	iferror	734	IFERROR({1},"alt")	(FormulaInput('=""'),)	str	''
 functions	ifna	735	_xlfn.IFNA({1},"alt")	(FormulaInput('=""'),)	str	''
-functions	iferror	736	IFERROR({1},"alt")	(ErrorValue('#N/A'),)	str	'alt'
-functions	ifna	737	_xlfn.IFNA({1},"alt")	(ErrorValue('#N/A'),)	str	'alt'
+functions	iferror	736	IFERROR({1},"alt")	(ErrorValue.NA,)	str	'alt'
+functions	ifna	737	_xlfn.IFNA({1},"alt")	(ErrorValue.NA,)	str	'alt'
 functions	iferror	738	IFERROR(1/0,"alt")	()	str	'alt'
 functions	ifna	739	_xlfn.IFNA(1/0,"alt")	()	e	#DIV/0!
 functions	concatenate	740	CONCATENATE({1},"|",{1})	(2.5,)	str	'2.5|2.5'
@@ -759,7 +761,7 @@ functions	concatenate	745	CONCATENATE({1},"|",{1})	(True,)	str	'TRUE|TRUE'
 functions	concatenate	746	CONCATENATE({1},"|",{1})	(False,)	str	'FALSE|FALSE'
 functions	concatenate	747	CONCATENATE({1},"|",{1})	(None,)	str	'|'
 functions	concatenate	748	CONCATENATE({1},"|",{1})	(FormulaInput('=""'),)	str	'|'
-functions	concatenate	749	CONCATENATE({1},"|",{1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	concatenate	749	CONCATENATE({1},"|",{1})	(ErrorValue.NA,)	e	#N/A
 functions	left	750	LEFT({1},{2})	('hello', 2.0)	str	'he'
 functions	right	751	RIGHT({1},{2})	('hello', 2.0)	str	'lo'
 functions	mid	752	MID({1},2,{2})	('hello', 2.0)	str	'el'
@@ -1010,10 +1012,10 @@ functions	vlookup	996	VLOOKUP({1},$Z$1:$AA$6,2,FALSE)	(None,)	e	#N/A
 functions	vlookup	997	VLOOKUP({1},$Z$1:$AA$6,2,)	(None,)	e	#N/A
 functions	match	998	MATCH({1},$Z$1:$Z$6,0)	(None,)	e	#N/A
 functions	hlookup	999	HLOOKUP({1},{2}:{4},1,FALSE)	(None, 'a', 1.0, 'b')	e	#N/A
-functions	vlookup	1000	VLOOKUP({1},$Z$1:$AA$6,2,FALSE)	(ErrorValue('#N/A'),)	e	#N/A
-functions	vlookup	1001	VLOOKUP({1},$Z$1:$AA$6,2,)	(ErrorValue('#N/A'),)	e	#N/A
-functions	match	1002	MATCH({1},$Z$1:$Z$6,0)	(ErrorValue('#N/A'),)	e	#N/A
-functions	hlookup	1003	HLOOKUP({1},{2}:{4},1,FALSE)	(ErrorValue('#N/A'), 'a', 1.0, 'b')	e	#N/A
+functions	vlookup	1000	VLOOKUP({1},$Z$1:$AA$6,2,FALSE)	(ErrorValue.NA,)	e	#N/A
+functions	vlookup	1001	VLOOKUP({1},$Z$1:$AA$6,2,)	(ErrorValue.NA,)	e	#N/A
+functions	match	1002	MATCH({1},$Z$1:$Z$6,0)	(ErrorValue.NA,)	e	#N/A
+functions	hlookup	1003	HLOOKUP({1},{2}:{4},1,FALSE)	(ErrorValue.NA, 'a', 1.0, 'b')	e	#N/A
 functions	vlookup	1004	VLOOKUP({1},$Z$1:$AA$6,2,FALSE)	(4.0,)	e	#N/A
 functions	vlookup	1005	VLOOKUP({1},$Z$1:$AA$6,2,)	(4.0,)	e	#N/A
 functions	match	1006	MATCH({1},$Z$1:$Z$6,0)	(4.0,)	e	#N/A
@@ -1161,26 +1163,26 @@ functions	sumifs	1147	SUMIFS({1}:{10},{1}:{10},{11})	(1.0, 2.0, '3', True, None,
 functions	sumifs	1148	SUMIFS({2}:{10},{1}:{9},{11})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, '>0')	n	2.0
 functions	sumifs	1149	SUMIFS({2}:{10},{1}:{9},{11},{2}:{10},"<>2")	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, '>0')	n	0.0
 functions	sumif	1150	SUMIF({1}:{9},{11},{2}:{10})	(1.0, 2.0, '3', True, None, 'abc', 4.5, FormulaInput('=""'), 0.0, -1.5, '>0')	n	2.0
-functions	sumif	1151	SUMIF({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
-functions	sumif	1152	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
-functions	sumifs	1153	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
-functions	countifs	1154	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>1')	n	4.0
-functions	sumif	1155	SUMIF({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
-functions	sumif	1156	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
-functions	sumifs	1157	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
-functions	countifs	1158	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '>0')	n	2.0
-functions	sumif	1159	SUMIF({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '')	n	0.0
-functions	sumif	1160	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '')	n	0.0
-functions	sumifs	1161	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '')	n	0.0
-functions	countifs	1162	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '')	n	1.0
-functions	sumif	1163	SUMIF({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
-functions	sumif	1164	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
-functions	sumifs	1165	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
-functions	countifs	1166	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '#N/A')	n	1.0
-functions	sumif	1167	SUMIF({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
-functions	sumif	1168	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
-functions	sumifs	1169	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
-functions	countifs	1170	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue('#N/A'), None, FormulaInput('=1/0'), 2.0, '<>')	n	4.0
+functions	sumif	1151	SUMIF({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
+functions	sumif	1152	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
+functions	sumifs	1153	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>1')	e	#N/A
+functions	countifs	1154	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>1')	n	4.0
+functions	sumif	1155	SUMIF({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
+functions	sumif	1156	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
+functions	sumifs	1157	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '>0')	n	3.0
+functions	countifs	1158	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '>0')	n	2.0
+functions	sumif	1159	SUMIF({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '')	n	0.0
+functions	sumif	1160	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '')	n	0.0
+functions	sumifs	1161	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '')	n	0.0
+functions	countifs	1162	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '')	n	1.0
+functions	sumif	1163	SUMIF({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
+functions	sumif	1164	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
+functions	sumifs	1165	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '#N/A')	e	#N/A
+functions	countifs	1166	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '#N/A')	n	1.0
+functions	sumif	1167	SUMIF({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
+functions	sumif	1168	SUMIF({1}:{5},{6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
+functions	sumifs	1169	SUMIFS({1}:{5},{1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>')	e	#N/A
+functions	countifs	1170	COUNTIFS({1}:{5},{6})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, '<>')	n	4.0
 functions	sumif	1171	SUMIF($Z$1:$AA$6,">0",$XFD$1)	()	n	0.0
 functions	sumif	1172	SUMIF($Z$1:$AA$6,"<>z",$XFD$1)	()	n	0.0
 functions	sumif	1173	SUMIF($AC$1:$AD$5,"<>",$XFD$1048576)	()	n	0.0
@@ -1227,9 +1229,9 @@ functions	index	1213	INDEX({1,2;3,4},2,1,{1})	(False,)	e	#VALUE!
 functions	index	1214	INDEX($Z$1:$AA$6,2,2,{1})	(None,)	e	#VALUE!
 functions	index	1215	INDEX($AC$1:$AD$5,3,1,{1})	(None,)	e	#VALUE!
 functions	index	1216	INDEX({1,2;3,4},2,1,{1})	(None,)	e	#VALUE!
-functions	index	1217	INDEX($Z$1:$AA$6,2,2,{1})	(ErrorValue('#N/A'),)	e	#N/A
-functions	index	1218	INDEX($AC$1:$AD$5,3,1,{1})	(ErrorValue('#N/A'),)	e	#N/A
-functions	index	1219	INDEX({1,2;3,4},2,1,{1})	(ErrorValue('#N/A'),)	e	#N/A
+functions	index	1217	INDEX($Z$1:$AA$6,2,2,{1})	(ErrorValue.NA,)	e	#N/A
+functions	index	1218	INDEX($AC$1:$AD$5,3,1,{1})	(ErrorValue.NA,)	e	#N/A
+functions	index	1219	INDEX({1,2;3,4},2,1,{1})	(ErrorValue.NA,)	e	#N/A
 functions	index	1220	INDEX($Z$1:$AA$6,2,2,1)	()	n	2.0
 functions	index	1221	INDEX($Z$1:$AA$6,2,2,2)	()	e	#REF!
 functions	index	1222	INDEX($Z$1:$AA$6,2,2,)	()	e	#VALUE!
@@ -1249,3 +1251,11 @@ functions	index	1235	INDEX($AC$1:$AD$5,9,1,NA())	()	e	#N/A
 functions	index	1236	INDEX({1,2;3,4},1,1,1)	()	n	1.0
 functions	index	1237	INDEX(5,1,1,1)	()	n	5.0
 functions	index	1238	INDEX(5,1,1,2)	()	e	#REF!
+functions	subtotal	1239	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 1.0)	e	#N/A
+functions	subtotal	1240	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 2.0)	n	2.0
+functions	subtotal	1241	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 3.0)	n	4.0
+functions	subtotal	1242	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 4.0)	e	#N/A
+functions	subtotal	1243	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 9.0)	e	#N/A
+functions	subtotal	1244	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 102.0)	n	2.0
+functions	subtotal	1245	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 103.0)	n	4.0
+functions	subtotal	1246	SUBTOTAL({6},{1}:{5})	(1.0, ErrorValue.NA, None, FormulaInput('=1/0'), 2.0, 109.0)	e	#N/A

@@ -211,6 +211,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"off"`: they still work, with a `DeprecationWarning` naming the new word, and will be removed
   in 1.0.
 
+### Fixed
+- **`SUBTOTAL` with a counting code over a range holding an error**: codes 2 and 102 (`COUNT`)
+  pass the error over and 3 and 103 (`COUNTA`) count it, where every code gave the range's first
+  error; the other codes still give it (capture `functions`, both platforms).
+
 ## [0.15.0] - 2026-11-30
 
 Requires `xlio==0.7.*` and `xlformat>=0.14`: a package installed beside it that pins `xlio` needs
