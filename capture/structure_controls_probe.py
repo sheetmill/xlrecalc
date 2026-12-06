@@ -13,7 +13,8 @@ linked to ``$H$8``. Sheet ``T`` holds the list's items. The objects' parts are w
 the legacy drawing holding their shapes, the embedded workbook, the picture and the controls'
 properties parts. Each edit (``EDITS``) is made as ``capture/structure_paste_probe.py`` makes
 its own; each saved copy is recorded by ``items``: every object's and control's anchor in the
-sheet, its shape's anchor and links in the legacy drawing and its properties' links. The
+sheet, its shape's anchor and links in the legacy drawing, its properties' links, and the anchors
+of the drawing part Excel adds for the controls. The
 unedited save is kept, stripped, as ``tests/captures/structure_controls_base.xlsx`` (Windows:
 ``tests/captures/windows/``). Writes ``tests/captures/structure_controls.tsv``.
 """
@@ -28,7 +29,7 @@ from pathlib import Path
 
 from capture import structure_paste_probe as paste
 from capture.structure_paste_probe import Edit, Probe
-from capture.structure_probe import _attrs, _rels, _unescape
+from capture.structure_probe import _ANCHOR, _attrs, _rels, _unescape
 
 NAME = "structure_controls"
 EDITS: tuple[Edit, ...] = (
@@ -289,6 +290,11 @@ def items(path: Path) -> list[tuple[str, str, str, str]]:
                 )  # type: ignore[union-attr]
                 links = ",".join(f"{k}={pa[k]}" for k in ("fmlaLink", "fmlaRange") if k in pa)
                 out.append(("control_pr", name, ca.get("name", ""), links))
+        for m in re.finditer(r'<(?:\w+:)?drawing\b[^>]*\br:id="([^"]*)"', xml):
+            drawing = parts[sheet_rels[m.group(1)]].decode("utf-8")
+            for k, a in enumerate(re.finditer(_ANCHOR, drawing, re.S), 1):
+                mode = _attrs(a.group(2)).get("editAs", "")
+                out.append(("anchor", name, f"{k}:{a.group(1)}:{mode}", _marks(a.group(3))))
         for m in re.finditer(r'<(?:\w+:)?legacyDrawing\b[^>]*\br:id="([^"]*)"', xml):
             vml = parts[sheet_rels[m.group(1)]].decode("utf-8")
             for shape in re.finditer(r"<v:shape\b.*?</v:shape>", vml, re.S):
@@ -311,7 +317,8 @@ COLUMNS = [
     "#   number and message; the other kinds in the order the file lists them: sheets, ole",
     "#   (progId; its anchor's attributes|from and to as col,colOff,row,rowOff), control (name;",
     "#   the same), control_pr (name; its properties' fmlaLink and fmlaRange), shape (the legacy",
-    "#   drawing's ObjectType; its Anchor|FmlaLink and FmlaRange)",
+    "#   drawing's ObjectType; its Anchor|FmlaLink and FmlaRange), anchor (the drawing part's:",
+    "#   number:kind:editAs; from and to as col,colOff,row,rowOff)",
 ]
 CONTROLS = Probe(
     NAME,
