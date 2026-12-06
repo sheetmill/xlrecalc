@@ -32,6 +32,7 @@ import re
 import shutil
 import sys
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
@@ -318,18 +319,20 @@ def _step(edit: Edit) -> dict[str, object] | None:
         return {"op": "copy_sheet", "sheet": edit.sheet, edit.to: edit.to_sheet}
     if edit.op == "delete_sheet":
         return {"op": "delete_sheet", "sheet": edit.sheet}
+    if edit.op == "rename":
+        return {"op": "rename_sheet", "sheet": edit.sheet, "name": edit.source}
     op = "insert" if edit.op.startswith("insert") else "delete"
     return {"op": op, "range": f"{edit.sheet}!{edit.source}", "shift": _SHIFTS[edit.op]}
 
 
-def _header_edits() -> list[str]:
+def _header_edits(edits: tuple[Edit, ...]) -> list[str]:
     return [
         f"# edit: {e.id}\t{e.op}\t{e.sheet}\t{e.source}\t{e.to_sheet}\t{e.to}\t{e.question}"
-        for e in EDITS
+        for e in edits
     ]
 
 
-_COLUMNS = [
+COLUMNS = [
     "# columns: edit, kind, sheet, key, value; kind result: saved and the sheets in order, or",
     "#   refused with Excel's error number and message; the other kinds in the order the file",
     "#   lists them: sheets, dimension, row (its attributes but r and spans), cell",
@@ -339,7 +342,19 @@ _COLUMNS = [
 ]
 
 
-def _run() -> None:
+class Probe(NamedTuple):
+    """A capture made as this module makes its own: its name, edits, base and recorder."""
+
+    name: str
+    edits: tuple[Edit, ...]
+    build: Callable[[Path], None]
+    items: Callable[[Path], list[tuple[str, str, str, str]]]
+    generator: str
+    purpose: str
+    columns: list[str]
+
+
+def _run(probe: Probe) -> None:
     from capture.edition import edition_line
     from capture.excel_watch import preflight
     from capture.pipeline import CAPTURES, CONTAINER, excel_version
@@ -348,14 +363,14 @@ def _run() -> None:
 
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
-    base = CONTAINER / f"xlrecalc_{NAME}_base.xlsx"
+    base = CONTAINER / f"xlrecalc_{probe.name}_base.xlsx"
     base.unlink(missing_ok=True)
-    build(base)
+    probe.build(base)
     version = excel_version()
     body: list[str] = []
     try:
-        for edit in EDITS:
-            copy = CONTAINER / f"xlrecalc_{NAME}_{edit.id}.xlsx"
+        for edit in probe.edits:
+            copy = CONTAINER / f"xlrecalc_{probe.name}_{edit.id}.xlsx"
             copy.unlink(missing_ok=True)
             if edit.op in ("copy", "cut", "copy_sheet"):
                 args = (edit.op, edit.sheet, edit.source, edit.to_sheet, edit.to)
@@ -368,29 +383,29 @@ def _run() -> None:
             body.append("\t".join([edit.id, "result", "-", "-", text]))
             print(edit.id, " ".join(fields), flush=True)
             if fields[0] == "saved":
-                body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in items(copy)]
+                body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in probe.items(copy)]
                 if edit.id == "none":
-                    strip(copy, CAPTURES / f"{NAME}_base.xlsx")
+                    strip(copy, CAPTURES / f"{probe.name}_base.xlsx")
             copy.unlink(missing_ok=True)
     finally:
         base.unlink(missing_ok=True)
     header = [
-        f"# suite: {NAME}",
+        f"# suite: {probe.name}",
         f"# excel: {version} for Mac, locale en_US",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        "# generator: capture/structure_paste_probe.py (base: build; edits: EDITS; each made on a",
+        f"# generator: {probe.generator} (base: build; edits: EDITS; each made on a",
         "#   fresh open of the base by capture/structure_copy.applescript or",
         "#   capture/structure_edit.applescript, then saved as a copy)",
-        *_header_edits(),
-        *_COLUMNS,
+        *_header_edits(probe.edits),
+        *probe.columns,
     ]
-    path = CAPTURES / f"{NAME}.tsv"
+    path = CAPTURES / f"{probe.name}.tsv"
     path.write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"{len(body)} rows -> {path}")
 
 
-def job(job_id: str, out: Path) -> Path:
+def job(probe: Probe, job_id: str, out: Path) -> Path:
     """Windows: each edit on its own copy of the base, then saved as a copy."""
     import json
     import tempfile
@@ -402,9 +417,9 @@ def job(job_id: str, out: Path) -> Path:
     books = []
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / "base.xlsx"
-        build(base)
-        for edit in EDITS:
-            file = f"{NAME}_{edit.id}.xlsx"
+        probe.build(base)
+        for edit in probe.edits:
+            file = f"{probe.name}_{edit.id}.xlsx"
             shutil.copyfile(base, folder / "files" / file)
             step = _step(edit)
             steps: list[dict[str, object]] = [{"op": "open"}, *([step] if step else [])]
@@ -417,7 +432,7 @@ def job(job_id: str, out: Path) -> Path:
         "schema": 1,
         "job_id": job_id,
         "package": "xlrecalc",
-        "purpose": f"probe {NAME}: each copy, move or structural edit made on a copy of one base",
+        "purpose": probe.purpose,
         "requires": REQUIRES,
         "limits": {"job_seconds": 3600, "step_seconds": 600},
         "audit": False,
@@ -427,7 +442,7 @@ def job(job_id: str, out: Path) -> Path:
     return folder
 
 
-def read(job_dir: Path, result: Path) -> Path:
+def read(probe: Probe, job_dir: Path, result: Path) -> Path:
     """Windows: ``tests/captures/windows/structure_paste.tsv``, its base and the job beside it."""
     import hashlib
     import json
@@ -441,7 +456,7 @@ def read(job_dir: Path, result: Path) -> Path:
     if header["manifest_sha256"] != digest:
         sys.exit("the result's manifest_sha256 is not this job's manifest")
     body: list[str] = []
-    for edit, wb in zip(EDITS, outcome["workbooks"], strict=True):
+    for edit, wb in zip(probe.edits, outcome["workbooks"], strict=True):
         steps = wb["steps"]
         made = steps[1] if _step(edit) is not None else {"status": "ok"}
         if made["status"] == "refused":
@@ -453,28 +468,39 @@ def read(job_dir: Path, result: Path) -> Path:
             sys.exit(f"{edit.id}: {[s['status'] for s in steps]}")
         saved = result / "artifacts" / f"{edit.id}.saved.xlsx"
         body.append("\t".join([edit.id, "result", "-", "-", "saved"]))
-        body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in items(saved)]
+        body += ["\t".join([edit.id, *map(_cell_text, r)]) for r in probe.items(saved)]
         if edit.id == "none":
-            strip(saved, CAPTURES / "windows" / f"{NAME}_base.xlsx")
+            strip(saved, CAPTURES / "windows" / f"{probe.name}_base.xlsx")
     text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
     lines = [
-        f"# suite: {NAME}",
-        "# generator: capture/structure_paste_probe.py (job: each edit on a copy of the base)",
-        f"# method: the job beside this file ({NAME}.job.json)",
-        *_header_edits(),
+        f"# suite: {probe.name}",
+        f"# generator: {probe.generator} (job: each edit on a copy of the base)",
+        f"# method: the job beside this file ({probe.name}.job.json)",
+        *_header_edits(probe.edits),
         "# header (the job's result, copied whole):",
         *("#   " + line for line in text.splitlines()),
-        *_COLUMNS,
+        *probe.columns,
     ]
-    path = CAPTURES / "windows" / f"{NAME}.tsv"
+    path = CAPTURES / "windows" / f"{probe.name}.tsv"
     path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
-    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{NAME}.job.json")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{probe.name}.job.json")
     return path
 
 
-def main(argv: list[str] | None = None) -> None:
+PASTE = Probe(
+    NAME,
+    EDITS,
+    build,
+    items,
+    "capture/structure_paste_probe.py",
+    f"probe {NAME}: each copy, move or structural edit made on a copy of one base",
+    COLUMNS,
+)
+
+
+def main(argv: list[str] | None = None, probe: Probe = PASTE, doc: str | None = __doc__) -> None:
     """Parse the command line, then run the action named."""
-    parser, actions = _cli.command("capture.structure_paste_probe", __doc__)
+    parser, actions = _cli.command(f"capture.{Path(probe.generator).stem}", doc)
     _cli.action(actions, "run", "Excel for Mac's capture")
     based = _cli.action(actions, "base", "write the base workbook only")
     based.add_argument("out", type=Path, metavar="OUT")
@@ -486,13 +512,13 @@ def main(argv: list[str] | None = None) -> None:
     reading.add_argument("result", type=Path, metavar="RESULT")
     args = parser.parse_args(argv)
     if args.action == "run":
-        _run()
+        _run(probe)
     elif args.action == "job":
-        print(job(args.job_id, args.out))
+        print(job(probe, args.job_id, args.out))
     elif args.action == "read":
-        print(read(args.job_dir, args.result))
+        print(read(probe, args.job_dir, args.result))
     else:
-        build(args.out)
+        probe.build(args.out)
 
 
 if __name__ == "__main__":
