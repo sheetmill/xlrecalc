@@ -211,3 +211,29 @@ def test_views_are_excels(platform, tmp_path):
         out = tmp_path / f"{edit.id}.xlsx"
         apply(base, out, to_edit(edit.op, edit.sheet, edit.target), platform=platform)
         assert items(views_probe.view_items(out)) == items(rows[edit.id]), edit.id
+
+
+# Known deviation (QUIRKS.md): rows inserted below a row fitted to its text; Excel moves some
+# boxes below them as if each new row had the fitted row's height. Strict: each must still differ.
+NOTE_FIT_DEVIATIONS = {"3,2", "6,2", "9,4"}
+
+
+def test_note_boxes_below_a_fitted_row_are_a_known_deviation():
+    rows = _rows("note_fit", "windows")
+    before = [(k, v) for kind, _, k, v in rows["none"] if kind == "note_anchor"]
+    shapes = "".join(
+        f'<v:shape id="s{n}"><x:ClientData ObjectType="Note"><x:Anchor>{v}</x:Anchor>'
+        f"<x:Row>{k.split(',')[0]}</x:Row><x:Column>{k.split(',')[1]}</x:Column>"
+        "</x:ClientData></v:shape>"
+        for n, (k, v) in enumerate(before)
+    )
+    got = edit_vml(f"<xml>{shapes}</xml>".encode(), to_edit("insert_down", "Data", "2:3")).decode()
+    ours = {
+        f"{r},{c}": a.strip()
+        for a, r, c in re.findall(
+            r"<x:Anchor>(.*?)</x:Anchor><x:Row>(\d+)</x:Row><x:Column>(\d+)</x:Column>", got
+        )
+    }
+    excel = {k: v for kind, _, k, v in rows["ins_rows"] if kind == "note_anchor"}
+    assert ours.keys() == excel.keys()
+    assert {k for k in ours if ours[k] != excel[k]} == NOTE_FIT_DEVIATIONS

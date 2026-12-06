@@ -96,6 +96,7 @@ def test_there_is_a_windows_capture() -> None:
         "misc.tsv",
         "modern.tsv",
         "n_lookup.tsv",
+        "note_fit.tsv",
         "number_text.tsv",
         "precision.tsv",
         "rate_method.tsv",
@@ -162,6 +163,7 @@ TWO_PHASE = {
     "structure_tables": "as structure_edits, by capture/structure_tables_probe.py",
     "structure_table_commands": "by capture/structure_table_commands_probe.py's own job and read",
     "structure_views": "as structure_edits, by capture/structure_views_probe.py",
+    "note_fit": "as structure_edits, by capture/note_fit_probe.py, on a base Excel saved",
     "formula_bar": "its job is written by capture/formula_bar_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the Mac capture's",
     "formula_bar_ranges": "as formula_bar",
@@ -220,7 +222,7 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
             (c.name, ref) for k, c in cases for ref in value_cells(c, TOP + k)
         ]
         return
-    if path.stem.startswith("structure_"):  # a probe's: each edit's result, then its items
+    if path.stem.startswith("structure_") or path.stem == "note_fit":  # a probe's edits
         from importlib import import_module
 
         name = "structure_probe" if path.stem == "structure_edits" else f"{path.stem}_probe"
@@ -341,6 +343,7 @@ COMPARED_ELSEWHERE = {
     "structure_tables": "tests/test_structure_tables.py, on both platforms",
     "structure_table_commands": "tests/test_structure_tables.py, on both platforms",
     "structure_views": "tests/test_structure_ranges.py, on both platforms",
+    "note_fit": "tests/test_structure_ranges.py (a known deviation), Windows only",
     "cell_format": "tests/test_cell_format.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",

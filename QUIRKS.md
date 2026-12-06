@@ -134,6 +134,13 @@ not). An empty argument is `#N/A`.
 
 ## Known deviations
 
+- When rows are inserted below a row fitted to its text, Excel for Windows moves the boxes of the
+  notes below them inconsistently: some as far as the rows inserted, others as if each new row had
+  the fitted row's height, though it saves the new rows at the default height.
+  `structure.edit_note_shapes` moves every box by the rows inserted, as their stored sizes give
+  (capture `windows/note_fit`: 3 of 5 boxes differ, pinned in `tests/test_structure_ranges.py`). A
+  note's box shows only while the note is displayed.
+
 - `Workbook.set_formula` and `xlrecalc.file_formula` make no correction to a typed formula: one
   Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel adds the
   closing parenthesis without asking to some formulas left open (`=SUM(A1:A3` is stored as

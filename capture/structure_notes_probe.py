@@ -64,8 +64,8 @@ def build(path: Path) -> None:
     wb.save(path)
 
 
-def note_items(path: Path) -> list[tuple[str, str, str, str]]:
-    """Sheet ``S``'s notes (cell, anchor, style) and its row records."""
+def note_items(path: Path, sheet_name: str = "S") -> list[tuple[str, str, str, str]]:
+    """The first sheet's notes (cell, anchor, style) and its row records, named ``sheet_name``."""
     with zipfile.ZipFile(path) as z:
         parts = {n: z.read(n) for n in z.namelist()}
     sheet = next(n for n in parts if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n))
@@ -75,7 +75,7 @@ def note_items(path: Path) -> list[tuple[str, str, str, str]]:
         a = _attrs(m.group(1))
         keep = ",".join(f"{k}={a[k]}" for k in ("ht", "customHeight", "hidden", "s") if k in a)
         cells = ",".join(re.findall(r'<c r="([A-Z]+\d+)"', m.group(3) or ""))
-        out.append(("row", "S", a.get("r", "?"), f"{keep}|{cells}"))
+        out.append(("row", sheet_name, a.get("r", "?"), f"{keep}|{cells}"))
     rels = _rels(parts, sheet)
     for m in re.finditer(r'<(?:\w+:)?legacyDrawing\b[^>]*\br:id="([^"]*)"', xml):
         vml = parts[rels[m.group(1)]].decode("utf-8")
@@ -86,8 +86,8 @@ def note_items(path: Path) -> list[tuple[str, str, str, str]]:
             box = re.search(r"<x:Anchor>\s*(.*?)\s*<", body, re.S)
             style = _attrs(shape.group(1)).get("style", "")
             where = f"{row.group(1) if row else ''},{col.group(1) if col else ''}"
-            out.append(("note_anchor", "S", where, box.group(1) if box else ""))
-            out.append(("note_style", "S", where, style))
+            out.append(("note_anchor", sheet_name, where, box.group(1) if box else ""))
+            out.append(("note_style", sheet_name, where, style))
     return out
 
 
