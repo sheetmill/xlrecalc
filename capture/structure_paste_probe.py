@@ -190,6 +190,7 @@ def items(path: Path) -> list[tuple[str, str, str, str]]:
     if "xl/sharedStrings.xml" in parts:
         for si in re.findall(r"<si>(.*?)</si>", parts["xl/sharedStrings.xml"].decode(), re.S):
             strings.append(_unescape("".join(re.findall(r"<t[^>]*>(.*?)</t>", si, re.S))))
+    formats = _formats(parts.get("xl/styles.xml", b"").decode("utf-8"))
     out: list[tuple[str, str, str, str]] = []
     sheets = [_attrs(m.group(1)) for m in re.finditer(r"<sheet\b([^>]*)/>", book)]
     out.append(("sheets", "-", "order", ",".join(a["name"] for a in sheets)))
@@ -219,7 +220,7 @@ def items(path: Path) -> list[tuple[str, str, str, str]]:
             extra = ",".join(f"{k}={ca[k]}" for k in ("cm", "vm") if k in ca)
             out.append(
                 ("cell", name, c.group(1),
-                 f"s={ca.get('s', '0')}|t={ca.get('t', 'n')}|{value}|{formula}|{extra}")
+                 f"{formats[int(ca.get('s', '0'))]}|t={ca.get('t', 'n')}|{value}|{formula}|{extra}")
             )  # fmt: skip
         merges = re.findall(r'<mergeCell ref="([^"]*)"', xml)
         out.append(("merges", name, "-", " ".join(merges)))
@@ -241,6 +242,37 @@ def items(path: Path) -> list[tuple[str, str, str, str]]:
                 ):
                     out.append(("series", name, f"{k}.{j}", _series(ser)))
     return out
+
+
+def _formats(styles: str) -> list[str]:
+    """Each cell format as what it applies, not its index (which differs between saves): its
+    number format, font, fill, border and alignment where they differ from the first format's,
+    as the styles part writes them, or ``-`` for none."""
+
+    def listed(tag: str, inner: str) -> list[str]:
+        block = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", styles, re.S)
+        found = re.findall(
+            rf"<{inner}\b[^>]*?(?:/>|>.*?</{inner}>)", block.group(1) if block else "", re.S
+        )
+        return [re.sub(r"\s+", " ", x) for x in found]
+
+    fonts, fills = listed("fonts", "font"), listed("fills", "fill")
+    borders = listed("borders", "border")
+    parts = []
+    for xf in listed("cellXfs", "xf"):
+        a = _attrs(xf)
+        align = re.search(r"<alignment\b[^>]*/>", xf)
+        parts.append(
+            {
+                "fmt": a.get("numFmtId", "0"),
+                "font": fonts[int(a.get("fontId", "0"))],
+                "fill": fills[int(a.get("fillId", "0"))],
+                "border": borders[int(a.get("borderId", "0"))],
+                "align": align.group(0) if align else "",
+            }
+        )
+    first = parts[0] if parts else {}
+    return [";".join(f"{k}={v}" for k, v in p.items() if v != first.get(k)) or "-" for p in parts]
 
 
 def _series(ser: str) -> str:
@@ -301,7 +333,8 @@ _COLUMNS = [
     "# columns: edit, kind, sheet, key, value; kind result: saved and the sheets in order, or",
     "#   refused with Excel's error number and message; the other kinds in the order the file",
     "#   lists them: sheets, dimension, row (its attributes but r and spans), cell",
-    "#   (s=style|t=type|value|formula's t,ref,si|its text|cm,vm), merges, ignored (sqref|kinds),",
+    "#   (format|t=type|value|formula's t,ref,si|its text|cm,vm; the format as what it applies",
+    "#   beyond the first format, - for nothing), merges, ignored (sqref|kinds),",
     "#   series (chart.series: tx, cat and val, each form=formula[cached values])",
 ]
 
