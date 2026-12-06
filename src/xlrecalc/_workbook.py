@@ -20,7 +20,7 @@ from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
 from xlrecalc._formula._forms import display_form, file_form
-from xlrecalc._formula._tables import display, qualify
+from xlrecalc._formula._tables import TableInfo, display, qualify
 from xlrecalc._functions import REGISTRY, SPECS
 from xlrecalc._functions._registry import _LIFTED
 from xlrecalc._grammar._nodes import (
@@ -359,7 +359,9 @@ class Workbook:
             self._engine.changed_in_file(sheet, row, col)
             self._engine.edited(node(sheet, row, col))
 
-    def set_formula(self, ref: str | CellRef, formula: str) -> None:
+    def set_formula(
+        self, ref: str | CellRef, formula: str, *, fill_table_column: bool = True
+    ) -> None:
         """Give the cell a formula, as typed in the formula bar: ``"=B7*2"``.
 
         The formula's dependents and the cell are evaluated when a value is next read, or at
@@ -369,12 +371,20 @@ class Workbook:
         ``=SUM(A1:A3`` included, which Excel's formula bar closes without asking (capture
         ``typed_completion``, Excel for Windows).
 
+        In a table's data row, as Excel's "Fill formulas in tables to create calculated columns"
+        (on by default; ``fill_table_column=False`` is Excel with it off), a formula entered in a
+        column whose other data cells are empty, or in a calculated column, fills every data cell
+        of the column, each reading its own row; in a column holding anything else it sets the
+        one cell (capture ``structure_table_names``, both platforms). The saved file does not mark
+        the column as a calculated column yet (Excel does, in the table's part).
+
         Raises:
             FormulaError: The text is not a formula the formula bar takes (no leading ``=``,
                 not well formed, a tab, ``SUM( )``, a call with a number of arguments its
                 function does not take, the error literals ``#SPILL!`` and ``#CALC!``), or one
                 it would correct; nothing is changed.
-            ValueError: The cell is part of an array formula or a data table.
+            ValueError: The cell, or a cell of the column it fills, is part of an array formula
+                or a data table; nothing is changed.
         """
         self._engine.load_all()  # where cached values stand, dependents may be on any sheet
         sheet, row, col = self._cell(ref)
@@ -382,6 +392,7 @@ class Workbook:
         legacy = _file_formula(formula)
         text = _file_formula(formula, dynamic=True)
         engine = self._engine
+        host = None
         if engine.tables:  # structured references stored as Excel stores them (§5.5)
             host = engine.table_at(sheet, row, col)
             try:
@@ -389,17 +400,53 @@ class Workbook:
                 text = qualify(text, engine.tables, host)
             except ValueError as exc:
                 raise FormulaError(f"{formula!r}: {exc}") from exc
+        rows = [row]
+        if fill_table_column and host is not None:
+            rows = self._filled_rows(sheet, row, col, host) or rows
+            for r in rows:
+                self._check_editable(sheet, r, col)
         try:
-            # As Excel 365 takes a typed formula: a dynamic array, which spills (§7.7). Its
-            # text read as a legacy formula (an @ written out as _xlfn.SINGLE) tells whether
-            # the file needs the dynamic-array marker: an implicit intersection anywhere else.
-            template = engine.templates[engine.template_for(text, row, col, sheet=sheet)]
-            intersects = template.intersects or _may_be_array(
-                text, lambda name: engine._name_text(name, sheet)
-            )
-            engine.set_formula(sheet, row, col, text, array=(True, (row, col, row, col)))
+            for r in rows:
+                own = translate(text, row, col, r, col)
+                own_legacy = translate(legacy, row, col, r, col)
+                self._put_formula(sheet, r, col, own, own_legacy)
         except (FormulaSyntaxError, TokenizeError) as exc:
             raise FormulaError(f"{formula!r}: {exc}") from exc
+        if len(rows) > 1 and host is not None:
+            key = host.name.casefold(), col - host.c1
+            engine.calculated[key] = translate(legacy, row, col, rows[0], col)
+
+    def _filled_rows(self, sheet: int, row: int, col: int, host: TableInfo) -> list[int] | None:
+        """The rows a formula entered at (row, col) fills in ``host``, or ``None`` for the cell.
+
+        Captured (``structure_table_names``): a data row's formula fills the column's data rows
+        when its other data cells are empty or it is a calculated column; not in a header or
+        total row, nor in a column holding values or a text.
+        """
+        engine = self._engine
+        top, bottom = host.r1 + host.headers, host.r2 - host.totals
+        if not top <= row <= bottom or top == bottom:
+            return None
+        rows = list(range(top, bottom + 1))
+        if (host.name.casefold(), col - host.c1) in engine.calculated:
+            return rows
+        s = engine.sheets[sheet]
+        for r in rows:
+            if r != row and (r * COLS + col in s.templates or s.get(r, col) is not BLANK):
+                return None
+        return rows
+
+    def _put_formula(self, sheet: int, row: int, col: int, text: str, legacy: str) -> None:
+        """One cell given a typed formula's file form (``text`` as a dynamic array's)."""
+        engine = self._engine
+        # As Excel 365 takes a typed formula: a dynamic array, which spills (§7.7). Its text read
+        # as a legacy formula (an @ written out as _xlfn.SINGLE) tells whether the file needs the
+        # dynamic-array marker: an implicit intersection anywhere else.
+        template = engine.templates[engine.template_for(text, row, col, sheet=sheet)]
+        intersects = template.intersects or _may_be_array(
+            text, lambda name: engine._name_text(name, sheet)
+        )
+        engine.set_formula(sheet, row, col, text, array=(True, (row, col, row, col)))
         engine.entered.add(node(sheet, row, col))
         engine.edited(node(sheet, row, col))
         self._edits.setdefault(sheet, {})[row + 1, col + 1] = True

@@ -231,3 +231,82 @@ def test_rows_inserted_into_a_table_take_its_calculated_columns():
         (5, 4, "Tb[[#This Row],[Amount]]*2"),
     )
     assert effective_edit(Edit("rows", "S", 7, 1), [TABLE])[0].fills == ()
+
+
+FILLS = [
+    (p, e)
+    for p in PLATFORMS
+    for e in probe.EDITS
+    if e.op == "set_formula" and e.route in ("both", "mac" if p == "mac" else "windows")
+]
+
+
+@pytest.mark.parametrize(("platform", "edit"), FILLS, ids=lambda x: getattr(x, "id", x))
+def test_a_formula_entered_in_a_table_fills_as_excel(platform, edit, base, tmp_path):
+    """``structure.fill_table_column``, or the one cell where it gives ``None``."""
+    from xlrecalc import file_formula
+    from xlrecalc._structure import _Formula, _set_cells
+    from xlrecalc.structure import fill_table_column
+
+    rows = _rows(platform)
+    with zipfile.ZipFile(base) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    sheet = _sheet_parts(base)["S"]
+    table = next(k for k, v in parts.items() if "/tables/" in k and b'displayName="Tb"' in v)
+    text = file_formula(edit.value, dynamic=False)
+    got = fill_table_column(parts[sheet], parts[table], edit.target, text, sheet="S")
+    if got is None:  # the caller sets the cell, its references named as Excel stores them
+        from xlrecalc._grammar._structured import qualify
+        from xlrecalc._structure import _geometry, _table
+
+        tb = _geometry(_table(parts[table].decode()), "S")
+        cells = {edit.target: _Formula(qualify(text, {"tb": tb}, tb))}
+        parts[sheet] = _set_cells(parts[sheet].decode(), cells).encode()
+    else:
+        parts[sheet], parts[table] = got
+    out = tmp_path / "filled.xlsx"
+    with zipfile.ZipFile(out, "w") as z:
+        for name, data in parts.items():
+            z.writestr(name, data)
+    start = _items(base) ^ _key(rows["none"])
+    ours, excel = _items(out), _key(rows[edit.id])
+    assert {r for r in ours ^ excel if r not in start} == set()
+
+
+@pytest.mark.parametrize(("platform", "edit"), FILLS, ids=lambda x: getattr(x, "id", x))
+def test_workbook_set_formula_fills_a_table_column_as_excel(platform, edit, base, tmp_path):
+    """The cells holding formulas, each formula's text and every value, as Excel saved them."""
+    import xlrecalc
+
+    rows = _rows(platform)
+    wb = xlrecalc.load(base, platform=platform)
+    wb.set_formula(f"S!{edit.target}", edit.value)
+    out = tmp_path / "set.xlsx"
+    wb.save(out)
+
+    def formulas(found) -> dict[tuple[str, str], tuple[str, str, str]]:
+        return {
+            (r[1], r[2]): (r[3].split("|")[1], r[3].split("|")[3], r[3].split("|")[4])
+            for r in found
+            if r[0] == "formula" and r[1] == "S"
+        }
+
+    ours = formulas([tuple(map(_cell_text, r)) for r in probe.items(out)])
+    excel = formulas(rows[edit.id])
+    texts = {k: v[0] for k, v in ours.items()}
+    # Excel writes the A1 fill as one shared formula: its members hold no text
+    shared = {k for k, v in excel.items() if not v[0]}
+    assert {k: v[0] for k, v in excel.items() if k not in shared} == {
+        k: t for k, t in texts.items() if k not in shared
+    }
+    assert set(ours) == set(excel)
+    assert {k: v[1:] for k, v in ours.items()} == {k: v[1:] for k, v in excel.items()}
+
+
+def test_with_the_option_off_only_the_cell_is_set(base):
+    import xlrecalc
+
+    wb = xlrecalc.load(base)
+    wb.set_formula("S!F4", "=[@Amount]*3", fill_table_column=False)
+    assert wb.formula("S!F4") == "=[@Amount]*3"
+    assert wb.formula("S!F3") is None

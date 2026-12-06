@@ -87,6 +87,7 @@ __all__ = [
     "edit_threaded_comments",
     "edit_workbook",
     "effective_edit",
+    "fill_table_column",
     "move",
     "refusal",
     "sheet_sizes",
@@ -549,6 +550,38 @@ def refusal(
         table_names=table_names,
     )
     return None if got is None else Refusal(*got)
+
+
+def fill_table_column(
+    sheet_xml: bytes, table_xml: bytes, cell: str, formula: str, /, *, sheet: str
+) -> tuple[bytes, bytes] | None:
+    """A formula entered in a table's cell filling its column, as Excel fills calculated columns.
+
+    Excel's "Fill formulas in tables to create calculated columns" (on by default; capture
+    ``structure_table_names``, both platforms, typed and through the object model): a formula
+    entered in a data row of a table, in a column whose other data cells are empty or in a
+    calculated column, fills every data cell of the column, each reading its own row, and becomes
+    the column's calculated column formula, stored in its first data row's form. A formula naming
+    no structured reference is written as one shared formula over the column, as Excel writes it;
+    one naming a structured reference, plainly in each cell. The filled cells have no value: the
+    caller computes them (``xlrecalc``). With the option off, or where this returns ``None``,
+    Excel sets the one cell.
+
+    Args:
+        sheet_xml: The sheet's XML.
+        table_xml: The part of the table holding ``cell``.
+        cell: The cell the formula is entered in (``"F4"``).
+        formula: The formula in file form, as :func:`xlrecalc.file_formula` gives it; a
+            structured reference naming no table, or this table in another spelling, is stored as
+            Excel stores it (``Tb[[#This Row],[Amount]]``).
+        sheet: The sheet's name.
+
+    Returns:
+        The sheet's and the table's new XML, or ``None``: ``cell`` is not in a data row of the
+        table, or its column holds something in another data row and is not a calculated
+        column (a header, a total row, values or a text), and only the cell is set.
+    """
+    return _structure.fill_table_column(sheet_xml, table_xml, cell, formula, sheet)
 
 
 def move(

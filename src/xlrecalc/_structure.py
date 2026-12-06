@@ -52,7 +52,7 @@ from xlrecalc._grammar._mover import (
     point,
     span,
 )
-from xlrecalc._grammar._structured import TableInfo
+from xlrecalc._grammar._structured import TableInfo, qualify
 from xlrecalc._grammar._translate import translate
 
 __all__ = [
@@ -948,14 +948,24 @@ def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None)
 
 @dataclass(frozen=True)
 class _Formula:
-    """A formula a cell is given (file form), without a value: it is computed when next read."""
+    """A formula a cell is given (file form), without a value: it is computed when next read.
+
+    ``attrs`` are its ``<f>`` element's (a shared formula's); a member of a shared formula has no
+    text.
+    """
 
     text: str
+    attrs: str = ""
+
+    def element(self) -> str:
+        if not self.text:
+            return f"<f{self.attrs}/>"
+        return f"<f{self.attrs}>{_escape(self.text)}</f>"
 
 
 def _content(ref: str, value: str | _Formula) -> str:
     if isinstance(value, _Formula):
-        return f'<c r="{ref}"><f>{_escape(value.text)}</f></c>'
+        return f'<c r="{ref}">{value.element()}</c>'
     return f'<c r="{ref}" t="inlineStr"><is><t>{_escape(value)}</t></is></c>'
 
 
@@ -976,7 +986,7 @@ def _set_cells(xml: str, cells: Mapping[str, str | _Formula | None]) -> str:
         if text is None:
             return f"<c{attrs}/>"
         if isinstance(text, _Formula):
-            return f"<c{attrs}><f>{_escape(text.text)}</f></c>"
+            return f"<c{attrs}>{text.element()}</c>"
         return f"<c{_set_attr(attrs, 't', 'inlineStr')}><is><t>{_escape(text)}</t></is></c>"
 
     xml = _CELLS.sub(cell, xml)
@@ -3250,3 +3260,62 @@ def _frozen(xml: str, edit: Edit) -> str:
         return f"<pane{_set_attr(attrs, attr, str(new))}{m.group(2)}"
 
     return re.sub(r"<pane\b([^>]*?)(\s*/>)", pane, xml)
+
+
+# A formula entered in a table column (capture structure_table_names)
+
+
+def fill_table_column(
+    sheet_xml: bytes, table_xml: bytes, cell: str, formula: str, sheet: str
+) -> tuple[bytes, bytes] | None:
+    """The sheet and table parts after ``formula`` fills a table column from ``cell``.
+
+    ``None`` when Excel sets the one cell: ``cell`` is not in a data row of the table, or its
+    column holds something in another data row and is not a calculated column.
+    """
+    sheet_text, table_text = sheet_xml.decode("utf-8"), table_xml.decode("utf-8")
+    t = _table(table_text)
+    row, col = _pos(cell)
+    top, bottom = t.r1 + t.header, t.r2 - t.totals
+    if not (top <= row <= bottom and t.c1 <= col <= t.c2) or top == bottom:
+        return None
+    k = col - t.c1
+    found = list(_CALCULATED.finditer(table_text))
+    calculated = k < len(found) and "calculatedColumnFormula" in (found[k].group(2) or "")
+    if not calculated:
+        for m in _CELLS.finditer(sheet_text):
+            r, c = _pos(_attr(m.group(1), "r") or "A1")
+            if c == col and top <= r <= bottom and r != row and _HELD.search(m.group(3) or ""):
+                return None
+    text = qualify(formula, {t.name.casefold(): _geometry(t, sheet)}, _geometry(t, sheet))
+    rows = range(top, bottom + 1)
+    own = {r: translate(text, row - 1, col - 1, r - 1, col - 1) for r in rows}
+    cells: dict[str, str | _Formula | None] = {}
+    letter = _letters(col)
+    if "[" in text or len(set(own.values())) == 1:  # captured: structured ones written plainly
+        cells.update({f"{letter}{r}": _Formula(own[r]) for r in rows})
+    else:  # captured: an A1 formula shared over the column
+        ids = [int(x) for x in re.findall(r'<f\b[^>]*?\bsi="(\d+)"', sheet_text)]
+        si = str(max(ids, default=-1) + 1)
+        box = f"{letter}{top}:{letter}{bottom}"
+        cells[f"{letter}{top}"] = _Formula(own[top], f' t="shared" ref="{box}" si="{si}"')
+        cells.update({f"{letter}{r}": _Formula("", f' t="shared" si="{si}"') for r in rows[1:]})
+    sheet_text = _set_cells(sheet_text, cells)
+    stored = f"<calculatedColumnFormula>{_escape(own[top])}</calculatedColumnFormula>"
+    m = found[k]
+    whole = m.group(0)
+    if m.group(2) is None:  # <tableColumn .../>
+        new = f"{whole[:-2]}>{stored}</{m.group(1)}tableColumn>"
+    elif calculated:
+        new = re.sub(
+            r"<((?:\w+:)?)calculatedColumnFormula\b[^>]*>.*?</\1calculatedColumnFormula>",
+            lambda _: stored,
+            whole,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        at = whole.index(">") + 1
+        new = whole[:at] + stored + whole[at:]
+    table_text = table_text[: m.start()] + new + table_text[m.end() :]
+    return sheet_text.encode("utf-8"), table_text.encode("utf-8")

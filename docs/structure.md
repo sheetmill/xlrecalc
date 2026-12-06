@@ -36,6 +36,8 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 .. autofunction:: xlrecalc.structure.effective_edit
 
+.. autofunction:: xlrecalc.structure.fill_table_column
+
 .. autofunction:: xlrecalc.structure.edit_sheet
 
 .. autofunction:: xlrecalc.structure.edit_table

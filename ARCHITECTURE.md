@@ -516,6 +516,10 @@ implicit intersection (§7.7) treat it as an A1 box:
   platforms): converted, each becomes its box, its sheet named and every part absolute but a
   this-row reference's row (`S!$C3`); renamed, the table's or column's name follows, escaped. A
   bare name and text are left as they are.
+- A formula typed into a table's data row (`Workbook.set_formula`) fills the column, each cell
+  reading its own row, when the column's other data cells are empty or it is a calculated column,
+  as Excel's "Fill formulas in tables to create calculated columns" does (capture
+  `structure_table_names`); `fill_table_column=False` sets the one cell.
   `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
   and without the table's name for the table holding the cell (`[@Amount]*2`).
 - An unqualified reference (`[@Amount]`, `SUBTOTAL(109,[Amount])`), which Excel never stores but
@@ -1843,9 +1847,12 @@ In this order: an order, not a promise or a date.
    whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
    structured references given table definitions (Excel refuses them in a rule, but not
    elsewhere), and `Workbook.evaluate`; then callbacks (§12).
-8. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
+8. `Workbook.save` marking a table column `Workbook.set_formula` filled as a calculated column in
+   the table's part, as Excel does (`structure.fill_table_column` writes it on the parts), once
+   the I/O layer writes a table column's calculated formula.
+9. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.
-9. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
+10. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
    backend, parallel evaluation of independent template columns on free-threaded Python, and a
    compiled core only if profiling demands it.

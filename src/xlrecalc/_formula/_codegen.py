@@ -306,6 +306,17 @@ class _Generator:
             and seen < 64  # a name bound to the name before it, at most so deep
         ):
             node, seen = self.values[node.token.text.casefold()], seen + 1
+        if isinstance(node, Reference) and node.token.kind is Kind.STRUCTURED and self.tables:
+            # a structured reference naming one cell (this row's of one column, a header) is not
+            # intersected: Excel writes [@Amount]*2 without the dynamic-array mark (capture
+            # structure_table_names, structured_refs)
+            spec = parse_structured(node.token.text)
+            if spec is not None:
+                found = resolve(spec, self.tables, self.host_table)
+                if isinstance(found, ErrorValue) or (
+                    found.c1 == found.c2 and (found.this_row or found.r1 == found.r2)
+                ):
+                    return False
         return _is_range(node, ranges_only=True)
 
     def operand(self, node: Node, code: str) -> str:

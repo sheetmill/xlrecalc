@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-__all__ = ["Resolved", "Spec", "TableInfo", "box", "parse_structured"]
+__all__ = ["Resolved", "Spec", "TableInfo", "box", "parse_structured", "qualify"]
 
 _SPECIALS = {"#all", "#data", "#headers", "#totals", "#this row"}
 
@@ -195,3 +195,83 @@ def box(
     if not want_data:
         r1, r2 = (table.r1, table.r1) if want_headers else (table.r2, table.r2)
     return Resolved(table.sheet, r1, c1, r2, c2)
+
+
+_CANONICAL = {s: "#" + s[1:].title() for s in _SPECIALS}
+
+
+def _escape(name: str) -> str:
+    """A column name as a reference writes it: ``'``, ``[``, ``]`` and ``#`` escaped."""
+    return "".join("'" + ch if ch in "'[]#" else ch for ch in name)
+
+
+def _canonical(text: str, table: TableInfo) -> str:
+    """A structured reference's text as Excel stores it.
+
+    The table's name and its columns' names as the table spells them, and the row parts' own
+    spelling.
+    """
+    at = text.find("[")
+    body = text[at:]
+    out, i, n = [], 0, len(body)
+    columns = {c.casefold(): c for c in table.columns}
+    while i < n:
+        if body[i] != "[":
+            out.append(body[i])
+            i += 1
+            continue
+        j = i + 1
+        while j < n and body[j] not in "[]":
+            j += 2 if body[j] == "'" else 1
+        if j < n and body[j] == "]":  # an innermost item
+            item = body[i + 1 : j]
+            key = _unescape(item).strip().casefold()
+            if key in _CANONICAL:
+                item = _CANONICAL[key]
+            elif key in columns:
+                item = _escape(columns[key])
+            out.append(f"[{item}]")
+            i = j + 1
+        else:
+            out.append("[")
+            i += 1
+    return table.name + "".join(out)
+
+
+def qualify(text: str, tables: Mapping[str, TableInfo], host: TableInfo | None) -> str:
+    """A typed formula's file form completed as Excel stores it (capture ``structured_refs``).
+
+    Each structured reference names its table (``host``, the table holding the cell, for an
+    unqualified one) and spells the table, its columns and row parts as the table does; a table's
+    bare name is ``Table[]``. A reference to no table is left as written.
+
+    Raises:
+        ValueError: An unqualified reference outside every table, which Excel refuses.
+    """
+    from xlrecalc._grammar._tokens import Kind, tokenize
+
+    toks = tokenize(text)
+    out = text
+    for k in range(len(toks) - 1, -1, -1):
+        tok = toks[k]
+        before = toks[k - 1] if k else None
+        if tok.kind is Kind.STRUCTURED:
+            spec = parse_structured(tok.text)
+            if spec is None:
+                continue
+            if spec.table is None and host is None:
+                raise ValueError(f"{tok.text!r} names no table and the cell is in none")
+            table = host if spec.table is None else tables.get(spec.table.casefold())
+            if table is None:
+                continue
+            new = _canonical(tok.text, table)
+        elif (
+            tok.kind is Kind.NAME
+            and tok.text.casefold() in tables
+            and (before is None or before.kind is not Kind.PREFIX)
+        ):
+            new = tables[tok.text.casefold()].name + "[]"
+        else:
+            continue
+        out = out[: tok.pos] + new + out[tok.pos + len(tok.text) :]
+    return out

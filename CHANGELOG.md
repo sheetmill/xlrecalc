@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   table named, the table's spelling, a bare table name as `Table[]`) and `Workbook.formula` shows
   it as the formula bar does (`[@Amount]`); capture `structured_refs`, both platforms. An
   unqualified reference stored by another writer (`SUBTOTAL(109,[Amount])`) reads the table
-  holding the cell.
+  holding the cell; a typed formula whose structured references each name one cell
+  (`[@Amount]*2`) is written without the dynamic-array mark, as Excel writes it.
 - **`xlrecalc.structure`**: structural edits as Excel makes them, on a workbook's parts, bytes in
   and bytes out, for a program that writes the parts itself. An `Edit` is made by
   `Edit.insert_rows(sheet, at, count=1, span=None)`, `delete_rows`, `insert_columns`,
@@ -127,6 +128,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Rate2` or `Column1`. For an edit of a table, `edit_table` takes every table part of the
   workbook. Capture `structure_table_names`, both platforms, through the object model and as a
   person makes them (Table Design's key tips, a header typed).
+- **A formula entered in a table fills its column, as Excel's calculated columns**:
+  `Workbook.set_formula(ref, formula, *, fill_table_column=True)` (Excel's "Fill formulas in tables
+  to create calculated columns", on by default; `False` is Excel with it off) fills every data cell
+  of the column, each reading its own row, when the column's other data cells are empty or it is a
+  calculated column, and sets the one cell in a column holding values or a text, a header or a
+  total row; the saved table part does not yet mark the column as calculated.
+  `structure.fill_table_column(sheet_xml, table_xml, cell, formula, /, *, sheet)` does the same on
+  the parts, the column's calculated column formula included (an A1 formula shared over the
+  column, as Excel writes it). Capture `structure_table_names`, both platforms, typed and through
+  the object model: every cell, formula and value as Excel saved them.
 - **Rows inserted into a table take its calculated columns' formulas**, and a table part's
   calculated column and total row formulas move with an edit as cells' formulas do (a deleted
   column's reference becomes `#REF!` there too); capture `structure_table_names`, both platforms.

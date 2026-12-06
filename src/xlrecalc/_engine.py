@@ -319,6 +319,8 @@ class Engine:
         self._spellings: dict[int, str] = {}  # template id -> the raw-text key it shows
         self.names: dict[tuple[int | None, str], str] = {}  # (sheet scope, folded name) -> text
         self.tables: dict[str, TableInfo] = {}  # folded display name -> its place (§5.5)
+        # (folded table name, column index) -> the column's calculated formula, in file form
+        self.calculated: dict[tuple[str, int], str] = {}
         self._name_templates: dict[tuple[int | None, str], Template | None] = {}
         self.stale: set[int] = set()
         # Stale cells whose dependents may not be stale yet (uncached formulas, volatile ones),
@@ -660,6 +662,9 @@ class Engine:
             table.totals_row_count,
             tuple(_xstring(c.name) for c in table.columns),
         )
+        for k, column in enumerate(table.columns):
+            if column.calculated_formula:
+                self.calculated[table.display_name.casefold(), k] = column.calculated_formula
 
     def table_at(self, sheet: int, row: int, col: int) -> TableInfo | None:
         """The table holding a cell, header and total rows included, or ``None``."""
