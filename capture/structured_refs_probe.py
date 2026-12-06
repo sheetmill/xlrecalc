@@ -56,7 +56,7 @@ FORMULAS: tuple[tuple[str, str], ...] = (
     ("range_all_cols", "COLUMNS(Sales[[#All],[Amount]:[Qty]])"),
     ("data_totals", "SUM(Sales[[#Data],[#Totals],[Amount]])"),
     ("headers_data", "COUNTA(Sales[[#Headers],[#Data],[Amount]])"),
-    ("escaped", "SUM(Sales[Odd''['#']])"),
+    ("escaped", "SUM(Sales[Odd'''['#']])"),
     ("case", "SUM(sales[AMOUNT])"),
     ("nohead_headers", "NoHead[#Headers]"),
     ("nohead_rows", "ROWS(NoHead[#All])"),
@@ -87,7 +87,7 @@ TYPED: tuple[tuple[str, str], ...] = (
     ("Calc!F4", "Sales[[#Headers],[Amount]]"),
     ("Calc!F5", "SUM(sales[amount])"),
     ("Calc!F6", "SUM(Sales[[Amount]:[Qty]])"),
-    ("Calc!F7", "SUM(Sales[Odd''['#']])"),
+    ("Calc!F7", "SUM(Sales[Odd'''['#']])"),
     ("Calc!F8", "Sales[@[Unit Price]]"),
     ("Calc!F9", "ROWS(Sales[#Data])"),
     ("Calc!F10", "SUM(Sales)"),
@@ -121,7 +121,7 @@ def build(path: Path) -> None:
     d["B8"] = "Total"
     d["C8"] = "=SUBTOTAL(109,Sales[Amount])"
     d["D8"] = "=SUBTOTAL(101,Sales[Qty])"
-    d["F8"] = "=SUBTOTAL(109,Sales[Odd''['#']])"
+    d["F8"] = "=SUBTOTAL(109,Sales[Odd'''['#']])"
     sales = Table(displayName="Sales", name="Sales", ref="B2:F8", totalsRowCount=1)
     sales.tableColumns = [
         TableColumn(id=1, name="Region", totalsRowLabel="Total"),
