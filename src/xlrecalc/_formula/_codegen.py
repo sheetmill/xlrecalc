@@ -19,6 +19,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from xlrecalc._formula._tables import Resolved, TableInfo, parse_structured, resolve
 from xlrecalc._formula._template import Axis, cell_axes, line_axes
 from xlrecalc._grammar._nodes import (
     ArrayConstant,
@@ -188,6 +189,7 @@ def compile_formula(
     quirks: Quirks = Quirks.EXCEL,
     array_mode: bool = False,
     as_reference: bool = False,
+    tables: Mapping[str, TableInfo] | None = None,
 ) -> Compiled:
     """Compile a formula in the cell (row, col), 0-based.
 
@@ -205,8 +207,12 @@ def compile_formula(
             formula): ranges are arrays everywhere, and the result may be an array.
         as_reference: Compile a defined name's definition: one cell gives a reference, as a
             function argument does, not its value (capture ``names``).
+        tables: The workbook's tables by case-folded name: a structured reference to one, and
+            a table's bare name, compile to the box they name (``_tables.resolve``); without,
+            a structured reference is reported as not computed.
     """
     gen = _Generator(row, col, functions, quirks)
+    gen.tables = tables
     gen.arrays = 1 if array_mode else 0
     gen.array_formula = array_mode
     if as_reference:
@@ -281,6 +287,7 @@ class _Generator:
         self.bodies = 0  # LAMBDA bodies around the node being compiled
         self.let_names = 0  # LET names the innermost LAMBDA body binds (its cost a call)
         self.yields = False  # the function being generated calls a function value
+        self.tables: Mapping[str, TableInfo] | None = None
 
     def ranged(self, node: Node) -> bool:
         """A range a legacy formula intersects; a ``LET`` name is what it is bound to."""
@@ -474,14 +481,49 @@ class _Generator:
                 f"ctx.{method}({sheet}, {self.axis(first, var)}, {self.axis(second, var)})"
             )
         if token.kind is Kind.STRUCTURED:
-            self.forms.add("structured reference")
-            return self.emit(f"ctx.structured({self.constant(token.text)})")
+            named = parse_structured(token.text) if self.tables is not None else None
+            if (
+                named is None
+                or named.table is None
+                or self.tables is None
+                or named.table.casefold() not in self.tables
+            ):  # no table of that name: not computed, as a function not implemented (§7.6)
+                self.forms.add("structured reference")
+                return self.emit(f"ctx.structured({self.constant(token.text)})")
+            return self.table_box(resolve(named, self.tables))
+        if (
+            prefix is None
+            and token.kind is Kind.NAME
+            and self.tables is not None
+            and token.text.casefold() in self.tables
+        ):  # a table's bare name: its data rows (Excel allows no defined name of that name)
+            body = parse_structured(f"{token.text}[]")
+            assert body is not None
+            return self.table_box(resolve(body, self.tables))
         if token.kind is Kind.ERROR:
             return self.constant(ErrorValue(token.text))
         if prefix is None and token.text[:6].casefold() == _PARAM:
             return self.bound(token.text)
         self.refs.append(RefSpec("name", where, name=token.text))
         return self.emit(f"ctx.name({sheet}, {self.constant(token.text)})")
+
+    def table_box(self, found: Resolved | ErrorValue) -> str:
+        """The box a structured reference resolved to, as an A1 box on the table's sheet."""
+        if isinstance(found, ErrorValue):
+            return self.constant(found)
+        sheet = self.constant(found.sheet)
+        c1, c2 = Axis(found.c1, True), Axis(found.c2, True)
+        if found.this_row:
+            here = Axis(0, False)
+            self.refs.append(RefSpec("box", found.sheet, here, c1, here, c2))
+            return self.emit(
+                f"ctx.this_row({sheet}, r, {found.r1:d}, {found.r2:d}, {found.c1:d}, {found.c2:d})"
+            )
+        r1, r2 = Axis(found.r1, True), Axis(found.r2, True)
+        self.refs.append(RefSpec("box", found.sheet, r1, c1, r2, c2))
+        return self.emit(
+            f"ctx.box({sheet}, {found.r1:d}, {found.c1:d}, {found.r2:d}, {found.c2:d})"
+        )
 
     def bound(self, text: str) -> str:
         """A ``LET`` name: its binding, evaluated once when first read (capture ``dyn_let``).
@@ -831,7 +873,7 @@ def _is_range(node: Node, ranges_only: bool = False) -> bool:
     if isinstance(node, Binary):
         return node.op is not None and node.op.text == ":"
     if isinstance(node, Reference):
-        return node.token.kind in (Kind.COLUMNS, Kind.ROWS, Kind.NAME)
+        return node.token.kind in (Kind.COLUMNS, Kind.ROWS, Kind.NAME, Kind.STRUCTURED)
     if isinstance(node, ArrayConstant):
         return not ranges_only
     return isinstance(node, Union)

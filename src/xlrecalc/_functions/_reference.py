@@ -152,12 +152,16 @@ def _parse(text: str, a1: bool, row: int, col: int) -> tuple[str | None, tuple[i
     makes_array=True,
 )
 def INDIRECT(ctx: Any, text: str, a1: bool = True) -> Any:
-    """The reference a text names: A1 (``"Sheet2!A1"``), R1C1 with ``a1`` false, or a name.
+    """The reference a text names.
 
-    A leading space, another workbook, or text that is no reference gives ``#REF!``.
+    A1 (``"Sheet2!A1"``), R1C1 with ``a1`` false, a name, or a structured reference to a table
+    (``"Sales[Amount]"``). A leading space, another workbook, or text that is no reference gives
+    ``#REF!``.
     """
     if not text or text[0].isspace():
         return REF
+    if a1 and "[" in text:  # a structured reference, as a formula would read it
+        return ctx.structured_text(text.rstrip(" "))
     parsed = _parse(text.rstrip(" "), a1, ctx.row, ctx.col)
     if isinstance(parsed, str):
         if not parsed:

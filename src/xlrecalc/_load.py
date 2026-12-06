@@ -723,6 +723,10 @@ class _Loader:
             engine.add_sheet(sheet.name)
         for name, text, scope in defined_names(book):
             engine.define_name(name, text, scope)
+        for sheet in book.sheets:  # tables first: formulas anywhere may name them (§5.5)
+            if any(r.type.endswith("/table") for r in sheet.relationships):
+                for table in sheet.tables:
+                    engine.add_table(sheet.name, table)
         active = book.views[0].active_tab if book.views else 0
         if not 0 <= active < len(book.sheets):
             active = 0

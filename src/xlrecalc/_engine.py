@@ -13,6 +13,7 @@ from __future__ import annotations
 import bisect
 import datetime as dt
 import math
+import re
 import traceback
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -43,9 +44,11 @@ from xlrecalc._formula import MISSING, FormulaSyntaxError, TokenizeError, compil
 from xlrecalc._formula import template_key as _template_key
 from xlrecalc._formula._codegen import EXTERNAL, RefSpec
 from xlrecalc._formula._fastkey import raw_key
+from xlrecalc._formula._tables import TableInfo, parse_structured, resolve
 from xlrecalc._formula._template import Axis
 from xlrecalc._functions import BARE_NAMES, registry_for
 from xlrecalc._grammar._prefixes import PREFIXES
+from xlrecalc._grammar._tokens import column_number
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import StepLimitError
 from xlrecalc._opening import Volatility
@@ -61,6 +64,19 @@ __all__ = ["Engine", "Report", "Template"]
 SHEET_SHIFT = 34
 KEY_MASK = (1 << SHEET_SHIFT) - 1
 NAME, REF, VALUE = ErrorValue.NAME, ErrorValue.REF, ErrorValue.VALUE
+
+
+def _xstring(text: str) -> str:
+    """A name as a part stores it, its ``_xHHHH_`` escapes decoded (a line break is ``_x000a_``)."""
+    return re.sub(r"_x([0-9A-Fa-f]{4})_", lambda m: chr(int(m.group(1), 16)), text)
+
+
+def _cell_pos(text: str) -> tuple[int, int]:
+    """``B3`` as 0-based (row, column)."""
+    letters = text.rstrip("0123456789").replace("$", "")
+    return int(text[len(letters) :].replace("$", "")) - 1, column_number(letters) - 1
+
+
 SPILL, CALC = ErrorValue("#SPILL!"), ErrorValue("#CALC!")
 ITERATION_LIMIT = "iterative calculation past ReadLimits.max_iteration_evaluations"
 STEP_LIMIT = "function steps past ReadLimits.max_function_steps"
@@ -280,6 +296,7 @@ class Engine:
         self._loads = 0
         self._spellings: dict[int, str] = {}  # template id -> the raw-text key it shows
         self.names: dict[tuple[int | None, str], str] = {}  # (sheet scope, folded name) -> text
+        self.tables: dict[str, TableInfo] = {}  # folded display name -> its place (§5.5)
         self._name_templates: dict[tuple[int | None, str], Template | None] = {}
         self.stale: set[int] = set()
         # Stale cells whose dependents may not be stale yet (uncached formulas, volatile ones),
@@ -542,7 +559,15 @@ class Engine:
         as_reference: bool = False,
     ) -> int:
         compiled = compile_formula(
-            formula, row, col, self.registry, self.ops, self.quirks, array_mode, as_reference
+            formula,
+            row,
+            col,
+            self.registry,
+            self.ops,
+            self.quirks,
+            array_mode,
+            as_reference,
+            tables=self.tables,
         )
         unsupported = {
             bare_label(c, self.saved_by_excel)
@@ -573,6 +598,24 @@ class Engine:
         self.templates.append(template)
         self._template_ids[key] = tid
         return tid
+
+    def add_table(self, sheet: str, table: Any) -> None:
+        """A worksheet's table (an ``xlio`` ``Table``), for structured references (§5.5)."""
+        ends = [_cell_pos(x) for x in table.ref.split(":")]
+        if len(ends) == 1:
+            ends.append(ends[0])
+        (r1, c1), (r2, c2) = ends
+        self.tables[table.display_name.casefold()] = TableInfo(
+            table.display_name,
+            sheet,
+            r1,
+            c1,
+            r2,
+            c2,
+            table.header_row_count,
+            table.totals_row_count,
+            tuple(_xstring(c.name) for c in table.columns),
+        )
 
     def _defined(self, call: str) -> bool:
         """A call of a defined name (a ``LAMBDA`` it holds, when evaluated), in any scope."""
@@ -2171,6 +2214,35 @@ class Engine:
 
     def structured(self, text: str) -> Value:
         return self.unsupported("structured reference")
+
+    def structured_text(self, text: str) -> Ref | Areas | ErrorValue:
+        """The reference a structured reference's text names (``INDIRECT``), or ``#REF!``."""
+        spec = parse_structured(text)
+        if spec is None or spec.table is None:
+            return REF
+        found = resolve(spec, self.tables)
+        if isinstance(found, ErrorValue):
+            return found
+        sheet = self.sheet_index(found.sheet)
+        if sheet is None:
+            return REF
+        if found.this_row:
+            if not found.r1 <= self.row <= found.r2:
+                return VALUE
+            return self.dynamic_ref(sheet, self.row, found.c1, self.row, found.c2)
+        return self.dynamic_ref(sheet, found.r1, found.c1, found.r2, found.c2)
+
+    def this_row(
+        self, sheet: str, row: int, top: int, bottom: int, c1: int, c2: int
+    ) -> Ref | Areas | ErrorValue:
+        """A this-row structured reference: its columns in the formula's row.
+
+        The row must be one of the table's data rows, else ``#VALUE!`` (capture
+        ``structured_refs``).
+        """
+        if not top <= row <= bottom:
+            return VALUE
+        return self.box(sheet, row, c1, row, c2)
 
     def spill(self, value: Any) -> Value:
         return self.unsupported("spill reference")

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Structured references are computed**: a formula reading a table (`Sales[Amount]`,
+  `Sales[[#Headers],[Amount]]`, `#All`, `#Data`, `#Totals`, joined rows, column ranges
+  `Sales[[A]:[B]]`, escaped column names, `Sales[[#This Row],[Amount]]`, a table's bare name, and
+  `INDIRECT("Sales[Amount]")`) resolves to the box it names when it compiles, and is evaluated,
+  recalculated and intersected as an A1 reference (ARCHITECTURE.md §5.5); a table the workbook
+  lacks keeps the formula's value, reported. Before, every structured reference was reported and
+  kept its value.
 - **`xlrecalc.structure`**: structural edits as Excel makes them, on a workbook's parts, bytes in
   and bytes out, for a program that writes the parts itself. An `Edit` is made by
   `Edit.insert_rows(sheet, at, count=1, span=None)`, `delete_rows`, `insert_columns`,

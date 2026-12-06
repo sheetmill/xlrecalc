@@ -488,6 +488,32 @@ run through Python's `tokenize`; it must contain no string tokens, only names fr
 generator's allowlist and its temporaries, only plain integers, and no nesting deeper than two
 levels; string literals and sheet names must reach the compiled function unchanged.
 
+### 5.5 Structured references
+
+`_formula/_tables.py`. A structured reference names cells of a table by its parts; given the
+table's place it is a box on the table's sheet, fixed but for the this-row forms, whose row is the
+formula's own. So the code generator resolves each one into an ordinary reference when it
+compiles a template, and the dependency index (§6.1), evaluation, spilling and a legacy formula's
+implicit intersection (§7.7) treat it as an A1 box:
+
+- `Sales[Amount]`, `Sales[[#Data],[Amount]]` and `Sales[]` are data rows; `#All` every row,
+  header and total included; `#Headers` and `#Totals` that row, `#REF!` where the table has none;
+  `[#Headers],[#Data]` and `[#Data],[#Totals]` the rows they join; `[[A]:[B]]` the columns
+  between, in either order; no column, every column. Table and column names match without case,
+  and `'` escapes the next character of a column name (`Odd'''['#']` is `Odd'[#]`).
+- `Sales[[#This Row],[Amount]]` (typed `Sales[@Amount]`) is the column's cell in the formula's
+  row, on any sheet, and `#VALUE!` outside the table's data rows; its dependency is a box at
+  offset 0 in the row, absolute in the columns.
+- A table's bare name (`SUM(Sales)`) is its data rows; Excel allows no defined name of a table's
+  name. `INDIRECT` reads a structured reference's text the same way, at run time (§6.3).
+- A reference to a table the workbook lacks is not computed, as a function not implemented
+  (§7.6); `evaluate` outside a workbook has no tables.
+
+The loader reads every sheet's tables before any formula compiles (only on sheets whose
+relationships hold a table part, since a sheet's table list takes a pass over its part). A
+template's key is its text, so the compiled template holds the tables' places as they were; edits
+that change a table recompile the templates that name it.
+
 ## 6. Dependencies
 
 No per-cell dependency lists.
@@ -1233,7 +1259,7 @@ Behavior that is not the obvious reading, each from its capture:
   `XLOOKUP(...):A9` is a range. Their next-smaller and next-larger searches order numbers, text,
   logicals and a blank key last; a blank key finds a blank cell.
 
-Not yet: structured references.
+Structured references are resolved when a formula compiles (§5.5).
 
 ### 8.3 The xlformat seam
 
