@@ -140,6 +140,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the parts, the column's calculated column formula included (an A1 formula shared over the
   column, as Excel writes it). Capture `structure_table_names`, both platforms, typed and through
   the object model: every cell, formula and value as Excel saved them.
+- **`structure.qualify(formula, tables, /, *, sheet, cell)`**: a formula's file form completed as
+  Excel stores it when entered in a cell: every structured reference names its table, in the
+  table's own spelling (`[@Amount]*2` in the table `Tb` is `Tb[[#This Row],[Amount]]*2`), a typed
+  bare table name is `Tb[]`; a reference naming no table outside every table is refused. Captures
+  `structured_refs` (typed and through the object model) and `structure_table_names`.
 - **Rows inserted into a table take its calculated columns' formulas**, and a table part's
   calculated column and total row formulas move with an edit as cells' formulas do (a deleted
   column's reference becomes `#REF!` there too); capture `structure_table_names`, both platforms.

@@ -38,7 +38,7 @@ caches' records, which Excel refreshes.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from xlrecalc._grammar._mover import (
@@ -3319,3 +3319,26 @@ def fill_table_column(
         new = whole[:at] + stored + whole[at:]
     table_text = table_text[: m.start()] + new + table_text[m.end() :]
     return sheet_text.encode("utf-8"), table_text.encode("utf-8")
+
+
+def qualify_formula(
+    formula: str, tables: Iterable[tuple[str, bytes]], sheet: str, cell: str
+) -> str:
+    """A formula's file form with its structured references named as Excel stores them.
+
+    ``tables`` are every table part of the workbook with its sheet's name; ``cell`` on ``sheet``
+    is where the formula is entered, whose table an unqualified reference reads.
+
+    Raises:
+        ValueError: A reference naming no table where the cell is in none.
+    """
+    places: dict[str, TableInfo] = {}
+    host = None
+    row, col = _pos(cell)
+    for where, part in tables:
+        t = _table(part.decode("utf-8"))
+        info = _geometry(t, where)
+        places[t.name.casefold()] = info
+        if _same(where, sheet) and t.r1 <= row <= t.r2 and t.c1 <= col <= t.c2:
+            host = info
+    return qualify(formula, places, host)

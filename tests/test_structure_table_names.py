@@ -322,3 +322,65 @@ def test_the_public_move_takes_the_formulas_cell():
     assert move("[@Amount]", made, host="S", cell="C3") == "S!$C3"
     with pytest.raises(ValueError, match="address"):
         move("1", made, host="S", cell="3C")
+
+
+def _workbook_tables(path: Path) -> list[tuple[str, bytes]]:
+    """Every table part of a workbook with its sheet's name."""
+    from capture.structure_probe import _rels
+
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    out = []
+    for name, part in _sheet_parts(path).items():
+        out += [(name, parts[t]) for t in _rels(parts, part).values() if "/tables/" in t]
+    return out
+
+
+@pytest.mark.parametrize("copy", ["typed", "set_text"])
+def test_qualify_gives_the_stored_form_of_typed_formulas(copy, tmp_path):
+    """Capture ``structured_refs``' typed copies (Windows: keys and ``Range.Formula2``)."""
+    from capture import structured_refs_probe as refs
+
+    from xlrecalc import file_formula
+    from xlrecalc.structure import qualify
+
+    base = tmp_path / "refs.xlsx"
+    refs.build(base)
+    tables = _workbook_tables(base)
+    stored = {}
+    for line in (CAPTURES / "windows/structured_refs.tsv").read_text("utf-8").splitlines():
+        fields = line.split("\t")
+        if fields[0] == copy and fields[1] == "formula":
+            stored[f"{fields[2]}!{fields[3]}"] = fields[4].split("|")[1]
+    for cell, typed in refs.TYPED:
+        sheet, ref = cell.split("!")
+        got = qualify(file_formula("=" + typed, dynamic=False), tables, sheet=sheet, cell=ref)
+        assert _cell_text(got) == stored[cell], cell
+
+
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_qualify_gives_the_stored_form_in_a_table(platform, base):
+    """Capture ``structure_table_names``: formulas entered in the table, both platforms."""
+    from xlrecalc import file_formula
+    from xlrecalc.structure import qualify
+
+    rows = _rows(platform)
+    tables = _workbook_tables(base)
+    for edit in probe.EDITS:
+        if edit.op != "set_formula" or edit.route == "windows":
+            continue
+        got = qualify(file_formula(edit.value, dynamic=False), tables, sheet="S", cell=edit.target)
+        stored = next(
+            r[3].split("|")[1] for r in rows[edit.id] if r[:3] == ("formula", "S", edit.target)
+        )
+        if stored:  # a shared formula's member holds no text
+            assert got == stored, edit.id
+
+
+def test_qualify_refuses_a_reference_naming_no_table_outside_every_table(base):
+    from xlrecalc.structure import qualify
+
+    with pytest.raises(ValueError, match="names no table"):
+        qualify("[[#This Row],[Amount]]", _workbook_tables(base), sheet="S", cell="K20")
+    with pytest.raises(ValueError, match="address"):
+        qualify("1", [], sheet="S", cell="20K")

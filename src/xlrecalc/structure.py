@@ -65,7 +65,7 @@ new box Excel lays out for a copied note is not reproduced yet.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from xlrecalc import _structure
@@ -90,6 +90,7 @@ __all__ = [
     "effective_edit",
     "fill_table_column",
     "move",
+    "qualify",
     "refusal",
     "sheet_sizes",
 ]
@@ -583,6 +584,32 @@ def fill_table_column(
         column (a header, a total row, values or a text), and only the cell is set.
     """
     return _structure.fill_table_column(sheet_xml, table_xml, cell, formula, sheet)
+
+
+def qualify(formula: str, tables: Iterable[tuple[str, bytes]], /, *, sheet: str, cell: str) -> str:
+    """A formula's file form completed as Excel stores it, for a formula entered in ``cell``.
+
+    Excel stores every structured reference naming its table, in the table's own spelling of its
+    name, its columns and its row parts: ``[@Amount]*2`` entered in the table ``Tb`` is stored as
+    ``Tb[[#This Row],[Amount]]*2``, ``sales[amount]`` as ``Sales[Amount]``, and a typed bare
+    table name as ``Tb[]`` (capture ``structured_refs``, typed and through the object model, and
+    ``structure_table_names``, both platforms). A reference to a table the workbook lacks is left
+    as written. The result is what :func:`fill_table_column` and a cell's ``<f>`` take.
+
+    Args:
+        formula: The formula in file form, as :func:`xlrecalc.file_formula` gives it.
+        tables: Every table part of the workbook, each with its sheet's name:
+            ``(sheet, table_xml)`` pairs.
+        sheet: The sheet the formula is entered on.
+        cell: The cell it is entered in (``"E4"``), whose table a reference naming none reads.
+
+    Raises:
+        ValueError: A structured reference naming no table where ``cell`` is in none, which Excel
+            refuses, or ``cell`` not a cell's address.
+    """
+    if not re.fullmatch(r"\$?[A-Za-z]{1,3}\$?\d+", cell):
+        raise ValueError(f"not a cell's address: {cell!r}")
+    return _structure.qualify_formula(formula, tables, sheet, cell.replace("$", "").upper())
 
 
 def move(
