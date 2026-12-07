@@ -29,9 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `effective_edit` gives the edit as made on a sheet with tables and the cells it sets, and
   `edit_sheet`, `edit_workbook`, `edit_table` and `move` give each part's or formula's new text;
   `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes, their
-  boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes` for the
-  platform viewing the file), `edit_chart`, `edit_pivot_table` and `edit_pivot_cache` move drawings'
-  anchors, charts' series, pivot tables' places and pivot caches' sources.
+  boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes`
+  measured as `xlformat.SheetGrid` walks a sheet to place a drawing, rows cut to whole device units
+  and hidden lines taking no space, for the platform viewing the file), `edit_chart`,
+  `edit_pivot_table` and `edit_pivot_cache` move drawings' anchors, charts' series, pivot tables'
+  places and pivot caches' sources.
 - **`structure.Edit.copy_range(sheet, box, to, *, to_sheet=None, repeat=(1, 1))`** and
   **`Edit.move_range(sheet, box, to, *, to_sheet=None)`**: a range copied as Excel pastes it
   (relative parts of formulas shifted, past the grid `#REF!`, no other reference moved) and moved as
@@ -40,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to another sheet; references to cells written over become `#REF!`). `edit_sheet` writes the
   block's cells, merges, hyperlinks, conditional formats and validation over the target, shared
   formulas kept shared where their cells read alike; `edit_drawing`, `edit_table`, `edit_notes`,
-  `edit_note_shapes` and `edit_threaded_comments` move what lies in a moved block. New keywords:
+  `edit_note_shapes` and `edit_threaded_comments` move what lies in a moved block. Keywords:
   `edit_sheet(..., source=)` and `edit_notes`/`edit_note_shapes`/`edit_threaded_comments(...,
   source=)` for the destination of a copy or move to another sheet, and `refusal(..., destination=,
   destination_tables=)`, whose codes for a copy or move are `range.merged`, `range.legacy_array` and
@@ -83,11 +85,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`structure.edit_sheet`** moves the anchors of a sheet's OLE objects and form controls
   (`<oleObjects>`, `<controls>`) as `edit_drawing` moves a drawing's of the same mode, and
   `edit_note_shapes` their shapes in the legacy drawing (rows and columns counted alike);
-  `edit_drawing` moves an anchor whose columns lie within cells shifted across part of the sheet,
-  as whole rows would (capture `structure_controls`, both platforms: an embedded workbook, a check
-  box and a list box written into the base by hand). New keywords `edit_sheet(..., sizes=)` and
+  `edit_drawing` moves an anchor whose columns lie within cells shifted across part of the sheet, as
+  whole rows would (capture `structure_controls`, both platforms: an embedded workbook, a check box
+  and a list box written into the base by hand). The keywords `edit_sheet(..., sizes=)` and
   `edit_note_shapes(..., sizes=, sheet=)` place them through the sheet's sizes; with `sheet=`,
-  `edit_note_shapes` moves the controls' links on any sheet, and the new
+  `edit_note_shapes` moves the controls' links on any sheet, and
   **`structure.edit_control_properties(xml, edit, /, *, sheet)`** moves them in each control's
   properties part (a deleted cell's or sheet's to `#REF!`).
 - **`structure.edit_sheet`** moves a sheet's cell watches (a watch on a deleted cell stays where it
@@ -103,8 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (a paste onto or beside a table, which Excel grows), `copy.pivot_table`, `copy.threaded_comments`,
   `copy.hyperlink` and `copy.drawing` (a thread copied, or a thread, linked hyperlink or drawing
   going to another sheet) and `copy.conditional_format` (a rule left reading another sheet, which
-  Excel writes in its x14 form). `edit_threaded_comments` and `edit_sheet` raise no `ValueError` for
-  these.
+  Excel writes in its x14 form).
 - **Cells shifted inside a table** (`structure`) follow Excel's table commands, the range giving the
   count: an `Edit.insert_rows`/`delete_rows` with a `span` inside a table's columns inserts or
   deletes whole table rows (Insert Table Rows Above, Delete Table Rows), an
@@ -113,9 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   range from inside the table past its last column inserts as many table columns, and one at its
   first column grows the table from there; a span otherwise partly outside the table gives
   `cells.table` (captures `structure_tables` and `structure_table_commands`, both platforms).
-  Before, every cell shift through a table was refused.
 - **`structure.Edit.convert_to_range(sheet, table)`**, **`Edit.rename_table(sheet, table, new)`**
-  and **`Edit.rename_table_column(sheet, table, column, new)`**, with new keywords `refusal(...,
+  and **`Edit.rename_table_column(sheet, table, column, new)`**, with the keywords `refusal(...,
   workbook=, table_names=)` and `move(..., cell=)` (the formula's cell, which a this-row reference
   converted reads; without it, the table's data rows, as Excel converts one on a row outside the
   table). Converted, every structured reference to the table, in cells, in defined names and in
@@ -152,8 +152,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   column's reference becomes `#REF!` there too); capture `structure_table_names`, both platforms.
 - **`structure.edit_sheet`** moves a frozen pane's split with rows or columns inserted or deleted
   before its first unfrozen line; a view's cells and selections and the custom views stay, as Excel
-  keeps them, and a custom view's own page breaks are no longer moved with the sheet's (capture
-  `structure_views`, both platforms).
+  keeps them, and a custom view's own page breaks stay as they are (capture `structure_views`, both
+  platforms).
 - **`xlrecalc.file_formula(text, *, dynamic=True)`**: the text a file stores for a formula typed
   in Excel's formula bar (`"=ifna(a1,0)"` gives `"_xlfn.IFNA(A1,0)"`), the text
   `Workbook.set_formula` stores; `dynamic=False` gives a legacy formula's, which Excel stores for a
@@ -180,12 +180,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are computed from it, references and a workbook's parts moved as Excel moves them
   (`xlrecalc.structure`, `tests/test_structure_edits.py`, `tests/test_structure.py`).
 - The `structure_sheet` capture (47 rows, Excel for Mac, with its Windows twin): a sheet's own
-  auto filter and page breaks under structural edits. `edit_sheet` now moves them as Excel does: the
+  auto filter and page breaks under structural edits. `edit_sheet` moves them as Excel does: the
   filter's range as a reference, a filtered column's place in it, and each break with the line it
   falls before (a deleted line's break goes); `refusal` refuses cells shifted through the filter
   (`cells.auto_filter`), as Excel refuses them.
 - The `structure_rows` capture (161 rows, Excel for Mac, with its Windows twin): which rows and cell
-  records a saved copy holds after a structural edit, and its dimension. `edit_sheet` now saves as
+  records a saved copy holds after a structural edit, and its dimension. `edit_sheet` saves as
   Excel does there: a row the edit empties goes unless it has a height or style of its own, the
   dimension is the box of the cells left, a row cells are shifted into takes the sheet's default
   descent, and a merge cut by shifted cells keeps no record of its empty covered cells.
@@ -217,18 +217,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Requires `xlio==0.8.*` and `xlformat>=0.15`.** A text a save writes goes to the shared strings,
   as Excel writes text (xlio 0.8).
-- **`structure.sheet_sizes` measures a sheet through `xlformat.SheetGrid`**: a row's height is cut
-  to whole device units, not rounded (14.7 points is 19 pixels on Windows, as Excel draws it, where
-  20 was used), and a hidden row or column takes no space, as Excel walks the sheet to place a
-  drawing (xlformat's captures of pictures Excel inserts, both platforms).
-- **`Workbook.set_formula` and `xlrecalc.file_formula` refuse a call with a number of arguments
-  its function does not take** (`=ABS(1,1)`, `=SUM()`, `=IFS(A1,1,A2)`), raising `FormulaError`
-  as Excel's formula bar refuses them; they took such formulas before. Checked against captures
-  `formula_bar` and `formula_bar_ranges`: every formula the formula bar took is still taken, and
-  of the 2,955 it refused (formulas AppleScript could set), 2,794 are refused. The other 161 are
-  refused there for an argument's kind (a number where a range is wanted), a `LAMBDA` parameter
-  that is not a name, a function the registry lacks, a structured reference outside a table or a
-  CR LF line break, and are taken here as before.
+- **`Workbook.set_formula` refuses a call with a number of arguments its function does not take**
+  (`=ABS(1,1)`, `=SUM()`, `=IFS(A1,1,A2)`), raising `FormulaError` as Excel's formula bar refuses
+  them (as does the new `xlrecalc.file_formula`); it took such formulas before. Checked against
+  captures `formula_bar` and `formula_bar_ranges`: every formula the formula bar took is still
+  taken, and of the 2,955 it refused (formulas AppleScript could set), 2,794 are refused. The other
+  161 are refused there for an argument's kind (a number where a range is wanted), a `LAMBDA`
+  parameter that is not a name, a function the registry lacks, a structured reference outside a
+  table or a CR LF line break, and are taken here as before.
 - **A file holding `IF` with one argument or `ACCRINTM` with three is treated as Excel refuses
   it**: the formula is in `Report.refused` ("IF with 1 argument") and its cell keeps its cached
   value, as for the other formulas Excel refuses in a file; such a formula was evaluated before.
