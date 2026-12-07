@@ -263,7 +263,8 @@ values rule follows:
   `XIRR` and `RATE` in `iterative` are listed, 31 of them `IRR`'s and one `XIRR`'s.
 - **Excel's behavior**: coercion between kinds, error values, the 15-digit rules, the 1900
   leap-year bug and the 1904 date system, arrays, dynamic arrays and spill, implicit
-  intersection, circular references and iterative calculation, as Excel computes them
+  intersection, structured references to tables (`Sales[Amount]`, `[@Amount]`), circular
+  references and iterative calculation, as Excel computes them
   ([circular references](https://xlrecalc.readthedocs.io/en/latest/iteration.html)).
   Four quirks can be turned off (`Quirks`).
 - **Not yet**: the functions the
@@ -274,7 +275,10 @@ values rule follows:
   estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not
   decide (a date format with a locale tag, a formula's prefix, a width under a default font other
   than Calibri 11); a computed criterion in the database functions that reads a cell outside the
-  database and criteria ranges or gives no logical; inserting or deleting rows and columns. A formula xlrecalc cannot compute keeps the value the file holds, or is written with none
+  database and criteria ranges or gives no logical; inserting or deleting rows and columns in a
+  loaded workbook (`xlrecalc.structure` makes such edits, and tables' conversions and renames, on a
+  workbook's parts, for a program that writes the parts itself). A formula xlrecalc cannot
+  compute keeps the value the file holds, or is written with none
   where the file holds none, and the report lists it.
 
 <!-- usage-end -->

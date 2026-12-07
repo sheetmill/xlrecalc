@@ -463,18 +463,18 @@ class Refusal:
     part of the sheet, then ``legacy_array`` (through part of a legacy array formula), ``off_grid``
     (cells with content pushed past the last row or column), ``auto_filter`` (cells shifted through
     the sheet's auto filter), ``pivot_table``, ``table_header`` (rows deleted through a table's
-    header but not the whole table) or ``table`` (cells shifted right in a table, or partly outside
-    one). A copy's or move's is ``range.`` then ``merged`` (a copy onto, or a move of, part of a
-    merge),
-    ``legacy_array`` (onto, or moving, part of a legacy array) or ``off_grid`` (a target past the
-    grid). ``copy.`` codes mark a copy or move Excel makes whose new parts this module does not
-    write (a gap, not a departure from Excel: the caller makes them, or refuses): ``copy.table`` (a
-    copied block holding a table, or a copied sheet with tables), ``copy.table_growth`` (a paste
-    onto or beside a table, which Excel grows), ``copy.pivot_table`` (a copied sheet with pivot
-    tables), ``copy.threaded_comments`` (a thread copied, with cells or with its sheet, or moved
-    to another sheet), ``copy.hyperlink`` and ``copy.drawing`` (a linked hyperlink or a drawing
-    going to another sheet) and ``copy.conditional_format``
-    (a rule left reading another sheet, which Excel writes in its x14 form).
+    header but not the whole table) or ``table`` (cells shifted partly outside a table: starting
+    before it or across its header; a range from inside it past its last column inserts table
+    columns instead). A copy's or move's is ``range.`` then ``merged`` (a copy onto, or a move of,
+    part of a merge), ``legacy_array`` (onto, or moving, part of a legacy array) or ``off_grid`` (a
+    target past the grid). ``copy.`` codes mark a copy or move Excel makes whose new parts this
+    module does not write (a gap, not a departure from Excel: the caller makes them, or refuses):
+    ``copy.table`` (a copied block holding a table, or a copied sheet with tables),
+    ``copy.table_growth`` (a paste onto or beside a table, which Excel grows), ``copy.pivot_table``
+    (a copied sheet with pivot tables), ``copy.threaded_comments`` (a thread copied, with cells or
+    with its sheet, or moved to another sheet), ``copy.hyperlink`` and ``copy.drawing`` (a linked
+    hyperlink or a drawing going to another sheet) and ``copy.conditional_format`` (a rule left
+    reading another sheet, which Excel writes in its x14 form).
 
     A table renamed (:meth:`Edit.rename_table`) is refused with ``table.name_invalid`` (a cell or
     an R1C1 reference, a space, a leading digit or any character but letters, digits, ``_``,

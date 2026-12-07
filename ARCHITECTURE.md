@@ -1692,6 +1692,7 @@ wb.values("Sheet1!A1:D100")            # list of rows
 wb.formula("Sheet1!B8")                # "=B7*2", the formula bar's form; None for a constant
 wb.set("Sheet1!A1", 42)                # a constant (text stays text); None clears
 wb.set_formula("Sheet1!B8", "=B7*2")   # as typed in the formula bar; FormulaError if refused
+wb.set_formula("Data!F4", "=[@Amount]*3")  # in a table: fills the column (fill_table_column=True)
 xlrecalc.file_formula("=ifna(a1,0)")   # "_xlfn.IFNA(A1,0)": the text set_formula stores
 wb.mark_changed(["Sheet1!A1"])         # cells another writer changed: dependents stale
 updates = wb.cached_updates()          # CachedUpdates: what save writes, for another writer
@@ -1727,6 +1728,26 @@ xlrecalc.ConditionalFormula.cfvo("$A$1", sqref="B2:K2").value(values)  # a scale
 sorted(values, key=lambda v: xlrecalc.sort_key(v, platform="mac"))       # SORT's order
 xlrecalc.equal("1", 1.0)                                  # False: = keeps text and numbers apart
 xlrecalc.equal("1", 1.0, rule="duplicates")               # True: the duplicate rule does not
+```
+
+`xlrecalc.structure` makes structural edits on a workbook's parts, bytes in and bytes out, for a
+program that writes the parts itself (`docs/structure.md`):
+
+```python
+from xlrecalc import structure
+from xlrecalc.structure import Edit
+
+edit = Edit.insert_rows("Data", 8, count=2)     # also delete_rows, insert_columns, delete_columns,
+                                                # copy_range, move_range, rename_sheet,
+                                                # delete_sheet, copy_sheet, convert_to_range,
+                                                # rename_table, rename_table_column
+reason = structure.refusal(edit, sheet_xml, tables)   # a Refusal (code, message) or None
+made, cells = structure.effective_edit(edit, tables)  # the edit as Excel makes it
+new_sheet = structure.edit_sheet(sheet_xml, made, sheet="Data", edited=True, cells=cells)
+# edit_table, edit_workbook, edit_drawing, edit_chart, edit_notes, ... : each part's new XML
+structure.move("SUM(Data!A1:A9)", made, host="Other", cell="B2")   # one formula's references
+text = structure.qualify("[[#This Row],[Amount]]*3", tables_by_sheet, sheet="Data", cell="F4")
+structure.fill_table_column(sheet_xml, table_xml, "F4", text, sheet="Data")  # or None
 ```
 
 One workbook is used from one thread at a time, and so is one `Formula`.

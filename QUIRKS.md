@@ -324,9 +324,8 @@ not). An empty argument is `#N/A`.
 - How text orders under `platform="mac"` is captured for printable ASCII, 28 Latin-1 letters and
   signs, and `œ`, `Œ` (every pair of 125 characters, capture `collate_chars`), 40 words
   (`collate_words`) and the pairs of `modern`, on Excel 16.115 for Mac: one consistent order,
-  followed exactly. Other
-  characters (another script, a symbol outside this set) sort after the letters by code point and
-  controls first, our choice, so they may not sort as Excel sorts them. Sorting, ordered criteria
+  followed exactly. Other characters (another script, a symbol outside this set) sort after the
+  letters by code point and controls first, our choice, so they may not sort as Excel sorts them. Sorting, ordered criteria
   and approximate lookups follow the same order; a criterion's equality (`COUNTIF(r,"ß")` counts
   `ss`) and `XMATCH`'s binary search follow `=`, while an exact `MATCH`, `VLOOKUP` or `XLOOKUP`
   scan ignores case only (`MATCH("ß",r,0)` passes over `ss`; capture `collate_functions`). Under

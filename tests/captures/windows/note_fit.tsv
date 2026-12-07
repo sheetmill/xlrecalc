@@ -301,7 +301,7 @@
 #    "manifest_sha256": "5c06eb43e7df17cd811ed6b1d33fbf8ee7943329658e3f5c1f426ca14b7f150c",
 #    "runner_version": "0.1.79"
 #   }
-# columns: as tests/captures/note_fit.tsv
+# columns: as tests/captures/structure_notes.tsv (recorded as structure_notes records)
 none	result	-	-	saved
 none	row	Data	1	ht=105|A1,B1,C1,E1,F1,G1,H1,I1
 none	row	Data	2	ht=24.95,customHeight=1|A2,B2,C2,F2,G2

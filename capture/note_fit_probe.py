@@ -22,6 +22,7 @@ from capture.structure_notes_probe import note_items
 from capture.structure_probe import Edit
 
 NAME = "note_fit"
+COLUMNS = "# columns: as tests/captures/structure_notes.tsv (recorded as structure_notes records)"
 EDITS: tuple[Edit, ...] = (
     Edit("none", "none", "Data", "-", "the base as Excel saves it, unedited"),
     Edit("ins_rows", "insert_down", "Data", "2:3", "rows inserted below the fitted row 1"),
@@ -79,16 +80,20 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "job":
         print(job(args.base, args.job_id, args.out))
     else:
-        print(
-            structure.read(
-                args.job_dir,
-                args.result,
-                name=NAME,
-                edits=EDITS,
-                recorders=(_items,),
-                generator=f"capture/{NAME}_probe.py",
-            )
+        path = structure.read(
+            args.job_dir,
+            args.result,
+            name=NAME,
+            edits=EDITS,
+            recorders=(_items,),
+            generator=f"capture/{NAME}_probe.py",
         )
+        # no Mac twin: the records are structure_notes' own
+        text = path.read_text(encoding="utf-8").replace(
+            f"# columns: as tests/captures/{NAME}.tsv", COLUMNS
+        )
+        path.write_text(text, encoding="utf-8")
+        print(path)
 
 
 if __name__ == "__main__":

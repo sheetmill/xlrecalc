@@ -31,8 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes, their
   boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes` for the
   platform viewing the file), `edit_chart`, `edit_pivot_table` and `edit_pivot_cache` move drawings'
-  anchors, charts' series, pivot tables' places and pivot caches' sources. A sheet's sort state,
-  sparklines and other sheet-level elements are not moved yet.
+  anchors, charts' series, pivot tables' places and pivot caches' sources.
 - **`structure.Edit.copy_range(sheet, box, to, *, to_sheet=None, repeat=(1, 1))`** and
   **`Edit.move_range(sheet, box, to, *, to_sheet=None)`**: a range copied as Excel pastes it
   (relative parts of formulas shifted, past the grid `#REF!`, no other reference moved) and moved as
@@ -47,13 +46,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   destination_tables=)`, whose codes for a copy or move are `range.merged`, `range.legacy_array` and
   `range.off_grid`. Capture `structure_copy`, on both platforms: 27 copies and moves through the
   object model, four of them through the keyboard too, with the same result; a move of part of a
-  legacy array is refused on Windows and makes no change on the Mac. Capture `structure_paste`,
-  on both platforms, on Excel's own save of its base: a copied part of a legacy array becomes one
-  array over its new cells (its formula the array's, from its first cell to the part's), a copied
-  part of a merge is merged again, a row a move empties loses its record, a move of part of a
-  merge is refused (`range.merged`), and a note's shape copied or moved to another sheet takes an
-  id of the block its drawing declares. A known deviation (`QUIRKS.md`): `edit_chart` writes `#REF!` in each
-  reference a series loses, where Excel rewrites some in other forms. Not reproduced yet: a copied note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
+  legacy array is refused on Windows and makes no change on the Mac. Capture `structure_paste`, on
+  both platforms, on Excel's own save of its base: a copied part of a legacy array becomes one array
+  over its new cells (its formula the array's, from its first cell to the part's), a copied part of
+  a merge is merged again, a row a move empties loses its record, a move of part of a merge is
+  refused (`range.merged`), and a note's shape copied or moved to another sheet takes an id of the
+  block its drawing declares. A known deviation (`QUIRKS.md`): `edit_chart` writes `#REF!` in each
+  reference a series loses, where Excel rewrites some in other forms. Not reproduced yet: a copied
+  note's new box, the table a whole table copied makes, a table grown by a paste beside it, the x14
   form of a conditional format left naming another sheet.
 - **`structure.Edit.copy_sheet(sheet, new, order)`** and **`edit_workbook(..., relationship=)`**: a
   sheet copied as Excel's `Worksheet.Copy` copies it. `edit_workbook` enters the copy where `order`
@@ -115,21 +115,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `cells.table` (captures `structure_tables` and `structure_table_commands`, both platforms).
   Before, every cell shift through a table was refused.
 - **`structure.Edit.convert_to_range(sheet, table)`**, **`Edit.rename_table(sheet, table, new)`**
-  and **`Edit.rename_table_column(sheet, table, column, new)`**, with new keywords
-  `refusal(..., workbook=, table_names=)` and `move(..., cell=)` (the formula's cell, which a
-  this-row reference converted reads; without it, the table's data rows, as Excel converts one on a
-  row outside the table). Converted, every structured reference to the table, in
-  cells, in defined names and in other tables' formulas, becomes the cells it names, the table's
-  sheet named and every part absolute but a this-row reference's row (`S!$C3`), and `edit_table`
-  drops the table's part; renamed, the table's or the column's name follows, escaped, and a
-  column's header cell holds the new name. A bare table name and text (`INDIRECT`'s) stay. Refused:
-  a table name Excel does not take (`table.name_invalid`: a cell or R1C1 reference, a space, a
-  leading digit, over 255 characters) or that a table or a defined name of any scope has, a
-  rename of only its case included (`table.name_taken`); another column's name
-  (`table.column_taken`) or an empty one (`table.column_empty`), which Excel changes into
-  `Rate2` or `Column1`. For an edit of a table, `edit_table` takes every table part of the
-  workbook. Capture `structure_table_names`, both platforms, through the object model and as a
-  person makes them (Table Design's key tips, a header typed).
+  and **`Edit.rename_table_column(sheet, table, column, new)`**, with new keywords `refusal(...,
+  workbook=, table_names=)` and `move(..., cell=)` (the formula's cell, which a this-row reference
+  converted reads; without it, the table's data rows, as Excel converts one on a row outside the
+  table). Converted, every structured reference to the table, in cells, in defined names and in
+  other tables' formulas, becomes the cells it names, the table's sheet named and every part
+  absolute but a this-row reference's row (`S!$C3`), and `edit_table` drops the table's part;
+  renamed, the table's or the column's name follows, escaped, and a column's header cell holds the
+  new name. A bare table name and text (`INDIRECT`'s) stay. Refused: a table name Excel does not
+  take (`table.name_invalid`: a cell or R1C1 reference, a space, a leading digit, over 255
+  characters) or that a table or a defined name of any scope has, a rename of only its case included
+  (`table.name_taken`); another column's name (`table.column_taken`) or an empty one
+  (`table.column_empty`), which Excel changes into `Rate2` or `Column1`. For an edit of a table,
+  `edit_table` takes every table part of the workbook. Capture `structure_table_names`, both
+  platforms, through the object model and as a person makes them (Table Design's key tips, a header
+  typed).
 - **A formula entered in a table fills its column, as Excel's calculated columns**:
   `Workbook.set_formula(ref, formula, *, fill_table_column=True)` (Excel's "Fill formulas in tables
   to create calculated columns", on by default; `False` is Excel with it off) fills every data cell
@@ -215,6 +215,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`tests/test_structure.py`).
 
 ### Changed
+- **Requires `xlio==0.8.*` and `xlformat>=0.15`.** A text a save writes goes to the shared strings,
+  as Excel writes text (xlio 0.8).
 - **`structure.sheet_sizes` measures a sheet through `xlformat.SheetGrid`**: a row's height is cut
   to whole device units, not rounded (14.7 points is 19 pixels on Windows, as Excel draws it, where
   20 was used), and a hidden row or column takes no space, as Excel walks the sheet to place a
