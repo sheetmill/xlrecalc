@@ -405,8 +405,8 @@ they cannot contain a newer function, and a count of zero says nothing about one
 - Third-party files and their contents are never committed. The committed formula corpus
   (`tests/formula_corpus.py`) is written for this project and covers every form the analysis
   found (`tools/formula_census.py` lists the forms a corpus has and ours lacks).
-- `tools/fetch_enron.py` fetches the Enron archive, pinned to its URL and checksums, into
-  `../corpora/enron/` outside the repository.
+- `tools/fetch_enron.py` fetches the Enron archive, pinned to its URL and checksums, into a
+  folder outside the repository.
 
 Local checks, which do nothing when the corpus is absent:
 `tools/formula_roundtrip.py FILE_OR_DIRECTORY ...` reads the `<f>` elements of every worksheet

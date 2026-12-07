@@ -31,7 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `edit_notes`, `edit_note_shapes` and `edit_threaded_comments` move the edited sheet's notes, their
   boxes and its threaded comments; `edit_drawing` (with `sheet_sizes`, which gives a `Sizes`
   measured as `xlformat.SheetGrid` walks a sheet to place a drawing, rows cut to whole device units
-  and hidden lines taking no space, for the platform viewing the file), `edit_chart`,
+  and hidden lines taking no space, for the platform viewing the file; xlformat's captures of
+  pictures Excel inserts, [CAPTURING items 112 and 113](https://github.com/sheetmill/xlformat/blob/d9de6cb3d7447fbdbfd036ee9080848f6c1b68e4/CAPTURING.md)), `edit_chart`,
   `edit_pivot_table` and `edit_pivot_cache` move drawings' anchors, charts' series, pivot tables'
   places and pivot caches' sources.
 - **`structure.Edit.copy_range(sheet, box, to, *, to_sheet=None, repeat=(1, 1))`** and
@@ -137,7 +138,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   calculated column, and sets the one cell in a column holding values or a text, a header or a
   total row; the saved table part marks the column as a calculated column, its data format the
   typed cell's number format, and each filled cell without a number format of its own takes the
-  typed cell's, as Excel does (xlio's captures `table_calc` and `table_dxf`, both platforms).
+  typed cell's, as Excel does (xlio's captures [`table_calc`](https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/table_calc.tsv) and
+  [`table_dxf`](https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/table_dxf.tsv), both platforms).
   `structure.fill_table_column(sheet_xml, table_xml, cell, formula, /, *, sheet)` does the same on
   the parts, the column's calculated column formula included (an A1 formula shared over the
   column, as Excel writes it). Capture `structure_table_names`, both platforms, typed and through

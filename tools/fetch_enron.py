@@ -1,6 +1,6 @@
 """Fetch the Enron spreadsheet corpus for local analysis, pinned to its URL and checksums.
 
-    uv run python tools/fetch_enron.py [DESTINATION]      # default: ../corpora/enron
+    uv run python tools/fetch_enron.py [DIR]   # default: a corpora folder beside the repository
 
 The corpus (F. Hermans and E. Murphy-Hill, MSR 2015; figshare,
 doi:10.6084/m9.figshare.1221767, CC BY 4.0) is about 1 GB compressed and holds real business

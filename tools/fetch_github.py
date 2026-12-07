@@ -1,6 +1,6 @@
 """Fetch openly licensed workbooks from public GitHub repositories, slowly, for a local corpus.
 
-    uv run python tools/fetch_github.py fetch --out ../corpora/github
+    uv run python tools/fetch_github.py fetch --out DIR   # a folder outside the repository
     uv run python tools/fetch_github.py count DIR     # files using structured references
 
 Repositories are found by repository search (a license qualifier with spreadsheet words), only

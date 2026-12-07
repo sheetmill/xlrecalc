@@ -599,7 +599,10 @@ class Workbook:
         As Excel records a column a typed formula fills (xlio's captures ``table_calc`` and
         ``table_dxf``, both platforms): the column's data format is the typed cell's number
         format, and each filled cell with no number format of its own takes it, its other
-        formatting kept. Read from the source the save copies.
+        formatting kept. Read from the source the save copies. The captures:
+
+        - https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/table_calc.tsv
+        - https://github.com/sheetmill/xlio/blob/7e7bab51f74a5077bd510d3127c05b32efdc4822/tests/captures/table_dxf.tsv
         """
         if not self._calculated:
             return {}
