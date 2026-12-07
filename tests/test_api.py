@@ -185,7 +185,7 @@ def test_save_writes_every_kind_of_change(tmp_path):
     assert got["D1"] == ("str", "31 x", True)
     assert got["A2"] == ("b", True, False)
     assert got["A3"] == ("none", None, False)
-    assert got["B3"] == ("inlineStr", "  padded ", False)
+    assert got["B3"] == ("s", "  padded ", False)  # a shared string, as Excel writes text
     assert "C3" not in got
     assert got["D9"] == ("e", "#N/A", False)
     xml = sheet_xml(out)
