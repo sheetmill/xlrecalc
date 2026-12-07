@@ -1403,7 +1403,7 @@ fetches anything a file names:
   dropped silently). A compression ratio is not a usable test: real sheet parts
   compress about 5:1, but a legitimately repetitive one reaches 400:1, close to deflate's
   limit. Duplicate part names, encrypted parts and compression methods other than stored and
-  deflated are refused, as Excel refuses them (sheetpeek's capture [`package`](https://github.com/sheetmill/sheetpeek/blob/main/tests/captures/package.tsv)).
+  deflated are refused, as Excel refuses them (sheetmosaic's capture [`package`](https://github.com/sheetmill/sheetmosaic/blob/main/tests/captures/package.tsv)).
 - *Content Excel refuses*: a number in `<v>` that Excel does not read (`nan`, `INF`, `1_000`,
   `+5`, `0x10`; a value too large for a double is `#NULL!`, as Excel reads it), a row off the
   grid, more cells in a row than columns, a shared string or shared-formula index that is not

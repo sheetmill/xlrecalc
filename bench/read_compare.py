@@ -27,7 +27,7 @@ from xlio import PackageError
 
 def _openpyxl(path: Path, data_only: bool) -> dict[str, dict[tuple[int, int], tuple[object, str]]]:
     wb = openpyxl.load_workbook(path, read_only=True, data_only=data_only, keep_links=False)
-    wb._date_formats = set()  # noqa: SLF001 - keep serials, as sheetpeek does
+    wb._date_formats = set()  # noqa: SLF001 - keep serials, as sheetmosaic does
     wb._timedelta_formats = set()  # noqa: SLF001
     out = {}
     try:

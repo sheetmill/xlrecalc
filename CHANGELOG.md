@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the
+  name sheetpeek now goes by.
+
 ## [0.16.0] - 2026-12-07
 
 ### Added

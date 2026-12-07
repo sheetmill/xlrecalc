@@ -30,7 +30,7 @@ reading the first sheet's values reaches every sheet.
 With no ``<fileVersion>``, xlrecalc's opening rule answers ``"all"``: every formula it can
 compute is computed.
 
-``run`` reads the file as a reader showing each sheet does (sheetpeek's way): a ``Loader`` fed
+``run`` reads the file as a reader showing each sheet does (sheetmosaic's way): a ``Loader`` fed
 one worksheet at a time, cells with their runs; after each sheet is fed, every formula cell's
 value, then every formula cell's status. One fresh process per version and round, the versions
 alternating; ``HEAD=src`` is always measured, others with ``--src LABEL=DIR``. Each child prints

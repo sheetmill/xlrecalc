@@ -21,7 +21,7 @@ does not hold) belongs to xlio, which xlrecalc reads workbooks with: please repo
 (https://github.com/sheetmill/xlio/security/advisories/new). A problem in number formatting, which
 xlrecalc's `TEXT` uses, belongs to xlformat
 (https://github.com/sheetmill/xlformat/security/advisories/new), and one in rendering workbooks to
-sheetpeek (https://github.com/sheetmill/sheetpeek/security/advisories/new). If you are not sure
+sheetmosaic (https://github.com/sheetmill/sheetmosaic/security/advisories/new). If you are not sure
 which package is at fault, report it here.
 
 ## Supported versions

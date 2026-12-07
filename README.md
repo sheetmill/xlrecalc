@@ -309,7 +309,7 @@ To report a security problem, see
 xlrecalc is part of the [sheetmill](https://github.com/sheetmill) project, with
 [xlformat](https://github.com/sheetmill/xlformat), which applies Excel number formats,
 [xlio](https://github.com/sheetmill/xlio), which reads and surgically writes xlsx files, and
-[sheetpeek](https://github.com/sheetmill/sheetpeek), which shows workbooks as Excel does.
+[sheetmosaic](https://github.com/sheetmill/sheetmosaic), which shows workbooks as Excel does.
 
 ## Development
 
