@@ -1144,10 +1144,11 @@ def _new_names(t: _Table, count: int, at: int | None = None) -> list[str]:
     """The names of ``count`` table columns inserted into ``t``.
 
     Whole columns inserted: ``Column1``, ``Column2``... past those taken (captured: ``Column1`` for
-    one; the numbering past it is not captured). Table columns inserted to the left of the column
-    at ``at`` (Excel's Insert Table Columns to the Left): the name of the column before them and
-    2, 3... past those taken (captured: ``C1`` gives ``C12`` and ``C13``, capture
-    ``structure_table_commands``); at the table's first column, as whole columns (not captured).
+    one, capture ``structure_objects``; ``Column1`` and ``Column2`` for two, ``structure_more``).
+    Table columns inserted to the left of the column at ``at`` (Excel's Insert Table Columns to the
+    Left): the name of the column before them and 2, 3... past those taken (captured: ``C1`` gives
+    ``C12`` and ``C13``); at the table's first column, as whole columns (captured: ``Column1``;
+    both capture ``structure_table_commands``).
     """
     taken = {n.casefold() for n in t.columns}
     base, k = "Column", 1
@@ -1493,7 +1494,8 @@ def _old_line(edit: Edit, new: int) -> int | None:
 def _walk(edit: Edit, sizes: Sizes, line: int, offset: int, length: int) -> tuple[int, int]:
     """The marker ``length`` EMU past (``line``, ``offset``) after the edit, through the sizes.
 
-    An inserted line takes the size of the line before it (not captured).
+    An inserted line takes the size of the line before it (captured for rows, which take the custom
+    height of the row above: capture ``structure_notes``; not captured for columns).
     """
     last = (MAX_ROW if edit.kind == "rows" else MAX_COL) - 1
     left = offset + length

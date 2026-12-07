@@ -262,7 +262,8 @@ back exactly, and every node of the syntax tree keeps its tokens, so printing th
 joining them: `parse(text).text() == text` for every formula (tests over a corpus written for
 this project, over formulas as Excel saved them, and over every formula of the benchmark
 workbooks). A reference rewrite changes only the reference token and leaves the rest of the
-text as it was, which is what moving ranges later needs.
+text as it was, which the reference mover relies on: a structural edit (`xlrecalc.structure`)
+rewrites only the references it moves.
 
 The parser is a precedence climber with Excel's precedence, tightest first: the spill operator
 `#`, range `:`, `@`, intersection (a space between two references), negation, `%`, `^`, `*` and
@@ -511,6 +512,8 @@ implicit intersection (§7.7) treat it as an A1 box:
 - Typed formulas (`Workbook.set_formula`) are stored as Excel stores them: every reference names
   its table (an unqualified one, inside the table holding the cell; outside every table it is
   refused), with the table's own spelling of its name, columns and row parts.
+  `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
+  and without the table's name for the table holding the cell (`[@Amount]*2`).
 - Edits of a table (`xlrecalc.structure`: Convert to Range, a table or a column renamed) rewrite
   the references to it through the same parsing (capture `structure_table_names`, both
   platforms): converted, each becomes its box, its sheet named and every part absolute but a
@@ -520,8 +523,6 @@ implicit intersection (§7.7) treat it as an A1 box:
   reading its own row, when the column's other data cells are empty or it is a calculated column,
   as Excel's "Fill formulas in tables to create calculated columns" does (capture
   `structure_table_names`); `fill_table_column=False` sets the one cell.
-  `Workbook.formula` shows them as the formula bar does: `Sales[@Amount]`, `Sales[@[Unit Price]]`,
-  and without the table's name for the table holding the cell (`[@Amount]*2`).
 - An unqualified reference (`[@Amount]`, `SUBTOTAL(109,[Amount])`), which Excel never stores but
   another writer may, reads the table holding the cell; the template's key then names that table.
   Outside every table, and for a table the workbook lacks, a reference is not computed, as a
@@ -1666,6 +1667,14 @@ src/xlrecalc/
   _evaluate.py     evaluate(), Formula: one formula outside a workbook (§11.2)
   _conditional.py  ConditionalFormula: a conditional format's rule over its range (§11.2)
   _ordering.py     sort_key(), equal(): Excel's order and equality of values (§11.2)
+  _cellinfo.py     what CELL reads of a cell's formatting: number format kinds, alignment,
+                   protection, column width (capture cell_format)
+  _displayed.py    Set precision as displayed: a number stored as its cell shows it
+  _regex.py        Excel's regular expressions (PCRE2) as Python re patterns, for REGEXTEST,
+                   REGEXEXTRACT, REGEXREPLACE and the lookups' match mode 3
+  _regex_screen.py a regular expression's worst-case search estimated before re runs it, for
+                   Excel's match limit
+  _xpath.py        XPath 1.0 over a parsed XML text, as FILTERXML needs it
   _functions/      registry and one module per category (§8)
 capture/           capture tooling (not in the wheel)
 tools/             developer tools: the formula round trip over a set of workbooks, the
