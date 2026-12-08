@@ -106,6 +106,7 @@ def test_there_is_a_windows_capture() -> None:
         "n_lookup.tsv",
         "note_fit.tsv",
         "number_text.tsv",
+        "pivot_blank.tsv",
         "pivot_values.tsv",
         "precision.tsv",
         "rate_method.tsv",
@@ -276,6 +277,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
             "[1]!" + xlrecalc.file_formula(f) for f in formulas()
         ]  # as Excel writes each (1E300 as 1E+300)
         return
+    if path.stem == "pivot_blank":  # a probe's: the built copy's rows, then the refreshed one's
+        copies = [r[0] for r in rows]
+        assert copies == sorted(copies)
+        assert set(copies) == {"built", "refreshed"}
+        return
     if path.stem == "pivot_values":  # a probe's: the pivots' cells, then each cache's items
         from capture.pivot_probe import KEYS
 
@@ -416,6 +422,8 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
+    "pivot_blank": "tests/test_pivot.py, the refresh on both platforms (Excel for Mac builds no "
+    "pivot table through AppleScript)",
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",

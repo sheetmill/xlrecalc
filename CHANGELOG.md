@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked
   against Excel for Windows' builds of two fields and Excel for Mac's ascending sort of one. `order="refresh"`, the
   default, is the refresh as before.
+  Capture `pivot_blank` (built on Windows, refreshed on both platforms) shows empty text (`=""`, an empty inline
+  string) as a text item of its own, apart from the blank, first among the text in a build, kept as any item by a
+  refresh: as `compute` takes it.
 - `structure.Edit.copy_range(..., tables=)` and `Edit.copy_sheet(..., tables=)`: each table copied whole, mapped to
   the name the caller gives its copy; formulas copied that name it name the copy, as Excel writes a copied table's
   calculated column and totals (xlio's capture `copies`, both platforms). `structure.refusal(..., handled=())`: the

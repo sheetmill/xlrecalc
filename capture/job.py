@@ -50,6 +50,7 @@ PROBES = {
     "sort_errors": "capture.sort_errors_probe",
     "pivot_values": "capture.pivot_probe",
     "euroconvert_typed": "capture.euroconvert_probe",
+    "pivot_blank": "capture.pivot_blank_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have

@@ -1,0 +1,55 @@
+# suite: pivot_blank
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-08
+# generator: capture/pivot_blank_probe.py (mac), capture/pivot_refresh.applescript
+# method: the copy Excel for Windows built (windows/pivot_blank.built.xlsx), the same
+#   edits as the Windows job makes them, each pivot refreshed, a copy saved:
+#   ok 2 A2=="" A3=w D3=="" D4= Mixed:true:$A$1:$B$8 BlankFirst:true:$E$1:$F$6
+# columns: copy, kind, where, type, value (Python repr)
+refreshed	cell	A1	s	'Row Labels'
+refreshed	cell	B1	s	'Sum of V'
+refreshed	cell	E1	s	'Row Labels'
+refreshed	cell	F1	s	'Sum of V'
+refreshed	cell	B2	n	81.0
+refreshed	cell	F2	n	2.0
+refreshed	cell	A3	s	'(blank)'
+refreshed	cell	B3	n	32.0
+refreshed	cell	E3	s	'x'
+refreshed	cell	F3	n	1.0
+refreshed	cell	A4	s	'x'
+refreshed	cell	B4	n	128.0
+refreshed	cell	E4	s	'y'
+refreshed	cell	F4	n	8.0
+refreshed	cell	A5	s	'y'
+refreshed	cell	B5	n	8.0
+refreshed	cell	E5	s	'(blank)'
+refreshed	cell	F5	n	4.0
+refreshed	cell	A6	s	'(blank)'
+refreshed	cell	B6	n	4.0
+refreshed	cell	E6	s	'Grand Total'
+refreshed	cell	F6	n	15.0
+refreshed	cell	A7	s	'w'
+refreshed	cell	B7	n	2.0
+refreshed	cell	A8	s	'Grand Total'
+refreshed	cell	B8	n	255.0
+refreshed	shared	Key[0]	s	''
+refreshed	shared	Key[1]	s	'w'
+refreshed	shared	Key[2]	m	None
+refreshed	shared	Key[3]	s	'y'
+refreshed	shared	Key[4]	s	'(blank)'
+refreshed	shared	Key[5]	s	'x'
+refreshed	shared	Key[0]	s	'x'
+refreshed	shared	Key[1]	s	''
+refreshed	shared	Key[2]	m	None
+refreshed	shared	Key[3]	s	'y'
+refreshed	item	Mixed.0	s	''
+refreshed	item	Mixed.0	s	'(blank)'
+refreshed	item	Mixed.0	s	'x'
+refreshed	item	Mixed.0	s	'y'
+refreshed	item	Mixed.0	m	None
+refreshed	item	Mixed.0	s	'w'
+refreshed	item	BlankFirst.0	s	''
+refreshed	item	BlankFirst.0	s	'x'
+refreshed	item	BlankFirst.0	s	'y'
+refreshed	item	BlankFirst.0	m	None

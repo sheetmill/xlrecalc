@@ -175,8 +175,9 @@ def test_a_build_sorts_the_items(platform: str, texts: list[str]) -> None:
 
 
 def test_a_build_sorts_the_items_of_another_field() -> None:
-    """Excel for Windows' build of a field it was not fitted on (but the record holding ``""``,
-    which the capture of empty strings settles)."""
+    """Excel for Windows' build of a field it was not fitted on. Its record of an empty string
+    was written by openpyxl as a cell with no text, which Excel read as a blank (capture
+    pivot_blank: empty text is an item of its own), so it is one more blank record here."""
     assert _built(_ORDER2_KEYS, "windows") == [
         -0.001, 1.0, 1.5, 1e10, "#N/A", "#text", "(paren)", "01", "1", "Å", "æ", "ae",
         "apple", "Apple ", "coop", "co-op", "o", "Ö", "oneil", "o'neil", "ß", "ss",
@@ -199,3 +200,84 @@ def test_a_build_keeps_first_seen_shared_items_and_takes_no_items() -> None:
         compute({"K": ["a"]}, rows=["K"], values=[], order="build", items={"K": []})
     with pytest.raises(ValueError, match="order"):
         compute({"K": ["a"]}, rows=["K"], values=[], order="sorted")  # type: ignore[arg-type]
+
+
+_BLANK = Path(__file__).with_name("captures") / "windows" / "pivot_blank.tsv"
+_BLANK_MAC = Path(__file__).with_name("captures") / "pivot_blank_mac.tsv"
+# The keys as Excel read them: =\"\" and an empty inline string are empty text; a space written as
+# <t> </t> without xml:space, as openpyxl writes it, is empty text too (no shared item holds it).
+_MIXED = ["x", "", None, "y", "", "(blank)", "", "x"]
+_MIXED_EDITED = ["", "w", None, "y", "", "(blank)", "", "x"]
+_BLANK_FIRST = ["x", None, "", "y"]
+_BLANK_FIRST_EDITED = ["x", "", None, "y"]
+
+
+def _captured(path: Path, copy: str) -> dict[str, object]:
+    """Per pivot: its items (value, missing), its shared items, its sums down the rows."""
+    items: dict[str, list[tuple[object, bool]]] = {}
+    shared: list[list[object]] = []
+    sums: dict[str, list[float]] = {"Mixed": [], "BlankFirst": []}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        label, kind, where, tag, text = line.split("\t")
+        if label != copy:
+            continue
+        missing = text.endswith(" missing")
+        value = None if tag == "m" else ast.literal_eval(text.removesuffix(" missing"))
+        if kind == "item":
+            items.setdefault(where.split(".")[0], []).append((value, missing))
+        elif kind == "shared":
+            if where.endswith("[0]"):
+                shared.append([])
+            shared[-1].append(value)
+        elif tag == "n":
+            sums["Mixed" if where[0] == "B" else "BlankFirst"].append(value)  # type: ignore[arg-type]
+    return {"items": items, "shared": sorted(map(tuple, shared), key=repr), "sums": sums}
+
+
+def _ours(result: object) -> tuple[list[tuple[object, bool]], tuple[object, ...], list[object]]:
+    sums = [result.values[(r, 0, 0)] for r in range(len(result.row_lines))]  # type: ignore[attr-defined]
+    return (
+        [(i.value, i.missing) for i in result.items["K"]],  # type: ignore[attr-defined]
+        result.shared_items["K"],  # type: ignore[attr-defined]
+        sums,
+    )
+
+
+def _pivots() -> dict[str, tuple[object, object]]:
+    """Each pivot built (Excel for Windows), then refreshed after the probe's edits."""
+    out = {}
+    for name, keys, edited in (
+        ("Mixed", _MIXED, _MIXED_EDITED),
+        ("BlankFirst", _BLANK_FIRST, _BLANK_FIRST_EDITED),
+    ):
+        v = [float(2**k) for k in range(len(keys))]
+        built = compute({"K": keys, "V": v}, rows=["K"], values=[("V", "sum")], order="build")
+        refreshed = compute(
+            {"K": edited, "V": v},
+            rows=["K"],
+            values=[("V", "sum")],
+            items=built.items,
+            shared_items=built.shared_items,
+        )
+        out[name] = (built, refreshed)
+    return out
+
+
+@pytest.mark.parametrize(
+    ("path", "copy"),
+    [(_BLANK, "built"), (_BLANK, "refreshed"), (_BLANK_MAC, "refreshed")],
+)
+def test_empty_text_is_an_item_of_its_own(path: Path, copy: str) -> None:
+    """Capture pivot_blank: empty text is a text item apart from the blank, first among the text
+    in a build, and a refresh keeps it as any other item (Excel for Windows builds and refreshes;
+    Excel for Mac refreshes the copy Excel for Windows built)."""
+    excel = _captured(path, copy)
+    shared = []
+    for name, results in _pivots().items():
+        items, ours_shared, sums = _ours(results[copy == "refreshed"])
+        assert items == excel["items"][name]  # type: ignore[index]
+        assert sums == excel["sums"][name]  # type: ignore[index]
+        shared.append(ours_shared)
+    assert sorted(shared, key=repr) == excel["shared"]

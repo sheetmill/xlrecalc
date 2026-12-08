@@ -13,15 +13,16 @@ capture ``pivot_values``:
   letter after each letter's simple upper case (``a``/``A``, ``i``/``I`` and the dotless i, the
   three sigmas, ``ǅ``/``Ǆ``/``ǆ``; but ``ß`` and ``ẞ``, ``İ`` and ``i``, the ohm and Kelvin signs
   and the ``ﬁ`` ligature apart, as ``"1"`` and 1, ``"TRUE"`` and TRUE, ``æ`` and ``ae``). Blanks are
-  one item.
+  one item; empty text (``=""``) is another, a text item (capture ``pivot_blank``, built on
+  Windows, refreshed on both platforms).
 - **Item order.** A refresh never sorts: the items kept keep their places, an item no record has
   now stays as missing, one that returns keeps its place, and new ones are appended in the
   order the records first show them. The shared items are the records' distinct values in
   first-seen order, then the ones no record has now, in their old order. An item is shown in its
   first-seen spelling. A build (``order="build"``) sorts each axis field's items, as an ascending
   sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case
-  ignored; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there in
-  first-seen order. Its shared items are in first-seen order.
+  ignored, empty text first; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items
+  equal there in first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing ones left out; a parent's
   line before its children's lines in the rows (compact layout) and after them in the columns;
   a combination no record has is no line; a grand total last.

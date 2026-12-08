@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-123328-pivot-blank",
+  "package": "xlrecalc",
+  "purpose": "capture suite pivot_blank: open the workbook, build its pivot tables, save a copy",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "pivot_blank.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:B9",
+          "destination": "Out!A1",
+          "name": "Mixed",
+          "rows": [
+            "Key"
+          ],
+          "values": [
+            {
+              "field": "V",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!D1:E5",
+          "destination": "Out!E1",
+          "name": "BlankFirst",
+          "rows": [
+            "Key"
+          ],
+          "values": [
+            {
+              "field": "V",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "pivot_blank.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "set_text",
+          "range": "Data!A2",
+          "text": [
+            [
+              "=\"\""
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "range": "Data!A3",
+          "text": [
+            [
+              "w"
+            ]
+          ]
+        },
+        {
+          "op": "set_text",
+          "range": "Data!D3",
+          "text": [
+            [
+              "=\"\""
+            ]
+          ]
+        },
+        {
+          "op": "clear",
+          "range": "Data!D4",
+          "what": "contents"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "Mixed",
+          "how": "table"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "BlankFirst",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "pivot_blank.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

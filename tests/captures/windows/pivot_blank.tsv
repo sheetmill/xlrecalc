@@ -1,0 +1,409 @@
+# suite: pivot_blank
+# generator: capture/pivot_blank_probe.py, capture/job.py
+# method: the job beside this file (pivot_blank.job.json) opens the workbook the
+#   generator writes and saves a copy; the probe reads each value and type from the copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "pivot_blank.xlsx": {
+#      "bytes": 5426,
+#      "sha256": "370b9a371d58146ad2261a779dafe76ebdc3eab4f6edf57ec09fb7cd7f26ed31"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261208-123328-pivot-blank",
+#    "manifest_sha256": "92356a21c8aa9c2cea2ec2765cdf7afcc7a646324e83af350948598945ab4f30",
+#    "runner_version": "0.1.93"
+#   }
+# columns: copy, kind, where, type, value (Python repr)
+built	cell	A1	s	'Row Labels'
+built	cell	B1	s	'Sum of V'
+built	cell	E1	s	'Row Labels'
+built	cell	F1	s	'Sum of V'
+built	cell	B2	n	82.0
+built	cell	F2	n	4.0
+built	cell	A3	s	'(blank)'
+built	cell	B3	n	32.0
+built	cell	E3	s	'x'
+built	cell	F3	n	1.0
+built	cell	A4	s	'x'
+built	cell	B4	n	129.0
+built	cell	E4	s	'y'
+built	cell	F4	n	8.0
+built	cell	A5	s	'y'
+built	cell	B5	n	8.0
+built	cell	E5	s	'(blank)'
+built	cell	F5	n	2.0
+built	cell	A6	s	'(blank)'
+built	cell	B6	n	4.0
+built	cell	E6	s	'Grand Total'
+built	cell	F6	n	15.0
+built	cell	A7	s	'Grand Total'
+built	cell	B7	n	255.0
+built	shared	Key[0]	s	'x'
+built	shared	Key[1]	s	''
+built	shared	Key[2]	m	None
+built	shared	Key[3]	s	'y'
+built	shared	Key[4]	s	'(blank)'
+built	shared	Key[0]	s	'x'
+built	shared	Key[1]	m	None
+built	shared	Key[2]	s	''
+built	shared	Key[3]	s	'y'
+built	item	BlankFirst.0	s	''
+built	item	BlankFirst.0	s	'x'
+built	item	BlankFirst.0	s	'y'
+built	item	BlankFirst.0	m	None
+built	item	Mixed.0	s	''
+built	item	Mixed.0	s	'(blank)'
+built	item	Mixed.0	s	'x'
+built	item	Mixed.0	s	'y'
+built	item	Mixed.0	m	None
+refreshed	cell	A1	s	'Row Labels'
+refreshed	cell	B1	s	'Sum of V'
+refreshed	cell	E1	s	'Row Labels'
+refreshed	cell	F1	s	'Sum of V'
+refreshed	cell	B2	n	81.0
+refreshed	cell	F2	n	2.0
+refreshed	cell	A3	s	'(blank)'
+refreshed	cell	B3	n	32.0
+refreshed	cell	E3	s	'x'
+refreshed	cell	F3	n	1.0
+refreshed	cell	A4	s	'x'
+refreshed	cell	B4	n	128.0
+refreshed	cell	E4	s	'y'
+refreshed	cell	F4	n	8.0
+refreshed	cell	A5	s	'y'
+refreshed	cell	B5	n	8.0
+refreshed	cell	E5	s	'(blank)'
+refreshed	cell	F5	n	4.0
+refreshed	cell	A6	s	'(blank)'
+refreshed	cell	B6	n	4.0
+refreshed	cell	E6	s	'Grand Total'
+refreshed	cell	F6	n	15.0
+refreshed	cell	A7	s	'w'
+refreshed	cell	B7	n	2.0
+refreshed	cell	A8	s	'Grand Total'
+refreshed	cell	B8	n	255.0
+refreshed	shared	Key[0]	s	''
+refreshed	shared	Key[1]	s	'w'
+refreshed	shared	Key[2]	m	None
+refreshed	shared	Key[3]	s	'y'
+refreshed	shared	Key[4]	s	'(blank)'
+refreshed	shared	Key[5]	s	'x'
+refreshed	shared	Key[0]	s	'x'
+refreshed	shared	Key[1]	s	''
+refreshed	shared	Key[2]	m	None
+refreshed	shared	Key[3]	s	'y'
+refreshed	item	BlankFirst.0	s	''
+refreshed	item	BlankFirst.0	s	'x'
+refreshed	item	BlankFirst.0	s	'y'
+refreshed	item	BlankFirst.0	m	None
+refreshed	item	Mixed.0	s	''
+refreshed	item	Mixed.0	s	'(blank)'
+refreshed	item	Mixed.0	s	'x'
+refreshed	item	Mixed.0	s	'y'
+refreshed	item	Mixed.0	m	None
+refreshed	item	Mixed.0	s	'w'

@@ -1448,7 +1448,8 @@ sum of the values below it in display order, rows before columns; the first erro
 order; Count's totals the first error when the pivot has a sum data field. A build
 (`order="build"`, for a new pivot) sorts each field's items as Excel's ascending sort does (types
 in turn, text in `sort_key`'s order for the platform, case ignored, the blank last) and keeps the
-shared items in first-seen order.
+shared items in first-seen order. Empty text is an item of its own, first among the text in a
+build, apart from the blank (capture `pivot_blank`).
 
 ## 9. Workbook I/O
 
