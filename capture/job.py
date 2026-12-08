@@ -48,9 +48,11 @@ PROBES = {
     "error_pairs": "capture.error_pairs_probe",
     "clock_marks": "capture.clock_marks_probe",
     "sort_errors": "capture.sort_errors_probe",
+    "pivot_values": "capture.pivot_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
-which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line)."""
+which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have
+``job_steps()``, its job's steps when they are more than opening and saving a copy."""
 
 DISPLAY = frozenset({"cf_duplicates", "cf_rule_types", "cf_cfvo"})
 """Captures of ``capture/cf_display_probe.py``: what Excel displays, read in the job itself."""
@@ -88,19 +90,22 @@ def manifest(
             "audit": False,
             "workbooks": [{"file": f"{suite}.xlsx", "steps": job_steps(suite)}],
         }
+    steps: list[dict[str, object]] = [
+        {"op": "open"},
+        {"op": "save_as", "name": f"{suite}.saved.xlsx", "format": "xlsx"},
+    ]
+    if suite in PROBES:
+        probe = importlib.import_module(PROBES[suite])
+        if hasattr(probe, "job_steps"):
+            steps = probe.job_steps()
+            head["purpose"] = (
+                f"capture suite {suite}: open the workbook, build its pivot tables, save a copy"
+            )
     return {
         **head,
         "limits": {"job_seconds": 3600, "step_seconds": 600},
         "audit": False,
-        "workbooks": [
-            {
-                "file": f"{suite}.xlsx",
-                "steps": [
-                    {"op": "open"},
-                    {"op": "save_as", "name": f"{suite}.saved.xlsx", "format": "xlsx"},
-                ],
-            }
-        ],
+        "workbooks": [{"file": f"{suite}.xlsx", "steps": steps}],
     }
 
 
