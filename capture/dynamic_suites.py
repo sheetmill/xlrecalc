@@ -5,8 +5,9 @@ rows in column B; it may put constants in its way (``way``: offsets from the anc
 from plain formulas in column N (``readers``: ``{a}`` is the anchor), or be written as a plain
 formula without the dynamic-array marker (``legacy``) or as a legacy array formula over a range
 of ``(rows, columns)`` from the anchor (``cse``, as Ctrl+Shift+Enter enters one). The data, in
-columns AA on, holds a first and a second set of values for each kind of input. New cases go at
-the end of a suite.
+columns AA on, holds a first and a second set of values for each kind of input; a suite with a
+table of its own (``SUITE_DATA``) has it beside that data, in its own workbook only. New cases go
+at the end of a suite.
 """
 
 from __future__ import annotations
@@ -1028,6 +1029,129 @@ CANCEL = [
     DynCase("SUM(CR1:CR3*1)", cse=(1, 1)),
 ]
 
+# GROUPBY and PIVOTBY read their own table (SUITE_DATA), so the other suites' workbooks keep
+# their bytes.
+GBY = "_xlfn.GROUPBY"
+PBY = "_xlfn.PIVOTBY"
+_HS = "_xlfn.HSTACK"
+_LAM = "_xlfn.LAMBDA"
+# Region: two spellings of East, a blank key; Product, Amount, Qty; mixed keys; values with an
+# error, text and a logical; numeric keys; a filter; a year.
+GROUP_DATA: dict[str, list[object]] = {
+    "DA": ["Region", "East", "West", "east", "North", "West", "East", None, "North"],
+    "DB": ["Product", "A", "B", "A", "B", "A", "B", "A", "B"],
+    "DC": ["Amount", 10.0, 20.0, 30.0, 40.5, 50.0, 60.0, 70.0, 80.0],
+    "DD": ["Qty", 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0],
+    "DE": ["Key", 2.0, "b", True, 2.0, "B", False, 1.0, "a"],
+    "DF": ["Val", 1.0, "x", 3.0, NA, 5.0, True, 7.0, None],
+    "DG": ["N", 1.5, 0.5, 1.5, -1.0, 0.5, 1e10, -1.0, 0.0],
+    "DH": ["F", True, False, True, True, False, True, True, False],
+    "DJ": ["Year", 2023.0, 2024.0, 2023.0, 2024.0, 2023.0, 2024.0, 2023.0, 2023.0],
+    "DK": ["Text", "p", "q", "r", "s", "t", "u", "v", "w"],
+}
+_R, _P, _V, _Q = "DA2:DA9", "DB2:DB9", "DC2:DC9", "DD2:DD9"
+_RH, _PH, _VH = "DA1:DA9", "DB1:DB9", "DC1:DC9"
+
+
+def _eta(name: str) -> str:
+    return f"_xleta.{name}"
+
+
+_SUM = _eta("SUM")
+
+GROUPBY = [
+    DynCase(f"{GBY}({_R},{_V},{_SUM})", readers=READ),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},0)"),
+    DynCase(f"{GBY}({_RH},{_VH},{_SUM})"),
+    DynCase(f"{GBY}({_RH},{_VH},{_SUM},1)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},2)"),
+    DynCase(f"{GBY}({_RH},{_VH},{_SUM},3)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,0)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,-1)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,2)"),
+    DynCase(f"{GBY}({_RH},{_VH},{_SUM},3,2,-2)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,-1)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,2)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,-2)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,3)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,0)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,,DH2:DH9)"),
+    DynCase(f"{GBY}({_R},{_V},{_SUM},,,,DC2:DC9>1000)"),
+    DynCase(f"{GBY}(DA2:DB9,{_V},{_SUM})"),
+    DynCase(f"{GBY}(DA2:DB9,{_V},{_SUM},,2)"),
+    DynCase(f"{GBY}(DA2:DB9,{_V},{_SUM},,-2)"),
+    DynCase(f"{GBY}(DA2:DB9,{_V},{_SUM},,1,,,1)"),
+    DynCase(f"{GBY}(DA2:DB9,{_V},{_SUM},,0,{{-1,2}})"),
+    DynCase(f"{GBY}({_R},DC2:DD9,{_SUM})"),
+    DynCase(f"{GBY}(DA1:DA9,DC1:DD9,{_SUM},3)"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('AVERAGE')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('COUNT')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('COUNTA')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('MAX')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('MIN')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('PRODUCT')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('STDEV.S')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('STDEV.P')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('VAR.S')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('MEDIAN')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('PERCENTOF')})"),
+    DynCase(f"{GBY}({_R},{_V},{_eta('ARRAYTOTEXT')})"),
+    DynCase(f"{GBY}({_R},DK2:DK9,{_eta('CONCAT')})"),
+    DynCase(f"{GBY}({_R},{_P},{_eta('COUNTA')})"),
+    DynCase(f"{GBY}({_R},{_V},{_HS}({_SUM},{_eta('AVERAGE')}))"),
+    DynCase(f"{GBY}({_RH},{_VH},{_HS}({_SUM},{_eta('COUNT')}),3)"),
+    DynCase(f"{GBY}({_R},{_V},{_LAM}(_xlpm.x,MAX(_xlpm.x)-MIN(_xlpm.x)))"),
+    DynCase(f"{GBY}({_R},{_V},{_LAM}(_xlpm.x,_xlpm.y,SUM(_xlpm.x)/SUM(_xlpm.y)))"),
+    DynCase(f"{GBY}({_R},{_V},{_LAM}(_xlpm.x,_xlpm.x))"),
+    DynCase(f"{GBY}({_R},{_V},{_LAM}(_xlpm.x,ROWS(_xlpm.x)))"),
+    DynCase(f"{GBY}(DE2:DE9,{_Q},{_SUM})"),
+    DynCase(f"{GBY}({_R},DF2:DF9,{_SUM})"),
+    DynCase(f"{GBY}({_R},DF2:DF9,{_eta('COUNT')})"),
+    DynCase(f"{GBY}(DG2:DG9,{_Q},{_SUM})"),
+    DynCase(f'{GBY}({{"b";"a";"b"}},{{1;2;3}},{_SUM})'),
+    DynCase(f"{GBY}({_R},DC2:DC5,{_SUM})"),
+    DynCase(f"_xlfn.BYROW(DC2:DD9,{_SUM})"),
+    DynCase(f"_xlfn.BYCOL(DC2:DD9,{_eta('MAX')})"),
+    DynCase(f"_xlfn.MAP(DC2:DC9,{_eta('SQRT')})"),
+    DynCase(f"_xlfn.REDUCE(0,DC2:DC9,{_SUM})"),
+    DynCase(f"_xlfn.SCAN(0,DD2:DD9,{_SUM})"),
+    DynCase(f"_xlfn.BYROW(DC2:DD9,{_eta('STDEV.S')})"),
+    DynCase(f"_xlfn.MAP(DK2:DK9,{_eta('UPPER')})"),
+]
+
+_PCT = _eta("PERCENTOF")
+PIVOTBY = [
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM})", readers=READ),
+    DynCase(f"{PBY}({_RH},{_PH},{_VH},{_SUM},3)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},0)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},,0,,0)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},,-1,,-1)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},,,-1,,-1)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},,,2,,2)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_SUM},,,,,,DH2:DH9)"),
+    DynCase(f"{PBY}({_R},DJ2:DJ9,{_V},{_SUM})"),
+    DynCase(f"{PBY}({_R},{_HS}({_P},DJ2:DJ9),{_V},{_SUM})"),
+    DynCase(f"{PBY}({_R},{_HS}({_P},DJ2:DJ9),{_V},{_SUM},,,,2)"),
+    DynCase(f"{PBY}(DA2:DB9,DJ2:DJ9,{_V},{_SUM},,2)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_PCT})"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_PCT},,,,,,,1)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_PCT},,,,,,,2)"),
+    DynCase(f"{PBY}(DA2:DB9,DJ2:DJ9,{_V},{_PCT},,2,,,,,3)"),
+    DynCase(f"{PBY}(DA2:DB9,DJ2:DJ9,{_V},{_PCT},,2,,,,,4)"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_eta('COUNT')})"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_eta('AVERAGE')})"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_eta('ARRAYTOTEXT')})"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_HS}({_SUM},{_eta('COUNT')}))"),
+    DynCase(f"{PBY}({_R},{_P},{_V},{_LAM}(_xlpm.x,_xlpm.y,SUM(_xlpm.x)/SUM(_xlpm.y)))"),
+    DynCase(f"{PBY}(DE2:DE9,{_P},{_Q},{_SUM})"),
+    DynCase(f"{PBY}({_P},DE2:DE9,{_Q},{_SUM})"),
+    DynCase(f"{PBY}({_R},{_P},DF2:DF9,{_SUM})"),
+    DynCase(f"{PBY}({_R},{_P},DC2:DD9,{_SUM})"),
+]
+
+SUITE_DATA: dict[str, dict[str, list[object]]] = {"groupby": GROUP_DATA, "pivotby": GROUP_DATA}
+"""Data only a suite's own workbook holds, by column letter, as ``DATA``."""
+
 SUITES: dict[str, list[DynCase]] = {
     "sequence": SEQUENCE,
     "mmult": MMULT,
@@ -1048,6 +1172,8 @@ SUITES: dict[str, list[DynCase]] = {
     "let": LET,
     "whole_columns": WHOLE,
     "cancel": CANCEL,
+    "groupby": GROUPBY,
+    "pivotby": PIVOTBY,
 }
 
 
@@ -1076,7 +1202,7 @@ def layout(suite: str) -> list[tuple[str, str, str]]:
     out: list[tuple[str, str, str]] = [
         ("name", name, text) for name, text in NAMES.get(suite, {}).items()
     ]
-    for letters, values in DATA.items():
+    for letters, values in (DATA | SUITE_DATA.get(suite, {})).items():
         for r, v in enumerate(values, 1):
             if v is None:
                 continue
@@ -1100,4 +1226,14 @@ def layout(suite: str) -> list[tuple[str, str, str]]:
     return out
 
 
-__all__ = ["BLOCK", "DATA", "NAMES", "REFUSED", "SUITES", "DynCase", "anchor_of", "layout"]
+__all__ = [
+    "BLOCK",
+    "DATA",
+    "NAMES",
+    "REFUSED",
+    "SUITES",
+    "SUITE_DATA",
+    "DynCase",
+    "anchor_of",
+    "layout",
+]
