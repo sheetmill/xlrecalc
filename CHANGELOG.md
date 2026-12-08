@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
+  each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
+  ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked
+  against Excel for Windows' builds of two fields and Excel for Mac's ascending sort of one. `order="refresh"`, the
+  default, is the refresh as before.
 - `structure.Edit.copy_range(..., tables=)` and `Edit.copy_sheet(..., tables=)`: each table copied whole, mapped to
   the name the caller gives its copy; formulas copied that name it name the copy, as Excel writes a copied table's
   calculated column and totals (xlio's capture `copies`, both platforms). `structure.refusal(..., handled=())`: the

@@ -18,7 +18,10 @@ capture ``pivot_values``:
   now stays as missing, one that returns keeps its place, and new ones are appended in the
   order the records first show them. The shared items are the records' distinct values in
   first-seen order, then the ones no record has now, in their old order. An item is shown in its
-  first-seen spelling.
+  first-seen spelling. A build (``order="build"``) sorts each axis field's items, as an ascending
+  sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case
+  ignored; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there in
+  first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing ones left out; a parent's
   line before its children's lines in the rows (compact layout) and after them in the columns;
   a combination no record has is no line; a grand total last.
@@ -43,9 +46,13 @@ import datetime as dt
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
+from xlrecalc._ordering import sort_key
 from xlrecalc._values import ErrorValue
+
+if TYPE_CHECKING:
+    import xlformat
 
 __all__ = ["Item", "Line", "PivotResult", "compute"]
 
@@ -127,8 +134,10 @@ def compute(
     items: Mapping[str, Sequence[Item]] | None = None,
     shared_items: Mapping[str, Sequence[Value]] | None = None,
     date1904: bool = False,
+    order: Literal["refresh", "build"] = "refresh",
+    platform: str | xlformat.Platform | None = None,
 ) -> PivotResult:
-    """A refresh of a core-subset pivot table (module docstring).
+    """A refresh or a build of a core-subset pivot table (module docstring).
 
     Args:
         source: The source range's columns by field name (its header), each the same length:
@@ -137,14 +146,20 @@ def compute(
         columns: The column fields, outermost first.
         values: The data fields: ``(field, "sum" or "count")``, in their order.
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
-            ``shared_items``); a field without them has none yet, and its items come in
-            first-seen order (a build sorts them, which this does not).
+            ``shared_items``); a field without them has none yet, and on a refresh its items
+            come in first-seen order.
         shared_items: Each axis field's shared items as the cache holds them now.
         date1904: The workbook's date system, for a date summed as its serial.
+        order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
+            builds it, its items sorted (module docstring), which takes neither ``items`` nor
+            ``shared_items``.
+        platform: The platform whose order of text a build sorts by (``sort_key``); ``None``
+            for the default.
 
     Raises:
         UnsupportedError: A function other than sum and count.
-        ValueError: A field the source lacks, or columns of different lengths.
+        ValueError: A field the source lacks, columns of different lengths, an unknown
+            ``order``, or a build given ``items`` or ``shared_items``.
     """
     from xlrecalc._evaluate import UnsupportedError
 
@@ -156,6 +171,10 @@ def compute(
             n = len(source[name])
         elif len(source[name]) != n:
             raise ValueError("the source's columns differ in length")
+    if order not in ("refresh", "build"):
+        raise ValueError(f"order is 'refresh' or 'build', not {order!r}")
+    if order == "build" and (items or shared_items):
+        raise ValueError("a build takes neither items nor shared_items")
     for _, function in values:
         if function not in ("sum", "count"):
             raise UnsupportedError(f"a pivot's data field summarized by {function}")
@@ -166,7 +185,9 @@ def compute(
     for name in (*rows, *columns):
         old = list((items or {}).get(name, ()))
         old_shared = list((shared_items or {}).get(name, ()))
-        new_items[name], new_shared[name], positions[name] = _field(source[name], old, old_shared)
+        new_items[name], new_shared[name], positions[name] = _field(
+            source[name], old, old_shared, platform if order == "build" else _REFRESH
+        )
     has_sum = any(f == "sum" for _, f in values)
     row_axis = _axis(rows, positions, new_items, records, first=True)
     col_axis = _axis(columns, positions, new_items, records, first=False)
@@ -223,10 +244,27 @@ def compute(
 _UNSET = object()
 
 
+_REFRESH = object()
+_RANK = {"number": 0, "text": 1, "bool": 2, "error": 3, "date": 4, "blank": 5}
+
+
+def _build_key(value: Value, platform: Any) -> tuple[Any, ...]:
+    """Where a build puts an item (module docstring)."""
+    kind = identity(value)[0]
+    if kind == "blank":
+        return (_RANK[kind],)
+    if kind == "date":
+        return (_RANK[kind], value)
+    return (_RANK[kind], sort_key(value, platform=platform)[1:])
+
+
 def _field(
-    column: Sequence[Value], old: list[Item], old_shared: list[Value]
+    column: Sequence[Value], old: list[Item], old_shared: list[Value], platform: Any = _REFRESH
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
-    """A field's new items, its shared items ("Item order") and each record's item position."""
+    """A field's new items, its shared items ("Item order") and each record's item position.
+
+    With ``platform`` (a build), the items are sorted by ``_build_key``.
+    """
     first: dict[tuple[Any, ...], Value] = {}
     for v in column:
         first.setdefault(identity(v), v)
@@ -257,6 +295,10 @@ def _field(
         if key not in keys:
             keys.append(key)
             out.append(Item(v, False, index[key]))
+    if platform is not _REFRESH:
+        ranked = sorted(range(len(out)), key=lambda k: _build_key(out[k].value, platform))
+        out = [out[k] for k in ranked]
+        keys = [keys[k] for k in ranked]
     where = {key: k for k, key in enumerate(keys)}
     return tuple(out), tuple(shared), [where[identity(v)] for v in column]
 

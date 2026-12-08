@@ -128,3 +128,74 @@ def test_dates_sum_as_serials_and_outside_the_subset() -> None:
         compute(source, rows=["R"], values=[("D", "average")])
     with pytest.raises(ValueError, match="no source column"):
         compute(source, rows=["Z"], values=[("D", "sum")])
+
+
+_ORDER_KEYS = [
+    "banana", "Apple", "apple", "APPLE", "cherry", "10", "9", 10.0, 9.0, -1.0, 0.5, 100.0,
+    dt.datetime(2024, 3, 1), dt.datetime(2023, 12, 31), True, False, ErrorValue.NA,
+    ErrorValue.DIV0, ErrorValue.VALUE, None, "Ä", "a", "B", "é", "Zed", " space",
+    "_under", "-dash", "1a", "b",
+]  # fmt: skip
+_ORDER_TEXTS = ["10", "1a", "9", "a", "Ä", "Apple", "B", "banana", "cherry"]
+_ORDER_TAIL = [
+    "é", "Zed", False, True, ErrorValue.DIV0, ErrorValue.VALUE, ErrorValue.NA,
+    dt.datetime(2023, 12, 31), dt.datetime(2024, 3, 1), None,
+]  # fmt: skip
+_ORDER2_KEYS = [
+    "Zebra", "zebra", "co-op", "coop", "o'neil", "oneil", "æ", "ae", "ß", "ss", "Ö",
+    "o", "z", "Å", "#text", "(paren)", "1", "01", 1.0, 1.5, -0.001, 1e10,
+    dt.datetime(1999, 1, 1), dt.datetime(2030, 6, 15), ErrorValue.NULL, ErrorValue.REF,
+    ErrorValue.NAME, ErrorValue.NA, ErrorValue.NUM, True, False, None, "TRUE", "#N/A",
+    "Apple ", "apple",
+]  # fmt: skip
+
+
+def _built(keys: list[object], platform: str) -> list[object]:
+    result = compute(
+        {"K": keys, "V": [1.0] * len(keys)},
+        rows=["K"],
+        values=[("V", "sum")],
+        order="build",
+        platform=platform,
+    )
+    return [item.value for item in result.items["K"]]
+
+
+@pytest.mark.parametrize(
+    ("platform", "texts"),
+    [
+        ("windows", [" space", "_under", *_ORDER_TEXTS, "-dash"]),
+        ("mac", [" space", "_under", "-dash", *_ORDER_TEXTS]),
+    ],
+)
+def test_a_build_sorts_the_items(platform: str, texts: list[str]) -> None:
+    """Excel for Windows' build of this field, and Excel for Mac's ascending sort of it, which
+    orders it as a build does; they differ only where the platforms' orders of text do."""
+    assert _built(_ORDER_KEYS, platform) == [-1.0, 0.5, 9.0, 10.0, 100.0, *texts, *_ORDER_TAIL]
+
+
+def test_a_build_sorts_the_items_of_another_field() -> None:
+    """Excel for Windows' build of a field it was not fitted on (but the record holding ``""``,
+    which the capture of empty strings settles)."""
+    assert _built(_ORDER2_KEYS, "windows") == [
+        -0.001, 1.0, 1.5, 1e10, "#N/A", "#text", "(paren)", "01", "1", "Å", "æ", "ae",
+        "apple", "Apple ", "coop", "co-op", "o", "Ö", "oneil", "o'neil", "ß", "ss",
+        "TRUE", "z", "Zebra", False, True, ErrorValue.NULL, ErrorValue.REF, ErrorValue.NAME,
+        ErrorValue.NUM, ErrorValue.NA, dt.datetime(1999, 1, 1), dt.datetime(2030, 6, 15), None,
+    ]  # fmt: skip
+
+
+def test_a_build_keeps_first_seen_shared_items_and_takes_no_items() -> None:
+    result = compute(
+        {"K": ["b", "a", "B"], "V": [1.0, 2.0, 3.0]},
+        rows=["K"],
+        values=[("V", "sum")],
+        order="build",
+    )
+    assert result.shared_items["K"] == ("b", "a")
+    assert [(i.value, i.shared) for i in result.items["K"]] == [("a", 1), ("b", 0)]
+    assert result.values[(1, 0, 0)] == 4.0  # "b" and "B", one item
+    with pytest.raises(ValueError, match="neither"):
+        compute({"K": ["a"]}, rows=["K"], values=[], order="build", items={"K": []})
+    with pytest.raises(ValueError, match="order"):
+        compute({"K": ["a"]}, rows=["K"], values=[], order="sorted")  # type: ignore[arg-type]

@@ -1444,7 +1444,10 @@ letter's simple upper case (unlike `=` and `UNIQUE`: `ß` and `ẞ` are two item
 two on Windows too); no sorting on refresh, new items appended in first-seen order; a cell's
 sum added in record order as `SUM` adds a range, with cancellation snapping, and a total as the
 sum of the values below it in display order, rows before columns; the first error in record
-order; Count's totals the first error when the pivot has a sum data field.
+order; Count's totals the first error when the pivot has a sum data field. A build
+(`order="build"`, for a new pivot) sorts each field's items as Excel's ascending sort does (types
+in turn, text in `sort_key`'s order for the platform, case ignored, the blank last) and keeps the
+shared items in first-seen order.
 
 ## 9. Workbook I/O
 
