@@ -45,7 +45,7 @@ Each function's fidelity class:
 | `ARABIC` | math | implemented | exact | 45 | 45 | 0 |  |  |
 | `AREAS` | lookup and reference | implemented | exact | 30 | 30 | 0 |  |  |
 | `ARRAYTOTEXT` | text | implemented | exact | 200 | 200 | 0 |  |  |
-| `ASC` | | absent | not implemented | | | | | |
+| `ASC` | | absent | not implemented | | | | |  |
 | `ASIN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `ASINH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `ATAN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
@@ -80,11 +80,11 @@ Each function's fidelity class:
 | `BITXOR` | engineering | implemented | exact | 201 | 201 | 0 |  |  |
 | `BYCOL` | logical | implemented | exact | 9 | 9 | 0 |  |  |
 | `BYROW` | logical | implemented | exact | 11 | 11 | 0 |  |  |
-| `CALL` | | absent | needs an override | | | | | |
+| `CALL` | | absent | needs an override | | | | |  |
 | `CEILING` | math | implemented | exact | 276 | 276 | 0 |  |  |
 | `CEILING.MATH` | math | implemented | exact | 247 | 247 | 0 |  |  |
 | `CEILING.PRECISE` | math | implemented | exact | 306 | 306 | 0 |  |  |
-| `CELL` | information | partial | partial | 6 | 5 | 1 |  | the formatting kinds where the capture does not decide (a format with a locale tag, a formula's prefix, a font other than Calibri 11 for width) are reported |
+| `CELL` | information | partial | partial | 6 | 5 | 1 |  | the formatting kinds where the captures do not decide (a format with a locale tag, a formula's prefix, a width under a Normal font xlformat does not measure) are reported |
 | `CHAR` | text | implemented | exact | 1195 | 1195 | 0 |  |  |
 | `CHIDIST` | statistical | implemented | relative tolerance | 16 | 16 | 0 | 1e-14 relative |  |
 | `CHIINV` | statistical | implemented | relative tolerance | 34 | 30 | 4 | 1e-14 relative |  |
@@ -132,26 +132,26 @@ Each function's fidelity class:
 | `CRITBINOM` | statistical | implemented | exact | 67 | 61 | 6 |  |  |
 | `CSC` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `CSCH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
-| `CUBEKPIMEMBER` | | absent | needs an override | | | | | |
-| `CUBEMEMBER` | | absent | needs an override | | | | | |
-| `CUBEMEMBERPROPERTY` | | absent | needs an override | | | | | |
-| `CUBERANKEDMEMBER` | | absent | needs an override | | | | | |
-| `CUBESET` | | absent | needs an override | | | | | |
-| `CUBESETCOUNT` | | absent | needs an override | | | | | |
-| `CUBEVALUE` | | absent | needs an override | | | | | |
+| `CUBEKPIMEMBER` | | absent | needs an override | | | | |  |
+| `CUBEMEMBER` | | absent | needs an override | | | | |  |
+| `CUBEMEMBERPROPERTY` | | absent | needs an override | | | | |  |
+| `CUBERANKEDMEMBER` | | absent | needs an override | | | | |  |
+| `CUBESET` | | absent | needs an override | | | | |  |
+| `CUBESETCOUNT` | | absent | needs an override | | | | |  |
+| `CUBEVALUE` | | absent | needs an override | | | | |  |
 | `CUMIPMT` | financial | implemented | last bits | 2994 | 2932 | 62 | 8 ulps |  |
 | `CUMPRINC` | financial | implemented | last bits | 2994 | 2969 | 25 | 8 ulps |  |
 | `DATE` | date and time | implemented | exact | 41 | 41 | 0 |  |  |
 | `DATEDIF` | date and time | implemented | exact | 3653 | 3652 | 1 |  |  |
 | `DATEVALUE` | date and time | implemented | exact | 138 | 138 | 0 |  |  |
-| `DAVERAGE` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DAVERAGE` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DAY` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `DAYS` | date and time | implemented | exact | 395 | 395 | 0 |  |  |
 | `DAYS360` | date and time | implemented | exact | 402 | 402 | 0 |  |  |
 | `DB` | financial | implemented | last bits | 1494 | 1494 | 0 | 8 ulps |  |
-| `DBCS` | | absent | not implemented | | | | | |
-| `DCOUNT` | database | partial | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
-| `DCOUNTA` | database | partial | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DBCS` | | absent | not implemented | | | | |  |
+| `DCOUNT` | database | partial | partial | 158 | 158 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DCOUNTA` | database | partial | partial | 222 | 222 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DDB` | financial | implemented | last bits | 1197 | 1197 | 0 | 8 ulps |  |
 | `DEC2BIN` | engineering | implemented | exact | 313 | 313 | 0 |  |  |
 | `DEC2HEX` | engineering | implemented | exact | 313 | 313 | 0 |  |  |
@@ -160,21 +160,21 @@ Each function's fidelity class:
 | `DEGREES` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `DELTA` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
 | `DEVSQ` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
-| `DGET` | database | partial | partial | 170 | 170 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DGET` | database | partial | partial | 222 | 222 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DISC` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
-| `DMAX` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
-| `DMIN` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DMAX` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DMIN` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DOLLAR` | text | implemented | exact | 238 | 238 | 0 |  |  |
 | `DOLLARDE` | financial | implemented | exact | 225 | 225 | 0 |  |  |
 | `DOLLARFR` | financial | implemented | exact | 225 | 225 | 0 |  |  |
-| `DPRODUCT` | database | partial | partial | 154 | 154 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DPRODUCT` | database | partial | partial | 154 | 154 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DROP` | lookup and reference | implemented | exact | 29 | 29 | 0 |  |  |
-| `DSTDEV` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
-| `DSTDEVP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
-| `DSUM` | database | partial | partial | 158 | 158 | 0 |  | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DSTDEV` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DSTDEVP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DSUM` | database | partial | partial | 210 | 210 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DURATION` | financial | implemented | last bits | 112 | 111 | 1 | 4 ulps |  |
-| `DVAR` | database | partial | partial | 154 | 152 | 2 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
-| `DVARP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
+| `DVAR` | database | partial | partial | 154 | 152 | 2 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DVARP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `EDATE` | date and time | implemented | exact | 42 | 42 | 0 |  |  |
 | `EFFECT` | financial | implemented | last bits | 148 | 148 | 0 | 4 ulps |  |
 | `ENCODEURL` | text | implemented | exact | 179 | 179 | 0 |  |  |
@@ -212,12 +212,12 @@ Each function's fidelity class:
 | `FLOOR.MATH` | math | implemented | exact | 247 | 247 | 0 |  |  |
 | `FLOOR.PRECISE` | math | implemented | exact | 306 | 306 | 0 |  |  |
 | `FORECAST` | statistical | implemented | last bits | 173 | 172 | 1 | 4 ulps |  |
-| `FORECAST.ETS` | | absent | not implemented | | | | | |
-| `FORECAST.ETS.CONFINT` | | absent | not implemented | | | | | |
-| `FORECAST.ETS.SEASONALITY` | | absent | not implemented | | | | | |
-| `FORECAST.ETS.STAT` | | absent | not implemented | | | | | |
+| `FORECAST.ETS` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
+| `FORECAST.ETS.CONFINT` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
+| `FORECAST.ETS.SEASONALITY` | | absent | not implemented | | | | | how Excel detects a season is not known; `Functions.override` can supply it |
+| `FORECAST.ETS.STAT` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
 | `FORECAST.LINEAR` | statistical | implemented | last bits | 174 | 173 | 1 | 4 ulps |  |
-| `FORMULATEXT` | information | partial | partial | 95 | 95 | 0 |  | a legacy formula whose @ the capture does not decide (a name, a structured reference, a branch of IF) is reported |
+| `FORMULATEXT` | information | partial | partial | 95 | 95 | 0 |  | a legacy formula whose @ the captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a LET name taken as a value, a branch of IFS or SWITCH, a table's column of one data row) is reported |
 | `FREQUENCY` | statistical | implemented | exact | 24 | 24 | 0 |  |  |
 | `FTEST` | statistical | implemented | relative tolerance | 23 | 23 | 0 | 1e-14 relative |  |
 | `FV` | financial | implemented | exact | 129 | 129 | 0 |  |  |
@@ -233,7 +233,7 @@ Each function's fidelity class:
 | `GCD` | math | implemented | exact | 214 | 214 | 0 |  |  |
 | `GEOMEAN` | statistical | implemented | last bits | 35 | 33 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
-| `GETPIVOTDATA` | | absent | not implemented | | | | | |
+| `GETPIVOTDATA` | | absent | not implemented | | | | |  |
 | `GROUPBY` | lookup and reference | implemented | exact | 107 | 103 | 4 |  |  |
 | `GROWTH` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 5e-14 relative |  |
 | `HARMEAN` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
@@ -251,7 +251,7 @@ Each function's fidelity class:
 | `IFNA` | logical | implemented | exact | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | exact | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | exact | 25 | 25 | 0 |  |  |
-| `IMAGE` | | absent | needs an override | | | | | |
+| `IMAGE` | | absent | needs an override | | | | |  |
 | `IMAGINARY` | engineering | implemented | exact | 35 | 35 | 0 |  |  |
 | `IMARGUMENT` | engineering | implemented | last bits | 16 | 16 | 0 | 4 ulps |  |
 | `IMCONJUGATE` | engineering | implemented | exact | 16 | 16 | 0 |  |  |
@@ -300,7 +300,7 @@ Each function's fidelity class:
 | `ISPMT` | financial | implemented | last bits | 1326 | 1326 | 0 | 4 ulps |  |
 | `ISREF` | information | implemented | exact | 45 | 45 | 0 |  |  |
 | `ISTEXT` | information | implemented | exact | 29 | 28 | 1 |  |  |
-| `JIS` | | absent | not implemented | | | | | |
+| `JIS` | | absent | not implemented | | | | |  |
 | `KURT` | statistical | implemented | last bits | 35 | 32 | 3 | 4 ulps |  |
 | `LAMBDA` | logical | implemented | exact | 106 | 104 | 2 |  |  |
 | `LARGE` | statistical | implemented | exact | 36 | 36 | 0 |  |  |
@@ -389,7 +389,7 @@ Each function's fidelity class:
 | `PERMUT` | math | implemented | last bits | 290 | 290 | 0 | 4 ulps |  |
 | `PERMUTATIONA` | math | implemented | exact | 209 | 209 | 0 |  |  |
 | `PHI` | statistical | implemented | last bits | 20 | 20 | 0 | 4 ulps |  |
-| `PHONETIC` | | absent | not implemented | | | | | |
+| `PHONETIC` | | absent | not implemented | | | | |  |
 | `PI` | math | implemented | exact | 2 | 2 | 0 |  |  |
 | `PIVOTBY` | lookup and reference | implemented | exact | 60 | 57 | 3 |  |  |
 | `PMT` | financial | implemented | last bits | 141 | 141 | 0 | 4 ulps |  |
@@ -421,7 +421,7 @@ Each function's fidelity class:
 | `REGEXEXTRACT` | text | partial | partial | 215 | 205 | 10 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
 | `REGEXREPLACE` | text | partial | partial | 64 | 62 | 2 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
 | `REGEXTEST` | text | partial | partial | 186 | 136 | 50 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
-| `REGISTER.ID` | | absent | needs an override | | | | | |
+| `REGISTER.ID` | | absent | needs an override | | | | |  |
 | `REPLACE` | text | implemented | exact | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | exact | 1350 | 1350 | 0 |  |  |
 | `REPT` | text | implemented | exact | 195 | 145 | 50 |  |  |
@@ -435,7 +435,7 @@ Each function's fidelity class:
 | `ROWS` | lookup and reference | implemented | exact | 194 | 194 | 0 |  |  |
 | `RRI` | financial | implemented | last bits | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
-| `RTD` | | absent | needs an override | | | | | |
+| `RTD` | | absent | needs an override | | | | |  |
 | `SCAN` | logical | implemented | exact | 13 | 13 | 0 |  |  |
 | `SEARCH` | text | implemented | exact | 403 | 403 | 0 |  |  |
 | `SEARCHB` | text | implemented | exact | 353 | 353 | 0 |  |  |
@@ -467,7 +467,7 @@ Each function's fidelity class:
 | `STDEVP` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
 | `STDEVPA` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
 | `STEYX` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
-| `STOCKHISTORY` | | absent | needs an override | | | | | |
+| `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | exact | 29 | 29 | 0 |  |  |
 | `SUM` | math | implemented | exact | 190 | 190 | 0 |  |  |
@@ -505,7 +505,7 @@ Each function's fidelity class:
 | `TOCOL` | lookup and reference | implemented | exact | 35 | 35 | 0 |  |  |
 | `TODAY` | date and time | implemented | exact | 1 | 1 | 0 |  |  |
 | `TOROW` | lookup and reference | implemented | exact | 17 | 17 | 0 |  |  |
-| `TRANSLATE` | | absent | needs an override | | | | | |
+| `TRANSLATE` | | absent | needs an override | | | | |  |
 | `TRANSPOSE` | lookup and reference | implemented | exact | 16 | 16 | 0 |  |  |
 | `TREND` | statistical | implemented | relative tolerance | 26 | 24 | 2 | 5e-14 relative |  |
 | `TRIM` | text | implemented | exact | 24 | 24 | 0 |  |  |
@@ -531,7 +531,7 @@ Each function's fidelity class:
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
 | `VLOOKUP` | lookup and reference | implemented | exact | 95 | 95 | 0 |  |  |
 | `VSTACK` | lookup and reference | implemented | exact | 26 | 26 | 0 |  |  |
-| `WEBSERVICE` | | absent | needs an override | | | | | |
+| `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |
 | `WEEKNUM` | date and time | implemented | exact | 954 | 874 | 80 |  |  |
 | `WEIBULL` | statistical | implemented | last bits | 70 | 70 | 0 | 4 ulps |  |

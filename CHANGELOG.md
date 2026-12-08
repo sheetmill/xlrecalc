@@ -43,6 +43,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
 
 ### Changed
+- The database functions compute a computed criterion that reads outside the database and criteria ranges or gives
+  something other than a logical, as capture `database_family` shows on both platforms (52 more criteria): it is
+  evaluated in the criteria cell's place (`ROW()` is that cell's), references with absolute rows are read where they
+  are, and on the database's sheet a reference with a relative row reaches only the records, a range keeping its
+  cells among them and a reference with none failing the record; a reference to another sheet is read where it is
+  written, unmoved. TRUE, a number other than 0 and the text "TRUE" in any case match; an error matches nothing and is not the
+  call's result. Before, such a criterion was reported. A criterion calling a defined name is still reported.
+- `FORMULATEXT` of a legacy formula computes the `@` forms capture `formulatext_names` shows on both platforms, which
+  were reported: a defined name shows `@` as what it names would (`=@Many`, `=One`); a table's column taken as a value
+  is shown as one row's cell (`=T[@A]`), the table's other parts by their shape; `IF` and `IFNA` show it before the
+  call when a branch is a range; a parenthesized range inside the parentheses (`=(@A1:A3)`); a union never; `CELL`,
+  `TRIMRANGE` and `REGEXEXTRACT` always; a `LAMBDA` called in place before the call and before each use of a
+  parameter taken as a value. Structured references are shown as the formula bar shows them.
+- `CELL("width")` under any Normal font xlformat measures, through xlformat's column model for the platform, rounded
+  half up, and with a `defaultColWidth` or a `baseColWidth` other than 8 (capture `cell_width`: eight fonts, 1,152
+  rows on each platform, 42 widths differing between them); the second element is TRUE for a column at a
+  `defaultColWidth` too. Before, only Calibri 11 was computed.
+- The coverage page says why `FORECAST.ETS`, `FORECAST.ETS.CONFINT`, `FORECAST.ETS.SEASONALITY` and
+  `FORECAST.ETS.STAT` are not implemented: how Excel chooses the smoothing parameters, and detects a season, is not
+  known. `Functions.override` can supply them.
 - `EUROCONVERT` written in a file without the add-in's workbook (`EUROCONVERT(...)`, `_xlfn.EUROCONVERT(...)`) is
   `#NAME?` under `platform="windows"` as under `"mac"`, as Excel for Windows gives it: the add-in's calls are held as
   `[1]!EUROCONVERT(...)`. Before, the cell kept its cached value and was reported.

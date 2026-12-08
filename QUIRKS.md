@@ -223,18 +223,25 @@ not). An empty argument is `#N/A`.
   computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).
   `CELL` given a union is among them: one captured row (`$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`)
   settles no rule for its text.
-- `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at` and `info_family`, every row
-  matched). Excel shows `@` before a reference to more than one cell or an array constant where one value is taken: the
-  whole formula, an operator's operand, and an argument of a value parameter (`=@A1:A3`, `=LEN(@A1:A3)`,
-  `=COUNTIF(A1:A3,@A1:A3)`, `=TRANSPOSE(@A1:A3)`); a parameter that takes a reference takes a range as it is
-  (`=SUM(A1:A3)`), though an operator inside it takes values (`=SUM(@A1:A3*@B1:B3)`), and one that takes an array keeps
-  arrays (`=SUMPRODUCT(A1:A3*2)`). It shows `@` before a call that may give more than one cell: a function that makes
-  arrays, `INDIRECT`, a spill reference, and calls whose arguments decide their shape (`=@INDEX(A1:A3,0)` but
-  `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`, `=@XLOOKUP(1,A1:A3,B1:C3)` but
-  `=XLOOKUP(1,A1:A3,B1:B3)`, `=@LET(x,A1:A3,x)` but `=LET(x,A1:A3,SUM(x))`). Each parameter's class is the registry's
-  argument kind. A formula the capture does not decide (a defined name or a structured reference taken as a value, a
-  branch of `IF`, a union taken as a value, a shape its arguments leave open) is not computed, and the cell is
-  reported. Every dynamic-array formula is given as the formula bar shows it.
+- `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and
+  `info_family`, every row matched on both platforms). Excel shows `@` before a reference to more than one cell or an
+  array constant where one value is taken: the whole formula, an operator's operand, and an argument of a value
+  parameter (`=@A1:A3`, `=LEN(@A1:A3)`, `=COUNTIF(A1:A3,@A1:A3)`, `=TRANSPOSE(@A1:A3)`); a parameter that takes a
+  reference takes a range as it is (`=SUM(A1:A3)`), though an operator inside it takes values (`=SUM(@A1:A3*@B1:B3)`),
+  and one that takes an array keeps arrays (`=SUMPRODUCT(A1:A3*2)`). It shows `@` before a call that may give more
+  than one cell: a function that makes arrays, `INDIRECT`, a spill reference, and calls whose arguments decide their
+  shape (`=@INDEX(A1:A3,0)` but `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`,
+  `=@XLOOKUP(1,A1:A3,B1:C3)` but `=XLOOKUP(1,A1:A3,B1:B3)`, `=@LET(x,A1:A3,x)` but `=LET(x,A1:A3,SUM(x))`), and always
+  before `CELL`, `TRIMRANGE` and `REGEXEXTRACT`. A defined name shows it as what it names would (`=@Many`, `=One`,
+  `=SUM(Many)`); a table's column taken as a value is shown as one row's cell (`=T[@A]+1`, in the table's rows or
+  not), and the table's other parts by their shape (`=@T[#Headers]`, `=@T`, `=T[[#Headers],[A]]`). `IF` and `IFNA`
+  take their branches as they are and show `@` before the call when a branch is a range (`=@IF(B1>0,A1:A3,0)`), where
+  `IFERROR` shows it before the branch; a parenthesized range shows it inside the parentheses (`=(@A1:A3)+1`); a union
+  never shows it (`=(A1,B1)`); a `LAMBDA` called in place shows it before the call and before each use of a parameter
+  taken as a value (`=@LAMBDA(x,@x+1)(A1)`). Each parameter's class is the registry's argument kind. A formula the
+  captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a `LET` name taken as a value, a
+  branch of `IFS` or `SWITCH`, a table's column of one data row) is not computed, and the cell is reported. Every
+  dynamic-array formula is given as the formula bar shows it.
 - `WEEKNUM` with a type the documentation lacks gives `#NUM!` here. Excel's result for such a type can change between runs, and even between two cells holding the same formula in one calculation, `#NUM!` or a week number, so no result can be expected to repeat it; every such row of capture `dates_family` is listed, whatever it gives. `DATEDIF` from December 31, 1900 to March
   1, 2000 in `YD` is 60 here and 61 in Excel, where every neighbor fits the rule (one row).
 - `FINDB`, `SEARCHB`, `LEFTB`, `RIGHTB`, `MIDB`, `LENB` and `REPLACEB` behave as this English Excel for Mac computes
@@ -353,11 +360,17 @@ not). An empty argument is `#N/A`.
   long schedule (7 to 48 units), and two edge cases Excel answers oddly (`#DIV/0!` for start
   = end = life at a rate of 1 per period; cost - salvage when salvage exceeds cost).
 - Database functions (`misc`, `database_family`): a computed criterion (a formula under a name the database lacks) is
-  evaluated for each record, its relative references moved to the record's row, as Excel does; one that reads a cell
-  outside the database and criteria ranges, or gives anything but a logical, is not computed, and the cell is reported
-  and keeps the file's value (no captured row does either). `DVAR`, `DVARP`, `DSTDEV` and
-  `DSTDEVP` declare 4 units in the last place for Excel's sum of squares; two rows are 6 and 10 units away. Blank records
-  are counted up to the sheet's last row holding a value, where Excel's used range also counts formatted rows.
+  evaluated for each record in the criteria cell's place, a reference with a relative row moved to the record's row
+  (`ROW()` is the criteria cell's); a reference whose rows are absolute, or to another sheet, is read where it is. On
+  the database's sheet a moved reference reaches only the records: a range keeps its cells among them
+  (`COUNTA(A$1:A2)` is 1 for the first record), and a reference with none makes the record fail, beside the database,
+  in its header row or below it. A record matches where the result is TRUE, a number other than 0 or the text "TRUE"
+  in any case; an error does not match, and is not the call's result. A criterion calling a defined name, in a
+  criteria range on a sheet other than the database's, with a relative reference, or testing which error a reference
+  outside the records gives, is not computed, and the cell is reported and keeps the file's value (no captured row
+  does any). `DVAR`, `DVARP`, `DSTDEV` and `DSTDEVP` declare 4 units in the last place for Excel's sum of squares; two
+  rows are 6 and 10 units away. Blank records are counted up to the sheet's last row holding a value, where Excel's
+  used range also counts formatted rows.
 - Random numbers: two rows of `misc` draw them (`RANDBETWEEN(1.5,2.5)`, and two draws compared), and four of
   `empty_args` (`RANDARRAY` with bounds that leave a range), so no result can be expected to repeat Excel's; those six
   rows are listed whatever the draw. So are the drawn cells of `RANDARRAY`'s six dynamic-array cases (capture

@@ -570,11 +570,30 @@ def test_a_computed_criterion_moves_with_each_record():
     assert not report.unsupported
 
 
-def test_a_computed_criterion_reading_outside_its_ranges_is_reported():
-    """Its moved references would be dependencies the call does not have: reported instead."""
-    e = _database(D2="=A2>H1", H1=1.0, F1='=DSUM(A1:B4,"V",D1:D2)')
+def test_a_computed_criterion_reads_absolute_rows_where_they_are():
+    """Capture database_family: an absolute row is read wherever it is, and an edit there
+    reaches the call through the criteria cell."""
+    e = _database(D2="=B2>H$1", H1=15.0, F1='=DSUM(A1:B4,"V",D1:D2)')
     report = e.recalculate()
-    assert report.unsupported[
-        "a computed criterion reading outside the database and criteria ranges"
-    ]
+    assert value(e, "F1") == 50.0
+    assert not report.unsupported
+    e.set_value(0, 0, 7, 25.0)  # H1
+    e.recalculate()
+    assert value(e, "F1") == 30.0
+
+
+def test_a_moved_reference_outside_the_records_fails_the_record():
+    """Capture database_family: beside the database, its header, or below it."""
+    e = _database(D2="=H2>0", H2=1.0, H3=1.0, H4=1.0, F1='=DSUM(A1:B4,"V",D1:D2)',
+                  E2="=A3<3", G1='=DSUM(A1:B4,"V",E1:E2)', E1="Calc")  # fmt: skip
+    e.recalculate()
+    assert value(e, "F1") == 0.0
+    assert value(e, "G1") == 10.0  # A3, A4 for the first two records; A5 for the last fails
+
+
+def test_a_computed_criterion_calling_a_name_is_reported():
+    e = _database(D2="=B2>Limit", F1='=DSUM(A1:B4,"V",D1:D2)')
+    e.define_name("Limit", "S!$H$1")
+    report = e.recalculate()
+    assert report.unsupported
     assert ("S", 1, 6) in report.uncomputed

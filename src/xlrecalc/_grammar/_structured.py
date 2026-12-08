@@ -200,6 +200,11 @@ def box(
 _CANONICAL = {s: "#" + s[1:].title() for s in _SPECIALS}
 
 
+def escape_column(name: str) -> str:
+    """A column name in brackets, as a reference writes it (``[Unit Price]``, ``[a'#b]``)."""
+    return "[" + _escape(name) + "]"
+
+
 def _escape(name: str) -> str:
     """A column name as a reference writes it: ``'``, ``[``, ``]`` and ``#`` escaped."""
     return "".join("'" + ch if ch in "'[]#" else ch for ch in name)

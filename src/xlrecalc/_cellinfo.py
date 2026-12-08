@@ -1,14 +1,21 @@
-"""What ``CELL`` reads of a cell's formatting (capture ``cell_format``).
+"""What ``CELL`` reads of a cell's formatting (captures ``cell_format`` and ``cell_width``).
 
-Excel for Mac and Excel for Windows give the same values. ``CELL("format")`` classifies the
-number format's first section: ``G`` for General, a fraction, text or a date or time it does not
-name; ``F`` and the decimals, ``,`` and the decimals where digits are grouped (a currency symbol
-changes nothing: ``$#,##0`` is ``,0``), ``P`` for a percent, ``S`` for scientific notation; ``D1``
-to ``D9`` for dates and times by the order of their parts; ``H`` for ``;;;``. A color in the
-negative section appends ``-`` (and ``CELL("color")`` is 1), a parenthesis in the first section
-``()`` (and ``CELL("parentheses")`` is 1). ``CELL("prefix")`` is a text's alignment mark,
-``CELL("protect")`` whether the cell is locked, ``CELL("width")`` the column's width in whole
-characters of the default font, and whether it is the sheet's default.
+Excel for Mac and Excel for Windows give the same values but for widths. ``CELL("format")``
+classifies the number format's first section: ``G`` for General, a fraction, text or a date or
+time it does not name; ``F`` and the decimals, ``,`` and the decimals where digits are grouped
+(a currency symbol changes nothing: ``$#,##0`` is ``,0``), ``P`` for a percent, ``S`` for
+scientific notation; ``D1`` to ``D9`` for dates and times by the order of their parts; ``H`` for
+``;;;``. A color in the negative section appends ``-`` (and ``CELL("color")`` is 1), a
+parenthesis in the first section ``()`` (and ``CELL("parentheses")`` is 1). ``CELL("prefix")``
+is a text's alignment mark, ``CELL("protect")`` whether the cell is locked, ``CELL("width")``
+the column's width in whole characters of the workbook's Normal font, and whether the column has
+no width of its own.
+
+The width is the Column Width dialog's, as xlformat's column model gives it for the Normal font on
+the platform (``xlformat.file_column_metrics``: the file's width snapped to whole pixels on
+Windows and whole points on the Mac), rounded half up; a hidden column is 0. Capture
+``cell_width``, eight Normal fonts on both platforms, holds it for widths from 0.25 to 255, a
+``defaultColWidth`` and a ``baseColWidth``; a font xlformat does not measure is reported.
 """
 
 from __future__ import annotations
@@ -24,8 +31,6 @@ from xlrecalc._platform import PlatformName
 
 _COLOR = re.compile(r"(?i)(black|blue|cyan|green|magenta|red|white|yellow|color\d+)")
 _ELAPSED = re.compile(r"(?i)h+|m+|s+")
-_DIGIT_WIDTHS = {("Calibri", 11.0): 7}
-"""The default font's widest digit in pixels at 100%, by face and size: the captured ones."""
 _TAGGED_DATES = {
     "[$-409]mmmm d, yyyy": "D2",
     "[$-F800]dddd, mmmm dd, yyyy": "G",
@@ -174,20 +179,22 @@ def prefix(horizontal: str | None) -> str:
 class CellStyles:
     """A workbook's cell formats as ``CELL`` reads them, by style index."""
 
-    __slots__ = ("_formats", "_horizontal", "_locked", "digit_width")
+    __slots__ = ("_formats", "_horizontal", "_locked", "normal_font", "platform")
 
     def __init__(
         self,
         formats: list[str],
         horizontal: list[str | None],
         locked: list[bool],
-        digit_width: int | None,
+        normal_font: xlformat.Font | None,
+        platform: PlatformName,
     ) -> None:
         self._formats = formats
         self._horizontal = horizontal
         self._locked = locked
-        self.digit_width = digit_width
-        """The default font's widest digit in pixels, where captured; else ``None``."""
+        self.normal_font = normal_font
+        """The Normal style's font, whose digit width is a column's unit; ``None`` if unnamed."""
+        self.platform = platform
 
     @classmethod
     def of(
@@ -213,12 +220,12 @@ class CellStyles:
             locked.append(xf.protection is None or xf.protection.locked is not False)
         normal = book.styles.cell_style_formats[:1]
         font = normal[0].font if normal else None
-        width = (
-            _DIGIT_WIDTHS.get((font.name, font.size))
+        normal_font = (
+            xlformat.Font(name=font.name, size=font.size)
             if font is not None and font.name is not None and font.size is not None
             else None
         )
-        return cls(formats, horizontal, locked, width)
+        return cls(formats, horizontal, locked, normal_font, platform)
 
     def number_format(self, style: int) -> str:
         return self._formats[style] if 0 <= style < len(self._formats) else "General"
@@ -250,28 +257,30 @@ class ColumnWidths:
         default = fmt.default_col_width if fmt is not None else None
         return cls(ranges, default, base)
 
-    def width(self, col: int, digit: int) -> tuple[float, bool] | None:
-        """The column's width in whole characters, and whether it is the default width.
+    def width(
+        self, col: int, font: xlformat.Font, platform: PlatformName
+    ) -> tuple[float, bool] | None:
+        """The column's width in whole characters, and whether it has no width of its own.
 
-        ``None`` for a default the capture does not hold: a ``defaultColWidth``, or a base
-        width other than 8.
+        ``None`` for a Normal font xlformat does not measure.
         """
+        file_width: float | None = None
         for first, last, width, hidden in self.ranges:
             if first <= col <= last:
                 if hidden:
                     return 0.0, False
-                return _characters(_pixels(width, digit), digit), False
-        if self.default is not None or self.base != 8:
+                if width <= 0:
+                    return 0.0, False
+                file_width = width
+                break
+        try:
+            metrics = xlformat.file_column_metrics(
+                file_width,
+                base_col_width=self.base,
+                default_col_width=self.default,
+                normal_font=font,
+                platform=platform,
+            )
+        except (LookupError, ValueError):
             return None
-        pixels = self.base * digit + 5  # the base width and its padding, to a multiple of 8
-        return _characters(math.ceil(pixels / 8) * 8, digit), True
-
-
-def _pixels(width: float, digit: int) -> int:
-    """A ``<col>`` width in pixels at 100%, as Excel draws it."""
-    return math.trunc((256 * width + math.trunc(128 / digit)) / 256 * digit)
-
-
-def _characters(pixels: int, digit: int) -> float:
-    """Pixels as whole characters of the default font, past the padding (5 pixels)."""
-    return float(max(0, round((pixels - 5) / digit)))
+        return float(math.floor(metrics.width + 0.5)), file_width is None

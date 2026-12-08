@@ -18,8 +18,9 @@ from xlrecalc._arrays import NotImplementedFormError, check_area
 from xlrecalc._cellinfo import format_info, prefix
 from xlrecalc._coerce import Context, to_number, to_text
 from xlrecalc._formula import MISSING, FormulaSyntaxError, Kind, TokenizeError, parse, tokenize
-from xlrecalc._formula._at import at_positions
+from xlrecalc._formula._at import Workbook, at_edits
 from xlrecalc._formula._codegen import CELL_FORMATTING, sheet_text
+from xlrecalc._formula._tables import display as table_display
 from xlrecalc._formula._template import cell_axes, line_axes
 from xlrecalc._functions._registry import function
 from xlrecalc._grammar._fileform import display_form
@@ -33,8 +34,9 @@ L = "lookup and reference"
 VALUE = ErrorValue.VALUE
 INFO = "information"
 _FORMULATEXT = (
-    "a legacy formula whose @ the capture does not decide (a name, a structured reference, a "
-    "branch of IF) is reported"
+    "a legacy formula whose @ the captures do not decide (a shape its arguments leave open, a "
+    "name scoped to a sheet, a LET name taken as a value, a branch of IFS or SWITCH, a table's "
+    "column of one data row) is reported"
 )
 
 
@@ -203,8 +205,8 @@ def _book_prefix(ctx: Any, sheet: int) -> str:
     min_args=1,
     volatile=True,
     status="partial",
-    note="the formatting kinds where the capture does not decide (a format with a locale tag, "
-    "a formula's prefix, a font other than Calibri 11 for width) are reported",
+    note="the formatting kinds where the captures do not decide (a format with a locale tag, "
+    "a formula's prefix, a width under a Normal font xlformat does not measure) are reported",
     category=INFO,
 )
 def CELL(ctx: Any, info: str, ref: Any = MISSING) -> Any:
@@ -328,7 +330,8 @@ def _formatting(ctx: Any, kind: str, ref: Ref) -> Any:
             return ctx.unsupported(label)
         return prefix(styles.horizontal(style)) if isinstance(v, str) else ""
     widths = ctx.sheets[ref.sheet].widths  # "width": {characters, the default width}
-    width = widths.width(ref.c1, styles.digit_width) if widths and styles.digit_width else None
+    font = styles.normal_font
+    width = widths.width(ref.c1, font, styles.platform) if widths and font is not None else None
     if width is None:
         return ctx.unsupported(label)
     return ((width[0], width[1]),)
@@ -402,16 +405,31 @@ def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
         return ErrorValue.NA
     template = ctx.templates[ctx.sheets[sheet].templates.at(row, col)]
     if template.array_mode or "_XLFN.SINGLE" in template.calls:  # its own marks, if any
-        return "=" + display_form(text)
+        return "=" + display_form(_tables_shown(ctx, text, sheet, row, col))
+
+    def names(name: str) -> Any:
+        definition = ctx._name_text(name, sheet)
+        try:
+            return None if definition is None else parse(definition).root
+        except (TokenizeError, FormulaSyntaxError):
+            return None
+
     try:
-        positions = at_positions(parse(text).root)
+        edits = at_edits(parse(text).root, Workbook(names, ctx.tables))
     except (TokenizeError, FormulaSyntaxError):
-        positions = None
-    if positions is None:
+        edits = None
+    if edits is None:
         return ctx.unsupported("FORMULATEXT of a legacy formula Excel may show with @")
-    for p in reversed(positions):
-        text = text[:p] + "@" + text[p:]
-    return "=" + display_form(text)
+    for start, end, new in reversed(edits):
+        text = text[:start] + new + text[end:]
+    return "=" + display_form(_tables_shown(ctx, text, sheet, row, col))
+
+
+def _tables_shown(ctx: Any, text: str, sheet: int, row: int, col: int) -> str:
+    """Structured references as the formula bar shows them (``T[@A]``, ``T``)."""
+    if ctx.tables and "[" in text:
+        return table_display(text, ctx.table_at(sheet, row, col))
+    return text
 
 
 def _isformula_array(ctx: Any, ref: Any) -> Any:

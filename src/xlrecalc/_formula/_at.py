@@ -14,16 +14,30 @@ compute it in a legacy cell, writing ``@`` (implicit intersection) where that on
   arguments decide (``=@INDEX(A1:A3,0)`` but ``=INDEX(A1:A3,1)``; ``OFFSET``, ``ROW``,
   ``COLUMN``, ``CHOOSE``, ``XLOOKUP``, ``LET`` and ``CELL`` likewise).
 
+- a defined name is the shape of what it names: a reference's, an array constant's, and for a
+  formula whether it would show ``@`` itself (``=@Many``, ``=One``, ``=SUM(Many)``); a table's
+  column of data rows taken as a value is shown as that row's cell (``=T[@A]+1``), other parts of
+  a table by their shape (``=@T[#Headers]``, ``=@T``) (capture ``formulatext_names``);
+- ``IF`` and ``IFNA`` take their branches as they are and show ``@`` before the call when a
+  branch may be more than one cell (``=@IF(B1>0,A1:A3,0)``), where ``IFERROR`` shows it before
+  the branch; a parenthesized range shows it inside the parentheses (``=(@A1:A3)+1``); a union
+  never shows it; ``CELL``, ``TRIMRANGE`` and ``REGEXEXTRACT`` show it always; a ``LAMBDA``
+  called in place shows it before the call and before each use of a parameter taken as a value
+  (``=@LAMBDA(x,@x+1)(A1)``).
+
 The registry's argument kinds give each parameter's class: ``number``, ``value``, ``text``,
 ``logical``, ``key`` and ``matrix`` take a value, ``raw`` a reference, ``array`` an array.
-Where the capture does not decide (a defined name, a structured reference, a union taken as a
-value, an ``IF`` branch, a shape the arguments leave open), :func:`at_positions` gives ``None``
+Where the capture does not decide (a name scoped by a sheet, a table's column of one data row, a
+``LET`` name taken as a value, a shape the arguments leave open), :func:`at_edits` gives ``None``
 and the formula is reported rather than guessed.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Mapping
+from contextvars import ContextVar
+from dataclasses import dataclass
 
 from xlrecalc._grammar._nodes import (
     ArrayConstant,
@@ -39,6 +53,8 @@ from xlrecalc._grammar._nodes import (
     Reference,
     Union,
 )
+from xlrecalc._grammar._structured import TableInfo, escape_column, parse_structured
+from xlrecalc._grammar._structured import box as structured_box
 from xlrecalc._grammar._tokens import Kind
 
 _ROWS, _COLS = 1_048_576, 16_384
@@ -56,8 +72,12 @@ _CONTEXT = {
     "array": _ARRAY,
 }
 _BRANCH_VALUES = frozenset({"IFERROR"})  # whose branch arguments the capture shows taking a value
-_ALWAYS = frozenset({"INDIRECT", "_XLFN.ANCHORARRAY"})
-_UNDECIDED = frozenset({"_XLFN.TRIMRANGE", "_XLFN.REGEXEXTRACT", "_XLFN.FILTERXML"})
+_BRANCH_CALLS = frozenset({"IF", "_XLFN.IFNA"})  # @ before the call when a branch may be many
+_ALWAYS = frozenset({"INDIRECT", "_XLFN.ANCHORARRAY", "CELL", "_XLFN.TRIMRANGE",
+                     "_XLFN.REGEXEXTRACT"})  # fmt: skip
+_UNDECIDED = frozenset({"_XLFN.FILTERXML"})
+_NAME_DEPTH = 8
+"""How deep names naming names are followed before the formula is reported."""
 _CELL = re.compile(r"\$?([A-Za-z]{1,3})\$?(\d+)")
 _COLUMNS = re.compile(r"\$?([A-Za-z]{1,3}):\$?([A-Za-z]{1,3})")
 _ROW_SPAN = re.compile(r"\$?(\d+):\$?(\d+)")
@@ -70,32 +90,102 @@ class _UndecidedError(Exception):
     """The capture does not decide where this formula shows ``@``."""
 
 
-def at_positions(root: Node) -> list[int] | None:
+@dataclass(frozen=True, slots=True)
+class Workbook:
+    """What the shapes of names and structured references rest on.
+
+    ``names`` gives a workbook-scoped defined name's definition, parsed, or ``None``; ``tables``
+    maps each table's folded name to its place.
+    """
+
+    names: Callable[[str], Node | None]
+    tables: Mapping[str, TableInfo]
+
+
+_BOOK: ContextVar[tuple[Workbook | None, int]] = ContextVar("_BOOK", default=(None, 0))
+
+
+def at_positions(root: Node, book: Workbook | None = None) -> list[int] | None:
     """The positions in the formula's text before which Excel shows ``@``, in ascending order.
 
-    ``None`` where the capture does not decide.
+    ``None`` where the capture does not decide, or where the formula's text changes otherwise
+    (a table's column shown as one row's cell: :func:`at_edits`).
     """
+    edits = at_edits(root, book)
+    if edits is None or any(text != "@" for _, _, text in edits):
+        return None
+    return [p for p, _, _ in edits]
+
+
+def at_edits(root: Node, book: Workbook | None = None) -> list[tuple[int, int, str]] | None:
+    """Excel's changes to a legacy formula's text: (start, end, new text), in ascending order.
+
+    An ``@`` is inserted (start equals end); a table's column taken as a value is replaced by
+    that row's form. ``None`` where the capture does not decide.
+    """
+    outer, depth = _BOOK.get()
+    token = _BOOK.set((book if book is not None else outer, depth))
     try:
-        return sorted(_marks(root))
+        marks, rewrites = _walk(root)
     except _UndecidedError:
         return None
+    finally:
+        _BOOK.reset(token)
+    edits = [(p, p, "@") for p in marks] + [(a, b, t) for a, (b, t) in rewrites.items()]
+    return sorted(edits)
 
 
-def _marks(root: Node) -> set[int]:
+def _walk(root: Node) -> tuple[set[int], dict[int, tuple[int, str]]]:
     marks: set[int] = set()
-    stack: list[tuple[Node, int]] = [(root, _VALUE)]
+    rewrites: dict[int, tuple[int, str]] = {}
+    none: frozenset[str] = frozenset()
+    stack: list[tuple[Node, int, frozenset[str]]] = [(root, _VALUE, none)]
     while stack:
-        node, ctx = stack.pop()
+        node, ctx, params = stack.pop()
+        taking_value = ctx in (_VALUE, _STRICT)
         if isinstance(node, Group):
-            # a parenthesized range taken as a value is not captured
-            stack.append((node.inner, _STRICT if ctx in (_VALUE, _STRICT) else ctx))
+            stack.append((node.inner, ctx, params))  # @ inside the parentheses: (@A1:A3)
+            continue
+        if isinstance(node, Union):  # taken as a value shows none, as any other (capture)
             continue
         if isinstance(node, (Leaf, Missing)):
             continue
         if isinstance(node, Invoke):
-            raise _UndecidedError
-        taking_value = ctx in (_VALUE, _STRICT)
-        if _is_reference(node) or isinstance(node, (ArrayConstant, Union)):
+            if not taking_value or ctx == _STRICT:
+                raise _UndecidedError
+            lam = node.callee
+            if not (isinstance(lam, Call) and _name(lam) == "_XLFN.LAMBDA" and lam.args):
+                raise _UndecidedError
+            marks.add(_start(node))
+            bound = frozenset(_param(a) for a in lam.args[:-1])
+            stack.append((lam.args[-1], _VALUE, params | bound))
+            stack.extend((a, _RAW, params) for a in node.args)
+            continue
+        if isinstance(node, Reference) and node.token.kind is Kind.NAME:
+            if not taking_value:
+                continue
+            folded = node.token.text.casefold()
+            if node.prefix is None and folded in params:  # a LAMBDA's parameter: any shape
+                if ctx == _STRICT:
+                    raise _UndecidedError
+                marks.add(_start(node))
+                continue
+            if _name_many(node):
+                if ctx == _STRICT:
+                    raise _UndecidedError
+                marks.add(_start(node))
+            continue
+        if isinstance(node, Reference) and node.token.kind is Kind.STRUCTURED:
+            if not taking_value:
+                continue
+            row_form = _this_row(node)
+            if row_form is not None:
+                if ctx == _STRICT:
+                    raise _UndecidedError
+                start = _start(node)
+                rewrites[start] = (start + len(node.token.text), row_form)
+                continue
+        if _is_reference(node) or isinstance(node, ArrayConstant):
             if not taking_value:
                 continue
             shape = _shape(node)
@@ -107,12 +197,12 @@ def _marks(root: Node) -> set[int]:
                 marks.add(_start(node))
             continue
         if isinstance(node, (Prefix, Postfix)):
-            stack.append((node.operand, ctx if ctx != _RAW else _VALUE))
+            stack.append((node.operand, ctx if ctx != _RAW else _VALUE, params))
             continue
         if isinstance(node, Binary):  # an operator other than a range's
             inner = ctx if ctx != _RAW else _VALUE
-            stack.append((node.right, inner))
-            stack.append((node.left, inner))
+            stack.append((node.right, inner, params))
+            stack.append((node.left, inner, params))
             continue
         assert isinstance(node, Call)
         many, contexts = _call(node)
@@ -122,8 +212,106 @@ def _marks(root: Node) -> set[int]:
             marks.add(_start(node))
         for arg, arg_ctx in zip(node.args, contexts, strict=True):
             if arg_ctx is not None:
-                stack.append((arg, arg_ctx))
-    return marks
+                stack.append((arg, arg_ctx, params))
+    return marks, rewrites
+
+
+def _param(node: Node) -> str:
+    """A ``LAMBDA`` parameter's folded name."""
+    if isinstance(node, Reference) and node.token.kind is Kind.NAME and node.prefix is None:
+        return node.token.text.casefold()
+    raise _UndecidedError
+
+
+def _name_many(node: Reference) -> bool:
+    """Whether a defined name may be more than one cell: whether its definition shows ``@``.
+
+    Names naming names are followed :data:`_NAME_DEPTH` deep.
+    """
+    book, depth = _BOOK.get()
+    text = node.token.text
+    if book is None or node.prefix is not None or text.casefold().startswith("_xlpm."):
+        raise _UndecidedError
+    definition = book.names(text)
+    if definition is None or depth >= _NAME_DEPTH:
+        raise _UndecidedError
+    token = _BOOK.set((book, depth + 1))
+    try:
+        marks, rewrites = _walk(definition)
+    finally:
+        _BOOK.reset(token)
+    return bool(marks or rewrites)
+
+
+def _name_shape(node: Reference) -> Shape | None:
+    """The shape of the reference or array constant a defined name gives, or ``None``."""
+    book, depth = _BOOK.get()
+    text = node.token.text
+    if book is None or node.prefix is not None or depth >= _NAME_DEPTH:
+        return None
+    definition = book.names(text)
+    if definition is None:
+        return None
+    token = _BOOK.set((book, depth + 1))
+    try:
+        return _value_shape(definition)
+    finally:
+        _BOOK.reset(token)
+
+
+def _table_box(node: Reference) -> tuple[TableInfo, tuple[int, int, int, int], bool] | None:
+    """A qualified structured reference's table, box and whether it is a column of data rows.
+
+    ``None`` for one Excel's text does not show (an unqualified or unknown one, a part not
+    captured).
+    """
+    book, _ = _BOOK.get()
+    spec = parse_structured(node.token.text)
+    if book is None or spec is None or spec.table is None or node.prefix is not None:
+        return None
+    table = book.tables.get(spec.table.casefold())
+    found = structured_box(spec, book.tables) if table is not None else None
+    if table is None or found is None:
+        return None
+    if found.this_row:  # one row's cells: one cell for one column
+        if found.c1 != found.c2:
+            return None
+        return table, (found.r1, found.c1, found.r1, found.c2), False
+    if spec.parts - {"#data", "#headers"}:
+        return None
+    data = not spec.parts or spec.parts == {"#data"}
+    column = data and spec.first is not None and (spec.last or spec.first) == spec.first
+    return table, (found.r1, found.c1, found.r2, found.c2), column
+
+
+def _this_row(node: Reference) -> str | None:
+    """A table's column of data rows taken as a value: its row form (``T[[#This Row],[A]]``).
+
+    ``None`` for another structured reference; a column of one data row is not captured.
+    """
+    found = _table_box(node)
+    if found is None:
+        if parse_structured(node.token.text) is not None and _structured_shape(node) is None:
+            raise _UndecidedError
+        return None
+    _, (r1, _, r2, _), column = found
+    if not column:
+        return None
+    if r1 == r2:
+        raise _UndecidedError
+    spec = parse_structured(node.token.text)
+    assert spec is not None
+    assert spec.first is not None
+    name = node.token.text[: node.token.text.index("[")]
+    return f"{name}[[#This Row],{escape_column(spec.first)}]"
+
+
+def _structured_shape(node: Reference) -> Shape | None:
+    found = _table_box(node)
+    if found is None:
+        return None
+    r1, c1, r2, c2 = found[1]
+    return (r2 - r1 + 1, c2 - c1 + 1)
 
 
 def _start(node: Node) -> int:
@@ -142,9 +330,13 @@ def _call(call: Call) -> tuple[bool, list[int | None]]:
     from xlrecalc._functions._registry import REGISTRY, SPECS
 
     name = _name(call)
+    if name not in REGISTRY and "_XLFN." + name in REGISTRY:  # written bare: shown as Excel's
+        name = "_XLFN." + name  # (capture formulatext_names: =@IFNA(A1:A3,0) from IFNA bare)
     fn = REGISTRY.get(name)
     if fn is None or name in _UNDECIDED or call.prefix is not None:
         raise _UndecidedError
+    if name in _BRANCH_CALLS:
+        return _branches(name, call.args)
     kinds: tuple[str, ...] = fn.kinds  # type: ignore[attr-defined]
     cycle: int = fn.cycle  # type: ignore[attr-defined]
     contexts: list[int | None] = []
@@ -167,7 +359,6 @@ def _call(call: Call) -> tuple[bool, list[int | None]]:
             raise _UndecidedError
         return False, contexts
     if name == "_XLFN.XLOOKUP":
-        contexts[0] = _STRICT  # an array of lookup values is not captured
         return _xlookup(args), contexts
     if SPECS[name].makes_array or name in _ALWAYS:
         return True, contexts
@@ -182,12 +373,36 @@ def _call(call: Call) -> tuple[bool, list[int | None]]:
         if shape is None:
             raise _UndecidedError
         return (shape[0] if name == "ROW" else shape[1]) > 1, contexts
-    if name == "CELL":  # captured with a range only: @CELL("row",A1:A3)
-        shape = _shape(args[1]) if len(args) > 1 and _is_reference(args[1]) else None
-        if shape is None or shape == (1, 1):
-            raise _UndecidedError
-        return True, contexts
     return False, contexts
+
+
+def _branches(name: str, args: list[Node]) -> tuple[bool, list[int | None]]:
+    """``IF`` and ``IFNA``: the branches taken as they are, ``@`` before the call for a range.
+
+    ``IF``'s condition takes a value; ``IFNA``'s first argument is a branch.
+    """
+    first = 1 if name == "IF" else 0
+    contexts: list[int | None] = [_VALUE if i < first else _RAW for i in range(len(args))]
+    many = False
+    for arg in args[first:]:
+        many = many or _may_be_many(arg)
+    return many, contexts
+
+
+def _may_be_many(node: Node) -> bool:
+    """Whether a branch may be more than one cell."""
+    while isinstance(node, Group):
+        node = node.inner
+    if isinstance(node, (Leaf, Missing)):
+        return False
+    if isinstance(node, Reference) and node.token.kind is Kind.NAME:
+        return _name_many(node)
+    if isinstance(node, Call):
+        return _call(node)[0]
+    shape = _value_shape(node)
+    if shape is None:
+        raise _UndecidedError
+    return shape != (1, 1)
 
 
 def _let(args: list[Node]) -> bool:
@@ -295,6 +510,10 @@ def _xlookup(args: list[Node]) -> bool:
 def _value_shape(node: Node) -> Shape | None:
     while isinstance(node, Group):
         node = node.inner
+    if isinstance(node, Reference) and node.token.kind is Kind.STRUCTURED:
+        return _structured_shape(node)
+    if isinstance(node, Reference) and node.token.kind is Kind.NAME:
+        return _name_shape(node)
     if _is_reference(node) or isinstance(node, ArrayConstant):
         return _shape(node)
     if isinstance(node, Leaf):
@@ -315,6 +534,8 @@ def _shape(node: Node) -> Shape | None:
         return (rows, len(node.rows[0])) if rows else None
     if isinstance(node, Union):
         return None
+    if isinstance(node, Reference) and node.token.kind is Kind.STRUCTURED:
+        return _structured_shape(node)
     box = _box(node)
     return None if box is None else (box[2] - box[0] + 1, box[3] - box[1] + 1)
 

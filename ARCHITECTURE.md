@@ -1216,10 +1216,14 @@ Behavior that is not the obvious reading, each from its capture:
   Windows-1252 on Windows (captures `codepage` and `windows/codepage`). `RAND` and `RANDBETWEEN` are
   volatile, and `RANDBETWEEN` rounds both bounds up.
 - The database functions (captures `misc`, `database_family`): a text condition matches by prefix;
-  a computed criterion is evaluated for each record, its relative references moved down by the
-  record's offset (the template called at the moved cell), where every reference it makes lies
-  in the database or criteria range, so the call depends on its arguments alone; otherwise, and
-  where it gives anything but a logical, the cell is reported.
+  a computed criterion is evaluated for each record in the criteria cell's place, the template
+  called with the record's row so that references with a relative row move. On the database's
+  sheet such a reference reaches only the records: while a record that moves one outside them is
+  evaluated, the engine's `cell`, `cref` and `box` are wrapped on the instance to clip it (a
+  range to its cells among the records, a reference with none `#VALUE!`), so the hot path pays
+  nothing. References with absolute rows, and those to another sheet, are read where they
+  are written; the call's dependencies are its arguments and the criteria cells' own. The result is TRUE, a number other than 0, or the
+  text "TRUE"; anything else, an error included, does not match.
 - `INDEX` with a 0 index gives a whole row or column, and into a range returns a reference; its
   area number picks an area of a union (§7.3), and of one range is 1 (below 1 `#VALUE!`, above
   `#REF!`).
@@ -1228,26 +1232,29 @@ Behavior that is not the obvious reading, each from its capture:
   and 1 to 11 do too when a filter is hiding rows on a sheet the call names (captures
   `hidden_rows` and `row_heights`).
 - `CELL`'s kinds that read the cell's formatting (`format`, `width`, `prefix`, `protect`,
-  `color`, `parentheses`; capture `cell_format`, Excel for Mac and Excel for Windows, which
-  agree) read the file's styles. The loader reads each sheet's style indexes and column widths
-  in one more pass over the file, only where some formula calls `CELL`; a sheet read later gets
-  them when first needed, while the file is open (`_cellinfo`). `format` classifies the number
-  format's first section: `G` for General, a fraction, text, `@`, or a date or time it does not
-  name; `F` and the decimals, `,` and the decimals where digits are grouped (a currency symbol
-  changes nothing: `$#,##0` is `,0`), `P` for a percent, `S` for scientific notation; dates
-  `D1` (day, month, year), `D2` (day, month), `D3` (month, year), `D4` (month, day, year), `D5`
-  (month, day), times `D6` to `D9` (`h:mm:ss AM/PM`, `h:mm AM/PM`, `h:mm:ss`, `h:mm`), by the
-  order of the parts from the first, a weekday counting as a day (`dddd, mmmm d, yyyy` is
-  `D2`), elapsed time `G`; `H` for `;;;`. A color in the negative section appends `-` and makes
-  `color` 1; a parenthesis in the first section, plain or escaped, appends `()` and makes
-  `parentheses` 1. `prefix` is a text constant's alignment mark (`'`, `"` right, `^` centered,
-  `\` fill), empty for a number or a blank; `protect` the locked flag; `width` the column's
-  width in whole characters of the default font, `round((pixels - 5) / 7)` for Calibri 11, and
-  whether it is the sheet's default. Reported rather than guessed: a date format with a locale
-  tag other than the three captured (`[$-409]mmmm d, yyyy` is `D2`, where `mmmm d, yyyy` is
-  `D4`), a color and a parenthesis together, a formula's or a logical's prefix, a width under
-  another default font or a `defaultColWidth`, and a workbook made through the API, which has
-  no styles.
+  `color`, `parentheses`; captures `cell_format` and `cell_width`, Excel for Mac and Excel for
+  Windows, which agree but for widths) read the file's styles. The loader reads each sheet's
+  style indexes and column widths in one more pass over the file, only where some formula calls
+  `CELL`; a sheet read later gets them when first needed, while the file is open (`_cellinfo`).
+  `format` classifies the number format's first section: `G` for General, a fraction, text, `@`,
+  or a date or time it does not name; `F` and the decimals, `,` and the decimals where digits
+  are grouped (a currency symbol changes nothing: `$#,##0` is `,0`), `P` for a percent, `S` for
+  scientific notation; dates `D1` (day, month, year), `D2` (day, month), `D3` (month, year),
+  `D4` (month, day, year), `D5` (month, day), times `D6` to `D9` (`h:mm:ss AM/PM`, `h:mm AM/PM`,
+  `h:mm:ss`, `h:mm`), by the order of the parts from the first, a weekday counting as a day
+  (`dddd, mmmm d, yyyy` is `D2`), elapsed time `G`; `H` for `;;;`. A color in the negative
+  section appends `-` and makes `color` 1; a parenthesis in the first section, plain or escaped,
+  appends `()` and makes `parentheses` 1. `prefix` is a text constant's alignment mark (`'`, `"`
+  right, `^` centered, `\` fill), empty for a number or a blank; `protect` the locked flag;
+  `width` the column's width in whole characters of the workbook's Normal font, the Column Width
+  dialog's width as xlformat's column model gives it for that font on the platform (the file's
+  width snapped to whole pixels on Windows, whole points on the Mac), rounded half up, 0 for a
+  hidden column, and whether the column has no width of its own, a `defaultColWidth` included
+  (capture `cell_width`: eight Normal fonts on both platforms, 42 of 1,152 widths differing
+  between them). Reported rather than guessed: a date format with a locale tag other than the
+  three captured (`[$-409]mmmm d, yyyy` is `D2`, where `mmmm d, yyyy` is `D4`), a color and a
+  parenthesis together, a formula's or a logical's prefix, a width under a Normal font xlformat
+  does not measure, and a workbook made through the API, which has no styles.
 - `N` takes a range's top-left cell and an array element by element; `LOOKUP` has its vector and
   array forms and extends a result range past its end (capture `n_lookup`).
 - Regular expressions (capture `regex_family`): Excel's are PCRE2's with Unicode classes on
@@ -1773,7 +1780,7 @@ src/xlrecalc/
   _conditional.py  ConditionalFormula: a conditional format's rule over its range (§11.2)
   _ordering.py     sort_key(), equal(): Excel's order and equality of values (§11.2)
   _cellinfo.py     what CELL reads of a cell's formatting: number format kinds, alignment,
-                   protection, column width (capture cell_format)
+                   protection, column width (captures cell_format, cell_width)
   _displayed.py    Set precision as displayed: a number stored as its cell shows it
   _regex.py        Excel's regular expressions (PCRE2) as Python re patterns, for REGEXTEST,
                    REGEXEXTRACT, REGEXREPLACE and the lookups' match mode 3

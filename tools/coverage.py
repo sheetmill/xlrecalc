@@ -170,6 +170,20 @@ CLASSES = (
 )
 
 
+_ETS = (
+    "how Excel chooses the smoothing parameters is not known, and every result rests on them; "
+    "`Functions.override` can supply it"
+)
+ABSENT_NOTES = {
+    "FORECAST.ETS": _ETS,
+    "FORECAST.ETS.CONFINT": _ETS,
+    "FORECAST.ETS.SEASONALITY": "how Excel detects a season is not known; `Functions.override` "
+    "can supply it",
+    "FORECAST.ETS.STAT": _ETS,
+}
+"""Why a function without an implementation has none, where that is more than not yet."""
+
+
 def fidelity(name: str, spec: object | None) -> str:
     """The function's fidelity class (``CLASSES``)."""
     from xlrecalc._custom import PROVIDERS
@@ -228,7 +242,8 @@ def matrix() -> str:
         spec = specs.get(n)
         e = found.get(n, Evidence())
         if spec is None:
-            lines.append(f"| `{n}` | | absent | {fidelity(n, None)} | | | | | |")
+            note = ABSENT_NOTES.get(n, "")
+            lines.append(f"| `{n}` | | absent | {fidelity(n, None)} | | | | | {note} |")
             continue
         lines.append(
             f"| `{n}` | {spec.category} | {spec.status} | {fidelity(n, spec)} | {e.rows} | "

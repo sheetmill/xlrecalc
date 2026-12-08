@@ -9,11 +9,21 @@ is or reads as a number (3, ``"3"``, ``" 3"``, ``"=3.0"``) is the ``COUNTIF`` fa
 and every text whose ``VALUE`` is that number, while ``"<>3"`` matches every record but the number
 (capture ``database_family``, rows ``*_number_text``).
 A condition computed by a formula (a name the database lacks over a formula) is evaluated for
-each record, its relative references moved down by the record's offset from the first record, and
-a record matches where it gives TRUE (capture ``database_family``). It is computed only where
-every reference it makes, for every record, lies in the database or the criteria range, so that
-the call's dependencies are its arguments; otherwise, and for a result that is not a logical, the
-cell is reported (``Report.unsupported``) and the file's value kept.
+each record in the criteria cell's place, a reference with a relative row moved down by the
+record's offset from the first record (capture ``database_family``, rows ``*_computed``, the
+same on both platforms): ``ROW()``, ``COLUMN()`` and what ``INDIRECT`` reads are the criteria
+cell's, and a reference whose rows are both absolute is read where it is, inside the database or
+not. On the database's sheet, a reference with a relative row reaches only the database's
+records (not its header row, the rows below it or the columns beside it): a range keeps its
+cells there (``COUNTA(A$1:A2)`` is 1 for the first record), and a reference with none makes the
+record fail (``#VALUE!`` where it is read). A reference to another sheet is read where it is
+written, unmoved. The record matches where the result is TRUE, a number other than 0, or the
+text "TRUE" in any case; ``FALSE``, 0, other text, a blank and an error do not match (an error
+is not the call's result), and an array gives its first element. So the call's dependencies are
+its arguments and the criteria cells' own. A criterion the captures do not decide (one calling a
+defined name, one in a criteria range on a sheet other than the database's, with a relative
+reference, one testing which error a reference outside the records gives) is reported
+(``Report.unsupported``) and the file's value kept.
 """
 
 from __future__ import annotations
@@ -33,8 +43,9 @@ from xlrecalc._values import BLANK, ErrorValue, Ref
 VALUE, DIV0 = ErrorValue.VALUE, ErrorValue.DIV0
 DB = "database"
 _COMPUTED = (
-    "a computed criterion reading outside the database and criteria ranges, or giving no logical, "
-    "is reported"
+    "a computed criterion the captures do not decide (calling a defined name, in a criteria range "
+    "on a sheet other than the database's with a relative reference, testing which error a "
+    "reference outside the records gives) is reported"
 )
 
 
@@ -62,48 +73,108 @@ def _by_row(ref: Ref) -> dict[int, dict[int, Any]]:
     return rows
 
 
-def _inside(spec: Any, row: int, col: int, boxes: list[Ref], ctx: Context) -> bool:
-    """Whether a reference the formula at (row, col) makes lies in one of ``boxes``."""
-    if spec.kind != "box" or spec.sheet is not None or None in (spec.r1, spec.c1):
-        return False
-    r1 = spec.r1.value + (0 if spec.r1.absolute else row)
-    c1 = spec.c1.value + (0 if spec.c1.absolute else col)
-    r2s, c2s = spec.r2 or spec.r1, spec.c2 or spec.c1
-    r2 = r2s.value + (0 if r2s.absolute else row)
-    c2 = c2s.value + (0 if c2s.absolute else col)
-    return any(
-        b.r1 <= min(r1, r2) and max(r1, r2) <= b.r2 and b.c1 <= min(c1, c2) and max(c1, c2) <= b.c2
-        for b in boxes
-    )
+def _logical(value: Any) -> bool:
+    """A computed criterion's result as the record's match: TRUE, a number not 0, "TRUE"."""
+    while isinstance(value, tuple):  # an array: its first element
+        value = value[0][0] if value and value[0] else None
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float):
+        return value != 0
+    if isinstance(value, str):
+        return value.casefold() == "true"
+    return False
+
+
+_Box = tuple[int, int, int, int]
+_ERROR_TESTS = frozenset(
+    {"IFERROR", "_XLFN.IFNA", "ISERROR", "ISERR", "ISNA", "ERROR.TYPE", "ISREF", "AGGREGATE"}
+)
+"""Calls that could tell which error a reference outside the records gives: not captured."""
 
 
 def _computed(
     db: Ref, crit: Ref, row: int, col: int, records: int, ctx: Context
-) -> Callable[[int], bool | ErrorValue] | ErrorValue:
+) -> Callable[[int], bool] | ErrorValue:
     """The test of the computed criterion at (row, col) of the sheet, by record offset.
 
-    Or the reported construct: a reference outside the database and criteria ranges.
+    Or the reported construct: a reference the captures do not decide.
     """
     engine: Any = ctx
     template = engine.templates[engine.sheets[crit.sheet].templates.at(row, col)]
-    for k in (0, max(records - 1, 0)):
-        if not all(_inside(spec, row + k, col, [db, crit], ctx) for spec in template.refs):
-            return engine.unsupported(  # type: ignore[no-any-return]
-                "a computed criterion reading outside the database and criteria ranges"
-            )
+    a1, b1, a2, b2 = db.r1 + 1, db.c1, db.r2, db.c2  # the records
+    moving = []
+    for spec in template.refs:
+        if spec.kind != "box" or spec.r1 is None or spec.c1 is None:
+            return engine.unsupported(_COMPUTED)  # type: ignore[no-any-return]
+        r2s, c2s = spec.r2 or spec.r1, spec.c2 or spec.c1
+        if spec.r1.absolute and r2s.absolute:
+            continue  # read where it is
+        if spec.sheet is None and (crit.sheet != db.sheet or template.calls & _ERROR_TESTS):
+            return engine.unsupported(_COMPUTED)  # type: ignore[no-any-return]
+        moving.append((spec.sheet, spec.r1, spec.c1, r2s, c2s))
 
-    def test(k: int) -> bool | ErrorValue:
+    def at(axis: Any, base: int) -> int:
+        return int(axis.value) + (0 if axis.absolute else base)
+
+    def clipped(k: int) -> dict[tuple[Any, _Box], _Box | None]:
+        """What each moved reference reads instead, where that is not itself, ``None`` for none.
+
+        On the database's sheet, its cells among the records; on another sheet, the cells it
+        names in the criteria cell's place, unmoved.
+        """
+        out: dict[tuple[Any, _Box], _Box | None] = {}
+        for sheet, r1s, c1s, r2s, c2s in moving:
+            r1, r2 = sorted((at(r1s, row + k), at(r2s, row + k)))
+            c1, c2 = sorted((at(c1s, col), at(c2s, col)))
+            if sheet is not None:
+                if k:
+                    out[(sheet, (r1, c1, r2, c2))] = (r1 - k, c1, r2 - k, c2)
+                continue
+            if a1 <= r1 and r2 <= a2 and b1 <= c1 and c2 <= b2:
+                continue
+            box = (max(r1, a1), max(c1, b1), min(r2, a2), min(c2, b2))
+            inside = box[0] <= box[2] and box[1] <= box[3]
+            out[(None, (r1, c1, r2, c2))] = box if inside else None
+        return out
+
+    def test(k: int) -> bool:
+        clips = clipped(k)
         saved = engine.sheet, engine.row, engine.col
-        engine.sheet, engine.row, engine.col = crit.sheet, row + k, col
+        engine.sheet, engine.row, engine.col = crit.sheet, row, col  # in the criteria cell's place
+        if clips:  # its references restricted to the records, only while it is evaluated
+            cell, cref, box = engine.cell, engine.cref, engine.box
+
+            def read_cell(sheet: Any, r: int, c: int) -> Any:
+                if (sheet, (r, c, r, c)) not in clips:
+                    return cell(sheet, r, c)
+                part = clips[(sheet, (r, c, r, c))]
+                return VALUE if part is None else cell(sheet, part[0], part[1])
+
+            def read_cref(sheet: Any, r: int, c: int) -> Any:
+                if (sheet, (r, c, r, c)) not in clips:
+                    return cref(sheet, r, c)
+                part = clips[(sheet, (r, c, r, c))]
+                return VALUE if part is None else cref(sheet, part[0], part[1])
+
+            def read_box(sheet: Any, r1: int, c1: int, r2: int, c2: int) -> Any:
+                (top, bottom), (left, right) = sorted((r1, r2)), sorted((c1, c2))
+                key = (sheet, (top, left, bottom, right))
+                if key not in clips:
+                    return box(sheet, r1, c1, r2, c2)
+                part = clips[key]
+                return VALUE if part is None else box(sheet, *part)
+
+            engine.cell, engine.cref, engine.box = read_cell, read_cref, read_box
         try:
-            value = template.fn(engine, row + k, col)
+            value = template.fn(engine, row + k, col)  # its relative references moved
         finally:
             engine.sheet, engine.row, engine.col = saved
+            if clips:
+                del engine.cell, engine.cref, engine.box
         if isinstance(value, Ref):
             value = scalar(value, ctx)
-        if isinstance(value, bool):
-            return value
-        return engine.unsupported("a computed criterion giving no logical")  # type: ignore[no-any-return]
+        return _logical(value)
 
     return test
 
@@ -161,26 +232,26 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
         tests: list[Any] = []
         for c, value in crow.items():
             key = _key(wanted.get(c, BLANK))
-            if key not in names and templates.at(crit.r1 + r, crit.c1 + c) is not None:
-                computed = _computed(db, crit, crit.r1 + r, crit.c1 + c, records, ctx)
+            at = crit.r1 + r, crit.c1 + c
+            if key not in names and templates.at(*at) is not None:
+                computed = _computed(db, crit, *at, records, ctx)
                 if isinstance(computed, ErrorValue):
                     return computed
                 tests.append(("computed", computed))
                 continue
+            if key not in names and ctx.formula_text(crit.sheet, *at) is not None:  # type: ignore[attr-defined]
+                matched = _logical(value)  # a formula of constants only: its value
+                tests.append(("computed", lambda _k, m=matched: m))
+                continue
             tests.append((names[key], _condition(value, ctx)) if key in names else None)
         rows.append(tests)
     any_computed = any(t is not None and t[0] == "computed" for tests in rows for t in tests)
-    failed: list[ErrorValue] = []
 
     def holds(t: Any, record: dict[int, Any], k: int) -> bool:
         if t is None:
             return False
         if t[0] == "computed":
-            got = t[1](k)
-            if isinstance(got, ErrorValue):
-                failed.append(got)
-                return False
-            return bool(got)
+            return bool(t[1](k))
         return bool(t[1](record.get(t[0], BLANK)))
 
     def matches(record: dict[int, Any], k: int = 0) -> bool:
@@ -196,8 +267,6 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
                     values.append(record[column])
                 else:
                     blanks += 1
-            if failed:
-                return failed[0]
         return values, blanks
 
     values, blanks = [], 0

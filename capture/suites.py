@@ -3048,7 +3048,7 @@ def database_family() -> list[Case]:
     lines = path.read_text(encoding="utf-8").split("\n")
     refused = {line for line in lines if line and not line.startswith("# ")}
     errors = [case for case in database_errors_all() if case.formula not in refused]
-    return cases + errors + _database_number_text()
+    return cases + errors + _database_number_text() + _database_computed()
 
 
 _DB_NUMBER_TEXT: dict[str, Input] = {
@@ -3082,6 +3082,134 @@ def _database_number_text() -> list[Case]:
     return [
         Case(f"{fn.lower()}_number_text", f'{fn}($GA$1:$GB$14,"{field}",{c}1:{c}2)')
         for c in columns
+        for fn, field in functions
+    ]
+
+
+_DB_COMPUTED_FORMULAS = (
+    # reading outside the database and criteria ranges
+    "=GB2>$HB$1",
+    "=HA2>5",
+    "=HA3>5",
+    "=GB2>AVERAGE($HA$2:$HA$14)",
+    "=SUM(HA2:HA3)>10",
+    '=HA1="x"',
+    "=ISBLANK(HA2)",
+    "=GB2<HC2",
+    "=ROW()>4",
+    "=ROW(GA2)>4",
+    "=OFFSET(GB2,0,0)>4",
+    '=INDIRECT("GB"&ROW())>4',
+    # giving something other than a logical
+    "=GB2",
+    "=GB2-4",
+    "=GA2",
+    '="TRUE"',
+    "=1/(GB2-4)",
+    "=1/(GB2-1)",
+    '=IF(GB2>100,TRUE,"")',
+    "=NA()",
+    "={TRUE,FALSE}",
+    '=""',
+    "=HD2",
+    "=IF(GB2>4,GA2,FALSE)",
+)
+"""Computed criteria, each under ``Calc`` in a column from HF, written for the first record."""
+_DB_COMPUTED_COLUMNS = (
+    "HF",
+    "HG",
+    "HH",
+    "HI",
+    "HJ",
+    "HK",
+    "HL",
+    "HM",
+    "HN",
+    "HO",
+    "HP",
+    "HQ",
+    "HR",
+    "HS",
+    "HT",
+    "HU",
+    "HV",
+    "HW",
+    "HX",
+    "HY",
+    "HZ",
+    "IA",
+    "IB",
+    "IC",
+)  # HF to IC
+_DB_COMPUTED: dict[str, Input] = {
+    # HA2:HA15 beside the database GA1:GB14 (HA15 one row past it), HB1 a bound, HC2:HC15
+    # formulas (ROW()*100); HD stays blank.
+    "HA1": "x",
+    **{f"HA{k}": v for k, v in zip(range(2, 16), (
+        1.0, 7.0, "x", 9.0, None, 3.0, 6.0, True, 10.0, "x", 2.0, 8.0, 4.0, 11.0,
+    ), strict=True) if v is not None},
+    "HB1": 5.0,
+    **{f"HC{k}": FormulaInput("=ROW()*100") for k in range(2, 16)},
+    **{f"{c}1": "Calc" for c in _DB_COMPUTED_COLUMNS},
+    **{f"{c}2": FormulaInput(f) for c, f in zip(_DB_COMPUTED_COLUMNS, _DB_COMPUTED_FORMULAS,
+                                                 strict=True)},
+    # a computed criterion beside a plain one, in both orders, and in a second criteria row
+    "IF1": "V", "IF2": ">4", "IG1": "Calc", "IG2": FormulaInput("=1/(GB2-4)"),
+    "IH1": "Calc", "IH2": FormulaInput("=1/(GB2-4)"), "II1": "V", "II2": ">4",
+    "IJ1": "Calc", "IJ2": FormulaInput("=GB2>100"), "IJ3": FormulaInput("=1/(GB2-4)"),
+}  # fmt: skip
+"""Cells of ``database_family``'s computed criteria that read outside the database and criteria
+ranges or give no logical."""
+
+
+_DB_BOUND_FORMULAS = (
+    # how a reference is bound for each record: the header row, past the last record, mixed
+    # references, inside the criteria range, a reference written for a later record
+    '=GA1="K"', "=GB3>4", "=SUM(GB2:GB3)>4", "=$GB2>4", "=GB$2>1", "=$HA2>5", "=HA$3>5",
+    "=GB5<100", "=GB2>HB$1", "=ROW()=2", "=COLUMN()>0",
+    # more results that are not logicals
+    '="true"', '=" TRUE"', '="1"', "=GB2/10000", "=-GB2", '=IF(GB2>4,"FALSE","TRUE")',
+)  # fmt: skip
+_DB_BOUND_COLUMNS = (
+    "IK", "IL", "IM", "IN", "IO", "IP", "IQ", "IR", "IS", "IT", "IU", "IV", "IW", "IX", "IY",
+    "IZ", "JA",
+)  # fmt: skip
+_DB_COMPUTED.update({
+    **{f"{c}1": "Calc" for c in _DB_BOUND_COLUMNS},
+    **{f"{c}2": FormulaInput(f) for c, f in zip(_DB_BOUND_COLUMNS, _DB_BOUND_FORMULAS,
+                                                 strict=True)},
+    # a reference into the criteria range's own header row
+    "JC1": "Calc", "JC2": FormulaInput("=GB2>LEN(JD1)"), "JD1": "K", "JD2": "<>zzz",
+})  # fmt: skip
+
+
+_DB_SHEET_FORMULAS = (
+    # another sheet's cells, rows part absolute, a range starting in the header row; whether a
+    # relative reference to another sheet moves with the record
+    "=GB2>S1!$A$1", "=GB2>S1!A2", "=SUM(GB$2:GB2)>2", "=SUM(GA1:GB2)>0", "=COUNTA(GA$1:GA2)>1",
+    "=GB2>S1!B2", '=S1!C2="x"',
+)  # fmt: skip
+_DB_SHEET_COLUMNS = ("JF", "JG", "JH", "JI", "JJ", "JK", "JL")
+_DB_COMPUTED.update({
+    "S1!A1": 5.0,
+    **{f"S1!A{k}": 0.0 for k in range(2, 15)},
+    "S1!B2": 100.0,
+    **{f"S1!B{k}": 0.0 for k in range(3, 15)},
+    "S1!C5": "x",
+    **{f"{c}1": "Calc" for c in _DB_SHEET_COLUMNS},
+    **{f"{c}2": FormulaInput(f) for c, f in zip(_DB_SHEET_COLUMNS, _DB_SHEET_FORMULAS,
+                                                 strict=True)},
+})  # fmt: skip
+
+
+def _database_computed() -> list[Case]:
+    ranges = [f"{c}1:{c}2" for c in _DB_COMPUTED_COLUMNS] + ["IF1:IG2", "IH1:II2", "IJ1:IJ3"]
+    ranges += [f"{c}1:{c}2" for c in _DB_BOUND_COLUMNS] + ["JC1:JD2"]
+    ranges += [f"{c}1:{c}2" for c in _DB_SHEET_COLUMNS]
+    functions = (("DSUM", "V"), ("DCOUNTA", "K"), ("DGET", "V"))
+    return [
+        Case(f"{fn.lower()}_computed", f'{fn}($GA$1:$GB$14,"{field}",{r})')
+        for r in ranges
         for fn, field in functions
     ]
 
@@ -6821,7 +6949,9 @@ SUITES = {
     "combin_limit": Suite(combin_limit),
     "cum_large": Suite(cum_large),
     "empty_args": Suite(empty_args, fixed=_EMPTY_TABLE),
-    "database_family": Suite(database_family, fixed={**MISC_TABLE, **_DB_EXTRA, **_DB_NUMBER_TEXT}),
+    "database_family": Suite(
+        database_family, fixed={**MISC_TABLE, **_DB_EXTRA, **_DB_NUMBER_TEXT, **_DB_COMPUTED}
+    ),
     "engineering_family": Suite(engineering_family),
     "statistics_family": Suite(statistics_family, fixed=_STATS_FAMILY_TABLE),
     "finance_family": Suite(finance_family, fixed=_FINANCE_FAMILY_TABLE),

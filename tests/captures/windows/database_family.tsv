@@ -6,6 +6,14 @@
 #   e: error)
 # header (the job's result, copied whole):
 #   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
 #    "environment": {
 #     "audit": false,
 #     "checks": {
@@ -304,13 +312,13 @@
 #    "format": 1,
 #    "inputs": {
 #     "database_family.xlsx": {
-#      "bytes": 20263,
-#      "sha256": "27c1d67e53a128e296a31c8eec9d1a26f61b6b46e8881ea1f0369161ba5bca57"
+#      "bytes": 23232,
+#      "sha256": "a3d889991e7fdc41bef7800239501d70e61a65a58cd5aae4ec7e80bf4aa20be7"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261129-115436-database-family",
-#    "manifest_sha256": "90343d2e1682de490659f23d7b84d254dd5e5e640599b1d89316eccb7950185d",
-#    "runner_version": "0.1.40"
+#    "job_id": "xlrecalc-20261208-091403-database-family-4",
+#    "manifest_sha256": "0c7252ba62ab5eb14dbdb444f43cb28e878985b664b4ab1d6bedefb2d429e88e",
+#    "runner_version": "0.1.91"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
 database_family	dcounta	1	DCOUNTA(DP1:DS7,"Score",DU1:DU2)	()	n	3.0
@@ -871,20 +879,20 @@ database_family	dcount	555	DCOUNT(FA1:FC1048576,3,FE:FE)	()	n	1.0
 database_family	dcount	556	DCOUNT(FA1:FC7,,FD1:FD2)	()	n	1.0
 database_family	dcount	557	DCOUNT(FA:FC,,FD1:FD2)	()	n	1.0
 database_family	dcount	558	DCOUNT(FA1:FC7,,FE1:FE2)	()	n	5.0
-database_family	dcount	559	DCOUNT(FA:FC,,FE1:FE2)	()	n	1720.0
+database_family	dcount	559	DCOUNT(FA:FC,,FE1:FE2)	()	n	1876.0
 database_family	dcount	560	DCOUNT(FA1:FC7,,FF1:FF2)	()	n	0.0
 database_family	dcount	561	DCOUNT(FA:FC,,FF1:FF2)	()	n	0.0
 database_family	dcount	562	DCOUNT(FA1:FC7,,FG1:FG2)	()	n	6.0
-database_family	dcount	563	DCOUNT(FA:FC,,FG1:FG2)	()	n	1721.0
+database_family	dcount	563	DCOUNT(FA:FC,,FG1:FG2)	()	n	1877.0
 database_family	dcount	564	DCOUNT(FA1:FC7,,FH1:FH2)	()	n	3.0
 database_family	dcount	565	DCOUNT(FA:FC,,FH1:FH2)	()	n	3.0
 database_family	dcount	566	DCOUNT(FA1:FC7,,FI1:FJ3)	()	n	3.0
 database_family	dcount	567	DCOUNT(FA:FC,,FI1:FJ3)	()	n	3.0
 database_family	dcount	568	DCOUNT(FA1:FC7,,FK1:FK2)	()	n	1.0
 database_family	dcount	569	DCOUNT(FA:FC,,FK1:FK2)	()	n	1.0
-database_family	dcount	570	DCOUNT(FA:FC,,FD:FD)	()	n	1721.0
-database_family	dcount	571	DCOUNT(FA:FC,,FG:FG)	()	n	1721.0
-database_family	dcount	572	DCOUNT(FA1:FC1048576,,FE:FE)	()	n	1721.0
+database_family	dcount	570	DCOUNT(FA:FC,,FD:FD)	()	n	1877.0
+database_family	dcount	571	DCOUNT(FA:FC,,FG:FG)	()	n	1877.0
+database_family	dcount	572	DCOUNT(FA1:FC1048576,,FE:FE)	()	n	1877.0
 database_family	dmax	573	DMAX(FA1:FC7,"Num",FD1:FD2)	()	n	2.0
 database_family	dmax	574	DMAX(FA:FC,"Num",FD1:FD2)	()	n	2.0
 database_family	dmax	575	DMAX(FA1:FC7,"Num",FE1:FE2)	()	n	8.0
@@ -1177,20 +1185,20 @@ database_family	dcounta	861	DCOUNTA(FA1:FC1048576,3,FE:FE)	()	n	5.0
 database_family	dcounta	862	DCOUNTA(FA1:FC7,,FD1:FD2)	()	n	1.0
 database_family	dcounta	863	DCOUNTA(FA:FC,,FD1:FD2)	()	n	1.0
 database_family	dcounta	864	DCOUNTA(FA1:FC7,,FE1:FE2)	()	n	5.0
-database_family	dcounta	865	DCOUNTA(FA:FC,,FE1:FE2)	()	n	1720.0
+database_family	dcounta	865	DCOUNTA(FA:FC,,FE1:FE2)	()	n	1876.0
 database_family	dcounta	866	DCOUNTA(FA1:FC7,,FF1:FF2)	()	n	0.0
 database_family	dcounta	867	DCOUNTA(FA:FC,,FF1:FF2)	()	n	0.0
 database_family	dcounta	868	DCOUNTA(FA1:FC7,,FG1:FG2)	()	n	6.0
-database_family	dcounta	869	DCOUNTA(FA:FC,,FG1:FG2)	()	n	1721.0
+database_family	dcounta	869	DCOUNTA(FA:FC,,FG1:FG2)	()	n	1877.0
 database_family	dcounta	870	DCOUNTA(FA1:FC7,,FH1:FH2)	()	n	3.0
 database_family	dcounta	871	DCOUNTA(FA:FC,,FH1:FH2)	()	n	3.0
 database_family	dcounta	872	DCOUNTA(FA1:FC7,,FI1:FJ3)	()	n	3.0
 database_family	dcounta	873	DCOUNTA(FA:FC,,FI1:FJ3)	()	n	3.0
 database_family	dcounta	874	DCOUNTA(FA1:FC7,,FK1:FK2)	()	n	1.0
 database_family	dcounta	875	DCOUNTA(FA:FC,,FK1:FK2)	()	n	1.0
-database_family	dcounta	876	DCOUNTA(FA:FC,,FD:FD)	()	n	1721.0
-database_family	dcounta	877	DCOUNTA(FA:FC,,FG:FG)	()	n	1721.0
-database_family	dcounta	878	DCOUNTA(FA1:FC1048576,,FE:FE)	()	n	1721.0
+database_family	dcounta	876	DCOUNTA(FA:FC,,FD:FD)	()	n	1877.0
+database_family	dcounta	877	DCOUNTA(FA:FC,,FG:FG)	()	n	1877.0
+database_family	dcounta	878	DCOUNTA(FA1:FC1048576,,FE:FE)	()	n	1877.0
 database_family	dget	879	DGET(FA1:FC7,"Num",FD1:FD2)	()	n	2.0
 database_family	dget	880	DGET(FA:FC,"Num",FD1:FD2)	()	n	2.0
 database_family	dget	881	DGET(FA1:FC7,"Num",FE1:FE2)	()	e	#NUM!
@@ -2035,3 +2043,159 @@ database_family	dmax_number_text	1719	DMAX($GA$1:$GB$14,"V",GS1:GS2)	()	n	4096.0
 database_family	dmin_number_text	1720	DMIN($GA$1:$GB$14,"V",GS1:GS2)	()	n	128.0
 database_family	daverage_number_text	1721	DAVERAGE($GA$1:$GB$14,"V",GS1:GS2)	()	n	1344.0
 database_family	dget_number_text	1722	DGET($GA$1:$GB$14,"V",GS1:GS2)	()	e	#NUM!
+database_family	dsum_computed	1723	DSUM($GA$1:$GB$14,"V",HF1:HF2)	()	n	8184.0
+database_family	dcounta_computed	1724	DCOUNTA($GA$1:$GB$14,"K",HF1:HF2)	()	n	10.0
+database_family	dget_computed	1725	DGET($GA$1:$GB$14,"V",HF1:HF2)	()	e	#NUM!
+database_family	dsum_computed	1726	DSUM($GA$1:$GB$14,"V",HG1:HG2)	()	n	0.0
+database_family	dcounta_computed	1727	DCOUNTA($GA$1:$GB$14,"K",HG1:HG2)	()	n	0.0
+database_family	dget_computed	1728	DGET($GA$1:$GB$14,"V",HG1:HG2)	()	e	#VALUE!
+database_family	dsum_computed	1729	DSUM($GA$1:$GB$14,"V",HH1:HH2)	()	n	0.0
+database_family	dcounta_computed	1730	DCOUNTA($GA$1:$GB$14,"K",HH1:HH2)	()	n	0.0
+database_family	dget_computed	1731	DGET($GA$1:$GB$14,"V",HH1:HH2)	()	e	#VALUE!
+database_family	dsum_computed	1732	DSUM($GA$1:$GB$14,"V",HI1:HI2)	()	n	8184.0
+database_family	dcounta_computed	1733	DCOUNTA($GA$1:$GB$14,"K",HI1:HI2)	()	n	10.0
+database_family	dget_computed	1734	DGET($GA$1:$GB$14,"V",HI1:HI2)	()	e	#NUM!
+database_family	dsum_computed	1735	DSUM($GA$1:$GB$14,"V",HJ1:HJ2)	()	n	0.0
+database_family	dcounta_computed	1736	DCOUNTA($GA$1:$GB$14,"K",HJ1:HJ2)	()	n	0.0
+database_family	dget_computed	1737	DGET($GA$1:$GB$14,"V",HJ1:HJ2)	()	e	#VALUE!
+database_family	dsum_computed	1738	DSUM($GA$1:$GB$14,"V",HK1:HK2)	()	n	0.0
+database_family	dcounta_computed	1739	DCOUNTA($GA$1:$GB$14,"K",HK1:HK2)	()	n	0.0
+database_family	dget_computed	1740	DGET($GA$1:$GB$14,"V",HK1:HK2)	()	e	#VALUE!
+database_family	dsum_computed	1741	DSUM($GA$1:$GB$14,"V",HL1:HL2)	()	n	0.0
+database_family	dcounta_computed	1742	DCOUNTA($GA$1:$GB$14,"K",HL1:HL2)	()	n	0.0
+database_family	dget_computed	1743	DGET($GA$1:$GB$14,"V",HL1:HL2)	()	e	#VALUE!
+database_family	dsum_computed	1744	DSUM($GA$1:$GB$14,"V",HM1:HM2)	()	n	0.0
+database_family	dcounta_computed	1745	DCOUNTA($GA$1:$GB$14,"K",HM1:HM2)	()	n	0.0
+database_family	dget_computed	1746	DGET($GA$1:$GB$14,"V",HM1:HM2)	()	e	#VALUE!
+database_family	dsum_computed	1747	DSUM($GA$1:$GB$14,"V",HN1:HN2)	()	n	0.0
+database_family	dcounta_computed	1748	DCOUNTA($GA$1:$GB$14,"K",HN1:HN2)	()	n	0.0
+database_family	dget_computed	1749	DGET($GA$1:$GB$14,"V",HN1:HN2)	()	e	#VALUE!
+database_family	dsum_computed	1750	DSUM($GA$1:$GB$14,"V",HO1:HO2)	()	n	8184.0
+database_family	dcounta_computed	1751	DCOUNTA($GA$1:$GB$14,"K",HO1:HO2)	()	n	10.0
+database_family	dget_computed	1752	DGET($GA$1:$GB$14,"V",HO1:HO2)	()	e	#NUM!
+database_family	dsum_computed	1753	DSUM($GA$1:$GB$14,"V",HP1:HP2)	()	n	8184.0
+database_family	dcounta_computed	1754	DCOUNTA($GA$1:$GB$14,"K",HP1:HP2)	()	n	10.0
+database_family	dget_computed	1755	DGET($GA$1:$GB$14,"V",HP1:HP2)	()	e	#NUM!
+database_family	dsum_computed	1756	DSUM($GA$1:$GB$14,"V",HQ1:HQ2)	()	n	0.0
+database_family	dcounta_computed	1757	DCOUNTA($GA$1:$GB$14,"K",HQ1:HQ2)	()	n	0.0
+database_family	dget_computed	1758	DGET($GA$1:$GB$14,"V",HQ1:HQ2)	()	e	#VALUE!
+database_family	dsum_computed	1759	DSUM($GA$1:$GB$14,"V",HR1:HR2)	()	n	8191.0
+database_family	dcounta_computed	1760	DCOUNTA($GA$1:$GB$14,"K",HR1:HR2)	()	n	13.0
+database_family	dget_computed	1761	DGET($GA$1:$GB$14,"V",HR1:HR2)	()	e	#NUM!
+database_family	dsum_computed	1762	DSUM($GA$1:$GB$14,"V",HS1:HS2)	()	n	8187.0
+database_family	dcounta_computed	1763	DCOUNTA($GA$1:$GB$14,"K",HS1:HS2)	()	n	12.0
+database_family	dget_computed	1764	DGET($GA$1:$GB$14,"V",HS1:HS2)	()	e	#NUM!
+database_family	dsum_computed	1765	DSUM($GA$1:$GB$14,"V",HT1:HT2)	()	n	3585.0
+database_family	dcounta_computed	1766	DCOUNTA($GA$1:$GB$14,"K",HT1:HT2)	()	n	4.0
+database_family	dget_computed	1767	DGET($GA$1:$GB$14,"V",HT1:HT2)	()	e	#NUM!
+database_family	dsum_computed	1768	DSUM($GA$1:$GB$14,"V",HU1:HU2)	()	n	8191.0
+database_family	dcounta_computed	1769	DCOUNTA($GA$1:$GB$14,"K",HU1:HU2)	()	n	13.0
+database_family	dget_computed	1770	DGET($GA$1:$GB$14,"V",HU1:HU2)	()	e	#NUM!
+database_family	dsum_computed	1771	DSUM($GA$1:$GB$14,"V",HV1:HV2)	()	n	8187.0
+database_family	dcounta_computed	1772	DCOUNTA($GA$1:$GB$14,"K",HV1:HV2)	()	n	12.0
+database_family	dget_computed	1773	DGET($GA$1:$GB$14,"V",HV1:HV2)	()	e	#NUM!
+database_family	dsum_computed	1774	DSUM($GA$1:$GB$14,"V",HW1:HW2)	()	n	8190.0
+database_family	dcounta_computed	1775	DCOUNTA($GA$1:$GB$14,"K",HW1:HW2)	()	n	12.0
+database_family	dget_computed	1776	DGET($GA$1:$GB$14,"V",HW1:HW2)	()	e	#NUM!
+database_family	dsum_computed	1777	DSUM($GA$1:$GB$14,"V",HX1:HX2)	()	n	8064.0
+database_family	dcounta_computed	1778	DCOUNTA($GA$1:$GB$14,"K",HX1:HX2)	()	n	6.0
+database_family	dget_computed	1779	DGET($GA$1:$GB$14,"V",HX1:HX2)	()	e	#NUM!
+database_family	dsum_computed	1780	DSUM($GA$1:$GB$14,"V",HY1:HY2)	()	n	0.0
+database_family	dcounta_computed	1781	DCOUNTA($GA$1:$GB$14,"K",HY1:HY2)	()	n	0.0
+database_family	dget_computed	1782	DGET($GA$1:$GB$14,"V",HY1:HY2)	()	e	#VALUE!
+database_family	dsum_computed	1783	DSUM($GA$1:$GB$14,"V",HZ1:HZ2)	()	n	8191.0
+database_family	dcounta_computed	1784	DCOUNTA($GA$1:$GB$14,"K",HZ1:HZ2)	()	n	13.0
+database_family	dget_computed	1785	DGET($GA$1:$GB$14,"V",HZ1:HZ2)	()	e	#NUM!
+database_family	dsum_computed	1786	DSUM($GA$1:$GB$14,"V",IA1:IA2)	()	n	0.0
+database_family	dcounta_computed	1787	DCOUNTA($GA$1:$GB$14,"K",IA1:IA2)	()	n	0.0
+database_family	dget_computed	1788	DGET($GA$1:$GB$14,"V",IA1:IA2)	()	e	#VALUE!
+database_family	dsum_computed	1789	DSUM($GA$1:$GB$14,"V",IB1:IB2)	()	n	0.0
+database_family	dcounta_computed	1790	DCOUNTA($GA$1:$GB$14,"K",IB1:IB2)	()	n	0.0
+database_family	dget_computed	1791	DGET($GA$1:$GB$14,"V",IB1:IB2)	()	e	#VALUE!
+database_family	dsum_computed	1792	DSUM($GA$1:$GB$14,"V",IC1:IC2)	()	n	3584.0
+database_family	dcounta_computed	1793	DCOUNTA($GA$1:$GB$14,"K",IC1:IC2)	()	n	3.0
+database_family	dget_computed	1794	DGET($GA$1:$GB$14,"V",IC1:IC2)	()	e	#NUM!
+database_family	dsum_computed	1795	DSUM($GA$1:$GB$14,"V",IF1:IG2)	()	n	8184.0
+database_family	dcounta_computed	1796	DCOUNTA($GA$1:$GB$14,"K",IF1:IG2)	()	n	10.0
+database_family	dget_computed	1797	DGET($GA$1:$GB$14,"V",IF1:IG2)	()	e	#NUM!
+database_family	dsum_computed	1798	DSUM($GA$1:$GB$14,"V",IH1:II2)	()	n	8184.0
+database_family	dcounta_computed	1799	DCOUNTA($GA$1:$GB$14,"K",IH1:II2)	()	n	10.0
+database_family	dget_computed	1800	DGET($GA$1:$GB$14,"V",IH1:II2)	()	e	#NUM!
+database_family	dsum_computed	1801	DSUM($GA$1:$GB$14,"V",IJ1:IJ3)	()	n	8187.0
+database_family	dcounta_computed	1802	DCOUNTA($GA$1:$GB$14,"K",IJ1:IJ3)	()	n	12.0
+database_family	dget_computed	1803	DGET($GA$1:$GB$14,"V",IJ1:IJ3)	()	e	#NUM!
+database_family	dsum_computed	1804	DSUM($GA$1:$GB$14,"V",IK1:IK2)	()	n	0.0
+database_family	dcounta_computed	1805	DCOUNTA($GA$1:$GB$14,"K",IK1:IK2)	()	n	0.0
+database_family	dget_computed	1806	DGET($GA$1:$GB$14,"V",IK1:IK2)	()	e	#VALUE!
+database_family	dsum_computed	1807	DSUM($GA$1:$GB$14,"V",IL1:IL2)	()	n	4092.0
+database_family	dcounta_computed	1808	DCOUNTA($GA$1:$GB$14,"K",IL1:IL2)	()	n	10.0
+database_family	dget_computed	1809	DGET($GA$1:$GB$14,"V",IL1:IL2)	()	e	#NUM!
+database_family	dsum_computed	1810	DSUM($GA$1:$GB$14,"V",IM1:IM2)	()	n	8190.0
+database_family	dcounta_computed	1811	DCOUNTA($GA$1:$GB$14,"K",IM1:IM2)	()	n	12.0
+database_family	dget_computed	1812	DGET($GA$1:$GB$14,"V",IM1:IM2)	()	e	#NUM!
+database_family	dsum_computed	1813	DSUM($GA$1:$GB$14,"V",IN1:IN2)	()	n	8184.0
+database_family	dcounta_computed	1814	DCOUNTA($GA$1:$GB$14,"K",IN1:IN2)	()	n	10.0
+database_family	dget_computed	1815	DGET($GA$1:$GB$14,"V",IN1:IN2)	()	e	#NUM!
+database_family	dsum_computed	1816	DSUM($GA$1:$GB$14,"V",IO1:IO2)	()	n	0.0
+database_family	dcounta_computed	1817	DCOUNTA($GA$1:$GB$14,"K",IO1:IO2)	()	n	0.0
+database_family	dget_computed	1818	DGET($GA$1:$GB$14,"V",IO1:IO2)	()	e	#VALUE!
+database_family	dsum_computed	1819	DSUM($GA$1:$GB$14,"V",IP1:IP2)	()	n	0.0
+database_family	dcounta_computed	1820	DCOUNTA($GA$1:$GB$14,"K",IP1:IP2)	()	n	0.0
+database_family	dget_computed	1821	DGET($GA$1:$GB$14,"V",IP1:IP2)	()	e	#VALUE!
+database_family	dsum_computed	1822	DSUM($GA$1:$GB$14,"V",IQ1:IQ2)	()	n	8191.0
+database_family	dcounta_computed	1823	DCOUNTA($GA$1:$GB$14,"K",IQ1:IQ2)	()	n	13.0
+database_family	dget_computed	1824	DGET($GA$1:$GB$14,"V",IQ1:IQ2)	()	e	#NUM!
+database_family	dsum_computed	1825	DSUM($GA$1:$GB$14,"V",IR1:IR2)	()	n	15.0
+database_family	dcounta_computed	1826	DCOUNTA($GA$1:$GB$14,"K",IR1:IR2)	()	n	4.0
+database_family	dget_computed	1827	DGET($GA$1:$GB$14,"V",IR1:IR2)	()	e	#NUM!
+database_family	dsum_computed	1828	DSUM($GA$1:$GB$14,"V",IS1:IS2)	()	n	8184.0
+database_family	dcounta_computed	1829	DCOUNTA($GA$1:$GB$14,"K",IS1:IS2)	()	n	10.0
+database_family	dget_computed	1830	DGET($GA$1:$GB$14,"V",IS1:IS2)	()	e	#NUM!
+database_family	dsum_computed	1831	DSUM($GA$1:$GB$14,"V",IT1:IT2)	()	n	8191.0
+database_family	dcounta_computed	1832	DCOUNTA($GA$1:$GB$14,"K",IT1:IT2)	()	n	13.0
+database_family	dget_computed	1833	DGET($GA$1:$GB$14,"V",IT1:IT2)	()	e	#NUM!
+database_family	dsum_computed	1834	DSUM($GA$1:$GB$14,"V",IU1:IU2)	()	n	8191.0
+database_family	dcounta_computed	1835	DCOUNTA($GA$1:$GB$14,"K",IU1:IU2)	()	n	13.0
+database_family	dget_computed	1836	DGET($GA$1:$GB$14,"V",IU1:IU2)	()	e	#NUM!
+database_family	dsum_computed	1837	DSUM($GA$1:$GB$14,"V",IV1:IV2)	()	n	8191.0
+database_family	dcounta_computed	1838	DCOUNTA($GA$1:$GB$14,"K",IV1:IV2)	()	n	13.0
+database_family	dget_computed	1839	DGET($GA$1:$GB$14,"V",IV1:IV2)	()	e	#NUM!
+database_family	dsum_computed	1840	DSUM($GA$1:$GB$14,"V",IW1:IW2)	()	n	0.0
+database_family	dcounta_computed	1841	DCOUNTA($GA$1:$GB$14,"K",IW1:IW2)	()	n	0.0
+database_family	dget_computed	1842	DGET($GA$1:$GB$14,"V",IW1:IW2)	()	e	#VALUE!
+database_family	dsum_computed	1843	DSUM($GA$1:$GB$14,"V",IX1:IX2)	()	n	0.0
+database_family	dcounta_computed	1844	DCOUNTA($GA$1:$GB$14,"K",IX1:IX2)	()	n	0.0
+database_family	dget_computed	1845	DGET($GA$1:$GB$14,"V",IX1:IX2)	()	e	#VALUE!
+database_family	dsum_computed	1846	DSUM($GA$1:$GB$14,"V",IY1:IY2)	()	n	8191.0
+database_family	dcounta_computed	1847	DCOUNTA($GA$1:$GB$14,"K",IY1:IY2)	()	n	13.0
+database_family	dget_computed	1848	DGET($GA$1:$GB$14,"V",IY1:IY2)	()	e	#NUM!
+database_family	dsum_computed	1849	DSUM($GA$1:$GB$14,"V",IZ1:IZ2)	()	n	8191.0
+database_family	dcounta_computed	1850	DCOUNTA($GA$1:$GB$14,"K",IZ1:IZ2)	()	n	13.0
+database_family	dget_computed	1851	DGET($GA$1:$GB$14,"V",IZ1:IZ2)	()	e	#NUM!
+database_family	dsum_computed	1852	DSUM($GA$1:$GB$14,"V",JA1:JA2)	()	n	7.0
+database_family	dcounta_computed	1853	DCOUNTA($GA$1:$GB$14,"K",JA1:JA2)	()	n	3.0
+database_family	dget_computed	1854	DGET($GA$1:$GB$14,"V",JA1:JA2)	()	e	#NUM!
+database_family	dsum_computed	1855	DSUM($GA$1:$GB$14,"V",JC1:JD2)	()	n	0.0
+database_family	dcounta_computed	1856	DCOUNTA($GA$1:$GB$14,"K",JC1:JD2)	()	n	0.0
+database_family	dget_computed	1857	DGET($GA$1:$GB$14,"V",JC1:JD2)	()	e	#VALUE!
+database_family	dsum_computed	1858	DSUM($GA$1:$GB$14,"V",JF1:JF2)	()	n	8184.0
+database_family	dcounta_computed	1859	DCOUNTA($GA$1:$GB$14,"K",JF1:JF2)	()	n	10.0
+database_family	dget_computed	1860	DGET($GA$1:$GB$14,"V",JF1:JF2)	()	e	#NUM!
+database_family	dsum_computed	1861	DSUM($GA$1:$GB$14,"V",JG1:JG2)	()	n	8191.0
+database_family	dcounta_computed	1862	DCOUNTA($GA$1:$GB$14,"K",JG1:JG2)	()	n	13.0
+database_family	dget_computed	1863	DGET($GA$1:$GB$14,"V",JG1:JG2)	()	e	#NUM!
+database_family	dsum_computed	1864	DSUM($GA$1:$GB$14,"V",JH1:JH2)	()	n	8190.0
+database_family	dcounta_computed	1865	DCOUNTA($GA$1:$GB$14,"K",JH1:JH2)	()	n	12.0
+database_family	dget_computed	1866	DGET($GA$1:$GB$14,"V",JH1:JH2)	()	e	#NUM!
+database_family	dsum_computed	1867	DSUM($GA$1:$GB$14,"V",JI1:JI2)	()	n	8191.0
+database_family	dcounta_computed	1868	DCOUNTA($GA$1:$GB$14,"K",JI1:JI2)	()	n	13.0
+database_family	dget_computed	1869	DGET($GA$1:$GB$14,"V",JI1:JI2)	()	e	#NUM!
+database_family	dsum_computed	1870	DSUM($GA$1:$GB$14,"V",JJ1:JJ2)	()	n	8190.0
+database_family	dcounta_computed	1871	DCOUNTA($GA$1:$GB$14,"K",JJ1:JJ2)	()	n	12.0
+database_family	dget_computed	1872	DGET($GA$1:$GB$14,"V",JJ1:JJ2)	()	e	#NUM!
+database_family	dsum_computed	1873	DSUM($GA$1:$GB$14,"V",JK1:JK2)	()	n	8064.0
+database_family	dcounta_computed	1874	DCOUNTA($GA$1:$GB$14,"K",JK1:JK2)	()	n	6.0
+database_family	dget_computed	1875	DGET($GA$1:$GB$14,"V",JK1:JK2)	()	e	#NUM!
+database_family	dsum_computed	1876	DSUM($GA$1:$GB$14,"V",JL1:JL2)	()	n	0.0
+database_family	dcounta_computed	1877	DCOUNTA($GA$1:$GB$14,"K",JL1:JL2)	()	n	0.0
+database_family	dget_computed	1878	DGET($GA$1:$GB$14,"V",JL1:JL2)	()	e	#VALUE!

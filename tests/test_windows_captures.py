@@ -42,6 +42,7 @@ def test_there_is_a_windows_capture() -> None:
         "bonds_more.tsv",
         "cancellation.tsv",
         "cell_format.tsv",
+        "cell_width.tsv",
         "cf_cfvo.tsv",
         "cf_duplicates.tsv",
         "cf_rule_types.tsv",
@@ -83,6 +84,7 @@ def test_there_is_a_windows_capture() -> None:
         "formula_bar.tsv",
         "formula_bar_ranges.tsv",
         "formulatext_at.tsv",
+        "formulatext_names.tsv",
         "function_names.tsv",
         "functions.tsv",
         "info_family.tsv",
@@ -188,6 +190,10 @@ TWO_PHASE = {
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's formulas",
+    "cell_width": "its job is written by capture/cell_width_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's books and formulas",
+    "formulatext_names": "its job is written by capture/formulatext_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books, variants and cells",
@@ -312,6 +318,18 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [(r[0], r[1], r[2]) for r in rows] == formulas()
         return
+    if path.stem == "cell_width":  # a probe's: each book's formula cells
+        from capture.cell_width_probe import BOOKS
+        from capture.cell_width_probe import formulas as width_formulas
+
+        want = [(b, c, f) for b in BOOKS for c, f in width_formulas()]
+        assert [(r[0], r[1], r[2]) for r in rows] == want
+        return
+    if path.stem == "formulatext_names":  # a probe's: each formula, in order
+        from capture.formulatext_probe import FORMULAS
+
+        assert [ast.literal_eval(r[1]) for r in rows] == FORMULAS
+        return
     if path.stem == "precision":  # a probe's: each book, variant and cell
         from capture.precision_probe import BOOKS, COLUMNS, ROWS, VARIANTS
 
@@ -371,6 +389,8 @@ COMPARED_ELSEWHERE = {
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
+    "cell_width": "tests/test_cell_width.py, on both platforms",
+    "formulatext_names": "tests/test_formulatext_names.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

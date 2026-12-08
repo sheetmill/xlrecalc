@@ -246,7 +246,7 @@ values rule follows:
   Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
   functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
   (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
-- **Evidence**: 126,459 formulas computed by Excel and compared with xlrecalc's results: 125,602
+- **Evidence**: 126,615 formulas computed by Excel and compared with xlrecalc's results: 125,758
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,
   `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
@@ -279,9 +279,9 @@ values rule follows:
   reading one; a structured reference without its table's name outside every table; a regular-expression search whose estimated worst
   case passes Excel's match limit (Excel gives `#VALUE!` past about 1,000,000 PCRE2 steps; the
   estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not
-  decide (a date format with a locale tag, a formula's prefix, a width under a default font other
-  than Calibri 11); a computed criterion in the database functions that reads a cell outside the
-  database and criteria ranges or gives no logical; inserting or deleting rows and columns in a
+  decide (a date format with a locale tag, a formula's prefix, a width under a Normal font xlformat
+  does not measure); a computed criterion in the database functions that calls a defined name;
+  inserting or deleting rows and columns in a
   loaded workbook (`xlrecalc.structure` makes such edits, and tables' conversions and renames, on a
   workbook's parts, for a program that writes the parts itself). A formula xlrecalc cannot
   compute keeps the value the file holds, or is written with none

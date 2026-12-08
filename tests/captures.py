@@ -59,14 +59,17 @@ class Suite:
         tree = ast.parse(text, mode="eval").body
         assert isinstance(tree, ast.Dict)
         return {
-            ast.literal_eval(k): _literal(v)  # type: ignore[arg-type, misc]
+            ast.literal_eval(k): _literal(v, formulas=True)  # type: ignore[arg-type, misc]
             for k, v in zip(tree.keys, tree.values, strict=True)
         }
 
 
-def _literal(node: ast.expr) -> Value:
+def _literal(node: ast.expr, *, formulas: bool = False) -> Value:
     """An input or expected value: Python literals, ``ErrorValue(...)`` (``ErrorValue('#N/A')``,
     ``ErrorValue('#CALC!', 15)``), ``ErrorValue.NA`` and the other constants, ``FormulaInput(...)``.
+
+    A text written as a formula (``FormulaInput('="x"')``) is the text, but among ``formulas``
+    (a suite's fixed cells) the formula.
     """
     if (
         isinstance(node, ast.Attribute)
@@ -82,7 +85,12 @@ def _literal(node: ast.expr) -> Value:
             return ErrorValue(arg, *(ast.literal_eval(a) for a in node.args[1:]))
         if node.func.id == "FormulaInput" and arg == EMPTY_TEXT:
             return ""
-        if node.func.id == "FormulaInput" and arg.startswith('="') and arg.endswith('"'):
+        if (
+            node.func.id == "FormulaInput"
+            and not formulas  # a fixed cell keeps its formula: a criterion reads it as one
+            and arg.startswith('="')
+            and arg.endswith('"')
+        ):
             return arg[2:-1].replace('""', '"')
         if node.func.id == "FormulaInput":
             return Formula(arg)
