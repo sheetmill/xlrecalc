@@ -115,9 +115,10 @@ def test_a_union_is_computed_where_a_capture_shows_excel_reading_one() -> None:
     values = {"A1": 1.0, "A2": 2.0, "C1": 10.0}
     assert evaluate("=SUM((A1,A2,C1))", values) == 13.0
     assert evaluate("=INDEX((A1:A2,C1),1,1,2)", values) == 10.0
-    f = Formula.parse('=CELL("address",(A1,A2))')
+    assert evaluate('=CELL("address",(A1:A2,C1))', values) == "$A$1,$C$1"  # union_spills
+    f = Formula.parse('=AVERAGEIFS((A1,A2),A1:A2,">0")')  # no capture gives AVERAGEIFS one
     assert f.unsupported == frozenset()  # found while evaluating, as for LINEST
-    with pytest.raises(UnsupportedError, match=re.escape("a union of ranges in CELL")):
+    with pytest.raises(UnsupportedError, match=re.escape("a union of ranges in AVERAGEIFS")):
         f.evaluate(values)
 
 

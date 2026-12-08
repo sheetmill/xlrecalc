@@ -6956,6 +6956,34 @@ def union_args() -> list[Case]:
     return list(dict.fromkeys(cases))
 
 
+_CELL_TYPES = (
+    "address", "col", "row", "contents", "type", "width", "prefix", "protect", "format", "color",
+    "parentheses",
+)  # fmt: skip
+
+
+def union_spills() -> list[Case]:
+    """The results ``union_args`` holds only the first cell of, read whole: each one's rows,
+    columns and the cells of its first four rows and three columns, and ``CELL`` of the union
+    with each type but ``filename`` (the machine's folder)."""
+    exprs = [
+        ("hstack", f"_xlfn.HSTACK({_UNION})"),
+        ("vstack", f"_xlfn.VSTACK({_UNION})"),
+        ("tocol", f"_xlfn.TOCOL({_UNION})"),
+        ("tocol", f"_xlfn.TOCOL({_UNION},1,TRUE)"),
+        ("torow", f"_xlfn.TOROW({_UNION})"),
+        ("torow", f"_xlfn.TOROW({_UNION},1,TRUE)"),
+        ("frequency", f"FREQUENCY({_UNION},$AA$1:$AA$4)"),
+        ("frequency", f"FREQUENCY($AA$1:$AA$4,{_UNION})"),
+    ]
+    cases = []
+    for tag, x in exprs:
+        cases += [Case(tag, f"ROWS({x})"), Case(tag, f"COLUMNS({x})")]
+        cases += [Case(tag, f"INDEX({x},{r},{c})") for r in range(1, 5) for c in range(1, 4)]
+    cases += [Case("cell", f'CELL("{kind}",{_UNION})') for kind in _CELL_TYPES]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -7033,4 +7061,5 @@ SUITES = {
     "info_types": Suite(info_types),
     "euroconvert_family": Suite(euroconvert_family),
     "union_args": Suite(union_args, fixed=_EMPTY_TABLE),
+    "union_spills": Suite(union_spills, fixed=_EMPTY_TABLE),
 }

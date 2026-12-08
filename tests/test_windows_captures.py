@@ -144,6 +144,7 @@ def test_there_is_a_windows_capture() -> None:
         "ties_tiny.tsv",
         "typed_completion.tsv",
         "union_args.tsv",
+        "union_spills.tsv",
         "unions.tsv",
         "unqualified.tsv",
         "whole_columns.tsv",

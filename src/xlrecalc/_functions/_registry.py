@@ -60,6 +60,7 @@ from xlrecalc._arrays import NotImplementedFormError, Padded, broadcast, is_arra
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
 from xlrecalc._formula import MISSING
 from xlrecalc._formula._codegen import kind_at
+from xlrecalc._report import column_letters
 from xlrecalc._values import Areas, ErrorValue, Lambda, Ref
 
 __all__ = ["REGISTRY", "SPECS", "Spec", "function"]
@@ -255,16 +256,17 @@ def _given_lambda(name: str, kinds: tuple[str, ...], cycle: int, args: tuple[Any
     return None
 
 
-# What each function does with a reference of several areas (captures three_d, unions and
-# union_args, both platforms), one table for a 3-D reference and one for a union: "expand", read
-# each area as an argument of its own (the lists of values); "stack", read the cells of every
-# area as one array (an argument that takes one range); "pass", take the areas as they are (IF
-# and CHOOSE return their branch; RANK reads every area); "first", read the first area's first
-# cell (N, T, FORMULATEXT of a union); "index", pick the area INDEX's area number names; "value",
-# read the union as the value it is, #VALUE! (a pad or fallback the result may not use); or the
-# result whatever the areas hold. A ``_ByArg`` gives the rule by the position of the argument
-# the areas are given at. A function or position not in the table of its form was not captured
-# with it: its cell is reported as not computed.
+# What each function does with a reference of several areas (captures three_d, unions, union_args
+# and union_spills, both platforms), one table for a 3-D reference and one for a union: "expand",
+# read each area as an argument of its own (the lists of values); "stack", read the cells of every
+# area as one array (an argument that takes one range); "pass", take the areas as they are (IF and
+# CHOOSE return their branch; RANK reads every area); "first", read the first area's first cell (N,
+# T, FORMULATEXT of a union); "cell", CELL's: the first area's first cell, but for "address" that
+# cell's then each other area's; "index", pick the area INDEX's area number names; "value", read the
+# union as the value it is, #VALUE! (a pad or fallback the result may not use); or the result
+# whatever the areas hold. A ``_ByArg`` gives the rule by the position of the argument the areas are
+# given at. A function or position not in the table of its form was not captured with it: its cell
+# is reported as not computed.
 class _ByArg(NamedTuple):
     """A rule of ``_UNION_AREAS`` by the position of the argument given the areas."""
 
@@ -370,7 +372,11 @@ _UNION_AREAS: dict[str, Any] = {
     "_XLFN.EXPAND": _ByArg({3: "value"}, VALUE),
     "_XLFN.TEXTSPLIT": _ByArg({5: "value"}, VALUE),
     **dict.fromkeys(("_XLFN.WRAPCOLS", "_XLFN.WRAPROWS"), _ByArg({2: "value"}, VALUE)),
-    **dict.fromkeys(("_XLFN.TOCOL", "_XLFN.TOROW"), _ByArg({0: None}, VALUE)),
+    **dict.fromkeys(("_XLFN.TOCOL", "_XLFN.TOROW"), _ByArg({0: "stack"}, VALUE)),
+    # capture union_spills: the whole results union_args holds the first cell of
+    **dict.fromkeys(("_XLFN.HSTACK", "_XLFN.VSTACK"), "expand"),
+    "FREQUENCY": "stack",
+    "CELL": "cell",
     "ISREF": True,
     "ISBLANK": False,
     # as the value #VALUE! (capture info_family)
@@ -410,6 +416,8 @@ def _with_areas(name: str, args: tuple[Any, ...], ctx: Context) -> tuple[Any, ..
         return tuple(VALUE if type(a) is Areas else a for a in args)
     if rule == "first":
         return tuple(_first_cell(a) if type(a) is Areas else a for a in args)
+    if rule == "cell":
+        return _cell_of_union(args, areas, ctx)
     if rule == "index":
         return _index_area(args, ctx)
     if callable(rule):
@@ -495,6 +503,32 @@ def _with_reference_array(
             values.append(tuple(out))
         return False, (*args[:i], tuple(values), *args[i + 1 :])
     return False, args
+
+
+def _cell_of_union(args: tuple[Any, ...], areas: Areas, ctx: Context) -> tuple[Any, ...] | str:
+    """``CELL``'s arguments given a union, or its address (capture union_spills).
+
+    The first area's first cell is read, but ``"address"`` gives that cell's address, then each
+    other area's (``$AA$1,$AA$4`` for ``($AA$1:$AA$2,$AA$4)``; ``$X$1,$Z$1:$Z$3`` for
+    ``(X1:X3,Z1:Z3)``, capture unions).
+
+    Raises:
+        NotImplementedFormError: The address of a union on another sheet (not captured).
+    """
+    if not (isinstance(args[0], str) and args[0].strip().lower() == "address"):
+        return tuple(_first_cell(a) if type(a) is Areas else a for a in args)
+    if areas.refs[0].sheet != getattr(ctx, "sheet", areas.refs[0].sheet):
+        raise NotImplementedFormError("the address of a union on another sheet in CELL")
+
+    def absolute(r: int, c: int) -> str:
+        return f"${column_letters(c + 1)}${r + 1}"
+
+    first = areas.refs[0]
+    parts = [absolute(first.r1, first.c1)]
+    for ref in areas.refs[1:]:
+        one = absolute(ref.r1, ref.c1)
+        parts.append(one if ref.is_cell() else f"{one}:{absolute(ref.r2, ref.c2)}")
+    return ",".join(parts)
 
 
 def _first_cell(areas: Areas) -> Ref:

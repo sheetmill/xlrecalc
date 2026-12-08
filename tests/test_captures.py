@@ -180,14 +180,9 @@ _REGEX_LIMIT = (
 _REGEX_LIMIT_CASES = (4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26,
                       27, 28, 29, 30, 31, 32, 34, 35, 40, 41, 42, 44, 45, 46, 69, 70, 71, 72, 73,
                       75, 76, 79, 80, 82, 83, 84, 85, 86, 87, 88)  # fmt: skip
-_UNION_CELL = (
-    "CELL given a union is not computed, and the cell is reported: two captured rows "
-    "($X$1,$Z$1:$Z$3, the address of (X1:X3,Z1:Z3); 1, the row of ($AA$1:$AA$2,$AA$4)) settle no "
-    "rule for its other types"
-)
-_UNION_ARRAY = (
-    "FREQUENCY, HSTACK, VSTACK, TOCOL and TOROW given a union are not computed, and the cell is "
-    "reported: each row holds only the first cell of the result, which settles no rule for the rest"
+_CELL_STYLES = (
+    "CELL's formatting kinds (width, prefix, protect, format, color, parentheses) read the cell's "
+    "style, which a capture laid out as an engine sheet has none of: the cell is reported"
 )
 _LAMBDA_ERROR_TYPE = (
     "ERROR.TYPE of a LAMBDA left uncalled: Excel gives #N/A, as for a value that is not an error, "
@@ -661,9 +656,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         ("math_integers", case): _MULTINOMIAL
         for case in (3783, 3785, 3787, 3789, 3791, 3793, 3795, 3797, 3803, 3805, 3807, 3809)
     },
-    ("unions", 66): _UNION_CELL,
-    ("union_args", 8): _UNION_CELL,
-    **{("union_args", case): _UNION_ARRAY for case in (61, 62, 195, 243, 246, 254)},
     **{
         ("regex_family", case): _REGEX_REPORTED
         for case in (51, 52, 65, 66, 77, 78, 79, 80, 89, 90, 91, 92, 93, 94)
@@ -876,6 +868,7 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("iterative", case): _ITER_NEAR_ZERO for case in _ITER_NEAR_ZERO_CASES},
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
     ("iterative", 184): _XIRR_NEGATIVE,
+    **{("union_spills", case): _CELL_STYLES for case in range(118, 124)},
     **{("iteration", case): _XIRR_ROOTS for case in range(647, 661)},
     **{("xirr_method", case): _XIRR_NEGATIVE for case in (198, 199, 201, 202)},
     **{("xirr_method", case): _XIRR_ROOTS for case in range(269, 273)},
@@ -1019,6 +1012,7 @@ SUITES = [
     "regex_limit",
     "info_types",
     "union_args",
+    "union_spills",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

@@ -1,0 +1,446 @@
+# suite: union_spills
+# generator: capture/suites.py:union_spills, capture/job.py
+# method: the job beside this file (union_spills.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "union_spills.xlsx": {
+#      "bytes": 6348,
+#      "sha256": "63f61fc04d9c89701f6e5f89004f39faae3e8cde5d5865e08227d3de66aa3dbc"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261208-123328-union-spills",
+#    "manifest_sha256": "b9ed9059f426308f1646bb7b04a94250c231d630c8dca81521fe777da4e4336d",
+#    "runner_version": "0.1.93"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+union_spills	hstack	1	ROWS(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)))	()	n	2.0
+union_spills	hstack	2	COLUMNS(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)))	()	n	2.0
+union_spills	hstack	3	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	hstack	4	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,2)	()	n	8.0
+union_spills	hstack	5	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	hstack	6	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	hstack	7	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#N/A
+union_spills	hstack	8	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	hstack	9	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,1)	()	e	#REF!
+union_spills	hstack	10	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	hstack	11	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	hstack	12	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	hstack	13	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	hstack	14	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	vstack	15	ROWS(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	vstack	16	COLUMNS(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	vstack	17	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	vstack	18	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	vstack	19	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	vstack	20	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	vstack	21	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	vstack	22	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	vstack	23	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,1)	()	n	8.0
+union_spills	vstack	24	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	vstack	25	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	vstack	26	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	vstack	27	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	vstack	28	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	tocol	29	ROWS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	tocol	30	COLUMNS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	tocol	31	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	tocol	32	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	tocol	33	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	tocol	34	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	tocol	35	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	tocol	36	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	tocol	37	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,1)	()	n	8.0
+union_spills	tocol	38	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	tocol	39	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	tocol	40	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	tocol	41	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	tocol	42	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	tocol	43	ROWS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	3.0
+union_spills	tocol	44	COLUMNS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	1.0
+union_spills	tocol	45	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,1)	()	n	1.0
+union_spills	tocol	46	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,2)	()	e	#REF!
+union_spills	tocol	47	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,3)	()	e	#REF!
+union_spills	tocol	48	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,1)	()	n	2.0
+union_spills	tocol	49	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,2)	()	e	#REF!
+union_spills	tocol	50	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,3)	()	e	#REF!
+union_spills	tocol	51	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,1)	()	n	8.0
+union_spills	tocol	52	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,2)	()	e	#REF!
+union_spills	tocol	53	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,3)	()	e	#REF!
+union_spills	tocol	54	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,1)	()	e	#REF!
+union_spills	tocol	55	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,2)	()	e	#REF!
+union_spills	tocol	56	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,3)	()	e	#REF!
+union_spills	torow	57	ROWS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	torow	58	COLUMNS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	torow	59	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	torow	60	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,2)	()	n	2.0
+union_spills	torow	61	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,3)	()	n	8.0
+union_spills	torow	62	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,1)	()	e	#REF!
+union_spills	torow	63	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	torow	64	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	torow	65	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,1)	()	e	#REF!
+union_spills	torow	66	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	torow	67	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	torow	68	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	torow	69	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	torow	70	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	torow	71	ROWS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	1.0
+union_spills	torow	72	COLUMNS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	3.0
+union_spills	torow	73	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,1)	()	n	1.0
+union_spills	torow	74	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,2)	()	n	2.0
+union_spills	torow	75	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,3)	()	n	8.0
+union_spills	torow	76	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,1)	()	e	#REF!
+union_spills	torow	77	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,2)	()	e	#REF!
+union_spills	torow	78	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,3)	()	e	#REF!
+union_spills	torow	79	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,1)	()	e	#REF!
+union_spills	torow	80	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,2)	()	e	#REF!
+union_spills	torow	81	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,3)	()	e	#REF!
+union_spills	torow	82	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,1)	()	e	#REF!
+union_spills	torow	83	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,2)	()	e	#REF!
+union_spills	torow	84	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,3)	()	e	#REF!
+union_spills	frequency	85	ROWS(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4))	()	n	5.0
+union_spills	frequency	86	COLUMNS(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4))	()	n	1.0
+union_spills	frequency	87	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,1)	()	n	1.0
+union_spills	frequency	88	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,2)	()	e	#REF!
+union_spills	frequency	89	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,3)	()	e	#REF!
+union_spills	frequency	90	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,1)	()	n	1.0
+union_spills	frequency	91	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,2)	()	e	#REF!
+union_spills	frequency	92	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,3)	()	e	#REF!
+union_spills	frequency	93	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,1)	()	n	0.0
+union_spills	frequency	94	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,2)	()	e	#REF!
+union_spills	frequency	95	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,3)	()	e	#REF!
+union_spills	frequency	96	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,1)	()	n	1.0
+union_spills	frequency	97	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,2)	()	e	#REF!
+union_spills	frequency	98	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,3)	()	e	#REF!
+union_spills	frequency	99	ROWS(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)))	()	n	4.0
+union_spills	frequency	100	COLUMNS(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	frequency	101	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	frequency	102	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	frequency	103	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	frequency	104	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,1)	()	n	1.0
+union_spills	frequency	105	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	frequency	106	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	frequency	107	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,1)	()	n	2.0
+union_spills	frequency	108	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	frequency	109	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	frequency	110	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,1)	()	n	0.0
+union_spills	frequency	111	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	frequency	112	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	cell	113	CELL("address",($AA$1:$AA$2,$AA$4))	()	str	'$AA$1,$AA$4'
+union_spills	cell	114	CELL("col",($AA$1:$AA$2,$AA$4))	()	n	27.0
+union_spills	cell	115	CELL("row",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	116	CELL("contents",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	117	CELL("type",($AA$1:$AA$2,$AA$4))	()	str	'v'
+union_spills	cell	118	CELL("width",($AA$1:$AA$2,$AA$4))	()	n	8.0
+union_spills	cell	119	CELL("prefix",($AA$1:$AA$2,$AA$4))	()	str	''
+union_spills	cell	120	CELL("protect",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	121	CELL("format",($AA$1:$AA$2,$AA$4))	()	str	'G'
+union_spills	cell	122	CELL("color",($AA$1:$AA$2,$AA$4))	()	n	0.0
+union_spills	cell	123	CELL("parentheses",($AA$1:$AA$2,$AA$4))	()	n	0.0

@@ -791,8 +791,9 @@ RefSpecs of its areas). Areas on two sheets are `#VALUE!`, and a 3-D reference a
 `#NAME?`, as Excel reads them in a file. The registry's `_UNION_AREAS` table, from captures
 `unions` and `union_args` (both platforms) and the union rows of `modern` and `info_family`,
 differs from the 3-D one, and may depend on the argument the union is given at (`_ByArg`):
-`SUBTOTAL`, `AND`, `OR`, `XOR` and `NPV` read each area, the order statistics (`PERCENTRANK`,
-`TRIMMEAN`, `ZTEST`, `IRR`, `MIRR`) every cell as one array; `CONCAT`, `TEXTJOIN`, `MODE`,
+`SUBTOTAL`, `AND`, `OR`, `XOR`, `NPV`, `HSTACK` and `VSTACK` read each area, the order statistics
+(`PERCENTRANK`, `TRIMMEAN`, `ZTEST`, `IRR`, `MIRR`), `FREQUENCY`, `TOCOL` and `TOROW` every cell as
+one array; `CELL` the first area's first cell, its `"address"` that cell's then each other area's; `CONCAT`, `TEXTJOIN`, `MODE`,
 `SUMPRODUCT` and the paired-array, database, date-list, matrix and dynamic-array functions are
 `#VALUE!`, the regressions (`LINEST`, `LOGEST`, `TREND`, `GROWTH`) and the array `FILTER`,
 `CHOOSECOLS` and `CHOOSEROWS` take `#REF!`, a lookup's table `#N/A`, `ROWS`, `COLUMNS`, `ROW` and

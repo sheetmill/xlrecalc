@@ -1,0 +1,138 @@
+# suite: union_spills
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-08
+# generator: capture/suites.py:union_spills
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'AA1': 1.0, 'AA2': 2.0, 'AA3': 4.0, 'AA4': 8.0, 'AB1': 3.0, 'AB2': 5.0, 'AB3': 6.0, 'AB4': 9.0, 'AC1': 'a', 'AC2': 'b', 'AD1': 'a', 'AD2': 2.0, 'AE1': -100.0, 'AE2': 50.0, 'AE3': 60.0, 'AE4': 70.0, 'AF1': 0.1, 'AF2': 0.2, 'AF3': 0.3, 'AF4': 0.4, 'AH1': 40000.0, 'AH2': 40100.0, 'AH3': 40200.0, 'AH4': 40300.0, 'AG1': FormulaInput('=1+1'), 'BA1': 'K', 'BB1': 'N', 'BA2': 'a', 'BB2': 1.0, 'BA3': 'b', 'BB3': 2.0, 'BA4': 'c', 'BB4': 3.0, 'BD1': 'N', 'BD2': '>1', 'BE1': 'N', 'BE2': '>2'}
+# columns: suite tag case formula inputs expected_type expected_repr
+union_spills	hstack	1	ROWS(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)))	()	n	2.0
+union_spills	hstack	2	COLUMNS(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)))	()	n	2.0
+union_spills	hstack	3	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	hstack	4	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,2)	()	n	8.0
+union_spills	hstack	5	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	hstack	6	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	hstack	7	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#N/A
+union_spills	hstack	8	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	hstack	9	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,1)	()	e	#REF!
+union_spills	hstack	10	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	hstack	11	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	hstack	12	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	hstack	13	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	hstack	14	INDEX(_xlfn.HSTACK(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	vstack	15	ROWS(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	vstack	16	COLUMNS(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	vstack	17	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	vstack	18	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	vstack	19	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	vstack	20	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	vstack	21	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	vstack	22	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	vstack	23	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,1)	()	n	8.0
+union_spills	vstack	24	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	vstack	25	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	vstack	26	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	vstack	27	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	vstack	28	INDEX(_xlfn.VSTACK(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	tocol	29	ROWS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	tocol	30	COLUMNS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	tocol	31	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	tocol	32	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	tocol	33	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	tocol	34	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,1)	()	n	2.0
+union_spills	tocol	35	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	tocol	36	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	tocol	37	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,1)	()	n	8.0
+union_spills	tocol	38	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	tocol	39	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	tocol	40	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	tocol	41	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	tocol	42	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	tocol	43	ROWS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	3.0
+union_spills	tocol	44	COLUMNS(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	1.0
+union_spills	tocol	45	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,1)	()	n	1.0
+union_spills	tocol	46	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,2)	()	e	#REF!
+union_spills	tocol	47	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),1,3)	()	e	#REF!
+union_spills	tocol	48	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,1)	()	n	2.0
+union_spills	tocol	49	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,2)	()	e	#REF!
+union_spills	tocol	50	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),2,3)	()	e	#REF!
+union_spills	tocol	51	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,1)	()	n	8.0
+union_spills	tocol	52	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,2)	()	e	#REF!
+union_spills	tocol	53	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),3,3)	()	e	#REF!
+union_spills	tocol	54	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,1)	()	e	#REF!
+union_spills	tocol	55	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,2)	()	e	#REF!
+union_spills	tocol	56	INDEX(_xlfn.TOCOL(($AA$1:$AA$2,$AA$4),1,TRUE),4,3)	()	e	#REF!
+union_spills	torow	57	ROWS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	torow	58	COLUMNS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)))	()	n	3.0
+union_spills	torow	59	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	torow	60	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,2)	()	n	2.0
+union_spills	torow	61	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),1,3)	()	n	8.0
+union_spills	torow	62	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,1)	()	e	#REF!
+union_spills	torow	63	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	torow	64	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	torow	65	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,1)	()	e	#REF!
+union_spills	torow	66	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	torow	67	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	torow	68	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,1)	()	e	#REF!
+union_spills	torow	69	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	torow	70	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	torow	71	ROWS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	1.0
+union_spills	torow	72	COLUMNS(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE))	()	n	3.0
+union_spills	torow	73	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,1)	()	n	1.0
+union_spills	torow	74	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,2)	()	n	2.0
+union_spills	torow	75	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),1,3)	()	n	8.0
+union_spills	torow	76	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,1)	()	e	#REF!
+union_spills	torow	77	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,2)	()	e	#REF!
+union_spills	torow	78	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),2,3)	()	e	#REF!
+union_spills	torow	79	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,1)	()	e	#REF!
+union_spills	torow	80	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,2)	()	e	#REF!
+union_spills	torow	81	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),3,3)	()	e	#REF!
+union_spills	torow	82	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,1)	()	e	#REF!
+union_spills	torow	83	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,2)	()	e	#REF!
+union_spills	torow	84	INDEX(_xlfn.TOROW(($AA$1:$AA$2,$AA$4),1,TRUE),4,3)	()	e	#REF!
+union_spills	frequency	85	ROWS(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4))	()	n	5.0
+union_spills	frequency	86	COLUMNS(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4))	()	n	1.0
+union_spills	frequency	87	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,1)	()	n	1.0
+union_spills	frequency	88	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,2)	()	e	#REF!
+union_spills	frequency	89	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),1,3)	()	e	#REF!
+union_spills	frequency	90	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,1)	()	n	1.0
+union_spills	frequency	91	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,2)	()	e	#REF!
+union_spills	frequency	92	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),2,3)	()	e	#REF!
+union_spills	frequency	93	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,1)	()	n	0.0
+union_spills	frequency	94	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,2)	()	e	#REF!
+union_spills	frequency	95	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),3,3)	()	e	#REF!
+union_spills	frequency	96	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,1)	()	n	1.0
+union_spills	frequency	97	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,2)	()	e	#REF!
+union_spills	frequency	98	INDEX(FREQUENCY(($AA$1:$AA$2,$AA$4),$AA$1:$AA$4),4,3)	()	e	#REF!
+union_spills	frequency	99	ROWS(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)))	()	n	4.0
+union_spills	frequency	100	COLUMNS(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)))	()	n	1.0
+union_spills	frequency	101	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,1)	()	n	1.0
+union_spills	frequency	102	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,2)	()	e	#REF!
+union_spills	frequency	103	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),1,3)	()	e	#REF!
+union_spills	frequency	104	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,1)	()	n	1.0
+union_spills	frequency	105	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,2)	()	e	#REF!
+union_spills	frequency	106	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),2,3)	()	e	#REF!
+union_spills	frequency	107	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,1)	()	n	2.0
+union_spills	frequency	108	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,2)	()	e	#REF!
+union_spills	frequency	109	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),3,3)	()	e	#REF!
+union_spills	frequency	110	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,1)	()	n	0.0
+union_spills	frequency	111	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,2)	()	e	#REF!
+union_spills	frequency	112	INDEX(FREQUENCY($AA$1:$AA$4,($AA$1:$AA$2,$AA$4)),4,3)	()	e	#REF!
+union_spills	cell	113	CELL("address",($AA$1:$AA$2,$AA$4))	()	str	'$AA$1,$AA$4'
+union_spills	cell	114	CELL("col",($AA$1:$AA$2,$AA$4))	()	n	27.0
+union_spills	cell	115	CELL("row",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	116	CELL("contents",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	117	CELL("type",($AA$1:$AA$2,$AA$4))	()	str	'v'
+union_spills	cell	118	CELL("width",($AA$1:$AA$2,$AA$4))	()	n	8.0
+union_spills	cell	119	CELL("prefix",($AA$1:$AA$2,$AA$4))	()	str	''
+union_spills	cell	120	CELL("protect",($AA$1:$AA$2,$AA$4))	()	n	1.0
+union_spills	cell	121	CELL("format",($AA$1:$AA$2,$AA$4))	()	str	'G'
+union_spills	cell	122	CELL("color",($AA$1:$AA$2,$AA$4))	()	n	0.0
+union_spills	cell	123	CELL("parentheses",($AA$1:$AA$2,$AA$4))	()	n	0.0

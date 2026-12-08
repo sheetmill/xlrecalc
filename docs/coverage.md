@@ -84,7 +84,7 @@ Each function's fidelity class:
 | `CEILING` | math | implemented | exact | 276 | 276 | 0 |  |  |
 | `CEILING.MATH` | math | implemented | exact | 247 | 247 | 0 |  |  |
 | `CEILING.PRECISE` | math | implemented | exact | 306 | 306 | 0 |  |  |
-| `CELL` | information | partial | partial | 7 | 5 | 2 |  | the formatting kinds where the captures do not decide (a format with a locale tag, a formula's prefix, a width under a Normal font xlformat does not measure) are reported |
+| `CELL` | information | partial | partial | 18 | 12 | 6 |  | the formatting kinds where the captures do not decide (a format with a locale tag, a formula's prefix, a width under a Normal font xlformat does not measure) are reported |
 | `CHAR` | text | implemented | exact | 1195 | 1195 | 0 |  |  |
 | `CHIDIST` | statistical | implemented | relative tolerance | 16 | 16 | 0 | 1e-14 relative |  |
 | `CHIINV` | statistical | implemented | relative tolerance | 34 | 30 | 4 | 1e-14 relative |  |
@@ -100,7 +100,7 @@ Each function's fidelity class:
 | `CLEAN` | text | implemented | exact | 539 | 539 | 0 |  |  |
 | `CODE` | text | implemented | exact | 418 | 418 | 0 |  |  |
 | `COLUMN` | lookup and reference | implemented | exact | 10 | 10 | 0 |  |  |
-| `COLUMNS` | lookup and reference | implemented | exact | 117 | 117 | 0 |  |  |
+| `COLUMNS` | lookup and reference | implemented | exact | 125 | 125 | 0 |  |  |
 | `COMBIN` | math | implemented | last bits | 290 | 290 | 0 | 4 ulps |  |
 | `COMBINA` | math | implemented | last bits | 209 | 209 | 0 | 4 ulps |  |
 | `COMPLEX` | engineering | implemented | exact | 385 | 385 | 0 |  |  |
@@ -218,7 +218,7 @@ Each function's fidelity class:
 | `FORECAST.ETS.STAT` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
 | `FORECAST.LINEAR` | statistical | implemented | last bits | 176 | 175 | 1 | 4 ulps |  |
 | `FORMULATEXT` | information | partial | partial | 96 | 96 | 0 |  | a legacy formula whose @ the captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a LET name taken as a value, a branch of IFS or SWITCH, a table's column of one data row) is reported |
-| `FREQUENCY` | statistical | implemented | exact | 26 | 24 | 2 |  |  |
+| `FREQUENCY` | statistical | implemented | exact | 54 | 54 | 0 |  |  |
 | `FTEST` | statistical | implemented | relative tolerance | 25 | 25 | 0 | 1e-14 relative |  |
 | `FV` | financial | implemented | exact | 129 | 129 | 0 |  |  |
 | `FVSCHEDULE` | financial | implemented | exact | 89 | 89 | 0 |  |  |
@@ -242,7 +242,7 @@ Each function's fidelity class:
 | `HEX2OCT` | engineering | implemented | exact | 212 | 212 | 0 |  |  |
 | `HLOOKUP` | lookup and reference | implemented | exact | 29 | 29 | 0 |  |  |
 | `HOUR` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
-| `HSTACK` | lookup and reference | implemented | exact | 31 | 30 | 1 |  |  |
+| `HSTACK` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
 | `HYPERLINK` | lookup and reference | implemented | exact | 64 | 64 | 0 |  |  |
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
@@ -276,7 +276,7 @@ Each function's fidelity class:
 | `IMSUB` | engineering | implemented | exact | 70 | 70 | 0 |  |  |
 | `IMSUM` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | exact | 1946 | 1920 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | exact | 2042 | 2016 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
 | `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
@@ -432,7 +432,7 @@ Each function's fidelity class:
 | `ROUNDDOWN` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | exact | 195 | 195 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | exact | 203 | 203 | 0 |  |  |
 | `RRI` | financial | implemented | last bits | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
 | `RTD` | | absent | needs an override | | | | |  |
@@ -502,9 +502,9 @@ Each function's fidelity class:
 | `TIME` | date and time | implemented | exact | 551 | 551 | 0 |  |  |
 | `TIMEVALUE` | date and time | implemented | exact | 128 | 128 | 0 |  |  |
 | `TINV` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 1e-13 relative |  |
-| `TOCOL` | lookup and reference | implemented | exact | 38 | 37 | 1 |  |  |
+| `TOCOL` | lookup and reference | implemented | exact | 66 | 66 | 0 |  |  |
 | `TODAY` | date and time | implemented | exact | 1 | 1 | 0 |  |  |
-| `TOROW` | lookup and reference | implemented | exact | 20 | 19 | 1 |  |  |
+| `TOROW` | lookup and reference | implemented | exact | 48 | 48 | 0 |  |  |
 | `TRANSLATE` | | absent | needs an override | | | | |  |
 | `TRANSPOSE` | lookup and reference | implemented | exact | 17 | 17 | 0 |  |  |
 | `TREND` | statistical | implemented | relative tolerance | 29 | 27 | 2 | 5e-14 relative |  |
@@ -530,7 +530,7 @@ Each function's fidelity class:
 | `VARPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
 | `VLOOKUP` | lookup and reference | implemented | exact | 97 | 97 | 0 |  |  |
-| `VSTACK` | lookup and reference | implemented | exact | 27 | 26 | 1 |  |  |
+| `VSTACK` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |
 | `WEEKNUM` | date and time | implemented | exact | 954 | 874 | 80 |  |  |
