@@ -12,6 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cases, and `dyn_pivotby`, 26 cases, the same cells on both platforms): headers, total depths, sorts by key and by
   value, filters, several fields, `PERCENTOF` relative to each of `PIVOTBY`'s totals, and several functions through
   `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
+- Overrides of Excel's functions and custom functions: `xlrecalc.Functions`, with `override(name, fn,
+  volatile=None)` and `custom(name, fn, volatile=False)`, taken by `load`, `Loader`, `recalculate`, `evaluate`,
+  `Formula.parse` and `ConditionalFormula`'s constructors as `functions=`, and copied there. An override receives the
+  arguments the built-in's own code receives, in public form (`xlrecalc.OMITTED` for one not given, a `Reference`,
+  whose new `values()` reads it, where the function takes a reference), and may return `xlrecalc.BUILTIN` to fall
+  back or raise `UnsupportedError` to decline. A custom function serves a name Excel does not have, bare, `_xll.` or
+  `_xludf.`; Excel's names are refused, so one never shadows a built-in. A formula calling an overridden function is
+  evaluated on load, except with `recalc_on_load="off"`.
+- `Report.notes` (what the overrides changed) and `Report.reasons` (each unsupported label's class: needs an
+  override, not implemented, custom function, declined by an override, limit, partial).
 - A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`), written
   `_xleta.SUM` in a file: computed, and written so by `set_formula` and `file_formula`, which keep a name anywhere
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.

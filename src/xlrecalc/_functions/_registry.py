@@ -546,6 +546,8 @@ def function(
 
         call.kinds = kinds  # type: ignore[attr-defined]
         call.min_args, call.max_args = lo, hi  # type: ignore[attr-defined]
+        call.core = core  # type: ignore[attr-defined]
+        call.rewrap = wrap  # type: ignore[attr-defined]  # the same wrapper around another core
         call.cycle = cycle  # type: ignore[attr-defined]
         call.padded = padded  # type: ignore[attr-defined]
         call.elementwise = elementwise  # type: ignore[attr-defined]

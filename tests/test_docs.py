@@ -82,7 +82,7 @@ def names(module: Path) -> set[str]:
 
 
 # Excel's own function-name prefixes look like module references; they are not.
-EXCEL_PREFIXES = {"_xlfn", "_xlws", "_xludf", "_xlpm", "_xleta"}
+EXCEL_PREFIXES = {"_xlfn", "_xlws", "_xludf", "_xlpm", "_xleta", "_xll"}
 
 
 def _docstrings(path: Path) -> str:

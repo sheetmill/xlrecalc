@@ -17,6 +17,7 @@ import xlio
 from xlio import CellEdit
 
 from xlrecalc._cellinfo import CellStyles
+from xlrecalc._custom import Functions
 from xlrecalc._engine import Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
@@ -889,6 +890,7 @@ def load(
     trust_cached: bool | None = None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    functions: Functions | None = None,
     now: dt.datetime | None = None,
 ) -> Workbook:
     """Read an xlsx workbook.
@@ -919,6 +921,11 @@ def load(
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
+            it is taken; none by default. A formula calling an overridden function is evaluated on
+            load, since its cached value came from Excel's own function, except with
+            ``recalc_on_load="off"``, which still evaluates nothing the file has a value for; the
+            report's ``notes`` say which.
         now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
             ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
             default the system's local time, read once a calculation.
@@ -938,6 +945,7 @@ def load(
         recalc_on_load=mode,
         platform=name,
         regional_settings=regional,
+        functions=functions,
         now=now,
     )
     return Workbook(engine, source, limits)
@@ -988,6 +996,7 @@ class Loader:
             ``max_function_steps``); the archive limits are the book's.
         platform: As for :func:`load`.
         regional_settings: As for :func:`load`.
+        functions: As for :func:`load`.
         now: The clock, as for :func:`load`.
 
     The workbook :meth:`workbook` returns is computed and edited as any other, but has no file
@@ -1002,6 +1011,7 @@ class Loader:
         limits: ReadLimits | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
         now: dt.datetime | None = None,
     ) -> None:
         name, regional = resolve(platform, regional_settings)
@@ -1011,6 +1021,7 @@ class Loader:
             limits=limits,
             platform=name,
             regional_settings=regional,
+            functions=functions,
             now=now,
         )
         self._limits = limits

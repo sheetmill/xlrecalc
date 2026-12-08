@@ -1,0 +1,141 @@
+"""Overrides of Excel's functions and custom functions (``Functions``; ``_custom.py``)."""
+
+from __future__ import annotations
+
+import io
+
+import pytest
+
+import xlrecalc
+from tests.xlsx_files import package
+from xlrecalc import BUILTIN, OMITTED, ErrorValue, Functions, Reference, UnsupportedError
+
+EXCEL = '<fileVersion appName="xl"/><calcPr calcId="191029"/>'
+# A1 2.5, B1 =ROUND(A1,0) cached 3, C1 =WEBSERVICE("u") cached "old", D1 =_xll.EURO(A1) cached 7,
+# E1 =B1+1 cached 4.
+ROWS = (
+    '<row r="1"><c r="A1"><v>2.5</v></c>'
+    '<c r="B1"><f>ROUND(A1,0)</f><v>3</v></c>'
+    '<c r="C1" t="str"><f>WEBSERVICE("u")</f><v>old</v></c>'
+    '<c r="D1"><f>_xll.EURO(A1)</f><v>7</v></c>'
+    '<c r="E1"><f>B1+1</f><v>4</v></c></row>'
+)
+
+
+def _book(functions: Functions | None = None, mode: str = "excel") -> xlrecalc.Workbook:
+    data = package(ROWS, workbook_extra=EXCEL)
+    return xlrecalc.load(io.BytesIO(data), functions=functions, recalc_on_load=mode)  # type: ignore[arg-type]
+
+
+def test_registration_refuses_what_is_not_excels_and_custom_refuses_excels() -> None:
+    f = Functions()
+    with pytest.raises(ValueError, match="not one of Excel's functions"):
+        f.override("MYWEBSERVICE", print)
+    with pytest.raises(ValueError, match="override it instead"):
+        f.custom("webservice", print)
+    with pytest.raises(ValueError, match="compiled specially"):
+        f.override("IFERROR", print)
+    assert f.override("stdev.s", print) is f  # any case, chained
+    assert f.overridden == frozenset({"_XLFN.STDEV.S"})
+
+
+def test_an_override_receives_what_the_builtin_receives() -> None:
+    seen = []
+    f = Functions().override("ROUND", lambda x, d: seen.append((x, d)) or BUILTIN)
+    assert xlrecalc.evaluate('=ROUND("2.25",1)', functions=f) == 2.3  # text converted first
+    assert xlrecalc.evaluate("=ROUND({1.25,2.35},1)", functions=f) == ((1.3, 2.4),)
+    assert seen == [(2.25, 1.0), (1.25, 1.0), (2.35, 1.0)]  # element by element
+    assert xlrecalc.evaluate("=ROUND(1/0,1)", functions=f) == ErrorValue.DIV0  # never called
+    assert len(seen) == 3
+
+
+def test_omitted_references_and_results() -> None:
+    got = []
+
+    def fake(*args: object) -> object:
+        got.append(args)
+        return [[1, None], ["x", True]]
+
+    f = Functions().override("WEBSERVICE", fake).custom("ROWSUM", lambda r: sum(r[0]))
+    out = xlrecalc.evaluate('=WEBSERVICE("u",)', functions=f)
+    assert out == ((1.0, 0.0), ("x", True))  # a blank result element shows as 0
+    assert got == [("u", OMITTED)]
+    assert xlrecalc.evaluate("=ROWSUM(A1:B1)", {"A1:B1": [[1, 2]]}, functions=f) == 3.0
+    seen = []
+    g = Functions().override(
+        "ISREF", lambda r: seen.append(r) or (isinstance(r, Reference) and r.values() == ((5.0,),))
+    )
+    assert xlrecalc.evaluate("=ISREF(A2)", {"A2": 5}, functions=g) is True
+    assert seen[0].a1 == "A2" or seen[0].first_row == 2
+
+
+def test_results_no_cell_holds_are_value_errors() -> None:
+    f = Functions().override("WEBSERVICE", lambda u: object())
+    assert xlrecalc.evaluate('=WEBSERVICE("u")', functions=f) == ErrorValue.VALUE
+    g = Functions().override("WEBSERVICE", lambda u: float("inf"))
+    assert xlrecalc.evaluate('=WEBSERVICE("u")', functions=g) == ErrorValue.NUM
+
+
+def test_declining_and_absent_names() -> None:
+    def decline(url: str) -> str:
+        raise UnsupportedError("offline")
+
+    f = Functions().override("WEBSERVICE", decline)
+    with pytest.raises(UnsupportedError, match="WEBSERVICE declined by its override"):
+        xlrecalc.evaluate('=WEBSERVICE("u")', functions=f)
+    with pytest.raises(UnsupportedError):  # no override: Excel's function, not computed
+        xlrecalc.evaluate('=WEBSERVICE("u")')
+    assert xlrecalc.evaluate("=EURO(1)") == ErrorValue.NAME  # no custom function: #NAME?, Excel's
+    h = Functions().override("WEBSERVICE", lambda u: BUILTIN)  # nothing to fall back on
+    with pytest.raises(UnsupportedError):
+        xlrecalc.evaluate('=WEBSERVICE("u")', functions=h)
+
+
+def test_a_copy_is_taken() -> None:
+    f = Functions()
+    formula = xlrecalc.Formula.parse('=WEBSERVICE("u")', functions=f)
+    f.override("WEBSERVICE", lambda u: "late")
+    with pytest.raises(UnsupportedError):
+        formula.evaluate({})
+
+
+def test_overridden_cells_are_evaluated_on_load_and_their_dependents_follow() -> None:
+    f = Functions().override("ROUND", lambda x, d: 10.0).custom("EURO", lambda x: x * 4)
+    wb = _book(f)
+    assert wb.value("Data!B1") == 10.0
+    assert wb.value("Data!E1") == 11.0
+    assert wb.value("Data!D1") == 7.0  # a custom function's cell keeps the value Excel computed
+    assert wb.report.notes == [
+        "formulas calling an overridden function are evaluated on load: ROUND"
+    ]
+    wb.set("Data!A1", 1)
+    assert wb.value("Data!D1") == 4.0  # computed once something it reads changes
+
+
+def test_off_still_means_off() -> None:
+    f = Functions().override("ROUND", lambda x, d: 10.0)
+    wb = _book(f, "off")
+    assert wb.value("Data!B1") == 3.0
+    assert wb.report.notes[0].startswith('recalc_on_load="off"')
+    wb.recalculate(full=True)
+    assert wb.value("Data!B1") == 10.0
+
+
+def test_without_functions_nothing_changes() -> None:
+    wb = _book()
+    assert (wb.value("Data!B1"), wb.value("Data!C1"), wb.value("Data!D1")) == (3.0, "old", 7.0)
+    wb.recalculate(full=True)
+    assert wb.value("Data!C1") == "old"  # kept and reported
+    assert wb.report.reasons == {"WEBSERVICE": "needs an override", "_XLL.EURO": "custom function"}
+
+
+def test_volatility_follows_the_override() -> None:
+    f = (
+        Functions()
+        .override("RAND", lambda: 0.5, volatile=False)
+        .override("WEBSERVICE", lambda u: "new", volatile=True)
+    )
+    wb = _book(f)
+    assert wb.value("Data!C1") == "new"
+    assert "made volatile by functions=: WEBSERVICE" in wb.report.notes
+    assert "made not volatile by functions=: RAND" in wb.report.notes

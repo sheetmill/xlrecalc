@@ -6,6 +6,7 @@ from xlio import LimitError, PackageError
 
 from xlrecalc._check import RecalcCheck
 from xlrecalc._conditional import ConditionalFormula
+from xlrecalc._custom import BUILTIN, OMITTED, Functions
 from xlrecalc._evaluate import Formula, Reference, UnsupportedError, evaluate
 from xlrecalc._limits import ReadLimits
 from xlrecalc._ordering import equal, sort_key
@@ -26,6 +27,8 @@ from xlrecalc._workbook import (
 __version__ = "0.16.0"
 
 __all__ = [
+    "BUILTIN",
+    "OMITTED",
     "CachedUpdates",
     "CellRef",
     "CellState",
@@ -35,6 +38,7 @@ __all__ = [
     "ErrorValue",
     "Formula",
     "FormulaError",
+    "Functions",
     "LimitError",
     "Loader",
     "PackageError",

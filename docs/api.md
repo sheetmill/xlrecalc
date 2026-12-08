@@ -22,6 +22,13 @@
 .. autoclass:: xlrecalc.ConditionalFormula
    :members:
 
+.. autoclass:: xlrecalc.Functions
+   :members: override, custom, copy
+
+.. autodata:: xlrecalc.OMITTED
+
+.. autodata:: xlrecalc.BUILTIN
+
 .. autofunction:: xlrecalc.sort_key
 
 .. autofunction:: xlrecalc.equal

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from typing import Literal, NamedTuple
@@ -114,6 +115,9 @@ class Report:
             calculation past its limit, or an uncomputed precedent). A written file keeps their
             cached values as they were. An array formula is named by its first cell, and the
             cells of its range keep their values with it.
+        notes: What the caller's function overrides changed about the workbook's evaluation
+            (``functions=``): cells evaluated on load because they call an overridden function,
+            or kept with ``recalc_on_load="off"``, and functions made volatile or not.
     """
 
     unsupported: Counter[str] = field(default_factory=Counter)
@@ -122,3 +126,54 @@ class Report:
     from_kept: set[CellRef] = field(default_factory=set)
     refused: dict[CellRef, str] = field(default_factory=dict)
     uncomputed: set[CellRef] = field(default_factory=set)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def reasons(self) -> dict[str, str]:
+        """Each label of ``unsupported`` with the class of its reason (:func:`reason`)."""
+        return {label: reason(label) for label in self.unsupported}
+
+
+NEEDS_OVERRIDE = "needs an override"
+NOT_IMPLEMENTED = "not implemented"
+CUSTOM_FUNCTION = "custom function"
+DECLINED = "declined by an override"
+LIMIT = "limit"
+PARTIAL = "partial"
+
+
+def reason(label: str) -> str:
+    """The class of an ``unsupported`` label.
+
+    ``"needs an override"``: a function that needs something outside the workbook (``WEBSERVICE``,
+    ``RTD``, the ``CUBE`` functions...), computed only through ``Functions.override``; ``"not
+    implemented"``: another of Excel's functions the package does not compute; ``"custom
+    function"``: a name Excel does not have itself, a macro's or an add-in's function
+    (``Functions.custom`` supplies it); ``"declined by an override"``; ``"limit"``: past one of
+    ``ReadLimits``' limits; ``"partial"``: a case of a function or a form the package does not
+    compute.
+    """
+    from xlrecalc._custom import PROVIDERS
+    from xlrecalc._functions._excel_names import EXCEL_NAMES
+
+    if label.endswith("declined by its override"):
+        return DECLINED
+    if label.startswith(
+        ("an array of more than", "function steps past", "iterative calculation past")
+    ):
+        return LIMIT
+    if "a macro's or an add-in's function" in label:
+        return CUSTOM_FUNCTION
+    name = label.upper()
+    for prefix in ("_XLFN._XLWS.", "_XLFN."):
+        name = name.removeprefix(prefix)
+    if name in PROVIDERS:
+        return NEEDS_OVERRIDE
+    if name in EXCEL_NAMES:
+        return NOT_IMPLEMENTED
+    if _NAME.fullmatch(label):  # a name Excel does not have: a macro's or an add-in's
+        return CUSTOM_FUNCTION
+    return PARTIAL
+
+
+_NAME = re.compile(r"[A-Za-z_\\][A-Za-z0-9_.\\]*")

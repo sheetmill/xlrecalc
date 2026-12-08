@@ -28,6 +28,7 @@ import xlformat
 
 from xlrecalc._coerce import to_bool
 from xlrecalc._compare import Op, compare
+from xlrecalc._custom import Functions
 from xlrecalc._evaluate import Formula, Resolver
 from xlrecalc._grammar._tokens import Kind, TokenizeError, column_number, tokenize
 from xlrecalc._grammar._translate import translate
@@ -188,6 +189,7 @@ class ConditionalFormula:
         quirks: Quirks | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> ConditionalFormula:
         """An expression rule: the format applies where the formula is true.
 
@@ -200,6 +202,7 @@ class ConditionalFormula:
             quirks: Departures from Excel's behavior, as in :func:`load`.
             platform: As :meth:`Formula.parse` takes it.
             regional_settings: As :meth:`Formula.parse` takes it.
+            functions: As :meth:`Formula.parse` takes it.
 
         Raises:
             FormulaError: The formula is not well formed, or holds what Excel refuses in a rule
@@ -220,6 +223,7 @@ class ConditionalFormula:
         quirks: Quirks | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> ConditionalFormula:
         """A ``cellIs`` rule: the format applies where the cell's value compares as stated.
 
@@ -240,6 +244,7 @@ class ConditionalFormula:
             quirks: As :meth:`parse` takes it.
             platform: As :meth:`parse` takes it.
             regional_settings: As :meth:`parse` takes it.
+            functions: As :meth:`parse` takes it.
 
         Raises:
             ValueError: An operator not listed, or the wrong number of bounds for it.
@@ -259,6 +264,7 @@ class ConditionalFormula:
         return cls._cell_is(
             operator, formulas, sqref=sqref, sheet=sheet, quirks=quirks, platform=platform,
             regional_settings=regional_settings,
+            functions=functions,
         )  # fmt: skip
 
     @classmethod
@@ -272,6 +278,7 @@ class ConditionalFormula:
         quirks: Quirks | None,
         platform: str | xlformat.Platform | None,
         regional_settings: xlformat.RegionalSettings | None,
+        functions: Functions | None = None,
     ) -> ConditionalFormula:
         """A ``cellIs`` rule from the operator as the file spells it."""
         count = 2 if operator in _RANGES else 1 if operator in _OPERATORS else 0
@@ -280,7 +287,8 @@ class ConditionalFormula:
         if len(formulas) != count:
             raise ValueError(f"{operator} takes {count} formula(s), not {len(formulas)}")
         parsed = tuple(
-            _rule_formula(f, sqref, sheet, quirks, platform, regional_settings) for f in formulas
+            _rule_formula(f, sqref, sheet, quirks, platform, regional_settings, functions)
+            for f in formulas
         )
         return cls(sqref, parsed, operator)
 
@@ -298,6 +306,7 @@ class ConditionalFormula:
         quirks: Quirks | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> ConditionalFormula:
         """Any rule whose formula or date decides it, from its type and attributes as stored.
 
@@ -341,6 +350,7 @@ class ConditionalFormula:
             quirks: As :meth:`parse` takes it.
             platform: As :meth:`parse` takes it.
             regional_settings: As :meth:`parse` takes it.
+            functions: As :meth:`parse` takes it.
 
         Raises:
             ValueError: A type not listed, a statistic, a period not listed, or the wrong number
@@ -351,7 +361,7 @@ class ConditionalFormula:
         if rule_type == "cellIs":
             return cls._cell_is(
                 operator or "", formulas, sqref=sqref, sheet=sheet, quirks=quirks,
-                platform=platform, regional_settings=regional_settings,
+                platform=platform, regional_settings=regional_settings, functions=functions,
             )  # fmt: skip
         if rule_type == "timePeriod":
             if time_period not in _PERIODS:
@@ -382,6 +392,7 @@ class ConditionalFormula:
         quirks: Quirks | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> ConditionalFormula:
         """A color scale's, data bar's or icon set's stop given by a formula: one value a rule.
 
@@ -400,6 +411,7 @@ class ConditionalFormula:
             quirks: As :meth:`parse` takes it.
             platform: As :meth:`parse` takes it.
             regional_settings: As :meth:`parse` takes it.
+            functions: As :meth:`parse` takes it.
 
         Raises:
             FormulaError: As :meth:`parse`.
@@ -422,6 +434,7 @@ class ConditionalFormula:
             quirks=quirks,
             platform=platform,
             regional_settings=regional_settings,
+            functions=functions,
         )
         made = cls(sqref, (formula,), None)
         made._stop = True
@@ -596,6 +609,7 @@ def _rule_formula(
     quirks: Quirks | None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    functions: Functions | None = None,
 ) -> Formula:
     reason = _refused(text)
     if reason is not None:
@@ -612,4 +626,5 @@ def _rule_formula(
         quirks=quirks,
         platform=platform,
         regional_settings=regional_settings,
+        functions=functions,
     )

@@ -8,6 +8,7 @@ import os
 import xlformat
 import xlio
 
+from xlrecalc._custom import Functions
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
 from xlrecalc._load import RecalcOnLoadArg, load, recalc_mode
@@ -30,6 +31,7 @@ def recalculate(
     full: bool | None = None,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    functions: Functions | None = None,
     now: dt.datetime | None = None,
 ) -> Report:
     """Recalculate a workbook and write the results into the file as its cached values.
@@ -70,6 +72,11 @@ def recalculate(
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
+            it is taken; none by default. A formula calling an overridden function is evaluated on
+            load, since its cached value came from Excel's own function, except with
+            ``recalc_on_load="off"``, which still evaluates nothing the file has a value for; the
+            report's ``notes`` say which.
         now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
             ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
             default the system's local time, read once a calculation.
@@ -96,6 +103,7 @@ def recalculate(
         saving=True,
         platform=name,
         regional_settings=regional,
+        functions=functions,
         now=now,
     )
     engine.recalculate(full=mode == "full")

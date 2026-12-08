@@ -243,7 +243,9 @@ values rule follows:
   formatting kinds read from the file's styles, `FORMULATEXT`), the financial and bond
   functions, the database functions, complex numbers, Bessel functions, unit conversion.
   The [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists every
-  Excel function, whether it is computed, and the captured evidence for it.
+  Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
+  functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
+  (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
 - **Evidence**: 126,436 formulas computed by Excel and compared with xlrecalc's results: 125,580
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,

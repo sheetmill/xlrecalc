@@ -12,12 +12,13 @@ import math
 import re
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import xlformat
 
 from xlrecalc._arrays import ArrayLimitError, NotImplementedFormError, element, is_array, shape
+from xlrecalc._custom import Functions
 from xlrecalc._engine import Engine, Template, _at, _Cells
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError
 from xlrecalc._formula._codegen import EXTERNAL
@@ -49,13 +50,30 @@ class UnsupportedError(FormulaError):
 
 @dataclass(frozen=True, slots=True)
 class Reference:
-    """A cell or range a formula reads, 1-based; ``sheet`` is ``None`` for the formula's own."""
+    """A cell or range a formula reads, 1-based; ``sheet`` is ``None`` for the formula's own.
+
+    Given to a function override (``Functions.override``), it names its sheet and can be read
+    (:meth:`values`).
+    """
 
     sheet: str | None
     first_row: int
     first_col: int
     last_row: int
     last_col: int
+    _read: Callable[[], tuple[tuple[Any, ...], ...]] | None = field(
+        default=None, compare=False, repr=False
+    )
+
+    def values(self) -> tuple[tuple[Any, ...], ...]:
+        """The cells' values, rows of them (``None`` for a blank).
+
+        Raises:
+            ValueError: The reference was not given to an override, so there is nothing to read.
+        """
+        if self._read is None:
+            raise ValueError("only a reference given to a function override can be read")
+        return self._read()
 
     @property
     def is_cell(self) -> bool:
@@ -91,6 +109,7 @@ def evaluate(
     date1904: bool = False,
     platform: str | xlformat.Platform | None = None,
     regional_settings: xlformat.RegionalSettings | None = None,
+    functions: Functions | None = None,
     now: dt.datetime | None = None,
 ) -> Any:
     """Evaluate one formula outside a workbook, as Excel would in a cell.
@@ -112,6 +131,8 @@ def evaluate(
             ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+        functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
+            it is taken; none by default.
         now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
             ``TODAY`` its date, and a date text without a year (``"3/4"``) takes its year; by
             default the system's local time.
@@ -132,6 +153,7 @@ def evaluate(
         quirks=quirks,
         platform=platform,
         regional_settings=regional_settings,
+        functions=functions,
     )
     return parsed.evaluate(values, resolver=resolver, names=names, date1904=date1904, now=now)
 
@@ -152,6 +174,7 @@ class Formula:
         quirks: Quirks,
         platform: PlatformName = DEFAULT_PLATFORM,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> None:
         self.text = text
         """The formula in file form, without ``=``."""
@@ -160,7 +183,11 @@ class Formula:
         self._origin = origin
         self._quirks = quirks
         self._engine = _AdHoc(
-            sheet, quirks=quirks, platform=platform, regional_settings=regional_settings
+            sheet,
+            quirks=quirks,
+            platform=platform,
+            regional_settings=regional_settings,
+            functions=functions,
         )
         row, col = origin
         try:
@@ -180,12 +207,14 @@ class Formula:
         quirks: Quirks | None = None,
         platform: str | xlformat.Platform | None = None,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> Formula:
         """Compile a formula: as typed (``=...``) or in file form (no ``=``).
 
         ``origin`` is the cell it was written for (default A1); see :func:`evaluate` for the
-        rest. ``platform`` and ``regional_settings`` are taken here, as ``quirks`` is: which
-        names Excel knows is decided when the formula is compiled.
+        rest. ``platform``, ``regional_settings`` and ``functions`` are taken here, as
+        ``quirks`` is: which names Excel knows, and which functions are overridden or supplied,
+        is decided when the formula is compiled.
 
         Raises:
             FormulaError: Excel's formula bar would not take it.
@@ -201,7 +230,14 @@ class Formula:
             if reason is not None:
                 raise FormulaError(f"{formula!r}: {reason}")
         return cls(
-            file_text, sheet, _position(origin), legacy, quirks or Quirks.EXCEL, name, regional
+            file_text,
+            sheet,
+            _position(origin),
+            legacy,
+            quirks or Quirks.EXCEL,
+            name,
+            regional,
+            functions,
         )
 
     @property

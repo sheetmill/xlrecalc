@@ -1,0 +1,336 @@
+"""Overrides of built-in functions and custom functions (``Functions``; ARCHITECTURE.md §8.5).
+
+A ``Functions`` object belongs to the workbooks and formulas it is given to, never to the
+process: each engine compiles against ``ChainMap(its layer, the platform's names, REGISTRY)``,
+copied when the engine is made, so a later change to the object reaches no engine already made.
+
+An override replaces one of Excel's functions. It is called where the built-in's own code would be,
+after the registry's wrapper has checked the argument count, converted each argument by its kind
+and applied one-value arguments element by element, with the arguments in public form:
+``float``, ``str``, ``bool``, ``ErrorValue``, ``None`` for a blank, ``OMITTED`` for an argument not
+given, rows of those for an array, a ``Reference`` (whose ``values()`` reads it) where the function
+takes a reference, a callable for a function value. A function Excel has and the package does not
+compute takes every argument that way, as given. Its result is converted back (an ``int`` is a
+``float``, rows are an array, ``None`` a blank); a value of any other type is ``#VALUE!``. It may
+return ``BUILTIN`` to have the call computed as without it, or raise ``UnsupportedError`` to decline
+it: the cell is then reported and keeps its value, as for a function the package does not compute.
+
+A custom function supplies a name the formula's text gives that is none of Excel's: a bare name (a
+workbook's VBA function), ``_xll.NAME`` (an XLL add-in's) or ``_xludf.NAME``; Excel's own names are
+refused, so one never shadows a built-in. It receives every argument evaluated, a reference to one
+cell as its value and to a range as rows of values (as VBA's ``Range.Value``), and is never applied
+element by element.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import ChainMap
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+from xlrecalc._arrays import NotImplementedFormError, Padded, to_array
+from xlrecalc._formula import MISSING
+from xlrecalc._functions._excel_names import EXCEL_NAMES
+from xlrecalc._grammar._prefixes import PREFIXES
+from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref
+
+__all__ = ["BUILTIN", "OMITTED", "Functions"]
+
+VALUE, NAME, NUM = ErrorValue.VALUE, ErrorValue.NAME, ErrorValue.NUM
+
+
+class _Marker:
+    __slots__ = ("_name",)
+
+    def __init__(self, name: str) -> None:
+        self._name = name
+
+    def __repr__(self) -> str:
+        return f"xlrecalc.{self._name}"
+
+
+OMITTED: Any = _Marker("OMITTED")
+"""An argument the formula does not give (``ROUND(2.5,)`` or ``ROUND(2.5)``'s second)."""
+
+BUILTIN: Any = _Marker("BUILTIN")
+"""Returned by an override: compute this call as the package does without the override."""
+
+# Compiled specially (§5.4), so no override can replace them.
+_NOT_OVERRIDABLE = frozenset(
+    {"IF", "IFERROR", "IFNA", "IFS", "SWITCH", "CHOOSE", "LET", "LAMBDA", "ISOMITTED"}
+)
+# The functions that need something outside the workbook: computed only through an override.
+PROVIDERS = frozenset(
+    {
+        "WEBSERVICE", "TRANSLATE", "STOCKHISTORY", "RTD", "IMAGE", "CALL", "REGISTER.ID",
+        "CUBEVALUE", "CUBEMEMBER", "CUBESET", "CUBESETCOUNT", "CUBERANKEDMEMBER",
+        "CUBEMEMBERPROPERTY", "CUBEKPIMEMBER",
+    }
+)  # fmt: skip
+
+
+@dataclass(frozen=True, slots=True)
+class _Entry:
+    fn: Callable[..., Any]
+    volatile: bool | None
+
+
+def _file_name(name: str) -> str:
+    """A function's name as the registry holds it: upper case, with its file prefix."""
+    upper = name.upper()
+    return (PREFIXES.get(upper, "") + upper).upper()
+
+
+class Functions:
+    """Overrides of Excel's functions and custom functions, for the workbooks and formulas given it.
+
+    ``functions=`` on ``load``, ``Loader``, ``recalculate``, ``evaluate``, ``Formula.parse`` and
+    ``ConditionalFormula``'s constructors takes one; each takes a copy, so registering later changes
+    nothing already loaded or parsed. As ``sqlite3``'s ``create_function``, per connection.
+
+    Args:
+        regex: The regular-expression engine the regular-expression functions use (a
+            ``RegexEngine``), instead of the package's own translation to Python's ``re``.
+    """
+
+    def __init__(self, *, regex: Any = None) -> None:
+        self.regex = regex
+        self._overrides: dict[str, _Entry] = {}
+        self._custom: dict[str, _Entry] = {}
+
+    def override(
+        self, name: str, fn: Callable[..., Any], *, volatile: bool | None = None
+    ) -> Functions:
+        """Replace one of Excel's functions, by the name the formula bar shows (``"STDEV.S"``).
+
+        Args:
+            name: The function's name, in any case, without a file prefix.
+            fn: Called with the arguments in public form (module docstring); returns a value,
+                rows of values, ``BUILTIN``, or raises ``UnsupportedError`` to decline.
+            volatile: Whether cells calling it are evaluated at every recalculation; ``None``
+                keeps the built-in's (``RAND`` volatile, ``WEBSERVICE`` not). It changes no
+                opening rule: ``recalc_on_load`` still decides what loading evaluates.
+
+        Returns:
+            This object, so registrations chain.
+
+        Raises:
+            ValueError: ``name`` is not one of Excel's functions, or is one compiled specially
+                (``IF``, ``IFERROR``, ``IFNA``, ``IFS``, ``SWITCH``, ``CHOOSE``, ``LET``,
+                ``LAMBDA``, ``ISOMITTED``).
+        """
+        upper = name.upper()
+        if upper not in EXCEL_NAMES:
+            raise ValueError(f"not one of Excel's functions: {name!r}")
+        if upper in _NOT_OVERRIDABLE:
+            raise ValueError(f"{upper} is compiled specially: it cannot be overridden")
+        if not callable(fn):
+            raise ValueError(f"not callable: {fn!r}")
+        self._overrides[_file_name(upper)] = _Entry(fn, volatile)
+        return self
+
+    def custom(self, name: str, fn: Callable[..., Any], *, volatile: bool = False) -> Functions:
+        """Supply a function the formula's text names that is none of Excel's.
+
+        It serves the bare name, ``_xll.NAME`` and ``_xludf.NAME``. A workbook's own ``LAMBDA``
+        name of the same name wins over it, as in Excel.
+
+        Args:
+            name: The name, as the formula bar shows it, in any case.
+            fn: Called with every argument evaluated (a range as rows of values, ``OMITTED`` for
+                one not given); returns a value or rows of values.
+            volatile: Whether cells calling it are evaluated at every recalculation.
+
+        Returns:
+            This object, so registrations chain.
+
+        Raises:
+            ValueError: ``name`` is one of Excel's functions (override it instead), or not a name.
+        """
+        upper = name.upper()
+        for prefix in ("_XLL.", "_XLUDF."):
+            upper = upper.removeprefix(prefix)
+        if not upper or not (upper[0].isalpha() or upper[0] in "_\\") or "(" in upper:
+            raise ValueError(f"not a function name: {name!r}")
+        if upper in EXCEL_NAMES or upper in PREFIXES:
+            raise ValueError(f"{upper} is one of Excel's functions: override it instead")
+        if not callable(fn):
+            raise ValueError(f"not callable: {fn!r}")
+        self._custom[upper] = _Entry(fn, volatile)
+        return self
+
+    def copy(self) -> Functions:
+        """A copy, which later registrations on this object do not change."""
+        other = Functions(regex=self.regex)
+        other._overrides = dict(self._overrides)
+        other._custom = dict(self._custom)
+        return other
+
+    @property
+    def overridden(self) -> frozenset[str]:
+        """The overridden functions' names as the registry holds them (``_XLFN.STDEV.S``)."""
+        return frozenset(self._overrides)
+
+    def volatility(self) -> tuple[frozenset[str], frozenset[str]]:
+        """(registry names made volatile, registry names made not volatile)."""
+        from xlrecalc._functions import SPECS
+
+        on, off = set(), set()
+        for key, entry in self._overrides.items():
+            if entry.volatile is None:
+                continue
+            spec = SPECS.get(key)
+            was = spec.volatile if spec is not None else False
+            if entry.volatile and not was:
+                on.add(key)
+            elif was and not entry.volatile:
+                off.add(key)
+        for key, entry in self._custom.items():
+            if entry.volatile:
+                on |= {key, "_XLL." + key, "_XLUDF." + key}
+        return frozenset(on), frozenset(off)
+
+    def layer(self, base: Mapping[str, Callable[..., Any]]) -> Mapping[str, Callable[..., Any]]:
+        """The registry an engine compiles against: these functions over ``base``."""
+        top: dict[str, Callable[..., Any]] = {}
+        for key, entry in self._overrides.items():
+            top[key] = _override(key, entry.fn, base.get(key))
+        for key, entry in self._custom.items():
+            call = _custom(key, entry.fn)
+            for form in (key, "_XLL." + key, "_XLUDF." + key):
+                top.setdefault(form, call)
+        return ChainMap(top, base)  # type: ignore[arg-type]
+
+
+# Between internal and public values ------------------------------------------------------------
+
+
+def to_public(value: Any, ctx: Any, *, references: bool = True) -> Any:
+    """An argument as an override or a custom function receives it."""
+    if value is MISSING:
+        return OMITTED
+    if value is BLANK or value is None:
+        return None
+    if isinstance(value, Ref):
+        if not references:  # a custom function: one cell as its value, a range as rows
+            rows = _rows(to_array(value))
+            return rows[0][0] if value.is_cell() else rows
+        return _reference(value, ctx)
+    if isinstance(value, Areas):
+        if not references:
+            raise NotImplementedFormError("a reference of several areas given to a custom function")
+        return tuple(_reference(r, ctx) for r in value.refs)
+    if type(value) is Padded:
+        value = value.dense(getattr(ctx, "max_array_cells", None))
+    if type(value) is tuple:
+        return _rows(value)
+    if type(value) is Lambda:
+        return lambda *args: from_public(ctx.ops.helper_call(value, tuple(args)))
+    return value
+
+
+def _rows(array: Any) -> tuple[tuple[Any, ...], ...]:
+    return tuple(tuple(None if v is BLANK else v for v in row) for row in array)
+
+
+def _reference(ref: Ref, ctx: Any) -> Any:
+    from xlrecalc._evaluate import Reference
+
+    sheets = getattr(ctx, "sheets", None)
+    name = sheets[ref.sheet].name if sheets is not None and ref.sheet is not None else None
+    return Reference(
+        name, ref.r1 + 1, ref.c1 + 1, ref.r2 + 1, ref.c2 + 1, _read=lambda: _rows(to_array(ref))
+    )
+
+
+def from_public(value: Any) -> Any:
+    """A function's result as the engine holds it: ``#VALUE!`` for a type no cell holds."""
+    if value is None:
+        return BLANK
+    if isinstance(value, bool | str | ErrorValue):
+        return value
+    if isinstance(value, int | float):
+        x = float(value)
+        return x if math.isfinite(x) else NUM
+    if (
+        isinstance(value, Sequence)
+        and value
+        and all(isinstance(row, Sequence) and not isinstance(row, str) for row in value)
+    ):
+        width = len(value[0])
+        if width == 0 or any(len(row) != width for row in value):
+            return VALUE
+        out = []
+        for row in value:
+            line = []
+            for v in row:
+                x = from_public(v)
+                if type(x) is tuple:
+                    return VALUE
+                line.append(x)
+            out.append(tuple(line))
+        return tuple(out)
+    return VALUE
+
+
+# The registry entries ---------------------------------------------------------------------------
+
+
+def _label(key: str) -> str:
+    for prefix in ("_XLFN._XLWS.", "_XLFN."):
+        key = key.removeprefix(prefix)
+    return key
+
+
+def _override(key: str, fn: Callable[..., Any], builtin: Any) -> Callable[..., Any]:
+    """A registry entry calling ``fn`` where the built-in's core would be called."""
+    label = _label(key)
+    core = getattr(builtin, "core", None)
+    rewrap = getattr(builtin, "rewrap", None)
+    unknown = builtin is not None and core is None  # the platform's #NAME? (ENCODEURL on the Mac)
+
+    def fallback(ctx: Any, args: tuple[Any, ...]) -> Any:
+        if unknown:
+            return NAME
+        if core is None:
+            raise NotImplementedFormError(label)
+        return core(ctx, *args)
+
+    def body(ctx: Any, *args: Any) -> Any:
+        try:
+            result = fn(*(to_public(a, ctx) for a in args))
+        except Exception as exc:
+            from xlrecalc._evaluate import UnsupportedError
+
+            if isinstance(exc, UnsupportedError):
+                raise NotImplementedFormError(f"{label} declined by its override") from exc
+            raise
+        if result is BUILTIN:
+            return fallback(ctx, args)
+        return from_public(result)
+
+    if rewrap is not None and core is not None:
+        return rewrap(body)  # type: ignore[no-any-return]
+    return _plain(body)
+
+
+def _custom(key: str, fn: Callable[..., Any]) -> Callable[..., Any]:
+    def body(ctx: Any, *args: Any) -> Any:
+        return from_public(fn(*(to_public(a, ctx, references=False) for a in args)))
+
+    return _plain(body)
+
+
+def _plain(body: Callable[..., Any]) -> Callable[..., Any]:
+    """A registry entry taking every argument as given (``raw``), any number of them."""
+
+    def call(ctx: Any, *args: Any) -> Any:
+        return body(ctx, *args)
+
+    call.kinds = ("raw",)  # type: ignore[attr-defined]
+    call.cycle = 1  # type: ignore[attr-defined]
+    call.min_args, call.max_args = 0, None  # type: ignore[attr-defined]
+    call.padded = call.elementwise = call.legacy_single = False  # type: ignore[attr-defined]
+    return call

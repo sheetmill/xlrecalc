@@ -1336,6 +1336,43 @@ listed deviations, and the tolerance. It writes `docs/coverage.md`, a page of th
 documentation; `tests/test_coverage.py` fails when the committed page is out of date. The
 tool runs in the repository, since it needs the captures and the capture tests.
 
+### 8.5 Overrides and custom functions
+
+A caller's `Functions` object (`_custom.py`) holds overrides of Excel's functions and custom
+functions. It belongs to the workbooks and formulas it is given to (`functions=`), never to the
+process: each engine copies it and compiles against `ChainMap(its entries, the platform's names,
+REGISTRY)` (§8.1), so templates need no recompiling and a later change reaches no engine already
+made. Registration raises `ValueError` for a name that is not one of Excel's (an override) or is
+(a custom function), and for the forms compiled specially (`IF`, `IFS`, `LET`, ...).
+
+An override is called where the built-in's core would be, through the same wrapper
+(`rewrap`): the argument count checked, each argument converted by its kind, one-value
+arguments applied element by element, the first error returned; only the types become public
+(`None` for a blank, `OMITTED`, rows of values, a `Reference` whose `values()` reads it, a
+callable for a function value). A function Excel has and the package does not compute
+(`WEBSERVICE`) takes its arguments as given. The result is converted back, `#VALUE!` for a type
+no cell holds; `BUILTIN` falls back to the package's own computation, and `UnsupportedError`
+declines the call, which is then reported and keeps its value. An exception is, inside a
+workbook, the cell's `#VALUE!` and an entry of `Report.exceptions`, as any function's; from
+`evaluate` it propagates.
+
+A custom function serves a name Excel does not have, in each form a file gives it: a bare name (a
+workbook's VBA function), `_xll.NAME`, `_xludf.NAME`. Excel's own names are refused, so one never
+shadows a built-in: a file writes a built-in of Excel 2007 and later with its `_xlfn.` prefix and a
+macro's function of the same name without it (`_engine.bare_label`), and an older built-in's name is
+the built-in. It receives every argument evaluated (one cell as its value, a range as rows, as
+VBA's `Range.Value`), never element by element. A workbook's own `LAMBDA` name is a defined name
+and wins.
+
+Overrides and volatility: an override keeps the built-in's volatility unless it says otherwise; a
+formula calling one made volatile is volatile, and one whose only volatile calls are overrides
+made not volatile is not. A formula calling an overridden function is evaluated on load, its
+cached value having come from Excel's own function, whatever the opening rule (§7.4) trusts,
+except with `recalc_on_load="off"`, which still evaluates nothing the file has a value for.
+`Report.notes` says which. `Report.reasons` classes each label of `Report.unsupported`: a
+function needing an override (`WEBSERVICE`, `RTD`, the `CUBE` functions...), another not
+implemented, a custom function, a call an override declined, a limit, or a partial case.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader
@@ -1738,6 +1775,10 @@ with xlio.open("model.xlsx") as book:        # a caller reading the cells itself
     for cell in loader.cells(book.sheets[1]): ...  # any sheet, in any order, recorded as passed
     loader.opening                           # RecalcCheck's answer; None if closed undecided
     wb = loader.workbook()                   # not fed: read on need; fed later: recorded if unread
+
+fns = xlrecalc.Functions().override("WEBSERVICE", fetch).custom("EURO", euro)   # §8.5
+wb = xlrecalc.load("model.xlsx", functions=fns)  # also recalculate, Loader, evaluate, Formula.parse
+wb.report.notes, wb.report.reasons     # what the overrides changed; each unsupported label's class
 
 xlrecalc.evaluate("=SUM(A1:A3)", {"A1:A3": [[1], [2], [3]]})          # 6.0, no workbook
 f = xlrecalc.Formula.parse("=A1>5", origin="A1")  # compiled once; also sheet=, legacy=

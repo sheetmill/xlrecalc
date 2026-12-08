@@ -23,6 +23,7 @@ import xlformat
 import xlio
 
 from xlrecalc._cellinfo import CellStyles, ColumnWidths
+from xlrecalc._custom import Functions
 from xlrecalc._dates import date_serial
 from xlrecalc._displayed import Displayed
 from xlrecalc._engine import Engine, node
@@ -637,6 +638,7 @@ def load(
     saving: bool = False,
     platform: PlatformName = DEFAULT_PLATFORM,
     regional_settings: xlformat.RegionalSettings | None = None,
+    functions: Functions | None = None,
 ) -> Engine:
     """Read a workbook into an engine; formulas whose cached values are trusted stay unevaluated.
 
@@ -663,6 +665,7 @@ def load(
             path=path,
             platform=platform,
             regional_settings=regional_settings,
+            functions=functions,
         )
         for sheet in book.sheets:
             for _ in loader.cells(sheet):
@@ -695,6 +698,7 @@ class _Loader:
         path: str | None = None,
         platform: PlatformName = DEFAULT_PLATFORM,
         regional_settings: xlformat.RegionalSettings | None = None,
+        functions: Functions | None = None,
     ) -> None:
         if recalc_on_load not in RECALC_ON_LOAD:
             raise ValueError(f"recalc_on_load must be one of {RECALC_ON_LOAD}: {recalc_on_load!r}")
@@ -711,7 +715,10 @@ class _Loader:
             platform,
             regional_settings,
             saved_by_excel(book),
+            functions,
         )
+        engine.stale_overridden = recalc_on_load != "off"
+        engine.report.notes.extend(engine.override_notes())
         if path is not None:
             engine.path = path
         if not book.calc.full_precision:  # Set precision as displayed: every cell's style

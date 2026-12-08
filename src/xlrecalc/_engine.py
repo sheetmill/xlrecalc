@@ -38,6 +38,7 @@ from xlrecalc._arrays import (
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
 from xlrecalc._compare import compare
+from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
 from xlrecalc._formula import MISSING, FormulaSyntaxError, TokenizeError, compile_formula, parse
@@ -51,7 +52,7 @@ from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._grammar._tokens import column_number
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import StepLimitError
-from xlrecalc._opening import Volatility
+from xlrecalc._opening import VOLATILE_FUNCTIONS, Volatility
 from xlrecalc._ops import Ops
 from xlrecalc._platform import DEFAULT_PLATFORM, PlatformName
 from xlrecalc._quirks import Quirks
@@ -251,6 +252,7 @@ class Engine:
         platform: PlatformName = DEFAULT_PLATFORM,
         regional_settings: xlformat.RegionalSettings | None = None,
         saved_by_excel: bool = False,
+        functions: Functions | None = None,
     ) -> None:
         self.quirks = quirks or Quirks.EXCEL
         self.cell_styles: CellStyles | None = None
@@ -267,7 +269,21 @@ class Engine:
         """The file was saved by Excel, or holds a VBA project: a name Excel writes with a prefix,
         found without it, is a macro's or an add-in's function, kept and reported."""
         self.registry = registry_for(platform, bare=not saved_by_excel)
-        """The functions formulas compile against: the platform's names (``registry_for``)."""
+        """The functions formulas compile against: the platform's names (``registry_for``), under
+        the caller's overrides and custom functions (``functions=``, copied here)."""
+        self.functions = functions.copy() if functions is not None else None
+        self._made_volatile: frozenset[str] = frozenset()
+        self._made_quiet: frozenset[str] = frozenset()
+        self.overridden: frozenset[str] = frozenset()
+        """Overridden functions, as the registry names them: a cell calling one is evaluated on
+        load, its cached value having come from the built-in (unless ``stale_overridden``)."""
+        self.stale_overridden = True
+        """Cells calling an overridden function are stale on load; ``recalc_on_load="off"``
+        clears it."""
+        if self.functions is not None:
+            self.registry = self.functions.layer(self.registry)
+            self._made_volatile, self._made_quiet = self.functions.volatility()
+            self.overridden = self.functions.overridden
         self.regional_settings = regional_settings or xlformat.RegionalSettings.EN_US_MAC
         """The viewer's regional settings (``regional_settings=``), which ``TEXT`` follows."""
         self.iterate = iterate
@@ -564,6 +580,51 @@ class Engine:
             self._raw_ids[raw] = tid
         return tid
 
+    def _calls_override(self, n: int) -> bool:
+        """Whether a formula cell calls an overridden function and is to be evaluated on load."""
+        if not (self.overridden and self.stale_overridden):
+            return False
+        row, col = divmod(n & KEY_MASK, COLS)
+        tid = self.sheets[n >> SHEET_SHIFT].templates.at(row, col)
+        return tid is not None and bool(self.templates[tid].calls & self.overridden)
+
+    def override_notes(self) -> list[str]:
+        """What the overrides change about evaluating the workbook, for ``Report.notes``."""
+        notes = []
+        names = sorted(_display(n) for n in self.overridden)
+        if names and self.stale_overridden:
+            notes.append(
+                "formulas calling an overridden function are evaluated on load: " + ", ".join(names)
+            )
+        elif names:
+            notes.append(
+                'recalc_on_load="off": formulas calling an overridden function keep the value '
+                "the file holds until recalculated: " + ", ".join(names)
+            )
+        if self._made_volatile:
+            made = sorted({_display(n) for n in self._made_volatile})
+            notes.append("made volatile by functions=: " + ", ".join(made))
+        if self._made_quiet:
+            quiet = sorted(_display(n) for n in self._made_quiet)
+            notes.append("made not volatile by functions=: " + ", ".join(quiet))
+        return notes
+
+    def _volatile_template(self, text: str, calls: frozenset[str]) -> bool:
+        """Whether a formula is volatile, as Excel decides it, then as the overrides change it.
+
+        An override made volatile adds its calls; one made not volatile takes a formula out when
+        every volatile function its own text calls is such an override.
+        """
+        volatile = self.volatility(text)
+        if not (self._made_volatile or self._made_quiet):
+            return volatile
+        if calls & self._made_volatile:
+            return True
+        own = calls & VOLATILE_FUNCTIONS
+        if volatile and own and own <= self._made_quiet:
+            return False
+        return volatile
+
     @property
     def volatility(self) -> Volatility:
         """Which formulas are volatile, given the names defined so far (``_opening.Volatility``).
@@ -631,7 +692,7 @@ class Engine:
             compiled.fn,
             compiled.refs,
             compiled.calls,
-            self.volatility(formula.text()),
+            self._volatile_template(formula.text(), compiled.calls),
             frozenset(unsupported),
             "SUBTOTAL" in compiled.calls,
             (formula.text(), row, col),
@@ -798,7 +859,9 @@ class Engine:
             self._unclosed.append(n)
         else:
             s.set(row, col, cached)
-            if self.templates[tid].volatile:
+            if self.templates[tid].volatile or (
+                self.overridden and self.stale_overridden and compiled.calls & self.overridden
+            ):
                 self.stale.add(n)
                 self._unclosed.append(n)
             elif array is not None and array[0] and cached == SPILL:
@@ -1207,7 +1270,10 @@ class Engine:
         every formula.
         """
         trusted = {
-            n for n in self._volatile if (n & KEY_MASK) in self.sheets[n >> SHEET_SHIFT].values
+            n
+            for n in self._volatile
+            if (n & KEY_MASK) in self.sheets[n >> SHEET_SHIFT].values
+            and not self._calls_override(n)
         }
         self.stale -= trusted
         self._unclosed = [n for n in self._unclosed if n not in trusted]
@@ -2362,3 +2428,10 @@ _BARE_REFUSED_NAMES = frozenset({"SORT", "FILTER"})  # capture dyn_*: the file d
 def _at(axis: Axis | None, base: int) -> int:
     assert axis is not None
     return axis.value if axis.absolute else base + axis.value
+
+
+def _display(name: str) -> str:
+    """A registry name as the formula bar shows it (``_XLFN.STDEV.S`` is ``STDEV.S``)."""
+    for prefix in ("_XLFN._XLWS.", "_XLFN.", "_XLL.", "_XLUDF."):
+        name = name.removeprefix(prefix)
+    return name

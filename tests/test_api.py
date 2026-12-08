@@ -55,6 +55,8 @@ def with_calc_chain(rows: str) -> bytes:
 def test_public_names():
     assert sorted(xlrecalc.__all__) == sorted(
         [
+            "BUILTIN",
+            "OMITTED",
             "CachedUpdates",
             "CellRef",
             "CellState",
@@ -64,6 +66,7 @@ def test_public_names():
             "ErrorValue",
             "Formula",
             "FormulaError",
+            "Functions",
             "LimitError",
             "Loader",
             "PackageError",
