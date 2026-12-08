@@ -1398,6 +1398,21 @@ overridden. `ValueError` from it is `#VALUE!`, `UnsupportedError` a reported cel
 own engine is `re` after `_regex.translate` (§8.2), whose match-limit estimate applies to it
 alone: another engine keeps its own limit.
 
+### 8.6 Pivot tables
+
+`xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table in the core subset (one
+source range in the workbook, row and column fields, sum and count, compact layout, no grouping,
+no filters, manual item order) computes: each axis field's items and shared items, the row and
+column lines, and every value, as numbers and orders. The parts and the cells are xlio's, and
+the refresh operation is xlcraft's. Its rules are in the module's docstring, from Excel's own
+refreshes on both platforms and capture `pivot_values` (Windows, as Excel for Mac builds no
+pivot table through AppleScript): one item per type and text equal letter by letter after each
+letter's simple upper case (unlike `=` and `UNIQUE`: `ß` and `ẞ` are two items, `æ` and `ae`
+two on Windows too); no sorting on refresh, new items appended in first-seen order; a cell's
+sum added in record order as `SUM` adds a range, with cancellation snapping, and a total as the
+sum of the values below it in display order, rows before columns; the first error in record
+order; Count's totals the first error when the pivot has a sum data field.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader

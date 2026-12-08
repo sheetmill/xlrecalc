@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-005639-pivot-values",
+  "package": "xlrecalc",
+  "purpose": "capture suite pivot_values: open the workbook, build its pivot tables, save a copy",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "pivot_values.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:B37",
+          "destination": "Out!A1",
+          "name": "Keys",
+          "rows": [
+            "K"
+          ],
+          "values": [
+            {
+              "field": "V",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!D1:F16",
+          "destination": "Out!E1",
+          "name": "Sums",
+          "rows": [
+            "G"
+          ],
+          "values": [
+            {
+              "field": "N",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!D1:F16",
+          "destination": "Out!I1",
+          "name": "SumsCols",
+          "rows": [
+            "G"
+          ],
+          "columns": [
+            "C"
+          ],
+          "values": [
+            {
+              "field": "N",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "pivot_values.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

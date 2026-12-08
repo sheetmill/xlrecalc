@@ -101,6 +101,7 @@ def test_there_is_a_windows_capture() -> None:
         "n_lookup.tsv",
         "note_fit.tsv",
         "number_text.tsv",
+        "pivot_values.tsv",
         "precision.tsv",
         "rate_method.tsv",
         "regex_family.tsv",
@@ -246,6 +247,14 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [r[0] for r in rows if r[1] == "result"] == list(COPIES)
         return
+    if path.stem == "pivot_values":  # a probe's: the pivots' cells, then each cache's items
+        from capture.pivot_probe import KEYS
+
+        kinds = [r[0] for r in rows]
+        assert kinds == sorted(kinds)  # every cell, then every item
+        keys = [r for r in rows if r[0] == "item" and r[1].startswith("K[")]
+        assert (len(keys), len(KEYS)) == (21, 36)  # 36 texts, 21 items
+        return
     if path.stem == "clock_marks":  # a probe of its own: each marked cell, then the clock
         from capture.clock_marks_probe import MARKED
 
@@ -346,6 +355,7 @@ COMPARED_ELSEWHERE = {
     "row_heights": "tests/test_row_heights.py, on both platforms",
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
+    "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",

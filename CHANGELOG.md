@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `xlrecalc.pivot.compute`: what Excel's refresh of a pivot table computes in the core subset (row and column
+  fields, sum and count, compact layout), as items, lines and values for xlio to write: items identified by type and
+  by each letter's simple upper case, kept in place and appended in first-seen order, sums in record order with
+  cancellation snapping and totals over the values below them (capture `pivot_values`, Windows), the first error in
+  record order, and Count's totals as Excel gives them beside a Sum field.
 - `GROUPBY` and `PIVOTBY`, as Excel for Mac and Excel for Windows compute them (captures `dyn_groupby`, 57
   cases, and `dyn_pivotby`, 26 cases, the same cells on both platforms): headers, total depths, sorts by key and by
   value, filters, several fields, `PERCENTOF` relative to each of `PIVOTBY`'s totals, and several functions through

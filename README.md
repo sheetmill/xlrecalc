@@ -269,6 +269,10 @@ values rule follows:
   references and iterative calculation, as Excel computes them
   ([circular references](https://xlrecalc.readthedocs.io/en/latest/iteration.html)).
   Four quirks can be turned off (`Quirks`).
+- **Regular expressions**: Excel's are PCRE2's; xlrecalc runs them in Python's `re` after
+  translating PCRE2's syntax. A construct `re` cannot run faithfully is reported (the coverage
+  page lists them), and Excel's step limit is estimated, not counted. A caller can supply another
+  engine (`Functions(regex=)`).
 - **Not yet**: the functions the
   [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; arrays
   of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no capture shows

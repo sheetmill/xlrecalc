@@ -77,3 +77,8 @@
 
 .. autodata:: xlrecalc.__version__
 ```
+
+## Pivot tables
+
+.. automodule:: xlrecalc.pivot
+   :members: compute, PivotResult, Line, Item
