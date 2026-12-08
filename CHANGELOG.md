@@ -40,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
 
 ### Changed
+- `EUROCONVERT` written in a file without the add-in's workbook (`EUROCONVERT(...)`, `_xlfn.EUROCONVERT(...)`) is
+  `#NAME?` under `platform="windows"` as under `"mac"`, as Excel for Windows gives it: the add-in's calls are held as
+  `[1]!EUROCONVERT(...)`. Before, the cell kept its cached value and was reported.
 - `ENCODEURL` counts as implemented on the coverage page: under `platform="mac"` it is `#NAME?` because Excel for Mac
   gives `#NAME?`, which is no missing case.
 - The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the

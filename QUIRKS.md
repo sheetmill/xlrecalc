@@ -248,12 +248,13 @@ not). An empty argument is `#N/A`.
 - `ENCODEURL`, `FILTERXML` and `EUROCONVERT` give `#NAME?` in Excel 16 for Mac in every file form and with any
   arguments (captures `mac_gaps`, `function_names`, `encodeurl`), and so they do under `platform="mac"`: a cell using
   one computes to `#NAME?` where Excel for Mac computes it. Excel for Windows, the default, knows `ENCODEURL` and
-  `FILTERXML` written with `_xlfn.` only (without it, `#NAME?`, and so under `platform="windows"`), and `EUROCONVERT`
-  with its add-in: there `ENCODEURL` is
-  computed (capture `windows/encodeurl`; a result of 32,767 characters or more is `#VALUE!`, whatever the argument's
-  length), and so is `FILTERXML` (capture `windows/filterxml_family`, every row; an XPath construct its evaluator
-  does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported), while
-  `EUROCONVERT` is not. Any other name the package does not compute (an add-in's
+  `FILTERXML` written with `_xlfn.` only (without it, `#NAME?`, and so under `platform="windows"`): there `ENCODEURL`
+  is computed (capture `windows/encodeurl`; a result of 32,767 characters or more is `#VALUE!`, whatever the
+  argument's length), and so is `FILTERXML` (capture `windows/filterxml_family`, every row; an XPath construct its
+  evaluator does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported).
+  `EUROCONVERT` is `#NAME?` on Windows too in either form (captures `windows/function_names`, `windows/bonds_more`):
+  Excel for Windows computes it only with its Euro Currency Tools add-in loaded, and a file then holds the call as one
+  to the add-in's workbook (`[1]!EUROCONVERT(...)`, through an external link), which is reported. Any other name the package does not compute (an add-in's
   function, a name no Excel knows) keeps its cached value and is reported, since what Excel shows depends on add-ins
   the file does not record.
 - Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,

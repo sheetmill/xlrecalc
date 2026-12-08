@@ -70,9 +70,10 @@ def _unknown_name(ctx: Any, *args: Any) -> ErrorValue:
 
 
 # The names each platform's Excel does not know, in the file forms captured (function_names,
-# encodeurl): they compile to #NAME?. Excel for Windows knows ENCODEURL and FILTERXML only with
-# _xlfn. (and computes EUROCONVERT with its add-in, which this package does not; FILTERXML is
-# computed, capture filterxml_family).
+# encodeurl, bonds_more, mac_gaps): they compile to #NAME?. Excel for Windows knows ENCODEURL and
+# FILTERXML only with _xlfn. (FILTERXML is computed, capture filterxml_family). EUROCONVERT is
+# #NAME? in either form on both: Excel for Windows computes it only with its Euro Currency Tools
+# add-in loaded, and a file then holds the call as one to the add-in's workbook, [1]!EUROCONVERT.
 _UNKNOWN: dict[str, tuple[str, ...]] = {
     "mac": (
         "ENCODEURL",
@@ -82,7 +83,7 @@ _UNKNOWN: dict[str, tuple[str, ...]] = {
         "EUROCONVERT",
         "_XLFN.EUROCONVERT",
     ),
-    "windows": ("ENCODEURL", "FILTERXML"),
+    "windows": ("ENCODEURL", "FILTERXML", "EUROCONVERT", "_XLFN.EUROCONVERT"),
 }
 # The names Excel writes with a file prefix (_xlfn.XLOOKUP), found without it in a file another
 # program wrote: Excel shows #NAME? for each on both platforms (capture bare_names). SORT and FILTER
