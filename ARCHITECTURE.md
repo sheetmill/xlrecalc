@@ -1778,7 +1778,7 @@ src/xlrecalc/
   _recalc.py       recalculate() (§9.2)
   _evaluate.py     evaluate(), Formula: one formula outside a workbook (§11.2)
   _conditional.py  ConditionalFormula: a conditional format's rule over its range (§11.2)
-  _ordering.py     sort_key(), equal(): Excel's order and equality of values (§11.2)
+  _ordering.py     sort_key(), equal(), criterion(): Excel's order, equality and criteria (§11.2)
   _cellinfo.py     what CELL reads of a cell's formatting: number format kinds, alignment,
                    protection, column width (captures cell_format, cell_width)
   _displayed.py    Set precision as displayed: a number stored as its cell shows it
@@ -1853,6 +1853,7 @@ xlrecalc.ConditionalFormula.cfvo("$A$1", sqref="B2:K2").value(values)  # a scale
 sorted(values, key=lambda v: xlrecalc.sort_key(v, platform="mac"))       # SORT's order
 xlrecalc.equal("1", 1.0)                                  # False: = keeps text and numbers apart
 xlrecalc.equal("1", 1.0, rule="duplicates")               # True: the duplicate rule does not
+xlrecalc.criterion("<>5")("5")                            # True: COUNTIF's test, made once
 ```
 
 `xlrecalc.structure` makes structural edits on a workbook's parts, bytes in and bytes out, for a
@@ -1952,7 +1953,8 @@ numbers compare exactly, errors by their text's usual `ERROR.TYPE`, one text's p
 `rule="duplicates"` the duplicate rule, which differs: a text `VALUE` reads as a number is that
 number, a text spelling a legacy error code in its own case is that error, a text holding a wildcard
 counts what its pattern matches (so the rule is not symmetric: `"a*"` counts `"ab"`, not the other
-way), errors are one by their text, and a blank is never a duplicate. Tests:
+way), errors are one by their text, and a blank is never a duplicate. `criterion` is the internal
+`_compare.criterion` `COUNTIF` uses, its criterion and each cell taken in public form. Tests:
 `tests/test_cf_display.py` replays every cell of the three captures on both platforms.
 
 ## 12. Open decisions

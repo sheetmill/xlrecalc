@@ -12,17 +12,21 @@ conditional formats use (capture ``cf_duplicates``, Mac and Windows), which diff
 a text that reads as a number is that number, a text spelling one of the seven legacy error
 codes in their own case is that error, a text holding a wildcard matches as a pattern, and
 errors are the same by their text.
+
+A criterion is what ``COUNTIF`` and its family test each cell with (:func:`criterion`).
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import re
+from collections.abc import Callable
 from typing import Any, Literal
 
 import xlformat
 
 from xlrecalc._compare import COLLATIONS, compare, numbers_equal, utf16_units, wildcard
+from xlrecalc._compare import criterion as _criterion
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import resolve
 from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, from_xlformat
@@ -141,6 +145,50 @@ def equal(
     if _WILD.search(x):
         return wildcard(utf16_units(x)).fullmatch(utf16_units(y)) is not None
     return compare(x, y, "=", platform=name) is True
+
+
+def criterion(
+    criteria: Any,
+    *,
+    platform: str | xlformat.Platform | None = None,
+    date1904: bool = False,
+    now: dt.datetime | dt.date | None = None,
+) -> Callable[[Any], bool]:
+    """The test ``COUNTIF`` applies to each cell for ``criteria``, made once.
+
+    ``criteria`` is what ``COUNTIF``'s second argument takes: a text with an operator (``"<>5"``,
+    ``">=3"``, ``"=apple"``), a pattern (``"a*"``, ``"?b"``, ``"x~*"`` for ``x*``: ``*``, ``?``
+    and ``~`` match text cells only, without case), or a plain value, a number, text, logical or
+    error, as a cell holding it would give it. The returned function tells whether a cell's value
+    matches, as ``COUNTIF`` counts it: a number criterion also matches a text cell ``VALUE`` reads
+    as that number (``" 3"``, ``"3.0"``, ``"$3"``), and ``"<>3"`` every cell but the number; an
+    ordered operator compares numbers with numbers and text with text in the platform's order;
+    ``""`` matches blanks and empty text, ``"="`` blanks only, ``"<>"`` every cell but blanks
+    (captures ``criteria`` and ``collate_functions``, on the Mac and on Windows).
+
+    Args:
+        criteria: The criterion, as above.
+        platform: As :func:`sort_key` takes it: the order and folding of text.
+        date1904: The 1904 date system, for dates the criterion or a cell's text spells.
+        now: The clock, as :func:`evaluate` takes it: the year of a date text without one.
+
+    Returns:
+        A function of one cell's value (a number, ``str``, ``bool``, :class:`ErrorValue` or
+        xlformat's ``ExcelError``, ``None`` for a blank) giving whether it matches; it raises
+        ``TypeError`` for anything else.
+
+    Raises:
+        ValueError: ``platform`` is not one.
+        TypeError: ``criteria`` is not one of those types.
+    """
+    name, _ = resolve(platform, None)
+    today = now.date() if isinstance(now, dt.datetime) else now
+    test = _criterion(_value(criteria), platform=name, date1904=date1904, today=today)
+
+    def matches(value: Any) -> bool:
+        return bool(test(_value(value)))
+
+    return matches
 
 
 def _value(v: Any) -> Any:

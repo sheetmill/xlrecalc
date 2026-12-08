@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `xlrecalc.criterion(criteria, *, platform=None, date1904=False, now=None)`: the test `COUNTIF` applies to each
+  cell for a criterion (an operator and value, a wildcard pattern, or a plain value), made once and applied to
+  public cell values, as the engine's `COUNTIF` gives it on both platforms.
 - `EUROCONVERT`, as Excel for Windows computes it with its Euro Currency Tools add-in (capture
   `windows/euroconvert_typed`, every row): a file holds the add-in's calls as `[1]!EUROCONVERT(...)`, which is
   computed on either platform; a call `[n]!NAME` of a custom function is supplied by `Functions.custom` too.

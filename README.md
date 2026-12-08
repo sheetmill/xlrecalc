@@ -224,14 +224,16 @@ True
 
 A rule's formula reads the cells as `Formula` does, from values given as a mapping or a resolver.
 `sort_key` orders values as `SORT` does (numbers, then text by Excel's collation, then logicals,
-then errors), and `equal` is `=`'s equality, or with `rule="duplicates"` the one the duplicate
-values rule follows:
+then errors), `equal` is `=`'s equality, or with `rule="duplicates"` the one the duplicate
+values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
 
 ```python
 >>> sorted([3.0, "b", True, "A", 1.0], key=xlrecalc.sort_key)
 [1.0, 3.0, 'A', 'b', True]
 >>> xlrecalc.equal("ss", "ß"), xlrecalc.equal(0.1 + 0.2, 0.3)
 (True, True)
+>>> [v for v in ["apple", "Apricot", 3.0, " 3", "pear"] if xlrecalc.criterion("a*")(v)]
+['apple', 'Apricot']
 ```
 
 ## What it computes, and what not yet

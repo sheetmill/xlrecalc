@@ -81,6 +81,7 @@ def test_public_names():
             "UnsupportedError",
             "Workbook",
             "__version__",
+            "criterion",
             "equal",
             "evaluate",
             "file_formula",
