@@ -434,8 +434,12 @@ class Edit:
         re-anchored as a copy re-anchors it: a reference with a relative row follows the line
         (``=A4`` moved from row 3 to row 1 reads ``A2``), an absolute one stays; formulas outside
         the box, references into it from anywhere and defined names do not change (capture
-        ``sort_order``, Excel for Mac and Excel for Windows alike). Only the cells move: notes,
-        hyperlinks, conditional formats and validations stay where they are.
+        ``sort_order``, Excel for Mac and Excel for Windows alike). Notes, their boxes and
+        threaded comments on cells of the box go with their lines (:func:`edit_notes`,
+        :func:`edit_note_shapes`, :func:`edit_threaded_comments`), and so does a hyperlink over
+        cells of one line of the box (:func:`edit_sheet`); a link over lines the sort parts, or
+        reaching outside the box, stays, as do conditional formats and validations (xlcraft's
+        captures ``sort_moves`` and ``sort_more``, both platforms).
         :func:`refusal` refuses a box holding part of a merge (``sort.merged``) or an array
         formula (``sort.array``), which Excel refuses or does not sort.
 
@@ -846,16 +850,15 @@ def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
 def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
     """The edited sheet's comments part (its notes, ``xl/commentsN.xml``) after ``edit``.
 
-    Each note moves with its cell, shifted cells included, and goes with a deleted cell. Renaming
-    or deleting a sheet leaves the part as it is (a deleted sheet's part goes with the sheet).
+    Each note moves with its cell, shifted cells included, and goes with a deleted cell; a sort
+    moves the notes on cells of its box with their lines. Renaming or deleting a sheet leaves the
+    part as it is (a deleted sheet's part goes with the sheet).
 
     A copy or move (capture ``structure_copy``): the block's notes go with their cells (copied,
     for a copy) and a note on a cell written over goes. For a copy or move to another sheet, call
     it on the source sheet's part, then on the destination's with ``source``, the source's part as
     it was before (an empty comments part where the destination has none).
     """
-    if edit._edit.kind == "sort":  # only the sorted cells move
-        return xml
     return _structure.edit_comments(xml, edit._edit, source)
 
 
@@ -877,15 +880,14 @@ def edit_note_shapes(
     ``sizes`` (the sheet's before the edit, :func:`sheet_sizes`) when given. With ``sheet``, on
     any sheet, the controls' links (``FmlaLink``, ``FmlaRange``...) move as references read on
     that sheet, a deleted cell's or sheet's to ``#REF!`` (capture ``structure_controls``). Other
-    shapes are kept as they are.
+    shapes are kept as they are. A sort moves the notes' shapes on cells of its box with their
+    lines, their boxes as far, and nothing else.
 
     A copy or move: each note's shape follows its cell, its box moved as far (captured for a
     move; Excel gives a copied note a new box, which is not reproduced yet); ``source`` as for
     :func:`edit_notes`. A shape copied, or moved to another sheet, takes a new id of the block of
     1024 the part declares (``o:idmap``), as Excel numbers each drawing's shapes.
     """
-    if edit._edit.kind == "sort":  # only the sorted cells move
-        return xml
     return _structure.edit_vml(
         xml,
         edit._edit,
@@ -912,8 +914,8 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = 
     """The edited sheet's threaded comments part after ``edit``.
 
     Each comment moves with its cell, shifted cells included, and goes with a deleted cell,
-    its replies too. Excel keeps a note beside each threaded comment: edit it with
-    :func:`edit_notes` and :func:`edit_note_shapes`.
+    its replies too; a sort moves those on cells of its box with their lines. Excel keeps a note
+    beside each threaded comment: edit it with :func:`edit_notes` and :func:`edit_note_shapes`.
 
     Cells moved on their sheet take their threads along; a thread on a cell written over goes.
     Threads copied, or moved to another sheet, are not written here: :func:`refusal` refuses
@@ -921,8 +923,6 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = 
     ``source``, the part is returned as it is.
     """
     if source is not None:
-        return xml
-    if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
     return _structure.edit_threaded_comments(xml, edit._edit)
 

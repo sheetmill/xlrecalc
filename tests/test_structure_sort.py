@@ -15,7 +15,16 @@ from pathlib import Path
 import pytest
 
 import xlrecalc
-from xlrecalc.structure import Edit, edit_sheet, edit_workbook, move, refusal
+from xlrecalc.structure import (
+    Edit,
+    edit_note_shapes,
+    edit_notes,
+    edit_sheet,
+    edit_threaded_comments,
+    edit_workbook,
+    move,
+    refusal,
+)
 
 CAPTURES = Path(__file__).with_name("captures")
 
@@ -119,3 +128,54 @@ def test_what_it_refuses() -> None:
     assert repr(Edit.sort("S", (1, 1, 1, 3), [2, 1, 0], by_columns=True)) == (
         "Edit.sort('S', (1, 1, 1, 3), [2, 1, 0], by_columns=True)"
     )
+
+
+# xlcraft's captures sort_moves and sort_more (Excel for Mac and Excel for Windows alike): the
+# list A1:D6 sorted by Qty (B: 30, 10, 50, 20, 40) ascending under its header row.
+_QTY_ORDER = [1, 3, 0, 4, 2]
+_LINKS = (
+    b'<worksheet><sheetData><row r="2"><c r="B2"><v>30</v></c></row></sheetData><hyperlinks>'
+    b'<hyperlink ref="A4" r:id="rId1"/><hyperlink ref="A4:A5" r:id="rId2"/>'
+    b'<hyperlink ref="C2:D2" r:id="rId3"/></hyperlinks></worksheet>'
+)
+
+
+def _links(xml: bytes) -> list[str]:
+    return re.findall(r'<hyperlink ref="([^"]*)"', xml.decode())
+
+
+@pytest.mark.parametrize(
+    ("box", "links"),
+    [
+        ((2, 1, 6, 4), ["A6", "A4:A5", "C4:D4"]),  # the whole list
+        ((2, 2, 6, 4), ["A4", "A4:A5", "C4:D4"]),  # column A left out
+    ],
+)
+def test_links_of_one_line_go_with_it(box: tuple[int, int, int, int], links: list[str]) -> None:
+    """A link on a cell of the box, or over cells of one of its rows, goes with the row; one
+    over rows the sort parts (A4:A5), or outside the box, stays."""
+    edit = Edit.sort("S", box, _QTY_ORDER)
+    assert _links(edit_sheet(_LINKS, edit, sheet="S", edited=True)) == links
+
+
+def test_notes_and_threads_go_with_their_rows() -> None:
+    edit = Edit.sort("S", (2, 2, 6, 4), _QTY_ORDER)
+    notes = (
+        b'<comments><commentList><comment ref="B3" authorId="0"><text><t>n</t></text></comment>'
+        b'<comment ref="A3" authorId="0"><text><t>out</t></text></comment></commentList></comments>'
+    )
+    assert re.findall(rb'ref="(\w+)"', edit_notes(notes, edit)) == [b"B2", b"A3"]
+    threads = (
+        b'<ThreadedComments><threadedComment ref="B3" id="{1}"><text>t</text></threadedComment>'
+        b"</ThreadedComments>"
+    )
+    assert b'ref="B2"' in edit_threaded_comments(threads, edit)
+    shape = (
+        b'<xml xmlns:x="urn:schemas-microsoft-com:office:excel"><v:shape id="_x0000_s1025">'
+        b'<x:ClientData ObjectType="Note"><x:Anchor>2, 15, 1, 10, 4, 15, 5, 4</x:Anchor>'
+        b"<x:Row>2</x:Row><x:Column>1</x:Column></x:ClientData></v:shape></xml>"
+    )
+    moved = edit_note_shapes(shape, edit)
+    assert b"<x:Row>1</x:Row>" in moved
+    assert b"<x:Column>1</x:Column>" in moved
+    assert b"<x:Anchor>2, 15, 0, 10, 4, 15, 4, 4</x:Anchor>" in moved  # the box as far

@@ -144,6 +144,28 @@ def _cell_after(edit: Edit, row: int, col: int) -> tuple[int, int] | None:
     return None if c is None else (row, c)
 
 
+def _placer(edit: Edit) -> Callable[[int, int], tuple[int, int] | None]:
+    """Where a cell of the edited sheet goes.
+
+    :func:`_cell_after`, or for a sort, a cell inside the box goes to the line its own lands on
+    (a note, a thread, a link of one line).
+    """
+    if edit.kind != "sort":
+        return lambda r, c: _cell_after(edit, r, c)
+    assert edit.box is not None
+    box, across = edit.box, edit.across
+    landing = {old: new for new, old in enumerate(edit.order)}
+
+    def place(r: int, c: int) -> tuple[int, int] | None:
+        if not inside(box, r, c):
+            return r, c
+        if across:
+            return r, box[1] + landing[c - box[1]]
+        return box[0] + landing[r - box[0]], c
+
+    return place
+
+
 def _new_pos(edit: Edit, row: int, col: int, moves: bool) -> tuple[int, int] | None:
     """A cell's place on the edited sheet (``moves``) or another; ``None`` when deleted."""
     return _cell_after(edit, row, col) if moves else (row, col)
@@ -1792,12 +1814,13 @@ def edit_comments(xml_bytes: bytes, edit: Edit, source: bytes | None = None) -> 
     """
     if edit.kind in ("copy", "move"):
         return _paste_notes(xml_bytes, edit, source, vml=False)
-    if edit.kind not in ("rows", "columns"):
+    if edit.kind not in ("rows", "columns", "sort"):
         return xml_bytes
+    place = _placer(edit)
 
     def comment(m: re.Match[str]) -> str:
         r, c = _pos(m.group(3))
-        new = _cell_after(edit, r, c)
+        new = place(r, c)
         if new is None:
             return ""
         return m.group(0).replace(m.group(2), f'ref="{_letters(new[1])}{new[0]}"', 1)
@@ -1830,26 +1853,31 @@ def edit_vml(
     """
     if edit.kind in ("copy", "move"):
         return _paste_notes(xml_bytes, edit, source, vml=True)
+    sort = edit.kind == "sort"
     if host is not None:
-        xml_bytes = _vml_links(xml_bytes.decode("utf-8"), edit, host).encode("utf-8")
+        if not sort:  # a sort moves no reference
+            xml_bytes = _vml_links(xml_bytes.decode("utf-8"), edit, host).encode("utf-8")
         if not _same(host, edit.sheet):
             return xml_bytes
-    if edit.kind not in ("rows", "columns"):
+    if edit.kind not in ("rows", "columns", "sort"):
         return xml_bytes
+    place = _placer(edit)
 
     def shape(m: re.Match[str]) -> str:
         whole = m.group(0)
         client = re.search(r'<(\w+):ClientData\b[^>]*?ObjectType="Note"', whole)
         if client is None:
             other = re.search(r"<(\w+):ClientData\b", whole)
-            return whole if other is None else _vml_object(whole, other.group(1), edit, sizes)
+            if other is None or sort:  # a sort moves no object (not captured)
+                return whole
+            return _vml_object(whole, other.group(1), edit, sizes)
         x = client.group(1)
         row = re.search(rf"<{x}:Row>(\d+)</{x}:Row>", whole)
         col = re.search(rf"<{x}:Column>(\d+)</{x}:Column>", whole)
         if row is None or col is None:
             return whole
         r, c = int(row.group(1)) + 1, int(col.group(1)) + 1
-        new = _cell_after(edit, r, c)
+        new = place(r, c)
         if new is None:
             return ""
         dr, dc = new[0] - r, new[1] - c
@@ -1924,12 +1952,13 @@ def edit_threaded_comments(xml_bytes: bytes, edit: Edit) -> bytes:
     """
     if edit.kind in ("copy", "move"):
         return _paste_threads(xml_bytes, edit)
-    if edit.kind not in ("rows", "columns"):
+    if edit.kind not in ("rows", "columns", "sort"):
         return xml_bytes
+    place = _placer(edit)
 
     def comment(m: re.Match[str]) -> str:
         r, c = _pos(m.group(3))
-        new = _cell_after(edit, r, c)
+        new = place(r, c)
         if new is None:
             return ""
         return m.group(0).replace(m.group(2), f'ref="{_letters(new[1])}{new[0]}"', 1)
@@ -2157,7 +2186,35 @@ def _sorted_sheet(xml_bytes: bytes, edit: Edit) -> bytes:
         placed.append((r + dr, c + dc, _pasted_cell(r, c, attrs, body, _COPY, dr, dc, {})))
     xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
     xml = _add_cells(xml, placed)
+    place = _placer(edit)
+
+    def link(m: re.Match[str]) -> str:
+        """A link over one line of the box goes with it.
+
+        One whose lines the sort parts, or reaching outside the box, stays (xlcraft's captures
+        sort_moves and sort_more).
+        """
+        ref = _attr(m.group(1), "ref")
+        if ref is None or not _AREA_REF.fullmatch(ref):
+            return m.group(0)
+        a, _, b = ref.partition(":")
+        (ra, ca), (rb, cb) = _pos(a), _pos(b or a)
+        one_line = ca == cb if across else ra == rb
+        if not (one_line and inside(box, ra, ca) and inside(box, rb, cb)):
+            return m.group(0)
+        new_a, new_b = place(ra, ca), place(rb, cb)
+        assert new_a is not None
+        assert new_b is not None
+        new = f"{_letters(new_a[1])}{new_a[0]}"
+        if b:
+            new += f":{_letters(new_b[1])}{new_b[0]}"
+        return f"<hyperlink{_set_attr(m.group(1), 'ref', new)}/>"
+
+    xml = re.sub(r"<hyperlink\b([^>]*?)\s*/>", link, xml)
     return _regather(xml).encode("utf-8")
+
+
+_AREA_REF = re.compile(r"[A-Z]{1,3}[0-9]+(?::[A-Z]{1,3}[0-9]+)?")
 
 
 _COPY = Edit("copy", "")
