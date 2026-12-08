@@ -6745,6 +6745,50 @@ def info_types() -> list[Case]:
     return cases
 
 
+def euroconvert_family() -> list[Case]:
+    """``EUROCONVERT`` with Excel for Windows' Euro Currency Tools add-in loaded (its job names it).
+
+    Each currency code to and from the euro, plain and at full precision; triangulation between
+    two national currencies at each precision from 2 to 6; codes in lower case, unknown and empty;
+    other values given for the number and the flags. Excel for Mac has no such add-in.
+    """
+    codes = (
+        "EUR", "BEF", "LUF", "DEM", "ESP", "FRF", "IEP", "ITL", "NLG", "ATS", "PTE", "FIM", "GRD",
+        "SIT", "CYP", "MTL", "SKK", "EEK", "LVL", "LTL", "HRK", "XEU", "USD",
+    )  # fmt: skip
+    x = "1234.5678"
+    cases = [Case("to", f'EUROCONVERT({x},"EUR","{c}")') for c in codes]
+    cases += [Case("from", f'EUROCONVERT({x},"{c}","EUR")') for c in codes]
+    cases += [Case("full", f'EUROCONVERT({x},"EUR","{c}",TRUE)') for c in codes]
+    cases += [Case("full", f'EUROCONVERT({x},"{c}","EUR",TRUE)') for c in codes]
+    for pair in (("FRF", "DEM"), ("DEM", "ITL"), ("ITL", "BEF"), ("IEP", "PTE")):
+        a, b = pair
+        cases += [Case("cross", f'EUROCONVERT({x},"{a}","{b}")')]
+        cases += [Case("cross", f'EUROCONVERT({x},"{a}","{b}",FALSE,{k})') for k in range(1, 8)]
+        cases += [Case("cross", f'EUROCONVERT({x},"{a}","{b}",TRUE,{k})') for k in (3, 6)]
+    cases += [
+        Case("codes", 'EUROCONVERT(1,"dem","eur")'),
+        Case("codes", 'EUROCONVERT(1,"DEM","DEM")'),
+        Case("codes", 'EUROCONVERT(1,"EUR","EUR")'),
+        Case("codes", 'EUROCONVERT(1,"","EUR")'),
+        Case("codes", 'EUROCONVERT(1," DEM","EUR")'),
+        Case("values", 'EUROCONVERT(-2.5,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT(0,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT("10","DEM","EUR")'),
+        Case("values", 'EUROCONVERT(TRUE,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT("x","DEM","EUR")'),
+        Case("values", 'EUROCONVERT(#N/A,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT(1E300,"EUR","ITL")'),
+        Case("values", 'EUROCONVERT(0.005,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT(0.015,"DEM","EUR")'),
+        Case("values", 'EUROCONVERT(1,"DEM","EUR",1)'),
+        Case("values", 'EUROCONVERT(1,"DEM","EUR","TRUE")'),
+        Case("values", 'EUROCONVERT(1,"FRF","DEM",FALSE,2.9)'),
+        Case("values", 'EUROCONVERT(1,"FRF","DEM",FALSE,-1)'),
+    ]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6818,4 +6862,5 @@ SUITES = {
     "bahttext_family": Suite(bahttext_family),
     "regex_limit": Suite(regex_limit),
     "info_types": Suite(info_types),
+    "euroconvert_family": Suite(euroconvert_family),
 }

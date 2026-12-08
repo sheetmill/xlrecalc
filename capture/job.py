@@ -65,6 +65,10 @@ REQUIRES: dict[str, object] = {
 first one the Windows captures were made with."""
 
 
+ADDINS = {"euroconvert_family": ("Euro Currency Tools",)}
+"""The add-ins a suite's job loads (the manifest's ``addins``): ``EUROCONVERT`` is the add-in's."""
+
+
 def manifest(
     suite: str, job_id: str, requires: dict[str, object] | None = REQUIRES
 ) -> dict[str, object]:
@@ -78,6 +82,8 @@ def manifest(
     }
     if requires is not None:
         head["requires"] = requires
+    if suite in ADDINS:
+        head["addins"] = list(ADDINS[suite])
     if suite in DISPLAY:
         from capture.cf_display_probe import job_steps
 
