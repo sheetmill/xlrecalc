@@ -27,7 +27,7 @@ Recalculation on opening; a trusting and an evaluating load
 
 Volatile function
 : A function whose result can change with nothing it reads changing: `RAND`, `RANDBETWEEN`,
-  `RANDARRAY`, `NOW`, `TODAY`, `OFFSET`, `INDIRECT` and `CELL`. A formula calling one, itself or
+  `RANDARRAY`, `NOW`, `TODAY`, `OFFSET`, `INDIRECT`, `CELL` and `INFO`. A formula calling one, itself or
   through a defined name, is volatile; Excel recalculates it and its dependents on opening.
 
 Dynamic array; spill

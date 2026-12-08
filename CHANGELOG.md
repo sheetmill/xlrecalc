@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cases, and `dyn_pivotby`, 26 cases, the same cells on both platforms): headers, total depths, sorts by key and by
   value, filters, several fields, `PERCENTOF` relative to each of `PIVOTBY`'s totals, and several functions through
   `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
+- `INFO`, as Excel for Mac and Excel for Windows answer it (capture `info_types`): the platform's `system`, `release`
+  and `osversion`, the workbook's `recalc`, `origin` and `numfile`, `#N/A` for the memory types. The machine's
+  `directory` is reported; an override of `INFO` supplies it.
 - Overrides of Excel's functions and custom functions: `xlrecalc.Functions`, with `override(name, fn,
   volatile=None)` and `custom(name, fn, volatile=False)`, taken by `load`, `Loader`, `recalculate`, `evaluate`,
   `Formula.parse` and `ConditionalFormula`'s constructors as `functions=`, and copied there. An override receives the

@@ -236,7 +236,7 @@ values rule follows:
 
 ## What it computes, and what not yet
 
-- **Functions**: 498 of Excel's functions (18 of them partly): math, statistics,
+- **Functions**: 499 of Excel's functions (18 of them partly): math, statistics,
   logic, text, dates, lookup (`VLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`...), grouping
   (`GROUPBY`, `PIVOTBY`, with a function given by its name, as `SUM`), regular
   expressions (`REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE`), information (`CELL`, with its
@@ -246,12 +246,12 @@ values rule follows:
   Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
   functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
   (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
-- **Evidence**: 126,436 formulas computed by Excel and compared with xlrecalc's results: 125,580
+- **Evidence**: 126,459 formulas computed by Excel and compared with xlrecalc's results: 125,602
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,
   `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 845 known deviations, each listed with its reason in
-  [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 11 not evaluated
+  distributions), 847 known deviations, each listed with its reason in
+  [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 10 not evaluated
   (calls of functions xlrecalc does not compute). Each listed
   deviation is still computed and compared with Excel on every test run, and one that starts to
   match fails the run, except a few that can match by chance (a random result, a result Excel

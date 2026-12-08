@@ -13,19 +13,19 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-480 implemented, 18 partial, 25 absent.
+481 implemented, 18 partial, 24 absent.
 
 Each function's fidelity class:
 
 | class | functions | what it means |
 |---|---:|---|
-| exact | 305 | every captured row bit for bit |
+| exact | 306 | every captured row bit for bit |
 | last bits | 128 | within the few units in the last place the row states |
 | relative tolerance | 44 | within the relative tolerance the row states, and why |
 | non-deterministic | 3 | random draws, tested by their properties |
 | partial | 18 | the cases the note names are reported, not computed |
 | needs an override | 14 | computed only through `Functions.override`: it needs something outside the workbook |
-| not implemented | 11 | reported, not computed; `Functions.override` can supply it |
+| not implemented | 10 | reported, not computed; `Functions.override` can supply it |
 
 | function | category | status | class | rows | match | listed | tolerance | note |
 |---|---|---|---|---:|---:|---:|---|---|
@@ -183,7 +183,7 @@ Each function's fidelity class:
 | `ERF.PRECISE` | engineering | implemented | last bits | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | last bits | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | last bits | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | exact | 743 | 729 | 3 |  |  |
+| `ERROR.TYPE` | information | implemented | exact | 743 | 730 | 3 |  |  |
 | `EUROCONVERT` | | absent | not implemented | | | | | |
 | `EVEN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | exact | 97 | 97 | 0 |  |  |
@@ -247,7 +247,7 @@ Each function's fidelity class:
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | exact | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | exact | 680 | 668 | 1 |  |  |
+| `IFERROR` | logical | implemented | exact | 680 | 669 | 1 |  |  |
 | `IFNA` | logical | implemented | exact | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | exact | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | exact | 25 | 25 | 0 |  |  |
@@ -278,7 +278,7 @@ Each function's fidelity class:
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
 | `INDEX` | lookup and reference | implemented | exact | 1945 | 1919 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
-| `INFO` | | absent | not implemented | | | | | |
+| `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
 | `INTERCEPT` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
 | `INTRATE` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
@@ -299,7 +299,7 @@ Each function's fidelity class:
 | `ISOWEEKNUM` | date and time | implemented | exact | 43 | 43 | 0 |  |  |
 | `ISPMT` | financial | implemented | last bits | 1326 | 1326 | 0 | 4 ulps |  |
 | `ISREF` | information | implemented | exact | 45 | 45 | 0 |  |  |
-| `ISTEXT` | information | implemented | exact | 28 | 28 | 0 |  |  |
+| `ISTEXT` | information | implemented | exact | 29 | 28 | 1 |  |  |
 | `JIS` | | absent | not implemented | | | | | |
 | `KURT` | statistical | implemented | last bits | 35 | 32 | 3 | 4 ulps |  |
 | `LAMBDA` | logical | implemented | exact | 106 | 104 | 2 |  |  |
@@ -307,7 +307,7 @@ Each function's fidelity class:
 | `LCM` | math | implemented | exact | 214 | 214 | 0 |  |  |
 | `LEFT` | text | implemented | exact | 37 | 37 | 0 |  |  |
 | `LEFTB` | text | implemented | exact | 92 | 92 | 0 |  |  |
-| `LEN` | text | implemented | exact | 436 | 436 | 0 |  |  |
+| `LEN` | text | implemented | exact | 437 | 437 | 0 |  |  |
 | `LENB` | text | implemented | exact | 29 | 29 | 0 |  |  |
 | `LET` | logical | implemented | exact | 63 | 62 | 1 |  |  |
 | `LINEST` | statistical | implemented | relative tolerance | 1249 | 1232 | 17 | 4 ulps, 5e-14 relative |  |
@@ -425,7 +425,7 @@ Each function's fidelity class:
 | `REPLACE` | text | implemented | exact | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | exact | 1350 | 1350 | 0 |  |  |
 | `REPT` | text | implemented | exact | 195 | 145 | 50 |  |  |
-| `RIGHT` | text | implemented | exact | 64 | 64 | 0 |  |  |
+| `RIGHT` | text | implemented | exact | 65 | 64 | 1 |  |  |
 | `RIGHTB` | text | implemented | exact | 92 | 92 | 0 |  |  |
 | `ROMAN` | math | implemented | exact | 168 | 168 | 0 |  |  |
 | `ROUND` | math | implemented | exact | 678 | 678 | 0 |  |  |
@@ -514,7 +514,7 @@ Each function's fidelity class:
 | `TRUE` | logical | implemented | exact | 2 | 2 | 0 |  |  |
 | `TRUNC` | math | implemented | exact | 307 | 307 | 0 |  |  |
 | `TTEST` | statistical | implemented | relative tolerance | 335 | 335 | 0 | 1e-14 relative |  |
-| `TYPE` | information | implemented | exact | 66 | 66 | 0 |  |  |
+| `TYPE` | information | implemented | exact | 68 | 68 | 0 |  |  |
 | `UNICHAR` | text | implemented | exact | 706 | 706 | 0 |  |  |
 | `UNICODE` | text | implemented | exact | 287 | 287 | 0 |  |  |
 | `UNIQUE` | lookup and reference | implemented | exact | 57 | 57 | 0 |  |  |

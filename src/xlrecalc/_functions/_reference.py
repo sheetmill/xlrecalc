@@ -14,7 +14,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from xlrecalc._arrays import check_area
+from xlrecalc._arrays import NotImplementedFormError, check_area
 from xlrecalc._cellinfo import format_info, prefix
 from xlrecalc._coerce import Context, to_number, to_text
 from xlrecalc._formula import MISSING, FormulaSyntaxError, Kind, TokenizeError, parse, tokenize
@@ -246,6 +246,57 @@ def CELL(ctx: Any, info: str, ref: Any = MISSING) -> Any:
     if kind in CELL_FORMATTING:
         return _formatting(ctx, kind, ref)
     return VALUE
+
+
+# INFO's answers that come from the platform (capture info_types): the Excel each preset is, on
+# the machine the capture ran on. INFO is volatile: Excel marks every INFO cell ca="1".
+INFO_PRESETS: dict[str, dict[str, str]] = {
+    "mac": {
+        "system": "mac",
+        "release": "16.115",
+        "osversion": "Macintosh (ARM) Version 26.6.2 (Build 25G83)",
+    },
+    "windows": {"system": "pcdos", "release": "16.0", "osversion": "Windows (64-bit ARM) NT 10.00"},
+}
+_CALC_MODES = {"auto": "Automatic"}
+
+
+@function("INFO", "text", category=INFO, volatile=True)
+def INFO_(ctx: Any, type_text: str) -> Any:
+    """About the environment (capture ``info_types``), by a type text in any case.
+
+    ``system``, ``release`` and ``osversion`` are the platform's (``INFO_PRESETS``: the Excel the
+    preset is, not the machine running this package); ``recalc`` the workbook's calculation mode,
+    ``origin`` the top-left cell its active sheet's view shows (``$A:`` and the cell, as Excel
+    writes it for Lotus 1-2-3) and ``numfile`` its worksheets, as when it is the only workbook
+    open; ``memavail``, ``memused`` and ``totmem`` are ``#N/A``, as Excel no longer computes them.
+    ``directory`` (the machine's current folder), a calculation mode other than automatic, a view
+    with frozen or split panes, and a formula outside a workbook are reported: ``Functions`` can
+    override ``INFO`` and return ``BUILTIN`` for the rest. Any other text is ``#VALUE!``.
+    """
+    kind = type_text.lower()
+    if kind in ("memavail", "memused", "totmem"):
+        return ErrorValue.NA
+    preset = INFO_PRESETS.get(getattr(ctx, "platform", "windows"), INFO_PRESETS["windows"])
+    if kind in preset:
+        return preset[kind]
+    if kind == "directory":
+        raise NotImplementedFormError('INFO("directory"): the machine\'s current folder')
+    if kind not in ("recalc", "origin", "numfile"):
+        return VALUE
+    state = getattr(ctx, "info_state", None)
+    if state is None:
+        raise NotImplementedFormError(f'INFO("{kind}") outside a workbook')
+    mode, origin, worksheets = state
+    if kind == "numfile":
+        return float(len(ctx.sheets) if worksheets is None else worksheets)
+    if kind == "recalc":
+        if mode not in _CALC_MODES:
+            raise NotImplementedFormError(f'INFO("recalc") in calculation mode {mode}')
+        return _CALC_MODES[mode]
+    if origin is None:
+        raise NotImplementedFormError('INFO("origin") with frozen or split panes')
+    return origin
 
 
 def _formatting(ctx: Any, kind: str, ref: Ref) -> Any:

@@ -84,6 +84,7 @@ def test_there_is_a_windows_capture() -> None:
         "function_names.tsv",
         "functions.tsv",
         "info_family.tsv",
+        "info_types.tsv",
         "iteration.tsv",
         "iteration_steps.tsv",
         "iterative.tsv",

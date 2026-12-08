@@ -191,3 +191,22 @@ def test_a_regex_engine_serves_the_three_functions_and_the_lookups() -> None:
     # An override of one function takes it from the engine; the others keep it.
     g = Functions(regex=engine).override("REGEXTEST", lambda *a: "mine")
     assert ev('=REGEXTEST("a","a")', functions=g) == "mine"
+
+
+def test_info_by_platform_file_and_override() -> None:
+    ev = xlrecalc.evaluate
+    assert ev('=INFO("system")', platform="mac") == "mac"
+    assert ev('=INFO("SYSTEM")', platform="windows") == "pcdos"
+    assert ev('=INFO("totmem")') == ErrorValue.NA
+    assert ev('=INFO("system ")') == ErrorValue.VALUE
+    with pytest.raises(UnsupportedError, match="outside a workbook"):
+        ev('=INFO("recalc")')
+    with pytest.raises(UnsupportedError, match="current folder"):
+        ev('=INFO("directory")')
+    folder = "C:\\work\\"
+    f = Functions().override("INFO", lambda k: folder if k.lower() == "directory" else BUILTIN)
+    assert ev('=INFO("directory")', functions=f) == folder
+    assert ev('=INFO("release")', functions=f, platform="mac") == "16.115"
+    wb = _book()
+    wb.set_formula("Data!F1", '=INFO("origin")&INFO("recalc")&INFO("numfile")')
+    assert wb.value("Data!F1") == "$A:$A$1Automatic1"

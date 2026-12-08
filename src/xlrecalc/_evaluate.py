@@ -383,6 +383,7 @@ class _AdHoc(Engine):
 
     def __init__(self, sheet: str | None, **options: Any) -> None:
         super().__init__(**options)
+        self.info_state = None  # no workbook: INFO's file kinds are reported
         self.own = sheet
         self.add_sheet(sheet if sheet is not None else _OWN)
         self._resolver: Resolver | None = None

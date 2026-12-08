@@ -168,6 +168,10 @@ _GROUPBY_EMPTY = (
     "row_fields gives the values' total first); the capture shows only the first cell, so the "
     "cell is reported, not computed"
 )
+_INFO_DIRECTORY = (
+    'INFO("directory") is the machine\'s current folder, which nothing in the workbook gives: the '
+    "cell is reported, not computed (an override of INFO supplies it)"
+)
 _REGEX_LIMIT = (
     "a regular-expression search whose estimated worst case passes Excel's match limit "
     "(1,000,000 steps) is not run in re: the cell is reported, not computed. The estimate is not "
@@ -669,6 +673,7 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     ("dates_family", 2004): _DATEDIF_MARCH,
     **{("cum_large", case): _TINY_PRINCIPAL for case in (8, 18)},
     ("empty_args", 463): _MULTINOMIAL,
+    **{("info_types", case): _INFO_DIRECTORY for case in (1, 23)},
     **{("empty_args", case): _GROUPBY_EMPTY for case in (1685, 1686, 1690, 1691, 1692)},
     ("empty_args", 124): _CUMULATIVE_NOISE,
     **{("empty_args", case): _EMPTY_ODD for case in (793, 794)},
@@ -1006,6 +1011,7 @@ SUITES = [
     "formulatext_at",
     "bahttext_family",
     "regex_limit",
+    "info_types",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

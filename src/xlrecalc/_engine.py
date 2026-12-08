@@ -272,6 +272,10 @@ class Engine:
         """The functions formulas compile against: the platform's names (``registry_for``), under
         the caller's overrides and custom functions (``functions=``, copied here)."""
         self.functions = functions.copy() if functions is not None else None
+        self.info_state: tuple[str, str | None, int | None] | None = ("auto", "$A:$A$1", None)
+        """What ``INFO`` reads of the file: its calculation mode, the active sheet's view origin
+        (``None`` with panes), its worksheets (``None``: the engine's sheets); a workbook made
+        here is a new one, and the whole is ``None`` outside a workbook (``evaluate``)."""
         self._made_volatile: frozenset[str] = frozenset()
         self._made_quiet: frozenset[str] = frozenset()
         self.overridden: frozenset[str] = frozenset()

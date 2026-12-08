@@ -1,0 +1,37 @@
+# suite: info_types
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-07
+# generator: capture/suites.py:info_types
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# columns: suite tag case formula inputs expected_type expected_repr
+info_types	info	1	RIGHT(INFO("directory"),1)	()	str	'/'
+info_types	info	2	INFO("numfile")	()	n	1.0
+info_types	info	3	INFO("origin")	()	str	'$A:$A$1'
+info_types	info	4	INFO("osversion")	()	str	'Macintosh (ARM) Version 26.6.2 (Build 25G83)'
+info_types	info	5	INFO("recalc")	()	str	'Automatic'
+info_types	info	6	INFO("release")	()	str	'16.115'
+info_types	info	7	INFO("system")	()	str	'mac'
+info_types	info	8	INFO("memavail")	()	e	#N/A
+info_types	info	9	INFO("memused")	()	e	#N/A
+info_types	info	10	INFO("totmem")	()	e	#N/A
+info_types	info_case	11	INFO("SYSTEM")	()	str	'mac'
+info_types	info_case	12	INFO("Release")	()	str	'16.115'
+info_types	info_spaced	13	INFO(" system")	()	e	#VALUE!
+info_types	info_spaced	14	INFO("system ")	()	e	#VALUE!
+info_types	info_other	15	INFO("x")	()	e	#VALUE!
+info_types	info_other	16	INFO("")	()	e	#VALUE!
+info_types	info_other	17	INFO(1)	()	e	#VALUE!
+info_types	info_other	18	INFO(TRUE)	()	e	#VALUE!
+info_types	info_other	19	INFO(#N/A)	()	e	#N/A
+info_types	info_type	20	TYPE(INFO("numfile"))	()	n	1.0
+info_types	info_type	21	TYPE(INFO("release"))	()	n	2.0
+info_types	info_type	22	LEN(INFO("osversion"))	()	n	44.0
+info_types	info_type	23	ISTEXT(INFO("directory"))	()	b	True

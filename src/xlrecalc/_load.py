@@ -739,6 +739,7 @@ class _Loader:
             active = 0
         row, col = _active_cell(book.sheets[active])
         engine.active = (active, row - 1, col - 1)
+        engine.info_state = _info_state(book, book.sheets[active])
         self.engine = engine
         self._book = book
         self._platform = platform
@@ -967,6 +968,24 @@ def _passing(
     """
     yield from recording
     yield from cells
+
+
+def _info_state(book: xlio.Workbook, active: xlio.Sheet) -> tuple[str, str | None, int]:
+    """What ``INFO`` reads of the file (``Engine.info_state``): calculation mode, origin, count.
+
+    The origin is the top-left cell of the active sheet's first view, ``$A:$A$1`` without one;
+    ``None`` when the view has a pane, whose scrolling part's corner the capture does not show.
+    """
+    mode = book.calc.calc_mode or "auto"
+    worksheets = len([s for s in book.sheets if s.kind == "worksheet"])
+    views = active.views if active.kind == "worksheet" else ()
+    if views and views[0].pane is not None:
+        return mode, None, worksheets
+    corner = views[0].top_left_cell if views and views[0].top_left_cell else "A1"
+    match = re.fullmatch(r"([A-Za-z]+)(\d+)", corner)
+    if match is None:
+        return mode, None, worksheets
+    return mode, f"$A:${match[1].upper()}${match[2]}", worksheets
 
 
 def _active_cell(sheet: xlio.Sheet) -> tuple[int, int]:

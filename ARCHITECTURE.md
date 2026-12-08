@@ -596,8 +596,8 @@ does not follow, is 5, as in Excel. `IF`, `IFERROR`, `IFNA` and `CHOOSE` evaluat
 only when they take it (§5.4).
 
 **Volatility.** The functions the registry marks volatile, as in Excel, are `CELL`, `INDIRECT`,
-`NOW`, `OFFSET`, `RAND`, `RANDARRAY`, `RANDBETWEEN` and `TODAY` (`tests/test_volatile.py` holds
-this list and the glossary's to the registry). A formula is volatile when it calls one in its own
+`INFO`, `NOW`, `OFFSET`, `RAND`, `RANDARRAY`, `RANDBETWEEN` and `TODAY` (`tests/test_volatile.py`
+holds this list and the glossary's to the registry). A formula is volatile when it calls one in its own
 text or refers to or calls a defined name that does, through other names too (`_opening.py`'s
 `Volatility`, the one detector `load` and `RecalcCheck` read; a function name in a string literal
 is not a call; capture `volatile_names`). After any change, and at every `recalculate()`, volatile
@@ -1294,6 +1294,17 @@ Behavior that is not the obvious reading, each from its capture:
   (`_formula/_codegen.py`, `eta_function`), anywhere a function value belongs (`BYROW`, `MAP`,
   `REDUCE`), and `HSTACK` of function values alone is a row of them, so `GROUPBY` can take
   several functions. `QUIRKS.md` lists what no capture shows, which is reported.
+
+- `INFO` (capture `info_types`, Mac and Windows): its type text in any case, nothing else
+  (`" system"` is `#VALUE!`). `system`, `release` and `osversion` are the platform preset's
+  (`INFO_PRESETS` in `_functions/_reference.py`: the Excel the preset is, `release` being the
+  build on the Mac); `recalc`, `origin` and `numfile` the workbook's (`Engine.info_state`, read by
+  the loader: its calculation mode, `$A:` and the top-left cell its active sheet's view shows,
+  its worksheets, as when it is the only workbook open; a workbook made through the API is a new
+  one); the memory types `#N/A`. `directory`, the machine's current folder, a calculation mode
+  other than automatic and a view with panes are reported, as is any of the workbook's kinds
+  outside a workbook (`evaluate`); an override of `INFO` returning `BUILTIN` for the rest supplies
+  them (§8.5).
 
 Structured references are resolved when a formula compiles (§5.5).
 

@@ -3629,10 +3629,14 @@ _EMPTY_TABLE: dict[str, Input] = {
     "BA1": "K", "BB1": "N", "BA2": "a", "BB2": 1.0, "BA3": "b", "BB3": 2.0, "BA4": "c", "BB4": 3.0,
     "BD1": "N", "BD2": ">1", "BE1": "N", "BE2": ">2",
 }  # fmt: skip
-# ENCODEURL: Excel for Mac does not know it (its rows are in encodeurl).
+# ENCODEURL: Excel for Mac does not know it (its rows are in encodeurl). INFO: its answers are the
+# machine's and the file's (its rows, the empty text included, are in info_types).
 _EMPTY_SKIP = frozenset(
-    {"_XLFN.ANCHORARRAY", "_XLFN.SINGLE", "RAND", "RANDBETWEEN", "NOW", "TODAY", "_XLFN.ENCODEURL"}
-)
+    {
+        "_XLFN.ANCHORARRAY", "_XLFN.SINGLE", "RAND", "RANDBETWEEN", "NOW", "TODAY",
+        "_XLFN.ENCODEURL", "INFO",
+    }
+)  # fmt: skip
 _EMPTY_VALUE = {
     "number": "2", "text": '"a"', "logical": "TRUE", "value": "2", "branch": "2",
     "raw": "$AA$1:$AA$4", "array": "$AA$1:$AA$4", "matrix": "$AA$1:$AA$4", "key": "2",
