@@ -417,8 +417,6 @@ _URL_KEPT = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234
     "_xlfn.ENCODEURL",
     "text",
     category=T,
-    status="partial",
-    note='computed under platform="windows"; #NAME? under "mac", as Excel for Mac does not know it',
 )
 def ENCODEURL(ctx: Context, text: str) -> str | ErrorValue:
     """The text percent-encoded as Excel for Windows does it; ``#VALUE!`` from 32,767 characters.

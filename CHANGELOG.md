@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
 
 ### Changed
+- `ENCODEURL` counts as implemented on the coverage page: under `platform="mac"` it is `#NAME?` because Excel for Mac
+  gives `#NAME?`, which is no missing case.
 - The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the
   name sheetpeek now goes by.
 

@@ -13,17 +13,17 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-481 implemented, 18 partial, 24 absent.
+482 implemented, 17 partial, 24 absent.
 
 Each function's fidelity class:
 
 | class | functions | what it means |
 |---|---:|---|
-| exact | 306 | every captured row bit for bit |
+| exact | 307 | every captured row bit for bit |
 | last bits | 128 | within the few units in the last place the row states |
 | relative tolerance | 44 | within the relative tolerance the row states, and why |
 | non-deterministic | 3 | random draws, tested by their properties |
-| partial | 18 | the cases the note names are reported, not computed |
+| partial | 17 | the cases the note names are reported, not computed |
 | needs an override | 14 | computed only through `Functions.override`: it needs something outside the workbook |
 | not implemented | 10 | reported, not computed; `Functions.override` can supply it |
 
@@ -177,7 +177,7 @@ Each function's fidelity class:
 | `DVARP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion reading outside the database and criteria ranges, or giving no logical, is reported |
 | `EDATE` | date and time | implemented | exact | 42 | 42 | 0 |  |  |
 | `EFFECT` | financial | implemented | last bits | 148 | 148 | 0 | 4 ulps |  |
-| `ENCODEURL` | text | partial | partial | 179 | 179 | 0 |  | computed under platform="windows"; #NAME? under "mac", as Excel for Mac does not know it |
+| `ENCODEURL` | text | implemented | exact | 179 | 179 | 0 |  |  |
 | `EOMONTH` | date and time | implemented | exact | 41 | 41 | 0 |  |  |
 | `ERF` | engineering | implemented | last bits | 108 | 103 | 5 | 4 ulps |  |
 | `ERF.PRECISE` | engineering | implemented | last bits | 57 | 57 | 0 | 4 ulps |  |
