@@ -1,0 +1,473 @@
+# suite: euroconvert_typed
+# generator: capture/euroconvert_probe.py, capture/job.py
+# method: the job beside this file (euroconvert_typed.job.json) opens the workbook the
+#   generator writes and saves a copy; the probe reads each value and type from the copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": true,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "euroconvert_typed.xlsx": {
+#      "bytes": 4780,
+#      "sha256": "c68f90248f6ac5144dce76f6a69c306739b873910cd6f7da50533f6e92115a48"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261208-081022-euroconvert-typed",
+#    "manifest_sha256": "80562ebed2d332fa0dac1def05e1a8b251dcaab1761dbc07db27a234e6aa7d4b",
+#    "runner_version": "0.1.91"
+#   }
+# columns: kind, where, stored formula or target, type, value (Python repr)
+cell	A1	'[1]!EUROCONVERT(1234.5678,"EUR","EUR")'	n	1234.5678
+cell	A2	'[1]!EUROCONVERT(1234.5678,"EUR","BEF")'	n	49802.0
+cell	A3	'[1]!EUROCONVERT(1234.5678,"EUR","LUF")'	n	49802.0
+cell	A4	'[1]!EUROCONVERT(1234.5678,"EUR","DEM")'	n	2414.6
+cell	A5	'[1]!EUROCONVERT(1234.5678,"EUR","ESP")'	n	205415.0
+cell	A6	'[1]!EUROCONVERT(1234.5678,"EUR","FRF")'	n	8098.23
+cell	A7	'[1]!EUROCONVERT(1234.5678,"EUR","IEP")'	n	972.3
+cell	A8	'[1]!EUROCONVERT(1234.5678,"EUR","ITL")'	n	2390457.0
+cell	A9	'[1]!EUROCONVERT(1234.5678,"EUR","NLG")'	n	2720.63
+cell	A10	'[1]!EUROCONVERT(1234.5678,"EUR","ATS")'	n	16988.02
+cell	A11	'[1]!EUROCONVERT(1234.5678,"EUR","PTE")'	n	247509.0
+cell	A12	'[1]!EUROCONVERT(1234.5678,"EUR","FIM")'	n	7340.41
+cell	A13	'[1]!EUROCONVERT(1234.5678,"EUR","GRD")'	n	420679.0
+cell	A14	'[1]!EUROCONVERT(1234.5678,"EUR","SIT")'	n	295851.83
+cell	A15	'[1]!EUROCONVERT(1234.5678,"EUR","CYP")'	n	722.56
+cell	A16	'[1]!EUROCONVERT(1234.5678,"EUR","MTL")'	n	530.0
+cell	A17	'[1]!EUROCONVERT(1234.5678,"EUR","SKK")'	n	37192.59
+cell	A18	'[1]!EUROCONVERT(1234.5678,"EUR","EEK")'	n	19316.79
+cell	A19	'[1]!EUROCONVERT(1234.5678,"EUR","LVL")'	e	'#VALUE!'
+cell	A20	'[1]!EUROCONVERT(1234.5678,"EUR","LTL")'	e	'#VALUE!'
+cell	A21	'[1]!EUROCONVERT(1234.5678,"EUR","HRK")'	e	'#VALUE!'
+cell	A22	'[1]!EUROCONVERT(1234.5678,"EUR","XEU")'	e	'#VALUE!'
+cell	A23	'[1]!EUROCONVERT(1234.5678,"EUR","USD")'	e	'#VALUE!'
+cell	A24	'[1]!EUROCONVERT(1234.5678,"EUR","EUR")'	n	1234.5678
+cell	A25	'[1]!EUROCONVERT(1234.5678,"BEF","EUR")'	n	30.6
+cell	A26	'[1]!EUROCONVERT(1234.5678,"LUF","EUR")'	n	30.6
+cell	A27	'[1]!EUROCONVERT(1234.5678,"DEM","EUR")'	n	631.22
+cell	A28	'[1]!EUROCONVERT(1234.5678,"ESP","EUR")'	n	7.42
+cell	A29	'[1]!EUROCONVERT(1234.5678,"FRF","EUR")'	n	188.21
+cell	A30	'[1]!EUROCONVERT(1234.5678,"IEP","EUR")'	n	1567.58
+cell	A31	'[1]!EUROCONVERT(1234.5678,"ITL","EUR")'	n	0.64
+cell	A32	'[1]!EUROCONVERT(1234.5678,"NLG","EUR")'	n	560.22
+cell	A33	'[1]!EUROCONVERT(1234.5678,"ATS","EUR")'	n	89.72
+cell	A34	'[1]!EUROCONVERT(1234.5678,"PTE","EUR")'	n	6.16
+cell	A35	'[1]!EUROCONVERT(1234.5678,"FIM","EUR")'	n	207.64
+cell	A36	'[1]!EUROCONVERT(1234.5678,"GRD","EUR")'	n	3.62
+cell	A37	'[1]!EUROCONVERT(1234.5678,"SIT","EUR")'	n	5.15
+cell	A38	'[1]!EUROCONVERT(1234.5678,"CYP","EUR")'	n	2109.38
+cell	A39	'[1]!EUROCONVERT(1234.5678,"MTL","EUR")'	n	2875.77
+cell	A40	'[1]!EUROCONVERT(1234.5678,"SKK","EUR")'	n	40.98
+cell	A41	'[1]!EUROCONVERT(1234.5678,"EEK","EUR")'	n	78.9
+cell	A42	'[1]!EUROCONVERT(1234.5678,"LVL","EUR")'	e	'#VALUE!'
+cell	A43	'[1]!EUROCONVERT(1234.5678,"LTL","EUR")'	e	'#VALUE!'
+cell	A44	'[1]!EUROCONVERT(1234.5678,"HRK","EUR")'	e	'#VALUE!'
+cell	A45	'[1]!EUROCONVERT(1234.5678,"XEU","EUR")'	e	'#VALUE!'
+cell	A46	'[1]!EUROCONVERT(1234.5678,"USD","EUR")'	e	'#VALUE!'
+cell	A47	'[1]!EUROCONVERT(1234.5678,"EUR","EUR",TRUE)'	n	1234.5678
+cell	A48	'[1]!EUROCONVERT(1234.5678,"EUR","BEF",TRUE)'	n	49802.34159522
+cell	A49	'[1]!EUROCONVERT(1234.5678,"EUR","LUF",TRUE)'	n	49802.34159522
+cell	A50	'[1]!EUROCONVERT(1234.5678,"EUR","DEM",TRUE)'	n	2414.604740274
+cell	A51	'[1]!EUROCONVERT(1234.5678,"EUR","ESP",TRUE)'	n	205414.7979708
+cell	A52	'[1]!EUROCONVERT(1234.5678,"EUR","FRF",TRUE)'	n	8098.233903846
+cell	A53	'[1]!EUROCONVERT(1234.5678,"EUR","IEP",TRUE)'	n	972.3011548392001
+cell	A54	'[1]!EUROCONVERT(1234.5678,"EUR","ITL",TRUE)'	n	2390456.594106
+cell	A55	'[1]!EUROCONVERT(1234.5678,"EUR","NLG",TRUE)'	n	2720.6294065380002
+cell	A56	'[1]!EUROCONVERT(1234.5678,"EUR","ATS",TRUE)'	n	16988.023298340002
+cell	A57	'[1]!EUROCONVERT(1234.5678,"EUR","PTE",TRUE)'	n	247508.6216796
+cell	A58	'[1]!EUROCONVERT(1234.5678,"EUR","FIM",TRUE)'	n	7340.406805494001
+cell	A59	'[1]!EUROCONVERT(1234.5678,"EUR","GRD",TRUE)'	n	420678.97785
+cell	A60	'[1]!EUROCONVERT(1234.5678,"EUR","SIT",TRUE)'	n	295851.827592
+cell	A61	'[1]!EUROCONVERT(1234.5678,"EUR","CYP",TRUE)'	n	722.5604345772
+cell	A62	'[1]!EUROCONVERT(1234.5678,"EUR","MTL",TRUE)'	n	529.9999565400001
+cell	A63	'[1]!EUROCONVERT(1234.5678,"EUR","SKK",TRUE)'	n	37192.5895428
+cell	A64	'[1]!EUROCONVERT(1234.5678,"EUR","EEK",TRUE)'	n	19316.78853948
+cell	A65	'[1]!EUROCONVERT(1234.5678,"EUR","LVL",TRUE)'	e	'#VALUE!'
+cell	A66	'[1]!EUROCONVERT(1234.5678,"EUR","LTL",TRUE)'	e	'#VALUE!'
+cell	A67	'[1]!EUROCONVERT(1234.5678,"EUR","HRK",TRUE)'	e	'#VALUE!'
+cell	A68	'[1]!EUROCONVERT(1234.5678,"EUR","XEU",TRUE)'	e	'#VALUE!'
+cell	A69	'[1]!EUROCONVERT(1234.5678,"EUR","USD",TRUE)'	e	'#VALUE!'
+cell	A70	'[1]!EUROCONVERT(1234.5678,"EUR","EUR",TRUE)'	n	1234.5678
+cell	A71	'[1]!EUROCONVERT(1234.5678,"BEF","EUR",TRUE)'	n	30.6041363513544
+cell	A72	'[1]!EUROCONVERT(1234.5678,"LUF","EUR",TRUE)'	n	30.6041363513544
+cell	A73	'[1]!EUROCONVERT(1234.5678,"DEM","EUR",TRUE)'	n	631.224492926277
+cell	A74	'[1]!EUROCONVERT(1234.5678,"ESP","EUR",TRUE)'	n	7.41990191482456
+cell	A75	'[1]!EUROCONVERT(1234.5678,"FRF","EUR",TRUE)'	n	188.208647822952
+cell	A76	'[1]!EUROCONVERT(1234.5678,"IEP","EUR",TRUE)'	n	1567.57774606254
+cell	A77	'[1]!EUROCONVERT(1234.5678,"ITL","EUR",TRUE)'	n	0.637601057703729
+cell	A78	'[1]!EUROCONVERT(1234.5678,"NLG","EUR",TRUE)'	n	560.222443061927
+cell	A79	'[1]!EUROCONVERT(1234.5678,"ATS","EUR",TRUE)'	n	89.7195409983794
+cell	A80	'[1]!EUROCONVERT(1234.5678,"PTE","EUR",TRUE)'	n	6.15799822427949
+cell	A81	'[1]!EUROCONVERT(1234.5678,"FIM","EUR",TRUE)'	n	207.639398358149
+cell	A82	'[1]!EUROCONVERT(1234.5678,"GRD","EUR",TRUE)'	n	3.62308965517241
+cell	A83	'[1]!EUROCONVERT(1234.5678,"SIT","EUR",TRUE)'	n	5.15176014021032
+cell	A84	'[1]!EUROCONVERT(1234.5678,"CYP","EUR",TRUE)'	n	2109.38432255661
+cell	A85	'[1]!EUROCONVERT(1234.5678,"MTL","EUR",TRUE)'	n	2875.76939203354
+cell	A86	'[1]!EUROCONVERT(1234.5678,"SKK","EUR",TRUE)'	n	40.9801433977295
+cell	A87	'[1]!EUROCONVERT(1234.5678,"EEK","EUR",TRUE)'	n	78.9032633287743
+cell	A88	'[1]!EUROCONVERT(1234.5678,"LVL","EUR",TRUE)'	e	'#VALUE!'
+cell	A89	'[1]!EUROCONVERT(1234.5678,"LTL","EUR",TRUE)'	e	'#VALUE!'
+cell	A90	'[1]!EUROCONVERT(1234.5678,"HRK","EUR",TRUE)'	e	'#VALUE!'
+cell	A91	'[1]!EUROCONVERT(1234.5678,"XEU","EUR",TRUE)'	e	'#VALUE!'
+cell	A92	'[1]!EUROCONVERT(1234.5678,"USD","EUR",TRUE)'	e	'#VALUE!'
+cell	A93	'[1]!EUROCONVERT(1234.5678,"FRF","DEM")'	n	368.1
+cell	A94	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,1)'	e	'#VALUE!'
+cell	A95	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,2)'	e	'#VALUE!'
+cell	A96	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,3)'	n	368.1
+cell	A97	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,4)'	n	368.1
+cell	A98	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,5)'	n	368.1
+cell	A99	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,6)'	n	368.1
+cell	A100	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",FALSE,7)'	n	368.1
+cell	A101	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",TRUE,3)'	n	368.10480847
+cell	A102	'[1]!EUROCONVERT(1234.5678,"FRF","DEM",TRUE,6)'	n	368.10412001784
+cell	A103	'[1]!EUROCONVERT(1234.5678,"DEM","ITL")'	n	1222221.0
+cell	A104	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,1)'	e	'#VALUE!'
+cell	A105	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,2)'	e	'#VALUE!'
+cell	A106	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,3)'	n	1222220.0
+cell	A107	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,4)'	n	1222221.0
+cell	A108	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,5)'	n	1222221.0
+cell	A109	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,6)'	n	1222221.0
+cell	A110	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",FALSE,7)'	n	1222221.0
+cell	A111	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",TRUE,3)'	n	1222220.09448
+cell	A112	'[1]!EUROCONVERT(1234.5678,"DEM","ITL",TRUE,6)'	n	1222221.04906111
+cell	A113	'[1]!EUROCONVERT(1234.5678,"ITL","BEF")'	n	26.0
+cell	A114	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,1)'	e	'#VALUE!'
+cell	A115	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,2)'	e	'#VALUE!'
+cell	A116	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,3)'	n	26.0
+cell	A117	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,4)'	n	26.0
+cell	A118	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,5)'	n	26.0
+cell	A119	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,6)'	n	26.0
+cell	A120	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",FALSE,7)'	n	26.0
+cell	A121	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",TRUE,3)'	n	25.736856200000002
+cell	A122	'[1]!EUROCONVERT(1234.5678,"ITL","BEF",TRUE,6)'	n	25.7207605799
+cell	A123	'[1]!EUROCONVERT(1234.5678,"IEP","PTE")'	n	314271.0
+cell	A124	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,1)'	e	'#VALUE!'
+cell	A125	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,2)'	e	'#VALUE!'
+cell	A126	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,3)'	n	314271.0
+cell	A127	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,4)'	n	314271.0
+cell	A128	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,5)'	n	314271.0
+cell	A129	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,6)'	n	314271.0
+cell	A130	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",FALSE,7)'	n	314271.0
+cell	A131	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",TRUE,3)'	n	314271.172596
+cell	A132	'[1]!EUROCONVERT(1234.5678,"IEP","PTE",TRUE,6)'	n	314271.121673572
+cell	A133	'[1]!EUROCONVERT(1,"dem","eur")'	n	0.51
+cell	A134	'[1]!EUROCONVERT(1,"DEM","DEM")'	n	1.0
+cell	A135	'[1]!EUROCONVERT(1,"EUR","EUR")'	n	1.0
+cell	A136	'[1]!EUROCONVERT(1,"","EUR")'	e	'#VALUE!'
+cell	A137	'[1]!EUROCONVERT(1," DEM","EUR")'	e	'#VALUE!'
+cell	A138	'[1]!EUROCONVERT(-2.5,"DEM","EUR")'	n	-1.28
+cell	A139	'[1]!EUROCONVERT(0,"DEM","EUR")'	n	0.0
+cell	A140	'[1]!EUROCONVERT("10","DEM","EUR")'	n	5.11
+cell	A141	'[1]!EUROCONVERT(TRUE,"DEM","EUR")'	n	-0.51
+cell	A142	'[1]!EUROCONVERT("x","DEM","EUR")'	e	'#VALUE!'
+cell	A143	'[1]!EUROCONVERT(#N/A,"DEM","EUR")'	e	'#VALUE!'
+cell	A144	'[1]!EUROCONVERT(1E+300,"EUR","ITL")'	n	1.93627e+303
+cell	A145	'[1]!EUROCONVERT(0.005,"DEM","EUR")'	n	0.0
+cell	A146	'[1]!EUROCONVERT(0.015,"DEM","EUR")'	n	0.01
+cell	A147	'[1]!EUROCONVERT(1,"DEM","EUR",1)'	n	0.511291881196218
+cell	A148	'[1]!EUROCONVERT(1,"DEM","EUR","TRUE")'	n	0.511291881196218
+cell	A149	'[1]!EUROCONVERT(1,"FRF","DEM",FALSE,2.9)'	n	0.3
+cell	A150	'[1]!EUROCONVERT(1,"FRF","DEM",FALSE,-1)'	e	'#VALUE!'
+link	externalLink1.xml.rels	'EUROTOOL.XLAM'		
+link	externalLink1.xml.rels	'EUROTOOL.XLAM'		

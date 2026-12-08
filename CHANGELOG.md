@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `EUROCONVERT`, as Excel for Windows computes it with its Euro Currency Tools add-in (capture
+  `windows/euroconvert_typed`, every row): a file holds the add-in's calls as `[1]!EUROCONVERT(...)`, which is
+  computed on either platform; a call `[n]!NAME` of a custom function is supplied by `Functions.custom` too.
 - `xlrecalc.pivot.compute`: what Excel's refresh of a pivot table computes in the core subset (row and column
   fields, sum and count, compact layout), as items, lines and values for xlio to write: items identified by type and
   by each letter's simple upper case, kept in place and appended in first-seen order, sums in record order with

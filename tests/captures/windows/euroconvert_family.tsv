@@ -1,0 +1,473 @@
+# suite: euroconvert_family
+# generator: capture/suites.py:euroconvert_family, capture/job.py
+# method: the job beside this file (euroconvert_family.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": true,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "euroconvert_family.xlsx": {
+#      "bytes": 6278,
+#      "sha256": "b63da260cbccbc7604d10742bb21482c1ffc442f8792d89deac90c571d545469"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261208-010702-euroconvert",
+#    "manifest_sha256": "ccd6f4b6b4b2a10bf0977bb361824688f2773f64137f12f32c0eb1dc141268a7",
+#    "runner_version": "0.1.91"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+euroconvert_family	to	1	EUROCONVERT(1234.5678,"EUR","EUR")	()	e	#NAME?
+euroconvert_family	to	2	EUROCONVERT(1234.5678,"EUR","BEF")	()	e	#NAME?
+euroconvert_family	to	3	EUROCONVERT(1234.5678,"EUR","LUF")	()	e	#NAME?
+euroconvert_family	to	4	EUROCONVERT(1234.5678,"EUR","DEM")	()	e	#NAME?
+euroconvert_family	to	5	EUROCONVERT(1234.5678,"EUR","ESP")	()	e	#NAME?
+euroconvert_family	to	6	EUROCONVERT(1234.5678,"EUR","FRF")	()	e	#NAME?
+euroconvert_family	to	7	EUROCONVERT(1234.5678,"EUR","IEP")	()	e	#NAME?
+euroconvert_family	to	8	EUROCONVERT(1234.5678,"EUR","ITL")	()	e	#NAME?
+euroconvert_family	to	9	EUROCONVERT(1234.5678,"EUR","NLG")	()	e	#NAME?
+euroconvert_family	to	10	EUROCONVERT(1234.5678,"EUR","ATS")	()	e	#NAME?
+euroconvert_family	to	11	EUROCONVERT(1234.5678,"EUR","PTE")	()	e	#NAME?
+euroconvert_family	to	12	EUROCONVERT(1234.5678,"EUR","FIM")	()	e	#NAME?
+euroconvert_family	to	13	EUROCONVERT(1234.5678,"EUR","GRD")	()	e	#NAME?
+euroconvert_family	to	14	EUROCONVERT(1234.5678,"EUR","SIT")	()	e	#NAME?
+euroconvert_family	to	15	EUROCONVERT(1234.5678,"EUR","CYP")	()	e	#NAME?
+euroconvert_family	to	16	EUROCONVERT(1234.5678,"EUR","MTL")	()	e	#NAME?
+euroconvert_family	to	17	EUROCONVERT(1234.5678,"EUR","SKK")	()	e	#NAME?
+euroconvert_family	to	18	EUROCONVERT(1234.5678,"EUR","EEK")	()	e	#NAME?
+euroconvert_family	to	19	EUROCONVERT(1234.5678,"EUR","LVL")	()	e	#NAME?
+euroconvert_family	to	20	EUROCONVERT(1234.5678,"EUR","LTL")	()	e	#NAME?
+euroconvert_family	to	21	EUROCONVERT(1234.5678,"EUR","HRK")	()	e	#NAME?
+euroconvert_family	to	22	EUROCONVERT(1234.5678,"EUR","XEU")	()	e	#NAME?
+euroconvert_family	to	23	EUROCONVERT(1234.5678,"EUR","USD")	()	e	#NAME?
+euroconvert_family	from	24	EUROCONVERT(1234.5678,"EUR","EUR")	()	e	#NAME?
+euroconvert_family	from	25	EUROCONVERT(1234.5678,"BEF","EUR")	()	e	#NAME?
+euroconvert_family	from	26	EUROCONVERT(1234.5678,"LUF","EUR")	()	e	#NAME?
+euroconvert_family	from	27	EUROCONVERT(1234.5678,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	from	28	EUROCONVERT(1234.5678,"ESP","EUR")	()	e	#NAME?
+euroconvert_family	from	29	EUROCONVERT(1234.5678,"FRF","EUR")	()	e	#NAME?
+euroconvert_family	from	30	EUROCONVERT(1234.5678,"IEP","EUR")	()	e	#NAME?
+euroconvert_family	from	31	EUROCONVERT(1234.5678,"ITL","EUR")	()	e	#NAME?
+euroconvert_family	from	32	EUROCONVERT(1234.5678,"NLG","EUR")	()	e	#NAME?
+euroconvert_family	from	33	EUROCONVERT(1234.5678,"ATS","EUR")	()	e	#NAME?
+euroconvert_family	from	34	EUROCONVERT(1234.5678,"PTE","EUR")	()	e	#NAME?
+euroconvert_family	from	35	EUROCONVERT(1234.5678,"FIM","EUR")	()	e	#NAME?
+euroconvert_family	from	36	EUROCONVERT(1234.5678,"GRD","EUR")	()	e	#NAME?
+euroconvert_family	from	37	EUROCONVERT(1234.5678,"SIT","EUR")	()	e	#NAME?
+euroconvert_family	from	38	EUROCONVERT(1234.5678,"CYP","EUR")	()	e	#NAME?
+euroconvert_family	from	39	EUROCONVERT(1234.5678,"MTL","EUR")	()	e	#NAME?
+euroconvert_family	from	40	EUROCONVERT(1234.5678,"SKK","EUR")	()	e	#NAME?
+euroconvert_family	from	41	EUROCONVERT(1234.5678,"EEK","EUR")	()	e	#NAME?
+euroconvert_family	from	42	EUROCONVERT(1234.5678,"LVL","EUR")	()	e	#NAME?
+euroconvert_family	from	43	EUROCONVERT(1234.5678,"LTL","EUR")	()	e	#NAME?
+euroconvert_family	from	44	EUROCONVERT(1234.5678,"HRK","EUR")	()	e	#NAME?
+euroconvert_family	from	45	EUROCONVERT(1234.5678,"XEU","EUR")	()	e	#NAME?
+euroconvert_family	from	46	EUROCONVERT(1234.5678,"USD","EUR")	()	e	#NAME?
+euroconvert_family	full	47	EUROCONVERT(1234.5678,"EUR","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	48	EUROCONVERT(1234.5678,"EUR","BEF",TRUE)	()	e	#NAME?
+euroconvert_family	full	49	EUROCONVERT(1234.5678,"EUR","LUF",TRUE)	()	e	#NAME?
+euroconvert_family	full	50	EUROCONVERT(1234.5678,"EUR","DEM",TRUE)	()	e	#NAME?
+euroconvert_family	full	51	EUROCONVERT(1234.5678,"EUR","ESP",TRUE)	()	e	#NAME?
+euroconvert_family	full	52	EUROCONVERT(1234.5678,"EUR","FRF",TRUE)	()	e	#NAME?
+euroconvert_family	full	53	EUROCONVERT(1234.5678,"EUR","IEP",TRUE)	()	e	#NAME?
+euroconvert_family	full	54	EUROCONVERT(1234.5678,"EUR","ITL",TRUE)	()	e	#NAME?
+euroconvert_family	full	55	EUROCONVERT(1234.5678,"EUR","NLG",TRUE)	()	e	#NAME?
+euroconvert_family	full	56	EUROCONVERT(1234.5678,"EUR","ATS",TRUE)	()	e	#NAME?
+euroconvert_family	full	57	EUROCONVERT(1234.5678,"EUR","PTE",TRUE)	()	e	#NAME?
+euroconvert_family	full	58	EUROCONVERT(1234.5678,"EUR","FIM",TRUE)	()	e	#NAME?
+euroconvert_family	full	59	EUROCONVERT(1234.5678,"EUR","GRD",TRUE)	()	e	#NAME?
+euroconvert_family	full	60	EUROCONVERT(1234.5678,"EUR","SIT",TRUE)	()	e	#NAME?
+euroconvert_family	full	61	EUROCONVERT(1234.5678,"EUR","CYP",TRUE)	()	e	#NAME?
+euroconvert_family	full	62	EUROCONVERT(1234.5678,"EUR","MTL",TRUE)	()	e	#NAME?
+euroconvert_family	full	63	EUROCONVERT(1234.5678,"EUR","SKK",TRUE)	()	e	#NAME?
+euroconvert_family	full	64	EUROCONVERT(1234.5678,"EUR","EEK",TRUE)	()	e	#NAME?
+euroconvert_family	full	65	EUROCONVERT(1234.5678,"EUR","LVL",TRUE)	()	e	#NAME?
+euroconvert_family	full	66	EUROCONVERT(1234.5678,"EUR","LTL",TRUE)	()	e	#NAME?
+euroconvert_family	full	67	EUROCONVERT(1234.5678,"EUR","HRK",TRUE)	()	e	#NAME?
+euroconvert_family	full	68	EUROCONVERT(1234.5678,"EUR","XEU",TRUE)	()	e	#NAME?
+euroconvert_family	full	69	EUROCONVERT(1234.5678,"EUR","USD",TRUE)	()	e	#NAME?
+euroconvert_family	full	70	EUROCONVERT(1234.5678,"EUR","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	71	EUROCONVERT(1234.5678,"BEF","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	72	EUROCONVERT(1234.5678,"LUF","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	73	EUROCONVERT(1234.5678,"DEM","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	74	EUROCONVERT(1234.5678,"ESP","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	75	EUROCONVERT(1234.5678,"FRF","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	76	EUROCONVERT(1234.5678,"IEP","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	77	EUROCONVERT(1234.5678,"ITL","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	78	EUROCONVERT(1234.5678,"NLG","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	79	EUROCONVERT(1234.5678,"ATS","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	80	EUROCONVERT(1234.5678,"PTE","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	81	EUROCONVERT(1234.5678,"FIM","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	82	EUROCONVERT(1234.5678,"GRD","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	83	EUROCONVERT(1234.5678,"SIT","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	84	EUROCONVERT(1234.5678,"CYP","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	85	EUROCONVERT(1234.5678,"MTL","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	86	EUROCONVERT(1234.5678,"SKK","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	87	EUROCONVERT(1234.5678,"EEK","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	88	EUROCONVERT(1234.5678,"LVL","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	89	EUROCONVERT(1234.5678,"LTL","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	90	EUROCONVERT(1234.5678,"HRK","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	91	EUROCONVERT(1234.5678,"XEU","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	full	92	EUROCONVERT(1234.5678,"USD","EUR",TRUE)	()	e	#NAME?
+euroconvert_family	cross	93	EUROCONVERT(1234.5678,"FRF","DEM")	()	e	#NAME?
+euroconvert_family	cross	94	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,1)	()	e	#NAME?
+euroconvert_family	cross	95	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,2)	()	e	#NAME?
+euroconvert_family	cross	96	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,3)	()	e	#NAME?
+euroconvert_family	cross	97	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,4)	()	e	#NAME?
+euroconvert_family	cross	98	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,5)	()	e	#NAME?
+euroconvert_family	cross	99	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,6)	()	e	#NAME?
+euroconvert_family	cross	100	EUROCONVERT(1234.5678,"FRF","DEM",FALSE,7)	()	e	#NAME?
+euroconvert_family	cross	101	EUROCONVERT(1234.5678,"FRF","DEM",TRUE,3)	()	e	#NAME?
+euroconvert_family	cross	102	EUROCONVERT(1234.5678,"FRF","DEM",TRUE,6)	()	e	#NAME?
+euroconvert_family	cross	103	EUROCONVERT(1234.5678,"DEM","ITL")	()	e	#NAME?
+euroconvert_family	cross	104	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,1)	()	e	#NAME?
+euroconvert_family	cross	105	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,2)	()	e	#NAME?
+euroconvert_family	cross	106	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,3)	()	e	#NAME?
+euroconvert_family	cross	107	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,4)	()	e	#NAME?
+euroconvert_family	cross	108	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,5)	()	e	#NAME?
+euroconvert_family	cross	109	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,6)	()	e	#NAME?
+euroconvert_family	cross	110	EUROCONVERT(1234.5678,"DEM","ITL",FALSE,7)	()	e	#NAME?
+euroconvert_family	cross	111	EUROCONVERT(1234.5678,"DEM","ITL",TRUE,3)	()	e	#NAME?
+euroconvert_family	cross	112	EUROCONVERT(1234.5678,"DEM","ITL",TRUE,6)	()	e	#NAME?
+euroconvert_family	cross	113	EUROCONVERT(1234.5678,"ITL","BEF")	()	e	#NAME?
+euroconvert_family	cross	114	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,1)	()	e	#NAME?
+euroconvert_family	cross	115	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,2)	()	e	#NAME?
+euroconvert_family	cross	116	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,3)	()	e	#NAME?
+euroconvert_family	cross	117	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,4)	()	e	#NAME?
+euroconvert_family	cross	118	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,5)	()	e	#NAME?
+euroconvert_family	cross	119	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,6)	()	e	#NAME?
+euroconvert_family	cross	120	EUROCONVERT(1234.5678,"ITL","BEF",FALSE,7)	()	e	#NAME?
+euroconvert_family	cross	121	EUROCONVERT(1234.5678,"ITL","BEF",TRUE,3)	()	e	#NAME?
+euroconvert_family	cross	122	EUROCONVERT(1234.5678,"ITL","BEF",TRUE,6)	()	e	#NAME?
+euroconvert_family	cross	123	EUROCONVERT(1234.5678,"IEP","PTE")	()	e	#NAME?
+euroconvert_family	cross	124	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,1)	()	e	#NAME?
+euroconvert_family	cross	125	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,2)	()	e	#NAME?
+euroconvert_family	cross	126	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,3)	()	e	#NAME?
+euroconvert_family	cross	127	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,4)	()	e	#NAME?
+euroconvert_family	cross	128	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,5)	()	e	#NAME?
+euroconvert_family	cross	129	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,6)	()	e	#NAME?
+euroconvert_family	cross	130	EUROCONVERT(1234.5678,"IEP","PTE",FALSE,7)	()	e	#NAME?
+euroconvert_family	cross	131	EUROCONVERT(1234.5678,"IEP","PTE",TRUE,3)	()	e	#NAME?
+euroconvert_family	cross	132	EUROCONVERT(1234.5678,"IEP","PTE",TRUE,6)	()	e	#NAME?
+euroconvert_family	codes	133	EUROCONVERT(1,"dem","eur")	()	e	#NAME?
+euroconvert_family	codes	134	EUROCONVERT(1,"DEM","DEM")	()	e	#NAME?
+euroconvert_family	codes	135	EUROCONVERT(1,"EUR","EUR")	()	e	#NAME?
+euroconvert_family	codes	136	EUROCONVERT(1,"","EUR")	()	e	#NAME?
+euroconvert_family	codes	137	EUROCONVERT(1," DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	138	EUROCONVERT(-2.5,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	139	EUROCONVERT(0,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	140	EUROCONVERT("10","DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	141	EUROCONVERT(TRUE,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	142	EUROCONVERT("x","DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	143	EUROCONVERT(#N/A,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	144	EUROCONVERT(1E300,"EUR","ITL")	()	e	#NAME?
+euroconvert_family	values	145	EUROCONVERT(0.005,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	146	EUROCONVERT(0.015,"DEM","EUR")	()	e	#NAME?
+euroconvert_family	values	147	EUROCONVERT(1,"DEM","EUR",1)	()	e	#NAME?
+euroconvert_family	values	148	EUROCONVERT(1,"DEM","EUR","TRUE")	()	e	#NAME?
+euroconvert_family	values	149	EUROCONVERT(1,"FRF","DEM",FALSE,2.9)	()	e	#NAME?
+euroconvert_family	values	150	EUROCONVERT(1,"FRF","DEM",FALSE,-1)	()	e	#NAME?

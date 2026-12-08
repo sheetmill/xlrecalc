@@ -13,19 +13,19 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-482 implemented, 17 partial, 24 absent.
+483 implemented, 17 partial, 23 absent.
 
 Each function's fidelity class:
 
 | class | functions | what it means |
 |---|---:|---|
-| exact | 307 | every captured row bit for bit |
+| exact | 308 | every captured row bit for bit |
 | last bits | 128 | within the few units in the last place the row states |
 | relative tolerance | 44 | within the relative tolerance the row states, and why |
 | non-deterministic | 3 | random draws, tested by their properties |
 | partial | 17 | the cases the note names are reported, not computed |
 | needs an override | 14 | computed only through `Functions.override`: it needs something outside the workbook |
-| not implemented | 10 | reported, not computed; `Functions.override` can supply it |
+| not implemented | 9 | reported, not computed; `Functions.override` can supply it |
 
 | function | category | status | class | rows | match | listed | tolerance | note |
 |---|---|---|---|---:|---:|---:|---|---|
@@ -184,7 +184,7 @@ Each function's fidelity class:
 | `ERFC` | engineering | implemented | last bits | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | last bits | 57 | 55 | 2 | 4 ulps |  |
 | `ERROR.TYPE` | information | implemented | exact | 743 | 730 | 3 |  |  |
-| `EUROCONVERT` | | absent | not implemented | | | | | |
+| `EUROCONVERT` | financial | implemented | exact | 5 | 5 | 0 |  |  |
 | `EVEN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | exact | 97 | 97 | 0 |  |  |
 | `EXP` | math | implemented | exact | 18 | 18 | 0 |  |  |

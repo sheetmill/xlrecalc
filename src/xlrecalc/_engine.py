@@ -47,7 +47,7 @@ from xlrecalc._formula._codegen import EXTERNAL, RefSpec
 from xlrecalc._formula._fastkey import raw_key
 from xlrecalc._formula._tables import TableInfo, parse_structured, resolve
 from xlrecalc._formula._template import Axis
-from xlrecalc._functions import BARE_NAMES, registry_for
+from xlrecalc._functions import BARE_NAMES, BookCalls, registry_for
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._grammar._tokens import column_number
 from xlrecalc._grammar._translate import translate
@@ -288,6 +288,9 @@ class Engine:
             self.registry = self.functions.layer(self.registry)
             self._made_volatile, self._made_quiet = self.functions.volatility()
             self.overridden = self.functions.overridden
+        self.registry = BookCalls(
+            self.registry, self.functions.custom_names if self.functions else frozenset()
+        )
         self.regional_settings = regional_settings or xlformat.RegionalSettings.EN_US_MAC
         """The viewer's regional settings (``regional_settings=``), which ``TEXT`` follows."""
         self.iterate = iterate

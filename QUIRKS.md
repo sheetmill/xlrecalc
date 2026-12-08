@@ -254,7 +254,9 @@ not). An empty argument is `#N/A`.
   evaluator does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported).
   `EUROCONVERT` is `#NAME?` on Windows too in either form (captures `windows/function_names`, `windows/bonds_more`):
   Excel for Windows computes it only with its Euro Currency Tools add-in loaded, and a file then holds the call as one
-  to the add-in's workbook (`[1]!EUROCONVERT(...)`, through an external link), which is reported. Any other name the package does not compute (an add-in's
+  to the add-in's workbook (`[1]!EUROCONVERT(...)`, through an external link), which the package computes as the
+  add-in does (capture `windows/euroconvert_typed`, every row), on either platform. The link's target is not read: a
+  call `[n]!EUROCONVERT` is taken as the add-in's whatever workbook it names. Any other name the package does not compute (an add-in's
   function, a name no Excel knows) keeps its cached value and is reported, since what Excel shows depends on add-ins
   the file does not record.
 - Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,

@@ -1,7 +1,8 @@
 """The worksheet functions (ARCHITECTURE.md §8). Importing this package registers them all."""
 
+import re
 from collections import ChainMap
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from typing import Any
 
 from xlrecalc._functions import (
@@ -34,7 +35,9 @@ from xlrecalc._functions._registry import REGISTRY, SPECS, Spec, function
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._values import ErrorValue
 
-__all__ = ["BARE_NAMES", "REGISTRY", "SPECS", "Spec", "function", "registry_for"]
+__all__ = [
+    "BARE_NAMES", "REGISTRY", "SPECS", "BookCalls", "Spec", "function", "registry_for",
+]  # fmt: skip
 
 del (
     _bessel,
@@ -106,3 +109,37 @@ def registry_for(platform: str, bare: bool = True) -> Mapping[str, Callable[...,
         unknown = dict.fromkeys(names, _unknown_name)
         found = _REGISTRIES[platform, bare] = ChainMap(unknown, REGISTRY)  # REGISTRY as it grows
     return found
+
+
+_BOOK_CALL = re.compile(r"\[\d+\]!(.+)")
+ADDIN_FUNCTIONS = frozenset({"EUROCONVERT"})
+"""Functions of Excel's own add-ins, computed when a file calls them in the add-in's workbook
+(``[1]!EUROCONVERT``): the Euro Currency Tools add-in's (captures windows/euroconvert_typed)."""
+
+
+class BookCalls(Mapping[str, Callable[..., Any]]):
+    """A registry that also answers a call into another workbook (``[1]!NAME``).
+
+    A file holds an add-in's call so: ``[n]!EUROCONVERT`` is the add-in's ``EUROCONVERT``, and
+    ``[n]!NAME`` a custom function of that name (``Functions.custom``); any other is left to the
+    base, which has none, so it is reported. The link's target is not read: the name decides.
+    """
+
+    def __init__(self, base: Mapping[str, Callable[..., Any]], custom: frozenset[str]) -> None:
+        self.base, self.custom = base, custom
+
+    def __getitem__(self, key: str) -> Callable[..., Any]:
+        found = _BOOK_CALL.fullmatch(key)
+        if found is not None:
+            name = found[1].upper()
+            if name in ADDIN_FUNCTIONS:
+                return REGISTRY[name]
+            if name in self.custom:
+                return self.base[name]
+        return self.base[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self.base)
+
+    def __len__(self) -> int:
+        return len(self.base)

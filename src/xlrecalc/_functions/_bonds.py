@@ -1118,3 +1118,96 @@ def AMORDEGRC(ctx: Context, *args: Any) -> Any:
         rest -= amount
         cost -= amount
     return amount
+
+
+# EUROCONVERT (capture windows/euroconvert_typed): the Euro Currency Tools add-in's function, which
+# Excel for Windows computes only with the add-in loaded; a file holds its calls as calls to the
+# add-in's workbook ([1]!EUROCONVERT), and the name alone is #NAME? (registry_for). Each currency's
+# fixed rate to the euro, and the decimals a result in it is rounded to.
+EURO_RATES: dict[str, tuple[float, int]] = {
+    "EUR": (1.0, 2), "BEF": (40.3399, 0), "LUF": (40.3399, 0), "DEM": (1.95583, 2),
+    "ESP": (166.386, 0), "FRF": (6.55957, 2), "IEP": (0.787564, 2), "ITL": (1936.27, 0),
+    "NLG": (2.20371, 2), "ATS": (13.7603, 2), "PTE": (200.482, 0), "FIM": (5.94573, 2),
+    "GRD": (340.75, 0), "SIT": (239.64, 2), "CYP": (0.585274, 2), "MTL": (0.4293, 2),
+    "SKK": (30.126, 2), "EEK": (15.6466, 2),
+}  # fmt: skip
+
+
+def _vba_number(v: Any, ctx: Context) -> float | None:
+    """A value as the add-in's VBA takes a number: TRUE is -1, text that reads as one converts."""
+    v = scalar(v, ctx) if isinstance(v, Ref) else v
+    if isinstance(v, bool):
+        return -1.0 if v else 0.0
+    if isinstance(v, ErrorValue) or v is MISSING:
+        return None
+    x = to_number(v, ctx)
+    return None if isinstance(x, ErrorValue) else x
+
+
+def _fifteen(x: float) -> float:
+    """``x`` to 15 significant digits, as the add-in's result reaches the cell."""
+    return float(f"{x:.15g}") if math.isfinite(x) else x
+
+
+def _decimals(x: float, places: int) -> float:
+    """``x`` (at 15 digits) rounded to ``places`` decimals, half away from zero."""
+    import decimal
+
+    if not math.isfinite(x) or abs(x) >= 1e15:  # no decimals left to round
+        return x
+    d = decimal.Decimal(f"{x:.15g}")
+    q = d.quantize(decimal.Decimal(1).scaleb(-places), rounding=decimal.ROUND_HALF_UP)
+    return float(q)
+
+
+@function("EUROCONVERT", "raw", "raw", "raw", "raw", "raw", min_args=3, errors=True, category=C)
+def EUROCONVERT(
+    ctx: Context,
+    number: Any,
+    source: Any,
+    target: Any,
+    full_precision: Any = MISSING,
+    triangulation_precision: Any = MISSING,
+) -> Any:
+    """A number in one euro currency converted to another (capture ``windows/euroconvert_typed``).
+
+    Between two national currencies through the euro, rounded to ``triangulation_precision``
+    decimals when given (a whole number of at least 3, as VBA's ``CInt`` rounds it); the result
+    to the target currency's decimals (``EURO_RATES``), or with ``full_precision`` as computed,
+    an amount in euros reached by division being cut to 15 significant digits. A code the add-in
+    lacks, an error and text that is no number are ``#VALUE!``; TRUE is -1, as VBA converts it;
+    the same code both sides gives the number.
+    """
+    x = _vba_number(number, ctx)
+    codes = [scalar(c, ctx) if isinstance(c, Ref) else c for c in (source, target)]
+    if x is None or not all(isinstance(c, str) and c.upper() in EURO_RATES for c in codes):
+        return VALUE
+    src, tgt = (str(c).upper() for c in codes)
+    full = False
+    if full_precision is not MISSING:
+        f = scalar(full_precision, ctx) if isinstance(full_precision, Ref) else full_precision
+        if isinstance(f, str):
+            if f.upper() not in ("TRUE", "FALSE"):
+                return VALUE
+            full = f.upper() == "TRUE"
+        else:
+            n = _vba_number(f, ctx)
+            if n is None:
+                return VALUE
+            full = n != 0
+    places: int | None = None
+    if triangulation_precision is not MISSING:
+        n = _vba_number(triangulation_precision, ctx)
+        if n is None:
+            return VALUE
+        places = round(n)  # CInt: half to even
+        if places < 3:
+            return VALUE
+    if src == tgt:
+        return x
+    # An amount in euros is the division to 15 significant digits; a product stays as computed.
+    euros = x if src == "EUR" else _fifteen(x / EURO_RATES[src][0])
+    if places is not None and src != "EUR" and tgt != "EUR":
+        euros = _decimals(euros, places)
+    y = euros if tgt == "EUR" else euros * EURO_RATES[tgt][0]
+    return y if full else _decimals(y, EURO_RATES[tgt][1])

@@ -75,6 +75,8 @@ def test_there_is_a_windows_capture() -> None:
         "error_text.tsv",
         "errors_trusted.tsv",
         "errors_written.tsv",
+        "euroconvert_family.tsv",
+        "euroconvert_typed.tsv",
         "filterxml_family.tsv",
         "finance.tsv",
         "finance_family.tsv",
@@ -247,6 +249,16 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [r[0] for r in rows if r[1] == "result"] == list(COPIES)
         return
+    if path.stem == "euroconvert_typed":  # a probe's: each case set, then the add-in's link
+        from capture.euroconvert_probe import formulas
+
+        import xlrecalc
+
+        cells = [r for r in rows if r[0] == "cell"]
+        assert [ast.literal_eval(r[2]) for r in cells] == [
+            "[1]!" + xlrecalc.file_formula(f) for f in formulas()
+        ]  # as Excel writes each (1E300 as 1E+300)
+        return
     if path.stem == "pivot_values":  # a probe's: the pivots' cells, then each cache's items
         from capture.pivot_probe import KEYS
 
@@ -356,6 +368,8 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
+    "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
+    "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",

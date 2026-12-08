@@ -16,10 +16,10 @@ return ``BUILTIN`` to have the call computed as without it, or raise ``Unsupport
 it: the cell is then reported and keeps its value, as for a function the package does not compute.
 
 A custom function supplies a name the formula's text gives that is none of Excel's: a bare name (a
-workbook's VBA function), ``_xll.NAME`` (an XLL add-in's) or ``_xludf.NAME``; Excel's own names are
-refused, so one never shadows a built-in. It receives every argument evaluated, a reference to one
-cell as its value and to a range as rows of values (as VBA's ``Range.Value``), and is never applied
-element by element.
+workbook's VBA function), ``_xll.NAME`` (an XLL add-in's), ``_xludf.NAME`` or ``[n]!NAME`` (an add-
+in workbook's, through an external link); Excel's own names are refused, so one never shadows a
+built-in. It receives every argument evaluated, a reference to one cell as its value and to a range
+as rows of values (as VBA's ``Range.Value``), and is never applied element by element.
 """
 
 from __future__ import annotations
@@ -180,7 +180,8 @@ class Functions:
     def custom(self, name: str, fn: Callable[..., Any], *, volatile: bool = False) -> Functions:
         """Supply a function the formula's text names that is none of Excel's.
 
-        It serves the bare name, ``_xll.NAME`` and ``_xludf.NAME``. A workbook's own ``LAMBDA``
+        It serves the bare name, ``_xll.NAME``, ``_xludf.NAME`` and ``[n]!NAME`` (a call into an
+        add-in's workbook, through the file's external link ``n``). A workbook's own ``LAMBDA``
         name of the same name wins over it, as in Excel.
 
         Args:
@@ -213,6 +214,11 @@ class Functions:
         other._overrides = dict(self._overrides)
         other._custom = dict(self._custom)
         return other
+
+    @property
+    def custom_names(self) -> frozenset[str]:
+        """The custom functions' names, upper case."""
+        return frozenset(self._custom)
 
     @property
     def overridden(self) -> frozenset[str]:

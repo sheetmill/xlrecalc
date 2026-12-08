@@ -692,7 +692,10 @@ class _Generator:
             if omitted is not None:
                 self.calls.add("_XLFN.ISOMITTED")
                 return omitted
-        fn = self.registry.get(name.text.upper()) if prefix is None else None
+        if prefix is None:
+            fn = self.registry.get(name.text.upper())
+        else:  # a call into another workbook ([1]!EUROCONVERT): an add-in's or a custom one
+            fn = self.registry.get((prefix.text + name.text).upper())
         if fn is not None and name.text.upper() in _LAZY and args:
             self.calls.add(name.text.upper())
             return self.lazy(fn, name.text.upper(), args)

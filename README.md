@@ -236,7 +236,7 @@ values rule follows:
 
 ## What it computes, and what not yet
 
-- **Functions**: 499 of Excel's functions (17 of them partly): math, statistics,
+- **Functions**: 500 of Excel's functions (17 of them partly): math, statistics,
   logic, text, dates, lookup (`VLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`...), grouping
   (`GROUPBY`, `PIVOTBY`, with a function given by its name, as `SUM`), regular
   expressions (`REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE`), information (`CELL`, with its

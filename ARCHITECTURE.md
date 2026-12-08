@@ -1306,6 +1306,15 @@ Behavior that is not the obvious reading, each from its capture:
   outside a workbook (`evaluate`); an override of `INFO` returning `BUILTIN` for the rest supplies
   them (§8.5).
 
+- `EUROCONVERT` (capture `windows/euroconvert_typed`): the Euro Currency Tools add-in's function,
+  which a file holds as `[1]!EUROCONVERT(...)`; the name alone is `#NAME?` on both platforms
+  (`windows/euroconvert_family`). Each currency's fixed rate and decimals (`EURO_RATES` in
+  `_functions/_bonds.py`); an amount in euros reached by division is cut to 15 significant
+  digits, a product kept as computed; the result rounded to the target's decimals unless at
+  full precision; between two national currencies through the euro, rounded first to the
+  triangulation precision (a whole number of 3 or more, as VBA's `CInt` rounds it). Its
+  arguments convert as VBA converts them (TRUE is -1, an error `#VALUE!`).
+
 Structured references are resolved when a formula compiles (§5.5).
 
 ### 8.3 The xlformat seam
@@ -1373,7 +1382,9 @@ workbook, the cell's `#VALUE!` and an entry of `Report.exceptions`, as any funct
 `evaluate` it propagates.
 
 A custom function serves a name Excel does not have, in each form a file gives it: a bare name (a
-workbook's VBA function), `_xll.NAME`, `_xludf.NAME`. Excel's own names are refused, so one never
+workbook's VBA function), `_xll.NAME`, `_xludf.NAME`, and `[n]!NAME`, a call into another workbook,
+as a file holds an add-in workbook's function (`BookCalls` in `_functions/__init__.py`; `[n]!EUROCONVERT` is the
+Euro Currency Tools add-in's own, computed, §8.2). Excel's own names are refused, so one never
 shadows a built-in: a file writes a built-in of Excel 2007 and later with its `_xlfn.` prefix and a
 macro's function of the same name without it (`_engine.bare_label`), and an older built-in's name is
 the built-in. It receives every argument evaluated (one cell as its value, a range as rows, as

@@ -3630,11 +3630,12 @@ _EMPTY_TABLE: dict[str, Input] = {
     "BD1": "N", "BD2": ">1", "BE1": "N", "BE2": ">2",
 }  # fmt: skip
 # ENCODEURL: Excel for Mac does not know it (its rows are in encodeurl). INFO: its answers are the
-# machine's and the file's (its rows, the empty text included, are in info_types).
+# machine's and the file's (its rows, the empty text included, are in info_types). EUROCONVERT:
+# written so it is #NAME? (bonds_more); the add-in's calls are euroconvert_typed's.
 _EMPTY_SKIP = frozenset(
     {
         "_XLFN.ANCHORARRAY", "_XLFN.SINGLE", "RAND", "RANDBETWEEN", "NOW", "TODAY",
-        "_XLFN.ENCODEURL", "INFO",
+        "_XLFN.ENCODEURL", "INFO", "EUROCONVERT",
     }
 )  # fmt: skip
 _EMPTY_VALUE = {
