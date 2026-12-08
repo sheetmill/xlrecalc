@@ -1,9 +1,249 @@
-"""A pivot field's groups: which group a value falls in, the groups' texts and their order."""
+"""A pivot field's groups: which group a value falls in, the groups' texts and their order.
+
+Excel's grouping by ranges and by periods, the same on Excel for Mac and Excel for Windows but for
+the short date, which follows the regional settings (``xlrecalc.pivot`` module docstring):
+
+- **Bounds.** Given ones are kept. Automatic: the smallest value, with its time; the largest
+  number, or a date field's latest date plus one day when it is a whole day (the cache's
+  ``maxDate``), else the latest exactly.
+- **Ranges.** Groups start at ``start + k * interval`` while below ``end``; the texts are
+  ``<start``, ``a-b`` for each (``b = a + interval - 1`` when every number of the field and
+  ``start`` and ``interval`` are whole, the last ``max(b, end)``; otherwise ``b = a + interval``)
+  and ``>`` with the last group's top. A value below ``start`` is in ``<``, above ``end`` in
+  ``>``, else in group ``min(floor((v - start) / interval), n - 1)``.
+- **Periods.** The texts are ``<`` and ``>`` with the bounds' short dates around: months ``Jan``
+  to ``Dec``, quarters ``Qtr1`` to ``Qtr4``, the years from the start's to the end's, the 366
+  days ``1-Jan`` to ``31-Dec``, hours ``12 AM`` to ``11 PM``, minutes and seconds ``:00`` to
+  ``:59``; days in steps: ``a - b`` from the start's day in steps while below ``end``, ``b`` the
+  step's last day or the end's day, in the short date. A value goes to its calendar part,
+  whatever the year (or its step, counted from the start's day), below ``start`` to ``<`` and
+  above ``end`` to ``>``.
+- **Order.** A build shows the groups in their order. A refresh keeps an item whose text the
+  groups still have in its place, drops one they lost and appends new ones in the groups'
+  order; a months field keeps calendar order (observed on both platforms, not explained).
+"""
 
 from __future__ import annotations
 
-from typing import Any
+import datetime as dt
+import math
+import re
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    import xlformat
+
+    from xlrecalc.pivot import Grouping, GroupResult
+
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_DAY = dt.timedelta(days=1)
+_PERIODS = ("seconds", "minutes", "hours", "days", "months", "quarters", "years")
 
 
-def groups(grouping: Any, column: Any, date1904: bool, regional: Any) -> Any:
-    raise NotImplementedError
+@dataclass(frozen=True)
+class Grouped:
+    """A grouped field: each record's group text, the groups' result and the refresh order."""
+
+    column: list[str]
+    result: GroupResult
+    order: Callable[[Sequence[Any], Sequence[Any]], list[Any]]
+
+    @property
+    def items(self) -> tuple[str, ...]:
+        return self.result.items
+
+
+def groups(
+    grouping: Grouping,
+    column: Sequence[Any],
+    date1904: bool,
+    regional: xlformat.RegionalSettings,
+) -> Grouped:
+    """The groups of ``column``'s values (module docstring).
+
+    Raises:
+        UnsupportedError: A value that is not a number (ranges) or a date (periods), a step
+            that is not positive, or a period's step other than days'.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+    from xlrecalc.pivot import GroupResult
+
+    by = grouping.by
+    interval = 1.0 if grouping.interval is None else float(grouping.interval)
+    if interval <= 0 or (by in _PERIODS and by != "days" and interval != 1):
+        raise UnsupportedError(f"a pivot group's interval of {grouping.interval!r} by {by}")
+    values: list[Any]
+    if by == "range":
+        values = [v for v in column if isinstance(v, int | float) and not isinstance(v, bool)]
+    elif by in _PERIODS:
+        values = [v for v in column if isinstance(v, dt.datetime)]
+    else:
+        raise UnsupportedError(f"a pivot grouped by {by!r}")
+    if len(values) != len(column):
+        raise UnsupportedError(f"a pivot's grouped field holding other values than {by} take")
+    if not values:
+        raise UnsupportedError("a pivot's grouped field without values")
+    texts: list[str]
+    place: Callable[[Any], int]
+    if by == "range":
+        start = float(min(values) if grouping.start is None else grouping.start)  # type: ignore[arg-type]
+        end = float(max(values) if grouping.end is None else grouping.end)  # type: ignore[arg-type]
+        whole = all(float(v).is_integer() for v in values)
+        ranges = _Ranges(start, end, interval, whole)
+        texts, place = ranges.items(), ranges.index
+    else:
+        start_d = min(values) if grouping.start is None else grouping.start
+        end_d = _max_date(values) if grouping.end is None else grouping.end
+        if not isinstance(start_d, dt.datetime) or not isinstance(end_d, dt.datetime):
+            raise UnsupportedError("a pivot's date group given a bound that is not a date")
+        periods = _Periods(start_d, end_d, by, int(interval), regional.short_date)
+        texts, place = periods.items(), periods.index
+        start, end = start_d, end_d  # type: ignore[assignment]
+    result = GroupResult(tuple(texts), start, end)
+    months = by == "months"
+
+    def order(old: Sequence[Any], new: Sequence[Any]) -> list[Any]:
+        if months or not old:
+            return list(new)
+        kept = [t for t in old if t in new]
+        return kept + [t for t in new if t not in kept]
+
+    return Grouped([texts[place(v)] for v in column], result, order)
+
+
+def _max_date(values: Sequence[dt.datetime]) -> dt.datetime:
+    """The cache's ``maxDate``: the latest, plus one day when it is a whole day."""
+    m = max(values)
+    return m + _DAY if m == dt.datetime(m.year, m.month, m.day) else m
+
+
+def _general(x: float) -> str:
+    """A number as the groups' texts show it: a whole one without a point, else 15 digits."""
+    return str(int(x)) if float(x).is_integer() else f"{x:.15g}"
+
+
+class _Ranges:
+    def __init__(self, start: float, end: float, step: float, whole: bool) -> None:
+        self.start, self.end, self.step = start, end, step
+        self.whole = whole and start.is_integer() and step.is_integer()
+        n = 0
+        while start + n * step < end:
+            n += 1
+        self.n = max(n, 1)
+
+    def items(self) -> list[str]:
+        a = [self.start + k * self.step for k in range(self.n)]
+        if self.whole:
+            tops = [x + self.step - 1 for x in a]
+            tops[-1] = max(tops[-1], self.end)
+        else:
+            tops = [x + self.step for x in a]
+        middle = [f"{_general(x)}-{_general(b)}" for x, b in zip(a, tops, strict=True)]
+        top = _general(self.start + self.n * self.step)
+        return [f"<{_general(self.start)}", *middle, f">{top}"]
+
+    def index(self, v: float) -> int:
+        if v < self.start:
+            return 0
+        if v > self.end:
+            return self.n + 1
+        return 1 + min(math.floor((v - self.start) / self.step), self.n - 1)
+
+
+class _Periods:
+    def __init__(
+        self, start: dt.datetime, end: dt.datetime, by: str, interval: int, short: str
+    ) -> None:
+        self.start, self.end, self.by, self.interval, self.short = start, end, by, interval, short
+        self.steps: list[dt.datetime] = []
+        if by == "days" and interval > 1:
+            first = dt.datetime(start.year, start.month, start.day)
+            k = 0
+            while first + k * interval * _DAY < end:
+                self.steps.append(first + k * interval * _DAY)
+                k += 1
+        self.middle = self._middle()
+
+    def _date(self, d: dt.datetime) -> str:
+        return _short_date(d, self.short)
+
+    def _middle(self) -> list[str]:
+        by = self.by
+        if by == "months":
+            return list(MONTHS)
+        if by == "quarters":
+            return [f"Qtr{i}" for i in range(1, 5)]
+        if by == "years":
+            return [str(y) for y in range(self.start.year, self.end.year + 1)]
+        if by == "hours":
+            return [f"{(h % 12) or 12} {'AM' if h < 12 else 'PM'}" for h in range(24)]
+        if by in ("minutes", "seconds"):
+            return [f":{i:02d}" for i in range(60)]
+        if self.interval == 1:
+            d0 = dt.date(2000, 1, 1)
+            days = [d0 + dt.timedelta(days=i) for i in range(366)]
+            return [f"{d.day}-{MONTHS[d.month - 1]}" for d in days]
+        last = dt.datetime(self.end.year, self.end.month, self.end.day)
+        return [
+            f"{self._date(a)} - {self._date(min(a + (self.interval - 1) * _DAY, last))}"
+            for a in self.steps
+        ]
+
+    def items(self) -> list[str]:
+        return [f"<{self._date(self.start)}", *self.middle, f">{self._date(self.end)}"]
+
+    def index(self, v: dt.datetime) -> int:
+        if v < self.start:
+            return 0
+        if v > self.end:
+            return len(self.middle) + 1
+        by = self.by
+        if by == "months":
+            return v.month
+        if by == "quarters":
+            return (v.month - 1) // 3 + 1
+        if by == "years":
+            return v.year - self.start.year + 1
+        if by == "hours":
+            return v.hour + 1
+        if by == "minutes":
+            return v.minute + 1
+        if by == "seconds":
+            return v.second + 1
+        if self.interval == 1:
+            return (dt.date(2000, v.month, v.day) - dt.date(2000, 1, 1)).days + 1
+        first = dt.datetime(self.start.year, self.start.month, self.start.day)
+        return 1 + (v - first) // (self.interval * _DAY)
+
+
+_TOKEN = re.compile(r"yyyy|yy|mm|m|dd|d|[^ymd]+", re.IGNORECASE)
+
+
+def _short_date(d: dt.datetime, pattern: str) -> str:
+    """``d`` in a short-date pattern of the regional settings (``m/d/yyyy``, ``m/d/yy``).
+
+    Raises:
+        UnsupportedError: A pattern with other parts than day, month and year numbers.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    out = []
+    for token in _TOKEN.findall(pattern):
+        t = token.lower()
+        if t == "yyyy":
+            out.append(f"{d.year:04d}")
+        elif t == "yy":
+            out.append(f"{d.year % 100:02d}")
+        elif t in ("m", "mm"):
+            out.append(f"{d.month:0{len(t)}d}")
+        elif t in ("d", "dd"):
+            out.append(f"{d.day:0{len(t)}d}")
+        elif any(c in t for c in "ymd"):
+            raise UnsupportedError(f"a pivot group's short date {pattern!r}")
+        else:
+            out.append(token)
+    if "".join(out) == "" or len("".join(_TOKEN.findall(pattern))) != len(pattern):
+        raise UnsupportedError(f"a pivot group's short date {pattern!r}")
+    return "".join(out)

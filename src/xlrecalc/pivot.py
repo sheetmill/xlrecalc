@@ -2,10 +2,11 @@
 
 The subset: one source range in the workbook, row, column and page fields, sum, count, average,
 max and min, compact, outline or tabular form, subtotals at the top, at the bottom or off, grand
-totals on or off, items hidden, sorted by value or in their manual order. ``compute`` takes the
-source as columns of typed values and the pivot's current items, and returns what a refresh
-gives: each axis field's items, the cache's shared items, the row and column lines and every
-value. Numbers and orders only: the parts and the cells are the caller's (xlio writes them).
+totals on or off, items hidden, sorted by value or in their manual order, fields grouped by
+ranges or periods (:class:`Grouping`; not by hand). ``compute`` takes the source as columns of
+typed values and the pivot's current items, and returns what a refresh gives: each axis field's
+items, the cache's shared items, the row and column lines and every value. Numbers and orders
+only: the parts and the cells are the caller's (xlio writes them).
 
 The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike),
 capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_lines.json``):
@@ -48,6 +49,10 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
   and min 0 (not captured).
+- **Groups.** A grouped field's items are its groups' texts (``GroupResult.items``, also its
+  shared items), each record in the group its value falls in (``xlrecalc._pivot_groups``: bounds,
+  texts, membership and order, from the grouping captures of both platforms); the short date
+  in ``<``, ``>`` and day steps' texts is the regional settings'.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 
@@ -282,8 +287,6 @@ def compute(
         raise ValueError(f"order is 'refresh' or 'build', not {order!r}")
     if order == "build" and (items or shared_items):
         raise ValueError("a build takes neither items nor shared_items")
-    if groupings:
-        raise UnsupportedError("a pivot's grouped field")
     for _, function in values:
         if function not in _FUNCTIONS:
             raise UnsupportedError(f"a pivot's data field summarized by {function}")
@@ -415,9 +418,18 @@ def _field(
     if grouped is not None:
         shared = list(grouped.items)
         index = {identity(v): k for k, v in enumerate(shared)}
-        holding = [v for v in shared if identity(v) in first]
-        ordered = grouped.order([item.value for item in old], holding)
-        made = [Item(v, False, index[identity(v)], _was_hidden(old, v)) for v in ordered]
+        ordered = grouped.order([item.value for item in old], shared)
+        filtered = any(item.hidden for item in old)
+        olds = {identity(item.value) for item in old}
+        made = [
+            Item(
+                v,
+                False,
+                index[identity(v)],
+                _was_hidden(old, v) or (filtered and identity(v) not in olds),
+            )
+            for v in ordered
+        ]
         at = {identity(item.value): k for k, item in enumerate(made)}
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())

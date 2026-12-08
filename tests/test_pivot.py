@@ -8,10 +8,11 @@ import json
 from pathlib import Path
 
 import pytest
+import xlformat
 from capture.pivot_probe import KEYS, SUMS
 
 from xlrecalc import ErrorValue, UnsupportedError
-from xlrecalc.pivot import Field, Item, Line, compute
+from xlrecalc.pivot import Field, Grouping, Item, Line, compute
 
 CAPTURE = Path(__file__).with_name("captures") / "windows" / "pivot_values.tsv"
 
@@ -329,3 +330,87 @@ def test_lines_as_xlio_s_captures_show_excel_refreshing(case: dict) -> None:
     assert [[list(x.members), x.kind] for x in result.row_lines] == excel["row_lines"]
     assert [[list(x.members), x.kind] for x in result.column_lines] == excel["column_lines"]
     assert dict(result.values) == {(r, c, d): _decoded(v) for r, c, d, v in excel["values"]}
+
+
+_GROUPS = Path(__file__).with_name("captures") / "pivot_groups.json"
+_PRESETS = {
+    "mac": xlformat.RegionalSettings.EN_US_MAC,
+    "windows": xlformat.RegionalSettings.EN_US_WINDOWS,
+}
+
+
+def _grouped(f: dict, given: bool) -> tuple[list[str], object, object]:
+    start = _decoded(f["start"]) if given or not f["auto_start"] else None
+    end = _decoded(f["end"]) if given or not f["auto_end"] else None
+    values = [_decoded(v) for v in f["values"]]
+    result = compute(
+        {"B": values, "V": [1.0] * len(values)},
+        rows=["G"],
+        values=[("V", "sum")],
+        order="build",
+        fields={"G": Field(grouping=Grouping("B", f["by"], start, end, f["interval"]))},
+        regional_settings=_PRESETS[f["platform"]],
+    )
+    g = result.groups["G"]
+    return list(g.items), g.start, g.end
+
+
+@pytest.mark.parametrize(
+    "f",
+    json.loads(_GROUPS.read_text(encoding="utf-8"))["fields"],
+    ids=lambda f: f"{f['file']}-{f['field']}",
+)
+def test_groups_as_excel_writes_them(f: dict) -> None:
+    """Every field Excel grouped by ranges or periods in the grouping captures (Excel for Mac
+    and Excel for Windows, ``tools/pivot_groups_fixture.py``): its texts from its bounds, in
+    the regional preset's short date, and its automatic bounds from its values."""
+    texts, _, _ = _grouped(f, given=True)
+    assert texts == f["excel"]
+    _, start, end = _grouped(f, given=False)
+    assert (start, end) == (_decoded(f["start"]), _decoded(f["end"]))
+
+
+def test_a_value_falls_in_its_group() -> None:
+    """Groups are half-open, the end in the last; past a fixed end, ``>`` (n_range)."""
+    result = compute(
+        {"N": [3.0, 10.0, 61.25, 70.0, 50.0, -1.0], "V": [1.0, 2.0, 4.0, 8.0, 16.0, 32.0]},
+        rows=["N"],
+        values=[("V", "sum")],
+        order="build",
+        fields={"N": Field(grouping=Grouping("N", "range", 0.0, 60.0, 25.0))},
+    )
+    assert result.groups["N"].items == ("<0", "0-25", "25-50", "50-75", ">75")
+    shown = {result.items["N"][line.members[0]].value: result.values[(r, 0, 0)]
+             for r, line in enumerate(result.row_lines[:-1])}  # fmt: skip
+    assert shown == {"<0": 32.0, "0-25": 3.0, "50-75": 16.0, ">75": 12.0}
+    late = compute(
+        {"D": [dt.datetime(2024, 9, 30, 0, 0, 1)], "V": [1.0]},
+        rows=["D"],
+        values=[("V", "sum")],
+        order="build",
+        fields={"D": Field(grouping=Grouping("D", "months", None, dt.datetime(2024, 9, 30)))},
+        platform="windows",
+    )
+    assert late.items["D"][late.row_lines[0].members[0]].value == ">9/30/2024"
+
+
+def _refreshed(by: str, before: list[dt.datetime], after: list[dt.datetime]) -> list[str]:
+    fields = {"D": Field(grouping=Grouping("D", by))}  # type: ignore[arg-type]
+    built = compute({"D": before}, rows=["D"], values=[], order="build", fields=fields)
+    again = compute(
+        {"D": after}, rows=["D"], values=[], fields=fields,
+        items=built.items, shared_items=built.shared_items,
+    )  # fmt: skip
+    return [str(i.value) for i in again.items["D"]]
+
+
+def test_a_refresh_keeps_the_texts_it_still_has() -> None:
+    """Surviving texts keep their places, new ones follow in the groups' order (g_y); a months
+    field keeps calendar order (g_m, both platforms)."""
+    years = [dt.datetime(y, 6, 1) for y in (2023, 2024, 2025)]
+    wider = [dt.datetime(y, 6, 1) for y in (2022, 2023, 2024, 2025, 2026)]
+    got = _refreshed("years", years, wider)  # the bounds moved: the old < and > texts gone
+    assert got == ["2023", "2024", "2025", "<6/1/2022", "2022", "2026", ">6/2/2026"]
+    months = _refreshed("months", years, wider)
+    assert months[1:13] == ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+                            "Oct", "Nov", "Dec"]  # fmt: skip

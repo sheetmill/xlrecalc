@@ -1434,25 +1434,25 @@ alone: another engine keeps its own limit.
 
 ### 8.6 Pivot tables
 
-`xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table in its subset (one source
-range in the workbook, row, column and page fields, sum, count, average, max and min, compact,
-outline or tabular form, subtotals at the top, the bottom or off, grand totals on or off, hidden
-items, sorted or manual item order; `Field` for each field's settings) computes: each axis
-field's items and shared items, the row and column lines (`subtotal` for a line holding a
-parent's totals, `item` for the others), and every value, as numbers and orders. The parts and the cells are xlio's, and
-the refresh operation is xlcraft's. Its rules are in the module's docstring, from Excel's own
-refreshes on both platforms, xlio's pivot captures (`tests/captures/xlio_pivot_lines.json`, every
-case on both platforms) and capture `pivot_values` (Windows, as Excel for Mac builds no
-pivot table through AppleScript): one item per type and text equal letter by letter after each
-letter's simple upper case (unlike `=` and `UNIQUE`: `ß` and `ẞ` are two items, `æ` and `ae`
-two on Windows too); no sorting on refresh, new items appended in first-seen order; a cell's
-sum added in record order as `SUM` adds a range, with cancellation snapping, and a total as the
-sum of the values below it in display order, rows before columns; the first error in record
-order; Count's totals the first error when the pivot has a sum data field. A build
-(`order="build"`, for a new pivot) sorts each field's items as Excel's ascending sort does (types
-in turn, text in `sort_key`'s order for the platform, case ignored, the blank last) and keeps the
-shared items in first-seen order. Empty text is an item of its own, first among the text in a
-build, apart from the blank (capture `pivot_blank`).
+`xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table in its subset (one source range
+in the workbook, row, column and page fields, sum, count, average, max and min, compact, outline or
+tabular form, subtotals at the top, the bottom or off, grand totals on or off, hidden items, sorted
+or manual item order, fields grouped by ranges or periods; `Field` for each field's settings,
+`Grouping` for its groups) computes: each axis field's items and shared items, the row and column
+lines (`subtotal` for a line holding a parent's totals, `item` for the others), and every value, as
+numbers and orders. The parts and the cells are xlio's, and the refresh operation is xlcraft's. Its
+rules are in the module's docstring, from Excel's own refreshes on both platforms, xlio's pivot
+captures (`tests/captures/xlio_pivot_lines.json`, every case on both platforms) and capture
+`pivot_values` (Windows, as Excel for Mac builds no pivot table through AppleScript): one item per
+type and text equal letter by letter after each letter's simple upper case (unlike `=` and `UNIQUE`:
+`ß` and `ẞ` are two items, `æ` and `ae` two on Windows too); no sorting on refresh, new items
+appended in first-seen order; a cell's sum added in record order as `SUM` adds a range, with
+cancellation snapping, and a total as the sum of the values below it in display order, rows before
+columns; the first error in record order; Count's totals the first error when the pivot has a sum
+data field. A build (`order="build"`, for a new pivot) sorts each field's items as Excel's ascending
+sort does (types in turn, text in `sort_key`'s order for the platform, case ignored, the blank last)
+and keeps the shared items in first-seen order. Empty text is an item of its own, first among the
+text in a build, apart from the blank (capture `pivot_blank`).
 
 ## 9. Workbook I/O
 

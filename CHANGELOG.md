@@ -15,8 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and data fields summarized by `average`, `max` and `min`. A `subtotal` line holds a parent's totals; a row
   parent's line without them is `item`; column lines leave the values field out. Checked against xlio's pivot
   captures, every case on both platforms (70: `tests/captures/xlio_pivot_lines.json`, written by
-  `tools/pivot_lines_fixture.py`). `Grouping` and `GroupResult` are declared; a grouped field raises
-  `UnsupportedError` until its rules are built.
+  `tools/pivot_lines_fixture.py`).
+- `xlrecalc.pivot.Grouping(base, by, start=None, end=None, interval=None)` (a field's `Field.grouping`) and
+  `PivotResult.groups` (`GroupResult(items, start, end)`): fields grouped by ranges of numbers or by periods of dates
+  (seconds to years, days in steps): bounds (automatic: the smallest value, the largest or the cache's `maxDate`),
+  the groups' texts (`<` and `>` with the short date of `regional_settings`, whose default follows the platform's
+  en-US preset), which group each value falls in, and the item order of a build and a refresh (surviving texts keep
+  their places; a months field keeps calendar order). Every field Excel grouped in the grouping captures, 95 on both
+  platforms: its texts and its automatic bounds (`tests/captures/pivot_groups.json`, written by
+  `tools/pivot_groups_fixture.py`). Hand-made groups are not computed.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked
