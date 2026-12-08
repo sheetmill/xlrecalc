@@ -26,9 +26,9 @@ from __future__ import annotations
 
 import math
 from collections import ChainMap
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 from xlrecalc._arrays import NotImplementedFormError, Padded, to_array
 from xlrecalc._formula import MISSING
@@ -36,7 +36,7 @@ from xlrecalc._functions._excel_names import EXCEL_NAMES
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref
 
-__all__ = ["BUILTIN", "OMITTED", "Functions"]
+__all__ = ["BUILTIN", "OMITTED", "CompiledPattern", "Functions", "Match", "RegexEngine"]
 
 VALUE, NAME, NUM = ErrorValue.VALUE, ErrorValue.NAME, ErrorValue.NUM
 
@@ -56,6 +56,51 @@ OMITTED: Any = _Marker("OMITTED")
 
 BUILTIN: Any = _Marker("BUILTIN")
 """Returned by an override: compute this call as the package does without the override."""
+
+
+class Match(Protocol):
+    """A match, as ``re.Match`` gives one: its span and its groups' text."""
+
+    def start(self) -> int: ...
+
+    def end(self) -> int: ...
+
+    def group(self, index: int | str, /) -> str | None:
+        """Group ``index`` (0 the whole match, or a name), ``None`` when it took no part."""
+
+
+class CompiledPattern(Protocol):
+    """A compiled pattern, as ``re.Pattern`` is one."""
+
+    @property
+    def groups(self) -> int:
+        """The number of capturing groups."""
+
+    @property
+    def groupindex(self) -> Mapping[str, int]:
+        """The named groups' numbers."""
+
+    def search(self, text: str, pos: int = 0, /) -> Match | None:
+        """The first match at or after ``pos``."""
+
+    def finditer(self, text: str, /) -> Iterator[Match]:
+        """Every match, left to right, as PCRE2 finds them (an empty match included)."""
+
+
+class RegexEngine(Protocol):
+    """The engine compiling the regular-expression functions' patterns (``Functions(regex=)``).
+
+    It serves ``REGEXTEST``, ``REGEXEXTRACT``, ``REGEXREPLACE`` and the lookups' match mode 3;
+    Excel's patterns are PCRE2's. ``compile`` raises ``ValueError`` for a pattern the engine
+    finds invalid (``#VALUE!``, as in Excel) and ``UnsupportedError`` for one it cannot run (the
+    cell is reported); a search may raise either too (past a match limit, Excel gives
+    ``#VALUE!``). The package's own engine, used without one, is Python's ``re`` after a
+    translation of PCRE2's syntax, with an estimate of Excel's match limit (ARCHITECTURE.md
+    §8.2).
+    """
+
+    def compile(self, pattern: str, *, case_sensitive: bool) -> CompiledPattern: ...
+
 
 # Compiled specially (§5.4), so no override can replace them.
 _NOT_OVERRIDABLE = frozenset(
@@ -91,8 +136,9 @@ class Functions:
     nothing already loaded or parsed. As ``sqlite3``'s ``create_function``, per connection.
 
     Args:
-        regex: The regular-expression engine the regular-expression functions use (a
-            ``RegexEngine``), instead of the package's own translation to Python's ``re``.
+        regex: The regular-expression engine (a ``RegexEngine``) of ``REGEXTEST``,
+            ``REGEXEXTRACT``, ``REGEXREPLACE`` and the lookups' match mode 3, unless one of them is
+            overridden; by default the package's own translation to Python's ``re``.
     """
 
     def __init__(self, *, regex: Any = None) -> None:

@@ -29,6 +29,15 @@
 
 .. autodata:: xlrecalc.BUILTIN
 
+.. autoclass:: xlrecalc.RegexEngine
+   :members:
+
+.. autoclass:: xlrecalc.CompiledPattern
+   :members:
+
+.. autoclass:: xlrecalc.Match
+   :members:
+
 .. autofunction:: xlrecalc.sort_key
 
 .. autofunction:: xlrecalc.equal

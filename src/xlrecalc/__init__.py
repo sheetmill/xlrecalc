@@ -6,7 +6,7 @@ from xlio import LimitError, PackageError
 
 from xlrecalc._check import RecalcCheck
 from xlrecalc._conditional import ConditionalFormula
-from xlrecalc._custom import BUILTIN, OMITTED, Functions
+from xlrecalc._custom import BUILTIN, OMITTED, CompiledPattern, Functions, Match, RegexEngine
 from xlrecalc._evaluate import Formula, Reference, UnsupportedError, evaluate
 from xlrecalc._limits import ReadLimits
 from xlrecalc._ordering import equal, sort_key
@@ -34,6 +34,7 @@ __all__ = [
     "CellState",
     "CellStatus",
     "CellValue",
+    "CompiledPattern",
     "ConditionalFormula",
     "ErrorValue",
     "Formula",
@@ -41,11 +42,13 @@ __all__ = [
     "Functions",
     "LimitError",
     "Loader",
+    "Match",
     "PackageError",
     "Quirks",
     "ReadLimits",
     "RecalcCheck",
     "Reference",
+    "RegexEngine",
     "Report",
     "UnsupportedError",
     "Workbook",

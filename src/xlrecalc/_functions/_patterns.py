@@ -34,32 +34,69 @@ def _small(v: Any, ctx: Context, top: int) -> int | ErrorValue:
     return k if 0 <= k <= top else VALUE
 
 
-def _pattern(pattern: str, case: Any, ctx: Context) -> re.Pattern[str] | ErrorValue:
+def _engine(ctx: Context) -> Any:
+    """The caller's regular-expression engine (``Functions(regex=)``), or ``None``."""
+    functions = getattr(ctx, "functions", None)
+    return getattr(functions, "regex", None)
+
+
+def _pattern(pattern: str, case: Any, ctx: Context) -> Any:
+    """The compiled pattern (``re.Pattern``, or the caller engine's), or its error."""
     ignore = _small(case, ctx, 1)
     if isinstance(ignore, ErrorValue):
         return ignore
+    engine = _engine(ctx)
+    if engine is not None:
+        return _theirs(lambda: engine.compile(pattern, case_sensitive=not ignore))
     try:
         return compile_pattern(pattern, bool(ignore))
     except InvalidError:
         return VALUE
     except UnsupportedError as why:
-        return ctx.unsupported(f"the regular expression construct {why}")  # type: ignore[attr-defined, no-any-return]
+        return ctx.unsupported(f"the regular expression construct {why}")  # type: ignore[attr-defined]
 
 
 REGEX_LIMIT = "a regular expression whose estimated worst case passes Excel's match limit"
 
 
-def screened(compiled: re.Pattern[str], text: str) -> None:
+def _theirs(step: Any) -> Any:
+    """A caller engine's step: ``ValueError`` is ``#VALUE!``, ``UnsupportedError`` reported."""
+    from xlrecalc._evaluate import UnsupportedError as Declined
+
+    try:
+        return step()
+    except Declined as why:
+        raise NotImplementedFormError(f"a regular expression its engine declined: {why}") from why
+    except ValueError:
+        return VALUE
+
+
+def screened(compiled: Any, text: str) -> None:
     """Refuse a search whose estimated worst case passes Excel's limit (``_regex_screen``).
 
     The cell is reported and keeps its value: Excel gives ``#VALUE!`` past its limit, and the
-    estimate is not its step count, so neither ``#VALUE!`` nor a value is given here.
+    estimate is not its step count, so neither ``#VALUE!`` nor a value is given here. A caller's
+    engine keeps its own limit.
     """
-    if not passes(compiled, len(text)):
+    if isinstance(compiled, re.Pattern) and not passes(compiled, len(text)):
         raise NotImplementedFormError(REGEX_LIMIT)
 
 
-def compiled_key(key: str, ctx: Context) -> re.Pattern[str] | ErrorValue:
+def search(compiled: Any, text: str) -> Any:
+    """The first match, or ``None``, or ``#VALUE!`` from a caller's engine."""
+    if isinstance(compiled, re.Pattern):
+        return compiled.search(text)
+    return _theirs(lambda: compiled.search(text))
+
+
+def every(compiled: Any, text: str) -> Any:
+    """Every match, as a list, or ``#VALUE!`` from a caller's engine."""
+    if isinstance(compiled, re.Pattern):
+        return list(compiled.finditer(text))
+    return _theirs(lambda: list(compiled.finditer(text)))
+
+
+def compiled_key(key: str, ctx: Context) -> Any:
     """A lookup's key in match mode 3 as its pattern, case sensitive (``XLOOKUP``, ``XMATCH``)."""
     return _pattern(key, 0.0, ctx)
 
@@ -80,7 +117,8 @@ def REGEXTEST(ctx: Context, text: str, pattern: str, case: Any = MISSING) -> Any
     if isinstance(compiled, ErrorValue):
         return compiled
     screened(compiled, text)
-    return compiled.search(text) is not None
+    m = search(compiled, text)
+    return m if isinstance(m, ErrorValue) else m is not None
 
 
 @function(
@@ -112,21 +150,25 @@ def REGEXEXTRACT(
         return VALUE
     screened(compiled, text)
     if how == 1:
-        found = [m.group(0) for m in compiled.finditer(text)]
+        matches = every(compiled, text)
+        if isinstance(matches, ErrorValue):
+            return matches
+        found = [m.group(0) for m in matches]
         return (tuple(found),) if found else NA
-    m = compiled.search(text)
-    if m is None:
-        return NA
+    m = search(compiled, text)
+    if m is None or isinstance(m, ErrorValue):
+        return NA if m is None else m
     if how == 0:
         return m.group(0)
-    return (tuple(NA if g is None else g for g in m.groups()),)
+    groups = (m.group(i) for i in range(1, compiled.groups + 1))
+    return (tuple(NA if g is None else g for g in groups),)
 
 
 _C_ESCAPES = {"a": "\a", "e": "\x1b", "f": "\f", "n": "\n", "r": "\r", "t": "\t"}
 _REFERENCE = re.compile(r"\$(\d+)|\$\{([^}]*)\}|\\(\d)|\$(.?)|\\(.?)", re.DOTALL)
 
 
-def _expand(replacement: str, compiled: re.Pattern[str], ctx: Context) -> Any:
+def _expand(replacement: str, compiled: Any, ctx: Context) -> Any:
     r"""The replacement's parts, or ``#VALUE!``, or the reported construct.
 
     ``$n``, ``${n}`` and ``\n`` are group n, ``${name}`` a named group, ``$0`` and ``$&`` the
@@ -209,7 +251,7 @@ def REGEXREPLACE(
         return parts
     screened(compiled, text)
 
-    def fill(m: re.Match[str]) -> str:
+    def fill(m: Any) -> str:
         out = []
         for p in parts:
             if isinstance(p, str):
@@ -222,9 +264,17 @@ def REGEXREPLACE(
                 out.append(m.group(p) or "")
         return "".join(out)
 
-    if nth == 0:
+    if nth == 0 and isinstance(compiled, re.Pattern):
         return compiled.sub(fill, text)
-    matches = list(compiled.finditer(text))
+    matches = every(compiled, text)
+    if isinstance(matches, ErrorValue):
+        return matches
+    if nth == 0:  # every match replaced, as re.sub does it
+        out, at = [], 0
+        for m in matches:
+            out += [text[at : m.start()], fill(m)]
+            at = m.end()
+        return "".join(out) + text[at:]
     k = nth - 1 if nth > 0 else len(matches) + nth
     if not 0 <= k < len(matches):
         return text

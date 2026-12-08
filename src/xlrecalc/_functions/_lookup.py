@@ -11,7 +11,7 @@ import math
 import re
 from typing import Any
 
-from xlrecalc._arrays import Padded, check_area
+from xlrecalc._arrays import NotImplementedFormError, Padded, check_area
 from xlrecalc._coerce import Context, scalar, to_number, to_text
 from xlrecalc._compare import compare, lookup_equal, utf16_units, wildcard
 from xlrecalc._formula import MISSING
@@ -620,13 +620,16 @@ def _regex_key(key: Any, ctx: Context) -> Any:
 def _regex_finds(pattern: Any, v: Any, ctx: Context) -> bool:
     if isinstance(v, ErrorValue) or v is BLANK:
         return False
-    from xlrecalc._functions._patterns import screened
+    from xlrecalc._functions._patterns import screened, search
 
     text = to_text(v, ctx)
     if isinstance(text, ErrorValue):
         return False
     screened(pattern, text)
-    return pattern.search(text) is not None
+    m = search(pattern, text)
+    if isinstance(m, ErrorValue):
+        raise NotImplementedFormError("a lookup's regular expression its engine refused to run")
+    return m is not None
 
 
 def _x_binary(

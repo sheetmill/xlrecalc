@@ -1373,6 +1373,15 @@ except with `recalc_on_load="off"`, which still evaluates nothing the file has a
 function needing an override (`WEBSERVICE`, `RTD`, the `CUBE` functions...), another not
 implemented, a custom function, a call an override declined, a limit, or a partial case.
 
+The regular-expression engine is one of the object's parts (`Functions(regex=)`): a
+`RegexEngine` whose `compile` gives a `CompiledPattern` (`groups`, `groupindex`, `search`,
+`finditer`) of `Match`es, the shape of `re.Pattern` and `re.Match`. `REGEXTEST`, `REGEXEXTRACT`,
+`REGEXREPLACE` and the lookups' match mode 3 keep Excel's argument rules (modes, occurrences,
+groups as arrays, the replacement's references) and only search through it, unless one of them is
+overridden. `ValueError` from it is `#VALUE!`, `UnsupportedError` a reported cell. The package's
+own engine is `re` after `_regex.translate` (§8.2), whose match-limit estimate applies to it
+alone: another engine keeps its own limit.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader

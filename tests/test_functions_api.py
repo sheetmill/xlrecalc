@@ -139,3 +139,55 @@ def test_volatility_follows_the_override() -> None:
     assert wb.value("Data!C1") == "new"
     assert "made volatile by functions=: WEBSERVICE" in wb.report.notes
     assert "made not volatile by functions=: RAND" in wb.report.notes
+
+
+class _Plain:
+    """An engine running Python's re untranslated, counting what it compiles."""
+
+    def __init__(self) -> None:
+        self.seen: list[tuple[str, bool]] = []
+
+    def compile(self, pattern: str, *, case_sensitive: bool) -> object:
+        import re
+
+        self.seen.append((pattern, case_sensitive))
+        if pattern == "decline":
+            raise UnsupportedError("not here")
+        if pattern == "slow":
+            return _Slow()
+        try:
+            return re.compile(pattern, 0 if case_sensitive else re.IGNORECASE)
+        except re.error as exc:
+            raise ValueError(str(exc)) from exc
+
+
+class _Slow:
+    groups = 0
+    groupindex: tuple[()] = ()
+
+    def search(self, text: str, pos: int = 0) -> None:
+        raise ValueError("past the match limit")
+
+    def finditer(self, text: str) -> list[object]:
+        raise ValueError("past the match limit")
+
+
+def test_a_regex_engine_serves_the_three_functions_and_the_lookups() -> None:
+    engine = _Plain()
+    f = Functions(regex=engine)
+    ev = xlrecalc.evaluate
+    assert ev('=REGEXTEST("abc","B",1)', functions=f) is True
+    assert ev('=REGEXEXTRACT("a1b22","\\d+",1)', functions=f) == (("1", "22"),)
+    assert ev('=REGEXEXTRACT("x=1","(\\w)=(\\d)",2)', functions=f) == (("x", "1"),)
+    assert ev('=REGEXREPLACE("a1b22","\\d+","#")', functions=f) == "a#b#"
+    assert ev('=REGEXREPLACE("a1b22","\\d+","<$0>",-1)', functions=f) == "a1b<22>"
+    assert ev('=XMATCH("b.", {"a1","b2"},3)', functions=f) == 2.0
+    assert ("B", False) in engine.seen
+    assert ("b.", True) in engine.seen  # the lookups' patterns are case sensitive
+    assert ev('=REGEXTEST("a","(")', functions=f) == ErrorValue.VALUE
+    assert ev('=REGEXTEST("a","slow")', functions=f) == ErrorValue.VALUE
+    with pytest.raises(UnsupportedError, match="engine declined"):
+        ev('=REGEXTEST("a","decline")', functions=f)
+    # An override of one function takes it from the engine; the others keep it.
+    g = Functions(regex=engine).override("REGEXTEST", lambda *a: "mine")
+    assert ev('=REGEXTEST("a","a")', functions=g) == "mine"
