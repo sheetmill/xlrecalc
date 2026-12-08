@@ -21,7 +21,9 @@ def test_a_function_declaring_both_tolerances_shows_both():
 
     assert _declared(SimpleNamespace(ulps=4, rel=5e-14)) == "4 ulps, 5e-14 relative"
     assert _declared(SimpleNamespace(ulps=4, rel=0.0)) == "4 ulps"
-    assert _declared(SimpleNamespace(ulps=0, rel=1e-9)) == "1e-09 relative"
+    assert _declared(SimpleNamespace(ulps=0, rel=1e-9)) == (  # IRR's: the reason in the row
+        "1e-09 relative (iterative: Excel's own stopping tolerance)"
+    )
     assert "| `LINEST` |" in OUTPUT.read_text(encoding="utf-8")
     line = next(
         ln

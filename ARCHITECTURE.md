@@ -1332,7 +1332,12 @@ exponent included (`2.2251E-308`).
 `tools/coverage.py` joins the registry, Excel's function list and the capture suites: per
 function its category, status, note, the captured rows that call it (a row counts for every
 function in its formula), how many match exactly, are within its declared tolerance or are
-listed deviations, and the tolerance. It writes `docs/coverage.md`, a page of the
+listed deviations, the tolerance, and its fidelity class, with a count per class at the top:
+exact; last bits (a tolerance in units in the last place, the bound in its row); relative
+tolerance (the bound in its row, the iterative functions' marked as Excel's own stopping
+tolerance); non-deterministic (`RAND`, `RANDBETWEEN`, `RANDARRAY`); partial; needs an override
+(the functions that need something outside the workbook, §8.5); not implemented. It writes
+`docs/coverage.md`, a page of the
 documentation; `tests/test_coverage.py` fails when the committed page is out of date. The
 tool runs in the repository, since it needs the captures and the capture tests.
 

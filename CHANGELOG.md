@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A regular-expression engine of the caller's (`Functions(regex=)`, a `RegexEngine` compiling to a
   `CompiledPattern` of `Match`es, as `re` does) for `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and the lookups'
   match mode 3, which keep Excel's argument rules and search through it.
+- The coverage page gives each function's fidelity class (exact, last bits, relative tolerance, non-deterministic,
+  partial, needs an override, not implemented) and counts them.
 - `Report.notes` (what the overrides changed) and `Report.reasons` (each unsupported label's class: needs an
   override, not implemented, custom function, declined by an override, limit, partial).
 - A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`), written

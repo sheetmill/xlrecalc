@@ -149,8 +149,42 @@ def _dynamic_evidence(found: dict[str, Evidence]) -> None:
 def _declared(spec: object) -> str:
     """The tolerances a function declares: units in the last place, relative, or both."""
     ulps, rel = getattr(spec, "ulps", 0), getattr(spec, "rel", 0.0)
-    parts = ([f"{ulps} ulps"] if ulps else []) + ([f"{rel:g} relative"] if rel else [])
+    relative = f"{rel:g} relative" + (ITERATIVE if rel >= 1e-10 else "")
+    parts = ([f"{ulps} ulps"] if ulps else []) + ([relative] if rel else [])
     return ", ".join(parts)
+
+
+ITERATIVE = " (iterative: Excel's own stopping tolerance)"
+RANDOM = frozenset({"RAND", "RANDBETWEEN", "RANDARRAY"})
+CLASSES = (
+    ("exact", "every captured row bit for bit"),
+    ("last bits", "within the few units in the last place the row states"),
+    ("relative tolerance", "within the relative tolerance the row states, and why"),
+    ("non-deterministic", "random draws, tested by their properties"),
+    ("partial", "the cases the note names are reported, not computed"),
+    (
+        "needs an override",
+        "computed only through `Functions.override`: it needs something outside the workbook",
+    ),
+    ("not implemented", "reported, not computed; `Functions.override` can supply it"),
+)
+
+
+def fidelity(name: str, spec: object | None) -> str:
+    """The function's fidelity class (``CLASSES``)."""
+    from xlrecalc._custom import PROVIDERS
+
+    if spec is None:
+        return "needs an override" if name in PROVIDERS else "not implemented"
+    if getattr(spec, "status", "") != "implemented":
+        return "partial"
+    if name in RANDOM:
+        return "non-deterministic"
+    if getattr(spec, "rel", 0.0):
+        return "relative tolerance"
+    if getattr(spec, "ulps", 0):
+        return "last bits"
+    return "exact"
 
 
 def matrix() -> str:
@@ -178,18 +212,27 @@ def matrix() -> str:
         f"{counts['implemented']} implemented, {counts['partial']} partial, "
         f"{counts['absent']} absent.",
         "",
-        "| function | category | status | rows | match | listed | tolerance | note |",
-        "|---|---|---|---:|---:|---:|---|---|",
+        "Each function's fidelity class:",
+        "",
+        "| class | functions | what it means |",
+        "|---|---:|---|",
+    ]
+    classes = collections.Counter(fidelity(n, specs.get(n)) for n in names)
+    lines += [f"| {c} | {classes[c]} | {meaning} |" for c, meaning in CLASSES]
+    lines += [
+        "",
+        "| function | category | status | class | rows | match | listed | tolerance | note |",
+        "|---|---|---|---|---:|---:|---:|---|---|",
     ]
     for n in names:
         spec = specs.get(n)
         e = found.get(n, Evidence())
         if spec is None:
-            lines.append(f"| `{n}` | | absent | | | | | |")
+            lines.append(f"| `{n}` | | absent | {fidelity(n, None)} | | | | | |")
             continue
         lines.append(
-            f"| `{n}` | {spec.category} | {spec.status} | {e.rows} | {e.match} | "
-            f"{e.listed} | {_declared(spec)} | {spec.note} |"
+            f"| `{n}` | {spec.category} | {spec.status} | {fidelity(n, spec)} | {e.rows} | "
+            f"{e.match} | {e.listed} | {_declared(spec)} | {spec.note} |"
         )
     return "\n".join(lines) + "\n"
 
