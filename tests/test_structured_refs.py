@@ -128,3 +128,27 @@ def test_an_unqualified_reference_reads_the_table_holding_the_cell(tmp_path):
     assert wb.value("Data!E3") == 10.0
     assert wb.value("Calc!H2") == ErrorValue.REF
     assert not wb.report.unsupported
+
+
+def test_one_unqualified_formula_in_two_tables_reads_each(tmp_path):
+    """XlsxWriter writes a totals row's formula without the table's name: the same text in two
+    tables' totals rows reads each its own table."""
+    from openpyxl import Workbook
+    from openpyxl.worksheet.table import Table
+
+    book = Workbook()
+    sheet = book.active
+    for top, name, qty in ((1, "Sales", (2, 3)), (6, "Costs", (5, 7))):
+        sheet.cell(top, 1, "Item")
+        sheet.cell(top, 2, "Qty")
+        for k, q in enumerate(qty, 1):
+            sheet.cell(top + k, 1, f"i{k}")
+            sheet.cell(top + k, 2, q)
+        sheet.cell(top + 3, 1, "Total")
+        sheet.cell(top + 3, 2, "=SUBTOTAL(109,[Qty])")
+        sheet.add_table(Table(displayName=name, ref=f"A{top}:B{top + 3}", totalsRowCount=1))
+    path = tmp_path / "two.xlsx"
+    book.save(path)
+    wb = xlrecalc.load(path, recalc_on_load="full")
+    assert (wb.value("Sheet!B4"), wb.value("Sheet!B9")) == (5.0, 12.0)
+    assert not wb.report.unsupported

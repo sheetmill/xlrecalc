@@ -26,7 +26,7 @@ from xlrecalc._cellinfo import CellStyles, ColumnWidths
 from xlrecalc._custom import Functions
 from xlrecalc._dates import date_serial
 from xlrecalc._displayed import Displayed
-from xlrecalc._engine import Engine, node
+from xlrecalc._engine import Engine, _unqualified, node
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import CELL_FORMATTING
 from xlrecalc._formula._fastkey import raw_key
@@ -1122,7 +1122,10 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
                 ranges.append((*box, node(state.index, row, col)))
             elif raw is not None and reason is None and f.kind != "shared":
                 if raw not in keys:  # the first: queued with its text, to compile
-                    keys[raw] = raw if _parses(f.text) else None  # type: ignore[arg-type]
+                    # A key of an unqualified structured reference names no table: its repeats
+                    # keep their text, compiled for the table holding each (§5.5).
+                    repeats = _parses(f.text) and not (engine.tables and _unqualified(raw))  # type: ignore[arg-type]
+                    keys[raw] = raw if repeats else None
                 elif (known := keys[raw]) is not None:  # a repeat of a key that compiles
                     queued.append(row * COLS + col)
                     entries.append((known,) if marked else known)

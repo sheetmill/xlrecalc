@@ -116,6 +116,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the
   name sheetpeek now goes by.
 
+### Fixed
+- A workbook in which one formula holding a structured reference without its table's name sits in two tables (a
+  totals row's `SUBTOTAL(109,[Qty])` as XlsxWriter writes it, in two tables of a sheet) loads: each reads the table
+  holding it. Before, the second raised `FormulaSyntaxError`.
+
 ## [0.16.0] - 2026-12-07
 
 ### Added
