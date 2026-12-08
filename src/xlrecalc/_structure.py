@@ -38,7 +38,7 @@ caches' records, which Excel refreshes.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from xlrecalc._grammar._mover import (
@@ -167,6 +167,7 @@ def refusal(
     drawing: bytes | None = None,
     workbook: bytes | None = None,
     table_names: Sequence[str] = (),
+    handled: Collection[str] = (),
 ) -> tuple[str, str] | None:
     """Why Excel makes no such edit on this sheet, as a code and a message; ``None`` if it makes it.
 
@@ -187,16 +188,21 @@ def refusal(
     if edit.kind == "sort":
         return _sort_refusal(edit, sheet_xml)
     if edit.kind in ("copy", "move"):
-        return _paste_refusal(edit, sheet_xml, destination) or _paste_gap(
+        gaps = _paste_gap(
             edit, sheet_xml, tables, destination, destination_tables, threaded_comments, drawing
         )
+        return _paste_refusal(edit, sheet_xml, destination) or next(
+            (gap for gap in gaps if gap[0] not in handled), None
+        )
     if edit.kind == "copy_sheet":
-        if tables:
+        if tables and "copy.table" not in handled:
             return "copy.table", "the sheet's tables are copied as new parts, not written here"
-        if pivots:
+        if pivots and "copy.pivot_table" not in handled:
             return "copy.pivot_table", "the sheet's pivot tables are not copied here"
-        if threaded_comments is not None and re.search(
-            r"<(?:\w+:)?threadedComment\b", threaded_comments.decode("utf-8")
+        if (
+            threaded_comments is not None
+            and "copy.threaded_comments" not in handled
+            and re.search(r"<(?:\w+:)?threadedComment\b", threaded_comments.decode("utf-8"))
         ):
             return "copy.threaded_comments", "the sheet's threads are not copied here"
         return None
@@ -2076,7 +2082,7 @@ def _pasted_cell(
         ref = _attr(f_attrs, "ref")
         if edit.kind == "copy":
             if text:
-                text = translate(text, r - 1, c - 1, r + dr - 1, c + dc - 1)
+                text = _renamed(translate(text, r - 1, c - 1, r + dr - 1, c + dc - 1), edit)
             if ref is not None:
                 ref = _box_text(_shifted(_area_box(ref), dr, dc))
             old_si = _attr(f_attrs, "si")
@@ -2156,6 +2162,15 @@ def _sorted_sheet(xml_bytes: bytes, edit: Edit) -> bytes:
 
 _COPY = Edit("copy", "")
 """What :func:`_pasted_cell` re-anchors a sorted cell's formula as: a copy."""
+
+
+def _renamed(text: str, edit: Edit) -> str:
+    """A copied formula naming the copies of the tables the copy makes (``edit.renames``)."""
+    for old, new in edit.renames:
+        text = move(
+            text, Edit("rename_table", edit.to_sheet, table=old, name=new), host=edit.to_sheet
+        )
+    return text
 
 
 def _shifted(box: tuple[int, int, int, int], dr: int, dc: int) -> tuple[int, int, int, int]:
@@ -2902,7 +2917,11 @@ def _sheet_copy(xml_bytes: bytes, edit: Edit) -> bytes:
     errors, and lists its merges by their first cell, row by row.
     """
     rename = Edit("rename", edit.sheet, name=edit.name)
-    xml = edit_sheet(xml_bytes, rename, sheet=edit.name, edited=False).decode("utf-8")
+    copied = edit_sheet(xml_bytes, rename, sheet=edit.name, edited=False)
+    for old, new in edit.renames:  # the sheet's tables, copied under new names
+        table = Edit("rename_table", edit.name, table=old, name=new)
+        copied = edit_sheet(copied, table, sheet=edit.name, edited=False)
+    xml = copied.decode("utf-8")
     xml = re.sub(
         r"<ignoredErrors\b.*?</ignoredErrors>|<ignoredErrors\b[^>]*/>", "", xml, flags=re.S
     )
@@ -3206,8 +3225,8 @@ def _paste_gap(
     destination_tables: Sequence[bytes],
     threaded_comments: bytes | None,
     drawing: bytes | None,
-) -> tuple[str, str] | None:
-    """A copy or move Excel makes whose new parts this module does not write (codes ``copy.``).
+) -> Iterator[tuple[str, str]]:
+    """Each gap of a copy or move Excel makes: new parts this module does not write (``copy.``).
 
     The caller makes these itself, or not at all: a table a copied block holds (Excel makes a new
     one) or a paste onto or beside a table (Excel grows it); a threaded comment copied, or moved
@@ -3221,7 +3240,7 @@ def _paste_gap(
     for part in tables:
         t = _table(part.decode("utf-8"))
         if edit.kind == "copy" and _within((t.r1, t.c1, t.r2, t.c2), box):
-            return "copy.table", f"the copied cells hold the table {t.name}, a new part to make"
+            yield "copy.table", f"the copied cells hold the table {t.name}, a new part to make"
     for part in destination_tables if destination is not None else tables:
         t = _table(part.decode("utf-8"))
         b = (t.r1, t.c1, t.r2, t.c2)
@@ -3229,19 +3248,19 @@ def _paste_gap(
             continue  # the table moves whole
         grown = (b[0], b[1], b[2] + 1, b[3] + 1)  # its cells, the row below and column after
         if _meets(grown, target):
-            return "copy.table_growth", f"the target meets the table {t.name}, which Excel grows"
+            yield "copy.table_growth", f"the target meets the table {t.name}, which Excel grows"
     if threaded_comments is not None and (edit.kind == "copy" or not same):
         for ref in re.findall(
             r'<(?:\w+:)?threadedComment\b[^>]*?\bref="([A-Z]+\d+)"', threaded_comments.decode()
         ):
             if inside(box, *_pos(ref)):
-                return "copy.threaded_comments", f"the thread on {ref} is not copied or moved here"
+                yield "copy.threaded_comments", f"the thread on {ref} is not copied or moved here"
     source = sheet_xml.decode("utf-8")
     if not same:
         for attrs in re.findall(r"<hyperlink\b([^>]*?)\s*/>", source):
             ref = _attr(attrs, "ref")
             if ref and _attr(attrs, "r:id") is not None and _meets(_area_box(ref), box):
-                return (
+                yield (
                     "copy.hyperlink",
                     f"the link at {ref} needs a relationship on the other sheet",
                 )
@@ -3253,7 +3272,7 @@ def _paste_gap(
                 r"<((?:\w+:)?)from>.*?<\1col>(\d+)<.*?<\1row>(\d+)<", m.group(4), re.S
             )
             if start and inside(box, int(start.group(3)) + 1, int(start.group(2)) + 1):
-                return (
+                yield (
                     "copy.drawing",
                     "a drawing anchored in the cells goes with them as a new part",
                 )
@@ -3261,11 +3280,10 @@ def _paste_gap(
         for m in re.finditer(_FORMULA, source, re.S):
             text = _unescape(m.group(3))
             if move(text, edit, host=edit.sheet, legacy=False, absolute_only=True) != text:
-                return (
+                yield (
                     "copy.conditional_format",
                     "a rule or validation left reading the other sheet, which Excel writes as x14",
                 )
-    return None
 
 
 def _in_table(edit: Edit, t: _Table) -> tuple[int, int] | None:

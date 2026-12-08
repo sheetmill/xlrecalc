@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `structure.Edit.copy_range(..., tables=)` and `Edit.copy_sheet(..., tables=)`: each table copied whole, mapped to
+  the name the caller gives its copy; formulas copied that name it name the copy, as Excel writes a copied table's
+  calculated column and totals (xlio's capture `copies`, both platforms). `structure.refusal(..., handled=())`: the
+  `copy.` codes whose parts the caller makes itself (`copy.table`, `copy.threaded_comments`, `copy.drawing`, ...),
+  which then refuse nothing while every other check still applies.
 - `structure.Edit.sort(sheet, box, order, *, by_columns=False)`: Data > Sort's rearrangement of a range's rows (or
   columns), `order[i]` the line landing at `i`, for a caller that works the order out with `sort_key`. Each cell goes
   with its line, its formula re-anchored as a copy; formulas outside the range, references into it and defined names

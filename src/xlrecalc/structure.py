@@ -65,7 +65,7 @@ new box Excel lays out for a copied note is not reproduced yet.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 from xlrecalc import _structure
@@ -141,7 +141,8 @@ class Edit:
         if e.kind == "delete_sheet":
             return f"Edit.delete_sheet({e.sheet!r}, {list(e.sheets)!r})"
         if e.kind == "copy_sheet":
-            return f"Edit.copy_sheet({e.sheet!r}, {e.name!r}, {list(e.sheets)!r})"
+            tables = f", tables={dict(e.renames)!r}" if e.renames else ""
+            return f"Edit.copy_sheet({e.sheet!r}, {e.name!r}, {list(e.sheets)!r}{tables})"
         if e.kind == "convert_table":
             return f"Edit.convert_to_range({e.sheet!r}, {e.table!r})"
         if e.kind == "rename_table":
@@ -155,7 +156,8 @@ class Edit:
             verb = "copy_range" if e.kind == "copy" else "move_range"
             to_sheet = "" if e.to_sheet == e.sheet else f", to_sheet={e.to_sheet!r}"
             repeat = "" if e.repeat == (1, 1) else f", repeat={e.repeat!r}"
-            return f"Edit.{verb}({e.sheet!r}, {e.box!r}, {e.to!r}{to_sheet}{repeat})"
+            tables = f", tables={dict(e.renames)!r}" if e.renames else ""
+            return f"Edit.{verb}({e.sheet!r}, {e.box!r}, {e.to!r}{to_sheet}{repeat}{tables})"
         verb = "insert" if e.count > 0 else "delete"
         span = "" if e.span is None else f", span={e.span!r}"
         return f"Edit.{verb}_{e.kind}({e.sheet!r}, {e.at}, {abs(e.count)}{span})"
@@ -213,6 +215,7 @@ class Edit:
         *,
         to_sheet: str | None = None,
         repeat: tuple[int, int] = (1, 1),
+        tables: Mapping[str, str] | None = None,
     ) -> Edit:
         """The cells of ``box`` on ``sheet`` copied with their top-left at ``to``, as Excel pastes.
 
@@ -227,10 +230,18 @@ class Edit:
         array's from the array's first cell to the part's; a copied part of a merge, if more than
         one cell, is merged again (capture ``structure_paste``).
 
+        ``tables`` maps each table the box holds whole to the name its copy takes (the caller
+        writes the copy's table part and chooses the name): formulas copied that name the table
+        name the copy, as Excel writes a copied table's calculated column and totals (xlio's
+        capture ``copies``, both platforms: ``Sales[[#This Row],[Qty]]`` copied with its table
+        reads ``Sales3[[#This Row],[Qty]]``). Pass ``"copy.table"`` in :func:`refusal`'s
+        ``handled`` then.
+
         Raises:
-            ValueError: ``box``, ``to`` or ``repeat`` outside the sheet's rows and columns.
+            ValueError: ``box``, ``to`` or ``repeat`` outside the sheet's rows and columns, or a
+                name in ``tables`` empty.
         """
-        return cls._block("copy", sheet, box, to, to_sheet, repeat)
+        return cls._block("copy", sheet, box, to, to_sheet, repeat, _renames(tables))
 
     @classmethod
     def move_range(
@@ -252,7 +263,7 @@ class Edit:
         Raises:
             ValueError: ``box`` or ``to`` outside the sheet's rows and columns.
         """
-        return cls._block("move", sheet, box, to, to_sheet, (1, 1))
+        return cls._block("move", sheet, box, to, to_sheet, (1, 1), ())
 
     @classmethod
     def _block(
@@ -263,6 +274,7 @@ class Edit:
         to: tuple[int, int],
         to_sheet: str | None,
         repeat: tuple[int, int],
+        renames: tuple[tuple[str, str], ...],
     ) -> Edit:
         _name(sheet)
         if to_sheet is not None:
@@ -281,6 +293,7 @@ class Edit:
             to_sheet=sheet if to_sheet is None else to_sheet,
             to=(to[0], to[1]),
             repeat=(repeat[0], repeat[1]),
+            renames=renames,
         )
         return cls._of(made)
 
@@ -311,7 +324,9 @@ class Edit:
         return cls._of(_mover.Edit("delete_sheet", sheet, sheets=names))
 
     @classmethod
-    def copy_sheet(cls, sheet: str, new: str, order: Sequence[str]) -> Edit:
+    def copy_sheet(
+        cls, sheet: str, new: str, order: Sequence[str], *, tables: Mapping[str, str] | None = None
+    ) -> Edit:
         """``sheet`` copied as ``new``; ``order`` is the sheets' names in order after the copy.
 
         Excel's ``Worksheet.Copy`` before or after a sheet (capture ``structure_copy``; the copy's
@@ -321,8 +336,11 @@ class Edit:
         ignored errors and its merges listed row by row, as Excel's copy writes it (capture
         ``structure_paste``). Its own charts are the sheet's with ``Edit.rename_sheet(sheet, new)``
         applied by :func:`edit_chart`; :func:`edit_workbook` enters the copy and gives it the
-        sheet's names and the workbook's names that read the sheet, each reading the copy. Not
-        reproduced yet: the names Excel gives a copied sheet's tables. A known deviation
+        sheet's names and the workbook's names that read the sheet, each reading the copy.
+        ``tables`` maps each of the sheet's tables to the name its copy takes (the caller writes
+        the copies' table parts and chooses their names): the copy's formulas naming a table name
+        its copy, as a copied range's do (:meth:`copy_range`); without it the sheet's tables are
+        :func:`refusal`'s ``copy.table``. A known deviation
         (``QUIRKS.md``): Excel's copy may write runs of formulas alike in R1C1 form as one shared
         formula where the sheet writes them one by one; the copy keeps the sheet's form, which reads
         the same.
@@ -336,7 +354,8 @@ class Edit:
         folded = [n.casefold() for n in names]
         if sheet.casefold() not in folded or folded.count(new.casefold()) != 1:
             raise ValueError(f"{list(names)!r} does not hold {sheet!r} and its copy {new!r}")
-        return cls._of(_mover.Edit("copy_sheet", sheet, name=new, sheets=names))
+        made = _mover.Edit("copy_sheet", sheet, name=new, sheets=names, renames=_renames(tables))
+        return cls._of(made)
 
     @classmethod
     def convert_to_range(cls, sheet: str, table: str) -> Edit:
@@ -458,6 +477,15 @@ class Edit:
         return cls._of(_mover.Edit(kind, sheet, at, count if insert else -count, span=span))
 
 
+def _renames(tables: Mapping[str, str] | None) -> tuple[tuple[str, str], ...]:
+    """A table mapping as the edit holds it: pairs in order, each name checked."""
+    pairs = tuple(sorted((tables or {}).items()))
+    for old, new in pairs:
+        _table_name(old)
+        _table_name(new)
+    return pairs
+
+
 def _whole(n: object) -> bool:
     return isinstance(n, int) and not isinstance(n, bool)
 
@@ -509,7 +537,8 @@ class Refusal:
     columns instead). A copy's or move's is ``range.`` then ``merged`` (a copy onto, or a move of,
     part of a merge), ``legacy_array`` (onto, or moving, part of a legacy array) or ``off_grid`` (a
     target past the grid). ``copy.`` codes mark a copy or move Excel makes whose new parts this
-    module does not write (a gap, not a departure from Excel: the caller makes them, or refuses):
+    module does not write (a gap, not a departure from Excel: the caller makes them, saying so in
+    :func:`refusal`'s ``handled``, or refuses):
     ``copy.table`` (a copied block holding a table, or a copied sheet with tables),
     ``copy.table_growth`` (a paste onto or beside a table, which Excel grows), ``copy.pivot_table``
     (a copied sheet with pivot tables), ``copy.threaded_comments`` (a thread copied, with cells or
@@ -551,8 +580,13 @@ def refusal(
     drawing: bytes | None = None,
     workbook: bytes | None = None,
     table_names: Sequence[str] = (),
+    handled: Collection[str] = (),
 ) -> Refusal | None:
     """Why Excel makes no such edit on this sheet, or ``None`` when it makes it.
+
+    ``handled`` are ``copy.`` codes whose parts the caller makes itself (a copied table's part,
+    with :meth:`Edit.copy_range`'s ``tables``; a thread copied; a drawing copied or moved): the
+    edit is not refused for them, and the other checks still apply.
 
     Args:
         edit: The edit asked for.
@@ -567,6 +601,7 @@ def refusal(
         workbook: For a table renamed, ``xl/workbook.xml``, whose defined names a table's name
             may not take.
         table_names: For a table renamed, the names of every table of the workbook.
+        handled: ``copy.`` codes whose parts the caller makes itself (above).
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of a
@@ -582,8 +617,11 @@ def refusal(
 
     Raises:
         ValueError: The table an edit of a table names is not among ``tables``, or its column not
-            in it.
+            in it; a code in ``handled`` not a ``copy.`` code.
     """
+    for code in handled:
+        if not (isinstance(code, str) and code.startswith("copy.")):
+            raise ValueError(f"handled: {code!r} is not a copy. code")
     got = _structure.refusal(
         edit._edit,
         sheet_xml,
@@ -595,6 +633,7 @@ def refusal(
         drawing=drawing,
         workbook=workbook,
         table_names=table_names,
+        handled=frozenset(handled),
     )
     return None if got is None else Refusal(*got)
 
