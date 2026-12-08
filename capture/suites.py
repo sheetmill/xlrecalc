@@ -6708,6 +6708,39 @@ def regex_limit() -> list[Case]:
     return cases
 
 
+def info_types() -> list[Case]:
+    """``INFO`` with each of its type texts, in other cases and spellings, and given other values.
+
+    Its answers come from the platform (``system``, ``release``, ``osversion``), the workbook
+    (``recalc``, ``origin``, ``numfile``) and the machine (``directory``); the three memory
+    types Excel no longer computes."""
+    kinds = (
+        "directory", "numfile", "origin", "osversion", "recalc", "release", "system",
+        "memavail", "memused", "totmem",
+    )  # fmt: skip
+    # The folder is the machine's: only its form is recorded (a capture holds no user's path).
+    cases = [
+        Case("info", f'INFO("{k}")') if k != "directory" else Case("info", f'RIGHT(INFO("{k}"),1)')
+        for k in kinds
+    ]
+    cases += [
+        Case("info_case", 'INFO("SYSTEM")'),
+        Case("info_case", 'INFO("Release")'),
+        Case("info_spaced", 'INFO(" system")'),
+        Case("info_spaced", 'INFO("system ")'),
+        Case("info_other", 'INFO("x")'),
+        Case("info_other", 'INFO("")'),
+        Case("info_other", "INFO(1)"),
+        Case("info_other", "INFO(TRUE)"),
+        Case("info_other", "INFO(#N/A)"),
+        Case("info_type", 'TYPE(INFO("numfile"))'),
+        Case("info_type", 'TYPE(INFO("release"))'),
+        Case("info_type", 'LEN(INFO("osversion"))'),
+        Case("info_type", 'ISTEXT(INFO("directory"))'),
+    ]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6780,4 +6813,5 @@ SUITES = {
     "formulatext_at": Suite(formulatext_at, fixed=_AT_TABLE),
     "bahttext_family": Suite(bahttext_family),
     "regex_limit": Suite(regex_limit),
+    "info_types": Suite(info_types),
 }
