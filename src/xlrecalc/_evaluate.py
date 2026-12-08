@@ -381,6 +381,8 @@ class _Resolving(_Cells):
 class _AdHoc(Engine):
     """An engine holding only given values; sheets are made as references name them."""
 
+    has_tables = False  # no workbook: a structured reference is reported, not #REF!
+
     def __init__(self, sheet: str | None, **options: Any) -> None:
         super().__init__(**options)
         self.info_state = None  # no workbook: INFO's file kinds are reported

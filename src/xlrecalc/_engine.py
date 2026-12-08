@@ -238,6 +238,9 @@ class _CheckedCells(_Cells):
 class Engine:
     """A workbook's cells and formulas, evaluated as Excel does."""
 
+    has_tables = True
+    """Whether formulas compile against a workbook's tables (none for ``evaluate``'s engine)."""
+
     def __init__(
         self,
         quirks: Quirks | None = None,
@@ -680,7 +683,7 @@ class Engine:
             self.quirks,
             array_mode,
             as_reference,
-            tables=self.tables,
+            tables=self.tables if self.has_tables else None,
             host_table=host,
         )
         unsupported = {

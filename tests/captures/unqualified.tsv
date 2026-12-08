@@ -1,0 +1,32 @@
+# suite: unqualified
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-08
+# generator: capture/unqualified_probe.py
+# method: each workbook opened (alerts off: a file needing repair fails with -50) and a
+#   copy saved; each formula cell read from the copy
+# columns: book, cell, status or formula (repr, '-' for none), type, value (Python repr)
+one	-	'opened'	none	None
+one	D1	'SUM(#REF!)'	e	'#REF!'
+one	D2	'#REF!'	e	'#REF!'
+one	D3	'SUM(T[Amount])'	n	7.0
+one	D4	'ROWS(#REF!)'	e	'#REF!'
+one	D5	'SUM(#REF!,1)'	e	'#REF!'
+one	D6	'#REF!'	e	'#REF!'
+one	D7	'COUNTA(#REF!)'	n	1.0
+two	-	'opened'	none	None
+two	D1	'SUM(#REF!)'	e	'#REF!'
+two	D2	'#REF!'	e	'#REF!'
+two	D3	'SUM(T[Amount])'	n	7.0
+two	D4	'ROWS(#REF!)'	e	'#REF!'
+two	D5	'SUM(#REF!,1)'	e	'#REF!'
+two	D6	'#REF!'	e	'#REF!'
+two	D7	'COUNTA(#REF!)'	n	1.0
+none	-	'opened'	none	None
+none	D1	'SUM(#REF!)'	e	'#REF!'
+none	D2	'#REF!'	e	'#REF!'
+none	D3	'SUM(#REF!)'	e	'#REF!'
+none	D4	'ROWS(#REF!)'	e	'#REF!'
+none	D5	'SUM(#REF!,1)'	e	'#REF!'
+none	D6	'#REF!'	e	'#REF!'
+none	D7	'COUNTA(#REF!)'	n	1.0

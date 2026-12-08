@@ -121,10 +121,10 @@ def test_an_unqualified_reference_reads_the_table_holding_the_cell(tmp_path):
     data = book["Data"]
     data["C8"] = "=SUBTOTAL(109,[Amount])"
     data["E3"] = "=[[#This Row],[Amount]]/[[#This Row],[Qty]]"
-    book["Calc"]["H2"] = "=SUM([Amount])"  # in no table: not computed
+    book["Calc"]["H2"] = "=SUM([Amount])"  # in no table: #REF! (capture unqualified)
     book.save(path)
     wb = xlrecalc.load(path, recalc_on_load="full")
     assert wb.value("Data!C8") == 150.0
     assert wb.value("Data!E3") == 10.0
-    assert wb.value("Calc!H2") == ErrorValue("#NAME?")
-    assert wb.report.unsupported == {"structured reference": 1}
+    assert wb.value("Calc!H2") == ErrorValue.REF
+    assert not wb.report.unsupported

@@ -143,6 +143,7 @@ def test_there_is_a_windows_capture() -> None:
         "ties_tiny.tsv",
         "typed_completion.tsv",
         "unions.tsv",
+        "unqualified.tsv",
         "whole_columns.tsv",
         "workdays.tsv",
         "xirr_method.tsv",
@@ -196,6 +197,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's books and formulas",
     "formulatext_names": "its job is written by capture/formulatext_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
+    "unqualified": "its job is written by capture/unqualified_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's books and cells",
     "sort_order": "its job is written by capture/sort_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cells",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -328,6 +331,14 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         want = [(b, c, f) for b in BOOKS for c, f in width_formulas()]
         assert [(r[0], r[1], r[2]) for r in rows] == want
         return
+    if path.stem == "unqualified":  # a probe's: each book's status, then its cells
+        from capture.unqualified_probe import BOOKS as UQ_BOOKS
+        from capture.unqualified_probe import FORMULAS as UQ_FORMULAS
+
+        assert [(r[0], r[1]) for r in rows] == [
+            (b, c) for b in UQ_BOOKS for c in ("-", *UQ_FORMULAS)
+        ]
+        return
     if path.stem == "sort_order":  # a probe's: each recorded cell
         from capture.sort_probe import cells as sort_cells
 
@@ -400,6 +411,7 @@ COMPARED_ELSEWHERE = {
     "cell_width": "tests/test_cell_width.py, on both platforms",
     "formulatext_names": "tests/test_formulatext_names.py, on both platforms",
     "sort_order": "tests/test_sort_order.py and tests/test_structure_sort.py, on both platforms",
+    "unqualified": "tests/test_unqualified.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

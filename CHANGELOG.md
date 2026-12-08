@@ -61,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
 
 ### Changed
+- A structured reference without its table's name outside every table, or naming a table the workbook lacks, is
+  `#REF!`, as Excel for Mac and Excel for Windows take it on opening (capture `unqualified`). Before, the cell kept
+  its cached value and was reported.
 - The database functions compute a computed criterion that reads outside the database and criteria ranges or gives
   something other than a logical, as capture `database_family` shows on both platforms (52 more criteria): it is
   evaluated in the criteria cell's place (`ROW()` is that cell's), references with absolute rows are read where they

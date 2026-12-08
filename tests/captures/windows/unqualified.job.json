@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-110153-unqualified",
+  "package": "xlrecalc",
+  "purpose": "probe unqualified: each workbook opened and saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "unqualified_one.xlsx",
+      "steps": [
+        {
+          "op": "open",
+          "repair": "refuse"
+        },
+        {
+          "op": "save_as",
+          "name": "unqualified_one.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "unqualified_two.xlsx",
+      "steps": [
+        {
+          "op": "open",
+          "repair": "refuse"
+        },
+        {
+          "op": "save_as",
+          "name": "unqualified_two.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "unqualified_none.xlsx",
+      "steps": [
+        {
+          "op": "open",
+          "repair": "refuse"
+        },
+        {
+          "op": "save_as",
+          "name": "unqualified_none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

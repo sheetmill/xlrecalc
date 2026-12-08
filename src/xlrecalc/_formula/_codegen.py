@@ -504,14 +504,13 @@ class _Generator:
             if named is not None and named.table is None and self.host_table is not None:
                 assert self.tables is not None
                 return self.table_box(resolve(named, self.tables, self.host_table))
-            if (
-                named is None
-                or named.table is None
-                or self.tables is None
-                or named.table.casefold() not in self.tables
-            ):  # no table of that name: not computed, as a function not implemented (§7.6)
+            if named is None or self.tables is None:  # no workbook's tables: not computed (§7.6)
                 self.forms.add("structured reference")
                 return self.emit(f"ctx.structured({self.constant(token.text)})")
+            if named.table is None or named.table.casefold() not in self.tables:
+                # outside every table, or naming none of the workbook's: #REF!, as Excel rewrites
+                # it on opening (capture unqualified, both platforms)
+                return self.table_box(ErrorValue.REF)
             return self.table_box(resolve(named, self.tables))
         if token.kind is Kind.ERROR:
             return self.constant(ErrorValue(token.text))

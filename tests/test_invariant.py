@@ -164,7 +164,6 @@ NOT_IMPLEMENTED = [
     "SUM(D!A1:A2,ABS((D!A1,D!B2)))",
     "SUM(1)(2)",
     "SUM(S:D!A1)",
-    "SUM(Table1[a])",
     "N(OFFSET(D!A1,{0;1},0))",
 ]
 

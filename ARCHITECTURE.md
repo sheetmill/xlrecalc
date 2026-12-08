@@ -527,8 +527,9 @@ implicit intersection (§7.7) treat it as an A1 box:
   `structure_table_names`); `fill_table_column=False` sets the one cell.
 - An unqualified reference (`[@Amount]`, `SUBTOTAL(109,[Amount])`), which Excel never stores but
   another writer may, reads the table holding the cell; the template's key then names that table.
-  Outside every table, and for a table the workbook lacks, a reference is not computed, as a
-  function not implemented (§7.6); `evaluate` outside a workbook has no tables.
+  Outside every table, and for a table the workbook lacks, a reference is `#REF!`, as Excel
+  takes it on opening, rewriting the formula so (capture `unqualified`, both platforms);
+  `evaluate` outside a workbook has no tables, and reports one (§7.6).
 
 The loader reads every sheet's tables before any formula compiles (only on sheets whose
 relationships hold a table part, since a sheet's table list takes a pass over its part). A
