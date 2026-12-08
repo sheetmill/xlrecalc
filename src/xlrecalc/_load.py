@@ -746,6 +746,7 @@ class _Loader:
         self._platform = platform
         self._regional = regional_settings
         engine.read_styles = self._read_styles
+        engine.read_pivots = self._read_pivots
         self._rule = Rule.of(book.calc, file_app(book), recalc_on_load, saving)
         self._seen = _Formulas(self._rule.marked, engine.volatility)
         self._dynamic = book.cell_metadata.dynamic_arrays
@@ -922,7 +923,17 @@ class _Loader:
         # the merges of sheets with dynamic arrays, which may be blocked by them, while it is open
         for sheet in sorted({unpack(n)[0] for n, a in engine.anchors.items() if a.dynamic}):
             engine.merges(sheet)
+        if engine.reads_pivots and engine.pivots is None:
+            engine.pivots = self._read_pivots()
         return engine
+
+    def _read_pivots(self) -> list[tuple[int, Any]]:
+        """Every sheet's pivot tables, for GETPIVOTDATA.
+
+        Raises:
+            ValueError: The file is closed.
+        """
+        return [(i, p) for i, sheet in enumerate(self._book.sheets) for p in sheet.pivot_tables]
 
     def _read_styles(self, index: int) -> None:
         """A sheet's style indexes and column widths, for CELL's formatting kinds.
@@ -1128,6 +1139,8 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
                 continue
             if not engine.reads_formatting and f.text is not None and _reads_formatting(f.text):
                 engine.reads_formatting = True
+            if not engine.reads_pivots and f.text is not None and "GETPIVOTDATA(" in f.text.upper():
+                engine.reads_pivots = True
             marked = f.attributes.get("ca") in ("1", "true")
             raw, reason, box = _formula_facts(seen, refusals, f, row, col, cached is None, marked)
             if f.kind == "shared" and f.text is None:

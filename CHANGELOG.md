@@ -48,6 +48,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Functions(regex=)`: a regular-expression engine of the caller's for `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and
   the lookups' match mode 3, in place of Python's `re`. It has the shape of `re` (`RegexEngine`, `CompiledPattern`,
   `Match`).
+- `GETPIVOTDATA`, read from the pivot table's cells, as Excel reads it: a data field by its name or its source field's,
+  fields and items without case, a field not given taking its total, `#REF!` for what the table lacks. A page field
+  showing one item, data fields down the rows, hidden items and the other forms no capture shows are reported
+  (`QUIRKS.md`).
 - `GROUPBY` and `PIVOTBY`: headers, total depths, sorts, filters, several fields, `PERCENTOF` and several functions
   through `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
 - A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`). `set_formula`

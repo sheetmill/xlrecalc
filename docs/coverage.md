@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-483 implemented, 17 partial, 23 absent.
+483 implemented, 18 partial, 22 absent.
 
 Each function's fidelity class:
 
@@ -23,9 +23,9 @@ Each function's fidelity class:
 | last bits | 128 | within the few units in the last place the row states |
 | relative tolerance | 44 | within the relative tolerance the row states, and why |
 | non-deterministic | 3 | random draws, tested by their properties |
-| partial | 17 | the cases the note names are reported, not computed |
+| partial | 18 | the cases the note names are reported, not computed |
 | needs an override | 14 | computed only through `Functions.override`: it needs something outside the workbook |
-| not implemented | 9 | reported, not computed; `Functions.override` can supply it |
+| not implemented | 8 | reported, not computed; `Functions.override` can supply it |
 
 | function | category | status | class | rows | match | listed | tolerance | note |
 |---|---|---|---|---:|---:|---:|---|---|
@@ -183,7 +183,7 @@ Each function's fidelity class:
 | `ERF.PRECISE` | engineering | implemented | last bits | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | last bits | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | last bits | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | exact | 743 | 730 | 3 |  |  |
+| `ERROR.TYPE` | information | implemented | exact | 743 | 731 | 3 |  |  |
 | `EUROCONVERT` | financial | implemented | exact | 5 | 5 | 0 |  |  |
 | `EVEN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | exact | 97 | 97 | 0 |  |  |
@@ -233,7 +233,7 @@ Each function's fidelity class:
 | `GCD` | math | implemented | exact | 215 | 215 | 0 |  |  |
 | `GEOMEAN` | statistical | implemented | last bits | 36 | 34 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
-| `GETPIVOTDATA` | | absent | not implemented | | | | |  |
+| `GETPIVOTDATA` | lookup and reference | partial | partial | 1 | 1 | 0 |  | read from the pivot table's cells, not computed; what the capture does not decide (a page field showing one item or named, data fields down the rows or beside other fields, a source field two data fields summarize, hidden items, a field given below one not given, a blank cell) is reported |
 | `GROUPBY` | lookup and reference | implemented | exact | 107 | 103 | 4 |  |  |
 | `GROWTH` | statistical | implemented | relative tolerance | 27 | 27 | 0 | 5e-14 relative |  |
 | `HARMEAN` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
@@ -247,7 +247,7 @@ Each function's fidelity class:
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | exact | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | exact | 680 | 669 | 1 |  |  |
+| `IFERROR` | logical | implemented | exact | 680 | 670 | 1 |  |  |
 | `IFNA` | logical | implemented | exact | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | exact | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | exact | 25 | 25 | 0 |  |  |

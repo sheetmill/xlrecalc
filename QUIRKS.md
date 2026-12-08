@@ -442,6 +442,11 @@ not). An empty argument is `#N/A`.
   does any). `DVAR`, `DVARP`, `DSTDEV` and `DSTDEVP` declare 4 units in the last place for Excel's sum of squares; two
   rows are 6 and 10 units away. Blank records are counted up to the sheet's last row holding a value, where Excel's
   used range also counts formatted rows.
+- `GETPIVOTDATA` (xlio's capture `pivot_read`, both platforms): read from the pivot table's cells, which a file holds as
+  Excel last refreshed them, never computed from the records; an edit of the table's source changes nothing until the
+  pivot is refreshed, as in Excel. A page field showing one item or named in the call, data fields down the rows or
+  beside other column fields, a source field two data fields summarize, hidden items, a field given below one not
+  given, and a blank cell are reported.
 - Random numbers: two rows of `misc` draw them (`RANDBETWEEN(1.5,2.5)`, and two draws compared), and four of
   `empty_args` (`RANDARRAY` with bounds that leave a range), so no result can be expected to repeat Excel's; those six
   rows are listed whatever the draw. So are the drawn cells of `RANDARRAY`'s six dynamic-array cases (capture

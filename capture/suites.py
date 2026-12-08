@@ -3759,11 +3759,12 @@ _EMPTY_TABLE: dict[str, Input] = {
 }  # fmt: skip
 # ENCODEURL: Excel for Mac does not know it (its rows are in encodeurl). INFO: its answers are the
 # machine's and the file's (its rows, the empty text included, are in info_types). EUROCONVERT:
-# written so it is #NAME? (bonds_more); the add-in's calls are euroconvert_typed's.
+# written so it is #NAME? (bonds_more); the add-in's calls are euroconvert_typed's. GETPIVOTDATA:
+# without a pivot table it says nothing; its rows are those of tests/test_getpivotdata.py.
 _EMPTY_SKIP = frozenset(
     {
         "_XLFN.ANCHORARRAY", "_XLFN.SINGLE", "RAND", "RANDBETWEEN", "NOW", "TODAY",
-        "_XLFN.ENCODEURL", "INFO", "EUROCONVERT",
+        "_XLFN.ENCODEURL", "INFO", "EUROCONVERT", "GETPIVOTDATA",
     }
 )  # fmt: skip
 _EMPTY_VALUE = {

@@ -264,6 +264,12 @@ class Engine:
         """Reads a sheet's styles and column widths from the file, while it is open."""
         self.reads_formatting = False
         """Some formula of the file calls CELL: the loader reads every sheet's styles."""
+        self.read_pivots: Callable[[], list[tuple[int, Any]]] | None = None
+        """Reads every sheet's pivot tables from the file, while it is open."""
+        self.reads_pivots = False
+        """Some formula of the file calls GETPIVOTDATA: the loader reads the pivot tables."""
+        self.pivots: list[tuple[int, Any]] | None = None
+        """Each pivot table of the file, with its sheet's index, once read."""
         self.displayed: Displayed | None = None
         """Set when the workbook stores numbers as displayed (``fullPrecision="0"``)."""
         self.platform: PlatformName = platform
@@ -764,6 +770,19 @@ class Engine:
             return None
         text, r0, c0 = self.templates[tid].origin
         return text if (r0, c0) == (row, col) else translate(text, r0, c0, row, col)
+
+    def pivot_tables(self) -> list[tuple[int, Any]]:
+        """Each pivot table of the file (xlio's ``PivotTable``) and its sheet's index.
+
+        Read from the file if not yet; none where it cannot be (a closed file, a workbook made
+        through the API).
+        """
+        if self.pivots is None and self.read_pivots is not None:
+            try:
+                self.pivots = self.read_pivots()
+            except ValueError:  # the file is closed
+                self.pivots = []
+        return self.pivots or []
 
     def style_of(self, sheet: int, row: int, col: int) -> int | None:
         """A cell's style index, read from the file if not yet; ``None`` where it cannot be."""

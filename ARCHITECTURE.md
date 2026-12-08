@@ -1603,6 +1603,17 @@ token by token: names are resolved first and spelled from the field and the item
 a name that resolves to nothing has no text. Excel writes the spaces that stood before an item after
 it; the pass carries them over to the next token.
 
+`GETPIVOTDATA` reads a pivot table's body, not computing it (`_functions/_pivotdata.py`). The
+loader reads every sheet's pivot tables (xlio's `Sheet.pivot_tables`) while the file is open,
+only where some formula calls the function. The table is the one whose range holds the
+reference's top-left cell; each axis's lines are expanded into paths of item indexes, the
+requested items picked out (fields and text items matched without case, a number by its value or
+its text), a field not given taking the grand total or the subtotal line of its path, and the
+cell where the row and column lines meet read through `dynamic_ref`. The data field is named as
+the table names it or by its source field; one of several data fields across the columns picks
+its own line. xlio's capture `pivot_read` (Excel's copy of four pivot tables, the same values on
+both platforms) is the evidence; what it does not show is reported.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader
@@ -2160,7 +2171,9 @@ In this order: an order, not a promise or a date.
    `FILTER` whose fill passes, `SORT` of a whole column, which the compiler's containment, the
    spill and the writer would have to carry.
 3. The functions still absent, by family, each family's captures first, one by one; those with large questions of their
-   own (`GETPIVOTDATA`, `FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable.
+   own (`FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable; `GETPIVOTDATA`'s
+   cases its first capture leaves (page fields showing one item, data fields down the rows, hidden items) by
+   captures of their own.
    `docs/coverage.md` lists what exists.
 4. A live openpyxl adapter: `xlrecalc.from_openpyxl(workbook)` would build an engine from an
    in-memory openpyxl `Workbook` through its public API only (`iter_rows`, `cell.value` and
