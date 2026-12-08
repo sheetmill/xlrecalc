@@ -41,20 +41,20 @@ Each function's fidelity class:
 | `AMORDEGRC` | financial | implemented | exact | 71 | 71 | 0 |  |  |
 | `AMORLINC` | financial | implemented | exact | 71 | 71 | 0 |  |  |
 | `ANCHORARRAY` | lookup and reference | implemented | exact | 0 | 0 | 0 |  |  |
-| `AND` | logical | implemented | exact | 28 | 28 | 0 |  |  |
+| `AND` | logical | implemented | exact | 29 | 29 | 0 |  |  |
 | `ARABIC` | math | implemented | exact | 45 | 45 | 0 |  |  |
-| `AREAS` | lookup and reference | implemented | exact | 30 | 30 | 0 |  |  |
-| `ARRAYTOTEXT` | text | implemented | exact | 200 | 200 | 0 |  |  |
+| `AREAS` | lookup and reference | implemented | exact | 31 | 31 | 0 |  |  |
+| `ARRAYTOTEXT` | text | implemented | exact | 201 | 201 | 0 |  |  |
 | `ASC` | | absent | not implemented | | | | |  |
 | `ASIN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `ASINH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `ATAN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `ATAN2` | math | implemented | last bits | 200 | 200 | 0 | 4 ulps |  |
 | `ATANH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
-| `AVEDEV` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
-| `AVERAGE` | statistical | implemented | exact | 27 | 27 | 0 |  |  |
-| `AVERAGEA` | statistical | implemented | exact | 42 | 42 | 0 |  |  |
-| `AVERAGEIF` | math | implemented | exact | 89 | 89 | 0 |  |  |
+| `AVEDEV` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
+| `AVERAGE` | statistical | implemented | exact | 28 | 28 | 0 |  |  |
+| `AVERAGEA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
+| `AVERAGEIF` | math | implemented | exact | 91 | 91 | 0 |  |  |
 | `AVERAGEIFS` | math | implemented | exact | 102 | 102 | 0 |  |  |
 | `BAHTTEXT` | text | implemented | exact | 77 | 77 | 0 |  |  |
 | `BASE` | math | implemented | exact | 306 | 306 | 0 |  |  |
@@ -84,7 +84,7 @@ Each function's fidelity class:
 | `CEILING` | math | implemented | exact | 276 | 276 | 0 |  |  |
 | `CEILING.MATH` | math | implemented | exact | 247 | 247 | 0 |  |  |
 | `CEILING.PRECISE` | math | implemented | exact | 306 | 306 | 0 |  |  |
-| `CELL` | information | partial | partial | 6 | 5 | 1 |  | the formatting kinds where the captures do not decide (a format with a locale tag, a formula's prefix, a width under a Normal font xlformat does not measure) are reported |
+| `CELL` | information | partial | partial | 7 | 5 | 2 |  | the formatting kinds where the captures do not decide (a format with a locale tag, a formula's prefix, a width under a Normal font xlformat does not measure) are reported |
 | `CHAR` | text | implemented | exact | 1195 | 1195 | 0 |  |  |
 | `CHIDIST` | statistical | implemented | relative tolerance | 16 | 16 | 0 | 1e-14 relative |  |
 | `CHIINV` | statistical | implemented | relative tolerance | 34 | 30 | 4 | 1e-14 relative |  |
@@ -92,33 +92,33 @@ Each function's fidelity class:
 | `CHISQ.DIST.RT` | statistical | implemented | relative tolerance | 88 | 88 | 0 | 1e-13 relative |  |
 | `CHISQ.INV` | statistical | implemented | relative tolerance | 131 | 127 | 4 | 1e-13 relative |  |
 | `CHISQ.INV.RT` | statistical | implemented | relative tolerance | 178 | 164 | 14 | 1e-13 relative |  |
-| `CHISQ.TEST` | statistical | implemented | relative tolerance | 20 | 20 | 0 | 1e-15 relative |  |
-| `CHITEST` | statistical | implemented | relative tolerance | 19 | 19 | 0 | 1e-15 relative |  |
+| `CHISQ.TEST` | statistical | implemented | relative tolerance | 22 | 22 | 0 | 1e-15 relative |  |
+| `CHITEST` | statistical | implemented | relative tolerance | 21 | 21 | 0 | 1e-15 relative |  |
 | `CHOOSE` | lookup and reference | implemented | exact | 14 | 14 | 0 |  |  |
-| `CHOOSECOLS` | lookup and reference | implemented | exact | 44 | 44 | 0 |  |  |
-| `CHOOSEROWS` | lookup and reference | implemented | exact | 30 | 30 | 0 |  |  |
+| `CHOOSECOLS` | lookup and reference | implemented | exact | 46 | 46 | 0 |  |  |
+| `CHOOSEROWS` | lookup and reference | implemented | exact | 32 | 32 | 0 |  |  |
 | `CLEAN` | text | implemented | exact | 539 | 539 | 0 |  |  |
 | `CODE` | text | implemented | exact | 418 | 418 | 0 |  |  |
-| `COLUMN` | lookup and reference | implemented | exact | 9 | 9 | 0 |  |  |
-| `COLUMNS` | lookup and reference | implemented | exact | 116 | 116 | 0 |  |  |
+| `COLUMN` | lookup and reference | implemented | exact | 10 | 10 | 0 |  |  |
+| `COLUMNS` | lookup and reference | implemented | exact | 117 | 117 | 0 |  |  |
 | `COMBIN` | math | implemented | last bits | 290 | 290 | 0 | 4 ulps |  |
 | `COMBINA` | math | implemented | last bits | 209 | 209 | 0 | 4 ulps |  |
 | `COMPLEX` | engineering | implemented | exact | 385 | 385 | 0 |  |  |
-| `CONCAT` | text | implemented | exact | 43 | 43 | 0 |  |  |
+| `CONCAT` | text | implemented | exact | 44 | 44 | 0 |  |  |
 | `CONCATENATE` | text | implemented | exact | 22 | 22 | 0 |  |  |
 | `CONFIDENCE` | statistical | implemented | last bits | 805 | 805 | 0 | 4 ulps |  |
 | `CONFIDENCE.NORM` | statistical | implemented | last bits | 806 | 806 | 0 | 4 ulps |  |
 | `CONFIDENCE.T` | statistical | implemented | relative tolerance | 99 | 94 | 5 | 1e-14 relative |  |
 | `CONVERT` | engineering | implemented | exact | 12232 | 12232 | 0 |  |  |
-| `CORREL` | statistical | implemented | last bits | 16 | 16 | 0 | 4 ulps |  |
+| `CORREL` | statistical | implemented | last bits | 18 | 18 | 0 | 4 ulps |  |
 | `COS` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `COSH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `COT` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `COTH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
-| `COUNT` | statistical | implemented | exact | 37 | 37 | 0 |  |  |
-| `COUNTA` | statistical | implemented | exact | 30 | 30 | 0 |  |  |
-| `COUNTBLANK` | statistical | implemented | exact | 9 | 9 | 0 |  |  |
-| `COUNTIF` | math | implemented | exact | 531 | 531 | 0 |  |  |
+| `COUNT` | statistical | implemented | exact | 38 | 38 | 0 |  |  |
+| `COUNTA` | statistical | implemented | exact | 31 | 31 | 0 |  |  |
+| `COUNTBLANK` | statistical | implemented | exact | 10 | 10 | 0 |  |  |
+| `COUNTIF` | math | implemented | exact | 532 | 532 | 0 |  |  |
 | `COUNTIFS` | math | implemented | exact | 109 | 109 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | exact | 110 | 109 | 1 |  |  |
@@ -126,9 +126,9 @@ Each function's fidelity class:
 | `COUPNCD` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPNUM` | financial | implemented | exact | 110 | 110 | 0 |  |  |
 | `COUPPCD` | financial | implemented | exact | 96 | 96 | 0 |  |  |
-| `COVAR` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
-| `COVARIANCE.P` | statistical | implemented | last bits | 26 | 26 | 0 | 4 ulps |  |
-| `COVARIANCE.S` | statistical | implemented | last bits | 26 | 26 | 0 | 4 ulps |  |
+| `COVAR` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
+| `COVARIANCE.P` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
+| `COVARIANCE.S` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
 | `CRITBINOM` | statistical | implemented | exact | 67 | 61 | 6 |  |  |
 | `CSC` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `CSCH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
@@ -144,14 +144,14 @@ Each function's fidelity class:
 | `DATE` | date and time | implemented | exact | 41 | 41 | 0 |  |  |
 | `DATEDIF` | date and time | implemented | exact | 3653 | 3652 | 1 |  |  |
 | `DATEVALUE` | date and time | implemented | exact | 138 | 138 | 0 |  |  |
-| `DAVERAGE` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DAVERAGE` | database | partial | partial | 160 | 160 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DAY` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `DAYS` | date and time | implemented | exact | 395 | 395 | 0 |  |  |
 | `DAYS360` | date and time | implemented | exact | 402 | 402 | 0 |  |  |
 | `DB` | financial | implemented | last bits | 1494 | 1494 | 0 | 8 ulps |  |
 | `DBCS` | | absent | not implemented | | | | |  |
-| `DCOUNT` | database | partial | partial | 158 | 158 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DCOUNTA` | database | partial | partial | 222 | 222 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DCOUNT` | database | partial | partial | 161 | 161 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DCOUNTA` | database | partial | partial | 225 | 225 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DDB` | financial | implemented | last bits | 1197 | 1197 | 0 | 8 ulps |  |
 | `DEC2BIN` | engineering | implemented | exact | 313 | 313 | 0 |  |  |
 | `DEC2HEX` | engineering | implemented | exact | 313 | 313 | 0 |  |  |
@@ -159,22 +159,22 @@ Each function's fidelity class:
 | `DECIMAL` | math | implemented | exact | 89 | 89 | 0 |  |  |
 | `DEGREES` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `DELTA` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
-| `DEVSQ` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
-| `DGET` | database | partial | partial | 222 | 222 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DEVSQ` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
+| `DGET` | database | partial | partial | 225 | 225 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DISC` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
-| `DMAX` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DMIN` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DMAX` | database | partial | partial | 160 | 160 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DMIN` | database | partial | partial | 160 | 160 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DOLLAR` | text | implemented | exact | 238 | 238 | 0 |  |  |
 | `DOLLARDE` | financial | implemented | exact | 225 | 225 | 0 |  |  |
 | `DOLLARFR` | financial | implemented | exact | 225 | 225 | 0 |  |  |
-| `DPRODUCT` | database | partial | partial | 154 | 154 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DROP` | lookup and reference | implemented | exact | 29 | 29 | 0 |  |  |
-| `DSTDEV` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DSTDEVP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DSUM` | database | partial | partial | 210 | 210 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DPRODUCT` | database | partial | partial | 157 | 157 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DROP` | lookup and reference | implemented | exact | 32 | 32 | 0 |  |  |
+| `DSTDEV` | database | partial | partial | 157 | 157 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DSTDEVP` | database | partial | partial | 157 | 157 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DSUM` | database | partial | partial | 213 | 213 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DURATION` | financial | implemented | last bits | 112 | 111 | 1 | 4 ulps |  |
-| `DVAR` | database | partial | partial | 154 | 152 | 2 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
-| `DVARP` | database | partial | partial | 154 | 154 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DVAR` | database | partial | partial | 157 | 155 | 2 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
+| `DVARP` | database | partial | partial | 157 | 157 | 0 | 4 ulps | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `EDATE` | date and time | implemented | exact | 42 | 42 | 0 |  |  |
 | `EFFECT` | financial | implemented | last bits | 148 | 148 | 0 | 4 ulps |  |
 | `ENCODEURL` | text | implemented | exact | 179 | 179 | 0 |  |  |
@@ -188,40 +188,40 @@ Each function's fidelity class:
 | `EVEN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | exact | 97 | 97 | 0 |  |  |
 | `EXP` | math | implemented | exact | 18 | 18 | 0 |  |  |
-| `EXPAND` | lookup and reference | implemented | exact | 37 | 37 | 0 |  |  |
+| `EXPAND` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `EXPON.DIST` | statistical | implemented | last bits | 144 | 144 | 0 | 4 ulps |  |
 | `EXPONDIST` | statistical | implemented | last bits | 17 | 17 | 0 | 4 ulps |  |
 | `F.DIST` | statistical | implemented | relative tolerance | 546 | 545 | 1 | 1e-12 relative |  |
 | `F.DIST.RT` | statistical | implemented | relative tolerance | 254 | 254 | 0 | 1e-12 relative |  |
 | `F.INV` | statistical | implemented | relative tolerance | 204 | 200 | 4 | 1e-12 relative |  |
 | `F.INV.RT` | statistical | implemented | relative tolerance | 174 | 171 | 3 | 1e-13 relative |  |
-| `F.TEST` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 1e-14 relative |  |
+| `F.TEST` | statistical | implemented | relative tolerance | 26 | 26 | 0 | 1e-14 relative |  |
 | `FACT` | math | implemented | last bits | 37 | 37 | 0 | 8 ulps |  |
 | `FACTDOUBLE` | math | implemented | last bits | 37 | 37 | 0 | 8 ulps |  |
 | `FALSE` | logical | implemented | exact | 1 | 1 | 0 |  |  |
 | `FDIST` | statistical | implemented | relative tolerance | 17 | 17 | 0 | 1e-14 relative |  |
-| `FILTER` | lookup and reference | implemented | exact | 43 | 43 | 0 |  |  |
+| `FILTER` | lookup and reference | implemented | exact | 46 | 46 | 0 |  |  |
 | `FILTERXML` | web | implemented | exact | 258 | 258 | 0 |  |  |
 | `FIND` | text | implemented | exact | 52 | 52 | 0 |  |  |
 | `FINDB` | text | implemented | exact | 353 | 353 | 0 |  |  |
 | `FINV` | statistical | implemented | relative tolerance | 17 | 17 | 0 | 1e-14 relative |  |
 | `FISHER` | statistical | implemented | last bits | 19 | 19 | 0 | 4 ulps |  |
 | `FISHERINV` | statistical | implemented | last bits | 19 | 19 | 0 | 4 ulps |  |
-| `FIXED` | text | implemented | exact | 259 | 259 | 0 |  |  |
+| `FIXED` | text | implemented | exact | 260 | 260 | 0 |  |  |
 | `FLOOR` | math | implemented | exact | 276 | 276 | 0 |  |  |
 | `FLOOR.MATH` | math | implemented | exact | 247 | 247 | 0 |  |  |
 | `FLOOR.PRECISE` | math | implemented | exact | 306 | 306 | 0 |  |  |
-| `FORECAST` | statistical | implemented | last bits | 173 | 172 | 1 | 4 ulps |  |
+| `FORECAST` | statistical | implemented | last bits | 175 | 174 | 1 | 4 ulps |  |
 | `FORECAST.ETS` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
 | `FORECAST.ETS.CONFINT` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
 | `FORECAST.ETS.SEASONALITY` | | absent | not implemented | | | | | how Excel detects a season is not known; `Functions.override` can supply it |
 | `FORECAST.ETS.STAT` | | absent | not implemented | | | | | how Excel chooses the smoothing parameters is not known, and every result rests on them; `Functions.override` can supply it |
-| `FORECAST.LINEAR` | statistical | implemented | last bits | 174 | 173 | 1 | 4 ulps |  |
-| `FORMULATEXT` | information | partial | partial | 95 | 95 | 0 |  | a legacy formula whose @ the captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a LET name taken as a value, a branch of IFS or SWITCH, a table's column of one data row) is reported |
-| `FREQUENCY` | statistical | implemented | exact | 24 | 24 | 0 |  |  |
-| `FTEST` | statistical | implemented | relative tolerance | 23 | 23 | 0 | 1e-14 relative |  |
+| `FORECAST.LINEAR` | statistical | implemented | last bits | 176 | 175 | 1 | 4 ulps |  |
+| `FORMULATEXT` | information | partial | partial | 96 | 96 | 0 |  | a legacy formula whose @ the captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a LET name taken as a value, a branch of IFS or SWITCH, a table's column of one data row) is reported |
+| `FREQUENCY` | statistical | implemented | exact | 26 | 24 | 2 |  |  |
+| `FTEST` | statistical | implemented | relative tolerance | 25 | 25 | 0 | 1e-14 relative |  |
 | `FV` | financial | implemented | exact | 129 | 129 | 0 |  |  |
-| `FVSCHEDULE` | financial | implemented | exact | 88 | 88 | 0 |  |  |
+| `FVSCHEDULE` | financial | implemented | exact | 89 | 89 | 0 |  |  |
 | `GAMMA` | statistical | implemented | last bits | 64 | 62 | 2 | 4 ulps |  |
 | `GAMMA.DIST` | statistical | implemented | relative tolerance | 378 | 376 | 2 | 1e-13 relative |  |
 | `GAMMA.INV` | statistical | implemented | relative tolerance | 210 | 207 | 3 | 1e-13 relative |  |
@@ -230,19 +230,19 @@ Each function's fidelity class:
 | `GAMMALN` | statistical | implemented | last bits | 63 | 59 | 4 | 4 ulps |  |
 | `GAMMALN.PRECISE` | statistical | implemented | last bits | 64 | 60 | 4 | 4 ulps |  |
 | `GAUSS` | statistical | implemented | last bits | 20 | 19 | 1 | 4 ulps |  |
-| `GCD` | math | implemented | exact | 214 | 214 | 0 |  |  |
-| `GEOMEAN` | statistical | implemented | last bits | 35 | 33 | 2 | 4 ulps |  |
+| `GCD` | math | implemented | exact | 215 | 215 | 0 |  |  |
+| `GEOMEAN` | statistical | implemented | last bits | 36 | 34 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
 | `GETPIVOTDATA` | | absent | not implemented | | | | |  |
 | `GROUPBY` | lookup and reference | implemented | exact | 107 | 103 | 4 |  |  |
-| `GROWTH` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 5e-14 relative |  |
-| `HARMEAN` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
+| `GROWTH` | statistical | implemented | relative tolerance | 27 | 27 | 0 | 5e-14 relative |  |
+| `HARMEAN` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
 | `HEX2BIN` | engineering | implemented | exact | 311 | 311 | 0 |  |  |
 | `HEX2DEC` | engineering | implemented | exact | 28 | 28 | 0 |  |  |
 | `HEX2OCT` | engineering | implemented | exact | 212 | 212 | 0 |  |  |
-| `HLOOKUP` | lookup and reference | implemented | exact | 27 | 27 | 0 |  |  |
+| `HLOOKUP` | lookup and reference | implemented | exact | 29 | 29 | 0 |  |  |
 | `HOUR` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
-| `HSTACK` | lookup and reference | implemented | exact | 30 | 30 | 0 |  |  |
+| `HSTACK` | lookup and reference | implemented | exact | 31 | 30 | 1 |  |  |
 | `HYPERLINK` | lookup and reference | implemented | exact | 64 | 64 | 0 |  |  |
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
@@ -266,7 +266,7 @@ Each function's fidelity class:
 | `IMLOG10` | engineering | implemented | exact | 29 | 26 | 3 |  |  |
 | `IMLOG2` | engineering | implemented | exact | 29 | 23 | 6 |  |  |
 | `IMPOWER` | engineering | implemented | exact | 186 | 160 | 26 |  |  |
-| `IMPRODUCT` | engineering | implemented | exact | 72 | 72 | 0 |  |  |
+| `IMPRODUCT` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMREAL` | engineering | implemented | exact | 42 | 42 | 0 |  |  |
 | `IMSEC` | engineering | implemented | exact | 17 | 14 | 3 |  |  |
 | `IMSECH` | engineering | implemented | exact | 17 | 14 | 3 |  |  |
@@ -274,21 +274,21 @@ Each function's fidelity class:
 | `IMSINH` | engineering | implemented | exact | 17 | 15 | 2 |  |  |
 | `IMSQRT` | engineering | implemented | exact | 16 | 10 | 6 |  |  |
 | `IMSUB` | engineering | implemented | exact | 70 | 70 | 0 |  |  |
-| `IMSUM` | engineering | implemented | exact | 72 | 72 | 0 |  |  |
+| `IMSUM` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | exact | 1945 | 1919 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | exact | 1946 | 1920 | 26 |  |  |
 | `INDIRECT` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
 | `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
-| `INTERCEPT` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
+| `INTERCEPT` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
 | `INTRATE` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
 | `IPMT` | financial | implemented | last bits | 92 | 84 | 8 | 4 ulps |  |
-| `IRR` | financial | implemented | relative tolerance | 197 | 169 | 28 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
+| `IRR` | financial | implemented | relative tolerance | 198 | 171 | 27 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
 | `ISBLANK` | information | implemented | exact | 38 | 38 | 0 |  |  |
 | `ISERR` | information | implemented | exact | 25 | 25 | 0 |  |  |
 | `ISERROR` | information | implemented | exact | 34 | 33 | 1 |  |  |
 | `ISEVEN` | information | implemented | exact | 59 | 59 | 0 |  |  |
-| `ISFORMULA` | information | implemented | exact | 26 | 26 | 0 |  |  |
+| `ISFORMULA` | information | implemented | exact | 27 | 27 | 0 |  |  |
 | `ISLOGICAL` | information | implemented | exact | 20 | 20 | 0 |  |  |
 | `ISNA` | information | implemented | exact | 28 | 28 | 0 |  |  |
 | `ISNONTEXT` | information | implemented | exact | 60 | 60 | 0 |  |  |
@@ -298,61 +298,61 @@ Each function's fidelity class:
 | `ISOMITTED` | information | implemented | exact | 7 | 7 | 0 |  |  |
 | `ISOWEEKNUM` | date and time | implemented | exact | 43 | 43 | 0 |  |  |
 | `ISPMT` | financial | implemented | last bits | 1326 | 1326 | 0 | 4 ulps |  |
-| `ISREF` | information | implemented | exact | 45 | 45 | 0 |  |  |
+| `ISREF` | information | implemented | exact | 46 | 46 | 0 |  |  |
 | `ISTEXT` | information | implemented | exact | 29 | 28 | 1 |  |  |
 | `JIS` | | absent | not implemented | | | | |  |
-| `KURT` | statistical | implemented | last bits | 35 | 32 | 3 | 4 ulps |  |
+| `KURT` | statistical | implemented | last bits | 36 | 33 | 3 | 4 ulps |  |
 | `LAMBDA` | logical | implemented | exact | 106 | 104 | 2 |  |  |
-| `LARGE` | statistical | implemented | exact | 36 | 36 | 0 |  |  |
-| `LCM` | math | implemented | exact | 214 | 214 | 0 |  |  |
+| `LARGE` | statistical | implemented | exact | 37 | 37 | 0 |  |  |
+| `LCM` | math | implemented | exact | 215 | 215 | 0 |  |  |
 | `LEFT` | text | implemented | exact | 37 | 37 | 0 |  |  |
 | `LEFTB` | text | implemented | exact | 92 | 92 | 0 |  |  |
 | `LEN` | text | implemented | exact | 437 | 437 | 0 |  |  |
 | `LENB` | text | implemented | exact | 29 | 29 | 0 |  |  |
 | `LET` | logical | implemented | exact | 63 | 62 | 1 |  |  |
-| `LINEST` | statistical | implemented | relative tolerance | 1249 | 1232 | 17 | 4 ulps, 5e-14 relative |  |
+| `LINEST` | statistical | implemented | relative tolerance | 1251 | 1234 | 17 | 4 ulps, 5e-14 relative |  |
 | `LN` | math | implemented | exact | 18 | 18 | 0 |  |  |
 | `LOG` | math | implemented | last bits | 229 | 229 | 0 | 4 ulps |  |
 | `LOG10` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
-| `LOGEST` | statistical | implemented | relative tolerance | 119 | 112 | 7 | 5e-14 relative |  |
+| `LOGEST` | statistical | implemented | relative tolerance | 121 | 114 | 7 | 5e-14 relative |  |
 | `LOGINV` | statistical | implemented | last bits | 21 | 21 | 0 | 4 ulps |  |
 | `LOGNORM.DIST` | statistical | implemented | last bits | 263 | 247 | 16 | 4 ulps |  |
 | `LOGNORM.INV` | statistical | implemented | last bits | 168 | 168 | 0 | 4 ulps |  |
 | `LOGNORMDIST` | statistical | implemented | last bits | 51 | 50 | 1 | 4 ulps |  |
-| `LOOKUP` | lookup and reference | implemented | exact | 48 | 48 | 0 |  |  |
+| `LOOKUP` | lookup and reference | implemented | exact | 50 | 50 | 0 |  |  |
 | `LOWER` | text | implemented | exact | 23 | 23 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | exact | 14 | 14 | 0 |  |  |
 | `MAP` | logical | implemented | exact | 22 | 22 | 0 |  |  |
-| `MATCH` | lookup and reference | implemented | exact | 163 | 163 | 0 |  |  |
-| `MAX` | statistical | implemented | exact | 26 | 26 | 0 |  |  |
-| `MAXA` | statistical | implemented | exact | 42 | 42 | 0 |  |  |
+| `MATCH` | lookup and reference | implemented | exact | 164 | 164 | 0 |  |  |
+| `MAX` | statistical | implemented | exact | 27 | 27 | 0 |  |  |
+| `MAXA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `MAXIFS` | math | implemented | exact | 105 | 105 | 0 |  |  |
-| `MDETERM` | math | implemented | exact | 58 | 58 | 0 |  |  |
+| `MDETERM` | math | implemented | exact | 59 | 59 | 0 |  |  |
 | `MDURATION` | financial | implemented | last bits | 115 | 114 | 1 | 4 ulps |  |
-| `MEDIAN` | statistical | implemented | exact | 42 | 42 | 0 |  |  |
+| `MEDIAN` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `MID` | text | implemented | exact | 114 | 114 | 0 |  |  |
 | `MIDB` | text | implemented | exact | 453 | 453 | 0 |  |  |
-| `MIN` | statistical | implemented | exact | 22 | 22 | 0 |  |  |
-| `MINA` | statistical | implemented | exact | 42 | 42 | 0 |  |  |
+| `MIN` | statistical | implemented | exact | 23 | 23 | 0 |  |  |
+| `MINA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `MINIFS` | math | implemented | exact | 103 | 103 | 0 |  |  |
 | `MINUTE` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
-| `MINVERSE` | math | implemented | exact | 303 | 303 | 0 |  |  |
-| `MIRR` | financial | implemented | last bits | 597 | 597 | 0 | 8 ulps |  |
-| `MMULT` | math | implemented | exact | 35 | 35 | 0 |  |  |
+| `MINVERSE` | math | implemented | exact | 304 | 304 | 0 |  |  |
+| `MIRR` | financial | implemented | last bits | 598 | 598 | 0 | 8 ulps |  |
+| `MMULT` | math | implemented | exact | 37 | 37 | 0 |  |  |
 | `MOD` | math | implemented | exact | 15 | 15 | 0 |  |  |
-| `MODE` | statistical | implemented | exact | 38 | 38 | 0 |  |  |
-| `MODE.MULT` | statistical | implemented | exact | 20 | 20 | 0 |  |  |
-| `MODE.SNGL` | statistical | implemented | exact | 37 | 37 | 0 |  |  |
+| `MODE` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
+| `MODE.MULT` | statistical | implemented | exact | 21 | 21 | 0 |  |  |
+| `MODE.SNGL` | statistical | implemented | exact | 38 | 38 | 0 |  |  |
 | `MONTH` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `MROUND` | math | implemented | exact | 276 | 276 | 0 |  |  |
-| `MULTINOMIAL` | math | implemented | exact | 46 | 32 | 14 |  |  |
-| `MUNIT` | math | implemented | exact | 40 | 40 | 0 |  |  |
-| `N` | lookup and reference | implemented | exact | 23 | 23 | 0 |  |  |
+| `MULTINOMIAL` | math | implemented | exact | 47 | 33 | 14 |  |  |
+| `MUNIT` | math | implemented | exact | 41 | 41 | 0 |  |  |
+| `N` | lookup and reference | implemented | exact | 24 | 24 | 0 |  |  |
 | `NA` | information | implemented | exact | 34 | 34 | 0 |  |  |
 | `NEGBINOM.DIST` | statistical | implemented | last bits | 397 | 383 | 14 | 8 ulps |  |
 | `NEGBINOMDIST` | statistical | implemented | last bits | 32 | 32 | 0 | 8 ulps |  |
-| `NETWORKDAYS` | date and time | implemented | exact | 140 | 140 | 0 |  |  |
-| `NETWORKDAYS.INTL` | date and time | implemented | exact | 77 | 77 | 0 |  |  |
+| `NETWORKDAYS` | date and time | implemented | exact | 141 | 141 | 0 |  |  |
+| `NETWORKDAYS.INTL` | date and time | implemented | exact | 81 | 81 | 0 |  |  |
 | `NOMINAL` | financial | implemented | last bits | 148 | 148 | 0 | 4 ulps |  |
 | `NORM.DIST` | statistical | implemented | last bits | 23 | 22 | 1 | 4 ulps |  |
 | `NORM.INV` | statistical | implemented | last bits | 24 | 24 | 0 | 4 ulps |  |
@@ -365,7 +365,7 @@ Each function's fidelity class:
 | `NOT` | logical | implemented | exact | 22 | 22 | 0 |  |  |
 | `NOW` | date and time | implemented | exact | 1 | 1 | 0 |  |  |
 | `NPER` | financial | implemented | exact | 120 | 120 | 0 |  |  |
-| `NPV` | financial | implemented | last bits | 88 | 88 | 0 | 4 ulps |  |
+| `NPV` | financial | implemented | last bits | 89 | 89 | 0 | 4 ulps |  |
 | `NUMBERVALUE` | text | implemented | exact | 522 | 522 | 0 |  |  |
 | `OCT2BIN` | engineering | implemented | exact | 306 | 306 | 0 |  |  |
 | `OCT2DEC` | engineering | implemented | exact | 23 | 23 | 0 |  |  |
@@ -375,17 +375,17 @@ Each function's fidelity class:
 | `ODDFYIELD` | financial | implemented | relative tolerance | 79 | 79 | 0 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
 | `ODDLPRICE` | financial | implemented | exact | 75 | 75 | 0 |  |  |
 | `ODDLYIELD` | financial | implemented | exact | 75 | 75 | 0 |  |  |
-| `OFFSET` | lookup and reference | implemented | exact | 33 | 33 | 0 |  |  |
-| `OR` | logical | implemented | exact | 26 | 26 | 0 |  |  |
+| `OFFSET` | lookup and reference | implemented | exact | 36 | 36 | 0 |  |  |
+| `OR` | logical | implemented | exact | 27 | 27 | 0 |  |  |
 | `PDURATION` | financial | implemented | last bits | 646 | 646 | 0 | 4 ulps |  |
-| `PEARSON` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
-| `PERCENTILE` | statistical | implemented | exact | 56 | 56 | 0 |  |  |
-| `PERCENTILE.EXC` | statistical | implemented | exact | 125 | 125 | 0 |  |  |
-| `PERCENTILE.INC` | statistical | implemented | exact | 55 | 55 | 0 |  |  |
+| `PEARSON` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
+| `PERCENTILE` | statistical | implemented | exact | 57 | 57 | 0 |  |  |
+| `PERCENTILE.EXC` | statistical | implemented | exact | 126 | 126 | 0 |  |  |
+| `PERCENTILE.INC` | statistical | implemented | exact | 56 | 56 | 0 |  |  |
 | `PERCENTOF` | math | implemented | exact | 32 | 32 | 0 |  |  |
-| `PERCENTRANK` | statistical | implemented | exact | 181 | 181 | 0 |  |  |
-| `PERCENTRANK.EXC` | statistical | implemented | exact | 182 | 182 | 0 |  |  |
-| `PERCENTRANK.INC` | statistical | implemented | exact | 182 | 182 | 0 |  |  |
+| `PERCENTRANK` | statistical | implemented | exact | 182 | 182 | 0 |  |  |
+| `PERCENTRANK.EXC` | statistical | implemented | exact | 183 | 183 | 0 |  |  |
+| `PERCENTRANK.INC` | statistical | implemented | exact | 183 | 183 | 0 |  |  |
 | `PERMUT` | math | implemented | last bits | 290 | 290 | 0 | 4 ulps |  |
 | `PERMUTATIONA` | math | implemented | exact | 209 | 209 | 0 |  |  |
 | `PHI` | statistical | implemented | last bits | 20 | 20 | 0 | 4 ulps |  |
@@ -400,21 +400,21 @@ Each function's fidelity class:
 | `PRICE` | financial | implemented | last bits | 123 | 121 | 2 | 8 ulps |  |
 | `PRICEDISC` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
 | `PRICEMAT` | financial | implemented | exact | 55 | 55 | 0 |  |  |
-| `PROB` | statistical | implemented | exact | 102 | 102 | 0 |  |  |
-| `PRODUCT` | math | implemented | exact | 20 | 20 | 0 |  |  |
+| `PROB` | statistical | implemented | exact | 104 | 104 | 0 |  |  |
+| `PRODUCT` | math | implemented | exact | 21 | 21 | 0 |  |  |
 | `PROPER` | text | implemented | exact | 29 | 29 | 0 |  |  |
 | `PV` | financial | implemented | exact | 131 | 131 | 0 |  |  |
-| `QUARTILE` | statistical | implemented | exact | 27 | 27 | 0 |  |  |
-| `QUARTILE.EXC` | statistical | implemented | exact | 93 | 93 | 0 |  |  |
-| `QUARTILE.INC` | statistical | implemented | exact | 26 | 26 | 0 |  |  |
+| `QUARTILE` | statistical | implemented | exact | 28 | 28 | 0 |  |  |
+| `QUARTILE.EXC` | statistical | implemented | exact | 94 | 94 | 0 |  |  |
+| `QUARTILE.INC` | statistical | implemented | exact | 27 | 27 | 0 |  |  |
 | `QUOTIENT` | math | implemented | exact | 208 | 208 | 0 |  |  |
 | `RADIANS` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `RAND` | math | implemented | non-deterministic | 5 | 4 | 1 |  |  |
-| `RANDARRAY` | math | implemented | non-deterministic | 29 | 19 | 10 |  |  |
+| `RANDARRAY` | math | implemented | non-deterministic | 34 | 24 | 10 |  |  |
 | `RANDBETWEEN` | math | implemented | non-deterministic | 9 | 7 | 2 |  |  |
-| `RANK` | statistical | implemented | exact | 24 | 24 | 0 |  |  |
-| `RANK.AVG` | statistical | implemented | exact | 22 | 22 | 0 |  |  |
-| `RANK.EQ` | statistical | implemented | exact | 22 | 22 | 0 |  |  |
+| `RANK` | statistical | implemented | exact | 25 | 25 | 0 |  |  |
+| `RANK.AVG` | statistical | implemented | exact | 23 | 23 | 0 |  |  |
+| `RANK.EQ` | statistical | implemented | exact | 23 | 23 | 0 |  |  |
 | `RATE` | financial | implemented | relative tolerance | 208 | 202 | 6 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
 | `RECEIVED` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
 | `REDUCE` | logical | implemented | exact | 12 | 12 | 0 |  |  |
@@ -431,10 +431,10 @@ Each function's fidelity class:
 | `ROUND` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROUNDDOWN` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | exact | 678 | 678 | 0 |  |  |
-| `ROW` | lookup and reference | implemented | exact | 14 | 14 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | exact | 194 | 194 | 0 |  |  |
+| `ROW` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | exact | 195 | 195 | 0 |  |  |
 | `RRI` | financial | implemented | last bits | 646 | 646 | 0 | 4 ulps |  |
-| `RSQ` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
+| `RSQ` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
 | `RTD` | | absent | needs an override | | | | |  |
 | `SCAN` | logical | implemented | exact | 13 | 13 | 0 |  |  |
 | `SEARCH` | text | implemented | exact | 403 | 403 | 0 |  |  |
@@ -442,52 +442,52 @@ Each function's fidelity class:
 | `SEC` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `SECH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `SECOND` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
-| `SEQUENCE` | math | implemented | exact | 47 | 47 | 0 |  |  |
-| `SERIESSUM` | math | implemented | last bits | 69 | 69 | 0 | 4 ulps |  |
-| `SHEET` | information | implemented | exact | 28 | 28 | 0 |  |  |
-| `SHEETS` | information | implemented | exact | 28 | 28 | 0 |  |  |
+| `SEQUENCE` | math | implemented | exact | 51 | 51 | 0 |  |  |
+| `SERIESSUM` | math | implemented | last bits | 70 | 70 | 0 | 4 ulps |  |
+| `SHEET` | information | implemented | exact | 29 | 29 | 0 |  |  |
+| `SHEETS` | information | implemented | exact | 29 | 29 | 0 |  |  |
 | `SIGN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `SIN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `SINGLE` | lookup and reference | implemented | exact | 1 | 1 | 0 |  |  |
 | `SINH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
-| `SKEW` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
-| `SKEW.P` | statistical | implemented | last bits | 34 | 34 | 0 | 4 ulps |  |
+| `SKEW` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
+| `SKEW.P` | statistical | implemented | last bits | 35 | 35 | 0 | 4 ulps |  |
 | `SLN` | financial | implemented | exact | 41 | 41 | 0 |  |  |
-| `SLOPE` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
-| `SMALL` | statistical | implemented | exact | 35 | 35 | 0 |  |  |
-| `SORT` | lookup and reference | implemented | exact | 167 | 167 | 0 |  |  |
-| `SORTBY` | lookup and reference | implemented | exact | 42 | 42 | 0 |  |  |
+| `SLOPE` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
+| `SMALL` | statistical | implemented | exact | 36 | 36 | 0 |  |  |
+| `SORT` | lookup and reference | implemented | exact | 171 | 171 | 0 |  |  |
+| `SORTBY` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
 | `SQRT` | math | implemented | exact | 18 | 18 | 0 |  |  |
 | `SQRTPI` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `STANDARDIZE` | statistical | implemented | exact | 821 | 821 | 0 |  |  |
-| `STDEV` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `STDEV.P` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
-| `STDEV.S` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
-| `STDEVA` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `STDEVP` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `STDEVPA` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `STEYX` | statistical | implemented | last bits | 25 | 25 | 0 | 4 ulps |  |
+| `STDEV` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `STDEV.P` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |
+| `STDEV.S` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |
+| `STDEVA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `STDEVP` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `STDEVPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `STEYX` | statistical | implemented | last bits | 27 | 27 | 0 | 4 ulps |  |
 | `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
-| `SUBTOTAL` | math | implemented | exact | 29 | 29 | 0 |  |  |
-| `SUM` | math | implemented | exact | 190 | 190 | 0 |  |  |
-| `SUMIF` | math | implemented | exact | 105 | 105 | 0 |  |  |
+| `SUBTOTAL` | math | implemented | exact | 30 | 30 | 0 |  |  |
+| `SUM` | math | implemented | exact | 191 | 191 | 0 |  |  |
+| `SUMIF` | math | implemented | exact | 107 | 107 | 0 |  |  |
 | `SUMIFS` | math | implemented | exact | 60 | 60 | 0 |  |  |
-| `SUMPRODUCT` | math | implemented | exact | 22 | 22 | 0 |  |  |
-| `SUMSQ` | statistical | implemented | exact | 40 | 40 | 0 |  |  |
-| `SUMX2MY2` | math | implemented | exact | 9 | 9 | 0 |  |  |
-| `SUMX2PY2` | math | implemented | exact | 9 | 9 | 0 |  |  |
-| `SUMXMY2` | math | implemented | exact | 9 | 9 | 0 |  |  |
+| `SUMPRODUCT` | math | implemented | exact | 23 | 23 | 0 |  |  |
+| `SUMSQ` | statistical | implemented | exact | 41 | 41 | 0 |  |  |
+| `SUMX2MY2` | math | implemented | exact | 11 | 11 | 0 |  |  |
+| `SUMX2PY2` | math | implemented | exact | 11 | 11 | 0 |  |  |
+| `SUMXMY2` | math | implemented | exact | 11 | 11 | 0 |  |  |
 | `SWITCH` | logical | implemented | exact | 41 | 41 | 0 |  |  |
 | `SYD` | financial | implemented | exact | 261 | 261 | 0 |  |  |
-| `T` | text | implemented | exact | 35 | 35 | 0 |  |  |
+| `T` | text | implemented | exact | 36 | 36 | 0 |  |  |
 | `T.DIST` | statistical | implemented | relative tolerance | 234 | 227 | 7 | 1e-12 relative |  |
 | `T.DIST.2T` | statistical | implemented | relative tolerance | 104 | 97 | 7 | 1e-13 relative |  |
 | `T.DIST.RT` | statistical | implemented | relative tolerance | 108 | 101 | 7 | 1e-13 relative |  |
 | `T.INV` | statistical | implemented | relative tolerance | 131 | 114 | 17 | 1e-12 relative |  |
 | `T.INV.2T` | statistical | implemented | relative tolerance | 160 | 139 | 21 | 1e-13 relative |  |
-| `T.TEST` | statistical | implemented | relative tolerance | 336 | 336 | 0 | 1e-14 relative |  |
-| `TAKE` | lookup and reference | implemented | exact | 38 | 38 | 0 |  |  |
+| `T.TEST` | statistical | implemented | relative tolerance | 338 | 338 | 0 | 1e-14 relative |  |
+| `TAKE` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `TAN` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `TANH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `TBILLEQ` | financial | implemented | last bits | 271 | 270 | 1 | 4 ulps |  |
@@ -495,60 +495,60 @@ Each function's fidelity class:
 | `TBILLYIELD` | financial | implemented | last bits | 271 | 271 | 0 | 4 ulps |  |
 | `TDIST` | statistical | implemented | relative tolerance | 115 | 115 | 0 | 1e-14 relative |  |
 | `TEXT` | text | implemented | exact | 1189 | 1189 | 0 |  |  |
-| `TEXTAFTER` | text | implemented | exact | 2448 | 2448 | 0 |  |  |
-| `TEXTBEFORE` | text | implemented | exact | 2448 | 2448 | 0 |  |  |
-| `TEXTJOIN` | text | implemented | exact | 179 | 179 | 0 |  |  |
-| `TEXTSPLIT` | text | implemented | exact | 78 | 78 | 0 |  |  |
+| `TEXTAFTER` | text | implemented | exact | 2449 | 2449 | 0 |  |  |
+| `TEXTBEFORE` | text | implemented | exact | 2449 | 2449 | 0 |  |  |
+| `TEXTJOIN` | text | implemented | exact | 182 | 182 | 0 |  |  |
+| `TEXTSPLIT` | text | implemented | exact | 84 | 84 | 0 |  |  |
 | `TIME` | date and time | implemented | exact | 551 | 551 | 0 |  |  |
 | `TIMEVALUE` | date and time | implemented | exact | 128 | 128 | 0 |  |  |
 | `TINV` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 1e-13 relative |  |
-| `TOCOL` | lookup and reference | implemented | exact | 35 | 35 | 0 |  |  |
+| `TOCOL` | lookup and reference | implemented | exact | 38 | 37 | 1 |  |  |
 | `TODAY` | date and time | implemented | exact | 1 | 1 | 0 |  |  |
-| `TOROW` | lookup and reference | implemented | exact | 17 | 17 | 0 |  |  |
+| `TOROW` | lookup and reference | implemented | exact | 20 | 19 | 1 |  |  |
 | `TRANSLATE` | | absent | needs an override | | | | |  |
-| `TRANSPOSE` | lookup and reference | implemented | exact | 16 | 16 | 0 |  |  |
-| `TREND` | statistical | implemented | relative tolerance | 26 | 24 | 2 | 5e-14 relative |  |
+| `TRANSPOSE` | lookup and reference | implemented | exact | 17 | 17 | 0 |  |  |
+| `TREND` | statistical | implemented | relative tolerance | 29 | 27 | 2 | 5e-14 relative |  |
 | `TRIM` | text | implemented | exact | 24 | 24 | 0 |  |  |
-| `TRIMMEAN` | statistical | implemented | last bits | 246 | 246 | 0 | 4 ulps |  |
+| `TRIMMEAN` | statistical | implemented | last bits | 247 | 247 | 0 | 4 ulps |  |
 | `TRIMRANGE` | math | implemented | exact | 149 | 149 | 0 |  |  |
 | `TRUE` | logical | implemented | exact | 2 | 2 | 0 |  |  |
 | `TRUNC` | math | implemented | exact | 307 | 307 | 0 |  |  |
-| `TTEST` | statistical | implemented | relative tolerance | 335 | 335 | 0 | 1e-14 relative |  |
-| `TYPE` | information | implemented | exact | 68 | 68 | 0 |  |  |
+| `TTEST` | statistical | implemented | relative tolerance | 337 | 337 | 0 | 1e-14 relative |  |
+| `TYPE` | information | implemented | exact | 69 | 69 | 0 |  |  |
 | `UNICHAR` | text | implemented | exact | 706 | 706 | 0 |  |  |
 | `UNICODE` | text | implemented | exact | 287 | 287 | 0 |  |  |
-| `UNIQUE` | lookup and reference | implemented | exact | 57 | 57 | 0 |  |  |
+| `UNIQUE` | lookup and reference | implemented | exact | 60 | 60 | 0 |  |  |
 | `UPPER` | text | implemented | exact | 24 | 24 | 0 |  |  |
 | `USDOLLAR` | text | implemented | exact | 198 | 198 | 0 |  |  |
 | `VALUE` | text | implemented | exact | 150 | 150 | 0 |  |  |
 | `VALUETOTEXT` | text | implemented | exact | 194 | 194 | 0 |  |  |
-| `VAR` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `VAR.P` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
-| `VAR.S` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
-| `VARA` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `VARP` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
-| `VARPA` | statistical | implemented | last bits | 40 | 40 | 0 | 4 ulps |  |
+| `VAR` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `VAR.P` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |
+| `VAR.S` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |
+| `VARA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `VARP` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
+| `VARPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
-| `VLOOKUP` | lookup and reference | implemented | exact | 95 | 95 | 0 |  |  |
-| `VSTACK` | lookup and reference | implemented | exact | 26 | 26 | 0 |  |  |
+| `VLOOKUP` | lookup and reference | implemented | exact | 97 | 97 | 0 |  |  |
+| `VSTACK` | lookup and reference | implemented | exact | 27 | 26 | 1 |  |  |
 | `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |
 | `WEEKNUM` | date and time | implemented | exact | 954 | 874 | 80 |  |  |
 | `WEIBULL` | statistical | implemented | last bits | 70 | 70 | 0 | 4 ulps |  |
 | `WEIBULL.DIST` | statistical | implemented | last bits | 383 | 371 | 12 | 4 ulps |  |
-| `WORKDAY` | date and time | implemented | exact | 152 | 152 | 0 |  |  |
-| `WORKDAY.INTL` | date and time | implemented | exact | 77 | 77 | 0 |  |  |
-| `WRAPCOLS` | lookup and reference | implemented | exact | 20 | 20 | 0 |  |  |
-| `WRAPROWS` | lookup and reference | implemented | exact | 35 | 35 | 0 |  |  |
-| `XIRR` | financial | implemented | exact | 707 | 667 | 40 |  |  |
-| `XLOOKUP` | lookup and reference | implemented | exact | 367 | 366 | 1 |  |  |
-| `XMATCH` | lookup and reference | implemented | exact | 501 | 500 | 1 |  |  |
-| `XNPV` | financial | implemented | exact | 32 | 32 | 0 |  |  |
-| `XOR` | logical | implemented | exact | 130 | 130 | 0 |  |  |
+| `WORKDAY` | date and time | implemented | exact | 153 | 153 | 0 |  |  |
+| `WORKDAY.INTL` | date and time | implemented | exact | 81 | 81 | 0 |  |  |
+| `WRAPCOLS` | lookup and reference | implemented | exact | 23 | 23 | 0 |  |  |
+| `WRAPROWS` | lookup and reference | implemented | exact | 38 | 38 | 0 |  |  |
+| `XIRR` | financial | implemented | exact | 709 | 669 | 40 |  |  |
+| `XLOOKUP` | lookup and reference | implemented | exact | 372 | 371 | 1 |  |  |
+| `XMATCH` | lookup and reference | implemented | exact | 504 | 503 | 1 |  |  |
+| `XNPV` | financial | implemented | exact | 34 | 34 | 0 |  |  |
+| `XOR` | logical | implemented | exact | 131 | 131 | 0 |  |  |
 | `YEAR` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `YEARFRAC` | date and time | implemented | exact | 995 | 995 | 0 |  |  |
 | `YIELD` | financial | implemented | relative tolerance | 124 | 123 | 1 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
 | `YIELDDISC` | financial | implemented | last bits | 381 | 381 | 0 | 4 ulps |  |
 | `YIELDMAT` | financial | implemented | exact | 55 | 55 | 0 |  |  |
-| `Z.TEST` | statistical | implemented | relative tolerance | 74 | 74 | 0 | 1e-12 relative |  |
-| `ZTEST` | statistical | implemented | relative tolerance | 73 | 73 | 0 | 1e-12 relative |  |
+| `Z.TEST` | statistical | implemented | relative tolerance | 75 | 75 | 0 | 1e-12 relative |  |
+| `ZTEST` | statistical | implemented | relative tolerance | 74 | 74 | 0 | 1e-12 relative |  |

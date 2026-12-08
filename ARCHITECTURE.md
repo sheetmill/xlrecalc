@@ -788,18 +788,25 @@ an array or as a formula's result, a 3-D reference is `#REF!`.
 A union (`(A1:A3,C1:C3)`) is an `Areas` too, its areas as written, a nested union's flattened,
 an overlapped cell read once for each area holding it (`ops.union`; its dependencies are the
 RefSpecs of its areas). Areas on two sheets are `#VALUE!`, and a 3-D reference among them
-`#NAME?`, as Excel reads them in a file. The registry's `_UNION_AREAS` table, from capture
-`unions` (both platforms) and the union rows of `modern` and `info_family`, differs from the 3-D
-one: `SUBTOTAL` reads each area, `CONCAT`, `TEXTJOIN`, `MODE` and `SUMPRODUCT` are `#VALUE!`, the
-lookups `#N/A`, `ROWS`, `COLUMNS`, `ROW` and `COLUMN` `#REF!`; `AREAS` counts the areas, `INDEX`
+`#NAME?`, as Excel reads them in a file. The registry's `_UNION_AREAS` table, from captures
+`unions` and `union_args` (both platforms) and the union rows of `modern` and `info_family`,
+differs from the 3-D one, and may depend on the argument the union is given at (`_ByArg`):
+`SUBTOTAL`, `AND`, `OR`, `XOR` and `NPV` read each area, the order statistics (`PERCENTRANK`,
+`TRIMMEAN`, `ZTEST`, `IRR`, `MIRR`) every cell as one array; `CONCAT`, `TEXTJOIN`, `MODE`,
+`SUMPRODUCT` and the paired-array, database, date-list, matrix and dynamic-array functions are
+`#VALUE!`, the regressions (`LINEST`, `LOGEST`, `TREND`, `GROWTH`) and the array `FILTER`,
+`CHOOSECOLS` and `CHOOSEROWS` take `#REF!`, a lookup's table `#N/A`, `ROWS`, `COLUMNS`, `ROW` and
+`COLUMN` `#REF!`; a pad or fallback (`XLOOKUP`'s if-not-found, `FILTER`'s if-empty, `EXPAND`'s,
+`WRAPCOLS`' and `TEXTSPLIT`'s pad) is the value `#VALUE!`, which a result that does not use it
+never shows; `WORKDAY.INTL`'s weekend `#NUM!`; `AREAS` counts the areas, `INDEX`
 reads the area its area number names (truncated; below 1 `#VALUE!`, past the last `#REF!`), `N`,
 `T`, `FORMULATEXT` and `ISFORMULA` the first area's first cell, and `CHOOSE` passes a union on
 as `IF` does. The functions of a value (`TYPE`, `ERROR.TYPE`, `ISERROR`, `ISNONTEXT`, `ISEVEN`)
 read `#VALUE!`, which a union is as a value, in an operator, in an array or as a formula's
 result. An intersection with a union is the union of the areas that meet, and a range from one
 is the range around its areas. `ISREF`, `ROW` and `COLUMN` of a union written in the formula are
-known when it is compiled. A function the table does not name is reported as not computed (`a
-union of ranges in CELL`).
+known when it is compiled. A function or argument the table does not name is reported as not
+computed (`a union of ranges in CELL`).
 
 ### 7.4 When cached values are trusted
 

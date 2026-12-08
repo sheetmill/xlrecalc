@@ -64,6 +64,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A structured reference without its table's name outside every table, or naming a table the workbook lacks, is
   `#REF!`, as Excel for Mac and Excel for Windows take it on opening (capture `unqualified`). Before, the cell kept
   its cached value and was reported.
+- A union of ranges given to a function is computed as capture `union_args` shows Excel reading it on both platforms
+  (each registered function given `($AA$1:$AA$2,$AA$4)` at each argument taking a range or an array, 279 rows): 272
+  rows match, and a function's rule may depend on the argument the union is given at. Most are `#VALUE!` (the
+  database, paired-array, date-list, matrix and dynamic-array functions); the regressions are `#REF!`; `AND`, `OR`,
+  `XOR` and `NPV` read each area, `PERCENTRANK`, `TRIMMEAN`, `ZTEST`, `IRR` and `MIRR` every cell as one array; a pad
+  or fallback a result does not use leaves it as it is. Before, those cells kept their cached values and were
+  reported. `CELL`, `FREQUENCY`, `HSTACK`, `VSTACK`, `TOCOL` and `TOROW` given a union still are: the capture holds
+  only their result's first cell (`QUIRKS.md`).
 - The database functions compute a computed criterion that reads outside the database and criteria ranges or gives
   something other than a logical, as capture `database_family` shows on both platforms (52 more criteria): it is
   evaluated in the criteria cell's place (`ROW()` is that cell's), references with absolute rows are read where they

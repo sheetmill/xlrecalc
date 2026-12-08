@@ -248,23 +248,22 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
   functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
   (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
-- **Evidence**: 126,615 formulas computed by Excel and compared with xlrecalc's results: 125,758
+- **Evidence**: 126,894 formulas computed by Excel and compared with xlrecalc's results: 126,031
   match, bit for bit or within a small tolerance declared per function (a few units in the last
-  place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`, `LOGEST`,
-  `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 847 known deviations, each listed with its reason in
+  place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
+  `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
+  distributions), 853 known deviations, each listed with its reason in
   [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 10 not evaluated
-  (calls of functions xlrecalc does not compute). Each listed
-  deviation is still computed and compared with Excel on every test run, and one that starts to
-  match fails the run, except a few that can match by chance (a random result, a result Excel
-  varies between runs, a row that depends on the platform's math library). The largest group of deviations is `BINOM.DIST`,
+  (calls of functions xlrecalc does not compute). Each listed deviation is still computed and
+  compared with Excel on every test run, and one that starts to match fails the run, except a few
+  that can match by chance (a random result, a result Excel varies between runs, a row that depends
+  on the platform's math library). The largest group of deviations is `BINOM.DIST`,
   `BINOM.DIST.RANGE`, `NEGBINOM.DIST`, `POISSON.DIST` and `POISSON` past their tolerance, most at
   1,000 trials and more, where Excel's terms match none of the methods tried (121 rows). Among the
   others, `CUMIPMT` and `CUMPRINC` at tiny rates and in tiny principals carry Excel's noise, and
-  from some starting guesses
-  Excel's `IRR` reaches another root
-  than xlrecalc, or a rate where xlrecalc gives `#NUM!`; 32 of the 352 captured rows of `IRR`,
-  `XIRR` and `RATE` in `iterative` are listed, 31 of them `IRR`'s and one `XIRR`'s.
+  from some starting guesses Excel's `IRR` reaches another root than xlrecalc, or a rate where
+  xlrecalc gives `#NUM!`; 31 of the 352 captured rows of `IRR`, `XIRR` and `RATE` in `iterative` are
+  listed, 30 of them `IRR`'s and one `XIRR`'s.
 - **Excel's behavior**: coercion between kinds, error values, the 15-digit rules, the 1900
   leap-year bug and the 1904 date system, arrays, dynamic arrays and spill, implicit
   intersection, structured references to tables (`Sales[Amount]`, `[@Amount]`), circular

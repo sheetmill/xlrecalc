@@ -205,8 +205,8 @@ class Areas:
     A 3-D reference is one :class:`Ref` per sheet of its span, in tab order; a union
     (``(A1:A3,C1:C3)``, ``union`` true) its areas as written, nested unions flattened, on one
     sheet (ARCHITECTURE.md §7.3). The functions that read the areas receive them (the registry's
-    ``_AREAS`` and ``_UNION_AREAS`` tables, from captures ``three_d`` and ``unions``); as a value
-    a 3-D reference is ``#REF!`` and a union ``#VALUE!``.
+    ``_AREAS`` and ``_UNION_AREAS`` tables, from captures ``three_d``, ``unions`` and
+    ``union_args``); as a value a 3-D reference is ``#REF!`` and a union ``#VALUE!``.
     """
 
     __slots__ = ("refs", "union")

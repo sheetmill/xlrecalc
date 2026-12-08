@@ -54,7 +54,7 @@ import inspect
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, NamedTuple
 
 from xlrecalc._arrays import NotImplementedFormError, Padded, broadcast, is_array, to_array
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
@@ -255,14 +255,25 @@ def _given_lambda(name: str, kinds: tuple[str, ...], cycle: int, args: tuple[Any
     return None
 
 
-# What each function does with a reference of several areas (captures three_d and unions, both
-# platforms), one table for a 3-D reference and one for a union: "expand", read each area as an
-# argument of its own (the lists of values); "stack", read the cells of every area as one array
-# (an argument that takes one range); "pass", take the areas as they are (IF and CHOOSE return
-# their branch; RANK reads every area); "first", read the first area's first cell (N, T,
-# FORMULATEXT of a union); "index", pick the area INDEX's area number names; or the result
-# whatever the areas hold. A function not in the table of its form was not captured with it:
-# its cell is reported as not computed.
+# What each function does with a reference of several areas (captures three_d, unions and
+# union_args, both platforms), one table for a 3-D reference and one for a union: "expand", read
+# each area as an argument of its own (the lists of values); "stack", read the cells of every
+# area as one array (an argument that takes one range); "pass", take the areas as they are (IF
+# and CHOOSE return their branch; RANK reads every area); "first", read the first area's first
+# cell (N, T, FORMULATEXT of a union); "index", pick the area INDEX's area number names; "value",
+# read the union as the value it is, #VALUE! (a pad or fallback the result may not use); or the
+# result whatever the areas hold. A ``_ByArg`` gives the rule by the position of the argument
+# the areas are given at. A function or position not in the table of its form was not captured
+# with it: its cell is reported as not computed.
+class _ByArg(NamedTuple):
+    """A rule of ``_UNION_AREAS`` by the position of the argument given the areas."""
+
+    at: dict[int, Any]
+    """The rule at each position named."""
+    rest: Any = None
+    """The rule at the others; ``None``: not captured, reported as not computed."""
+
+
 _AREAS: dict[str, Any] = {
     **dict.fromkeys(
         (
@@ -322,6 +333,44 @@ _UNION_AREAS: dict[str, Any] = {
         ("VLOOKUP", "HLOOKUP", "MATCH", "LOOKUP", "_XLFN.XLOOKUP"), ErrorValue.NA
     ),
     **dict.fromkeys(("ROWS", "COLUMNS", "ROW", "COLUMN"), ErrorValue.REF),
+    # capture union_args: each function given the union at each argument taking a range
+    **dict.fromkeys(("AND", "OR", "_XLFN.XOR", "NPV", "_XLFN.SKEW.P"), "expand"),
+    **dict.fromkeys(
+        (
+            "IRR", "MIRR", "TRIMMEAN", "ZTEST", "_XLFN.Z.TEST", "PERCENTRANK",
+            "_XLFN.PERCENTRANK.EXC", "_XLFN.PERCENTRANK.INC", "_XLFN.PERCENTILE.EXC",
+            "_XLFN.PERCENTILE.INC", "_XLFN.QUARTILE.EXC", "_XLFN.QUARTILE.INC",
+        ),
+        "stack",
+    ),
+    **dict.fromkeys(("_XLFN.RANK.EQ", "_XLFN.RANK.AVG"), "pass"),
+    **dict.fromkeys(
+        (
+            "CHITEST", "_XLFN.CHISQ.TEST", "CORREL", "COVAR", "_XLFN.COVARIANCE.P",
+            "_XLFN.COVARIANCE.S", "FTEST", "_XLFN.F.TEST", "TTEST", "_XLFN.T.TEST", "PEARSON",
+            "RSQ", "SLOPE", "STEYX", "INTERCEPT", "FORECAST", "_XLFN.FORECAST.LINEAR", "PROB",
+            "SUMX2MY2", "SUMX2PY2", "SUMXMY2", "XIRR", "XNPV", "FVSCHEDULE", "SERIESSUM",
+            "GCD", "LCM", "MULTINOMIAL", "IMSUM", "IMPRODUCT", "MDETERM", "MINVERSE", "MMULT",
+            "_XLFN.MUNIT", "TRANSPOSE", "_XLFN.ARRAYTOTEXT", "_XLFN.MODE.SNGL",
+            "_XLFN.MODE.MULT", "FIXED", "_XLFN.TEXTBEFORE", "_XLFN.TEXTAFTER", "WORKDAY",
+            "NETWORKDAYS", "NETWORKDAYS.INTL", "_XLFN.NETWORKDAYS.INTL", "_XLFN._XLWS.SORT",
+            "_XLFN.SORTBY", "_XLFN.UNIQUE", "_XLFN.TAKE", "_XLFN.DROP", "_XLFN.SEQUENCE",
+            "_XLFN.RANDARRAY", "DAVERAGE", "DCOUNT", "DCOUNTA", "DGET", "DMAX", "DMIN",
+            "DPRODUCT", "DSTDEV", "DSTDEVP", "DSUM", "DVAR", "DVARP",
+        ),
+        ErrorValue.VALUE,
+    ),
+    **dict.fromkeys(("LINEST", "LOGEST", "TREND", "GROWTH"), ErrorValue.REF),
+    **dict.fromkeys(("WORKDAY.INTL", "_XLFN.WORKDAY.INTL"), _ByArg({2: ErrorValue.NUM}, VALUE)),
+    **dict.fromkeys(("VLOOKUP", "HLOOKUP"), _ByArg({3: VALUE}, ErrorValue.NA)),
+    "_XLFN.XLOOKUP": _ByArg({3: "value", 4: VALUE, 5: VALUE}, ErrorValue.NA),
+    "_XLFN.XMATCH": _ByArg({1: ErrorValue.NA}, VALUE),
+    **dict.fromkeys(("_XLFN.CHOOSECOLS", "_XLFN.CHOOSEROWS"), _ByArg({0: ErrorValue.REF}, VALUE)),
+    "_XLFN._XLWS.FILTER": _ByArg({2: "value"}, ErrorValue.REF),
+    "_XLFN.EXPAND": _ByArg({3: "value"}, VALUE),
+    "_XLFN.TEXTSPLIT": _ByArg({5: "value"}, VALUE),
+    **dict.fromkeys(("_XLFN.WRAPCOLS", "_XLFN.WRAPROWS"), _ByArg({2: "value"}, VALUE)),
+    **dict.fromkeys(("_XLFN.TOCOL", "_XLFN.TOROW"), _ByArg({0: None}, VALUE)),
     "ISREF": True,
     "ISBLANK": False,
     # as the value #VALUE! (capture info_family)
@@ -341,8 +390,10 @@ def _with_areas(name: str, args: tuple[Any, ...], ctx: Context) -> tuple[Any, ..
     Raises:
         NotImplementedFormError: The function was not captured with such a reference.
     """
-    areas = next(a for a in args if type(a) is Areas)
+    i, areas = next((i, a) for i, a in enumerate(args) if type(a) is Areas)
     rule = (_UNION_AREAS if areas.union else _AREAS).get(name)
+    if type(rule) is _ByArg:
+        rule = rule.at.get(i, rule.rest)
     if rule is None:
         form = "a union of ranges" if areas.union else "a 3-D reference"
         raise NotImplementedFormError(f"{form} in {name}")
@@ -355,6 +406,8 @@ def _with_areas(name: str, args: tuple[Any, ...], ctx: Context) -> tuple[Any, ..
             tuple(row for ref in a.refs for row in to_array(ref)) if type(a) is Areas else a
             for a in args
         )
+    if rule == "value":
+        return tuple(VALUE if type(a) is Areas else a for a in args)
     if rule == "first":
         return tuple(_first_cell(a) if type(a) is Areas else a for a in args)
     if rule == "index":

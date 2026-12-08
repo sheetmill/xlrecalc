@@ -218,11 +218,14 @@ not). An empty argument is `#N/A`.
   value (50 rows). The estimate is not PCRE2's step count and errs toward reporting: Excel gives
   `#VALUE!` on 36 of those rows and answers 14, where PCRE2's own optimizations leave it fewer
   steps (`(x+x+)+y` is FALSE at every length, by its check for the required `y`).
-- A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions` (both platforms), `modern`
-  and `info_family` show Excel reading it; a function given a union that no capture shows is not
-  computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).
-  `CELL` given a union is among them: one captured row (`$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`)
-  settles no rule for its text.
+- A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions` and `union_args` (both
+  platforms), `modern` and `info_family` show Excel reading it, function by function and argument
+  by argument; a function given a union that no capture shows (a value parameter, as in `ABS`) is
+  not computed, and the cell keeps the file's value and is reported (`a union of ranges in ABS`).
+  `CELL` given a union is among them: two captured rows (`$X$1,$Z$1:$Z$3`, the address of
+  `(X1:X3,Z1:Z3)`; 1, the row of `($AA$1:$AA$2,$AA$4)`) settle no rule for its other types. So are
+  `FREQUENCY`, `HSTACK`, `VSTACK`, `TOCOL` and `TOROW` given a union: each captured row holds only
+  the result's first cell (1), which settles no rule for the rest.
 - `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and
   `info_family`, every row matched on both platforms). Excel shows `@` before a reference to more than one cell or an
   array constant where one value is taken: the whole formula, an operator's operand, and an argument of a value
@@ -446,8 +449,8 @@ not). An empty argument is `#N/A`.
   ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1, §8.2):
   a relative tolerance of 1E-9, declared per function, since Excel's Newton iterates rest on its
   own NPV, whose last bits are not reproduced, and Excel guarantees its result only to its
-  documented stopping tolerance. Of the 402 rows of `iterative`, 370 match, exactly or within a
-  tolerance, and 32 are listed, all among its 352 rows of `IRR`, `XIRR` and `RATE` (the other 50
+  documented stopping tolerance. Of the 402 rows of `iterative`, 371 match, exactly or within a
+  tolerance, and 31 are listed, all among its 352 rows of `IRR`, `XIRR` and `RATE` (the other 50
   are `NPV` and `MIRR`), none of them `RATE`'s: from some guesses Excel's `IRR` reaches another
   root, a rate where the package gives `#NUM!`, or the reverse; three `IRR` results at a rate of 0
   differ by less than 1E-14, where a relative tolerance cannot apply; and one is `XIRR`'s (below). Capture

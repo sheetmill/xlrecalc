@@ -6921,6 +6921,41 @@ def euroconvert_family() -> list[Case]:
     return cases
 
 
+_UNION = "($AA$1:$AA$2,$AA$4)"
+"""Two areas of one column, of different sizes: the union every case of ``union_args`` gives."""
+_UNION_SKIP = frozenset({"_XLFN.LAMBDA", "_XLFN.LET", "_XLFN.ANCHORARRAY", "_XLFN.SINGLE"})
+
+
+def union_args() -> list[Case]:
+    """From the registry: a union given where each function takes a reference or an array."""
+    from xlrecalc._functions import SPECS
+
+    cases = []
+    for key, spec in sorted(SPECS.items()):
+        if (
+            key in _EMPTY_SKIP
+            or key in _UNION_SKIP
+            or key in _EMPTY_EXPLICIT
+            or key in _EMPTY_REPEATING
+            or not spec.kinds
+        ):
+            continue
+        name = key
+        for upper, lower in (("_XLFN.", "_xlfn."), ("_XLWS.", "_xlws.")):
+            if name.startswith(upper) or name.startswith("_xlfn." + upper):
+                name = name.replace(upper, lower, 1)
+        count = len(spec.kinds)
+        full = [_EMPTY_VALUE[spec.kinds[i]] for i in range(count)]
+        valid = _EMPTY_VALID.get(key, ())
+        full[: len(valid)] = valid[:count]
+        for i, kind in enumerate(spec.kinds):
+            if kind not in ("raw", "array", "matrix"):
+                continue
+            args = [*full[:i], _UNION, *full[i + 1 :]]
+            cases.append(Case(key.lower().replace("_xlfn.", ""), f"{name}({','.join(args)})"))
+    return list(dict.fromkeys(cases))
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -6997,4 +7032,5 @@ SUITES = {
     "regex_limit": Suite(regex_limit),
     "info_types": Suite(info_types),
     "euroconvert_family": Suite(euroconvert_family),
+    "union_args": Suite(union_args, fixed=_EMPTY_TABLE),
 }

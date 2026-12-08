@@ -101,7 +101,6 @@ _ITER_OUTCOME_CASES = (
     72,
     73,
     74,
-    123,
     128,
     186,
     192,
@@ -182,8 +181,13 @@ _REGEX_LIMIT_CASES = (4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 
                       27, 28, 29, 30, 31, 32, 34, 35, 40, 41, 42, 44, 45, 46, 69, 70, 71, 72, 73,
                       75, 76, 79, 80, 82, 83, 84, 85, 86, 87, 88)  # fmt: skip
 _UNION_CELL = (
-    "CELL given a union is not computed, and the cell is reported: one captured row "
-    "($X$1,$Z$1:$Z$3 for (X1:X3,Z1:Z3)) settles no rule for its text"
+    "CELL given a union is not computed, and the cell is reported: two captured rows "
+    "($X$1,$Z$1:$Z$3, the address of (X1:X3,Z1:Z3); 1, the row of ($AA$1:$AA$2,$AA$4)) settle no "
+    "rule for its other types"
+)
+_UNION_ARRAY = (
+    "FREQUENCY, HSTACK, VSTACK, TOCOL and TOROW given a union are not computed, and the cell is "
+    "reported: each row holds only the first cell of the result, which settles no rule for the rest"
 )
 _LAMBDA_ERROR_TYPE = (
     "ERROR.TYPE of a LAMBDA left uncalled: Excel gives #N/A, as for a value that is not an error, "
@@ -658,6 +662,8 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
         for case in (3783, 3785, 3787, 3789, 3791, 3793, 3795, 3797, 3803, 3805, 3807, 3809)
     },
     ("unions", 66): _UNION_CELL,
+    ("union_args", 8): _UNION_CELL,
+    **{("union_args", case): _UNION_ARRAY for case in (61, 62, 195, 243, 246, 254)},
     **{
         ("regex_family", case): _REGEX_REPORTED
         for case in (51, 52, 65, 66, 77, 78, 79, 80, 89, 90, 91, 92, 93, 94)
@@ -1012,6 +1018,7 @@ SUITES = [
     "bahttext_family",
     "regex_limit",
     "info_types",
+    "union_args",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.
