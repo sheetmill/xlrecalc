@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `xlrecalc.pivot.compute(..., fields=, pages=, row_grand_totals=True, column_grand_totals=True, regional_settings=)`
+  and `xlrecalc.pivot.Field(subtotals=True, subtotal_top=True, form="compact", sort="manual", grouping=None)`:
+  subtotals at the bottom or off, grand totals off, outline and tabular form, fields sorted ascending or descending,
+  page fields showing all items or one, hidden items (`Item.hidden`; a refresh hides a filtered field's new items),
+  and data fields summarized by `average`, `max` and `min`. A `subtotal` line holds a parent's totals; a row
+  parent's line without them is `item`; column lines leave the values field out. Checked against xlio's pivot
+  captures, every case on both platforms (70: `tests/captures/xlio_pivot_lines.json`, written by
+  `tools/pivot_lines_fixture.py`). `Grouping` and `GroupResult` are declared; a grouped field raises
+  `UnsupportedError` until its rules are built.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked

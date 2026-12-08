@@ -1,13 +1,14 @@
 """A pivot table's items, lines and values when Excel refreshes it: the core subset's computation.
 
-The core subset: one source range in the workbook, row and column fields, sum and count, compact
-layout, no grouping, no filters, items in their manual order. ``compute`` takes the source as
-columns of typed values and the pivot's current items, and returns what a refresh gives: each
-axis field's items, the cache's shared items, the row and column lines and every value. Numbers
-and orders only: the parts and the cells are the caller's (xlio writes them).
+The subset: one source range in the workbook, row, column and page fields, sum, count, average,
+max and min, compact, outline or tabular form, subtotals at the top, at the bottom or off, grand
+totals on or off, items hidden, sorted by value or in their manual order. ``compute`` takes the
+source as columns of typed values and the pivot's current items, and returns what a refresh
+gives: each axis field's items, the cache's shared items, the row and column lines and every
+value. Numbers and orders only: the parts and the cells are the caller's (xlio writes them).
 
-The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike) and
-capture ``pivot_values``:
+The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike),
+capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_lines.json``):
 
 - **Item identity.** Values are one item when they are of one type and, for text, equal letter by
   letter after each letter's simple upper case (``a``/``A``, ``i``/``I`` and the dotless i, the
@@ -23,9 +24,17 @@ capture ``pivot_values``:
   sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case
   ignored, empty text first; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items
   equal there in first-seen order. Its shared items are in first-seen order.
-- **Lines.** In each axis, the fields' items in item order, missing ones left out; a parent's
-  line before its children's lines in the rows (compact layout) and after them in the columns;
-  a combination no record has is no line; a grand total last.
+- **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
+  combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows
+  at the top of its group in compact and outline form, below it when its subtotals are at the
+  bottom or the form is tabular; in the columns after its group. A row parent whose totals are
+  not at the top has a line of its own all the same, of kind ``item`` with empty cells (none in
+  tabular form); with its subtotals off a column parent has no line. A grand total last, unless
+  turned off (row grand totals on a row axis, column grand totals on a column axis with fields).
+  Column lines leave the values field out: ``values`` holds each data field's.
+- **Filters.** A hidden item's records, and those of a page field's items but the one chosen,
+  are left out of every line and total. A refresh keeps an item hidden, and hides a field's new
+  items when it has a hidden one (Excel's manual filter, which does not take new items).
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -36,9 +45,14 @@ capture ``pivot_values``:
   error is the first error in record order. With column fields that last rule rests on one
   case (``PivotResult.unverified``).
 
-A grouped field, a sorted field (``sortType``), a calculated field or a function other than sum
-and count is outside the subset, and so raises ``UnsupportedError``; it is the caller's to check
-those in the definition.
+- **Average, max, min.** A value of its records' numbers, a total too (not of the values below
+  it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
+  and min 0 (not captured).
+- **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
+  items in their place.
+
+A calculated field, a hand-made group or another function raises ``UnsupportedError`` or is
+outside what ``compute`` is told; it is the caller's to check those in the definition.
 """
 
 from __future__ import annotations
@@ -49,13 +63,14 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal
 
+from xlrecalc import _pivot_groups as _grouping
 from xlrecalc._ordering import sort_key
 from xlrecalc._values import ErrorValue
 
 if TYPE_CHECKING:
     import xlformat
 
-__all__ = ["Item", "Line", "PivotResult", "compute"]
+__all__ = ["Field", "GroupResult", "Grouping", "Item", "Line", "PivotResult", "compute"]
 
 Value = float | str | bool | ErrorValue | dt.datetime | None
 """A source cell's value as ``compute`` takes it: ``None`` for a blank, ``datetime`` for a date."""
@@ -63,14 +78,81 @@ Value = float | str | bool | ErrorValue | dt.datetime | None
 
 @dataclass(frozen=True, slots=True)
 class Item:
-    """An axis field's item: its value, whether no record has it now, its shared item's index.
+    """An axis field's item: its value, whether it is missing, its shared item, whether hidden.
 
-    ``value`` is the shared item it stands for, resolved.
+    ``missing``: no record has it now; ``shared``: its shared item's index.
+
+    ``value`` is the shared item it stands for, resolved (a grouped field's: its group's text).
+    A hidden item's records are left out of every line and total; a refresh keeps it hidden.
     """
 
     value: Value
     missing: bool = False
     shared: int = 0
+    hidden: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Grouping:
+    """How a field groups the values of a source column (``fieldGroup``, ``rangePr``).
+
+    Attributes:
+        base: The source column grouped. A field named so is that column grouped; a field of
+            another name is a period Excel adds beside it (``Quarters``, ``Years``).
+        by: ``"range"`` for numbers in steps; ``"seconds"``, ``"minutes"``, ``"hours"``,
+            ``"days"``, ``"months"``, ``"quarters"`` or ``"years"`` for dates.
+        start: The first group's start (``startNum``, ``startDate``); ``None``: the smallest
+            value (``autoStart``).
+        end: The last group's end (``endNum``, ``endDate``); ``None``: the largest value, a
+            date's as the cache's ``maxDate`` (``autoEnd``).
+        interval: The step of a range, or of days (``groupInterval``); ``None``: 1.
+    """
+
+    base: str
+    by: Literal["range", "seconds", "minutes", "hours", "days", "months", "quarters", "years"]
+    start: float | dt.datetime | None = None
+    end: float | dt.datetime | None = None
+    interval: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    """An axis field's settings.
+
+    Attributes:
+        subtotals: Its automatic subtotals are shown (``defaultSubtotal``).
+        subtotal_top: A row field's subtotals are at the top of its groups (``subtotalTop``), in
+            compact or outline form.
+        form: ``"compact"``, ``"outline"`` or ``"tabular"`` (Excel's layout names): in tabular
+            form a row parent has no line of its own, and its subtotals are below its group.
+        sort: ``"manual"`` keeps the items' order; ``"ascending"`` and ``"descending"`` sort
+            them by value (``sortType``), as a build orders them, or the reverse.
+        grouping: How the field groups a source column, or ``None``.
+    """
+
+    subtotals: bool = True
+    subtotal_top: bool = True
+    form: Literal["compact", "outline", "tabular"] = "compact"
+    sort: Literal["manual", "ascending", "descending"] = "manual"
+    grouping: Grouping | None = None
+
+
+_DEFAULT = Field()
+
+
+@dataclass(frozen=True, slots=True)
+class GroupResult:
+    """A grouped field's groups (``groupItems``) and bounds, as a refresh or a build gives them.
+
+    Attributes:
+        items: Every group's text in the groups' order, ``<`` and ``>`` first and last.
+        start: The first group's start, given or computed (``startNum``, ``startDate``).
+        end: The last group's end, given or computed (``endNum``, ``endDate``).
+    """
+
+    items: tuple[str, ...]
+    start: float | dt.datetime
+    end: float | dt.datetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,6 +178,7 @@ class PivotResult:
         column_lines: The columns, left to right; one grand line without column fields.
         values: ``(row line, column line, data field)`` to its value, ``None`` for an empty cell.
         unverified: The keys of ``values`` whose rule rests on a single case.
+        groups: Each grouped field's groups and bounds.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -104,6 +187,7 @@ class PivotResult:
     column_lines: tuple[Line, ...]
     values: Mapping[tuple[int, int, int], Value]
     unverified: frozenset[tuple[int, int, int]] = field(default_factory=frozenset)
+    groups: Mapping[str, GroupResult] = field(default_factory=dict)
 
 
 def identity(value: Value) -> tuple[Any, ...]:
@@ -137,6 +221,11 @@ def compute(
     date1904: bool = False,
     order: Literal["refresh", "build"] = "refresh",
     platform: str | xlformat.Platform | None = None,
+    fields: Mapping[str, Field] | None = None,
+    pages: Mapping[str, int | None] | None = None,
+    row_grand_totals: bool = True,
+    column_grand_totals: bool = True,
+    regional_settings: xlformat.RegionalSettings | None = None,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -145,7 +234,8 @@ def compute(
             the records, top to bottom.
         rows: The row fields, outermost first.
         columns: The column fields, outermost first.
-        values: The data fields: ``(field, "sum" or "count")``, in their order.
+        values: The data fields: ``(field, function)``, the function ``"sum"``, ``"count"``,
+            ``"average"``, ``"max"`` or ``"min"``, in their order.
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
             come in first-seen order.
@@ -154,44 +244,89 @@ def compute(
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
             ``shared_items``.
-        platform: The platform whose order of text a build sorts by (``sort_key``); ``None``
-            for the default.
+        platform: The platform whose order of text a build or a sorted field sorts by
+            (``sort_key``); ``None`` for the default.
+        fields: Each axis field's settings (:class:`Field`); a field left out has the defaults.
+        pages: The page fields, each to the position of the item it shows in its ``items``,
+            or ``None`` for all of them. A page field has items and shared items as an axis
+            field does.
+        row_grand_totals: The rows end with a grand total (``rowGrandTotals``).
+        column_grand_totals: The columns end with a grand total (``colGrandTotals``), where
+            there are column fields.
+        regional_settings: The settings whose short date a date group's text shows (``<``,
+            ``>``, day steps); ``None`` for the platform's en-US preset.
 
     Raises:
-        UnsupportedError: A function other than sum and count.
+        UnsupportedError: A function other than those above.
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, or a build given ``items`` or ``shared_items``.
     """
     from xlrecalc._evaluate import UnsupportedError
+    from xlrecalc._platform import resolve
 
+    platform_name, regional = resolve(platform, regional_settings)
+    settings = dict(fields or {})
+    page_fields = dict(pages or {})
+    groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
+    axes = (*rows, *columns, *page_fields)
     n = None
-    for name in (*rows, *columns, *(f for f, _ in values)):
-        if name not in source:
+    for name in (*axes, *(f for f, _ in values)):
+        read = source.get(groupings[name].base if name in groupings else name)
+        if read is None:
             raise ValueError(f"no source column named {name!r}")
         if n is None:
-            n = len(source[name])
-        elif len(source[name]) != n:
+            n = len(read)
+        elif len(read) != n:
             raise ValueError("the source's columns differ in length")
     if order not in ("refresh", "build"):
         raise ValueError(f"order is 'refresh' or 'build', not {order!r}")
     if order == "build" and (items or shared_items):
         raise ValueError("a build takes neither items nor shared_items")
+    if groupings:
+        raise UnsupportedError("a pivot's grouped field")
     for _, function in values:
-        if function not in ("sum", "count"):
+        if function not in _FUNCTIONS:
             raise UnsupportedError(f"a pivot's data field summarized by {function}")
     records = n or 0
     new_items: dict[str, tuple[Item, ...]] = {}
     new_shared: dict[str, tuple[Value, ...]] = {}
+    groups: dict[str, GroupResult] = {}
     positions: dict[str, list[int]] = {}  # per field, each record's item position
-    for name in (*rows, *columns):
+    for name in axes:
         old = list((items or {}).get(name, ()))
         old_shared = list((shared_items or {}).get(name, ()))
+        field = settings.get(name, _DEFAULT)
+        keys_of: Sequence[Value] = source.get(name, ())
+        grouped = None
+        if field.grouping is not None:
+            grouped = _grouping.groups(
+                field.grouping, source[field.grouping.base], date1904, regional
+            )
+            groups[name] = grouped.result
+            keys_of = grouped.column
+        sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
         new_items[name], new_shared[name], positions[name] = _field(
-            source[name], old, old_shared, platform if order == "build" else _REFRESH
+            keys_of, old, old_shared, platform_name, sort, grouped
         )
+    keep = [
+        i
+        for i in range(records)
+        if all(not new_items[name][positions[name][i]].hidden for name in axes)
+        and all(k is None or positions[name][i] == k for name, k in page_fields.items())
+    ]
+    row_axis = _axis(
+        rows, settings, positions, new_items, keep, rows=True, grand=row_grand_totals or not rows
+    )
+    col_axis = _axis(
+        columns,
+        settings,
+        positions,
+        new_items,
+        keep,
+        rows=False,
+        grand=column_grand_totals or not columns,
+    )
     has_sum = any(f == "sum" for _, f in values)
-    row_axis = _axis(rows, positions, new_items, records, first=True)
-    col_axis = _axis(columns, positions, new_items, records, first=False)
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
     for d, (name, function) in enumerate(values):
@@ -209,23 +344,26 @@ def compute(
             got = cache.get((r, c), _UNSET)
             if got is not _UNSET:
                 return got  # type: ignore[return-value]
-            subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
-            if not subset:
+            if row_axis.empty[r] or col_axis.empty[c]:
                 result: Value = None
-            elif row_axis.leaf(r) and col_axis.leaf(c):
-                result = _cell(column, subset, function, date1904)
             else:
-                error = _first_error(column, subset)
-                if error is not None and (function == "sum" or has_sum):
-                    result = error
-                    if function == "count" and columns:
-                        unverified.add((r, c, d))
-                elif function == "count":
-                    result = _count(column, subset)
-                elif not row_axis.leaf(r):
-                    result = _add([value(k, c) for k in row_axis.children[r]], function)
+                subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+                if not subset:
+                    result = None
+                elif (row_axis.leaf(r) and col_axis.leaf(c)) or function not in ("sum", "count"):
+                    result = _cell(column, subset, function, date1904)
                 else:
-                    result = _add([value(r, k) for k in col_axis.children[c]], function)
+                    error = _first_error(column, subset)
+                    if error is not None and (function == "sum" or has_sum):
+                        result = error
+                        if function == "count" and columns:
+                            unverified.add((r, c, d))
+                    elif function == "count":
+                        result = _count(column, subset)
+                    elif not row_axis.leaf(r):
+                        result = _add([value(k, c) for k in row_axis.children[r]], function)
+                    else:
+                        result = _add([value(r, k) for k in col_axis.children[c]], function)
             cache[(r, c)] = result
             return result
 
@@ -239,18 +377,17 @@ def compute(
         tuple(col_axis.lines),
         out,
         frozenset(unverified),
+        groups,
     )
 
 
 _UNSET = object()
-
-
-_REFRESH = object()
+_FUNCTIONS = frozenset({"sum", "count", "average", "max", "min"})
 _RANK = {"number": 0, "text": 1, "bool": 2, "error": 3, "date": 4, "blank": 5}
 
 
 def _build_key(value: Value, platform: Any) -> tuple[Any, ...]:
-    """Where a build puts an item (module docstring)."""
+    """Where a build or an ascending sort puts an item (module docstring)."""
     kind = identity(value)[0]
     if kind == "blank":
         return (_RANK[kind],)
@@ -260,16 +397,30 @@ def _build_key(value: Value, platform: Any) -> tuple[Any, ...]:
 
 
 def _field(
-    column: Sequence[Value], old: list[Item], old_shared: list[Value], platform: Any = _REFRESH
+    column: Sequence[Value],
+    old: list[Item],
+    old_shared: list[Value],
+    platform: Any,
+    sort: str | None,
+    grouped: Any = None,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
-    With ``platform`` (a build), the items are sorted by ``_build_key``.
+    With ``sort`` (``"ascending"``, a build's order, or ``"descending"``) the items are sorted;
+    a grouped field's come in its groups' order (:mod:`xlrecalc._pivot_groups`).
     """
     first: dict[tuple[Any, ...], Value] = {}
     for v in column:
         first.setdefault(identity(v), v)
-    shared: list[Value] = list(first.values())
+    if grouped is not None:
+        shared = list(grouped.items)
+        index = {identity(v): k for k, v in enumerate(shared)}
+        holding = [v for v in shared if identity(v) in first]
+        ordered = grouped.order([item.value for item in old], holding)
+        made = [Item(v, False, index[identity(v)], _was_hidden(old, v)) for v in ordered]
+        at = {identity(item.value): k for k, item in enumerate(made)}
+        return tuple(made), tuple(shared), [at[identity(v)] for v in column]
+    shared = list(first.values())
     seen = set(first)
     for v in old_shared:
         key = identity(v)
@@ -278,7 +429,7 @@ def _field(
             shared.append(v)
     index = {identity(v): k for k, v in enumerate(shared)}
     keys: list[tuple[Any, ...]] = []
-    out: list[Item] = []
+    out = []
     for item in old:
         key = identity(item.value)
         if key in keys:
@@ -290,18 +441,27 @@ def _field(
                 first[key] if present else shared[index[key]] if key in index else item.value,
                 not present,
                 index.get(key, 0),
+                item.hidden,
             )
         )
+    filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
     for key, v in first.items():
         if key not in keys:
             keys.append(key)
-            out.append(Item(v, False, index[key]))
-    if platform is not _REFRESH:
+            out.append(Item(v, False, index[key], filtered))
+    if sort is not None:
         ranked = sorted(range(len(out)), key=lambda k: _build_key(out[k].value, platform))
+        if sort == "descending":
+            ranked.reverse()
         out = [out[k] for k in ranked]
         keys = [keys[k] for k in ranked]
     where = {key: k for k, key in enumerate(keys)}
     return tuple(out), tuple(shared), [where[identity(v)] for v in column]
+
+
+def _was_hidden(old: list[Item], value: Value) -> bool:
+    key = identity(value)
+    return any(item.hidden for item in old if identity(item.value) == key)
 
 
 @dataclass
@@ -310,61 +470,83 @@ class _Axis:
     records: list[list[int]]  # per line, its records in record order
     sets: list[frozenset[int]]
     children: list[list[int]]  # per line, the lines its total adds, in display order
+    empty: list[bool]  # per line, a parent's line without totals: its cells empty
     fields: int
 
     def leaf(self, k: int) -> bool:
-        return self.fields == 0 or self.lines[k].kind == "item"
+        line = self.lines[k]
+        return self.fields == 0 or (line.kind == "item" and len(line.members) == self.fields)
 
 
 def _axis(
     fields: Sequence[str],
+    settings: Mapping[str, Field],
     positions: Mapping[str, list[int]],
     items: Mapping[str, tuple[Item, ...]],
-    records: int,
+    keep: list[int],
     *,
-    first: bool,
+    rows: bool,
+    grand: bool,
 ) -> _Axis:
-    """An axis's lines: parents before their children in the rows (``first``), after in columns."""
-    everything = list(range(records))
+    """An axis's lines (module docstring).
+
+    A parent's totals are above its children in the rows (compact or outline form, subtotals at
+    the top), below them otherwise; none where its subtotals are off, where a row parent keeps a
+    line of its own without totals (not in tabular form) and a column parent none.
+    """
     if not fields:
-        return _Axis([Line((), "grand")], [everything], [frozenset(everything)], [[]], 0)
+        return _Axis([Line((), "grand")], [keep], [frozenset(keep)], [[]], [False], 0)
     lines: list[Line] = []
     recs: list[list[int]] = []
     children: list[list[int]] = []
+    empty: list[bool] = []
 
-    def add(line: Line, subset: list[int], kids: list[int]) -> int:
+    def add(line: Line, subset: list[int], kids: list[int], blank: bool = False) -> int:
         lines.append(line)
         recs.append(subset)
         children.append(kids)
+        empty.append(blank)
         return len(lines) - 1
 
     def build(level: int, prefix: tuple[int, ...], subset: list[int]) -> list[int]:
-        """The lines under ``prefix`` at ``level``, in display order; their indexes."""
+        """The lines under ``prefix`` at ``level``, in display order.
+
+        Returns the indexes of those whose values a total above them adds.
+        """
         name = fields[level]
+        field = settings.get(name, _DEFAULT)
         by_item: dict[int, list[int]] = {}
         for i in subset:
             by_item.setdefault(positions[name][i], []).append(i)
         mine: list[int] = []
         for k, item in enumerate(items[name]):
-            if item.missing or k not in by_item:
+            if item.missing or item.hidden or k not in by_item:
                 continue
             members = (*prefix, k)
             if level + 1 == len(fields):
                 mine.append(add(Line(members, "item"), by_item[k], []))
-            elif first:  # rows: the parent's line first
-                at = add(Line(members, "subtotal"), by_item[k], [])
-                children[at] = build(level + 1, members, by_item[k])
+                continue
+            totals = field.subtotals
+            top = rows and totals and field.subtotal_top and field.form != "tabular"
+            own = rows and field.form != "tabular"  # the parent's own line
+            at = None
+            if own:
+                at = add(Line(members, "subtotal" if top else "item"), by_item[k], [], not top)
+            kids = build(level + 1, members, by_item[k])
+            if top:
+                assert at is not None
+                children[at] = kids
                 mine.append(at)
-            else:  # columns: the parent's total after its children
-                kids = build(level + 1, members, by_item[k])
+            elif totals:
                 mine.append(add(Line(members, "subtotal"), by_item[k], kids))
+            else:
+                mine.extend(kids)
         return mine
 
-    top = build(0, (), everything)
-    lines.append(Line((), "grand"))
-    recs.append(everything)
-    children.append(top)
-    return _Axis(lines, recs, [frozenset(r) for r in recs], children, len(fields))
+    top = build(0, (), keep)
+    if grand:
+        add(Line((), "grand"), keep, top)
+    return _Axis(lines, recs, [frozenset(r) for r in recs], children, empty, len(fields))
 
 
 def _number(v: Value, date1904: bool) -> float | None:
@@ -389,7 +571,7 @@ def _first_error(column: Sequence[Value], subset: list[int]) -> ErrorValue | Non
 
 
 def _cell(column: Sequence[Value], subset: list[int], function: str, date1904: bool) -> Value:
-    """A cell of one row item and one column item: its records' sum or count."""
+    """A value of its records: their sum, count, average, max or min."""
     error = _first_error(column, subset)
     if function == "count":
         return _count(column, subset)
@@ -397,7 +579,14 @@ def _cell(column: Sequence[Value], subset: list[int], function: str, date1904: b
         return error
     if all(column[i] is None for i in subset):
         return None
-    return _snapped_sum(x for i in subset if (x := _number(column[i], date1904)) is not None)
+    numbers = [x for i in subset if (x := _number(column[i], date1904)) is not None]
+    if function == "sum":
+        return _snapped_sum(numbers)
+    if function == "average":
+        return _snapped_sum(numbers) / len(numbers) if numbers else ErrorValue.DIV0
+    if not numbers:
+        return 0.0
+    return max(numbers) if function == "max" else min(numbers)
 
 
 def _count(column: Sequence[Value], subset: list[int]) -> Value:
