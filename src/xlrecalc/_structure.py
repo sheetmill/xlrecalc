@@ -184,6 +184,8 @@ def refusal(
     """
     if edit.kind in TABLE_EDITS:
         return _table_refusal(edit, tables, workbook, table_names)
+    if edit.kind == "sort":
+        return _sort_refusal(edit, sheet_xml)
     if edit.kind in ("copy", "move"):
         return _paste_refusal(edit, sheet_xml, destination) or _paste_gap(
             edit, sheet_xml, tables, destination, destination_tables, threaded_comments, drawing
@@ -405,6 +407,8 @@ def edit_sheet(
     """
     if edit.kind == "copy_sheet" and _same(sheet, edit.name):
         return _sheet_copy(xml_bytes, edit)
+    if edit.kind == "sort":
+        return _sorted_sheet(xml_bytes, edit) if edited else xml_bytes
     xml = xml_bytes.decode("utf-8")
     before = xml
     paste = edit.kind in ("copy", "move") and (
@@ -2085,6 +2089,73 @@ def _pasted_cell(
         new_f = f"<f{f_attrs}>{_escape(text)}</f>" if text else f"<f{f_attrs}/>"
         body = body[: f.start()] + new_f + body[f.end() :]
     return f"<c{attrs}>{body}</c>"
+
+
+def _sort_refusal(edit: Edit, sheet_xml: bytes) -> tuple[str, str] | None:
+    """A merge meeting the box, which Excel refuses, or an array formula in it."""
+    assert edit.box is not None
+    xml = sheet_xml.decode("utf-8")
+    for ref in re.findall(r'<mergeCell\b[^>]*?\bref="([^"]+)"', xml):
+        if _meets(_area_box(ref), edit.box):
+            return "sort.merged", f"the merge {ref} meets the sorted cells"
+    for r, c, _attrs, body in _block_cells(xml, edit.box):
+        f = _F.search(body) if body != "\0" else None
+        if f is not None and _attr(f.group(1), "t") == "array":
+            return "sort.array", f"the array formula at {_letters(c)}{r} is in the sorted cells"
+    return None
+
+
+def _sorted_sheet(xml_bytes: bytes, edit: Edit) -> bytes:
+    """The sorted sheet: each cell of the box on its new line, its formula re-anchored.
+
+    A shared formula the box touches is written plainly first, in every cell of its group, so
+    that no cell's text rests on a master that moved (capture ``sort_order``).
+    """
+    assert edit.box is not None
+    box, across = edit.box, edit.across
+    first = box[1] if across else box[0]
+    landing = {old: new for new, old in enumerate(edit.order)}
+    xml = xml_bytes.decode("utf-8")
+    groups = _shared_groups(xml)
+    touched = {si for si, g in groups.items() if any(inside(box, r, c) for r, c in g.members)}
+    texts: dict[tuple[int, int], str] = {}
+    for si in touched:
+        g = groups[si]
+        for r, c in g.members:
+            texts[(r, c)] = translate(g.text, g.master[0] - 1, g.master[1] - 1, r - 1, c - 1)
+
+    def plain(r: int, c: int, attrs: str, body: str) -> str:
+        """A cell's body with a shared formula of a touched group written as its own."""
+        f = _F.search(body)
+        if f is None or (r, c) not in texts:
+            return body
+        f_attrs = _set_attr(_set_attr(_set_attr(f.group(1), "t", None), "si", None), "ref", None)
+        new_f = f"<f{f_attrs}>{_escape(texts[(r, c)])}</f>"
+        return body[: f.start()] + new_f + body[f.end() :]
+
+    if texts:  # the group's cells outside the box, written plainly where they are
+
+        def outside(m: re.Match[str]) -> str:
+            r, c = _pos(_attr(m.group(1), "r") or "A1")
+            if (r, c) not in texts or inside(box, r, c) or m.group(3) is None:
+                return m.group(0)
+            return f"<c{m.group(1)}>{plain(r, c, m.group(1), m.group(3))}</c>"
+
+        xml = _CELLS.sub(outside, xml)
+    placed = []
+    for r, c, attrs, body in _block_cells(xml, box):
+        line = (c if across else r) - first
+        dr, dc = (0, landing[line] - line) if across else (landing[line] - line, 0)
+        if body != "\0":
+            body = plain(r, c, attrs, body)
+        placed.append((r + dr, c + dc, _pasted_cell(r, c, attrs, body, _COPY, dr, dc, {})))
+    xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
+    xml = _add_cells(xml, placed)
+    return _regather(xml).encode("utf-8")
+
+
+_COPY = Edit("copy", "")
+"""What :func:`_pasted_cell` re-anchors a sorted cell's formula as: a copy."""
 
 
 def _shifted(box: tuple[int, int, int, int], dr: int, dc: int) -> tuple[int, int, int, int]:

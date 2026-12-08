@@ -1,13 +1,13 @@
 """Structural edits as Excel makes them, on a workbook's parts: bytes in, bytes out.
 
 Inserting or deleting rows or columns, copying or moving a range, renaming, deleting or copying a
-sheet, converting a table to a range, renaming a table or a table's column: a program that writes a
-workbook's parts itself asks this module for each part's new bytes. Nothing here opens, reads or
-writes a package; each function takes a part's XML as stored (UTF-8 bytes) and returns its new XML,
-keeping byte for byte the text the edit does not change. References move as Excel moves them,
-captured from Excel for Mac and Excel for Windows (captures ``structure_edits``,
+sheet, converting a table to a range, renaming a table or a table's column, sorting a range: a
+program that writes a workbook's parts itself asks this module for each part's new bytes. Nothing
+here opens, reads or writes a package; each function takes a part's XML as stored (UTF-8 bytes) and
+returns its new XML, keeping byte for byte the text the edit does not change. References move as
+Excel moves them, captured from Excel for Mac and Excel for Windows (captures ``structure_edits``,
 ``structure_objects``, ``structure_more``, ``structure_places``, ``structure_formats``,
-``structure_copy``, ``structure_paste``, ``structure_table_names``).
+``structure_copy``, ``structure_paste``, ``structure_table_names``, ``sort_order``).
 
 An edit is made by its constructors (:meth:`Edit.insert_rows` and its siblings) and applied part
 by part, in this order:
@@ -113,7 +113,7 @@ class Edit:
             "an Edit is made by its constructors: Edit.insert_rows, Edit.delete_rows, "
             "Edit.insert_columns, Edit.delete_columns, Edit.copy_range, Edit.move_range, "
             "Edit.rename_sheet, Edit.delete_sheet, Edit.copy_sheet, Edit.convert_to_range, "
-            "Edit.rename_table, Edit.rename_table_column"
+            "Edit.rename_table, Edit.rename_table_column, Edit.sort"
         )
 
     @classmethod
@@ -146,6 +146,9 @@ class Edit:
             return f"Edit.convert_to_range({e.sheet!r}, {e.table!r})"
         if e.kind == "rename_table":
             return f"Edit.rename_table({e.sheet!r}, {e.table!r}, {e.name!r})"
+        if e.kind == "sort":
+            across = ", by_columns=True" if e.across else ""
+            return f"Edit.sort({e.sheet!r}, {e.box!r}, {list(e.order)!r}{across})"
         if e.kind == "rename_column":
             return f"Edit.rename_table_column({e.sheet!r}, {e.table!r}, {e.column!r}, {e.name!r})"
         if e.kind in ("copy", "move"):
@@ -395,6 +398,44 @@ class Edit:
         return cls._of(_mover.Edit("rename_column", sheet, table=table, column=column, name=new))
 
     @classmethod
+    def sort(
+        cls,
+        sheet: str,
+        box: tuple[int, int, int, int],
+        order: Sequence[int],
+        *,
+        by_columns: bool = False,
+    ) -> Edit:
+        """The rows of ``box`` on ``sheet`` rearranged, as Excel's Data > Sort leaves them.
+
+        ``box`` is (first row, first column, last row, last column); ``order[i]`` (from 0) is the
+        row of the box, counted from its first, that lands at its row ``i``: the order a caller
+        works out with :func:`xlrecalc.sort_key`. With ``by_columns`` the box's columns are
+        rearranged instead (a sort left to right). Each cell goes with its line, its formula
+        re-anchored as a copy re-anchors it: a reference with a relative row follows the line
+        (``=A4`` moved from row 3 to row 1 reads ``A2``), an absolute one stays; formulas outside
+        the box, references into it from anywhere and defined names do not change (capture
+        ``sort_order``, Excel for Mac and Excel for Windows alike). Only the cells move: notes,
+        hyperlinks, conditional formats and validations stay where they are.
+        :func:`refusal` refuses a box holding part of a merge (``sort.merged``) or an array
+        formula (``sort.array``), which Excel refuses or does not sort.
+
+        Raises:
+            ValueError: ``box`` outside the sheet, or ``order`` not a rearrangement of its lines.
+        """
+        _name(sheet)
+        r1, c1, r2, c2 = box
+        if not all(map(_whole, box)) or not (1 <= r1 <= r2 <= MAX_ROW and 1 <= c1 <= c2 <= MAX_COL):
+            raise ValueError(f"box {box!r}: not first row, first column, last row, last column")
+        lines = (c2 - c1 if by_columns else r2 - r1) + 1
+        made = tuple(order)
+        if not all(map(_whole, made)) or sorted(made) != list(range(lines)):
+            raise ValueError(f"order: not a rearrangement of 0 to {lines - 1}")
+        return cls._of(
+            _mover.Edit("sort", sheet, box=(r1, c1, r2, c2), order=made, across=bool(by_columns))
+        )
+
+    @classmethod
     def _lines(
         cls,
         sheet: str,
@@ -484,6 +525,10 @@ class Refusal:
     (:meth:`Edit.rename_table_column`) is refused with ``table.column_taken`` (another column's
     name, ignoring case: Excel renames that column ``Name2``) or ``table.column_empty`` (Excel
     names the column ``Column1``).
+
+    A sort (:meth:`Edit.sort`) is refused with ``sort.merged`` (a merge meeting the sorted cells:
+    Excel asks for merges of one size, and this module sorts none) or ``sort.array`` (an array
+    formula among them).
     """
 
     code: str
@@ -656,6 +701,8 @@ def move(
         at = (int(found[2]), column)
         if not (1 <= at[0] <= MAX_ROW and 1 <= column <= MAX_COL):
             raise ValueError(f"not a cell of the grid: {cell!r}")
+    if edit._edit.kind == "sort":  # no reference moves
+        return text
     return _mover.move(text, edit._edit, host=host, legacy=legacy, in_name=in_name, cell=at)
 
 
@@ -738,6 +785,8 @@ def edit_workbook(xml: bytes, edit: Edit, /, *, relationship: str | None = None)
     reference with the sheet at an end becomes ``#REF!`` there, one with the sheet inside its
     span is kept (capture ``structure_copy``).
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_workbook(xml, edit._edit, relationship)
 
 
@@ -750,6 +799,8 @@ def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
         deleted columns' table columns removed and inserted ones added. ``None``: the caller drops
         the part, its relationship and the sheet's ``<tablePart>`` for it.
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_table(xml, edit._edit)
 
 
@@ -764,6 +815,8 @@ def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> byt
     it on the source sheet's part, then on the destination's with ``source``, the source's part as
     it was before (an empty comments part where the destination has none).
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_comments(xml, edit._edit, source)
 
 
@@ -792,6 +845,8 @@ def edit_note_shapes(
     :func:`edit_notes`. A shape copied, or moved to another sheet, takes a new id of the block of
     1024 the part declares (``o:idmap``), as Excel numbers each drawing's shapes.
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_vml(
         xml,
         edit._edit,
@@ -809,6 +864,8 @@ def edit_control_properties(xml: bytes, edit: Edit, /, *, sheet: str) -> bytes:
     (capture ``structure_controls``, both platforms). Call it for every sheet's controls,
     whatever the edit.
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_control_properties(xml, edit._edit, sheet)
 
 
@@ -825,6 +882,8 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = 
     ``source``, the part is returned as it is.
     """
     if source is not None:
+        return xml
+    if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
     return _structure.edit_threaded_comments(xml, edit._edit)
 
@@ -885,6 +944,8 @@ def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> by
     up or down; rows for left or right) lie within the shifted ones, as whole rows or columns
     would (capture ``structure_controls``).
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_drawing(xml, edit._edit, sizes=None if sizes is None else sizes._sizes)
 
 
@@ -897,6 +958,8 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     sheet as a multi-level reference (capture ``structure_paste``), and, in a chart left with no
     series that reads cells, moves the series' title and categories into its extensions.
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_chart(xml, edit._edit)
 
 
@@ -906,6 +969,8 @@ def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
     Rows or columns inserted or deleted above or before it move it; an edit through it is
     refused (:func:`refusal`).
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_pivot_table(xml, edit._edit)
 
 
@@ -916,4 +981,6 @@ def edit_pivot_cache(xml: bytes, edit: Edit, /) -> bytes:
     in it, and a deleted sheet's source is left as it is. A source given by a defined name
     follows the name (:func:`edit_workbook`).
     """
+    if edit._edit.kind == "sort":  # only the sorted cells move
+        return xml
     return _structure.edit_pivot_cache(xml, edit._edit)

@@ -399,7 +399,7 @@ COMPARED_ELSEWHERE = {
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "cell_width": "tests/test_cell_width.py, on both platforms",
     "formulatext_names": "tests/test_formulatext_names.py, on both platforms",
-    "sort_order": "tests/test_sort_order.py, on both platforms",
+    "sort_order": "tests/test_sort_order.py and tests/test_structure_sort.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

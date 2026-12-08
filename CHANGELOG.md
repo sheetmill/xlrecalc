@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `structure.Edit.sort(sheet, box, order, *, by_columns=False)`: Data > Sort's rearrangement of a range's rows (or
+  columns), `order[i]` the line landing at `i`, for a caller that works the order out with `sort_key`. Each cell goes
+  with its line, its formula re-anchored as a copy; formulas outside the range, references into it and defined names
+  do not change; a shared formula the range touches is written plainly (capture `sort_order`, both platforms).
+  `refusal` refuses a merge meeting the range (`sort.merged`) and an array formula in it (`sort.array`); the other
+  part editors leave their parts as they are.
 - `sort_key(..., case_sensitive=False, custom_list=None)`: Data > Sort's "case sensitive" (lowercase first, letter by
   letter from the left) and a custom list's order (its items first, without case, the rest after), as Excel for Mac
   and Excel for Windows sort (capture `sort_order`). Its docstring says what a caller does for Data > Sort beyond

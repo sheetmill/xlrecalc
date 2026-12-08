@@ -1866,7 +1866,7 @@ from xlrecalc.structure import Edit
 edit = Edit.insert_rows("Data", 8, count=2)     # also delete_rows, insert_columns, delete_columns,
                                                 # copy_range, move_range, rename_sheet,
                                                 # delete_sheet, copy_sheet, convert_to_range,
-                                                # rename_table, rename_table_column
+                                                # rename_table, rename_table_column, sort
 reason = structure.refusal(edit, sheet_xml, tables)   # a Refusal (code, message) or None
 made, cells = structure.effective_edit(edit, tables)  # the edit as Excel makes it
 new_sheet = structure.edit_sheet(sheet_xml, made, sheet="Data", edited=True, cells=cells)

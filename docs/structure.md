@@ -28,7 +28,8 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 .. autoclass:: xlrecalc.structure.Edit
    :members: insert_rows, delete_rows, insert_columns, delete_columns, copy_range, move_range,
-      rename_sheet, delete_sheet, copy_sheet, convert_to_range, rename_table, rename_table_column
+      rename_sheet, delete_sheet, copy_sheet, convert_to_range, rename_table, rename_table_column,
+      sort
 
 .. autoclass:: xlrecalc.structure.Refusal
 

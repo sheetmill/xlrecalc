@@ -73,6 +73,10 @@ class Edit:
     which a conversion and a reference that names no table need. ``fills`` are the formulas the
     edit writes on the edited sheet (row, column, file form): a calculated column's, in rows
     inserted into a table.
+
+    ``"sort"`` rearranges the lines of ``box`` on ``sheet``: its rows, or its columns when
+    ``across``, ``order[i]`` (from 0) being the line that lands at line ``i``. ``renames``, for a
+    copy or a sheet's copy, are (table, copy's name) pairs: formulas copied name the copy.
     """
 
     kind: str
@@ -93,6 +97,9 @@ class Edit:
     column: str = ""
     geometry: TableInfo | None = None
     fills: tuple[tuple[int, int, str], ...] = ()
+    order: tuple[int, ...] = ()
+    across: bool = False
+    renames: tuple[tuple[str, str], ...] = ()
 
     @property
     def offset(self) -> tuple[int, int]:
