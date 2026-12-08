@@ -322,8 +322,9 @@ class Engine:
         self._steps_left = max_function_steps
         self._report_due = False  # reads deferred the report's passes (``settled_report``)
         self._spill_due = False  # a dynamic array may be stale: evaluated before a read
-        self.reference_array: Any = None
-        """An array of references made while the current cell is evaluated."""
+        self.reference_arrays: Any = None
+        """The arrays of references made while the current cell is evaluated, each with whether
+        a function has read it (``[array, read]``)."""
         self.date1904 = date1904
         self.set_clock(now)
         self.sheets: list[Sheet] = []
@@ -1665,6 +1666,30 @@ class Engine:
             if anchor in stale and a1 <= r2 and r1 <= a2 and b1 <= c2 and c1 <= b2:
                 raise _NotEvaluatedError(anchor)
 
+    def formula_form(self) -> str:
+        """The form of the formula being evaluated.
+
+        ``"dynamic"`` (a dynamic-array formula), ``"array"`` (a legacy array formula) or
+        ``"legacy"``.
+        """
+        n = node(self.sheet, self.row, self.col)
+        if n in self._dynamic:
+            return "dynamic"
+        return "array" if n in self.anchors else "legacy"
+
+    def check_reference_arrays(self, value: Any) -> None:
+        """Raise unless each array of references the formula made was read, or is its result.
+
+        An array of references is read by a function that takes one (``_REFERENCE_ARRAYS``).
+
+        Raises:
+            NotImplementedFormError: One went elsewhere (an operator, an argument no capture
+                shows taking one).
+        """
+        for array, read in self.reference_arrays or ():
+            if not read and array is not value:
+                raise NotImplementedFormError("an array of references read outside a function")
+
     def dynamic_ref(self, sheet: int, r1: int, c1: int, r2: int, c2: int) -> Ref:
         """A reference made during evaluation (``OFFSET``, ``INDIRECT``): its reads are checked."""
         if self._absent or self._kept_constants:
@@ -1864,11 +1889,11 @@ class Engine:
         if self._partial and not self._iterating and n not in self._before_pass:
             self._before_pass[n] = s.values.get(key, BLANK)  # a run starts from it (§7.2)
         self.sheet, self.row, self.col = sheet, row, col
-        self.reference_array = None
+        self.reference_arrays = None
         try:
             value = template.fn(self, row, col)
-            if self.reference_array is not None and value is not self.reference_array:
-                raise NotImplementedFormError("an array of references read by a function")
+            if self.reference_arrays is not None:
+                self.check_reference_arrays(value)
             if n in self.anchors:
                 self._fill(n, value)
                 return

@@ -382,6 +382,10 @@ class _AdHoc(Engine):
     """An engine holding only given values; sheets are made as references name them."""
 
     has_tables = False  # no workbook: a structured reference is reported, not #REF!
+    _dynamic_formula = True
+
+    def formula_form(self) -> str:
+        return "dynamic" if self._dynamic_formula else "legacy"
 
     def __init__(self, sheet: str | None, **options: Any) -> None:
         super().__init__(**options)
@@ -493,9 +497,12 @@ class _AdHoc(Engine):
 
     def run(self, template: Template, row: int, col: int, legacy: bool) -> Any:
         self.sheet, self.row, self.col = 0, row, col
-        self.reference_array = None
+        self.reference_arrays = None
+        self._dynamic_formula = not legacy
         try:
             value = template.fn(self, row, col)
+            if self.reference_arrays is not None:
+                self.check_reference_arrays(value)
         except ArrayLimitError as exc:
             raise UnsupportedError(f"an array of more than {exc.limit:,} cells") from exc
         except StepLimitError as exc:

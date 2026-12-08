@@ -962,7 +962,14 @@ distinct values; `VLOOKUP`'s and `HLOOKUP`'s key are one value in a legacy formu
 `OFFSET`, `INDIRECT` and `INDEX` given an array make an array of references. As a whole formula
 it gives Excel's value (the first reference's cell in a legacy formula; in an array formula
 `#VALUE!` from `OFFSET` and `INDIRECT`, the cells from `INDEX`). Passed to another function it is
-not implemented: the formula keeps its cached value and is reported.
+read by the registry's `_REFERENCE_ARRAYS` table, from capture `array_refs` (both platforms):
+"each" applies the function to each reference (`N`, `ROW`, `SUBTOTAL`, `COUNTIF`), "values" reads
+the references' values as one array (`SUMPRODUCT`), and `SUM` takes the one in a legacy formula,
+the other in a dynamic-array formula (`Engine.formula_form`). In a legacy formula that is not an
+array formula, `INDEX` given an array of row or column numbers gives the first one's reference.
+Each array of references a formula makes is recorded (`Engine.reference_arrays`); one that a
+function outside the table or an operator reads leaves the formula not implemented: it keeps its
+cached value and is reported.
 
 After a full recalculation every formula cell either has a newly computed value or is reported:
 `tests/test_invariant.py` plants a sentinel in the cached value of every captured formula.
@@ -1982,30 +1989,28 @@ In this order: an order, not a promise or a date.
 2. Padded results of the dynamic-array functions (§7.7), if profiling shows the need: a
    `FILTER` whose fill passes, `SORT` of a whole column, which the compiler's containment, the
    spill and the writer would have to carry.
-3. Arrays of references (`N(OFFSET(Z1,{0;1},0))`), which QUIRKS.md lists as not computed, on
-   the `Areas` value unions use (§7.3), with a capture of their own.
-4. The functions still absent, by family, each family's captures first, one by one; those with large questions of their
+3. The functions still absent, by family, each family's captures first, one by one; those with large questions of their
    own (`GETPIVOTDATA`, `FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable.
    `docs/coverage.md` lists what exists.
-5. A live openpyxl adapter: `xlrecalc.from_openpyxl(workbook)` would build an engine from an
+4. A live openpyxl adapter: `xlrecalc.from_openpyxl(workbook)` would build an engine from an
    in-memory openpyxl `Workbook` through its public API only (`iter_rows`, `cell.value` and
    `cell.data_type`, `ArrayFormula`, `wb.defined_names`, `ws.tables`, `wb.epoch`), evaluate
    values on demand, and after the caller edits the workbook rebuild only the cells whose value
    or formula changed (`engine.refresh()`, or `engine.changed("Sheet1!A1", ...)` naming them).
    It would answer code, not persist values: saving with values stays `recalculate`. openpyxl
    would be an optional extra, imported when the adapter is used.
-6. Excel's iteration for `IRR`, `RATE` and `YIELD` (its starting step, update rule, safeguards
+5. Excel's iteration for `IRR`, `RATE` and `YIELD` (its starting step, update rule, safeguards
    and stopping test), and for `XIRR` the brackets of the roots QUIRKS.md lists (a root at 0,
    some negative roots, a guess halved down to the tolerance), studied apart from this list from
    the capture sweeps and adopted when it reproduces each captured outcome without losing a row
    that matches.
-7. For one formula outside a workbook: the statistic rule types (top 10, above average) as a
+6. For one formula outside a workbook: the statistic rule types (top 10, above average) as a
    whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
    structured references given table definitions (Excel refuses them in a rule, but not
    elsewhere), and `Workbook.evaluate`; then callbacks (§12).
-8. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
+7. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.
-9. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
+8. Then: the array-backed store and vectorized templates (numpy as an optional extra), the SQLite
    backend, parallel evaluation of independent template columns on free-threaded Python, and a
    compiled core only if profiling demands it.

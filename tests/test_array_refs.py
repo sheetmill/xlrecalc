@@ -1,10 +1,11 @@
 """Functions taking a reference that may return an array, against Excel (capture ``array_refs``).
 
 The workbook ``capture/array_ref_probe.py`` gave Excel is rebuilt from the capture's input rows,
-loaded and recalculated, and every cell Excel saved must hold the same value, but for the cells of
-formulas listed in ``KNOWN`` with their reason (strict: a listed formula that matches fails).
-Formulas making arrays of a million rows, about 40 of them, run only with ``--tier excel``; two
-of them run in every test run, under the memory watchdog.
+loaded and recalculated, and every cell Excel saved must hold the same value, on each platform
+(Excel for Mac's capture, and Excel for Windows' beside it, which holds the same rows), but for
+the cells of formulas listed in ``KNOWN`` with their reason (strict: a listed formula that
+matches fails). Formulas making arrays of a million rows, about 40 of them, run only with
+``--tier excel``; two of them run in every test run, under the memory watchdog.
 """
 
 from __future__ import annotations
@@ -27,42 +28,28 @@ from tests.xlsx_files import MAIN, PKG, package
 from xlrecalc._engine import Engine, node
 from xlrecalc._grammar._tokens import column_number
 from xlrecalc._load import load
+from xlrecalc._platform import PlatformName
 from xlrecalc._values import BLANK, ErrorValue
 
 CAPTURES = Path(__file__).with_name("captures")
 DOC = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-ROWS = [
-    line.rstrip("\n").split("\t")
-    for line in (CAPTURES / "array_refs.tsv").read_text(encoding="utf-8").splitlines()
-    if not line.startswith("#")
-]
+PLATFORMS = {"mac": CAPTURES / "array_refs.tsv", "windows": CAPTURES / "windows" / "array_refs.tsv"}
+
+
+def _rows(path: Path) -> list[list[str]]:
+    return [
+        line.rstrip("\n").split("\t")
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if not line.startswith("#")
+    ]
+
+
+ROWS = _rows(PLATFORMS["mac"])
 INPUTS = [(r[1], r[2], ast.literal_eval(r[3])) for r in ROWS if r[0] == "input"]
 CELLS = {r[1]: r[2:] for r in ROWS if r[0] == "cell"}
 
-_REFS = "an array of references read by a function: not implemented, and the cell is reported"
-OFFSETS = "OFFSET(Z1,{0;1;2;3},0)"
-TEXTS = 'INDIRECT({"Z1";"Z2";"Z3";"Z4"})'
-KNOWN: dict[str, str] = dict.fromkeys(
-    (
-        f"N({OFFSETS})",
-        f"SUM(N({OFFSETS}))",
-        f"SUMPRODUCT(N({OFFSETS}))",
-        f"SUBTOTAL(9,{OFFSETS})",
-        f"SUMPRODUCT(SUBTOTAL(9,{OFFSETS}))",
-        f'COUNTIF({OFFSETS},">0")',
-        f'SUMPRODUCT(COUNTIF({OFFSETS},">0"))',
-        f"SUM({OFFSETS})",
-        f"ROW({OFFSETS})",
-        f"N({TEXTS})",
-        f"SUMPRODUCT(N({TEXTS}))",
-        f'SUMPRODUCT(COUNTIF({TEXTS},">0"))',
-        "SUM(INDEX(Z1:Z4,ROW(Z1:Z2)))",
-        "SUMPRODUCT(_xlfn.XLOOKUP(Z1:Z4,Z1:Z4,AA1:AA4))",
-        "SUM(_xlfn.XLOOKUP(Z1:Z4,Z1:Z4,AA1:AA4))",
-        "SUMPRODUCT(INDEX(Z1:Z4,ROW(Z1:Z2)))",
-    ),
-    _REFS,
-)
+KNOWN: dict[str, str] = {}
+"""Formulas whose cells differ from Excel's, with the reason."""
 
 
 def _cell(ref: str) -> tuple[int, int]:
@@ -182,15 +169,15 @@ def _expected(cell: list[str]) -> object:
 
 
 @functools.cache
-def _engine(large: bool) -> Engine:
-    engine = load(io.BytesIO(workbook(large)))
+def _engine(large: bool, platform: PlatformName = "mac") -> Engine:
+    engine = load(io.BytesIO(workbook(large)), platform=platform)
     engine.recalculate()
     return engine
 
 
-def differences(large: bool = False) -> dict[str, list[str]]:
-    """Formula to the cells where the engine differs from Excel."""
-    engine = _engine(large)
+def differences(large: bool = False, platform: PlatformName = "mac") -> dict[str, list[str]]:
+    """Formula to the cells where the engine differs from Excel on the platform."""
+    engine = _engine(large, platform)
     owners = _owners()
     out: dict[str, list[str]] = {}
     for address, cell in CELLS.items():
@@ -213,9 +200,14 @@ def _check(found: dict[str, list[str]]) -> None:
     assert [f for f in KNOWN if f not in found] == []
 
 
+def test_the_windows_capture_holds_the_mac_capture_s_rows():
+    assert _rows(PLATFORMS["windows"]) == ROWS
+
+
 @pytest.mark.excel
-def test_every_cell_matches_excel_or_is_listed():
-    _check(differences())
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_every_cell_matches_excel_or_is_listed(platform):
+    _check(differences(platform=platform))
 
 
 @pytest.mark.excel

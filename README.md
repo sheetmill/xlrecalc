@@ -194,8 +194,9 @@ read as typed in Excel's formula bar; without `=`, in the file form a file store
 Relative references move from `origin` to the cell `at`, as a conditional format's formula does
 over its range. Errors are values (`#DIV/0!`, and `#NAME?` for a name Excel does not know); a
 function or form Excel computes and xlrecalc does not (a table reference, `CELL("format")`, a
-union given to a function no capture shows reading one) raises `UnsupportedError`, and
-`Formula.unsupported` names those the formula's text shows before evaluating.
+union or an array of references given to a function no capture shows reading one) raises
+`UnsupportedError`, and `Formula.unsupported` names those the formula's text shows before
+evaluating.
 
 ## Conditional formats and SORT's order
 
@@ -275,8 +276,8 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   page lists them), and Excel's step limit is estimated, not counted. A caller can supply another
   engine (`Functions(regex=)`).
 - **Not yet**: the functions the
-  [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; arrays
-  of references (`N(OFFSET(A1,{0;1},0))`) and a union of ranges given to a function no capture shows
+  [coverage matrix](https://xlrecalc.readthedocs.io/en/latest/coverage.html) lists as absent; an array
+  of references (`MAX(OFFSET(A1,{0;1},0))`) or a union of ranges given to a function no capture shows
   reading one; a regular-expression search whose estimated worst
   case passes Excel's match limit (Excel gives `#VALUE!` past about 1,000,000 PCRE2 steps; the
   estimate is not that count, so such a cell is reported); `CELL`'s formatting kinds where the capture does not

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-110153-array-refs",
+  "package": "xlrecalc",
+  "purpose": "probe array_refs: opened, calculated, saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "array_refs.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "calculate",
+          "kind": "full"
+        },
+        {
+          "op": "save_as",
+          "name": "array_refs.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

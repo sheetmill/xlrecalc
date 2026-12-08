@@ -417,6 +417,86 @@ def _with_areas(name: str, args: tuple[Any, ...], ctx: Context) -> tuple[Any, ..
     return rule
 
 
+# What a function does given an array of references, which OFFSET, INDIRECT, INDEX and XLOOKUP
+# make from an array argument (capture array_refs, both platforms): "each", applied to each
+# reference, an array of the results; "values", the references' values read as one array. A
+# pair gives the rule in a legacy formula (an array formula or not), then in a dynamic-array
+# formula. A function not in the table was not captured with one: its cell is reported as not
+# computed.
+_REFERENCE_ARRAYS: dict[str, Any] = {
+    "N": "each",
+    "ROW": "each",
+    "SUBTOTAL": "each",
+    "COUNTIF": "each",
+    "SUMPRODUCT": "values",
+    "SUM": ("each", "values"),
+}
+
+
+def _made_reference_array(name: str, result: Any, ctx: Context) -> Any:
+    """An array of references a function made, recorded for the functions that read it.
+
+    In a legacy formula that is not an array formula, ``INDEX`` given an array of row or
+    column numbers gives the reference of the first, as Excel's
+    ``SUMPRODUCT(INDEX(Z1:Z4,ROW(Z1:Z2)))`` is 1 there and 3 in an array formula (capture
+    array_refs).
+    """
+    if name == "INDEX" and ctx.formula_form() == "legacy":  # type: ignore[attr-defined]
+        return result[0][0]
+    arrays = ctx.reference_arrays  # type: ignore[attr-defined]
+    if arrays is None:
+        arrays = ctx.reference_arrays = []  # type: ignore[attr-defined]
+    arrays.append([result, False])
+    return result
+
+
+def _with_reference_array(
+    name: str, args: tuple[Any, ...], ctx: Context, call: Callable[..., Any]
+) -> tuple[bool, Any]:
+    """A function's result given an array of references, or the arguments it reads.
+
+    Returns ``(True, the result)``, or ``(False, the arguments)``: ``args`` unchanged when none
+    is an array of references the formula made.
+
+    Raises:
+        NotImplementedFormError: The function was not captured with one.
+    """
+    arrays = ctx.reference_arrays  # type: ignore[attr-defined]
+    for i, a in enumerate(args):
+        if type(a) is not tuple:
+            continue
+        made = next((m for m in arrays if m[0] is a), None)
+        if made is None:
+            continue
+        rule = _REFERENCE_ARRAYS.get(name)
+        if type(rule) is tuple:
+            rule = rule[ctx.formula_form() == "dynamic"]  # type: ignore[attr-defined]
+        if rule is None:
+            raise NotImplementedFormError(f"an array of references read by {name}")
+        made[1] = True
+        if rule == "each":
+
+            def one(element: Any, i: int = i) -> Any:
+                v = call(ctx, *args[:i], element, *args[i + 1 :])
+                return v[0][0] if is_array(v) else v
+
+            return True, tuple(tuple(one(e) for e in row) for row in a)
+        values = []
+        for row in a:
+            out = []
+            for e in row:
+                if isinstance(e, Ref):
+                    if not e.is_cell():
+                        raise NotImplementedFormError(
+                            f"an array of references to ranges read by {name}"
+                        )
+                    e = to_array(e)[0][0]
+                out.append(e)
+            values.append(tuple(out))
+        return False, (*args[:i], tuple(values), *args[i + 1 :])
+    return False, args
+
+
 def _first_cell(areas: Areas) -> Ref:
     first = areas.refs[0]
     return Ref(first.source, first.sheet, first.r1, first.c1, first.r1, first.c1)
@@ -533,6 +613,10 @@ def function(
         )
 
         def call(ctx: Context, *args: Any) -> Any:
+            if getattr(ctx, "reference_arrays", None) is not None:
+                done, args = _with_reference_array(upper, args, ctx, call)
+                if done:
+                    return args
             if Areas in map(type, args):
                 given = _with_areas(upper, args, ctx)
                 if type(given) is not tuple:
@@ -580,8 +664,8 @@ def function(
                 ]
                 limit = getattr(ctx, "max_array_cells", None)
                 result = broadcast(lambda *xs: call(ctx, *xs), spread, lifted, limit)
-                if reference:  # an array of references: only the cell itself may take one
-                    ctx.reference_array = result  # type: ignore[attr-defined]
+                if reference:  # an array of references (_REFERENCE_ARRAYS)
+                    return _made_reference_array(upper, result, ctx)
                 return result
             coerced = []
             for i, arg in enumerate(args):

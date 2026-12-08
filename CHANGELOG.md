@@ -72,6 +72,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or fallback a result does not use leaves it as it is. Before, those cells kept their cached values and were
   reported. `CELL`, `FREQUENCY`, `HSTACK`, `VSTACK`, `TOCOL` and `TOROW` given a union still are: the capture holds
   only their result's first cell (`QUIRKS.md`).
+- A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUM(INDEX(Z1:Z4,ROW(Z1:Z2)))`,
+  `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is computed as capture `array_refs` shows Excel computing it, now with its
+  Windows twin (the same 8,602 cells): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each reference, `SUMPRODUCT`
+  reads their values, and `SUM` applies to each in a legacy formula and reads their values in a dynamic-array
+  formula; in a legacy formula that is not an array formula, `INDEX` given an array of row numbers gives the first
+  one's reference. Every cell of the capture matches on both platforms (16 formulas were listed before). Another
+  function given one, or an operator, is still reported, and `evaluate` now reports it too, where it returned a
+  value no capture checked.
 - The database functions compute a computed criterion that reads outside the database and criteria ranges or gives
   something other than a logical, as capture `database_family` shows on both platforms (52 more criteria): it is
   evaluated in the criteria cell's place (`ROW()` is that cell's), references with absolute rows are read where they

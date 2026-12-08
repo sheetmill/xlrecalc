@@ -187,10 +187,15 @@ not). An empty argument is `#N/A`.
   10,000 calls (2 rows). The package charges both as any other call. A `LET` name is charged
   whether or not the branch holding it runs, as in Excel (capture `lambda_more`).
 - A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUBTOTAL(9,OFFSET(...))`,
-  `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is not computed: the formula keeps the value the file
-  holds and is reported (16 formulas of capture `array_refs`, listed in
-  `tests/test_array_refs.py`). `OFFSET`, `INDIRECT` and `INDEX` given an array as the whole formula
-  give Excel's value.
+  `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is read as capture `array_refs` shows Excel reading it
+  (both platforms, every cell matched): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each
+  reference, `SUMPRODUCT` reads their values, and `SUM` applies to each reference in a legacy
+  formula (an array formula or not) and reads their values in a dynamic-array formula
+  (`SUM(OFFSET(Z1,{0;1;2;3},0))` is `{1;2;2;3}` in an array formula, 8 in a dynamic one). In a
+  legacy formula that is not an array formula, `INDEX` given an array of row numbers gives the
+  first one's reference (`SUMPRODUCT(INDEX(Z1:Z4,ROW(Z1:Z2)))` is 1 there, 3 in an array formula).
+  Another function given one, or an operator, is not computed: the formula keeps the value the file
+  holds and is reported (`an array of references read by MAX`).
 - A cell volatile only through a defined name, whose formula lacks Excel's `ca="1"` mark (Excel writes it on every such
   cell; another program may not), in a file whose cached values are trusted. Excel keeps its cached value on opening and
   does not count it volatile until the formula is entered again, so a save keeps it too (capture `volatile_names`,

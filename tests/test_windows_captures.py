@@ -35,6 +35,7 @@ def test_there_is_a_windows_capture() -> None:
     assert [p.name for p in CAPTURES] == [
         "aggregate_family.tsv",
         "argument_counts.tsv",
+        "array_refs.tsv",
         "bahttext_family.tsv",
         "bare_names.tsv",
         "bessel_family.tsv",
@@ -200,6 +201,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's formulas",
     "unqualified": "its job is written by capture/unqualified_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books and cells",
+    "array_refs": "its job is written by capture/array_ref_probe.py's own job(), not by "
+    "capture/job.py; the input rows are checked against the probe's layout",
     "sort_order": "its job is written by capture/sort_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cells",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -332,6 +335,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         want = [(b, c, f) for b in BOOKS for c, f in width_formulas()]
         assert [(r[0], r[1], r[2]) for r in rows] == want
         return
+    if path.stem == "array_refs":  # a probe's: its input rows, then every cell of the copy
+        from capture.array_ref_probe import layout
+
+        inputs = [(r[1], r[2], ast.literal_eval(r[3])) for r in rows if r[0] == "input"]
+        assert inputs == layout()
+        return
     if path.stem == "unqualified":  # a probe's: each book's status, then its cells
         from capture.unqualified_probe import BOOKS as UQ_BOOKS
         from capture.unqualified_probe import FORMULAS as UQ_FORMULAS
@@ -413,6 +422,7 @@ COMPARED_ELSEWHERE = {
     "formulatext_names": "tests/test_formulatext_names.py, on both platforms",
     "sort_order": "tests/test_sort_order.py and tests/test_structure_sort.py, on both platforms",
     "unqualified": "tests/test_unqualified.py, on both platforms",
+    "array_refs": "tests/test_array_refs.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

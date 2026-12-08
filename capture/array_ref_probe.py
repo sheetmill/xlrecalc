@@ -1,6 +1,8 @@
 """Functions of a reference that may give an array, as Excel computes them (ARCHITECTURE.md §7.7).
 
-    uv run python -m capture.array_ref_probe run
+    uv run python -m capture.array_ref_probe run             # Excel for Mac
+    uv run python -m capture.array_ref_probe job JOB OUT     # Windows: the job
+    uv run python -m capture.array_ref_probe read JOB RESULT # Windows: the capture
 
 Non-interactive. Sheet ``probe`` holds a data block (Z1:Z5 = 1, 2, 2, 3, 5; AA1:AA5 = 10..50;
 AB1:AB5 = a..e), sheet ``other`` the same block, and the name ``Block`` is ``probe!$Z$1:$Z$4``.
@@ -271,6 +273,26 @@ def build(path: Path) -> None:
     add_dynamic(path, dynamic)
 
 
+def rows(copy: Path) -> list[str]:
+    """The input rows, then every cell of the copy's sheet ``probe``."""
+    body = ["\t".join(["input", kind, where, repr(f)]) for kind, where, f in layout()]
+    with Book(copy) as book:
+        for c in book.cells("probe"):
+            f = c.formula
+            value = number_text(c.value) if isinstance(c.value, float) else c.value
+            address = f"{get_column_letter(c.column)}{c.row}"
+            fields = [repr(value), repr(f.text if f else None), f.kind if f else ""]
+            fields += [(f.ref or "") if f else "", c.cm or "", c.vm or ""]
+            body.append("\t".join(["cell", address, c.type, *fields]))
+    return body
+
+
+_COLUMNS = [
+    "# input rows: input, kind, cell or range, formula (file form)",
+    "# cell rows: cell, address, type, value (repr), formula (repr), f_t, f_ref, cm, vm",
+]
+
+
 def _run() -> None:
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / "xlrecalc_array_refs.xlsx"
@@ -294,27 +316,88 @@ def _run() -> None:
         "# generator: capture/array_ref_probe.py",
         "# method: plain, legacy array and dynamic-array formulas over a data block; Excel",
         "#   calculates and saves a copy; every cell of the copy is recorded",
-        "# input rows: input, kind, cell or range, formula (file form)",
-        "# cell rows: cell, address, type, value (repr), formula (repr), f_t, f_ref, cm, vm",
+        *_COLUMNS,
     ]
-    body = ["\t".join(["input", kind, where, repr(f)]) for kind, where, f in layout()]
-    with Book(copy) as book:
-        for c in book.cells("probe"):
-            f = c.formula
-            value = number_text(c.value) if isinstance(c.value, float) else c.value
-            address = f"{get_column_letter(c.column)}{c.row}"
-            fields = [repr(value), repr(f.text if f else None), f.kind if f else ""]
-            fields += [(f.ref or "") if f else "", c.cm or "", c.vm or ""]
-            body.append("\t".join(["cell", address, c.type, *fields]))
+    body = rows(copy)
     (CAPTURES / "array_refs.tsv").write_text("\n".join([*header, *body]) + "\n", encoding="utf-8")
     print(f"{len(body)} rows -> array_refs.tsv")
     for p in (src, copy):
         p.unlink(missing_ok=True)
 
 
+# Excel for Windows ---------------------------------------------------------------------------
+
+FILE = "array_refs.xlsx"
+SAVED = "array_refs.saved.xlsx"
+
+
+def job(job_id: str, out: Path) -> Path:
+    """The workbook opened, calculated and saved as a copy."""
+    import tempfile
+
+    from capture.errors_trusted_probe import _manifest, _write_job
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / FILE
+        build(path)
+        steps = [
+            {"op": "open"},
+            {"op": "calculate", "kind": "full"},
+            {"op": "save_as", "name": SAVED, "format": "xlsx"},
+            {"op": "close", "save": False},
+        ]
+        workbooks: list[dict[str, object]] = [{"file": FILE, "steps": steps}]
+        manifest = _manifest(job_id, "probe array_refs: opened, calculated, saved", workbooks)
+        return _write_job(out / job_id, manifest, {FILE: path})
+
+
+def read(job_dir: Path, result: Path) -> Path:
+    """``tests/captures/windows/array_refs.tsv`` and its manifest."""
+    import hashlib
+    import json
+    import shutil
+
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    if outcome.get("status") != "ok":
+        sys.exit(f"the job did not end ok: {outcome.get('status')!r}")
+    header = outcome["header"]
+    digest = hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest()
+    if header["manifest_sha256"] != digest:
+        sys.exit("the result's manifest_sha256 is not this job's manifest")
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    out = [
+        "# suite: array_refs",
+        "# generator: capture/array_ref_probe.py",
+        "# method: the job beside this file (array_refs.job.json) opens the workbook,",
+        "#   calculates and saves a copy; every cell of the copy is recorded",
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        *_COLUMNS,
+    ]
+    path = CAPTURES / "windows" / "array_refs.tsv"
+    body = rows(result / "artifacts" / SAVED)
+    path.write_text("\n".join([*out, *body]) + "\n", encoding="utf-8")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / "array_refs.job.json")
+    return path
+
+
 def main(argv: list[str] | None = None) -> None:
-    """Parse the command line (``run`` drives Excel), then run."""
-    _cli.run_only("capture.array_ref_probe", __doc__, argv, _run)
+    """Parse the command line, then run the action named (``run`` drives Excel for Mac)."""
+    parser, actions = _cli.command("capture.array_ref_probe", __doc__)
+    _cli.action(actions, "run", "Excel for Mac's capture")
+    jobbing = _cli.action(actions, "job", "write the Windows job")
+    jobbing.add_argument("job", metavar="JOB")
+    jobbing.add_argument("out", type=Path, metavar="OUT")
+    reading = _cli.action(actions, "read", "read the Windows job's result into the capture")
+    reading.add_argument("job", type=Path, metavar="JOB")
+    reading.add_argument("result", type=Path, metavar="RESULT")
+    args = parser.parse_args(argv)
+    if args.action == "run":
+        _run()
+    elif args.action == "job":
+        print(job(args.job, args.out))
+    else:
+        print(read(args.job, args.result))
 
 
 if __name__ == "__main__":
