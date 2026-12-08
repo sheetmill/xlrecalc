@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any, Literal
 
 import xlformat
@@ -36,7 +36,13 @@ __all__ = ["equal", "sort_key"]
 _WILD = re.compile(r"[*?~]")
 
 
-def sort_key(value: Any, *, platform: str | xlformat.Platform | None = None) -> tuple[Any, ...]:
+def sort_key(
+    value: Any,
+    *,
+    platform: str | xlformat.Platform | None = None,
+    case_sensitive: bool = False,
+    custom_list: Sequence[str] | None = None,
+) -> tuple[Any, ...]:
     """A key that orders values as Excel's ``SORT`` does, ascending.
 
     Numbers come first, by value (exactly: ``SORT`` does not round to 15 digits as ``=`` does),
@@ -50,11 +56,27 @@ def sort_key(value: Any, *, platform: str | xlformat.Platform | None = None) -> 
     Values with equal keys are the ones ``SORT`` leaves in their order: sort with Python's
     ``sorted``, which is stable, to keep it.
 
+    Data > Sort (``Range.Sort``) orders the same way, with three differences a caller makes
+    itself (capture ``sort_order``, Excel for Mac and Excel for Windows): every error ties with
+    every other, so pass one error for all; a descending sort keeps tied values in their first
+    order and blanks last, so reverse the order of distinct keys only (``sorted`` with
+    ``reverse=True`` keeps ties stable too, and the blanks go apart as above); and the empty text
+    a formula gives sorts as text, first among texts, as here.
+
     Args:
         value: A cell's value: a number (``float`` or ``int``), ``str``, ``bool``,
             :class:`ErrorValue` (or xlformat's ``ExcelError``) or ``None`` (a blank).
         platform: ``"windows"`` (the default) or ``"mac"``, or an ``xlformat.Platform``: whose
             order of text to use.
+        case_sensitive: Data > Sort's "case sensitive": texts equal without case are ordered
+            with lowercase first, letter by letter from the left (``ab``, ``aB``, ``Ab``,
+            ``AB``); texts differing only by letters of one case still tie (on Windows ``ß``
+            and ``ss``), where on the Mac a text whose folding is longer comes after both cases
+            of what it folds to (``ss``, ``SS``, ``ß``).
+        custom_list: A custom list's items in its order (Excel's ``Jan`` to ``Dec``, or a
+            user's): a text equal to an item without case sorts by the item's place, before
+            every other value, which sorts after them in the usual order (``"January"`` is not
+            ``"Jan"``).
 
     Returns:
         A tuple that compares as the values sort.
@@ -65,6 +87,13 @@ def sort_key(value: Any, *, platform: str | xlformat.Platform | None = None) -> 
     """
     name, _ = resolve(platform, None)
     v = _value(value)
+    if custom_list is not None:
+        if isinstance(v, str):
+            folded = v.casefold()
+            for k, item in enumerate(custom_list):
+                if item.casefold() == folded:
+                    return (0, k)
+        return (1, sort_key(value, platform=platform, case_sensitive=case_sensitive))
     if v is BLANK:
         return (4,)
     if isinstance(v, bool):
@@ -72,6 +101,12 @@ def sort_key(value: Any, *, platform: str | xlformat.Platform | None = None) -> 
     if isinstance(v, float):
         return (0, v)
     if isinstance(v, str):
+        if case_sensitive:
+            flags = [ch.isupper() for ch in v]
+            while flags and not flags[-1]:
+                flags.pop()
+            expands = name == "mac" and v.lower() != v.casefold()  # ß after ss and SS on the Mac
+            return (1, COLLATIONS[name](v.casefold()), expands, tuple(flags))
         return (1, COLLATIONS[name](v.casefold()))
     return (3, USUAL.get(v.text, 99))
 

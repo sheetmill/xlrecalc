@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `sort_key(..., case_sensitive=False, custom_list=None)`: Data > Sort's "case sensitive" (lowercase first, letter by
+  letter from the left) and a custom list's order (its items first, without case, the rest after), as Excel for Mac
+  and Excel for Windows sort (capture `sort_order`). Its docstring says what a caller does for Data > Sort beyond
+  `SORT`'s order: every error ties, and a descending sort keeps ties in their first order and blanks last.
 - `xlrecalc.criterion(criteria, *, platform=None, date1904=False, now=None)`: the test `COUNTIF` applies to each
   cell for a criterion (an operator and value, a wildcard pattern, or a plain value), made once and applied to
   public cell values, as the engine's `COUNTIF` gives it on both platforms.

@@ -113,6 +113,7 @@ def test_there_is_a_windows_capture() -> None:
         "rounding.tsv",
         "row_heights.tsv",
         "sort_errors.tsv",
+        "sort_order.tsv",
         "statistics.tsv",
         "statistics_family.tsv",
         "structure_controls.tsv",
@@ -195,6 +196,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's books and formulas",
     "formulatext_names": "its job is written by capture/formulatext_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
+    "sort_order": "its job is written by capture/sort_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's cells",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books, variants and cells",
     "errors_trusted": "its workbooks are made from Excel for Windows' copy of a base (a first "
@@ -325,6 +328,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         want = [(b, c, f) for b in BOOKS for c, f in width_formulas()]
         assert [(r[0], r[1], r[2]) for r in rows] == want
         return
+    if path.stem == "sort_order":  # a probe's: each recorded cell
+        from capture.sort_probe import cells as sort_cells
+
+        assert [(r[0], r[1]) for r in rows] == sort_cells()
+        return
     if path.stem == "formulatext_names":  # a probe's: each formula, in order
         from capture.formulatext_probe import FORMULAS
 
@@ -391,6 +399,7 @@ COMPARED_ELSEWHERE = {
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "cell_width": "tests/test_cell_width.py, on both platforms",
     "formulatext_names": "tests/test_formulatext_names.py, on both platforms",
+    "sort_order": "tests/test_sort_order.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

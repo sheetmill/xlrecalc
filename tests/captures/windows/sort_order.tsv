@@ -1,0 +1,625 @@
+# suite: sort_order
+# generator: capture/sort_probe.py
+# method: the job beside this file (sort_order.job.json) opens the workbook, sorts each
+#   sheet through the job format's sort and saves a copy; every recorded cell's formula,
+#   type and value read from the copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       215.9,
+#       279.4
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "sort_order.xlsx": {
+#      "bytes": 10714,
+#      "sha256": "4397fbdfc1b791f00365cda9cd68eef0b9ac09b2dfb639d0831ff773e780d596"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261208-104352-sort-order-2",
+#    "manifest_sha256": "88d042d757f86091d0f4638b59769018621a326855e35da58ea6e7f4507c26e9",
+#    "runner_version": "0.1.91"
+#   }
+# columns: sheet, cell, formula as the copy stores it (text, shared index, shared range; '-' for none), type, value (Python repr)
+types	A1	'-'	n	-1.0
+types	B1	'-'	n	2.0
+types	A2	'-'	n	0.5
+types	B2	'-'	n	26.0
+types	A3	'-'	n	5.0
+types	B3	'-'	n	1.0
+types	A4	'-'	n	10.0
+types	B4	'-'	n	3.0
+types	A5	('""', None, None)	str	''
+types	B5	'-'	n	25.0
+types	A6	'-'	s	' a'
+types	B6	'-'	n	15.0
+types	A7	'-'	s	'_a'
+types	B7	'-'	n	30.0
+types	A8	'-'	s	'10'
+types	B8	'-'	n	4.0
+types	A9	'-'	s	'1E1'
+types	B9	'-'	n	31.0
+types	A10	'-'	s	'9'
+types	B10	'-'	n	5.0
+types	A11	'-'	s	'a10'
+types	B11	'-'	n	6.0
+types	A12	'-'	s	'a9'
+types	B12	'-'	n	7.0
+types	A13	'-'	s	'ab'
+types	B13	'-'	n	19.0
+types	A14	'-'	s	'a-b'
+types	B14	'-'	n	18.0
+types	A15	'-'	s	'apple'
+types	B15	'-'	n	8.0
+types	A16	'-'	s	'Apple'
+types	B16	'-'	n	9.0
+types	A17	'-'	s	'APPLE'
+types	B17	'-'	n	10.0
+types	A18	'-'	s	'b'
+types	B18	'-'	n	17.0
+types	A19	'-'	s	'-b'
+types	B19	'-'	n	16.0
+types	A20	'-'	s	'banana'
+types	B20	'-'	n	11.0
+types	A21	'-'	s	'e'
+types	B21	'-'	n	13.0
+types	A22	'-'	s	'é'
+types	B22	'-'	n	12.0
+types	A23	'-'	s	'f'
+types	B23	'-'	n	14.0
+types	A24	'-'	s	'TRUE'
+types	B24	'-'	n	27.0
+types	A25	'-'	s	'Z'
+types	B25	'-'	n	32.0
+types	A26	'-'	s	'z'
+types	B26	'-'	n	33.0
+types	A27	'-'	b	False
+types	B27	'-'	n	21.0
+types	A28	('FALSE()', None, None)	b	False
+types	B28	'-'	n	29.0
+types	A29	'-'	b	True
+types	B29	'-'	n	20.0
+types	A30	('NA()', None, None)	e	'#N/A'
+types	B30	'-'	n	22.0
+types	A31	('1/0', None, None)	e	'#DIV/0!'
+types	B31	'-'	n	23.0
+types	A32	'-'	e	'#N/A'
+types	B32	'-'	n	28.0
+types	A33	'-'	none	None
+types	B33	'-'	n	24.0
+types_desc	A1	('NA()', None, None)	e	'#N/A'
+types_desc	B1	'-'	n	22.0
+types_desc	A2	('1/0', None, None)	e	'#DIV/0!'
+types_desc	B2	'-'	n	23.0
+types_desc	A3	'-'	e	'#N/A'
+types_desc	B3	'-'	n	28.0
+types_desc	A4	'-'	b	True
+types_desc	B4	'-'	n	20.0
+types_desc	A5	'-'	b	False
+types_desc	B5	'-'	n	21.0
+types_desc	A6	('FALSE()', None, None)	b	False
+types_desc	B6	'-'	n	29.0
+types_desc	A7	'-'	s	'Z'
+types_desc	B7	'-'	n	32.0
+types_desc	A8	'-'	s	'z'
+types_desc	B8	'-'	n	33.0
+types_desc	A9	'-'	s	'TRUE'
+types_desc	B9	'-'	n	27.0
+types_desc	A10	'-'	s	'f'
+types_desc	B10	'-'	n	14.0
+types_desc	A11	'-'	s	'é'
+types_desc	B11	'-'	n	12.0
+types_desc	A12	'-'	s	'e'
+types_desc	B12	'-'	n	13.0
+types_desc	A13	'-'	s	'banana'
+types_desc	B13	'-'	n	11.0
+types_desc	A14	'-'	s	'-b'
+types_desc	B14	'-'	n	16.0
+types_desc	A15	'-'	s	'b'
+types_desc	B15	'-'	n	17.0
+types_desc	A16	'-'	s	'apple'
+types_desc	B16	'-'	n	8.0
+types_desc	A17	'-'	s	'Apple'
+types_desc	B17	'-'	n	9.0
+types_desc	A18	'-'	s	'APPLE'
+types_desc	B18	'-'	n	10.0
+types_desc	A19	'-'	s	'a-b'
+types_desc	B19	'-'	n	18.0
+types_desc	A20	'-'	s	'ab'
+types_desc	B20	'-'	n	19.0
+types_desc	A21	'-'	s	'a9'
+types_desc	B21	'-'	n	7.0
+types_desc	A22	'-'	s	'a10'
+types_desc	B22	'-'	n	6.0
+types_desc	A23	'-'	s	'9'
+types_desc	B23	'-'	n	5.0
+types_desc	A24	'-'	s	'1E1'
+types_desc	B24	'-'	n	31.0
+types_desc	A25	'-'	s	'10'
+types_desc	B25	'-'	n	4.0
+types_desc	A26	'-'	s	'_a'
+types_desc	B26	'-'	n	30.0
+types_desc	A27	'-'	s	' a'
+types_desc	B27	'-'	n	15.0
+types_desc	A28	('""', None, None)	str	''
+types_desc	B28	'-'	n	25.0
+types_desc	A29	'-'	n	10.0
+types_desc	B29	'-'	n	3.0
+types_desc	A30	'-'	n	5.0
+types_desc	B30	'-'	n	1.0
+types_desc	A31	'-'	n	0.5
+types_desc	B31	'-'	n	26.0
+types_desc	A32	'-'	n	-1.0
+types_desc	B32	'-'	n	2.0
+types_desc	A33	'-'	none	None
+types_desc	B33	'-'	n	24.0
+case	A1	'-'	s	'a'
+case	B1	'-'	n	3.0
+case	A2	'-'	s	'a'
+case	B2	'-'	n	11.0
+case	A3	'-'	s	'A'
+case	B3	'-'	n	4.0
+case	A4	'-'	s	'ab'
+case	B4	'-'	n	5.0
+case	A5	'-'	s	'aB'
+case	B5	'-'	n	7.0
+case	A6	'-'	s	'Ab'
+case	B6	'-'	n	6.0
+case	A7	'-'	s	'AB'
+case	B7	'-'	n	8.0
+case	A8	'-'	s	'b'
+case	B8	'-'	n	1.0
+case	A9	'-'	s	'b'
+case	B9	'-'	n	12.0
+case	A10	'-'	s	'B'
+case	B10	'-'	n	2.0
+case	A11	'-'	s	'é'
+case	B11	'-'	n	9.0
+case	A12	'-'	s	'É'
+case	B12	'-'	n	10.0
+case	A13	'-'	s	'ß'
+case	B13	'-'	n	13.0
+case	A14	'-'	s	'ss'
+case	B14	'-'	n	15.0
+case	A15	'-'	s	'SS'
+case	B15	'-'	n	14.0
+case_desc	A1	'-'	s	'SS'
+case_desc	B1	'-'	n	14.0
+case_desc	A2	'-'	s	'ß'
+case_desc	B2	'-'	n	13.0
+case_desc	A3	'-'	s	'ss'
+case_desc	B3	'-'	n	15.0
+case_desc	A4	'-'	s	'É'
+case_desc	B4	'-'	n	10.0
+case_desc	A5	'-'	s	'é'
+case_desc	B5	'-'	n	9.0
+case_desc	A6	'-'	s	'B'
+case_desc	B6	'-'	n	2.0
+case_desc	A7	'-'	s	'b'
+case_desc	B7	'-'	n	1.0
+case_desc	A8	'-'	s	'b'
+case_desc	B8	'-'	n	12.0
+case_desc	A9	'-'	s	'AB'
+case_desc	B9	'-'	n	8.0
+case_desc	A10	'-'	s	'Ab'
+case_desc	B10	'-'	n	6.0
+case_desc	A11	'-'	s	'aB'
+case_desc	B11	'-'	n	7.0
+case_desc	A12	'-'	s	'ab'
+case_desc	B12	'-'	n	5.0
+case_desc	A13	'-'	s	'A'
+case_desc	B13	'-'	n	4.0
+case_desc	A14	'-'	s	'a'
+case_desc	B14	'-'	n	3.0
+case_desc	A15	'-'	s	'a'
+case_desc	B15	'-'	n	11.0
+custom	A1	'-'	s	'jan'
+custom	B1	'-'	n	2.0
+custom	A2	'-'	s	'Jan'
+custom	B2	'-'	n	6.0
+custom	A3	'-'	s	'Feb'
+custom	B3	'-'	n	3.0
+custom	A4	'-'	s	'Mar'
+custom	B4	'-'	n	1.0
+custom	A5	'-'	s	'mar'
+custom	B5	'-'	n	7.0
+custom	A6	'-'	s	'Dec'
+custom	B6	'-'	n	4.0
+custom	A7	'-'	s	'dec'
+custom	B7	'-'	n	11.0
+custom	A8	'-'	n	3.0
+custom	B8	'-'	n	8.0
+custom	A9	'-'	s	'apple'
+custom	B9	'-'	n	12.0
+custom	A10	'-'	s	'Foo'
+custom	B10	'-'	n	5.0
+custom	A11	'-'	s	'January'
+custom	B11	'-'	n	10.0
+custom	A12	'-'	none	None
+custom	B12	'-'	n	9.0
+keys	A1	'-'	s	'x'
+keys	B1	'-'	n	50.0
+keys	C1	'-'	n	5.0
+keys	A2	'-'	s	'x'
+keys	B2	'-'	n	30.0
+keys	C2	'-'	n	3.0
+keys	A3	'-'	s	'x'
+keys	B3	'-'	n	10.0
+keys	C3	'-'	n	1.0
+keys	A4	'-'	s	'Y'
+keys	B4	'-'	n	60.0
+keys	C4	'-'	n	6.0
+keys	A5	'-'	s	'y'
+keys	B5	'-'	n	40.0
+keys	C5	'-'	n	4.0
+keys	A6	'-'	s	'y'
+keys	B6	'-'	n	20.0
+keys	C6	'-'	n	2.0
+header	A1	'-'	s	'Key'
+header	B1	'-'	n	1.0
+header	A2	'-'	n	1.0
+header	B2	'-'	n	3.0
+header	A3	'-'	n	2.0
+header	B3	'-'	n	4.0
+header	A4	'-'	n	3.0
+header	B4	'-'	n	2.0
+across	A1	'-'	n	1.0
+across	B1	'-'	n	2.0
+across	C1	'-'	n	3.0
+across	D1	'-'	s	'a'
+across	E1	'-'	s	'b'
+across	F1	'-'	none	None
+across	A2	'-'	n	3.0
+across	B2	'-'	n	6.0
+across	C2	'-'	n	1.0
+across	D2	'-'	n	4.0
+across	E2	'-'	n	2.0
+across	F2	'-'	n	5.0
+f	A1	'-'	n	1.0
+f	B1	('A1*10+N("r3")', None, None)	n	10.0
+f	C1	('A2+N("r3")', None, None)	n	2.0
+f	D1	('$A$1+A1+N("r3")', None, None)	n	2.0
+f	E1	('A$1+N("r3")', None, None)	n	1.0
+f	F1	('$A1+N("r3")', None, None)	n	1.0
+f	G1	('SUM(A1:A2)+N("r3")', None, None)	n	3.0
+f	H1	('K1+N("r3")', None, None)	n	101.0
+f	K1	'-'	n	101.0
+f	A2	'-'	n	2.0
+f	B2	('A2*10+N("r5")', None, None)	n	20.0
+f	C2	('A3+N("r5")', None, None)	n	3.0
+f	D2	('$A$1+A2+N("r5")', None, None)	n	3.0
+f	E2	('A$1+N("r5")', None, None)	n	1.0
+f	F2	('$A2+N("r5")', None, None)	n	2.0
+f	G2	('SUM(A2:A3)+N("r5")', None, None)	n	5.0
+f	H2	('K2+N("r5")', None, None)	n	102.0
+f	K2	'-'	n	102.0
+f	A3	'-'	n	3.0
+f	B3	('A3*10+N("r2")', None, None)	n	30.0
+f	C3	('A4+N("r2")', None, None)	n	4.0
+f	D3	('$A$1+A3+N("r2")', None, None)	n	4.0
+f	E3	('A$1+N("r2")', None, None)	n	1.0
+f	F3	('$A3+N("r2")', None, None)	n	3.0
+f	G3	('SUM(A3:A4)+N("r2")', None, None)	n	7.0
+f	H3	('K3+N("r2")', None, None)	n	103.0
+f	K3	'-'	n	103.0
+f	A4	'-'	n	4.0
+f	B4	('A4*10+N("r4")', None, None)	n	40.0
+f	C4	('A5+N("r4")', None, None)	n	5.0
+f	D4	('$A$1+A4+N("r4")', None, None)	n	5.0
+f	E4	('A$1+N("r4")', None, None)	n	1.0
+f	F4	('$A4+N("r4")', None, None)	n	4.0
+f	G4	('SUM(A4:A5)+N("r4")', None, None)	n	9.0
+f	H4	('K4+N("r4")', None, None)	n	104.0
+f	K4	'-'	n	104.0
+f	A5	'-'	n	5.0
+f	B5	('A5*10+N("r1")', None, None)	n	50.0
+f	C5	('A6+N("r1")', None, None)	n	0.0
+f	D5	('$A$1+A5+N("r1")', None, None)	n	6.0
+f	E5	('A$1+N("r1")', None, None)	n	1.0
+f	F5	('$A5+N("r1")', None, None)	n	5.0
+f	G5	('SUM(A5:A6)+N("r1")', None, None)	n	5.0
+f	H5	('K5+N("r1")', None, None)	n	105.0
+f	K5	'-'	n	105.0
+f	J1	('A1', None, None)	n	1.0
+f	J2	('SUM(A1:A5)', None, None)	n	15.0
+f	J3	('B3', None, None)	n	30.0
+f	J4	('$A$4', None, None)	n	4.0
