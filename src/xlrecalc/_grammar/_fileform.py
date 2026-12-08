@@ -9,7 +9,10 @@ unchanged; neither needs the text to parse.
 What ``file_form`` does, as Excel's own file form shows (captures ``formula_forms``,
 ``formula_bar``):
 - function names in upper case, with the prefix the file form needs (``_xlfn.IFNA``,
-  ``_xlfn._xlws.SORT``), from ``PREFIXES``; ``LET`` and ``LAMBDA`` parameters with ``_xlpm.``;
+  ``_xlfn._xlws.SORT``), from ``PREFIXES``; ``LET`` and ``LAMBDA`` parameters with ``_xlpm.``; a
+  function's name as a whole argument where a function value belongs
+  (``GROUPBY(A1:A9,B1:B9,SUM)``, ``BYROW``'s, ``MAP``'s last) with ``_xleta.`` and no prefix of its
+  own (``_xleta.STDEV.S``: captures ``dyn_groupby``, ``dyn_pivotby``), a name elsewhere as a name;
 - ``A1#`` as ``_xlfn.ANCHORARRAY(A1)``; ``@`` dropped (a formula written by the package is not a
   dynamic-array formula, where implicit intersection is already the rule);
 - number literals in Excel's form: the first 15 significant digits (``.5`` as ``0.5``, ``1E3``
@@ -22,6 +25,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Collection
+from typing import Any
 
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._grammar._sheets import sheet_prefix
@@ -31,6 +35,7 @@ __all__ = ["display_form", "file_form"]
 
 _FN_PREFIXES = ("_XLFN._XLWS.", "_XLFN.", "_XLUDF.")
 _PARAM = "_xlpm."
+_ETA = "_xleta."  # a function given as a value: GROUPBY(A1:A9,B1:B9,_xleta.SUM)
 
 
 def _bare(name: str) -> str:
@@ -88,8 +93,9 @@ def _primary(tokens: list[Token]) -> bool:
 def display_form(text: str) -> str:
     """A formula as a file holds it, in the formula bar's form, without the leading ``=``.
 
-    ``_xlfn.`` and ``_xlpm.`` prefixes go, ``_xlfn.ANCHORARRAY(A1)`` becomes ``A1#`` and
-    ``_xlfn.SINGLE(x)`` becomes ``@x``. Text that does not tokenize is returned as it is.
+    ``_xlfn.``, ``_xlpm.`` and ``_xleta.`` prefixes go, ``_xlfn.ANCHORARRAY(A1)`` becomes
+    ``A1#`` and ``_xlfn.SINGLE(x)`` becomes ``@x``. Text that does not tokenize is returned as it
+    is.
     """
     try:
         tokens = tokenize(text)
@@ -113,8 +119,9 @@ def display_form(text: str) -> str:
                 k = close + 1
                 continue
             out.append(Token(tok.kind, bare, tok.space, tok.pos))
-        elif tok.kind is Kind.NAME and tok.text.lower().startswith(_PARAM):
-            out.append(Token(tok.kind, tok.text[len(_PARAM) :], tok.space, tok.pos))
+        elif tok.kind is Kind.NAME and tok.text.lower().startswith((_PARAM, _ETA)):
+            cut = len(_PARAM) if tok.text.lower().startswith(_PARAM) else len(_ETA)
+            out.append(Token(tok.kind, tok.text[cut:], tok.space, tok.pos))
         else:
             out.append(tok)
         k += 1
@@ -183,6 +190,55 @@ def _single(tokens: list[Token]) -> list[Token]:
     return out
 
 
+# The argument that takes a function value, by function (MAP's is its last): a function's name
+# there is the function itself, as HSTACK's arguments are in GROUPBY's and PIVOTBY's.
+_FUNCTION_ARGUMENT = {
+    "GROUPBY": 2, "PIVOTBY": 3, "BYROW": 1, "BYCOL": 1, "REDUCE": 2, "SCAN": 2, "MAKEARRAY": 2,
+    "MAP": -1,
+}  # fmt: skip
+
+
+def _function_values(tokens: list[Token], known: Collection[str]) -> set[int]:
+    """The name tokens (by ``id``) that give a function as a value: ``SUM`` in ``BYROW(A1:B2,SUM)``.
+
+    Only a whole argument where a function value belongs, so that a name elsewhere (a defined
+    name ``Rate``, the formula bar's captures) stays a name.
+    """
+    found: set[int] = set()
+    calls: list[list[Any]] = []  # per open bracket: its function (or ""), the argument's index
+    for k, tok in enumerate(tokens):
+        if tok.kind in (Kind.OPEN, Kind.ARRAY_OPEN):
+            before = tokens[k - 1] if k else None
+            call = tok.kind is Kind.OPEN and before is not None and before.kind is Kind.FUNCTION
+            calls.append([_bare(before.text).upper() if call and before else "", 0])
+        elif tok.kind in (Kind.CLOSE, Kind.ARRAY_CLOSE) and calls:
+            calls.pop()
+        elif tok.kind is Kind.COMMA and calls:
+            calls[-1][1] += 1
+        elif (
+            tok.kind is Kind.NAME
+            and calls
+            and tok.text.upper() in known
+            and 0 < k < len(tokens) - 1
+        ):
+            before, after = tokens[k - 1], tokens[k + 1]
+            if before.kind not in (Kind.OPEN, Kind.COMMA):
+                continue
+            if after.kind not in (Kind.COMMA, Kind.CLOSE):
+                continue
+            name, index = calls[-1]
+            last = after.kind is Kind.CLOSE
+            if name == "HSTACK" and len(calls) > 1:
+                name, index = calls[-2]
+                last = False
+                if name not in ("GROUPBY", "PIVOTBY"):
+                    continue
+            want = _FUNCTION_ARGUMENT.get(name)
+            if want is not None and (last if want == -1 else index == want):
+                found.add(id(tok))
+    return found
+
+
 def file_form(
     text: str,
     dynamic: bool = False,
@@ -217,6 +273,7 @@ def file_form(
     if tokens:
         tokens[-1].space = ""  # the end token carries the trailing whitespace, which Excel drops
     params = _parameters(tokens)
+    values = _function_values(tokens, known)
     out: list[Token] = []
     previous: Token | None = None
     arrays = 0  # array constants open around the token
@@ -249,6 +306,8 @@ def file_form(
         elif kind is Kind.NAME and value.casefold().removeprefix(_PARAM) in params:
             bare = value[len(_PARAM) :] if value.lower().startswith(_PARAM) else value
             value = _PARAM + bare
+        elif kind is Kind.NAME and id(tok) in values:
+            value = _ETA + value.upper()  # a function as a value (capture dyn_groupby)
         elif kind in (Kind.CELL, Kind.COLUMNS, Kind.BOOL, Kind.ERROR):
             value = value.upper()
         elif kind is Kind.NUMBER:

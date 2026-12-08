@@ -278,7 +278,8 @@ references with `$`, ranges, whole columns and rows, sheet-qualified, quoted and
 (`Sheet1:Sheet3!A1`), external references (`[1]Sheet1!A1`, `[1]!Name`, constants at run time)
 and `Sheet1!#REF!`; defined names, including names with `.`, `?` and `\`; structured
 references (`Table1[[#This Row],[Price]]`, `[@Price]`); function names with their prefixes
-(`_xlfn.`, `_xlfn._xlws.`, `_xludf.`, and `_xlpm.` for `LET` and `LAMBDA` parameters); calls of
+(`_xlfn.`, `_xlfn._xlws.`, `_xludf.`, `_xlpm.` for `LET` and `LAMBDA` parameters, and
+`_xleta.` for a function given as a value, §8.2); calls of
 a call's result (`_xlfn.LAMBDA(_xlpm.x,_xlpm.x+1)(2)`); union, intersection, range, `@` and
 `#`. A name is a cell reference only when its column is at most `XFD` and its row at most
 1,048,576 (`XFE1` and `A1048577` are names); a name directly followed by `(` is a function
@@ -330,7 +331,8 @@ argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and 
 - *Writing*: always Excel's file form. The **file-form printer** (`_grammar/_fileform.py`)
   turns the formula bar's form into the text Excel writes: function names in upper case with
   the prefix their file form needs (`_xlfn.IFNA`, `_xlfn._xlws.SORT`), `_xlpm.` on `LET` and
-  `LAMBDA` parameters, `A1#` as `_xlfn.ANCHORARRAY(A1)`, `@x` as `_xlfn.SINGLE(x)` in a
+  `LAMBDA` parameters, `_xleta.` on a function's name given as a whole argument where a function
+  value belongs (`BYROW(A1:B9,SUM)`; a name anywhere else stays a name), `A1#` as `_xlfn.ANCHORARRAY(A1)`, `@x` as `_xlfn.SINGLE(x)` in a
   dynamic-array formula and dropped in a legacy one (where implicit intersection is already
   the rule, §7.7),
   `Table1[@Price]` as `Table1[[#This Row],[Price]]` (Excel refuses the short form in a file),
@@ -1277,6 +1279,21 @@ Behavior that is not the obvious reading, each from its capture:
   linear search only (capture `regex_family`). `XLOOKUP`'s result is a reference, so
   `XLOOKUP(...):A9` is a range. Their next-smaller and next-larger searches order numbers, text,
   logicals and a blank key last; a blank key finds a blank cell.
+
+- `GROUPBY` and `PIVOTBY` (captures `dyn_groupby`, `dyn_pivotby`, `empty_args`, Mac and Windows
+  alike; `_functions/_groupby.py`): rows are grouped by their keys as `UNIQUE` compares them,
+  the first spelling met shown, a blank key a group of its own shown as 0 and sorted last in
+  either direction; groups are ordered field by field, and a sort by a value column keeps equal
+  values in key order. The function receives each group's values as a column of values, and a
+  function of two parameters (`PERCENTOF`, a `LAMBDA` of two) the values it is relative to as
+  well: in `GROUPBY` the whole column, in `PIVOTBY` those `relative_to` names (the column's,
+  the row's, all, or the same row's or column's under the parent group). A total applies the
+  function to every value it covers; a result that is an array is `#VALUE!`. A function is
+  given by its name (`SUM`), which a file writes `_xleta.SUM` without the function's own prefix
+  (`_xleta.STDEV.S`): it compiles to a function value that calls the registered function
+  (`_formula/_codegen.py`, `eta_function`), anywhere a function value belongs (`BYROW`, `MAP`,
+  `REDUCE`), and `HSTACK` of function values alone is a row of them, so `GROUPBY` can take
+  several functions. `QUIRKS.md` lists what no capture shows, which is reported.
 
 Structured references are resolved when a formula compiles (§5.5).
 

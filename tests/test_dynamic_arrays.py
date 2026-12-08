@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 from capture._file import text_escape
+from capture.dynamic_probe import eval_constant
 from capture.dynamic_suites import BLOCK, REFUSED
 
 from tests.test_arrays import DOC, _cell, _metadata
@@ -34,16 +35,21 @@ CAPTURES = Path(__file__).with_name("captures")
 SUITES = (
     "sequence", "mmult", "unique", "sort", "sortby", "filter",
     "choose", "droptake", "stack", "tocol", "wrap", "index", "matrix", "frequency", "textsplit",
-    "randarray", "let", "cancel",
+    "randarray", "let", "cancel", "groupby", "pivotby",
     # Excel for Windows' captures of the same suites (tests/captures/windows/), under
     # platform="windows"
-    "windows:cancel",
+    "windows:cancel", "windows:groupby", "windows:pivotby",
 )  # fmt: skip
 RICH = "{http://schemas.microsoft.com/office/spreadsheetml/2017/richdata}"
-_ERROR_TYPES = {"8": "#SPILL!", "13": "#CALC!"}
+_ERROR_TYPES = {"2": "#VALUE!", "8": "#SPILL!", "13": "#CALC!"}
 
 # (suite, cell) -> reason
-KNOWN: dict[tuple[str, str], str] = {}
+KNOWN: dict[tuple[str, str], str] = {
+    **dict.fromkeys(
+        [("groupby", "C373"), ("windows:groupby", "C373")],
+        "GROUPBY with STDEV.P: one unit in the last place from Excel on one group (QUIRKS.md)",
+    ),
+}
 # Cases whose values are random draws, exempt from the cell-by-cell check (each must still be a
 # number, as Excel's is); the plain formulas reading them, in column N, count the elements within
 # the bounds, and whole ones with the integer flag, and are checked strictly.
@@ -100,8 +106,8 @@ def workbook(suite: str) -> bytes:
             cells[r, c] = f'<c r="{where}" cm="1"><f t="array" ref="{where}">{f}</f></c>'
         elif kind in ("legacy", "reader"):
             cells[r, c] = f'<c r="{where}"><f>{text_escape(value)}</f></c>'
-        elif value.startswith("ErrorValue("):
-            code = ast.literal_eval(value[len("ErrorValue(") : -1])
+        elif value.startswith("ErrorValue"):  # ErrorValue('#N/A') in older captures, ErrorValue.NA
+            code = str(eval_constant(value))
             cells[r, c] = f'<c r="{where}" t="e"><v>{text_escape(code)}</v></c>'
         else:
             constant = ast.literal_eval(value)

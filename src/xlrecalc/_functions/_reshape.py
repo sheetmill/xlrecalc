@@ -36,7 +36,7 @@ from xlrecalc._functions._dynamic import (
     _shown,
 )
 from xlrecalc._functions._registry import function
-from xlrecalc._values import BLANK, ErrorValue, Ref
+from xlrecalc._values import BLANK, ErrorValue, Lambda, Ref
 
 C = "lookup and reference"
 
@@ -313,7 +313,12 @@ def VSTACK(ctx: Any, *arrays: Any) -> Any:
 
 @function("_XLFN.HSTACK", "array", variadic=True, min_args=1, category=C, makes_array=True)
 def HSTACK(ctx: Any, *arrays: Any) -> Any:
-    """The arrays side by side, padded with ``#N/A`` to the tallest."""
+    """The arrays side by side, padded with ``#N/A`` to the tallest.
+
+    Function values alone make a row of them (``GROUPBY``'s several functions).
+    """
+    if all(type(a) is Lambda for a in arrays):
+        return (tuple(arrays),)
     parts = _parts(arrays)
     if isinstance(parts, ErrorValue):
         return parts

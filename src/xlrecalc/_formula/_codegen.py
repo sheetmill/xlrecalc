@@ -36,10 +36,11 @@ from xlrecalc._grammar._nodes import (
     Union,
 )
 from xlrecalc._grammar._parser import Formula
+from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._grammar._tokens import Kind, Token
 from xlrecalc._numtext import literal_number
 from xlrecalc._quirks import Quirks
-from xlrecalc._values import ErrorValue
+from xlrecalc._values import ErrorValue, Lambda
 
 __all__ = ["ALLOWED_NAMES", "MISSING", "Compiled", "RefSpec", "compile_formula"]
 
@@ -55,6 +56,7 @@ _LAZY = {
 }
 _SCALAR = frozenset({"number", "text", "logical", "value"})
 _PARAM = "_xlpm."  # a LET or LAMBDA name, as a file writes it
+_ETA = "_xleta."  # a built-in function given as a function value (GROUPBY(A1:A9,B1:B9,SUM))
 _OPTIONAL = "_xlop."  # an optional LAMBDA parameter in its list (``[y]`` typed)
 # The generator versions of the lazy helpers, for a branch that calls a function value.
 _GLAZY = {helper: "g" + helper for helper in _LAZY.values()}
@@ -515,8 +517,25 @@ class _Generator:
             return self.constant(ErrorValue(token.text))
         if prefix is None and token.text[:6].casefold() == _PARAM:
             return self.bound(token.text)
+        if prefix is None and token.text[:7].casefold() == _ETA:
+            return self.eta(token.text[7:])
         self.refs.append(RefSpec("name", where, name=token.text))
         return self.emit(f"ctx.name({sheet}, {self.constant(token.text)})")
+
+    def eta(self, bare: str) -> str:
+        """A built-in function as a function value (``_xleta.SUM``; captures ``dyn_groupby``).
+
+        Its name is the formula-bar name, which a file writes after ``_xleta.`` without the
+        function's own prefix (``_xleta.STDEV.S``). A name the registry lacks compiles as a call
+        the package does not compute (§7.6), reported in a workbook.
+        """
+        name = bare.upper()
+        full = (PREFIXES.get(name, "") + name).upper()
+        self.calls.add(full)
+        fn = self.registry.get(full)
+        if fn is None:
+            return self.emit(f"ctx.unsupported({self.constant(full)})")
+        return self.constant(eta_function(fn, name))
 
     def table_box(self, found: Resolved | ErrorValue) -> str:
         """The box a structured reference resolved to, as an A1 box on the table's sheet."""
@@ -836,6 +855,27 @@ _MAY_GIVE_A_FUNCTION = frozenset(
     {"_XLFN.LAMBDA", "_XLFN.LET", "IF", "CHOOSE", "_XLFN.IFS", "_XLFN.SWITCH", "IFERROR"}
     | {"_XLFN.IFNA"}
 )
+
+
+def eta_function(fn: Callable[..., Any], name: str) -> Lambda:
+    """A registered function as a function value, called with the arguments it is given.
+
+    An omitted argument reaches the function as omitted (``MISSING``), trailing ones not at all;
+    the argument count is the function's own.
+    """
+    from xlrecalc._formula import MISSING  # this package's __init__ imports this module
+
+    def body(ctx: Any, r: int, c: int, env: Any) -> Any:
+        values, omitted = env.values, env.omitted
+        n = len(values)
+        while n and n - 1 in omitted:
+            n -= 1
+        args = [MISSING if i in omitted else values[i] for i in range(n)]
+        return fn(ctx, *args)
+
+    low: int = getattr(fn, "min_args", 0)
+    high: int | None = getattr(fn, "max_args", None)
+    return Lambda(body, None, 0, 0, low, 255 if high is None else high, 8, name)
 
 
 def _calls_a_value(callee: Node, registry: Mapping[str, Callable[..., Any]]) -> bool:

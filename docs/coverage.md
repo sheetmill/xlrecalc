@@ -13,7 +13,7 @@ as matching. Whether a matching row is exact or within its tolerance depends on 
 platform's math library, so the page counts them together and is the same on every
 platform.
 
-478 implemented, 18 partial, 27 absent.
+480 implemented, 18 partial, 25 absent.
 
 | function | category | status | rows | match | listed | tolerance | note |
 |---|---|---|---:|---:|---:|---|---|
@@ -66,8 +66,8 @@ platform.
 | `BITOR` | engineering | implemented | 201 | 201 | 0 |  |  |
 | `BITRSHIFT` | engineering | implemented | 229 | 229 | 0 |  |  |
 | `BITXOR` | engineering | implemented | 201 | 201 | 0 |  |  |
-| `BYCOL` | logical | implemented | 7 | 7 | 0 |  |  |
-| `BYROW` | logical | implemented | 7 | 7 | 0 |  |  |
+| `BYCOL` | logical | implemented | 9 | 9 | 0 |  |  |
+| `BYROW` | logical | implemented | 11 | 11 | 0 |  |  |
 | `CALL` | | absent | | | | | |
 | `CEILING` | math | implemented | 276 | 276 | 0 |  |  |
 | `CEILING.MATH` | math | implemented | 247 | 247 | 0 |  |  |
@@ -171,7 +171,7 @@ platform.
 | `ERF.PRECISE` | engineering | implemented | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | 743 | 727 | 3 |  |  |
+| `ERROR.TYPE` | information | implemented | 743 | 729 | 3 |  |  |
 | `EUROCONVERT` | | absent | | | | | |
 | `EVEN` | math | implemented | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | 97 | 97 | 0 |  |  |
@@ -222,7 +222,7 @@ platform.
 | `GEOMEAN` | statistical | implemented | 35 | 33 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | 136 | 136 | 0 |  |  |
 | `GETPIVOTDATA` | | absent | | | | | |
-| `GROUPBY` | | absent | | | | | |
+| `GROUPBY` | lookup and reference | implemented | 107 | 103 | 4 |  |  |
 | `GROWTH` | statistical | implemented | 24 | 24 | 0 | 5e-14 relative |  |
 | `HARMEAN` | statistical | implemented | 35 | 35 | 0 | 4 ulps |  |
 | `HEX2BIN` | engineering | implemented | 311 | 311 | 0 |  |  |
@@ -230,12 +230,12 @@ platform.
 | `HEX2OCT` | engineering | implemented | 212 | 212 | 0 |  |  |
 | `HLOOKUP` | lookup and reference | implemented | 27 | 27 | 0 |  |  |
 | `HOUR` | date and time | implemented | 27 | 27 | 0 |  |  |
-| `HSTACK` | lookup and reference | implemented | 20 | 20 | 0 |  |  |
+| `HSTACK` | lookup and reference | implemented | 30 | 30 | 0 |  |  |
 | `HYPERLINK` | lookup and reference | implemented | 64 | 64 | 0 |  |  |
 | `HYPGEOM.DIST` | statistical | implemented | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | 680 | 666 | 1 |  |  |
+| `IFERROR` | logical | implemented | 680 | 668 | 1 |  |  |
 | `IFNA` | logical | implemented | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | 25 | 25 | 0 |  |  |
@@ -290,7 +290,7 @@ platform.
 | `ISTEXT` | information | implemented | 28 | 28 | 0 |  |  |
 | `JIS` | | absent | | | | | |
 | `KURT` | statistical | implemented | 35 | 32 | 3 | 4 ulps |  |
-| `LAMBDA` | logical | implemented | 96 | 94 | 2 |  |  |
+| `LAMBDA` | logical | implemented | 106 | 104 | 2 |  |  |
 | `LARGE` | statistical | implemented | 36 | 36 | 0 |  |  |
 | `LCM` | math | implemented | 214 | 214 | 0 |  |  |
 | `LEFT` | text | implemented | 37 | 37 | 0 |  |  |
@@ -310,9 +310,9 @@ platform.
 | `LOOKUP` | lookup and reference | implemented | 48 | 48 | 0 |  |  |
 | `LOWER` | text | implemented | 23 | 23 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | 14 | 14 | 0 |  |  |
-| `MAP` | logical | implemented | 18 | 18 | 0 |  |  |
+| `MAP` | logical | implemented | 22 | 22 | 0 |  |  |
 | `MATCH` | lookup and reference | implemented | 163 | 163 | 0 |  |  |
-| `MAX` | statistical | implemented | 24 | 24 | 0 |  |  |
+| `MAX` | statistical | implemented | 26 | 26 | 0 |  |  |
 | `MAXA` | statistical | implemented | 42 | 42 | 0 |  |  |
 | `MAXIFS` | math | implemented | 105 | 105 | 0 |  |  |
 | `MDETERM` | math | implemented | 58 | 58 | 0 |  |  |
@@ -320,7 +320,7 @@ platform.
 | `MEDIAN` | statistical | implemented | 42 | 42 | 0 |  |  |
 | `MID` | text | implemented | 114 | 114 | 0 |  |  |
 | `MIDB` | text | implemented | 453 | 453 | 0 |  |  |
-| `MIN` | statistical | implemented | 20 | 20 | 0 |  |  |
+| `MIN` | statistical | implemented | 22 | 22 | 0 |  |  |
 | `MINA` | statistical | implemented | 42 | 42 | 0 |  |  |
 | `MINIFS` | math | implemented | 103 | 103 | 0 |  |  |
 | `MINUTE` | date and time | implemented | 27 | 27 | 0 |  |  |
@@ -379,7 +379,7 @@ platform.
 | `PHI` | statistical | implemented | 20 | 20 | 0 | 4 ulps |  |
 | `PHONETIC` | | absent | | | | | |
 | `PI` | math | implemented | 2 | 2 | 0 |  |  |
-| `PIVOTBY` | | absent | | | | | |
+| `PIVOTBY` | lookup and reference | implemented | 60 | 57 | 3 |  |  |
 | `PMT` | financial | implemented | 141 | 141 | 0 | 4 ulps |  |
 | `POISSON` | statistical | implemented | 53 | 51 | 2 | 8 ulps |  |
 | `POISSON.DIST` | statistical | implemented | 132 | 118 | 14 | 8 ulps |  |
@@ -405,7 +405,7 @@ platform.
 | `RANK.EQ` | statistical | implemented | 22 | 22 | 0 |  |  |
 | `RATE` | financial | implemented | 208 | 202 | 6 | 1e-09 relative |  |
 | `RECEIVED` | financial | implemented | 381 | 381 | 0 | 4 ulps |  |
-| `REDUCE` | logical | implemented | 10 | 10 | 0 |  |  |
+| `REDUCE` | logical | implemented | 12 | 12 | 0 |  |  |
 | `REGEXEXTRACT` | text | partial | 215 | 205 | 10 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
 | `REGEXREPLACE` | text | partial | 64 | 62 | 2 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
 | `REGEXTEST` | text | partial | 186 | 136 | 50 |  | reported, not computed: a PCRE2 construct re has no faithful rewriting for (\K, \p{...}, \X, branch reset, recursion, a look-behind of varying length, flags inside the pattern), and a search whose estimated worst case passes Excel's match limit |
@@ -420,11 +420,11 @@ platform.
 | `ROUNDDOWN` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | 14 | 14 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | 192 | 192 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | 194 | 194 | 0 |  |  |
 | `RRI` | financial | implemented | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | 25 | 25 | 0 | 4 ulps |  |
 | `RTD` | | absent | | | | | |
-| `SCAN` | logical | implemented | 11 | 11 | 0 |  |  |
+| `SCAN` | logical | implemented | 13 | 13 | 0 |  |  |
 | `SEARCH` | text | implemented | 403 | 403 | 0 |  |  |
 | `SEARCHB` | text | implemented | 353 | 353 | 0 |  |  |
 | `SEC` | math | implemented | 32 | 32 | 0 | 4 ulps |  |
@@ -458,7 +458,7 @@ platform.
 | `STOCKHISTORY` | | absent | | | | | |
 | `SUBSTITUTE` | text | implemented | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | 29 | 29 | 0 |  |  |
-| `SUM` | math | implemented | 186 | 186 | 0 |  |  |
+| `SUM` | math | implemented | 190 | 190 | 0 |  |  |
 | `SUMIF` | math | implemented | 105 | 105 | 0 |  |  |
 | `SUMIFS` | math | implemented | 60 | 60 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | 22 | 22 | 0 |  |  |

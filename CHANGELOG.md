@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `GROUPBY` and `PIVOTBY`, as Excel for Mac and Excel for Windows compute them (captures `dyn_groupby`, 57
+  cases, and `dyn_pivotby`, 26 cases, the same cells on both platforms): headers, total depths, sorts by key and by
+  value, filters, several fields, `PERCENTOF` relative to each of `PIVOTBY`'s totals, and several functions through
+  `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
+- A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`), written
+  `_xleta.SUM` in a file: computed, and written so by `set_formula` and `file_formula`, which keep a name anywhere
+  else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
+
 ### Changed
 - The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the
   name sheetpeek now goes by.

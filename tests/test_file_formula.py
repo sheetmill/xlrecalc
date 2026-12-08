@@ -96,7 +96,7 @@ def test_the_windows_text_is_excels_for_the_mark_excel_gives(row):
 _TAKEN = {
     "structured reference": 3,
     "CR LF": 1,
-    "not in the registry": 50,
+    "not in the registry": 43,
     "a value for a reference": 102,
     "LAMBDA parameter": 5,
 }

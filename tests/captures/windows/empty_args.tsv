@@ -304,13 +304,13 @@
 #    "format": 1,
 #    "inputs": {
 #     "empty_args.xlsx": {
-#      "bytes": 21487,
-#      "sha256": "3426b61f32825d84c6e20555ace5e6a1855423f5149d13faa34f6725e5bbb044"
+#      "bytes": 21639,
+#      "sha256": "08e0c6ce13effd268a7d436a8196ee5c786131e2635b5d7272f1a77b57301b60"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261129-170957-empty-args",
-#    "manifest_sha256": "f03675bb11ff14d95bc9bfec6d22ff1dd3754a1ea3dc85ce3b098c40ef71b803",
-#    "runner_version": "0.1.40"
+#    "job_id": "xlrecalc-20261207-212120-empty-args",
+#    "manifest_sha256": "037b99eb073644f18a10a8ba12904fea2d0e18918716aba07fd16af04ad56e31",
+#    "runner_version": "0.1.83"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
 empty_args	abs	1	ABS(2)	()	n	2.0
@@ -1510,12 +1510,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	2.0570463917587105
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	0.562485171960585
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.7880833664337508
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.003081775302747447
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.9599510419984849
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.03668335411949064
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.5728934052341141
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.12680253593240454
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1996,3 +1996,14 @@ empty_args	filterxml	1680	_xlfn.FILTERXML("<r><a>1</a></r>","//a")	()	n	1.0
 empty_args	filterxml	1681	_xlfn.FILTERXML(,"//a")	()	e	#VALUE!
 empty_args	filterxml	1682	_xlfn.FILTERXML("<r><a>1</a></r>",)	()	e	#VALUE!
 empty_args	bahttext	1683	BAHTTEXT(2)	()	str	'สองบาทถ้วน'
+empty_args	groupby	1684	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	groupby	1685	_xlfn.GROUPBY(,$BB$2:$BB$4,_xleta.SUM)	()	n	6.0
+empty_args	groupby	1686	_xlfn.GROUPBY($BA$2:$BA$4,,_xleta.SUM)	()	str	'a'
+empty_args	groupby	1687	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,)	()	e	#VALUE!
+empty_args	groupby	1688	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,)	()	str	'a'
+empty_args	pivotby	1689	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	''
+empty_args	pivotby	1690	_xlfn.PIVOTBY(,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	pivotby	1691	_xlfn.PIVOTBY($BA$2:$BA$4,,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	pivotby	1692	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,,_xleta.SUM)	()	str	''
+empty_args	pivotby	1693	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,)	()	e	#VALUE!
+empty_args	pivotby	1694	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,,,)	()	str	''

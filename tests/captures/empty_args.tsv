@@ -2,7 +2,7 @@
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
 # date_system: 1900
-# captured: 2026-11-29
+# captured: 2026-12-07
 # generator: capture/suites.py:empty_args
 # method: openpyxl writes the formula in column A and the inputs in B onward (floats as
 #   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
@@ -1210,12 +1210,12 @@ empty_args	textsplit	1194	_xlfn.TEXTSPLIT("a,b;c",",",,FALSE)	()	str	'a'
 empty_args	randarray	1195	_xlfn.RANDARRAY(1,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1196	_xlfn.RANDARRAY(,1,5,5,FALSE)	()	n	5.0
 empty_args	randarray	1197	_xlfn.RANDARRAY(1,,5,5,FALSE)	()	n	5.0
-empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	1.0508868715171928
+empty_args	randarray	1198	_xlfn.RANDARRAY(1,1,,5,FALSE)	()	n	3.588007558808303
 empty_args	randarray	1199	_xlfn.RANDARRAY(1,1,5,,FALSE)	()	e	#VALUE!
 empty_args	randarray	1200	_xlfn.RANDARRAY(1,1,5,5,)	()	n	5.0
-empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.3938232008176945
-empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.5951363814505077
-empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.45507089122121314
+empty_args	randarray	1201	_xlfn.RANDARRAY(,,,,)	()	n	0.015375100780164352
+empty_args	randarray	1202	_xlfn.RANDARRAY()	()	n	0.11191117064950928
+empty_args	randarray	1203	_xlfn.RANDARRAY(,1)	()	n	0.9716272391678762
 empty_args	let	1204	_xlfn.LET(_xlpm.x,1,_xlpm.x+1)	()	n	2.0
 empty_args	let	1205	_xlfn.LET(_xlpm.x,,_xlpm.x+1)	()	n	1.0
 empty_args	let	1206	_xlfn.LET(_xlpm.x,1,)	()	n	0.0
@@ -1696,3 +1696,14 @@ empty_args	filterxml	1680	_xlfn.FILTERXML("<r><a>1</a></r>","//a")	()	e	#NAME?
 empty_args	filterxml	1681	_xlfn.FILTERXML(,"//a")	()	e	#NAME?
 empty_args	filterxml	1682	_xlfn.FILTERXML("<r><a>1</a></r>",)	()	e	#NAME?
 empty_args	bahttext	1683	BAHTTEXT(2)	()	str	'สองบาทถ้วน'
+empty_args	groupby	1684	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	groupby	1685	_xlfn.GROUPBY(,$BB$2:$BB$4,_xleta.SUM)	()	n	6.0
+empty_args	groupby	1686	_xlfn.GROUPBY($BA$2:$BA$4,,_xleta.SUM)	()	str	'a'
+empty_args	groupby	1687	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,)	()	e	#VALUE!
+empty_args	groupby	1688	_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,)	()	str	'a'
+empty_args	pivotby	1689	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	''
+empty_args	pivotby	1690	_xlfn.PIVOTBY(,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	pivotby	1691	_xlfn.PIVOTBY($BA$2:$BA$4,,$BB$2:$BB$4,_xleta.SUM)	()	str	'a'
+empty_args	pivotby	1692	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,,_xleta.SUM)	()	str	''
+empty_args	pivotby	1693	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,)	()	e	#VALUE!
+empty_args	pivotby	1694	_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,,,)	()	str	''

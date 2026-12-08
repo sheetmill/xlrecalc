@@ -163,6 +163,11 @@ _REGEX_REPORTED = (
     "a PCRE2 construct with no faithful rewriting in Python's re (\\K, a look-behind of varying "
     "length, branch reset, recursion, \\p{...}, \\X): the cell is reported, not computed"
 )
+_GROUPBY_EMPTY = (
+    "GROUPBY or PIVOTBY with its fields or values empty: Excel leaves that part out (an empty "
+    "row_fields gives the values' total first); the capture shows only the first cell, so the "
+    "cell is reported, not computed"
+)
 _REGEX_LIMIT = (
     "a regular-expression search whose estimated worst case passes Excel's match limit "
     "(1,000,000 steps) is not run in re: the cell is reported, not computed. The estimate is not "
@@ -664,6 +669,7 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     ("dates_family", 2004): _DATEDIF_MARCH,
     **{("cum_large", case): _TINY_PRINCIPAL for case in (8, 18)},
     ("empty_args", 463): _MULTINOMIAL,
+    **{("empty_args", case): _GROUPBY_EMPTY for case in (1685, 1686, 1690, 1691, 1692)},
     ("empty_args", 124): _CUMULATIVE_NOISE,
     **{("empty_args", case): _EMPTY_ODD for case in (793, 794)},
     **{("finance_family", case): _CUMULATIVE_NOISE for case in _CUMULATIVE_CASES},

@@ -162,6 +162,13 @@ not). An empty argument is `#N/A`.
   `typed_completion`, Excel for Windows; `tests/test_file_formula.py` checks the rule against
   every row). The package refuses both, so a formula never changes without the caller seeing it.
 
+- `GROUPBY` and `PIVOTBY` (captures `dyn_groupby`, `dyn_pivotby`, Excel for Mac and for Windows alike): `GROUPBY`
+  with `STDEV.P` gives one group a result one unit in the last place from Excel's (20.548046676563256 for
+  20.548046676563253; 1 listed cell on each platform), though `STDEV.P` of the same values matches elsewhere and
+  Excel's total row matches the package's. What no capture shows is reported, not computed: an empty fields or values
+  argument (`empty_args` shows only the first cell, 5 listed rows), field relationship 1 with subtotals, a sort by a
+  value column with several fields, generated headers for several fields or values (and any in `PIVOTBY`), a filter
+  with a header row, a `LAMBDA` among several functions, and several functions over several value columns.
 - `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
   `#VALUE!` (capture `error_text`, 2 listed rows).
 - An array past `ReadLimits.max_array_cells` (ten full columns by default) is not made: the formula keeps the value

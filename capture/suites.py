@@ -3869,6 +3869,7 @@ _EMPTY_ADDED += ("_XLFN.AGGREGATE", "_XLFN.PERCENTOF", "_XLFN.TRIMRANGE")  # agg
 _EMPTY_ADDED += ("_XLFN.REGEXTEST", "_XLFN.REGEXEXTRACT", "_XLFN.REGEXREPLACE")  # regex_family
 _EMPTY_ADDED += ("_XLFN.FILTERXML",)  # filterxml_family
 _EMPTY_ADDED += ("BAHTTEXT",)  # bahttext_family
+_EMPTY_ADDED += ("_XLFN.GROUPBY", "_XLFN.PIVOTBY")  # dyn_groupby, dyn_pivotby
 _EMPTY_VALID["CONVERT"] = ("1", '"m"', '"ft"')
 
 
@@ -3977,6 +3978,21 @@ _EMPTY_EXPLICIT = {
         "_xlfn.MAKEARRAY(,2,_xlfn.LAMBDA(_xlpm.r,_xlpm.c,_xlpm.r+_xlpm.c))",
         "_xlfn.MAKEARRAY(2,,_xlfn.LAMBDA(_xlpm.r,_xlpm.c,_xlpm.r+_xlpm.c))",
         "_xlfn.MAKEARRAY(2,2,)",
+    ),
+    "_XLFN.GROUPBY": (
+        "_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)",
+        "_xlfn.GROUPBY(,$BB$2:$BB$4,_xleta.SUM)",
+        "_xlfn.GROUPBY($BA$2:$BA$4,,_xleta.SUM)",
+        "_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,)",
+        "_xlfn.GROUPBY($BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,)",
+    ),
+    "_XLFN.PIVOTBY": (
+        "_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)",
+        "_xlfn.PIVOTBY(,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM)",
+        "_xlfn.PIVOTBY($BA$2:$BA$4,,$BB$2:$BB$4,_xleta.SUM)",
+        "_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,,_xleta.SUM)",
+        "_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,)",
+        "_xlfn.PIVOTBY($BA$2:$BA$4,$BA$2:$BA$4,$BB$2:$BB$4,_xleta.SUM,,,,,,,)",
     ),
 }
 

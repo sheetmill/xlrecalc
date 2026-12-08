@@ -242,7 +242,13 @@ _TAKES_LAMBDA = frozenset({"branch", "function"})
 
 
 def _given_lambda(name: str, kinds: tuple[str, ...], cycle: int, args: tuple[Any, ...]) -> Any:
-    """The result of a call given a function value where it takes none, else ``None``."""
+    """The result of a call given a function value where it takes none, else ``None``.
+
+    ``HSTACK`` of function values alone is a row of them, as ``GROUPBY`` and ``PIVOTBY`` take
+    several functions (captures ``dyn_groupby``, ``dyn_pivotby``).
+    """
+    if name == "_XLFN.HSTACK" and args and all(type(a) is Lambda for a in args):
+        return None
     for i, a in enumerate(args):
         if type(a) is Lambda and (not kinds or kind_at(kinds, i, cycle) not in _TAKES_LAMBDA):
             return _GIVEN_LAMBDA.get(name, VALUE)
@@ -539,6 +545,7 @@ def function(
             return core(ctx, *coerced)
 
         call.kinds = kinds  # type: ignore[attr-defined]
+        call.min_args, call.max_args = lo, hi  # type: ignore[attr-defined]
         call.cycle = cycle  # type: ignore[attr-defined]
         call.padded = padded  # type: ignore[attr-defined]
         call.elementwise = elementwise  # type: ignore[attr-defined]
