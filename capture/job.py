@@ -49,6 +49,7 @@ PROBES = {
     "clock_marks": "capture.clock_marks_probe",
     "sort_errors": "capture.sort_errors_probe",
     "pivot_values": "capture.pivot_probe",
+    "euroconvert_typed": "capture.euroconvert_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have
@@ -65,8 +66,12 @@ REQUIRES: dict[str, object] = {
 first one the Windows captures were made with."""
 
 
-ADDINS = {"euroconvert_family": ("Euro Currency Tools",)}
-"""The add-ins a suite's job loads (the manifest's ``addins``): ``EUROCONVERT`` is the add-in's."""
+ADDINS = {
+    "euroconvert_family": ("Euro Currency Tools",),
+    "euroconvert_typed": ("Euro Currency Tools",),
+}
+"""The add-ins a suite's job loads: the manifest's ``addins``, a field of the job format's version
+after the one cited above (``EUROCONVERT`` is the Euro Currency Tools add-in's)."""
 
 
 def manifest(

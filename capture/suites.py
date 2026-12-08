@@ -6746,10 +6746,13 @@ def info_types() -> list[Case]:
 
 
 def euroconvert_family() -> list[Case]:
-    """``EUROCONVERT`` with Excel for Windows' Euro Currency Tools add-in loaded (its job names it).
+    """``EUROCONVERT`` written in the file, with Excel for Windows' Euro Currency Tools loaded.
+
+    Its job names the add-in, and every call is ``#NAME?``: a file holds the add-in's calls as calls
+    to its workbook (``[1]!EUROCONVERT``), which ``capture/euroconvert_probe.py`` enters.
 
     Each currency code to and from the euro, plain and at full precision; triangulation between
-    two national currencies at each precision from 2 to 6; codes in lower case, unknown and empty;
+    two national currencies at each precision from 1 to 7; codes in lower case, unknown and empty;
     other values given for the number and the flags. Excel for Mac has no such add-in.
     """
     codes = (
