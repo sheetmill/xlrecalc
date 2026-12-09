@@ -1472,9 +1472,10 @@ innermost field has its subtotals by function and whether a row field's subtotal
 group. Where a counting data field stands beside one that does not, a parent row's cell in the
 grand total column leaves out the leaf rows that hold neither a number nor an error. A refresh
 drops an item no record has any more from a field holding dates alone, where it keeps one of any
-other field as missing. `compute` refuses one shape rather than
+other field as missing. `compute` refuses two shapes rather than
 be wrong: a value shown relative to a column field with subtotals beside two data fields or more,
-where Excel's own subtotal columns mix the data fields. `FILE_SHOW_AS`, `FILE_SUBTOTALS` and
+where Excel's own subtotal columns mix the data fields, and percent of the parent row or column
+total on the innermost field's subtotals by function, which Excel divides by the next item's total. `FILE_SHOW_AS`, `FILE_SUBTOTALS` and
 `FILE_DATA_FUNCTIONS` give the file's names of the forms and functions. A page field's chosen item that no
 record has after a refresh gives way to the next item with records, wrapping (xlio's capture
 `pivot_page_formats`).

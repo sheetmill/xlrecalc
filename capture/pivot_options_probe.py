@@ -80,6 +80,8 @@ RECORDS = [
 ]
 """Region, Product, Year, Amount: ``Data!A2:D16``."""
 SOURCE = f"Data!A1:D{len(RECORDS) + 1}"
+FIELDS4 = ("Region", "Product", "Year", "Channel", "Amount")
+"""The fields of a base with two column fields (``BASE_FIELDS``): ``Channel`` added."""
 TIES = [
     *(("East", p, 2023, 1.0) for p in "ABCDEF"),
     *(("West", p, 2023, a) for p, a in zip("ABCDEF", (2.0, 1.0, 2.0, 1.0, 2.0, 1.0), strict=True)),
@@ -134,6 +136,7 @@ BASES: dict[str, dict[str, object]] = {
         "values": [COUNT, {"field": "Amount", "function": "max"}],
     },
     "rz": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM, COUNT]},
+    "e4": {"rows": ["Region", "Product"], "columns": ["Year", "Channel"], "values": [SUM, COUNT]},
 }
 """Each base's pivot table, over ``SOURCES[base]``, else ``RECORDS``."""
 TEXTS: list[tuple[str, str, int, object]] = [
@@ -190,7 +193,10 @@ SOURCES = {
     "tie": TIES, "fx": MIXED, "fe": ERRORS, "ct": TEXTS, "ctc": TEXTS, "cts": TEXTS,
     "ctcc": TEXTS, "ctcm": TEXTS, "md": _typed(DATES), "mn": _typed(NUMBERS),
     "mb": _typed(LOGICALS), "mx": _typed(KINDS), "rz": ZEROS,
+    "e4": [(r, p, y, "web" if k % 3 else "shop", a) for k, (r, p, y, a) in enumerate(ERRORS)],
 }  # fmt: skip
+BASE_FIELDS = frozenset({"e4"})
+"""The bases over ``FIELDS4``: ``ERRORS`` with a channel, shop every third record, else web."""
 REWRITES = {
     "text_gone": [(r, "C" if p == "D" else p, y, a) for r, p, y, a in RECORDS],
     "date_gone": _typed({**DATES, "D": DATES["C"]}),
@@ -484,6 +490,47 @@ CASES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "rz_run_pct_region": ("rz", [("show", 0, "percentOfRunningTotal", "Region", None)]),
     "rz_run_pct_year": ("rz", [("show", 0, "percentOfRunningTotal", "Year", None)]),
     "rz_count_run_pct": ("rz", [("show", 1, "percentOfRunningTotal", "Product", None)]),
+    "e4_plain": ("e4", []),
+    "e4_both_functions": (
+        "e4",
+        [("subtotals", "Region", ["sum", "max"]), ("subtotals", "Year", ["sum", "min"])],
+    ),
+    "e4_both_counts": (
+        "e4",
+        [("subtotals", "Region", ["countA", "avg"]), ("subtotals", "Year", ["max", "count"])],
+    ),
+    "e4_inner_parent_row": (
+        "e4",
+        [("subtotals", "Product", ["sum", "max"]), ("show", 0, "percentOfParentRow", None, None)],
+    ),
+    "e4_inner_parent_col": (
+        "e4",
+        [
+            ("values_at", "columns", 0),
+            ("subtotals", "Channel", ["sum", "max"]),
+            ("show", 0, "percentOfParentCol", None, None),
+        ],
+    ),
+    "e4_fn_parent_region": (
+        "e4",
+        [("subtotals", "Region", ["sum", "max"]), ("show", 0, "percentOfParent", "Region", None)],
+    ),
+    "e4_fn_parent_year": (
+        "e4",
+        [("subtotals", "Year", ["sum", "min"]), ("show", 0, "percentOfParent", "Year", None)],
+    ),
+    "e4_fn_parent_product": (
+        "e4",
+        [("subtotals", "Product", ["sum", "max"]), ("show", 0, "percentOfParent", "Region", None)],
+    ),
+    "e4_fn_parent_rows_cols": (
+        "e4",
+        [
+            ("subtotals", "Region", ["sum", "max"]),
+            ("subtotals", "Year", ["sum", "min"]),
+            ("show", 0, "percentOfParentRow", None, None),
+        ],
+    ),
 }
 
 _ATTRIBUTE = {
@@ -505,14 +552,16 @@ _ATTRIBUTE = {
 # The workbook and the bases -----------------------------------------------------------------
 
 
-def build(path: Path, records: Sequence[tuple[str, str, int, object]] = RECORDS) -> None:
+def build(
+    path: Path, records: Sequence[tuple[object, ...]] = RECORDS, fields: tuple[str, ...] = FIELDS
+) -> None:
     """The source workbook: ``records`` on ``Data`` and an empty ``Pivot``."""
     import openpyxl
 
     wb = openpyxl.Workbook()
     data = wb.active
     data.title = "Data"
-    data.append(list(FIELDS))
+    data.append(list(fields))
     for record in records:
         data.append(list(record))
     wb.create_sheet("Pivot")
@@ -533,8 +582,11 @@ def bases_job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
                 continue
             name = f"{base}.xlsx"
             files[name] = Path(tmp) / name
-            build(files[name], SOURCES.get(base, RECORDS))
-            pivot = {"source": SOURCE, "destination": "Pivot!A3", "name": "PT", **spec}
+            records = SOURCES.get(base, RECORDS)
+            build(files[name], records, fields_of(base))
+            last = "ABCDEFGH"[len(fields_of(base)) - 1]
+            source = f"Data!A1:{last}{len(records) + 1}"
+            pivot = {"source": source, "destination": "Pivot!A3", "name": "PT", **spec}
             steps = [
                 {"op": "open"},
                 {"op": "pivot_table", **pivot},
@@ -577,7 +629,7 @@ def case_file(case: str, path: Path) -> None:
             for info in src.infolist():
                 body = src.read(info)
                 if info.filename == part:
-                    body = patch(body.decode("utf-8"), changes).encode("utf-8")
+                    body = patch(body.decode("utf-8"), changes, fields_of(base)).encode("utf-8")
                 elif info.filename == data and rewrite:
                     body = _records(body.decode("utf-8"), rewrite[0]).encode("utf-8")
                 out.writestr(info, body)
@@ -610,8 +662,15 @@ def _records(xml: str, records: Sequence[tuple[str, object, int, object]]) -> st
     return re.sub(r"<sheetData>.*?</sheetData>", lambda _: body, xml, count=1, flags=re.S)
 
 
-def patch(xml: str, changes: list[tuple[Any, ...]]) -> str:
-    """The definition with ``changes`` made (``CASES``)."""
+def fields_of(base: str) -> tuple[str, ...]:
+    """A base's source fields: ``FIELDS``, or ``FIELDS4`` for the bases that hold a channel."""
+    return FIELDS4 if base in BASE_FIELDS else FIELDS
+
+
+def patch(xml: str, changes: list[tuple[Any, ...]], fields: tuple[str, ...] = FIELDS) -> str:
+    """The definition with ``changes`` made (``CASES``), its source of ``fields``."""
+    global _NAMES
+    _NAMES = fields
     for change in changes:
         kind, *args = change
         if kind == "show":
@@ -637,11 +696,15 @@ def patch(xml: str, changes: list[tuple[Any, ...]]) -> str:
     return xml
 
 
+_NAMES: tuple[str, ...] = FIELDS
+"""The source fields of the definition ``patch`` is changing."""
+
+
 def _fields(xml: str) -> list[re.Match[str]]:
     block = re.search(r"<pivotFields\b.*?</pivotFields>", xml, re.S)
     assert block is not None
     found = list(re.finditer(r"<pivotField\b[^>]*?(?:/>|>.*?</pivotField>)", block[0], re.S))
-    assert len(found) == len(FIELDS), len(found)
+    assert len(found) == len(_NAMES), len(found)
     return found
 
 
@@ -649,7 +712,7 @@ def _pivot_field(xml: str, name: str, change: Callable[[str], str]) -> str:
     block = re.search(r"<pivotFields\b.*?</pivotFields>", xml, re.S)
     assert block is not None
     found = _fields(xml)
-    m = found[FIELDS.index(name)]
+    m = found[_NAMES.index(name)]
     new = change(m[0])
     inner = block[0][: m.start()] + new + block[0][m.end() :]
     return xml[: block.start()] + inner + xml[block.end() :]
@@ -691,7 +754,7 @@ def _sort(element: str, direction: str, d: int, at: tuple[str, int] | None) -> s
     if at is not None:
         field, item = at
         refs += (
-            f'<reference field="{FIELDS.index(field)}" count="1" selected="0">'
+            f'<reference field="{_NAMES.index(field)}" count="1" selected="0">'
             f'<x v="{item}"/></reference>'
         )
         count = 2
@@ -751,7 +814,7 @@ def _data_field(xml: str, d: int, form: str, base_field: str | None, base_item: 
     attrs = re.sub(r'\s(showDataAs|baseField|baseItem)="[^"]*"', "", head[0])
     if form not in X14:
         attrs += f' showDataAs="{form}"'
-    attrs += f' baseField="{FIELDS.index(base_field) if base_field else 0}"'
+    attrs += f' baseField="{_NAMES.index(base_field) if base_field else 0}"'
     attrs += f' baseItem="{0 if base_item is None else base_item}"'
     if form in X14:
         new = (
@@ -794,6 +857,7 @@ def rows(case: str, copy: Path) -> list[str]:
             [x.get("v") for x in f.iterfind("m:sharedItems/*", _NS)]
             for f in cache.iterfind(".//m:cacheField", _NS)
         ]
+        names = [f.get("name") for f in cache.iterfind(".//m:cacheField", _NS)]
         for k, field in enumerate(table.iterfind("m:pivotFields/m:pivotField", _NS)):
             attrs = {
                 a: v
@@ -813,7 +877,7 @@ def rows(case: str, copy: Path) -> list[str]:
                 flags = {a: v for a, v in sorted(item.attrib.items()) if a != "x"}
                 items.append((shared[k][int(x)] if x is not None else None, flags))
             text = json.dumps(dict(sorted(attrs.items())), separators=(",", ":"))
-            out.append(f"{case}\tfield\t{FIELDS[k]}\t{text}\t{items!r}")
+            out.append(f"{case}\tfield\t{names[k]}\t{text}\t{items!r}")
         for d, data in enumerate(table.iterfind("m:dataFields/m:dataField", _NS)):
             attrs = dict(sorted(data.attrib.items()))
             x14 = data.find(f".//{_X14}")

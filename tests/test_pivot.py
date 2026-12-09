@@ -585,7 +585,9 @@ def _po_template(base: str) -> tuple[dict[str, list[Item]], dict[str, list[objec
     import xml.etree.ElementTree as ET
     import zipfile
 
-    from capture.pivot_options_probe import FIELDS, TEMPLATES
+    from capture.pivot_options_probe import TEMPLATES, fields_of
+
+    names = fields_of(base)
 
     ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
     with zipfile.ZipFile(TEMPLATES / f"{base}.xlsx") as z:
@@ -613,8 +615,8 @@ def _po_template(base: str) -> tuple[dict[str, list[Item]], dict[str, list[objec
     for k, pf in enumerate(table.iterfind("m:pivotFields/m:pivotField", ns)):
         xs = [int(i.get("x") or 0) for i in pf.iterfind("m:items/m:item", ns) if i.get("x")]
         if xs:
-            items[FIELDS[k]] = [Item(shared[k][x], False, x) for x in xs]
-    return items, {FIELDS[k]: v for k, v in enumerate(shared) if v}
+            items[names[k]] = [Item(shared[k][x], False, x) for x in xs]
+    return items, {names[k]: v for k, v in enumerate(shared) if v}
 
 
 _SHOW_AS = FILE_SHOW_AS
@@ -625,7 +627,7 @@ _DATA_FUNCTION = FILE_DATA_FUNCTIONS
 def _po_source(base: str, rewrite: str | None = None) -> dict[str, list[object]]:
     """A base's records, or those written over them, as compute takes them: formulas the probe
     writes as their errors, numbers as floats."""
-    from capture.pivot_options_probe import RECORDS, REWRITES, SOURCES
+    from capture.pivot_options_probe import RECORDS, REWRITES, SOURCES, fields_of
 
     errors = {"=NA()": ErrorValue.NA, "=1/0": ErrorValue.DIV0}
     records = REWRITES[rewrite] if rewrite else SOURCES.get(base, RECORDS)
@@ -635,12 +637,11 @@ def _po_source(base: str, rewrite: str | None = None) -> dict[str, list[object]]
             return errors.get(v, v)
         return float(v) if isinstance(v, int) and not isinstance(v, bool) else v
 
-    return {
-        "Region": [r[0] for r in records],
-        "Product": [number(r[1]) if not isinstance(r[1], str) else r[1] for r in records],
-        "Year": [float(r[2]) for r in records],
-        "Amount": [number(r[3]) for r in records],
-    }
+    columns: dict[str, list[object]] = {name: [] for name in fields_of(base)}
+    for record in records:
+        for name, v in zip(columns, record, strict=True):
+            columns[name].append(number(v) if name == "Amount" or not isinstance(v, str) else v)
+    return columns
 
 
 def _po_compute(case: str) -> tuple[object, int, tuple[str, int] | None]:
@@ -759,11 +760,13 @@ def _po_split(
 _PO_REFUSED = {
     "cc_diff_region_prev", "cc_run_region", "cc_of_region_0", "cc_diff_region_0",
     "cc_pdiff_region_next", "cc_rank_region", "cc_parent_region", "cc_run_pct_region",
-    "cc_count_run_region",
+    "cc_count_run_region", "e4_fn_parent_year", "e4_inner_parent_row", "e4_inner_parent_col",
 }  # fmt: skip
 """Cases compute refuses: shown relative to a column field with subtotals beside two data
 fields, where Excel's subtotal columns mix the data fields (North's Count total adds East's Sum
-total in a running total)."""
+total in a running total); and percent of the parent row or column total on the innermost field's
+subtotals by function, which Excel divides by the next item's total (the last item's by the grand
+total)."""
 
 
 def _po_cases() -> list[str]:
@@ -893,18 +896,26 @@ def test_a_count_total_over_an_error_is_verified_where_captured() -> None:
         assert not result.unverified, case
 
 
-def test_a_count_total_over_an_error_against_a_column_parent_is_unverified() -> None:
-    """Against a column parent's subtotal the rule is not captured: those values say so."""
-    source = {
-        "R": ["a", "a", "b"],
-        "C1": ["x", "x", "y"],
-        "C2": ["p", "q", "p"],
-        "V": [1.0, ErrorValue.NA, 2.0],
-    }
+def test_a_count_total_over_an_error_against_a_column_parent_is_verified() -> None:
+    """Capture pivot_options' base e4 (two column fields, Count beside Sum over errors) checks a
+    Count total against a column parent's subtotal: no captured case of it is left unverified."""
+    from capture.pivot_options_probe import CASES
+
+    for case in [c for c, (base, _) in CASES.items() if base == "e4" and c not in _PO_REFUSED]:
+        result, _, _ = _po_compute(case)
+        assert not result.unverified, case
+
+
+def test_a_count_subtotal_by_function_over_an_error_without_a_sum_is_unverified() -> None:
+    """Without a sum data field, a ``count`` subtotal by function over an error counts it; no
+    capture checks that, and those values say so."""
+    source = {"R": ["a", "a", "b"], "P": ["x", "y", "x"], "V": [1.0, ErrorValue.NA, 2.0]}
     result = compute(
-        source, rows=["R"], columns=["C1", "C2"], values=[("V", "sum"), ("V", "count")]
+        source,
+        rows=["R", "P"],
+        values=[("V", "count")],
+        fields={"R": Field(subtotals=("count", "max"))},
     )
-    flagged = {(r, c) for r, c, d in result.unverified if d == 1}
-    parents = {c for c, line in enumerate(result.column_lines) if line.kind == "subtotal"}
+    flagged = {r for r, _, _ in result.unverified}
     assert flagged
-    assert {c for _, c in flagged} <= parents
+    assert {result.row_lines[r].function for r in flagged} == {"count"}

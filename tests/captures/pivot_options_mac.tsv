@@ -22677,3 +22677,2269 @@ rz_count_run_pct	colItems	2	{}	[1, 0]
 rz_count_run_pct	colItems	3	{"i":"1","r":"1"}	[1]
 rz_count_run_pct	colItems	4	{"t":"grand"}	[0]
 rz_count_run_pct	colItems	5	{"i":"1","t":"grand"}	[0]
+e4_plain	cell	B3	s	'Column Labels'
+e4_plain	cell	B4	n	2023.0
+e4_plain	cell	F4	s	'2023 Sum of Amount'
+e4_plain	cell	G4	s	'2023 Count of Amount'
+e4_plain	cell	H4	n	2024.0
+e4_plain	cell	L4	s	'2024 Sum of Amount'
+e4_plain	cell	M4	s	'2024 Count of Amount'
+e4_plain	cell	N4	s	'Total Sum of Amount'
+e4_plain	cell	O4	s	'Total Count of Amount'
+e4_plain	cell	B5	s	'shop'
+e4_plain	cell	D5	s	'web'
+e4_plain	cell	H5	s	'shop'
+e4_plain	cell	J5	s	'web'
+e4_plain	cell	A6	s	'Row Labels'
+e4_plain	cell	B6	s	'Sum of Amount'
+e4_plain	cell	C6	s	'Count of Amount'
+e4_plain	cell	D6	s	'Sum of Amount'
+e4_plain	cell	E6	s	'Count of Amount'
+e4_plain	cell	H6	s	'Sum of Amount'
+e4_plain	cell	I6	s	'Count of Amount'
+e4_plain	cell	J6	s	'Sum of Amount'
+e4_plain	cell	K6	s	'Count of Amount'
+e4_plain	cell	A7	s	'East'
+e4_plain	cell	B7	n	10.1
+e4_plain	cell	C7	n	1.0
+e4_plain	cell	D7	e	'#N/A'
+e4_plain	cell	E7	e	'#N/A'
+e4_plain	cell	F7	e	'#N/A'
+e4_plain	cell	G7	e	'#N/A'
+e4_plain	cell	H7	n	-5.0
+e4_plain	cell	I7	n	1.0
+e4_plain	cell	J7	n	23.0
+e4_plain	cell	K7	n	2.0
+e4_plain	cell	L7	n	18.0
+e4_plain	cell	M7	n	3.0
+e4_plain	cell	N7	e	'#N/A'
+e4_plain	cell	O7	e	'#N/A'
+e4_plain	cell	A8	s	'A'
+e4_plain	cell	B8	n	10.1
+e4_plain	cell	C8	n	1.0
+e4_plain	cell	F8	n	10.1
+e4_plain	cell	G8	n	1.0
+e4_plain	cell	J8	n	30.0
+e4_plain	cell	K8	n	1.0
+e4_plain	cell	L8	n	30.0
+e4_plain	cell	M8	n	1.0
+e4_plain	cell	N8	n	40.1
+e4_plain	cell	O8	n	2.0
+e4_plain	cell	A9	s	'B'
+e4_plain	cell	D9	e	'#N/A'
+e4_plain	cell	E9	n	1.0
+e4_plain	cell	F9	e	'#N/A'
+e4_plain	cell	G9	e	'#N/A'
+e4_plain	cell	N9	e	'#N/A'
+e4_plain	cell	O9	e	'#N/A'
+e4_plain	cell	A10	s	'C'
+e4_plain	cell	H10	n	-5.0
+e4_plain	cell	I10	n	1.0
+e4_plain	cell	L10	n	-5.0
+e4_plain	cell	M10	n	1.0
+e4_plain	cell	N10	n	-5.0
+e4_plain	cell	O10	n	1.0
+e4_plain	cell	A11	s	'D'
+e4_plain	cell	D11	n	7.0
+e4_plain	cell	E11	n	1.0
+e4_plain	cell	F11	n	7.0
+e4_plain	cell	G11	n	1.0
+e4_plain	cell	J11	n	-7.0
+e4_plain	cell	K11	n	1.0
+e4_plain	cell	L11	n	-7.0
+e4_plain	cell	M11	n	1.0
+e4_plain	cell	N11	n	0.0
+e4_plain	cell	O11	n	2.0
+e4_plain	cell	A12	s	'North'
+e4_plain	cell	B12	n	20.0
+e4_plain	cell	C12	n	1.0
+e4_plain	cell	D12	n	0.0
+e4_plain	cell	E12	n	1.0
+e4_plain	cell	F12	n	20.0
+e4_plain	cell	G12	n	2.0
+e4_plain	cell	J12	n	25.2
+e4_plain	cell	K12	n	2.0
+e4_plain	cell	L12	n	25.2
+e4_plain	cell	M12	n	2.0
+e4_plain	cell	N12	n	45.2
+e4_plain	cell	O12	n	4.0
+e4_plain	cell	A13	s	'A'
+e4_plain	cell	J13	n	25.2
+e4_plain	cell	K13	n	1.0
+e4_plain	cell	L13	n	25.2
+e4_plain	cell	M13	n	1.0
+e4_plain	cell	N13	n	25.2
+e4_plain	cell	O13	n	1.0
+e4_plain	cell	A14	s	'B'
+e4_plain	cell	B14	n	20.0
+e4_plain	cell	C14	n	1.0
+e4_plain	cell	F14	n	20.0
+e4_plain	cell	G14	n	1.0
+e4_plain	cell	N14	n	20.0
+e4_plain	cell	O14	n	1.0
+e4_plain	cell	A15	s	'C'
+e4_plain	cell	D15	n	0.0
+e4_plain	cell	E15	n	1.0
+e4_plain	cell	F15	n	0.0
+e4_plain	cell	G15	n	1.0
+e4_plain	cell	J15	n	0.0
+e4_plain	cell	K15	n	1.0
+e4_plain	cell	L15	n	0.0
+e4_plain	cell	M15	n	1.0
+e4_plain	cell	N15	n	0.0
+e4_plain	cell	O15	n	2.0
+e4_plain	cell	A16	s	'West'
+e4_plain	cell	B16	e	'#DIV/0!'
+e4_plain	cell	C16	e	'#DIV/0!'
+e4_plain	cell	D16	n	20.0
+e4_plain	cell	E16	n	1.0
+e4_plain	cell	F16	e	'#DIV/0!'
+e4_plain	cell	G16	e	'#DIV/0!'
+e4_plain	cell	J16	n	65.0
+e4_plain	cell	K16	n	2.0
+e4_plain	cell	L16	n	65.0
+e4_plain	cell	M16	n	2.0
+e4_plain	cell	N16	e	'#DIV/0!'
+e4_plain	cell	O16	e	'#DIV/0!'
+e4_plain	cell	A17	s	'A'
+e4_plain	cell	B17	n	40.0
+e4_plain	cell	C17	n	1.0
+e4_plain	cell	F17	n	40.0
+e4_plain	cell	G17	n	1.0
+e4_plain	cell	N17	n	40.0
+e4_plain	cell	O17	n	1.0
+e4_plain	cell	A18	s	'B'
+e4_plain	cell	D18	n	20.0
+e4_plain	cell	E18	n	1.0
+e4_plain	cell	F18	n	20.0
+e4_plain	cell	G18	n	1.0
+e4_plain	cell	J18	n	60.0
+e4_plain	cell	K18	n	1.0
+e4_plain	cell	L18	n	60.0
+e4_plain	cell	M18	n	1.0
+e4_plain	cell	N18	n	80.0
+e4_plain	cell	O18	n	2.0
+e4_plain	cell	A19	s	'C'
+e4_plain	cell	B19	e	'#DIV/0!'
+e4_plain	cell	C19	n	1.0
+e4_plain	cell	F19	e	'#DIV/0!'
+e4_plain	cell	G19	e	'#DIV/0!'
+e4_plain	cell	N19	e	'#DIV/0!'
+e4_plain	cell	O19	e	'#DIV/0!'
+e4_plain	cell	A20	s	'D'
+e4_plain	cell	J20	n	5.0
+e4_plain	cell	K20	n	1.0
+e4_plain	cell	L20	n	5.0
+e4_plain	cell	M20	n	1.0
+e4_plain	cell	N20	n	5.0
+e4_plain	cell	O20	n	1.0
+e4_plain	cell	A21	s	'Grand Total'
+e4_plain	cell	B21	e	'#DIV/0!'
+e4_plain	cell	C21	e	'#DIV/0!'
+e4_plain	cell	D21	e	'#N/A'
+e4_plain	cell	E21	e	'#N/A'
+e4_plain	cell	F21	e	'#N/A'
+e4_plain	cell	G21	e	'#N/A'
+e4_plain	cell	H21	n	-5.0
+e4_plain	cell	I21	n	1.0
+e4_plain	cell	J21	n	113.2
+e4_plain	cell	K21	n	6.0
+e4_plain	cell	L21	n	108.2
+e4_plain	cell	M21	n	7.0
+e4_plain	cell	N21	e	'#N/A'
+e4_plain	cell	O21	e	'#N/A'
+e4_plain	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+e4_plain	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_plain	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+e4_plain	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_plain	field	Amount	{}	[]
+e4_plain	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+e4_plain	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_plain	rowItems	0	{}	[0]
+e4_plain	rowItems	1	{"r":"1"}	[0]
+e4_plain	rowItems	2	{"r":"1"}	[1]
+e4_plain	rowItems	3	{"r":"1"}	[2]
+e4_plain	rowItems	4	{"r":"1"}	[3]
+e4_plain	rowItems	5	{}	[1]
+e4_plain	rowItems	6	{"r":"1"}	[0]
+e4_plain	rowItems	7	{"r":"1"}	[1]
+e4_plain	rowItems	8	{"r":"1"}	[2]
+e4_plain	rowItems	9	{}	[2]
+e4_plain	rowItems	10	{"r":"1"}	[0]
+e4_plain	rowItems	11	{"r":"1"}	[1]
+e4_plain	rowItems	12	{"r":"1"}	[2]
+e4_plain	rowItems	13	{"r":"1"}	[3]
+e4_plain	rowItems	14	{"t":"grand"}	[0]
+e4_plain	colItems	0	{}	[0, 0, 0]
+e4_plain	colItems	1	{"i":"1","r":"2"}	[1]
+e4_plain	colItems	2	{"r":"1"}	[1, 0]
+e4_plain	colItems	3	{"i":"1","r":"2"}	[1]
+e4_plain	colItems	4	{"t":"default"}	[0]
+e4_plain	colItems	5	{"i":"1","t":"default"}	[0]
+e4_plain	colItems	6	{}	[1, 0, 0]
+e4_plain	colItems	7	{"i":"1","r":"2"}	[1]
+e4_plain	colItems	8	{"r":"1"}	[1, 0]
+e4_plain	colItems	9	{"i":"1","r":"2"}	[1]
+e4_plain	colItems	10	{"t":"default"}	[1]
+e4_plain	colItems	11	{"i":"1","t":"default"}	[1]
+e4_plain	colItems	12	{"t":"grand"}	[0]
+e4_plain	colItems	13	{"i":"1","t":"grand"}	[0]
+e4_both_functions	cell	B3	s	'Column Labels'
+e4_both_functions	cell	B4	n	2023.0
+e4_both_functions	cell	F4	s	'2023 Sum of Amount'
+e4_both_functions	cell	G4	s	'2023 Sum of Amount'
+e4_both_functions	cell	H4	s	'2023 Min of Amount'
+e4_both_functions	cell	I4	s	'2023 Min of Amount'
+e4_both_functions	cell	J4	n	2024.0
+e4_both_functions	cell	N4	s	'2024 Sum of Amount'
+e4_both_functions	cell	O4	s	'2024 Sum of Amount'
+e4_both_functions	cell	P4	s	'2024 Min of Amount'
+e4_both_functions	cell	Q4	s	'2024 Min of Amount'
+e4_both_functions	cell	R4	s	'Total Sum of Amount'
+e4_both_functions	cell	S4	s	'Total Count of Amount'
+e4_both_functions	cell	B5	s	'shop'
+e4_both_functions	cell	D5	s	'web'
+e4_both_functions	cell	J5	s	'shop'
+e4_both_functions	cell	L5	s	'web'
+e4_both_functions	cell	A6	s	'Row Labels'
+e4_both_functions	cell	B6	s	'Sum of Amount'
+e4_both_functions	cell	C6	s	'Count of Amount'
+e4_both_functions	cell	D6	s	'Sum of Amount'
+e4_both_functions	cell	E6	s	'Count of Amount'
+e4_both_functions	cell	J6	s	'Sum of Amount'
+e4_both_functions	cell	K6	s	'Count of Amount'
+e4_both_functions	cell	L6	s	'Sum of Amount'
+e4_both_functions	cell	M6	s	'Count of Amount'
+e4_both_functions	cell	A7	s	'East'
+e4_both_functions	cell	A8	s	'A'
+e4_both_functions	cell	B8	n	10.1
+e4_both_functions	cell	C8	n	1.0
+e4_both_functions	cell	F8	n	10.1
+e4_both_functions	cell	G8	n	10.1
+e4_both_functions	cell	H8	n	10.1
+e4_both_functions	cell	I8	n	10.1
+e4_both_functions	cell	L8	n	30.0
+e4_both_functions	cell	M8	n	1.0
+e4_both_functions	cell	N8	n	30.0
+e4_both_functions	cell	O8	n	30.0
+e4_both_functions	cell	P8	n	30.0
+e4_both_functions	cell	Q8	n	30.0
+e4_both_functions	cell	R8	n	40.1
+e4_both_functions	cell	S8	n	2.0
+e4_both_functions	cell	A9	s	'B'
+e4_both_functions	cell	D9	e	'#N/A'
+e4_both_functions	cell	E9	n	1.0
+e4_both_functions	cell	F9	e	'#N/A'
+e4_both_functions	cell	G9	e	'#N/A'
+e4_both_functions	cell	H9	e	'#N/A'
+e4_both_functions	cell	I9	e	'#N/A'
+e4_both_functions	cell	R9	e	'#N/A'
+e4_both_functions	cell	S9	e	'#N/A'
+e4_both_functions	cell	A10	s	'C'
+e4_both_functions	cell	J10	n	-5.0
+e4_both_functions	cell	K10	n	1.0
+e4_both_functions	cell	N10	n	-5.0
+e4_both_functions	cell	O10	n	-5.0
+e4_both_functions	cell	P10	n	-5.0
+e4_both_functions	cell	Q10	n	-5.0
+e4_both_functions	cell	R10	n	-5.0
+e4_both_functions	cell	S10	n	1.0
+e4_both_functions	cell	A11	s	'D'
+e4_both_functions	cell	D11	n	7.0
+e4_both_functions	cell	E11	n	1.0
+e4_both_functions	cell	F11	n	7.0
+e4_both_functions	cell	G11	n	7.0
+e4_both_functions	cell	H11	n	7.0
+e4_both_functions	cell	I11	n	7.0
+e4_both_functions	cell	L11	n	-7.0
+e4_both_functions	cell	M11	n	1.0
+e4_both_functions	cell	N11	n	-7.0
+e4_both_functions	cell	O11	n	-7.0
+e4_both_functions	cell	P11	n	-7.0
+e4_both_functions	cell	Q11	n	-7.0
+e4_both_functions	cell	R11	n	0.0
+e4_both_functions	cell	S11	n	2.0
+e4_both_functions	cell	A12	s	'East Sum'
+e4_both_functions	cell	B12	n	10.1
+e4_both_functions	cell	C12	n	10.1
+e4_both_functions	cell	D12	e	'#N/A'
+e4_both_functions	cell	E12	e	'#N/A'
+e4_both_functions	cell	F12	e	'#N/A'
+e4_both_functions	cell	G12	e	'#N/A'
+e4_both_functions	cell	J12	n	-5.0
+e4_both_functions	cell	K12	n	-5.0
+e4_both_functions	cell	L12	n	23.0
+e4_both_functions	cell	M12	n	23.0
+e4_both_functions	cell	N12	n	18.0
+e4_both_functions	cell	O12	n	18.0
+e4_both_functions	cell	R12	e	'#N/A'
+e4_both_functions	cell	S12	e	'#N/A'
+e4_both_functions	cell	A13	s	'East Max'
+e4_both_functions	cell	B13	n	10.1
+e4_both_functions	cell	C13	n	10.1
+e4_both_functions	cell	D13	e	'#N/A'
+e4_both_functions	cell	E13	e	'#N/A'
+e4_both_functions	cell	J13	n	-5.0
+e4_both_functions	cell	K13	n	-5.0
+e4_both_functions	cell	L13	n	30.0
+e4_both_functions	cell	M13	n	30.0
+e4_both_functions	cell	R13	e	'#N/A'
+e4_both_functions	cell	S13	e	'#N/A'
+e4_both_functions	cell	A14	s	'North'
+e4_both_functions	cell	A15	s	'A'
+e4_both_functions	cell	L15	n	25.2
+e4_both_functions	cell	M15	n	1.0
+e4_both_functions	cell	N15	n	25.2
+e4_both_functions	cell	O15	n	25.2
+e4_both_functions	cell	P15	n	25.2
+e4_both_functions	cell	Q15	n	25.2
+e4_both_functions	cell	R15	n	25.2
+e4_both_functions	cell	S15	n	1.0
+e4_both_functions	cell	A16	s	'B'
+e4_both_functions	cell	B16	n	20.0
+e4_both_functions	cell	C16	n	1.0
+e4_both_functions	cell	F16	n	20.0
+e4_both_functions	cell	G16	n	20.0
+e4_both_functions	cell	H16	n	20.0
+e4_both_functions	cell	I16	n	20.0
+e4_both_functions	cell	R16	n	20.0
+e4_both_functions	cell	S16	n	1.0
+e4_both_functions	cell	A17	s	'C'
+e4_both_functions	cell	D17	n	0.0
+e4_both_functions	cell	E17	n	1.0
+e4_both_functions	cell	F17	n	0.0
+e4_both_functions	cell	G17	n	0.0
+e4_both_functions	cell	H17	n	0.0
+e4_both_functions	cell	I17	n	0.0
+e4_both_functions	cell	L17	n	0.0
+e4_both_functions	cell	M17	n	1.0
+e4_both_functions	cell	N17	n	0.0
+e4_both_functions	cell	O17	n	0.0
+e4_both_functions	cell	P17	n	0.0
+e4_both_functions	cell	Q17	n	0.0
+e4_both_functions	cell	R17	n	0.0
+e4_both_functions	cell	S17	n	2.0
+e4_both_functions	cell	A18	s	'North Sum'
+e4_both_functions	cell	B18	n	20.0
+e4_both_functions	cell	C18	n	20.0
+e4_both_functions	cell	D18	n	0.0
+e4_both_functions	cell	E18	n	0.0
+e4_both_functions	cell	F18	n	20.0
+e4_both_functions	cell	G18	n	20.0
+e4_both_functions	cell	L18	n	25.2
+e4_both_functions	cell	M18	n	25.2
+e4_both_functions	cell	N18	n	25.2
+e4_both_functions	cell	O18	n	25.2
+e4_both_functions	cell	R18	n	45.2
+e4_both_functions	cell	S18	n	45.2
+e4_both_functions	cell	A19	s	'North Max'
+e4_both_functions	cell	B19	n	20.0
+e4_both_functions	cell	C19	n	20.0
+e4_both_functions	cell	D19	n	0.0
+e4_both_functions	cell	E19	n	0.0
+e4_both_functions	cell	L19	n	25.2
+e4_both_functions	cell	M19	n	25.2
+e4_both_functions	cell	R19	n	25.2
+e4_both_functions	cell	S19	n	25.2
+e4_both_functions	cell	A20	s	'West'
+e4_both_functions	cell	A21	s	'A'
+e4_both_functions	cell	B21	n	40.0
+e4_both_functions	cell	C21	n	1.0
+e4_both_functions	cell	F21	n	40.0
+e4_both_functions	cell	G21	n	40.0
+e4_both_functions	cell	H21	n	40.0
+e4_both_functions	cell	I21	n	40.0
+e4_both_functions	cell	R21	n	40.0
+e4_both_functions	cell	S21	n	1.0
+e4_both_functions	cell	A22	s	'B'
+e4_both_functions	cell	D22	n	20.0
+e4_both_functions	cell	E22	n	1.0
+e4_both_functions	cell	F22	n	20.0
+e4_both_functions	cell	G22	n	20.0
+e4_both_functions	cell	H22	n	20.0
+e4_both_functions	cell	I22	n	20.0
+e4_both_functions	cell	L22	n	60.0
+e4_both_functions	cell	M22	n	1.0
+e4_both_functions	cell	N22	n	60.0
+e4_both_functions	cell	O22	n	60.0
+e4_both_functions	cell	P22	n	60.0
+e4_both_functions	cell	Q22	n	60.0
+e4_both_functions	cell	R22	n	80.0
+e4_both_functions	cell	S22	n	2.0
+e4_both_functions	cell	A23	s	'C'
+e4_both_functions	cell	B23	e	'#DIV/0!'
+e4_both_functions	cell	C23	n	1.0
+e4_both_functions	cell	F23	e	'#DIV/0!'
+e4_both_functions	cell	G23	e	'#DIV/0!'
+e4_both_functions	cell	H23	e	'#DIV/0!'
+e4_both_functions	cell	I23	e	'#DIV/0!'
+e4_both_functions	cell	R23	e	'#DIV/0!'
+e4_both_functions	cell	S23	e	'#DIV/0!'
+e4_both_functions	cell	A24	s	'D'
+e4_both_functions	cell	L24	n	5.0
+e4_both_functions	cell	M24	n	1.0
+e4_both_functions	cell	N24	n	5.0
+e4_both_functions	cell	O24	n	5.0
+e4_both_functions	cell	P24	n	5.0
+e4_both_functions	cell	Q24	n	5.0
+e4_both_functions	cell	R24	n	5.0
+e4_both_functions	cell	S24	n	1.0
+e4_both_functions	cell	A25	s	'West Sum'
+e4_both_functions	cell	B25	e	'#DIV/0!'
+e4_both_functions	cell	C25	e	'#DIV/0!'
+e4_both_functions	cell	D25	n	20.0
+e4_both_functions	cell	E25	n	20.0
+e4_both_functions	cell	F25	e	'#DIV/0!'
+e4_both_functions	cell	G25	e	'#DIV/0!'
+e4_both_functions	cell	L25	n	65.0
+e4_both_functions	cell	M25	n	65.0
+e4_both_functions	cell	N25	n	65.0
+e4_both_functions	cell	O25	n	65.0
+e4_both_functions	cell	R25	e	'#DIV/0!'
+e4_both_functions	cell	S25	e	'#DIV/0!'
+e4_both_functions	cell	A26	s	'West Max'
+e4_both_functions	cell	B26	e	'#DIV/0!'
+e4_both_functions	cell	C26	e	'#DIV/0!'
+e4_both_functions	cell	D26	n	20.0
+e4_both_functions	cell	E26	n	20.0
+e4_both_functions	cell	L26	n	60.0
+e4_both_functions	cell	M26	n	60.0
+e4_both_functions	cell	R26	e	'#DIV/0!'
+e4_both_functions	cell	S26	e	'#DIV/0!'
+e4_both_functions	cell	A27	s	'Grand Total'
+e4_both_functions	cell	B27	e	'#DIV/0!'
+e4_both_functions	cell	C27	e	'#DIV/0!'
+e4_both_functions	cell	D27	e	'#N/A'
+e4_both_functions	cell	E27	e	'#N/A'
+e4_both_functions	cell	F27	e	'#N/A'
+e4_both_functions	cell	G27	e	'#N/A'
+e4_both_functions	cell	H27	e	'#N/A'
+e4_both_functions	cell	I27	e	'#N/A'
+e4_both_functions	cell	J27	n	-5.0
+e4_both_functions	cell	K27	n	1.0
+e4_both_functions	cell	L27	n	113.2
+e4_both_functions	cell	M27	n	6.0
+e4_both_functions	cell	N27	n	108.2
+e4_both_functions	cell	O27	n	108.2
+e4_both_functions	cell	P27	n	-7.0
+e4_both_functions	cell	Q27	n	-7.0
+e4_both_functions	cell	R27	e	'#N/A'
+e4_both_functions	cell	S27	e	'#N/A'
+e4_both_functions	field	Region	{"axis":"axisRow","maxSubtotal":"1","sumSubtotal":"1"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_both_functions	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_both_functions	field	Year	{"axis":"axisCol","minSubtotal":"1","sumSubtotal":"1"}	[('2023', {}), ('2024', {}), (None, {'t': 'sum'}), (None, {'t': 'min'})]
+e4_both_functions	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_both_functions	field	Amount	{}	[]
+e4_both_functions	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+e4_both_functions	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_both_functions	rowItems	0	{}	[0]
+e4_both_functions	rowItems	1	{"r":"1"}	[0]
+e4_both_functions	rowItems	2	{"r":"1"}	[1]
+e4_both_functions	rowItems	3	{"r":"1"}	[2]
+e4_both_functions	rowItems	4	{"r":"1"}	[3]
+e4_both_functions	rowItems	5	{"t":"sum"}	[0]
+e4_both_functions	rowItems	6	{"t":"max"}	[0]
+e4_both_functions	rowItems	7	{}	[1]
+e4_both_functions	rowItems	8	{"r":"1"}	[0]
+e4_both_functions	rowItems	9	{"r":"1"}	[1]
+e4_both_functions	rowItems	10	{"r":"1"}	[2]
+e4_both_functions	rowItems	11	{"t":"sum"}	[1]
+e4_both_functions	rowItems	12	{"t":"max"}	[1]
+e4_both_functions	rowItems	13	{}	[2]
+e4_both_functions	rowItems	14	{"r":"1"}	[0]
+e4_both_functions	rowItems	15	{"r":"1"}	[1]
+e4_both_functions	rowItems	16	{"r":"1"}	[2]
+e4_both_functions	rowItems	17	{"r":"1"}	[3]
+e4_both_functions	rowItems	18	{"t":"sum"}	[2]
+e4_both_functions	rowItems	19	{"t":"max"}	[2]
+e4_both_functions	rowItems	20	{"t":"grand"}	[0]
+e4_both_functions	colItems	0	{}	[0, 0, 0]
+e4_both_functions	colItems	1	{"i":"1","r":"2"}	[1]
+e4_both_functions	colItems	2	{"r":"1"}	[1, 0]
+e4_both_functions	colItems	3	{"i":"1","r":"2"}	[1]
+e4_both_functions	colItems	4	{"t":"sum"}	[0]
+e4_both_functions	colItems	5	{"i":"1","t":"sum"}	[0]
+e4_both_functions	colItems	6	{"t":"min"}	[0]
+e4_both_functions	colItems	7	{"i":"1","t":"min"}	[0]
+e4_both_functions	colItems	8	{}	[1, 0, 0]
+e4_both_functions	colItems	9	{"i":"1","r":"2"}	[1]
+e4_both_functions	colItems	10	{"r":"1"}	[1, 0]
+e4_both_functions	colItems	11	{"i":"1","r":"2"}	[1]
+e4_both_functions	colItems	12	{"t":"sum"}	[1]
+e4_both_functions	colItems	13	{"i":"1","t":"sum"}	[1]
+e4_both_functions	colItems	14	{"t":"min"}	[1]
+e4_both_functions	colItems	15	{"i":"1","t":"min"}	[1]
+e4_both_functions	colItems	16	{"t":"grand"}	[0]
+e4_both_functions	colItems	17	{"i":"1","t":"grand"}	[0]
+e4_both_counts	cell	B3	s	'Column Labels'
+e4_both_counts	cell	B4	n	2023.0
+e4_both_counts	cell	F4	s	'2023 Max of Amount'
+e4_both_counts	cell	G4	s	'2023 Max of Amount'
+e4_both_counts	cell	H4	s	'2023 Count of Amount'
+e4_both_counts	cell	I4	s	'2023 Count of Amount'
+e4_both_counts	cell	J4	n	2024.0
+e4_both_counts	cell	N4	s	'2024 Max of Amount'
+e4_both_counts	cell	O4	s	'2024 Max of Amount'
+e4_both_counts	cell	P4	s	'2024 Count of Amount'
+e4_both_counts	cell	Q4	s	'2024 Count of Amount'
+e4_both_counts	cell	R4	s	'Total Sum of Amount'
+e4_both_counts	cell	S4	s	'Total Count of Amount'
+e4_both_counts	cell	B5	s	'shop'
+e4_both_counts	cell	D5	s	'web'
+e4_both_counts	cell	J5	s	'shop'
+e4_both_counts	cell	L5	s	'web'
+e4_both_counts	cell	A6	s	'Row Labels'
+e4_both_counts	cell	B6	s	'Sum of Amount'
+e4_both_counts	cell	C6	s	'Count of Amount'
+e4_both_counts	cell	D6	s	'Sum of Amount'
+e4_both_counts	cell	E6	s	'Count of Amount'
+e4_both_counts	cell	J6	s	'Sum of Amount'
+e4_both_counts	cell	K6	s	'Count of Amount'
+e4_both_counts	cell	L6	s	'Sum of Amount'
+e4_both_counts	cell	M6	s	'Count of Amount'
+e4_both_counts	cell	A7	s	'East'
+e4_both_counts	cell	A8	s	'A'
+e4_both_counts	cell	B8	n	10.1
+e4_both_counts	cell	C8	n	1.0
+e4_both_counts	cell	F8	n	10.1
+e4_both_counts	cell	G8	n	10.1
+e4_both_counts	cell	H8	n	1.0
+e4_both_counts	cell	I8	n	1.0
+e4_both_counts	cell	L8	n	30.0
+e4_both_counts	cell	M8	n	1.0
+e4_both_counts	cell	N8	n	30.0
+e4_both_counts	cell	O8	n	30.0
+e4_both_counts	cell	P8	n	1.0
+e4_both_counts	cell	Q8	n	1.0
+e4_both_counts	cell	R8	n	40.1
+e4_both_counts	cell	S8	n	2.0
+e4_both_counts	cell	A9	s	'B'
+e4_both_counts	cell	D9	e	'#N/A'
+e4_both_counts	cell	E9	n	1.0
+e4_both_counts	cell	F9	e	'#N/A'
+e4_both_counts	cell	G9	e	'#N/A'
+e4_both_counts	cell	H9	e	'#N/A'
+e4_both_counts	cell	I9	e	'#N/A'
+e4_both_counts	cell	R9	e	'#N/A'
+e4_both_counts	cell	S9	e	'#N/A'
+e4_both_counts	cell	A10	s	'C'
+e4_both_counts	cell	J10	n	-5.0
+e4_both_counts	cell	K10	n	1.0
+e4_both_counts	cell	N10	n	-5.0
+e4_both_counts	cell	O10	n	-5.0
+e4_both_counts	cell	P10	n	1.0
+e4_both_counts	cell	Q10	n	1.0
+e4_both_counts	cell	R10	n	-5.0
+e4_both_counts	cell	S10	n	1.0
+e4_both_counts	cell	A11	s	'D'
+e4_both_counts	cell	D11	n	7.0
+e4_both_counts	cell	E11	n	1.0
+e4_both_counts	cell	F11	n	7.0
+e4_both_counts	cell	G11	n	7.0
+e4_both_counts	cell	H11	n	1.0
+e4_both_counts	cell	I11	n	1.0
+e4_both_counts	cell	L11	n	-7.0
+e4_both_counts	cell	M11	n	1.0
+e4_both_counts	cell	N11	n	-7.0
+e4_both_counts	cell	O11	n	-7.0
+e4_both_counts	cell	P11	n	1.0
+e4_both_counts	cell	Q11	n	1.0
+e4_both_counts	cell	R11	n	0.0
+e4_both_counts	cell	S11	n	2.0
+e4_both_counts	cell	A12	s	'East Count'
+e4_both_counts	cell	B12	n	1.0
+e4_both_counts	cell	C12	n	1.0
+e4_both_counts	cell	D12	e	'#N/A'
+e4_both_counts	cell	E12	e	'#N/A'
+e4_both_counts	cell	J12	n	1.0
+e4_both_counts	cell	K12	n	1.0
+e4_both_counts	cell	L12	n	2.0
+e4_both_counts	cell	M12	n	2.0
+e4_both_counts	cell	R12	e	'#N/A'
+e4_both_counts	cell	S12	e	'#N/A'
+e4_both_counts	cell	A13	s	'East Average'
+e4_both_counts	cell	B13	n	10.1
+e4_both_counts	cell	C13	n	10.1
+e4_both_counts	cell	D13	e	'#N/A'
+e4_both_counts	cell	E13	e	'#N/A'
+e4_both_counts	cell	J13	n	-5.0
+e4_both_counts	cell	K13	n	-5.0
+e4_both_counts	cell	L13	n	11.5
+e4_both_counts	cell	M13	n	11.5
+e4_both_counts	cell	R13	e	'#N/A'
+e4_both_counts	cell	S13	e	'#N/A'
+e4_both_counts	cell	A14	s	'North'
+e4_both_counts	cell	A15	s	'A'
+e4_both_counts	cell	L15	n	25.2
+e4_both_counts	cell	M15	n	1.0
+e4_both_counts	cell	N15	n	25.2
+e4_both_counts	cell	O15	n	25.2
+e4_both_counts	cell	P15	n	1.0
+e4_both_counts	cell	Q15	n	1.0
+e4_both_counts	cell	R15	n	25.2
+e4_both_counts	cell	S15	n	1.0
+e4_both_counts	cell	A16	s	'B'
+e4_both_counts	cell	B16	n	20.0
+e4_both_counts	cell	C16	n	1.0
+e4_both_counts	cell	F16	n	20.0
+e4_both_counts	cell	G16	n	20.0
+e4_both_counts	cell	H16	n	1.0
+e4_both_counts	cell	I16	n	1.0
+e4_both_counts	cell	R16	n	20.0
+e4_both_counts	cell	S16	n	1.0
+e4_both_counts	cell	A17	s	'C'
+e4_both_counts	cell	D17	n	0.0
+e4_both_counts	cell	E17	n	1.0
+e4_both_counts	cell	F17	n	0.0
+e4_both_counts	cell	G17	n	0.0
+e4_both_counts	cell	H17	n	1.0
+e4_both_counts	cell	I17	n	1.0
+e4_both_counts	cell	L17	n	0.0
+e4_both_counts	cell	M17	n	1.0
+e4_both_counts	cell	N17	n	0.0
+e4_both_counts	cell	O17	n	0.0
+e4_both_counts	cell	P17	n	1.0
+e4_both_counts	cell	Q17	n	1.0
+e4_both_counts	cell	R17	n	0.0
+e4_both_counts	cell	S17	n	2.0
+e4_both_counts	cell	A18	s	'North Count'
+e4_both_counts	cell	B18	n	1.0
+e4_both_counts	cell	C18	n	1.0
+e4_both_counts	cell	D18	n	1.0
+e4_both_counts	cell	E18	n	1.0
+e4_both_counts	cell	L18	n	2.0
+e4_both_counts	cell	M18	n	2.0
+e4_both_counts	cell	R18	n	4.0
+e4_both_counts	cell	S18	n	4.0
+e4_both_counts	cell	A19	s	'North Average'
+e4_both_counts	cell	B19	n	20.0
+e4_both_counts	cell	C19	n	20.0
+e4_both_counts	cell	D19	n	0.0
+e4_both_counts	cell	E19	n	0.0
+e4_both_counts	cell	L19	n	12.6
+e4_both_counts	cell	M19	n	12.6
+e4_both_counts	cell	R19	n	11.3
+e4_both_counts	cell	S19	n	11.3
+e4_both_counts	cell	A20	s	'West'
+e4_both_counts	cell	A21	s	'A'
+e4_both_counts	cell	B21	n	40.0
+e4_both_counts	cell	C21	n	1.0
+e4_both_counts	cell	F21	n	40.0
+e4_both_counts	cell	G21	n	40.0
+e4_both_counts	cell	H21	n	1.0
+e4_both_counts	cell	I21	n	1.0
+e4_both_counts	cell	R21	n	40.0
+e4_both_counts	cell	S21	n	1.0
+e4_both_counts	cell	A22	s	'B'
+e4_both_counts	cell	D22	n	20.0
+e4_both_counts	cell	E22	n	1.0
+e4_both_counts	cell	F22	n	20.0
+e4_both_counts	cell	G22	n	20.0
+e4_both_counts	cell	H22	n	1.0
+e4_both_counts	cell	I22	n	1.0
+e4_both_counts	cell	L22	n	60.0
+e4_both_counts	cell	M22	n	1.0
+e4_both_counts	cell	N22	n	60.0
+e4_both_counts	cell	O22	n	60.0
+e4_both_counts	cell	P22	n	1.0
+e4_both_counts	cell	Q22	n	1.0
+e4_both_counts	cell	R22	n	80.0
+e4_both_counts	cell	S22	n	2.0
+e4_both_counts	cell	A23	s	'C'
+e4_both_counts	cell	B23	e	'#DIV/0!'
+e4_both_counts	cell	C23	n	1.0
+e4_both_counts	cell	F23	e	'#DIV/0!'
+e4_both_counts	cell	G23	e	'#DIV/0!'
+e4_both_counts	cell	H23	e	'#DIV/0!'
+e4_both_counts	cell	I23	e	'#DIV/0!'
+e4_both_counts	cell	R23	e	'#DIV/0!'
+e4_both_counts	cell	S23	e	'#DIV/0!'
+e4_both_counts	cell	A24	s	'D'
+e4_both_counts	cell	L24	n	5.0
+e4_both_counts	cell	M24	n	1.0
+e4_both_counts	cell	N24	n	5.0
+e4_both_counts	cell	O24	n	5.0
+e4_both_counts	cell	P24	n	1.0
+e4_both_counts	cell	Q24	n	1.0
+e4_both_counts	cell	R24	n	5.0
+e4_both_counts	cell	S24	n	1.0
+e4_both_counts	cell	A25	s	'West Count'
+e4_both_counts	cell	B25	e	'#DIV/0!'
+e4_both_counts	cell	C25	e	'#DIV/0!'
+e4_both_counts	cell	D25	n	1.0
+e4_both_counts	cell	E25	n	1.0
+e4_both_counts	cell	L25	n	2.0
+e4_both_counts	cell	M25	n	2.0
+e4_both_counts	cell	R25	e	'#DIV/0!'
+e4_both_counts	cell	S25	e	'#DIV/0!'
+e4_both_counts	cell	A26	s	'West Average'
+e4_both_counts	cell	B26	e	'#DIV/0!'
+e4_both_counts	cell	C26	e	'#DIV/0!'
+e4_both_counts	cell	D26	n	20.0
+e4_both_counts	cell	E26	n	20.0
+e4_both_counts	cell	L26	n	32.5
+e4_both_counts	cell	M26	n	32.5
+e4_both_counts	cell	R26	e	'#DIV/0!'
+e4_both_counts	cell	S26	e	'#DIV/0!'
+e4_both_counts	cell	A27	s	'Grand Total'
+e4_both_counts	cell	B27	e	'#DIV/0!'
+e4_both_counts	cell	C27	e	'#DIV/0!'
+e4_both_counts	cell	D27	e	'#N/A'
+e4_both_counts	cell	E27	e	'#N/A'
+e4_both_counts	cell	F27	e	'#N/A'
+e4_both_counts	cell	G27	e	'#N/A'
+e4_both_counts	cell	H27	e	'#N/A'
+e4_both_counts	cell	I27	e	'#N/A'
+e4_both_counts	cell	J27	n	-5.0
+e4_both_counts	cell	K27	n	1.0
+e4_both_counts	cell	L27	n	113.2
+e4_both_counts	cell	M27	n	6.0
+e4_both_counts	cell	N27	n	60.0
+e4_both_counts	cell	O27	n	60.0
+e4_both_counts	cell	P27	n	7.0
+e4_both_counts	cell	Q27	n	7.0
+e4_both_counts	cell	R27	e	'#N/A'
+e4_both_counts	cell	S27	e	'#N/A'
+e4_both_counts	field	Region	{"avgSubtotal":"1","axis":"axisRow","countASubtotal":"1"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'countA'}), (None, {'t': 'avg'})]
+e4_both_counts	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_both_counts	field	Year	{"axis":"axisCol","countSubtotal":"1","maxSubtotal":"1"}	[('2023', {}), ('2024', {}), (None, {'t': 'max'}), (None, {'t': 'count'})]
+e4_both_counts	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_both_counts	field	Amount	{}	[]
+e4_both_counts	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+e4_both_counts	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_both_counts	rowItems	0	{}	[0]
+e4_both_counts	rowItems	1	{"r":"1"}	[0]
+e4_both_counts	rowItems	2	{"r":"1"}	[1]
+e4_both_counts	rowItems	3	{"r":"1"}	[2]
+e4_both_counts	rowItems	4	{"r":"1"}	[3]
+e4_both_counts	rowItems	5	{"t":"countA"}	[0]
+e4_both_counts	rowItems	6	{"t":"avg"}	[0]
+e4_both_counts	rowItems	7	{}	[1]
+e4_both_counts	rowItems	8	{"r":"1"}	[0]
+e4_both_counts	rowItems	9	{"r":"1"}	[1]
+e4_both_counts	rowItems	10	{"r":"1"}	[2]
+e4_both_counts	rowItems	11	{"t":"countA"}	[1]
+e4_both_counts	rowItems	12	{"t":"avg"}	[1]
+e4_both_counts	rowItems	13	{}	[2]
+e4_both_counts	rowItems	14	{"r":"1"}	[0]
+e4_both_counts	rowItems	15	{"r":"1"}	[1]
+e4_both_counts	rowItems	16	{"r":"1"}	[2]
+e4_both_counts	rowItems	17	{"r":"1"}	[3]
+e4_both_counts	rowItems	18	{"t":"countA"}	[2]
+e4_both_counts	rowItems	19	{"t":"avg"}	[2]
+e4_both_counts	rowItems	20	{"t":"grand"}	[0]
+e4_both_counts	colItems	0	{}	[0, 0, 0]
+e4_both_counts	colItems	1	{"i":"1","r":"2"}	[1]
+e4_both_counts	colItems	2	{"r":"1"}	[1, 0]
+e4_both_counts	colItems	3	{"i":"1","r":"2"}	[1]
+e4_both_counts	colItems	4	{"t":"max"}	[0]
+e4_both_counts	colItems	5	{"i":"1","t":"max"}	[0]
+e4_both_counts	colItems	6	{"t":"count"}	[0]
+e4_both_counts	colItems	7	{"i":"1","t":"count"}	[0]
+e4_both_counts	colItems	8	{}	[1, 0, 0]
+e4_both_counts	colItems	9	{"i":"1","r":"2"}	[1]
+e4_both_counts	colItems	10	{"r":"1"}	[1, 0]
+e4_both_counts	colItems	11	{"i":"1","r":"2"}	[1]
+e4_both_counts	colItems	12	{"t":"max"}	[1]
+e4_both_counts	colItems	13	{"i":"1","t":"max"}	[1]
+e4_both_counts	colItems	14	{"t":"count"}	[1]
+e4_both_counts	colItems	15	{"i":"1","t":"count"}	[1]
+e4_both_counts	colItems	16	{"t":"grand"}	[0]
+e4_both_counts	colItems	17	{"i":"1","t":"grand"}	[0]
+e4_inner_parent_row	cell	B3	s	'Column Labels'
+e4_inner_parent_row	cell	B4	n	2023.0
+e4_inner_parent_row	cell	F4	s	'2023 Sum of Amount'
+e4_inner_parent_row	cell	G4	s	'2023 Count of Amount'
+e4_inner_parent_row	cell	H4	n	2024.0
+e4_inner_parent_row	cell	L4	s	'2024 Sum of Amount'
+e4_inner_parent_row	cell	M4	s	'2024 Count of Amount'
+e4_inner_parent_row	cell	N4	s	'Total Sum of Amount'
+e4_inner_parent_row	cell	O4	s	'Total Count of Amount'
+e4_inner_parent_row	cell	B5	s	'shop'
+e4_inner_parent_row	cell	D5	s	'web'
+e4_inner_parent_row	cell	H5	s	'shop'
+e4_inner_parent_row	cell	J5	s	'web'
+e4_inner_parent_row	cell	A6	s	'Row Labels'
+e4_inner_parent_row	cell	B6	s	'Sum of Amount'
+e4_inner_parent_row	cell	C6	s	'Count of Amount'
+e4_inner_parent_row	cell	D6	s	'Sum of Amount'
+e4_inner_parent_row	cell	E6	s	'Count of Amount'
+e4_inner_parent_row	cell	H6	s	'Sum of Amount'
+e4_inner_parent_row	cell	I6	s	'Count of Amount'
+e4_inner_parent_row	cell	J6	s	'Sum of Amount'
+e4_inner_parent_row	cell	K6	s	'Count of Amount'
+e4_inner_parent_row	cell	A7	s	'East'
+e4_inner_parent_row	cell	C7	n	1.0
+e4_inner_parent_row	cell	E7	e	'#N/A'
+e4_inner_parent_row	cell	G7	e	'#N/A'
+e4_inner_parent_row	cell	H7	n	1.0
+e4_inner_parent_row	cell	I7	n	1.0
+e4_inner_parent_row	cell	J7	n	0.20318021201413428
+e4_inner_parent_row	cell	K7	n	2.0
+e4_inner_parent_row	cell	L7	n	0.16635859519408502
+e4_inner_parent_row	cell	M7	n	3.0
+e4_inner_parent_row	cell	O7	e	'#N/A'
+e4_inner_parent_row	cell	A8	s	'A'
+e4_inner_parent_row	cell	B8	n	1.0
+e4_inner_parent_row	cell	C8	n	1.0
+e4_inner_parent_row	cell	G8	n	1.0
+e4_inner_parent_row	cell	H8	n	0.0
+e4_inner_parent_row	cell	J8	n	1.3043478260869565
+e4_inner_parent_row	cell	K8	n	1.0
+e4_inner_parent_row	cell	L8	n	1.6666666666666667
+e4_inner_parent_row	cell	M8	n	1.0
+e4_inner_parent_row	cell	O8	n	2.0
+e4_inner_parent_row	cell	A9	s	'B'
+e4_inner_parent_row	cell	B9	n	0.0
+e4_inner_parent_row	cell	E9	n	1.0
+e4_inner_parent_row	cell	G9	e	'#N/A'
+e4_inner_parent_row	cell	H9	n	0.0
+e4_inner_parent_row	cell	J9	n	0.0
+e4_inner_parent_row	cell	L9	n	0.0
+e4_inner_parent_row	cell	O9	e	'#N/A'
+e4_inner_parent_row	cell	A10	s	'C'
+e4_inner_parent_row	cell	B10	n	0.0
+e4_inner_parent_row	cell	H10	n	1.0
+e4_inner_parent_row	cell	I10	n	1.0
+e4_inner_parent_row	cell	J10	n	0.0
+e4_inner_parent_row	cell	L10	n	-0.2777777777777778
+e4_inner_parent_row	cell	M10	n	1.0
+e4_inner_parent_row	cell	O10	n	1.0
+e4_inner_parent_row	cell	A11	s	'D'
+e4_inner_parent_row	cell	B11	n	0.0
+e4_inner_parent_row	cell	E11	n	1.0
+e4_inner_parent_row	cell	G11	n	1.0
+e4_inner_parent_row	cell	H11	n	0.0
+e4_inner_parent_row	cell	J11	n	-0.30434782608695654
+e4_inner_parent_row	cell	K11	n	1.0
+e4_inner_parent_row	cell	L11	n	-0.3888888888888889
+e4_inner_parent_row	cell	M11	n	1.0
+e4_inner_parent_row	cell	O11	n	2.0
+e4_inner_parent_row	cell	A12	s	'North'
+e4_inner_parent_row	cell	C12	n	1.0
+e4_inner_parent_row	cell	E12	n	1.0
+e4_inner_parent_row	cell	G12	n	2.0
+e4_inner_parent_row	cell	H12	n	0.0
+e4_inner_parent_row	cell	J12	n	0.2226148409893993
+e4_inner_parent_row	cell	K12	n	2.0
+e4_inner_parent_row	cell	L12	n	0.23290203327171902
+e4_inner_parent_row	cell	M12	n	2.0
+e4_inner_parent_row	cell	O12	n	4.0
+e4_inner_parent_row	cell	A13	s	'A'
+e4_inner_parent_row	cell	B13	n	0.0
+e4_inner_parent_row	cell	F13	n	0.0
+e4_inner_parent_row	cell	J13	n	1.0
+e4_inner_parent_row	cell	K13	n	1.0
+e4_inner_parent_row	cell	L13	n	1.0
+e4_inner_parent_row	cell	M13	n	1.0
+e4_inner_parent_row	cell	N13	n	0.5575221238938053
+e4_inner_parent_row	cell	O13	n	1.0
+e4_inner_parent_row	cell	A14	s	'B'
+e4_inner_parent_row	cell	B14	n	1.0
+e4_inner_parent_row	cell	C14	n	1.0
+e4_inner_parent_row	cell	F14	n	1.0
+e4_inner_parent_row	cell	G14	n	1.0
+e4_inner_parent_row	cell	J14	n	0.0
+e4_inner_parent_row	cell	L14	n	0.0
+e4_inner_parent_row	cell	N14	n	0.44247787610619466
+e4_inner_parent_row	cell	O14	n	1.0
+e4_inner_parent_row	cell	A15	s	'C'
+e4_inner_parent_row	cell	B15	n	0.0
+e4_inner_parent_row	cell	E15	n	1.0
+e4_inner_parent_row	cell	F15	n	0.0
+e4_inner_parent_row	cell	G15	n	1.0
+e4_inner_parent_row	cell	J15	n	0.0
+e4_inner_parent_row	cell	K15	n	1.0
+e4_inner_parent_row	cell	L15	n	0.0
+e4_inner_parent_row	cell	M15	n	1.0
+e4_inner_parent_row	cell	N15	n	0.0
+e4_inner_parent_row	cell	O15	n	2.0
+e4_inner_parent_row	cell	A16	s	'West'
+e4_inner_parent_row	cell	C16	e	'#DIV/0!'
+e4_inner_parent_row	cell	E16	n	1.0
+e4_inner_parent_row	cell	G16	e	'#DIV/0!'
+e4_inner_parent_row	cell	H16	n	0.0
+e4_inner_parent_row	cell	J16	n	0.5742049469964664
+e4_inner_parent_row	cell	K16	n	2.0
+e4_inner_parent_row	cell	L16	n	0.6007393715341959
+e4_inner_parent_row	cell	M16	n	2.0
+e4_inner_parent_row	cell	O16	e	'#DIV/0!'
+e4_inner_parent_row	cell	A17	s	'A'
+e4_inner_parent_row	cell	C17	n	1.0
+e4_inner_parent_row	cell	D17	n	0.0
+e4_inner_parent_row	cell	G17	n	1.0
+e4_inner_parent_row	cell	J17	n	0.0
+e4_inner_parent_row	cell	L17	n	0.0
+e4_inner_parent_row	cell	O17	n	1.0
+e4_inner_parent_row	cell	A18	s	'B'
+e4_inner_parent_row	cell	D18	n	1.0
+e4_inner_parent_row	cell	E18	n	1.0
+e4_inner_parent_row	cell	G18	n	1.0
+e4_inner_parent_row	cell	J18	n	0.9230769230769231
+e4_inner_parent_row	cell	K18	n	1.0
+e4_inner_parent_row	cell	L18	n	0.9230769230769231
+e4_inner_parent_row	cell	M18	n	1.0
+e4_inner_parent_row	cell	O18	n	2.0
+e4_inner_parent_row	cell	A19	s	'C'
+e4_inner_parent_row	cell	C19	n	1.0
+e4_inner_parent_row	cell	D19	n	0.0
+e4_inner_parent_row	cell	G19	e	'#DIV/0!'
+e4_inner_parent_row	cell	J19	n	0.0
+e4_inner_parent_row	cell	L19	n	0.0
+e4_inner_parent_row	cell	O19	e	'#DIV/0!'
+e4_inner_parent_row	cell	A20	s	'D'
+e4_inner_parent_row	cell	D20	n	0.0
+e4_inner_parent_row	cell	J20	n	0.07692307692307693
+e4_inner_parent_row	cell	K20	n	1.0
+e4_inner_parent_row	cell	L20	n	0.07692307692307693
+e4_inner_parent_row	cell	M20	n	1.0
+e4_inner_parent_row	cell	O20	n	1.0
+e4_inner_parent_row	cell	A21	s	'A Sum'
+e4_inner_parent_row	cell	B21	n	2.505
+e4_inner_parent_row	cell	C21	n	50.1
+e4_inner_parent_row	cell	G21	n	50.1
+e4_inner_parent_row	cell	J21	n	0.92
+e4_inner_parent_row	cell	K21	n	55.2
+e4_inner_parent_row	cell	L21	n	0.92
+e4_inner_parent_row	cell	M21	n	55.2
+e4_inner_parent_row	cell	O21	n	105.3
+e4_inner_parent_row	cell	A22	s	'A Max'
+e4_inner_parent_row	cell	B22	n	2.0
+e4_inner_parent_row	cell	C22	n	40.0
+e4_inner_parent_row	cell	G22	n	40.0
+e4_inner_parent_row	cell	J22	n	0.5
+e4_inner_parent_row	cell	K22	n	30.0
+e4_inner_parent_row	cell	L22	n	0.5
+e4_inner_parent_row	cell	M22	n	30.0
+e4_inner_parent_row	cell	O22	n	40.0
+e4_inner_parent_row	cell	A23	s	'B Sum'
+e4_inner_parent_row	cell	C23	n	20.0
+e4_inner_parent_row	cell	E23	e	'#N/A'
+e4_inner_parent_row	cell	G23	e	'#N/A'
+e4_inner_parent_row	cell	H23	n	0.0
+e4_inner_parent_row	cell	K23	n	60.0
+e4_inner_parent_row	cell	L23	n	-12.0
+e4_inner_parent_row	cell	M23	n	60.0
+e4_inner_parent_row	cell	O23	e	'#N/A'
+e4_inner_parent_row	cell	A24	s	'B Max'
+e4_inner_parent_row	cell	C24	n	20.0
+e4_inner_parent_row	cell	E24	e	'#N/A'
+e4_inner_parent_row	cell	G24	e	'#N/A'
+e4_inner_parent_row	cell	H24	n	0.0
+e4_inner_parent_row	cell	K24	n	60.0
+e4_inner_parent_row	cell	L24	n	-12.0
+e4_inner_parent_row	cell	M24	n	60.0
+e4_inner_parent_row	cell	O24	e	'#N/A'
+e4_inner_parent_row	cell	A25	s	'C Sum'
+e4_inner_parent_row	cell	C25	e	'#DIV/0!'
+e4_inner_parent_row	cell	D25	n	0.0
+e4_inner_parent_row	cell	E25	n	0.0
+e4_inner_parent_row	cell	F25	e	'#NULL!'
+e4_inner_parent_row	cell	G25	e	'#DIV/0!'
+e4_inner_parent_row	cell	I25	n	-5.0
+e4_inner_parent_row	cell	J25	n	0.0
+e4_inner_parent_row	cell	K25	n	0.0
+e4_inner_parent_row	cell	L25	n	2.5
+e4_inner_parent_row	cell	M25	n	-5.0
+e4_inner_parent_row	cell	N25	e	'#NULL!'
+e4_inner_parent_row	cell	O25	e	'#DIV/0!'
+e4_inner_parent_row	cell	A26	s	'C Max'
+e4_inner_parent_row	cell	C26	e	'#DIV/0!'
+e4_inner_parent_row	cell	D26	n	0.0
+e4_inner_parent_row	cell	E26	n	0.0
+e4_inner_parent_row	cell	F26	e	'#NULL!'
+e4_inner_parent_row	cell	G26	e	'#DIV/0!'
+e4_inner_parent_row	cell	I26	n	-5.0
+e4_inner_parent_row	cell	J26	n	0.0
+e4_inner_parent_row	cell	K26	n	0.0
+e4_inner_parent_row	cell	L26	n	0.0
+e4_inner_parent_row	cell	M26	n	0.0
+e4_inner_parent_row	cell	N26	e	'#NULL!'
+e4_inner_parent_row	cell	O26	e	'#DIV/0!'
+e4_inner_parent_row	cell	A27	s	'D Sum'
+e4_inner_parent_row	cell	E27	n	7.0
+e4_inner_parent_row	cell	G27	n	7.0
+e4_inner_parent_row	cell	H27	n	0.0
+e4_inner_parent_row	cell	J27	n	-0.0176678445229682
+e4_inner_parent_row	cell	K27	n	-2.0
+e4_inner_parent_row	cell	L27	n	-0.018484288354898334
+e4_inner_parent_row	cell	M27	n	-2.0
+e4_inner_parent_row	cell	O27	n	5.0
+e4_inner_parent_row	cell	A28	s	'D Max'
+e4_inner_parent_row	cell	E28	n	7.0
+e4_inner_parent_row	cell	G28	n	7.0
+e4_inner_parent_row	cell	H28	n	0.0
+e4_inner_parent_row	cell	J28	n	0.044169611307420496
+e4_inner_parent_row	cell	K28	n	5.0
+e4_inner_parent_row	cell	L28	n	0.04621072088724584
+e4_inner_parent_row	cell	M28	n	5.0
+e4_inner_parent_row	cell	O28	n	7.0
+e4_inner_parent_row	cell	A29	s	'Grand Total'
+e4_inner_parent_row	cell	C29	e	'#DIV/0!'
+e4_inner_parent_row	cell	E29	e	'#N/A'
+e4_inner_parent_row	cell	G29	e	'#N/A'
+e4_inner_parent_row	cell	H29	n	1.0
+e4_inner_parent_row	cell	I29	n	1.0
+e4_inner_parent_row	cell	J29	n	1.0
+e4_inner_parent_row	cell	K29	n	6.0
+e4_inner_parent_row	cell	L29	n	1.0
+e4_inner_parent_row	cell	M29	n	7.0
+e4_inner_parent_row	cell	O29	e	'#N/A'
+e4_inner_parent_row	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+e4_inner_parent_row	field	Product	{"axis":"axisRow","maxSubtotal":"1","sumSubtotal":"1"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_inner_parent_row	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+e4_inner_parent_row	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_inner_parent_row	field	Amount	{}	[]
+e4_inner_parent_row	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParentRow"}	
+e4_inner_parent_row	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_inner_parent_row	rowItems	0	{}	[0]
+e4_inner_parent_row	rowItems	1	{"r":"1"}	[0]
+e4_inner_parent_row	rowItems	2	{"r":"1"}	[1]
+e4_inner_parent_row	rowItems	3	{"r":"1"}	[2]
+e4_inner_parent_row	rowItems	4	{"r":"1"}	[3]
+e4_inner_parent_row	rowItems	5	{}	[1]
+e4_inner_parent_row	rowItems	6	{"r":"1"}	[0]
+e4_inner_parent_row	rowItems	7	{"r":"1"}	[1]
+e4_inner_parent_row	rowItems	8	{"r":"1"}	[2]
+e4_inner_parent_row	rowItems	9	{}	[2]
+e4_inner_parent_row	rowItems	10	{"r":"1"}	[0]
+e4_inner_parent_row	rowItems	11	{"r":"1"}	[1]
+e4_inner_parent_row	rowItems	12	{"r":"1"}	[2]
+e4_inner_parent_row	rowItems	13	{"r":"1"}	[3]
+e4_inner_parent_row	rowItems	14	{"t":"sum"}	[1048832, 0]
+e4_inner_parent_row	rowItems	15	{"r":"1","t":"max"}	[0]
+e4_inner_parent_row	rowItems	16	{"r":"1","t":"sum"}	[1]
+e4_inner_parent_row	rowItems	17	{"r":"1","t":"max"}	[1]
+e4_inner_parent_row	rowItems	18	{"r":"1","t":"sum"}	[2]
+e4_inner_parent_row	rowItems	19	{"r":"1","t":"max"}	[2]
+e4_inner_parent_row	rowItems	20	{"r":"1","t":"sum"}	[3]
+e4_inner_parent_row	rowItems	21	{"r":"1","t":"max"}	[3]
+e4_inner_parent_row	rowItems	22	{"t":"grand"}	[0]
+e4_inner_parent_row	colItems	0	{}	[0, 0, 0]
+e4_inner_parent_row	colItems	1	{"i":"1","r":"2"}	[1]
+e4_inner_parent_row	colItems	2	{"r":"1"}	[1, 0]
+e4_inner_parent_row	colItems	3	{"i":"1","r":"2"}	[1]
+e4_inner_parent_row	colItems	4	{"t":"default"}	[0]
+e4_inner_parent_row	colItems	5	{"i":"1","t":"default"}	[0]
+e4_inner_parent_row	colItems	6	{}	[1, 0, 0]
+e4_inner_parent_row	colItems	7	{"i":"1","r":"2"}	[1]
+e4_inner_parent_row	colItems	8	{"r":"1"}	[1, 0]
+e4_inner_parent_row	colItems	9	{"i":"1","r":"2"}	[1]
+e4_inner_parent_row	colItems	10	{"t":"default"}	[1]
+e4_inner_parent_row	colItems	11	{"i":"1","t":"default"}	[1]
+e4_inner_parent_row	colItems	12	{"t":"grand"}	[0]
+e4_inner_parent_row	colItems	13	{"i":"1","t":"grand"}	[0]
+e4_inner_parent_col	cell	B3	s	'Column Labels'
+e4_inner_parent_col	cell	B4	s	'Sum of Amount'
+e4_inner_parent_col	cell	H4	s	'Count of Amount'
+e4_inner_parent_col	cell	V4	s	'Total Sum of Amount'
+e4_inner_parent_col	cell	W4	s	'Total Count of Amount'
+e4_inner_parent_col	cell	B5	n	2023.0
+e4_inner_parent_col	cell	D5	s	'2023 Total'
+e4_inner_parent_col	cell	E5	n	2024.0
+e4_inner_parent_col	cell	G5	s	'2024 Total'
+e4_inner_parent_col	cell	H5	n	2023.0
+e4_inner_parent_col	cell	J5	s	'2023 Total'
+e4_inner_parent_col	cell	K5	n	2024.0
+e4_inner_parent_col	cell	M5	s	'2024 Total'
+e4_inner_parent_col	cell	A6	s	'Row Labels'
+e4_inner_parent_col	cell	B6	s	'shop'
+e4_inner_parent_col	cell	C6	s	'web'
+e4_inner_parent_col	cell	E6	s	'shop'
+e4_inner_parent_col	cell	F6	s	'web'
+e4_inner_parent_col	cell	H6	s	'shop'
+e4_inner_parent_col	cell	I6	s	'web'
+e4_inner_parent_col	cell	K6	s	'shop'
+e4_inner_parent_col	cell	L6	s	'web'
+e4_inner_parent_col	cell	N6	s	'shop Sum of Amount'
+e4_inner_parent_col	cell	O6	s	'shop Sum of Amount'
+e4_inner_parent_col	cell	P6	s	'shop Max of Amount'
+e4_inner_parent_col	cell	Q6	s	'shop Max of Amount'
+e4_inner_parent_col	cell	R6	s	'web Sum of Amount'
+e4_inner_parent_col	cell	S6	s	'web Sum of Amount'
+e4_inner_parent_col	cell	T6	s	'web Max of Amount'
+e4_inner_parent_col	cell	U6	s	'web Max of Amount'
+e4_inner_parent_col	cell	A7	s	'East'
+e4_inner_parent_col	cell	E7	n	-0.2777777777777778
+e4_inner_parent_col	cell	F7	n	1.2777777777777777
+e4_inner_parent_col	cell	H7	n	1.0
+e4_inner_parent_col	cell	I7	e	'#N/A'
+e4_inner_parent_col	cell	J7	e	'#N/A'
+e4_inner_parent_col	cell	K7	n	1.0
+e4_inner_parent_col	cell	L7	n	2.0
+e4_inner_parent_col	cell	M7	n	3.0
+e4_inner_parent_col	cell	O7	n	5.1
+e4_inner_parent_col	cell	Q7	n	10.1
+e4_inner_parent_col	cell	S7	e	'#N/A'
+e4_inner_parent_col	cell	U7	e	'#N/A'
+e4_inner_parent_col	cell	W7	e	'#N/A'
+e4_inner_parent_col	cell	A8	s	'A'
+e4_inner_parent_col	cell	B8	n	1.0
+e4_inner_parent_col	cell	C8	n	0.0
+e4_inner_parent_col	cell	D8	n	0.25187032418952615
+e4_inner_parent_col	cell	E8	n	0.0
+e4_inner_parent_col	cell	F8	n	1.0
+e4_inner_parent_col	cell	G8	n	0.7481296758104737
+e4_inner_parent_col	cell	H8	n	1.0
+e4_inner_parent_col	cell	J8	n	1.0
+e4_inner_parent_col	cell	L8	n	1.0
+e4_inner_parent_col	cell	M8	n	1.0
+e4_inner_parent_col	cell	N8	n	0.33666666666666667
+e4_inner_parent_col	cell	O8	n	10.1
+e4_inner_parent_col	cell	P8	n	0.33666666666666667
+e4_inner_parent_col	cell	Q8	n	10.1
+e4_inner_parent_col	cell	R8	n	0.7481296758104737
+e4_inner_parent_col	cell	S8	n	30.0
+e4_inner_parent_col	cell	T8	n	0.7481296758104737
+e4_inner_parent_col	cell	U8	n	30.0
+e4_inner_parent_col	cell	V8	n	1.0
+e4_inner_parent_col	cell	W8	n	2.0
+e4_inner_parent_col	cell	A9	s	'B'
+e4_inner_parent_col	cell	I9	n	1.0
+e4_inner_parent_col	cell	J9	e	'#N/A'
+e4_inner_parent_col	cell	S9	e	'#N/A'
+e4_inner_parent_col	cell	U9	e	'#N/A'
+e4_inner_parent_col	cell	W9	e	'#N/A'
+e4_inner_parent_col	cell	A10	s	'C'
+e4_inner_parent_col	cell	D10	n	0.0
+e4_inner_parent_col	cell	E10	n	1.0
+e4_inner_parent_col	cell	F10	n	0.0
+e4_inner_parent_col	cell	G10	n	1.0
+e4_inner_parent_col	cell	K10	n	1.0
+e4_inner_parent_col	cell	M10	n	1.0
+e4_inner_parent_col	cell	O10	n	-5.0
+e4_inner_parent_col	cell	Q10	n	-5.0
+e4_inner_parent_col	cell	R10	n	0.0
+e4_inner_parent_col	cell	T10	n	0.0
+e4_inner_parent_col	cell	V10	n	1.0
+e4_inner_parent_col	cell	W10	n	1.0
+e4_inner_parent_col	cell	A11	s	'D'
+e4_inner_parent_col	cell	B11	n	0.0
+e4_inner_parent_col	cell	C11	n	1.0
+e4_inner_parent_col	cell	E11	n	0.0
+e4_inner_parent_col	cell	F11	n	1.0
+e4_inner_parent_col	cell	I11	n	1.0
+e4_inner_parent_col	cell	J11	n	1.0
+e4_inner_parent_col	cell	L11	n	1.0
+e4_inner_parent_col	cell	M11	n	1.0
+e4_inner_parent_col	cell	S11	n	0.0
+e4_inner_parent_col	cell	U11	n	7.0
+e4_inner_parent_col	cell	W11	n	2.0
+e4_inner_parent_col	cell	A12	s	'North'
+e4_inner_parent_col	cell	B12	n	1.0
+e4_inner_parent_col	cell	C12	n	0.0
+e4_inner_parent_col	cell	D12	n	0.44247787610619466
+e4_inner_parent_col	cell	E12	n	0.0
+e4_inner_parent_col	cell	F12	n	1.0
+e4_inner_parent_col	cell	G12	n	0.5575221238938053
+e4_inner_parent_col	cell	H12	n	1.0
+e4_inner_parent_col	cell	I12	n	1.0
+e4_inner_parent_col	cell	J12	n	2.0
+e4_inner_parent_col	cell	L12	n	2.0
+e4_inner_parent_col	cell	M12	n	2.0
+e4_inner_parent_col	cell	N12	n	0.7936507936507937
+e4_inner_parent_col	cell	O12	n	20.0
+e4_inner_parent_col	cell	P12	n	0.7936507936507937
+e4_inner_parent_col	cell	Q12	n	20.0
+e4_inner_parent_col	cell	R12	n	0.5575221238938053
+e4_inner_parent_col	cell	S12	n	25.2
+e4_inner_parent_col	cell	T12	n	0.5575221238938053
+e4_inner_parent_col	cell	U12	n	25.2
+e4_inner_parent_col	cell	V12	n	1.0
+e4_inner_parent_col	cell	W12	n	4.0
+e4_inner_parent_col	cell	A13	s	'A'
+e4_inner_parent_col	cell	D13	n	0.0
+e4_inner_parent_col	cell	E13	n	0.0
+e4_inner_parent_col	cell	F13	n	1.0
+e4_inner_parent_col	cell	G13	n	1.0
+e4_inner_parent_col	cell	L13	n	1.0
+e4_inner_parent_col	cell	M13	n	1.0
+e4_inner_parent_col	cell	N13	n	0.0
+e4_inner_parent_col	cell	P13	n	0.0
+e4_inner_parent_col	cell	R13	n	1.0
+e4_inner_parent_col	cell	S13	n	25.2
+e4_inner_parent_col	cell	T13	n	1.0
+e4_inner_parent_col	cell	U13	n	25.2
+e4_inner_parent_col	cell	V13	n	1.0
+e4_inner_parent_col	cell	W13	n	1.0
+e4_inner_parent_col	cell	A14	s	'B'
+e4_inner_parent_col	cell	B14	n	1.0
+e4_inner_parent_col	cell	C14	n	0.0
+e4_inner_parent_col	cell	D14	n	1.0
+e4_inner_parent_col	cell	G14	n	0.0
+e4_inner_parent_col	cell	H14	n	1.0
+e4_inner_parent_col	cell	J14	n	1.0
+e4_inner_parent_col	cell	O14	n	20.0
+e4_inner_parent_col	cell	Q14	n	20.0
+e4_inner_parent_col	cell	R14	n	0.0
+e4_inner_parent_col	cell	T14	n	0.0
+e4_inner_parent_col	cell	V14	n	1.0
+e4_inner_parent_col	cell	W14	n	1.0
+e4_inner_parent_col	cell	A15	s	'C'
+e4_inner_parent_col	cell	I15	n	1.0
+e4_inner_parent_col	cell	J15	n	1.0
+e4_inner_parent_col	cell	L15	n	1.0
+e4_inner_parent_col	cell	M15	n	1.0
+e4_inner_parent_col	cell	S15	n	0.0
+e4_inner_parent_col	cell	U15	n	0.0
+e4_inner_parent_col	cell	W15	n	2.0
+e4_inner_parent_col	cell	A16	s	'West'
+e4_inner_parent_col	cell	E16	n	0.0
+e4_inner_parent_col	cell	F16	n	1.0
+e4_inner_parent_col	cell	H16	e	'#DIV/0!'
+e4_inner_parent_col	cell	I16	n	1.0
+e4_inner_parent_col	cell	J16	e	'#DIV/0!'
+e4_inner_parent_col	cell	L16	n	2.0
+e4_inner_parent_col	cell	M16	n	2.0
+e4_inner_parent_col	cell	N16	e	'#NULL!'
+e4_inner_parent_col	cell	O16	e	'#DIV/0!'
+e4_inner_parent_col	cell	P16	e	'#NULL!'
+e4_inner_parent_col	cell	Q16	e	'#DIV/0!'
+e4_inner_parent_col	cell	S16	n	85.0
+e4_inner_parent_col	cell	U16	n	60.0
+e4_inner_parent_col	cell	W16	e	'#DIV/0!'
+e4_inner_parent_col	cell	A17	s	'A'
+e4_inner_parent_col	cell	B17	n	1.0
+e4_inner_parent_col	cell	C17	n	0.0
+e4_inner_parent_col	cell	D17	n	1.0
+e4_inner_parent_col	cell	G17	n	0.0
+e4_inner_parent_col	cell	H17	n	1.0
+e4_inner_parent_col	cell	J17	n	1.0
+e4_inner_parent_col	cell	O17	n	40.0
+e4_inner_parent_col	cell	Q17	n	40.0
+e4_inner_parent_col	cell	R17	n	0.0
+e4_inner_parent_col	cell	T17	n	0.0
+e4_inner_parent_col	cell	V17	n	1.0
+e4_inner_parent_col	cell	W17	n	1.0
+e4_inner_parent_col	cell	A18	s	'B'
+e4_inner_parent_col	cell	B18	n	0.0
+e4_inner_parent_col	cell	C18	n	1.0
+e4_inner_parent_col	cell	D18	n	0.25
+e4_inner_parent_col	cell	E18	n	0.0
+e4_inner_parent_col	cell	F18	n	1.0
+e4_inner_parent_col	cell	G18	n	0.75
+e4_inner_parent_col	cell	I18	n	1.0
+e4_inner_parent_col	cell	J18	n	1.0
+e4_inner_parent_col	cell	L18	n	1.0
+e4_inner_parent_col	cell	M18	n	1.0
+e4_inner_parent_col	cell	N18	n	0.0
+e4_inner_parent_col	cell	P18	n	0.0
+e4_inner_parent_col	cell	R18	n	1.0
+e4_inner_parent_col	cell	S18	n	80.0
+e4_inner_parent_col	cell	T18	n	0.75
+e4_inner_parent_col	cell	U18	n	60.0
+e4_inner_parent_col	cell	V18	n	1.0
+e4_inner_parent_col	cell	W18	n	2.0
+e4_inner_parent_col	cell	A19	s	'C'
+e4_inner_parent_col	cell	H19	n	1.0
+e4_inner_parent_col	cell	J19	e	'#DIV/0!'
+e4_inner_parent_col	cell	O19	e	'#DIV/0!'
+e4_inner_parent_col	cell	Q19	e	'#DIV/0!'
+e4_inner_parent_col	cell	W19	e	'#DIV/0!'
+e4_inner_parent_col	cell	A20	s	'D'
+e4_inner_parent_col	cell	D20	n	0.0
+e4_inner_parent_col	cell	E20	n	0.0
+e4_inner_parent_col	cell	F20	n	1.0
+e4_inner_parent_col	cell	G20	n	1.0
+e4_inner_parent_col	cell	L20	n	1.0
+e4_inner_parent_col	cell	M20	n	1.0
+e4_inner_parent_col	cell	N20	n	0.0
+e4_inner_parent_col	cell	P20	n	0.0
+e4_inner_parent_col	cell	R20	n	1.0
+e4_inner_parent_col	cell	S20	n	5.0
+e4_inner_parent_col	cell	T20	n	1.0
+e4_inner_parent_col	cell	U20	n	5.0
+e4_inner_parent_col	cell	V20	n	1.0
+e4_inner_parent_col	cell	W20	n	1.0
+e4_inner_parent_col	cell	A21	s	'Grand Total'
+e4_inner_parent_col	cell	E21	n	-0.04621072088724584
+e4_inner_parent_col	cell	F21	n	1.0462107208872458
+e4_inner_parent_col	cell	H21	e	'#DIV/0!'
+e4_inner_parent_col	cell	I21	e	'#N/A'
+e4_inner_parent_col	cell	J21	e	'#N/A'
+e4_inner_parent_col	cell	K21	n	1.0
+e4_inner_parent_col	cell	L21	n	6.0
+e4_inner_parent_col	cell	M21	n	7.0
+e4_inner_parent_col	cell	O21	e	'#DIV/0!'
+e4_inner_parent_col	cell	Q21	e	'#DIV/0!'
+e4_inner_parent_col	cell	S21	e	'#N/A'
+e4_inner_parent_col	cell	U21	e	'#N/A'
+e4_inner_parent_col	cell	W21	e	'#N/A'
+e4_inner_parent_col	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+e4_inner_parent_col	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_inner_parent_col	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+e4_inner_parent_col	field	Channel	{"axis":"axisCol","maxSubtotal":"1","sumSubtotal":"1"}	[('shop', {}), ('web', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_inner_parent_col	field	Amount	{}	[]
+e4_inner_parent_col	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParentCol"}	
+e4_inner_parent_col	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_inner_parent_col	rowItems	0	{}	[0]
+e4_inner_parent_col	rowItems	1	{"r":"1"}	[0]
+e4_inner_parent_col	rowItems	2	{"r":"1"}	[1]
+e4_inner_parent_col	rowItems	3	{"r":"1"}	[2]
+e4_inner_parent_col	rowItems	4	{"r":"1"}	[3]
+e4_inner_parent_col	rowItems	5	{}	[1]
+e4_inner_parent_col	rowItems	6	{"r":"1"}	[0]
+e4_inner_parent_col	rowItems	7	{"r":"1"}	[1]
+e4_inner_parent_col	rowItems	8	{"r":"1"}	[2]
+e4_inner_parent_col	rowItems	9	{}	[2]
+e4_inner_parent_col	rowItems	10	{"r":"1"}	[0]
+e4_inner_parent_col	rowItems	11	{"r":"1"}	[1]
+e4_inner_parent_col	rowItems	12	{"r":"1"}	[2]
+e4_inner_parent_col	rowItems	13	{"r":"1"}	[3]
+e4_inner_parent_col	rowItems	14	{"t":"grand"}	[0]
+e4_inner_parent_col	colItems	0	{}	[0, 0, 0]
+e4_inner_parent_col	colItems	1	{"r":"2"}	[1]
+e4_inner_parent_col	colItems	2	{"r":"1","t":"default"}	[0]
+e4_inner_parent_col	colItems	3	{"r":"1"}	[1, 0]
+e4_inner_parent_col	colItems	4	{"r":"2"}	[1]
+e4_inner_parent_col	colItems	5	{"r":"1","t":"default"}	[1]
+e4_inner_parent_col	colItems	6	{"i":"1"}	[1, 0, 0]
+e4_inner_parent_col	colItems	7	{"i":"1","r":"2"}	[1]
+e4_inner_parent_col	colItems	8	{"i":"1","r":"1","t":"default"}	[0]
+e4_inner_parent_col	colItems	9	{"i":"1","r":"1"}	[1, 0]
+e4_inner_parent_col	colItems	10	{"i":"1","r":"2"}	[1]
+e4_inner_parent_col	colItems	11	{"i":"1","r":"1","t":"default"}	[1]
+e4_inner_parent_col	colItems	12	{"t":"sum"}	[1048832, 1048832, 0]
+e4_inner_parent_col	colItems	13	{"i":"1","r":"2","t":"sum"}	[0]
+e4_inner_parent_col	colItems	14	{"r":"2","t":"max"}	[0]
+e4_inner_parent_col	colItems	15	{"i":"1","r":"2","t":"max"}	[0]
+e4_inner_parent_col	colItems	16	{"r":"2","t":"sum"}	[1]
+e4_inner_parent_col	colItems	17	{"i":"1","r":"2","t":"sum"}	[1]
+e4_inner_parent_col	colItems	18	{"r":"2","t":"max"}	[1]
+e4_inner_parent_col	colItems	19	{"i":"1","r":"2","t":"max"}	[1]
+e4_inner_parent_col	colItems	20	{"t":"grand"}	[0]
+e4_inner_parent_col	colItems	21	{"i":"1","t":"grand"}	[0]
+e4_fn_parent_region	cell	B3	s	'Column Labels'
+e4_fn_parent_region	cell	B4	n	2023.0
+e4_fn_parent_region	cell	F4	s	'2023 Sum of Amount'
+e4_fn_parent_region	cell	G4	s	'2023 Count of Amount'
+e4_fn_parent_region	cell	H4	n	2024.0
+e4_fn_parent_region	cell	L4	s	'2024 Sum of Amount'
+e4_fn_parent_region	cell	M4	s	'2024 Count of Amount'
+e4_fn_parent_region	cell	N4	s	'Total Sum of Amount'
+e4_fn_parent_region	cell	O4	s	'Total Count of Amount'
+e4_fn_parent_region	cell	B5	s	'shop'
+e4_fn_parent_region	cell	D5	s	'web'
+e4_fn_parent_region	cell	H5	s	'shop'
+e4_fn_parent_region	cell	J5	s	'web'
+e4_fn_parent_region	cell	A6	s	'Row Labels'
+e4_fn_parent_region	cell	B6	s	'Sum of Amount'
+e4_fn_parent_region	cell	C6	s	'Count of Amount'
+e4_fn_parent_region	cell	D6	s	'Sum of Amount'
+e4_fn_parent_region	cell	E6	s	'Count of Amount'
+e4_fn_parent_region	cell	H6	s	'Sum of Amount'
+e4_fn_parent_region	cell	I6	s	'Count of Amount'
+e4_fn_parent_region	cell	J6	s	'Sum of Amount'
+e4_fn_parent_region	cell	K6	s	'Count of Amount'
+e4_fn_parent_region	cell	A7	s	'East'
+e4_fn_parent_region	cell	A8	s	'A'
+e4_fn_parent_region	cell	B8	n	1.0
+e4_fn_parent_region	cell	C8	n	1.0
+e4_fn_parent_region	cell	G8	n	1.0
+e4_fn_parent_region	cell	H8	n	0.0
+e4_fn_parent_region	cell	J8	n	1.3043478260869565
+e4_fn_parent_region	cell	K8	n	1.0
+e4_fn_parent_region	cell	L8	n	1.6666666666666667
+e4_fn_parent_region	cell	M8	n	1.0
+e4_fn_parent_region	cell	O8	n	2.0
+e4_fn_parent_region	cell	A9	s	'B'
+e4_fn_parent_region	cell	B9	n	0.0
+e4_fn_parent_region	cell	E9	n	1.0
+e4_fn_parent_region	cell	G9	e	'#N/A'
+e4_fn_parent_region	cell	H9	n	0.0
+e4_fn_parent_region	cell	J9	n	0.0
+e4_fn_parent_region	cell	L9	n	0.0
+e4_fn_parent_region	cell	O9	e	'#N/A'
+e4_fn_parent_region	cell	A10	s	'C'
+e4_fn_parent_region	cell	B10	n	0.0
+e4_fn_parent_region	cell	H10	n	1.0
+e4_fn_parent_region	cell	I10	n	1.0
+e4_fn_parent_region	cell	J10	n	0.0
+e4_fn_parent_region	cell	L10	n	-0.2777777777777778
+e4_fn_parent_region	cell	M10	n	1.0
+e4_fn_parent_region	cell	O10	n	1.0
+e4_fn_parent_region	cell	A11	s	'D'
+e4_fn_parent_region	cell	B11	n	0.0
+e4_fn_parent_region	cell	E11	n	1.0
+e4_fn_parent_region	cell	G11	n	1.0
+e4_fn_parent_region	cell	H11	n	0.0
+e4_fn_parent_region	cell	J11	n	-0.30434782608695654
+e4_fn_parent_region	cell	K11	n	1.0
+e4_fn_parent_region	cell	L11	n	-0.3888888888888889
+e4_fn_parent_region	cell	M11	n	1.0
+e4_fn_parent_region	cell	O11	n	2.0
+e4_fn_parent_region	cell	A12	s	'East Sum'
+e4_fn_parent_region	cell	C12	n	10.1
+e4_fn_parent_region	cell	E12	e	'#N/A'
+e4_fn_parent_region	cell	G12	e	'#N/A'
+e4_fn_parent_region	cell	I12	n	-5.0
+e4_fn_parent_region	cell	K12	n	23.0
+e4_fn_parent_region	cell	M12	n	18.0
+e4_fn_parent_region	cell	O12	e	'#N/A'
+e4_fn_parent_region	cell	A13	s	'East Max'
+e4_fn_parent_region	cell	C13	n	10.1
+e4_fn_parent_region	cell	E13	e	'#N/A'
+e4_fn_parent_region	cell	G13	e	'#N/A'
+e4_fn_parent_region	cell	I13	n	-5.0
+e4_fn_parent_region	cell	K13	n	30.0
+e4_fn_parent_region	cell	M13	n	30.0
+e4_fn_parent_region	cell	O13	e	'#N/A'
+e4_fn_parent_region	cell	A14	s	'North'
+e4_fn_parent_region	cell	A15	s	'A'
+e4_fn_parent_region	cell	B15	n	0.0
+e4_fn_parent_region	cell	F15	n	0.0
+e4_fn_parent_region	cell	J15	n	1.0
+e4_fn_parent_region	cell	K15	n	1.0
+e4_fn_parent_region	cell	L15	n	1.0
+e4_fn_parent_region	cell	M15	n	1.0
+e4_fn_parent_region	cell	N15	n	0.5575221238938053
+e4_fn_parent_region	cell	O15	n	1.0
+e4_fn_parent_region	cell	A16	s	'B'
+e4_fn_parent_region	cell	B16	n	1.0
+e4_fn_parent_region	cell	C16	n	1.0
+e4_fn_parent_region	cell	F16	n	1.0
+e4_fn_parent_region	cell	G16	n	1.0
+e4_fn_parent_region	cell	J16	n	0.0
+e4_fn_parent_region	cell	L16	n	0.0
+e4_fn_parent_region	cell	N16	n	0.44247787610619466
+e4_fn_parent_region	cell	O16	n	1.0
+e4_fn_parent_region	cell	A17	s	'C'
+e4_fn_parent_region	cell	B17	n	0.0
+e4_fn_parent_region	cell	E17	n	1.0
+e4_fn_parent_region	cell	F17	n	0.0
+e4_fn_parent_region	cell	G17	n	1.0
+e4_fn_parent_region	cell	J17	n	0.0
+e4_fn_parent_region	cell	K17	n	1.0
+e4_fn_parent_region	cell	L17	n	0.0
+e4_fn_parent_region	cell	M17	n	1.0
+e4_fn_parent_region	cell	N17	n	0.0
+e4_fn_parent_region	cell	O17	n	2.0
+e4_fn_parent_region	cell	A18	s	'North Sum'
+e4_fn_parent_region	cell	C18	n	20.0
+e4_fn_parent_region	cell	E18	n	0.0
+e4_fn_parent_region	cell	G18	n	20.0
+e4_fn_parent_region	cell	K18	n	25.2
+e4_fn_parent_region	cell	M18	n	25.2
+e4_fn_parent_region	cell	O18	n	45.2
+e4_fn_parent_region	cell	A19	s	'North Max'
+e4_fn_parent_region	cell	C19	n	20.0
+e4_fn_parent_region	cell	E19	n	0.0
+e4_fn_parent_region	cell	G19	n	20.0
+e4_fn_parent_region	cell	K19	n	25.2
+e4_fn_parent_region	cell	M19	n	25.2
+e4_fn_parent_region	cell	O19	n	25.2
+e4_fn_parent_region	cell	A20	s	'West'
+e4_fn_parent_region	cell	A21	s	'A'
+e4_fn_parent_region	cell	C21	n	1.0
+e4_fn_parent_region	cell	D21	n	0.0
+e4_fn_parent_region	cell	G21	n	1.0
+e4_fn_parent_region	cell	J21	n	0.0
+e4_fn_parent_region	cell	L21	n	0.0
+e4_fn_parent_region	cell	O21	n	1.0
+e4_fn_parent_region	cell	A22	s	'B'
+e4_fn_parent_region	cell	D22	n	1.0
+e4_fn_parent_region	cell	E22	n	1.0
+e4_fn_parent_region	cell	G22	n	1.0
+e4_fn_parent_region	cell	J22	n	0.9230769230769231
+e4_fn_parent_region	cell	K22	n	1.0
+e4_fn_parent_region	cell	L22	n	0.9230769230769231
+e4_fn_parent_region	cell	M22	n	1.0
+e4_fn_parent_region	cell	O22	n	2.0
+e4_fn_parent_region	cell	A23	s	'C'
+e4_fn_parent_region	cell	C23	n	1.0
+e4_fn_parent_region	cell	D23	n	0.0
+e4_fn_parent_region	cell	G23	e	'#DIV/0!'
+e4_fn_parent_region	cell	J23	n	0.0
+e4_fn_parent_region	cell	L23	n	0.0
+e4_fn_parent_region	cell	O23	e	'#DIV/0!'
+e4_fn_parent_region	cell	A24	s	'D'
+e4_fn_parent_region	cell	D24	n	0.0
+e4_fn_parent_region	cell	J24	n	0.07692307692307693
+e4_fn_parent_region	cell	K24	n	1.0
+e4_fn_parent_region	cell	L24	n	0.07692307692307693
+e4_fn_parent_region	cell	M24	n	1.0
+e4_fn_parent_region	cell	O24	n	1.0
+e4_fn_parent_region	cell	A25	s	'West Sum'
+e4_fn_parent_region	cell	C25	e	'#DIV/0!'
+e4_fn_parent_region	cell	E25	n	20.0
+e4_fn_parent_region	cell	G25	e	'#DIV/0!'
+e4_fn_parent_region	cell	K25	n	65.0
+e4_fn_parent_region	cell	M25	n	65.0
+e4_fn_parent_region	cell	O25	e	'#DIV/0!'
+e4_fn_parent_region	cell	A26	s	'West Max'
+e4_fn_parent_region	cell	C26	e	'#DIV/0!'
+e4_fn_parent_region	cell	E26	n	20.0
+e4_fn_parent_region	cell	G26	e	'#DIV/0!'
+e4_fn_parent_region	cell	K26	n	60.0
+e4_fn_parent_region	cell	M26	n	60.0
+e4_fn_parent_region	cell	O26	e	'#DIV/0!'
+e4_fn_parent_region	cell	A27	s	'Grand Total'
+e4_fn_parent_region	cell	C27	e	'#DIV/0!'
+e4_fn_parent_region	cell	E27	e	'#N/A'
+e4_fn_parent_region	cell	G27	e	'#N/A'
+e4_fn_parent_region	cell	I27	n	1.0
+e4_fn_parent_region	cell	K27	n	6.0
+e4_fn_parent_region	cell	M27	n	7.0
+e4_fn_parent_region	cell	O27	e	'#N/A'
+e4_fn_parent_region	field	Region	{"axis":"axisRow","maxSubtotal":"1","sumSubtotal":"1"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_fn_parent_region	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_fn_parent_region	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+e4_fn_parent_region	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_fn_parent_region	field	Amount	{}	[]
+e4_fn_parent_region	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParent"}	
+e4_fn_parent_region	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_fn_parent_region	rowItems	0	{}	[0]
+e4_fn_parent_region	rowItems	1	{"r":"1"}	[0]
+e4_fn_parent_region	rowItems	2	{"r":"1"}	[1]
+e4_fn_parent_region	rowItems	3	{"r":"1"}	[2]
+e4_fn_parent_region	rowItems	4	{"r":"1"}	[3]
+e4_fn_parent_region	rowItems	5	{"t":"sum"}	[0]
+e4_fn_parent_region	rowItems	6	{"t":"max"}	[0]
+e4_fn_parent_region	rowItems	7	{}	[1]
+e4_fn_parent_region	rowItems	8	{"r":"1"}	[0]
+e4_fn_parent_region	rowItems	9	{"r":"1"}	[1]
+e4_fn_parent_region	rowItems	10	{"r":"1"}	[2]
+e4_fn_parent_region	rowItems	11	{"t":"sum"}	[1]
+e4_fn_parent_region	rowItems	12	{"t":"max"}	[1]
+e4_fn_parent_region	rowItems	13	{}	[2]
+e4_fn_parent_region	rowItems	14	{"r":"1"}	[0]
+e4_fn_parent_region	rowItems	15	{"r":"1"}	[1]
+e4_fn_parent_region	rowItems	16	{"r":"1"}	[2]
+e4_fn_parent_region	rowItems	17	{"r":"1"}	[3]
+e4_fn_parent_region	rowItems	18	{"t":"sum"}	[2]
+e4_fn_parent_region	rowItems	19	{"t":"max"}	[2]
+e4_fn_parent_region	rowItems	20	{"t":"grand"}	[0]
+e4_fn_parent_region	colItems	0	{}	[0, 0, 0]
+e4_fn_parent_region	colItems	1	{"i":"1","r":"2"}	[1]
+e4_fn_parent_region	colItems	2	{"r":"1"}	[1, 0]
+e4_fn_parent_region	colItems	3	{"i":"1","r":"2"}	[1]
+e4_fn_parent_region	colItems	4	{"t":"default"}	[0]
+e4_fn_parent_region	colItems	5	{"i":"1","t":"default"}	[0]
+e4_fn_parent_region	colItems	6	{}	[1, 0, 0]
+e4_fn_parent_region	colItems	7	{"i":"1","r":"2"}	[1]
+e4_fn_parent_region	colItems	8	{"r":"1"}	[1, 0]
+e4_fn_parent_region	colItems	9	{"i":"1","r":"2"}	[1]
+e4_fn_parent_region	colItems	10	{"t":"default"}	[1]
+e4_fn_parent_region	colItems	11	{"i":"1","t":"default"}	[1]
+e4_fn_parent_region	colItems	12	{"t":"grand"}	[0]
+e4_fn_parent_region	colItems	13	{"i":"1","t":"grand"}	[0]
+e4_fn_parent_year	cell	B3	s	'Column Labels'
+e4_fn_parent_year	cell	B4	n	2023.0
+e4_fn_parent_year	cell	F4	s	'2023 Sum of Amount'
+e4_fn_parent_year	cell	G4	s	'2023 Sum of Amount'
+e4_fn_parent_year	cell	H4	s	'2023 Min of Amount'
+e4_fn_parent_year	cell	I4	s	'2023 Min of Amount'
+e4_fn_parent_year	cell	J4	n	2024.0
+e4_fn_parent_year	cell	N4	s	'2024 Sum of Amount'
+e4_fn_parent_year	cell	O4	s	'2024 Sum of Amount'
+e4_fn_parent_year	cell	P4	s	'2024 Min of Amount'
+e4_fn_parent_year	cell	Q4	s	'2024 Min of Amount'
+e4_fn_parent_year	cell	R4	s	'Total Sum of Amount'
+e4_fn_parent_year	cell	S4	s	'Total Count of Amount'
+e4_fn_parent_year	cell	B5	s	'shop'
+e4_fn_parent_year	cell	D5	s	'web'
+e4_fn_parent_year	cell	J5	s	'shop'
+e4_fn_parent_year	cell	L5	s	'web'
+e4_fn_parent_year	cell	A6	s	'Row Labels'
+e4_fn_parent_year	cell	B6	s	'Sum of Amount'
+e4_fn_parent_year	cell	C6	s	'Count of Amount'
+e4_fn_parent_year	cell	D6	s	'Sum of Amount'
+e4_fn_parent_year	cell	E6	s	'Count of Amount'
+e4_fn_parent_year	cell	J6	s	'Sum of Amount'
+e4_fn_parent_year	cell	K6	s	'Count of Amount'
+e4_fn_parent_year	cell	L6	s	'Sum of Amount'
+e4_fn_parent_year	cell	M6	s	'Count of Amount'
+e4_fn_parent_year	cell	A7	s	'East'
+e4_fn_parent_year	cell	C7	n	1.0
+e4_fn_parent_year	cell	E7	e	'#N/A'
+e4_fn_parent_year	cell	G7	e	'#N/A'
+e4_fn_parent_year	cell	I7	e	'#N/A'
+e4_fn_parent_year	cell	J7	n	-0.2777777777777778
+e4_fn_parent_year	cell	K7	n	1.0
+e4_fn_parent_year	cell	L7	n	1.2777777777777777
+e4_fn_parent_year	cell	M7	n	2.0
+e4_fn_parent_year	cell	O7	n	18.0
+e4_fn_parent_year	cell	Q7	n	-7.0
+e4_fn_parent_year	cell	S7	e	'#N/A'
+e4_fn_parent_year	cell	A8	s	'A'
+e4_fn_parent_year	cell	B8	n	1.0
+e4_fn_parent_year	cell	C8	n	1.0
+e4_fn_parent_year	cell	D8	n	0.0
+e4_fn_parent_year	cell	G8	n	10.1
+e4_fn_parent_year	cell	I8	n	10.1
+e4_fn_parent_year	cell	J8	n	0.0
+e4_fn_parent_year	cell	L8	n	1.0
+e4_fn_parent_year	cell	M8	n	1.0
+e4_fn_parent_year	cell	O8	n	30.0
+e4_fn_parent_year	cell	Q8	n	30.0
+e4_fn_parent_year	cell	S8	n	2.0
+e4_fn_parent_year	cell	A9	s	'B'
+e4_fn_parent_year	cell	E9	n	1.0
+e4_fn_parent_year	cell	G9	e	'#N/A'
+e4_fn_parent_year	cell	I9	e	'#N/A'
+e4_fn_parent_year	cell	S9	e	'#N/A'
+e4_fn_parent_year	cell	A10	s	'C'
+e4_fn_parent_year	cell	J10	n	1.0
+e4_fn_parent_year	cell	K10	n	1.0
+e4_fn_parent_year	cell	L10	n	0.0
+e4_fn_parent_year	cell	O10	n	-5.0
+e4_fn_parent_year	cell	Q10	n	-5.0
+e4_fn_parent_year	cell	S10	n	1.0
+e4_fn_parent_year	cell	A11	s	'D'
+e4_fn_parent_year	cell	B11	n	0.0
+e4_fn_parent_year	cell	D11	n	1.0
+e4_fn_parent_year	cell	E11	n	1.0
+e4_fn_parent_year	cell	G11	n	7.0
+e4_fn_parent_year	cell	I11	n	7.0
+e4_fn_parent_year	cell	J11	n	0.0
+e4_fn_parent_year	cell	L11	n	1.0
+e4_fn_parent_year	cell	M11	n	1.0
+e4_fn_parent_year	cell	O11	n	-7.0
+e4_fn_parent_year	cell	Q11	n	-7.0
+e4_fn_parent_year	cell	S11	n	2.0
+e4_fn_parent_year	cell	A12	s	'North'
+e4_fn_parent_year	cell	B12	n	1.0
+e4_fn_parent_year	cell	C12	n	1.0
+e4_fn_parent_year	cell	D12	n	0.0
+e4_fn_parent_year	cell	E12	n	1.0
+e4_fn_parent_year	cell	G12	n	20.0
+e4_fn_parent_year	cell	I12	n	0.0
+e4_fn_parent_year	cell	J12	n	0.0
+e4_fn_parent_year	cell	L12	n	1.0
+e4_fn_parent_year	cell	M12	n	2.0
+e4_fn_parent_year	cell	O12	n	25.2
+e4_fn_parent_year	cell	Q12	n	0.0
+e4_fn_parent_year	cell	S12	n	4.0
+e4_fn_parent_year	cell	A13	s	'A'
+e4_fn_parent_year	cell	J13	n	0.0
+e4_fn_parent_year	cell	L13	n	1.0
+e4_fn_parent_year	cell	M13	n	1.0
+e4_fn_parent_year	cell	O13	n	25.2
+e4_fn_parent_year	cell	Q13	n	25.2
+e4_fn_parent_year	cell	S13	n	1.0
+e4_fn_parent_year	cell	A14	s	'B'
+e4_fn_parent_year	cell	B14	n	1.0
+e4_fn_parent_year	cell	C14	n	1.0
+e4_fn_parent_year	cell	D14	n	0.0
+e4_fn_parent_year	cell	G14	n	20.0
+e4_fn_parent_year	cell	I14	n	20.0
+e4_fn_parent_year	cell	S14	n	1.0
+e4_fn_parent_year	cell	A15	s	'C'
+e4_fn_parent_year	cell	E15	n	1.0
+e4_fn_parent_year	cell	G15	n	0.0
+e4_fn_parent_year	cell	I15	n	0.0
+e4_fn_parent_year	cell	M15	n	1.0
+e4_fn_parent_year	cell	O15	n	0.0
+e4_fn_parent_year	cell	Q15	n	0.0
+e4_fn_parent_year	cell	S15	n	2.0
+e4_fn_parent_year	cell	A16	s	'West'
+e4_fn_parent_year	cell	C16	e	'#DIV/0!'
+e4_fn_parent_year	cell	E16	n	1.0
+e4_fn_parent_year	cell	G16	e	'#DIV/0!'
+e4_fn_parent_year	cell	I16	e	'#DIV/0!'
+e4_fn_parent_year	cell	J16	n	0.0
+e4_fn_parent_year	cell	L16	n	1.0
+e4_fn_parent_year	cell	M16	n	2.0
+e4_fn_parent_year	cell	O16	n	65.0
+e4_fn_parent_year	cell	Q16	n	5.0
+e4_fn_parent_year	cell	S16	e	'#DIV/0!'
+e4_fn_parent_year	cell	A17	s	'A'
+e4_fn_parent_year	cell	B17	n	1.0
+e4_fn_parent_year	cell	C17	n	1.0
+e4_fn_parent_year	cell	D17	n	0.0
+e4_fn_parent_year	cell	G17	n	40.0
+e4_fn_parent_year	cell	I17	n	40.0
+e4_fn_parent_year	cell	S17	n	1.0
+e4_fn_parent_year	cell	A18	s	'B'
+e4_fn_parent_year	cell	B18	n	0.0
+e4_fn_parent_year	cell	D18	n	1.0
+e4_fn_parent_year	cell	E18	n	1.0
+e4_fn_parent_year	cell	G18	n	20.0
+e4_fn_parent_year	cell	I18	n	20.0
+e4_fn_parent_year	cell	J18	n	0.0
+e4_fn_parent_year	cell	L18	n	1.0
+e4_fn_parent_year	cell	M18	n	1.0
+e4_fn_parent_year	cell	O18	n	60.0
+e4_fn_parent_year	cell	Q18	n	60.0
+e4_fn_parent_year	cell	S18	n	2.0
+e4_fn_parent_year	cell	A19	s	'C'
+e4_fn_parent_year	cell	C19	n	1.0
+e4_fn_parent_year	cell	G19	e	'#DIV/0!'
+e4_fn_parent_year	cell	I19	e	'#DIV/0!'
+e4_fn_parent_year	cell	S19	e	'#DIV/0!'
+e4_fn_parent_year	cell	A20	s	'D'
+e4_fn_parent_year	cell	J20	n	0.0
+e4_fn_parent_year	cell	L20	n	1.0
+e4_fn_parent_year	cell	M20	n	1.0
+e4_fn_parent_year	cell	O20	n	5.0
+e4_fn_parent_year	cell	Q20	n	5.0
+e4_fn_parent_year	cell	S20	n	1.0
+e4_fn_parent_year	cell	A21	s	'Grand Total'
+e4_fn_parent_year	cell	C21	e	'#DIV/0!'
+e4_fn_parent_year	cell	E21	e	'#N/A'
+e4_fn_parent_year	cell	G21	e	'#N/A'
+e4_fn_parent_year	cell	I21	e	'#N/A'
+e4_fn_parent_year	cell	J21	n	-0.04621072088724584
+e4_fn_parent_year	cell	K21	n	1.0
+e4_fn_parent_year	cell	L21	n	1.0462107208872458
+e4_fn_parent_year	cell	M21	n	6.0
+e4_fn_parent_year	cell	O21	n	108.2
+e4_fn_parent_year	cell	Q21	n	-7.0
+e4_fn_parent_year	cell	S21	e	'#N/A'
+e4_fn_parent_year	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+e4_fn_parent_year	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_fn_parent_year	field	Year	{"axis":"axisCol","minSubtotal":"1","sumSubtotal":"1"}	[('2023', {}), ('2024', {}), (None, {'t': 'sum'}), (None, {'t': 'min'})]
+e4_fn_parent_year	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_fn_parent_year	field	Amount	{}	[]
+e4_fn_parent_year	data	0	{"baseField":"2","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParent"}	
+e4_fn_parent_year	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_fn_parent_year	rowItems	0	{}	[0]
+e4_fn_parent_year	rowItems	1	{"r":"1"}	[0]
+e4_fn_parent_year	rowItems	2	{"r":"1"}	[1]
+e4_fn_parent_year	rowItems	3	{"r":"1"}	[2]
+e4_fn_parent_year	rowItems	4	{"r":"1"}	[3]
+e4_fn_parent_year	rowItems	5	{}	[1]
+e4_fn_parent_year	rowItems	6	{"r":"1"}	[0]
+e4_fn_parent_year	rowItems	7	{"r":"1"}	[1]
+e4_fn_parent_year	rowItems	8	{"r":"1"}	[2]
+e4_fn_parent_year	rowItems	9	{}	[2]
+e4_fn_parent_year	rowItems	10	{"r":"1"}	[0]
+e4_fn_parent_year	rowItems	11	{"r":"1"}	[1]
+e4_fn_parent_year	rowItems	12	{"r":"1"}	[2]
+e4_fn_parent_year	rowItems	13	{"r":"1"}	[3]
+e4_fn_parent_year	rowItems	14	{"t":"grand"}	[0]
+e4_fn_parent_year	colItems	0	{}	[0, 0, 0]
+e4_fn_parent_year	colItems	1	{"i":"1","r":"2"}	[1]
+e4_fn_parent_year	colItems	2	{"r":"1"}	[1, 0]
+e4_fn_parent_year	colItems	3	{"i":"1","r":"2"}	[1]
+e4_fn_parent_year	colItems	4	{"t":"sum"}	[0]
+e4_fn_parent_year	colItems	5	{"i":"1","t":"sum"}	[0]
+e4_fn_parent_year	colItems	6	{"t":"min"}	[0]
+e4_fn_parent_year	colItems	7	{"i":"1","t":"min"}	[0]
+e4_fn_parent_year	colItems	8	{}	[1, 0, 0]
+e4_fn_parent_year	colItems	9	{"i":"1","r":"2"}	[1]
+e4_fn_parent_year	colItems	10	{"r":"1"}	[1, 0]
+e4_fn_parent_year	colItems	11	{"i":"1","r":"2"}	[1]
+e4_fn_parent_year	colItems	12	{"t":"sum"}	[1]
+e4_fn_parent_year	colItems	13	{"i":"1","t":"sum"}	[1]
+e4_fn_parent_year	colItems	14	{"t":"min"}	[1]
+e4_fn_parent_year	colItems	15	{"i":"1","t":"min"}	[1]
+e4_fn_parent_year	colItems	16	{"t":"grand"}	[0]
+e4_fn_parent_year	colItems	17	{"i":"1","t":"grand"}	[0]
+e4_fn_parent_product	cell	B3	s	'Column Labels'
+e4_fn_parent_product	cell	B4	n	2023.0
+e4_fn_parent_product	cell	F4	s	'2023 Sum of Amount'
+e4_fn_parent_product	cell	G4	s	'2023 Count of Amount'
+e4_fn_parent_product	cell	H4	n	2024.0
+e4_fn_parent_product	cell	L4	s	'2024 Sum of Amount'
+e4_fn_parent_product	cell	M4	s	'2024 Count of Amount'
+e4_fn_parent_product	cell	N4	s	'Total Sum of Amount'
+e4_fn_parent_product	cell	O4	s	'Total Count of Amount'
+e4_fn_parent_product	cell	B5	s	'shop'
+e4_fn_parent_product	cell	D5	s	'web'
+e4_fn_parent_product	cell	H5	s	'shop'
+e4_fn_parent_product	cell	J5	s	'web'
+e4_fn_parent_product	cell	A6	s	'Row Labels'
+e4_fn_parent_product	cell	B6	s	'Sum of Amount'
+e4_fn_parent_product	cell	C6	s	'Count of Amount'
+e4_fn_parent_product	cell	D6	s	'Sum of Amount'
+e4_fn_parent_product	cell	E6	s	'Count of Amount'
+e4_fn_parent_product	cell	H6	s	'Sum of Amount'
+e4_fn_parent_product	cell	I6	s	'Count of Amount'
+e4_fn_parent_product	cell	J6	s	'Sum of Amount'
+e4_fn_parent_product	cell	K6	s	'Count of Amount'
+e4_fn_parent_product	cell	A7	s	'East'
+e4_fn_parent_product	cell	B7	n	1.0
+e4_fn_parent_product	cell	C7	n	1.0
+e4_fn_parent_product	cell	E7	e	'#N/A'
+e4_fn_parent_product	cell	G7	e	'#N/A'
+e4_fn_parent_product	cell	H7	n	1.0
+e4_fn_parent_product	cell	I7	n	1.0
+e4_fn_parent_product	cell	J7	n	1.0
+e4_fn_parent_product	cell	K7	n	2.0
+e4_fn_parent_product	cell	L7	n	1.0
+e4_fn_parent_product	cell	M7	n	3.0
+e4_fn_parent_product	cell	O7	e	'#N/A'
+e4_fn_parent_product	cell	A8	s	'A'
+e4_fn_parent_product	cell	B8	n	1.0
+e4_fn_parent_product	cell	C8	n	1.0
+e4_fn_parent_product	cell	G8	n	1.0
+e4_fn_parent_product	cell	H8	n	0.0
+e4_fn_parent_product	cell	J8	n	1.3043478260869565
+e4_fn_parent_product	cell	K8	n	1.0
+e4_fn_parent_product	cell	L8	n	1.6666666666666667
+e4_fn_parent_product	cell	M8	n	1.0
+e4_fn_parent_product	cell	O8	n	2.0
+e4_fn_parent_product	cell	A9	s	'B'
+e4_fn_parent_product	cell	B9	n	0.0
+e4_fn_parent_product	cell	E9	n	1.0
+e4_fn_parent_product	cell	G9	e	'#N/A'
+e4_fn_parent_product	cell	H9	n	0.0
+e4_fn_parent_product	cell	J9	n	0.0
+e4_fn_parent_product	cell	L9	n	0.0
+e4_fn_parent_product	cell	O9	e	'#N/A'
+e4_fn_parent_product	cell	A10	s	'C'
+e4_fn_parent_product	cell	B10	n	0.0
+e4_fn_parent_product	cell	H10	n	1.0
+e4_fn_parent_product	cell	I10	n	1.0
+e4_fn_parent_product	cell	J10	n	0.0
+e4_fn_parent_product	cell	L10	n	-0.2777777777777778
+e4_fn_parent_product	cell	M10	n	1.0
+e4_fn_parent_product	cell	O10	n	1.0
+e4_fn_parent_product	cell	A11	s	'D'
+e4_fn_parent_product	cell	B11	n	0.0
+e4_fn_parent_product	cell	E11	n	1.0
+e4_fn_parent_product	cell	G11	n	1.0
+e4_fn_parent_product	cell	H11	n	0.0
+e4_fn_parent_product	cell	J11	n	-0.30434782608695654
+e4_fn_parent_product	cell	K11	n	1.0
+e4_fn_parent_product	cell	L11	n	-0.3888888888888889
+e4_fn_parent_product	cell	M11	n	1.0
+e4_fn_parent_product	cell	O11	n	2.0
+e4_fn_parent_product	cell	A12	s	'North'
+e4_fn_parent_product	cell	B12	n	1.0
+e4_fn_parent_product	cell	C12	n	1.0
+e4_fn_parent_product	cell	E12	n	1.0
+e4_fn_parent_product	cell	F12	n	1.0
+e4_fn_parent_product	cell	G12	n	2.0
+e4_fn_parent_product	cell	J12	n	1.0
+e4_fn_parent_product	cell	K12	n	2.0
+e4_fn_parent_product	cell	L12	n	1.0
+e4_fn_parent_product	cell	M12	n	2.0
+e4_fn_parent_product	cell	N12	n	1.0
+e4_fn_parent_product	cell	O12	n	4.0
+e4_fn_parent_product	cell	A13	s	'A'
+e4_fn_parent_product	cell	B13	n	0.0
+e4_fn_parent_product	cell	F13	n	0.0
+e4_fn_parent_product	cell	J13	n	1.0
+e4_fn_parent_product	cell	K13	n	1.0
+e4_fn_parent_product	cell	L13	n	1.0
+e4_fn_parent_product	cell	M13	n	1.0
+e4_fn_parent_product	cell	N13	n	0.5575221238938053
+e4_fn_parent_product	cell	O13	n	1.0
+e4_fn_parent_product	cell	A14	s	'B'
+e4_fn_parent_product	cell	B14	n	1.0
+e4_fn_parent_product	cell	C14	n	1.0
+e4_fn_parent_product	cell	F14	n	1.0
+e4_fn_parent_product	cell	G14	n	1.0
+e4_fn_parent_product	cell	J14	n	0.0
+e4_fn_parent_product	cell	L14	n	0.0
+e4_fn_parent_product	cell	N14	n	0.44247787610619466
+e4_fn_parent_product	cell	O14	n	1.0
+e4_fn_parent_product	cell	A15	s	'C'
+e4_fn_parent_product	cell	B15	n	0.0
+e4_fn_parent_product	cell	E15	n	1.0
+e4_fn_parent_product	cell	F15	n	0.0
+e4_fn_parent_product	cell	G15	n	1.0
+e4_fn_parent_product	cell	J15	n	0.0
+e4_fn_parent_product	cell	K15	n	1.0
+e4_fn_parent_product	cell	L15	n	0.0
+e4_fn_parent_product	cell	M15	n	1.0
+e4_fn_parent_product	cell	N15	n	0.0
+e4_fn_parent_product	cell	O15	n	2.0
+e4_fn_parent_product	cell	A16	s	'West'
+e4_fn_parent_product	cell	C16	e	'#DIV/0!'
+e4_fn_parent_product	cell	D16	n	1.0
+e4_fn_parent_product	cell	E16	n	1.0
+e4_fn_parent_product	cell	G16	e	'#DIV/0!'
+e4_fn_parent_product	cell	J16	n	1.0
+e4_fn_parent_product	cell	K16	n	2.0
+e4_fn_parent_product	cell	L16	n	1.0
+e4_fn_parent_product	cell	M16	n	2.0
+e4_fn_parent_product	cell	O16	e	'#DIV/0!'
+e4_fn_parent_product	cell	A17	s	'A'
+e4_fn_parent_product	cell	C17	n	1.0
+e4_fn_parent_product	cell	D17	n	0.0
+e4_fn_parent_product	cell	G17	n	1.0
+e4_fn_parent_product	cell	J17	n	0.0
+e4_fn_parent_product	cell	L17	n	0.0
+e4_fn_parent_product	cell	O17	n	1.0
+e4_fn_parent_product	cell	A18	s	'B'
+e4_fn_parent_product	cell	D18	n	1.0
+e4_fn_parent_product	cell	E18	n	1.0
+e4_fn_parent_product	cell	G18	n	1.0
+e4_fn_parent_product	cell	J18	n	0.9230769230769231
+e4_fn_parent_product	cell	K18	n	1.0
+e4_fn_parent_product	cell	L18	n	0.9230769230769231
+e4_fn_parent_product	cell	M18	n	1.0
+e4_fn_parent_product	cell	O18	n	2.0
+e4_fn_parent_product	cell	A19	s	'C'
+e4_fn_parent_product	cell	C19	n	1.0
+e4_fn_parent_product	cell	D19	n	0.0
+e4_fn_parent_product	cell	G19	e	'#DIV/0!'
+e4_fn_parent_product	cell	J19	n	0.0
+e4_fn_parent_product	cell	L19	n	0.0
+e4_fn_parent_product	cell	O19	e	'#DIV/0!'
+e4_fn_parent_product	cell	A20	s	'D'
+e4_fn_parent_product	cell	D20	n	0.0
+e4_fn_parent_product	cell	J20	n	0.07692307692307693
+e4_fn_parent_product	cell	K20	n	1.0
+e4_fn_parent_product	cell	L20	n	0.07692307692307693
+e4_fn_parent_product	cell	M20	n	1.0
+e4_fn_parent_product	cell	O20	n	1.0
+e4_fn_parent_product	cell	A21	s	'A Sum'
+e4_fn_parent_product	cell	C21	n	50.1
+e4_fn_parent_product	cell	G21	n	50.1
+e4_fn_parent_product	cell	K21	n	55.2
+e4_fn_parent_product	cell	M21	n	55.2
+e4_fn_parent_product	cell	O21	n	105.3
+e4_fn_parent_product	cell	A22	s	'A Max'
+e4_fn_parent_product	cell	C22	n	40.0
+e4_fn_parent_product	cell	G22	n	40.0
+e4_fn_parent_product	cell	K22	n	30.0
+e4_fn_parent_product	cell	M22	n	30.0
+e4_fn_parent_product	cell	O22	n	40.0
+e4_fn_parent_product	cell	A23	s	'B Sum'
+e4_fn_parent_product	cell	C23	n	20.0
+e4_fn_parent_product	cell	E23	e	'#N/A'
+e4_fn_parent_product	cell	G23	e	'#N/A'
+e4_fn_parent_product	cell	K23	n	60.0
+e4_fn_parent_product	cell	M23	n	60.0
+e4_fn_parent_product	cell	O23	e	'#N/A'
+e4_fn_parent_product	cell	A24	s	'B Max'
+e4_fn_parent_product	cell	C24	n	20.0
+e4_fn_parent_product	cell	E24	e	'#N/A'
+e4_fn_parent_product	cell	G24	e	'#N/A'
+e4_fn_parent_product	cell	K24	n	60.0
+e4_fn_parent_product	cell	M24	n	60.0
+e4_fn_parent_product	cell	O24	e	'#N/A'
+e4_fn_parent_product	cell	A25	s	'C Sum'
+e4_fn_parent_product	cell	C25	e	'#DIV/0!'
+e4_fn_parent_product	cell	E25	n	0.0
+e4_fn_parent_product	cell	G25	e	'#DIV/0!'
+e4_fn_parent_product	cell	I25	n	-5.0
+e4_fn_parent_product	cell	K25	n	0.0
+e4_fn_parent_product	cell	M25	n	-5.0
+e4_fn_parent_product	cell	O25	e	'#DIV/0!'
+e4_fn_parent_product	cell	A26	s	'C Max'
+e4_fn_parent_product	cell	C26	e	'#DIV/0!'
+e4_fn_parent_product	cell	E26	n	0.0
+e4_fn_parent_product	cell	G26	e	'#DIV/0!'
+e4_fn_parent_product	cell	I26	n	-5.0
+e4_fn_parent_product	cell	K26	n	0.0
+e4_fn_parent_product	cell	M26	n	0.0
+e4_fn_parent_product	cell	O26	e	'#DIV/0!'
+e4_fn_parent_product	cell	A27	s	'D Sum'
+e4_fn_parent_product	cell	E27	n	7.0
+e4_fn_parent_product	cell	G27	n	7.0
+e4_fn_parent_product	cell	K27	n	-2.0
+e4_fn_parent_product	cell	M27	n	-2.0
+e4_fn_parent_product	cell	O27	n	5.0
+e4_fn_parent_product	cell	A28	s	'D Max'
+e4_fn_parent_product	cell	E28	n	7.0
+e4_fn_parent_product	cell	G28	n	7.0
+e4_fn_parent_product	cell	K28	n	5.0
+e4_fn_parent_product	cell	M28	n	5.0
+e4_fn_parent_product	cell	O28	n	7.0
+e4_fn_parent_product	cell	A29	s	'Grand Total'
+e4_fn_parent_product	cell	C29	e	'#DIV/0!'
+e4_fn_parent_product	cell	E29	e	'#N/A'
+e4_fn_parent_product	cell	G29	e	'#N/A'
+e4_fn_parent_product	cell	I29	n	1.0
+e4_fn_parent_product	cell	K29	n	6.0
+e4_fn_parent_product	cell	M29	n	7.0
+e4_fn_parent_product	cell	O29	e	'#N/A'
+e4_fn_parent_product	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+e4_fn_parent_product	field	Product	{"axis":"axisRow","maxSubtotal":"1","sumSubtotal":"1"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_fn_parent_product	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+e4_fn_parent_product	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_fn_parent_product	field	Amount	{}	[]
+e4_fn_parent_product	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParent"}	
+e4_fn_parent_product	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_fn_parent_product	rowItems	0	{}	[0]
+e4_fn_parent_product	rowItems	1	{"r":"1"}	[0]
+e4_fn_parent_product	rowItems	2	{"r":"1"}	[1]
+e4_fn_parent_product	rowItems	3	{"r":"1"}	[2]
+e4_fn_parent_product	rowItems	4	{"r":"1"}	[3]
+e4_fn_parent_product	rowItems	5	{}	[1]
+e4_fn_parent_product	rowItems	6	{"r":"1"}	[0]
+e4_fn_parent_product	rowItems	7	{"r":"1"}	[1]
+e4_fn_parent_product	rowItems	8	{"r":"1"}	[2]
+e4_fn_parent_product	rowItems	9	{}	[2]
+e4_fn_parent_product	rowItems	10	{"r":"1"}	[0]
+e4_fn_parent_product	rowItems	11	{"r":"1"}	[1]
+e4_fn_parent_product	rowItems	12	{"r":"1"}	[2]
+e4_fn_parent_product	rowItems	13	{"r":"1"}	[3]
+e4_fn_parent_product	rowItems	14	{"t":"sum"}	[1048832, 0]
+e4_fn_parent_product	rowItems	15	{"r":"1","t":"max"}	[0]
+e4_fn_parent_product	rowItems	16	{"r":"1","t":"sum"}	[1]
+e4_fn_parent_product	rowItems	17	{"r":"1","t":"max"}	[1]
+e4_fn_parent_product	rowItems	18	{"r":"1","t":"sum"}	[2]
+e4_fn_parent_product	rowItems	19	{"r":"1","t":"max"}	[2]
+e4_fn_parent_product	rowItems	20	{"r":"1","t":"sum"}	[3]
+e4_fn_parent_product	rowItems	21	{"r":"1","t":"max"}	[3]
+e4_fn_parent_product	rowItems	22	{"t":"grand"}	[0]
+e4_fn_parent_product	colItems	0	{}	[0, 0, 0]
+e4_fn_parent_product	colItems	1	{"i":"1","r":"2"}	[1]
+e4_fn_parent_product	colItems	2	{"r":"1"}	[1, 0]
+e4_fn_parent_product	colItems	3	{"i":"1","r":"2"}	[1]
+e4_fn_parent_product	colItems	4	{"t":"default"}	[0]
+e4_fn_parent_product	colItems	5	{"i":"1","t":"default"}	[0]
+e4_fn_parent_product	colItems	6	{}	[1, 0, 0]
+e4_fn_parent_product	colItems	7	{"i":"1","r":"2"}	[1]
+e4_fn_parent_product	colItems	8	{"r":"1"}	[1, 0]
+e4_fn_parent_product	colItems	9	{"i":"1","r":"2"}	[1]
+e4_fn_parent_product	colItems	10	{"t":"default"}	[1]
+e4_fn_parent_product	colItems	11	{"i":"1","t":"default"}	[1]
+e4_fn_parent_product	colItems	12	{"t":"grand"}	[0]
+e4_fn_parent_product	colItems	13	{"i":"1","t":"grand"}	[0]
+e4_fn_parent_rows_cols	cell	B3	s	'Column Labels'
+e4_fn_parent_rows_cols	cell	B4	n	2023.0
+e4_fn_parent_rows_cols	cell	F4	s	'2023 Sum of Amount'
+e4_fn_parent_rows_cols	cell	G4	s	'2023 Sum of Amount'
+e4_fn_parent_rows_cols	cell	H4	s	'2023 Min of Amount'
+e4_fn_parent_rows_cols	cell	I4	s	'2023 Min of Amount'
+e4_fn_parent_rows_cols	cell	J4	n	2024.0
+e4_fn_parent_rows_cols	cell	N4	s	'2024 Sum of Amount'
+e4_fn_parent_rows_cols	cell	O4	s	'2024 Sum of Amount'
+e4_fn_parent_rows_cols	cell	P4	s	'2024 Min of Amount'
+e4_fn_parent_rows_cols	cell	Q4	s	'2024 Min of Amount'
+e4_fn_parent_rows_cols	cell	R4	s	'Total Sum of Amount'
+e4_fn_parent_rows_cols	cell	S4	s	'Total Count of Amount'
+e4_fn_parent_rows_cols	cell	B5	s	'shop'
+e4_fn_parent_rows_cols	cell	D5	s	'web'
+e4_fn_parent_rows_cols	cell	J5	s	'shop'
+e4_fn_parent_rows_cols	cell	L5	s	'web'
+e4_fn_parent_rows_cols	cell	A6	s	'Row Labels'
+e4_fn_parent_rows_cols	cell	B6	s	'Sum of Amount'
+e4_fn_parent_rows_cols	cell	C6	s	'Count of Amount'
+e4_fn_parent_rows_cols	cell	D6	s	'Sum of Amount'
+e4_fn_parent_rows_cols	cell	E6	s	'Count of Amount'
+e4_fn_parent_rows_cols	cell	J6	s	'Sum of Amount'
+e4_fn_parent_rows_cols	cell	K6	s	'Count of Amount'
+e4_fn_parent_rows_cols	cell	L6	s	'Sum of Amount'
+e4_fn_parent_rows_cols	cell	M6	s	'Count of Amount'
+e4_fn_parent_rows_cols	cell	A7	s	'East'
+e4_fn_parent_rows_cols	cell	A8	s	'A'
+e4_fn_parent_rows_cols	cell	B8	n	1.0
+e4_fn_parent_rows_cols	cell	C8	n	1.0
+e4_fn_parent_rows_cols	cell	G8	n	10.1
+e4_fn_parent_rows_cols	cell	I8	n	10.1
+e4_fn_parent_rows_cols	cell	J8	n	0.0
+e4_fn_parent_rows_cols	cell	L8	n	1.3043478260869565
+e4_fn_parent_rows_cols	cell	M8	n	1.0
+e4_fn_parent_rows_cols	cell	N8	n	1.6666666666666667
+e4_fn_parent_rows_cols	cell	O8	n	30.0
+e4_fn_parent_rows_cols	cell	P8	n	-4.285714285714286
+e4_fn_parent_rows_cols	cell	Q8	n	30.0
+e4_fn_parent_rows_cols	cell	S8	n	2.0
+e4_fn_parent_rows_cols	cell	A9	s	'B'
+e4_fn_parent_rows_cols	cell	B9	n	0.0
+e4_fn_parent_rows_cols	cell	E9	n	1.0
+e4_fn_parent_rows_cols	cell	G9	e	'#N/A'
+e4_fn_parent_rows_cols	cell	I9	e	'#N/A'
+e4_fn_parent_rows_cols	cell	J9	n	0.0
+e4_fn_parent_rows_cols	cell	L9	n	0.0
+e4_fn_parent_rows_cols	cell	N9	n	0.0
+e4_fn_parent_rows_cols	cell	P9	n	0.0
+e4_fn_parent_rows_cols	cell	S9	e	'#N/A'
+e4_fn_parent_rows_cols	cell	A10	s	'C'
+e4_fn_parent_rows_cols	cell	B10	n	0.0
+e4_fn_parent_rows_cols	cell	J10	n	1.0
+e4_fn_parent_rows_cols	cell	K10	n	1.0
+e4_fn_parent_rows_cols	cell	L10	n	0.0
+e4_fn_parent_rows_cols	cell	N10	n	-0.2777777777777778
+e4_fn_parent_rows_cols	cell	O10	n	-5.0
+e4_fn_parent_rows_cols	cell	P10	n	0.7142857142857143
+e4_fn_parent_rows_cols	cell	Q10	n	-5.0
+e4_fn_parent_rows_cols	cell	S10	n	1.0
+e4_fn_parent_rows_cols	cell	A11	s	'D'
+e4_fn_parent_rows_cols	cell	B11	n	0.0
+e4_fn_parent_rows_cols	cell	E11	n	1.0
+e4_fn_parent_rows_cols	cell	G11	n	7.0
+e4_fn_parent_rows_cols	cell	I11	n	7.0
+e4_fn_parent_rows_cols	cell	J11	n	0.0
+e4_fn_parent_rows_cols	cell	L11	n	-0.30434782608695654
+e4_fn_parent_rows_cols	cell	M11	n	1.0
+e4_fn_parent_rows_cols	cell	N11	n	-0.3888888888888889
+e4_fn_parent_rows_cols	cell	O11	n	-7.0
+e4_fn_parent_rows_cols	cell	P11	n	1.0
+e4_fn_parent_rows_cols	cell	Q11	n	-7.0
+e4_fn_parent_rows_cols	cell	S11	n	2.0
+e4_fn_parent_rows_cols	cell	A12	s	'East Sum'
+e4_fn_parent_rows_cols	cell	C12	n	10.1
+e4_fn_parent_rows_cols	cell	E12	e	'#N/A'
+e4_fn_parent_rows_cols	cell	G12	e	'#N/A'
+e4_fn_parent_rows_cols	cell	J12	n	1.0
+e4_fn_parent_rows_cols	cell	K12	n	-5.0
+e4_fn_parent_rows_cols	cell	L12	n	0.20318021201413428
+e4_fn_parent_rows_cols	cell	M12	n	23.0
+e4_fn_parent_rows_cols	cell	N12	n	0.16635859519408502
+e4_fn_parent_rows_cols	cell	O12	n	18.0
+e4_fn_parent_rows_cols	cell	S12	e	'#N/A'
+e4_fn_parent_rows_cols	cell	A13	s	'East Max'
+e4_fn_parent_rows_cols	cell	C13	n	10.1
+e4_fn_parent_rows_cols	cell	E13	e	'#N/A'
+e4_fn_parent_rows_cols	cell	J13	n	1.0
+e4_fn_parent_rows_cols	cell	K13	n	-5.0
+e4_fn_parent_rows_cols	cell	L13	n	0.26501766784452296
+e4_fn_parent_rows_cols	cell	M13	n	30.0
+e4_fn_parent_rows_cols	cell	S13	e	'#N/A'
+e4_fn_parent_rows_cols	cell	A14	s	'North'
+e4_fn_parent_rows_cols	cell	A15	s	'A'
+e4_fn_parent_rows_cols	cell	B15	n	0.0
+e4_fn_parent_rows_cols	cell	F15	n	0.0
+e4_fn_parent_rows_cols	cell	L15	n	1.0
+e4_fn_parent_rows_cols	cell	M15	n	1.0
+e4_fn_parent_rows_cols	cell	N15	n	1.0
+e4_fn_parent_rows_cols	cell	O15	n	25.2
+e4_fn_parent_rows_cols	cell	Q15	n	25.2
+e4_fn_parent_rows_cols	cell	R15	n	0.5575221238938053
+e4_fn_parent_rows_cols	cell	S15	n	1.0
+e4_fn_parent_rows_cols	cell	A16	s	'B'
+e4_fn_parent_rows_cols	cell	B16	n	1.0
+e4_fn_parent_rows_cols	cell	C16	n	1.0
+e4_fn_parent_rows_cols	cell	F16	n	1.0
+e4_fn_parent_rows_cols	cell	G16	n	20.0
+e4_fn_parent_rows_cols	cell	I16	n	20.0
+e4_fn_parent_rows_cols	cell	L16	n	0.0
+e4_fn_parent_rows_cols	cell	N16	n	0.0
+e4_fn_parent_rows_cols	cell	R16	n	0.44247787610619466
+e4_fn_parent_rows_cols	cell	S16	n	1.0
+e4_fn_parent_rows_cols	cell	A17	s	'C'
+e4_fn_parent_rows_cols	cell	B17	n	0.0
+e4_fn_parent_rows_cols	cell	E17	n	1.0
+e4_fn_parent_rows_cols	cell	F17	n	0.0
+e4_fn_parent_rows_cols	cell	G17	n	0.0
+e4_fn_parent_rows_cols	cell	I17	n	0.0
+e4_fn_parent_rows_cols	cell	L17	n	0.0
+e4_fn_parent_rows_cols	cell	M17	n	1.0
+e4_fn_parent_rows_cols	cell	N17	n	0.0
+e4_fn_parent_rows_cols	cell	O17	n	0.0
+e4_fn_parent_rows_cols	cell	Q17	n	0.0
+e4_fn_parent_rows_cols	cell	R17	n	0.0
+e4_fn_parent_rows_cols	cell	S17	n	2.0
+e4_fn_parent_rows_cols	cell	A18	s	'North Sum'
+e4_fn_parent_rows_cols	cell	C18	n	20.0
+e4_fn_parent_rows_cols	cell	E18	n	0.0
+e4_fn_parent_rows_cols	cell	G18	n	20.0
+e4_fn_parent_rows_cols	cell	J18	n	0.0
+e4_fn_parent_rows_cols	cell	L18	n	0.2226148409893993
+e4_fn_parent_rows_cols	cell	M18	n	25.2
+e4_fn_parent_rows_cols	cell	N18	n	0.23290203327171902
+e4_fn_parent_rows_cols	cell	O18	n	25.2
+e4_fn_parent_rows_cols	cell	S18	n	45.2
+e4_fn_parent_rows_cols	cell	A19	s	'North Max'
+e4_fn_parent_rows_cols	cell	C19	n	20.0
+e4_fn_parent_rows_cols	cell	E19	n	0.0
+e4_fn_parent_rows_cols	cell	J19	n	0.0
+e4_fn_parent_rows_cols	cell	L19	n	0.2226148409893993
+e4_fn_parent_rows_cols	cell	M19	n	25.2
+e4_fn_parent_rows_cols	cell	S19	n	25.2
+e4_fn_parent_rows_cols	cell	A20	s	'West'
+e4_fn_parent_rows_cols	cell	A21	s	'A'
+e4_fn_parent_rows_cols	cell	C21	n	1.0
+e4_fn_parent_rows_cols	cell	D21	n	0.0
+e4_fn_parent_rows_cols	cell	G21	n	40.0
+e4_fn_parent_rows_cols	cell	I21	n	40.0
+e4_fn_parent_rows_cols	cell	L21	n	0.0
+e4_fn_parent_rows_cols	cell	N21	n	0.0
+e4_fn_parent_rows_cols	cell	P21	n	0.0
+e4_fn_parent_rows_cols	cell	S21	n	1.0
+e4_fn_parent_rows_cols	cell	A22	s	'B'
+e4_fn_parent_rows_cols	cell	D22	n	1.0
+e4_fn_parent_rows_cols	cell	E22	n	1.0
+e4_fn_parent_rows_cols	cell	G22	n	20.0
+e4_fn_parent_rows_cols	cell	I22	n	20.0
+e4_fn_parent_rows_cols	cell	L22	n	0.9230769230769231
+e4_fn_parent_rows_cols	cell	M22	n	1.0
+e4_fn_parent_rows_cols	cell	N22	n	0.9230769230769231
+e4_fn_parent_rows_cols	cell	O22	n	60.0
+e4_fn_parent_rows_cols	cell	P22	n	12.0
+e4_fn_parent_rows_cols	cell	Q22	n	60.0
+e4_fn_parent_rows_cols	cell	S22	n	2.0
+e4_fn_parent_rows_cols	cell	A23	s	'C'
+e4_fn_parent_rows_cols	cell	C23	n	1.0
+e4_fn_parent_rows_cols	cell	D23	n	0.0
+e4_fn_parent_rows_cols	cell	G23	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	I23	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	L23	n	0.0
+e4_fn_parent_rows_cols	cell	N23	n	0.0
+e4_fn_parent_rows_cols	cell	P23	n	0.0
+e4_fn_parent_rows_cols	cell	S23	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	A24	s	'D'
+e4_fn_parent_rows_cols	cell	D24	n	0.0
+e4_fn_parent_rows_cols	cell	L24	n	0.07692307692307693
+e4_fn_parent_rows_cols	cell	M24	n	1.0
+e4_fn_parent_rows_cols	cell	N24	n	0.07692307692307693
+e4_fn_parent_rows_cols	cell	O24	n	5.0
+e4_fn_parent_rows_cols	cell	P24	n	1.0
+e4_fn_parent_rows_cols	cell	Q24	n	5.0
+e4_fn_parent_rows_cols	cell	S24	n	1.0
+e4_fn_parent_rows_cols	cell	A25	s	'West Sum'
+e4_fn_parent_rows_cols	cell	C25	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	E25	n	20.0
+e4_fn_parent_rows_cols	cell	G25	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	J25	n	0.0
+e4_fn_parent_rows_cols	cell	L25	n	0.5742049469964664
+e4_fn_parent_rows_cols	cell	M25	n	65.0
+e4_fn_parent_rows_cols	cell	N25	n	0.6007393715341959
+e4_fn_parent_rows_cols	cell	O25	n	65.0
+e4_fn_parent_rows_cols	cell	S25	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	A26	s	'West Max'
+e4_fn_parent_rows_cols	cell	C26	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	E26	n	20.0
+e4_fn_parent_rows_cols	cell	J26	n	0.0
+e4_fn_parent_rows_cols	cell	L26	n	0.5300353356890459
+e4_fn_parent_rows_cols	cell	M26	n	60.0
+e4_fn_parent_rows_cols	cell	S26	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	A27	s	'Grand Total'
+e4_fn_parent_rows_cols	cell	C27	e	'#DIV/0!'
+e4_fn_parent_rows_cols	cell	E27	e	'#N/A'
+e4_fn_parent_rows_cols	cell	G27	e	'#N/A'
+e4_fn_parent_rows_cols	cell	I27	e	'#N/A'
+e4_fn_parent_rows_cols	cell	J27	n	1.0
+e4_fn_parent_rows_cols	cell	K27	n	1.0
+e4_fn_parent_rows_cols	cell	L27	n	1.0
+e4_fn_parent_rows_cols	cell	M27	n	6.0
+e4_fn_parent_rows_cols	cell	N27	n	1.0
+e4_fn_parent_rows_cols	cell	O27	n	108.2
+e4_fn_parent_rows_cols	cell	P27	n	1.0
+e4_fn_parent_rows_cols	cell	Q27	n	-7.0
+e4_fn_parent_rows_cols	cell	S27	e	'#N/A'
+e4_fn_parent_rows_cols	field	Region	{"axis":"axisRow","maxSubtotal":"1","sumSubtotal":"1"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'sum'}), (None, {'t': 'max'})]
+e4_fn_parent_rows_cols	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+e4_fn_parent_rows_cols	field	Year	{"axis":"axisCol","minSubtotal":"1","sumSubtotal":"1"}	[('2023', {}), ('2024', {}), (None, {'t': 'sum'}), (None, {'t': 'min'})]
+e4_fn_parent_rows_cols	field	Channel	{"axis":"axisCol"}	[('shop', {}), ('web', {}), (None, {'t': 'default'})]
+e4_fn_parent_rows_cols	field	Amount	{}	[]
+e4_fn_parent_rows_cols	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount","pivotShowAs":"percentOfParentRow"}	
+e4_fn_parent_rows_cols	data	1	{"baseField":"0","baseItem":"0","fld":"4","name":"Count of Amount","subtotal":"count"}	
+e4_fn_parent_rows_cols	rowItems	0	{}	[0]
+e4_fn_parent_rows_cols	rowItems	1	{"r":"1"}	[0]
+e4_fn_parent_rows_cols	rowItems	2	{"r":"1"}	[1]
+e4_fn_parent_rows_cols	rowItems	3	{"r":"1"}	[2]
+e4_fn_parent_rows_cols	rowItems	4	{"r":"1"}	[3]
+e4_fn_parent_rows_cols	rowItems	5	{"t":"sum"}	[0]
+e4_fn_parent_rows_cols	rowItems	6	{"t":"max"}	[0]
+e4_fn_parent_rows_cols	rowItems	7	{}	[1]
+e4_fn_parent_rows_cols	rowItems	8	{"r":"1"}	[0]
+e4_fn_parent_rows_cols	rowItems	9	{"r":"1"}	[1]
+e4_fn_parent_rows_cols	rowItems	10	{"r":"1"}	[2]
+e4_fn_parent_rows_cols	rowItems	11	{"t":"sum"}	[1]
+e4_fn_parent_rows_cols	rowItems	12	{"t":"max"}	[1]
+e4_fn_parent_rows_cols	rowItems	13	{}	[2]
+e4_fn_parent_rows_cols	rowItems	14	{"r":"1"}	[0]
+e4_fn_parent_rows_cols	rowItems	15	{"r":"1"}	[1]
+e4_fn_parent_rows_cols	rowItems	16	{"r":"1"}	[2]
+e4_fn_parent_rows_cols	rowItems	17	{"r":"1"}	[3]
+e4_fn_parent_rows_cols	rowItems	18	{"t":"sum"}	[2]
+e4_fn_parent_rows_cols	rowItems	19	{"t":"max"}	[2]
+e4_fn_parent_rows_cols	rowItems	20	{"t":"grand"}	[0]
+e4_fn_parent_rows_cols	colItems	0	{}	[0, 0, 0]
+e4_fn_parent_rows_cols	colItems	1	{"i":"1","r":"2"}	[1]
+e4_fn_parent_rows_cols	colItems	2	{"r":"1"}	[1, 0]
+e4_fn_parent_rows_cols	colItems	3	{"i":"1","r":"2"}	[1]
+e4_fn_parent_rows_cols	colItems	4	{"t":"sum"}	[0]
+e4_fn_parent_rows_cols	colItems	5	{"i":"1","t":"sum"}	[0]
+e4_fn_parent_rows_cols	colItems	6	{"t":"min"}	[0]
+e4_fn_parent_rows_cols	colItems	7	{"i":"1","t":"min"}	[0]
+e4_fn_parent_rows_cols	colItems	8	{}	[1, 0, 0]
+e4_fn_parent_rows_cols	colItems	9	{"i":"1","r":"2"}	[1]
+e4_fn_parent_rows_cols	colItems	10	{"r":"1"}	[1, 0]
+e4_fn_parent_rows_cols	colItems	11	{"i":"1","r":"2"}	[1]
+e4_fn_parent_rows_cols	colItems	12	{"t":"sum"}	[1]
+e4_fn_parent_rows_cols	colItems	13	{"i":"1","t":"sum"}	[1]
+e4_fn_parent_rows_cols	colItems	14	{"t":"min"}	[1]
+e4_fn_parent_rows_cols	colItems	15	{"i":"1","t":"min"}	[1]
+e4_fn_parent_rows_cols	colItems	16	{"t":"grand"}	[0]
+e4_fn_parent_rows_cols	colItems	17	{"i":"1","t":"grand"}	[0]

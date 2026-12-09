@@ -50,12 +50,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"stdevp"`, `"var"` and `"varp"` besides the five. `compute(..., values_axis="columns", values_position=None)`
   says where Σ Values is with two data fields or more: it decides whether the innermost field has its subtotals by
   function and whether a row field's subtotals go below its group. `xlrecalc.pivot.FILE_SHOW_AS`,
-  `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` map the file's names to these. Capture `pivot_options`: seventeen pivot
-  tables built by Excel for Windows (over records with ties, text, logicals, blanks and errors, and fields of dates,
-  numbers, logicals and mixed kinds), 156 cases each changing one table's definition or its source, refreshed by
-  Excel for Windows 16.0.20527 and Excel for Mac 16.115, the same 22,672 rows on both; `compute` gives every item,
-  line and value of 147 bit for bit, and refuses the other 9: a value shown relative to a column field with
-  subtotals beside two data fields (Excel's subtotal columns then mix the data fields). The capture also shows that
+  `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` map the file's names to these. Capture `pivot_options`: eighteen pivot
+  tables built by Excel for Windows (over records with ties, text, logicals, blanks and errors, fields of dates,
+  numbers, logicals and mixed kinds, and two column fields), 165 cases each changing one table's definition or its
+  source, refreshed by Excel for Windows 16.0.20527 and Excel for Mac 16.115, the same 24,938 rows on both; `compute`
+  gives every item, line and value of 153 bit for bit, and refuses the other 12: a value shown relative to a column
+  field with subtotals beside two data fields (Excel's subtotal columns then mix the data fields), and percent of the
+  parent row or column total on the innermost field's subtotals by function (Excel divides by the next item's
+  total). Where a row's and a column's subtotals by function cross, the cell holds the function's value when the two
+  are the same and is empty otherwise; a `count` subtotal by function over an error beside a sum is the error;
+  percent of the parent total is empty on a subtotal by function. The capture also shows that
   where a data field counting (`count`, `count_numbers`) stands beside one that does not, a parent row's grand total
   leaves out its leaf rows holding no number and no error, which `compute` now does. A page field's chosen item that no record has
   after a refresh gives way to the next item with records, wrapping, as xlio's capture `pivot_page_formats` shows.
@@ -124,9 +128,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `xlrecalc.pivot.PivotResult.unverified` no longer holds a Count total over records holding an error beside a sum
-  against a column field's items or the grand total column: capture `pivot_options` checks it in 16 cases (base
-  `fe`: row parents, leaf rows and the grand total), each matching Excel on both platforms. It still holds such a
-  total against a column parent's subtotal, which no capture checks.
+  against a column field's items, the grand total column or a column parent's subtotal: capture `pivot_options` checks it in 16 cases (base
+  `fe`: row parents, leaf rows and the grand total) and against a column parent's subtotal (base `e4`), each
+  matching Excel on both platforms. It holds a `count` subtotal by function over an error without a sum data field,
+  which no capture checks, and nothing else.
 - A structured reference without its table's name outside every table, or naming a table the workbook lacks, is
   `#REF!`, as Excel for Mac and Excel for Windows take it on opening (capture `unqualified`). Before, the cell kept
   its cached value and was reported.

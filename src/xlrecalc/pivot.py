@@ -47,8 +47,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Count.** The records holding anything (an error included); none, an empty cell. A total
   counts its records; with a sum data field in the pivot, a total over records holding an
   error is the first error in record order (capture ``pivot_options``: row parents, leaf rows and
-  the grand total against a column field's items and the grand total column). Against a column
-  parent's subtotal it is not captured (``PivotResult.unverified``).
+  the grand total against column items, column parents' subtotals and the grand total column). A
+  ``count`` subtotal by function over records holding an error is the first error too beside a
+  sum data field; without one it counts them, not captured (``PivotResult.unverified``).
 
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
@@ -83,8 +84,10 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   group's children, and the grand totals keep the data fields' functions. The innermost field's
   subtotals by function are lines after every group, per item and function, over all its
   records, their outer members :data:`ALL_ITEMS`; there are none where Σ Values is last on that
-  field's axis, nor for a field alone on its axis. Variance is (Σx² - (Σx)²/n)/(n - 1), the
-  population's (nΣx² - (Σx)²)/n².
+  field's axis, nor for a field alone on its axis. Where a row's and a column's subtotals by
+  function cross, the cell holds the function's value when the two are the same, else it is
+  empty, as is any value shown there. Variance is (Σx² - (Σx)²/n)/(n - 1), the population's
+  (nΣx² - (Σx)²)/n².
 - **Product, count_numbers, stdev, stdevp, var, varp** as a data field's function (capture
   ``pivot_options``): of the records' numbers, a value and a total alike; records all blank give
   an empty cell; an error among the records gives the first one, but ``count_numbers`` counts
@@ -100,22 +103,24 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   grand total, the row's or the column's, an empty value as 0, a total of 0 ``#DIV/0!``; ``index``:
   value * grand total / row total / column total, left to right; an error among them is that error.
   ``percent_of_parent_row_total`` and ``percent_of_parent_column_total``: over the line one level up
-  (the grand total over itself); ``percent_of_parent_total``: over the base field's line holding it;
-  a parent of 0 or empty, or an error, the value's or the parent's, gives an empty cell. Relative to
-  the base field's items, lines without the base field empty: ``difference_from``, ``percent_of``
-  and ``percent_difference_from`` compare with the line holding the base item in its place (a
-  position, or the previous or next item having such a line, the item itself at the ends); none
-  such: ``#N/A``; on the base item's own line, empty (``percent_of``: 1, or ``#DIV/0!`` for 0);
-  ``difference_from`` takes an empty value as 0 and gives an error, the value's first;
-  ``percent_of`` and ``percent_difference_from`` give ``#NULL!`` for an empty value, then the
-  value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a base of
-  0. ``running_total_in`` adds the values over the base field's items up to the line's own, in
-  display order, an error among them the first; ``percent_running_total_in`` is that over the last
-  item's, its own error on every line, a total of 0 ``#DIV/0!`` (an empty cell where every value it
-  adds is 0 or empty). ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the dense rank
-  among the base field's items' values, an empty value or an error unranked. Shown relative to a
-  column field with subtotals beside two data fields or more, Excel's subtotal columns mix the data
-  fields: ``compute`` refuses it.
+  (the grand total over itself); ``percent_of_parent_total``: over the base field's line holding it,
+  empty on a subtotal by function; a parent of 0 or empty, or an error, the value's or the parent's,
+  gives an empty cell. Relative to the base field's items, lines without the base field empty:
+  ``difference_from``, ``percent_of`` and ``percent_difference_from`` compare with the line holding
+  the base item in its place (a position, or the previous or next item having such a line, the item
+  itself at the ends); none such: ``#N/A``; on the base item's own line, empty (``percent_of``: 1,
+  or ``#DIV/0!`` for 0); ``difference_from`` takes an empty value as 0 and gives an error, the
+  value's first; ``percent_of`` and ``percent_difference_from`` give ``#NULL!`` for an empty value,
+  then the value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a
+  base of 0. ``running_total_in`` adds the values over the base field's items up to the line's own,
+  in display order, an error among them the first; ``percent_running_total_in`` is that over the
+  last item's, its own error on every line, a total of 0 ``#DIV/0!`` (an empty cell where every
+  value it adds is 0 or empty). ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the
+  dense rank among the base field's items' values, an empty value or an error unranked. Shown
+  relative to a column field with subtotals beside two data fields or more, Excel's subtotal columns
+  mix the data fields: ``compute`` refuses it, as it refuses percent of the parent row or column
+  total on the innermost field's subtotals by function, which Excel divides by the next item's
+  total.
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms).
@@ -604,10 +609,17 @@ def compute(
                 by = row_axis.lines[r].function or col_axis.lines[c].function
                 if not subset:
                     result = None
+                elif (row_axis.lines[r].function and col_axis.lines[c].function
+                      and row_axis.lines[r].function != col_axis.lines[c].function):  # fmt: skip
+                    result = None  # two subtotals by different functions cross: an empty cell
                 elif by is not None:
-                    result = _by_function(column, subset, by, date1904)
-                    if row_axis.lines[r].function and col_axis.lines[c].function:
-                        unverified.add((r, c, d))
+                    error = _first_error(column, subset)
+                    if by == "count" and error is not None:  # as a count's total
+                        result = error if has_sum else _count(column, subset)
+                        if not has_sum:
+                            unverified.add((r, c, d))
+                    else:
+                        result = _by_function(column, subset, by, date1904)
                 elif function == "count_numbers" and (
                     (row_axis.leaf(r) and col_axis.leaf(c)) or _first_error(column, subset) is None
                 ):  # a cell skips errors; a total gives the first
@@ -622,10 +634,6 @@ def compute(
                     error = _first_error(column, subset)
                     if error is not None and (function == "sum" or has_sum):
                         result = error
-                        if function == "count" and not (
-                            col_axis.leaf(c) or col_axis.lines[c].kind == "grand"
-                        ):  # a column parent's subtotal: not captured
-                            unverified.add((r, c, d))
                     elif function == "count":
                         result = _count(column, subset)
                     elif not row_axis.leaf(r):
@@ -1074,7 +1082,8 @@ def _shown(
     gr, gc = ra.totals[()], ca.totals[()]
     out: dict[tuple[int, int], Value] = {}
     for (r, c), v in raw.items():
-        if ra.empty[r] or ca.empty[c]:
+        rf, cf = ra.lines[r].function, ca.lines[c].function
+        if ra.empty[r] or ca.empty[c] or (rf and cf and rf != cf):
             out[(r, c)] = None
         elif form == "percent_of_grand_total":
             out[(r, c)] = _div(v, raw[(gr, gc)])
@@ -1096,9 +1105,10 @@ def _shown(
             on_rows = form == "percent_of_parent_row_total"
             axis, k = (ra, r) if on_rows else (ca, c)
             parent = _parent(axis, k)
-            if parent is None:
-                parent = axis.totals[()]
-                unverified.add((r, c, d))
+            if parent is None:  # Excel divides by the next item's total there
+                from xlrecalc._evaluate import UnsupportedError
+
+                raise UnsupportedError(f"{form} on the innermost field's subtotals by function")
             pv = raw[(parent, c)] if on_rows else raw[(r, parent)]
             out[(r, c)] = _of_parent(v, pv)
         else:
@@ -1158,9 +1168,9 @@ def _based(
     i = m[level]
     form = spec.show_as
     if form == "percent_of_parent_total":
-        parent = axis.totals.get(m[: level + 1], x)
         if line.function is not None:
-            unverified.add((r, c, d))
+            return None  # a subtotal by function: an empty cell
+        parent = axis.totals.get(m[: level + 1], x)
         return _of_parent(v, value(parent))
     if form in (
         "running_total_in",
