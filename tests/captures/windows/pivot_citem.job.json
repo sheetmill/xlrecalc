@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "job_id": "xlrecalc-20261209-105345-pivot-citem",
+  "job_id": "xlrecalc-20261209-143424-pivot-citem",
   "package": "xlrecalc",
   "purpose": "probe pivot_citem: each case refreshed",
   "requires": {
@@ -1433,6 +1433,52 @@
         {
           "op": "save_as",
           "name": "u_grp_before.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_show_all.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "id": "refresh",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_show_all.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_show_all_ew.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "id": "refresh",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_show_all_ew.saved.xlsx",
           "format": "xlsx"
         },
         {

@@ -579,11 +579,11 @@ def records(case: str) -> list[tuple[object, ...]]:
     return [tuple(r) for r in out]
 
 
-def rows(case: str, copy: Path) -> list[str]:
+def rows(case: str, copy: Path, groups_first: bool = False) -> list[str]:
     """``pivot_options``' rows of a copy, and its ``filters`` part as Excel rewrote it."""
     from capture.pivot_options_probe import rows as option_rows
 
-    out = option_rows(case, copy)
+    out = option_rows(case, copy, groups_first)
     with zipfile.ZipFile(copy) as z:
         table = z.read(_TABLE).decode("utf-8")
     m = re.search(r"<filters\b.*?</filters>", table, re.S)

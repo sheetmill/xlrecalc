@@ -69,7 +69,8 @@ D_AB = ("Item", "D", "Item[A]-Item[B]")
 # value (the file's names); ("sort_values", field, direction) the field sorted by Sum of Qty;
 # ("values_rows",) the values field on the rows, last; ("collapse", field, value) an item's
 # ``sd="0"``; ("calc_field", name, formula, data field name) a calculated field and a data field
-# summing it; ("subtotals_fn",) Region's subtotals by sum, count and max (base ri).
+# summing it; ("subtotals_fn",) Region's subtotals by sum, count and max (base ri);
+# ("show_all", field) its "Show items with no data" on (``showAll="0"`` removed).
 CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] = {
     "u_rc": ("rc", [("Region", "EW", "=East+West")], []),
     "u_rci": ("rc", [("Item", "D", "=A-B")], []),
@@ -182,6 +183,9 @@ CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] 
     "u_so2": ("made:u_so2", [], []),
     "u_grp_after": ("made:u_grp_after", [], []),
     "u_grp_before": ("made:u_grp_before", [], []),
+    # "Show items with no data" on Item, a record's Item rewritten so that some regions lack it
+    "n_show_all": ("ri", [D_AB], [("item", 0, "C"), ("show_all", "Item")]),
+    "n_show_all_ew": ("ri", [EW], [("item", 0, "C"), ("show_all", "Item")]),
 }
 REFUSED = frozenset({"a_fn", "a_show", "a_avg", "a_axpage", "b_avg", "c_subfn"})
 """Cases Excel refuses to refresh: an Average data field, two data fields on one source field,
@@ -367,6 +371,11 @@ def _write(
         cache, table = _calculated(cache, table, items)
         for change in changes:
             kind = change[0]
+            if kind == "show_all":
+                a, b = _spans(table, "pivotField")[FIELDS.index(change[1])]
+                element = re.sub(r'\s+showAll="0"', "", table[a:b], count=1)
+                assert element != table[a:b]
+                table = table[:a] + element + table[b:]
             if kind == "subtotals_fn":
                 table = _one(
                     table,

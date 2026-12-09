@@ -1,0 +1,2148 @@
+# suite: pivot_show_all
+# generator: capture/pivot_show_all_probe.py
+# method: the job beside this file (pivot_show_all.job.json) opens each case's workbook,
+#   refreshes its pivot table and saves a copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "sa_both.xlsx": {
+#      "bytes": 11796,
+#      "sha256": "e858673eb66a5d7c52f0002a43d84830f4fc89cfcf41d5fd3659eea19294358f"
+#     },
+#     "sa_bottom.xlsx": {
+#      "bytes": 11814,
+#      "sha256": "698cb3a259ed801fdc6664bee7e987beaecefb7d70f2482890f25ed65fc81852"
+#     },
+#     "sa_cols.xlsx": {
+#      "bytes": 12566,
+#      "sha256": "dffb93013a577d28c35fb0489e92450b21f490c34502bd666ef7606764f5b152"
+#     },
+#     "sa_cols_rows.xlsx": {
+#      "bytes": 11896,
+#      "sha256": "d616af5afffeb9a896347577798a7077f6fb14532102cde0033113de9032e47c"
+#     },
+#     "sa_gone.xlsx": {
+#      "bytes": 11693,
+#      "sha256": "702bc2a134cd2dcab233b557fc17d54af183acf365f571b33921b1dbd39a91a4"
+#     },
+#     "sa_gone_nest.xlsx": {
+#      "bytes": 11824,
+#      "sha256": "934d3ad7bc7d9fc16fe70f9fd60b4d4e6f6fcee604239b15f4b9dd730926d5f0"
+#     },
+#     "sa_hidden.xlsx": {
+#      "bytes": 11806,
+#      "sha256": "376f8335c369e7202115b8b9e72a13b476af3ab33784fa2946ced1353961da75"
+#     },
+#     "sa_hidden_outer.xlsx": {
+#      "bytes": 11807,
+#      "sha256": "9563dc2824479aa11d592cdd087ab1eb6bfcb63d6d2db5e438f161bcbf4ceacf"
+#     },
+#     "sa_inner.xlsx": {
+#      "bytes": 11800,
+#      "sha256": "59581af21b21280d70e38a56b738010c87b127f6ef8f39cef603a8fc61ad6d40"
+#     },
+#     "sa_label.xlsx": {
+#      "bytes": 11902,
+#      "sha256": "943a6a75701fa6e8af75fa5ebad592f83286d3be7aa315319f3fe7e8136984b7"
+#     },
+#     "sa_months.xlsx": {
+#      "bytes": 11816,
+#      "sha256": "b81e3c0710d6d8e13f2a1fa0f4a83f100deba3af6f57d45d8678329df9620fac"
+#     },
+#     "sa_nosub.xlsx": {
+#      "bytes": 11811,
+#      "sha256": "1b257249a9db2754a7f8b4cfae228ee09797bdec360b9668a76722b08471215c"
+#     },
+#     "sa_om.xlsx": {
+#      "bytes": 11958,
+#      "sha256": "2c6b331f19710205f7d29e84d1cc6fee3b4294f7655ad23b9c923a79e0965d3e"
+#     },
+#     "sa_outer.xlsx": {
+#      "bytes": 11802,
+#      "sha256": "d8b572ea7af4a6fdd34febdeea5ea1161efddfd73ceeb4f17b6911f280daf682"
+#     },
+#     "sa_outer_label.xlsx": {
+#      "bytes": 11896,
+#      "sha256": "6361ea8d0b9d859fa7161389d08344b122b351ae7ca42b945e47771d7bfac90b"
+#     },
+#     "sa_ranges.xlsx": {
+#      "bytes": 12022,
+#      "sha256": "143668999de490a2346fc3d14311d8b6d25cc23b231318ff793d17b1df89261e"
+#     },
+#     "sa_top.xlsx": {
+#      "bytes": 11882,
+#      "sha256": "842664333c453edc4401d63c09075152e0816b1b708d87e3a7b32e1170bbebe3"
+#     },
+#     "sd_months.xlsx": {
+#      "bytes": 11830,
+#      "sha256": "ae1b45fa639c0fe4dde35d98213cf8c2fffc12668b1ef5771cc20fcdb4ab341f"
+#     },
+#     "sd_months_om.xlsx": {
+#      "bytes": 11834,
+#      "sha256": "265f5fb684d49875784bef9f3ca32642db992132263fa6ead719fc3e826b81a8"
+#     },
+#     "sd_ranges.xlsx": {
+#      "bytes": 12037,
+#      "sha256": "d40df2080fd69c9eb3f4b6f7a286a55c9e0b456bac5ee3188f312f022a682608"
+#     },
+#     "sd_ranges_new.xlsx": {
+#      "bytes": 12029,
+#      "sha256": "b802d3424a9b2eecca2665aa4d9b3b57e9602550168d2e9035d732975a6592b0"
+#     },
+#     "sd_ranges_om.xlsx": {
+#      "bytes": 12029,
+#      "sha256": "79b8ced38e6c7842079ed7ed13b2a26d28600439c73f8d08e4a43480e0a826f1"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261209-143008-pivot-show-all",
+#    "manifest_sha256": "6ed488c6268591536786c69efc8caf30405a9894937fd192a455fdb84f21d3e8",
+#    "runner_version": "0.1.103"
+#   }
+# columns: case, kind, where, attributes or type, value (Python repr)
+sa_inner	cell	A3	s	'Row Labels'
+sa_inner	cell	B3	s	'Sum of Amount'
+sa_inner	cell	A4	s	'X'
+sa_inner	cell	B4	n	241.0
+sa_inner	cell	A5	n	45.0
+sa_inner	cell	B5	n	25.0
+sa_inner	cell	A6	s	'123'
+sa_inner	cell	A7	s	'a*b'
+sa_inner	cell	A8	s	'a?c'
+sa_inner	cell	B8	n	20.0
+sa_inner	cell	A9	s	'a~b'
+sa_inner	cell	A10	s	'Apple'
+sa_inner	cell	B10	n	50.0
+sa_inner	cell	A11	s	'apricot'
+sa_inner	cell	B11	n	40.0
+sa_inner	cell	A12	s	'Banana'
+sa_inner	cell	B12	n	-10.0
+sa_inner	cell	A13	s	'Cherry pie'
+sa_inner	cell	B13	n	70.0
+sa_inner	cell	A14	s	'Fig'
+sa_inner	cell	B14	n	7.0
+sa_inner	cell	A15	s	'Kiwi'
+sa_inner	cell	A16	s	'kiwi fruit'
+sa_inner	cell	A17	s	'Mango'
+sa_inner	cell	B17	n	12.0
+sa_inner	cell	A18	s	'Plum'
+sa_inner	cell	B18	n	22.0
+sa_inner	cell	A19	s	'Zed'
+sa_inner	cell	A20	s	'(blank)'
+sa_inner	cell	B20	n	5.0
+sa_inner	cell	A21	s	'Y'
+sa_inner	cell	B21	n	254.0
+sa_inner	cell	A22	n	45.0
+sa_inner	cell	A23	s	'123'
+sa_inner	cell	B23	n	15.0
+sa_inner	cell	A24	s	'a*b'
+sa_inner	cell	B24	n	30.0
+sa_inner	cell	A25	s	'a?c'
+sa_inner	cell	A26	s	'a~b'
+sa_inner	cell	B26	n	10.0
+sa_inner	cell	A27	s	'Apple'
+sa_inner	cell	B27	n	35.0
+sa_inner	cell	A28	s	'apricot'
+sa_inner	cell	A29	s	'Banana'
+sa_inner	cell	B29	n	30.0
+sa_inner	cell	A30	s	'Cherry pie'
+sa_inner	cell	A31	s	'Fig'
+sa_inner	cell	A32	s	'Kiwi'
+sa_inner	cell	B32	n	45.0
+sa_inner	cell	A33	s	'kiwi fruit'
+sa_inner	cell	B33	n	8.0
+sa_inner	cell	A34	s	'Mango'
+sa_inner	cell	B34	n	18.0
+sa_inner	cell	A35	s	'Plum'
+sa_inner	cell	B35	n	3.0
+sa_inner	cell	A36	s	'Zed'
+sa_inner	cell	B36	n	60.0
+sa_inner	cell	A37	s	'(blank)'
+sa_inner	cell	A38	s	'Grand Total'
+sa_inner	cell	B38	n	495.0
+sa_inner	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_inner	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_inner	field	Num	{}	[]
+sa_inner	field	Date	{}	[]
+sa_inner	field	Amount	{}	[]
+sa_inner	field	Qty	{}	[]
+sa_inner	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_inner	rowItems	0	{}	[0]
+sa_inner	rowItems	1	{"r":"1"}	[0]
+sa_inner	rowItems	2	{"r":"1"}	[1]
+sa_inner	rowItems	3	{"r":"1"}	[2]
+sa_inner	rowItems	4	{"r":"1"}	[3]
+sa_inner	rowItems	5	{"r":"1"}	[4]
+sa_inner	rowItems	6	{"r":"1"}	[5]
+sa_inner	rowItems	7	{"r":"1"}	[6]
+sa_inner	rowItems	8	{"r":"1"}	[7]
+sa_inner	rowItems	9	{"r":"1"}	[8]
+sa_inner	rowItems	10	{"r":"1"}	[9]
+sa_inner	rowItems	11	{"r":"1"}	[10]
+sa_inner	rowItems	12	{"r":"1"}	[11]
+sa_inner	rowItems	13	{"r":"1"}	[12]
+sa_inner	rowItems	14	{"r":"1"}	[13]
+sa_inner	rowItems	15	{"r":"1"}	[14]
+sa_inner	rowItems	16	{"r":"1"}	[15]
+sa_inner	rowItems	17	{}	[1]
+sa_inner	rowItems	18	{"r":"1"}	[0]
+sa_inner	rowItems	19	{"r":"1"}	[1]
+sa_inner	rowItems	20	{"r":"1"}	[2]
+sa_inner	rowItems	21	{"r":"1"}	[3]
+sa_inner	rowItems	22	{"r":"1"}	[4]
+sa_inner	rowItems	23	{"r":"1"}	[5]
+sa_inner	rowItems	24	{"r":"1"}	[6]
+sa_inner	rowItems	25	{"r":"1"}	[7]
+sa_inner	rowItems	26	{"r":"1"}	[8]
+sa_inner	rowItems	27	{"r":"1"}	[9]
+sa_inner	rowItems	28	{"r":"1"}	[10]
+sa_inner	rowItems	29	{"r":"1"}	[11]
+sa_inner	rowItems	30	{"r":"1"}	[12]
+sa_inner	rowItems	31	{"r":"1"}	[13]
+sa_inner	rowItems	32	{"r":"1"}	[14]
+sa_inner	rowItems	33	{"r":"1"}	[15]
+sa_inner	rowItems	34	{"t":"grand"}	[0]
+sa_inner	colItems	0	{}	[]
+sa_inner	filters			''
+sa_outer	cell	A3	s	'Row Labels'
+sa_outer	cell	B3	s	'Sum of Amount'
+sa_outer	cell	A4	s	'X'
+sa_outer	cell	B4	n	241.0
+sa_outer	cell	A5	n	45.0
+sa_outer	cell	B5	n	25.0
+sa_outer	cell	A6	s	'a?c'
+sa_outer	cell	B6	n	20.0
+sa_outer	cell	A7	s	'Apple'
+sa_outer	cell	B7	n	50.0
+sa_outer	cell	A8	s	'apricot'
+sa_outer	cell	B8	n	40.0
+sa_outer	cell	A9	s	'Banana'
+sa_outer	cell	B9	n	-10.0
+sa_outer	cell	A10	s	'Cherry pie'
+sa_outer	cell	B10	n	70.0
+sa_outer	cell	A11	s	'Fig'
+sa_outer	cell	B11	n	7.0
+sa_outer	cell	A12	s	'Mango'
+sa_outer	cell	B12	n	12.0
+sa_outer	cell	A13	s	'Plum'
+sa_outer	cell	B13	n	22.0
+sa_outer	cell	A14	s	'(blank)'
+sa_outer	cell	B14	n	5.0
+sa_outer	cell	A15	s	'Y'
+sa_outer	cell	B15	n	254.0
+sa_outer	cell	A16	s	'123'
+sa_outer	cell	B16	n	15.0
+sa_outer	cell	A17	s	'a*b'
+sa_outer	cell	B17	n	30.0
+sa_outer	cell	A18	s	'a~b'
+sa_outer	cell	B18	n	10.0
+sa_outer	cell	A19	s	'Apple'
+sa_outer	cell	B19	n	35.0
+sa_outer	cell	A20	s	'Banana'
+sa_outer	cell	B20	n	30.0
+sa_outer	cell	A21	s	'Kiwi'
+sa_outer	cell	B21	n	45.0
+sa_outer	cell	A22	s	'kiwi fruit'
+sa_outer	cell	B22	n	8.0
+sa_outer	cell	A23	s	'Mango'
+sa_outer	cell	B23	n	18.0
+sa_outer	cell	A24	s	'Plum'
+sa_outer	cell	B24	n	3.0
+sa_outer	cell	A25	s	'Zed'
+sa_outer	cell	B25	n	60.0
+sa_outer	cell	A26	s	'Grand Total'
+sa_outer	cell	B26	n	495.0
+sa_outer	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_outer	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_outer	field	Num	{}	[]
+sa_outer	field	Date	{}	[]
+sa_outer	field	Amount	{}	[]
+sa_outer	field	Qty	{}	[]
+sa_outer	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_outer	rowItems	0	{}	[0]
+sa_outer	rowItems	1	{"r":"1"}	[0]
+sa_outer	rowItems	2	{"r":"1"}	[3]
+sa_outer	rowItems	3	{"r":"1"}	[5]
+sa_outer	rowItems	4	{"r":"1"}	[6]
+sa_outer	rowItems	5	{"r":"1"}	[7]
+sa_outer	rowItems	6	{"r":"1"}	[8]
+sa_outer	rowItems	7	{"r":"1"}	[9]
+sa_outer	rowItems	8	{"r":"1"}	[12]
+sa_outer	rowItems	9	{"r":"1"}	[13]
+sa_outer	rowItems	10	{"r":"1"}	[15]
+sa_outer	rowItems	11	{}	[1]
+sa_outer	rowItems	12	{"r":"1"}	[1]
+sa_outer	rowItems	13	{"r":"1"}	[2]
+sa_outer	rowItems	14	{"r":"1"}	[4]
+sa_outer	rowItems	15	{"r":"1"}	[5]
+sa_outer	rowItems	16	{"r":"1"}	[7]
+sa_outer	rowItems	17	{"r":"1"}	[10]
+sa_outer	rowItems	18	{"r":"1"}	[11]
+sa_outer	rowItems	19	{"r":"1"}	[12]
+sa_outer	rowItems	20	{"r":"1"}	[13]
+sa_outer	rowItems	21	{"r":"1"}	[14]
+sa_outer	rowItems	22	{"t":"grand"}	[0]
+sa_outer	colItems	0	{}	[]
+sa_outer	filters			''
+sa_both	cell	A3	s	'Row Labels'
+sa_both	cell	B3	s	'Sum of Amount'
+sa_both	cell	A4	s	'X'
+sa_both	cell	B4	n	241.0
+sa_both	cell	A5	n	45.0
+sa_both	cell	B5	n	25.0
+sa_both	cell	A6	s	'123'
+sa_both	cell	A7	s	'a*b'
+sa_both	cell	A8	s	'a?c'
+sa_both	cell	B8	n	20.0
+sa_both	cell	A9	s	'a~b'
+sa_both	cell	A10	s	'Apple'
+sa_both	cell	B10	n	50.0
+sa_both	cell	A11	s	'apricot'
+sa_both	cell	B11	n	40.0
+sa_both	cell	A12	s	'Banana'
+sa_both	cell	B12	n	-10.0
+sa_both	cell	A13	s	'Cherry pie'
+sa_both	cell	B13	n	70.0
+sa_both	cell	A14	s	'Fig'
+sa_both	cell	B14	n	7.0
+sa_both	cell	A15	s	'Kiwi'
+sa_both	cell	A16	s	'kiwi fruit'
+sa_both	cell	A17	s	'Mango'
+sa_both	cell	B17	n	12.0
+sa_both	cell	A18	s	'Plum'
+sa_both	cell	B18	n	22.0
+sa_both	cell	A19	s	'Zed'
+sa_both	cell	A20	s	'(blank)'
+sa_both	cell	B20	n	5.0
+sa_both	cell	A21	s	'Y'
+sa_both	cell	B21	n	254.0
+sa_both	cell	A22	n	45.0
+sa_both	cell	A23	s	'123'
+sa_both	cell	B23	n	15.0
+sa_both	cell	A24	s	'a*b'
+sa_both	cell	B24	n	30.0
+sa_both	cell	A25	s	'a?c'
+sa_both	cell	A26	s	'a~b'
+sa_both	cell	B26	n	10.0
+sa_both	cell	A27	s	'Apple'
+sa_both	cell	B27	n	35.0
+sa_both	cell	A28	s	'apricot'
+sa_both	cell	A29	s	'Banana'
+sa_both	cell	B29	n	30.0
+sa_both	cell	A30	s	'Cherry pie'
+sa_both	cell	A31	s	'Fig'
+sa_both	cell	A32	s	'Kiwi'
+sa_both	cell	B32	n	45.0
+sa_both	cell	A33	s	'kiwi fruit'
+sa_both	cell	B33	n	8.0
+sa_both	cell	A34	s	'Mango'
+sa_both	cell	B34	n	18.0
+sa_both	cell	A35	s	'Plum'
+sa_both	cell	B35	n	3.0
+sa_both	cell	A36	s	'Zed'
+sa_both	cell	B36	n	60.0
+sa_both	cell	A37	s	'(blank)'
+sa_both	cell	A38	s	'Grand Total'
+sa_both	cell	B38	n	495.0
+sa_both	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_both	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_both	field	Num	{}	[]
+sa_both	field	Date	{}	[]
+sa_both	field	Amount	{}	[]
+sa_both	field	Qty	{}	[]
+sa_both	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_both	rowItems	0	{}	[0]
+sa_both	rowItems	1	{"r":"1"}	[0]
+sa_both	rowItems	2	{"r":"1"}	[1]
+sa_both	rowItems	3	{"r":"1"}	[2]
+sa_both	rowItems	4	{"r":"1"}	[3]
+sa_both	rowItems	5	{"r":"1"}	[4]
+sa_both	rowItems	6	{"r":"1"}	[5]
+sa_both	rowItems	7	{"r":"1"}	[6]
+sa_both	rowItems	8	{"r":"1"}	[7]
+sa_both	rowItems	9	{"r":"1"}	[8]
+sa_both	rowItems	10	{"r":"1"}	[9]
+sa_both	rowItems	11	{"r":"1"}	[10]
+sa_both	rowItems	12	{"r":"1"}	[11]
+sa_both	rowItems	13	{"r":"1"}	[12]
+sa_both	rowItems	14	{"r":"1"}	[13]
+sa_both	rowItems	15	{"r":"1"}	[14]
+sa_both	rowItems	16	{"r":"1"}	[15]
+sa_both	rowItems	17	{}	[1]
+sa_both	rowItems	18	{"r":"1"}	[0]
+sa_both	rowItems	19	{"r":"1"}	[1]
+sa_both	rowItems	20	{"r":"1"}	[2]
+sa_both	rowItems	21	{"r":"1"}	[3]
+sa_both	rowItems	22	{"r":"1"}	[4]
+sa_both	rowItems	23	{"r":"1"}	[5]
+sa_both	rowItems	24	{"r":"1"}	[6]
+sa_both	rowItems	25	{"r":"1"}	[7]
+sa_both	rowItems	26	{"r":"1"}	[8]
+sa_both	rowItems	27	{"r":"1"}	[9]
+sa_both	rowItems	28	{"r":"1"}	[10]
+sa_both	rowItems	29	{"r":"1"}	[11]
+sa_both	rowItems	30	{"r":"1"}	[12]
+sa_both	rowItems	31	{"r":"1"}	[13]
+sa_both	rowItems	32	{"r":"1"}	[14]
+sa_both	rowItems	33	{"r":"1"}	[15]
+sa_both	rowItems	34	{"t":"grand"}	[0]
+sa_both	colItems	0	{}	[]
+sa_both	filters			''
+sa_bottom	cell	A3	s	'Row Labels'
+sa_bottom	cell	B3	s	'Sum of Amount'
+sa_bottom	cell	A4	s	'X'
+sa_bottom	cell	A5	n	45.0
+sa_bottom	cell	B5	n	25.0
+sa_bottom	cell	A6	s	'123'
+sa_bottom	cell	A7	s	'a*b'
+sa_bottom	cell	A8	s	'a?c'
+sa_bottom	cell	B8	n	20.0
+sa_bottom	cell	A9	s	'a~b'
+sa_bottom	cell	A10	s	'Apple'
+sa_bottom	cell	B10	n	50.0
+sa_bottom	cell	A11	s	'apricot'
+sa_bottom	cell	B11	n	40.0
+sa_bottom	cell	A12	s	'Banana'
+sa_bottom	cell	B12	n	-10.0
+sa_bottom	cell	A13	s	'Cherry pie'
+sa_bottom	cell	B13	n	70.0
+sa_bottom	cell	A14	s	'Fig'
+sa_bottom	cell	B14	n	7.0
+sa_bottom	cell	A15	s	'Kiwi'
+sa_bottom	cell	A16	s	'kiwi fruit'
+sa_bottom	cell	A17	s	'Mango'
+sa_bottom	cell	B17	n	12.0
+sa_bottom	cell	A18	s	'Plum'
+sa_bottom	cell	B18	n	22.0
+sa_bottom	cell	A19	s	'Zed'
+sa_bottom	cell	A20	s	'(blank)'
+sa_bottom	cell	B20	n	5.0
+sa_bottom	cell	A21	s	'X Total'
+sa_bottom	cell	B21	n	241.0
+sa_bottom	cell	A22	s	'Y'
+sa_bottom	cell	A23	n	45.0
+sa_bottom	cell	A24	s	'123'
+sa_bottom	cell	B24	n	15.0
+sa_bottom	cell	A25	s	'a*b'
+sa_bottom	cell	B25	n	30.0
+sa_bottom	cell	A26	s	'a?c'
+sa_bottom	cell	A27	s	'a~b'
+sa_bottom	cell	B27	n	10.0
+sa_bottom	cell	A28	s	'Apple'
+sa_bottom	cell	B28	n	35.0
+sa_bottom	cell	A29	s	'apricot'
+sa_bottom	cell	A30	s	'Banana'
+sa_bottom	cell	B30	n	30.0
+sa_bottom	cell	A31	s	'Cherry pie'
+sa_bottom	cell	A32	s	'Fig'
+sa_bottom	cell	A33	s	'Kiwi'
+sa_bottom	cell	B33	n	45.0
+sa_bottom	cell	A34	s	'kiwi fruit'
+sa_bottom	cell	B34	n	8.0
+sa_bottom	cell	A35	s	'Mango'
+sa_bottom	cell	B35	n	18.0
+sa_bottom	cell	A36	s	'Plum'
+sa_bottom	cell	B36	n	3.0
+sa_bottom	cell	A37	s	'Zed'
+sa_bottom	cell	B37	n	60.0
+sa_bottom	cell	A38	s	'(blank)'
+sa_bottom	cell	A39	s	'Y Total'
+sa_bottom	cell	B39	n	254.0
+sa_bottom	cell	A40	s	'Grand Total'
+sa_bottom	cell	B40	n	495.0
+sa_bottom	field	Cat	{"axis":"axisRow","subtotalTop":"0"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_bottom	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_bottom	field	Num	{}	[]
+sa_bottom	field	Date	{}	[]
+sa_bottom	field	Amount	{}	[]
+sa_bottom	field	Qty	{}	[]
+sa_bottom	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_bottom	rowItems	0	{}	[0]
+sa_bottom	rowItems	1	{"r":"1"}	[0]
+sa_bottom	rowItems	2	{"r":"1"}	[1]
+sa_bottom	rowItems	3	{"r":"1"}	[2]
+sa_bottom	rowItems	4	{"r":"1"}	[3]
+sa_bottom	rowItems	5	{"r":"1"}	[4]
+sa_bottom	rowItems	6	{"r":"1"}	[5]
+sa_bottom	rowItems	7	{"r":"1"}	[6]
+sa_bottom	rowItems	8	{"r":"1"}	[7]
+sa_bottom	rowItems	9	{"r":"1"}	[8]
+sa_bottom	rowItems	10	{"r":"1"}	[9]
+sa_bottom	rowItems	11	{"r":"1"}	[10]
+sa_bottom	rowItems	12	{"r":"1"}	[11]
+sa_bottom	rowItems	13	{"r":"1"}	[12]
+sa_bottom	rowItems	14	{"r":"1"}	[13]
+sa_bottom	rowItems	15	{"r":"1"}	[14]
+sa_bottom	rowItems	16	{"r":"1"}	[15]
+sa_bottom	rowItems	17	{"t":"default"}	[0]
+sa_bottom	rowItems	18	{}	[1]
+sa_bottom	rowItems	19	{"r":"1"}	[0]
+sa_bottom	rowItems	20	{"r":"1"}	[1]
+sa_bottom	rowItems	21	{"r":"1"}	[2]
+sa_bottom	rowItems	22	{"r":"1"}	[3]
+sa_bottom	rowItems	23	{"r":"1"}	[4]
+sa_bottom	rowItems	24	{"r":"1"}	[5]
+sa_bottom	rowItems	25	{"r":"1"}	[6]
+sa_bottom	rowItems	26	{"r":"1"}	[7]
+sa_bottom	rowItems	27	{"r":"1"}	[8]
+sa_bottom	rowItems	28	{"r":"1"}	[9]
+sa_bottom	rowItems	29	{"r":"1"}	[10]
+sa_bottom	rowItems	30	{"r":"1"}	[11]
+sa_bottom	rowItems	31	{"r":"1"}	[12]
+sa_bottom	rowItems	32	{"r":"1"}	[13]
+sa_bottom	rowItems	33	{"r":"1"}	[14]
+sa_bottom	rowItems	34	{"r":"1"}	[15]
+sa_bottom	rowItems	35	{"t":"default"}	[1]
+sa_bottom	rowItems	36	{"t":"grand"}	[0]
+sa_bottom	colItems	0	{}	[]
+sa_bottom	filters			''
+sa_nosub	cell	A3	s	'Row Labels'
+sa_nosub	cell	B3	s	'Sum of Amount'
+sa_nosub	cell	A4	s	'X'
+sa_nosub	cell	A5	n	45.0
+sa_nosub	cell	B5	n	25.0
+sa_nosub	cell	A6	s	'123'
+sa_nosub	cell	A7	s	'a*b'
+sa_nosub	cell	A8	s	'a?c'
+sa_nosub	cell	B8	n	20.0
+sa_nosub	cell	A9	s	'a~b'
+sa_nosub	cell	A10	s	'Apple'
+sa_nosub	cell	B10	n	50.0
+sa_nosub	cell	A11	s	'apricot'
+sa_nosub	cell	B11	n	40.0
+sa_nosub	cell	A12	s	'Banana'
+sa_nosub	cell	B12	n	-10.0
+sa_nosub	cell	A13	s	'Cherry pie'
+sa_nosub	cell	B13	n	70.0
+sa_nosub	cell	A14	s	'Fig'
+sa_nosub	cell	B14	n	7.0
+sa_nosub	cell	A15	s	'Kiwi'
+sa_nosub	cell	A16	s	'kiwi fruit'
+sa_nosub	cell	A17	s	'Mango'
+sa_nosub	cell	B17	n	12.0
+sa_nosub	cell	A18	s	'Plum'
+sa_nosub	cell	B18	n	22.0
+sa_nosub	cell	A19	s	'Zed'
+sa_nosub	cell	A20	s	'(blank)'
+sa_nosub	cell	B20	n	5.0
+sa_nosub	cell	A21	s	'Y'
+sa_nosub	cell	A22	n	45.0
+sa_nosub	cell	A23	s	'123'
+sa_nosub	cell	B23	n	15.0
+sa_nosub	cell	A24	s	'a*b'
+sa_nosub	cell	B24	n	30.0
+sa_nosub	cell	A25	s	'a?c'
+sa_nosub	cell	A26	s	'a~b'
+sa_nosub	cell	B26	n	10.0
+sa_nosub	cell	A27	s	'Apple'
+sa_nosub	cell	B27	n	35.0
+sa_nosub	cell	A28	s	'apricot'
+sa_nosub	cell	A29	s	'Banana'
+sa_nosub	cell	B29	n	30.0
+sa_nosub	cell	A30	s	'Cherry pie'
+sa_nosub	cell	A31	s	'Fig'
+sa_nosub	cell	A32	s	'Kiwi'
+sa_nosub	cell	B32	n	45.0
+sa_nosub	cell	A33	s	'kiwi fruit'
+sa_nosub	cell	B33	n	8.0
+sa_nosub	cell	A34	s	'Mango'
+sa_nosub	cell	B34	n	18.0
+sa_nosub	cell	A35	s	'Plum'
+sa_nosub	cell	B35	n	3.0
+sa_nosub	cell	A36	s	'Zed'
+sa_nosub	cell	B36	n	60.0
+sa_nosub	cell	A37	s	'(blank)'
+sa_nosub	cell	A38	s	'Grand Total'
+sa_nosub	cell	B38	n	495.0
+sa_nosub	field	Cat	{"axis":"axisRow","defaultSubtotal":"0"}	[('X', {}), ('Y', {})]
+sa_nosub	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_nosub	field	Num	{}	[]
+sa_nosub	field	Date	{}	[]
+sa_nosub	field	Amount	{}	[]
+sa_nosub	field	Qty	{}	[]
+sa_nosub	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_nosub	rowItems	0	{}	[0]
+sa_nosub	rowItems	1	{"r":"1"}	[0]
+sa_nosub	rowItems	2	{"r":"1"}	[1]
+sa_nosub	rowItems	3	{"r":"1"}	[2]
+sa_nosub	rowItems	4	{"r":"1"}	[3]
+sa_nosub	rowItems	5	{"r":"1"}	[4]
+sa_nosub	rowItems	6	{"r":"1"}	[5]
+sa_nosub	rowItems	7	{"r":"1"}	[6]
+sa_nosub	rowItems	8	{"r":"1"}	[7]
+sa_nosub	rowItems	9	{"r":"1"}	[8]
+sa_nosub	rowItems	10	{"r":"1"}	[9]
+sa_nosub	rowItems	11	{"r":"1"}	[10]
+sa_nosub	rowItems	12	{"r":"1"}	[11]
+sa_nosub	rowItems	13	{"r":"1"}	[12]
+sa_nosub	rowItems	14	{"r":"1"}	[13]
+sa_nosub	rowItems	15	{"r":"1"}	[14]
+sa_nosub	rowItems	16	{"r":"1"}	[15]
+sa_nosub	rowItems	17	{}	[1]
+sa_nosub	rowItems	18	{"r":"1"}	[0]
+sa_nosub	rowItems	19	{"r":"1"}	[1]
+sa_nosub	rowItems	20	{"r":"1"}	[2]
+sa_nosub	rowItems	21	{"r":"1"}	[3]
+sa_nosub	rowItems	22	{"r":"1"}	[4]
+sa_nosub	rowItems	23	{"r":"1"}	[5]
+sa_nosub	rowItems	24	{"r":"1"}	[6]
+sa_nosub	rowItems	25	{"r":"1"}	[7]
+sa_nosub	rowItems	26	{"r":"1"}	[8]
+sa_nosub	rowItems	27	{"r":"1"}	[9]
+sa_nosub	rowItems	28	{"r":"1"}	[10]
+sa_nosub	rowItems	29	{"r":"1"}	[11]
+sa_nosub	rowItems	30	{"r":"1"}	[12]
+sa_nosub	rowItems	31	{"r":"1"}	[13]
+sa_nosub	rowItems	32	{"r":"1"}	[14]
+sa_nosub	rowItems	33	{"r":"1"}	[15]
+sa_nosub	rowItems	34	{"t":"grand"}	[0]
+sa_nosub	colItems	0	{}	[]
+sa_nosub	filters			''
+sa_hidden	cell	A3	s	'Row Labels'
+sa_hidden	cell	B3	s	'Sum of Amount'
+sa_hidden	cell	A4	s	'X'
+sa_hidden	cell	B4	n	191.0
+sa_hidden	cell	A5	n	45.0
+sa_hidden	cell	B5	n	25.0
+sa_hidden	cell	A6	s	'123'
+sa_hidden	cell	A7	s	'a*b'
+sa_hidden	cell	A8	s	'a?c'
+sa_hidden	cell	B8	n	20.0
+sa_hidden	cell	A9	s	'a~b'
+sa_hidden	cell	A10	s	'apricot'
+sa_hidden	cell	B10	n	40.0
+sa_hidden	cell	A11	s	'Banana'
+sa_hidden	cell	B11	n	-10.0
+sa_hidden	cell	A12	s	'Cherry pie'
+sa_hidden	cell	B12	n	70.0
+sa_hidden	cell	A13	s	'Fig'
+sa_hidden	cell	B13	n	7.0
+sa_hidden	cell	A14	s	'Kiwi'
+sa_hidden	cell	A15	s	'kiwi fruit'
+sa_hidden	cell	A16	s	'Mango'
+sa_hidden	cell	B16	n	12.0
+sa_hidden	cell	A17	s	'Plum'
+sa_hidden	cell	B17	n	22.0
+sa_hidden	cell	A18	s	'(blank)'
+sa_hidden	cell	B18	n	5.0
+sa_hidden	cell	A19	s	'Y'
+sa_hidden	cell	B19	n	159.0
+sa_hidden	cell	A20	n	45.0
+sa_hidden	cell	A21	s	'123'
+sa_hidden	cell	B21	n	15.0
+sa_hidden	cell	A22	s	'a*b'
+sa_hidden	cell	B22	n	30.0
+sa_hidden	cell	A23	s	'a?c'
+sa_hidden	cell	A24	s	'a~b'
+sa_hidden	cell	B24	n	10.0
+sa_hidden	cell	A25	s	'apricot'
+sa_hidden	cell	A26	s	'Banana'
+sa_hidden	cell	B26	n	30.0
+sa_hidden	cell	A27	s	'Cherry pie'
+sa_hidden	cell	A28	s	'Fig'
+sa_hidden	cell	A29	s	'Kiwi'
+sa_hidden	cell	B29	n	45.0
+sa_hidden	cell	A30	s	'kiwi fruit'
+sa_hidden	cell	B30	n	8.0
+sa_hidden	cell	A31	s	'Mango'
+sa_hidden	cell	B31	n	18.0
+sa_hidden	cell	A32	s	'Plum'
+sa_hidden	cell	B32	n	3.0
+sa_hidden	cell	A33	s	'(blank)'
+sa_hidden	cell	A34	s	'Grand Total'
+sa_hidden	cell	B34	n	350.0
+sa_hidden	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_hidden	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {'h': '1'}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {'h': '1'}), (None, {}), (None, {'t': 'default'})]
+sa_hidden	field	Num	{}	[]
+sa_hidden	field	Date	{}	[]
+sa_hidden	field	Amount	{}	[]
+sa_hidden	field	Qty	{}	[]
+sa_hidden	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_hidden	rowItems	0	{}	[0]
+sa_hidden	rowItems	1	{"r":"1"}	[0]
+sa_hidden	rowItems	2	{"r":"1"}	[1]
+sa_hidden	rowItems	3	{"r":"1"}	[2]
+sa_hidden	rowItems	4	{"r":"1"}	[3]
+sa_hidden	rowItems	5	{"r":"1"}	[4]
+sa_hidden	rowItems	6	{"r":"1"}	[6]
+sa_hidden	rowItems	7	{"r":"1"}	[7]
+sa_hidden	rowItems	8	{"r":"1"}	[8]
+sa_hidden	rowItems	9	{"r":"1"}	[9]
+sa_hidden	rowItems	10	{"r":"1"}	[10]
+sa_hidden	rowItems	11	{"r":"1"}	[11]
+sa_hidden	rowItems	12	{"r":"1"}	[12]
+sa_hidden	rowItems	13	{"r":"1"}	[13]
+sa_hidden	rowItems	14	{"r":"1"}	[15]
+sa_hidden	rowItems	15	{}	[1]
+sa_hidden	rowItems	16	{"r":"1"}	[0]
+sa_hidden	rowItems	17	{"r":"1"}	[1]
+sa_hidden	rowItems	18	{"r":"1"}	[2]
+sa_hidden	rowItems	19	{"r":"1"}	[3]
+sa_hidden	rowItems	20	{"r":"1"}	[4]
+sa_hidden	rowItems	21	{"r":"1"}	[6]
+sa_hidden	rowItems	22	{"r":"1"}	[7]
+sa_hidden	rowItems	23	{"r":"1"}	[8]
+sa_hidden	rowItems	24	{"r":"1"}	[9]
+sa_hidden	rowItems	25	{"r":"1"}	[10]
+sa_hidden	rowItems	26	{"r":"1"}	[11]
+sa_hidden	rowItems	27	{"r":"1"}	[12]
+sa_hidden	rowItems	28	{"r":"1"}	[13]
+sa_hidden	rowItems	29	{"r":"1"}	[15]
+sa_hidden	rowItems	30	{"t":"grand"}	[0]
+sa_hidden	colItems	0	{}	[]
+sa_hidden	filters			''
+sa_hidden_outer	cell	A3	s	'Row Labels'
+sa_hidden_outer	cell	B3	s	'Sum of Amount'
+sa_hidden_outer	cell	A4	s	'X'
+sa_hidden_outer	cell	B4	n	241.0
+sa_hidden_outer	cell	A5	n	45.0
+sa_hidden_outer	cell	B5	n	25.0
+sa_hidden_outer	cell	A6	s	'123'
+sa_hidden_outer	cell	A7	s	'a*b'
+sa_hidden_outer	cell	A8	s	'a?c'
+sa_hidden_outer	cell	B8	n	20.0
+sa_hidden_outer	cell	A9	s	'a~b'
+sa_hidden_outer	cell	A10	s	'Apple'
+sa_hidden_outer	cell	B10	n	50.0
+sa_hidden_outer	cell	A11	s	'apricot'
+sa_hidden_outer	cell	B11	n	40.0
+sa_hidden_outer	cell	A12	s	'Banana'
+sa_hidden_outer	cell	B12	n	-10.0
+sa_hidden_outer	cell	A13	s	'Cherry pie'
+sa_hidden_outer	cell	B13	n	70.0
+sa_hidden_outer	cell	A14	s	'Fig'
+sa_hidden_outer	cell	B14	n	7.0
+sa_hidden_outer	cell	A15	s	'Kiwi'
+sa_hidden_outer	cell	A16	s	'kiwi fruit'
+sa_hidden_outer	cell	A17	s	'Mango'
+sa_hidden_outer	cell	B17	n	12.0
+sa_hidden_outer	cell	A18	s	'Plum'
+sa_hidden_outer	cell	B18	n	22.0
+sa_hidden_outer	cell	A19	s	'Zed'
+sa_hidden_outer	cell	A20	s	'(blank)'
+sa_hidden_outer	cell	B20	n	5.0
+sa_hidden_outer	cell	A21	s	'Grand Total'
+sa_hidden_outer	cell	B21	n	241.0
+sa_hidden_outer	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {'h': '1'}), (None, {'t': 'default'})]
+sa_hidden_outer	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_hidden_outer	field	Num	{}	[]
+sa_hidden_outer	field	Date	{}	[]
+sa_hidden_outer	field	Amount	{}	[]
+sa_hidden_outer	field	Qty	{}	[]
+sa_hidden_outer	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_hidden_outer	rowItems	0	{}	[0]
+sa_hidden_outer	rowItems	1	{"r":"1"}	[0]
+sa_hidden_outer	rowItems	2	{"r":"1"}	[1]
+sa_hidden_outer	rowItems	3	{"r":"1"}	[2]
+sa_hidden_outer	rowItems	4	{"r":"1"}	[3]
+sa_hidden_outer	rowItems	5	{"r":"1"}	[4]
+sa_hidden_outer	rowItems	6	{"r":"1"}	[5]
+sa_hidden_outer	rowItems	7	{"r":"1"}	[6]
+sa_hidden_outer	rowItems	8	{"r":"1"}	[7]
+sa_hidden_outer	rowItems	9	{"r":"1"}	[8]
+sa_hidden_outer	rowItems	10	{"r":"1"}	[9]
+sa_hidden_outer	rowItems	11	{"r":"1"}	[10]
+sa_hidden_outer	rowItems	12	{"r":"1"}	[11]
+sa_hidden_outer	rowItems	13	{"r":"1"}	[12]
+sa_hidden_outer	rowItems	14	{"r":"1"}	[13]
+sa_hidden_outer	rowItems	15	{"r":"1"}	[14]
+sa_hidden_outer	rowItems	16	{"r":"1"}	[15]
+sa_hidden_outer	rowItems	17	{"t":"grand"}	[0]
+sa_hidden_outer	colItems	0	{}	[]
+sa_hidden_outer	filters			''
+sa_label	cell	A3	s	'Row Labels'
+sa_label	cell	B3	s	'Sum of Amount'
+sa_label	cell	A4	s	'X'
+sa_label	cell	B4	n	110.0
+sa_label	cell	A5	s	'a*b'
+sa_label	cell	A6	s	'a?c'
+sa_label	cell	B6	n	20.0
+sa_label	cell	A7	s	'a~b'
+sa_label	cell	A8	s	'Apple'
+sa_label	cell	B8	n	50.0
+sa_label	cell	A9	s	'apricot'
+sa_label	cell	B9	n	40.0
+sa_label	cell	A10	s	'Y'
+sa_label	cell	B10	n	75.0
+sa_label	cell	A11	s	'a*b'
+sa_label	cell	B11	n	30.0
+sa_label	cell	A12	s	'a?c'
+sa_label	cell	A13	s	'a~b'
+sa_label	cell	B13	n	10.0
+sa_label	cell	A14	s	'Apple'
+sa_label	cell	B14	n	35.0
+sa_label	cell	A15	s	'apricot'
+sa_label	cell	A16	s	'Grand Total'
+sa_label	cell	B16	n	185.0
+sa_label	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_label	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_label	field	Num	{}	[]
+sa_label	field	Date	{}	[]
+sa_label	field	Amount	{}	[]
+sa_label	field	Qty	{}	[]
+sa_label	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_label	rowItems	0	{}	[0]
+sa_label	rowItems	1	{"r":"1"}	[2]
+sa_label	rowItems	2	{"r":"1"}	[3]
+sa_label	rowItems	3	{"r":"1"}	[4]
+sa_label	rowItems	4	{"r":"1"}	[5]
+sa_label	rowItems	5	{"r":"1"}	[6]
+sa_label	rowItems	6	{}	[1]
+sa_label	rowItems	7	{"r":"1"}	[2]
+sa_label	rowItems	8	{"r":"1"}	[3]
+sa_label	rowItems	9	{"r":"1"}	[4]
+sa_label	rowItems	10	{"r":"1"}	[5]
+sa_label	rowItems	11	{"r":"1"}	[6]
+sa_label	rowItems	12	{"t":"grand"}	[0]
+sa_label	colItems	0	{}	[]
+sa_label	filters			'<filters count="1"><filter fld="1" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="a"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="a*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+sa_top	cell	A3	s	'Row Labels'
+sa_top	cell	B3	s	'Sum of Amount'
+sa_top	cell	A4	s	'X'
+sa_top	cell	B4	n	120.0
+sa_top	cell	A5	s	'Apple'
+sa_top	cell	B5	n	50.0
+sa_top	cell	A6	s	'Cherry pie'
+sa_top	cell	B6	n	70.0
+sa_top	cell	A7	s	'Y'
+sa_top	cell	B7	n	105.0
+sa_top	cell	A8	s	'Kiwi'
+sa_top	cell	B8	n	45.0
+sa_top	cell	A9	s	'Zed'
+sa_top	cell	B9	n	60.0
+sa_top	cell	A10	s	'Grand Total'
+sa_top	cell	B10	n	225.0
+sa_top	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_top	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_top	field	Num	{}	[]
+sa_top	field	Date	{}	[]
+sa_top	field	Amount	{}	[]
+sa_top	field	Qty	{}	[]
+sa_top	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_top	rowItems	0	{}	[0]
+sa_top	rowItems	1	{"r":"1"}	[5]
+sa_top	rowItems	2	{"r":"1"}	[8]
+sa_top	rowItems	3	{}	[1]
+sa_top	rowItems	4	{"r":"1"}	[10]
+sa_top	rowItems	5	{"r":"1"}	[14]
+sa_top	rowItems	6	{"t":"grand"}	[0]
+sa_top	colItems	0	{}	[]
+sa_top	filters			'<filters count="1"><filter fld="1" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
+sa_outer_label	cell	A3	s	'Row Labels'
+sa_outer_label	cell	B3	s	'Sum of Amount'
+sa_outer_label	cell	A4	s	'X'
+sa_outer_label	cell	B4	n	241.0
+sa_outer_label	cell	A5	n	45.0
+sa_outer_label	cell	B5	n	25.0
+sa_outer_label	cell	A6	s	'123'
+sa_outer_label	cell	A7	s	'a*b'
+sa_outer_label	cell	A8	s	'a?c'
+sa_outer_label	cell	B8	n	20.0
+sa_outer_label	cell	A9	s	'a~b'
+sa_outer_label	cell	A10	s	'Apple'
+sa_outer_label	cell	B10	n	50.0
+sa_outer_label	cell	A11	s	'apricot'
+sa_outer_label	cell	B11	n	40.0
+sa_outer_label	cell	A12	s	'Banana'
+sa_outer_label	cell	B12	n	-10.0
+sa_outer_label	cell	A13	s	'Cherry pie'
+sa_outer_label	cell	B13	n	70.0
+sa_outer_label	cell	A14	s	'Fig'
+sa_outer_label	cell	B14	n	7.0
+sa_outer_label	cell	A15	s	'Kiwi'
+sa_outer_label	cell	A16	s	'kiwi fruit'
+sa_outer_label	cell	A17	s	'Mango'
+sa_outer_label	cell	B17	n	12.0
+sa_outer_label	cell	A18	s	'Plum'
+sa_outer_label	cell	B18	n	22.0
+sa_outer_label	cell	A19	s	'Zed'
+sa_outer_label	cell	A20	s	'(blank)'
+sa_outer_label	cell	B20	n	5.0
+sa_outer_label	cell	A21	s	'Grand Total'
+sa_outer_label	cell	B21	n	241.0
+sa_outer_label	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_outer_label	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_outer_label	field	Num	{}	[]
+sa_outer_label	field	Date	{}	[]
+sa_outer_label	field	Amount	{}	[]
+sa_outer_label	field	Qty	{}	[]
+sa_outer_label	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_outer_label	rowItems	0	{}	[0]
+sa_outer_label	rowItems	1	{"r":"1"}	[0]
+sa_outer_label	rowItems	2	{"r":"1"}	[1]
+sa_outer_label	rowItems	3	{"r":"1"}	[2]
+sa_outer_label	rowItems	4	{"r":"1"}	[3]
+sa_outer_label	rowItems	5	{"r":"1"}	[4]
+sa_outer_label	rowItems	6	{"r":"1"}	[5]
+sa_outer_label	rowItems	7	{"r":"1"}	[6]
+sa_outer_label	rowItems	8	{"r":"1"}	[7]
+sa_outer_label	rowItems	9	{"r":"1"}	[8]
+sa_outer_label	rowItems	10	{"r":"1"}	[9]
+sa_outer_label	rowItems	11	{"r":"1"}	[10]
+sa_outer_label	rowItems	12	{"r":"1"}	[11]
+sa_outer_label	rowItems	13	{"r":"1"}	[12]
+sa_outer_label	rowItems	14	{"r":"1"}	[13]
+sa_outer_label	rowItems	15	{"r":"1"}	[14]
+sa_outer_label	rowItems	16	{"r":"1"}	[15]
+sa_outer_label	rowItems	17	{"t":"grand"}	[0]
+sa_outer_label	colItems	0	{}	[]
+sa_outer_label	filters			'<filters count="1"><filter fld="0" type="captionEqual" evalOrder="-1" id="1" stringValue1="x"><autoFilter ref="A1"><filterColumn colId="0"><filters><filter val="x"/></filters>'
+sa_gone	cell	A3	s	'Row Labels'
+sa_gone	cell	B3	s	'Sum of Amount'
+sa_gone	cell	A4	n	45.0
+sa_gone	cell	A5	s	'123'
+sa_gone	cell	B5	n	15.0
+sa_gone	cell	A6	s	'a*b'
+sa_gone	cell	B6	n	30.0
+sa_gone	cell	A7	s	'a?c'
+sa_gone	cell	B7	n	20.0
+sa_gone	cell	A8	s	'a~b'
+sa_gone	cell	B8	n	10.0
+sa_gone	cell	A9	s	'Apple'
+sa_gone	cell	B9	n	85.0
+sa_gone	cell	A10	s	'apricot'
+sa_gone	cell	B10	n	40.0
+sa_gone	cell	A11	s	'Banana'
+sa_gone	cell	B11	n	20.0
+sa_gone	cell	A12	s	'Cherry pie'
+sa_gone	cell	B12	n	70.0
+sa_gone	cell	A13	s	'Fig'
+sa_gone	cell	B13	n	7.0
+sa_gone	cell	A14	s	'Kiwi'
+sa_gone	cell	B14	n	45.0
+sa_gone	cell	A15	s	'kiwi fruit'
+sa_gone	cell	B15	n	8.0
+sa_gone	cell	A16	s	'Mango'
+sa_gone	cell	B16	n	30.0
+sa_gone	cell	A17	s	'Plum'
+sa_gone	cell	B17	n	25.0
+sa_gone	cell	A18	s	'Zed'
+sa_gone	cell	B18	n	60.0
+sa_gone	cell	A19	s	'(blank)'
+sa_gone	cell	B19	n	5.0
+sa_gone	cell	A20	s	'Zebra'
+sa_gone	cell	B20	n	25.0
+sa_gone	cell	A21	s	'Grand Total'
+sa_gone	cell	B21	n	495.0
+sa_gone	field	Cat	{}	[]
+sa_gone	field	Name	{"axis":"axisRow"}	[('45', {'m': '1'}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), ('Zebra', {}), (None, {'t': 'default'})]
+sa_gone	field	Num	{}	[]
+sa_gone	field	Date	{}	[]
+sa_gone	field	Amount	{}	[]
+sa_gone	field	Qty	{}	[]
+sa_gone	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_gone	rowItems	0	{}	[0]
+sa_gone	rowItems	1	{}	[1]
+sa_gone	rowItems	2	{}	[2]
+sa_gone	rowItems	3	{}	[3]
+sa_gone	rowItems	4	{}	[4]
+sa_gone	rowItems	5	{}	[5]
+sa_gone	rowItems	6	{}	[6]
+sa_gone	rowItems	7	{}	[7]
+sa_gone	rowItems	8	{}	[8]
+sa_gone	rowItems	9	{}	[9]
+sa_gone	rowItems	10	{}	[10]
+sa_gone	rowItems	11	{}	[11]
+sa_gone	rowItems	12	{}	[12]
+sa_gone	rowItems	13	{}	[13]
+sa_gone	rowItems	14	{}	[14]
+sa_gone	rowItems	15	{}	[15]
+sa_gone	rowItems	16	{}	[16]
+sa_gone	rowItems	17	{"t":"grand"}	[0]
+sa_gone	colItems	0	{}	[]
+sa_gone	filters			''
+sa_gone_nest	cell	A3	s	'Row Labels'
+sa_gone_nest	cell	B3	s	'Sum of Amount'
+sa_gone_nest	cell	A4	s	'X'
+sa_gone_nest	cell	B4	n	241.0
+sa_gone_nest	cell	A5	n	45.0
+sa_gone_nest	cell	A6	s	'123'
+sa_gone_nest	cell	A7	s	'a*b'
+sa_gone_nest	cell	A8	s	'a?c'
+sa_gone_nest	cell	B8	n	20.0
+sa_gone_nest	cell	A9	s	'a~b'
+sa_gone_nest	cell	A10	s	'Apple'
+sa_gone_nest	cell	B10	n	50.0
+sa_gone_nest	cell	A11	s	'apricot'
+sa_gone_nest	cell	B11	n	40.0
+sa_gone_nest	cell	A12	s	'Banana'
+sa_gone_nest	cell	B12	n	-10.0
+sa_gone_nest	cell	A13	s	'Cherry pie'
+sa_gone_nest	cell	B13	n	70.0
+sa_gone_nest	cell	A14	s	'Fig'
+sa_gone_nest	cell	B14	n	7.0
+sa_gone_nest	cell	A15	s	'Kiwi'
+sa_gone_nest	cell	A16	s	'kiwi fruit'
+sa_gone_nest	cell	A17	s	'Mango'
+sa_gone_nest	cell	B17	n	12.0
+sa_gone_nest	cell	A18	s	'Plum'
+sa_gone_nest	cell	B18	n	22.0
+sa_gone_nest	cell	A19	s	'Zed'
+sa_gone_nest	cell	A20	s	'(blank)'
+sa_gone_nest	cell	B20	n	5.0
+sa_gone_nest	cell	A21	s	'Zebra'
+sa_gone_nest	cell	B21	n	25.0
+sa_gone_nest	cell	A22	s	'Y'
+sa_gone_nest	cell	B22	n	254.0
+sa_gone_nest	cell	A23	n	45.0
+sa_gone_nest	cell	A24	s	'123'
+sa_gone_nest	cell	B24	n	15.0
+sa_gone_nest	cell	A25	s	'a*b'
+sa_gone_nest	cell	B25	n	30.0
+sa_gone_nest	cell	A26	s	'a?c'
+sa_gone_nest	cell	A27	s	'a~b'
+sa_gone_nest	cell	B27	n	10.0
+sa_gone_nest	cell	A28	s	'Apple'
+sa_gone_nest	cell	B28	n	35.0
+sa_gone_nest	cell	A29	s	'apricot'
+sa_gone_nest	cell	A30	s	'Banana'
+sa_gone_nest	cell	B30	n	30.0
+sa_gone_nest	cell	A31	s	'Cherry pie'
+sa_gone_nest	cell	A32	s	'Fig'
+sa_gone_nest	cell	A33	s	'Kiwi'
+sa_gone_nest	cell	B33	n	45.0
+sa_gone_nest	cell	A34	s	'kiwi fruit'
+sa_gone_nest	cell	B34	n	8.0
+sa_gone_nest	cell	A35	s	'Mango'
+sa_gone_nest	cell	B35	n	18.0
+sa_gone_nest	cell	A36	s	'Plum'
+sa_gone_nest	cell	B36	n	3.0
+sa_gone_nest	cell	A37	s	'Zed'
+sa_gone_nest	cell	B37	n	60.0
+sa_gone_nest	cell	A38	s	'(blank)'
+sa_gone_nest	cell	A39	s	'Zebra'
+sa_gone_nest	cell	A40	s	'Grand Total'
+sa_gone_nest	cell	B40	n	495.0
+sa_gone_nest	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_gone_nest	field	Name	{"axis":"axisRow"}	[('45', {'m': '1'}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), ('Zebra', {}), (None, {'t': 'default'})]
+sa_gone_nest	field	Num	{}	[]
+sa_gone_nest	field	Date	{}	[]
+sa_gone_nest	field	Amount	{}	[]
+sa_gone_nest	field	Qty	{}	[]
+sa_gone_nest	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_gone_nest	rowItems	0	{}	[0]
+sa_gone_nest	rowItems	1	{"r":"1"}	[0]
+sa_gone_nest	rowItems	2	{"r":"1"}	[1]
+sa_gone_nest	rowItems	3	{"r":"1"}	[2]
+sa_gone_nest	rowItems	4	{"r":"1"}	[3]
+sa_gone_nest	rowItems	5	{"r":"1"}	[4]
+sa_gone_nest	rowItems	6	{"r":"1"}	[5]
+sa_gone_nest	rowItems	7	{"r":"1"}	[6]
+sa_gone_nest	rowItems	8	{"r":"1"}	[7]
+sa_gone_nest	rowItems	9	{"r":"1"}	[8]
+sa_gone_nest	rowItems	10	{"r":"1"}	[9]
+sa_gone_nest	rowItems	11	{"r":"1"}	[10]
+sa_gone_nest	rowItems	12	{"r":"1"}	[11]
+sa_gone_nest	rowItems	13	{"r":"1"}	[12]
+sa_gone_nest	rowItems	14	{"r":"1"}	[13]
+sa_gone_nest	rowItems	15	{"r":"1"}	[14]
+sa_gone_nest	rowItems	16	{"r":"1"}	[15]
+sa_gone_nest	rowItems	17	{"r":"1"}	[16]
+sa_gone_nest	rowItems	18	{}	[1]
+sa_gone_nest	rowItems	19	{"r":"1"}	[0]
+sa_gone_nest	rowItems	20	{"r":"1"}	[1]
+sa_gone_nest	rowItems	21	{"r":"1"}	[2]
+sa_gone_nest	rowItems	22	{"r":"1"}	[3]
+sa_gone_nest	rowItems	23	{"r":"1"}	[4]
+sa_gone_nest	rowItems	24	{"r":"1"}	[5]
+sa_gone_nest	rowItems	25	{"r":"1"}	[6]
+sa_gone_nest	rowItems	26	{"r":"1"}	[7]
+sa_gone_nest	rowItems	27	{"r":"1"}	[8]
+sa_gone_nest	rowItems	28	{"r":"1"}	[9]
+sa_gone_nest	rowItems	29	{"r":"1"}	[10]
+sa_gone_nest	rowItems	30	{"r":"1"}	[11]
+sa_gone_nest	rowItems	31	{"r":"1"}	[12]
+sa_gone_nest	rowItems	32	{"r":"1"}	[13]
+sa_gone_nest	rowItems	33	{"r":"1"}	[14]
+sa_gone_nest	rowItems	34	{"r":"1"}	[15]
+sa_gone_nest	rowItems	35	{"r":"1"}	[16]
+sa_gone_nest	rowItems	36	{"t":"grand"}	[0]
+sa_gone_nest	colItems	0	{}	[]
+sa_gone_nest	filters			''
+sa_cols	cell	A3	s	'Sum of Amount'
+sa_cols	cell	B3	s	'Column Labels'
+sa_cols	cell	B4	s	'X'
+sa_cols	cell	R4	s	'X Total'
+sa_cols	cell	S4	s	'Y'
+sa_cols	cell	AI4	s	'Y Total'
+sa_cols	cell	AJ4	s	'Grand Total'
+sa_cols	cell	A5	s	'Row Labels'
+sa_cols	cell	B5	n	45.0
+sa_cols	cell	C5	s	'123'
+sa_cols	cell	D5	s	'a*b'
+sa_cols	cell	E5	s	'a?c'
+sa_cols	cell	F5	s	'a~b'
+sa_cols	cell	G5	s	'Apple'
+sa_cols	cell	H5	s	'apricot'
+sa_cols	cell	I5	s	'Banana'
+sa_cols	cell	J5	s	'Cherry pie'
+sa_cols	cell	K5	s	'Fig'
+sa_cols	cell	L5	s	'Kiwi'
+sa_cols	cell	M5	s	'kiwi fruit'
+sa_cols	cell	N5	s	'Mango'
+sa_cols	cell	O5	s	'Plum'
+sa_cols	cell	P5	s	'Zed'
+sa_cols	cell	Q5	s	'(blank)'
+sa_cols	cell	S5	n	45.0
+sa_cols	cell	T5	s	'123'
+sa_cols	cell	U5	s	'a*b'
+sa_cols	cell	V5	s	'a?c'
+sa_cols	cell	W5	s	'a~b'
+sa_cols	cell	X5	s	'Apple'
+sa_cols	cell	Y5	s	'apricot'
+sa_cols	cell	Z5	s	'Banana'
+sa_cols	cell	AA5	s	'Cherry pie'
+sa_cols	cell	AB5	s	'Fig'
+sa_cols	cell	AC5	s	'Kiwi'
+sa_cols	cell	AD5	s	'kiwi fruit'
+sa_cols	cell	AE5	s	'Mango'
+sa_cols	cell	AF5	s	'Plum'
+sa_cols	cell	AG5	s	'Zed'
+sa_cols	cell	AH5	s	'(blank)'
+sa_cols	cell	A6	n	2.5
+sa_cols	cell	E6	n	20.0
+sa_cols	cell	K6	n	7.0
+sa_cols	cell	R6	n	27.0
+sa_cols	cell	X6	n	35.0
+sa_cols	cell	AI6	n	35.0
+sa_cols	cell	AJ6	n	62.0
+sa_cols	cell	A7	n	5.0
+sa_cols	cell	G7	n	50.0
+sa_cols	cell	R7	n	50.0
+sa_cols	cell	T7	n	15.0
+sa_cols	cell	AD7	n	8.0
+sa_cols	cell	AI7	n	23.0
+sa_cols	cell	AJ7	n	73.0
+sa_cols	cell	A8	n	9.0
+sa_cols	cell	J8	n	70.0
+sa_cols	cell	R8	n	70.0
+sa_cols	cell	AC8	n	45.0
+sa_cols	cell	AF8	n	3.0
+sa_cols	cell	AI8	n	48.0
+sa_cols	cell	AJ8	n	118.0
+sa_cols	cell	A9	n	10.0
+sa_cols	cell	B9	n	25.0
+sa_cols	cell	H9	n	40.0
+sa_cols	cell	R9	n	65.0
+sa_cols	cell	AE9	n	18.0
+sa_cols	cell	AI9	n	18.0
+sa_cols	cell	AJ9	n	83.0
+sa_cols	cell	A10	n	25.0
+sa_cols	cell	N10	n	12.0
+sa_cols	cell	R10	n	12.0
+sa_cols	cell	Z10	n	30.0
+sa_cols	cell	AG10	n	60.0
+sa_cols	cell	AI10	n	90.0
+sa_cols	cell	AJ10	n	102.0
+sa_cols	cell	A11	n	100.0
+sa_cols	cell	O11	n	22.0
+sa_cols	cell	Q11	n	5.0
+sa_cols	cell	R11	n	27.0
+sa_cols	cell	U11	n	30.0
+sa_cols	cell	AI11	n	30.0
+sa_cols	cell	AJ11	n	57.0
+sa_cols	cell	A12	n	1000.0
+sa_cols	cell	I12	n	-10.0
+sa_cols	cell	R12	n	-10.0
+sa_cols	cell	W12	n	10.0
+sa_cols	cell	AI12	n	10.0
+sa_cols	cell	AJ12	n	0.0
+sa_cols	cell	A13	s	'Grand Total'
+sa_cols	cell	B13	n	25.0
+sa_cols	cell	E13	n	20.0
+sa_cols	cell	G13	n	50.0
+sa_cols	cell	H13	n	40.0
+sa_cols	cell	I13	n	-10.0
+sa_cols	cell	J13	n	70.0
+sa_cols	cell	K13	n	7.0
+sa_cols	cell	N13	n	12.0
+sa_cols	cell	O13	n	22.0
+sa_cols	cell	Q13	n	5.0
+sa_cols	cell	R13	n	241.0
+sa_cols	cell	T13	n	15.0
+sa_cols	cell	U13	n	30.0
+sa_cols	cell	W13	n	10.0
+sa_cols	cell	X13	n	35.0
+sa_cols	cell	Z13	n	30.0
+sa_cols	cell	AC13	n	45.0
+sa_cols	cell	AD13	n	8.0
+sa_cols	cell	AE13	n	18.0
+sa_cols	cell	AF13	n	3.0
+sa_cols	cell	AG13	n	60.0
+sa_cols	cell	AI13	n	254.0
+sa_cols	cell	AJ13	n	495.0
+sa_cols	field	Cat	{"axis":"axisCol"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_cols	field	Name	{"axis":"axisCol"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_cols	field	Num	{"axis":"axisRow"}	[('2.5', {}), ('5', {}), ('9', {}), ('10', {}), ('25', {}), ('100', {}), ('1000', {}), (None, {'t': 'default'})]
+sa_cols	field	Date	{}	[]
+sa_cols	field	Amount	{}	[]
+sa_cols	field	Qty	{}	[]
+sa_cols	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_cols	rowItems	0	{}	[0]
+sa_cols	rowItems	1	{}	[1]
+sa_cols	rowItems	2	{}	[2]
+sa_cols	rowItems	3	{}	[3]
+sa_cols	rowItems	4	{}	[4]
+sa_cols	rowItems	5	{}	[5]
+sa_cols	rowItems	6	{}	[6]
+sa_cols	rowItems	7	{"t":"grand"}	[0]
+sa_cols	colItems	0	{}	[0, 0]
+sa_cols	colItems	1	{"r":"1"}	[1]
+sa_cols	colItems	2	{"r":"1"}	[2]
+sa_cols	colItems	3	{"r":"1"}	[3]
+sa_cols	colItems	4	{"r":"1"}	[4]
+sa_cols	colItems	5	{"r":"1"}	[5]
+sa_cols	colItems	6	{"r":"1"}	[6]
+sa_cols	colItems	7	{"r":"1"}	[7]
+sa_cols	colItems	8	{"r":"1"}	[8]
+sa_cols	colItems	9	{"r":"1"}	[9]
+sa_cols	colItems	10	{"r":"1"}	[10]
+sa_cols	colItems	11	{"r":"1"}	[11]
+sa_cols	colItems	12	{"r":"1"}	[12]
+sa_cols	colItems	13	{"r":"1"}	[13]
+sa_cols	colItems	14	{"r":"1"}	[14]
+sa_cols	colItems	15	{"r":"1"}	[15]
+sa_cols	colItems	16	{"t":"default"}	[0]
+sa_cols	colItems	17	{}	[1, 0]
+sa_cols	colItems	18	{"r":"1"}	[1]
+sa_cols	colItems	19	{"r":"1"}	[2]
+sa_cols	colItems	20	{"r":"1"}	[3]
+sa_cols	colItems	21	{"r":"1"}	[4]
+sa_cols	colItems	22	{"r":"1"}	[5]
+sa_cols	colItems	23	{"r":"1"}	[6]
+sa_cols	colItems	24	{"r":"1"}	[7]
+sa_cols	colItems	25	{"r":"1"}	[8]
+sa_cols	colItems	26	{"r":"1"}	[9]
+sa_cols	colItems	27	{"r":"1"}	[10]
+sa_cols	colItems	28	{"r":"1"}	[11]
+sa_cols	colItems	29	{"r":"1"}	[12]
+sa_cols	colItems	30	{"r":"1"}	[13]
+sa_cols	colItems	31	{"r":"1"}	[14]
+sa_cols	colItems	32	{"r":"1"}	[15]
+sa_cols	colItems	33	{"t":"default"}	[1]
+sa_cols	colItems	34	{"t":"grand"}	[0]
+sa_cols	filters			''
+sa_cols_rows	cell	A3	s	'Sum of Amount'
+sa_cols_rows	cell	B3	s	'Column Labels'
+sa_cols_rows	cell	A4	s	'Row Labels'
+sa_cols_rows	cell	B4	s	'X'
+sa_cols_rows	cell	C4	s	'Y'
+sa_cols_rows	cell	D4	s	'Grand Total'
+sa_cols_rows	cell	A5	n	45.0
+sa_cols_rows	cell	B5	n	25.0
+sa_cols_rows	cell	D5	n	25.0
+sa_cols_rows	cell	A6	s	'123'
+sa_cols_rows	cell	C6	n	15.0
+sa_cols_rows	cell	D6	n	15.0
+sa_cols_rows	cell	A7	s	'a*b'
+sa_cols_rows	cell	C7	n	30.0
+sa_cols_rows	cell	D7	n	30.0
+sa_cols_rows	cell	A8	s	'a?c'
+sa_cols_rows	cell	B8	n	20.0
+sa_cols_rows	cell	D8	n	20.0
+sa_cols_rows	cell	A9	s	'a~b'
+sa_cols_rows	cell	C9	n	10.0
+sa_cols_rows	cell	D9	n	10.0
+sa_cols_rows	cell	A10	s	'Apple'
+sa_cols_rows	cell	B10	n	50.0
+sa_cols_rows	cell	C10	n	35.0
+sa_cols_rows	cell	D10	n	85.0
+sa_cols_rows	cell	A11	s	'apricot'
+sa_cols_rows	cell	B11	n	40.0
+sa_cols_rows	cell	D11	n	40.0
+sa_cols_rows	cell	A12	s	'Banana'
+sa_cols_rows	cell	B12	n	-10.0
+sa_cols_rows	cell	C12	n	30.0
+sa_cols_rows	cell	D12	n	20.0
+sa_cols_rows	cell	A13	s	'Cherry pie'
+sa_cols_rows	cell	B13	n	70.0
+sa_cols_rows	cell	D13	n	70.0
+sa_cols_rows	cell	A14	s	'Fig'
+sa_cols_rows	cell	B14	n	7.0
+sa_cols_rows	cell	D14	n	7.0
+sa_cols_rows	cell	A15	s	'Kiwi'
+sa_cols_rows	cell	C15	n	45.0
+sa_cols_rows	cell	D15	n	45.0
+sa_cols_rows	cell	A16	s	'kiwi fruit'
+sa_cols_rows	cell	C16	n	8.0
+sa_cols_rows	cell	D16	n	8.0
+sa_cols_rows	cell	A17	s	'Mango'
+sa_cols_rows	cell	B17	n	12.0
+sa_cols_rows	cell	C17	n	18.0
+sa_cols_rows	cell	D17	n	30.0
+sa_cols_rows	cell	A18	s	'Plum'
+sa_cols_rows	cell	B18	n	22.0
+sa_cols_rows	cell	C18	n	3.0
+sa_cols_rows	cell	D18	n	25.0
+sa_cols_rows	cell	A19	s	'Zed'
+sa_cols_rows	cell	C19	n	60.0
+sa_cols_rows	cell	D19	n	60.0
+sa_cols_rows	cell	A20	s	'(blank)'
+sa_cols_rows	cell	B20	n	5.0
+sa_cols_rows	cell	D20	n	5.0
+sa_cols_rows	cell	A21	s	'Grand Total'
+sa_cols_rows	cell	B21	n	241.0
+sa_cols_rows	cell	C21	n	254.0
+sa_cols_rows	cell	D21	n	495.0
+sa_cols_rows	field	Cat	{"axis":"axisCol"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_cols_rows	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_cols_rows	field	Num	{}	[]
+sa_cols_rows	field	Date	{}	[]
+sa_cols_rows	field	Amount	{}	[]
+sa_cols_rows	field	Qty	{}	[]
+sa_cols_rows	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_cols_rows	rowItems	0	{}	[0]
+sa_cols_rows	rowItems	1	{}	[1]
+sa_cols_rows	rowItems	2	{}	[2]
+sa_cols_rows	rowItems	3	{}	[3]
+sa_cols_rows	rowItems	4	{}	[4]
+sa_cols_rows	rowItems	5	{}	[5]
+sa_cols_rows	rowItems	6	{}	[6]
+sa_cols_rows	rowItems	7	{}	[7]
+sa_cols_rows	rowItems	8	{}	[8]
+sa_cols_rows	rowItems	9	{}	[9]
+sa_cols_rows	rowItems	10	{}	[10]
+sa_cols_rows	rowItems	11	{}	[11]
+sa_cols_rows	rowItems	12	{}	[12]
+sa_cols_rows	rowItems	13	{}	[13]
+sa_cols_rows	rowItems	14	{}	[14]
+sa_cols_rows	rowItems	15	{}	[15]
+sa_cols_rows	rowItems	16	{"t":"grand"}	[0]
+sa_cols_rows	colItems	0	{}	[0]
+sa_cols_rows	colItems	1	{}	[1]
+sa_cols_rows	colItems	2	{"t":"grand"}	[0]
+sa_cols_rows	filters			''
+sa_om	cell	A3	s	'Row Labels'
+sa_om	cell	B3	s	'Sum of Amount'
+sa_om	cell	A4	s	'X'
+sa_om	cell	B4	n	241.0
+sa_om	cell	A5	n	45.0
+sa_om	cell	B5	n	25.0
+sa_om	cell	A6	s	'123'
+sa_om	cell	A7	s	'a*b'
+sa_om	cell	A8	s	'a?c'
+sa_om	cell	B8	n	20.0
+sa_om	cell	A9	s	'a~b'
+sa_om	cell	A10	s	'Apple'
+sa_om	cell	B10	n	50.0
+sa_om	cell	A11	s	'apricot'
+sa_om	cell	B11	n	40.0
+sa_om	cell	A12	s	'Banana'
+sa_om	cell	B12	n	-10.0
+sa_om	cell	A13	s	'Cherry pie'
+sa_om	cell	B13	n	70.0
+sa_om	cell	A14	s	'Fig'
+sa_om	cell	B14	n	7.0
+sa_om	cell	A15	s	'Kiwi'
+sa_om	cell	A16	s	'kiwi fruit'
+sa_om	cell	A17	s	'Mango'
+sa_om	cell	B17	n	12.0
+sa_om	cell	A18	s	'Plum'
+sa_om	cell	B18	n	22.0
+sa_om	cell	A19	s	'Zed'
+sa_om	cell	A20	s	'(blank)'
+sa_om	cell	B20	n	5.0
+sa_om	cell	A21	s	'Y'
+sa_om	cell	B21	n	254.0
+sa_om	cell	A22	n	45.0
+sa_om	cell	A23	s	'123'
+sa_om	cell	B23	n	15.0
+sa_om	cell	A24	s	'a*b'
+sa_om	cell	B24	n	30.0
+sa_om	cell	A25	s	'a?c'
+sa_om	cell	A26	s	'a~b'
+sa_om	cell	B26	n	10.0
+sa_om	cell	A27	s	'Apple'
+sa_om	cell	B27	n	35.0
+sa_om	cell	A28	s	'apricot'
+sa_om	cell	A29	s	'Banana'
+sa_om	cell	B29	n	30.0
+sa_om	cell	A30	s	'Cherry pie'
+sa_om	cell	A31	s	'Fig'
+sa_om	cell	A32	s	'Kiwi'
+sa_om	cell	B32	n	45.0
+sa_om	cell	A33	s	'kiwi fruit'
+sa_om	cell	B33	n	8.0
+sa_om	cell	A34	s	'Mango'
+sa_om	cell	B34	n	18.0
+sa_om	cell	A35	s	'Plum'
+sa_om	cell	B35	n	3.0
+sa_om	cell	A36	s	'Zed'
+sa_om	cell	B36	n	60.0
+sa_om	cell	A37	s	'(blank)'
+sa_om	cell	A38	s	'Grand Total'
+sa_om	cell	B38	n	495.0
+sa_om	field	Cat	{"axis":"axisRow"}	[('X', {}), ('Y', {}), (None, {'t': 'default'})]
+sa_om	field	Name	{"axis":"axisRow"}	[('45', {}), ('123', {}), ('a*b', {}), ('a?c', {}), ('a~b', {}), ('Apple', {}), ('apricot', {}), ('Banana', {}), ('Cherry pie', {}), ('Fig', {}), ('Kiwi', {}), ('kiwi fruit', {}), ('Mango', {}), ('Plum', {}), ('Zed', {}), (None, {}), (None, {'t': 'default'})]
+sa_om	field	Num	{}	[]
+sa_om	field	Date	{}	[]
+sa_om	field	Amount	{}	[]
+sa_om	field	Qty	{}	[]
+sa_om	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_om	rowItems	0	{}	[0]
+sa_om	rowItems	1	{"r":"1"}	[0]
+sa_om	rowItems	2	{"r":"1"}	[1]
+sa_om	rowItems	3	{"r":"1"}	[2]
+sa_om	rowItems	4	{"r":"1"}	[3]
+sa_om	rowItems	5	{"r":"1"}	[4]
+sa_om	rowItems	6	{"r":"1"}	[5]
+sa_om	rowItems	7	{"r":"1"}	[6]
+sa_om	rowItems	8	{"r":"1"}	[7]
+sa_om	rowItems	9	{"r":"1"}	[8]
+sa_om	rowItems	10	{"r":"1"}	[9]
+sa_om	rowItems	11	{"r":"1"}	[10]
+sa_om	rowItems	12	{"r":"1"}	[11]
+sa_om	rowItems	13	{"r":"1"}	[12]
+sa_om	rowItems	14	{"r":"1"}	[13]
+sa_om	rowItems	15	{"r":"1"}	[14]
+sa_om	rowItems	16	{"r":"1"}	[15]
+sa_om	rowItems	17	{}	[1]
+sa_om	rowItems	18	{"r":"1"}	[0]
+sa_om	rowItems	19	{"r":"1"}	[1]
+sa_om	rowItems	20	{"r":"1"}	[2]
+sa_om	rowItems	21	{"r":"1"}	[3]
+sa_om	rowItems	22	{"r":"1"}	[4]
+sa_om	rowItems	23	{"r":"1"}	[5]
+sa_om	rowItems	24	{"r":"1"}	[6]
+sa_om	rowItems	25	{"r":"1"}	[7]
+sa_om	rowItems	26	{"r":"1"}	[8]
+sa_om	rowItems	27	{"r":"1"}	[9]
+sa_om	rowItems	28	{"r":"1"}	[10]
+sa_om	rowItems	29	{"r":"1"}	[11]
+sa_om	rowItems	30	{"r":"1"}	[12]
+sa_om	rowItems	31	{"r":"1"}	[13]
+sa_om	rowItems	32	{"r":"1"}	[14]
+sa_om	rowItems	33	{"r":"1"}	[15]
+sa_om	rowItems	34	{"t":"grand"}	[0]
+sa_om	colItems	0	{}	[]
+sa_om	filters			''
+sa_months	cell	A3	s	'Row Labels'
+sa_months	cell	B3	s	'Sum of Amount'
+sa_months	cell	A4	s	'<2/29/2024'
+sa_months	cell	A5	s	'Jan'
+sa_months	cell	B5	n	65.0
+sa_months	cell	A6	s	'Feb'
+sa_months	cell	B6	n	3.0
+sa_months	cell	A7	s	'Mar'
+sa_months	cell	B7	n	22.0
+sa_months	cell	A8	s	'Apr'
+sa_months	cell	A9	s	'May'
+sa_months	cell	A10	s	'Jun'
+sa_months	cell	B10	n	7.0
+sa_months	cell	A11	s	'Jul'
+sa_months	cell	B11	n	-10.0
+sa_months	cell	A12	s	'Aug'
+sa_months	cell	A13	s	'Sep'
+sa_months	cell	B13	n	12.0
+sa_months	cell	A14	s	'Oct'
+sa_months	cell	B14	n	8.0
+sa_months	cell	A15	s	'Nov'
+sa_months	cell	B15	n	43.0
+sa_months	cell	A16	s	'Dec'
+sa_months	cell	B16	n	345.0
+sa_months	cell	A17	s	'>3/2/2027'
+sa_months	cell	A18	s	'Grand Total'
+sa_months	cell	B18	n	495.0
+sa_months	field	Cat	{}	[]
+sa_months	field	Name	{}	[]
+sa_months	field	Num	{}	[]
+sa_months	field	Date	{}	[('2024-02-29T00:00:00', {}), ('2025-06-15T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2026-01-01T00:00:00', {}), ('2026-07-04T00:00:00', {}), ('2026-09-30T00:00:00', {}), ('2026-10-01T00:00:00', {}), ('2026-11-15T00:00:00', {}), ('2026-11-30T00:00:00', {}), ('2026-12-05T00:00:00', {}), ('2026-12-06T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T00:00:00', {}), ('2026-12-09T15:30:00', {}), ('2026-12-09T23:59:00', {}), ('2026-12-10T00:00:00', {}), ('2026-12-12T00:00:00', {}), ('2026-12-13T00:00:00', {}), ('2027-01-04T00:00:00', {}), ('2027-03-01T00:00:00', {}), (None, {'t': 'default'})]
+sa_months	field	Amount	{}	[]
+sa_months	field	Qty	{}	[]
+sa_months	field	Months (Date)	{"axis":"axisRow"}	[('<2/29/2024', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>3/2/2027', {}), (None, {'t': 'default'})]
+sa_months	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_months	rowItems	0	{}	[0]
+sa_months	rowItems	1	{}	[1]
+sa_months	rowItems	2	{}	[2]
+sa_months	rowItems	3	{}	[3]
+sa_months	rowItems	4	{}	[4]
+sa_months	rowItems	5	{}	[5]
+sa_months	rowItems	6	{}	[6]
+sa_months	rowItems	7	{}	[7]
+sa_months	rowItems	8	{}	[8]
+sa_months	rowItems	9	{}	[9]
+sa_months	rowItems	10	{}	[10]
+sa_months	rowItems	11	{}	[11]
+sa_months	rowItems	12	{}	[12]
+sa_months	rowItems	13	{}	[13]
+sa_months	rowItems	14	{"t":"grand"}	[0]
+sa_months	colItems	0	{}	[]
+sa_months	filters			''
+sa_ranges	cell	A3	s	'Row Labels'
+sa_ranges	cell	B3	s	'Sum of Amount'
+sa_ranges	cell	A4	s	'<1'
+sa_ranges	cell	A5	s	'1-1'
+sa_ranges	cell	B5	n	50.0
+sa_ranges	cell	A6	s	'2-2'
+sa_ranges	cell	B6	n	40.0
+sa_ranges	cell	A7	s	'3-3'
+sa_ranges	cell	B7	n	30.0
+sa_ranges	cell	A8	s	'4-4'
+sa_ranges	cell	B8	n	30.0
+sa_ranges	cell	A9	s	'5-5'
+sa_ranges	cell	B9	n	20.0
+sa_ranges	cell	A10	s	'6-6'
+sa_ranges	cell	B10	n	10.0
+sa_ranges	cell	A11	s	'7-7'
+sa_ranges	cell	B11	n	70.0
+sa_ranges	cell	A12	s	'8-8'
+sa_ranges	cell	B12	n	15.0
+sa_ranges	cell	A13	s	'9-9'
+sa_ranges	cell	B13	n	25.0
+sa_ranges	cell	A14	s	'10-10'
+sa_ranges	cell	B14	n	60.0
+sa_ranges	cell	A15	s	'11-11'
+sa_ranges	cell	B15	n	5.0
+sa_ranges	cell	A16	s	'12-12'
+sa_ranges	cell	B16	n	35.0
+sa_ranges	cell	A17	s	'13-13'
+sa_ranges	cell	B17	n	-10.0
+sa_ranges	cell	A18	s	'14-14'
+sa_ranges	cell	B18	n	45.0
+sa_ranges	cell	A19	s	'15-15'
+sa_ranges	cell	B19	n	8.0
+sa_ranges	cell	A20	s	'16-16'
+sa_ranges	cell	B20	n	12.0
+sa_ranges	cell	A21	s	'17-17'
+sa_ranges	cell	B21	n	18.0
+sa_ranges	cell	A22	s	'18-18'
+sa_ranges	cell	B22	n	22.0
+sa_ranges	cell	A23	s	'19-20'
+sa_ranges	cell	B23	n	10.0
+sa_ranges	cell	A24	s	'>20'
+sa_ranges	cell	A25	s	'Grand Total'
+sa_ranges	cell	B25	n	495.0
+sa_ranges	field	Cat	{}	[]
+sa_ranges	field	Name	{}	[]
+sa_ranges	field	Num	{}	[]
+sa_ranges	field	Date	{}	[]
+sa_ranges	field	Amount	{}	[]
+sa_ranges	field	Qty	{"axis":"axisRow"}	[('<1', {}), ('1-1', {}), ('2-2', {}), ('3-3', {}), ('4-4', {}), ('5-5', {}), ('6-6', {}), ('7-7', {}), ('8-8', {}), ('9-9', {}), ('10-10', {}), ('11-11', {}), ('12-12', {}), ('13-13', {}), ('14-14', {}), ('15-15', {}), ('16-16', {}), ('17-17', {}), ('18-18', {}), ('19-20', {}), ('>20', {}), (None, {'t': 'default'})]
+sa_ranges	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sa_ranges	rowItems	0	{}	[0]
+sa_ranges	rowItems	1	{}	[1]
+sa_ranges	rowItems	2	{}	[2]
+sa_ranges	rowItems	3	{}	[3]
+sa_ranges	rowItems	4	{}	[4]
+sa_ranges	rowItems	5	{}	[5]
+sa_ranges	rowItems	6	{}	[6]
+sa_ranges	rowItems	7	{}	[7]
+sa_ranges	rowItems	8	{}	[8]
+sa_ranges	rowItems	9	{}	[9]
+sa_ranges	rowItems	10	{}	[10]
+sa_ranges	rowItems	11	{}	[11]
+sa_ranges	rowItems	12	{}	[12]
+sa_ranges	rowItems	13	{}	[13]
+sa_ranges	rowItems	14	{}	[14]
+sa_ranges	rowItems	15	{}	[15]
+sa_ranges	rowItems	16	{}	[16]
+sa_ranges	rowItems	17	{}	[17]
+sa_ranges	rowItems	18	{}	[18]
+sa_ranges	rowItems	19	{}	[19]
+sa_ranges	rowItems	20	{}	[20]
+sa_ranges	rowItems	21	{"t":"grand"}	[0]
+sa_ranges	colItems	0	{}	[]
+sa_ranges	filters			''
+sd_ranges	cell	A3	s	'Row Labels'
+sd_ranges	cell	B3	s	'Sum of Amount'
+sd_ranges	cell	A4	s	'9-9'
+sd_ranges	cell	B4	n	25.0
+sd_ranges	cell	A5	s	'8-8'
+sd_ranges	cell	B5	n	15.0
+sd_ranges	cell	A6	s	'7-7'
+sd_ranges	cell	B6	n	70.0
+sd_ranges	cell	A7	s	'6-6'
+sd_ranges	cell	B7	n	10.0
+sd_ranges	cell	A8	s	'5-5'
+sd_ranges	cell	B8	n	20.0
+sd_ranges	cell	A9	s	'4-4'
+sd_ranges	cell	B9	n	30.0
+sd_ranges	cell	A10	s	'3-3'
+sd_ranges	cell	B10	n	30.0
+sd_ranges	cell	A11	s	'2-2'
+sd_ranges	cell	B11	n	40.0
+sd_ranges	cell	A12	s	'19-20'
+sd_ranges	cell	B12	n	10.0
+sd_ranges	cell	A13	s	'18-18'
+sd_ranges	cell	B13	n	22.0
+sd_ranges	cell	A14	s	'17-17'
+sd_ranges	cell	B14	n	18.0
+sd_ranges	cell	A15	s	'16-16'
+sd_ranges	cell	B15	n	12.0
+sd_ranges	cell	A16	s	'15-15'
+sd_ranges	cell	B16	n	8.0
+sd_ranges	cell	A17	s	'14-14'
+sd_ranges	cell	B17	n	45.0
+sd_ranges	cell	A18	s	'13-13'
+sd_ranges	cell	B18	n	-10.0
+sd_ranges	cell	A19	s	'12-12'
+sd_ranges	cell	B19	n	35.0
+sd_ranges	cell	A20	s	'11-11'
+sd_ranges	cell	B20	n	5.0
+sd_ranges	cell	A21	s	'1-1'
+sd_ranges	cell	B21	n	50.0
+sd_ranges	cell	A22	s	'10-10'
+sd_ranges	cell	B22	n	60.0
+sd_ranges	cell	A23	s	'Grand Total'
+sd_ranges	cell	B23	n	495.0
+sd_ranges	field	Cat	{}	[]
+sd_ranges	field	Name	{}	[]
+sd_ranges	field	Num	{}	[]
+sd_ranges	field	Date	{}	[]
+sd_ranges	field	Amount	{}	[]
+sd_ranges	field	Qty	{"axis":"axisRow","sortType":"descending"}	[('9-9', {}), ('8-8', {}), ('7-7', {}), ('6-6', {}), ('5-5', {}), ('4-4', {}), ('3-3', {}), ('2-2', {}), ('19-20', {}), ('18-18', {}), ('17-17', {}), ('16-16', {}), ('15-15', {}), ('14-14', {}), ('13-13', {}), ('12-12', {}), ('11-11', {}), ('1-1', {}), ('10-10', {}), ('>20', {}), ('<1', {}), (None, {'t': 'default'})]
+sd_ranges	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sd_ranges	rowItems	0	{}	[0]
+sd_ranges	rowItems	1	{}	[1]
+sd_ranges	rowItems	2	{}	[2]
+sd_ranges	rowItems	3	{}	[3]
+sd_ranges	rowItems	4	{}	[4]
+sd_ranges	rowItems	5	{}	[5]
+sd_ranges	rowItems	6	{}	[6]
+sd_ranges	rowItems	7	{}	[7]
+sd_ranges	rowItems	8	{}	[8]
+sd_ranges	rowItems	9	{}	[9]
+sd_ranges	rowItems	10	{}	[10]
+sd_ranges	rowItems	11	{}	[11]
+sd_ranges	rowItems	12	{}	[12]
+sd_ranges	rowItems	13	{}	[13]
+sd_ranges	rowItems	14	{}	[14]
+sd_ranges	rowItems	15	{}	[15]
+sd_ranges	rowItems	16	{}	[16]
+sd_ranges	rowItems	17	{}	[17]
+sd_ranges	rowItems	18	{}	[18]
+sd_ranges	rowItems	19	{"t":"grand"}	[0]
+sd_ranges	colItems	0	{}	[]
+sd_ranges	filters			''
+sd_ranges_om	cell	A3	s	'Row Labels'
+sd_ranges_om	cell	B3	s	'Sum of Amount'
+sd_ranges_om	cell	A4	s	'9-9'
+sd_ranges_om	cell	B4	n	25.0
+sd_ranges_om	cell	A5	s	'8-8'
+sd_ranges_om	cell	B5	n	15.0
+sd_ranges_om	cell	A6	s	'7-7'
+sd_ranges_om	cell	B6	n	70.0
+sd_ranges_om	cell	A7	s	'6-6'
+sd_ranges_om	cell	B7	n	10.0
+sd_ranges_om	cell	A8	s	'5-5'
+sd_ranges_om	cell	B8	n	20.0
+sd_ranges_om	cell	A9	s	'4-4'
+sd_ranges_om	cell	B9	n	30.0
+sd_ranges_om	cell	A10	s	'3-3'
+sd_ranges_om	cell	B10	n	30.0
+sd_ranges_om	cell	A11	s	'2-2'
+sd_ranges_om	cell	B11	n	40.0
+sd_ranges_om	cell	A12	s	'19-20'
+sd_ranges_om	cell	B12	n	10.0
+sd_ranges_om	cell	A13	s	'18-18'
+sd_ranges_om	cell	B13	n	22.0
+sd_ranges_om	cell	A14	s	'17-17'
+sd_ranges_om	cell	B14	n	18.0
+sd_ranges_om	cell	A15	s	'16-16'
+sd_ranges_om	cell	B15	n	12.0
+sd_ranges_om	cell	A16	s	'15-15'
+sd_ranges_om	cell	B16	n	8.0
+sd_ranges_om	cell	A17	s	'14-14'
+sd_ranges_om	cell	B17	n	45.0
+sd_ranges_om	cell	A18	s	'13-13'
+sd_ranges_om	cell	B18	n	-10.0
+sd_ranges_om	cell	A19	s	'12-12'
+sd_ranges_om	cell	B19	n	35.0
+sd_ranges_om	cell	A20	s	'11-11'
+sd_ranges_om	cell	B20	n	5.0
+sd_ranges_om	cell	A21	s	'1-1'
+sd_ranges_om	cell	B21	n	50.0
+sd_ranges_om	cell	A22	s	'10-10'
+sd_ranges_om	cell	B22	n	60.0
+sd_ranges_om	cell	A23	s	'Grand Total'
+sd_ranges_om	cell	B23	n	495.0
+sd_ranges_om	field	Cat	{}	[]
+sd_ranges_om	field	Name	{}	[]
+sd_ranges_om	field	Num	{}	[]
+sd_ranges_om	field	Date	{}	[]
+sd_ranges_om	field	Amount	{}	[]
+sd_ranges_om	field	Qty	{"axis":"axisRow","sortType":"descending"}	[('9-9', {}), ('8-8', {}), ('7-7', {}), ('6-6', {}), ('5-5', {}), ('4-4', {}), ('3-3', {}), ('2-2', {}), ('19-20', {}), ('18-18', {}), ('17-17', {}), ('16-16', {}), ('15-15', {}), ('14-14', {}), ('13-13', {}), ('12-12', {}), ('11-11', {}), ('1-1', {}), ('10-10', {}), ('>20', {}), ('<1', {}), (None, {'t': 'default'})]
+sd_ranges_om	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sd_ranges_om	rowItems	0	{}	[0]
+sd_ranges_om	rowItems	1	{}	[1]
+sd_ranges_om	rowItems	2	{}	[2]
+sd_ranges_om	rowItems	3	{}	[3]
+sd_ranges_om	rowItems	4	{}	[4]
+sd_ranges_om	rowItems	5	{}	[5]
+sd_ranges_om	rowItems	6	{}	[6]
+sd_ranges_om	rowItems	7	{}	[7]
+sd_ranges_om	rowItems	8	{}	[8]
+sd_ranges_om	rowItems	9	{}	[9]
+sd_ranges_om	rowItems	10	{}	[10]
+sd_ranges_om	rowItems	11	{}	[11]
+sd_ranges_om	rowItems	12	{}	[12]
+sd_ranges_om	rowItems	13	{}	[13]
+sd_ranges_om	rowItems	14	{}	[14]
+sd_ranges_om	rowItems	15	{}	[15]
+sd_ranges_om	rowItems	16	{}	[16]
+sd_ranges_om	rowItems	17	{}	[17]
+sd_ranges_om	rowItems	18	{}	[18]
+sd_ranges_om	rowItems	19	{"t":"grand"}	[0]
+sd_ranges_om	colItems	0	{}	[]
+sd_ranges_om	filters			''
+sd_ranges_new	cell	A3	s	'Row Labels'
+sd_ranges_new	cell	B3	s	'Sum of Amount'
+sd_ranges_new	cell	A4	s	'9-9'
+sd_ranges_new	cell	B4	n	25.0
+sd_ranges_new	cell	A5	s	'8-8'
+sd_ranges_new	cell	B5	n	15.0
+sd_ranges_new	cell	A6	s	'7-7'
+sd_ranges_new	cell	B6	n	70.0
+sd_ranges_new	cell	A7	s	'6-6'
+sd_ranges_new	cell	B7	n	10.0
+sd_ranges_new	cell	A8	s	'5-5'
+sd_ranges_new	cell	B8	n	20.0
+sd_ranges_new	cell	A9	s	'4-4'
+sd_ranges_new	cell	B9	n	30.0
+sd_ranges_new	cell	A10	s	'34-35'
+sd_ranges_new	cell	B10	n	7.0
+sd_ranges_new	cell	A11	s	'3-3'
+sd_ranges_new	cell	B11	n	30.0
+sd_ranges_new	cell	A12	s	'2-2'
+sd_ranges_new	cell	B12	n	40.0
+sd_ranges_new	cell	A13	s	'18-18'
+sd_ranges_new	cell	B13	n	22.0
+sd_ranges_new	cell	A14	s	'17-17'
+sd_ranges_new	cell	B14	n	18.0
+sd_ranges_new	cell	A15	s	'16-16'
+sd_ranges_new	cell	B15	n	12.0
+sd_ranges_new	cell	A16	s	'15-15'
+sd_ranges_new	cell	B16	n	8.0
+sd_ranges_new	cell	A17	s	'14-14'
+sd_ranges_new	cell	B17	n	45.0
+sd_ranges_new	cell	A18	s	'13-13'
+sd_ranges_new	cell	B18	n	-10.0
+sd_ranges_new	cell	A19	s	'12-12'
+sd_ranges_new	cell	B19	n	35.0
+sd_ranges_new	cell	A20	s	'11-11'
+sd_ranges_new	cell	B20	n	5.0
+sd_ranges_new	cell	A21	s	'1-1'
+sd_ranges_new	cell	B21	n	50.0
+sd_ranges_new	cell	A22	s	'10-10'
+sd_ranges_new	cell	B22	n	60.0
+sd_ranges_new	cell	A23	s	'0-0'
+sd_ranges_new	cell	B23	n	3.0
+sd_ranges_new	cell	A24	s	'Grand Total'
+sd_ranges_new	cell	B24	n	495.0
+sd_ranges_new	field	Cat	{}	[]
+sd_ranges_new	field	Name	{}	[]
+sd_ranges_new	field	Num	{}	[]
+sd_ranges_new	field	Date	{}	[]
+sd_ranges_new	field	Amount	{}	[]
+sd_ranges_new	field	Qty	{"axis":"axisRow","sortType":"descending"}	[('9-9', {}), ('8-8', {}), ('7-7', {}), ('6-6', {}), ('5-5', {}), ('4-4', {}), ('34-35', {}), ('33-33', {}), ('3-3', {}), ('32-32', {}), ('31-31', {}), ('30-30', {}), ('29-29', {}), ('28-28', {}), ('27-27', {}), ('26-26', {}), ('25-25', {}), ('24-24', {}), ('23-23', {}), ('22-22', {}), ('2-2', {}), ('21-21', {}), ('20-20', {}), ('19-19', {}), ('18-18', {}), ('17-17', {}), ('16-16', {}), ('15-15', {}), ('14-14', {}), ('13-13', {}), ('12-12', {}), ('11-11', {}), ('1-1', {}), ('10-10', {}), ('0-0', {}), ('>35', {}), ('<0', {}), (None, {'t': 'default'})]
+sd_ranges_new	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sd_ranges_new	rowItems	0	{}	[0]
+sd_ranges_new	rowItems	1	{}	[1]
+sd_ranges_new	rowItems	2	{}	[2]
+sd_ranges_new	rowItems	3	{}	[3]
+sd_ranges_new	rowItems	4	{}	[4]
+sd_ranges_new	rowItems	5	{}	[5]
+sd_ranges_new	rowItems	6	{}	[6]
+sd_ranges_new	rowItems	7	{}	[8]
+sd_ranges_new	rowItems	8	{}	[20]
+sd_ranges_new	rowItems	9	{}	[24]
+sd_ranges_new	rowItems	10	{}	[25]
+sd_ranges_new	rowItems	11	{}	[26]
+sd_ranges_new	rowItems	12	{}	[27]
+sd_ranges_new	rowItems	13	{}	[28]
+sd_ranges_new	rowItems	14	{}	[29]
+sd_ranges_new	rowItems	15	{}	[30]
+sd_ranges_new	rowItems	16	{}	[31]
+sd_ranges_new	rowItems	17	{}	[32]
+sd_ranges_new	rowItems	18	{}	[33]
+sd_ranges_new	rowItems	19	{}	[34]
+sd_ranges_new	rowItems	20	{"t":"grand"}	[0]
+sd_ranges_new	colItems	0	{}	[]
+sd_ranges_new	filters			''
+sd_months	cell	A3	s	'Row Labels'
+sd_months	cell	B3	s	'Sum of Amount'
+sd_months	cell	A4	s	'Dec'
+sd_months	cell	B4	n	345.0
+sd_months	cell	A5	s	'Nov'
+sd_months	cell	B5	n	43.0
+sd_months	cell	A6	s	'Oct'
+sd_months	cell	B6	n	8.0
+sd_months	cell	A7	s	'Sep'
+sd_months	cell	B7	n	12.0
+sd_months	cell	A8	s	'Jul'
+sd_months	cell	B8	n	-10.0
+sd_months	cell	A9	s	'Jun'
+sd_months	cell	B9	n	7.0
+sd_months	cell	A10	s	'Mar'
+sd_months	cell	B10	n	22.0
+sd_months	cell	A11	s	'Feb'
+sd_months	cell	B11	n	3.0
+sd_months	cell	A12	s	'Jan'
+sd_months	cell	B12	n	65.0
+sd_months	cell	A13	s	'Grand Total'
+sd_months	cell	B13	n	495.0
+sd_months	field	Cat	{}	[]
+sd_months	field	Name	{}	[]
+sd_months	field	Num	{}	[]
+sd_months	field	Date	{}	[('2024-02-29T00:00:00', {}), ('2025-06-15T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2026-01-01T00:00:00', {}), ('2026-07-04T00:00:00', {}), ('2026-09-30T00:00:00', {}), ('2026-10-01T00:00:00', {}), ('2026-11-15T00:00:00', {}), ('2026-11-30T00:00:00', {}), ('2026-12-05T00:00:00', {}), ('2026-12-06T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T00:00:00', {}), ('2026-12-09T15:30:00', {}), ('2026-12-09T23:59:00', {}), ('2026-12-10T00:00:00', {}), ('2026-12-12T00:00:00', {}), ('2026-12-13T00:00:00', {}), ('2027-01-04T00:00:00', {}), ('2027-03-01T00:00:00', {}), (None, {'t': 'default'})]
+sd_months	field	Amount	{}	[]
+sd_months	field	Qty	{}	[]
+sd_months	field	Months (Date)	{"axis":"axisRow","sortType":"descending"}	[('>3/2/2027', {}), ('<2/29/2024', {}), ('Dec', {}), ('Nov', {}), ('Oct', {}), ('Sep', {}), ('Aug', {}), ('Jul', {}), ('Jun', {}), ('May', {}), ('Apr', {}), ('Mar', {}), ('Feb', {}), ('Jan', {}), (None, {'t': 'default'})]
+sd_months	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sd_months	rowItems	0	{}	[2]
+sd_months	rowItems	1	{}	[3]
+sd_months	rowItems	2	{}	[4]
+sd_months	rowItems	3	{}	[5]
+sd_months	rowItems	4	{}	[7]
+sd_months	rowItems	5	{}	[8]
+sd_months	rowItems	6	{}	[11]
+sd_months	rowItems	7	{}	[12]
+sd_months	rowItems	8	{}	[13]
+sd_months	rowItems	9	{"t":"grand"}	[0]
+sd_months	colItems	0	{}	[]
+sd_months	filters			''
+sd_months_om	cell	A3	s	'Row Labels'
+sd_months_om	cell	B3	s	'Sum of Amount'
+sd_months_om	cell	A4	s	'Dec'
+sd_months_om	cell	B4	n	345.0
+sd_months_om	cell	A5	s	'Nov'
+sd_months_om	cell	B5	n	43.0
+sd_months_om	cell	A6	s	'Oct'
+sd_months_om	cell	B6	n	8.0
+sd_months_om	cell	A7	s	'Sep'
+sd_months_om	cell	B7	n	12.0
+sd_months_om	cell	A8	s	'Jul'
+sd_months_om	cell	B8	n	-10.0
+sd_months_om	cell	A9	s	'Jun'
+sd_months_om	cell	B9	n	7.0
+sd_months_om	cell	A10	s	'Mar'
+sd_months_om	cell	B10	n	22.0
+sd_months_om	cell	A11	s	'Feb'
+sd_months_om	cell	B11	n	3.0
+sd_months_om	cell	A12	s	'Jan'
+sd_months_om	cell	B12	n	65.0
+sd_months_om	cell	A13	s	'Grand Total'
+sd_months_om	cell	B13	n	495.0
+sd_months_om	field	Cat	{}	[]
+sd_months_om	field	Name	{}	[]
+sd_months_om	field	Num	{}	[]
+sd_months_om	field	Date	{}	[('2024-02-29T00:00:00', {}), ('2025-06-15T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2026-01-01T00:00:00', {}), ('2026-07-04T00:00:00', {}), ('2026-09-30T00:00:00', {}), ('2026-10-01T00:00:00', {}), ('2026-11-15T00:00:00', {}), ('2026-11-30T00:00:00', {}), ('2026-12-05T00:00:00', {}), ('2026-12-06T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T00:00:00', {}), ('2026-12-09T15:30:00', {}), ('2026-12-09T23:59:00', {}), ('2026-12-10T00:00:00', {}), ('2026-12-12T00:00:00', {}), ('2026-12-13T00:00:00', {}), ('2027-01-04T00:00:00', {}), ('2027-03-01T00:00:00', {}), (None, {'t': 'default'})]
+sd_months_om	field	Amount	{}	[]
+sd_months_om	field	Qty	{}	[]
+sd_months_om	field	Months (Date)	{"axis":"axisRow","sortType":"descending"}	[('>3/2/2027', {}), ('<2/29/2024', {}), ('Dec', {}), ('Nov', {}), ('Oct', {}), ('Sep', {}), ('Aug', {}), ('Jul', {}), ('Jun', {}), ('May', {}), ('Apr', {}), ('Mar', {}), ('Feb', {}), ('Jan', {}), (None, {'t': 'default'})]
+sd_months_om	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+sd_months_om	rowItems	0	{}	[2]
+sd_months_om	rowItems	1	{}	[3]
+sd_months_om	rowItems	2	{}	[4]
+sd_months_om	rowItems	3	{}	[5]
+sd_months_om	rowItems	4	{}	[7]
+sd_months_om	rowItems	5	{}	[8]
+sd_months_om	rowItems	6	{}	[11]
+sd_months_om	rowItems	7	{}	[12]
+sd_months_om	rowItems	8	{}	[13]
+sd_months_om	rowItems	9	{"t":"grand"}	[0]
+sd_months_om	colItems	0	{}	[]
+sd_months_om	filters			''

@@ -833,8 +833,11 @@ _NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 _X14 = "{http://schemas.microsoft.com/office/spreadsheetml/2009/9/main}dataField"
 
 
-def rows(case: str, copy: Path) -> list[str]:
-    """Every cell of ``Pivot``; each pivot field's items and attributes; data fields; lines."""
+def rows(case: str, copy: Path, groups_first: bool = False) -> list[str]:
+    """Every cell of ``Pivot``; each pivot field's items and attributes; data fields; lines.
+
+    ``groups_first``: a field grouped in place names its items by its groups, not its values.
+    """
     out: list[str] = []
     with zipfile.ZipFile(copy) as z:
         strings = _strings(z)
@@ -854,7 +857,8 @@ def rows(case: str, copy: Path) -> list[str]:
         )
         cache = ET.fromstring(z.read(cache_part))
         shared = [  # a field grouped beside its base: its groups
-            [x.get("v") for x in f.iterfind("m:sharedItems/*", _NS)]
+            (groups_first and [x.get("v") for x in f.iterfind("m:fieldGroup/m:groupItems/*", _NS)])
+            or [x.get("v") for x in f.iterfind("m:sharedItems/*", _NS)]
             or [x.get("v") for x in f.iterfind("m:fieldGroup/m:groupItems/*", _NS)]
             for f in cache.iterfind(".//m:cacheField", _NS)
         ]
