@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "job_id": "xlrecalc-20261208-182816-pivot-options",
+  "job_id": "xlrecalc-20261208-192622-pivot-options",
   "package": "xlrecalc",
   "purpose": "probe pivot_options: each case refreshed",
   "requires": {
@@ -2075,6 +2075,996 @@
         {
           "op": "save_as",
           "name": "cc_count_run_region.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_last.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_last.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_mid.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_last_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_last_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_mid_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_mid_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_first_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_first_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_last_inner_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_last_inner_two.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_cols_first_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_cols_first_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_last_outer.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_last_outer.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "v_rows_mid_outer.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "v_rows_mid_outer.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "cv_cols_first_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "cv_cols_first_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "cv_cols_mid_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "cv_cols_mid_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "cv_rows_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "cv_rows_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "cv_rows_first_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "cv_rows_first_inner.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "cc_single_row_sub.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "cc_single_row_sub.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "c1_single_row_sub.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "c1_single_row_sub.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fx_plain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fx_plain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fx_functions.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fx_functions.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_plain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_plain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_functions.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_functions.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_sort_down.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_sort_down.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_sort_up.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_sort_up.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_sort_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_sort_region.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_sort_at_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_sort_at_year.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_of_total.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_of_total.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_of_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_of_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_index.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_index.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_of_parent_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_of_parent_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_of_region_1.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_of_region_1.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_diff_region_0.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_diff_region_0.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_pdiff_product_prev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_pdiff_product_prev.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_run_product.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_run_product.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_run_pct_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_run_pct_region.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_rank_product.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_rank_product.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "fe_parent_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "fe_parent_region.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "run_pct_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "run_pct_year.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_row_pct.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_row_pct.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_rank_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_rank_region.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_diff_prev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_diff_prev.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "ct_plain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "ct_plain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "ct_functions.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "ct_functions.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "ctc_plain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "ctc_plain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_pct_prev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_pct_prev.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_pdiff_next.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_pdiff_next.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_diff_fixed.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_diff_fixed.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "sort_by_diff_other_prev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "sort_by_diff_other_prev.saved.xlsx",
           "format": "xlsx"
         },
         {

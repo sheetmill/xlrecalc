@@ -61,11 +61,17 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
-  group the items are ordered by the data field's value there, at ``sort_at``'s items of the
-  other axis or over all of them, as Excel sorts: the quicksort of Kernighan and Ritchie's C book
-  (the middle item swapped to the front as the pivot, the items less than it, or descending not
-  less than it, moved before it), an empty value as 0. The items keep their order; only the
-  lines move. A total adds the values below it in item order all the same.
+  group the items are ordered by the data field's value there (its value before it is shown as
+  another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the
+  quicksort of Kernighan and Ritchie's C book (the middle item swapped to the front as the
+  pivot, the items less than it, or descending not less than it, moved before it), an empty
+  value as 0, an error past every number (last, both ways). The items keep their order; only the
+  lines move. A total adds the values below it in item order all the same. A data field shown
+  relative to a previous or next item sorts nothing: Excel drops the sort.
+- **The values field** (``values_axis``, ``values_position``; capture ``pivot_options``). With
+  two data fields or more, Σ Values is a field of its own on the rows or the columns (by default
+  last on the columns); ``compute``'s lines leave it out, the caller repeats them per data
+  field. A row field with Σ Values after it on the rows has its subtotals below its group.
 - **Subtotals by function** (``Field.subtotals``; capture ``pivot_options``). One function takes
   the automatic subtotal's place; two or more are lines below the group, one per function in
   the order sum, count, average, max, min, product, count_numbers, stdev, stdevp, var, varp, the
@@ -73,39 +79,49 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   data field's own function (a count's ``sum`` line adds the amounts); a total above adds the
   group's children, and the grand totals keep the data fields' functions. The innermost field's
   subtotals by function are lines after every group, per item and function, over all its
-  records, their outer members :data:`ALL_ITEMS`; it has none where the values field follows it
-  (two data fields or more: the last column field). With two data fields or more such lines of
-  the innermost row field raise ``UnsupportedError``: the values field may follow it there (the
-  values on the rows), which ``compute`` is not told. Variance is (Σx² - (Σx)²/n)/(n - 1), the
+  records, their outer members :data:`ALL_ITEMS`; there are none where Σ Values is last on that
+  field's axis, nor for a field alone on its axis. Variance is (Σx² - (Σx)²/n)/(n - 1), the
   population's (nΣx² - (Σx)²)/n².
+- **Product, count_numbers, stdev, stdevp, var, varp** as a data field's function (capture
+  ``pivot_options``): of the records' numbers, a value and a total alike; records all blank give
+  an empty cell; an error among the records gives the first one, but ``count_numbers`` counts
+  past errors in a cell (a cell of one error is 0) and gives the first error in a total; stdev
+  and var of fewer than two numbers ``#DIV/0!``.
+- **A parent row's grand total** (capture ``pivot_options``). Where a data field is not a count,
+  a parent row's cell in the grand total column, and the grand total's, leaves out the records
+  of its leaf rows holding no number and no error (text, logicals and blanks only); with none
+  left, every data field's cell there is empty.
 - **Shown values** (``DataField.show_as``; capture ``pivot_options``; the names are those of
   Excel's Show Values As menu). The values of the lines above, then shown, an empty line staying
   empty. ``percent_of_grand_total``, ``percent_of_row_total`` and ``percent_of_column_total``:
   over the grand total, the row's or the column's, an empty value as 0, a total of 0
-  ``#DIV/0!``; ``index``: value * grand total / row total / column total, left to right.
-  ``percent_of_parent_row_total`` and ``percent_of_parent_column_total``: over the line one level
-  up (the grand total over itself); ``percent_of_parent_total``: over the base field's line
-  holding it; a parent of 0 or empty gives an empty cell. Relative to the base field's items,
+  ``#DIV/0!``; ``index``: value * grand total / row total / column total, left to right; an
+  error among them is that error. ``percent_of_parent_row_total`` and
+  ``percent_of_parent_column_total``: over the line one level up (the grand total over itself);
+  ``percent_of_parent_total``: over the base field's line holding it; a parent of 0 or empty, or
+  an error, the value's or the parent's, gives an empty cell. Relative to the base field's items,
   lines without the base field empty: ``difference_from``, ``percent_of`` and
   ``percent_difference_from`` compare with the line holding the base item in its place (a
   position, or the previous or next item having such a line, the item itself at the ends); none
   such: ``#N/A``; on the base item's own line, empty (``percent_of``: 1, or ``#DIV/0!`` for 0);
-  ``difference_from`` takes an empty value as 0; ``percent_of`` and ``percent_difference_from``
-  give ``#NULL!`` for an empty value, an empty cell for an empty base, ``#DIV/0!`` for a base of
-  0. ``running_total_in`` adds the values over the base field's items up to the line's own, in
-  display order; ``percent_running_total_in`` is that over the last item's (0: an empty cell,
-  ``PivotResult.unverified``). ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the
-  dense rank among the base field's items' values, an empty value unranked. Shown relative to a
-  column field with subtotals beside two data fields or more, Excel's subtotal columns mix the
-  data fields: ``compute`` refuses it.
+  ``difference_from`` takes an empty value as 0 and gives an error, the value's first;
+  ``percent_of`` and ``percent_difference_from`` give ``#NULL!`` for an empty value, then the
+  value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a base
+  of 0. ``running_total_in`` adds the values over the base field's items up to the line's own,
+  in display order, an error among them the first; ``percent_running_total_in`` is that over the
+  last item's, its own error on every line, a total of 0 ``#DIV/0!`` (0 over 0 an empty cell).
+  ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the dense rank among the base
+  field's items' values, an empty value or an error unranked. Shown relative to a column field
+  with subtotals beside two data fields or more, Excel's subtotal columns mix the data fields:
+  ``compute`` refuses it.
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms).
 
 A calculated field, a hand-made group, another function or the shape above raises
 ``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
-the definition. Errors among the records of a sort by values or of a value shown as another are
-not captured.
+the definition. The names of the file's functions and forms are in :data:`FILE_SHOW_AS`,
+:data:`FILE_SUBTOTALS` and :data:`FILE_DATA_FUNCTIONS`.
 """
 
 from __future__ import annotations
@@ -114,6 +130,7 @@ import datetime as dt
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Literal
 
 from xlrecalc import _pivot_groups as _grouping
@@ -126,6 +143,9 @@ if TYPE_CHECKING:
 
 __all__ = [
     "ALL_ITEMS",
+    "FILE_DATA_FUNCTIONS",
+    "FILE_SHOW_AS",
+    "FILE_SUBTOTALS",
     "DataField",
     "Field",
     "GroupResult",
@@ -194,11 +214,10 @@ class Field:
 
     Attributes:
         subtotals: ``True``: its automatic subtotals (``defaultSubtotal``), by each data field's
-            own function; ``False``: none; or its subtotals by function, the file's names
-            as Excel's Value Field Settings name them (``"sum"``, ``"count"``, ``"average"``,
-            ``"max"``, ``"min"``, ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``,
-            ``"var"``, ``"varp"``; the file's ``sumSubtotal``, ``countASubtotal``,
-            ``countSubtotal`` and the like).
+            own function; ``False``: none; or its subtotals by function, as Excel's Value Field
+            Settings name them (``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
+            ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"``,
+            ``"varp"``; the file's ``sumSubtotal`` and the like, :data:`FILE_SUBTOTALS`).
         subtotal_top: A row field's subtotals are at the top of its groups (``subtotalTop``), in
             compact or outline form.
         form: ``"compact"``, ``"outline"`` or ``"tabular"`` (Excel's layout names): in tabular
@@ -262,11 +281,37 @@ ShowAs = Literal[
     "percent_of_parent_total", "difference_from", "percent_difference_from", "running_total_in",
     "percent_running_total_in", "rank_smallest_to_largest", "rank_largest_to_smallest", "index",
 ]  # fmt: skip
-"""How a data field shows its values, as Excel's Show Values As menu names them (the file's
-``showDataAs`` and ``pivotShowAs``: ``percentOfTotal``, ``percentOfCol``, ``percentOfRow``,
-``percent``, ``percentOfParentRow``, ``percentOfParentCol``, ``percentOfParent``,
-``difference``, ``percentDiff``, ``runTotal``, ``percentOfRunningTotal``, ``rankAscending``,
-``rankDescending``, ``index``, in that order)."""
+"""How a data field shows its values, as Excel's Show Values As menu names them
+(:data:`FILE_SHOW_AS` for the file's names)."""
+
+
+FILE_SHOW_AS: Mapping[str, ShowAs] = MappingProxyType({
+    "normal": "no_calculation", "percentOfTotal": "percent_of_grand_total",
+    "percentOfCol": "percent_of_column_total", "percentOfRow": "percent_of_row_total",
+    "percent": "percent_of", "percentOfParentRow": "percent_of_parent_row_total",
+    "percentOfParentCol": "percent_of_parent_column_total",
+    "percentOfParent": "percent_of_parent_total", "difference": "difference_from",
+    "percentDiff": "percent_difference_from", "runTotal": "running_total_in",
+    "percentOfRunningTotal": "percent_running_total_in",
+    "rankAscending": "rank_smallest_to_largest", "rankDescending": "rank_largest_to_smallest",
+    "index": "index",
+})  # fmt: skip
+"""The file's ``showDataAs`` and ``x14:dataField@pivotShowAs`` names to :data:`ShowAs`'s."""
+
+FILE_SUBTOTALS: Mapping[str, str] = MappingProxyType({
+    "sum": "sum", "countA": "count", "avg": "average", "max": "max", "min": "min",
+    "product": "product", "count": "count_numbers", "stdDev": "stdev", "stdDevP": "stdevp",
+    "var": "var", "varP": "varp",
+})  # fmt: skip
+"""The file's subtotal functions (``<item t>``, ``sumSubtotal`` and the like) to the names of
+:attr:`Field.subtotals` and :attr:`Line.function`. ``count`` there is ``count_numbers`` here."""
+
+FILE_DATA_FUNCTIONS: Mapping[str, str] = MappingProxyType({
+    "sum": "sum", "count": "count", "average": "average", "max": "max", "min": "min",
+    "product": "product", "countNums": "count_numbers", "stdDev": "stdev", "stdDevp": "stdevp",
+    "var": "var", "varp": "varp",
+})  # fmt: skip
+"""The file's data-field functions (``dataField@subtotal``) to :attr:`DataField.function`'s."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -275,9 +320,9 @@ class DataField:
 
     Attributes:
         field: The source column.
-        function: ``"sum"``, ``"count"``, ``"average"``, ``"max"`` or ``"min"`` (the other
-            functions of :attr:`Field.subtotals` raise ``UnsupportedError``: not captured as
-            a data field's).
+        function: ``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
+            ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"`` or
+            ``"varp"``, as Excel's Value Field Settings name them.
         show_as: How its values are shown (:data:`ShowAs`; module docstring, "Shown values").
         base_field: The field ``show_as`` refers to (``baseField``), where it needs one.
         base_item: The item it refers to: its position in the base field's items, or
@@ -352,6 +397,8 @@ def compute(
     row_grand_totals: bool = True,
     column_grand_totals: bool = True,
     regional_settings: xlformat.RegionalSettings | None = None,
+    values_axis: Literal["rows", "columns"] = "columns",
+    values_position: int | None = None,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -361,8 +408,7 @@ def compute(
         rows: The row fields, outermost first.
         columns: The column fields, outermost first.
         values: The data fields in their order: :class:`DataField`, or ``(field, function)``
-            for one shown as it is, the function ``"sum"``, ``"count"``, ``"average"``,
-            ``"max"`` or ``"min"``.
+            for one shown as it is (functions: :attr:`DataField.function`).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
             come in first-seen order. A grouped base field's own items may be given too.
@@ -382,14 +428,18 @@ def compute(
             there are column fields.
         regional_settings: The settings whose short date a date group's text shows (``<``,
             ``>``, day steps); ``None`` for the platform's en-US preset.
+        values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
+            ``"columns"`` (``dataOnRows``).
+        values_position: Its position among that axis's fields (``dataPosition``); ``None``:
+            last.
 
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
             field on no axis, or to a column field with subtotals beside two data fields or
-            more; a sort by values over an error; subtotals by function of the innermost row
-            field beside two data fields or more, or of a field alone on its axis.
+            more.
         ValueError: A field the source lacks, columns of different lengths, an unknown
-            ``order``, ``show_as`` or subtotal function, a build given ``items`` or
+            ``order``, ``show_as``, subtotal function or ``values_axis``, a
+            ``values_position`` past its axis's fields, a build given ``items`` or
             ``shared_items``, or a value shown relative to an item with no base item.
     """
     from xlrecalc._evaluate import UnsupportedError
@@ -416,10 +466,17 @@ def compute(
     if order == "build" and (items or shared_items):
         raise ValueError("a build takes neither items nor shared_items")
     for each in data:
-        if each.function not in _FUNCTIONS:
+        if each.function not in _FUNCTIONS | _MORE:
             raise UnsupportedError(f"a pivot's data field summarized by {each.function}")
     _check_shown(data, rows, columns, settings)
-    _check_inner(data, rows, columns, settings)
+    on = values_axis
+    if on not in ("rows", "columns"):
+        raise ValueError(f"values_axis is 'rows' or 'columns', not {on!r}")
+    along = rows if on == "rows" else columns
+    at = len(along) if values_position is None else values_position
+    if not 0 <= at <= len(along):
+        raise ValueError(f"no position {at} among the {len(along)} {on} fields")
+    shown_twice = len(data) > 1
     records = n or 0
     new_items: dict[str, tuple[Item, ...]] = {}
     new_shared: dict[str, tuple[Value, ...]] = {}
@@ -472,6 +529,8 @@ def compute(
         if field.sort_by is None or field.sort == "manual":
             return shown
         by = data[field.sort_by]
+        if by.base_item in ("previous", "next"):
+            return shown  # shown relative to a previous or next item: Excel drops the sort
         scope = set(keep)
         for other, k in (field.sort_at or {}).items():
             scope &= {i for i in keep if positions[other][i] == k}
@@ -479,25 +538,35 @@ def compute(
         for k in shown:
             subset = [i for i in by_item[k] if i in scope]
             key = _cell(source[by.field], subset, by.function, date1904) if subset else None
-            if isinstance(key, ErrorValue | str | bool | dt.datetime):
-                raise UnsupportedError(f"a sort by values over {key!r}")
             keys[k] = key
         return _sorted_by_values(shown, keys, field.sort == "descending")
 
+    def last(axis: str, fields: Sequence[str]) -> bool:
+        """The values field follows the axis's innermost field."""
+        return shown_twice and on == axis and at == len(fields)
+
     row_axis = _axis(
         rows, settings, positions, new_items, keep, rows=True, grand=row_grand_totals,
-        arrange=arrange,
+        arrange=arrange, inner=not last("rows", rows),
+        below=at if shown_twice and on == "rows" else 0,
     )  # fmt: skip
     col_axis = _axis(
         columns, settings, positions, new_items, keep, rows=False, grand=column_grand_totals,
-        arrange=arrange, inner=len(data) < 2,
+        arrange=arrange, inner=not last("columns", columns),
     )  # fmt: skip
     has_sum = any(d.function == "sum" for d in data)
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
+    numeric = any(d.function != "count" for d in data)
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         column = source[name]
+        # A parent row's total in the grand total column leaves out its leaf rows holding no
+        # number and no error, where a data field is not a count (capture pivot_options).
+        counted: set[tuple[int, ...]] = set()
+        for i in range(records):
+            if isinstance(column[i], ErrorValue) or _number(column[i], date1904) is not None:
+                counted.add(tuple(positions[f][i] for f in rows))
         cache: dict[tuple[int, int], Value] = {}
 
         def value(
@@ -507,6 +576,7 @@ def compute(
             column: Sequence[Value] = column,
             function: str = function,
             cache: dict[tuple[int, int], Value] = cache,
+            counted: set[tuple[int, ...]] = counted,
         ) -> Value:
             got = cache.get((r, c), _UNSET)
             if got is not _UNSET:
@@ -515,6 +585,15 @@ def compute(
                 result: Value = None
             else:
                 subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+                if (
+                    numeric
+                    and columns
+                    and col_axis.lines[c].kind == "grand"
+                    and rows
+                    and (not row_axis.leaf(r) or row_axis.lines[r].kind == "grand")
+                ):
+                    subset = [i for i in subset
+                              if tuple(positions[f][i] for f in rows) in counted]  # fmt: skip
                 by = row_axis.lines[r].function or col_axis.lines[c].function
                 if not subset:
                     result = None
@@ -522,6 +601,14 @@ def compute(
                     result = _by_function(column, subset, by, date1904)
                     if row_axis.lines[r].function and col_axis.lines[c].function:
                         unverified.add((r, c, d))
+                elif function == "count_numbers" and (
+                    (row_axis.leaf(r) and col_axis.leaf(c)) or _first_error(column, subset) is None
+                ):  # a cell skips errors; a total gives the first
+                    blank = all(column[i] is None for i in subset)
+                    numbers = [i for i in subset if _number(column[i], date1904) is not None]
+                    result = None if blank else float(len(numbers))
+                elif function in _MORE:
+                    result = _by_function(column, subset, function, date1904)
                 elif (row_axis.leaf(r) and col_axis.leaf(c)) or function not in ("sum", "count"):
                     result = _cell(column, subset, function, date1904)
                 else:
@@ -569,6 +656,7 @@ def compute(
 
 _UNSET = object()
 _FUNCTIONS = frozenset({"sum", "count", "average", "max", "min"})
+_MORE = frozenset({"product", "count_numbers", "stdev", "stdevp", "var", "varp"})
 _RANK = {"number": 0, "text": 1, "bool": 2, "error": 3, "date": 4, "blank": 5}
 
 
@@ -725,6 +813,7 @@ def _axis(
     grand: bool,
     arrange: Any = None,
     inner: bool = True,
+    below: int = 0,
 ) -> _Axis:
     """An axis's lines (module docstring).
 
@@ -789,6 +878,7 @@ def _axis(
             default = functions == (None,)
             single = len(functions) == 1
             top = rows and single and field.subtotal_top and field.form != "tabular"
+            top = top and level >= below  # the values field after it: its totals below
             own = rows and field.form != "tabular"  # the parent's own line
             at = None
             if own:
@@ -849,16 +939,19 @@ def _axis(
     )
 
 
-def _sorted_by_values(
-    shown: list[int], keys: Mapping[int, float | None], descending: bool
-) -> list[int]:
+def _sorted_by_values(shown: list[int], keys: Mapping[int, Value], descending: bool) -> list[int]:
     """Items ordered by their values as Excel sorts them (capture ``pivot_options``).
 
     The quicksort of Kernighan and Ritchie's C book: the middle item swapped to the front as the
     pivot, the items less than it (descending: not less than it) moved before it, each side
-    sorted the same way. An empty value counts as 0.
+    sorted the same way. An empty value counts as 0, an error as past every number (last, both
+    ways).
     """
-    key = {k: 0.0 if v is None else v for k, v in keys.items()}
+    last = -math.inf if descending else math.inf
+    key = {
+        k: 0.0 if v is None else last if isinstance(v, ErrorValue) else float(v)  # type: ignore[arg-type]
+        for k, v in keys.items()
+    }
     a = list(shown)
     ranges = [(0, len(a) - 1)]
     while ranges:
@@ -883,12 +976,14 @@ def _by_function(
     """A subtotal by function: the function over the data field's source values (not its own)."""
     if function == "count":
         return _count(column, subset)
-    numbers = [x for i in subset if (x := _number(column[i], date1904)) is not None]
-    if function == "count_numbers":
-        return float(len(numbers))
     error = _first_error(column, subset)
     if error is not None:
         return error
+    if all(column[i] is None for i in subset):
+        return None
+    numbers = [x for i in subset if (x := _number(column[i], date1904)) is not None]
+    if function == "count_numbers":
+        return float(len(numbers))
     if function in ("sum", "average", "max", "min"):
         return _cell(column, subset, function, date1904)
     if function == "product":
@@ -942,27 +1037,6 @@ def _check_shown(
         ):  # Excel mixes the data fields in such a field's subtotal columns
             raise UnsupportedError(
                 f"{d.show_as} by a column field with subtotals beside two data fields"
-            )
-
-
-def _check_inner(
-    data: Sequence[DataField], rows: Sequence[str], columns: Sequence[str],
-    settings: Mapping[str, Field],
-) -> None:  # fmt: skip
-    """The innermost fields' subtotals by function where their lines are not captured.
-
-    Beside two data fields the values field may follow the innermost row field (the values on
-    the rows), which ``compute`` is not told; an axis of one field has not been captured.
-    """
-    from xlrecalc._evaluate import UnsupportedError
-
-    for axis, many in ((rows, len(data) > 1), (columns, False)):
-        if not axis or _functions(settings.get(axis[-1], _DEFAULT)) in ((), (None,)):
-            continue
-        if (many or len(axis) == 1) and not (axis is columns and len(data) > 1):
-            raise UnsupportedError(
-                f"subtotals by function of the innermost field {axis[-1]!r} beside "
-                + ("two data fields or more" if many else "no other field on its axis")
             )
 
 
@@ -1032,10 +1106,8 @@ def _parent(axis: _Axis, k: int) -> int | None:
 
 
 def _of_parent(v: Value, parent: Value) -> Value:
-    if isinstance(v, ErrorValue):
-        return v
-    if isinstance(parent, ErrorValue):
-        return parent
+    if isinstance(v, ErrorValue) or isinstance(parent, ErrorValue):
+        return None  # an error, the value's or the parent's: an empty cell
     if not isinstance(parent, float) or parent == 0:
         return None
     return (v if isinstance(v, float) else 0.0) / parent
@@ -1060,9 +1132,11 @@ def _based(
     level = (rows if on_rows else columns).index(spec.base_field)
     line = axis.lines[x]
     m = line.members
+    v = raw[(r, c)]
+    if isinstance(v, ErrorValue) and spec.show_as == "percent_running_total_in":
+        return v  # on every line, the base field's or not
     if line.kind == "grand" or len(m) <= level or m[level] < 0:
         return None
-    v = raw[(r, c)]
 
     def at(j: int) -> int | None:
         key = (*m[:level], j, *m[level + 1 :])
@@ -1088,7 +1162,7 @@ def _based(
         lines = [k for j in order if (k := at(j)) is not None]
         if form.startswith("rank_"):
             if not isinstance(v, float):
-                return v
+                return None  # empty or an error: unranked
             seen = {value(k) for k in lines}
             numbers = {y for y in seen if isinstance(y, float)}
             higher = [
@@ -1104,9 +1178,8 @@ def _based(
             return running
         if isinstance(total, ErrorValue):
             return total
-        if total == 0:
-            unverified.add((r, c, d))
-            return None
+        if total == 0:  # 0 over 0 empty, else #DIV/0!
+            return None if v is None or v == 0 else ErrorValue.DIV0
         return running / total  # type: ignore[operator]
     base = spec.base_item
     if base == "previous" or base == "next":  # among the items that have such a line
@@ -1126,15 +1199,17 @@ def _based(
     if other is None:
         return ErrorValue.NA
     b = value(other)
-    if isinstance(v, ErrorValue):
-        return v
-    if isinstance(b, ErrorValue):
-        return b
     if form == "difference_from":
+        if isinstance(v, ErrorValue):
+            return v
+        if isinstance(b, ErrorValue):
+            return b
         return (v if isinstance(v, float) else 0.0) - (b if isinstance(b, float) else 0.0)
     if v is None:
         return ErrorValue.NULL
-    if b is None:
+    if isinstance(v, ErrorValue):
+        return v
+    if b is None or isinstance(b, ErrorValue):
         return None
     if not isinstance(v, float) or not isinstance(b, float):
         raise AssertionError((v, b))  # a pivot's values are numbers, errors or empty

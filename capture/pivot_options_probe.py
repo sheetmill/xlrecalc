@@ -1,29 +1,34 @@
 """Values shown as, subtotals by function and sorts by value: pivot tables refreshed under each.
 
-    uv run python -m capture.pivot_options_probe bases JOB_ID OUT_DIR       # Windows: the bases
+    uv run python -m capture.pivot_options_probe bases JOB_ID OUT_DIR [BASE...]  # Windows: bases
     uv run python -m capture.pivot_options_probe templates RESULT_DIR       # its copies, stripped
-    uv run python -m capture.pivot_options_probe job JOB_ID OUT_DIR         # Windows: each case
+    uv run python -m capture.pivot_options_probe job JOB_ID OUT_DIR [CASE...]  # Windows: cases
     uv run python -m capture.pivot_options_probe read JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_options_probe mac                        # drives Excel for Mac
 
 The source (``Data!A1:D16``, ``RECORDS``) holds Region, Product, Year and Amount: three regions,
 four products, two years; a combination no record has (North and D), rows whose amounts add to 0
 (East and D; North and C), equal amounts (20 three times), a negative and two amounts with a
-fraction; ``TIES`` holds records whose sums tie. Excel for Windows builds five pivot tables, each
-the only one of its workbook (``PT`` at ``Pivot!A3``), through the job format's ``pivot_table``
-operation (the ``bases`` job): ``rc``, rows Region and Product, columns Year, values Sum and
-Count of Amount; ``cc``, rows Product, columns Region and Year, values Count and Sum of Amount;
-``r1`` and ``c1``, the same axes with Sum of Amount alone; ``tie``, as ``rc`` over ``TIES``. Its
-copies, stripped (``capture/strip.py``), are the templates in
+fraction; ``TIES`` holds records whose sums tie, ``MIXED`` text, logicals and blanks among the
+amounts, ``ERRORS`` two errors, ``TEXTS`` text beside blanks and numbers. Excel for Windows builds
+nine pivot tables, each the only one of its workbook (``PT`` at ``Pivot!A3``), through the job
+format's ``pivot_table`` operation (the ``bases`` job, optionally of some bases only): ``rc``,
+rows Region and Product, columns Year, values Sum and Count of Amount; ``cc``, rows Product,
+columns Region and Year, values Count and Sum of Amount; ``r1`` and ``c1``, the same axes with
+Sum of Amount alone; ``tie``, as ``rc`` over ``TIES``; ``fx``, ``fe`` and ``ct``, as ``rc`` with
+six data fields (``SIX``) over ``MIXED``, ``ERRORS`` and ``TEXTS``; ``ctc``, as ``rc`` with Count
+of Amount alone over ``TEXTS``. Its copies, stripped (``capture/strip.py``), are the templates in
 ``tests/captures/pivot_option_templates/``.
 
 Each case of ``CASES`` is a template with its pivot table's definition changed in file form
 (``patch``): a data field shown as another value (``showDataAs``, ``baseField``, ``baseItem``;
 the forms Excel 2010 added as an ``x14:dataField`` extension's ``pivotShowAs``), a field's
 subtotals by one function or several (``defaultSubtotal="0"``, ``sumSubtotal="1"`` and the like,
-one ``<item t="sum"/>`` each), a field's subtotals below its groups (``subtotalTop="0"``), or a
-field sorted by a data field's values (``sortType`` and ``autoSortScope``, optionally at one item
-of a column field). Excel opens each case, refreshes its pivot table (Windows: the job format's
+one ``<item t="sum"/>`` each), a field's subtotals below its groups (``subtotalTop="0"``), a
+data field's function (``subtotal``), the values field moved among the row or column fields
+(``dataOnRows``, ``dataPosition``, the row and column items one line each until the refresh), or
+a field sorted by a data field's values (``sortType`` and ``autoSortScope``, optionally at one
+item of a column field). Excel opens each case, refreshes its pivot table (Windows: the job format's
 ``refresh_pivot``, a field of its version after the one ``capture/job.py`` cites; Mac:
 ``capture/pivot_refresh_only.applescript``) and saves a copy, from which ``rows`` reads every
 cell of ``Pivot``, each pivot field's items and changed attributes, the data fields, and the row
@@ -42,7 +47,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -83,14 +88,62 @@ TIES = [
 """Records whose sums tie: six products of East alike, West's in two groups of three, and
 East's total equal to North's."""
 SUM, COUNT = {"field": "Amount", "function": "sum"}, {"field": "Amount", "function": "count"}
+SIX = [{"field": "Amount", "function": f} for f in ("sum", "count", "average", "max", "min", "sum")]
+"""Six data fields of Amount, the job format's functions; a case may change one's function."""
+MIXED: list[tuple[str, str, int, object]] = [
+    ("East", "A", 2023, 3.0),
+    ("East", "A", 2024, "x"),
+    ("East", "B", 2023, None),
+    ("East", "B", 2024, 2.0),
+    ("East", "C", 2023, True),
+    ("East", "C", 2024, -4.0),
+    ("North", "A", 2023, 5.0),
+    ("North", "A", 2024, 5.0),
+    ("North", "B", 2023, "t"),
+    ("North", "B", 2024, None),
+    ("West", "A", 2023, 2.5),
+    ("West", "B", 2023, 1.5),
+    ("West", "B", 2024, -1.0),
+    ("West", "C", 2024, 0.0),
+    ("West", "C", 2023, 7.0),
+]
+"""Amounts with text, blanks and a logical among the numbers: groups of one number, of none."""
+ERRORS: list[tuple[str, str, int, object]] = [
+    (r, p, y, {2: "=NA()", 9: "=1/0"}.get(k, a)) for k, (r, p, y, a) in enumerate(RECORDS)
+]
+"""``RECORDS`` with ``#N/A`` (East, B, 2023) and ``#DIV/0!`` (West, C, 2023) as amounts."""
 BASES: dict[str, dict[str, object]] = {
     "rc": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM, COUNT]},
     "cc": {"rows": ["Product"], "columns": ["Region", "Year"], "values": [COUNT, SUM]},
     "r1": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM]},
     "c1": {"rows": ["Product"], "columns": ["Region", "Year"], "values": [SUM]},
     "tie": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM, COUNT]},
+    "fx": {"rows": ["Region", "Product"], "columns": ["Year"], "values": SIX},
+    "fe": {"rows": ["Region", "Product"], "columns": ["Year"], "values": SIX},
+    "ct": {"rows": ["Region", "Product"], "columns": ["Year"], "values": SIX},
+    "ctc": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [COUNT]},
 }
-"""Each base's pivot table; ``tie`` is built over ``TIES``, the others over ``RECORDS``."""
+"""Each base's pivot table, over ``SOURCES[base]``, else ``RECORDS``."""
+TEXTS: list[tuple[str, str, int, object]] = [
+    ("East", "A", 2023, "t"),
+    ("East", "A", 2024, None),
+    ("East", "B", 2023, "u"),
+    ("East", "B", 2024, "v"),
+    ("East", "C", 2023, "w"),
+    ("East", "C", 2024, 1.0),
+    ("North", "A", 2023, "y"),
+    ("North", "B", 2023, None),
+    ("North", "B", 2024, None),
+    ("North", "C", 2023, True),
+    ("North", "C", 2024, None),
+    ("West", "A", 2023, 2.0),
+    ("West", "A", 2024, None),
+    ("West", "B", 2023, "z"),
+    ("West", "B", 2024, 3.0),
+]
+"""Amounts for counting: text beside a blank, text alone, two texts, text beside a number, a
+logical beside a blank, blanks alone."""
+SOURCES = {"tie": TIES, "fx": MIXED, "fe": ERRORS, "ct": TEXTS, "ctc": TEXTS}
 PREV, NEXT = 1048828, 1048829
 """``baseItem``'s previous and next item."""
 X14 = frozenset(
@@ -263,6 +316,96 @@ CASES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "cc_parent_region": ("cc", [("show", 1, "percentOfParent", "Region", None)]),
     "cc_run_pct_region": ("cc", [("show", 1, "percentOfRunningTotal", "Region", None)]),
     "cc_count_run_region": ("cc", [("show", 0, "runTotal", "Region", None)]),
+    "v_rows_last": ("rc", [("values_at", "rows", 2)]),
+    "v_rows_mid": ("rc", [("values_at", "rows", 1)]),
+    "v_rows_last_inner": ("rc", [("values_at", "rows", 2), ("subtotals", "Product", ["sum"])]),
+    "v_rows_mid_inner": ("rc", [("values_at", "rows", 1), ("subtotals", "Product", ["sum"])]),
+    "v_rows_first_inner": ("rc", [("values_at", "rows", 0), ("subtotals", "Product", ["sum"])]),
+    "v_rows_last_inner_two": (
+        "rc",
+        [("values_at", "rows", 2), ("subtotals", "Product", ["min", "max"])],
+    ),
+    "v_cols_first_inner": ("rc", [("values_at", "columns", 0), ("subtotals", "Product", ["sum"])]),
+    "v_rows_last_outer": (
+        "rc",
+        [("values_at", "rows", 2), ("subtotals", "Region", ["sum", "max"])],
+    ),
+    "v_rows_mid_outer": ("rc", [("values_at", "rows", 1), ("subtotals", "Region", ["sum", "max"])]),
+    "cv_cols_first_inner": ("cc", [("values_at", "columns", 0), ("subtotals", "Year", ["sum"])]),
+    "cv_cols_mid_inner": ("cc", [("values_at", "columns", 1), ("subtotals", "Year", ["sum"])]),
+    "cv_rows_inner": ("cc", [("values_at", "rows", 1), ("subtotals", "Year", ["sum"])]),
+    "cv_rows_first_inner": ("cc", [("values_at", "rows", 0), ("subtotals", "Year", ["sum"])]),
+    "cc_single_row_sub": ("cc", [("subtotals", "Product", ["sum"])]),
+    "c1_single_row_sub": ("c1", [("subtotals", "Product", ["sum", "max"])]),
+    "fx_plain": ("fx", []),
+    "fx_functions": (
+        "fx",
+        [
+            ("data_function", d, f)
+            for d, f in enumerate(["product", "countNums", "stdDev", "stdDevp", "var", "varp"])
+        ],
+    ),
+    "fe_plain": ("fe", []),
+    "fe_functions": (
+        "fe",
+        [
+            ("data_function", d, f)
+            for d, f in enumerate(["product", "countNums", "stdDev", "stdDevp", "var", "varp"])
+        ],
+    ),
+    "fe_sort_down": ("fe", [("sort", "Product", "descending", 0, None)]),
+    "fe_sort_up": ("fe", [("sort", "Product", "ascending", 0, None)]),
+    "fe_sort_region": ("fe", [("sort", "Region", "descending", 0, None)]),
+    "fe_sort_at_year": ("fe", [("sort", "Region", "ascending", 0, ("Year", 0))]),
+    "fe_of_total": ("fe", [("show", 0, "percentOfTotal", None, None)]),
+    "fe_of_row": ("fe", [("show", 0, "percentOfRow", None, None)]),
+    "fe_index": ("fe", [("show", 0, "index", None, None)]),
+    "fe_of_parent_row": ("fe", [("show", 0, "percentOfParentRow", None, None)]),
+    "fe_of_region_1": ("fe", [("show", 0, "percent", "Region", 1)]),
+    "fe_diff_region_0": ("fe", [("show", 0, "difference", "Region", 0)]),
+    "fe_pdiff_product_prev": ("fe", [("show", 0, "percentDiff", "Product", PREV)]),
+    "fe_run_product": ("fe", [("show", 0, "runTotal", "Product", None)]),
+    "fe_run_pct_region": ("fe", [("show", 0, "percentOfRunningTotal", "Region", None)]),
+    "fe_rank_product": ("fe", [("show", 0, "rankDescending", "Product", None)]),
+    "fe_parent_region": ("fe", [("show", 0, "percentOfParent", "Region", None)]),
+    "run_pct_year": ("rc", [("show", 0, "percentOfRunningTotal", "Year", None)]),
+    "sort_by_row_pct": (
+        "rc",
+        [("show", 0, "percentOfRow", None, None), ("sort", "Product", "descending", 0, None)],
+    ),
+    "sort_by_rank_region": (
+        "rc",
+        [("show", 0, "rankDescending", "Region", None), ("sort", "Region", "ascending", 0, None)],
+    ),
+    "sort_by_diff_prev": (
+        "rc",
+        [("show", 0, "difference", "Product", PREV), ("sort", "Product", "ascending", 0, None)],
+    ),
+    "ct_plain": ("ct", []),
+    "ct_functions": (
+        "ct",
+        [
+            ("data_function", d, f)
+            for d, f in enumerate(["product", "countNums", "stdDev", "stdDevp", "var", "varp"])
+        ],
+    ),
+    "ctc_plain": ("ctc", []),
+    "sort_by_pct_prev": (
+        "rc",
+        [("show", 0, "percent", "Product", PREV), ("sort", "Product", "ascending", 0, None)],
+    ),
+    "sort_by_pdiff_next": (
+        "rc",
+        [("show", 0, "percentDiff", "Product", NEXT), ("sort", "Product", "descending", 0, None)],
+    ),
+    "sort_by_diff_fixed": (
+        "rc",
+        [("show", 0, "difference", "Product", 1), ("sort", "Product", "ascending", 0, None)],
+    ),
+    "sort_by_diff_other_prev": (
+        "rc",
+        [("show", 0, "difference", "Region", PREV), ("sort", "Product", "ascending", 0, None)],
+    ),
 }
 
 _ATTRIBUTE = {
@@ -284,7 +427,7 @@ _ATTRIBUTE = {
 # The workbook and the bases -----------------------------------------------------------------
 
 
-def build(path: Path, records: list[tuple[str, str, int, float]] = RECORDS) -> None:
+def build(path: Path, records: Sequence[tuple[str, str, int, object]] = RECORDS) -> None:
     """The source workbook: ``records`` on ``Data`` and an empty ``Pivot``."""
     import openpyxl
 
@@ -300,17 +443,19 @@ def build(path: Path, records: list[tuple[str, str, int, float]] = RECORDS) -> N
     path.write_bytes(buffer.getvalue())
 
 
-def bases_job(job_id: str, out: Path) -> Path:
-    """Excel for Windows builds each base's pivot table and saves a copy."""
+def bases_job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
+    """Excel for Windows builds each base's pivot table (``only`` those named) and saves a copy."""
     from capture.errors_trusted_probe import _manifest, _write_job
 
     with tempfile.TemporaryDirectory() as tmp:
         files = {}
         workbooks: list[dict[str, object]] = []
         for base, spec in BASES.items():
+            if only and base not in only:
+                continue
             name = f"{base}.xlsx"
             files[name] = Path(tmp) / name
-            build(files[name], TIES if base == "tie" else RECORDS)
+            build(files[name], SOURCES.get(base, RECORDS))
             pivot = {"source": SOURCE, "destination": "Pivot!A3", "name": "PT", **spec}
             steps = [
                 {"op": "open"},
@@ -332,6 +477,8 @@ def templates(result: Path) -> None:
         sys.exit(f"the job did not end ok: {outcome.get('status')!r}")
     TEMPLATES.mkdir(parents=True, exist_ok=True)
     for base in BASES:
+        if not (result / "artifacts" / f"{base}.built.xlsx").exists():
+            continue  # a job of some bases only
         strip(result / "artifacts" / f"{base}.built.xlsx", TEMPLATES / f"{base}.xlsx")
         print(TEMPLATES / f"{base}.xlsx")
 
@@ -365,6 +512,10 @@ def patch(xml: str, changes: list[tuple[Any, ...]]) -> str:
             xml = _pivot_field(xml, name, lambda e, f=functions: _subtotals(e, f, False))
         elif kind == "sum_beside_default":
             xml = _pivot_field(xml, args[0], lambda e: _subtotals(e, ["sum"], True))
+        elif kind == "values_at":
+            xml = _values_at(xml, *args)
+        elif kind == "data_function":
+            xml = _data_function(xml, *args)
         elif kind == "bottom":
             xml = _pivot_field(xml, args[0], _bottom)
         elif kind == "sort":
@@ -440,6 +591,45 @@ def _sort(element: str, direction: str, d: int, at: tuple[str, int] | None) -> s
     element, n = re.subn(r"</items>", "</items>" + scope, element)
     assert n == 1, element
     return element
+
+
+def _values_at(xml: str, axis: str, position: int) -> str:
+    """The values field moved to ``position`` among the row or column fields (``dataOnRows``,
+    ``dataPosition``), the row and column items one line each until the refresh."""
+    fields = {}
+    for tag in ("rowFields", "colFields"):
+        m = re.search(rf"<{tag} count=\"\d+\">(.*?)</{tag}>", xml, re.S)
+        fields[tag] = re.findall(r'<field x="(-?\d+)"/>', m[1]) if m else []
+        if m:
+            xml = xml[: m.start()] + f"<{tag}/>" + xml[m.end() :]
+        elif tag == "colFields":
+            xml = xml.replace("</rowFields>", "</rowFields><colFields/>", 1)
+        fields[tag] = [x for x in fields[tag] if x != "-2"]
+    target = "rowFields" if axis == "rows" else "colFields"
+    fields[target].insert(position, "-2")
+    for tag, xs in fields.items():
+        body = "".join(f'<field x="{x}"/>' for x in xs)
+        xml = xml.replace(f"<{tag}/>", f'<{tag} count="{len(xs)}">{body}</{tag}>' if xs else "")
+    for tag in ("rowItems", "colItems"):  # one line each: the refresh lays them out anew
+        xml = re.sub(rf"<{tag}\b.*?</{tag}>", f'<{tag} count="1"><i/></{tag}>', xml, flags=re.S)
+    head = re.search(r"<pivotTableDefinition\b[^>]*>", xml)
+    assert head is not None
+    attrs = re.sub(r'\s(dataOnRows|dataPosition)="[^"]*"', "", head[0][:-1])
+    if axis == "rows":
+        attrs += ' dataOnRows="1"'
+    if position < len(fields[target]) - 1:
+        attrs += f' dataPosition="{position}"'
+    return xml[: head.start()] + attrs + ">" + xml[head.end() :]
+
+
+def _data_function(xml: str, d: int, function: str) -> str:
+    """Data field ``d`` summarized by ``function``, the file's name (``subtotal``)."""
+    found = list(re.finditer(r"<dataField\b[^>]*?(?=/?>)", xml))
+    m = found[d]
+    attrs = re.sub(r'\ssubtotal="[^"]*"', "", m[0])
+    if function != "sum":
+        attrs += f' subtotal="{function}"'
+    return xml[: m.start()] + attrs + xml[m.end() :]
 
 
 def _data_field(xml: str, d: int, form: str, base_field: str | None, base_item: int | None) -> str:
@@ -532,14 +722,17 @@ def rows(case: str, copy: Path) -> list[str]:
 # Excel for Windows --------------------------------------------------------------------------
 
 
-def job(job_id: str, out: Path) -> Path:
-    """Each case's workbook opened, its pivot table refreshed, a copy saved."""
+def job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
+    """Each case's workbook (``only`` those named) opened, its pivot table refreshed, a copy
+    saved."""
     from capture.errors_trusted_probe import _manifest, _write_job
 
     with tempfile.TemporaryDirectory() as tmp:
         files = {}
         workbooks: list[dict[str, object]] = []
         for case in CASES:
+            if only and case not in only:
+                continue
             name = f"{case}.xlsx"
             files[name] = Path(tmp) / name
             case_file(case, files[name])
@@ -621,11 +814,13 @@ def main(argv: list[str] | None = None) -> None:
     basing = _cli.action(actions, "bases", "write the Windows job that builds the bases")
     basing.add_argument("job", metavar="JOB")
     basing.add_argument("out", type=Path, metavar="OUT")
+    basing.add_argument("only", nargs="*", metavar="BASE")
     templating = _cli.action(actions, "templates", "the bases job's copies as the templates")
     templating.add_argument("result", type=Path, metavar="RESULT")
     jobbing = _cli.action(actions, "job", "write the Windows job that refreshes each case")
     jobbing.add_argument("job", metavar="JOB")
     jobbing.add_argument("out", type=Path, metavar="OUT")
+    jobbing.add_argument("only", nargs="*", metavar="CASE")
     reading = _cli.action(actions, "read", "read the Windows job's result into the capture")
     reading.add_argument("job", type=Path, metavar="JOB")
     reading.add_argument("result", type=Path, metavar="RESULT")
@@ -633,11 +828,11 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "mac":
         _mac()
     elif args.action == "bases":
-        print(bases_job(args.job, args.out))
+        print(bases_job(args.job, args.out, args.only))
     elif args.action == "templates":
         templates(args.result)
     elif args.action == "job":
-        print(job(args.job, args.out))
+        print(job(args.job, args.out, args.only))
     else:
         print(read(args.job, args.result))
 

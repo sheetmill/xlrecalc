@@ -1465,10 +1465,15 @@ group, and the innermost field's are lines after every group, per item, their ou
 `ALL_ITEMS`. Values shown as another value are computed from the lines' values, with Excel's
 empty cells, `#NULL!`, `#N/A` and `#DIV/0!` where it gives them; the names are those of Excel's
 menus in snake case (`percent_of_grand_total`, `running_total_in`, `count_numbers`, `stdev`).
-`compute` refuses two shapes rather than be wrong: a value shown relative to a column field with
-subtotals beside two data fields or more, where Excel's own subtotal columns mix the data fields,
-and the innermost row field's subtotals by function beside two data fields or more, as `compute`
-is not told whether the values field follows that field. A page field's chosen item that no
+The data fields take Excel's eleven functions. A sort by values uses the values before they are
+shown, puts errors last, and is dropped by Excel where the data field is shown relative to a
+previous or next item. Where Σ Values sits (`values_axis`, `values_position`) decides whether the
+innermost field has its subtotals by function and whether a row field's subtotals go below its
+group. Where a data field is not a count, a parent row's cell in the grand total column leaves
+out the leaf rows that hold neither a number nor an error. `compute` refuses one shape rather than
+be wrong: a value shown relative to a column field with subtotals beside two data fields or more,
+where Excel's own subtotal columns mix the data fields. `FILE_SHOW_AS`, `FILE_SUBTOTALS` and
+`FILE_DATA_FUNCTIONS` give the file's names of the forms and functions. A page field's chosen item that no
 record has after a refresh gives way to the next item with records, wrapping (xlio's capture
 `pivot_page_formats`).
 
