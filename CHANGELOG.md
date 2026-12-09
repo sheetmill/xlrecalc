@@ -23,7 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   en-US preset), which group each value falls in, and the item order of a build and a refresh (surviving texts keep
   their places; a months field keeps calendar order). Every field Excel grouped in the grouping captures, 95 on both
   platforms: its texts and its automatic bounds (`tests/captures/pivot_groups.json`, written by
-  `tools/pivot_groups_fixture.py`). Hand-made groups are not computed.
+  `tools/pivot_groups_fixture.py`). Capture `pivot_groups` (both platforms: nine grouped pivots refreshed over
+  records on the groups' edges, each Amount a power of two) checks which group each value falls in, the lines' order
+  and every sum; it also shows a date field's automatic end to be its whole-day dates' next day where one is later
+  than its latest time (2025-02-14 beside 2025-02-14 09:30 ends at 2025-02-15). Hand-made groups are not computed.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked

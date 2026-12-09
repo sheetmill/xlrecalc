@@ -51,8 +51,8 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   and min 0 (not captured).
 - **Groups.** A grouped field's items are its groups' texts (``GroupResult.items``, also its
   shared items), each record in the group its value falls in (``xlrecalc._pivot_groups``: bounds,
-  texts, membership and order, from the grouping captures of both platforms); the short date
-  in ``<``, ``>`` and day steps' texts is the regional settings'.
+  texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
+  platforms); the short date in ``<``, ``>`` and day steps' texts is the regional settings'.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 

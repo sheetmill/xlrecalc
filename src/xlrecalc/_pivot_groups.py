@@ -4,8 +4,9 @@ Excel's grouping by ranges and by periods, the same on Excel for Mac and Excel f
 the short date, which follows the regional settings (``xlrecalc.pivot`` module docstring):
 
 - **Bounds.** Given ones are kept. Automatic: the smallest value, with its time; the largest
-  number, or a date field's latest date plus one day when it is a whole day (the cache's
-  ``maxDate``), else the latest exactly.
+  number, or for dates the latest of the values with each whole-day date taken as the next
+  day's start (the latest plus one day when it is a whole day, else the latest exactly, unless
+  a whole day's end on its date is later).
 - **Ranges.** Groups start at ``start + k * interval`` while below ``end``; the texts are
   ``<start``, ``a-b`` for each (``b = a + interval - 1`` when every number of the field and
   ``start`` and ``interval`` are whole, the last ``max(b, end)``; otherwise ``b = a + interval``)
@@ -114,9 +115,13 @@ def groups(
 
 
 def _max_date(values: Sequence[dt.datetime]) -> dt.datetime:
-    """The cache's ``maxDate``: the latest, plus one day when it is a whole day."""
-    m = max(values)
-    return m + _DAY if m == dt.datetime(m.year, m.month, m.day) else m
+    """The automatic end: each whole-day date taken as the next day's start, the latest of all.
+
+    So the latest plus one day when it is a whole day, and a whole day's end even when a later
+    time on that day is the latest (capture ``pivot_groups``: 2025-02-14 beside 2025-02-14 09:30
+    ends at 2025-02-15).
+    """
+    return max(v + _DAY if v == dt.datetime(v.year, v.month, v.day) else v for v in values)
 
 
 def _general(x: float) -> str:

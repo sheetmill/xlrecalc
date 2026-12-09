@@ -414,3 +414,115 @@ def test_a_refresh_keeps_the_texts_it_still_has() -> None:
     months = _refreshed("months", years, wider)
     assert months[1:13] == ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
                             "Oct", "Nov", "Dec"]  # fmt: skip
+
+
+_PG = {
+    "windows": Path(__file__).with_name("captures") / "windows" / "pivot_groups.tsv",
+    "mac": Path(__file__).with_name("captures") / "pivot_groups_mac.tsv",
+}
+
+
+def _template(case: str) -> list[tuple[str, Grouping, list[Item], list[str]]]:
+    """Each row field of the template: its name, grouping, and items and texts before."""
+    import html
+    import re
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    from capture.pivot_groups_probe import TEMPLATES
+
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(TEMPLATES / f"{case}.xlsx") as z:
+        cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
+        part = next(
+            n for n in z.namelist() if re.fullmatch(r"xl/pivotTables/pivotTable\d+\.xml", n)
+        )
+        table = ET.fromstring(z.read(part))
+    cfs = cache.findall(".//m:cacheField", ns)
+    names = [f.get("name") or "" for f in cfs]
+    pfs = table.findall("m:pivotFields/m:pivotField", ns)
+    out = []
+    for rf in table.iterfind("m:rowFields/m:field", ns):
+        x = int(rf.get("x") or 0)
+        group = cfs[x].find("m:fieldGroup", ns)
+        assert group is not None
+        pr = group.find("m:rangePr", ns)
+        assert pr is not None
+        a = pr.attrib
+        texts = [html.unescape(i.get("v") or "") for i in group.iterfind("m:groupItems/*", ns)]
+        dates = "groupBy" in a
+
+        def bound(key: str, auto: str, a: dict = a, dates: bool = dates) -> object:
+            if a.get(auto) != "0":
+                return None
+            return dt.datetime.fromisoformat(a[key]) if dates else float(a[key])
+
+        grouping = Grouping(
+            names[int(group.get("base") or 0)],
+            a.get("groupBy", "range"),  # type: ignore[arg-type]
+            bound("startDate" if dates else "startNum", "autoStart"),  # type: ignore[arg-type]
+            bound("endDate" if dates else "endNum", "autoEnd"),  # type: ignore[arg-type]
+            float(a.get("groupInterval", 1)),
+        )
+        xs = [int(i.get("x") or 0) for i in pfs[x].iterfind("m:items/m:item", ns) if i.get("x")]
+        out.append((names[x], grouping, [Item(texts[k], False, k) for k in xs], texts))
+    return out
+
+
+def _excel_groups(platform: str, case: str) -> tuple[list[tuple[str, float]], dict[str, list[str]]]:
+    """Excel's lines (label, sum) top to bottom, and the group texts it wrote per field."""
+    labels: dict[int, str] = {}
+    sums: dict[int, float] = {}
+    texts: dict[str, list[str]] = {}
+    for line in _PG[platform].read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        c, kind, where, tag, value = line.split("\t")
+        if c != case:
+            continue
+        if kind == "group":
+            texts[where] = ast.literal_eval(value)[1]
+        elif kind == "cell":
+            row = int(where[1:])
+            v = ast.literal_eval(value)
+            if where[0] == "A":
+                labels[row] = str(int(v)) if tag == "n" else str(v)
+            elif where[0] == "B" and tag == "n":
+                sums[row] = v
+    return [(labels[r], sums[r]) for r in sorted(labels) if r in sums], texts
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+@pytest.mark.parametrize(
+    "case", ["g_d", "g_d7", "h_d7_fix", "g_m", "g_q", "g_y", "g_my_range", "n10", "n_range"]
+)
+def test_each_value_falls_in_excel_s_group(platform: str, case: str) -> None:
+    """Capture pivot_groups (both platforms): grouped pivots refreshed over 24 records chosen on
+    the groups' edges, each Amount a power of two of its own, so each group's sum names the
+    records Excel put in it: the texts, the lines in order and every sum."""
+    from capture.pivot_groups_probe import RECORDS
+
+    template = _template(case)
+    columns = dict(
+        zip(("Date", "Short", "Num", "Amount"), map(list, zip(*RECORDS, strict=True)), strict=True)
+    )
+    result = compute(
+        columns,
+        rows=[name for name, _, _, _ in template],
+        values=[("Amount", "sum")],
+        items={name: items for name, _, items, _ in template},
+        shared_items={name: texts for name, _, _, texts in template},
+        fields={name: Field(grouping=g) for name, g, _, _ in template},
+        regional_settings=_PRESETS[platform],
+    )
+    lines, excel_texts = _excel_groups(platform, case)
+    assert {n: list(g.items) for n, g in result.groups.items()} == excel_texts
+    ours = []
+    for k, line in enumerate(result.row_lines):
+        if line.members:
+            name = template[len(line.members) - 1][0]
+            label = str(result.items[name][line.members[-1]].value)
+        else:
+            label = "Grand Total"
+        ours.append((label, result.values[(k, 0, 0)]))
+    assert ours == lines

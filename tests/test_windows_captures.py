@@ -107,6 +107,7 @@ def test_there_is_a_windows_capture() -> None:
         "note_fit.tsv",
         "number_text.tsv",
         "pivot_blank.tsv",
+        "pivot_groups.tsv",
         "pivot_values.tsv",
         "precision.tsv",
         "rate_method.tsv",
@@ -205,6 +206,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's books and cells",
     "array_refs": "its job is written by capture/array_ref_probe.py's own job(), not by "
     "capture/job.py; the input rows are checked against the probe's layout",
+    "pivot_groups": "its job is written by capture/pivot_groups_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's cases",
     "sort_order": "its job is written by capture/sort_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cells",
     "precision": "its job is written by capture/precision_probe.py's own job(), not by "
@@ -281,6 +284,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         copies = [r[0] for r in rows]
         assert copies == sorted(copies)
         assert set(copies) == {"built", "refreshed"}
+        return
+    if path.stem == "pivot_groups":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_groups_probe import CASES
+
+        cases = list(dict.fromkeys(r[0] for r in rows))
+        assert cases == list(CASES)
         return
     if path.stem == "pivot_values":  # a probe's: the pivots' cells, then each cache's items
         from capture.pivot_probe import KEYS
@@ -422,6 +431,7 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
+    "pivot_groups": "tests/test_pivot.py, on both platforms",
     "pivot_blank": "tests/test_pivot.py, the refresh on both platforms (Excel for Mac builds no "
     "pivot table through AppleScript)",
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
