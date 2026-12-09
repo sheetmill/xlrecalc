@@ -853,8 +853,9 @@ def rows(case: str, copy: Path) -> list[str]:
             if re.fullmatch(r"xl/pivotCache/pivotCacheDefinition\d+\.xml", n)
         )
         cache = ET.fromstring(z.read(cache_part))
-        shared = [
+        shared = [  # a field grouped beside its base: its groups
             [x.get("v") for x in f.iterfind("m:sharedItems/*", _NS)]
+            or [x.get("v") for x in f.iterfind("m:fieldGroup/m:groupItems/*", _NS)]
             for f in cache.iterfind(".//m:cacheField", _NS)
         ]
         names = [f.get("name") for f in cache.iterfind(".//m:cacheField", _NS)]

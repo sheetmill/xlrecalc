@@ -39,6 +39,7 @@ import zipfile
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import unescape
 
 from capture import _cli
 from capture.edition import edition_line
@@ -236,7 +237,7 @@ def shared_values(cache_xml: str, field: str) -> list[object]:
     out: list[object] = []
     for tag, attrs in re.findall(r"<(s|n|d|m|b|e)\b([^>]*?)/>", m[1]):
         v = re.search(r'\bv="([^"]*)"', attrs)
-        text = v[1] if v else ""
+        text = unescape(v[1], {"&quot;": '"', "&apos;": "'"}) if v else ""
         out.append(
             None
             if tag == "m"
