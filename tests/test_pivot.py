@@ -594,11 +594,21 @@ def _po_template(base: str) -> tuple[dict[str, list[Item]], dict[str, list[objec
             n for n in z.namelist() if re.fullmatch(r"xl/pivotTables/pivotTable\d+\.xml", n)
         )
         table = ET.fromstring(z.read(part))
+
+    def typed(x: ET.Element) -> object:
+        tag, v = x.tag.split("}")[1], x.get("v") or ""
+        if tag == "n":
+            return float(v)
+        if tag == "d":
+            return dt.datetime.fromisoformat(v)
+        if tag == "b":
+            return v == "1"
+        return None if tag == "m" else v
+
     shared = [
-        [float(x.get("v") or 0) if x.tag.endswith("}n") else x.get("v") for x in
-         f.iterfind("m:sharedItems/*", ns)]
+        [typed(x) for x in f.iterfind("m:sharedItems/*", ns)]
         for f in cache.iterfind(".//m:cacheField", ns)
-    ]  # fmt: skip
+    ]
     items = {}
     for k, pf in enumerate(table.iterfind("m:pivotFields/m:pivotField", ns)):
         xs = [int(i.get("x") or 0) for i in pf.iterfind("m:items/m:item", ns) if i.get("x")]
@@ -612,20 +622,25 @@ _FUNCTION = FILE_SUBTOTALS
 _DATA_FUNCTION = FILE_DATA_FUNCTIONS
 
 
-def _po_source(base: str) -> dict[str, list[object]]:
-    """A base's records as compute takes them: formulas the probe writes as their errors."""
-    from capture.pivot_options_probe import RECORDS, SOURCES
+def _po_source(base: str, rewrite: str | None = None) -> dict[str, list[object]]:
+    """A base's records, or those written over them, as compute takes them: formulas the probe
+    writes as their errors, numbers as floats."""
+    from capture.pivot_options_probe import RECORDS, REWRITES, SOURCES
 
     errors = {"=NA()": ErrorValue.NA, "=1/0": ErrorValue.DIV0}
-    records = SOURCES.get(base, RECORDS)
+    records = REWRITES[rewrite] if rewrite else SOURCES.get(base, RECORDS)
+
+    def number(v: object) -> object:
+        if isinstance(v, str):
+            return errors.get(v, v)
+        return float(v) if isinstance(v, int) and not isinstance(v, bool) else v
+
     return {
         "Region": [r[0] for r in records],
-        "Product": [r[1] for r in records],
+        "Product": [number(r[1]) if not isinstance(r[1], str) else r[1] for r in records],
         "Year": [float(r[2]) for r in records],
-        "Amount": [errors.get(r[3], r[3]) if isinstance(r[3], str) else
-                   float(r[3]) if isinstance(r[3], int) and not isinstance(r[3], bool) else r[3]
-                   for r in records],
-    }  # fmt: skip
+        "Amount": [number(r[3]) for r in records],
+    }
 
 
 def _po_compute(case: str) -> tuple[object, int, tuple[str, int] | None]:
@@ -638,8 +653,11 @@ def _po_compute(case: str) -> tuple[object, int, tuple[str, int] | None]:
     data = [DataField("Amount", v["function"]) for v in spec["values"]]
     fields: dict[str, dict[str, object]] = {}
     place = None
+    rewrite = None
     for kind, *args in changes:
-        if kind == "show":
+        if kind == "records":
+            rewrite = args[0]
+        elif kind == "show":
             d, form, base_field, base_item = args
             item = {PREV: "previous", NEXT: "next"}.get(base_item, base_item)
             data[d] = DataField("Amount", data[d].function, _SHOW_AS[form], base_field, item)
@@ -661,7 +679,7 @@ def _po_compute(case: str) -> tuple[object, int, tuple[str, int] | None]:
     items, shared = _po_template(base)
     axes = [*spec["rows"], *spec["columns"]]
     result = compute(
-        _po_source(base),
+        _po_source(base, rewrite),
         rows=spec["rows"],
         columns=spec["columns"],
         values=data,
@@ -770,6 +788,9 @@ def test_pivot_options_lines_and_values(case: str, platform: str) -> None:
     spec = BASES[_po_case_base(case)]
     on, at = place or ("columns", len(spec["columns"]))
     lines, cells = _po_excel(case, platform)
+    for name, excel_items in _po_items(case, platform).items():
+        if name in result.items:
+            assert [(_po_file_value(i.value), i.missing) for i in result.items[name]] == excel_items
     rows = _po_split(lines["rowItems"], at if n > 1 and on == "rows" else None)
     columns = _po_split(lines["colItems"], at if n > 1 and on == "columns" else None)
     ours = {"rows": _po_ours(result.row_lines), "columns": _po_ours(result.column_lines)}
@@ -789,6 +810,28 @@ def test_pivot_options_lines_and_values(case: str, platform: str) -> None:
             value = result.values[(r, c, d)]
             got = str(value) if isinstance(value, ErrorValue) else value
             assert got == cells.get((first_row + y, first_column + x)), (y, x, r, c, d)
+
+
+def _po_file_value(value: object) -> object:
+    """A value as the capture's items hold it: the file's ``v`` text."""
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() else repr(value)
+    if isinstance(value, dt.datetime):
+        return value.isoformat()
+    return value
+
+
+def _po_items(case: str, platform: str) -> dict[str, list[tuple[object, bool]]]:
+    """Each axis field's items as Excel saved them: the shared item's text, and missing."""
+    out = {}
+    for row in _po_rows(platform):
+        name, kind, where, attrs, value = row.split("\t")
+        if name == case and kind == "field" and "axis" in json.loads(attrs):
+            items = ast.literal_eval(value)
+            out[where] = [(v, flags.get("m") == "1") for v, flags in items if "t" not in flags]
+    return out
 
 
 def _po_case_base(case: str) -> str:

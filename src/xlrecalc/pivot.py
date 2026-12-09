@@ -18,14 +18,16 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   and the ``ﬁ`` ligature apart, as ``"1"`` and 1, ``"TRUE"`` and TRUE, ``æ`` and ``ae``). Blanks are
   one item; empty text (``=""``) is another, a text item (capture ``pivot_blank``, built on
   Windows, refreshed on both platforms).
-- **Item order.** A refresh never sorts: the items kept keep their places, an item no record has
-  now stays as missing, one that returns keeps its place, and new ones are appended in the
-  order the records first show them. The shared items are the records' distinct values in
+- **Item order.** A refresh never sorts: the items kept keep their places, an item no record has now
+  stays as missing (in a field holding dates alone it is dropped, from the items and the shared
+  items, as a grouping's base field's are; numbers, logicals and a date among other kinds stay as
+  missing: capture ``pivot_options``), one that returns keeps its place, and new ones are appended
+  in the order the records first show them. The shared items are the records' distinct values in
   first-seen order, then the ones no record has now, in their old order. An item is shown in its
   first-seen spelling. A build (``order="build"``) sorts each axis field's items, as an ascending
-  sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case
-  ignored, empty text first; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items
-  equal there in first-seen order. Its shared items are in first-seen order.
+  sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case ignored,
+  empty text first; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there
+  in first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows
   at the top of its group in compact and outline form, below it when its subtotals are at the
@@ -87,33 +89,32 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   an empty cell; an error among the records gives the first one, but ``count_numbers`` counts
   past errors in a cell (a cell of one error is 0) and gives the first error in a total; stdev
   and var of fewer than two numbers ``#DIV/0!``.
-- **A parent row's grand total** (capture ``pivot_options``). Where a data field is not a count,
-  a parent row's cell in the grand total column, and the grand total's, leaves out the records
-  of its leaf rows holding no number and no error (text, logicals and blanks only); with none
-  left, every data field's cell there is empty.
-- **Shown values** (``DataField.show_as``; capture ``pivot_options``; the names are those of
-  Excel's Show Values As menu). The values of the lines above, then shown, an empty line staying
-  empty. ``percent_of_grand_total``, ``percent_of_row_total`` and ``percent_of_column_total``:
-  over the grand total, the row's or the column's, an empty value as 0, a total of 0
-  ``#DIV/0!``; ``index``: value * grand total / row total / column total, left to right; an
-  error among them is that error. ``percent_of_parent_row_total`` and
-  ``percent_of_parent_column_total``: over the line one level up (the grand total over itself);
-  ``percent_of_parent_total``: over the base field's line holding it; a parent of 0 or empty, or
-  an error, the value's or the parent's, gives an empty cell. Relative to the base field's items,
-  lines without the base field empty: ``difference_from``, ``percent_of`` and
-  ``percent_difference_from`` compare with the line holding the base item in its place (a
+- **A parent row's grand total** (capture ``pivot_options``). Where a data field counting
+  (``count``, ``count_numbers``) stands beside one that does not, a parent row's cell in the grand
+  total column, and the grand total's, leaves out the records of its leaf rows holding no number and
+  no error (text, logicals and blanks only); with none left, every data field's cell there is empty.
+- **Shown values** (``DataField.show_as``; capture ``pivot_options``; the names are those of Excel's
+  Show Values As menu). The values of the lines above, then shown, an empty line staying empty.
+  ``percent_of_grand_total``, ``percent_of_row_total`` and ``percent_of_column_total``: over the
+  grand total, the row's or the column's, an empty value as 0, a total of 0 ``#DIV/0!``; ``index``:
+  value * grand total / row total / column total, left to right; an error among them is that error.
+  ``percent_of_parent_row_total`` and ``percent_of_parent_column_total``: over the line one level up
+  (the grand total over itself); ``percent_of_parent_total``: over the base field's line holding it;
+  a parent of 0 or empty, or an error, the value's or the parent's, gives an empty cell. Relative to
+  the base field's items, lines without the base field empty: ``difference_from``, ``percent_of``
+  and ``percent_difference_from`` compare with the line holding the base item in its place (a
   position, or the previous or next item having such a line, the item itself at the ends); none
   such: ``#N/A``; on the base item's own line, empty (``percent_of``: 1, or ``#DIV/0!`` for 0);
   ``difference_from`` takes an empty value as 0 and gives an error, the value's first;
   ``percent_of`` and ``percent_difference_from`` give ``#NULL!`` for an empty value, then the
-  value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a base
-  of 0. ``running_total_in`` adds the values over the base field's items up to the line's own,
-  in display order, an error among them the first; ``percent_running_total_in`` is that over the
-  last item's, its own error on every line, a total of 0 ``#DIV/0!`` (0 over 0 an empty cell).
-  ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the dense rank among the base
-  field's items' values, an empty value or an error unranked. Shown relative to a column field
-  with subtotals beside two data fields or more, Excel's subtotal columns mix the data fields:
-  ``compute`` refuses it.
+  value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a base of
+  0. ``running_total_in`` adds the values over the base field's items up to the line's own, in
+  display order, an error among them the first; ``percent_running_total_in`` is that over the last
+  item's, its own error on every line, a total of 0 ``#DIV/0!`` (an empty cell where every value it
+  adds is 0 or empty). ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the dense rank
+  among the base field's items' values, an empty value or an error unranked. Shown relative to a
+  column field with subtotals beside two data fields or more, Excel's subtotal columns mix the data
+  fields: ``compute`` refuses it.
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms).
@@ -497,8 +498,12 @@ def compute(
         sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if order == "build" else None
+        present = [v for v in keys_of if v is not None]
+        dates = (
+            grouped is None and bool(present) and all(isinstance(v, dt.datetime) for v in present)
+        )  # a field of dates alone drops the items no record has, as a base field does
         new_items[name], new_shared[name], positions[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped, name in bases
+            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates
         )
     for name in groupings:  # a source column grouped by itself: the source's values anew
         if name in source:
@@ -557,12 +562,13 @@ def compute(
     has_sum = any(d.function == "sum" for d in data)
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
-    numeric = any(d.function != "count" for d in data)
+    counts = [d.function in ("count", "count_numbers") for d in data]
+    numeric = any(counts) and not all(counts)
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         column = source[name]
         # A parent row's total in the grand total column leaves out its leaf rows holding no
-        # number and no error, where a data field is not a count (capture pivot_options).
+        # number and no error, where a count stands beside another function (pivot_options).
         counted: set[tuple[int, ...]] = set()
         for i in range(records):
             if isinstance(column[i], ErrorValue) or _number(column[i], date1904) is not None:
@@ -1178,8 +1184,9 @@ def _based(
             return running
         if isinstance(total, ErrorValue):
             return total
-        if total == 0:  # 0 over 0 empty, else #DIV/0!
-            return None if v is None or v == 0 else ErrorValue.DIV0
+        if total == 0:  # every value 0 or empty: an empty cell; else #DIV/0!
+            values = [value(k) for k in lines]
+            return None if all(y is None or y == 0 for y in values) else ErrorValue.DIV0
         return running / total  # type: ignore[operator]
     base = spec.base_item
     if base == "previous" or base == "next":  # among the items that have such a line

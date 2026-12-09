@@ -517,6 +517,18 @@
 #      "bytes": 10847,
 #      "sha256": "e08bf0ddf6094a34bcb16afff1efc35d71590ceda16b3eafa5780a8ed531d68c"
 #     },
+#     "ctcc_plain.xlsx": {
+#      "bytes": 11060,
+#      "sha256": "7e1d925fd9787588372f0c174a6e42de61937872a8f90c2fe32cc252e279eeb5"
+#     },
+#     "ctcm_plain.xlsx": {
+#      "bytes": 11092,
+#      "sha256": "25a0fcd6108442729d3835d29f9779b7ee4f71292216d3cfec371fdc1d7e23fe"
+#     },
+#     "cts_plain.xlsx": {
+#      "bytes": 10840,
+#      "sha256": "2c88e04c9bdd2a10d3a38cc8e5e13357df1598dff161a4533b1a300bae192916"
+#     },
 #     "cv_cols_first_inner.xlsx": {
 #      "bytes": 11346,
 #      "sha256": "5c5d282487640564ccc4a9f90ff5f1ba228af72c68be294cb43fc70aeec17396"
@@ -532,6 +544,14 @@
 #     "cv_rows_inner.xlsx": {
 #      "bytes": 11343,
 #      "sha256": "9ffb6e117b2098662e2b27a78c86b966543aae91e7f0b36b5566376db8fa0cf2"
+#     },
+#     "date_gone.xlsx": {
+#      "bytes": 10853,
+#      "sha256": "52ef9a620b7b6c789b68044894dc6f7f29f2e712e868f0276a0107a01d78451d"
+#     },
+#     "date_new.xlsx": {
+#      "bytes": 10858,
+#      "sha256": "7af06f321891b8e270bfef921a1a5776a341cc430178430045c685f0a707dfd1"
 #     },
 #     "diff_region_0.xlsx": {
 #      "bytes": 11262,
@@ -621,6 +641,34 @@
 #      "bytes": 11258,
 #      "sha256": "87642f43ed665fe43a1b1989cf2553e28fce079a82461a70a3332f7d6e0addfb"
 #     },
+#     "kinds_no_date.xlsx": {
+#      "bytes": 10874,
+#      "sha256": "8b2dcccd13cbb2781d5d53318f9ce59acdfd39423f266fc1ccfe36d1967fef84"
+#     },
+#     "kinds_no_logical.xlsx": {
+#      "bytes": 10877,
+#      "sha256": "ef6f78a58b63a58cb764d617e984be3e6c9145ef7faf8caa876136751fad29b3"
+#     },
+#     "kinds_no_number.xlsx": {
+#      "bytes": 10876,
+#      "sha256": "d88f6e2eade584bdfed5ba9c5768e40ed85c6c742b8f5fc94022e281dac25b7b"
+#     },
+#     "kinds_no_text.xlsx": {
+#      "bytes": 10869,
+#      "sha256": "be8d9c053bb45bb4122905fffa10bfea439e488d61a3f29d1a3b09edd40632eb"
+#     },
+#     "logical_gone.xlsx": {
+#      "bytes": 10662,
+#      "sha256": "7e93fc5b5eb82fb5432466d14bdf56693dc065e9b560b54b4677225fbe6c164e"
+#     },
+#     "number_gone.xlsx": {
+#      "bytes": 10744,
+#      "sha256": "cc90a1ca14961320e8828357bb1c72a1a1a3735851e9f5a4e9ff5c565b603333"
+#     },
+#     "number_new.xlsx": {
+#      "bytes": 10749,
+#      "sha256": "5dd159c3418619bc5d1bc096856e7db1c2496cd35e3f8364d08a6ff2cb762426"
+#     },
 #     "of_column.xlsx": {
 #      "bytes": 11263,
 #      "sha256": "50214519ecc754ed66e2537591957ac0c307d6a0d30d08f3ccb443bfbdfc09f7"
@@ -700,6 +748,22 @@
 #     "run_year.xlsx": {
 #      "bytes": 11263,
 #      "sha256": "37f8e1aeea06f311b729483050fcd2bbbf814384f9110e783cd566927a3dc38d"
+#     },
+#     "rz_count_run_pct.xlsx": {
+#      "bytes": 11269,
+#      "sha256": "12059d582431ec2c3a4db7fe43f16e6e5d8eb741632d54f792eabf7897866780"
+#     },
+#     "rz_run_pct_product.xlsx": {
+#      "bytes": 11269,
+#      "sha256": "049d1edc079cdffbbc5e610ca77e77084c5c6452c97ce9236ca152e489656972"
+#     },
+#     "rz_run_pct_region.xlsx": {
+#      "bytes": 11267,
+#      "sha256": "570671323821e1bb8e3fda86fe24929d86bd5cf750598fea053f2d85dda6e342"
+#     },
+#     "rz_run_pct_year.xlsx": {
+#      "bytes": 11270,
+#      "sha256": "c65b2049cf67a5339d0a71a7eddccf3ea87935d2e5d43e0257964e3f81f70576"
 #     },
 #     "sort_at_empty_down.xlsx": {
 #      "bytes": 11359,
@@ -801,6 +865,10 @@
 #      "bytes": 11284,
 #      "sha256": "1acd6db4ec9781dd573df31a1dab4ee3d40ff3d60de7fe9d4102af6bfb089928"
 #     },
+#     "text_gone.xlsx": {
+#      "bytes": 11285,
+#      "sha256": "17b7ee641a053a97edfed26e51757513310a41681cb6eecaec734f02c42c6650"
+#     },
 #     "tie_count_down.xlsx": {
 #      "bytes": 11200,
 #      "sha256": "607fde1397652191e591587ca680f14169854c48683f00ff971eadcde7d46e2a"
@@ -866,8 +934,8 @@
 #      "sha256": "dcdbf7b0204315b11962e4609100cf698bd39226ae75a41fb7168c5275fd29a3"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261208-192622-pivot-options",
-#    "manifest_sha256": "df2b7cf119ad9556fa79e29395da8993c576b1c204b8b4db7bef90a5d59c796e",
+#    "job_id": "xlrecalc-20261208-195808-pivot-options",
+#    "manifest_sha256": "cb5aadad153870fd73542da796dba3a93ed254805b62c0d20ba0705dfbe64325",
 #    "runner_version": "0.1.95"
 #   }
 # columns: case, kind, where, attributes or type, value (Python repr)
@@ -22365,3 +22433,1181 @@ sort_by_diff_other_prev	colItems	2	{}	[1, 0]
 sort_by_diff_other_prev	colItems	3	{"i":"1","r":"1"}	[1]
 sort_by_diff_other_prev	colItems	4	{"t":"grand"}	[0]
 sort_by_diff_other_prev	colItems	5	{"i":"1","t":"grand"}	[0]
+text_gone	cell	B3	s	'Column Labels'
+text_gone	cell	B4	n	2023.0
+text_gone	cell	D4	n	2024.0
+text_gone	cell	F4	s	'Total Sum of Amount'
+text_gone	cell	G4	s	'Total Count of Amount2'
+text_gone	cell	A5	s	'Row Labels'
+text_gone	cell	B5	s	'Sum of Amount'
+text_gone	cell	C5	s	'Count of Amount2'
+text_gone	cell	D5	s	'Sum of Amount'
+text_gone	cell	E5	s	'Count of Amount2'
+text_gone	cell	A6	s	'East'
+text_gone	cell	B6	n	37.1
+text_gone	cell	C6	n	3.0
+text_gone	cell	D6	n	18.0
+text_gone	cell	E6	n	3.0
+text_gone	cell	F6	n	55.1
+text_gone	cell	G6	n	6.0
+text_gone	cell	A7	s	'A'
+text_gone	cell	B7	n	10.1
+text_gone	cell	C7	n	1.0
+text_gone	cell	D7	n	30.0
+text_gone	cell	E7	n	1.0
+text_gone	cell	F7	n	40.1
+text_gone	cell	G7	n	2.0
+text_gone	cell	A8	s	'B'
+text_gone	cell	B8	n	20.0
+text_gone	cell	C8	n	1.0
+text_gone	cell	F8	n	20.0
+text_gone	cell	G8	n	1.0
+text_gone	cell	A9	s	'C'
+text_gone	cell	B9	n	7.0
+text_gone	cell	C9	n	1.0
+text_gone	cell	D9	n	-12.0
+text_gone	cell	E9	n	2.0
+text_gone	cell	F9	n	-5.0
+text_gone	cell	G9	n	3.0
+text_gone	cell	A10	s	'North'
+text_gone	cell	B10	n	20.0
+text_gone	cell	C10	n	2.0
+text_gone	cell	D10	n	25.2
+text_gone	cell	E10	n	2.0
+text_gone	cell	F10	n	45.2
+text_gone	cell	G10	n	4.0
+text_gone	cell	A11	s	'A'
+text_gone	cell	D11	n	25.2
+text_gone	cell	E11	n	1.0
+text_gone	cell	F11	n	25.2
+text_gone	cell	G11	n	1.0
+text_gone	cell	A12	s	'B'
+text_gone	cell	B12	n	20.0
+text_gone	cell	C12	n	1.0
+text_gone	cell	F12	n	20.0
+text_gone	cell	G12	n	1.0
+text_gone	cell	A13	s	'C'
+text_gone	cell	B13	n	0.0
+text_gone	cell	C13	n	1.0
+text_gone	cell	D13	n	0.0
+text_gone	cell	E13	n	1.0
+text_gone	cell	F13	n	0.0
+text_gone	cell	G13	n	2.0
+text_gone	cell	A14	s	'West'
+text_gone	cell	B14	n	75.0
+text_gone	cell	C14	n	3.0
+text_gone	cell	D14	n	65.0
+text_gone	cell	E14	n	2.0
+text_gone	cell	F14	n	140.0
+text_gone	cell	G14	n	5.0
+text_gone	cell	A15	s	'A'
+text_gone	cell	B15	n	40.0
+text_gone	cell	C15	n	1.0
+text_gone	cell	F15	n	40.0
+text_gone	cell	G15	n	1.0
+text_gone	cell	A16	s	'B'
+text_gone	cell	B16	n	20.0
+text_gone	cell	C16	n	1.0
+text_gone	cell	D16	n	60.0
+text_gone	cell	E16	n	1.0
+text_gone	cell	F16	n	80.0
+text_gone	cell	G16	n	2.0
+text_gone	cell	A17	s	'C'
+text_gone	cell	B17	n	15.0
+text_gone	cell	C17	n	1.0
+text_gone	cell	D17	n	5.0
+text_gone	cell	E17	n	1.0
+text_gone	cell	F17	n	20.0
+text_gone	cell	G17	n	2.0
+text_gone	cell	A18	s	'Grand Total'
+text_gone	cell	B18	n	132.1
+text_gone	cell	C18	n	8.0
+text_gone	cell	D18	n	108.2
+text_gone	cell	E18	n	7.0
+text_gone	cell	F18	n	240.3
+text_gone	cell	G18	n	15.0
+text_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+text_gone	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {'m': '1'}), (None, {'t': 'default'})]
+text_gone	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+text_gone	field	Amount	{}	[]
+text_gone	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+text_gone	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+text_gone	rowItems	0	{}	[0]
+text_gone	rowItems	1	{"r":"1"}	[0]
+text_gone	rowItems	2	{"r":"1"}	[1]
+text_gone	rowItems	3	{"r":"1"}	[2]
+text_gone	rowItems	4	{}	[1]
+text_gone	rowItems	5	{"r":"1"}	[0]
+text_gone	rowItems	6	{"r":"1"}	[1]
+text_gone	rowItems	7	{"r":"1"}	[2]
+text_gone	rowItems	8	{}	[2]
+text_gone	rowItems	9	{"r":"1"}	[0]
+text_gone	rowItems	10	{"r":"1"}	[1]
+text_gone	rowItems	11	{"r":"1"}	[2]
+text_gone	rowItems	12	{"t":"grand"}	[0]
+text_gone	colItems	0	{}	[0, 0]
+text_gone	colItems	1	{"i":"1","r":"1"}	[1]
+text_gone	colItems	2	{}	[1, 0]
+text_gone	colItems	3	{"i":"1","r":"1"}	[1]
+text_gone	colItems	4	{"t":"grand"}	[0]
+text_gone	colItems	5	{"i":"1","t":"grand"}	[0]
+date_gone	cell	A3	s	'Sum of Amount'
+date_gone	cell	B3	s	'Column Labels'
+date_gone	cell	A4	s	'Row Labels'
+date_gone	cell	B4	n	2023.0
+date_gone	cell	C4	n	2024.0
+date_gone	cell	D4	s	'Grand Total'
+date_gone	cell	A5	n	45296.0
+date_gone	cell	B5	n	50.1
+date_gone	cell	C5	n	55.2
+date_gone	cell	D5	n	105.30000000000001
+date_gone	cell	A6	n	45351.0
+date_gone	cell	B6	n	60.0
+date_gone	cell	C6	n	60.0
+date_gone	cell	D6	n	120.0
+date_gone	cell	A7	n	45352.0
+date_gone	cell	B7	n	22.0
+date_gone	cell	C7	n	-7.0
+date_gone	cell	D7	n	15.0
+date_gone	cell	A8	s	'Grand Total'
+date_gone	cell	B8	n	132.1
+date_gone	cell	C8	n	108.2
+date_gone	cell	D8	n	240.3
+date_gone	field	Region	{}	[]
+date_gone	field	Product	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), (None, {'t': 'default'})]
+date_gone	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+date_gone	field	Amount	{}	[]
+date_gone	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+date_gone	rowItems	0	{}	[0]
+date_gone	rowItems	1	{}	[1]
+date_gone	rowItems	2	{}	[2]
+date_gone	rowItems	3	{"t":"grand"}	[0]
+date_gone	colItems	0	{}	[0]
+date_gone	colItems	1	{}	[1]
+date_gone	colItems	2	{"t":"grand"}	[0]
+date_new	cell	A3	s	'Sum of Amount'
+date_new	cell	B3	s	'Column Labels'
+date_new	cell	A4	s	'Row Labels'
+date_new	cell	B4	n	2023.0
+date_new	cell	C4	n	2024.0
+date_new	cell	D4	s	'Grand Total'
+date_new	cell	A5	n	45296.0
+date_new	cell	B5	n	50.1
+date_new	cell	C5	n	55.2
+date_new	cell	D5	n	105.30000000000001
+date_new	cell	A6	n	45351.0
+date_new	cell	B6	n	60.0
+date_new	cell	C6	n	60.0
+date_new	cell	D6	n	120.0
+date_new	cell	A7	n	45352.0
+date_new	cell	B7	n	15.0
+date_new	cell	C7	n	-5.0
+date_new	cell	D7	n	10.0
+date_new	cell	A8	n	45809.0
+date_new	cell	B8	n	7.0
+date_new	cell	C8	n	-2.0
+date_new	cell	D8	n	5.0
+date_new	cell	A9	s	'Grand Total'
+date_new	cell	B9	n	132.1
+date_new	cell	C9	n	108.2
+date_new	cell	D9	n	240.3
+date_new	field	Region	{}	[]
+date_new	field	Product	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2025-06-01T00:00:00', {}), (None, {'t': 'default'})]
+date_new	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+date_new	field	Amount	{}	[]
+date_new	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+date_new	rowItems	0	{}	[0]
+date_new	rowItems	1	{}	[1]
+date_new	rowItems	2	{}	[2]
+date_new	rowItems	3	{}	[3]
+date_new	rowItems	4	{"t":"grand"}	[0]
+date_new	colItems	0	{}	[0]
+date_new	colItems	1	{}	[1]
+date_new	colItems	2	{"t":"grand"}	[0]
+number_gone	cell	A3	s	'Sum of Amount'
+number_gone	cell	B3	s	'Column Labels'
+number_gone	cell	A4	s	'Row Labels'
+number_gone	cell	B4	n	2023.0
+number_gone	cell	C4	n	2024.0
+number_gone	cell	D4	s	'Grand Total'
+number_gone	cell	A5	n	2.5
+number_gone	cell	B5	n	50.1
+number_gone	cell	C5	n	55.2
+number_gone	cell	D5	n	105.30000000000001
+number_gone	cell	A6	n	7.25
+number_gone	cell	B6	n	22.0
+number_gone	cell	C6	n	-7.0
+number_gone	cell	D6	n	15.0
+number_gone	cell	A7	n	10.0
+number_gone	cell	B7	n	60.0
+number_gone	cell	C7	n	60.0
+number_gone	cell	D7	n	120.0
+number_gone	cell	A8	s	'Grand Total'
+number_gone	cell	B8	n	132.1
+number_gone	cell	C8	n	108.2
+number_gone	cell	D8	n	240.3
+number_gone	field	Region	{}	[]
+number_gone	field	Product	{"axis":"axisRow"}	[('2.5', {}), ('7.25', {}), ('10', {}), ('100', {'m': '1'}), (None, {'t': 'default'})]
+number_gone	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+number_gone	field	Amount	{}	[]
+number_gone	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+number_gone	rowItems	0	{}	[0]
+number_gone	rowItems	1	{}	[1]
+number_gone	rowItems	2	{}	[2]
+number_gone	rowItems	3	{"t":"grand"}	[0]
+number_gone	colItems	0	{}	[0]
+number_gone	colItems	1	{}	[1]
+number_gone	colItems	2	{"t":"grand"}	[0]
+number_new	cell	A3	s	'Sum of Amount'
+number_new	cell	B3	s	'Column Labels'
+number_new	cell	A4	s	'Row Labels'
+number_new	cell	B4	n	2023.0
+number_new	cell	C4	n	2024.0
+number_new	cell	D4	s	'Grand Total'
+number_new	cell	A5	n	2.5
+number_new	cell	B5	n	50.1
+number_new	cell	C5	n	55.2
+number_new	cell	D5	n	105.30000000000001
+number_new	cell	A6	n	7.25
+number_new	cell	B6	n	15.0
+number_new	cell	C6	n	-5.0
+number_new	cell	D6	n	10.0
+number_new	cell	A7	n	10.0
+number_new	cell	B7	n	60.0
+number_new	cell	C7	n	60.0
+number_new	cell	D7	n	120.0
+number_new	cell	A8	n	3.0
+number_new	cell	B8	n	7.0
+number_new	cell	C8	n	-2.0
+number_new	cell	D8	n	5.0
+number_new	cell	A9	s	'Grand Total'
+number_new	cell	B9	n	132.1
+number_new	cell	C9	n	108.2
+number_new	cell	D9	n	240.3
+number_new	field	Region	{}	[]
+number_new	field	Product	{"axis":"axisRow"}	[('2.5', {}), ('7.25', {}), ('10', {}), ('100', {'m': '1'}), ('3', {}), (None, {'t': 'default'})]
+number_new	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+number_new	field	Amount	{}	[]
+number_new	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+number_new	rowItems	0	{}	[0]
+number_new	rowItems	1	{}	[1]
+number_new	rowItems	2	{}	[2]
+number_new	rowItems	3	{}	[4]
+number_new	rowItems	4	{"t":"grand"}	[0]
+number_new	colItems	0	{}	[0]
+number_new	colItems	1	{}	[1]
+number_new	colItems	2	{"t":"grand"}	[0]
+logical_gone	cell	A3	s	'Sum of Amount'
+logical_gone	cell	B3	s	'Column Labels'
+logical_gone	cell	A4	s	'Row Labels'
+logical_gone	cell	B4	n	2023.0
+logical_gone	cell	C4	n	2024.0
+logical_gone	cell	D4	s	'Grand Total'
+logical_gone	cell	A5	s	'TRUE'
+logical_gone	cell	B5	n	132.1
+logical_gone	cell	C5	n	108.2
+logical_gone	cell	D5	n	240.3
+logical_gone	cell	A6	s	'Grand Total'
+logical_gone	cell	B6	n	132.1
+logical_gone	cell	C6	n	108.2
+logical_gone	cell	D6	n	240.3
+logical_gone	field	Region	{}	[]
+logical_gone	field	Product	{"axis":"axisRow"}	[('0', {'m': '1'}), ('1', {}), (None, {'t': 'default'})]
+logical_gone	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+logical_gone	field	Amount	{}	[]
+logical_gone	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+logical_gone	rowItems	0	{}	[1]
+logical_gone	rowItems	1	{"t":"grand"}	[0]
+logical_gone	colItems	0	{}	[0]
+logical_gone	colItems	1	{}	[1]
+logical_gone	colItems	2	{"t":"grand"}	[0]
+kinds_no_text	cell	A3	s	'Sum of Amount'
+kinds_no_text	cell	B3	s	'Column Labels'
+kinds_no_text	cell	A4	s	'Row Labels'
+kinds_no_text	cell	B4	n	2023.0
+kinds_no_text	cell	C4	n	2024.0
+kinds_no_text	cell	D4	s	'Grand Total'
+kinds_no_text	cell	A5	n	2.5
+kinds_no_text	cell	B5	n	110.1
+kinds_no_text	cell	C5	n	115.2
+kinds_no_text	cell	D5	n	225.3
+kinds_no_text	cell	A6	s	'TRUE'
+kinds_no_text	cell	B6	n	7.0
+kinds_no_text	cell	C6	n	-2.0
+kinds_no_text	cell	D6	n	5.0
+kinds_no_text	cell	A7	n	45352.0
+kinds_no_text	cell	B7	n	15.0
+kinds_no_text	cell	C7	n	-5.0
+kinds_no_text	cell	D7	n	10.0
+kinds_no_text	cell	A8	s	'Grand Total'
+kinds_no_text	cell	B8	n	132.1
+kinds_no_text	cell	C8	n	108.2
+kinds_no_text	cell	D8	n	240.3
+kinds_no_text	field	Region	{}	[]
+kinds_no_text	field	Product	{"axis":"axisRow"}	[('2.5', {}), ('A', {'m': '1'}), ('1', {}), ('2024-03-01T00:00:00', {}), (None, {'t': 'default'})]
+kinds_no_text	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+kinds_no_text	field	Amount	{}	[]
+kinds_no_text	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+kinds_no_text	rowItems	0	{}	[0]
+kinds_no_text	rowItems	1	{}	[2]
+kinds_no_text	rowItems	2	{}	[3]
+kinds_no_text	rowItems	3	{"t":"grand"}	[0]
+kinds_no_text	colItems	0	{}	[0]
+kinds_no_text	colItems	1	{}	[1]
+kinds_no_text	colItems	2	{"t":"grand"}	[0]
+kinds_no_number	cell	A3	s	'Sum of Amount'
+kinds_no_number	cell	B3	s	'Column Labels'
+kinds_no_number	cell	A4	s	'Row Labels'
+kinds_no_number	cell	B4	n	2023.0
+kinds_no_number	cell	C4	n	2024.0
+kinds_no_number	cell	D4	s	'Grand Total'
+kinds_no_number	cell	A5	s	'A'
+kinds_no_number	cell	B5	n	110.1
+kinds_no_number	cell	C5	n	115.2
+kinds_no_number	cell	D5	n	225.3
+kinds_no_number	cell	A6	s	'TRUE'
+kinds_no_number	cell	B6	n	7.0
+kinds_no_number	cell	C6	n	-2.0
+kinds_no_number	cell	D6	n	5.0
+kinds_no_number	cell	A7	n	45352.0
+kinds_no_number	cell	B7	n	15.0
+kinds_no_number	cell	C7	n	-5.0
+kinds_no_number	cell	D7	n	10.0
+kinds_no_number	cell	A8	s	'Grand Total'
+kinds_no_number	cell	B8	n	132.1
+kinds_no_number	cell	C8	n	108.2
+kinds_no_number	cell	D8	n	240.3
+kinds_no_number	field	Region	{}	[]
+kinds_no_number	field	Product	{"axis":"axisRow"}	[('2.5', {'m': '1'}), ('A', {}), ('1', {}), ('2024-03-01T00:00:00', {}), (None, {'t': 'default'})]
+kinds_no_number	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+kinds_no_number	field	Amount	{}	[]
+kinds_no_number	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+kinds_no_number	rowItems	0	{}	[1]
+kinds_no_number	rowItems	1	{}	[2]
+kinds_no_number	rowItems	2	{}	[3]
+kinds_no_number	rowItems	3	{"t":"grand"}	[0]
+kinds_no_number	colItems	0	{}	[0]
+kinds_no_number	colItems	1	{}	[1]
+kinds_no_number	colItems	2	{"t":"grand"}	[0]
+kinds_no_date	cell	A3	s	'Sum of Amount'
+kinds_no_date	cell	B3	s	'Column Labels'
+kinds_no_date	cell	A4	s	'Row Labels'
+kinds_no_date	cell	B4	n	2023.0
+kinds_no_date	cell	C4	n	2024.0
+kinds_no_date	cell	D4	s	'Grand Total'
+kinds_no_date	cell	A5	n	2.5
+kinds_no_date	cell	B5	n	60.0
+kinds_no_date	cell	C5	n	60.0
+kinds_no_date	cell	D5	n	120.0
+kinds_no_date	cell	A6	s	'A'
+kinds_no_date	cell	B6	n	65.1
+kinds_no_date	cell	C6	n	50.2
+kinds_no_date	cell	D6	n	115.3
+kinds_no_date	cell	A7	s	'TRUE'
+kinds_no_date	cell	B7	n	7.0
+kinds_no_date	cell	C7	n	-2.0
+kinds_no_date	cell	D7	n	5.0
+kinds_no_date	cell	A8	s	'Grand Total'
+kinds_no_date	cell	B8	n	132.1
+kinds_no_date	cell	C8	n	108.2
+kinds_no_date	cell	D8	n	240.3
+kinds_no_date	field	Region	{}	[]
+kinds_no_date	field	Product	{"axis":"axisRow"}	[('2.5', {}), ('A', {}), ('1', {}), ('2024-03-01T00:00:00', {'m': '1'}), (None, {'t': 'default'})]
+kinds_no_date	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+kinds_no_date	field	Amount	{}	[]
+kinds_no_date	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+kinds_no_date	rowItems	0	{}	[0]
+kinds_no_date	rowItems	1	{}	[1]
+kinds_no_date	rowItems	2	{}	[2]
+kinds_no_date	rowItems	3	{"t":"grand"}	[0]
+kinds_no_date	colItems	0	{}	[0]
+kinds_no_date	colItems	1	{}	[1]
+kinds_no_date	colItems	2	{"t":"grand"}	[0]
+kinds_no_logical	cell	A3	s	'Sum of Amount'
+kinds_no_logical	cell	B3	s	'Column Labels'
+kinds_no_logical	cell	A4	s	'Row Labels'
+kinds_no_logical	cell	B4	n	2023.0
+kinds_no_logical	cell	C4	n	2024.0
+kinds_no_logical	cell	D4	s	'Grand Total'
+kinds_no_logical	cell	A5	n	2.5
+kinds_no_logical	cell	B5	n	60.0
+kinds_no_logical	cell	C5	n	60.0
+kinds_no_logical	cell	D5	n	120.0
+kinds_no_logical	cell	A6	s	'A'
+kinds_no_logical	cell	B6	n	57.1
+kinds_no_logical	cell	C6	n	53.2
+kinds_no_logical	cell	D6	n	110.30000000000001
+kinds_no_logical	cell	A7	n	45352.0
+kinds_no_logical	cell	B7	n	15.0
+kinds_no_logical	cell	C7	n	-5.0
+kinds_no_logical	cell	D7	n	10.0
+kinds_no_logical	cell	A8	s	'Grand Total'
+kinds_no_logical	cell	B8	n	132.1
+kinds_no_logical	cell	C8	n	108.2
+kinds_no_logical	cell	D8	n	240.3
+kinds_no_logical	field	Region	{}	[]
+kinds_no_logical	field	Product	{"axis":"axisRow"}	[('2.5', {}), ('A', {}), ('1', {'m': '1'}), ('2024-03-01T00:00:00', {}), (None, {'t': 'default'})]
+kinds_no_logical	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+kinds_no_logical	field	Amount	{}	[]
+kinds_no_logical	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+kinds_no_logical	rowItems	0	{}	[0]
+kinds_no_logical	rowItems	1	{}	[1]
+kinds_no_logical	rowItems	2	{}	[3]
+kinds_no_logical	rowItems	3	{"t":"grand"}	[0]
+kinds_no_logical	colItems	0	{}	[0]
+kinds_no_logical	colItems	1	{}	[1]
+kinds_no_logical	colItems	2	{"t":"grand"}	[0]
+cts_plain	cell	A3	s	'Sum of Amount'
+cts_plain	cell	B3	s	'Column Labels'
+cts_plain	cell	A4	s	'Row Labels'
+cts_plain	cell	B4	n	2023.0
+cts_plain	cell	C4	n	2024.0
+cts_plain	cell	D4	s	'Grand Total'
+cts_plain	cell	A5	s	'East'
+cts_plain	cell	B5	n	0.0
+cts_plain	cell	C5	n	1.0
+cts_plain	cell	D5	n	1.0
+cts_plain	cell	A6	s	'A'
+cts_plain	cell	B6	n	0.0
+cts_plain	cell	D6	n	0.0
+cts_plain	cell	A7	s	'B'
+cts_plain	cell	B7	n	0.0
+cts_plain	cell	C7	n	0.0
+cts_plain	cell	D7	n	0.0
+cts_plain	cell	A8	s	'C'
+cts_plain	cell	B8	n	0.0
+cts_plain	cell	C8	n	1.0
+cts_plain	cell	D8	n	1.0
+cts_plain	cell	A9	s	'North'
+cts_plain	cell	B9	n	0.0
+cts_plain	cell	D9	n	0.0
+cts_plain	cell	A10	s	'A'
+cts_plain	cell	B10	n	0.0
+cts_plain	cell	D10	n	0.0
+cts_plain	cell	A11	s	'B'
+cts_plain	cell	A12	s	'C'
+cts_plain	cell	B12	n	0.0
+cts_plain	cell	D12	n	0.0
+cts_plain	cell	A13	s	'West'
+cts_plain	cell	B13	n	2.0
+cts_plain	cell	C13	n	3.0
+cts_plain	cell	D13	n	5.0
+cts_plain	cell	A14	s	'A'
+cts_plain	cell	B14	n	2.0
+cts_plain	cell	D14	n	2.0
+cts_plain	cell	A15	s	'B'
+cts_plain	cell	B15	n	0.0
+cts_plain	cell	C15	n	3.0
+cts_plain	cell	D15	n	3.0
+cts_plain	cell	A16	s	'Grand Total'
+cts_plain	cell	B16	n	2.0
+cts_plain	cell	C16	n	4.0
+cts_plain	cell	D16	n	6.0
+cts_plain	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+cts_plain	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), (None, {'t': 'default'})]
+cts_plain	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+cts_plain	field	Amount	{}	[]
+cts_plain	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+cts_plain	rowItems	0	{}	[0]
+cts_plain	rowItems	1	{"r":"1"}	[0]
+cts_plain	rowItems	2	{"r":"1"}	[1]
+cts_plain	rowItems	3	{"r":"1"}	[2]
+cts_plain	rowItems	4	{}	[1]
+cts_plain	rowItems	5	{"r":"1"}	[0]
+cts_plain	rowItems	6	{"r":"1"}	[1]
+cts_plain	rowItems	7	{"r":"1"}	[2]
+cts_plain	rowItems	8	{}	[2]
+cts_plain	rowItems	9	{"r":"1"}	[0]
+cts_plain	rowItems	10	{"r":"1"}	[1]
+cts_plain	rowItems	11	{"t":"grand"}	[0]
+cts_plain	colItems	0	{}	[0]
+cts_plain	colItems	1	{}	[1]
+cts_plain	colItems	2	{"t":"grand"}	[0]
+ctcc_plain	cell	B3	s	'Column Labels'
+ctcc_plain	cell	B4	n	2023.0
+ctcc_plain	cell	D4	n	2024.0
+ctcc_plain	cell	F4	s	'Total Count of Amount'
+ctcc_plain	cell	G4	s	'Total Count of Amount2'
+ctcc_plain	cell	A5	s	'Row Labels'
+ctcc_plain	cell	B5	s	'Count of Amount'
+ctcc_plain	cell	C5	s	'Count of Amount2'
+ctcc_plain	cell	D5	s	'Count of Amount'
+ctcc_plain	cell	E5	s	'Count of Amount2'
+ctcc_plain	cell	A6	s	'East'
+ctcc_plain	cell	B6	n	3.0
+ctcc_plain	cell	C6	n	3.0
+ctcc_plain	cell	D6	n	2.0
+ctcc_plain	cell	E6	n	2.0
+ctcc_plain	cell	F6	n	5.0
+ctcc_plain	cell	G6	n	5.0
+ctcc_plain	cell	A7	s	'A'
+ctcc_plain	cell	B7	n	1.0
+ctcc_plain	cell	C7	n	1.0
+ctcc_plain	cell	F7	n	1.0
+ctcc_plain	cell	G7	n	1.0
+ctcc_plain	cell	A8	s	'B'
+ctcc_plain	cell	B8	n	1.0
+ctcc_plain	cell	C8	n	1.0
+ctcc_plain	cell	D8	n	1.0
+ctcc_plain	cell	E8	n	1.0
+ctcc_plain	cell	F8	n	2.0
+ctcc_plain	cell	G8	n	2.0
+ctcc_plain	cell	A9	s	'C'
+ctcc_plain	cell	B9	n	1.0
+ctcc_plain	cell	C9	n	1.0
+ctcc_plain	cell	D9	n	1.0
+ctcc_plain	cell	E9	n	1.0
+ctcc_plain	cell	F9	n	2.0
+ctcc_plain	cell	G9	n	2.0
+ctcc_plain	cell	A10	s	'North'
+ctcc_plain	cell	B10	n	2.0
+ctcc_plain	cell	C10	n	2.0
+ctcc_plain	cell	F10	n	2.0
+ctcc_plain	cell	G10	n	2.0
+ctcc_plain	cell	A11	s	'A'
+ctcc_plain	cell	B11	n	1.0
+ctcc_plain	cell	C11	n	1.0
+ctcc_plain	cell	F11	n	1.0
+ctcc_plain	cell	G11	n	1.0
+ctcc_plain	cell	A12	s	'B'
+ctcc_plain	cell	A13	s	'C'
+ctcc_plain	cell	B13	n	1.0
+ctcc_plain	cell	C13	n	1.0
+ctcc_plain	cell	F13	n	1.0
+ctcc_plain	cell	G13	n	1.0
+ctcc_plain	cell	A14	s	'West'
+ctcc_plain	cell	B14	n	2.0
+ctcc_plain	cell	C14	n	2.0
+ctcc_plain	cell	D14	n	1.0
+ctcc_plain	cell	E14	n	1.0
+ctcc_plain	cell	F14	n	3.0
+ctcc_plain	cell	G14	n	3.0
+ctcc_plain	cell	A15	s	'A'
+ctcc_plain	cell	B15	n	1.0
+ctcc_plain	cell	C15	n	1.0
+ctcc_plain	cell	F15	n	1.0
+ctcc_plain	cell	G15	n	1.0
+ctcc_plain	cell	A16	s	'B'
+ctcc_plain	cell	B16	n	1.0
+ctcc_plain	cell	C16	n	1.0
+ctcc_plain	cell	D16	n	1.0
+ctcc_plain	cell	E16	n	1.0
+ctcc_plain	cell	F16	n	2.0
+ctcc_plain	cell	G16	n	2.0
+ctcc_plain	cell	A17	s	'Grand Total'
+ctcc_plain	cell	B17	n	7.0
+ctcc_plain	cell	C17	n	7.0
+ctcc_plain	cell	D17	n	3.0
+ctcc_plain	cell	E17	n	3.0
+ctcc_plain	cell	F17	n	10.0
+ctcc_plain	cell	G17	n	10.0
+ctcc_plain	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+ctcc_plain	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), (None, {'t': 'default'})]
+ctcc_plain	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+ctcc_plain	field	Amount	{}	[]
+ctcc_plain	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount","subtotal":"count"}	
+ctcc_plain	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+ctcc_plain	rowItems	0	{}	[0]
+ctcc_plain	rowItems	1	{"r":"1"}	[0]
+ctcc_plain	rowItems	2	{"r":"1"}	[1]
+ctcc_plain	rowItems	3	{"r":"1"}	[2]
+ctcc_plain	rowItems	4	{}	[1]
+ctcc_plain	rowItems	5	{"r":"1"}	[0]
+ctcc_plain	rowItems	6	{"r":"1"}	[1]
+ctcc_plain	rowItems	7	{"r":"1"}	[2]
+ctcc_plain	rowItems	8	{}	[2]
+ctcc_plain	rowItems	9	{"r":"1"}	[0]
+ctcc_plain	rowItems	10	{"r":"1"}	[1]
+ctcc_plain	rowItems	11	{"t":"grand"}	[0]
+ctcc_plain	colItems	0	{}	[0, 0]
+ctcc_plain	colItems	1	{"i":"1","r":"1"}	[1]
+ctcc_plain	colItems	2	{}	[1, 0]
+ctcc_plain	colItems	3	{"i":"1","r":"1"}	[1]
+ctcc_plain	colItems	4	{"t":"grand"}	[0]
+ctcc_plain	colItems	5	{"i":"1","t":"grand"}	[0]
+ctcm_plain	cell	B3	s	'Column Labels'
+ctcm_plain	cell	B4	n	2023.0
+ctcm_plain	cell	D4	n	2024.0
+ctcm_plain	cell	F4	s	'Total Count of Amount'
+ctcm_plain	cell	G4	s	'Total Max of Amount2'
+ctcm_plain	cell	A5	s	'Row Labels'
+ctcm_plain	cell	B5	s	'Count of Amount'
+ctcm_plain	cell	C5	s	'Max of Amount2'
+ctcm_plain	cell	D5	s	'Count of Amount'
+ctcm_plain	cell	E5	s	'Max of Amount2'
+ctcm_plain	cell	A6	s	'East'
+ctcm_plain	cell	B6	n	3.0
+ctcm_plain	cell	C6	n	0.0
+ctcm_plain	cell	D6	n	2.0
+ctcm_plain	cell	E6	n	1.0
+ctcm_plain	cell	F6	n	2.0
+ctcm_plain	cell	G6	n	1.0
+ctcm_plain	cell	A7	s	'A'
+ctcm_plain	cell	B7	n	1.0
+ctcm_plain	cell	C7	n	0.0
+ctcm_plain	cell	F7	n	1.0
+ctcm_plain	cell	G7	n	0.0
+ctcm_plain	cell	A8	s	'B'
+ctcm_plain	cell	B8	n	1.0
+ctcm_plain	cell	C8	n	0.0
+ctcm_plain	cell	D8	n	1.0
+ctcm_plain	cell	E8	n	0.0
+ctcm_plain	cell	F8	n	2.0
+ctcm_plain	cell	G8	n	0.0
+ctcm_plain	cell	A9	s	'C'
+ctcm_plain	cell	B9	n	1.0
+ctcm_plain	cell	C9	n	0.0
+ctcm_plain	cell	D9	n	1.0
+ctcm_plain	cell	E9	n	1.0
+ctcm_plain	cell	F9	n	2.0
+ctcm_plain	cell	G9	n	1.0
+ctcm_plain	cell	A10	s	'North'
+ctcm_plain	cell	B10	n	2.0
+ctcm_plain	cell	C10	n	0.0
+ctcm_plain	cell	A11	s	'A'
+ctcm_plain	cell	B11	n	1.0
+ctcm_plain	cell	C11	n	0.0
+ctcm_plain	cell	F11	n	1.0
+ctcm_plain	cell	G11	n	0.0
+ctcm_plain	cell	A12	s	'B'
+ctcm_plain	cell	A13	s	'C'
+ctcm_plain	cell	B13	n	1.0
+ctcm_plain	cell	C13	n	0.0
+ctcm_plain	cell	F13	n	1.0
+ctcm_plain	cell	G13	n	0.0
+ctcm_plain	cell	A14	s	'West'
+ctcm_plain	cell	B14	n	2.0
+ctcm_plain	cell	C14	n	2.0
+ctcm_plain	cell	D14	n	1.0
+ctcm_plain	cell	E14	n	3.0
+ctcm_plain	cell	F14	n	3.0
+ctcm_plain	cell	G14	n	3.0
+ctcm_plain	cell	A15	s	'A'
+ctcm_plain	cell	B15	n	1.0
+ctcm_plain	cell	C15	n	2.0
+ctcm_plain	cell	F15	n	1.0
+ctcm_plain	cell	G15	n	2.0
+ctcm_plain	cell	A16	s	'B'
+ctcm_plain	cell	B16	n	1.0
+ctcm_plain	cell	C16	n	0.0
+ctcm_plain	cell	D16	n	1.0
+ctcm_plain	cell	E16	n	3.0
+ctcm_plain	cell	F16	n	2.0
+ctcm_plain	cell	G16	n	3.0
+ctcm_plain	cell	A17	s	'Grand Total'
+ctcm_plain	cell	B17	n	7.0
+ctcm_plain	cell	C17	n	2.0
+ctcm_plain	cell	D17	n	3.0
+ctcm_plain	cell	E17	n	3.0
+ctcm_plain	cell	F17	n	5.0
+ctcm_plain	cell	G17	n	3.0
+ctcm_plain	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+ctcm_plain	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), (None, {'t': 'default'})]
+ctcm_plain	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+ctcm_plain	field	Amount	{}	[]
+ctcm_plain	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount","subtotal":"count"}	
+ctcm_plain	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Max of Amount2","subtotal":"max"}	
+ctcm_plain	rowItems	0	{}	[0]
+ctcm_plain	rowItems	1	{"r":"1"}	[0]
+ctcm_plain	rowItems	2	{"r":"1"}	[1]
+ctcm_plain	rowItems	3	{"r":"1"}	[2]
+ctcm_plain	rowItems	4	{}	[1]
+ctcm_plain	rowItems	5	{"r":"1"}	[0]
+ctcm_plain	rowItems	6	{"r":"1"}	[1]
+ctcm_plain	rowItems	7	{"r":"1"}	[2]
+ctcm_plain	rowItems	8	{}	[2]
+ctcm_plain	rowItems	9	{"r":"1"}	[0]
+ctcm_plain	rowItems	10	{"r":"1"}	[1]
+ctcm_plain	rowItems	11	{"t":"grand"}	[0]
+ctcm_plain	colItems	0	{}	[0, 0]
+ctcm_plain	colItems	1	{"i":"1","r":"1"}	[1]
+ctcm_plain	colItems	2	{}	[1, 0]
+ctcm_plain	colItems	3	{"i":"1","r":"1"}	[1]
+ctcm_plain	colItems	4	{"t":"grand"}	[0]
+ctcm_plain	colItems	5	{"i":"1","t":"grand"}	[0]
+rz_run_pct_product	cell	B3	s	'Column Labels'
+rz_run_pct_product	cell	B4	n	2023.0
+rz_run_pct_product	cell	D4	n	2024.0
+rz_run_pct_product	cell	F4	s	'Total Sum of Amount'
+rz_run_pct_product	cell	G4	s	'Total Count of Amount2'
+rz_run_pct_product	cell	A5	s	'Row Labels'
+rz_run_pct_product	cell	B5	s	'Sum of Amount'
+rz_run_pct_product	cell	C5	s	'Count of Amount2'
+rz_run_pct_product	cell	D5	s	'Sum of Amount'
+rz_run_pct_product	cell	E5	s	'Count of Amount2'
+rz_run_pct_product	cell	A6	s	'East'
+rz_run_pct_product	cell	C6	n	3.0
+rz_run_pct_product	cell	E6	n	2.0
+rz_run_pct_product	cell	G6	n	5.0
+rz_run_pct_product	cell	A7	s	'A'
+rz_run_pct_product	cell	B7	e	'#DIV/0!'
+rz_run_pct_product	cell	C7	n	1.0
+rz_run_pct_product	cell	D7	n	0.8
+rz_run_pct_product	cell	E7	n	1.0
+rz_run_pct_product	cell	F7	n	1.8
+rz_run_pct_product	cell	G7	n	2.0
+rz_run_pct_product	cell	A8	s	'B'
+rz_run_pct_product	cell	B8	e	'#DIV/0!'
+rz_run_pct_product	cell	C8	n	1.0
+rz_run_pct_product	cell	D8	n	0.8
+rz_run_pct_product	cell	F8	n	1.8
+rz_run_pct_product	cell	G8	n	1.0
+rz_run_pct_product	cell	A9	s	'C'
+rz_run_pct_product	cell	B9	e	'#DIV/0!'
+rz_run_pct_product	cell	C9	n	1.0
+rz_run_pct_product	cell	D9	n	0.8
+rz_run_pct_product	cell	F9	n	0.8
+rz_run_pct_product	cell	G9	n	1.0
+rz_run_pct_product	cell	A10	s	'D'
+rz_run_pct_product	cell	B10	e	'#DIV/0!'
+rz_run_pct_product	cell	D10	n	1.0
+rz_run_pct_product	cell	E10	n	1.0
+rz_run_pct_product	cell	F10	n	1.0
+rz_run_pct_product	cell	G10	n	1.0
+rz_run_pct_product	cell	A11	s	'North'
+rz_run_pct_product	cell	C11	n	2.0
+rz_run_pct_product	cell	E11	n	2.0
+rz_run_pct_product	cell	G11	n	4.0
+rz_run_pct_product	cell	A12	s	'A'
+rz_run_pct_product	cell	C12	n	1.0
+rz_run_pct_product	cell	D12	e	'#DIV/0!'
+rz_run_pct_product	cell	E12	n	1.0
+rz_run_pct_product	cell	F12	e	'#DIV/0!'
+rz_run_pct_product	cell	G12	n	2.0
+rz_run_pct_product	cell	A13	s	'B'
+rz_run_pct_product	cell	C13	n	1.0
+rz_run_pct_product	cell	D13	e	'#DIV/0!'
+rz_run_pct_product	cell	F13	e	'#DIV/0!'
+rz_run_pct_product	cell	G13	n	1.0
+rz_run_pct_product	cell	A14	s	'C'
+rz_run_pct_product	cell	D14	e	'#DIV/0!'
+rz_run_pct_product	cell	E14	n	1.0
+rz_run_pct_product	cell	F14	e	'#DIV/0!'
+rz_run_pct_product	cell	G14	n	1.0
+rz_run_pct_product	cell	A15	s	'West'
+rz_run_pct_product	cell	C15	n	4.0
+rz_run_pct_product	cell	E15	n	2.0
+rz_run_pct_product	cell	G15	n	6.0
+rz_run_pct_product	cell	A16	s	'A'
+rz_run_pct_product	cell	B16	e	'#DIV/0!'
+rz_run_pct_product	cell	C16	n	1.0
+rz_run_pct_product	cell	D16	n	0.5
+rz_run_pct_product	cell	E16	n	1.0
+rz_run_pct_product	cell	F16	n	2.0
+rz_run_pct_product	cell	G16	n	2.0
+rz_run_pct_product	cell	A17	s	'B'
+rz_run_pct_product	cell	B17	e	'#DIV/0!'
+rz_run_pct_product	cell	C17	n	1.0
+rz_run_pct_product	cell	D17	n	1.0
+rz_run_pct_product	cell	E17	n	1.0
+rz_run_pct_product	cell	F17	n	1.0
+rz_run_pct_product	cell	G17	n	2.0
+rz_run_pct_product	cell	A18	s	'C'
+rz_run_pct_product	cell	B18	e	'#DIV/0!'
+rz_run_pct_product	cell	C18	n	1.0
+rz_run_pct_product	cell	D18	n	1.0
+rz_run_pct_product	cell	F18	n	2.0
+rz_run_pct_product	cell	G18	n	1.0
+rz_run_pct_product	cell	A19	s	'D'
+rz_run_pct_product	cell	B19	e	'#DIV/0!'
+rz_run_pct_product	cell	C19	n	1.0
+rz_run_pct_product	cell	D19	n	1.0
+rz_run_pct_product	cell	F19	n	1.0
+rz_run_pct_product	cell	G19	n	1.0
+rz_run_pct_product	cell	A20	s	'Grand Total'
+rz_run_pct_product	cell	C20	n	9.0
+rz_run_pct_product	cell	E20	n	6.0
+rz_run_pct_product	cell	G20	n	15.0
+rz_run_pct_product	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+rz_run_pct_product	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+rz_run_pct_product	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+rz_run_pct_product	field	Amount	{}	[]
+rz_run_pct_product	data	0	{"baseField":"1","baseItem":"0","fld":"3","name":"Sum of Amount","pivotShowAs":"percentOfRunningTotal"}	
+rz_run_pct_product	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+rz_run_pct_product	rowItems	0	{}	[0]
+rz_run_pct_product	rowItems	1	{"r":"1"}	[0]
+rz_run_pct_product	rowItems	2	{"r":"1"}	[1]
+rz_run_pct_product	rowItems	3	{"r":"1"}	[2]
+rz_run_pct_product	rowItems	4	{"r":"1"}	[3]
+rz_run_pct_product	rowItems	5	{}	[1]
+rz_run_pct_product	rowItems	6	{"r":"1"}	[0]
+rz_run_pct_product	rowItems	7	{"r":"1"}	[1]
+rz_run_pct_product	rowItems	8	{"r":"1"}	[2]
+rz_run_pct_product	rowItems	9	{}	[2]
+rz_run_pct_product	rowItems	10	{"r":"1"}	[0]
+rz_run_pct_product	rowItems	11	{"r":"1"}	[1]
+rz_run_pct_product	rowItems	12	{"r":"1"}	[2]
+rz_run_pct_product	rowItems	13	{"r":"1"}	[3]
+rz_run_pct_product	rowItems	14	{"t":"grand"}	[0]
+rz_run_pct_product	colItems	0	{}	[0, 0]
+rz_run_pct_product	colItems	1	{"i":"1","r":"1"}	[1]
+rz_run_pct_product	colItems	2	{}	[1, 0]
+rz_run_pct_product	colItems	3	{"i":"1","r":"1"}	[1]
+rz_run_pct_product	colItems	4	{"t":"grand"}	[0]
+rz_run_pct_product	colItems	5	{"i":"1","t":"grand"}	[0]
+rz_run_pct_region	cell	B3	s	'Column Labels'
+rz_run_pct_region	cell	B4	n	2023.0
+rz_run_pct_region	cell	D4	n	2024.0
+rz_run_pct_region	cell	F4	s	'Total Sum of Amount'
+rz_run_pct_region	cell	G4	s	'Total Count of Amount2'
+rz_run_pct_region	cell	A5	s	'Row Labels'
+rz_run_pct_region	cell	B5	s	'Sum of Amount'
+rz_run_pct_region	cell	C5	s	'Count of Amount2'
+rz_run_pct_region	cell	D5	s	'Sum of Amount'
+rz_run_pct_region	cell	E5	s	'Count of Amount2'
+rz_run_pct_region	cell	A6	s	'East'
+rz_run_pct_region	cell	C6	n	3.0
+rz_run_pct_region	cell	D6	n	0.7142857142857143
+rz_run_pct_region	cell	E6	n	2.0
+rz_run_pct_region	cell	F6	n	0.7142857142857143
+rz_run_pct_region	cell	G6	n	5.0
+rz_run_pct_region	cell	A7	s	'A'
+rz_run_pct_region	cell	B7	n	0.625
+rz_run_pct_region	cell	C7	n	1.0
+rz_run_pct_region	cell	D7	n	1.3333333333333333
+rz_run_pct_region	cell	E7	n	1.0
+rz_run_pct_region	cell	F7	n	0.8181818181818182
+rz_run_pct_region	cell	G7	n	2.0
+rz_run_pct_region	cell	A8	s	'B'
+rz_run_pct_region	cell	B8	n	0.0
+rz_run_pct_region	cell	C8	n	1.0
+rz_run_pct_region	cell	D8	n	0.0
+rz_run_pct_region	cell	F8	n	0.0
+rz_run_pct_region	cell	G8	n	1.0
+rz_run_pct_region	cell	A9	s	'C'
+rz_run_pct_region	cell	B9	n	1.6666666666666667
+rz_run_pct_region	cell	C9	n	1.0
+rz_run_pct_region	cell	D9	n	0.0
+rz_run_pct_region	cell	F9	n	5.0
+rz_run_pct_region	cell	G9	n	1.0
+rz_run_pct_region	cell	A10	s	'D'
+rz_run_pct_region	cell	B10	n	0.0
+rz_run_pct_region	cell	D10	n	1.0
+rz_run_pct_region	cell	E10	n	1.0
+rz_run_pct_region	cell	F10	n	-1.0
+rz_run_pct_region	cell	G10	n	1.0
+rz_run_pct_region	cell	A11	s	'North'
+rz_run_pct_region	cell	C11	n	2.0
+rz_run_pct_region	cell	D11	n	0.7142857142857143
+rz_run_pct_region	cell	E11	n	2.0
+rz_run_pct_region	cell	F11	n	0.7142857142857143
+rz_run_pct_region	cell	G11	n	4.0
+rz_run_pct_region	cell	A12	s	'A'
+rz_run_pct_region	cell	B12	n	0.625
+rz_run_pct_region	cell	C12	n	1.0
+rz_run_pct_region	cell	D12	n	0.6666666666666666
+rz_run_pct_region	cell	E12	n	1.0
+rz_run_pct_region	cell	F12	n	0.6363636363636364
+rz_run_pct_region	cell	G12	n	2.0
+rz_run_pct_region	cell	A13	s	'B'
+rz_run_pct_region	cell	B13	n	0.0
+rz_run_pct_region	cell	C13	n	1.0
+rz_run_pct_region	cell	D13	n	0.0
+rz_run_pct_region	cell	F13	n	0.0
+rz_run_pct_region	cell	G13	n	1.0
+rz_run_pct_region	cell	A14	s	'C'
+rz_run_pct_region	cell	B14	n	1.6666666666666667
+rz_run_pct_region	cell	D14	n	1.0
+rz_run_pct_region	cell	E14	n	1.0
+rz_run_pct_region	cell	F14	n	3.0
+rz_run_pct_region	cell	G14	n	1.0
+rz_run_pct_region	cell	A15	s	'West'
+rz_run_pct_region	cell	C15	n	4.0
+rz_run_pct_region	cell	D15	n	1.0
+rz_run_pct_region	cell	E15	n	2.0
+rz_run_pct_region	cell	F15	n	1.0
+rz_run_pct_region	cell	G15	n	6.0
+rz_run_pct_region	cell	A16	s	'A'
+rz_run_pct_region	cell	B16	n	1.0
+rz_run_pct_region	cell	C16	n	1.0
+rz_run_pct_region	cell	D16	n	1.0
+rz_run_pct_region	cell	E16	n	1.0
+rz_run_pct_region	cell	F16	n	1.0
+rz_run_pct_region	cell	G16	n	2.0
+rz_run_pct_region	cell	A17	s	'B'
+rz_run_pct_region	cell	B17	n	1.0
+rz_run_pct_region	cell	C17	n	1.0
+rz_run_pct_region	cell	D17	n	1.0
+rz_run_pct_region	cell	E17	n	1.0
+rz_run_pct_region	cell	F17	n	1.0
+rz_run_pct_region	cell	G17	n	2.0
+rz_run_pct_region	cell	A18	s	'C'
+rz_run_pct_region	cell	B18	n	1.0
+rz_run_pct_region	cell	C18	n	1.0
+rz_run_pct_region	cell	D18	n	1.0
+rz_run_pct_region	cell	F18	n	1.0
+rz_run_pct_region	cell	G18	n	1.0
+rz_run_pct_region	cell	A19	s	'D'
+rz_run_pct_region	cell	B19	n	1.0
+rz_run_pct_region	cell	C19	n	1.0
+rz_run_pct_region	cell	D19	n	1.0
+rz_run_pct_region	cell	F19	n	1.0
+rz_run_pct_region	cell	G19	n	1.0
+rz_run_pct_region	cell	A20	s	'Grand Total'
+rz_run_pct_region	cell	C20	n	9.0
+rz_run_pct_region	cell	E20	n	6.0
+rz_run_pct_region	cell	G20	n	15.0
+rz_run_pct_region	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+rz_run_pct_region	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+rz_run_pct_region	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+rz_run_pct_region	field	Amount	{}	[]
+rz_run_pct_region	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount","pivotShowAs":"percentOfRunningTotal"}	
+rz_run_pct_region	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+rz_run_pct_region	rowItems	0	{}	[0]
+rz_run_pct_region	rowItems	1	{"r":"1"}	[0]
+rz_run_pct_region	rowItems	2	{"r":"1"}	[1]
+rz_run_pct_region	rowItems	3	{"r":"1"}	[2]
+rz_run_pct_region	rowItems	4	{"r":"1"}	[3]
+rz_run_pct_region	rowItems	5	{}	[1]
+rz_run_pct_region	rowItems	6	{"r":"1"}	[0]
+rz_run_pct_region	rowItems	7	{"r":"1"}	[1]
+rz_run_pct_region	rowItems	8	{"r":"1"}	[2]
+rz_run_pct_region	rowItems	9	{}	[2]
+rz_run_pct_region	rowItems	10	{"r":"1"}	[0]
+rz_run_pct_region	rowItems	11	{"r":"1"}	[1]
+rz_run_pct_region	rowItems	12	{"r":"1"}	[2]
+rz_run_pct_region	rowItems	13	{"r":"1"}	[3]
+rz_run_pct_region	rowItems	14	{"t":"grand"}	[0]
+rz_run_pct_region	colItems	0	{}	[0, 0]
+rz_run_pct_region	colItems	1	{"i":"1","r":"1"}	[1]
+rz_run_pct_region	colItems	2	{}	[1, 0]
+rz_run_pct_region	colItems	3	{"i":"1","r":"1"}	[1]
+rz_run_pct_region	colItems	4	{"t":"grand"}	[0]
+rz_run_pct_region	colItems	5	{"i":"1","t":"grand"}	[0]
+rz_run_pct_year	cell	B3	s	'Column Labels'
+rz_run_pct_year	cell	B4	n	2023.0
+rz_run_pct_year	cell	D4	n	2024.0
+rz_run_pct_year	cell	F4	s	'Total Sum of Amount'
+rz_run_pct_year	cell	G4	s	'Total Count of Amount2'
+rz_run_pct_year	cell	A5	s	'Row Labels'
+rz_run_pct_year	cell	B5	s	'Sum of Amount'
+rz_run_pct_year	cell	C5	s	'Count of Amount2'
+rz_run_pct_year	cell	D5	s	'Sum of Amount'
+rz_run_pct_year	cell	E5	s	'Count of Amount2'
+rz_run_pct_year	cell	A6	s	'East'
+rz_run_pct_year	cell	B6	n	0.0
+rz_run_pct_year	cell	C6	n	3.0
+rz_run_pct_year	cell	D6	n	1.0
+rz_run_pct_year	cell	E6	n	2.0
+rz_run_pct_year	cell	G6	n	5.0
+rz_run_pct_year	cell	A7	s	'A'
+rz_run_pct_year	cell	B7	n	0.5555555555555556
+rz_run_pct_year	cell	C7	n	1.0
+rz_run_pct_year	cell	D7	n	1.0
+rz_run_pct_year	cell	E7	n	1.0
+rz_run_pct_year	cell	G7	n	2.0
+rz_run_pct_year	cell	A8	s	'B'
+rz_run_pct_year	cell	C8	n	1.0
+rz_run_pct_year	cell	G8	n	1.0
+rz_run_pct_year	cell	A9	s	'C'
+rz_run_pct_year	cell	B9	n	1.0
+rz_run_pct_year	cell	C9	n	1.0
+rz_run_pct_year	cell	D9	n	1.0
+rz_run_pct_year	cell	G9	n	1.0
+rz_run_pct_year	cell	A10	s	'D'
+rz_run_pct_year	cell	B10	n	0.0
+rz_run_pct_year	cell	D10	n	1.0
+rz_run_pct_year	cell	E10	n	1.0
+rz_run_pct_year	cell	G10	n	1.0
+rz_run_pct_year	cell	A11	s	'North'
+rz_run_pct_year	cell	C11	n	2.0
+rz_run_pct_year	cell	E11	n	2.0
+rz_run_pct_year	cell	G11	n	4.0
+rz_run_pct_year	cell	A12	s	'A'
+rz_run_pct_year	cell	B12	n	0.0
+rz_run_pct_year	cell	C12	n	1.0
+rz_run_pct_year	cell	D12	n	1.0
+rz_run_pct_year	cell	E12	n	1.0
+rz_run_pct_year	cell	G12	n	2.0
+rz_run_pct_year	cell	A13	s	'B'
+rz_run_pct_year	cell	C13	n	1.0
+rz_run_pct_year	cell	G13	n	1.0
+rz_run_pct_year	cell	A14	s	'C'
+rz_run_pct_year	cell	B14	n	0.0
+rz_run_pct_year	cell	D14	n	1.0
+rz_run_pct_year	cell	E14	n	1.0
+rz_run_pct_year	cell	G14	n	1.0
+rz_run_pct_year	cell	A15	s	'West'
+rz_run_pct_year	cell	B15	n	0.0
+rz_run_pct_year	cell	C15	n	4.0
+rz_run_pct_year	cell	D15	n	1.0
+rz_run_pct_year	cell	E15	n	2.0
+rz_run_pct_year	cell	G15	n	6.0
+rz_run_pct_year	cell	A16	s	'A'
+rz_run_pct_year	cell	B16	n	0.75
+rz_run_pct_year	cell	C16	n	1.0
+rz_run_pct_year	cell	D16	n	1.0
+rz_run_pct_year	cell	E16	n	1.0
+rz_run_pct_year	cell	G16	n	2.0
+rz_run_pct_year	cell	A17	s	'B'
+rz_run_pct_year	cell	B17	n	1.5
+rz_run_pct_year	cell	C17	n	1.0
+rz_run_pct_year	cell	D17	n	1.0
+rz_run_pct_year	cell	E17	n	1.0
+rz_run_pct_year	cell	G17	n	2.0
+rz_run_pct_year	cell	A18	s	'C'
+rz_run_pct_year	cell	B18	n	1.0
+rz_run_pct_year	cell	C18	n	1.0
+rz_run_pct_year	cell	D18	n	1.0
+rz_run_pct_year	cell	G18	n	1.0
+rz_run_pct_year	cell	A19	s	'D'
+rz_run_pct_year	cell	B19	n	1.0
+rz_run_pct_year	cell	C19	n	1.0
+rz_run_pct_year	cell	D19	n	1.0
+rz_run_pct_year	cell	G19	n	1.0
+rz_run_pct_year	cell	A20	s	'Grand Total'
+rz_run_pct_year	cell	B20	n	0.0
+rz_run_pct_year	cell	C20	n	9.0
+rz_run_pct_year	cell	D20	n	1.0
+rz_run_pct_year	cell	E20	n	6.0
+rz_run_pct_year	cell	G20	n	15.0
+rz_run_pct_year	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+rz_run_pct_year	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+rz_run_pct_year	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+rz_run_pct_year	field	Amount	{}	[]
+rz_run_pct_year	data	0	{"baseField":"2","baseItem":"0","fld":"3","name":"Sum of Amount","pivotShowAs":"percentOfRunningTotal"}	
+rz_run_pct_year	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+rz_run_pct_year	rowItems	0	{}	[0]
+rz_run_pct_year	rowItems	1	{"r":"1"}	[0]
+rz_run_pct_year	rowItems	2	{"r":"1"}	[1]
+rz_run_pct_year	rowItems	3	{"r":"1"}	[2]
+rz_run_pct_year	rowItems	4	{"r":"1"}	[3]
+rz_run_pct_year	rowItems	5	{}	[1]
+rz_run_pct_year	rowItems	6	{"r":"1"}	[0]
+rz_run_pct_year	rowItems	7	{"r":"1"}	[1]
+rz_run_pct_year	rowItems	8	{"r":"1"}	[2]
+rz_run_pct_year	rowItems	9	{}	[2]
+rz_run_pct_year	rowItems	10	{"r":"1"}	[0]
+rz_run_pct_year	rowItems	11	{"r":"1"}	[1]
+rz_run_pct_year	rowItems	12	{"r":"1"}	[2]
+rz_run_pct_year	rowItems	13	{"r":"1"}	[3]
+rz_run_pct_year	rowItems	14	{"t":"grand"}	[0]
+rz_run_pct_year	colItems	0	{}	[0, 0]
+rz_run_pct_year	colItems	1	{"i":"1","r":"1"}	[1]
+rz_run_pct_year	colItems	2	{}	[1, 0]
+rz_run_pct_year	colItems	3	{"i":"1","r":"1"}	[1]
+rz_run_pct_year	colItems	4	{"t":"grand"}	[0]
+rz_run_pct_year	colItems	5	{"i":"1","t":"grand"}	[0]
+rz_count_run_pct	cell	B3	s	'Column Labels'
+rz_count_run_pct	cell	B4	n	2023.0
+rz_count_run_pct	cell	D4	n	2024.0
+rz_count_run_pct	cell	F4	s	'Total Sum of Amount'
+rz_count_run_pct	cell	G4	s	'Total Count of Amount2'
+rz_count_run_pct	cell	A5	s	'Row Labels'
+rz_count_run_pct	cell	B5	s	'Sum of Amount'
+rz_count_run_pct	cell	C5	s	'Count of Amount2'
+rz_count_run_pct	cell	D5	s	'Sum of Amount'
+rz_count_run_pct	cell	E5	s	'Count of Amount2'
+rz_count_run_pct	cell	A6	s	'East'
+rz_count_run_pct	cell	B6	n	0.0
+rz_count_run_pct	cell	D6	n	5.0
+rz_count_run_pct	cell	F6	n	5.0
+rz_count_run_pct	cell	A7	s	'A'
+rz_count_run_pct	cell	B7	n	5.0
+rz_count_run_pct	cell	C7	n	0.3333333333333333
+rz_count_run_pct	cell	D7	n	4.0
+rz_count_run_pct	cell	E7	n	0.5
+rz_count_run_pct	cell	F7	n	9.0
+rz_count_run_pct	cell	G7	n	0.4
+rz_count_run_pct	cell	A8	s	'B'
+rz_count_run_pct	cell	B8	n	0.0
+rz_count_run_pct	cell	C8	n	0.6666666666666666
+rz_count_run_pct	cell	E8	n	0.5
+rz_count_run_pct	cell	F8	n	0.0
+rz_count_run_pct	cell	G8	n	0.6
+rz_count_run_pct	cell	A9	s	'C'
+rz_count_run_pct	cell	B9	n	-5.0
+rz_count_run_pct	cell	C9	n	1.0
+rz_count_run_pct	cell	E9	n	0.5
+rz_count_run_pct	cell	F9	n	-5.0
+rz_count_run_pct	cell	G9	n	0.8
+rz_count_run_pct	cell	A10	s	'D'
+rz_count_run_pct	cell	C10	n	1.0
+rz_count_run_pct	cell	D10	n	1.0
+rz_count_run_pct	cell	E10	n	1.0
+rz_count_run_pct	cell	F10	n	1.0
+rz_count_run_pct	cell	G10	n	1.0
+rz_count_run_pct	cell	A11	s	'North'
+rz_count_run_pct	cell	B11	n	0.0
+rz_count_run_pct	cell	D11	n	0.0
+rz_count_run_pct	cell	F11	n	0.0
+rz_count_run_pct	cell	A12	s	'A'
+rz_count_run_pct	cell	B12	n	0.0
+rz_count_run_pct	cell	C12	n	0.5
+rz_count_run_pct	cell	D12	n	-2.0
+rz_count_run_pct	cell	E12	n	0.5
+rz_count_run_pct	cell	F12	n	-2.0
+rz_count_run_pct	cell	G12	n	0.5
+rz_count_run_pct	cell	A13	s	'B'
+rz_count_run_pct	cell	B13	n	0.0
+rz_count_run_pct	cell	C13	n	1.0
+rz_count_run_pct	cell	E13	n	0.5
+rz_count_run_pct	cell	F13	n	0.0
+rz_count_run_pct	cell	G13	n	0.75
+rz_count_run_pct	cell	A14	s	'C'
+rz_count_run_pct	cell	C14	n	1.0
+rz_count_run_pct	cell	D14	n	2.0
+rz_count_run_pct	cell	E14	n	1.0
+rz_count_run_pct	cell	F14	n	2.0
+rz_count_run_pct	cell	G14	n	1.0
+rz_count_run_pct	cell	A15	s	'West'
+rz_count_run_pct	cell	B15	n	0.0
+rz_count_run_pct	cell	D15	n	2.0
+rz_count_run_pct	cell	F15	n	2.0
+rz_count_run_pct	cell	A16	s	'A'
+rz_count_run_pct	cell	B16	n	3.0
+rz_count_run_pct	cell	C16	n	0.25
+rz_count_run_pct	cell	D16	n	1.0
+rz_count_run_pct	cell	E16	n	0.5
+rz_count_run_pct	cell	F16	n	4.0
+rz_count_run_pct	cell	G16	n	0.3333333333333333
+rz_count_run_pct	cell	A17	s	'B'
+rz_count_run_pct	cell	B17	n	-3.0
+rz_count_run_pct	cell	C17	n	0.5
+rz_count_run_pct	cell	D17	n	1.0
+rz_count_run_pct	cell	E17	n	1.0
+rz_count_run_pct	cell	F17	n	-2.0
+rz_count_run_pct	cell	G17	n	0.6666666666666666
+rz_count_run_pct	cell	A18	s	'C'
+rz_count_run_pct	cell	B18	n	2.0
+rz_count_run_pct	cell	C18	n	0.75
+rz_count_run_pct	cell	E18	n	1.0
+rz_count_run_pct	cell	F18	n	2.0
+rz_count_run_pct	cell	G18	n	0.8333333333333334
+rz_count_run_pct	cell	A19	s	'D'
+rz_count_run_pct	cell	B19	n	-2.0
+rz_count_run_pct	cell	C19	n	1.0
+rz_count_run_pct	cell	E19	n	1.0
+rz_count_run_pct	cell	F19	n	-2.0
+rz_count_run_pct	cell	G19	n	1.0
+rz_count_run_pct	cell	A20	s	'Grand Total'
+rz_count_run_pct	cell	B20	n	0.0
+rz_count_run_pct	cell	D20	n	7.0
+rz_count_run_pct	cell	F20	n	7.0
+rz_count_run_pct	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+rz_count_run_pct	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+rz_count_run_pct	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+rz_count_run_pct	field	Amount	{}	[]
+rz_count_run_pct	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+rz_count_run_pct	data	1	{"baseField":"1","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count","pivotShowAs":"percentOfRunningTotal"}	
+rz_count_run_pct	rowItems	0	{}	[0]
+rz_count_run_pct	rowItems	1	{"r":"1"}	[0]
+rz_count_run_pct	rowItems	2	{"r":"1"}	[1]
+rz_count_run_pct	rowItems	3	{"r":"1"}	[2]
+rz_count_run_pct	rowItems	4	{"r":"1"}	[3]
+rz_count_run_pct	rowItems	5	{}	[1]
+rz_count_run_pct	rowItems	6	{"r":"1"}	[0]
+rz_count_run_pct	rowItems	7	{"r":"1"}	[1]
+rz_count_run_pct	rowItems	8	{"r":"1"}	[2]
+rz_count_run_pct	rowItems	9	{}	[2]
+rz_count_run_pct	rowItems	10	{"r":"1"}	[0]
+rz_count_run_pct	rowItems	11	{"r":"1"}	[1]
+rz_count_run_pct	rowItems	12	{"r":"1"}	[2]
+rz_count_run_pct	rowItems	13	{"r":"1"}	[3]
+rz_count_run_pct	rowItems	14	{"t":"grand"}	[0]
+rz_count_run_pct	colItems	0	{}	[0, 0]
+rz_count_run_pct	colItems	1	{"i":"1","r":"1"}	[1]
+rz_count_run_pct	colItems	2	{}	[1, 0]
+rz_count_run_pct	colItems	3	{"i":"1","r":"1"}	[1]
+rz_count_run_pct	colItems	4	{"t":"grand"}	[0]
+rz_count_run_pct	colItems	5	{"i":"1","t":"grand"}	[0]

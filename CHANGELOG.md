@@ -50,13 +50,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"stdevp"`, `"var"` and `"varp"` besides the five. `compute(..., values_axis="columns", values_position=None)`
   says where Σ Values is with two data fields or more: it decides whether the innermost field has its subtotals by
   function and whether a row field's subtotals go below its group. `xlrecalc.pivot.FILE_SHOW_AS`,
-  `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` map the file's names to these. Capture `pivot_options`: nine pivot
-  tables built by Excel for Windows (over records with ties, text, logicals, blanks and errors), 139 cases each
-  changing one table's definition, refreshed by Excel for Windows 16.0.20527 and Excel for Mac 16.115, the same
-  21,494 rows on both; `compute` gives every line and value of 130 bit for bit, and refuses the other 9: a value shown
-  relative to a column field with subtotals beside two data fields (Excel's subtotal columns then mix the data
-  fields). The capture also shows that where a data field is not a count, a parent row's grand total leaves out its
-  leaf rows holding no number and no error, which `compute` now does. A page field's chosen item that no record has
+  `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` map the file's names to these. Capture `pivot_options`: seventeen pivot
+  tables built by Excel for Windows (over records with ties, text, logicals, blanks and errors, and fields of dates,
+  numbers, logicals and mixed kinds), 156 cases each changing one table's definition or its source, refreshed by
+  Excel for Windows 16.0.20527 and Excel for Mac 16.115, the same 22,672 rows on both; `compute` gives every item,
+  line and value of 147 bit for bit, and refuses the other 9: a value shown relative to a column field with
+  subtotals beside two data fields (Excel's subtotal columns then mix the data fields). The capture also shows that
+  where a data field counting (`count`, `count_numbers`) stands beside one that does not, a parent row's grand total
+  leaves out its leaf rows holding no number and no error, which `compute` now does. A page field's chosen item that no record has
   after a refresh gives way to the next item with records, wrapping, as xlio's capture `pivot_page_formats` shows.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
@@ -174,6 +175,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A workbook in which one formula holding a structured reference without its table's name sits in two tables (a
   totals row's `SUBTOTAL(109,[Qty])` as XlsxWriter writes it, in two tables of a sheet) loads: each reads the table
   holding it. Before, the second raised `FormulaSyntaxError`.
+- `xlrecalc.pivot.compute`: a refresh drops an item no record has any more from a field holding dates alone, from
+  its items and its shared items, as Excel does; it had kept it as a missing item, as Excel does for text, numbers,
+  logicals and a date among other kinds (capture `pivot_options`, both platforms).
 
 ## [0.16.0] - 2026-12-07
 

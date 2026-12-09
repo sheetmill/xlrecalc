@@ -122,6 +122,18 @@ BASES: dict[str, dict[str, object]] = {
     "fe": {"rows": ["Region", "Product"], "columns": ["Year"], "values": SIX},
     "ct": {"rows": ["Region", "Product"], "columns": ["Year"], "values": SIX},
     "ctc": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [COUNT]},
+    "md": {"rows": ["Product"], "columns": ["Year"], "values": [SUM]},
+    "mn": {"rows": ["Product"], "columns": ["Year"], "values": [SUM]},
+    "mb": {"rows": ["Product"], "columns": ["Year"], "values": [SUM]},
+    "mx": {"rows": ["Product"], "columns": ["Year"], "values": [SUM]},
+    "cts": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM]},
+    "ctcc": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [COUNT, COUNT]},
+    "ctcm": {
+        "rows": ["Region", "Product"],
+        "columns": ["Year"],
+        "values": [COUNT, {"field": "Amount", "function": "max"}],
+    },
+    "rz": {"rows": ["Region", "Product"], "columns": ["Year"], "values": [SUM, COUNT]},
 }
 """Each base's pivot table, over ``SOURCES[base]``, else ``RECORDS``."""
 TEXTS: list[tuple[str, str, int, object]] = [
@@ -143,7 +155,56 @@ TEXTS: list[tuple[str, str, int, object]] = [
 ]
 """Amounts for counting: text beside a blank, text alone, two texts, text beside a number, a
 logical beside a blank, blanks alone."""
-SOURCES = {"tie": TIES, "fx": MIXED, "fe": ERRORS, "ct": TEXTS, "ctc": TEXTS}
+D = dt.datetime
+
+
+def _typed(kinds: dict[str, object]) -> list[tuple[str, object, int, object]]:
+    """``RECORDS`` with each product replaced by ``kinds[product]``."""
+    return [(r, kinds[p], y, a) for r, p, y, a in RECORDS]
+
+
+DATES = {"A": D(2024, 1, 5), "B": D(2024, 2, 29), "C": D(2024, 3, 1), "D": D(2024, 12, 31)}
+NUMBERS = {"A": 2.5, "B": 10.0, "C": 7.25, "D": 100.0}
+LOGICALS = {"A": True, "B": False, "C": True, "D": False}
+KINDS = {"A": "A", "B": 2.5, "C": D(2024, 3, 1), "D": True}
+"""The product field as dates, numbers, logicals, or one item of each kind."""
+ZEROS: list[tuple[str, str, int, object]] = [
+    ("East", "A", 2023, 5.0),
+    ("East", "B", 2023, 0.0),
+    ("East", "C", 2023, -5.0),
+    ("East", "D", 2024, 1.0),
+    ("North", "A", 2023, 0.0),
+    ("North", "B", 2023, 0.0),
+    ("North", "C", 2024, 2.0),
+    ("West", "A", 2023, 3.0),
+    ("West", "B", 2023, -3.0),
+    ("West", "C", 2023, 2.0),
+    ("West", "D", 2023, -2.0),
+    ("East", "A", 2024, 4.0),
+    ("North", "A", 2024, -2.0),
+    ("West", "A", 2024, 1.0),
+    ("West", "B", 2024, 1.0),
+]
+"""Groups adding to 0 with values above, at and below 0 and empty ones among them."""
+SOURCES = {
+    "tie": TIES, "fx": MIXED, "fe": ERRORS, "ct": TEXTS, "ctc": TEXTS, "cts": TEXTS,
+    "ctcc": TEXTS, "ctcm": TEXTS, "md": _typed(DATES), "mn": _typed(NUMBERS),
+    "mb": _typed(LOGICALS), "mx": _typed(KINDS), "rz": ZEROS,
+}  # fmt: skip
+REWRITES = {
+    "text_gone": [(r, "C" if p == "D" else p, y, a) for r, p, y, a in RECORDS],
+    "date_gone": _typed({**DATES, "D": DATES["C"]}),
+    "date_new": _typed({**DATES, "D": D(2025, 6, 1)}),
+    "number_gone": _typed({**NUMBERS, "D": NUMBERS["C"]}),
+    "number_new": _typed({**NUMBERS, "D": 3.0}),
+    "logical_gone": _typed({**LOGICALS, "B": True, "D": True}),
+    "kinds_no_text": _typed({**KINDS, "A": 2.5}),
+    "kinds_no_number": _typed({**KINDS, "B": "A"}),
+    "kinds_no_date": _typed({**KINDS, "C": "A"}),
+    "kinds_no_logical": _typed({**KINDS, "D": "A"}),
+}
+"""Source records written over ``Data`` before the refresh, each dropping one item (``_new``:
+another in its place), the product in each row of the same kind as before or text."""
 PREV, NEXT = 1048828, 1048829
 """``baseItem``'s previous and next item."""
 X14 = frozenset(
@@ -406,6 +467,23 @@ CASES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
         "rc",
         [("show", 0, "difference", "Region", PREV), ("sort", "Product", "ascending", 0, None)],
     ),
+    "text_gone": ("rc", [("records", "text_gone")]),
+    "date_gone": ("md", [("records", "date_gone")]),
+    "date_new": ("md", [("records", "date_new")]),
+    "number_gone": ("mn", [("records", "number_gone")]),
+    "number_new": ("mn", [("records", "number_new")]),
+    "logical_gone": ("mb", [("records", "logical_gone")]),
+    "kinds_no_text": ("mx", [("records", "kinds_no_text")]),
+    "kinds_no_number": ("mx", [("records", "kinds_no_number")]),
+    "kinds_no_date": ("mx", [("records", "kinds_no_date")]),
+    "kinds_no_logical": ("mx", [("records", "kinds_no_logical")]),
+    "cts_plain": ("cts", []),
+    "ctcc_plain": ("ctcc", []),
+    "ctcm_plain": ("ctcm", []),
+    "rz_run_pct_product": ("rz", [("show", 0, "percentOfRunningTotal", "Product", None)]),
+    "rz_run_pct_region": ("rz", [("show", 0, "percentOfRunningTotal", "Region", None)]),
+    "rz_run_pct_year": ("rz", [("show", 0, "percentOfRunningTotal", "Year", None)]),
+    "rz_count_run_pct": ("rz", [("show", 1, "percentOfRunningTotal", "Product", None)]),
 }
 
 _ATTRIBUTE = {
@@ -493,12 +571,43 @@ def case_file(case: str, path: Path) -> None:
         part = next(
             n for n in src.namelist() if re.fullmatch(r"xl/pivotTables/pivotTable\d+\.xml", n)
         )
+        data = _sheet_part(src, "Data")
+        rewrite = [REWRITES[c[1]] for c in changes if c[0] == "records"]
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
             for info in src.infolist():
                 body = src.read(info)
                 if info.filename == part:
                     body = patch(body.decode("utf-8"), changes).encode("utf-8")
+                elif info.filename == data and rewrite:
+                    body = _records(body.decode("utf-8"), rewrite[0]).encode("utf-8")
                 out.writestr(info, body)
+
+
+def _records(xml: str, records: Sequence[tuple[str, object, int, object]]) -> str:
+    """The sheet with rows 2 on rewritten as ``records``, each cell keeping its own style."""
+    rows = []
+    for r, record in enumerate(records, 2):
+        cells = []
+        for col, value in zip("ABCD", record, strict=True):
+            m = re.search(rf'<c r="{col}{r}"([^>]*?)/?>', xml)
+            style = re.search(r'\bs="\d+"', m.group(1)) if m else None
+            s = f" {style[0]}" if style else ""
+            if value is None:
+                continue
+            if isinstance(value, bool):
+                cells.append(f'<c r="{col}{r}"{s} t="b"><v>{int(value)}</v></c>')
+            elif isinstance(value, dt.datetime):
+                serial = (value - dt.datetime(1899, 12, 30)) / dt.timedelta(days=1)
+                cells.append(f'<c r="{col}{r}"{s}><v>{serial!r}</v></c>')
+            elif isinstance(value, str):
+                cells.append(f'<c r="{col}{r}"{s} t="inlineStr"><is><t>{value}</t></is></c>')
+            else:
+                cells.append(f'<c r="{col}{r}"{s}><v>{float(value)!r}</v></c>')  # type: ignore[arg-type]
+        rows.append(f'<row r="{r}">{"".join(cells)}</row>')
+    head = re.search(r'<row r="1"[^>]*>.*?</row>', xml, re.S)
+    assert head is not None
+    body = f"<sheetData>{head[0]}{''.join(rows)}</sheetData>"
+    return re.sub(r"<sheetData>.*?</sheetData>", lambda _: body, xml, count=1, flags=re.S)
 
 
 def patch(xml: str, changes: list[tuple[Any, ...]]) -> str:
@@ -512,6 +621,8 @@ def patch(xml: str, changes: list[tuple[Any, ...]]) -> str:
             xml = _pivot_field(xml, name, lambda e, f=functions: _subtotals(e, f, False))
         elif kind == "sum_beside_default":
             xml = _pivot_field(xml, args[0], lambda e: _subtotals(e, ["sum"], True))
+        elif kind == "records":
+            pass  # the source's cells, not the definition (case_file)
         elif kind == "values_at":
             xml = _values_at(xml, *args)
         elif kind == "data_function":
