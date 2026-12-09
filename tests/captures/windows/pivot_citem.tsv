@@ -417,9 +417,49 @@
 #      "bytes": 11254,
 #      "sha256": "a45a2545d21751087b004fb62b725485a51468f78b6813edef8c0ae874aae873"
 #     },
+#     "c_cf.xlsx": {
+#      "bytes": 11193,
+#      "sha256": "c8026dba698ab985642c34871c2a63a0d6da3f39942eff5c405a6c7218e3e3ff"
+#     },
+#     "c_cf_em.xlsx": {
+#      "bytes": 11191,
+#      "sha256": "10ab80f65c0f26a9c5ad8f509ee1274386627c414ef4e12bbe64d836bbabfe20"
+#     },
+#     "c_cf_rc.xlsx": {
+#      "bytes": 11310,
+#      "sha256": "08f5c03f2b8ebb6b8b14dce300757e7448aaea0169425724119f3e6f0a651b97"
+#     },
+#     "c_cnum.xlsx": {
+#      "bytes": 11172,
+#      "sha256": "78f9ca98f04f7a45f42ee62c85d72f0709831406a0f84aa0af8c7e278f441b6d"
+#     },
+#     "c_min.xlsx": {
+#      "bytes": 11142,
+#      "sha256": "dcb4ae782b138537b4d86423974c461ebfe9cf3328acfc189847df31183599a0"
+#     },
+#     "c_off_abs.xlsx": {
+#      "bytes": 11108,
+#      "sha256": "f3d36742523fbfad122461a19a257324bcb7c7b1ec009bcb83e072bca4321532"
+#     },
+#     "c_off_minus.xlsx": {
+#      "bytes": 11108,
+#      "sha256": "aa4cfe938b644721403c028381005e64d96907a6d13e1a202f78151ead184bff"
+#     },
+#     "c_off_plus.xlsx": {
+#      "bytes": 11110,
+#      "sha256": "dd0219978d18b3ea6969b47ae139913dd267d5615f1c8a2659325b5747701d53"
+#     },
 #     "c_outer.xlsx": {
 #      "bytes": 11236,
 #      "sha256": "afe1e9339af516bb13b11f17320bda3397a07bbd4cd6accd63fe5167d134d220"
+#     },
+#     "c_prod.xlsx": {
+#      "bytes": 11145,
+#      "sha256": "1299a72f0d09ec7190e57b1a0fcf5621945e7c963cf0265de957e8e6fd272aaf"
+#     },
+#     "c_subfn.xlsx": {
+#      "bytes": 11254,
+#      "sha256": "431828f7cd3f388eab508f94d01922fa3ea567517492d8ddfc2540c6e2357ca9"
 #     },
 #     "s_col.xlsx": {
 #      "bytes": 11250,
@@ -453,9 +493,25 @@
 #      "bytes": 11128,
 #      "sha256": "f706becaaa2e46aa1f4173eff88572796205a9fc30c3e0b4aaf3fa0b3fbed96a"
 #     },
+#     "u_grp_after.xlsx": {
+#      "bytes": 11351,
+#      "sha256": "022dacb92ecb7b8d7ac0cce910d3aacd20743acd387a6f924cbbf2852977d8e7"
+#     },
+#     "u_grp_before.xlsx": {
+#      "bytes": 11349,
+#      "sha256": "44dd93d6b1ecf877a9771e96178c433160d628b801f7fc094191f910130432d6"
+#     },
 #     "u_ops.xlsx": {
 #      "bytes": 11113,
 #      "sha256": "db0ea224691b3f28578e575a023f8049bf625640cab52beb65a0227e5f89d1aa"
+#     },
+#     "u_order1.xlsx": {
+#      "bytes": 11372,
+#      "sha256": "153f4ed726bdf33392dc32332e81fabaecc7140bda265dd641c4fb82f36ba552"
+#     },
+#     "u_order2.xlsx": {
+#      "bytes": 11373,
+#      "sha256": "14fde1b3bbdd07f1f5781e4e20e55e0e5fbb74d652ab17bc0e717035afd53edb"
 #     },
 #     "u_p1.xlsx": {
 #      "bytes": 11112,
@@ -477,6 +533,14 @@
 #      "bytes": 11212,
 #      "sha256": "b7063f9e734f2578c36e439e67e00120b8a99c1778244d4476376a2deacfd59e"
 #     },
+#     "u_so1.xlsx": {
+#      "bytes": 11375,
+#      "sha256": "51f10c3807b57af1535f25986718087bb08b717cc3a74f0067fd1e1a7453b35f"
+#     },
+#     "u_so2.xlsx": {
+#      "bytes": 11372,
+#      "sha256": "1aee6a77b73475268d9b9e271f97ff920d06b2823c6854c8a624ff3a2f10abfe"
+#     },
 #     "v_rows.xlsx": {
 #      "bytes": 11116,
 #      "sha256": "65077c51abd50784cef646fe4d7f06c86cd21c5749c22e93ccec6dacff9a06bd"
@@ -494,9 +558,9 @@
 #      "sha256": "3c18be13e8db2f96f669a54de1af9100f563c79858c2884dcded335959d792c9"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261209-092300-pivot-citem",
-#    "manifest_sha256": "c3b313371f83bebaee4ca87ac9464bc601bcf843673447a5718405fcd3ee94ed",
-#    "runner_version": "0.1.98"
+#    "job_id": "xlrecalc-20261209-105345-pivot-citem",
+#    "manifest_sha256": "b1e877e7925cac9ade2ff3b4f4eec56afd5147469f9b48bee1d4fa169c27866c",
+#    "runner_version": "0.1.103"
 #   }
 # columns: case, kind, where, attributes or type, value (Python repr)
 u_rc	cell	A3	s	'Sum of Qty'
@@ -2112,3 +2176,649 @@ c_calc	rowItems	13	{"t":"grand"}	[0]
 c_calc	colItems	0	{}	[]
 c_calc	formula			'Region[East]+Region[West]'
 c_calc	formula			'Item[A]-Item[B]'
+c_min	cell	A3	s	'Row Labels'
+c_min	cell	B3	s	'Min of Qty'
+c_min	cell	A4	s	'East'
+c_min	cell	B4	n	1.0
+c_min	cell	A5	s	'North'
+c_min	cell	B5	n	3.0
+c_min	cell	A6	s	'West'
+c_min	cell	B6	n	2.0
+c_min	cell	A7	s	'EW'
+c_min	cell	B7	n	3.0
+c_min	cell	A8	s	'EM'
+c_min	cell	B8	n	2.0
+c_min	cell	A9	s	'Grand Total'
+c_min	cell	B9	n	1.0
+c_min	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), ('EM', {'f': '1'}), (None, {'t': 'default'})]
+c_min	field	Item	{}	[]
+c_min	field	Price	{}	[]
+c_min	field	Qty	{}	[]
+c_min	field	Sales	{}	[]
+c_min	field	Unit Price	{}	[]
+c_min	field	QtyT	{}	[]
+c_min	field	QtyE	{}	[]
+c_min	field	Zero	{}	[]
+c_min	field	Flag	{}	[]
+c_min	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Min of Qty","subtotal":"min"}	
+c_min	rowItems	0	{}	[0]
+c_min	rowItems	1	{}	[1]
+c_min	rowItems	2	{}	[2]
+c_min	rowItems	3	{}	[3]
+c_min	rowItems	4	{}	[4]
+c_min	rowItems	5	{"t":"grand"}	[0]
+c_min	colItems	0	{}	[]
+c_min	formula			'Region[East]+Region[West]'
+c_min	formula			'Region[East]*Region[West]'
+c_prod	cell	A3	s	'Row Labels'
+c_prod	cell	B3	s	'Product of Qty'
+c_prod	cell	A4	s	'East'
+c_prod	cell	B4	n	336.0
+c_prod	cell	A5	s	'North'
+c_prod	cell	B5	n	4455.0
+c_prod	cell	A6	s	'West'
+c_prod	cell	B6	n	1344.0
+c_prod	cell	A7	s	'EW'
+c_prod	cell	B7	n	1680.0
+c_prod	cell	A8	s	'EM'
+c_prod	cell	B8	n	451584.0
+c_prod	cell	A9	s	'Grand Total'
+c_prod	cell	B9	n	1.5262795394187264e+18
+c_prod	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), ('EM', {'f': '1'}), (None, {'t': 'default'})]
+c_prod	field	Item	{}	[]
+c_prod	field	Price	{}	[]
+c_prod	field	Qty	{}	[]
+c_prod	field	Sales	{}	[]
+c_prod	field	Unit Price	{}	[]
+c_prod	field	QtyT	{}	[]
+c_prod	field	QtyE	{}	[]
+c_prod	field	Zero	{}	[]
+c_prod	field	Flag	{}	[]
+c_prod	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Product of Qty","subtotal":"product"}	
+c_prod	rowItems	0	{}	[0]
+c_prod	rowItems	1	{}	[1]
+c_prod	rowItems	2	{}	[2]
+c_prod	rowItems	3	{}	[3]
+c_prod	rowItems	4	{}	[4]
+c_prod	rowItems	5	{"t":"grand"}	[0]
+c_prod	colItems	0	{}	[]
+c_prod	formula			'Region[East]+Region[West]'
+c_prod	formula			'Region[East]*Region[West]'
+c_cnum	cell	A3	s	'Row Labels'
+c_cnum	cell	B3	s	'Sum of Qty'
+c_cnum	cell	C3	s	'CountNums of QtyT'
+c_cnum	cell	A4	s	'East'
+c_cnum	cell	B4	n	24.0
+c_cnum	cell	C4	n	3.0
+c_cnum	cell	A5	s	'North'
+c_cnum	cell	B5	n	38.0
+c_cnum	cell	C5	n	3.0
+c_cnum	cell	A6	s	'West'
+c_cnum	cell	B6	n	30.0
+c_cnum	cell	C6	n	4.0
+c_cnum	cell	A7	s	'EW'
+c_cnum	cell	B7	n	54.0
+c_cnum	cell	C7	n	7.0
+c_cnum	cell	A8	s	'EM'
+c_cnum	cell	B8	n	720.0
+c_cnum	cell	C8	n	12.0
+c_cnum	cell	A9	s	'Grand Total'
+c_cnum	cell	B9	n	866.0
+c_cnum	cell	C9	n	29.0
+c_cnum	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), ('EM', {'f': '1'}), (None, {'t': 'default'})]
+c_cnum	field	Item	{}	[]
+c_cnum	field	Price	{}	[]
+c_cnum	field	Qty	{}	[]
+c_cnum	field	Sales	{}	[]
+c_cnum	field	Unit Price	{}	[]
+c_cnum	field	QtyT	{}	[]
+c_cnum	field	QtyE	{}	[]
+c_cnum	field	Zero	{}	[]
+c_cnum	field	Flag	{}	[]
+c_cnum	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_cnum	data	1	{"baseField":"0","baseItem":"0","fld":"6","name":"CountNums of QtyT","subtotal":"countNums"}	
+c_cnum	rowItems	0	{}	[0]
+c_cnum	rowItems	1	{}	[1]
+c_cnum	rowItems	2	{}	[2]
+c_cnum	rowItems	3	{}	[3]
+c_cnum	rowItems	4	{}	[4]
+c_cnum	rowItems	5	{"t":"grand"}	[0]
+c_cnum	colItems	0	{}	[0]
+c_cnum	colItems	1	{"i":"1"}	[1]
+c_cnum	formula			'Region[East]+Region[West]'
+c_cnum	formula			'Region[East]*Region[West]'
+c_off_plus	cell	A3	s	'Row Labels'
+c_off_plus	cell	B3	s	'Sum of Qty'
+c_off_plus	cell	A4	s	'East'
+c_off_plus	cell	B4	n	24.0
+c_off_plus	cell	A5	s	'North'
+c_off_plus	cell	B5	n	38.0
+c_off_plus	cell	A6	s	'West'
+c_off_plus	cell	B6	n	30.0
+c_off_plus	cell	A7	s	'PX'
+c_off_plus	cell	B7	e	'#REF!'
+c_off_plus	cell	A8	s	'Grand Total'
+c_off_plus	cell	B8	e	'#REF!'
+c_off_plus	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('PX', {'f': '1'}), (None, {'t': 'default'})]
+c_off_plus	field	Item	{}	[]
+c_off_plus	field	Price	{}	[]
+c_off_plus	field	Qty	{}	[]
+c_off_plus	field	Sales	{}	[]
+c_off_plus	field	Unit Price	{}	[]
+c_off_plus	field	QtyT	{}	[]
+c_off_plus	field	QtyE	{}	[]
+c_off_plus	field	Zero	{}	[]
+c_off_plus	field	Flag	{}	[]
+c_off_plus	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_off_plus	rowItems	0	{}	[0]
+c_off_plus	rowItems	1	{}	[1]
+c_off_plus	rowItems	2	{}	[2]
+c_off_plus	rowItems	3	{}	[3]
+c_off_plus	rowItems	4	{"t":"grand"}	[0]
+c_off_plus	colItems	0	{}	[]
+c_off_plus	formula			'Region[+5]'
+c_off_abs	cell	A3	s	'Row Labels'
+c_off_abs	cell	B3	s	'Sum of Qty'
+c_off_abs	cell	A4	s	'East'
+c_off_abs	cell	B4	n	24.0
+c_off_abs	cell	A5	s	'North'
+c_off_abs	cell	B5	n	38.0
+c_off_abs	cell	A6	s	'West'
+c_off_abs	cell	B6	n	30.0
+c_off_abs	cell	A7	s	'PA'
+c_off_abs	cell	B7	e	'#REF!'
+c_off_abs	cell	A8	s	'Grand Total'
+c_off_abs	cell	B8	e	'#REF!'
+c_off_abs	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('PA', {'f': '1'}), (None, {'t': 'default'})]
+c_off_abs	field	Item	{}	[]
+c_off_abs	field	Price	{}	[]
+c_off_abs	field	Qty	{}	[]
+c_off_abs	field	Sales	{}	[]
+c_off_abs	field	Unit Price	{}	[]
+c_off_abs	field	QtyT	{}	[]
+c_off_abs	field	QtyE	{}	[]
+c_off_abs	field	Zero	{}	[]
+c_off_abs	field	Flag	{}	[]
+c_off_abs	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_off_abs	rowItems	0	{}	[0]
+c_off_abs	rowItems	1	{}	[1]
+c_off_abs	rowItems	2	{}	[2]
+c_off_abs	rowItems	3	{}	[3]
+c_off_abs	rowItems	4	{"t":"grand"}	[0]
+c_off_abs	colItems	0	{}	[]
+c_off_abs	formula			'Region[10]'
+c_off_minus	cell	A3	s	'Row Labels'
+c_off_minus	cell	B3	s	'Sum of Qty'
+c_off_minus	cell	A4	s	'East'
+c_off_minus	cell	B4	n	24.0
+c_off_minus	cell	A5	s	'North'
+c_off_minus	cell	B5	n	38.0
+c_off_minus	cell	A6	s	'West'
+c_off_minus	cell	B6	n	30.0
+c_off_minus	cell	A7	s	'PN'
+c_off_minus	cell	B7	e	'#REF!'
+c_off_minus	cell	A8	s	'Grand Total'
+c_off_minus	cell	B8	e	'#REF!'
+c_off_minus	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('PN', {'f': '1'}), (None, {'t': 'default'})]
+c_off_minus	field	Item	{}	[]
+c_off_minus	field	Price	{}	[]
+c_off_minus	field	Qty	{}	[]
+c_off_minus	field	Sales	{}	[]
+c_off_minus	field	Unit Price	{}	[]
+c_off_minus	field	QtyT	{}	[]
+c_off_minus	field	QtyE	{}	[]
+c_off_minus	field	Zero	{}	[]
+c_off_minus	field	Flag	{}	[]
+c_off_minus	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_off_minus	rowItems	0	{}	[0]
+c_off_minus	rowItems	1	{}	[1]
+c_off_minus	rowItems	2	{}	[2]
+c_off_minus	rowItems	3	{}	[3]
+c_off_minus	rowItems	4	{"t":"grand"}	[0]
+c_off_minus	colItems	0	{}	[]
+c_off_minus	formula			'Region[-9]'
+c_subfn	refused			
+c_cf	cell	A3	s	'Row Labels'
+c_cf	cell	B3	s	'Sum of Qty'
+c_cf	cell	C3	s	'Sum of Rev'
+c_cf	cell	A4	s	'East'
+c_cf	cell	B4	n	24.0
+c_cf	cell	C4	n	432.0
+c_cf	cell	A5	s	'North'
+c_cf	cell	B5	n	38.0
+c_cf	cell	C5	n	684.0
+c_cf	cell	A6	s	'West'
+c_cf	cell	B6	n	30.0
+c_cf	cell	C6	n	600.0
+c_cf	cell	A7	s	'EW'
+c_cf	cell	B7	n	54.0
+c_cf	cell	C7	n	2052.0
+c_cf	cell	A8	s	'Grand Total'
+c_cf	cell	B8	n	146.0
+c_cf	cell	C8	n	13724.0
+c_cf	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+c_cf	field	Item	{}	[]
+c_cf	field	Price	{}	[]
+c_cf	field	Qty	{}	[]
+c_cf	field	Sales	{}	[]
+c_cf	field	Unit Price	{}	[]
+c_cf	field	QtyT	{}	[]
+c_cf	field	QtyE	{}	[]
+c_cf	field	Zero	{}	[]
+c_cf	field	Flag	{}	[]
+c_cf	field	Rev	{"defaultSubtotal":"0"}	[]
+c_cf	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_cf	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+c_cf	rowItems	0	{}	[0]
+c_cf	rowItems	1	{}	[1]
+c_cf	rowItems	2	{}	[2]
+c_cf	rowItems	3	{}	[3]
+c_cf	rowItems	4	{"t":"grand"}	[0]
+c_cf	colItems	0	{}	[0]
+c_cf	colItems	1	{"i":"1"}	[1]
+c_cf	formula			'Region[East]+Region[West]'
+c_cf_em	cell	A3	s	'Row Labels'
+c_cf_em	cell	B3	s	'Sum of Qty'
+c_cf_em	cell	C3	s	'Sum of Tot'
+c_cf_em	cell	A4	s	'East'
+c_cf_em	cell	B4	n	24.0
+c_cf_em	cell	C4	n	42.0
+c_cf_em	cell	A5	s	'North'
+c_cf_em	cell	B5	n	38.0
+c_cf_em	cell	C5	n	56.0
+c_cf_em	cell	A6	s	'West'
+c_cf_em	cell	B6	n	30.0
+c_cf_em	cell	C6	n	50.0
+c_cf_em	cell	A7	s	'EM'
+c_cf_em	cell	B7	n	720.0
+c_cf_em	cell	C7	n	1080.0
+c_cf_em	cell	A8	s	'Grand Total'
+c_cf_em	cell	B8	n	812.0
+c_cf_em	cell	C8	n	1228.0
+c_cf_em	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EM', {'f': '1'}), (None, {'t': 'default'})]
+c_cf_em	field	Item	{}	[]
+c_cf_em	field	Price	{}	[]
+c_cf_em	field	Qty	{}	[]
+c_cf_em	field	Sales	{}	[]
+c_cf_em	field	Unit Price	{}	[]
+c_cf_em	field	QtyT	{}	[]
+c_cf_em	field	QtyE	{}	[]
+c_cf_em	field	Zero	{}	[]
+c_cf_em	field	Flag	{}	[]
+c_cf_em	field	Tot	{"defaultSubtotal":"0"}	[]
+c_cf_em	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_cf_em	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Tot"}	
+c_cf_em	rowItems	0	{}	[0]
+c_cf_em	rowItems	1	{}	[1]
+c_cf_em	rowItems	2	{}	[2]
+c_cf_em	rowItems	3	{}	[3]
+c_cf_em	rowItems	4	{"t":"grand"}	[0]
+c_cf_em	colItems	0	{}	[0]
+c_cf_em	colItems	1	{"i":"1"}	[1]
+c_cf_em	formula			'Region[East]*Region[West]'
+c_cf_rc	cell	B3	s	'Column Labels'
+c_cf_rc	cell	B4	s	'A'
+c_cf_rc	cell	D4	s	'B'
+c_cf_rc	cell	F4	s	'Total Sum of Qty'
+c_cf_rc	cell	G4	s	'Total Sum of Rev'
+c_cf_rc	cell	A5	s	'Row Labels'
+c_cf_rc	cell	B5	s	'Sum of Qty'
+c_cf_rc	cell	C5	s	'Sum of Rev'
+c_cf_rc	cell	D5	s	'Sum of Qty'
+c_cf_rc	cell	E5	s	'Sum of Rev'
+c_cf_rc	cell	A6	s	'East'
+c_cf_rc	cell	B6	n	16.0
+c_cf_rc	cell	C6	n	128.0
+c_cf_rc	cell	D6	n	8.0
+c_cf_rc	cell	E6	n	80.0
+c_cf_rc	cell	F6	n	24.0
+c_cf_rc	cell	G6	n	432.0
+c_cf_rc	cell	A7	s	'North'
+c_cf_rc	cell	B7	n	18.0
+c_cf_rc	cell	C7	n	180.0
+c_cf_rc	cell	D7	n	20.0
+c_cf_rc	cell	E7	n	160.0
+c_cf_rc	cell	F7	n	38.0
+c_cf_rc	cell	G7	n	684.0
+c_cf_rc	cell	A8	s	'West'
+c_cf_rc	cell	B8	n	16.0
+c_cf_rc	cell	C8	n	176.0
+c_cf_rc	cell	D8	n	14.0
+c_cf_rc	cell	E8	n	126.0
+c_cf_rc	cell	F8	n	30.0
+c_cf_rc	cell	G8	n	600.0
+c_cf_rc	cell	A9	s	'EW'
+c_cf_rc	cell	B9	n	32.0
+c_cf_rc	cell	C9	n	608.0
+c_cf_rc	cell	D9	n	22.0
+c_cf_rc	cell	E9	n	418.0
+c_cf_rc	cell	F9	n	54.0
+c_cf_rc	cell	G9	n	2052.0
+c_cf_rc	cell	A10	s	'Grand Total'
+c_cf_rc	cell	B10	n	82.0
+c_cf_rc	cell	C10	n	3936.0
+c_cf_rc	cell	D10	n	64.0
+c_cf_rc	cell	E10	n	2944.0
+c_cf_rc	cell	F10	n	146.0
+c_cf_rc	cell	G10	n	13724.0
+c_cf_rc	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+c_cf_rc	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+c_cf_rc	field	Price	{}	[]
+c_cf_rc	field	Qty	{}	[]
+c_cf_rc	field	Sales	{}	[]
+c_cf_rc	field	Unit Price	{}	[]
+c_cf_rc	field	QtyT	{}	[]
+c_cf_rc	field	QtyE	{}	[]
+c_cf_rc	field	Zero	{}	[]
+c_cf_rc	field	Flag	{}	[]
+c_cf_rc	field	Rev	{"defaultSubtotal":"0"}	[]
+c_cf_rc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+c_cf_rc	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+c_cf_rc	rowItems	0	{}	[0]
+c_cf_rc	rowItems	1	{}	[1]
+c_cf_rc	rowItems	2	{}	[2]
+c_cf_rc	rowItems	3	{}	[3]
+c_cf_rc	rowItems	4	{"t":"grand"}	[0]
+c_cf_rc	colItems	0	{}	[0, 0]
+c_cf_rc	colItems	1	{"i":"1","r":"1"}	[1]
+c_cf_rc	colItems	2	{}	[1, 0]
+c_cf_rc	colItems	3	{"i":"1","r":"1"}	[1]
+c_cf_rc	colItems	4	{"t":"grand"}	[0]
+c_cf_rc	colItems	5	{"i":"1","t":"grand"}	[0]
+c_cf_rc	formula			'Region[East]+Region[West]'
+u_order1	cell	A3	s	'Sum of Qty'
+u_order1	cell	B3	s	'Column Labels'
+u_order1	cell	A4	s	'Row Labels'
+u_order1	cell	B4	s	'A'
+u_order1	cell	C4	s	'B'
+u_order1	cell	D4	s	'D'
+u_order1	cell	E4	s	'Grand Total'
+u_order1	cell	A5	s	'East'
+u_order1	cell	B5	n	16.0
+u_order1	cell	C5	n	8.0
+u_order1	cell	D5	n	128.0
+u_order1	cell	E5	n	152.0
+u_order1	cell	A6	s	'North'
+u_order1	cell	B6	n	18.0
+u_order1	cell	C6	n	20.0
+u_order1	cell	D6	n	360.0
+u_order1	cell	E6	n	398.0
+u_order1	cell	A7	s	'West'
+u_order1	cell	B7	n	16.0
+u_order1	cell	C7	n	14.0
+u_order1	cell	D7	n	224.0
+u_order1	cell	E7	n	254.0
+u_order1	cell	A8	s	'EW'
+u_order1	cell	B8	n	32.0
+u_order1	cell	C8	n	22.0
+u_order1	cell	D8	n	704.0
+u_order1	cell	E8	n	758.0
+u_order1	cell	A9	s	'Grand Total'
+u_order1	cell	B9	n	82.0
+u_order1	cell	C9	n	64.0
+u_order1	cell	D9	n	1416.0
+u_order1	cell	E9	n	1562.0
+u_order1	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_order1	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('D', {'f': '1'}), (None, {'t': 'default'})]
+u_order1	field	Price	{}	[]
+u_order1	field	Qty	{}	[]
+u_order1	field	Sales	{}	[]
+u_order1	field	Unit Price	{}	[]
+u_order1	field	QtyT	{}	[]
+u_order1	field	QtyE	{}	[]
+u_order1	field	Zero	{}	[]
+u_order1	field	Flag	{}	[]
+u_order1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_order1	rowItems	0	{}	[0]
+u_order1	rowItems	1	{}	[1]
+u_order1	rowItems	2	{}	[2]
+u_order1	rowItems	3	{}	[3]
+u_order1	rowItems	4	{"t":"grand"}	[0]
+u_order1	colItems	0	{}	[0]
+u_order1	colItems	1	{}	[1]
+u_order1	colItems	2	{}	[2]
+u_order1	colItems	3	{"t":"grand"}	[0]
+u_order1	formula			'Region[East]+Region[West]'
+u_order1	formula			'Item[A]*Item[B]'
+u_order2	cell	A3	s	'Sum of Qty'
+u_order2	cell	B3	s	'Column Labels'
+u_order2	cell	A4	s	'Row Labels'
+u_order2	cell	B4	s	'A'
+u_order2	cell	C4	s	'B'
+u_order2	cell	D4	s	'D'
+u_order2	cell	E4	s	'Grand Total'
+u_order2	cell	A5	s	'East'
+u_order2	cell	B5	n	16.0
+u_order2	cell	C5	n	8.0
+u_order2	cell	D5	n	128.0
+u_order2	cell	E5	n	152.0
+u_order2	cell	A6	s	'North'
+u_order2	cell	B6	n	18.0
+u_order2	cell	C6	n	20.0
+u_order2	cell	D6	n	360.0
+u_order2	cell	E6	n	398.0
+u_order2	cell	A7	s	'West'
+u_order2	cell	B7	n	16.0
+u_order2	cell	C7	n	14.0
+u_order2	cell	D7	n	224.0
+u_order2	cell	E7	n	254.0
+u_order2	cell	A8	s	'EW'
+u_order2	cell	B8	n	32.0
+u_order2	cell	C8	n	22.0
+u_order2	cell	D8	n	352.0
+u_order2	cell	E8	n	406.0
+u_order2	cell	A9	s	'Grand Total'
+u_order2	cell	B9	n	82.0
+u_order2	cell	C9	n	64.0
+u_order2	cell	D9	n	1064.0
+u_order2	cell	E9	n	1210.0
+u_order2	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_order2	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('D', {'f': '1'}), (None, {'t': 'default'})]
+u_order2	field	Price	{}	[]
+u_order2	field	Qty	{}	[]
+u_order2	field	Sales	{}	[]
+u_order2	field	Unit Price	{}	[]
+u_order2	field	QtyT	{}	[]
+u_order2	field	QtyE	{}	[]
+u_order2	field	Zero	{}	[]
+u_order2	field	Flag	{}	[]
+u_order2	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_order2	rowItems	0	{}	[0]
+u_order2	rowItems	1	{}	[1]
+u_order2	rowItems	2	{}	[2]
+u_order2	rowItems	3	{}	[3]
+u_order2	rowItems	4	{"t":"grand"}	[0]
+u_order2	colItems	0	{}	[0]
+u_order2	colItems	1	{}	[1]
+u_order2	colItems	2	{}	[2]
+u_order2	colItems	3	{"t":"grand"}	[0]
+u_order2	formula			'Item[A]*Item[B]'
+u_order2	formula			'Region[East]+Region[West]'
+u_so1	cell	A3	s	'Sum of Qty'
+u_so1	cell	B3	s	'Column Labels'
+u_so1	cell	A4	s	'Row Labels'
+u_so1	cell	B4	s	'A'
+u_so1	cell	C4	s	'B'
+u_so1	cell	D4	s	'D'
+u_so1	cell	E4	s	'Grand Total'
+u_so1	cell	A5	s	'East'
+u_so1	cell	B5	n	16.0
+u_so1	cell	C5	n	8.0
+u_so1	cell	D5	n	128.0
+u_so1	cell	E5	n	152.0
+u_so1	cell	A6	s	'North'
+u_so1	cell	B6	n	18.0
+u_so1	cell	C6	n	20.0
+u_so1	cell	D6	n	360.0
+u_so1	cell	E6	n	398.0
+u_so1	cell	A7	s	'West'
+u_so1	cell	B7	n	16.0
+u_so1	cell	C7	n	14.0
+u_so1	cell	D7	n	224.0
+u_so1	cell	E7	n	254.0
+u_so1	cell	A8	s	'EW'
+u_so1	cell	B8	n	32.0
+u_so1	cell	C8	n	22.0
+u_so1	cell	D8	n	352.0
+u_so1	cell	E8	n	406.0
+u_so1	cell	A9	s	'Grand Total'
+u_so1	cell	B9	n	82.0
+u_so1	cell	C9	n	64.0
+u_so1	cell	D9	n	1064.0
+u_so1	cell	E9	n	1210.0
+u_so1	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_so1	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('D', {'f': '1'}), (None, {'t': 'default'})]
+u_so1	field	Price	{}	[]
+u_so1	field	Qty	{}	[]
+u_so1	field	Sales	{}	[]
+u_so1	field	Unit Price	{}	[]
+u_so1	field	QtyT	{}	[]
+u_so1	field	QtyE	{}	[]
+u_so1	field	Zero	{}	[]
+u_so1	field	Flag	{}	[]
+u_so1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_so1	rowItems	0	{}	[0]
+u_so1	rowItems	1	{}	[1]
+u_so1	rowItems	2	{}	[2]
+u_so1	rowItems	3	{}	[3]
+u_so1	rowItems	4	{"t":"grand"}	[0]
+u_so1	colItems	0	{}	[0]
+u_so1	colItems	1	{}	[1]
+u_so1	colItems	2	{}	[2]
+u_so1	colItems	3	{"t":"grand"}	[0]
+u_so1	formula			'Item[A]*Item[B]'
+u_so1	formula			'Region[East]+Region[West]'
+u_so2	cell	A3	s	'Sum of Qty'
+u_so2	cell	B3	s	'Column Labels'
+u_so2	cell	A4	s	'Row Labels'
+u_so2	cell	B4	s	'A'
+u_so2	cell	C4	s	'B'
+u_so2	cell	D4	s	'D'
+u_so2	cell	E4	s	'Grand Total'
+u_so2	cell	A5	s	'East'
+u_so2	cell	B5	n	16.0
+u_so2	cell	C5	n	8.0
+u_so2	cell	D5	n	128.0
+u_so2	cell	E5	n	152.0
+u_so2	cell	A6	s	'North'
+u_so2	cell	B6	n	18.0
+u_so2	cell	C6	n	20.0
+u_so2	cell	D6	n	360.0
+u_so2	cell	E6	n	398.0
+u_so2	cell	A7	s	'West'
+u_so2	cell	B7	n	16.0
+u_so2	cell	C7	n	14.0
+u_so2	cell	D7	n	224.0
+u_so2	cell	E7	n	254.0
+u_so2	cell	A8	s	'EW'
+u_so2	cell	B8	n	32.0
+u_so2	cell	C8	n	22.0
+u_so2	cell	D8	n	704.0
+u_so2	cell	E8	n	758.0
+u_so2	cell	A9	s	'Grand Total'
+u_so2	cell	B9	n	82.0
+u_so2	cell	C9	n	64.0
+u_so2	cell	D9	n	1416.0
+u_so2	cell	E9	n	1562.0
+u_so2	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_so2	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('D', {'f': '1'}), (None, {'t': 'default'})]
+u_so2	field	Price	{}	[]
+u_so2	field	Qty	{}	[]
+u_so2	field	Sales	{}	[]
+u_so2	field	Unit Price	{}	[]
+u_so2	field	QtyT	{}	[]
+u_so2	field	QtyE	{}	[]
+u_so2	field	Zero	{}	[]
+u_so2	field	Flag	{}	[]
+u_so2	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_so2	rowItems	0	{}	[0]
+u_so2	rowItems	1	{}	[1]
+u_so2	rowItems	2	{}	[2]
+u_so2	rowItems	3	{}	[3]
+u_so2	rowItems	4	{"t":"grand"}	[0]
+u_so2	colItems	0	{}	[0]
+u_so2	colItems	1	{}	[1]
+u_so2	colItems	2	{}	[2]
+u_so2	colItems	3	{"t":"grand"}	[0]
+u_so2	formula			'Region[East]+Region[West]'
+u_so2	formula			'Item[A]*Item[B]'
+u_grp_after	cell	A3	s	'Row Labels'
+u_grp_after	cell	B3	s	'Sum of Qty'
+u_grp_after	cell	A4	s	'Group1'
+u_grp_after	cell	B4	n	62.0
+u_grp_after	cell	A5	s	'East'
+u_grp_after	cell	B5	n	24.0
+u_grp_after	cell	A6	s	'North'
+u_grp_after	cell	B6	n	38.0
+u_grp_after	cell	A7	s	'West'
+u_grp_after	cell	B7	n	30.0
+u_grp_after	cell	A8	s	'West'
+u_grp_after	cell	B8	n	30.0
+u_grp_after	cell	A9	s	'EW'
+u_grp_after	cell	B9	n	54.0
+u_grp_after	cell	A10	s	'EW'
+u_grp_after	cell	B10	n	54.0
+u_grp_after	cell	A11	s	'Grand Total'
+u_grp_after	cell	B11	n	146.0
+u_grp_after	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_grp_after	field	Item	{}	[]
+u_grp_after	field	Price	{}	[]
+u_grp_after	field	Qty	{}	[]
+u_grp_after	field	Sales	{}	[]
+u_grp_after	field	Unit Price	{}	[]
+u_grp_after	field	QtyT	{}	[]
+u_grp_after	field	QtyE	{}	[]
+u_grp_after	field	Zero	{}	[]
+u_grp_after	field	Flag	{}	[]
+u_grp_after	field	Region2	{"axis":"axisRow"}	[('Group1', {}), ('West', {}), ('EW', {}), (None, {'t': 'default'})]
+u_grp_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_grp_after	rowItems	0	{}	[0]
+u_grp_after	rowItems	1	{"r":"1"}	[0]
+u_grp_after	rowItems	2	{"r":"1"}	[1]
+u_grp_after	rowItems	3	{}	[1]
+u_grp_after	rowItems	4	{"r":"1"}	[2]
+u_grp_after	rowItems	5	{}	[2]
+u_grp_after	rowItems	6	{"r":"1"}	[3]
+u_grp_after	rowItems	7	{"t":"grand"}	[0]
+u_grp_after	colItems	0	{}	[]
+u_grp_after	formula			'Region[East]+Region[West]'
+u_grp_before	cell	A3	s	'Row Labels'
+u_grp_before	cell	B3	s	'Sum of Qty'
+u_grp_before	cell	A4	s	'Group1'
+u_grp_before	cell	B4	n	62.0
+u_grp_before	cell	A5	s	'East'
+u_grp_before	cell	B5	n	24.0
+u_grp_before	cell	A6	s	'North'
+u_grp_before	cell	B6	n	38.0
+u_grp_before	cell	A7	s	'West'
+u_grp_before	cell	B7	n	30.0
+u_grp_before	cell	A8	s	'West'
+u_grp_before	cell	B8	n	30.0
+u_grp_before	cell	A9	s	'EW'
+u_grp_before	cell	B9	n	54.0
+u_grp_before	cell	A10	s	'EW'
+u_grp_before	cell	B10	n	54.0
+u_grp_before	cell	A11	s	'Grand Total'
+u_grp_before	cell	B11	n	146.0
+u_grp_before	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+u_grp_before	field	Item	{}	[]
+u_grp_before	field	Price	{}	[]
+u_grp_before	field	Qty	{}	[]
+u_grp_before	field	Sales	{}	[]
+u_grp_before	field	Unit Price	{}	[]
+u_grp_before	field	QtyT	{}	[]
+u_grp_before	field	QtyE	{}	[]
+u_grp_before	field	Zero	{}	[]
+u_grp_before	field	Flag	{}	[]
+u_grp_before	field	Region2	{"axis":"axisRow"}	[('Group1', {}), ('West', {}), ('EW', {}), (None, {'t': 'default'})]
+u_grp_before	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+u_grp_before	rowItems	0	{}	[0]
+u_grp_before	rowItems	1	{"r":"1"}	[0]
+u_grp_before	rowItems	2	{"r":"1"}	[1]
+u_grp_before	rowItems	3	{}	[1]
+u_grp_before	rowItems	4	{"r":"1"}	[2]
+u_grp_before	rowItems	5	{}	[2]
+u_grp_before	rowItems	6	{"r":"1"}	[3]
+u_grp_before	rowItems	7	{"t":"grand"}	[0]
+u_grp_before	colItems	0	{}	[]
+u_grp_before	formula			'Region[East]+Region[West]'

@@ -1,5 +1,7 @@
 """Calculated items: pivot tables refreshed with items a formula over other items computes.
 
+    uv run python -m capture.pivot_citem_probe made JOB_ID OUT_DIR       # Windows: Excel-made
+    uv run python -m capture.pivot_citem_probe made_templates RESULT_DIR  # their copies, stripped
     uv run python -m capture.pivot_citem_probe job JOB_ID OUT_DIR [CASE...]  # Windows: cases
     uv run python -m capture.pivot_citem_probe read JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_citem_probe mac                        # drives Excel for Mac
@@ -18,6 +20,12 @@ renamed). Excel opens each, refreshes its pivot table (Windows: the job format's
 of ``Pivot``, each field's items, the data fields, the lines and each calculated item's formula.
 Cases in ``REFUSED`` are ones Excel refuses to refresh: their row records the refusal (Windows: the
 refresh step's error; Mac: its error).
+
+The cases of ``MADE`` are workbooks Excel for Windows makes itself (the ``made`` job, through the
+job format's ``press_keys``): calculated items added through the Insert Calculated Item dialog in
+either order, the Calculated Item Solve Order dialog's Move Up, and two Region items grouped
+(Alt+Shift+Right) before or after a calculated item is added. Their copies, stripped, are in
+``tests/captures/pivot_citem_made/``; a case ``made:<name>`` refreshes one as it is.
 """
 
 from __future__ import annotations
@@ -60,7 +68,8 @@ D_AB = ("Item", "D", "Item[A]-Item[B]")
 # record's Item rewritten; ("show", form, base field, base item) Sum of Qty shown as another
 # value (the file's names); ("sort_values", field, direction) the field sorted by Sum of Qty;
 # ("values_rows",) the values field on the rows, last; ("collapse", field, value) an item's
-# ``sd="0"``.
+# ``sd="0"``; ("calc_field", name, formula, data field name) a calculated field and a data field
+# summing it; ("subtotals_fn",) Region's subtotals by sum, count and max (base ri).
 CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] = {
     "u_rc": ("rc", [("Region", "EW", "=East+West")], []),
     "u_rci": ("rc", [("Item", "D", "=A-B")], []),
@@ -154,10 +163,65 @@ CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] 
     "v_rows": ("r", [EW], [("data", [("Sum of Sales", "Sales", None, "")]), ("values_rows",)]),
     "c_outer": ("ri", [EW], [("collapse", "Region", "East")]),
     "c_calc": ("ri", [EW, D_AB], [("collapse", "Region", "EW")]),
+    # Min, Product and Count Numbers data fields; positions off the list; subtotals by function
+    "c_min": ("r", [EW, EM], [("only", ("Min of Qty", "Qty", "min"))]),
+    "c_prod": ("r", [EW, EM], [("only", ("Product of Qty", "Qty", "product"))]),
+    "c_cnum": ("r", [EW, EM], [("data", [("CountNums of QtyT", "QtyT", "countNums", "")])]),
+    "c_off_plus": ("r", [("Region", "PX", "Region[+5]")], []),
+    "c_off_abs": ("r", [("Region", "PA", "Region[10]")], []),
+    "c_off_minus": ("r", [("Region", "PN", "Region[-9]")], []),
+    "c_subfn": ("ri", [D_AB], [("subtotals_fn",)]),
+    # calculated fields beside calculated items
+    "c_cf": ("r", [EW], [("calc_field", "Rev", "Qty*Price", "Sum of Rev")]),
+    "c_cf_em": ("r", [EM], [("calc_field", "Tot", "Qty+Price", "Sum of Tot")]),
+    "c_cf_rc": ("rc", [EW], [("calc_field", "Rev", "Qty*Price", "Sum of Rev")]),
+    # made by Excel (MADE), refreshed as they are
+    "u_order1": ("made:u_order1", [], []),
+    "u_order2": ("made:u_order2", [], []),
+    "u_so1": ("made:u_so1", [], []),
+    "u_so2": ("made:u_so2", [], []),
+    "u_grp_after": ("made:u_grp_after", [], []),
+    "u_grp_before": ("made:u_grp_before", [], []),
 }
-REFUSED = frozenset({"a_fn", "a_show", "a_avg", "a_axpage", "b_avg"})
+REFUSED = frozenset({"a_fn", "a_show", "a_avg", "a_axpage", "b_avg", "c_subfn"})
 """Cases Excel refuses to refresh: an Average data field, two data fields on one source field,
-the field with calculated items on the page axis."""
+the field with calculated items on the page axis, subtotals by function ("Calculated items do not
+work with custom subtotals")."""
+
+MADE_DIR = CAPTURES / "pivot_citem_made"
+_SEARCH = [{"chord": ["alt", "q"]}, {"wait": 2}, "Calculated Item", {"wait": 4}]
+_GROUP = [{"chord": ["alt", "shift", "right"]}, {"wait": 3}, {"key": "enter"}, {"wait": 2}]
+_SOLVE = [
+    {"chord": ["alt", "q"]}, {"wait": 2}, "Solve Order", {"wait": 4}, {"key": "down"},
+    {"key": "enter"}, {"wait": 3}, {"key": "down"}, {"wait": 1}, {"key": "tab"}, {"wait": 1},
+    {"key": "space"}, {"wait": 2}, {"key": "escape"}, {"wait": 2},
+]  # fmt: skip
+"""The Calculated Item Solve Order dialog: the second formula selected, Move Up, closed."""
+
+
+def _insert(cell: str, name: str, formula: str) -> dict[str, object]:
+    """The Insert Calculated Item dialog from a cell of the field: the name and formula, Add, OK."""
+    keys = [*_SEARCH, {"key": "down"}, {"key": "down"}, {"key": "enter"}, {"wait": 3}, name,
+            {"key": "tab"}, formula, {"wait": 1}, {"key": "enter"}, {"wait": 2},
+            {"key": "enter"}, {"wait": 3}]  # fmt: skip
+    return {"op": "press_keys", "sheet": "Pivot", "select": cell, "keys": keys}
+
+
+def _keys(cell: str, keys: list[Any]) -> dict[str, object]:
+    return {"op": "press_keys", "sheet": "Pivot", "select": cell, "keys": keys}
+
+
+_REFRESH: dict[str, object] = {"op": "refresh_pivot", "pivot": "PT", "how": "table"}
+_EW_UI, _D_UI = ("A5", "EW", "=East+West"), ("B4", "D", "=A*B")
+# A made case: (template base, calculated items written first, the steps Excel takes).
+MADE: dict[str, tuple[str, list[tuple[str, str, str]], list[dict[str, object]]]] = {
+    "u_order1": ("rc", [], [_insert(*_EW_UI), _insert(*_D_UI)]),
+    "u_order2": ("rc", [], [_insert(*_D_UI), _insert(*_EW_UI)]),
+    "u_so1": ("rc", [], [_insert(*_EW_UI), _insert(*_D_UI), _REFRESH, _keys("A5", _SOLVE)]),
+    "u_so2": ("rc", [], [_insert(*_D_UI), _insert(*_EW_UI), _REFRESH, _keys("A5", _SOLVE)]),
+    "u_grp_after": ("r", [EW], [_REFRESH, _keys("A4:A5", _GROUP)]),
+    "u_grp_before": ("r", [], [_keys("A4:A5", _GROUP), _insert("A5", "EW", "=East+West")]),
+}
 
 
 def source(case: str) -> dict[str, list[object]]:
@@ -225,10 +289,15 @@ def _calculated(cache: str, table: str, items: list[tuple[str, str, str]]) -> tu
     return cache.replace("</cacheFields>", "</cacheFields>" + block, 1), table
 
 
+def _index(field: str) -> int:
+    """A source field's cache index, or ``#k`` a calculated field's."""
+    return int(field[1:]) if field.startswith("#") else FIELDS.index(field)
+
+
 def _data(table: str, fields: Sequence[tuple[str, str, str | None, str]]) -> str:
     """Data fields appended, each source field flagged, Σ Values last on the columns."""
     spans = _spans(table, "pivotField")
-    for k in sorted({FIELDS.index(f) for _, f, _, _ in fields}, reverse=True):
+    for k in sorted({_index(f) for _, f, _, _ in fields}, reverse=True):
         a, b = spans[k]
         element = table[a:b]
         if 'dataField="1"' not in element:
@@ -238,7 +307,7 @@ def _data(table: str, fields: Sequence[tuple[str, str, str | None, str]]) -> str
                 + table[b:]
             )
     added = "".join(
-        f'<dataField name="{escape(n)}" fld="{FIELDS.index(f)}"'
+        f'<dataField name="{escape(n)}" fld="{_index(f)}"'
         + (f' subtotal="{s}"' if s else "")
         + ' baseField="0" baseItem="0"'
         + (f" {e}" if e else "")
@@ -272,6 +341,15 @@ def _one(xml: str, old: str, new: str) -> str:
 def case_file(case: str, path: Path) -> None:
     """The template of ``case``'s base with its calculated items and its changes."""
     base, items, changes = CASES[case]
+    if base.startswith("made:"):
+        shutil.copyfile(MADE_DIR / f"{base[5:]}.xlsx", path)
+        return
+    _write(base, items, changes, path)
+
+
+def _write(
+    base: str, items: list[tuple[str, str, str]], changes: list[tuple[Any, ...]], path: Path
+) -> None:
     with zipfile.ZipFile(TEMPLATES / f"{base}.xlsx") as src:
         cache = src.read(_CACHE).decode("utf-8")
         table = src.read(_TABLE).decode("utf-8")
@@ -283,9 +361,25 @@ def case_file(case: str, path: Path) -> None:
                 a, b = _spans(table, "pivotField")[FIELDS.index(change[1])]
                 element = _one(table[a:b], f'<item x="{x}"/>', f'<item h="1" x="{x}"/>')
                 table = table[:a] + element + table[b:]
+        for change in changes:  # calculated fields: cache fields before calculatedItems
+            if change[0] == "calc_field":
+                cache, table = _calc_field(cache, table, change[1], change[2], change[3])
         cache, table = _calculated(cache, table, items)
         for change in changes:
             kind = change[0]
+            if kind == "subtotals_fn":
+                table = _one(
+                    table,
+                    '<item t="default"/></items></pivotField><pivotField axis="axisRow"',
+                    '<item t="sum"/><item t="count"/><item t="max"/></items></pivotField>'
+                    '<pivotField axis="axisRow"',
+                )
+                table = _one(
+                    table,
+                    '<pivotField axis="axisRow" showAll="0"><items count="4">',
+                    '<pivotField axis="axisRow" showAll="0" defaultSubtotal="0" sumSubtotal="1"'
+                    ' countSubtotal="1" maxSubtotal="1"><items count="6">',
+                )
             if kind == "data":
                 table = _data(table, change[1])
             elif kind == "only":
@@ -407,6 +501,27 @@ def case_file(case: str, path: Path) -> None:
                 out.writestr(info, body)
 
 
+def _calc_field(cache: str, table: str, name: str, formula: str, data: str) -> tuple[str, str]:
+    """A calculated field after the source's fields, and a data field summing it."""
+    from capture.pivot_calc_probe import _append, _attr
+
+    k = len(re.findall(r"<cacheField\b", cache))
+    cache = _append(
+        cache,
+        "cacheFields",
+        [f'<cacheField name="{_attr(name)}" numFmtId="0" formula="{_attr(formula)}"'
+         ' databaseField="0"/>'],
+    )  # fmt: skip
+    table = _append(
+        table,
+        "pivotFields",
+        ['<pivotField dataField="1" dragToRow="0" dragToCol="0" dragToPage="0" showAll="0"'
+         ' defaultSubtotal="0"/>'],
+    )  # fmt: skip
+    table = _data(table, [(data, f"#{k}", None, "")])
+    return cache, table
+
+
 def rows(case: str, copy: Path) -> list[str]:
     """``pivot_options``' rows of a copy, and each calculated item's formula as Excel keeps it."""
     from capture.pivot_options_probe import rows as option_rows
@@ -448,6 +563,49 @@ def job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
             workbooks.append({"file": name, "steps": steps})
         manifest = _manifest(job_id, f"probe {NAME}: each case refreshed", workbooks)
         return _write_job(out / job_id, manifest, files)
+
+
+def made_job(job_id: str, out: Path) -> Path:
+    """Each ``MADE`` workbook: its base (with calculated items written), Excel's steps, a copy."""
+    from capture.errors_trusted_probe import _manifest, _write_job
+
+    with tempfile.TemporaryDirectory() as tmp:
+        files = {}
+        workbooks: list[dict[str, object]] = []
+        for case, (base, items, steps) in MADE.items():
+            name = f"{case}.xlsx"
+            files[name] = Path(tmp) / name
+            if items:
+                _write(base, items, [], files[name])
+            else:
+                shutil.copyfile(TEMPLATES / f"{base}.xlsx", files[name])
+            numbered = [
+                {**step, "id": f"{step['op']}_{k}"} for k, step in enumerate(steps, 1)
+            ]  # fmt: skip
+            workbooks.append({
+                "file": name,
+                "steps": [
+                    {"op": "open"},
+                    *numbered,
+                    {"op": "save_as", "name": f"{case}.made.xlsx", "format": "xlsx"},
+                    {"op": "close", "save": False},
+                ],
+            })  # fmt: skip
+        manifest = _manifest(job_id, f"probe {NAME}: calculated items made by Excel", workbooks)
+        return _write_job(out / job_id, manifest, files)
+
+
+def made_templates(result: Path) -> None:
+    """The made job's copies, stripped, into ``MADE_DIR``."""
+    from capture.strip import strip
+
+    outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
+    if outcome.get("status") != "ok":
+        sys.exit(f"the job did not end ok: {outcome.get('status')!r}")
+    MADE_DIR.mkdir(parents=True, exist_ok=True)
+    for case in MADE:
+        strip(result / "artifacts" / f"{case}.made.xlsx", MADE_DIR / f"{case}.xlsx")
+        print(MADE_DIR / f"{case}.xlsx")
 
 
 def _windows_refusals(outcome: dict[str, Any]) -> set[str]:
@@ -535,6 +693,11 @@ def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named (``mac`` drives Excel for Mac)."""
     parser, actions = _cli.command("capture.pivot_citem_probe", __doc__)
     _cli.action(actions, "mac", "Excel for Mac's refresh of each case")
+    making = _cli.action(actions, "made", "write the Windows job in which Excel makes items")
+    making.add_argument("job", metavar="JOB")
+    making.add_argument("out", type=Path, metavar="OUT")
+    templating = _cli.action(actions, "made_templates", "the made job's copies, stripped")
+    templating.add_argument("result", type=Path, metavar="RESULT")
     jobbing = _cli.action(actions, "job", "write the Windows job that refreshes each case")
     jobbing.add_argument("job", metavar="JOB")
     jobbing.add_argument("out", type=Path, metavar="OUT")
@@ -545,6 +708,10 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     if args.action == "mac":
         _mac()
+    elif args.action == "made":
+        print(made_job(args.job, args.out))
+    elif args.action == "made_templates":
+        made_templates(args.result)
     elif args.action == "job":
         print(job(args.job, args.out, args.only))
     else:
