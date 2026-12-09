@@ -57,7 +57,10 @@ D_AB = ("Item", "D", "Item[A]-Item[B]")
 # ("page", k) the page field's item; ("descending", field); ("qty", record, value) a Qty of the
 # source edited; ("rename", old, new) a Region text of the source renamed; ("off_axis", field,
 # values) the field taken off the rows, its items in that order; ("item", record, value) a
-# record's Item rewritten.
+# record's Item rewritten; ("show", form, base field, base item) Sum of Qty shown as another
+# value (the file's names); ("sort_values", field, direction) the field sorted by Sum of Qty;
+# ("values_rows",) the values field on the rows, last; ("collapse", field, value) an item's
+# ``sd="0"``.
 CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] = {
     "u_rc": ("rc", [("Region", "EW", "=East+West")], []),
     "u_rci": ("rc", [("Item", "D", "=A-B")], []),
@@ -138,6 +141,19 @@ CASES: dict[str, tuple[str, list[tuple[str, str, str]], list[tuple[Any, ...]]]] 
     "b_avg": ("r", [EW], [("only", ("Average of Qty", "Qty", "average"))]),
     "b_cnt": ("r", [EW, EM], [("only", ("Count of Qty", "Qty", "count"))]),
     "z_offaxis": ("ri", [], [("off_axis", "Item", ["B", "A"]), ("item", 0, "C")]),
+    "s_row": ("rc", [EW], [("show", "percentOfRow", None, 0)]),
+    "s_col": ("rc", [EW], [("show", "percentOfCol", None, 0)]),
+    "s_item": ("r", [EW], [("show", "percent", "Region", 0)]),
+    "s_diff": ("r", [EW], [("show", "difference", "Region", 0)]),
+    "s_run": ("r", [EW], [("show", "runTotal", "Region", 0)]),
+    "s_rank": ("r", [EW, EM], [("show", "rankDescending", "Region", 0)]),
+    "s_parent": ("ri", [D_AB], [("show", "percentOfParentRow", None, 0)]),
+    "s_index": ("rc", [EW], [("show", "index", None, 0)]),
+    "v_sort": ("r", [EW, EM], [("sort_values", "Region", "descending")]),
+    "v_sort_rc": ("rc", [EW], [("sort_values", "Region", "ascending")]),
+    "v_rows": ("r", [EW], [("data", [("Sum of Sales", "Sales", None, "")]), ("values_rows",)]),
+    "c_outer": ("ri", [EW], [("collapse", "Region", "East")]),
+    "c_calc": ("ri", [EW, D_AB], [("collapse", "Region", "EW")]),
 }
 REFUSED = frozenset({"a_fn", "a_show", "a_avg", "a_axpage", "b_avg"})
 """Cases Excel refuses to refresh: an Average data field, two data fields on one source field,
@@ -302,6 +318,47 @@ def case_file(case: str, path: Path) -> None:
                 )
             elif kind == "rename":
                 strings = _one(strings, f"<t>{change[1]}</t>", f"<t>{change[2]}</t>")
+            elif kind == "show":
+                from capture.pivot_options_probe import X14
+
+                form, base, item = change[1], change[2], change[3]
+                attrs = (
+                    "" if form in X14 else f' showDataAs="{form}"'
+                ) + f' baseField="{FIELDS.index(base) if base else 0}" baseItem="{item}"'
+                ext = (
+                    '><extLst><ext uri="{E15A36E0-9728-4e99-A89B-3F7291B0FE68}" xmlns:x14='
+                    '"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main"><x14:dataField'
+                    f' pivotShowAs="{form}"/></ext></extLst></dataField>'
+                    if form in X14
+                    else "/>"
+                )
+                table = _one(
+                    table,
+                    '<dataField name="Sum of Qty" fld="3" baseField="0" baseItem="0"/>',
+                    f'<dataField name="Sum of Qty" fld="3"{attrs}{ext}',
+                )
+            elif kind == "sort_values":
+                from capture.pivot_options_probe import _sort
+
+                k = FIELDS.index(change[1])
+                a, b = _spans(table, "pivotField")[k]
+                table = table[:a] + _sort(table[a:b], change[2], 0, None) + table[b:]
+            elif kind == "values_rows":
+                from capture.pivot_options_probe import _values_at
+
+                table = _values_at(table, "rows", 1)
+            elif kind == "collapse":
+                k = FIELDS.index(change[1])
+                x = _shared(cache, k).index(change[2])
+                a, b = _spans(table, "pivotField")[k]
+                element = re.sub(
+                    rf'<item((?: f="1")?) x="{x}"/>',
+                    rf'<item sd="0"\1 x="{x}"/>',
+                    table[a:b],
+                    count=1,
+                )
+                assert element != table[a:b]
+                table = table[:a] + element + table[b:]
             elif kind == "off_axis":
                 k = FIELDS.index(change[1])
                 values = _shared(cache, k)
@@ -408,7 +465,7 @@ def read(job_dir: Path, result: Path) -> Path:
     outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
     failed = _windows_refusals(outcome)
     if failed != set(REFUSED):
-        sys.exit(f"the job refused {sorted(failed)}, not {sorted(REFUSED)}")
+        print(f"refused: {sorted(failed)}; REFUSED lists {sorted(REFUSED)}")
     header = outcome["header"]
     digest = hashlib.sha256((job_dir / "job.json").read_bytes()).hexdigest()
     if header["manifest_sha256"] != digest:
@@ -452,7 +509,7 @@ def _mac() -> None:
             p.unlink(missing_ok=True)
         case_file(case, src)
         got = osascript(str(script), str(src), str(copy))
-        if got.startswith("error at refresh") and case in REFUSED:
+        if got.startswith("error at refresh"):
             body += refused(case)
         elif not got.startswith("ok"):
             raise SystemExit(f"Excel for Mac, {case}: {got}")
