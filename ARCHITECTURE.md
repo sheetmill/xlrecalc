@@ -1435,10 +1435,12 @@ alone: another engine keeps its own limit.
 ### 8.6 Pivot tables
 
 `xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table in its subset (one source range
-in the workbook, row, column and page fields, sum, count, average, max and min, compact, outline or
-tabular form, subtotals at the top, the bottom or off, grand totals on or off, hidden and collapsed
-items, sorted or manual item order, fields grouped by ranges or periods; `Field` for each field's
-settings, `Grouping` for its groups) computes: each axis field's items and shared items (a grouped
+in the workbook, row, column and page fields, sum, count, average, max and min, values shown as
+another value, compact, outline or tabular form, subtotals at the top, the bottom, off or by
+function, grand totals on or off, hidden and collapsed items, items sorted by value, by a data
+field's values or in manual order, fields grouped by ranges or periods; `Field` for each field's
+settings, `Grouping` for its groups, `DataField` for a data field shown as another value)
+computes: each axis field's items and shared items (a grouped
 base field's too), the row and column lines (`subtotal` for a line holding a parent's totals, `item`
 for the others), and every value, as numbers and orders. The parts and the cells are xlio's, and the
 refresh operation is xlcraft's. Its rules are in the module's docstring, from Excel's own refreshes
@@ -1452,6 +1454,23 @@ when the pivot has a sum data field. A build (`order="build"`, for a new pivot) 
 items as Excel's ascending sort does (types in turn, text in `sort_key`'s order for the platform,
 case ignored, the blank last) and keeps the shared items in first-seen order. Empty text is an item
 of its own, first among the text in a build, apart from the blank (capture `pivot_blank`).
+
+Capture `pivot_options` (94 cases, the same on both platforms) gives the rest. A sort by a data
+field's values orders the lines in each group by the quicksort of Kernighan and Ritchie's C book
+(middle item as the pivot; less than it ascending, not less than it descending; an empty value as
+0), which fixes the order of ties; the items stay in place and totals add in item order. A
+subtotal by function applies its function to the data field's source values, whatever the data
+field's own; one function stands where the automatic subtotal would, two or more go below the
+group, and the innermost field's are lines after every group, per item, their outer members
+`ALL_ITEMS`. Values shown as another value are computed from the lines' values, with Excel's
+empty cells, `#NULL!`, `#N/A` and `#DIV/0!` where it gives them; the names are those of Excel's
+menus in snake case (`percent_of_grand_total`, `running_total_in`, `count_numbers`, `stdev`).
+`compute` refuses two shapes rather than be wrong: a value shown relative to a column field with
+subtotals beside two data fields or more, where Excel's own subtotal columns mix the data fields,
+and the innermost row field's subtotals by function beside two data fields or more, as `compute`
+is not told whether the values field follows that field. A page field's chosen item that no
+record has after a refresh gives way to the next item with records, wrapping (xlio's capture
+`pivot_page_formats`).
 
 ## 9. Workbook I/O
 

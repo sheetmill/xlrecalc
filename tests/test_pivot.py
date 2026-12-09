@@ -12,7 +12,7 @@ import xlformat
 from capture.pivot_probe import KEYS, SUMS
 
 from xlrecalc import ErrorValue, UnsupportedError
-from xlrecalc.pivot import Field, Grouping, Item, Line, compute
+from xlrecalc.pivot import ALL_ITEMS, DataField, Field, Grouping, Item, Line, compute
 
 CAPTURE = Path(__file__).with_name("captures") / "windows" / "pivot_values.tsv"
 
@@ -566,3 +566,225 @@ def test_pivot_options_is_the_same_on_both_platforms() -> None:
     """Capture pivot_options: Excel for Windows' and Excel for Mac's refreshes of every case hold
     the same cells, items, fields and lines."""
     assert _po_rows("windows") == _po_rows("mac")
+
+
+def _po_template(base: str) -> tuple[dict[str, list[Item]], dict[str, list[object]]]:
+    """A base's items and shared items as Excel built them."""
+    import re
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    from capture.pivot_options_probe import FIELDS, TEMPLATES
+
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(TEMPLATES / f"{base}.xlsx") as z:
+        cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
+        part = next(
+            n for n in z.namelist() if re.fullmatch(r"xl/pivotTables/pivotTable\d+\.xml", n)
+        )
+        table = ET.fromstring(z.read(part))
+    shared = [
+        [float(x.get("v") or 0) if x.tag.endswith("}n") else x.get("v") for x in
+         f.iterfind("m:sharedItems/*", ns)]
+        for f in cache.iterfind(".//m:cacheField", ns)
+    ]  # fmt: skip
+    items = {}
+    for k, pf in enumerate(table.iterfind("m:pivotFields/m:pivotField", ns)):
+        xs = [int(i.get("x") or 0) for i in pf.iterfind("m:items/m:item", ns) if i.get("x")]
+        if xs:
+            items[FIELDS[k]] = [Item(shared[k][x], False, x) for x in xs]
+    return items, {FIELDS[k]: v for k, v in enumerate(shared) if v}
+
+
+_SHOW_AS = {
+    "percentOfTotal": "percent_of_grand_total", "percentOfRow": "percent_of_row_total",
+    "percentOfCol": "percent_of_column_total", "percent": "percent_of",
+    "percentOfParentRow": "percent_of_parent_row_total",
+    "percentOfParentCol": "percent_of_parent_column_total",
+    "percentOfParent": "percent_of_parent_total", "difference": "difference_from",
+    "percentDiff": "percent_difference_from", "runTotal": "running_total_in",
+    "percentOfRunningTotal": "percent_running_total_in",
+    "rankAscending": "rank_smallest_to_largest", "rankDescending": "rank_largest_to_smallest",
+    "index": "index",
+}  # fmt: skip
+"""The file's ``showDataAs`` and ``pivotShowAs`` to ``compute``'s names."""
+_FUNCTION = {
+    "sum": "sum", "countA": "count", "avg": "average", "max": "max", "min": "min",
+    "product": "product", "count": "count_numbers", "stdDev": "stdev", "stdDevP": "stdevp",
+    "var": "var", "varP": "varp",
+}  # fmt: skip
+"""The file's subtotal functions (``<item t>``) to ``compute``'s names."""
+
+
+def _po_compute(case: str) -> tuple[object, int]:
+    """compute over a case of capture pivot_options, and its number of data fields."""
+    from capture.pivot_options_probe import BASES, CASES, NEXT, PREV, RECORDS, TIES
+
+    base, changes = CASES[case]
+    spec: dict[str, list[object]] = BASES[base]
+    records = TIES if base == "tie" else RECORDS
+    source = {
+        "Region": [r[0] for r in records],
+        "Product": [r[1] for r in records],
+        "Year": [float(r[2]) for r in records],
+        "Amount": [r[3] for r in records],
+    }
+    data = [DataField("Amount", v["function"]) for v in spec["values"]]
+    fields: dict[str, dict[str, object]] = {}
+    for kind, *args in changes:
+        if kind == "show":
+            d, form, base_field, base_item = args
+            item = {PREV: "previous", NEXT: "next"}.get(base_item, base_item)
+            data[d] = DataField("Amount", data[d].function, _SHOW_AS[form], base_field, item)
+        elif kind in ("subtotals", "sum_beside_default"):
+            functions = args[1] if kind == "subtotals" else ["sum"]
+            fields.setdefault(args[0], {})["subtotals"] = tuple(_FUNCTION[f] for f in functions)
+        elif kind == "bottom":
+            fields.setdefault(args[0], {})["subtotal_top"] = False
+        else:
+            name, direction, d, at = args
+            fields.setdefault(name, {}).update(
+                sort=direction, sort_by=d, sort_at=dict([at]) if at else None
+            )
+    items, shared = _po_template(base)
+    axes = [*spec["rows"], *spec["columns"]]
+    result = compute(
+        source,
+        rows=spec["rows"],
+        columns=spec["columns"],
+        values=data,
+        items={n: items[n] for n in axes},
+        shared_items={n: shared[n] for n in axes},
+        fields={n: Field(**f) for n, f in fields.items()},
+    )
+    return result, len(data)
+
+
+def _po_excel(case: str, platform: str) -> tuple[dict[str, list[tuple[str, tuple[int, ...]]]],
+                                                 dict[tuple[int, int], object]]:  # fmt: skip
+    """Excel's row and column lines (type and members) and cells of a case."""
+    import re
+
+    lines: dict[str, list[tuple[str, tuple[int, ...]]]] = {"rowItems": [], "colItems": []}
+    cells: dict[tuple[int, int], object] = {}
+    previous: tuple[int, ...] = ()
+    for row in _po_rows(platform):
+        name, kind, where, attrs, value = row.split("\t")
+        if name != case:
+            continue
+        if kind == "cell":
+            m = re.fullmatch(r"([A-Z]+)(\d+)", where)
+            assert m is not None
+            column = 0
+            for ch in m[1]:
+                column = column * 26 + ord(ch) - 64
+            cells[(int(m[2]), column)] = ast.literal_eval(value)
+        elif kind in lines:
+            at = json.loads(attrs)
+            xs = tuple(ALL_ITEMS if x == 1048832 else x for x in ast.literal_eval(value))
+            members = (*previous[: int(at.get("r", 0))], *xs)
+            previous = members
+            kind_of = at.get("t", "data")
+            lines[kind].append((kind_of, () if kind_of == "grand" else members, at.get("i", "0")))
+    return lines, cells
+
+
+def _po_ours(lines: tuple[Line, ...]) -> list[tuple[str, tuple[int, ...]]]:
+    """Our lines as Excel types them: a parent's line above its children is a data line."""
+    out = []
+    for k, line in enumerate(lines):
+        m = line.members
+        after = lines[k + 1].members if k + 1 < len(lines) else ()
+        above = bool(m) and m[-1] >= 0 and len(after) > len(m) and after[: len(m)] == m
+        if line.kind == "grand":
+            out.append(("grand", ()))
+        else:
+            back = {ours: file for file, ours in _FUNCTION.items()}
+            kind = "data" if line.kind == "item" or above else back.get(line.function, "default")
+            out.append((kind, m))
+    return out
+
+
+_PO_REFUSED = {
+    "cc_diff_region_prev", "cc_run_region", "cc_of_region_0", "cc_diff_region_0",
+    "cc_pdiff_region_next", "cc_rank_region", "cc_parent_region", "cc_run_pct_region",
+    "cc_count_run_region", "sub_inner", "sub_inner_two",
+}  # fmt: skip
+"""Cases compute refuses: shown relative to a column field with subtotals beside two data fields,
+where Excel's subtotal columns mix the data fields (North's Count total adds East's Sum total in
+a running total); and the innermost row field's subtotals by function beside two data fields,
+where compute is not told whether the values field follows that field."""
+
+
+def _po_cases() -> list[str]:
+    from capture.pivot_options_probe import CASES
+
+    return list(CASES)
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+@pytest.mark.parametrize("case", _po_cases())
+def test_pivot_options_lines_and_values(case: str, platform: str) -> None:
+    """Capture pivot_options: compute gives Excel's lines, in order, and every value, bit for
+    bit: values shown as another value, subtotals by function, fields sorted by values."""
+    if case in _PO_REFUSED:
+        with pytest.raises(UnsupportedError):
+            _po_compute(case)
+        return
+    result, n = _po_compute(case)
+    lines, cells = _po_excel(case, platform)
+    rows = [(t, m) for t, m, _ in lines["rowItems"]]
+    assert _po_ours(result.row_lines) == rows
+    columns = []
+    for t, m, i in lines["colItems"]:
+        if i != "0" or (n > 1 and t == "data" and m[-1] != 0):
+            continue  # one line per column line: the values field's first
+        columns.append((t, m[:-1] if n > 1 and t == "data" else m))
+    if len(result.column_lines) > 1:
+        assert _po_ours(result.column_lines) == columns
+    last_row = max(r for r, _ in cells)
+    last_column = max(c for _, c in cells)
+    width = len(result.column_lines) * n
+    for (r, c, d), value in result.values.items():
+        at = (last_row - len(result.row_lines) + 1 + r, last_column - width + 1 + c * n + d)
+        assert (str(value) if isinstance(value, ErrorValue) else value) == cells.get(at), (r, c, d)
+
+
+@pytest.mark.parametrize(
+    ("chosen", "present", "moved"),
+    [("B", "ACD", "C"), ("C", "ABD", "D"), ("D", "ABC", "A"), ("A", "D", "D"), ("B", "B", "B")],
+)
+def test_a_chosen_page_item_gone_gives_way_to_the_next_with_records(
+    chosen: str, present: str, moved: str
+) -> None:
+    """The next item with records in item order, wrapping, never all of them (xlio's capture
+    pivot_page_formats, cases leave_*: B to C, the last to the first, past two gone ones)."""
+    old = [Item(v, False, k) for k, v in enumerate("ABCD")]
+    source = {"Page": list(present), "Row": ["r"] * len(present),
+              "V": [float(2**k) for k in range(len(present))]}  # fmt: skip
+    result = compute(
+        source,
+        rows=["Row"],
+        values=[("V", "sum")],
+        items={"Page": old},
+        shared_items={"Page": list("ABCD")},
+        pages={"Page": "ABCD".index(chosen)},
+    )
+    assert result.values[(0, 0, 0)] == source["V"][present.index(moved)]
+
+
+def test_all_items_stands_for_the_outer_members_of_inner_subtotals() -> None:
+    """The innermost field's subtotals by function: one line per item and function after every
+    group, the outer members ALL_ITEMS (capture pivot_options, c1_sub_inner)."""
+    result = compute(
+        {"G": ["g"] * 3, "R": ["e", "w", "e"], "P": ["a", "a", "b"], "V": [1.0, 2.0, 4.0]},
+        rows=["G"],
+        columns=["R", "P"],
+        values=[("V", "sum")],
+        fields={"P": Field(subtotals=("sum", "max"))},
+    )
+    inner = [line for line in result.column_lines if line.members[:1] == (ALL_ITEMS,)]
+    assert [(line.members, line.function) for line in inner] == [
+        ((ALL_ITEMS, 0), "sum"), ((ALL_ITEMS, 0), "max"), ((ALL_ITEMS, 1), "sum"),
+        ((ALL_ITEMS, 1), "max"),
+    ]  # fmt: skip

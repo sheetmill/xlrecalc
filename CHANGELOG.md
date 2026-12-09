@@ -34,6 +34,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keep their states. xlio's captures `pivot_group` (both platforms) and `pivot_autogroup` (Excel for Windows'
   automatic date grouping, some groups collapsed) are in `tests/captures/xlio_pivot_lines.json` (81 cases). Hand-made
   groups are not computed.
+- `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
+  by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
+  (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,
+  `percent_of_parent_row_total`, `percent_of_parent_column_total`, `percent_of_parent_total`, `difference_from`,
+  `percent_difference_from`, `running_total_in`, `percent_running_total_in`, `rank_smallest_to_largest`,
+  `rank_largest_to_smallest`, `index`), the base item a position or `"previous"` or `"next"`.
+  `Field.subtotals` takes subtotals by function besides `True` and `False` (`"sum"`, `"count"`, `"average"`,
+  `"max"`, `"min"`, `"product"`, `"count_numbers"`, `"stdev"`, `"stdevp"`, `"var"`, `"varp"`), each line's in
+  `Line.function`, the innermost field's lines after every group with outer members `xlrecalc.pivot.ALL_ITEMS`.
+  `Field.sort_by` and `Field.sort_at` sort a field's items in each group by a data field's values, over all of the
+  other axis or at its chosen items, in Excel's order for ties and empty values. Capture `pivot_options`: five pivot
+  tables built by Excel for Windows, 94 cases each changing one table's definition, refreshed by Excel for Windows
+  16.0.20527 and Excel for Mac 16.115, the same 11,738 rows on both; `compute` gives every line and value of 83 bit
+  for bit, and refuses the other 11: a value shown relative to a column field with subtotals beside two data fields
+  (Excel's subtotal columns then mix the data fields) and the innermost row field's subtotals by function beside two
+  data fields (whether the values field follows it is not told). A page field's chosen item that no record has after
+  a refresh gives way to the next item with records, wrapping, as xlio's capture `pivot_page_formats` shows.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked
