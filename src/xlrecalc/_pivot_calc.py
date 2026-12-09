@@ -13,6 +13,7 @@ generated Python source.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
@@ -37,8 +38,16 @@ class Calculated:
             engine does not compute.
     """
 
-    def __init__(self, formulas: Mapping[str, str], fields: Sequence[str], platform: str) -> None:
+    def __init__(
+        self,
+        formulas: Mapping[str, str],
+        fields: Sequence[str],
+        platform: str,
+        now: dt.datetime | None = None,
+    ) -> None:
         from xlrecalc._evaluate import Formula
+
+        self.now = now  # one clock for every formula (TODAY, NOW)
 
         names = [*fields, *formulas]
         self._lower: dict[str, str] = {}
@@ -162,7 +171,7 @@ class Calculated:
             f"_pf{k}": self.value(ref, sums) if ref in self.calculated else sums(ref)
             for k, ref in enumerate(refs)
         }
-        got = parsed.evaluate(names=bound)
+        got = parsed.evaluate(names=bound, now=self.now)
         if isinstance(got, bool):
             return 1.0 if got else 0.0
         if isinstance(got, ErrorValue):

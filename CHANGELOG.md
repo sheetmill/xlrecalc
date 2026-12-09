@@ -56,15 +56,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pivot_calc` (`capture/pivot_calc_probe.py`, both platforms, identical: 24 cases on five pivot tables built by Excel
   for Windows, calculated fields written in file form and refreshed) checks every line and value
   (`tests/test_pivot_calc.py`).
-- `xlrecalc.pivot.Filter(kind, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters, each
-  leaving out the records it does not keep, on an axis or not; `"date_between"` keeps the records whose date falls on
-  a day from `value1`'s to `value2`'s, both included, whatever the time (a timeline's filter). Other kinds, and a date
-  filter on a field holding anything but dates, raise `UnsupportedError`.
+- `xlrecalc.pivot.Filter(kind, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters;
+  `"date_between"` keeps the records whose date falls on a day from `value1`'s to `value2`'s, both included, whatever
+  the time, on an axis or not (a timeline's filter); a date filter on a field holding anything but dates raises
+  `UnsupportedError`. The other kinds: field filters, below.
 - `compute`'s hidden items filter records whatever their field's place: `items` may name a field on no axis (a
   slicer's or a timeline's, with no items yet for a new one), whose items come back sorted, missing ones in their
   place. Capture `pivot_slicer` (`capture/pivot_slicer_probe.py`, both platforms, identical: 21 cases on four pivot
   tables built by Excel for Windows with slicers added by Excel, selections, a timeline and records changed in file
   form) checks every line, value and field item (`tests/test_pivot_slicer.py`).
+- Field filters in `xlrecalc.pivot.compute`: `Filter(kind, value1=None, value2=None, data_field=None)` takes every
+  label, value, Top 10 and date filter of Excel's menus (`label_equals` ... `label_not_between`, `value_equals` ...
+  `value_not_between`, `value_top_items`, `value_bottom_items`, `value_top_percent`, `value_bottom_percent`,
+  `value_top_sum`, `value_bottom_sum`, `date_equals` ... `date_december`), `data_field` naming a value filter's data
+  field by its position in `values`; `compute(now=)` is the refresh's moment, for the relative date filters and for
+  `TODAY` and `NOW` in calculated fields and items (`None`: the system's local time, read once);
+  `xlrecalc.pivot.FILE_FILTER_KINDS` maps the file's filter types to the kinds. Label and date filters apply first,
+  then value filters in the file's order; the records of the items a filter leaves out leave every line and total,
+  and the items are not hidden. Excel's dropped filters (a label filter on dates, a date filter without dates, a data
+  field past the data fields) and filters on a field on no axis are ignored, as Excel ignores them, but a timeline's
+  `date_between` and the date filters on the base of a field grouped by months alone. Shapes no capture settles raise
+  `UnsupportedError` (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter`
+  (`capture/pivot_filter_probe.py`, both platforms: 124 cases over ten pivot tables built by Excel for Windows,
+  filters written in file form and applied by a refresh) checks every line, value and field item
+  (`tests/test_pivot_filter.py`).
 - Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)`
   in the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two

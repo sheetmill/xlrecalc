@@ -1510,6 +1510,22 @@ slicer's selection to them and back. A timeline is `Filter("date_between", first
 field (`Field.filters`), whole days, both ends included. A field on no axis given items comes back
 with them sorted, as Excel writes a slicer's or a timeline's field.
 
+Field filters (`Field.filters`, capture `pivot_filter`: 124 cases over ten pivot tables built by
+Excel for Windows) are tests on a field's items, applied as `compute` builds its lines:
+`xlrecalc._pivot_filters` holds the tests, `compute` turns them into the records it keeps. Label
+and date filters decide per item (a date filter per record, which is the same where the item is
+the date), so they apply first, as one pass over the records; value filters need totals over what
+is left, so each one groups the records kept so far by the outer fields' items and the field's own,
+totals each group with the data field's function, keeps the groups it passes and goes on to the
+next, in the file's order. A filtered item is never hidden: only its records leave the lines, so
+the item list, the shared items and every rule above about items stay as they were. One `now`
+serves the relative date filters and the `TODAY` and `NOW` of calculated fields and items, so a
+refresh reads one clock. Label comparisons use the Windows order of text (`COLLATIONS["windows"]`,
+which the captured symbol order matches) on both platforms, and refuse on the Mac what its own
+comparison of symbols would decide. Where a capture shows Excel's result but not its reason (a
+vanished text dropped under a label filter, a percent over a negative total), `compute` refuses
+the shape rather than fit one case.
+
 Calculated items (`calculated_items`, capture `pivot_citem`: 46 cases, the same on both platforms)
 are items whose cells a formula computes from other items' cells, in three passes: plain cells from
 records; a calculated item's cell, its formula over the cells at the items it names (the later

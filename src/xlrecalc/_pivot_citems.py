@@ -13,6 +13,7 @@ Python source.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
@@ -54,8 +55,11 @@ class Items:
         items: Mapping[str, Sequence[str]],
         fields: Sequence[str],
         platform: str,
+        now: dt.datetime | None = None,
     ) -> None:
         from xlrecalc._evaluate import Formula
+
+        self.now = now  # one clock for every formula (TODAY, NOW)
 
         self._fields = {f.lower(): f for f in fields}
         self._items = {f: {str(v).lower(): str(v) for v in vs} for f, vs in items.items()}
@@ -168,7 +172,7 @@ class Items:
         for k, ref in enumerate(refs):
             got = bind(ref)
             bound[f"_ci{k}"] = 0.0 if got is None else got
-        got = parsed.evaluate(names=bound)
+        got = parsed.evaluate(names=bound, now=self.now)
         if isinstance(got, bool):
             return 1.0 if got else 0.0
         if isinstance(got, ErrorValue):

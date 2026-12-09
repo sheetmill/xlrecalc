@@ -4,10 +4,11 @@ The subset: one source range in the workbook, row, column and page fields, sum, 
 and min, values shown as another value (:class:`DataField`), compact, outline or tabular form,
 subtotals at the top, at the bottom, off or by function, grand totals on or off, items hidden,
 sorted by their values, by a data field's values or in their manual order, fields grouped by ranges,
-by periods or by hand (:class:`Grouping`), calculated fields and items. ``compute`` takes the source
-as columns of typed values and the pivot's current items, and returns what a refresh gives: each
-axis field's items, the cache's shared items, the row and column lines and every value. Numbers and
-orders only: the parts and the cells are the caller's (xlio writes them).
+by periods or by hand (:class:`Grouping`), calculated fields and items, label, value and date
+filters (:class:`Filter`). ``compute`` takes the source as columns of typed values and the pivot's
+current items, and returns what a refresh gives: each axis field's items, the cache's shared items,
+the row and column lines and every value. Numbers and orders only: the parts and the cells are the
+caller's (xlio writes them).
 
 The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike),
 capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_lines.json``):
@@ -43,9 +44,46 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   new items); an item gone stays as it was (a slicer unselecting it is its caller's). A field on no
   axis given items (a slicer's or a timeline's) comes back with them sorted, as a build orders them,
   missing items in their place; a grouping's base keeps its places; Excel drops the items of any
-  other field on no axis (capture ``pivot_citem``), so a caller gives none. A :class:`Filter` leaves
-  out the records it does not keep: ``date_between`` keeps those whose date falls on a day from the
-  first to the last, both included, whatever the time (a timeline's).
+  other field on no axis (capture ``pivot_citem``), so a caller gives none. A timeline is
+  ``date_between`` on its field (below), which applies on no axis too.
+- **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies
+  a field's label, value and date filters to its items: the records of the items a filter does not
+  keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
+  place. Label and date filters apply first, on every field, then the value filters in the file's
+  order, each over the items the others left. A label filter tests the item's caption (its
+  ``Item.caption``, a number's text, ``(blank)`` for the blank) without case: the kinds that match
+  take ``*``, ``?`` and ``~`` as ``COUNTIF`` does (a number matches by its text: begins with ``1``
+  keeps 10 and 1000); the ordered kinds with a criterion that is or reads as a number (the file
+  keeps no type: ``"5"`` is 5) compare the numeric items alone, by value; with a text criterion
+  every number and the blank come below every text, and texts compare in Excel for Windows' order
+  of text (``sort_key``'s, where ``'`` and ``-`` count only to break ties). A value filter tests
+  each item's total for its data field (``data_field``): an inner field's inside each item of the
+  fields outside it, a row field's over the row's grand total where there are column fields. A Top
+  10 filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with
+  the last one; by percent or by sum it takes items from the largest (smallest) while their running
+  total has not reached ``value1`` percent of the field's total, or ``value1``, and keeps at least
+  one (``value1`` past the item count keeps them all). A date filter tests each record's date by
+  whole days, against ``now`` for the relative kinds: weeks Sunday to Saturday, calendar months and
+  quarters, the year to date from January 1 to today, ``date_quarter_n`` and the months in any year;
+  ``date_between`` keeps the days from the first to the last, both included. A filter that keeps
+  nothing leaves the table empty. A filter on a field on no axis is kept by Excel and applies
+  nothing, but for ``date_between`` (a timeline's, through its own cache: the caller passes no
+  other) and the base of a field grouped by months alone on an axis (Excel for Windows' default
+  grouping of a date field), whose date filters filter the records by their dates and whose value
+  filters do nothing. Excel's refresh drops a label filter on a field of dates alone, a date filter
+  on a field without dates and a value filter whose data field is past the data fields, and
+  ``compute`` ignores them alike. ``compute`` raises ``UnsupportedError`` where no capture settles
+  Excel's result: a label filter on that months base (Excel refuses one) or on a field holding
+  dates beside other values, logicals or errors; a date filter on a field holding other values
+  beside dates; a filter on any other grouped field or its base, or on a page field; value filters
+  on two fields (their order is the file's, which ``Field.filters`` does not hold across fields), on
+  a column field, after the values field on the rows, or over a data field shown as another or
+  calculated; a total that is an error or empty; by percent or by sum, an item whose total is 0, or
+  by percent, a field total of 0 or less; on the Mac, a label comparison that two different
+  symbols decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond
+  ASCII, since Excel for Mac compares symbols in an order of its own; a refresh in which a text
+  item vanishes from a field with a filter (Excel drops it there, where it keeps a vanished number
+  as missing); and any filter beside calculated items but ``date_between``.
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -182,8 +220,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 
 Another function or the shape above raises
 ``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
-the definition. The names of the file's functions and forms are in :data:`FILE_SHOW_AS`,
-:data:`FILE_SUBTOTALS` and :data:`FILE_DATA_FUNCTIONS`.
+the definition. The names of the file's functions, forms and filters are in
+:data:`FILE_SHOW_AS`, :data:`FILE_SUBTOTALS`, :data:`FILE_DATA_FUNCTIONS` and
+:data:`FILE_FILTER_KINDS`.
 """
 
 from __future__ import annotations
@@ -197,6 +236,7 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from xlrecalc import _pivot_calc as _calc
 from xlrecalc import _pivot_citems as _citems
+from xlrecalc import _pivot_filters as _flt
 from xlrecalc import _pivot_groups as _grouping
 from xlrecalc._arith import plain_sum
 from xlrecalc._ordering import sort_key
@@ -208,6 +248,7 @@ if TYPE_CHECKING:
 __all__ = [
     "ALL_ITEMS",
     "FILE_DATA_FUNCTIONS",
+    "FILE_FILTER_KINDS",
     "FILE_SHOW_AS",
     "FILE_SUBTOTALS",
     "CalculatedItem",
@@ -301,24 +342,58 @@ class CalculatedItem:
     formula: str
 
 
+FilterKind = Literal[
+    "label_equals", "label_does_not_equal", "label_begins_with", "label_does_not_begin_with",
+    "label_ends_with", "label_does_not_end_with", "label_contains", "label_does_not_contain",
+    "label_greater_than", "label_greater_than_or_equal_to", "label_less_than",
+    "label_less_than_or_equal_to", "label_between", "label_not_between",
+    "value_equals", "value_does_not_equal", "value_greater_than", "value_greater_than_or_equal_to",
+    "value_less_than", "value_less_than_or_equal_to", "value_between", "value_not_between",
+    "value_top_items", "value_bottom_items", "value_top_percent", "value_bottom_percent",
+    "value_top_sum", "value_bottom_sum",
+    "date_equals", "date_does_not_equal", "date_before", "date_before_or_equal_to", "date_after",
+    "date_after_or_equal_to", "date_between", "date_not_between",
+    "date_tomorrow", "date_today", "date_yesterday", "date_next_week", "date_this_week",
+    "date_last_week", "date_next_month", "date_this_month", "date_last_month", "date_next_quarter",
+    "date_this_quarter", "date_last_quarter", "date_next_year", "date_this_year", "date_last_year",
+    "date_year_to_date", "date_quarter_1", "date_quarter_2", "date_quarter_3", "date_quarter_4",
+    "date_january", "date_february", "date_march", "date_april", "date_may", "date_june",
+    "date_july", "date_august", "date_september", "date_october", "date_november",
+    "date_december",
+]  # fmt: skip
+"""A field filter's kind, as Excel's Label Filters, Value Filters and Date Filters menus name
+them (:data:`FILE_FILTER_KINDS` for the file's names)."""
+
+
 @dataclass(frozen=True, slots=True)
 class Filter:
-    """A filter on a field's values (the file's ``filter``), as Excel's field filters name them.
+    """A filter on a field's items (the file's ``filter``), as Excel's field filters name them.
 
-    ``"date_between"``: the records whose date falls on a day from ``value1``'s to ``value2``'s,
-    both included, whatever the time (a timeline's filter, and Date Filters, Between; capture
-    ``pivot_slicer``). Other kinds raise ``UnsupportedError`` until a capture settles them.
-    ``value1`` and ``value2`` are the object model's (``PivotFilters.Add2``).
+    Label kinds test each item's caption against ``value1`` (and ``value2`` for between):
+    ``*``, ``?`` and ``~`` are wildcards for the kinds that match (equals, begins with, ends
+    with, contains, and their negations); the ordered kinds compare numbers with a criterion
+    that is or reads as a number, and texts in Excel's order otherwise (module docstring,
+    "Field filters"). Value kinds test each item's total for the data field ``data_field``
+    against ``value1`` (and ``value2``); the Top 10 kinds keep the ``value1`` items, percent or
+    sum from the top or the bottom. Date kinds test each record's date, whole days:
+    ``value1`` and ``value2`` are dates for the kinds that take them, the others relative to
+    ``compute``'s ``now``. ``value1`` and ``value2`` are the object model's
+    (``PivotFilters.Add2``).
 
     Attributes:
-        kind: The filter's kind and test, in Excel's words: ``"date_between"``.
-        value1: The first value it tests against (for ``"date_between"``, the first day).
-        value2: The second (the last day).
+        kind: The filter's kind and test (:data:`FilterKind`).
+        value1: The first value it tests against: a text or number for a label kind, a number
+            for a value kind (the count, percent or sum of a Top 10 kind), a date (a
+            ``datetime``, its time ignored) for a date kind that takes one.
+        value2: The second, for the between kinds.
+        data_field: For a value kind, the data field whose totals it tests: its position in
+            ``values`` (as :attr:`Field.sort_by`; the file's ``iMeasureFld``).
     """
 
-    kind: Literal["date_between"]
+    kind: FilterKind
     value1: Value = None
     value2: Value = None
+    data_field: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -343,8 +418,8 @@ class Field:
             ``None``: by the items' values.
         sort_at: The items of fields on the other axis whose values order the items (their
             positions), by field name; ``None``: the totals.
-        filters: The field's filters (:class:`Filter`), each leaving out the records it does
-            not keep, whether the field is on an axis or not.
+        filters: The field's filters (:class:`Filter`), in the file's order (which decides
+            between value filters; module docstring, "Field filters").
     """
 
     subtotals: bool | tuple[str, ...] = True
@@ -436,6 +511,41 @@ FILE_DATA_FUNCTIONS: Mapping[str, str] = MappingProxyType({
 })  # fmt: skip
 """The file's data-field functions (``dataField@subtotal``) to :attr:`DataField.function`'s."""
 
+FILE_FILTER_KINDS: Mapping[str, FilterKind] = MappingProxyType({
+    "captionEqual": "label_equals", "captionNotEqual": "label_does_not_equal",
+    "captionBeginsWith": "label_begins_with", "captionNotBeginsWith": "label_does_not_begin_with",
+    "captionEndsWith": "label_ends_with", "captionNotEndsWith": "label_does_not_end_with",
+    "captionContains": "label_contains", "captionNotContains": "label_does_not_contain",
+    "captionGreaterThan": "label_greater_than",
+    "captionGreaterThanOrEqual": "label_greater_than_or_equal_to",
+    "captionLessThan": "label_less_than", "captionLessThanOrEqual": "label_less_than_or_equal_to",
+    "captionBetween": "label_between", "captionNotBetween": "label_not_between",
+    "valueEqual": "value_equals", "valueNotEqual": "value_does_not_equal",
+    "valueGreaterThan": "value_greater_than",
+    "valueGreaterThanOrEqual": "value_greater_than_or_equal_to",
+    "valueLessThan": "value_less_than", "valueLessThanOrEqual": "value_less_than_or_equal_to",
+    "valueBetween": "value_between", "valueNotBetween": "value_not_between",
+    "count": "value_top_items", "percent": "value_top_percent", "sum": "value_top_sum",
+    "dateEqual": "date_equals", "dateNotEqual": "date_does_not_equal",
+    "dateOlderThan": "date_before", "dateOlderThanOrEqual": "date_before_or_equal_to",
+    "dateNewerThan": "date_after", "dateNewerThanOrEqual": "date_after_or_equal_to",
+    "dateBetween": "date_between", "dateNotBetween": "date_not_between",
+    "tomorrow": "date_tomorrow", "today": "date_today", "yesterday": "date_yesterday",
+    "nextWeek": "date_next_week", "thisWeek": "date_this_week", "lastWeek": "date_last_week",
+    "nextMonth": "date_next_month", "thisMonth": "date_this_month",
+    "lastMonth": "date_last_month", "nextQuarter": "date_next_quarter",
+    "thisQuarter": "date_this_quarter", "lastQuarter": "date_last_quarter",
+    "nextYear": "date_next_year", "thisYear": "date_this_year", "lastYear": "date_last_year",
+    "yearToDate": "date_year_to_date", "Q1": "date_quarter_1", "Q2": "date_quarter_2",
+    "Q3": "date_quarter_3", "Q4": "date_quarter_4", "M1": "date_january", "M2": "date_february",
+    "M3": "date_march", "M4": "date_april", "M5": "date_may", "M6": "date_june", "M7": "date_july",
+    "M8": "date_august", "M9": "date_september", "M10": "date_october", "M11": "date_november",
+    "M12": "date_december",
+})  # fmt: skip
+"""The file's filter types (``filter@type``, ST_PivotFilterType) to :data:`FilterKind`'s. The
+Top 10 types ``count``, ``percent`` and ``sum`` give the top kinds; with the filter's
+``top10 top="0"`` they are the bottom ones (``value_bottom_items`` and the like)."""
+
 
 @dataclass(frozen=True, slots=True)
 class DataField:
@@ -525,6 +635,7 @@ def compute(
     values_position: int | None = None,
     calculated_fields: Mapping[str, str] | None = None,
     calculated_items: Sequence[CalculatedItem] = (),
+    now: dt.datetime | None = None,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -566,18 +677,24 @@ def compute(
         calculated_items: The calculated items (:class:`CalculatedItem`), in the file's order
             (``calculatedItems``), which decides where two of them meet; each is an item of its
             field, in ``items`` and ``shared_items`` as the pivot holds it.
+        now: The moment of the refresh: the day the relative date filters (``date_today``,
+            ``date_this_week`` ...) count from, and ``TODAY`` and ``NOW`` in calculated fields
+            and items; ``None``: the system's local time, read once.
 
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
             field on no axis, or to a column field with subtotals beside two data fields or
             more; a build with a field grouped by hand, or a field grouped by hand over one
-            grouped by ranges or periods.
+            grouped by ranges or periods; a filter in a shape no capture settles (module
+            docstring, "Field filters").
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, ``show_as``, subtotal function or ``values_axis``, a
             ``values_position`` past its axis's fields, a build given ``items`` or
             ``shared_items``, a value shown relative to an item with no base item, or a field
             grouped by hand whose ``discrete`` is not one group for each of its base's shared
-            items, or points past its ``items``.
+            items, or points past its ``items``; a filter of no kind :data:`FilterKind` names,
+            without the values or the ``data_field`` its kind takes, or a Top 10 filter keeping
+            a count that is not a whole number from 1 or a percent outside 0 to 100.
     """
     from xlrecalc._evaluate import UnsupportedError
     from xlrecalc._platform import resolve
@@ -700,7 +817,17 @@ def compute(
             source[name], list(given), old_shared, platform_name, "ascending", None,
             _dates_alone(source[name]),
         )  # fmt: skip
-    kept_by = _filtered(settings, source, records)
+    clock = now if now is not None else dt.datetime.now()
+    kept_by, by_values = _filtered(
+        settings, source, records, rows=rows, columns=columns, pages=page_fields,
+        positions=positions, items=new_items, data=data, calculated=calculated,
+        citems=bool(citems), platform=platform_name, today=clock.date(),
+        values_before=at if shown_twice and on == "rows" else None,
+    )  # fmt: skip
+    for name in axes:  # Excel drops a vanished text under a label filter, keeps a number
+        filtered = [f for f in settings.get(name, _DEFAULT).filters if f.kind != "date_between"]
+        if filtered and any(i.missing and isinstance(i.value, str) for i in new_items[name]):
+            raise UnsupportedError(f"a text item gone from {name!r}, a field with a filter")
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -715,7 +842,7 @@ def compute(
         engine = _citems.Items(
             [(ci.field, ci.name, ci.formula) for ci in citems],
             {f: [str(i.value) for i in new_items[f]] for f in named if f in new_items},
-            [*source, *named], platform_name,
+            [*source, *named], platform_name, clock,
         )  # fmt: skip
         real = _copies(citems, engine, new_items, positions, real)
 
@@ -733,6 +860,8 @@ def compute(
         for i in range(len(real))
         if passes(i) and all(not new_items[name][positions[name][i]].hidden for name in axes)
     ]
+    for name, rule in by_values:  # value filters, in the file's order, over what is left
+        keep = _by_values(name, rule, keep, rows, positions, source, data, date1904)
 
     cells = (
         _Cells(data, citems, engine, rows, columns, positions, new_items, source, pool, date1904)
@@ -792,7 +921,9 @@ def compute(
     unverified: set[tuple[int, int, int]] = set()
     counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
     numeric = any(counts) and not all(counts)
-    formulas = _calc.Calculated(calculated, list(source), platform_name) if calculated else None
+    formulas = (
+        _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
+    )
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         if formulas is not None and name in calculated:
@@ -1326,33 +1457,181 @@ def _field(
 
 
 def _filtered(
-    settings: Mapping[str, Field], source: Mapping[str, Sequence[Value]], records: int
-) -> list[bool]:
-    """Whether each record passes every field's filters (:class:`Filter`).
+    settings: Mapping[str, Field],
+    source: Mapping[str, Sequence[Value]],
+    records: int,
+    *,
+    rows: Sequence[str],
+    columns: Sequence[str],
+    pages: Mapping[str, int | None],
+    positions: Mapping[str, list[int]],
+    items: Mapping[str, tuple[Item, ...]],
+    data: Sequence[DataField],
+    calculated: Mapping[str, str],
+    citems: bool,
+    platform: str,
+    today: dt.date,
+    values_before: int | None,
+) -> tuple[list[bool], list[tuple[str, Filter]]]:
+    """Whether each record passes the label and date filters; the value filters, in order.
+
+    The value filters apply after the others (module docstring, "Field filters").
 
     Raises:
-        UnsupportedError: A filter of another kind, or a date filter on a field holding anything
-            but dates.
-        ValueError: A filter on a field the source lacks.
+        UnsupportedError: A filter in a shape no capture settles (module docstring).
+        ValueError: An unknown kind, a filter on a field the source lacks, or values of the
+            wrong type for the kind.
     """
     from xlrecalc._evaluate import UnsupportedError
 
     kept = [True] * records
+    later: list[tuple[str, Filter]] = []
+    groupings = {n: f.grouping for n, f in settings.items() if f.grouping is not None}
     for name, spec in settings.items():
+        grouping = spec.grouping
+        column = source.get(grouping.base if grouping is not None else name)
         for rule in spec.filters:
-            if rule.kind != "date_between":
-                raise UnsupportedError(f"a pivot's {rule.kind!r} filter")
-            column = source.get(name)
+            kind = rule.kind
+            if kind not in _flt.KINDS:
+                raise ValueError(f"no filter kind {kind!r}")
             if column is None:
                 raise ValueError(f"no source column named {name!r}")
-            first, last = rule.value1, rule.value2
-            if not isinstance(first, dt.datetime) or not isinstance(last, dt.datetime):
-                raise ValueError("a date_between filter takes two dates")
-            if not all(isinstance(v, dt.datetime) for v in column):
-                raise UnsupportedError(f"a date filter on {name!r}, which holds other values")
-            for i, v in enumerate(column):
-                kept[i] = kept[i] and first.date() <= v.date() <= last.date()  # type: ignore[union-attr]
-    return kept
+            given = kind in _flt.DATE_GIVEN or kind in _flt.LABEL or kind in _flt.VALUE_COMPARED
+            two = kind.endswith("between")
+            if kind in _flt.DATE_GIVEN and not (
+                isinstance(rule.value1, dt.datetime)
+                and (not two or isinstance(rule.value2, dt.datetime))
+            ):
+                raise ValueError(f"a {kind} filter takes {'two dates' if two else 'a date'}")
+            if (given or kind in _flt.VALUE_TOP) and (
+                rule.value1 is None or (two and rule.value2 is None)
+            ):
+                raise ValueError(f"a {kind} filter takes {'two values' if two else 'a value'}")
+            on_axis = name in rows or name in columns
+            beside = [(n, g) for n, g in groupings.items() if g.base == name and n != name]
+            # the base of a field grouped by months alone on an axis (Excel for Windows' default)
+            months = (
+                not on_axis
+                and name not in pages
+                and len(beside) == 1
+                and beside[0][1].by == "months"
+                and beside[0][0] in (*rows, *columns)
+            )
+            if name in pages:
+                if kind != "date_between":
+                    raise UnsupportedError(f"a {kind} filter on page field {name!r}")
+            elif beside and not months:
+                raise UnsupportedError(f"a filter on {name!r}, which another field groups")
+            elif grouping is not None and on_axis and kind != "date_between":
+                raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by {grouping.by}")
+            elif not on_axis and not months:
+                if kind != "date_between":
+                    continue  # on no axis: Excel keeps it and applies nothing
+            elif citems and kind != "date_between":
+                raise UnsupportedError("a field filter beside calculated items")
+            dates = [isinstance(v, dt.datetime) for v in column]
+            if kind in _flt.DATE:
+                if not any(dates):
+                    continue  # a date filter on a field without dates: Excel's refresh drops it
+                if not all(dates):
+                    raise UnsupportedError(f"a date filter on {name!r}, which holds other values")
+                for i, v in enumerate(column):
+                    kept[i] = kept[i] and _flt.date_keeps(kind, v, rule.value1, rule.value2, today)  # type: ignore[arg-type]
+            elif kind in _flt.LABEL:
+                if months:
+                    raise UnsupportedError(f"a label filter on {name!r}, grouped by months")
+                if _dates_alone(column):
+                    continue  # a label filter on a field of dates: Excel's refresh drops it
+                if any(dates) or any(isinstance(v, bool | ErrorValue) for v in column):
+                    raise UnsupportedError(
+                        f"a label filter on {name!r}, holding dates, logicals or errors"
+                    )
+
+                def refuse(why: str) -> UnsupportedError:
+                    return UnsupportedError(why)
+
+                ok = [
+                    _flt.label_keeps(
+                        kind, item.value, _flt.caption(item.value, item.caption), rule.value1,
+                        rule.value2, platform, refuse,
+                    )
+                    for item in items[name]
+                ]  # fmt: skip
+                at = positions[name]
+                for i in range(records):
+                    kept[i] = kept[i] and ok[at[i]]
+            else:
+                if rule.data_field is None or rule.data_field < 0:
+                    raise ValueError(f"a {kind} filter takes data_field, a data field's position")
+                if months:
+                    continue  # on a field grouped by months: Excel keeps it and applies nothing
+                if rule.data_field >= len(data):
+                    continue  # past the data fields: Excel's refresh drops it
+                by = data[rule.data_field]
+                if name in columns:
+                    raise UnsupportedError(f"a value filter on column field {name!r}")
+                if values_before is not None and values_before <= rows.index(name):
+                    raise UnsupportedError(f"a value filter on {name!r}, after Σ Values")
+                if by.show_as != "no_calculation" or by.field in calculated:
+                    raise UnsupportedError(
+                        "a value filter on a data field shown as another or calculated"
+                    )
+                numbers = [rule.value1] + ([rule.value2] if two else [])
+                if not all(isinstance(x, int | float) and not isinstance(x, bool) for x in numbers):
+                    raise ValueError(f"a {kind} filter takes numbers")
+                amount = float(rule.value1)  # type: ignore[arg-type]
+                if kind.endswith("_items") and (amount < 1 or not amount.is_integer()):
+                    raise ValueError(f"a {kind} filter keeps a whole number of items, 1 or more")
+                if kind.endswith("_percent") and not 0 < amount <= 100:
+                    raise ValueError(f"a {kind} filter keeps a percent from 0 to 100")
+                later.append((name, rule))
+    if len({name for name, _ in later}) > 1:
+        raise UnsupportedError("value filters on two fields")
+    return kept, later
+
+
+def _by_values(
+    name: str,
+    rule: Filter,
+    keep: list[int],
+    rows: Sequence[str],
+    positions: Mapping[str, list[int]],
+    source: Mapping[str, Sequence[Value]],
+    data: Sequence[DataField],
+    date1904: bool,
+) -> list[int]:
+    """The records of ``keep`` whose item a value filter keeps.
+
+    Each item is tested by its total inside each item of the fields outside it (module
+    docstring, "Field filters").
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    outer = rows[: rows.index(name)]
+    by = data[rule.data_field]  # type: ignore[index]
+    groups: dict[tuple[int, ...], dict[int, list[int]]] = {}
+    for i in keep:
+        prefix = tuple(positions[f][i] for f in outer)
+        groups.setdefault(prefix, {}).setdefault(positions[name][i], []).append(i)
+    allowed: set[tuple[tuple[int, ...], int]] = set()
+    for prefix, by_item in groups.items():
+        totals = []
+        for k, subset in by_item.items():
+            total = _cell(source[by.field], subset, by.function, date1904)
+            if not isinstance(total, float):
+                raise UnsupportedError(f"a value filter over a total that is {total!r}")
+            totals.append((k, total))
+        if rule.kind in _flt.VALUE_TOP:
+            ok = _flt.top_kept(totals, rule.kind, float(rule.value1), UnsupportedError)  # type: ignore[arg-type]
+        else:
+            ok = {
+                k for k, t in totals
+                if _flt.value_keeps(rule.kind, t, rule.value1, rule.value2)  # type: ignore[arg-type]
+            }  # fmt: skip
+        allowed |= {(prefix, k) for k in ok}
+    return [
+        i for i in keep if (tuple(positions[f][i] for f in outer), positions[name][i]) in allowed
+    ]
 
 
 def _dates_alone(column: Sequence[Value]) -> bool:

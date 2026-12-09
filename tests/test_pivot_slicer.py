@@ -160,12 +160,15 @@ def test_slicers_and_timelines(case: str, platform: str, tmp_path: Path) -> None
         assert got == expected, name
 
 
-def test_other_filters_and_a_date_filter_over_other_values_are_refused() -> None:
+def test_a_filter_on_no_axis_does_nothing_and_a_date_filter_over_other_values_is_refused() -> None:
     from xlrecalc import UnsupportedError
 
     day = dt.datetime(2024, 1, 1)
     source = {"R": ["a", "b"], "D": [day, "x"], "V": [1.0, 2.0]}
-    for rule in (Filter("label_contains", "a"), Filter("date_between", day, day)):  # type: ignore[arg-type]
-        with pytest.raises(UnsupportedError):
-            compute(source, rows=["R"], values=[("V", "sum")], order="build",
-                    fields={"D": Field(filters=(rule,))})  # fmt: skip
+    plain = compute(source, rows=["R"], values=[("V", "sum")], order="build")
+    off_axis = {"D": Field(filters=(Filter("label_contains", "a"),))}
+    ignored = compute(source, rows=["R"], values=[("V", "sum")], order="build", fields=off_axis)
+    assert ignored == plain
+    with pytest.raises(UnsupportedError):
+        compute(source, rows=["R"], values=[("V", "sum")], order="build",
+                fields={"D": Field(filters=(Filter("date_between", day, day),))})  # fmt: skip
