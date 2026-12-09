@@ -119,6 +119,8 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
         )
         if by_function:
             fields[names[k]] = Field(subtotals=by_function)
+        if pf.get("axis") and pf.get("showAll") != "0":  # Show items with no data
+            fields[names[k]] = Field(show_items_with_no_data=True)
         if pf.get("sortType"):
             by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
             fields[names[k]] = Field(sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]

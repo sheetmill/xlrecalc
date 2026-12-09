@@ -86,6 +86,22 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   Excel for Mac compares symbols in an order of its own; a refresh in which a text item vanishes
   from a field with a filter (Excel drops it there, where it keeps a vanished number as missing);
   and any filter beside calculated items but ``date_between``.
+- **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
+  the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
+  each item of the fields outside it, every item of the field has a line, an item no record has
+  there with empty values, a missing item too (one no record has any more), the groups of a grouped
+  field with none (``<`` and ``>`` included); subtotals and totals add the records alone, so they do
+  not change. A hidden item, its own or an outer one, still has no line; an item a label filter
+  leaves out has none; with a value filter, only the items it keeps in that group have lines, so
+  none without records. On rows or columns alike, subtotals at the top, at the bottom or off; beside
+  calculated items, a calculated item's cell there is its formula over the empty cells, each taken
+  as 0.
+- **Grouped fields sorted** (capture ``pivot_show_all``, both platforms). Sorted descending, a field
+  grouped by ranges orders its groups by their texts, as a sorted field orders texts (on Windows
+  ``1-1`` before ``10-10``, the hyphen counting only to break ties; on the Mac after it); one
+  grouped by months reverses the months, its ``<`` and ``>`` items first. ``compute`` raises
+  ``UnsupportedError`` for an ascending sort of either, for other periods sorted, and for a sorted
+  field whose ``<`` or ``>`` group has a line.
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -430,6 +446,11 @@ class Field:
             ``None``: by the items' values.
         sort_at: The items of fields on the other axis whose values order the items (their
             positions), by field name; ``None``: the totals.
+        show_items_with_no_data: Excel's "Show items with no data" (``showAll``, on where the
+            file leaves it out): under each item of the fields outside it, every item of the
+            field not hidden has a line, one no record has there (or anywhere: a missing item)
+            with empty values, but those its label filters leave out and, with a value filter,
+            those it does not keep in that group (module docstring, "Items with no data").
         filters: The field's filters (:class:`Filter`), in the file's order: value filters
             apply in this order, and those of different fields in the order of ``compute``'s
             ``fields`` (module docstring, "Field filters").
@@ -443,6 +464,7 @@ class Field:
     sort_by: int | None = None
     sort_at: Mapping[str, int] | None = None
     filters: tuple[Filter, ...] = ()
+    show_items_with_no_data: bool = False
 
 
 _DEFAULT = Field()
@@ -813,9 +835,18 @@ def compute(
             sort = "ascending" if order == "build" else None
         dates = grouped is None and _dates_alone(keys_of)
         # a field of dates alone drops the items no record has, as a base field does
+        by = field.grouping.by if field.grouping is not None else None
+        if (grouped is not None and by not in ("discrete", None) and field.sort != "manual"
+                and (field.sort == "ascending" or by not in ("range", "months"))):  # fmt: skip
+            raise UnsupportedError(f"{name!r}, grouped by {by}, sorted {field.sort}")
         new_items[name], new_shared[name], positions[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates
+            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by
         )
+        if grouped is not None and by != "discrete" and field.sort == "descending":
+            for j, item in enumerate(new_items[name]):
+                ends = isinstance(item.value, str) and item.value[:1] in "<>"
+                if ends and (j in positions[name] or field.show_items_with_no_data):
+                    raise UnsupportedError(f"{name!r} sorted with its group {item.value!r} shown")
         if mine:  # calculated items in their places, their shared items last
             new_items[name], new_shared[name], positions[name] = _with_calculated(
                 new_items[name],
@@ -854,7 +885,7 @@ def compute(
             _dates_alone(source[name]),
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
-    kept_by, by_values = _filtered(
+    kept_by, by_values, labeled = _filtered(
         settings, source, records, rows=rows, columns=columns, pages=page_fields,
         positions=positions, items=new_items, data=data, calculated=calculated,
         citems=bool(citems), platform=platform_name, today=clock.date(),
@@ -899,8 +930,9 @@ def compute(
         for i in range(len(real))
         if passes(i) and all(not new_items[name][positions[name][i]].hidden for name in axes)
     ]
+    valued: dict[str, set[tuple[tuple[int, ...], int]]] = {}  # each group's items kept
     for name, rule in by_values:  # value filters, in the file's order, over what is left
-        keep = _by_values(name, rule, keep, rows, positions, source, data, date1904)
+        keep, valued[name] = _by_values(name, rule, keep, rows, positions, source, data, date1904)
 
     formulas = (
         _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
@@ -947,14 +979,26 @@ def compute(
         """The values field follows the axis's innermost field."""
         return shown_twice and on == axis and at == len(fields)
 
+    def admits(name: str, prefix: tuple[int, ...], k: int) -> bool:
+        """An item with no records there has a line (module docstring, "Items with no data").
+
+        Its field shows items with no data and no label filter leaves it out, nor a value
+        filter, which keeps none such.
+        """
+        return (
+            settings.get(name, _DEFAULT).show_items_with_no_data
+            and k in labeled.get(name, {k})
+            and (name not in valued or (prefix, k) in valued[name])
+        )
+
     row_axis = _axis(
         rows, settings, positions, new_items, keep, rows=True, grand=grand_totals_for_columns,
         arrange=arrange, inner=not last("rows", rows),
-        below=at if shown_twice and on == "rows" else 0,
+        below=at if shown_twice and on == "rows" else 0, admits=admits,
     )  # fmt: skip
     col_axis = _axis(
         columns, settings, positions, new_items, keep, rows=False, grand=grand_totals_for_rows,
-        arrange=arrange, inner=not last("columns", columns),
+        arrange=arrange, inner=not last("columns", columns), admits=admits,
     )  # fmt: skip
     if citems:
         assert cells is not None
@@ -1520,6 +1564,7 @@ def _field(
     sort: str | None,
     grouped: Any = None,
     base: bool = False,
+    by: str | None = None,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
@@ -1554,6 +1599,12 @@ def _field(
             made.sort(key=lambda item: _sort_key(item, platform))
             if sort == "descending":
                 made.reverse()
+        elif sort == "descending" and by == "range":  # by their texts (capture pivot_show_all)
+            made.sort(key=lambda item: _sort_key(item, platform), reverse=True)
+        elif sort == "descending":  # periods: the groups' order reversed, < and > first
+            ends = [i for i in made if isinstance(i.value, str) and i.value[:1] in "<>"]
+            ends.sort(key=lambda item: _sort_key(item, platform), reverse=True)
+            made = ends + [i for i in reversed(made) if i not in ends]
         at = {identity(item.value): k for k, item in enumerate(made)}
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())
@@ -1615,8 +1666,10 @@ def _filtered(
     platform: str,
     today: dt.date,
     values_before: int | None,
-) -> tuple[list[bool], list[tuple[str, Filter]]]:
-    """Whether each record passes the label and date filters; the value filters, in order.
+) -> tuple[list[bool], list[tuple[str, Filter]], dict[str, set[int]]]:
+    """Whether each record passes the label and date filters; the value filters; label passes.
+
+    The value filters come in order, and the items each field's label filters keep by field.
 
     The value filters apply after the others (module docstring, "Field filters").
 
@@ -1629,6 +1682,7 @@ def _filtered(
 
     kept = [True] * records
     later: list[tuple[str, Filter]] = []
+    labeled: dict[str, set[int]] = {}
     groupings = {n: f.grouping for n, f in settings.items() if f.grouping is not None}
     for name, spec in settings.items():
         grouping = spec.grouping
@@ -1703,6 +1757,8 @@ def _filtered(
                 at = positions[name]
                 for i in range(records):
                     kept[i] = kept[i] and ok[at[i]]
+                passing = {k for k, yes in enumerate(ok) if yes}
+                labeled[name] = labeled.get(name, passing) & passing
             else:
                 if rule.data_field is None or rule.data_field < 0:
                     raise ValueError(f"a {kind} filter takes data_field, a data field's position")
@@ -1728,7 +1784,7 @@ def _filtered(
                 if kind.endswith("_percent") and not 0 < amount <= 100:
                     raise ValueError(f"a {kind} filter keeps a percent from 0 to 100")
                 later.append((name, rule))
-    return kept, later
+    return kept, later, labeled
 
 
 def _by_values(
@@ -1740,8 +1796,8 @@ def _by_values(
     source: Mapping[str, Sequence[Value]],
     data: Sequence[DataField],
     date1904: bool,
-) -> list[int]:
-    """The records of ``keep`` whose item a value filter keeps.
+) -> tuple[list[int], set[tuple[tuple[int, ...], int]]]:
+    """The records of ``keep`` whose item a value filter keeps, and the items it keeps.
 
     Each item is tested by its total inside each item of the fields outside it (module
     docstring, "Field filters").
@@ -1772,7 +1828,7 @@ def _by_values(
         allowed |= {(prefix, k) for k in ok}
     return [
         i for i in keep if (tuple(positions[f][i] for f in outer), positions[name][i]) in allowed
-    ]
+    ], allowed
 
 
 def _dates_alone(column: Sequence[Value]) -> bool:
@@ -1854,6 +1910,7 @@ def _axis(
     arrange: Any = None,
     inner: bool = True,
     below: int = 0,
+    admits: Any = None,
 ) -> _Axis:
     """An axis's lines (module docstring).
 
@@ -1896,8 +1953,14 @@ def _axis(
         shown = [
             k
             for k, item in enumerate(items[name])
-            if not (item.missing or item.hidden) and k in by_item
+            if not item.hidden
+            and (
+                (k in by_item and not item.missing)
+                or (admits is not None and admits(name, prefix, k))
+            )
         ]
+        for k in shown:
+            by_item.setdefault(k, [])
         place = {k: n for n, k in enumerate(shown)}  # item order: the order totals add in
         if arrange is not None:
             shown = arrange(name, shown, by_item)

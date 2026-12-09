@@ -1527,6 +1527,12 @@ the Mac what its own comparison of symbols would decide. Where a capture shows E
 not its reason (a vanished text dropped under a label filter, a percent over a negative total),
 `compute` refuses the shape rather than fit one case.
 
+"Show items with no data" (`Field.show_items_with_no_data`, capture `pivot_show_all`) adds lines and
+no records: `_axis` lays out, under each parent, the items with records and, for such a field, every
+other item `compute`'s `admits` lets in (not hidden, passing the field's label filters, kept by its
+value filter in that group). Those lines hold no records, so their values are empty and every total
+stays the records' own.
+
 Calculated items (`calculated_items`, capture `pivot_citem`: 62 cases, the same on both platforms)
 are items whose cells a formula computes from other items' cells, in three passes: plain cells from
 records; a calculated item's cell, its formula over the cells at the items it names (the later

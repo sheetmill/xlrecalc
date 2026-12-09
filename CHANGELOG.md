@@ -87,6 +87,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.Field(show_items_with_no_data=False)`, Excel's "Show items with no data" (the file's `showAll`): under
+  each item of the fields outside it, every item of the field not hidden has a line, empty where no record has it,
+  missing items and empty groups included, but those a label filter leaves out and, with a value filter, those it does
+  not keep there; totals unchanged. Capture `pivot_show_all` (`capture/pivot_show_all_probe.py`, both platforms: 22
+  cases on nine pivot tables built by Excel for Windows, inner and outer fields on rows and columns, subtotals at the
+  top, the bottom or off, hidden items, label and Top 10 filters, a vanished item, months and ranges) and two cases of
+  `pivot_citem` beside calculated items check it (`tests/test_pivot_show_all.py`).
 - Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)` in
   the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
@@ -249,6 +256,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   name sheetpeek now goes by.
 
 ### Fixed
+- `xlrecalc.pivot.compute` ignored a descending sort on a field grouped by ranges or by months; Excel orders ranges by
+  their texts in the platform's order of text and reverses the months (capture `pivot_show_all`, both platforms). An
+  ascending sort of such a field, other periods sorted and a sorted field showing its `<` or `>` group raise
+  `UnsupportedError`.
 - A workbook in which one formula holding a structured reference without its table's name sits in two tables (a
   totals row's `SUBTOTAL(109,[Qty])` as XlsxWriter writes it, in two tables of a sheet) loads: each reads the table
   holding it. Before, the second raised `FormulaSyntaxError`.
