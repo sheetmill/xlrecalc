@@ -1,0 +1,547 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-234626-pivot-calc",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_calc: each case refreshed",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "w_r.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_r.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_err.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_err.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_txt.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_txt.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_rg.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_rg.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_ri.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_ri.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_ri_fn.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_ri_fn.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_rc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_rc.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "w_show.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "w_show.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_rz.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_rz.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_page.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_page.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_hide.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_hide.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_fn2.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_fn2.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_chain.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_chain.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_rc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_rc.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_sum_sub.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_sum_sub.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_max_sub.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_max_sub.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_addcol.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_addcol.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_rename.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_rename.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "x_err2.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "x_err2.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "x_if.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "x_if.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "x_rz2.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "x_rz2.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "x_names.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "x_names.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "x_unq.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "x_unq.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "c_fn.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "c_fn.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}
