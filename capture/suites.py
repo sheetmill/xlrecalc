@@ -6981,6 +6981,7 @@ def union_spills() -> list[Case]:
         cases += [Case(tag, f"ROWS({x})"), Case(tag, f"COLUMNS({x})")]
         cases += [Case(tag, f"INDEX({x},{r},{c})") for r in range(1, 5) for c in range(1, 4)]
     cases += [Case("cell", f'CELL("{kind}",{_UNION})') for kind in _CELL_TYPES]
+    cases += [Case("abs", "ABS(($AA$1,$AA$2))"), Case("abs", f"ABS({_UNION})")]
     return cases
 
 

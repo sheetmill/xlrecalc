@@ -99,7 +99,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or fallback a result does not use leaves it as it is. Before, those cells kept their cached values and were
   reported. Capture `union_spills` (both platforms, 123 rows) reads the rest whole: `HSTACK` and `VSTACK` take each
   area as an argument, `TOCOL`, `TOROW` and `FREQUENCY` read the cells as one array, and `CELL` reads the first
-  area's first cell, its `"address"` giving that cell's address then each other area's (`$AA$1,$AA$4`).
+  area's first cell, its `"address"` giving that cell's address then each other area's (`$AA$1,$AA$4`); `ABS` of a union is `#VALUE!` (two rows, both platforms), as `evaluate` already gave it.
 - A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUM(INDEX(Z1:Z4,ROW(Z1:Z2)))`,
   `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is computed as capture `array_refs` shows Excel computing it, now with its
   Windows twin (the same 8,602 cells): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each reference, `SUMPRODUCT`

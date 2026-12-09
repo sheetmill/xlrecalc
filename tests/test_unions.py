@@ -80,13 +80,15 @@ def test_the_forms_excel_gives_an_error() -> None:
         {"cases": {"A1": "=(B1,C1)", "A2": "=(B1,C1)+1", "A3": "=SUM((B1:B2,C1)*1)",
                    "A4": "=SUM((B1,Jan!A1))", "A5": "=SUM((Jan:Feb!A1,B1))",
                    "A6": "=INDEX((B1,C1),1,1,0)", "A7": "=INDEX((B1,C1),1,1,3)",
-                   "A8": "=ABS((B1,C1))", "B1": 1.0, "B2": 2.0, "C1": 10.0},
+                   "A8": '=AVERAGEIFS((B1,C1),B1:C1,">0")', "A9": "=ABS((B1,C1))",
+                   "B1": 1.0, "B2": 2.0, "C1": 10.0},
          "Jan": {"A1": 1.0}, "Feb": {"A1": 2.0}}
     )  # fmt: skip
     engine.recalculate()
     v, ref = ErrorValue.VALUE, ErrorValue.REF
     assert [engine.get(0, r, 0) for r in range(7)] == [v, v, v, v, ErrorValue.NAME, v, ref]
-    assert dict(engine.report.unsupported) == {"a union of ranges in ABS": 1}
+    assert engine.get(0, 8, 0) == v  # capture union_spills
+    assert dict(engine.report.unsupported) == {"a union of ranges in AVERAGEIFS": 1}
 
 
 def test_an_edit_inside_an_area_wakes_the_formula_and_one_outside_does_not() -> None:

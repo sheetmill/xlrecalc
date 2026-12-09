@@ -312,12 +312,12 @@
 #    "format": 1,
 #    "inputs": {
 #     "union_spills.xlsx": {
-#      "bytes": 6348,
-#      "sha256": "63f61fc04d9c89701f6e5f89004f39faae3e8cde5d5865e08227d3de66aa3dbc"
+#      "bytes": 6373,
+#      "sha256": "75b2af6b4f0cd5a891c123d058d5cf2802816d288d8efbaaaf75cfa5587258ea"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261208-123328-union-spills",
-#    "manifest_sha256": "b9ed9059f426308f1646bb7b04a94250c231d630c8dca81521fe777da4e4336d",
+#    "job_id": "xlrecalc-20261208-161608-union-spills",
+#    "manifest_sha256": "57d3bc5e784caf223eb45eea8e35238e587ba08019995cc99f6326034495342a",
 #    "runner_version": "0.1.93"
 #   }
 # columns: suite tag case formula inputs expected_type expected_repr
@@ -444,3 +444,5 @@ union_spills	cell	120	CELL("protect",($AA$1:$AA$2,$AA$4))	()	n	1.0
 union_spills	cell	121	CELL("format",($AA$1:$AA$2,$AA$4))	()	str	'G'
 union_spills	cell	122	CELL("color",($AA$1:$AA$2,$AA$4))	()	n	0.0
 union_spills	cell	123	CELL("parentheses",($AA$1:$AA$2,$AA$4))	()	n	0.0
+union_spills	abs	124	ABS(($AA$1,$AA$2))	()	e	#VALUE!
+union_spills	abs	125	ABS(($AA$1:$AA$2,$AA$4))	()	e	#VALUE!

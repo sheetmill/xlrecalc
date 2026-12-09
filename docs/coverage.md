@@ -29,7 +29,7 @@ Each function's fidelity class:
 
 | function | category | status | class | rows | match | listed | tolerance | note |
 |---|---|---|---|---:|---:|---:|---|---|
-| `ABS` | math | implemented | exact | 18 | 18 | 0 |  |  |
+| `ABS` | math | implemented | exact | 20 | 20 | 0 |  |  |
 | `ACCRINT` | financial | implemented | exact | 135 | 135 | 0 |  |  |
 | `ACCRINTM` | financial | implemented | exact | 34 | 34 | 0 |  |  |
 | `ACOS` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |

@@ -377,6 +377,7 @@ _UNION_AREAS: dict[str, Any] = {
     **dict.fromkeys(("_XLFN.HSTACK", "_XLFN.VSTACK"), "expand"),
     "FREQUENCY": "stack",
     "CELL": "cell",
+    "ABS": ErrorValue.VALUE,
     "ISREF": True,
     "ISBLANK": False,
     # as the value #VALUE! (capture info_family)

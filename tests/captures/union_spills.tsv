@@ -136,3 +136,5 @@ union_spills	cell	120	CELL("protect",($AA$1:$AA$2,$AA$4))	()	n	1.0
 union_spills	cell	121	CELL("format",($AA$1:$AA$2,$AA$4))	()	str	'G'
 union_spills	cell	122	CELL("color",($AA$1:$AA$2,$AA$4))	()	n	0.0
 union_spills	cell	123	CELL("parentheses",($AA$1:$AA$2,$AA$4))	()	n	0.0
+union_spills	abs	124	ABS(($AA$1,$AA$2))	()	e	#VALUE!
+union_spills	abs	125	ABS(($AA$1:$AA$2,$AA$4))	()	e	#VALUE!

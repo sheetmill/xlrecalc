@@ -249,7 +249,7 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
   functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
   (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
-- **Evidence**: 127,017 formulas computed by Excel and compared with xlrecalc's results: 126,156
+- **Evidence**: 127,019 formulas computed by Excel and compared with xlrecalc's results: 126,158
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
   `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t

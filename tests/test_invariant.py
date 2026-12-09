@@ -160,8 +160,8 @@ def test_array_refs_leave_no_old_value_unreported():
 
 NOT_IMPLEMENTED = [
     'CELL("address",(D!A1,D!B2))',  # a union where no capture shows Excel reading one
-    "ABS((D!A1,D!B2))",
-    "SUM(D!A1:A2,ABS((D!A1,D!B2)))",
+    'AVERAGEIFS((D!A1,D!B2),D!A1:A2,">0")',
+    'SUM(D!A1:A2,AVERAGEIFS((D!A1,D!B2),D!A1:A2,">0"))',
     "SUM(1)(2)",
     "SUM(S:D!A1)",
     "MAX(OFFSET(D!A1,{0;1},0))",
