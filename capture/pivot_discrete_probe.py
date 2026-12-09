@@ -1,6 +1,6 @@
 """Items grouped by hand: which group each record falls in, the groups' items and their order.
 
-    uv run python -m capture.pivot_discrete_probe bases JOB_ID OUT_DIR   # Windows: bases
+    uv run python -m capture.pivot_discrete_probe bases JOB_ID OUT_DIR [BASE...]  # Windows: bases
     uv run python -m capture.pivot_discrete_probe templates RESULT_DIR   # its copies, stripped
     uv run python -m capture.pivot_discrete_probe job JOB_ID OUT_DIR     # Windows: the cases
     uv run python -m capture.pivot_discrete_probe read JOB_DIR RESULT_DIR
@@ -11,20 +11,27 @@ in two spellings (``apple``, ``APPLE``), a blank, eight numbers with a negative 
 two regions, each record's Amount a power of two of its own, so a sum names the records it
 holds. Sheet ``Next`` holds the records a refresh reads (``NEXT``): a text gone (``Elder``), two
 new ones (``grape``, ``kiwi``), a spelling changed (``Apple`` first, ``BANANA`` beside
-``Banana``), a number gone (10) and three new ones. Excel for Windows builds three pivot tables
-(``PT`` at ``Pivot!A3``, Sum of Amount) through the job format's ``pivot_table`` operation (the
-``bases`` job): ``t``, rows Item; ``n``, rows Num; ``tc``, rows Region and columns Item. Its
-copies, stripped (``capture/strip.py``), are the templates in
-``tests/captures/pivot_discrete_templates/``.
+``Banana``), a number gone (10) and three new ones. Other bases hold other records in Item
+(``SOURCES``): dates alone (``RECORDS_D``; refreshed over ``NEXT_D``, two dates gone, one of
+them grouped; ``NEXT_D2``, an ungrouped date gone; ``NEXT_D3``, none gone) and every kind
+(``RECORDS_K``: a number, a text, both logicals, two errors, a date and a blank; ``NEXT_K``, a
+logical and an error gone, an error and a number new). Excel for Windows builds seven pivot
+tables (``PT`` at ``Pivot!A3``, Sum of Amount) through the job format's ``pivot_table``
+operation (the ``bases`` job): ``t``, rows Item; ``n``, rows Num; ``tc``, rows Region and
+columns Item; ``d``, ``d2``, ``d3`` and ``k``, rows Item. Its copies, stripped
+(``capture/strip.py``), are the templates in ``tests/captures/pivot_discrete_templates/``.
 
 Each case of ``CASES`` opens a template, optionally sorts its field descending in file form and
 refreshes it first, then groups a range of the field's item cells by hand (Group Selection:
 Windows, the job format's ``press_keys`` with the cells selected and Alt+Shift+Right; Mac,
-``capture/pivot_group_items.applescript``'s ``group``), saves a copy, copies ``Next`` over
-``Data``, refreshes the pivot table (Windows: the job format's ``refresh_pivot``, a field of its
-version after the one ``capture/job.py`` cites) and saves another. ``rows`` reads from each copy
-every cell of ``Pivot``, each cache field's shared items and grouping (``fieldGroup``,
-``discretePr``, ``groupItems``), each pivot field's items, the axes' fields and the lines.
+``capture/pivot_group_items.applescript``'s ``group``), optionally types a new name into the
+group's cell (``RENAMES``: Windows, ``write``), saves a copy, copies ``Next`` over ``Data``,
+refreshes the pivot table (Windows: the job format's ``refresh_pivot``, a field of its version
+after the one ``capture/job.py`` cites) and saves another. Each case of ``REFRESHES`` opens one
+of Windows' grouped copies (the templates ``g_<case>``, ``grouped``) changed in file form, its
+records rewritten, and refreshes it. ``rows`` reads from each copy every cell of ``Pivot``, each
+cache field's shared items and grouping (``fieldGroup``, ``discretePr``, ``groupItems``), each
+pivot field's items, the axes' fields and the lines.
 """
 
 from __future__ import annotations
@@ -80,6 +87,76 @@ NEXT: list[tuple[object, ...]] = [
     ("grape", -2.0, "West", 1024.0),
     ("fig", 0.0, "East", 2048.0),
 ]
+D = dt.datetime
+RECORDS_D: list[tuple[object, ...]] = [  # Item: dates alone
+    (D(2024, 1, 5), -7.0, "East", 1.0),
+    (D(2024, 2, 29), -0.5, "West", 2.0),
+    (D(2024, 3, 1), 0.0, "East", 4.0),
+    (D(2024, 7, 4), 3.0, "West", 8.0),
+    (D(2024, 12, 31), 10.0, "East", 16.0),
+    (D(2025, 1, 1), 12.5, "West", 32.0),
+    (D(2024, 1, 5), 20.0, "East", 64.0),
+    (D(2024, 2, 29), 99.0, "West", 128.0),
+    (D(2024, 3, 1), 3.0, "West", 256.0),
+    (D(2024, 7, 4), 10.0, "East", 512.0),
+    (D(2024, 12, 31), -7.0, "East", 1024.0),
+    (D(2025, 1, 1), 0.0, "East", 2048.0),
+]
+NEXT_D: list[tuple[object, ...]] = [  # 2024-03-01 (grouped in d_mid) and 2024-07-04 gone; two new
+    (D(2025, 6, 30), -7.0, "East", 1.0),
+    (D(2024, 1, 5), -0.5, "West", 2.0),
+    (D(2024, 2, 29), 0.0, "East", 4.0),
+    (D(2023, 12, 25), 3.0, "West", 8.0),
+    (D(2024, 12, 31), 10.0, "East", 16.0),
+    (D(2025, 1, 1), 12.5, "West", 32.0),
+    (D(2024, 1, 5), 20.0, "East", 64.0),
+    (D(2024, 2, 29), 99.0, "West", 128.0),
+    (D(2025, 6, 30), 3.0, "West", 256.0),
+    (D(2023, 12, 25), 10.0, "East", 512.0),
+    (D(2024, 12, 31), -7.0, "East", 1024.0),
+    (D(2025, 1, 1), 0.0, "East", 2048.0),
+]
+RECORDS_K: list[tuple[object, ...]] = [  # Item: a number, a text, logicals, errors, a date, a blank
+    (3.5, -7.0, "East", 1.0),
+    ("pear", -0.5, "West", 2.0),
+    (True, 0.0, "East", 4.0),
+    (False, 3.0, "West", 8.0),
+    ("#N/A", 10.0, "East", 16.0),
+    ("#DIV/0!", 12.5, "West", 32.0),
+    (D(2024, 5, 1), 20.0, "East", 64.0),
+    (None, 99.0, "West", 128.0),
+    (True, 3.0, "West", 256.0),
+    (False, 10.0, "East", 512.0),
+    ("#N/A", -7.0, "East", 1024.0),
+    ("#DIV/0!", 0.0, "East", 2048.0),
+]
+NEXT_K: list[tuple[object, ...]] = [  # FALSE and #DIV/0! gone; #VALUE! and 2 new
+    (3.5, -7.0, "East", 1.0),
+    ("pear", -0.5, "West", 2.0),
+    (True, 0.0, "East", 4.0),
+    ("#VALUE!", 3.0, "West", 8.0),
+    ("#N/A", 10.0, "East", 16.0),
+    (2.0, 12.5, "West", 32.0),
+    (D(2024, 5, 1), 20.0, "East", 64.0),
+    (None, 99.0, "West", 128.0),
+    (True, 3.0, "West", 256.0),
+    ("#VALUE!", 10.0, "East", 512.0),
+    ("#N/A", -7.0, "East", 1024.0),
+    (2.0, 0.0, "East", 2048.0),
+]
+"""Texts starting with ``#`` in these records are the errors of that name (``build``)."""
+NEXT_D2 = [  # as RECORDS_D but 2024-07-04 (not grouped in d_keep) gone and 2025-06-30 new
+    (D(2025, 6, 30) if r[0] == D(2024, 7, 4) else r[0], *r[1:]) for r in RECORDS_D
+]
+NEXT_D3 = [  # as RECORDS_D, none gone, the second 2024-01-05 now 2025-06-30
+    (D(2025, 6, 30) if k == 6 else r[0], *r[1:]) for k, r in enumerate(RECORDS_D)
+]
+SOURCES = {
+    "d": (RECORDS_D, NEXT_D),
+    "d2": (RECORDS_D, NEXT_D2),
+    "d3": (RECORDS_D, NEXT_D3),
+    "k": (RECORDS_K, NEXT_K),
+}  # the others: RECORDS, NEXT
 SOURCE = f"Data!A1:D{len(RECORDS) + 1}"
 NEXT_RANGE = f"A1:D{len(NEXT) + 1}"
 SUM = [{"field": "Amount", "function": "sum"}]
@@ -87,6 +164,10 @@ BASES: dict[str, dict[str, object]] = {
     "t": {"rows": ["Item"], "values": SUM},
     "n": {"rows": ["Num"], "values": SUM},
     "tc": {"rows": ["Region"], "columns": ["Item"], "values": SUM},
+    "d": {"rows": ["Item"], "values": SUM},
+    "k": {"rows": ["Item"], "values": SUM},
+    "d2": {"rows": ["Item"], "values": SUM},
+    "d3": {"rows": ["Item"], "values": SUM},
 }
 # case: (base, the item cells grouped, the field sorted descending first, or None)
 CASES: dict[str, tuple[str, str, str | None]] = {
@@ -98,10 +179,20 @@ CASES: dict[str, tuple[str, str, str | None]] = {
     "n_end": ("n", "A10:A11", None),  # 20, 99
     "tc_cols": ("tc", "C4:D4", None),  # Banana, cherry on the columns
     "t_rename": ("t", "A6:A8", None),  # as t_mid, then Group1 renamed (RENAMES)
+    "d_mid": ("d", "A5:A6", None),  # 2024-02-29, 2024-03-01 (gone at the refresh)
+    "k_bool": ("k", "A6:A7", None),  # FALSE (gone at the refresh), TRUE
+    "k_err": ("k", "A8:A9", None),  # #DIV/0! (gone at the refresh), #N/A
+    "d_keep": ("d2", "A5:A6", None),  # as d_mid, no grouped date gone
+    "d_add": ("d3", "A5:A6", None),  # as d_mid, no date gone
 }
 RENAMES = {"t_rename": ("A8", "Stone")}  # case: the group's cell, its new name typed
 COPIES = ("grouped", "refreshed")
-GROUPED = ("t_mid", "n_mid", "tc_cols")  # Windows' grouped copies kept as templates (``g_``)
+GROUPED = (
+    "t_mid",
+    "n_mid",
+    "tc_cols",
+    "t_rename",
+)  # Windows' grouped copies kept as templates (``g_``)
 NEXT2: list[tuple[object, ...]] = [  # Group1 of t_mid (cherry, date, Elder) gone whole
     ("grape", 5.0, "East", 1.0),
     ("Apple", -7.0, "West", 2.0),
@@ -138,11 +229,26 @@ REFRESHES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "r_gone": ("g_t_mid", [("records", "NEXT2")]),
     "r_gone_off": ("g_t_mid", [("records", "NEXT2"), ("off_axis", "Item")]),
     "r_cols_off": ("g_tc_cols", [("off_axis", "Item")]),
+    "r_rename_asc": ("g_t_rename", [("sort", "Item2", "ascending")]),  # Group1 shown as Stone
+    "r_rename_desc": ("g_t_rename", [("sort", "Item2", "descending")]),
 }
 
 
-def build(path: Path) -> None:
-    """The source workbook: ``RECORDS`` on ``Data``, an empty ``Pivot``, ``NEXT`` on ``Next``."""
+def sources(base: str) -> tuple[list[tuple[object, ...]], list[tuple[object, ...]]]:
+    """A base's (or a prepared template's) records and the records its refresh reads."""
+    return SOURCES.get(base, (RECORDS, NEXT))
+
+
+def next_records(case: str) -> list[tuple[object, ...]]:
+    """The records a case's refresh reads."""
+    if case in REFRESHES:
+        return NEXT2 if ("records", "NEXT2") in REFRESHES[case][1] else NEXT
+    return sources(CASES[case][0])[1]
+
+
+def build(path: Path, base: str = "t") -> None:
+    """The source workbook: the base's records on ``Data``, an empty ``Pivot``, the records its
+    refresh reads on ``Next`` (a text starting with ``#``: openpyxl writes the error)."""
     import openpyxl
 
     wb = openpyxl.Workbook()
@@ -150,24 +256,27 @@ def build(path: Path) -> None:
     data.title = "Data"
     wb.create_sheet("Pivot")
     following = wb.create_sheet("Next")
-    for sheet, records in ((data, RECORDS), (following, NEXT)):
+    for sheet, records in zip((data, following), sources(base), strict=True):
         sheet.append(list(FIELDS))
         for record in records:
             sheet.append(list(record))
     wb.save(path)
 
 
-def bases_job(job_id: str, out: Path) -> Path:
-    """Excel for Windows builds each base's pivot table and saves a copy."""
+def bases_job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
+    """Excel for Windows builds each base's pivot table (``only`` those named) and saves a
+    copy."""
     from capture.errors_trusted_probe import _manifest, _write_job
 
     with tempfile.TemporaryDirectory() as tmp:
         files = {}
         workbooks: list[dict[str, object]] = []
         for base, spec in BASES.items():
+            if only and base not in only:
+                continue
             name = f"{base}.xlsx"
             files[name] = Path(tmp) / name
-            build(files[name])
+            build(files[name], base)
             pivot = {"source": SOURCE, "destination": "Pivot!A3", "name": "PT", **spec}
             steps = [
                 {"op": "open"},
@@ -189,6 +298,8 @@ def templates(result: Path) -> None:
         sys.exit(f"the job did not end ok: {outcome.get('status')!r}")
     TEMPLATES.mkdir(parents=True, exist_ok=True)
     for base in BASES:
+        if not (result / "artifacts" / f"{base}.built.xlsx").exists():
+            continue  # a job of some bases only
         strip(result / "artifacts" / f"{base}.built.xlsx", TEMPLATES / f"{base}.xlsx")
         print(TEMPLATES / f"{base}.xlsx")
 
@@ -216,11 +327,14 @@ def _descending(xml: str, k: int) -> str:
     return xml[: m.start()] + tag + xml[m.end() :]
 
 
-def grouped_templates(result: Path) -> None:
-    """Windows' grouped copies of ``GROUPED``, stripped, as the templates ``g_<case>``."""
+def grouped_templates(result: Path, only: Sequence[str] = ()) -> None:
+    """Windows' grouped copies of ``GROUPED`` (``only`` those named), stripped, as the templates
+    ``g_<case>`` (``t_rename``'s from the second round's job, the others from the first's)."""
     from capture.strip import strip
 
     for case in GROUPED:
+        if only and case not in only:
+            continue
         target = TEMPLATES / f"g_{case}.xlsx"
         strip(result / "artifacts" / f"{case}.grouped.xlsx", target)
         print(target)
@@ -232,7 +346,7 @@ def refresh_file(case: str, path: Path) -> None:
     from capture.pivot_options_probe import _records
 
     template, changes = REFRESHES[case]
-    records = NEXT2 if ("records", "NEXT2") in changes else NEXT
+    records = next_records(case)
     with zipfile.ZipFile(TEMPLATES / f"{template}.xlsx") as src:
         names = src.namelist()
         table = next(n for n in names if re.fullmatch(r"xl/pivotTables/pivotTable\d+\.xml", n))
@@ -607,10 +721,12 @@ def main(argv: list[str] | None = None) -> None:
     basing = _cli.action(actions, "bases", "write the Windows job that builds the bases")
     basing.add_argument("job", metavar="JOB")
     basing.add_argument("out", type=Path, metavar="OUT")
+    basing.add_argument("only", nargs="*", metavar="BASE")
     templating = _cli.action(actions, "templates", "the bases job's copies as the templates")
     templating.add_argument("result", type=Path, metavar="RESULT")
     keeping = _cli.action(actions, "grouped", "Windows' grouped copies as the refresh templates")
     keeping.add_argument("result", type=Path, metavar="RESULT")
+    keeping.add_argument("only", nargs="*", metavar="CASE")
     jobbing = _cli.action(actions, "job", "write the Windows job that groups and refreshes")
     jobbing.add_argument("job", metavar="JOB")
     jobbing.add_argument("out", type=Path, metavar="OUT")
@@ -622,11 +738,11 @@ def main(argv: list[str] | None = None) -> None:
     if args.action == "mac":
         _mac()
     elif args.action == "bases":
-        print(bases_job(args.job, args.out))
+        print(bases_job(args.job, args.out, args.only))
     elif args.action == "templates":
         templates(args.result)
     elif args.action == "grouped":
-        grouped_templates(args.result)
+        grouped_templates(args.result, args.only)
     elif args.action == "job":
         print(job(args.job, args.out, args.only))
     else:
