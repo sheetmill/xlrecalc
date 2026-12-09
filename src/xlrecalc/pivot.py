@@ -4,7 +4,7 @@ The subset: one source range in the workbook, row, column and page fields, sum, 
 max and min, values shown as another value (:class:`DataField`), compact, outline or tabular
 form, subtotals at the top, at the bottom, off or by function, grand totals on or off, items
 hidden, sorted by their values, by a data field's values or in their manual order, fields grouped
-by ranges or periods (:class:`Grouping`; not by hand). ``compute`` takes the source as columns of
+by ranges, by periods or by hand (:class:`Grouping`). ``compute`` takes the source as columns of
 typed values and the pivot's current items, and returns what a refresh gives: each axis field's
 items, the cache's shared items, the row and column lines and every value. Numbers and orders
 only: the parts and the cells are the caller's (xlio writes them).
@@ -54,14 +54,27 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
   and min 0 (not captured).
-- **Groups.** A grouped field's items are its groups' texts (``GroupResult.items``), each record
-  in the group its value falls in (``xlrecalc._pivot_groups``: bounds, texts, membership and
-  order, from the grouping captures and capture ``pivot_groups``, both platforms); the short
-  date in ``<``, ``>`` and day steps' texts is the regional settings'. A source column a grouping
-  reads (its base field, or a column grouped by itself) has as shared items the source's values
-  anew, first seen first, as the cache holds them; a base field's own items (given in ``items``,
-  or on an axis) keep their places while a record still has them, the others dropped, new ones
-  after them (xlio's capture ``pivot_group``).
+- **Groups by ranges and periods.** A grouped field's items are its groups' texts
+  (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
+  bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
+  platforms); the short date in ``<``, ``>`` and day steps' texts is the regional settings'. A
+  source column a grouping reads (its base field, or a column grouped by itself) has as shared items
+  the source's values anew, first seen first, as the cache holds them; a base field's own items
+  (given in ``items``, or on an axis) keep their places while a record still has them, the others
+  dropped, new ones after them (xlio's capture ``pivot_group``).
+- **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is
+  in the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a
+  value new to the base field is a group of its own, appended to the groups in the base's new
+  shared items' order. No group is dropped: one no record has now keeps its place, its text and
+  its item, which is not missing and has no line, and a value's group keeps the spelling it had
+  (``apple`` beside a base now spelling it ``Apple``). The base field is an ordinary field, on an
+  axis or not: its shared items and items follow the rules above (a value gone stays, missing).
+  The group field keeps its items' order, new ones appended in the groups' order, hidden where
+  the field hides an item; sorted, it orders its groups by their values as a build orders items
+  (numbers, then texts such as ``Group1``, the blank last). A group renamed in Excel keeps its
+  text in the groups and takes the new name as its item's caption, the caller's. Where Excel puts
+  a group it makes (the first selected item's place in the base's order) is the act of grouping,
+  not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
@@ -125,7 +138,7 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms).
 
-A calculated field, a hand-made group, another function or the shape above raises
+A calculated field, another function or the shape above raises
 ``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
 the definition. The names of the file's functions and forms are in :data:`FILE_SHOW_AS`,
 :data:`FILE_SUBTOTALS` and :data:`FILE_DATA_FUNCTIONS`.
@@ -206,13 +219,22 @@ class Grouping:
         end: The last group's end (``endNum``, ``endDate``); ``None``: the largest value, a
             date's as the cache's ``maxDate`` (``autoEnd``).
         interval: The step of a range, or of days (``groupInterval``); ``None``: 1.
+        discrete: Grouped by hand (``by="discrete"``, ``discretePr``): for each of the base
+            field's shared items (``compute``'s ``shared_items``), its group, an index into
+            ``items``.
+        items: Grouped by hand: the groups (``groupItems``), each value left alone as itself,
+            then the groups' names.
     """
 
     base: str
-    by: Literal["range", "seconds", "minutes", "hours", "days", "months", "quarters", "years"]
+    by: Literal[
+        "range", "seconds", "minutes", "hours", "days", "months", "quarters", "years", "discrete"
+    ]
     start: float | dt.datetime | None = None
     end: float | dt.datetime | None = None
     interval: float | None = None
+    discrete: Sequence[int] = ()
+    items: Sequence[Value] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -256,14 +278,21 @@ class GroupResult:
     """A grouped field's groups (``groupItems``) and bounds, as a refresh or a build gives them.
 
     Attributes:
-        items: Every group's text in the groups' order, ``<`` and ``>`` first and last.
-        start: The first group's start, given or computed (``startNum``, ``startDate``).
-        end: The last group's end, given or computed (``endNum``, ``endDate``).
+        items: Every group's text in the groups' order, ``<`` and ``>`` first and last; grouped
+            by hand, the groups as :attr:`Grouping.items` holds them, each new value of the
+            base field appended as a group of its own.
+        start: The first group's start, given or computed (``startNum``, ``startDate``);
+            ``None`` grouped by hand.
+        end: The last group's end, given or computed (``endNum``, ``endDate``); ``None``
+            grouped by hand.
+        discrete: Grouped by hand: for each of the base field's new shared items, its group,
+            an index into ``items`` (``discretePr``).
     """
 
-    items: tuple[str, ...]
-    start: float | dt.datetime
-    end: float | dt.datetime
+    items: tuple[Value, ...]
+    start: float | dt.datetime | None
+    end: float | dt.datetime | None
+    discrete: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -419,7 +448,8 @@ def compute(
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
             come in first-seen order. A grouped base field's own items may be given too.
-        shared_items: Each axis field's shared items as the cache holds them now.
+        shared_items: Each axis field's shared items as the cache holds them now, and those of
+            a field another groups by hand (which :attr:`Grouping.discrete` indexes).
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
@@ -443,11 +473,13 @@ def compute(
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
             field on no axis, or to a column field with subtotals beside two data fields or
-            more.
+            more; a build with a field grouped by hand.
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, ``show_as``, subtotal function or ``values_axis``, a
             ``values_position`` past its axis's fields, a build given ``items`` or
-            ``shared_items``, or a value shown relative to an item with no base item.
+            ``shared_items``, a value shown relative to an item with no base item, or a field
+            grouped by hand whose ``discrete`` is not one group for each of its base's shared
+            items, or points past its ``items``.
     """
     from xlrecalc._evaluate import UnsupportedError
     from xlrecalc._platform import resolve
@@ -456,7 +488,8 @@ def compute(
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
-    bases = {g.base for g in groupings.values()} - set(groupings)
+    by_hand = {g.base for g in groupings.values() if g.by == "discrete"}
+    bases = {g.base for g in groupings.values() if g.by != "discrete"} - set(groupings)
     axes = (*rows, *columns, *page_fields)
     data = [v if isinstance(v, DataField) else DataField(*v) for v in values]
     n = None
@@ -472,6 +505,8 @@ def compute(
         raise ValueError(f"order is 'refresh' or 'build', not {order!r}")
     if order == "build" and (items or shared_items):
         raise ValueError("a build takes neither items nor shared_items")
+    if order == "build" and by_hand:
+        raise UnsupportedError("a build of a pivot table with a field grouped by hand")
     for each in data:
         if each.function not in _FUNCTIONS | _MORE:
             raise UnsupportedError(f"a pivot's data field summarized by {each.function}")
@@ -495,7 +530,15 @@ def compute(
         field = settings.get(name, _DEFAULT)
         keys_of: Sequence[Value] = source.get(name, ())
         grouped = None
-        if field.grouping is not None:
+        if field.grouping is not None and field.grouping.by == "discrete":
+            base = field.grouping.base
+            old_base = list((shared_items or {}).get(base, ()))
+            _, base_shared, _ = _field(source[base], [], old_base, platform_name, None)
+            grouped = _grouping.by_hand(field.grouping, source[base], old_base, base_shared)
+            groups[name] = grouped.result
+            keys_of = grouped.column
+            new_shared.setdefault(base, base_shared)
+        elif field.grouping is not None:
             grouped = _grouping.groups(
                 field.grouping, source[field.grouping.base], date1904, regional
             )
@@ -522,6 +565,12 @@ def compute(
         )
         if (items or {}).get(name):
             new_items[name] = made
+    for name in by_hand:  # a base grouped by hand on no axis: its own items all the same
+        if name not in new_items and (items or {}).get(name):
+            old_shared = list((shared_items or {}).get(name, ()))
+            new_items[name], new_shared[name], _ = _field(
+                source[name], list((items or {})[name]), old_shared, platform_name, None
+            )
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -724,6 +773,10 @@ def _field(
             )
             for k, v in enumerate(ordered)
         ]
+        if sort is not None and grouped.sortable:  # groups by hand sort as values do
+            made.sort(key=lambda item: _build_key(item.value, platform))
+            if sort == "descending":
+                made.reverse()
         at = {identity(item.value): k for k, item in enumerate(made)}
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())

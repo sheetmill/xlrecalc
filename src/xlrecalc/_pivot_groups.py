@@ -1,7 +1,8 @@
 """A pivot field's groups: which group a value falls in, the groups' texts and their order.
 
 Excel's grouping by ranges and by periods, the same on Excel for Mac and Excel for Windows but for
-the short date, which follows the regional settings (``xlrecalc.pivot`` module docstring):
+the short date, which follows the regional settings (``xlrecalc.pivot`` module docstring), and
+by hand (``by_hand``; the rules there):
 
 - **Bounds.** Given ones are kept. Automatic: the smallest value, with its time; the largest
   number, or for dates the latest of the values with each whole-day date taken as the next
@@ -49,14 +50,16 @@ _PERIODS = ("seconds", "minutes", "hours", "days", "months", "quarters", "years"
 class Grouped:
     """A grouped field: each record's group text, the groups' result and the refresh order."""
 
-    column: list[str]
+    column: list[Any]
     result: GroupResult
     order: Callable[[Sequence[Any], Sequence[Any]], list[Any]]
     positional: bool = False
     """A months field: its items keep their positions, each the old one's collapsed state."""
+    sortable: bool = False
+    """Groups by hand: a sorted field orders them by their values (capture ``pivot_discrete``)."""
 
     @property
-    def items(self) -> tuple[str, ...]:
+    def items(self) -> tuple[Any, ...]:
         return self.result.items
 
 
@@ -116,6 +119,50 @@ def groups(
         return kept + [t for t in new if t not in kept]
 
     return Grouped([texts[place(v)] for v in column], result, order, months)
+
+
+def by_hand(
+    grouping: Grouping,
+    column: Sequence[Any],
+    old_shared: Sequence[Any],
+    new_shared: Sequence[Any],
+) -> Grouped:
+    """A field grouped by hand: each record's group, the groups after a refresh, their order.
+
+    Each value keeps the group its old shared item had (``grouping.discrete``, by item
+    identity); a value the base field did not have is a group of its own, appended to the
+    groups in the base's new shared items' order. The groups are never dropped: a group no record
+    has now keeps its place and its text, as a value's group keeps the spelling it had (capture
+    ``pivot_discrete``, both platforms). A refresh keeps the items' order and appends new ones in
+    the groups' order.
+
+    Raises:
+        ValueError: ``discrete`` not one group per old shared item, or a group past ``items``.
+    """
+    from xlrecalc.pivot import GroupResult, identity
+
+    items = list(grouping.items)
+    discrete = list(grouping.discrete)
+    if len(discrete) != len(old_shared):
+        raise ValueError(
+            f"a field grouped by hand needs one group for each of the {len(old_shared)} shared"
+            f" items of {grouping.base!r}, not {len(discrete)}"
+        )
+    if any(not 0 <= k < len(items) for k in discrete):
+        raise ValueError(f"a group of {grouping.base!r} past its {len(items)} items")
+    group_of = {identity(v): k for v, k in zip(old_shared, discrete, strict=True)}
+    for v in new_shared:
+        if identity(v) not in group_of:
+            group_of[identity(v)] = len(items)
+            items.append(v)
+    result = GroupResult(tuple(items), None, None, tuple(group_of[identity(v)] for v in new_shared))
+
+    def order(old: Sequence[Any], new: Sequence[Any]) -> list[Any]:
+        seen = {identity(v) for v in old}
+        kept = [v for v in old if identity(v) in {identity(t) for t in new}]
+        return kept + [v for v in new if identity(v) not in seen]
+
+    return Grouped([items[group_of[identity(v)]] for v in column], result, order, sortable=True)
 
 
 def _max_date(values: Sequence[dt.datetime]) -> dt.datetime:

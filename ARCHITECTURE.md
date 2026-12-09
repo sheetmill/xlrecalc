@@ -1438,22 +1438,23 @@ alone: another engine keeps its own limit.
 in the workbook, row, column and page fields, sum, count, average, max and min, values shown as
 another value, compact, outline or tabular form, subtotals at the top, the bottom, off or by
 function, grand totals on or off, hidden and collapsed items, items sorted by value, by a data
-field's values or in manual order, fields grouped by ranges or periods; `Field` for each field's
-settings, `Grouping` for its groups, `DataField` for a data field shown as another value)
-computes: each axis field's items and shared items (a grouped
-base field's too), the row and column lines (`subtotal` for a line holding a parent's totals, `item`
-for the others), and every value, as numbers and orders. The parts and the cells are xlio's, and the
-refresh operation is xlcraft's. Its rules are in the module's docstring, from Excel's own refreshes
-on both platforms, xlio's pivot captures (`tests/captures/xlio_pivot_lines.json`, every case of both platforms) and capture `pivot_values` (Windows, as Excel for Mac builds no pivot table through
-AppleScript): one item per type and text equal letter by letter after each letter's simple upper
-case (unlike `=` and `UNIQUE`: `ß` and `ẞ` are two items, `æ` and `ae` two on Windows too); no
-sorting on refresh, new items appended in first-seen order; a cell's sum added in record order as
-`SUM` adds a range, with cancellation snapping, and a total as the sum of the values below it in
-display order, rows before columns; the first error in record order; Count's totals the first error
-when the pivot has a sum data field. A build (`order="build"`, for a new pivot) sorts each field's
-items as Excel's ascending sort does (types in turn, text in `sort_key`'s order for the platform,
-case ignored, the blank last) and keeps the shared items in first-seen order. Empty text is an item
-of its own, first among the text in a build, apart from the blank (capture `pivot_blank`).
+field's values or in manual order, fields grouped by ranges, periods or by hand; `Field` for each
+field's settings, `Grouping` for its groups, `DataField` for a data field shown as another value)
+computes: each axis field's items and shared items (a grouped base field's too), the row and column
+lines (`subtotal` for a line holding a parent's totals, `item` for the others), and every value, as
+numbers and orders. The parts and the cells are xlio's, and the refresh operation is xlcraft's. Its
+rules are in the module's docstring, from Excel's own refreshes on both platforms, xlio's pivot
+captures (`tests/captures/xlio_pivot_lines.json`, every case of both platforms) and capture
+`pivot_values` (Windows, as Excel for Mac builds no pivot table through AppleScript): one item per
+type and text equal letter by letter after each letter's simple upper case (unlike `=` and `UNIQUE`:
+`ß` and `ẞ` are two items, `æ` and `ae` two on Windows too); no sorting on refresh, new items
+appended in first-seen order; a cell's sum added in record order as `SUM` adds a range, with
+cancellation snapping, and a total as the sum of the values below it in display order, rows before
+columns; the first error in record order; Count's totals the first error when the pivot has a sum
+data field. A build (`order="build"`, for a new pivot) sorts each field's items as Excel's ascending
+sort does (types in turn, text in `sort_key`'s order for the platform, case ignored, the blank last)
+and keeps the shared items in first-seen order. Empty text is an item of its own, first among the
+text in a build, apart from the blank (capture `pivot_blank`).
 
 Capture `pivot_options` (94 cases, the same on both platforms) gives the rest. A sort by a data
 field's values orders the lines in each group by the quicksort of Kernighan and Ritchie's C book
@@ -1479,6 +1480,16 @@ total on the innermost field's subtotals by function, which Excel divides by the
 `FILE_DATA_FUNCTIONS` give the file's names of the forms and functions. A page field's chosen item that no
 record has after a refresh gives way to the next item with records, wrapping (xlio's capture
 `pivot_page_formats`).
+
+Capture `pivot_discrete` (21 cases, the same on both platforms) settles groups made by hand
+(`Grouping(by="discrete")`, the file's `discretePr` and `groupItems`). Each record goes to the group
+its base value's shared item has, by item identity; a value new to the base is a group of its own,
+appended; no group is ever dropped, and a group keeps its text when the base's spelling changes. The
+base is an ordinary field (a value gone stays, missing), and the group field orders its items as any
+field does on a refresh, or by its groups' values when sorted. A renamed group keeps its text and
+takes the name as the item's caption, which is the caller's. Excel's placing of a new group (where
+the first selected item was) belongs to the act of grouping, so `compute` refuses a build with a
+field grouped by hand.
 
 ## 9. Workbook I/O
 
