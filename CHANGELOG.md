@@ -71,15 +71,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `value_top_sum`, `value_bottom_sum`, `date_equals` ... `date_december`), `data_field` naming a value filter's data
   field by its position in `values`; `compute(now=)` is the refresh's moment, for the relative date filters and for
   `TODAY` and `NOW` in calculated fields and items (`None`: the system's local time, read once);
-  `xlrecalc.pivot.FILE_FILTER_KINDS` maps the file's filter types to the kinds. Label and date filters apply first,
-  then value filters in the file's order; the records of the items a filter leaves out leave every line and total,
-  and the items are not hidden. Excel's dropped filters (a label filter on dates, a date filter without dates, a data
-  field past the data fields) and filters on a field on no axis are ignored, as Excel ignores them, but a timeline's
-  `date_between` and the date filters on the base of a field grouped by months alone. Shapes no capture settles raise
-  `UnsupportedError` (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter`
-  (`capture/pivot_filter_probe.py`, both platforms: 124 cases over ten pivot tables built by Excel for Windows,
-  filters written in file form and applied by a refresh) checks every line, value and field item
-  (`tests/test_pivot_filter.py`).
+  `xlrecalc.pivot.FILE_FILTER_KINDS` maps the file's filter types to the kinds. Label and date filters apply first, then
+  value filters in the order of `fields` and, on each field, of `Field.filters` (the file's order; `evalOrder` is
+  ignored, as Excel ignores it); the records of the items a filter leaves out leave every line and total, and the items
+  are not hidden. Excel's dropped filters (a label filter on dates, a date filter without dates, a data field past the
+  data fields) and filters on a field on no axis are ignored, as Excel ignores them, but a timeline's `date_between` and
+  the date filters on the base of a field grouped by months alone. Shapes no capture settles raise `UnsupportedError`
+  (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
+  platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
+  refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
 - Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)`
   in the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two

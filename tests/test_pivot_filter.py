@@ -29,11 +29,6 @@ FILES = {
 }
 # Cases compute refuses (UnsupportedError), on every platform or on the one named.
 REFUSED = {
-    # value filters on two fields: the order between them is the file's, not yet in compute's input
-    "e_default": None,
-    "e_elem_rev": None,
-    "e_cat_first": None,
-    "e_name_first": None,
     "neg2_toppct50": None,  # Top 10 by percent over a negative total: one case
     # a text item gone from a field with a label filter: Excel drops it (two cases), why not known
     "r_label_new": None,
@@ -267,8 +262,6 @@ def test_one_clock_for_date_filters_and_today_in_calculated_fields() -> None:
 @pytest.mark.parametrize(
     ("fields", "kwargs"),
     [
-        ({"R": [Filter("value_top_items", 1, data_field=0)],
-          "C": [Filter("value_top_items", 1, data_field=0)]}, {"columns": ["C"]}),
         ({"C": [Filter("value_greater_than", 1, data_field=0)]}, {"columns": ["C"]}),
         ({"C": [Filter("label_equals", "x")]}, {"pages": {"C": None}}),
         ({"R": [Filter("value_top_percent", 50, data_field=0)]}, {"source": _NEGATIVE}),
@@ -317,3 +310,26 @@ def test_the_mac_refuses_a_comparison_two_symbols_decide() -> None:
     assert shown("b", "mac") == []  # a letter decides
     with pytest.raises(UnsupportedError):
         shown("_a", "mac")
+
+
+def test_value_filters_on_two_fields_apply_in_the_order_of_fields() -> None:
+    """As capture pivot_filter's e_default and e_elem_rev: the order of ``fields`` decides."""
+    source = {
+        "O": ["X", "X", "X", "Y", "Y", "Y"],
+        "R": ["a", "b", "c", "d", "e", "f"],
+        "V": [70.0, 50.0, 5.0, 60.0, 45.0, 25.0],
+    }
+    outer = Field(filters=(Filter("value_top_items", 1, data_field=0),))
+    inner = Field(filters=(Filter("value_top_items", 2, data_field=0),))
+
+    def shown(fields: dict[str, Field]) -> list[tuple[object, ...]]:
+        result = compute(source, rows=["O", "R"], values=[("V", "sum")], order="build",
+                         fields=fields)  # fmt: skip
+        return [
+            tuple(result.items[f][m].value for f, m in zip(["O", "R"], line.members, strict=True))
+            for line in result.row_lines
+            if len(line.members) == 2
+        ]
+
+    assert shown({"O": outer, "R": inner}) == [("Y", "d"), ("Y", "e")]  # Y 130 against X 125
+    assert shown({"R": inner, "O": outer}) == [("X", "a"), ("X", "b")]  # then X 120 against Y 105

@@ -46,21 +46,22 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   missing items in their place; a grouping's base keeps its places; Excel drops the items of any
   other field on no axis (capture ``pivot_citem``), so a caller gives none. A timeline is
   ``date_between`` on its field (below), which applies on no axis too.
-- **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies
-  a field's label, value and date filters to its items: the records of the items a filter does not
+- **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies a
+  field's label, value and date filters to its items: the records of the items a filter does not
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
-  place. Label and date filters apply first, on every field, then the value filters in the file's
-  order, each over the items the others left. A label filter tests the item's caption (its
+  place. Label and date filters apply first, on every field, then the value filters in the order of
+  ``fields`` and, on each field, of its ``filters`` (the file's order: Excel ignores ``evalOrder``),
+  each over the items the others left. A label filter tests the item's caption (its
   ``Item.caption``, a number's text, ``(blank)`` for the blank) without case: the kinds that match
   take ``*``, ``?`` and ``~`` as ``COUNTIF`` does (a number matches by its text: begins with ``1``
   keeps 10 and 1000); the ordered kinds with a criterion that is or reads as a number (the file
   keeps no type: ``"5"`` is 5) compare the numeric items alone, by value; with a text criterion
-  every number and the blank come below every text, and texts compare in Excel for Windows' order
-  of text (``sort_key``'s, where ``'`` and ``-`` count only to break ties). A value filter tests
-  each item's total for its data field (``data_field``): an inner field's inside each item of the
-  fields outside it, a row field's over the row's grand total where there are column fields. A Top
-  10 filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with
-  the last one; by percent or by sum it takes items from the largest (smallest) while their running
+  every number and the blank come below every text, and texts compare in Excel for Windows' order of
+  text (``sort_key``'s, where ``'`` and ``-`` count only to break ties). A value filter tests each
+  item's total for its data field (``data_field``): an inner field's inside each item of the fields
+  outside it, a row field's over the row's grand total where there are column fields. A Top 10
+  filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with the
+  last one; by percent or by sum it takes items from the largest (smallest) while their running
   total has not reached ``value1`` percent of the field's total, or ``value1``, and keeps at least
   one (``value1`` past the item count keeps them all). A date filter tests each record's date by
   whole days, against ``now`` for the relative kinds: weeks Sunday to Saturday, calendar months and
@@ -73,17 +74,16 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   filters do nothing. Excel's refresh drops a label filter on a field of dates alone, a date filter
   on a field without dates and a value filter whose data field is past the data fields, and
   ``compute`` ignores them alike. ``compute`` raises ``UnsupportedError`` where no capture settles
-  Excel's result: a label filter on that months base (Excel refuses one) or on a field holding
-  dates beside other values, logicals or errors; a date filter on a field holding other values
-  beside dates; a filter on any other grouped field or its base, or on a page field; value filters
-  on two fields (their order is the file's, which ``Field.filters`` does not hold across fields), on
-  a column field, after the values field on the rows, or over a data field shown as another or
+  Excel's result: a label filter on that months base (Excel refuses one) or on a field holding dates
+  beside other values, logicals or errors; a date filter on a field holding other values beside
+  dates; a filter on any other grouped field or its base, or on a page field; value filters on a
+  column field, after the values field on the rows, or over a data field shown as another or
   calculated; a total that is an error or empty; by percent or by sum, an item whose total is 0, or
-  by percent, a field total of 0 or less; on the Mac, a label comparison that two different
-  symbols decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond
-  ASCII, since Excel for Mac compares symbols in an order of its own; a refresh in which a text
-  item vanishes from a field with a filter (Excel drops it there, where it keeps a vanished number
-  as missing); and any filter beside calculated items but ``date_between``.
+  by percent, a field total of 0 or less; on the Mac, a label comparison that two different symbols
+  decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since
+  Excel for Mac compares symbols in an order of its own; a refresh in which a text item vanishes
+  from a field with a filter (Excel drops it there, where it keeps a vanished number as missing);
+  and any filter beside calculated items but ``date_between``.
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -418,8 +418,9 @@ class Field:
             ``None``: by the items' values.
         sort_at: The items of fields on the other axis whose values order the items (their
             positions), by field name; ``None``: the totals.
-        filters: The field's filters (:class:`Filter`), in the file's order (which decides
-            between value filters; module docstring, "Field filters").
+        filters: The field's filters (:class:`Filter`), in the file's order: value filters
+            apply in this order, and those of different fields in the order of ``compute``'s
+            ``fields`` (module docstring, "Field filters").
     """
 
     subtotals: bool | tuple[str, ...] = True
@@ -659,6 +660,9 @@ def compute(
         platform: The platform whose order of text a build or a sorted field sorts by
             (``sort_key``); ``None`` for the default.
         fields: Each axis field's settings (:class:`Field`); a field left out has the defaults.
+            Their order is the order in which the value filters of different fields apply
+            (:attr:`Field.filters`): a caller reading a file gives the fields in the order of
+            the file's filters.
         pages: The page fields, each to the position of the item it shows in its ``items``,
             or ``None`` for all of them. A page field has items and shared items as an axis
             field does.
@@ -1585,8 +1589,6 @@ def _filtered(
                 if kind.endswith("_percent") and not 0 < amount <= 100:
                     raise ValueError(f"a {kind} filter keeps a percent from 0 to 100")
                 later.append((name, rule))
-    if len({name for name, _ in later}) > 1:
-        raise UnsupportedError("value filters on two fields")
     return kept, later
 
 
