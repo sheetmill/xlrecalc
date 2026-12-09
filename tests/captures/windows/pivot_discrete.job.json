@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261208-223545-pivot-discrete",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_discrete: items grouped by hand, then refreshed over new records",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "t_top.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A4:A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_top.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_top.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A6:A8",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_mid.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_mid.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_end.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A9:A10",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_end.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_end.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_desc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A5:A6",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_desc.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_desc.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_mid.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A6:A8",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_mid.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_mid.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_end.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A10:A11",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_end.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_end.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "tc_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "C4:D4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "tc_cols.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "tc_cols.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_rename.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "id": "group",
+          "sheet": "Pivot",
+          "select": "A6:A8",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "shift",
+                "right"
+              ]
+            },
+            {
+              "wait": 2
+            }
+          ]
+        },
+        {
+          "op": "write",
+          "range": "Pivot!A8",
+          "values": [
+            [
+              "Stone"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_rename.grouped.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "copy_range",
+          "range": "Next!A1:D13",
+          "destination": "Data!A1"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_rename.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_two.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_rename.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_rename.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_off.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_off_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_off_two.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_asc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_asc.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_desc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_desc.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_t_asc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_t_asc.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_hide.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_hide.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_hide_value.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_hide_value.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_collapse.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_collapse.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_gone.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_gone_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_gone_off.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_cols_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_cols_off.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

@@ -107,6 +107,7 @@ def test_there_is_a_windows_capture() -> None:
         "note_fit.tsv",
         "number_text.tsv",
         "pivot_blank.tsv",
+        "pivot_discrete.tsv",
         "pivot_groups.tsv",
         "pivot_options.tsv",
         "pivot_values.tsv",
@@ -207,6 +208,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's books and cells",
     "array_refs": "its job is written by capture/array_ref_probe.py's own job(), not by "
     "capture/job.py; the input rows are checked against the probe's layout",
+    "pivot_discrete": "its job is written by capture/pivot_discrete_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's cases",
     "pivot_groups": "its job is written by capture/pivot_groups_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
     "pivot_options": "its job is written by capture/pivot_options_probe.py's own job(), not by "
@@ -287,6 +290,13 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         copies = [r[0] for r in rows]
         assert copies == sorted(copies)
         assert set(copies) == {"built", "refreshed"}
+        return
+    if path.stem == "pivot_discrete":  # a probe's: each case's copies, in the probe's order
+        from capture.pivot_discrete_probe import CASES, COPIES, REFRESHES
+
+        found = list(dict.fromkeys((r[0], r[1]) for r in rows))
+        expected = [(c, copy) for c in CASES for copy in COPIES]
+        assert found == expected + [(c, "refreshed") for c in REFRESHES]
         return
     if path.stem == "pivot_groups":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_groups_probe import CASES
@@ -439,6 +449,7 @@ COMPARED_ELSEWHERE = {
     "error_pairs": "tests/test_error_pairs.py, on both platforms",
     "sort_errors": "tests/test_sort_errors.py, on both platforms",
     "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
+    "pivot_discrete": "tests/test_pivot_discrete.py, on both platforms",
     "pivot_groups": "tests/test_pivot.py, on both platforms",
     "pivot_options": "tests/test_pivot.py, on both platforms",
     "pivot_blank": "tests/test_pivot.py, the refresh on both platforms (Excel for Mac builds no "
