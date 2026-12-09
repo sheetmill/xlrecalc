@@ -1503,6 +1503,13 @@ reads the rest as any formula, compiles it once and binds the sums on each evalu
 field's function is ignored over a calculated field, a subtotal by function leaves its cell empty,
 and values shown as another are computed from the calculated values.
 
+Slicers and timelines (capture `pivot_slicer`: 21 cases, the same on both platforms) are filters
+`compute` already has. A slicer is a manual filter on its field, so its unselected items are hidden
+items, whose records are left out whether the field is on an axis or not; the caller maps the
+slicer's selection to them and back. A timeline is `Filter("date_between", first, last)` on its
+field (`Field.filters`), whole days, both ends included. A field on no axis given items comes back
+with them sorted, as Excel writes a slicer's or a timeline's field.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader

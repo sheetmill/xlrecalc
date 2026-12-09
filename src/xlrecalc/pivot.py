@@ -37,8 +37,14 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   turned off (row grand totals on a row axis, column grand totals on a column axis with fields).
   Column lines leave the values field out: ``values`` holds each data field's.
 - **Filters.** A hidden item's records, and those of a page field's items but the one chosen,
-  are left out of every line and total. A refresh keeps an item hidden, and hides a field's new
-  items when it has a hidden one (Excel's manual filter, which does not take new items).
+  are left out of every line and total, whether its field is on an axis or not (a slicer is a
+  manual filter on its field: capture ``pivot_slicer``, both platforms). A refresh keeps an item
+  hidden, and hides a field's new items when it has a hidden one (Excel's manual filter, which does
+  not take new items); an item gone stays as it was (a slicer unselecting it is its caller's). A
+  field on no axis given items (a slicer's or a timeline's) comes back with them sorted, as a
+  build orders them, missing items in their place; a grouping's base keeps its places. A
+  :class:`Filter` leaves out the records it does not keep: ``date_between`` keeps those whose date
+  falls on a day from the first to the last, both included, whatever the time (a timeline's).
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -187,6 +193,7 @@ __all__ = [
     "FILE_SUBTOTALS",
     "DataField",
     "Field",
+    "Filter",
     "GroupResult",
     "Grouping",
     "Item",
@@ -260,6 +267,25 @@ class Grouping:
 
 
 @dataclass(frozen=True, slots=True)
+class Filter:
+    """A filter on a field's values (the file's ``filter``), as Excel's field filters name them.
+
+    ``"date_between"``: the records whose date falls on a day from ``value1``'s to ``value2``'s,
+    both included, whatever the time (a timeline's filter, and Date Filters, Between; capture
+    ``pivot_slicer``). Other types raise ``UnsupportedError`` until a capture settles them.
+
+    Attributes:
+        type: The filter's kind and test, in Excel's words: ``"date_between"``.
+        value1: The first value it tests against (for ``"date_between"``, the first day).
+        value2: The second (the last day).
+    """
+
+    type: Literal["date_between"]
+    value1: Value = None
+    value2: Value = None
+
+
+@dataclass(frozen=True, slots=True)
 class Field:
     """An axis field's settings.
 
@@ -281,6 +307,8 @@ class Field:
             ``None``: by the items' values.
         sort_at: The items of fields on the other axis whose values order the items (their
             positions), by field name; ``None``: the totals.
+        filters: The field's filters (:class:`Filter`), each leaving out the records it does
+            not keep, whether the field is on an axis or not.
     """
 
     subtotals: bool | tuple[str, ...] = True
@@ -290,6 +318,7 @@ class Field:
     grouping: Grouping | None = None
     sort_by: int | None = None
     sort_at: Mapping[str, int] | None = None
+    filters: tuple[Filter, ...] = ()
 
 
 _DEFAULT = Field()
@@ -399,7 +428,8 @@ class PivotResult:
     """What a refresh gives.
 
     Attributes:
-        items: Each axis field's items, in item order, and each grouped base field's own.
+        items: Each axis field's items, in item order, each grouped base field's own, and those
+            of each field on no axis given items.
         shared_items: Each axis field's shared items, in the cache's order (a grouped field's:
             its groups' texts, or for a source column, its values), and each grouped base
             field's.
@@ -470,7 +500,8 @@ def compute(
             for one shown as it is (functions: :attr:`DataField.function`).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
-            come in first-seen order. A grouped base field's own items may be given too.
+            come in first-seen order. A grouped base field's own items may be given too, and
+            those of any field on no axis (a slicer's or a timeline's, none yet for a new one).
         shared_items: Each axis field's shared items as the cache holds them now, and those of
             a field another groups by hand (which :attr:`Grouping.discrete` indexes).
         date1904: The workbook's date system, for a date summed as its serial.
@@ -595,13 +626,23 @@ def compute(
         )
         if (items or {}).get(name):
             new_items[name] = made
+    off_axis: dict[str, list[int]] = {}  # fields on no axis with items: each record's position
     for name in by_hand:  # a base grouped by hand on no axis: its own items all the same
         if name not in new_items and (items or {}).get(name):
             old_shared = list((shared_items or {}).get(name, ()))
-            new_items[name], new_shared[name], _ = _field(
+            new_items[name], new_shared[name], off_axis[name] = _field(
                 source[name], list((items or {})[name]), old_shared, platform_name, None, None,
                 _dates_alone(source[name]),
             )  # fmt: skip
+    for name, given in (items or {}).items():  # on no axis (a slicer's field): sorted anew
+        if name in new_items or name in groupings or name not in source:
+            continue
+        old_shared = list((shared_items or {}).get(name, ()))
+        new_items[name], new_shared[name], off_axis[name] = _field(
+            source[name], list(given), old_shared, platform_name, "ascending", None,
+            _dates_alone(source[name]),
+        )  # fmt: skip
+    kept_by = _filtered(settings, source, records)
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -611,7 +652,9 @@ def compute(
         i
         for i in range(records)
         if all(not new_items[name][positions[name][i]].hidden for name in axes)
+        and all(not new_items[name][at[i]].hidden for name, at in off_axis.items())
         and all(k is None or positions[name][i] == k for name, k in page_fields.items())
+        and kept_by[i]
     ]
 
     def arrange(name: str, shown: list[int], by_item: dict[int, list[int]]) -> list[int]:
@@ -861,6 +904,7 @@ def _field(
     index = {identity(v): k for k, v in enumerate(shared)}
     keys: list[tuple[Any, ...]] = []
     out = []
+    filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
     for item in old:
         key = identity(item.value)
         if key in keys:
@@ -879,7 +923,6 @@ def _field(
                 item.caption,
             )
         )
-    filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
     for key, v in first.items():
         if key not in keys:
             keys.append(key)
@@ -892,6 +935,36 @@ def _field(
         keys = [keys[k] for k in ranked]
     where = {key: k for k, key in enumerate(keys)}
     return tuple(out), tuple(shared), [where[identity(v)] for v in column]
+
+
+def _filtered(
+    settings: Mapping[str, Field], source: Mapping[str, Sequence[Value]], records: int
+) -> list[bool]:
+    """Whether each record passes every field's filters (:class:`Filter`).
+
+    Raises:
+        UnsupportedError: A filter of another type, or a date filter on a field holding anything
+            but dates.
+        ValueError: A filter on a field the source lacks.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    kept = [True] * records
+    for name, spec in settings.items():
+        for rule in spec.filters:
+            if rule.type != "date_between":
+                raise UnsupportedError(f"a pivot's {rule.type!r} filter")
+            column = source.get(name)
+            if column is None:
+                raise ValueError(f"no source column named {name!r}")
+            first, last = rule.value1, rule.value2
+            if not isinstance(first, dt.datetime) or not isinstance(last, dt.datetime):
+                raise ValueError("a date_between filter takes two dates")
+            if not all(isinstance(v, dt.datetime) for v in column):
+                raise UnsupportedError(f"a date filter on {name!r}, which holds other values")
+            for i, v in enumerate(column):
+                kept[i] = kept[i] and first.date() <= v.date() <= last.date()  # type: ignore[union-attr]
+    return kept
 
 
 def _dates_alone(column: Sequence[Value]) -> bool:

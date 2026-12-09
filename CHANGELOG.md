@@ -56,6 +56,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pivot_calc` (`capture/pivot_calc_probe.py`, both platforms, identical: 24 cases on five pivot tables built by Excel
   for Windows, calculated fields written in file form and refreshed) checks every line and value
   (`tests/test_pivot_calc.py`).
+- `xlrecalc.pivot.Filter(type, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters, each
+  leaving out the records it does not keep, on an axis or not; `"date_between"` keeps the records whose date falls on
+  a day from `value1`'s to `value2`'s, both included, whatever the time (a timeline's filter). Other types, and a date
+  filter on a field holding anything but dates, raise `UnsupportedError`.
+- `compute`'s hidden items filter records whatever their field's place: `items` may name a field on no axis (a
+  slicer's or a timeline's, with no items yet for a new one), whose items come back sorted, missing ones in their
+  place. Capture `pivot_slicer` (`capture/pivot_slicer_probe.py`, both platforms, identical: 21 cases on four pivot
+  tables built by Excel for Windows with slicers added by Excel, selections, a timeline and records changed in file
+  form) checks every line, value and field item (`tests/test_pivot_slicer.py`).
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,
