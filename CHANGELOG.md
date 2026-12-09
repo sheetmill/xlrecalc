@@ -80,17 +80,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
-- Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)`
-  in the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
+- Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)` in
+  the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
   meet; every total combines the visible leaf cells, calculated ones included; hidden items stay referable, an item no
-  record has counts as 0, errors carry through. Excel's refusals beside calculated items (average, stdev, var, two data
-  fields over one source field, the field on the page axis) and what no capture settles raise `UnsupportedError`;
-  values shown as another, sorts by values, the values field on the rows and collapsed items are computed beside them.
-  Capture `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 46 cases written in Excel's own
-  form on `pivot_calc`'s templates and refreshed, five refused by Excel) checks every line, value and field item
-  (`tests/test_pivot_citem.py`); it also shows Excel dropping the items of a field on no axis that no slicer, timeline
-  or grouping uses.
+  record has counts as 0, errors carry through. Min, product and count_numbers data fields; a calculated field beside
+  them (its formula last, over each field's Sum, a calculated item's Sum its formula over the other items' Sums); a
+  field grouped by hand over a field with calculated items; a position off the list giving `#REF!`. Excel's refusals
+  beside calculated items (average, stdev, var, two data fields over one source field, the field on the page axis,
+  subtotals by function) and what no capture settles (grouping by ranges or periods) raise `UnsupportedError`; values
+  shown as another, sorts by values, the values field on the rows and collapsed items are computed beside them. Capture
+  `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 62 cases on `pivot_calc`'s templates: 56
+  written in Excel's own form, 6 made by Excel for Windows through its dialogs, items added in either order, the Solve
+  Order dialog's Move Up, two items grouped before or after an item is added; six refused by Excel) checks every line,
+  value and field item (`tests/test_pivot_citem.py`); it also shows Excel dropping the items of a field on no axis that
+  no slicer, timeline or grouping uses.
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,

@@ -1527,14 +1527,19 @@ the Mac what its own comparison of symbols would decide. Where a capture shows E
 not its reason (a vanished text dropped under a label filter, a percent over a negative total),
 `compute` refuses the shape rather than fit one case.
 
-Calculated items (`calculated_items`, capture `pivot_citem`: 46 cases, the same on both platforms)
+Calculated items (`calculated_items`, capture `pivot_citem`: 62 cases, the same on both platforms)
 are items whose cells a formula computes from other items' cells, in three passes: plain cells from
 records; a calculated item's cell, its formula over the cells at the items it names (the later
 calculated item's where two meet); then every total from the visible leaf cells, calculated ones
 included. `xlrecalc._pivot_citems` finds the references (`Field[Item]`, a bare or quoted name, a
 position) and puts generated names in their place for the engine's parser, so the `Field[Item]` form
 never reaches a cell formula. A calculated item's lines come from copies of the records of the items
-it names on its own field, laid out by `_axis` like any others and never added up.
+it names on its own field, laid out by `_axis` like any others and never added up. A calculated
+field beside them is evaluated last, over Sum cells: `_Cells` computes each source field's Sum at a
+cell by the same three passes (a calculated item's Sum its formula over the other items' Sums), adds
+them for a total and applies the field's formula to the result. A field grouped by hand over a field
+with calculated items follows it: a copied record takes the calculated item's group, and a reference
+moving to another item moves the group coordinate to that item's group.
 
 ## 9. Workbook I/O
 

@@ -192,16 +192,26 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the cells at the items it names, the same data field and the other coordinates the same; where two
   calculated items meet, the later one in the list's formula over the earlier one's cells. An item
   is named ``Field[Item]``, by its name alone on its own field (bare or quoted), or by its position,
-  absolute (``Region[1]``) or from the calculated item's own place (``Region[-1]``); a hidden item
-  can be named, an item no record has any more counts as 0, an error carries through. Every total,
-  on rows and columns, combines the visible leaf cells below it with the data field's function,
-  calculated items included (so the grand total counts them again), never a formula over totals.
-  Excel refuses to refresh beside calculated items an average, stdev or var data field, two data
-  fields over one source field and the field on the page axis; ``compute`` raises
-  ``UnsupportedError`` for those and for what no capture settles (min, product and count_numbers,
-  calculated fields, grouping, subtotals by function, a build). Values shown as another are computed
-  from these values, a sort by values orders the items by them (a calculated item's too), the values
-  field may be on the rows, and a collapsed item's line combines the cells it hides.
+  absolute (``Region[1]``) or from the calculated item's own place (``Region[-1]``), a position off
+  the list giving ``#REF!`` (an item naming no item has one line, its field alone on the axes:
+  ``compute`` refuses it beside others); a hidden item can be named, an item no record has any more
+  counts as 0, an error carries through. Every total, on rows and columns, combines the visible leaf
+  cells below it with the data field's function, calculated items included (so the grand total
+  counts them again), never a formula over totals. Min, product and count_numbers data fields take
+  their own functions: a cell's as any pivot's (a count_numbers cell counting past errors), a total
+  the smallest, the product or the sum of the cells. Two calculated items on different fields meet
+  in the list's order, which Excel's Solve Order dialog rewrites. A calculated field beside them
+  evaluates its formula last, over each field's Sum at the cell: a calculated item's Sum is its
+  formula over the other items' Sums, a total's the Sums of its leaf cells added, calculated items
+  included. A field grouped by hand over a field with calculated items groups a calculated item as
+  any item (one in no group is a group of its own): its records' copies take its group, and a
+  reference to an item reads that item's cell in that item's own group. Excel refuses to refresh
+  beside calculated items an average, stdev or var data field, two data fields over one source
+  field, the field on the page axis and subtotals by function; ``compute`` raises
+  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods, a
+  build). Values shown as another are computed from these values, a sort by values orders the items
+  by them (a calculated item's too), the values field may be on the rows, and a collapsed item's
+  line combines the cells it hides.
 - **Calculated fields** (``calculated_fields``; capture ``pivot_calc``, both platforms). A value
   cell of a data field over one, its totals included, is the formula evaluated once over the cell's
   own records: each field it names stands for that field's Sum there (numbers only, text, logicals
@@ -848,7 +858,10 @@ def compute(
             {f: [str(i.value) for i in new_items[f]] for f in named if f in new_items},
             [*source, *named], platform_name, clock,
         )  # fmt: skip
-        real = _copies(citems, engine, new_items, positions, real)
+        follows = _follows(groupings, set(named), new_items, new_shared, groups)
+        real = _copies(
+            citems, engine, new_items, positions, real, len(rows) + len(columns), follows
+        )
 
     def passes(i: int) -> bool:
         r = real[i]
@@ -867,11 +880,15 @@ def compute(
     for name, rule in by_values:  # value filters, in the file's order, over what is left
         keep = _by_values(name, rule, keep, rows, positions, source, data, date1904)
 
-    cells = (
-        _Cells(data, citems, engine, rows, columns, positions, new_items, source, pool, date1904)
-        if citems
-        else None
+    formulas = (
+        _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
     )
+    cells = None
+    if citems:
+        cells = _Cells(
+            data, citems, engine, rows, columns, positions, new_items, source, pool, date1904,
+            formulas, follows,
+        )  # fmt: skip
 
     def arrange(name: str, shown: list[int], by_item: dict[int, list[int]]) -> list[int]:
         """A field's items in a group, sorted by a data field's values where it says so."""
@@ -925,9 +942,6 @@ def compute(
     unverified: set[tuple[int, int, int]] = set()
     counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
     numeric = any(counts) and not all(counts)
-    formulas = (
-        _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
-    )
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         if formulas is not None and name in calculated:
@@ -1114,11 +1128,10 @@ def _check_citems(
     """Refuse what Excel refuses to refresh beside calculated items, and what no capture settles.
 
     Raises:
-        UnsupportedError: A data field summarized by average, stdev or var (Excel refuses them),
-            or by min, product or count_numbers (not captured); two data fields over one source
-            field (Excel refuses them); a calculated item's field as a page field (Excel refuses
-            it) or on no axis; calculated fields beside them, a field grouped, subtotals by
-            function, or a build (not captured).
+        UnsupportedError: A data field summarized by average, stdev or var (Excel refuses them);
+            two data fields over one source field (Excel refuses them); a calculated item's
+            field as a page field (Excel refuses it) or on no axis; subtotals by function (Excel
+            refuses them); a field grouped, or a build (not captured).
     """
     from xlrecalc._evaluate import UnsupportedError
 
@@ -1127,10 +1140,11 @@ def _check_citems(
 
     if order == "build":
         raise no("a build")
-    if calculated:
-        raise no("calculated fields")
     for d in data:
-        if d.function not in ("sum", "count", "max"):
+        if (
+            d.function in ("average", "stdev", "stdevp", "var", "varp")
+            and d.field not in calculated
+        ):
             raise no(f"a data field summarized by {d.function}")
     if len({d.field for d in data}) < len(data):
         raise no("two data fields over one source field")
@@ -1140,8 +1154,10 @@ def _check_citems(
             raise no(f"{name!r} not on the rows or the columns")
     for name, spec in settings.items():
         grouped = spec.grouping is not None and (name in owners or spec.grouping.base in owners)
-        if grouped or isinstance(spec.subtotals, tuple):
-            raise no(f"{name!r} grouped, subtotaled by function or sorted by values")
+        if grouped and not (spec.grouping.by == "discrete" and name not in owners):  # type: ignore[union-attr]
+            raise no(f"{name!r} grouped by ranges or periods")
+        if isinstance(spec.subtotals, tuple):
+            raise no(f"{name!r} subtotaled by function")
 
 
 def _resolve(
@@ -1158,18 +1174,56 @@ def _resolve(
     return k if 0 <= k < len(found) else None
 
 
+def _follows(
+    groupings: Mapping[str, Grouping],
+    owners: set[str],
+    items: Mapping[str, tuple[Item, ...]],
+    shared: Mapping[str, tuple[Value, ...]],
+    groups: Mapping[str, GroupResult],
+) -> dict[str, tuple[str, dict[int, int]]]:
+    """Each field grouped by hand over a field with calculated items, and how it follows it.
+
+    The field it groups, and for each of that field's item positions the position of its group's
+    item (capture ``pivot_citem``).
+    """
+    out: dict[str, tuple[str, dict[int, int]]] = {}
+    for name, g in groupings.items():
+        if g.by != "discrete" or g.base not in owners or name not in items:
+            continue
+        result = groups[name]
+        keys = [identity(v) for v in shared[g.base]]
+        texts = [identity(i.value) for i in items[name]]
+        group_of = {}
+        for k, item in enumerate(items[g.base]):
+            key = identity(item.value)
+            if key in keys and keys.index(key) < len(result.discrete):
+                text = identity(result.items[result.discrete[keys.index(key)]])
+                if text in texts:
+                    group_of[k] = texts.index(text)
+        out[name] = (g.base, group_of)
+    return out
+
+
 def _copies(
     citems: Sequence[CalculatedItem],
     engine: _citems.Items,
     items: Mapping[str, tuple[Item, ...]],
     positions: dict[str, list[int]],
     real: list[int],
+    axis_fields: int,
+    follows: Mapping[str, tuple[str, dict[int, int]]],
 ) -> list[int]:
     """Records copied for each calculated item, never added up.
 
     So that its lines are laid out where the items it names on its own field have records
-    (capture ``pivot_citem``).
+    (capture ``pivot_citem``); an item naming none (a position off the list) has one line, its
+    field alone on the axes.
+
+    Raises:
+        UnsupportedError: An item naming none beside other axis fields (not captured).
     """
+    from xlrecalc._evaluate import UnsupportedError
+
     places = {
         (c.field, c.name): next(k for k, i in enumerate(items[c.field]) if i.value == c.name)
         for c in citems
@@ -1192,11 +1246,21 @@ def _copies(
 
     for c in citems:
         at, named = places[(c.field, c.name)], plain(c.field, c.name, frozenset({c.name}))
+        if not named and axis_fields > 1:
+            raise UnsupportedError(
+                f"calculated item {c.name!r}, naming no item, beside other fields"
+            )
         for i in range(len(real)):
-            if positions[c.field][i] in named:
+            if positions[c.field][i] in named or (not named and i == 0):
                 real.append(real[i])
                 for name, column in positions.items():
-                    column.append(at if name == c.field else column[i])
+                    base, group_of = follows.get(name, ("", {}))
+                    if name == c.field:
+                        column.append(at)
+                    elif base == c.field and at in group_of:  # the item's own group
+                        column.append(group_of[at])
+                    else:
+                        column.append(column[i])
     return real
 
 
@@ -1221,24 +1285,31 @@ class _Cells:
         source: Mapping[str, Sequence[Value]],
         pool: list[int],
         date1904: bool,
+        formulas: _calc.Calculated | None = None,
+        follows: Mapping[str, tuple[str, dict[int, int]]] | None = None,
     ) -> None:
+        self.formulas, self.follows = formulas, dict(follows or {})
         self.data, self.engine, self.rows, self.columns = data, engine, rows, columns
         self.positions, self.items, self.source, self.pool = positions, items, source, pool
         self.date1904 = date1904
         self.rank = {(c.field, c.name): k for k, c in enumerate(citems)}
-        self.memo: dict[tuple[int, tuple[int, ...], tuple[int, ...]], Value] = {}
+        self.memo: dict[tuple[DataField, tuple[int, ...], tuple[int, ...]], Value] = {}
 
     def tuples(self, fields: Sequence[str], records: Sequence[int]) -> list[tuple[int, ...]]:
         """The distinct item positions of ``records`` on ``fields``, first seen first."""
         return list(dict.fromkeys(tuple(self.positions[f][i] for f in fields) for i in records))
 
-    def cell(self, d: int, rm: tuple[int, ...], cm: tuple[int, ...]) -> Value:
+    def cell(self, spec: DataField, rm: tuple[int, ...], cm: tuple[int, ...]) -> Value:
         from xlrecalc._evaluate import UnsupportedError
 
-        key = (d, rm, cm)
+        key = (spec, rm, cm)
         if key in self.memo:
             return self.memo[key]
-        spec, items = self.data[d], self.items
+        items = self.items
+        if self.formulas is not None and spec.field in self.formulas.calculated:
+            got = self.calculated(spec.field, [rm], [cm])
+            self.memo[key] = got
+            return got
         coords = {
             **dict(zip(self.rows, rm, strict=True)),
             **dict(zip(self.columns, cm, strict=True)),
@@ -1253,7 +1324,16 @@ class _Cells:
                 i for i in self.pool if all(self.positions[f][i] == p for f, p in coords.items())
             ]
             column = self.source[spec.field]
-            got = _cell(column, subset, spec.function, self.date1904) if subset else None
+            if not subset:
+                got = None
+            elif spec.function == "count_numbers":  # a cell counts past errors
+                blank = all(column[i] is None for i in subset)
+                numbers = [i for i in subset if _number(column[i], self.date1904) is not None]
+                got = None if blank else float(len(numbers))
+            elif spec.function in _MORE:
+                got = _by_function(column, subset, spec.function, self.date1904)
+            else:
+                got = _cell(column, subset, spec.function, self.date1904)
         else:
             _, f = max(at)
             p = coords[f]
@@ -1262,11 +1342,16 @@ class _Cells:
                 if ref.field not in coords:
                     raise UnsupportedError(f"a calculated item naming {ref.field!r}, on no axis")
                 target = _resolve(ref, f, p, items)
+                if target is None and ref.name is None and (not ref.relative or ref.field == f):
+                    return ErrorValue.REF  # a position off the list (capture pivot_citem)
                 if target is None:
-                    raise UnsupportedError("a calculated item naming an item past its field's")
+                    raise UnsupportedError(f"a calculated item naming {ref!r}, no item")
                 moved = {**coords, ref.field: target}
+                for group, (base, group_of) in self.follows.items():
+                    if base == ref.field and group in moved and target in group_of:
+                        moved[group] = group_of[target]  # the named item's group
                 return self.cell(
-                    d, tuple(moved[x] for x in self.rows), tuple(moved[x] for x in self.columns)
+                    spec, tuple(moved[x] for x in self.rows), tuple(moved[x] for x in self.columns)
                 )
 
             got = self.engine.value(f, str(items[f][p].value), bind)
@@ -1276,8 +1361,30 @@ class _Cells:
     def combined(
         self, d: int, rows: Sequence[tuple[int, ...]], columns: Sequence[tuple[int, ...]]
     ) -> Value:
-        parts = [self.cell(d, rm, cm) for rm in rows for cm in columns]
-        return parts[0] if len(parts) == 1 else _combined(parts, self.data[d].function)
+        """A value over leaf cells: their cells combined, a calculated field's formula last."""
+        spec = self.data[d]
+        if self.formulas is not None and spec.field in self.formulas.calculated:
+            return self.calculated(spec.field, rows, columns)
+        parts = [self.cell(spec, rm, cm) for rm in rows for cm in columns]
+        return parts[0] if len(parts) == 1 else _combined(parts, spec.function)
+
+    def calculated(
+        self, name: str, rows: Sequence[tuple[int, ...]], columns: Sequence[tuple[int, ...]]
+    ) -> Value:
+        """A calculated field over leaf cells: its formula over each field's Sum there.
+
+        Each Sum is the Sum cells combined, a calculated item's its formula over the other
+        items' Sums (capture ``pivot_citem``).
+        """
+        assert self.formulas is not None
+
+        def sums(field: str) -> Value:
+            plain = DataField(field, "sum")
+            parts = [self.cell(plain, rm, cm) for rm in rows for cm in columns]
+            got = _combined(parts, "sum")
+            return 0.0 if got is None else got
+
+        return self.formulas.value(name, sums)  # type: ignore[no-any-return]
 
     def leaves(self, axis: _Axis, fields: Sequence[str], k: int) -> list[tuple[int, ...]]:
         """The leaf cells' positions a line holds.
@@ -1346,7 +1453,8 @@ def _with_items(
 def _combined(parts: list[Value], function: str) -> Value:
     """A total over leaf cells.
 
-    The first error among them, else their sum (sum, count) or largest (max), empty ones left out.
+    The first error among them, else their largest (max), smallest (min), product (product, left
+    to right) or sum (sum, count, count_numbers), empty ones left out.
     """
     for p in parts:
         if isinstance(p, ErrorValue):
@@ -1354,7 +1462,16 @@ def _combined(parts: list[Value], function: str) -> Value:
     numbers = [p for p in parts if isinstance(p, float)]
     if not numbers:
         return None
-    return max(numbers) if function == "max" else _snapped_sum(numbers)
+    if function == "max":
+        return max(numbers)
+    if function == "min":
+        return min(numbers)
+    if function == "product":
+        product = 1.0
+        for x in numbers:
+            product *= x
+        return product
+    return _snapped_sum(numbers)
 
 
 _UNSET = object()

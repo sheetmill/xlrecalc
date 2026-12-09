@@ -24,9 +24,11 @@ from xlrecalc.pivot import (
     ALL_ITEMS,
     FILE_DATA_FUNCTIONS,
     FILE_SHOW_AS,
+    FILE_SUBTOTALS,
     CalculatedItem,
     DataField,
     Field,
+    Grouping,
     Item,
     PivotResult,
     compute,
@@ -74,12 +76,21 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
     with zipfile.ZipFile(path) as z:
         cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
         table = ET.fromstring(z.read("xl/pivotTables/pivotTable1.xml"))
-    names, shared = [], {}
+    names, shared, groups, calculated = [], {}, {}, {}
     for f in cache.iterfind(".//m:cacheField", _NS):
         names.append(f.get("name") or "")
         values = [_typed(x) for x in f.iterfind("m:sharedItems/*", _NS)]
         if values:
             shared[names[-1]] = values
+        if f.get("formula"):  # a calculated field
+            calculated[names[-1]] = f.get("formula") or ""
+        group = f.find("m:fieldGroup", _NS)
+        if group is not None and group.find("m:discretePr", _NS) is not None:
+            groups[names[-1]] = (
+                int(group.get("base") or 0),
+                [int(x.get("v") or 0) for x in group.iterfind("m:discretePr/m:x", _NS)],
+                [_typed(x) for x in group.iterfind("m:groupItems/*", _NS)],
+            )
     citems = []
     for c in cache.iterfind(".//m:calculatedItem", _NS):
         ref = c.find(".//m:reference", _NS)
@@ -88,15 +99,26 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
         x = int(ref.find("m:x", _NS).get("v") or 0)  # type: ignore[union-attr]
         citems.append(CalculatedItem(field, str(shared[field][x]), c.get("formula") or ""))
     items: dict[str, list[Item]] = {}
-    fields: dict[str, Field] = {}
+    fields: dict[str, Field] = {
+        name: Field(grouping=Grouping(names[base], "discrete", discrete=xs, items=texts))
+        for name, (base, xs, texts) in groups.items()
+    }
     for k, pf in enumerate(table.iterfind("m:pivotFields/m:pivotField", _NS)):
         xs = [i for i in pf.iterfind("m:items/m:item", _NS) if i.get("x") is not None]
+        values = groups[names[k]][2] if names[k] in groups else shared.get(names[k], [])
         if xs:
             items[names[k]] = [
-                Item(shared[names[k]][int(i.get("x") or 0)], False, int(i.get("x") or 0),
+                Item(values[int(i.get("x") or 0)], False, int(i.get("x") or 0),
                      i.get("h") == "1", i.get("sd") != "0")
                 for i in xs
             ]  # fmt: skip
+        by_function = tuple(
+            FILE_SUBTOTALS[a.removesuffix("Subtotal")]
+            for a, v in pf.attrib.items()
+            if a.endswith("Subtotal") and a != "defaultSubtotal" and v == "1"
+        )
+        if by_function:
+            fields[names[k]] = Field(subtotals=by_function)
         if pf.get("sortType"):
             by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
             fields[names[k]] = Field(sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]
@@ -124,6 +146,7 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
     result = compute(
         src, rows=axis("rowFields"), columns=axis("colFields"), values=data, items=items,
         shared_items=shared, fields=fields, pages=pages, calculated_items=citems, values_axis=on,
+        calculated_fields=calculated,
     )  # fmt: skip
     return result, len(data), axis("colFields") if on == "columns" else ["rows", *axis("rowFields")]
 
@@ -214,9 +237,6 @@ def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("data", "fields", "calculated_fields"),
     [
-        ([("Q", "min")], {}, {}),
-        ([("Q", "product")], {}, {}),
-        ([("Q", "sum")], {}, {"QQ": "Q*2"}),
         ([("Q", "sum")], {"R": Field(subtotals=("sum",))}, {}),
         ([("Q", "sum"), ("Q", "count")], {}, {}),
     ],
