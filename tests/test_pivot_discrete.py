@@ -118,7 +118,7 @@ def _inputs(state: _State, records: list[tuple[object, ...]]) -> dict[str, Any]:
     for name, (attrs, found) in state.fields.items():
         if found:
             items[name] = [
-                Item(v, f.get("m") == "1", x, f.get("h") == "1", f.get("sd") != "0")
+                Item(v, f.get("m") == "1", x, f.get("h") == "1", f.get("sd") != "0", f.get("n"))
                 for x, v, f in found
             ]
         if "sortType" in attrs and name not in fields:
@@ -153,8 +153,6 @@ def _ours(lines: tuple[Line, ...]) -> list[tuple[str, tuple[int, ...]]]:
 
 _REFUSED = {"d_mid"}
 """A refresh dropping a grouped date from a field of dates alone: Excel removes the grouping."""
-_CAPTIONS = {"r_rename_asc", "r_rename_desc", "r_caption_value", "r_caption_base"}
-"""A renamed item, a group or not, sorts by its caption (``n``), which compute is not told."""
 
 
 def _cases() -> list[tuple[str, str]]:
@@ -169,8 +167,6 @@ def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_
     """Capture pivot_discrete: compute gives Excel's refresh of a field grouped by hand."""
     from capture.pivot_discrete_probe import next_records, refresh_file, rows
 
-    if case in _CAPTIONS:
-        pytest.skip("a renamed item sorts by its caption, which compute is not told")
     captured = _captured(platform)
     if before == "grouped":
         state = _State(captured[(case, "grouped")])
@@ -189,9 +185,13 @@ def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_
     for name, (_, found) in excel.fields.items():
         if found:
             expected = [
-                (v, f.get("m") == "1", f.get("h") == "1", f.get("sd") != "0") for _, v, f in found
+                (v, f.get("m") == "1", f.get("h") == "1", f.get("sd") != "0", f.get("n"))
+                for _, v, f in found
             ]
-            got = [(i.value, i.missing, i.hidden, i.show_details) for i in result.items[name]]
+            got = [
+                (i.value, i.missing, i.hidden, i.show_details, i.caption)
+                for i in result.items[name]
+            ]
             assert got == expected, name
     for name, (attrs, values) in excel.cache.items():
         if "discretePr" in attrs:

@@ -72,17 +72,17 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   keeps its items' order, new ones appended in the groups' order, hidden where the field hides an
   item; sorted, it orders its groups by their values as a build orders items (numbers, then texts
   such as ``Group1``, the blank last). A group renamed in Excel keeps its text in the groups and
-  takes the new name as its item's caption, the caller's (a sorted field orders it by the caption,
-  which ``compute`` is not told). Groups hold values of any kind, logicals, errors and dates typed.
-  A base of dates alone drops a vanished date, and an ungrouped one's own group and item with it; a
-  vanished date that is grouped makes Excel remove the grouping, which ``compute`` refuses
-  (``UnsupportedError``), as it refuses a group by hand over a field grouped by ranges or periods,
-  which Excel's Group regroups instead. Where Excel puts a group it makes (the first selected item's
-  place in the base's order) is the act of grouping, not a refresh: a build with a field grouped by
-  hand raises ``UnsupportedError``.
+  takes the new name as its item's caption (``Item.caption``), by which a sorted field orders it.
+  Groups hold values of any kind, logicals, errors and dates typed. A base of dates alone drops a
+  vanished date, and an ungrouped one's own group and item with it; a vanished date that is grouped
+  makes Excel remove the grouping, which ``compute`` refuses (``UnsupportedError``), as it refuses a
+  group by hand over a field grouped by ranges or periods, which Excel's Group regroups instead.
+  Where Excel puts a group it makes (the first selected item's place in the base's order) is the act
+  of grouping, not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
-  items in their place. Excel orders an item renamed (its caption, the file's ``n``) by its caption,
-  which ``compute`` is not told (capture ``pivot_discrete``).
+  items in their place. An item renamed (``Item.caption``, the file's ``n``) is ordered by its
+  caption, as a text (capture ``pivot_discrete``, both platforms: a group and an item of either
+  field).
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
   group the items are ordered by the data field's value there (its value before it is shown as
   another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the
@@ -202,6 +202,8 @@ class Item:
     ``show_details`` false (``sd="0"``) collapses an item of an outer field: one line of kind
     ``subtotal`` holding its group's totals, no lines of its children. A refresh keeps it; new
     items come expanded, but in a months field each position keeps its old item's state.
+    ``caption``: the name the item is shown by when renamed (``n``), or ``None``; a refresh keeps
+    it, and a sorted field orders the item by it as by a text (capture ``pivot_discrete``).
     """
 
     value: Value
@@ -209,6 +211,7 @@ class Item:
     shared: int = 0
     hidden: bool = False
     show_details: bool = True
+    caption: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -780,11 +783,12 @@ def _field(
                 old[k].show_details
                 if grouped.positional and k < len(old)
                 else _shows_details(old, v),
+                _caption(old, v),
             )
             for k, v in enumerate(ordered)
         ]
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
-            made.sort(key=lambda item: _build_key(item.value, platform))
+            made.sort(key=lambda item: _sort_key(item, platform))
             if sort == "descending":
                 made.reverse()
         at = {identity(item.value): k for k, item in enumerate(made)}
@@ -814,6 +818,7 @@ def _field(
                 index.get(key, 0),
                 item.hidden,
                 item.show_details,
+                item.caption,
             )
         )
     filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
@@ -822,7 +827,7 @@ def _field(
             keys.append(key)
             out.append(Item(v, False, index[key], filtered))
     if sort is not None:
-        ranked = sorted(range(len(out)), key=lambda k: _build_key(out[k].value, platform))
+        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform))
         if sort == "descending":
             ranked.reverse()
         out = [out[k] for k in ranked]
@@ -835,6 +840,16 @@ def _dates_alone(column: Sequence[Value]) -> bool:
     """Every value of ``column`` that is not blank is a date, and there is one."""
     present = [v for v in column if v is not None]
     return bool(present) and all(isinstance(v, dt.datetime) for v in present)
+
+
+def _sort_key(item: Item, platform: Any) -> tuple[Any, ...]:
+    """Where a sorted field puts an item: by its caption, as a text, when it has one."""
+    return _build_key(item.value if item.caption is None else item.caption, platform)
+
+
+def _caption(old: list[Item], value: Value) -> str | None:
+    key = identity(value)
+    return next((item.caption for item in old if identity(item.value) == key), None)
 
 
 def _shows_details(old: list[Item], value: Value) -> bool:
