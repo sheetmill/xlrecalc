@@ -1,13 +1,13 @@
 """A pivot table's items, lines and values when Excel refreshes it: the core subset's computation.
 
-The subset: one source range in the workbook, row, column and page fields, sum, count, average,
-max and min, values shown as another value (:class:`DataField`), compact, outline or tabular
-form, subtotals at the top, at the bottom, off or by function, grand totals on or off, items
-hidden, sorted by their values, by a data field's values or in their manual order, fields grouped
-by ranges, by periods or by hand (:class:`Grouping`). ``compute`` takes the source as columns of
-typed values and the pivot's current items, and returns what a refresh gives: each axis field's
-items, the cache's shared items, the row and column lines and every value. Numbers and orders
-only: the parts and the cells are the caller's (xlio writes them).
+The subset: one source range in the workbook, row, column and page fields, sum, count, average, max
+and min, values shown as another value (:class:`DataField`), compact, outline or tabular form,
+subtotals at the top, at the bottom, off or by function, grand totals on or off, items hidden,
+sorted by their values, by a data field's values or in their manual order, fields grouped by ranges,
+by periods or by hand (:class:`Grouping`), calculated fields. ``compute`` takes the source as
+columns of typed values and the pivot's current items, and returns what a refresh gives: each axis
+field's items, the cache's shared items, the row and column lines and every value. Numbers and
+orders only: the parts and the cells are the caller's (xlio writes them).
 
 The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike),
 capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_lines.json``):
@@ -140,11 +140,23 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   mix the data fields: ``compute`` refuses it, as it refuses percent of the parent row or column
   total on the innermost field's subtotals by function, which Excel divides by the next item's
   total.
+- **Calculated fields** (``calculated_fields``; capture ``pivot_calc``, both platforms). A value
+  cell of a data field over one, its totals included, is the formula evaluated once over the cell's
+  own records: each field it names stands for that field's Sum there (numbers only, text, logicals
+  and blanks left out, the first error in record order), never a sum of the cells below; a cell
+  without records evaluates over sums of 0, where an ordinary field's is empty. The data field's
+  function is ignored (Count, Average and Max give that value); a subtotal by function leaves the
+  cell empty; values shown as another are computed from these values. The formula is Excel's (the
+  engine evaluates it: the left operand's error first, ``IF`` evaluating one branch), its result a
+  number, a logical shown as 1 or 0, an error, or ``#VALUE!`` for a text. Field names match
+  without regard to case, quoted as a sheet name is (``'Unit Price'``, ``'Bob''s'``) or with a
+  space unquoted; a name of no field is ``#NAME?``, and a calculated field may name another, which
+  evaluates over the same sums (naming itself through others raises ``UnsupportedError``).
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms).
 
-A calculated field, another function or the shape above raises
+Another function or the shape above raises
 ``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
 the definition. The names of the file's functions and forms are in :data:`FILE_SHOW_AS`,
 :data:`FILE_SUBTOTALS` and :data:`FILE_DATA_FUNCTIONS`.
@@ -159,6 +171,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Literal
 
+from xlrecalc import _pivot_calc as _calc
 from xlrecalc import _pivot_groups as _grouping
 from xlrecalc._arith import plain_sum
 from xlrecalc._ordering import sort_key
@@ -444,6 +457,7 @@ def compute(
     regional_settings: xlformat.RegionalSettings | None = None,
     values_axis: Literal["rows", "columns"] = "columns",
     values_position: int | None = None,
+    calculated_fields: Mapping[str, str] | None = None,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -478,6 +492,9 @@ def compute(
             ``"columns"`` (``dataOnRows``).
         values_position: Its position among that axis's fields (``dataPosition``); ``None``:
             last.
+        calculated_fields: Each calculated field's formula by its name, with or without a
+            leading ``=`` (xlio's ``CacheField.formula`` gives it without, as the file stores
+            it); a data field names one as it names a source column.
 
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
@@ -503,7 +520,8 @@ def compute(
     axes = (*rows, *columns, *page_fields)
     data = [v if isinstance(v, DataField) else DataField(*v) for v in values]
     n = None
-    for name in (*axes, *(d.field for d in data)):
+    calculated = dict(calculated_fields or {})
+    for name in (*axes, *(d.field for d in data if d.field not in calculated)):
         read = source.get(groupings[name].base if name in groupings else name)
         if read is None:
             raise ValueError(f"no source column named {name!r}")
@@ -627,13 +645,25 @@ def compute(
         columns, settings, positions, new_items, keep, rows=False, grand=column_grand_totals,
         arrange=arrange, inner=not last("columns", columns),
     )  # fmt: skip
-    has_sum = any(d.function == "sum" for d in data)
+    has_sum = any(d.function == "sum" or d.field in calculated for d in data)
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
-    counts = [d.function in ("count", "count_numbers") for d in data]
+    counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
     numeric = any(counts) and not all(counts)
+    formulas = _calc.Calculated(calculated, list(source), platform_name) if calculated else None
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
+        if formulas is not None and name in calculated:
+            raw = {
+                (r, c): _calculated(formulas, name, r, c, row_axis, col_axis, source, date1904)
+                for r in range(len(row_axis.lines))
+                for c in range(len(col_axis.lines))
+            }
+            if spec.show_as != "no_calculation":
+                raw = _shown(spec, raw, row_axis, col_axis, rows, columns, unverified, d)
+            for (r, c), v in raw.items():
+                out[(r, c, d)] = v
+            continue
         column = source[name]
         # A parent row's total in the grand total column leaves out its leaf rows holding no
         # number and no error, where a count stands beside another function (pivot_options).
@@ -731,6 +761,34 @@ def compute(
         ),
         groups,
     )
+
+
+def _calculated(
+    formulas: _calc.Calculated,
+    name: str,
+    r: int,
+    c: int,
+    row_axis: _Axis,
+    col_axis: _Axis,
+    source: Mapping[str, Sequence[Value]],
+    date1904: bool,
+) -> Value:
+    """A calculated field's value at a line pair (capture ``pivot_calc``).
+
+    Its formula over the Sums of the pair's own records, 0 for a field with none; empty on a
+    subtotal by function.
+    """
+    if row_axis.empty[r] or col_axis.empty[c]:
+        return None
+    if row_axis.lines[r].function or col_axis.lines[c].function:
+        return None
+    subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+
+    def sums(field: str) -> Value:
+        got = _cell(source[field], subset, "sum", date1904) if subset else None
+        return 0.0 if got is None else got
+
+    return formulas.value(name, sums)  # type: ignore[no-any-return]
 
 
 _UNSET = object()

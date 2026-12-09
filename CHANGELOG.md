@@ -47,6 +47,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `xlrecalc.pivot.Item.caption` (default `None`): the name a renamed item is shown by (the file's `n`), kept by a
   refresh; a sorted field orders a captioned item by its caption, as a text, a group or not (capture `pivot_discrete`,
   both platforms).
+- Calculated fields in `xlrecalc.pivot.compute` (`calculated_fields=`, each calculated field's formula by its name, with
+  or without `=`, as xlio's `CacheField.formula` gives it): each value cell, totals included, is the formula evaluated
+  once over the Sums of the cell's own records (numbers only, the first error in record order), a cell without records
+  over zeros; Count, Average and Max over one give that value; a subtotal by function leaves the cell empty; values
+  shown as another follow. The engine evaluates the formula, field names bound to the sums (any case, quoted or with
+  a space unquoted, another calculated field's over the same sums; a cycle raises `UnsupportedError`). Capture
+  `pivot_calc` (`capture/pivot_calc_probe.py`, both platforms, identical: 24 cases on five pivot tables built by Excel
+  for Windows, calculated fields written in file form and refreshed) checks every line and value
+  (`tests/test_pivot_calc.py`).
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,

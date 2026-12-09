@@ -1494,6 +1494,15 @@ grouping, and `compute` refuses it, as it refuses a group by hand over a field g
 which Excel's Group regroups instead. Excel's placing of a new group (where the first selected item
 was) belongs to the act of grouping, so `compute` refuses a build with a field grouped by hand.
 
+Calculated fields (`calculated_fields`, capture `pivot_calc`: 24 cases, the same on both
+platforms) are evaluated by the engine: each value cell, totals included, is the formula once over
+the Sums of the cell's own records, never a sum of cells, and a cell without records evaluates over
+zeros. `xlrecalc._pivot_calc` finds the field names in the formula (any case, quoted as sheet names
+are, or unquoted with spaces), puts generated names in their place so that the engine's parser
+reads the rest as any formula, compiles it once and binds the sums on each evaluation. A data
+field's function is ignored over a calculated field, a subtotal by function leaves its cell empty,
+and values shown as another are computed from the calculated values.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader
