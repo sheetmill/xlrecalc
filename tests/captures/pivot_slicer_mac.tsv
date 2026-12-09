@@ -1,0 +1,413 @@
+# suite: pivot_slicer
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-09
+# generator: capture/pivot_slicer_probe.py (mac), capture/pivot_refresh_only.applescript
+# method: each case's workbook opened, its pivot table refreshed, a copy saved
+# columns: case, kind, where, attributes or type, value (Python repr)
+s_axis	cell	A3	s	'Row Labels'
+s_axis	cell	B3	s	'Sum of Amount'
+s_axis	cell	A4	s	'East'
+s_axis	cell	B4	n	48.0
+s_axis	cell	A5	s	'West'
+s_axis	cell	B5	n	43.0
+s_axis	cell	A6	s	'Grand Total'
+s_axis	cell	B6	n	91.0
+s_axis	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1'}), ('South', {'h': '1'}), ('West', {}), (None, {'t': 'default'})]
+s_axis	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_axis	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_axis	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_axis	field	Amount	{}	[]
+s_axis	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_axis	rowItems	0	{}	[0]
+s_axis	rowItems	1	{}	[3]
+s_axis	rowItems	2	{"t":"grand"}	[0]
+s_axis	colItems	0	{}	[]
+s_nonaxis	cell	A3	s	'Row Labels'
+s_nonaxis	cell	B3	s	'Sum of Amount'
+s_nonaxis	cell	A4	s	'East'
+s_nonaxis	cell	B4	n	16.0
+s_nonaxis	cell	A5	s	'South'
+s_nonaxis	cell	B5	n	19.0
+s_nonaxis	cell	A6	s	'Grand Total'
+s_nonaxis	cell	B6	n	35.0
+s_nonaxis	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_nonaxis	field	Product	{}	[('Apple', {'h': '1'}), ('banana', {'h': '1'}), ('cherry', {}), ('pear', {'h': '1'}), (None, {'h': '1'}), (None, {'t': 'default'})]
+s_nonaxis	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_nonaxis	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_nonaxis	field	Amount	{}	[]
+s_nonaxis	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_nonaxis	rowItems	0	{}	[0]
+s_nonaxis	rowItems	1	{}	[2]
+s_nonaxis	rowItems	2	{"t":"grand"}	[0]
+s_nonaxis	colItems	0	{}	[]
+s_two	cell	A3	s	'Row Labels'
+s_two	cell	B3	s	'Sum of Amount'
+s_two	cell	A4	s	'East'
+s_two	cell	B4	n	36.0
+s_two	cell	A5	s	'South'
+s_two	cell	B5	n	19.0
+s_two	cell	A6	s	'Grand Total'
+s_two	cell	B6	n	55.0
+s_two	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1'}), ('South', {}), ('West', {'h': '1'}), (None, {'t': 'default'})]
+s_two	field	Product	{}	[('Apple', {'h': '1'}), ('banana', {'h': '1'}), ('cherry', {}), ('pear', {}), (None, {'h': '1'}), (None, {'t': 'default'})]
+s_two	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_two	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_two	field	Amount	{}	[]
+s_two	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_two	rowItems	0	{}	[0]
+s_two	rowItems	1	{}	[2]
+s_two	rowItems	2	{"t":"grand"}	[0]
+s_two	colItems	0	{}	[]
+s_code	cell	A3	s	'Row Labels'
+s_code	cell	B3	s	'Sum of Amount'
+s_code	cell	A4	s	'East'
+s_code	cell	B4	n	36.0
+s_code	cell	A5	s	'North'
+s_code	cell	B5	n	30.0
+s_code	cell	A6	s	'South'
+s_code	cell	B6	n	19.0
+s_code	cell	A7	s	'West'
+s_code	cell	B7	n	11.0
+s_code	cell	A8	s	'Grand Total'
+s_code	cell	B8	n	96.0
+s_code	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_code	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_code	field	Code	{}	[('2', {}), ('3', {'h': '1'}), ('10', {}), ('25', {'h': '1'}), (None, {'t': 'default'})]
+s_code	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_code	field	Amount	{}	[]
+s_code	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_code	rowItems	0	{}	[0]
+s_code	rowItems	1	{}	[1]
+s_code	rowItems	2	{}	[2]
+s_code	rowItems	3	{}	[3]
+s_code	rowItems	4	{"t":"grand"}	[0]
+s_code	colItems	0	{}	[]
+s_date	cell	A3	s	'Row Labels'
+s_date	cell	B3	s	'Sum of Amount'
+s_date	cell	A4	s	'East'
+s_date	cell	B4	n	16.0
+s_date	cell	A5	s	'North'
+s_date	cell	B5	n	17.0
+s_date	cell	A6	s	'West'
+s_date	cell	B6	n	11.0
+s_date	cell	A7	s	'Grand Total'
+s_date	cell	B7	n	44.0
+s_date	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_date	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_date	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_date	field	Date	{}	[('2024-01-20T00:00:00', {'h': '1'}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {'h': '1'}), ('2024-11-30T00:00:00', {'h': '1'}), ('2025-02-14T00:00:00', {'h': '1'}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {'h': '1'}), ('2025-12-31T00:00:00', {'h': '1'}), (None, {'t': 'default'})]
+s_date	field	Amount	{}	[]
+s_date	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_date	rowItems	0	{}	[0]
+s_date	rowItems	1	{}	[1]
+s_date	rowItems	2	{}	[3]
+s_date	rowItems	3	{"t":"grand"}	[0]
+s_date	colItems	0	{}	[]
+s_blank	cell	A3	s	'Row Labels'
+s_blank	cell	B3	s	'Sum of Amount'
+s_blank	cell	A4	s	'East'
+s_blank	cell	B4	n	12.0
+s_blank	cell	A5	s	'South'
+s_blank	cell	B5	n	15.0
+s_blank	cell	A6	s	'West'
+s_blank	cell	B6	n	14.0
+s_blank	cell	A7	s	'Grand Total'
+s_blank	cell	B7	n	41.0
+s_blank	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_blank	field	Product	{}	[('Apple', {}), ('banana', {'h': '1'}), ('cherry', {'h': '1'}), ('pear', {'h': '1'}), (None, {}), (None, {'t': 'default'})]
+s_blank	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_blank	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_blank	field	Amount	{}	[]
+s_blank	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_blank	rowItems	0	{}	[0]
+s_blank	rowItems	1	{}	[2]
+s_blank	rowItems	2	{}	[3]
+s_blank	rowItems	3	{"t":"grand"}	[0]
+s_blank	colItems	0	{}	[]
+s_new	cell	A3	s	'Row Labels'
+s_new	cell	B3	s	'Sum of Amount'
+s_new	cell	A4	s	'East'
+s_new	cell	B4	n	48.0
+s_new	cell	A5	s	'West'
+s_new	cell	B5	n	43.0
+s_new	cell	A6	s	'Grand Total'
+s_new	cell	B6	n	91.0
+s_new	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1', 'm': '1'}), ('South', {'h': '1'}), ('West', {}), ('Alpha', {'h': '1'}), (None, {'t': 'default'})]
+s_new	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_new	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_new	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_new	field	Amount	{}	[]
+s_new	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_new	rowItems	0	{}	[0]
+s_new	rowItems	1	{}	[3]
+s_new	rowItems	2	{"t":"grand"}	[0]
+s_new	colItems	0	{}	[]
+s_gone	cell	A3	s	'Row Labels'
+s_gone	cell	B3	s	'Sum of Amount'
+s_gone	cell	A4	s	'East'
+s_gone	cell	B4	n	48.0
+s_gone	cell	A5	s	'Grand Total'
+s_gone	cell	B5	n	48.0
+s_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1', 'm': '1'}), ('South', {'h': '1'}), ('West', {'h': '1'}), ('Alpha', {'h': '1'}), (None, {'t': 'default'})]
+s_gone	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_gone	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_gone	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_gone	field	Amount	{}	[]
+s_gone	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_gone	rowItems	0	{}	[0]
+s_gone	rowItems	1	{"t":"grand"}	[0]
+s_gone	colItems	0	{}	[]
+s_nonaxis_refresh	cell	A3	s	'Row Labels'
+s_nonaxis_refresh	cell	B3	s	'Sum of Amount'
+s_nonaxis_refresh	cell	A4	s	'East'
+s_nonaxis_refresh	cell	B4	n	32.0
+s_nonaxis_refresh	cell	A5	s	'North'
+s_nonaxis_refresh	cell	B5	n	17.0
+s_nonaxis_refresh	cell	A6	s	'West'
+s_nonaxis_refresh	cell	B6	n	25.0
+s_nonaxis_refresh	cell	A7	s	'Grand Total'
+s_nonaxis_refresh	cell	B7	n	74.0
+s_nonaxis_refresh	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_nonaxis_refresh	field	Product	{}	[('Apple', {}), ('banana', {'h': '1', 'm': '1'}), ('cherry', {'h': '1'}), ('kiwi', {'h': '1'}), ('pear', {}), (None, {'h': '1'}), (None, {'t': 'default'})]
+s_nonaxis_refresh	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_nonaxis_refresh	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_nonaxis_refresh	field	Amount	{}	[]
+s_nonaxis_refresh	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_nonaxis_refresh	rowItems	0	{}	[0]
+s_nonaxis_refresh	rowItems	1	{}	[1]
+s_nonaxis_refresh	rowItems	2	{}	[3]
+s_nonaxis_refresh	rowItems	3	{"t":"grand"}	[0]
+s_nonaxis_refresh	colItems	0	{}	[]
+s_all_refresh	cell	A3	s	'Row Labels'
+s_all_refresh	cell	B3	s	'Sum of Amount'
+s_all_refresh	cell	A4	s	'East'
+s_all_refresh	cell	B4	n	48.0
+s_all_refresh	cell	A5	s	'North'
+s_all_refresh	cell	B5	n	30.0
+s_all_refresh	cell	A6	s	'South'
+s_all_refresh	cell	B6	n	34.0
+s_all_refresh	cell	A7	s	'West'
+s_all_refresh	cell	B7	n	43.0
+s_all_refresh	cell	A8	s	'Grand Total'
+s_all_refresh	cell	B8	n	155.0
+s_all_refresh	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_all_refresh	field	Product	{}	[('Apple', {}), ('banana', {'m': '1'}), ('cherry', {}), ('kiwi', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+s_all_refresh	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_all_refresh	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_all_refresh	field	Amount	{}	[]
+s_all_refresh	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_all_refresh	rowItems	0	{}	[0]
+s_all_refresh	rowItems	1	{}	[1]
+s_all_refresh	rowItems	2	{}	[2]
+s_all_refresh	rowItems	3	{}	[3]
+s_all_refresh	rowItems	4	{"t":"grand"}	[0]
+s_all_refresh	colItems	0	{}	[]
+s_desc	cell	A3	s	'Row Labels'
+s_desc	cell	B3	s	'Sum of Amount'
+s_desc	cell	A4	s	'East'
+s_desc	cell	B4	n	16.0
+s_desc	cell	A5	s	'South'
+s_desc	cell	B5	n	19.0
+s_desc	cell	A6	s	'Grand Total'
+s_desc	cell	B6	n	35.0
+s_desc	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+s_desc	field	Product	{}	[('Apple', {'h': '1'}), ('banana', {'h': '1'}), ('cherry', {}), ('pear', {'h': '1'}), (None, {'h': '1'}), (None, {'t': 'default'})]
+s_desc	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+s_desc	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+s_desc	field	Amount	{}	[]
+s_desc	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+s_desc	rowItems	0	{}	[0]
+s_desc	rowItems	1	{}	[2]
+s_desc	rowItems	2	{"t":"grand"}	[0]
+s_desc	colItems	0	{}	[]
+p_two	cell	A1	s	'Product'
+p_two	cell	B1	s	'(Multiple Items)'
+p_two	cell	A3	s	'Row Labels'
+p_two	cell	B3	s	'Sum of Amount'
+p_two	cell	A4	s	'East'
+p_two	cell	B4	n	32.0
+p_two	cell	A5	s	'North'
+p_two	cell	B5	n	17.0
+p_two	cell	A6	s	'West'
+p_two	cell	B6	n	25.0
+p_two	cell	A7	s	'Grand Total'
+p_two	cell	B7	n	74.0
+p_two	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+p_two	field	Product	{"axis":"axisPage"}	[('Apple', {}), ('banana', {'h': '1'}), ('cherry', {'h': '1'}), ('pear', {}), (None, {'h': '1'}), (None, {'t': 'default'})]
+p_two	field	Code	{}	[]
+p_two	field	Date	{}	[]
+p_two	field	Amount	{}	[]
+p_two	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+p_two	rowItems	0	{}	[0]
+p_two	rowItems	1	{}	[1]
+p_two	rowItems	2	{}	[3]
+p_two	rowItems	3	{"t":"grand"}	[0]
+p_two	colItems	0	{}	[]
+t_years	cell	A3	s	'Row Labels'
+t_years	cell	B3	s	'Sum of Amount'
+t_years	cell	A4	s	'East'
+t_years	cell	B4	n	12.0
+t_years	cell	A5	s	'North'
+t_years	cell	B5	n	30.0
+t_years	cell	A6	s	'South'
+t_years	cell	B6	n	34.0
+t_years	cell	A7	s	'West'
+t_years	cell	B7	n	11.0
+t_years	cell	A8	s	'Grand Total'
+t_years	cell	B8	n	87.0
+t_years	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_years	field	Product	{}	[]
+t_years	field	Code	{}	[]
+t_years	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_years	field	Amount	{}	[]
+t_years	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_years	rowItems	0	{}	[0]
+t_years	rowItems	1	{}	[1]
+t_years	rowItems	2	{}	[2]
+t_years	rowItems	3	{}	[3]
+t_years	rowItems	4	{"t":"grand"}	[0]
+t_years	colItems	0	{}	[]
+t_days	cell	A3	s	'Row Labels'
+t_days	cell	B3	s	'Sum of Amount'
+t_days	cell	A4	s	'North'
+t_days	cell	B4	n	30.0
+t_days	cell	A5	s	'West'
+t_days	cell	B5	n	11.0
+t_days	cell	A6	s	'Grand Total'
+t_days	cell	B6	n	41.0
+t_days	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_days	field	Product	{}	[]
+t_days	field	Code	{}	[]
+t_days	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_days	field	Amount	{}	[]
+t_days	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_days	rowItems	0	{}	[1]
+t_days	rowItems	1	{}	[3]
+t_days	rowItems	2	{"t":"grand"}	[0]
+t_days	colItems	0	{}	[]
+t_misaligned	cell	A3	s	'Row Labels'
+t_misaligned	cell	B3	s	'Sum of Amount'
+t_misaligned	cell	A4	s	'North'
+t_misaligned	cell	B4	n	13.0
+t_misaligned	cell	A5	s	'Grand Total'
+t_misaligned	cell	B5	n	13.0
+t_misaligned	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_misaligned	field	Product	{}	[]
+t_misaligned	field	Code	{}	[]
+t_misaligned	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_misaligned	field	Amount	{}	[]
+t_misaligned	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_misaligned	rowItems	0	{}	[1]
+t_misaligned	rowItems	1	{"t":"grand"}	[0]
+t_misaligned	colItems	0	{}	[]
+t_quarters	cell	A3	s	'Row Labels'
+t_quarters	cell	B3	s	'Sum of Amount'
+t_quarters	cell	A4	s	'East'
+t_quarters	cell	B4	n	16.0
+t_quarters	cell	A5	s	'West'
+t_quarters	cell	B5	n	14.0
+t_quarters	cell	A6	s	'Grand Total'
+t_quarters	cell	B6	n	30.0
+t_quarters	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_quarters	field	Product	{}	[]
+t_quarters	field	Code	{}	[]
+t_quarters	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_quarters	field	Amount	{}	[]
+t_quarters	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_quarters	rowItems	0	{}	[0]
+t_quarters	rowItems	1	{}	[3]
+t_quarters	rowItems	2	{"t":"grand"}	[0]
+t_quarters	colItems	0	{}	[]
+t_none	cell	A3	s	'Row Labels'
+t_none	cell	B3	s	'Sum of Amount'
+t_none	cell	A4	s	'Grand Total'
+t_none	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_none	field	Product	{}	[]
+t_none	field	Code	{}	[]
+t_none	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_none	field	Amount	{}	[]
+t_none	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_none	rowItems	0	{"t":"grand"}	[0]
+t_none	colItems	0	{}	[]
+t_unknown	cell	A3	s	'Row Labels'
+t_unknown	cell	B3	s	'Sum of Amount'
+t_unknown	cell	A4	s	'East'
+t_unknown	cell	B4	n	48.0
+t_unknown	cell	A5	s	'North'
+t_unknown	cell	B5	n	30.0
+t_unknown	cell	A6	s	'South'
+t_unknown	cell	B6	n	34.0
+t_unknown	cell	A7	s	'West'
+t_unknown	cell	B7	n	43.0
+t_unknown	cell	A8	s	'Grand Total'
+t_unknown	cell	B8	n	155.0
+t_unknown	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+t_unknown	field	Product	{}	[]
+t_unknown	field	Code	{}	[]
+t_unknown	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_unknown	field	Amount	{}	[]
+t_unknown	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_unknown	rowItems	0	{}	[0]
+t_unknown	rowItems	1	{}	[1]
+t_unknown	rowItems	2	{}	[2]
+t_unknown	rowItems	3	{}	[3]
+t_unknown	rowItems	4	{"t":"grand"}	[0]
+t_unknown	colItems	0	{}	[]
+t_slicer	cell	A3	s	'Row Labels'
+t_slicer	cell	B3	s	'Sum of Amount'
+t_slicer	cell	A4	s	'East'
+t_slicer	cell	B4	n	16.0
+t_slicer	cell	A5	s	'West'
+t_slicer	cell	B5	n	25.0
+t_slicer	cell	A6	s	'Grand Total'
+t_slicer	cell	B6	n	41.0
+t_slicer	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1'}), ('South', {'h': '1'}), ('West', {}), (None, {'t': 'default'})]
+t_slicer	field	Product	{}	[]
+t_slicer	field	Code	{}	[]
+t_slicer	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+t_slicer	field	Amount	{}	[]
+t_slicer	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+t_slicer	rowItems	0	{}	[0]
+t_slicer	rowItems	1	{}	[3]
+t_slicer	rowItems	2	{"t":"grand"}	[0]
+t_slicer	colItems	0	{}	[]
+tt_end	cell	A3	s	'Row Labels'
+tt_end	cell	B3	s	'Sum of Amount'
+tt_end	cell	A4	s	'North'
+tt_end	cell	B4	n	30.0
+tt_end	cell	A5	s	'South'
+tt_end	cell	B5	n	15.0
+tt_end	cell	A6	s	'West'
+tt_end	cell	B6	n	11.0
+tt_end	cell	A7	s	'Grand Total'
+tt_end	cell	B7	n	56.0
+tt_end	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+tt_end	field	Product	{}	[]
+tt_end	field	Code	{}	[]
+tt_end	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T18:30:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T07:15:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+tt_end	field	Amount	{}	[]
+tt_end	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+tt_end	rowItems	0	{}	[1]
+tt_end	rowItems	1	{}	[2]
+tt_end	rowItems	2	{}	[3]
+tt_end	rowItems	3	{"t":"grand"}	[0]
+tt_end	colItems	0	{}	[]
+tt_start	cell	A3	s	'Row Labels'
+tt_start	cell	B3	s	'Sum of Amount'
+tt_start	cell	A4	s	'East'
+tt_start	cell	B4	n	36.0
+tt_start	cell	A5	s	'West'
+tt_start	cell	B5	n	18.0
+tt_start	cell	A6	s	'Grand Total'
+tt_start	cell	B6	n	54.0
+tt_start	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+tt_start	field	Product	{}	[]
+tt_start	field	Code	{}	[]
+tt_start	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T18:30:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T07:15:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+tt_start	field	Amount	{}	[]
+tt_start	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+tt_start	rowItems	0	{}	[0]
+tt_start	rowItems	1	{}	[3]
+tt_start	rowItems	2	{"t":"grand"}	[0]
+tt_start	colItems	0	{}	[]
