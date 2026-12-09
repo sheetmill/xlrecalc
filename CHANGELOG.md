@@ -37,10 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   file's `discretePr` and `groupItems`): each record in its base value's group, a value new to the base appended as a
   group of its own (`GroupResult.discrete` maps the base's new shared items), no group dropped, the base an ordinary
   field, the group field's items kept in place or sorted by the groups' values; a build with such a field raises
-  `UnsupportedError`. Capture `pivot_discrete` (`capture/pivot_discrete_probe.py`, both platforms, identical: three
-  pivot tables built by Excel for Windows, items grouped by hand through each platform's own command, refreshed over
-  new records; thirteen grouped copies changed in file form and refreshed) checks every item, shared item, group,
-  line and sum of its 21 cases (`tests/test_pivot_discrete.py`).
+  `UnsupportedError`. Groups hold logicals, errors and dates as typed values; a base of dates alone drops a vanished
+  date with its own group, and a refresh dropping a grouped date (where Excel removes the grouping) or a group by hand
+  over a field grouped by ranges (which Excel's Group regroups instead) raises `UnsupportedError`. Capture
+  `pivot_discrete` (`capture/pivot_discrete_probe.py`, both platforms, identical: seven pivot tables built by Excel
+  for Windows over texts, numbers, dates alone and every kind of value, items grouped by hand through each platform's
+  own command, refreshed over new records; fifteen grouped copies changed in file form and refreshed) checks every
+  item, shared item, group, line and sum of its 28 cases (`tests/test_pivot_discrete.py`); a renamed group sorted by
+  its caption (two cases) waits for the caption to reach `compute`.
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,

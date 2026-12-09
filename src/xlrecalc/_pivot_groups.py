@@ -151,6 +151,19 @@ def by_hand(
     if any(not 0 <= k < len(items) for k in discrete):
         raise ValueError(f"a group of {grouping.base!r} past its {len(items)} items")
     group_of = {identity(v): k for v, k in zip(old_shared, discrete, strict=True)}
+    kept = {identity(v) for v in new_shared}
+    gone = [k for v, k in group_of.items() if v not in kept]  # a field of dates alone drops them
+    if any(identity(items[k]) not in group_of or group_of[identity(items[k])] != k for k in gone):
+        from xlrecalc._evaluate import UnsupportedError
+
+        raise UnsupportedError(
+            f"a refresh dropping a grouped value of {grouping.base!r}, which removes the grouping"
+        )
+    if gone:  # each value's own group goes with it, the others move up
+        dropped = set(gone)
+        at = [k - len([g for g in gone if g < k]) for k in range(len(items))]
+        items = [v for k, v in enumerate(items) if k not in dropped]
+        group_of = {v: at[k] for v, k in group_of.items() if v in kept}
     for v in new_shared:
         if identity(v) not in group_of:
             group_of[identity(v)] = len(items)

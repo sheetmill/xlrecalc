@@ -8,6 +8,7 @@ flags, the base's shared items, the groups and their mapping, the lines and ever
 from __future__ import annotations
 
 import ast
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -15,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from xlrecalc import ErrorValue, UnsupportedError
 from xlrecalc.pivot import Field, Grouping, Item, Line, compute
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -45,6 +47,15 @@ def test_pivot_discrete_is_the_same_on_both_platforms() -> None:
     assert body(FILES["windows"]) == body(FILES["mac"])
 
 
+def _typed(value: Any) -> Any:
+    """A captured value as ``compute`` takes it: ``e:``/``d:`` texts as an error or a date."""
+    if isinstance(value, str) and value[:2] == "e:":
+        return ErrorValue(value[2:])
+    if isinstance(value, str) and value[:2] == "d:":
+        return dt.datetime.fromisoformat(value[2:])
+    return value
+
+
 class _State:
     """A copy's cache fields, pivot fields, axes, lines and cells, from its rows."""
 
@@ -57,9 +68,13 @@ class _State:
         previous: dict[str, tuple[int, ...]] = {"rowItems": (), "colItems": ()}
         for kind, where, attrs, value in rows:
             if kind == "cache_field":
-                self.cache[where] = (json.loads(attrs), ast.literal_eval(value))
+                attributes = json.loads(attrs)
+                if "groupItems" in attributes:
+                    attributes["groupItems"] = [_typed(v) for v in attributes["groupItems"]]
+                shared = [(_typed(v), f) for v, f in ast.literal_eval(value)]
+                self.cache[where] = (attributes, shared)
             elif kind == "pivot_field":
-                found = [i for i in ast.literal_eval(value) if i[0] is not None]
+                found = [(x, _typed(v), f) for x, v, f in ast.literal_eval(value) if x is not None]
                 self.fields[where] = (json.loads(attrs), found)
             elif kind in ("rowFields", "colFields"):
                 self.axes[kind] = ast.literal_eval(value)
@@ -79,7 +94,10 @@ class _State:
 def _source(records: list[tuple[object, ...]]) -> dict[str, list[Any]]:
     from capture.pivot_discrete_probe import FIELDS
 
-    return {name: [r[k] for r in records] for k, name in enumerate(FIELDS)}
+    def value(v: object) -> object:  # a text starting with # is the error (the probe's build)
+        return ErrorValue(v) if isinstance(v, str) and v.startswith("#") else v
+
+    return {name: [value(r[k]) for r in records] for k, name in enumerate(FIELDS)}
 
 
 def _inputs(state: _State, records: list[tuple[object, ...]]) -> dict[str, Any]:
@@ -133,6 +151,12 @@ def _ours(lines: tuple[Line, ...]) -> list[tuple[str, tuple[int, ...]]]:
     return out
 
 
+_REFUSED = {"d_mid"}
+"""A refresh dropping a grouped date from a field of dates alone: Excel removes the grouping."""
+_CAPTIONS = {"r_rename_asc", "r_rename_desc"}
+"""A renamed group sorts by its caption (``n``), which compute is not told."""
+
+
 def _cases() -> list[tuple[str, str]]:
     from capture.pivot_discrete_probe import CASES, REFRESHES
 
@@ -143,17 +167,24 @@ def _cases() -> list[tuple[str, str]]:
 @pytest.mark.parametrize(("case", "before"), _cases())
 def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_path: Path) -> None:
     """Capture pivot_discrete: compute gives Excel's refresh of a field grouped by hand."""
-    from capture.pivot_discrete_probe import NEXT, NEXT2, REFRESHES, refresh_file, rows
+    from capture.pivot_discrete_probe import next_records, refresh_file, rows
 
+    if case in _CAPTIONS:
+        pytest.skip("a renamed group sorts by its caption, which compute is not told")
     captured = _captured(platform)
     if before == "grouped":
-        state, records = _State(captured[(case, "grouped")]), NEXT
+        state = _State(captured[(case, "grouped")])
     else:
         path = tmp_path / f"{case}.xlsx"
         refresh_file(case, path)
         state = _State([tuple(r.split("\t")[2:]) for r in rows(case, "in", path)])  # type: ignore[misc]
-        records = NEXT2 if ("records", "NEXT2") in REFRESHES[case][1] else NEXT
+    records = next_records(case)
     excel = _State(captured[(case, "refreshed")])
+    if case in _REFUSED:
+        assert "Item2" not in excel.cache  # Excel removed the grouping
+        with pytest.raises(UnsupportedError):
+            compute(**_inputs(state, records))
+        return
     result = compute(**_inputs(state, records))
     for name, (_, found) in excel.fields.items():
         if found:
@@ -180,3 +211,16 @@ def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_
         for c in range(len(excel.lines["colItems"])):
             value = result.values.get((r, c, 0))
             assert value == excel.cells.get((first_row + r, first_column + c)), (r, c)
+
+
+def test_a_group_by_hand_over_ranges_is_refused() -> None:
+    """Excel's Group on a field grouped by ranges regroups the ranges (the Grouping dialog on
+    Windows; the Mac's ``group`` leaves them as they were): it makes no group by hand over them."""
+    source = {"N": [1.0, 12.0, 25.0], "V": [1.0, 2.0, 4.0]}
+    fields = {
+        "N": Field(grouping=Grouping("N", "range", 0.0, 30.0, 10.0)),
+        "N2": Field(grouping=Grouping("N", "discrete", discrete=(0, 0, 1), items=("G", 25.0))),
+    }
+    with pytest.raises(UnsupportedError):
+        compute(source, rows=["N2", "N"], values=[("V", "sum")], fields=fields,
+                shared_items={"N": [1.0, 12.0, 25.0]})  # fmt: skip

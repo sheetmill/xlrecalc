@@ -1481,13 +1481,17 @@ total on the innermost field's subtotals by function, which Excel divides by the
 record has after a refresh gives way to the next item with records, wrapping (xlio's capture
 `pivot_page_formats`).
 
-Capture `pivot_discrete` (21 cases, the same on both platforms) settles groups made by hand
+Capture `pivot_discrete` (28 cases, the same on both platforms) settles groups made by hand
 (`Grouping(by="discrete")`, the file's `discretePr` and `groupItems`). Each record goes to the group
 its base value's shared item has, by item identity; a value new to the base is a group of its own,
 appended; no group is ever dropped, and a group keeps its text when the base's spelling changes. The
 base is an ordinary field (a value gone stays, missing), and the group field orders its items as any
 field does on a refresh, or by its groups' values when sorted. A renamed group keeps its text and
-takes the name as the item's caption, which is the caller's. Excel's placing of a new group (where
+takes the name as the item's caption, which is the caller's, and by which a sorted field orders it
+(not computed: `compute` is not told the caption). Groups hold logicals, errors and dates as typed
+values. A base of dates alone drops a vanished date with its own group; a vanished grouped date
+makes Excel remove the grouping, and `compute` refuses it, as it refuses a group by hand over a
+field grouped by ranges, which Excel's Group regroups instead. Excel's placing of a new group (where
 the first selected item was) belongs to the act of grouping, so `compute` refuses a build with a
 field grouped by hand.
 

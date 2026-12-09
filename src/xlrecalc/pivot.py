@@ -62,19 +62,24 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the source's values anew, first seen first, as the cache holds them; a base field's own items
   (given in ``items``, or on an axis) keep their places while a record still has them, the others
   dropped, new ones after them (xlio's capture ``pivot_group``).
-- **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is
-  in the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a
-  value new to the base field is a group of its own, appended to the groups in the base's new
-  shared items' order. No group is dropped: one no record has now keeps its place, its text and
-  its item, which is not missing and has no line, and a value's group keeps the spelling it had
-  (``apple`` beside a base now spelling it ``Apple``). The base field is an ordinary field, on an
-  axis or not: its shared items and items follow the rules above (a value gone stays, missing).
-  The group field keeps its items' order, new ones appended in the groups' order, hidden where
-  the field hides an item; sorted, it orders its groups by their values as a build orders items
-  (numbers, then texts such as ``Group1``, the blank last). A group renamed in Excel keeps its
-  text in the groups and takes the new name as its item's caption, the caller's. Where Excel puts
-  a group it makes (the first selected item's place in the base's order) is the act of grouping,
-  not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
+- **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
+  the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a value
+  new to the base field is a group of its own, appended to the groups in the base's new shared
+  items' order. No group is dropped: one no record has now keeps its place, its text and its item,
+  which is not missing and has no line, and a value's group keeps the spelling it had (``apple``
+  beside a base now spelling it ``Apple``). The base field is an ordinary field, on an axis or not:
+  its shared items and items follow the rules above (a value gone stays, missing). The group field
+  keeps its items' order, new ones appended in the groups' order, hidden where the field hides an
+  item; sorted, it orders its groups by their values as a build orders items (numbers, then texts
+  such as ``Group1``, the blank last). A group renamed in Excel keeps its text in the groups and
+  takes the new name as its item's caption, the caller's (a sorted field orders it by the caption,
+  which ``compute`` is not told). Groups hold values of any kind, logicals, errors and dates typed.
+  A base of dates alone drops a vanished date, and an ungrouped one's own group and item with it; a
+  vanished date that is grouped makes Excel remove the grouping, which ``compute`` refuses
+  (``UnsupportedError``), as it refuses a group by hand over a field grouped by ranges or periods,
+  which Excel's Group regroups instead. Where Excel puts a group it makes (the first selected item's
+  place in the base's order) is the act of grouping, not a refresh: a build with a field grouped by
+  hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
@@ -473,7 +478,8 @@ def compute(
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
             field on no axis, or to a column field with subtotals beside two data fields or
-            more; a build with a field grouped by hand.
+            more; a build with a field grouped by hand, or a field grouped by hand over one
+            grouped by ranges or periods.
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, ``show_as``, subtotal function or ``values_axis``, a
             ``values_position`` past its axis's fields, a build given ``items`` or
@@ -507,6 +513,9 @@ def compute(
         raise ValueError("a build takes neither items nor shared_items")
     if order == "build" and by_hand:
         raise UnsupportedError("a build of a pivot table with a field grouped by hand")
+    over = sorted(by_hand & (bases | set(groupings)))  # Excel's Group regroups those instead
+    if over:
+        raise UnsupportedError(f"a field grouped by hand over {over[0]!r}, grouped by ranges")
     for each in data:
         if each.function not in _FUNCTIONS | _MORE:
             raise UnsupportedError(f"a pivot's data field summarized by {each.function}")
@@ -533,7 +542,8 @@ def compute(
         if field.grouping is not None and field.grouping.by == "discrete":
             base = field.grouping.base
             old_base = list((shared_items or {}).get(base, ()))
-            _, base_shared, _ = _field(source[base], [], old_base, platform_name, None)
+            drop = _dates_alone(source[base])  # its vanished dates dropped, as any such field's
+            _, base_shared, _ = _field(source[base], [], old_base, platform_name, None, None, drop)
             grouped = _grouping.by_hand(field.grouping, source[base], old_base, base_shared)
             groups[name] = grouped.result
             keys_of = grouped.column
@@ -547,10 +557,8 @@ def compute(
         sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if order == "build" else None
-        present = [v for v in keys_of if v is not None]
-        dates = (
-            grouped is None and bool(present) and all(isinstance(v, dt.datetime) for v in present)
-        )  # a field of dates alone drops the items no record has, as a base field does
+        dates = grouped is None and _dates_alone(keys_of)
+        # a field of dates alone drops the items no record has, as a base field does
         new_items[name], new_shared[name], positions[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates
         )
@@ -569,8 +577,9 @@ def compute(
         if name not in new_items and (items or {}).get(name):
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], _ = _field(
-                source[name], list((items or {})[name]), old_shared, platform_name, None
-            )
+                source[name], list((items or {})[name]), old_shared, platform_name, None, None,
+                _dates_alone(source[name]),
+            )  # fmt: skip
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -819,6 +828,12 @@ def _field(
         keys = [keys[k] for k in ranked]
     where = {key: k for k, key in enumerate(keys)}
     return tuple(out), tuple(shared), [where[identity(v)] for v in column]
+
+
+def _dates_alone(column: Sequence[Value]) -> bool:
+    """Every value of ``column`` that is not blank is a date, and there is one."""
+    present = [v for v in column if v is not None]
+    return bool(present) and all(isinstance(v, dt.datetime) for v in present)
 
 
 def _shows_details(old: list[Item], value: Value) -> bool:
