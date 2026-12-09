@@ -255,11 +255,13 @@ def _shared(xml: str, k: int) -> list[str | None]:
     ]
 
 
-def _calculated(cache: str, table: str, items: list[tuple[str, str, str]]) -> tuple[str, str]:
+def _calculated(
+    cache: str, table: str, items: list[tuple[str, str, str]], fields: Sequence[str] = FIELDS
+) -> tuple[str, str]:
     """``items`` written in Excel's form into the cache definition and the table."""
     areas = []
     for field, name, formula in items:
-        k = FIELDS.index(field)
+        k = fields.index(field)
         a, b = _spans(cache, "cacheField")[k]
         element = cache[a:b]
         m = re.search(
