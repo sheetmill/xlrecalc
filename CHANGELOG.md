@@ -56,9 +56,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pivot_calc` (`capture/pivot_calc_probe.py`, both platforms, identical: 24 cases on five pivot tables built by Excel
   for Windows, calculated fields written in file form and refreshed) checks every line and value
   (`tests/test_pivot_calc.py`).
-- `xlrecalc.pivot.Filter(type, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters, each
+- `xlrecalc.pivot.Filter(kind, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters, each
   leaving out the records it does not keep, on an axis or not; `"date_between"` keeps the records whose date falls on
-  a day from `value1`'s to `value2`'s, both included, whatever the time (a timeline's filter). Other types, and a date
+  a day from `value1`'s to `value2`'s, both included, whatever the time (a timeline's filter). Other kinds, and a date
   filter on a field holding anything but dates, raise `UnsupportedError`.
 - `compute`'s hidden items filter records whatever their field's place: `items` may name a field on no axis (a
   slicer's or a timeline's, with no items yet for a new one), whose items come back sorted, missing ones in their

@@ -272,15 +272,16 @@ class Filter:
 
     ``"date_between"``: the records whose date falls on a day from ``value1``'s to ``value2``'s,
     both included, whatever the time (a timeline's filter, and Date Filters, Between; capture
-    ``pivot_slicer``). Other types raise ``UnsupportedError`` until a capture settles them.
+    ``pivot_slicer``). Other kinds raise ``UnsupportedError`` until a capture settles them.
+    ``value1`` and ``value2`` are the object model's (``PivotFilters.Add2``).
 
     Attributes:
-        type: The filter's kind and test, in Excel's words: ``"date_between"``.
+        kind: The filter's kind and test, in Excel's words: ``"date_between"``.
         value1: The first value it tests against (for ``"date_between"``, the first day).
         value2: The second (the last day).
     """
 
-    type: Literal["date_between"]
+    kind: Literal["date_between"]
     value1: Value = None
     value2: Value = None
 
@@ -943,7 +944,7 @@ def _filtered(
     """Whether each record passes every field's filters (:class:`Filter`).
 
     Raises:
-        UnsupportedError: A filter of another type, or a date filter on a field holding anything
+        UnsupportedError: A filter of another kind, or a date filter on a field holding anything
             but dates.
         ValueError: A filter on a field the source lacks.
     """
@@ -952,8 +953,8 @@ def _filtered(
     kept = [True] * records
     for name, spec in settings.items():
         for rule in spec.filters:
-            if rule.type != "date_between":
-                raise UnsupportedError(f"a pivot's {rule.type!r} filter")
+            if rule.kind != "date_between":
+                raise UnsupportedError(f"a pivot's {rule.kind!r} filter")
             column = source.get(name)
             if column is None:
                 raise ValueError(f"no source column named {name!r}")
