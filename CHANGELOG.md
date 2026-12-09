@@ -94,6 +94,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cases on nine pivot tables built by Excel for Windows, inner and outer fields on rows and columns, subtotals at the
   top, the bottom or off, hidden items, label and Top 10 filters, a vanished item, months and ranges) and two cases of
   `pivot_citem` beside calculated items check it (`tests/test_pivot_show_all.py`).
+- `xlrecalc.pivot.PivotResult.calculated_items`: the calculated items given to `compute`, each formula as Excel stores
+  it (`East + 'West'` as `Region[East]+Region[West]`, `'New York'*2` as `Region['New York']*2`), names quoted where
+  Excel quotes them and spaces kept where it keeps them. A bare name may be any field's item, if one field's alone; a
+  formula Excel does not open raises `UnsupportedError`. Capture `pivot_keys` (`capture/pivot_keys_probe.py`, both
+  platforms, identical: 149 cases on 18 pivot tables built by Excel for Windows: spellings of formulas, positions, items
+  gone from fields of each kind, names of months and days) checks them (`tests/test_pivot_keys.py`).
+- `xlrecalc.pivot.compute(use_custom_lists_when_sorting=True)`: Excel's "Use Custom Lists when sorting" (the file's
+  `customListSort`). A build and a sorted field order names of months and days by the calendar, before other texts;
+  names of two lists together raise `UnsupportedError` (capture `pivot_keys`).
 - Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)` in
   the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
@@ -256,6 +265,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   name sheetpeek now goes by.
 
 ### Fixed
+- `xlrecalc.pivot.compute` kept every item gone from the source as missing; Excel drops a text, logical, error or blank
+  gone from a field that held numbers and no dates. A position in a calculated item's formula (`Region[1]`) counted
+  hidden and missing items, which Excel skips (capture `pivot_keys`, both platforms).
 - `xlrecalc.pivot.compute` ignored a descending sort on a field grouped by ranges or by months; Excel orders ranges by
   their texts in the platform's order of text and reverses the months (capture `pivot_show_all`, both platforms). An
   ascending sort of such a field, other periods sorted and a sorted field showing its `<` or `>` group raise

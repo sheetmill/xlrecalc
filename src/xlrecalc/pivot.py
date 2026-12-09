@@ -21,14 +21,16 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   Windows, refreshed on both platforms).
 - **Item order.** A refresh never sorts: the items kept keep their places, an item no record has now
   stays as missing (in a field holding dates alone it is dropped, from the items and the shared
-  items, as a grouping's base field's are; numbers, logicals and a date among other kinds stay as
-  missing: capture ``pivot_options``), one that returns keeps its place, and new ones are appended
-  in the order the records first show them. The shared items are the records' distinct values in
-  first-seen order, then the ones no record has now, in their old order. An item is shown in its
-  first-seen spelling. A build (``order="build"``) sorts each axis field's items, as an ascending
-  sort does: numbers by value; text by ``sort_key``'s order of text for the platform, case ignored,
-  empty text first; FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there
-  in first-seen order. Its shared items are in first-seen order.
+  items, as a grouping's base field's are; from a field that held numbers and no dates, any item but
+  a number, a text, logical, error or blank, is dropped the same way; every other stays, filtered or
+  hidden or not: captures ``pivot_options`` and ``pivot_keys``), one that returns keeps its place,
+  and new ones are appended in the order the records first show them. The shared items are the
+  records' distinct values in first-seen order, then the ones no record has now, in their old order.
+  An item is shown in its first-seen spelling. A build (``order="build"``) sorts each axis field's
+  items, as an ascending sort does: numbers by value; text by ``sort_key``'s order of text for the
+  platform, case ignored, empty text first, names of months or days before other texts ("Sorted
+  fields"); FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there in
+  first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows
   at the top of its group in compact and outline form, below it when its subtotals are at the
@@ -83,9 +85,8 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   calculated; a total that is an error or empty; by percent or by sum, an item whose total is 0, or
   by percent, a field total of 0 or less; on the Mac, a label comparison that two different symbols
   decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since
-  Excel for Mac compares symbols in an order of its own; a refresh in which a text item vanishes
-  from a field with a filter (Excel drops it there, where it keeps a vanished number as missing);
-  and any filter beside calculated items but ``date_between``.
+  Excel for Mac compares symbols in an order of its own; and any filter beside calculated items but
+  ``date_between``.
 - **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
@@ -143,9 +144,13 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   Where Excel puts a group it makes (the first selected item's place in the base's order) is the act
   of grouping, not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
-  items in their place. An item renamed (``Item.caption``, the file's ``n``) is ordered by its
-  caption, as a text (capture ``pivot_discrete``, both platforms: a group and an item of either
-  field).
+  items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
+  ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
+  build too, unless ``use_custom_lists_when_sorting`` is off (capture ``pivot_keys``, both
+  platforms). Names no one list holds together (``Mon`` beside ``Jan``) Excel leaves in no order of
+  their own: ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field
+  grouped by hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption,
+  as a text (capture ``pivot_discrete``, both platforms: a group and an item of either field).
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
   group the items are ordered by the data field's value there (its value before it is shown as
   another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the
@@ -209,27 +214,38 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the items it names on its own field have records. A cell at a calculated item is its formula over
   the cells at the items it names, the same data field and the other coordinates the same; where two
   calculated items meet, the later one in the list's formula over the earlier one's cells. An item
-  is named ``Field[Item]``, by its name alone on its own field (bare or quoted), or by its position,
-  absolute (``Region[1]``) or from the calculated item's own place (``Region[-1]``), a position off
-  the list giving ``#REF!`` (an item naming no item has one line, its field alone on the axes:
-  ``compute`` refuses it beside others); a hidden item can be named, an item no record has any more
-  counts as 0, an error carries through. Every total, on rows and columns, combines the visible leaf
-  cells below it with the data field's function, calculated items included (so the grand total
-  counts them again), never a formula over totals. Min, product and count_numbers data fields take
-  their own functions: a cell's as any pivot's (a count_numbers cell counting past errors), a total
-  the smallest, the product or the sum of the cells. Two calculated items on different fields meet
-  in the list's order, which Excel's Solve Order dialog rewrites. A calculated field beside them
-  evaluates its formula last, over each field's Sum at the cell: a calculated item's Sum is its
-  formula over the other items' Sums, a total's the Sums of its leaf cells added, calculated items
-  included. A field grouped by hand over a field with calculated items groups a calculated item as
-  any item (one in no group is a group of its own): its records' copies take its group, and a
-  reference to an item reads that item's cell in that item's own group. Excel refuses to refresh
-  beside calculated items an average, stdev or var data field, two data fields over one source
-  field, the field on the page axis and subtotals by function; ``compute`` raises
+  is named ``Field[Item]``, by its name alone (bare or quoted) where one field alone has an item of
+  that name and no field is called so, or by its position among the items shown, hidden and missing
+  ones not counted, absolute (``Region[1]``) or from the calculated item's own place
+  (``Region[-1]``), a position off the list giving ``#REF!``, as does a cell that leads back to
+  itself through another field's item (an item naming none of its own field's has a line, its field
+  alone on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no
+  record has any more counts as 0, an error carries through. Every total, on rows and columns,
+  combines the visible leaf cells below it with the data field's function, calculated items included
+  (so the grand total counts them again), never a formula over totals. Min, product and
+  count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
+  counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
+  items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
+  calculated field beside them evaluates its formula last, over each field's Sum at the cell: a
+  calculated item's Sum is its formula over the other items' Sums, a total's the Sums of its leaf
+  cells added, calculated items included. A field grouped by hand over a field with calculated items
+  groups a calculated item as any item (one in no group is a group of its own): its records' copies
+  take its group, and a reference to an item reads that item's cell in that item's own group. Excel
+  refuses to refresh beside calculated items an average, stdev or var data field, two data fields
+  over one source field, the field on the page axis and subtotals by function; ``compute`` raises
   ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods, a
   build). Values shown as another are computed from these values, a sort by values orders the items
   by them (a calculated item's too), the values field may be on the rows, and a collapsed item's
   line combines the cells it hides.
+- **Calculated items' formulas** (``PivotResult.calculated_items``; capture ``pivot_keys``, both
+  platforms). Excel rewrites a formula as it opens a file, and so does ``compute``: each item as
+  ``Field[Item]``, spelled as the field and the item are, a name quoted (``'New York'``, ``'2024'``,
+  ``'a-b'``, a quote doubled) unless it holds only letters, digits, underscores, points, question
+  marks and backslashes, starts with none of digit, point and question mark, and is not ``TRUE`` or
+  ``FALSE``; a position as a number (``Region[1]``, ``Region[-1]``); functions in capitals, numbers
+  in their shortest form, no leading ``=``. Spaces stay, but those before a comma, and those after
+  an item, where the ones that stood before the item go. A formula Excel does not open, naming
+  nothing, or by a name alone a field or an item of two fields, raises ``UnsupportedError``.
 - **Calculated fields** (``calculated_fields``; capture ``pivot_calc``, both platforms). A value
   cell of a data field over one, its totals included, is the formula evaluated once over the cell's
   own records: each field it names stands for that field's Sum there (numbers only, text, logicals
@@ -255,6 +271,7 @@ the definition. The names of the file's functions, forms and filters are in
 
 from __future__ import annotations
 
+import dataclasses
 import datetime as dt
 import math
 from collections.abc import Mapping, Sequence
@@ -619,6 +636,8 @@ class PivotResult:
         values: ``(row line, column line, data field)`` to its value, ``None`` for an empty cell.
         unverified: The keys of ``values`` whose rule no capture has checked in that shape.
         groups: Each grouped field's groups and bounds.
+        calculated_items: The calculated items given, in their order, each formula as Excel
+            stores it (module docstring, "Calculated items"): what a refresh writes.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -628,6 +647,7 @@ class PivotResult:
     values: Mapping[tuple[int, int, int], Value]
     unverified: frozenset[tuple[int, int, int]] = field(default_factory=frozenset)
     groups: Mapping[str, GroupResult] = field(default_factory=dict)
+    calculated_items: tuple[CalculatedItem, ...] = ()
 
 
 def identity(value: Value) -> tuple[Any, ...]:
@@ -671,6 +691,7 @@ def compute(
     calculated_fields: Mapping[str, str] | None = None,
     calculated_items: Sequence[CalculatedItem] = (),
     now: dt.datetime | None = None,
+    use_custom_lists_when_sorting: bool = True,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -738,13 +759,16 @@ def compute(
         now: The moment of the refresh: the day the relative date filters (``date_today``,
             ``date_this_week`` ...) count from, and ``TODAY`` and ``NOW`` in calculated fields
             and items; ``None``: the system's local time, read once.
+        use_custom_lists_when_sorting: A build and a sorted field order names of months and days
+            by the calendar (Excel's "Use Custom Lists when sorting", ``customListSort``).
 
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
             field on no axis, or to a column field with subtotals beside two data fields or
             more; a build with a field grouped by hand, or a field grouped by hand over one
             grouped by ranges or periods; a filter in a shape no capture settles (module
-            docstring, "Field filters").
+            docstring, "Field filters"); a calculated item's formula Excel does not open; names of
+            two custom lists sorted.
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, ``show_as``, subtotal function or ``values_axis``, a
             ``values_position`` past its axis's fields, a build given ``items`` or
@@ -758,6 +782,7 @@ def compute(
     from xlrecalc._platform import resolve
 
     platform_name, regional = resolve(platform, regional_settings)
+    by_lists = use_custom_lists_when_sorting
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
@@ -805,6 +830,7 @@ def compute(
     new_shared: dict[str, tuple[Value, ...]] = {}
     groups: dict[str, GroupResult] = {}
     positions: dict[str, list[int]] = {}  # per field, each record's item position
+    gone: dict[str, list[int]] = {}  # the old items a refresh drops from a field of numbers
     for name in axes:
         old = list((items or {}).get(name, ()))
         old_shared = list((shared_items or {}).get(name, ()))
@@ -820,6 +846,9 @@ def compute(
             old_base = list((shared_items or {}).get(base, ()))
             drop = _dates_alone(source[base])  # its vanished dates dropped, as any such field's
             _, base_shared, _ = _field(source[base], [], old_base, platform_name, None, None, drop)
+            left = {identity(v) for v in base_shared}
+            if not drop and any(identity(v) not in left for v in old_base):
+                raise UnsupportedError(f"an item dropped from {base!r}, which is grouped by hand")
             grouped = _grouping.by_hand(field.grouping, source[base], old_base, base_shared)
             groups[name] = grouped.result
             keys_of = grouped.column
@@ -834,19 +863,31 @@ def compute(
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if order == "build" else None
         dates = grouped is None and _dates_alone(keys_of)
+        numbers_alone = grouped is None and name not in bases and not dates
         # a field of dates alone drops the items no record has, as a base field does
         by = field.grouping.by if field.grouping is not None else None
         if (grouped is not None and by not in ("discrete", None) and field.sort != "manual"
                 and (field.sort == "ascending" or by not in ("range", "months"))):  # fmt: skip
             raise UnsupportedError(f"{name!r}, grouped by {by}, sorted {field.sort}")
         new_items[name], new_shared[name], positions[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by
-        )
+            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
+            by_lists,
+        )  # fmt: skip
         if grouped is not None and by != "discrete" and field.sort == "descending":
             for j, item in enumerate(new_items[name]):
                 ends = isinstance(item.value, str) and item.value[:1] in "<>"
                 if ends and (j in positions[name] or field.show_items_with_no_data):
                     raise UnsupportedError(f"{name!r} sorted with its group {item.value!r} shown")
+        if numbers_alone:
+            left = {identity(item.value) for item in new_items[name]}
+            everyone = list((items or {}).get(name, ()))
+            dropped = [
+                k for k, item in enumerate(everyone)
+                if item.value not in mine and identity(item.value) not in left
+            ]  # fmt: skip
+            if dropped:
+                gone[name] = dropped
+                placed = [(k - len([j for j in dropped if j < k]), item) for k, item in placed]
         if mine:  # calculated items in their places, their shared items last
             new_items[name], new_shared[name], positions[name] = _with_calculated(
                 new_items[name],
@@ -856,6 +897,7 @@ def compute(
                 placed,
                 sort,
                 platform_name,
+                by_lists,
             )
     for name in groupings:  # a source column grouped by itself: the source's values anew
         if name in source:
@@ -882,7 +924,7 @@ def compute(
         old_shared = list((shared_items or {}).get(name, ()))
         new_items[name], new_shared[name], off_axis[name] = _field(
             source[name], list(given), old_shared, platform_name, "ascending", None,
-            _dates_alone(source[name]),
+            _dates_alone(source[name]), None, by_lists,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
     kept_by, by_values, labeled = _filtered(
@@ -891,10 +933,16 @@ def compute(
         citems=bool(citems), platform=platform_name, today=clock.date(),
         values_before=at if shown_twice and on == "rows" else None,
     )  # fmt: skip
-    for name in axes:  # Excel drops a vanished text under a label filter, keeps a number
-        filtered = [f for f in settings.get(name, _DEFAULT).filters if f.kind != "date_between"]
-        if filtered and any(i.missing and isinstance(i.value, str) for i in new_items[name]):
-            raise UnsupportedError(f"a text item gone from {name!r}, a field with a filter")
+    for name, dropped in gone.items():  # positions given in the old items
+        chosen = page_fields.get(name)
+        if chosen is not None:
+            if chosen in dropped:
+                raise UnsupportedError(f"page field {name!r} showing an item its refresh drops")
+            page_fields[name] = chosen - len([k for k in dropped if k < chosen])
+        pointed = [d.base_field for d in data if isinstance(d.base_item, int)]
+        pointed += [f for spec in settings.values() for f in spec.sort_at or {}]
+        if name in pointed:
+            raise UnsupportedError(f"a position among the items of {name!r}, one of them dropped")
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -908,12 +956,18 @@ def compute(
         )  # fmt: skip
         engine = _citems.Items(
             [(ci.field, ci.name, ci.formula) for ci in citems],
-            {f: [str(i.value) for i in new_items[f]] for f in named if f in new_items},
+            {f: [_name(i.value) for i in new_items[f]] for f in new_items},
             [*source, *named], platform_name, clock,
         )  # fmt: skip
         follows = _follows(groupings, set(named), new_items, new_shared, groups)
         real = _copies(
-            citems, engine, new_items, positions, real, len(rows) + len(columns), follows
+            citems,
+            engine,
+            new_items,
+            positions,
+            real,
+            {fs[0] for fs in (rows, columns) if len(fs) == 1},
+            follows,
         )
 
     def passes(i: int) -> bool:
@@ -1002,7 +1056,12 @@ def compute(
     )  # fmt: skip
     if citems:
         assert cells is not None
-        return _with_items(cells, row_axis, col_axis, new_items, new_shared, groups)
+        return dataclasses.replace(
+            _with_items(cells, row_axis, col_axis, new_items, new_shared, groups),
+            calculated_items=tuple(
+                dataclasses.replace(c, formula=engine.text[(c.field, c.name)]) for c in citems
+            ),
+        )
     has_sum = any(d.function == "sum" or d.field in calculated for d in data)
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
@@ -1156,6 +1215,7 @@ def _with_calculated(
     placed: list[tuple[int, Item]],
     sort: str | None,
     platform: Any,
+    by_lists: bool,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's items with its calculated items in their places (capture ``pivot_citem``).
 
@@ -1173,7 +1233,8 @@ def _with_calculated(
         )  # fmt: skip
         out.insert(min(k, len(out)), made_item)
     if sort is not None:
-        out.sort(key=lambda item: _sort_key(item, platform))
+        names = _calendar(out) if by_lists else None
+        out.sort(key=lambda item: _sort_key(item, platform, names))
         if sort == "descending":
             out.reverse()
     where = {identity(item.value): k for k, item in enumerate(out)}
@@ -1226,6 +1287,11 @@ def _check_citems(
             raise no(f"{name!r} subtotaled by function")
 
 
+def _name(value: Value) -> str:
+    """An item's name in a calculated item's formula."""
+    return _flt.caption(value, None)
+
+
 def _resolve(
     ref: _citems.Ref, field: str, at: int, items: Mapping[str, tuple[Item, ...]]
 ) -> int | None:
@@ -1233,11 +1299,15 @@ def _resolve(
     found = items.get(ref.field, ())
     if ref.name is not None:
         low = ref.name.lower()
-        return next((k for k, i in enumerate(found) if str(i.value).lower() == low), None)
-    k = at + ref.position if ref.relative else ref.position - 1
-    if ref.relative and ref.field != field:
+        return next((k for k, i in enumerate(found) if _name(i.value).lower() == low), None)
+    shown = [k for k, i in enumerate(found) if not (i.missing or i.hidden)]
+    if not ref.relative:  # positions count the items shown (capture pivot_keys)
+        return shown[ref.position - 1] if 1 <= ref.position <= len(shown) else None
+    if ref.field != field:
         return None
-    return k if 0 <= k < len(found) else None
+    ahead = [k for k in shown if k > at] if ref.position > 0 else [k for k in shown if k < at][::-1]
+    n = abs(ref.position)
+    return at if n == 0 else ahead[n - 1] if n <= len(ahead) else None
 
 
 def _follows(
@@ -1276,17 +1346,17 @@ def _copies(
     items: Mapping[str, tuple[Item, ...]],
     positions: dict[str, list[int]],
     real: list[int],
-    axis_fields: int,
+    alone: set[str],
     follows: Mapping[str, tuple[str, dict[int, int]]],
 ) -> list[int]:
     """Records copied for each calculated item, never added up.
 
     So that its lines are laid out where the items it names on its own field have records
-    (capture ``pivot_citem``); an item naming none (a position off the list) has one line, its
-    field alone on the axes.
+    (capture ``pivot_citem``); an item naming none (a position off the list, another field's
+    item) has a line of its own, its field alone on its axis.
 
     Raises:
-        UnsupportedError: An item naming none beside other axis fields (not captured).
+        UnsupportedError: An item naming none beside other fields of its axis (not captured).
     """
     from xlrecalc._evaluate import UnsupportedError
 
@@ -1312,12 +1382,12 @@ def _copies(
 
     for c in citems:
         at, named = places[(c.field, c.name)], plain(c.field, c.name, frozenset({c.name}))
-        if not named and axis_fields > 1:
+        if not named and c.field not in alone:
             raise UnsupportedError(
                 f"calculated item {c.name!r}, naming no item, beside other fields"
             )
-        for i in range(len(real)):
-            if positions[c.field][i] in named or (not named and i == 0):
+        for i in range(len(real)):  # naming none: wherever there are records
+            if positions[c.field][i] in named or (not named and i == real[i]):
                 real.append(real[i])
                 for name, column in positions.items():
                     base, group_of = follows.get(name, ("", {}))
@@ -1359,6 +1429,7 @@ class _Cells:
         self.positions, self.items, self.source, self.pool = positions, items, source, pool
         self.date1904 = date1904
         self.rank = {(c.field, c.name): k for k, c in enumerate(citems)}
+        self.open: set[tuple[DataField, tuple[int, ...], tuple[int, ...]]] = set()
         self.memo: dict[tuple[DataField, tuple[int, ...], tuple[int, ...]], Value] = {}
 
     def tuples(self, fields: Sequence[str], records: Sequence[int]) -> list[tuple[int, ...]]:
@@ -1416,11 +1487,20 @@ class _Cells:
                 for group, (base, group_of) in self.follows.items():
                     if base == ref.field and group in moved and target in group_of:
                         moved[group] = group_of[target]  # the named item's group
-                return self.cell(
-                    spec, tuple(moved[x] for x in self.rows), tuple(moved[x] for x in self.columns)
+                there = (
+                    spec,
+                    tuple(moved[x] for x in self.rows),
+                    tuple(moved[x] for x in self.columns),
                 )
+                if there in self.open:  # back to a cell it is part of (capture pivot_keys)
+                    if ref.field == f:
+                        raise UnsupportedError(f"calculated item {ref.name!r} naming itself")
+                    return ErrorValue.REF
+                return self.cell(*there)
 
+            self.open.add(key)
             got = self.engine.value(f, str(items[f][p].value), bind)
+            self.open.discard(key)
         self.memo[key] = got
         return got
 
@@ -1565,6 +1645,7 @@ def _field(
     grouped: Any = None,
     base: bool = False,
     by: str | None = None,
+    by_lists: bool = True,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
@@ -1596,6 +1677,10 @@ def _field(
             for k, v in enumerate(ordered)
         ]
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
+            if by_lists and _calendar(made) is not None:
+                from xlrecalc._evaluate import UnsupportedError
+
+                raise UnsupportedError("a sorted field grouped by hand, a month's or day's name")
             made.sort(key=lambda item: _sort_key(item, platform))
             if sort == "descending":
                 made.reverse()
@@ -1609,21 +1694,25 @@ def _field(
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())
     seen = set(first)
+    held = {identity(v)[0] for v in old_shared}
+    only = "number" in held and "date" not in held  # as the items below
     for v in () if base else old_shared:
         key = identity(v)
-        if key not in seen:
+        if key not in seen and not (only and key[0] != "number"):
             seen.add(key)
             shared.append(v)
     index = {identity(v): k for k, v in enumerate(shared)}
     keys: list[tuple[Any, ...]] = []
     out = []
-    filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
+    kinds = {identity(item.value)[0] for item in old}
+    # a field of numbers, no date among them, keeps only numbers gone (capture pivot_keys)
+    numeric = "number" in kinds and "date" not in kinds
     for item in old:
         key = identity(item.value)
         if key in keys:
             continue
         present = key in first
-        if base and not present:
+        if (base or (numeric and key[0] != "number")) and not present:
             continue
         keys.append(key)
         out.append(
@@ -1636,12 +1725,14 @@ def _field(
                 item.caption,
             )
         )
+    filtered = any(item.hidden for item in out)  # new items join a filter's hidden ones
     for key, v in first.items():
         if key not in keys:
             keys.append(key)
             out.append(Item(v, False, index[key], filtered))
     if sort is not None:
-        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform))
+        names = _calendar(out) if by_lists else None
+        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
         if sort == "descending":
             ranked.reverse()
         out = [out[k] for k in ranked]
@@ -1837,9 +1928,48 @@ def _dates_alone(column: Sequence[Value]) -> bool:
     return bool(present) and all(isinstance(v, dt.datetime) for v in present)
 
 
-def _sort_key(item: Item, platform: Any) -> tuple[Any, ...]:
-    """Where a sorted field puts an item: by its caption, as a text, when it has one."""
-    return _build_key(item.value if item.caption is None else item.caption, platform)
+_LISTS = tuple(
+    tuple(names.split())
+    for names in (
+        "sun mon tue wed thu fri sat",
+        "sunday monday tuesday wednesday thursday friday saturday",
+        "jan feb mar apr may jun jul aug sep oct nov dec",
+        "january february march april may june july august september october november december",
+    )
+)
+"""Excel's own custom lists."""
+
+
+def _calendar(items: Sequence[Item]) -> tuple[str, ...] | None:
+    """The custom list the items' texts are on, or ``None`` (capture ``pivot_keys``).
+
+    Raises:
+        UnsupportedError: Texts of two lists, which Excel orders by no order of their own.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    shown = [i.value if i.caption is None else i.caption for i in items]
+    texts = {v.lower() for v in shown if isinstance(v, str)}
+    listed = {t for t in texts if any(t in names for names in _LISTS)}
+    if not listed:
+        return None
+    for names in _LISTS:
+        if listed <= set(names):
+            return names
+    raise UnsupportedError("sorted items naming months or days of two custom lists")
+
+
+def _sort_key(item: Item, platform: Any, names: tuple[str, ...] | None = None) -> tuple[Any, ...]:
+    """Where a sorted field puts an item: by its caption, as a text, when it has one.
+
+    A text on the custom list ``names`` comes before the other texts, in the list's order.
+    """
+    value = item.value if item.caption is None else item.caption
+    if names is None or not isinstance(value, str):
+        return _build_key(value, platform)
+    if value.lower() in names:
+        return (_RANK["text"], 0, names.index(value.lower()))
+    return (_RANK["text"], 1, *_build_key(value, platform)[1:])
 
 
 def _caption(old: list[Item], value: Value) -> str | None:

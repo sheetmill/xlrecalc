@@ -1524,8 +1524,8 @@ they were. One `now` serves the relative date filters and the `TODAY` and `NOW` 
 and items, so a refresh reads one clock. Label comparisons use the Windows order of text
 (`COLLATIONS["windows"]`, which the captured symbol order matches) on both platforms, and refuse on
 the Mac what its own comparison of symbols would decide. Where a capture shows Excel's result but
-not its reason (a vanished text dropped under a label filter, a percent over a negative total),
-`compute` refuses the shape rather than fit one case.
+not its reason (a percent over a negative total), `compute` refuses the shape rather than fit one
+case.
 
 "Show items with no data" (`Field.show_items_with_no_data`, capture `pivot_show_all`) adds lines and
 no records: `_axis` lays out, under each parent, the items with records and, for such a field, every
@@ -1546,6 +1546,12 @@ cell by the same three passes (a calculated item's Sum its formula over the othe
 them for a total and applies the field's formula to the result. A field grouped by hand over a field
 with calculated items follows it: a copied record takes the calculated item's group, and a reference
 moving to another item moves the group coordinate to that item's group.
+
+The pass over a calculated item's formula that puts in the generated names also writes the formula
+as Excel stores it (`Items.text`, returned in `PivotResult.calculated_items`; capture `pivot_keys`),
+token by token: names are resolved first and spelled from the field and the item, so a formula with
+a name that resolves to nothing has no text. Excel writes the spaces that stood before an item after
+it; the pass carries them over to the next token.
 
 ## 9. Workbook I/O
 

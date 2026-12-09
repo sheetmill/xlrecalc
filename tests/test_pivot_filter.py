@@ -30,9 +30,6 @@ FILES = {
 # Cases compute refuses (UnsupportedError), on every platform or on the one named.
 REFUSED = {
     "neg2_toppct50": None,  # Top 10 by percent over a negative total: one case
-    # a text item gone from a field with a label filter: Excel drops it (two cases), why not known
-    "r_label_new": None,
-    "r_hidden_new": None,
     # the Mac's order of symbols in a label comparison is not known
     "sym_gt_hash": "mac",
     "sym_lt_under": "mac",
