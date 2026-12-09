@@ -549,3 +549,20 @@ def test_each_value_falls_in_excel_s_group(platform: str, case: str) -> None:
             label = "Grand Total"
         ours.append((label, result.values[(k, 0, 0)]))
     assert ours == lines
+
+
+_PO = {
+    "windows": Path(__file__).with_name("captures") / "windows" / "pivot_options.tsv",
+    "mac": Path(__file__).with_name("captures") / "pivot_options_mac.tsv",
+}
+
+
+def _po_rows(platform: str) -> list[str]:
+    lines = _PO[platform].read_text(encoding="utf-8").splitlines()
+    return [line for line in lines if not line.startswith("#")]
+
+
+def test_pivot_options_is_the_same_on_both_platforms() -> None:
+    """Capture pivot_options: Excel for Windows' and Excel for Mac's refreshes of every case hold
+    the same cells, items, fields and lines."""
+    assert _po_rows("windows") == _po_rows("mac")
