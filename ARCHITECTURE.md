@@ -1510,7 +1510,7 @@ slicer's selection to them and back. A timeline is `Filter("date_between", first
 field (`Field.filters`), whole days, both ends included. A field on no axis given items comes back
 with them sorted, as Excel writes a slicer's or a timeline's field.
 
-Calculated items (`calculated_items`, capture `pivot_citem`: 33 cases, the same on both platforms)
+Calculated items (`calculated_items`, capture `pivot_citem`: 46 cases, the same on both platforms)
 are items whose cells a formula computes from other items' cells, in three passes: plain cells from
 records; a calculated item's cell, its formula over the cells at the items it names (the later
 calculated item's where two meet); then every total from the visible leaf cells, calculated ones

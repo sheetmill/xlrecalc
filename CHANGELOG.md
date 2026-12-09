@@ -70,8 +70,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
   meet; every total combines the visible leaf cells, calculated ones included; hidden items stay referable, an item no
   record has counts as 0, errors carry through. Excel's refusals beside calculated items (average, stdev, var, two data
-  fields over one source field, the field on the page axis) and what no capture settles raise `UnsupportedError`.
-  Capture `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 33 cases written in Excel's own
+  fields over one source field, the field on the page axis) and what no capture settles raise `UnsupportedError`;
+  values shown as another, sorts by values, the values field on the rows and collapsed items are computed beside them.
+  Capture `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 46 cases written in Excel's own
   form on `pivot_calc`'s templates and refreshed, five refused by Excel) checks every line, value and field item
   (`tests/test_pivot_citem.py`); it also shows Excel dropping the items of a field on no axis that no slicer, timeline
   or grouping uses.

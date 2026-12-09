@@ -17,7 +17,8 @@ from typing import Any
 
 import pytest
 
-from tests.test_pivot import _po_ours, _po_split
+from tests.test_pivot import _po_split
+from tests.test_pivot_discrete import _ours as _po_ours
 from xlrecalc import ErrorValue, UnsupportedError
 from xlrecalc.pivot import (
     ALL_ITEMS,
@@ -37,6 +38,7 @@ FILES = {
     "mac": CAPTURES / "pivot_citem_mac.tsv",
 }
 _NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+_ITEMED = {"percent_of", "difference_from", "percent_difference_from"}
 
 
 def _body(path: Path) -> list[str]:
@@ -92,11 +94,12 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
         if xs:
             items[names[k]] = [
                 Item(shared[names[k]][int(i.get("x") or 0)], False, int(i.get("x") or 0),
-                     i.get("h") == "1")
+                     i.get("h") == "1", i.get("sd") != "0")
                 for i in xs
             ]  # fmt: skip
         if pf.get("sortType"):
-            fields[names[k]] = Field(sort=pf.get("sortType"))  # type: ignore[arg-type]
+            by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
+            fields[names[k]] = Field(sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]
 
     def axis(tag: str) -> list[str]:
         xs = [int(f.get("x") or 0) for f in table.iterfind(f"m:{tag}/m:field", _NS)]
@@ -106,20 +109,23 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
         names[int(p.get("fld") or 0)]: (None if p.get("item") is None else int(p.get("item") or 0))
         for p in table.iterfind("m:pageFields/m:pageField", _NS)
     }
-    data = [
-        DataField(
-            names[int(d.get("fld") or 0)],
-            FILE_DATA_FUNCTIONS[d.get("subtotal") or "sum"],
-            FILE_SHOW_AS[d.get("showDataAs") or "normal"],  # type: ignore[arg-type]
-        )
-        for d in table.iterfind("m:dataFields/m:dataField", _NS)
-    ]
+    data = []
+    for d in table.iterfind("m:dataFields/m:dataField", _NS):
+        x14 = d.find(".//{http://schemas.microsoft.com/office/spreadsheetml/2009/9/main}dataField")
+        form = FILE_SHOW_AS[
+            (x14.get("pivotShowAs") if x14 is not None else None) or d.get("showDataAs") or "normal"
+        ]
+        base = names[int(d.get("baseField") or 0)] if form != "no_calculation" else None
+        item = int(d.get("baseItem") or 0) if form in _ITEMED else None
+        function = FILE_DATA_FUNCTIONS[d.get("subtotal") or "sum"]
+        data.append(DataField(names[int(d.get("fld") or 0)], function, form, base, item))  # type: ignore[arg-type]
     src = {name: [_value(v) for v in column] for name, column in source(case).items()}
+    on = "rows" if table.get("dataOnRows") == "1" else "columns"
     result = compute(
         src, rows=axis("rowFields"), columns=axis("colFields"), values=data, items=items,
-        shared_items=shared, fields=fields, pages=pages, calculated_items=citems,
+        shared_items=shared, fields=fields, pages=pages, calculated_items=citems, values_axis=on,
     )  # fmt: skip
-    return result, len(data), axis("colFields")
+    return result, len(data), axis("colFields") if on == "columns" else ["rows", *axis("rowFields")]
 
 
 def _excel(case: str, platform: str) -> tuple[dict[str, list[Any]], dict[tuple[int, int], object],
@@ -175,9 +181,11 @@ def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
         return
     result, n, columns_of = _compute(case, tmp_path)
     lines, cells, fields = _excel(case, platform)
-    at = len(columns_of) if n > 1 else None  # Σ Values last on the columns
-    rows = _po_split(lines["rowItems"], None)
-    columns = _po_split(lines["colItems"], at)
+    on_rows = columns_of[:1] == ["rows"]
+    at = len(columns_of) - 1 if on_rows else len(columns_of) if n > 1 else None  # Σ Values last
+    rows = _po_split(lines["rowItems"], at if on_rows else None)
+    columns = _po_split(lines["colItems"], None if on_rows else at)
+    columns_of = [] if on_rows else columns_of
     ours = {"rows": _po_ours(result.row_lines), "columns": _po_ours(result.column_lines)}
     assert ours["rows"] == list(dict.fromkeys((k, m) for k, m, _ in rows))
     if columns_of:
@@ -188,6 +196,9 @@ def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
         r = ours["rows"].index((kind, m))
         for x, (ckind, cm, d) in enumerate(columns):
             c = ours["columns"].index((ckind, cm)) if columns_of else 0
+            d = rows[y][2] if on_rows else d
+            if d < 0:  # a label line above the values field's lines
+                continue
             value = result.values[(r, c, d)]
             got = str(value) if isinstance(value, ErrorValue) else value
             assert got == cells.get((first_row + y, first_column + x)), (y, x, r, c, d)
