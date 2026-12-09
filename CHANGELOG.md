@@ -65,6 +65,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   place. Capture `pivot_slicer` (`capture/pivot_slicer_probe.py`, both platforms, identical: 21 cases on four pivot
   tables built by Excel for Windows with slicers added by Excel, selections, a timeline and records changed in file
   form) checks every line, value and field item (`tests/test_pivot_slicer.py`).
+- Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)`
+  in the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
+  items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
+  meet; every total combines the visible leaf cells, calculated ones included; hidden items stay referable, an item no
+  record has counts as 0, errors carry through. Excel's refusals beside calculated items (average, stdev, var, two data
+  fields over one source field, the field on the page axis) and what no capture settles raise `UnsupportedError`.
+  Capture `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 33 cases written in Excel's own
+  form on `pivot_calc`'s templates and refreshed, five refused by Excel) checks every line, value and field item
+  (`tests/test_pivot_citem.py`); it also shows Excel dropping the items of a field on no axis that no slicer, timeline
+  or grouping uses.
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,

@@ -1510,6 +1510,15 @@ slicer's selection to them and back. A timeline is `Filter("date_between", first
 field (`Field.filters`), whole days, both ends included. A field on no axis given items comes back
 with them sorted, as Excel writes a slicer's or a timeline's field.
 
+Calculated items (`calculated_items`, capture `pivot_citem`: 33 cases, the same on both platforms)
+are items whose cells a formula computes from other items' cells, in three passes: plain cells from
+records; a calculated item's cell, its formula over the cells at the items it names (the later
+calculated item's where two meet); then every total from the visible leaf cells, calculated ones
+included. `xlrecalc._pivot_citems` finds the references (`Field[Item]`, a bare or quoted name, a
+position) and puts generated names in their place for the engine's parser, so the `Field[Item]` form
+never reaches a cell formula. A calculated item's lines come from copies of the records of the items
+it names on its own field, laid out by `_axis` like any others and never added up.
+
 ## 9. Workbook I/O
 
 ### 9.1 Reader
