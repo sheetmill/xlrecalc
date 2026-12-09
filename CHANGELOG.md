@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `xlrecalc.pivot.compute(..., fields=, pages=, row_grand_totals=True, column_grand_totals=True, regional_settings=)`
+- `xlrecalc.pivot.compute(..., fields=, pages=, grand_totals_for_rows=True, grand_totals_for_columns=True, regional_settings=)`
   and `xlrecalc.pivot.Field(subtotals=True, subtotal_top=True, form="compact", sort="manual", grouping=None)`:
   subtotals at the bottom or off, grand totals off, outline and tabular form, fields sorted ascending or descending,
   page fields showing all items or one, hidden items (`Item.hidden`; a refresh hides a filtered field's new items),
@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   parent's line without them is `item`; column lines leave the values field out. Checked against xlio's pivot
   captures, every case on both platforms (70 cases of `tests/captures/xlio_pivot_lines.json`, written by
   `tools/pivot_lines_fixture.py`).
+- `compute`'s grand-total flags are named as Excel's UI and object model name them: `grand_totals_for_rows` is the Grand
+  Total column at the right, which totals each row ("On for Rows Only", "Show grand totals for rows",
+  `PivotTable.RowGrand`, the file's `colGrandTotals`), `grand_totals_for_columns` the Grand Total row at the bottom (the
+  file's `rowGrandTotals`); the file format, and xlio after it, name them the other way round. Capture
+  `pivot_grand_totals` (`capture/pivot_grand_totals_probe.py`: Excel for Windows' Grand Totals menu choices and
+  PivotTable Options check boxes by real key presses, and `RowGrand` and `ColumnGrand`; Excel for Mac's `row grand` and
+  `column grand`) shows each one's meaning (`tests/test_pivot_grand_totals.py`).
 - `xlrecalc.pivot.Grouping(base, by, start=None, end=None, interval=None, discrete=(), items=())` (a field's
   `Field.grouping`) and `PivotResult.groups` (`GroupResult(items, start, end, discrete=())`): fields grouped by ranges
   of numbers or by periods of dates (seconds to years, days in steps): bounds (automatic: the smallest value, the

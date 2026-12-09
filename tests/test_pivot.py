@@ -332,8 +332,8 @@ def test_lines_as_xlio_s_captures_show_excel_refreshing(case: dict) -> None:
         fields={n: _field_of(f) for n, f in g["fields"].items()},
         platform=case["platform"],
         pages=g["pages"],
-        row_grand_totals=g["row_grand_totals"],
-        column_grand_totals=g["column_grand_totals"],
+        grand_totals_for_columns=g["row_grand_totals"],  # xlio's names are the file's
+        grand_totals_for_rows=g["column_grand_totals"],
     )
     for name, items in excel["items"].items():
         assert [(i.value, i.missing, i.hidden, i.show_details) for i in result.items[name]] == [

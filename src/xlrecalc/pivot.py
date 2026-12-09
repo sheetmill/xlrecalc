@@ -35,7 +35,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   bottom or the form is tabular; in the columns after its group. A row parent whose totals are
   not at the top has a line of its own all the same, of kind ``item`` with empty cells (none in
   tabular form); with its subtotals off a column parent has no line. A grand total last, unless
-  turned off (row grand totals on a row axis, column grand totals on a column axis with fields).
+  turned off: the row lines' by ``grand_totals_for_columns`` (the Grand Total row at the bottom),
+  the column lines', where there are column fields, by ``grand_totals_for_rows`` (the Grand Total
+  column at the right).
   Column lines leave the values field out: ``values`` holds each data field's.
 - **Filters.** A hidden item's records, and those of a page field's items but the one chosen, are
   left out of every line and total, whether its field is on an axis or not (a slicer is a manual
@@ -639,8 +641,8 @@ def compute(
     platform: str | xlformat.Platform | None = None,
     fields: Mapping[str, Field] | None = None,
     pages: Mapping[str, int | None] | None = None,
-    row_grand_totals: bool = True,
-    column_grand_totals: bool = True,
+    grand_totals_for_rows: bool = True,
+    grand_totals_for_columns: bool = True,
     regional_settings: xlformat.RegionalSettings | None = None,
     values_axis: Literal["rows", "columns"] = "columns",
     values_position: int | None = None,
@@ -649,6 +651,22 @@ def compute(
     now: dt.datetime | None = None,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
+
+    The grand totals' flags are named as Excel's UI and object model name them (capture
+    ``pivot_grand_totals``: PivotTable Design > Grand Totals, the PivotTable Options dialog,
+    ``RowGrand`` and ``ColumnGrand``, both platforms): grand totals *for rows* are the column at
+    the right that totals each row. The file format, and libraries that follow it (xlio among
+    them), name the same settings the other way round: its ``rowGrandTotals`` is the row at the
+    bottom, here ``grand_totals_for_columns``. Excel's four Grand Totals choices:
+
+    ================================  =========================  ============================
+    PivotTable Design > Grand Totals  ``grand_totals_for_rows``  ``grand_totals_for_columns``
+    ================================  =========================  ============================
+    Off for Rows and Columns          ``False``                  ``False``
+    On for Rows and Columns           ``True``                   ``True``
+    On for Rows Only                  ``True``                   ``False``
+    On for Columns Only               ``False``                  ``True``
+    ================================  =========================  ============================
 
     Args:
         source: The source range's columns by field name (its header), each the same length:
@@ -676,9 +694,13 @@ def compute(
         pages: The page fields, each to the position of the item it shows in its ``items``,
             or ``None`` for all of them. A page field has items and shared items as an axis
             field does.
-        row_grand_totals: The rows end with a grand total (``rowGrandTotals``).
-        column_grand_totals: The columns end with a grand total (``colGrandTotals``), where
-            there are column fields.
+        grand_totals_for_rows: The Grand Total column at the right, which totals each row
+            across: the column lines end with a grand total, where there are column fields
+            (Excel's "On for Rows Only", "Show grand totals for rows", ``PivotTable.RowGrand``;
+            the file's ``colGrandTotals``).
+        grand_totals_for_columns: The Grand Total row at the bottom, which totals each column:
+            the row lines end with a grand total (Excel's "On for Columns Only", "Show grand
+            totals for columns", ``PivotTable.ColumnGrand``; the file's ``rowGrandTotals``).
         regional_settings: The settings whose short date a date group's text shows (``<``,
             ``>``, day steps); ``None`` for the platform's en-US preset.
         values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
@@ -926,12 +948,12 @@ def compute(
         return shown_twice and on == axis and at == len(fields)
 
     row_axis = _axis(
-        rows, settings, positions, new_items, keep, rows=True, grand=row_grand_totals,
+        rows, settings, positions, new_items, keep, rows=True, grand=grand_totals_for_columns,
         arrange=arrange, inner=not last("rows", rows),
         below=at if shown_twice and on == "rows" else 0,
     )  # fmt: skip
     col_axis = _axis(
-        columns, settings, positions, new_items, keep, rows=False, grand=column_grand_totals,
+        columns, settings, positions, new_items, keep, rows=False, grand=grand_totals_for_rows,
         arrange=arrange, inner=not last("columns", columns),
     )  # fmt: skip
     if citems:
