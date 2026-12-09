@@ -1,0 +1,509 @@
+# suite: pivot_grand_totals
+# generator: capture/pivot_grand_totals_probe.py
+# method: the job beside this file (pivot_grand_totals.job.json) opens the template for each case,
+#   changes its grand totals by keys or the object model and saves a copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_points": [
+#        -5.0,
+#        -6.0,
+#        1932.0,
+#        1056.0
+#       ],
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "d_cols.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "d_rows.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "o_col.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "o_row.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "r_cols.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "r_off.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "r_on.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     },
+#     "r_rows.xlsx": {
+#      "bytes": 11118,
+#      "sha256": "7115a439615893beaad52bd7addfb5de2d50bef742976182f42d1154bcbcbe82"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261209-133120-pivot-grand-totals",
+#    "manifest_sha256": "14e591b9b079e1d5826b906e4849ccbfa0b1194ac677bcbd88c4e11a6e5b7db2",
+#    "runner_version": "0.1.103"
+#   }
+# columns: case, kind, where, attributes or type, value (Python repr)
+r_off	grand		{"colGrandTotals": "0", "rowGrandTotals": "0"}	
+r_off	cell	A3	s	'Sum of Qty'
+r_off	cell	B3	s	'Column Labels'
+r_off	cell	A4	s	'Row Labels'
+r_off	cell	B4	s	'A'
+r_off	cell	C4	s	'B'
+r_off	cell	A5	s	'East'
+r_off	cell	B5	n	16.0
+r_off	cell	C5	n	8.0
+r_off	cell	A6	s	'North'
+r_off	cell	B6	n	18.0
+r_off	cell	C6	n	20.0
+r_off	cell	A7	s	'West'
+r_off	cell	B7	n	16.0
+r_off	cell	C7	n	14.0
+r_on	grand		{}	
+r_on	cell	A3	s	'Sum of Qty'
+r_on	cell	B3	s	'Column Labels'
+r_on	cell	A4	s	'Row Labels'
+r_on	cell	B4	s	'A'
+r_on	cell	C4	s	'B'
+r_on	cell	D4	s	'Grand Total'
+r_on	cell	A5	s	'East'
+r_on	cell	B5	n	16.0
+r_on	cell	C5	n	8.0
+r_on	cell	D5	n	24.0
+r_on	cell	A6	s	'North'
+r_on	cell	B6	n	18.0
+r_on	cell	C6	n	20.0
+r_on	cell	D6	n	38.0
+r_on	cell	A7	s	'West'
+r_on	cell	B7	n	16.0
+r_on	cell	C7	n	14.0
+r_on	cell	D7	n	30.0
+r_on	cell	A8	s	'Grand Total'
+r_on	cell	B8	n	50.0
+r_on	cell	C8	n	42.0
+r_on	cell	D8	n	92.0
+r_rows	grand		{"rowGrandTotals": "0"}	
+r_rows	cell	A3	s	'Sum of Qty'
+r_rows	cell	B3	s	'Column Labels'
+r_rows	cell	A4	s	'Row Labels'
+r_rows	cell	B4	s	'A'
+r_rows	cell	C4	s	'B'
+r_rows	cell	D4	s	'Grand Total'
+r_rows	cell	A5	s	'East'
+r_rows	cell	B5	n	16.0
+r_rows	cell	C5	n	8.0
+r_rows	cell	D5	n	24.0
+r_rows	cell	A6	s	'North'
+r_rows	cell	B6	n	18.0
+r_rows	cell	C6	n	20.0
+r_rows	cell	D6	n	38.0
+r_rows	cell	A7	s	'West'
+r_rows	cell	B7	n	16.0
+r_rows	cell	C7	n	14.0
+r_rows	cell	D7	n	30.0
+r_cols	grand		{"colGrandTotals": "0"}	
+r_cols	cell	A3	s	'Sum of Qty'
+r_cols	cell	B3	s	'Column Labels'
+r_cols	cell	A4	s	'Row Labels'
+r_cols	cell	B4	s	'A'
+r_cols	cell	C4	s	'B'
+r_cols	cell	A5	s	'East'
+r_cols	cell	B5	n	16.0
+r_cols	cell	C5	n	8.0
+r_cols	cell	A6	s	'North'
+r_cols	cell	B6	n	18.0
+r_cols	cell	C6	n	20.0
+r_cols	cell	A7	s	'West'
+r_cols	cell	B7	n	16.0
+r_cols	cell	C7	n	14.0
+r_cols	cell	A8	s	'Grand Total'
+r_cols	cell	B8	n	50.0
+r_cols	cell	C8	n	42.0
+d_rows	grand		{"colGrandTotals": "0"}	
+d_rows	cell	A3	s	'Sum of Qty'
+d_rows	cell	B3	s	'Column Labels'
+d_rows	cell	A4	s	'Row Labels'
+d_rows	cell	B4	s	'A'
+d_rows	cell	C4	s	'B'
+d_rows	cell	A5	s	'East'
+d_rows	cell	B5	n	16.0
+d_rows	cell	C5	n	8.0
+d_rows	cell	A6	s	'North'
+d_rows	cell	B6	n	18.0
+d_rows	cell	C6	n	20.0
+d_rows	cell	A7	s	'West'
+d_rows	cell	B7	n	16.0
+d_rows	cell	C7	n	14.0
+d_rows	cell	A8	s	'Grand Total'
+d_rows	cell	B8	n	50.0
+d_rows	cell	C8	n	42.0
+d_cols	grand		{"rowGrandTotals": "0"}	
+d_cols	cell	A3	s	'Sum of Qty'
+d_cols	cell	B3	s	'Column Labels'
+d_cols	cell	A4	s	'Row Labels'
+d_cols	cell	B4	s	'A'
+d_cols	cell	C4	s	'B'
+d_cols	cell	D4	s	'Grand Total'
+d_cols	cell	A5	s	'East'
+d_cols	cell	B5	n	16.0
+d_cols	cell	C5	n	8.0
+d_cols	cell	D5	n	24.0
+d_cols	cell	A6	s	'North'
+d_cols	cell	B6	n	18.0
+d_cols	cell	C6	n	20.0
+d_cols	cell	D6	n	38.0
+d_cols	cell	A7	s	'West'
+d_cols	cell	B7	n	16.0
+d_cols	cell	C7	n	14.0
+d_cols	cell	D7	n	30.0
+o_row	grand		{"colGrandTotals": "0"}	
+o_row	cell	A3	s	'Sum of Qty'
+o_row	cell	B3	s	'Column Labels'
+o_row	cell	A4	s	'Row Labels'
+o_row	cell	B4	s	'A'
+o_row	cell	C4	s	'B'
+o_row	cell	A5	s	'East'
+o_row	cell	B5	n	16.0
+o_row	cell	C5	n	8.0
+o_row	cell	A6	s	'North'
+o_row	cell	B6	n	18.0
+o_row	cell	C6	n	20.0
+o_row	cell	A7	s	'West'
+o_row	cell	B7	n	16.0
+o_row	cell	C7	n	14.0
+o_row	cell	A8	s	'Grand Total'
+o_row	cell	B8	n	50.0
+o_row	cell	C8	n	42.0
+o_col	grand		{"rowGrandTotals": "0"}	
+o_col	cell	A3	s	'Sum of Qty'
+o_col	cell	B3	s	'Column Labels'
+o_col	cell	A4	s	'Row Labels'
+o_col	cell	B4	s	'A'
+o_col	cell	C4	s	'B'
+o_col	cell	D4	s	'Grand Total'
+o_col	cell	A5	s	'East'
+o_col	cell	B5	n	16.0
+o_col	cell	C5	n	8.0
+o_col	cell	D5	n	24.0
+o_col	cell	A6	s	'North'
+o_col	cell	B6	n	18.0
+o_col	cell	C6	n	20.0
+o_col	cell	D6	n	38.0
+o_col	cell	A7	s	'West'
+o_col	cell	B7	n	16.0
+o_col	cell	C7	n	14.0
+o_col	cell	D7	n	30.0

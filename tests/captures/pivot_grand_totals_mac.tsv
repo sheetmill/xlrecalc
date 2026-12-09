@@ -1,0 +1,44 @@
+# suite: pivot_grand_totals
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-09
+# generator: capture/pivot_grand_totals_probe.py (mac), capture/pivot_grand_set.applescript
+# method: the template opened, its pivot table's row grand or column grand set false
+# columns: case, kind, where, attributes or type, value (Python repr)
+m_row	grand		{"colGrandTotals": "0"}	
+m_row	cell	A3	s	'Sum of Qty'
+m_row	cell	B3	s	'Column Labels'
+m_row	cell	A4	s	'Row Labels'
+m_row	cell	B4	s	'A'
+m_row	cell	C4	s	'B'
+m_row	cell	A5	s	'East'
+m_row	cell	B5	n	16.0
+m_row	cell	C5	n	8.0
+m_row	cell	A6	s	'North'
+m_row	cell	B6	n	18.0
+m_row	cell	C6	n	20.0
+m_row	cell	A7	s	'West'
+m_row	cell	B7	n	16.0
+m_row	cell	C7	n	14.0
+m_row	cell	A8	s	'Grand Total'
+m_row	cell	B8	n	50.0
+m_row	cell	C8	n	42.0
+m_col	grand		{"rowGrandTotals": "0"}	
+m_col	cell	A3	s	'Sum of Qty'
+m_col	cell	B3	s	'Column Labels'
+m_col	cell	A4	s	'Row Labels'
+m_col	cell	B4	s	'A'
+m_col	cell	C4	s	'B'
+m_col	cell	D4	s	'Grand Total'
+m_col	cell	A5	s	'East'
+m_col	cell	B5	n	16.0
+m_col	cell	C5	n	8.0
+m_col	cell	D5	n	24.0
+m_col	cell	A6	s	'North'
+m_col	cell	B6	n	18.0
+m_col	cell	C6	n	20.0
+m_col	cell	D6	n	38.0
+m_col	cell	A7	s	'West'
+m_col	cell	B7	n	16.0
+m_col	cell	C7	n	14.0
+m_col	cell	D7	n	30.0

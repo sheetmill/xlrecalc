@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261209-133120-pivot-grand-totals",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_grand_totals: grand totals by menu, dialog, object model",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "r_off.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            {
+              "wait": 1
+            },
+            "JY",
+            {
+              "wait": 2
+            },
+            "G",
+            {
+              "wait": 2
+            },
+            "F",
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_1"
+        },
+        {
+          "op": "save_as",
+          "name": "r_off.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_on.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "row_grand": false,
+              "column_grand": false
+            }
+          ],
+          "id": "pivot_settings_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            {
+              "wait": 1
+            },
+            "JY",
+            {
+              "wait": 2
+            },
+            "G",
+            {
+              "wait": 2
+            },
+            "N",
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_2"
+        },
+        {
+          "op": "save_as",
+          "name": "r_on.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            {
+              "wait": 1
+            },
+            "JY",
+            {
+              "wait": 2
+            },
+            "G",
+            {
+              "wait": 2
+            },
+            "R",
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_1"
+        },
+        {
+          "op": "save_as",
+          "name": "r_rows.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "alt"
+            },
+            {
+              "wait": 1
+            },
+            "JY",
+            {
+              "wait": 2
+            },
+            "G",
+            {
+              "wait": 2
+            },
+            "C",
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_1"
+        },
+        {
+          "op": "save_as",
+          "name": "r_cols.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 2
+            },
+            "O",
+            {
+              "wait": 3
+            },
+            {
+              "chord": [
+                "ctrl",
+                "tab"
+              ]
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "tab"
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "space"
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_1"
+        },
+        {
+          "op": "save_as",
+          "name": "d_rows.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 2
+            },
+            "O",
+            {
+              "wait": 3
+            },
+            {
+              "chord": [
+                "ctrl",
+                "tab"
+              ]
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "tab"
+            },
+            {
+              "key": "tab"
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "space"
+            },
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            }
+          ],
+          "id": "press_keys_1"
+        },
+        {
+          "op": "save_as",
+          "name": "d_cols.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "o_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "row_grand": false
+            }
+          ],
+          "id": "pivot_settings_1"
+        },
+        {
+          "op": "save_as",
+          "name": "o_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "o_col.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "column_grand": false
+            }
+          ],
+          "id": "pivot_settings_1"
+        },
+        {
+          "op": "save_as",
+          "name": "o_col.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}
