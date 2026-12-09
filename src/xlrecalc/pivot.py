@@ -146,11 +146,11 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
   ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
-  build too, unless ``use_custom_lists_when_sorting`` is off (capture ``pivot_keys``, both
-  platforms). Names no one list holds together (``Mon`` beside ``Jan``) Excel leaves in no order of
-  their own: ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field
-  grouped by hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption,
-  as a text (capture ``pivot_discrete``, both platforms: a group and an item of either field).
+  build too, unless ``sort_using_custom_lists`` is off (capture ``pivot_keys``, both platforms).
+  Names no one list holds together (``Mon`` beside ``Jan``) Excel leaves in no order of their own:
+  ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field grouped by
+  hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption, as a text
+  (capture ``pivot_discrete``, both platforms: a group and an item of either field).
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
   group the items are ordered by the data field's value there (its value before it is shown as
   another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the
@@ -691,7 +691,7 @@ def compute(
     calculated_fields: Mapping[str, str] | None = None,
     calculated_items: Sequence[CalculatedItem] = (),
     now: dt.datetime | None = None,
-    use_custom_lists_when_sorting: bool = True,
+    sort_using_custom_lists: bool = True,
 ) -> PivotResult:
     """A refresh or a build of a core-subset pivot table (module docstring).
 
@@ -759,8 +759,9 @@ def compute(
         now: The moment of the refresh: the day the relative date filters (``date_today``,
             ``date_this_week`` ...) count from, and ``TODAY`` and ``NOW`` in calculated fields
             and items; ``None``: the system's local time, read once.
-        use_custom_lists_when_sorting: A build and a sorted field order names of months and days
-            by the calendar (Excel's "Use Custom Lists when sorting", ``customListSort``).
+        sort_using_custom_lists: A build and a sorted field order names of months and days by
+            Excel's custom lists (``PivotTable.SortUsingCustomLists``, "Use Custom Lists when
+            sorting" in the PivotTable Options dialog, the file's ``customListSort``).
 
     Raises:
         UnsupportedError: A function other than those above; a value shown relative to a base
@@ -782,7 +783,7 @@ def compute(
     from xlrecalc._platform import resolve
 
     platform_name, regional = resolve(platform, regional_settings)
-    by_lists = use_custom_lists_when_sorting
+    by_lists = sort_using_custom_lists
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}

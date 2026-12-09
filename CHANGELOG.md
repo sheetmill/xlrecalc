@@ -100,9 +100,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   formula Excel does not open raises `UnsupportedError`. Capture `pivot_keys` (`capture/pivot_keys_probe.py`, both
   platforms, identical: 149 cases on 18 pivot tables built by Excel for Windows: spellings of formulas, positions, items
   gone from fields of each kind, names of months and days) checks them (`tests/test_pivot_keys.py`).
-- `xlrecalc.pivot.compute(use_custom_lists_when_sorting=True)`: Excel's "Use Custom Lists when sorting" (the file's
-  `customListSort`). A build and a sorted field order names of months and days by the calendar, before other texts;
-  names of two lists together raise `UnsupportedError` (capture `pivot_keys`).
+- `xlrecalc.pivot.compute(sort_using_custom_lists=True)`: Excel's "Use Custom Lists when sorting"
+  (`PivotTable.SortUsingCustomLists`, the file's `customListSort`). A build and a sorted field order names of months and
+  days by the calendar, before other texts; names of two lists together raise `UnsupportedError` (capture `pivot_keys`).
 - Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)` in
   the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
   items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two

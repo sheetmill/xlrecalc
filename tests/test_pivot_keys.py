@@ -99,7 +99,7 @@ def _pivot(path: Path) -> dict[str, Any]:
     return {
         "rows": axis("rowFields"), "columns": axis("colFields"), "items": items,
         "shared_items": shared, "calculated_items": citems, "sorts": sorts,
-        "use_custom_lists_when_sorting": table.get("customListSort") != "0",
+        "sort_using_custom_lists": table.get("customListSort") != "0",
     }  # fmt: skip
 
 
@@ -192,7 +192,7 @@ def test_names_of_two_lists_are_refused_unless_lists_are_off() -> None:
     with pytest.raises(UnsupportedError):
         compute(source, rows=["K"], values=[("V", "sum")], order="build")
     plain = compute(source, rows=["K"], values=[("V", "sum")], order="build",
-                    use_custom_lists_when_sorting=False)  # fmt: skip
+                    sort_using_custom_lists=False)  # fmt: skip
     assert [i.value for i in plain.items["K"]] == ["Ant", "Jan", "Mon"]
 
 
