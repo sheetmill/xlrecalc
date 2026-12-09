@@ -21,7 +21,9 @@ the short date, which follows the regional settings (``xlrecalc.pivot`` module d
   above ``end`` to ``>``.
 - **Order.** A build shows the groups in their order. A refresh keeps an item whose text the
   groups still have in its place, drops one they lost and appends new ones in the groups'
-  order; a months field keeps calendar order (observed on both platforms, not explained).
+  order, expanded; a months field keeps calendar order (observed on both platforms, not
+  explained), each item collapsed as the one in its place was (xlio's capture
+  ``pivot_autogroup``).
 """
 
 from __future__ import annotations
@@ -50,6 +52,8 @@ class Grouped:
     column: list[str]
     result: GroupResult
     order: Callable[[Sequence[Any], Sequence[Any]], list[Any]]
+    positional: bool = False
+    """A months field: its items keep their positions, each the old one's collapsed state."""
 
     @property
     def items(self) -> tuple[str, ...]:
@@ -111,7 +115,7 @@ def groups(
         kept = [t for t in old if t in new]
         return kept + [t for t in new if t not in kept]
 
-    return Grouped([texts[place(v)] for v in column], result, order)
+    return Grouped([texts[place(v)] for v in column], result, order, months)
 
 
 def _max_date(values: Sequence[dt.datetime]) -> dt.datetime:

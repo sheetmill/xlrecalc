@@ -304,8 +304,9 @@ def _line_cases() -> list[dict[str, object]]:
 def test_lines_as_xlio_s_captures_show_excel_refreshing(case: dict) -> None:
     """xlio's pivot captures (subtotals off or at the bottom, grand totals off, tabular form,
     nested rows with columns, data fields beside a column field, sorted fields, average, max
-    and min, page fields, hidden items), each platform's: the refresh of the table as it was
-    gives Excel's items, shared items, lines and values (``tools/pivot_lines_fixture.py``)."""
+    and min, page fields, hidden items, grouped fields, collapsed items), each platform's: the
+    refresh of the table as it was gives Excel's items (a grouped base field's too), shared
+    items, lines, values and groups (``tools/pivot_lines_fixture.py``)."""
     g, excel = case["given"], case["excel"]
     result = compute(
         {n: [_decoded(v) for v in col] for n, col in g["source"].items()},
@@ -313,23 +314,45 @@ def test_lines_as_xlio_s_captures_show_excel_refreshing(case: dict) -> None:
         columns=g["columns"],
         values=[tuple(v) for v in g["values"]],
         items={
-            n: [Item(_decoded(v), m, s, h) for v, m, s, h in items]
+            n: [Item(_decoded(v), m, s, h, sd) for v, m, s, h, sd in items]
             for n, items in g["items"].items()
         },
         shared_items={n: [_decoded(v) for v in s] for n, s in g["shared_items"].items()},
-        fields={n: Field(**f) for n, f in g["fields"].items()},
+        fields={n: _field_of(f) for n, f in g["fields"].items()},
+        platform=case["platform"],
         pages=g["pages"],
         row_grand_totals=g["row_grand_totals"],
         column_grand_totals=g["column_grand_totals"],
     )
     for name, items in excel["items"].items():
-        assert [(i.value, i.missing, i.hidden) for i in result.items[name]] == [
-            (_decoded(v), m, h) for v, m, h in items
+        assert [(i.value, i.missing, i.hidden, i.show_details) for i in result.items[name]] == [
+            (_decoded(v), m, h, sd) for v, m, h, sd in items
         ]
-        assert list(result.shared_items[name]) == [_decoded(v) for v in excel["shared_items"][name]]
+    for name, shared in excel["shared_items"].items():  # the cache's fields (no added period)
+        assert list(result.shared_items[name]) == [_decoded(v) for v in shared]
     assert [[list(x.members), x.kind] for x in result.row_lines] == excel["row_lines"]
     assert [[list(x.members), x.kind] for x in result.column_lines] == excel["column_lines"]
     assert dict(result.values) == {(r, c, d): _decoded(v) for r, c, d, v in excel["values"]}
+    assert {
+        n: {"items": list(x.items), "start": x.start, "end": x.end}
+        for n, x in result.groups.items()
+    } == {
+        n: {"items": x["items"], "start": _decoded(x["start"]), "end": _decoded(x["end"])}
+        for n, x in excel["groups"].items()
+    }
+
+
+def _field_of(f: dict) -> Field:
+    grouping = f.get("grouping")
+    if grouping is not None:
+        grouping = Grouping(
+            grouping["base"],
+            grouping["by"],
+            _decoded(grouping["start"]),  # type: ignore[arg-type]
+            _decoded(grouping["end"]),  # type: ignore[arg-type]
+            grouping["interval"],
+        )
+    return Field(**{**f, "grouping": grouping})
 
 
 _GROUPS = Path(__file__).with_name("captures") / "pivot_groups.json"

@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page fields showing all items or one, hidden items (`Item.hidden`; a refresh hides a filtered field's new items),
   and data fields summarized by `average`, `max` and `min`. A `subtotal` line holds a parent's totals; a row
   parent's line without them is `item`; column lines leave the values field out. Checked against xlio's pivot
-  captures, every case on both platforms (70: `tests/captures/xlio_pivot_lines.json`, written by
+  captures, every case on both platforms (70 cases of `tests/captures/xlio_pivot_lines.json`, written by
   `tools/pivot_lines_fixture.py`).
 - `xlrecalc.pivot.Grouping(base, by, start=None, end=None, interval=None)` (a field's `Field.grouping`) and
   `PivotResult.groups` (`GroupResult(items, start, end)`): fields grouped by ranges of numbers or by periods of dates
@@ -26,7 +26,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `tools/pivot_groups_fixture.py`). Capture `pivot_groups` (both platforms: nine grouped pivots refreshed over
   records on the groups' edges, each Amount a power of two) checks which group each value falls in, the lines' order
   and every sum; it also shows a date field's automatic end to be its whole-day dates' next day where one is later
-  than its latest time (2025-02-14 beside 2025-02-14 09:30 ends at 2025-02-15). Hand-made groups are not computed.
+  than its latest time (2025-02-14 beside 2025-02-14 09:30 ends at 2025-02-15). A source column a grouping reads
+  has the source's values anew as its shared items (a column grouped by itself too; its items stay the group texts),
+  and a base field's own items, given or on an axis, keep their places, lost ones dropped and new ones after them:
+  `compute` returns them in `items` and `shared_items`. `Item.show_details` (`sd`) collapses an outer item to one
+  `subtotal` line of its group's totals; a refresh keeps it, new items come expanded, and a months field's positions
+  keep their states. xlio's captures `pivot_group` (both platforms) and `pivot_autogroup` (Excel for Windows'
+  automatic date grouping, some groups collapsed) are in `tests/captures/xlio_pivot_lines.json` (81 cases). Hand-made
+  groups are not computed.
 - `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
   each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
   ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked

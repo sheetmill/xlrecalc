@@ -49,10 +49,14 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
   and min 0 (not captured).
-- **Groups.** A grouped field's items are its groups' texts (``GroupResult.items``, also its
-  shared items), each record in the group its value falls in (``xlrecalc._pivot_groups``: bounds,
-  texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
-  platforms); the short date in ``<``, ``>`` and day steps' texts is the regional settings'.
+- **Groups.** A grouped field's items are its groups' texts (``GroupResult.items``), each record
+  in the group its value falls in (``xlrecalc._pivot_groups``: bounds, texts, membership and
+  order, from the grouping captures and capture ``pivot_groups``, both platforms); the short
+  date in ``<``, ``>`` and day steps' texts is the regional settings'. A source column a grouping
+  reads (its base field, or a column grouped by itself) has as shared items the source's values
+  anew, first seen first, as the cache holds them; a base field's own items (given in ``items``,
+  or on an axis) keep their places while a record still has them, the others dropped, new ones
+  after them (xlio's capture ``pivot_group``).
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place.
 
@@ -83,18 +87,23 @@ Value = float | str | bool | ErrorValue | dt.datetime | None
 
 @dataclass(frozen=True, slots=True)
 class Item:
-    """An axis field's item: its value, whether it is missing, its shared item, whether hidden.
+    """An axis field's item: its value, whether missing, its shared item, hidden, collapsed.
 
-    ``missing``: no record has it now; ``shared``: its shared item's index.
+    ``missing``: no record has it now; ``shared``: its shared item's index (a grouped field's:
+    into ``GroupResult.items``).
 
     ``value`` is the shared item it stands for, resolved (a grouped field's: its group's text).
     A hidden item's records are left out of every line and total; a refresh keeps it hidden.
+    ``show_details`` false (``sd="0"``) collapses an item of an outer field: one line of kind
+    ``subtotal`` holding its group's totals, no lines of its children. A refresh keeps it; new
+    items come expanded, but in a months field each position keeps its old item's state.
     """
 
     value: Value
     missing: bool = False
     shared: int = 0
     hidden: bool = False
+    show_details: bool = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,8 +186,10 @@ class PivotResult:
     """What a refresh gives.
 
     Attributes:
-        items: Each axis field's items, in item order.
-        shared_items: Each axis field's shared items, in the cache's order.
+        items: Each axis field's items, in item order, and each grouped base field's own.
+        shared_items: Each axis field's shared items, in the cache's order (a grouped field's:
+            its groups' texts, or for a source column, its values), and each grouped base
+            field's.
         row_lines: The rows, top to bottom.
         column_lines: The columns, left to right; one grand line without column fields.
         values: ``(row line, column line, data field)`` to its value, ``None`` for an empty cell.
@@ -243,7 +254,7 @@ def compute(
             ``"average"``, ``"max"`` or ``"min"``, in their order.
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
-            come in first-seen order.
+            come in first-seen order. A grouped base field's own items may be given too.
         shared_items: Each axis field's shared items as the cache holds them now.
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
@@ -273,6 +284,7 @@ def compute(
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
+    bases = {g.base for g in groupings.values()} - set(groupings)
     axes = (*rows, *columns, *page_fields)
     n = None
     for name in (*axes, *(f for f, _ in values)):
@@ -309,8 +321,19 @@ def compute(
             keys_of = grouped.column
         sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
         new_items[name], new_shared[name], positions[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped
+            keys_of, old, old_shared, platform_name, sort, grouped, name in bases
         )
+    for name in groupings:  # a source column grouped by itself: the source's values anew
+        if name in source:
+            _, new_shared[name], _ = _field(source[name], [], [], platform_name, None, None, True)
+    for name in bases:  # a grouped source column no axis shows: its own items all the same
+        if name in new_items or name not in source:
+            continue
+        made, new_shared[name], _ = _field(
+            source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True
+        )
+        if (items or {}).get(name):
+            new_items[name] = made
     keep = [
         i
         for i in range(records)
@@ -406,11 +429,14 @@ def _field(
     platform: Any,
     sort: str | None,
     grouped: Any = None,
+    base: bool = False,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
     With ``sort`` (``"ascending"``, a build's order, or ``"descending"``) the items are sorted;
-    a grouped field's come in its groups' order (:mod:`xlrecalc._pivot_groups`).
+    a grouped field's come in its groups' order (:mod:`xlrecalc._pivot_groups`). A ``base``
+    field, the source column another field groups, has the source's values anew as its shared
+    items and drops an item no record has now, where any other field keeps it as missing.
     """
     first: dict[tuple[Any, ...], Value] = {}
     for v in column:
@@ -427,14 +453,17 @@ def _field(
                 False,
                 index[identity(v)],
                 _was_hidden(old, v) or (filtered and identity(v) not in olds),
+                old[k].show_details
+                if grouped.positional and k < len(old)
+                else _shows_details(old, v),
             )
-            for v in ordered
+            for k, v in enumerate(ordered)
         ]
         at = {identity(item.value): k for k, item in enumerate(made)}
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())
     seen = set(first)
-    for v in old_shared:
+    for v in () if base else old_shared:
         key = identity(v)
         if key not in seen:
             seen.add(key)
@@ -446,14 +475,17 @@ def _field(
         key = identity(item.value)
         if key in keys:
             continue
-        keys.append(key)
         present = key in first
+        if base and not present:
+            continue
+        keys.append(key)
         out.append(
             Item(
                 first[key] if present else shared[index[key]] if key in index else item.value,
                 not present,
                 index.get(key, 0),
                 item.hidden,
+                item.show_details,
             )
         )
     filtered = any(item.hidden for item in old)  # new items join a filter's hidden ones
@@ -471,6 +503,11 @@ def _field(
     return tuple(out), tuple(shared), [where[identity(v)] for v in column]
 
 
+def _shows_details(old: list[Item], value: Value) -> bool:
+    key = identity(value)
+    return all(item.show_details for item in old if identity(item.value) == key)
+
+
 def _was_hidden(old: list[Item], value: Value) -> bool:
     key = identity(value)
     return any(item.hidden for item in old if identity(item.value) == key)
@@ -484,9 +521,12 @@ class _Axis:
     children: list[list[int]]  # per line, the lines its total adds, in display order
     empty: list[bool]  # per line, a parent's line without totals: its cells empty
     fields: int
+    collapsed: frozenset[int] = frozenset()  # lines of collapsed items: values from records
 
     def leaf(self, k: int) -> bool:
         line = self.lines[k]
+        if k in self.collapsed:
+            return True
         return self.fields == 0 or (line.kind == "item" and len(line.members) == self.fields)
 
 
@@ -507,11 +547,12 @@ def _axis(
     line of its own without totals (not in tabular form) and a column parent none.
     """
     if not fields:
-        return _Axis([Line((), "grand")], [keep], [frozenset(keep)], [[]], [False], 0)
+        return _Axis([Line((), "grand")], [keep], [frozenset(keep)], [[]], [False], 0, frozenset())
     lines: list[Line] = []
     recs: list[list[int]] = []
     children: list[list[int]] = []
     empty: list[bool] = []
+    whole: set[int] = set()
 
     def add(line: Line, subset: list[int], kids: list[int], blank: bool = False) -> int:
         lines.append(line)
@@ -538,6 +579,11 @@ def _axis(
             if level + 1 == len(fields):
                 mine.append(add(Line(members, "item"), by_item[k], []))
                 continue
+            if not item.show_details:  # collapsed: one line holding its group's totals
+                folded = add(Line(members, "subtotal"), by_item[k], [])
+                whole.add(folded)
+                mine.append(folded)
+                continue
             totals = field.subtotals
             top = rows and totals and field.subtotal_top and field.form != "tabular"
             own = rows and field.form != "tabular"  # the parent's own line
@@ -558,7 +604,9 @@ def _axis(
     top = build(0, (), keep)
     if grand:
         add(Line((), "grand"), keep, top)
-    return _Axis(lines, recs, [frozenset(r) for r in recs], children, empty, len(fields))
+    return _Axis(
+        lines, recs, [frozenset(r) for r in recs], children, empty, len(fields), frozenset(whole)
+    )
 
 
 def _number(v: Value, date1904: bool) -> float | None:
