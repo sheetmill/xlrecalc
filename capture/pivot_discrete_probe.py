@@ -211,7 +211,8 @@ NEXT2: list[tuple[object, ...]] = [  # Group1 of t_mid (cherry, date, Elder) gon
 # ("group", field, values, name): those values of the base made a new group, its item where the
 # first one's was; ("rename", field, old, new): a group item's text; ("off_axis", field): the
 # field off its axis; ("sort", field, direction); ("hide" | "collapse", field, value): an item's
-# ``h="1"`` or ``sd="0"``; ("records", NEXT2): the records written.
+# ``h="1"`` or ``sd="0"``; ("caption", field, value, text): an item's caption (``n``);
+# ("records", NEXT2): the records written.
 REFRESHES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "r_two": ("g_t_mid", [("group", "Item2", ["apple", "Banana"], "Group2")]),
     "r_rename": ("g_t_mid", [("rename", "Item2", "Group1", "Stone")]),
@@ -231,6 +232,14 @@ REFRESHES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "r_cols_off": ("g_tc_cols", [("off_axis", "Item")]),
     "r_rename_asc": ("g_t_rename", [("sort", "Item2", "ascending")]),  # Group1 shown as Stone
     "r_rename_desc": ("g_t_rename", [("sort", "Item2", "descending")]),
+    "r_caption_value": (
+        "g_t_mid",
+        [("caption", "Item2", "fig", "Zebra"), ("sort", "Item2", "ascending")],
+    ),
+    "r_caption_base": (
+        "g_t_mid",
+        [("caption", "Item", "date", "aaa"), ("sort", "Item", "ascending")],
+    ),
 }
 
 
@@ -424,6 +433,12 @@ def _changed(cache: str, table: str, changes: list[tuple[Any, ...]]) -> tuple[st
             x = groups.index(change[2])
             flag = 'h="1"' if kind == "hide" else 'sd="0"'
             element = element.replace(f'<item x="{x}"/>', f'<item {flag} x="{x}"/>', 1)
+        elif kind == "caption":  # a group field's item, or a source field's shared item
+            body = _cache_field(cache, change[1])[0]
+            listed = _group_items(cache, change[1]) if "<groupItems" in body else body
+            values = [_item_value(m) for m in _ITEM.finditer(listed)]
+            x = values.index(change[2])
+            element = element.replace(f'<item x="{x}"/>', f'<item n="{change[3]}" x="{x}"/>', 1)
         else:
             raise ValueError(kind)
         table = table[: pf.start()] + element + table[pf.end() :]

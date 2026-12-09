@@ -153,8 +153,8 @@ def _ours(lines: tuple[Line, ...]) -> list[tuple[str, tuple[int, ...]]]:
 
 _REFUSED = {"d_mid"}
 """A refresh dropping a grouped date from a field of dates alone: Excel removes the grouping."""
-_CAPTIONS = {"r_rename_asc", "r_rename_desc"}
-"""A renamed group sorts by its caption (``n``), which compute is not told."""
+_CAPTIONS = {"r_rename_asc", "r_rename_desc", "r_caption_value", "r_caption_base"}
+"""A renamed item, a group or not, sorts by its caption (``n``), which compute is not told."""
 
 
 def _cases() -> list[tuple[str, str]]:
@@ -170,7 +170,7 @@ def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_
     from capture.pivot_discrete_probe import next_records, refresh_file, rows
 
     if case in _CAPTIONS:
-        pytest.skip("a renamed group sorts by its caption, which compute is not told")
+        pytest.skip("a renamed item sorts by its caption, which compute is not told")
     captured = _captured(platform)
     if before == "grouped":
         state = _State(captured[(case, "grouped")])

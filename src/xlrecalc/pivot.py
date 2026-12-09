@@ -81,7 +81,8 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   place in the base's order) is the act of grouping, not a refresh: a build with a field grouped by
   hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
-  items in their place.
+  items in their place. Excel orders an item renamed (its caption, the file's ``n``) by its caption,
+  which ``compute`` is not told (capture ``pivot_discrete``).
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
   group the items are ordered by the data field's value there (its value before it is shown as
   another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the

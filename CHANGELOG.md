@@ -42,9 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   over a field grouped by ranges (which Excel's Group regroups instead) raises `UnsupportedError`. Capture
   `pivot_discrete` (`capture/pivot_discrete_probe.py`, both platforms, identical: seven pivot tables built by Excel
   for Windows over texts, numbers, dates alone and every kind of value, items grouped by hand through each platform's
-  own command, refreshed over new records; fifteen grouped copies changed in file form and refreshed) checks every
-  item, shared item, group, line and sum of its 28 cases (`tests/test_pivot_discrete.py`); a renamed group sorted by
-  its caption (two cases) waits for the caption to reach `compute`.
+  own command, refreshed over new records; seventeen grouped copies changed in file form and refreshed) checks every
+  item, shared item, group, line and sum of its 30 cases (`tests/test_pivot_discrete.py`); a renamed item sorted by
+  its caption, a group or not (four cases), waits for the caption to reach `compute`.
 - `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
   by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
   (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "job_id": "xlrecalc-20261208-225737-pivot-discrete",
+  "job_id": "xlrecalc-20261208-230421-pivot-discrete",
   "package": "xlrecalc",
   "purpose": "probe pivot_discrete: items grouped by hand, then refreshed over new records",
   "requires": {
@@ -1000,6 +1000,50 @@
         {
           "op": "save_as",
           "name": "r_rename_desc.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_caption_value.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_caption_value.refreshed.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r_caption_base.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r_caption_base.refreshed.xlsx",
           "format": "xlsx"
         },
         {

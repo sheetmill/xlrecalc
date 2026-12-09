@@ -352,6 +352,14 @@
 #      "bytes": 11889,
 #      "sha256": "b4adac30b2b1dbded786009c3935f31ca0f4adb962ec14e419a58430a3bfc6a2"
 #     },
+#     "r_caption_base.xlsx": {
+#      "bytes": 11869,
+#      "sha256": "1ebd5a702a2da6728ab1b40cf58093d15a4a1def1f7993f7bf9afd265141c6b7"
+#     },
+#     "r_caption_value.xlsx": {
+#      "bytes": 11870,
+#      "sha256": "96010df7c8e2f39a6f787cffd084866eeeebde6d5c073536c99858e28b329e47"
+#     },
 #     "r_collapse.xlsx": {
 #      "bytes": 11854,
 #      "sha256": "e88b05744093695da92738986c6da9c11a2c140590568da167e1895cfdc81e58"
@@ -433,8 +441,8 @@
 #      "sha256": "a2c51f776789b904b663bbbd91c45a49caf5001dc8f5328201cd2883af3f2293"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261208-225737-pivot-discrete",
-#    "manifest_sha256": "3d021247a3011905ecf1ff4496ee27d3cfdf97d21c1d8844de2c95349389d0e4",
+#    "job_id": "xlrecalc-20261208-230421-pivot-discrete",
+#    "manifest_sha256": "43a33d327b608ba3ddfc860224673c59af013709341dfba75a930febffefd7de",
 #    "runner_version": "0.1.95"
 #   }
 # columns: case, copy, kind, where, attributes or type, value (Python repr)
@@ -2881,3 +2889,129 @@ r_rename_desc	refreshed	rowItems	13	{}	[6]
 r_rename_desc	refreshed	rowItems	14	{"r":"1"}	[0]
 r_rename_desc	refreshed	rowItems	15	{"t":"grand"}	[0]
 r_rename_desc	refreshed	colItems	0	{}	[]
+r_caption_value	refreshed	cell	A3	s	'Row Labels'
+r_caption_value	refreshed	cell	B3	s	'Sum of Amount'
+r_caption_value	refreshed	cell	A4	s	'apple'
+r_caption_value	refreshed	cell	B4	n	2.0
+r_caption_value	refreshed	cell	A5	s	'Apple'
+r_caption_value	refreshed	cell	B5	n	2.0
+r_caption_value	refreshed	cell	A6	s	'Banana'
+r_caption_value	refreshed	cell	B6	n	68.0
+r_caption_value	refreshed	cell	A7	s	'Banana'
+r_caption_value	refreshed	cell	B7	n	68.0
+r_caption_value	refreshed	cell	A8	s	'grape'
+r_caption_value	refreshed	cell	B8	n	1025.0
+r_caption_value	refreshed	cell	A9	s	'grape'
+r_caption_value	refreshed	cell	B9	n	1025.0
+r_caption_value	refreshed	cell	A10	s	'Group1'
+r_caption_value	refreshed	cell	B10	n	536.0
+r_caption_value	refreshed	cell	A11	s	'cherry'
+r_caption_value	refreshed	cell	B11	n	520.0
+r_caption_value	refreshed	cell	A12	s	'date'
+r_caption_value	refreshed	cell	B12	n	16.0
+r_caption_value	refreshed	cell	A13	s	'kiwi'
+r_caption_value	refreshed	cell	B13	n	256.0
+r_caption_value	refreshed	cell	A14	s	'kiwi'
+r_caption_value	refreshed	cell	B14	n	256.0
+r_caption_value	refreshed	cell	A15	s	'Zebra'
+r_caption_value	refreshed	cell	B15	n	2080.0
+r_caption_value	refreshed	cell	A16	s	'fig'
+r_caption_value	refreshed	cell	B16	n	2080.0
+r_caption_value	refreshed	cell	A17	s	'(blank)'
+r_caption_value	refreshed	cell	B17	n	128.0
+r_caption_value	refreshed	cell	A18	s	'(blank)'
+r_caption_value	refreshed	cell	B18	n	128.0
+r_caption_value	refreshed	cell	A19	s	'Grand Total'
+r_caption_value	refreshed	cell	B19	n	4095.0
+r_caption_value	refreshed	cache_field	Item	{"databaseField":"1","par":"4","groupItems":[]}	[('grape', {}), ('Apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('fig', {}), (None, {}), ('kiwi', {}), ('Elder', {'u': '1'})]
+r_caption_value	refreshed	cache_field	Num	{"databaseField":"1"}	[]
+r_caption_value	refreshed	cache_field	Region	{"databaseField":"1"}	[]
+r_caption_value	refreshed	cache_field	Amount	{"databaseField":"1"}	[]
+r_caption_value	refreshed	cache_field	Item2	{"databaseField":"0","base":"0","discretePr":[5,0,1,4,4,2,3,6,4],"groupItems":["apple","Banana","fig",null,"Group1","grape","kiwi"]}	[]
+r_caption_value	refreshed	pivot_field	Item	{"axis":"axisRow"}	[(1, 'Apple', {}), (2, 'Banana', {}), (3, 'cherry', {}), (4, 'date', {}), (8, 'Elder', {'m': '1'}), (5, 'fig', {}), (6, None, {}), (0, 'grape', {}), (7, 'kiwi', {}), (None, None, {'t': 'default'})]
+r_caption_value	refreshed	pivot_field	Num	{}	[]
+r_caption_value	refreshed	pivot_field	Region	{}	[]
+r_caption_value	refreshed	pivot_field	Amount	{}	[]
+r_caption_value	refreshed	pivot_field	Item2	{"axis":"axisRow","sortType":"ascending"}	[(0, 'apple', {}), (1, 'Banana', {}), (5, 'grape', {}), (4, 'Group1', {}), (6, 'kiwi', {}), (2, 'fig', {'n': 'Zebra'}), (3, None, {}), (None, None, {'t': 'default'})]
+r_caption_value	refreshed	rowFields			['Item2', 'Item']
+r_caption_value	refreshed	colFields			[]
+r_caption_value	refreshed	rowItems	0	{}	[0]
+r_caption_value	refreshed	rowItems	1	{"r":"1"}	[0]
+r_caption_value	refreshed	rowItems	2	{}	[1]
+r_caption_value	refreshed	rowItems	3	{"r":"1"}	[1]
+r_caption_value	refreshed	rowItems	4	{}	[2]
+r_caption_value	refreshed	rowItems	5	{"r":"1"}	[7]
+r_caption_value	refreshed	rowItems	6	{}	[3]
+r_caption_value	refreshed	rowItems	7	{"r":"1"}	[2]
+r_caption_value	refreshed	rowItems	8	{"r":"1"}	[3]
+r_caption_value	refreshed	rowItems	9	{}	[4]
+r_caption_value	refreshed	rowItems	10	{"r":"1"}	[8]
+r_caption_value	refreshed	rowItems	11	{}	[5]
+r_caption_value	refreshed	rowItems	12	{"r":"1"}	[5]
+r_caption_value	refreshed	rowItems	13	{}	[6]
+r_caption_value	refreshed	rowItems	14	{"r":"1"}	[6]
+r_caption_value	refreshed	rowItems	15	{"t":"grand"}	[0]
+r_caption_value	refreshed	colItems	0	{}	[]
+r_caption_base	refreshed	cell	A3	s	'Row Labels'
+r_caption_base	refreshed	cell	B3	s	'Sum of Amount'
+r_caption_base	refreshed	cell	A4	s	'apple'
+r_caption_base	refreshed	cell	B4	n	2.0
+r_caption_base	refreshed	cell	A5	s	'Apple'
+r_caption_base	refreshed	cell	B5	n	2.0
+r_caption_base	refreshed	cell	A6	s	'Banana'
+r_caption_base	refreshed	cell	B6	n	68.0
+r_caption_base	refreshed	cell	A7	s	'Banana'
+r_caption_base	refreshed	cell	B7	n	68.0
+r_caption_base	refreshed	cell	A8	s	'Group1'
+r_caption_base	refreshed	cell	B8	n	536.0
+r_caption_base	refreshed	cell	A9	s	'aaa'
+r_caption_base	refreshed	cell	B9	n	16.0
+r_caption_base	refreshed	cell	A10	s	'cherry'
+r_caption_base	refreshed	cell	B10	n	520.0
+r_caption_base	refreshed	cell	A11	s	'fig'
+r_caption_base	refreshed	cell	B11	n	2080.0
+r_caption_base	refreshed	cell	A12	s	'fig'
+r_caption_base	refreshed	cell	B12	n	2080.0
+r_caption_base	refreshed	cell	A13	s	'(blank)'
+r_caption_base	refreshed	cell	B13	n	128.0
+r_caption_base	refreshed	cell	A14	s	'(blank)'
+r_caption_base	refreshed	cell	B14	n	128.0
+r_caption_base	refreshed	cell	A15	s	'grape'
+r_caption_base	refreshed	cell	B15	n	1025.0
+r_caption_base	refreshed	cell	A16	s	'grape'
+r_caption_base	refreshed	cell	B16	n	1025.0
+r_caption_base	refreshed	cell	A17	s	'kiwi'
+r_caption_base	refreshed	cell	B17	n	256.0
+r_caption_base	refreshed	cell	A18	s	'kiwi'
+r_caption_base	refreshed	cell	B18	n	256.0
+r_caption_base	refreshed	cell	A19	s	'Grand Total'
+r_caption_base	refreshed	cell	B19	n	4095.0
+r_caption_base	refreshed	cache_field	Item	{"databaseField":"1","par":"4","groupItems":[]}	[('grape', {}), ('Apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('fig', {}), (None, {}), ('kiwi', {}), ('Elder', {'u': '1'})]
+r_caption_base	refreshed	cache_field	Num	{"databaseField":"1"}	[]
+r_caption_base	refreshed	cache_field	Region	{"databaseField":"1"}	[]
+r_caption_base	refreshed	cache_field	Amount	{"databaseField":"1"}	[]
+r_caption_base	refreshed	cache_field	Item2	{"databaseField":"0","base":"0","discretePr":[5,0,1,4,4,2,3,6,4],"groupItems":["apple","Banana","fig",null,"Group1","grape","kiwi"]}	[]
+r_caption_base	refreshed	pivot_field	Item	{"axis":"axisRow","sortType":"ascending"}	[(4, 'date', {'n': 'aaa'}), (1, 'Apple', {}), (2, 'Banana', {}), (3, 'cherry', {}), (8, 'Elder', {'m': '1'}), (5, 'fig', {}), (0, 'grape', {}), (7, 'kiwi', {}), (6, None, {}), (None, None, {'t': 'default'})]
+r_caption_base	refreshed	pivot_field	Num	{}	[]
+r_caption_base	refreshed	pivot_field	Region	{}	[]
+r_caption_base	refreshed	pivot_field	Amount	{}	[]
+r_caption_base	refreshed	pivot_field	Item2	{"axis":"axisRow"}	[(0, 'apple', {}), (1, 'Banana', {}), (4, 'Group1', {}), (2, 'fig', {}), (3, None, {}), (5, 'grape', {}), (6, 'kiwi', {}), (None, None, {'t': 'default'})]
+r_caption_base	refreshed	rowFields			['Item2', 'Item']
+r_caption_base	refreshed	colFields			[]
+r_caption_base	refreshed	rowItems	0	{}	[0]
+r_caption_base	refreshed	rowItems	1	{"r":"1"}	[1]
+r_caption_base	refreshed	rowItems	2	{}	[1]
+r_caption_base	refreshed	rowItems	3	{"r":"1"}	[2]
+r_caption_base	refreshed	rowItems	4	{}	[2]
+r_caption_base	refreshed	rowItems	5	{"r":"1"}	[0]
+r_caption_base	refreshed	rowItems	6	{"r":"1"}	[3]
+r_caption_base	refreshed	rowItems	7	{}	[3]
+r_caption_base	refreshed	rowItems	8	{"r":"1"}	[5]
+r_caption_base	refreshed	rowItems	9	{}	[4]
+r_caption_base	refreshed	rowItems	10	{"r":"1"}	[8]
+r_caption_base	refreshed	rowItems	11	{}	[5]
+r_caption_base	refreshed	rowItems	12	{"r":"1"}	[6]
+r_caption_base	refreshed	rowItems	13	{}	[6]
+r_caption_base	refreshed	rowItems	14	{"r":"1"}	[7]
+r_caption_base	refreshed	rowItems	15	{"t":"grand"}	[0]
+r_caption_base	refreshed	colItems	0	{}	[]
