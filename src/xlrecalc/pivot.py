@@ -46,8 +46,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the row totals. Any error among the records makes a value the first error in record order.
 - **Count.** The records holding anything (an error included); none, an empty cell. A total
   counts its records; with a sum data field in the pivot, a total over records holding an
-  error is the first error in record order. With column fields that last rule rests on one
-  case (``PivotResult.unverified``).
+  error is the first error in record order (capture ``pivot_options``: row parents, leaf rows and
+  the grand total against a column field's items and the grand total column). Against a column
+  parent's subtotal it is not captured (``PivotResult.unverified``).
 
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
@@ -349,7 +350,7 @@ class PivotResult:
         row_lines: The rows, top to bottom.
         column_lines: The columns, left to right; one grand line without column fields.
         values: ``(row line, column line, data field)`` to its value, ``None`` for an empty cell.
-        unverified: The keys of ``values`` whose rule rests on a single case.
+        unverified: The keys of ``values`` whose rule no capture has checked in that shape.
         groups: Each grouped field's groups and bounds.
     """
 
@@ -621,7 +622,9 @@ def compute(
                     error = _first_error(column, subset)
                     if error is not None and (function == "sum" or has_sum):
                         result = error
-                        if function == "count" and columns:
+                        if function == "count" and not (
+                            col_axis.leaf(c) or col_axis.lines[c].kind == "grand"
+                        ):  # a column parent's subtotal: not captured
                             unverified.add((r, c, d))
                     elif function == "count":
                         result = _count(column, subset)

@@ -123,6 +123,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
 
 ### Changed
+- `xlrecalc.pivot.PivotResult.unverified` no longer holds a Count total over records holding an error beside a sum
+  against a column field's items or the grand total column: capture `pivot_options` checks it in 16 cases (base
+  `fe`: row parents, leaf rows and the grand total), each matching Excel on both platforms. It still holds such a
+  total against a column parent's subtotal, which no capture checks.
 - A structured reference without its table's name outside every table, or naming a table the workbook lacks, is
   `#REF!`, as Excel for Mac and Excel for Windows take it on opening (capture `unqualified`). Before, the cell kept
   its cached value and was reported.

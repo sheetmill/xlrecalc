@@ -108,7 +108,7 @@ def test_errors_counts_blanks_and_text() -> None:
     cols = compute(
         {**source, "C": ["p"] * 6}, rows=["R"], columns=["C"], values=[("V", "sum"), ("V", "count")]
     )
-    assert cols.unverified  # Count totals over errors with column fields: one case
+    assert not cols.unverified  # against a column field's items: captured (pivot_options, fe)
 
 
 def test_nested_rows_and_columns_lines() -> None:
@@ -878,3 +878,33 @@ def test_all_items_stands_for_the_outer_members_of_inner_subtotals() -> None:
         ((ALL_ITEMS, 0), "sum"), ((ALL_ITEMS, 0), "max"), ((ALL_ITEMS, 1), "sum"),
         ((ALL_ITEMS, 1), "max"),
     ]  # fmt: skip
+
+
+def test_a_count_total_over_an_error_is_verified_where_captured() -> None:
+    """Capture pivot_options' 16 cases over records holding errors (base fe) check a Count total
+    over them beside a sum against a column field's items and the grand total column, for row
+    parents, leaf rows and the grand total: none is left unverified."""
+    from capture.pivot_options_probe import CASES
+
+    cases = [case for case, (base, _) in CASES.items() if base == "fe" and case != "fe_functions"]
+    assert len(cases) == 16  # every case of base fe but the one without a count
+    for case in cases:
+        result, _, _ = _po_compute(case)
+        assert not result.unverified, case
+
+
+def test_a_count_total_over_an_error_against_a_column_parent_is_unverified() -> None:
+    """Against a column parent's subtotal the rule is not captured: those values say so."""
+    source = {
+        "R": ["a", "a", "b"],
+        "C1": ["x", "x", "y"],
+        "C2": ["p", "q", "p"],
+        "V": [1.0, ErrorValue.NA, 2.0],
+    }
+    result = compute(
+        source, rows=["R"], columns=["C1", "C2"], values=[("V", "sum"), ("V", "count")]
+    )
+    flagged = {(r, c) for r, c, d in result.unverified if d == 1}
+    parents = {c for c, line in enumerate(result.column_lines) if line.kind == "subtotal"}
+    assert flagged
+    assert {c for _, c in flagged} <= parents
