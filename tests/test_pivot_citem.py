@@ -112,6 +112,7 @@ def compute_file(
     } | {f.get("numFmtId"): f.get("formatCode") for f in styles.iterfind(".//m:numFmt", _NS)}
     names, shared, groups, calculated = [], {}, {}, {}
     ranges: dict[str, tuple[int, Grouping]] = {}
+    in_place: dict[str, list[Any]] = {}
     for f in cache.iterfind(".//m:cacheField", _NS):
         names.append(f.get("name") or "")
         values = [_typed(x) for x in f.iterfind("m:sharedItems/*", _NS)]
@@ -140,6 +141,8 @@ def compute_file(
             )
             step = float(a.get("groupInterval", 1))
             ranges[names[-1]] = (base, Grouping("", by, start, end, step))  # type: ignore[arg-type]
+            if base == own and any(isinstance(v, dt.datetime) for v in values):
+                in_place[names[-1]] = values  # dates: their kinds tell whether the groups stay
             shared[names[-1]] = [_typed(x) for x in group.iterfind("m:groupItems/*", _NS)]
     citems = []
     for c in cache.iterfind(".//m:calculatedItem", _NS):
@@ -192,6 +195,8 @@ def compute_file(
             fields[names[k]] = dataclasses.replace(
                 own, sort=pf.get("sortType"), sort_by=by, sort_at=at or None,  # type: ignore[arg-type]
             )  # fmt: skip
+
+    shared |= in_place
 
     def axis(tag: str) -> list[str]:
         xs = [int(f.get("x") or 0) for f in table.iterfind(f"m:{tag}/m:field", _NS)]

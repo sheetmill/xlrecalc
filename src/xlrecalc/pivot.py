@@ -191,13 +191,14 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   ``pivot_discrete``, both platforms). A field grouped by periods or ranges stays grouped while its
   values are of the class they were in the cache (``shared_items``): numbers alone, dates alone,
   dates and blanks, or numbers with blanks, texts, logicals or errors among them, no dates. So a
-  blank there when the column was grouped stays in the first group (named ``(blank)`` beside
-  numbers, ``<10 or (blank)`` after a start given), and one that arrives, or the last one leaving,
-  is a change of class, as is a text joining dates. (A text, logical or error joining numbers
-  grouped over blanks goes to the first group too; Excel saves that table in a file it does not
-  open.) A refresh that finds another class, or that a date of a group by hand has left a field of
-  dates alone, removes the grouping, without a word: the fields of its groups leave the axes, and
-  the field they grouped stays only if it stood there itself, the dates still in the source in their
+  blank there when the column was grouped stays in the first group (named ``(blank)`` beside numbers
+  and where the dates are grouped in their own field, as earlier versions of Excel group the finest
+  period, ``<10 or (blank)`` after a start given), and one that arrives, or the last one leaving, is
+  a change of class, as is a text joining dates. (A text, logical or error joining numbers grouped
+  over blanks goes to the first group too; Excel saves that table in a file it does not open.) A
+  refresh that finds another class, or that a date of a group by hand has left a field of dates
+  alone, removes the grouping, without a word: the fields of its groups leave the axes, and the
+  field they grouped stays only if it stood there itself, the dates still in the source in their
   places and the new values after them, a field grouped in place with its values in first-seen
   order. With nothing left on the axes the table is its total. ``compute`` gives that table and
   names the field in ``PivotResult.ungrouped``.
@@ -1062,8 +1063,9 @@ def compute(
             new_shared.setdefault(base, base_shared)
         elif field.grouping is not None:
             grouped = _grouping.groups(
-                field.grouping, source[field.grouping.base], date1904, regional
-            )
+                field.grouping, source[field.grouping.base], date1904, regional,
+                in_place=field.grouping.base == name,
+            )  # fmt: skip
             groups[name] = grouped.result
             keys_of = grouped.column
         # a build's fields, and one with no items yet, are sorted (capture pivot_moved)
@@ -1555,8 +1557,8 @@ def _ungrouped(
             new = _kinds(column)
             old = "numbers" if g.by == "range" else "dates"
             if before and all(isinstance(v, str) for v in before):  # its groups, by their names
-                if g.by == "range" and str(before[0]).endswith("(blank)"):
-                    old = "numbers and others"
+                if str(before[0]).endswith("(blank)"):
+                    old = "numbers and others" if g.by == "range" else "dates and blanks"
                 elif new == "dates and blanks":
                     raise UnsupportedError(f"{g.base!r}, grouped in place, its old dates not given")
             elif before:

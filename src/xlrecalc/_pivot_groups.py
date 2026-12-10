@@ -70,8 +70,11 @@ def groups(
     column: Sequence[Any],
     date1904: bool,
     regional: xlformat.RegionalSettings,
+    in_place: bool = False,
 ) -> Grouped:
     """The groups of ``column``'s values (module docstring).
+
+    ``in_place``: the column's own field holds the groups, not one beside it.
 
     Raises:
         UnsupportedError: A value that is not a number (ranges) or a date (periods), a step
@@ -109,8 +112,6 @@ def groups(
         whole = all(float(v).is_integer() for v in values)
         ranges = _Ranges(start, end, interval, whole)
         texts, place = ranges.items(), ranges.index
-        if blanks:  # named in the first group (capture pivot_group_kinds)
-            texts[0] = "(blank)" if grouping.start is None else f"{texts[0]} or (blank)"
     else:
         start_d = min(values) if grouping.start is None else grouping.start
         end_d = _max_date(values) if grouping.end is None else grouping.end
@@ -119,6 +120,8 @@ def groups(
         periods = _Periods(start_d, end_d, by, int(interval), regional.short_date)
         texts, place = periods.items(), periods.index
         start, end = start_d, end_d  # type: ignore[assignment]
+    if blanks and (by == "range" or in_place):  # named in the first group (pivot_group_kinds)
+        texts[0] = "(blank)" if grouping.start is None else f"{texts[0]} or (blank)"
     result = GroupResult(tuple(texts), start, end)
     months = by == "months"
 

@@ -70,6 +70,8 @@ TABLES: dict[str, tuple[str, tuple[int, ...]]] = {
     "bounded": _NUMBERS,
     "below": _NUMBERS,
     "late": _DATES,
+    "in_place": _DATES,
+    "in_place_late": _DATES,
     "dates": ("A", (2, 8)),  # the records of one date
     "dated": ("A", (2, 4)),  # the two texts, a date between them
 }
@@ -85,12 +87,42 @@ _FIRST = {
     "dated": ["dd", "dt", "bd", "nd"],
     "n10": ["bt", "be", "te"],
     "auto": ["bt", "be", "te"],
+    "in_place": ["...", ".b"],
+    "in_place_late": ["..."],
 }
 CASES: dict[str, tuple[str, str]] = {
     f"{table}_{change.replace('.', 'x')}": (table, change)
     for table, changes in _FIRST.items()
     for change in changes
 }
+
+
+def _in_place(book: _Book) -> None:
+    """The months of Date in Date itself, as earlier versions of Excel group the finest period,
+    not in a field beside it."""
+    cache = book.get(_CACHE)
+    fields = re.findall(r"<cacheField\b[^>]*?(?:/>|>.*?</cacheField>)", cache, re.S)
+    k = next(n for n, f in enumerate(fields) if 'groupBy="months"' in f)
+    group = re.search(r'<fieldGroup base="0">(.*?)</fieldGroup>', fields[k], re.S)
+    assert group is not None
+    date = re.sub(r'<fieldGroup par="\d+"/>',
+                  f'<fieldGroup par="{k}" base="0">{group[1]}</fieldGroup>', fields[0])  # fmt: skip
+    assert date != fields[0]
+    cache = cache.replace(fields[k], "").replace(fields[0], date)
+    count = len(fields)
+    cache = cache.replace(f'<cacheFields count="{count}"', f'<cacheFields count="{count - 1}"')
+    book.put(_CACHE, cache)
+    table = book.get(_TABLE)
+    own = re.findall(r"<pivotField\b[^>]*?(?:/>|>.*?</pivotField>)", table, re.S)
+    months = own[k].replace("<pivotField ", '<pivotField numFmtId="165" ', 1)
+    table = table.replace("".join(own), "".join([months, *own[1:k], *own[k + 1 :]]))
+    table = table.replace(f'<pivotFields count="{count}"', f'<pivotFields count="{count - 1}"')
+
+    def place(m: re.Match[str]) -> str:
+        x = int(m[1])
+        return f'<field x="{0 if x == k else x - (x > k)}"/>'
+
+    book.put(_TABLE, re.sub(r'<field x="(\d+)"/>', place, table))
 
 
 def case_file(case: str, path: Path) -> None:
@@ -101,15 +133,23 @@ def case_file(case: str, path: Path) -> None:
     elif table in ("dates", "dated"):
         shutil.copyfile(DISCRETE / "d.xlsx" if table == "dates" else KEYS / "text_date.xlsx", path)
     else:
-        name = {"bounded": "numbers", "below": "numbers", "late": "months"}.get(table, table)
+        name = {
+            "bounded": "numbers",
+            "below": "numbers",
+            "late": "months",
+            "in_place": "months",
+            "in_place_late": "months",
+        }.get(table, table)
         shutil.copyfile(TEMPLATES / f"{name}.xlsx", path)
     book = _Book(path)
     if table in ("bounded", "below"):  # the first group's start given, past some numbers or none
         start = "10" if table == "bounded" else "2"
         book.sub(_CACHE, r'<rangePr startNum="2.5"', f'<rangePr autoStart="0" startNum="{start}"')
-    elif table == "late":
+    elif table in ("late", "in_place_late"):
         given = r'\1autoStart="0" \2startDate="2024-02-01T00:00:00"'
         book.sub(_CACHE, r'(<rangePr )([^>]*)startDate="[^"]*"', given, count=2)
+    if table.startswith("in_place"):
+        _in_place(book)
     column, places = TABLES[table]
     sheet = "xl/worksheets/sheet1.xml"
     date = re.search(r'<c r="A\d+"[^>]*\bs="(\d+)"', book.get(sheet))

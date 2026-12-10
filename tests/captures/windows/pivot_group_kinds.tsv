@@ -311,192 +311,204 @@
 #    "inputs": {
 #     "auto_be.xlsx": {
 #      "bytes": 11827,
-#      "sha256": "05c1a8d104150b600aa2d56ef9ab38b3d606451a661a8169827c07ffba62b808"
+#      "sha256": "fa680541e241abf70158a6acc424f53955bfd37ff79ae8cabdfebc086b123f38"
 #     },
 #     "auto_bt.xlsx": {
 #      "bytes": 11841,
-#      "sha256": "81c0c66927b2113aa11a67536cc032f15023c53024ef8bd81b6f061a289be1ad"
+#      "sha256": "864aa0bc549ec22071e18f6ff885aceec09bcb010ea6dea12f50c5b51c552f21"
 #     },
 #     "auto_te.xlsx": {
 #      "bytes": 11847,
-#      "sha256": "f07e481d66d1ec711c83c223bba65418a65e1496ebe4e222034a33af98efe7bf"
+#      "sha256": "cc9c9269e221155aec86b9dfc81f08121b74f31f24f3d8ed270040182b5b42fa"
 #     },
 #     "below_xxx.xlsx": {
 #      "bytes": 10883,
-#      "sha256": "5faf83ac770239643884aac8b15455a07fa70ea74fd89315ba0d6ce6f902d417"
+#      "sha256": "15e64d0c15b47f10b99fb161498f88f1f3b786a30452fd7641c683b2d7606ee6"
 #     },
 #     "bounded_n.xlsx": {
 #      "bytes": 10884,
-#      "sha256": "b1715d4615dae87c2db714eb11744b03c5ef7e06003ffa5d458de1304cccb813"
+#      "sha256": "3066ee74b24697afcdc1be481aafc2007ccfd232b497e15fcf68076b25a93bfb"
 #     },
 #     "bounded_xxx.xlsx": {
 #      "bytes": 10882,
-#      "sha256": "00610004bc41fb303787c9a1927d3d879d2b70fa0449179ff68f3e47d321a11d"
+#      "sha256": "500ec64f0dd71ae2f469a8b588f4954d71604939807ee9693bcf0090fc7b74af"
 #     },
 #     "dated_bd.xlsx": {
 #      "bytes": 10209,
-#      "sha256": "15f7d9b11c05d1d8a830e1b860478ee112ac6a972385bb58771acf3d3b16f917"
+#      "sha256": "e34350b4ba7074bf53be6ddbbba33d434185b0e1359a66599a7252982460a494"
 #     },
 #     "dated_dd.xlsx": {
 #      "bytes": 10207,
-#      "sha256": "199ef5472f432bef557693910d3c83a0a8664f56995e1d3c57c0d3b3ba43aa2f"
+#      "sha256": "7b2dc995e87f79c9a63094ee13cbd6e77eb537e804a93f34050d0c125e9671c6"
 #     },
 #     "dated_dt.xlsx": {
 #      "bytes": 10229,
-#      "sha256": "9baeacbf74f910cf5243610e66743a62fba2f4c6a6260f925c7c0f58f26a2046"
+#      "sha256": "8619790456252931e059efaed8145ddf219a335ea156ed004292e4969b2f7630"
 #     },
 #     "dated_nd.xlsx": {
 #      "bytes": 10208,
-#      "sha256": "129602a30e46ea10ddfe3761f2e8c93b78e8f92386ff8d97c2c45ecfd9993864"
+#      "sha256": "0d73a732f9fa522d62ec90878a32db060804497ba489a8bc98ecdd40e04c77b0"
 #     },
 #     "dates_bb.xlsx": {
 #      "bytes": 11634,
-#      "sha256": "9d99cc37878583bb0470161f21f396baa8cc782de4d1095fc78c0e116ed0b9f4"
+#      "sha256": "0ebdf5d74c3dd98658d5da4f993f102ec0457f6054824f2153de9b53970b9354"
 #     },
 #     "dates_dd.xlsx": {
 #      "bytes": 11632,
-#      "sha256": "77452612e5fe72f53340a5997a0cb98ba5828fb67ee89b840b625caa9d6ef093"
+#      "sha256": "6daa37e68ba4816b1b65414cdf35c1b1100910fc67e85f68ed8421cbed3faef9"
 #     },
 #     "dates_nn.xlsx": {
 #      "bytes": 11633,
-#      "sha256": "4bea4ab6c3a6d8c9b79ff2af6f4c1038c7718beb9be46d2ecbf542db622d7429"
+#      "sha256": "02540796ea1f13ea5358c09053f4f5508c23e7e3162e23833e227a5624b30535"
 #     },
 #     "dates_tt.xlsx": {
 #      "bytes": 11656,
-#      "sha256": "c06e0399b9484f191020b78520490a8584f938258fd2bbf6db32a021503110dc"
+#      "sha256": "6192241f3147654a6b05e98a0664b9b4844798cb95c78ad08a410c955fe70aa9"
 #     },
 #     "dates_tx.xlsx": {
 #      "bytes": 11660,
-#      "sha256": "106d8135dc481c27c26d43ca400bcd665d3a7609945545ee6a2decd562f3b0e5"
+#      "sha256": "ff4f053937d4a06886d504c288d7ea77058a715b3f48b270e0ba3dc712f6e467"
 #     },
 #     "days_e.xlsx": {
 #      "bytes": 11585,
-#      "sha256": "70140792213f55a2c8ffd45a95a0e0867b0df6d15ea54186c97a6a184f21064f"
+#      "sha256": "42887ffa6caf2777bd5b75d579610ed1db31a26ad769d34e892dda5d09316222"
 #     },
 #     "days_xe.xlsx": {
 #      "bytes": 11584,
-#      "sha256": "13010827d206e50bd7e7a95e489a4132c2ef387f157873b3bc54c252f9b29543"
+#      "sha256": "0e6241b0202d4f865658ac69c5b9e8e561d864cb063187c0fb3bb520c05a3703"
+#     },
+#     "in_place_late_xxx.xlsx": {
+#      "bytes": 11146,
+#      "sha256": "981e5f09337246a741c6a5385fb9a58de0c8f8129dc4d506bf026cef16dc7b1f"
+#     },
+#     "in_place_xb.xlsx": {
+#      "bytes": 11129,
+#      "sha256": "00d42f570ab20bec770334f0dc8f95d0288d671a880537e2d67659cd6385b9d9"
+#     },
+#     "in_place_xxx.xlsx": {
+#      "bytes": 11131,
+#      "sha256": "4c3c745b85d27cee8c4be435e47134665972e15be3847af5890221839e0764ec"
 #     },
 #     "late_xxx.xlsx": {
 #      "bytes": 11164,
-#      "sha256": "3bac9f1a55904606c3504c265acedd16c642d1dcf9b9c6c7ea084659204ceafe"
+#      "sha256": "279037a9c329704ea3a3007c07e6b4bbda3c2cd9d13337b8094f7bec9be03902"
 #     },
 #     "months_d.xlsx": {
 #      "bytes": 11147,
-#      "sha256": "f2f30d270d02861ce999bf16a3fe6405f26cd1b0e26884ca2ff4555154144750"
+#      "sha256": "3284cf36baacf90073341b0383e2fbf373363d6072505f3e41edfaf9dc2f3a0e"
 #     },
 #     "months_e.xlsx": {
 #      "bytes": 11157,
-#      "sha256": "94ebe93afc8fd4b5fbd73f2ea0cdc56a17745ceb42b240599974655f37107a91"
+#      "sha256": "dc5626ae63b4fc95a6c594c343530c9b97d8b3d9af46830010dd97ed1d9071c6"
 #     },
 #     "months_l.xlsx": {
 #      "bytes": 11152,
-#      "sha256": "1427403c924a43b0e5ea42e0fb9750830c55adac4759ad141bb39aaedf5cf16b"
+#      "sha256": "76944967f6853ac815491874df8abff301fc18cf145c03141359786e22d728f9"
 #     },
 #     "months_n.xlsx": {
 #      "bytes": 11148,
-#      "sha256": "6769fec57bd9b9e7695830016f3afba4ac34fd83afda29daff68c586330bdc39"
+#      "sha256": "0d8185797182ee7cd77efc2d1ad4e2f9e0cc698dc107c0f24e9f1e1610d62415"
 #     },
 #     "months_t.xlsx": {
 #      "bytes": 11172,
-#      "sha256": "b64389866c68446095552a24047b3f6e2af89934ea0bc56ab5f57826a523342d"
+#      "sha256": "4a61f05400478139e04b853bc571e638d37a7a8fb6e6fc8f5fd66aa0ce5dca2a"
 #     },
 #     "months_xb.xlsx": {
 #      "bytes": 11148,
-#      "sha256": "c06a58a493b9e16d1f85947d52856e3ab28239c06cb3c6ee7f407a8be6c475fe"
+#      "sha256": "8ae95840f954ead487babf581af83d447b4787e980870d1408bb149c990f0574"
 #     },
 #     "months_xe.xlsx": {
 #      "bytes": 11156,
-#      "sha256": "912d37b0f588bd166efdde512e14bebc21a99775cfd0cef9166908d524f68c94"
+#      "sha256": "faafc52da199875af061049fdec42b30d5a933f475215ed30e6c5d6b72f96fa4"
 #     },
 #     "months_xl.xlsx": {
 #      "bytes": 11152,
-#      "sha256": "3d4d5e24d57ab18e09cb98831ef9b4d80ad20f2730778a026bdf1ba312cdb455"
+#      "sha256": "2958b384913194192d5a0db3bb45e2bb22803c3e6355516d44f79398e90883b4"
 #     },
 #     "months_xn.xlsx": {
 #      "bytes": 11147,
-#      "sha256": "1d336c8e9d5d6fe45a0d0fa3a06851178e283ff7caae0ff5ae92d50a8182dd40"
+#      "sha256": "ca4c846b53720742e8ffa752e44b56cee054ddf534927446fd505fef8234de30"
 #     },
 #     "months_xt.xlsx": {
 #      "bytes": 11172,
-#      "sha256": "f4020178728ca8777555d31da6f1671be10b150f28fc59c3fbfad3c52981e062"
+#      "sha256": "90cef329640d03e1d244d800787e8b8c7aab655bfba38022ddadbd9977951d11"
 #     },
 #     "months_xxx.xlsx": {
 #      "bytes": 11150,
-#      "sha256": "a0829db79ee62c3ae3e53882243a85bee4779446b75edd294bed256ceb2f542f"
+#      "sha256": "7380c62fd6ce9145636092444d00db68b6ae47391d886eca48e90e8f9a6642dd"
 #     },
 #     "n10_be.xlsx": {
 #      "bytes": 13036,
-#      "sha256": "5a7bb276549b79dcb665448fa1180201132733a5cad0bdd22c53074f7801f872"
+#      "sha256": "100992bd1192e62b630a3df00665e3eb43b6ee0ff96bb26539af1b9f59417f64"
 #     },
 #     "n10_bt.xlsx": {
 #      "bytes": 13052,
-#      "sha256": "bddf525bb7bcc915e1c2c3af887c3fc0378542a1741edef8c558e06d5bd4ced5"
+#      "sha256": "ca8f71ad35ac960ca2fe7163da99136ccfffc7f7fc4b38b5dad97e7448596592"
 #     },
 #     "n10_te.xlsx": {
 #      "bytes": 13059,
-#      "sha256": "3f472880fb256e4609f4c4216dc0137b03a05f336392f0ffd0983ded144357e5"
+#      "sha256": "ea5db9653b1c95ec4154c94e765cfb305b11ff3afbdf4fb9680493d383261902"
 #     },
 #     "numbers_d.xlsx": {
 #      "bytes": 10878,
-#      "sha256": "276eb80ab4e734cfa80dac1c8d35b5ccc7c5e8e256ee1ccb5599c91c5f064ff1"
+#      "sha256": "0b5cf2298f80c7a6b95331d8f78cba9b05a468a8cfa94cfb462f4761df76bfc5"
 #     },
 #     "numbers_e.xlsx": {
 #      "bytes": 10887,
-#      "sha256": "2ce9a40e5e1c64ffb2416d73c3942dbb626f77503cb667940772eced1ab46e9a"
+#      "sha256": "4f0de95b73942a20c3f7490695e93bc59387bf32392ffb4845f4a354d8df849b"
 #     },
 #     "numbers_l.xlsx": {
 #      "bytes": 10882,
-#      "sha256": "d6a52c310eb6c2cdee2bb7f661b1f2ae7fca2e8b66bf7ec47968bd3c81c7a116"
+#      "sha256": "e9a7f7f08e90bdace818317f920b352911ed138cab6e7899b14ecfcda76d4d25"
 #     },
 #     "numbers_n.xlsx": {
 #      "bytes": 10877,
-#      "sha256": "0b8d1e4f0d60e05f0d669a92db3cb889f249d7456257efd9c3925bd83397397d"
+#      "sha256": "8caaaf002814a63f49fab17cdef9e50774be6eb0cc3ec0f2a9c810bb23ac01d8"
 #     },
 #     "numbers_t.xlsx": {
 #      "bytes": 10902,
-#      "sha256": "f2c6d0625ebc41f5ba4d8e1f35deffd8751fe2bc225a88b1d6a13c866279c0ba"
+#      "sha256": "6dc17fa71a581d8205c2ad81ff5f3c0c45e4e149e8d27d19aad7be4fc44ee9ee"
 #     },
 #     "numbers_te.xlsx": {
 #      "bytes": 10909,
-#      "sha256": "839604b0528299af88a34858ce66d2746f7b27d8506c9dffeb6dc1b24444a1c3"
+#      "sha256": "27360915985b4f055b3d0785ed154b6b3d63c3a3ea36e98debd2ca49e5b35500"
 #     },
 #     "numbers_tt.xlsx": {
 #      "bytes": 10901,
-#      "sha256": "e6088969540cf746f31f39bf7ee8d004db9c74c07c50ee8029511b4944a6e78e"
+#      "sha256": "2fd2014ff3c454b5b744797d88d8495e9e13d069b5ebfc7ada15423e47350f1d"
 #     },
 #     "numbers_xb.xlsx": {
 #      "bytes": 10874,
-#      "sha256": "a13de4861e6bf6a11263f1e3ea22682114aa238f4601261c153f79ca9dca4988"
+#      "sha256": "7707f59baa54f425eefa493e2acc1ef675d44de57bf30aae3d37f2346ed021cc"
 #     },
 #     "numbers_xd.xlsx": {
 #      "bytes": 10875,
-#      "sha256": "154fa7ba5f7727224b426dffc8da4e25b56267d45105d1e1c91868083029f56e"
+#      "sha256": "c655e392c2b1cf9813a562d37d6531ca9f6deaed5d9a8904039392f4473e71e4"
 #     },
 #     "numbers_xe.xlsx": {
 #      "bytes": 10883,
-#      "sha256": "523c45c01108a53956b8bbcb148dd4c211afe2a8b3a09f0c85cc7fb6f992a3ae"
+#      "sha256": "a43131586ac015544af6d9057f0cc4fa406275ab78bf6c2ed1aa89eb6e9d5946"
 #     },
 #     "numbers_xl.xlsx": {
 #      "bytes": 10879,
-#      "sha256": "625927cba1b5209d1e7416063867993330d1127b5953adfd8116bad871db88a0"
+#      "sha256": "39d14340d8445942f9aed109da6cf24babd8ed7a874d196e441c07472e4fb8fa"
 #     },
 #     "numbers_xt.xlsx": {
 #      "bytes": 10898,
-#      "sha256": "8b6c6c451c711ffa00fa620b4b25cd1feedc35d1914d9cffc6d5f12eb7b6556b"
+#      "sha256": "29bf46950216e81aa53cf897efa5ad5a68b6ba6665e6bbbbb55735639bf877c8"
 #     },
 #     "numbers_xte.xlsx": {
 #      "bytes": 10905,
-#      "sha256": "2648ee255c2432b1f219ff5b097737fc44d5ff195b53780821a0e36789d028a9"
+#      "sha256": "5faec5ede51d0359eb9d80ac3b630dbda64a6e96d55990465f7b0479ee69c4ef"
 #     },
 #     "numbers_xxx.xlsx": {
 #      "bytes": 10875,
-#      "sha256": "540977aef35fd9bfed5bf1885ecbdbad283c02f0dd2d55d46598bca6fd9b4ed9"
+#      "sha256": "bad470f740d2bea775e96a4614f49d120a49f194bc82f0dcf933c0a01e7c62b4"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261210-111638-group-kinds",
-#    "manifest_sha256": "03baebc26a63e009d26f10a9fd7fac37d409b7a42c56deca33a090283bd01260",
-#    "runner_version": "0.1.103"
+#    "job_id": "xlrecalc-20261210-145618-group-kinds",
+#    "manifest_sha256": "08ea7a38252c31227397055a5835e566881de0608ed54d49e5ad01317a956b2d",
+#    "runner_version": "0.1.105"
 #   }
 # columns: case, kind, where, attributes or type, value (Python repr)
 numbers_xxx	cell	A3	s	'Row Labels'
@@ -2374,3 +2386,192 @@ auto_te	pivotField	1		'<pivotField showAll="0"/>'
 auto_te	pivotField	2		'<pivotField dataField="1" showAll="0"/>'
 auto_te	axes			'<rowFields count="1"><field x="0"/></rowFields>'
 auto_te	again			'same'
+in_place_xxx	cell	A3	s	'Row Labels'
+in_place_xxx	cell	B3	s	'Sum of Amount'
+in_place_xxx	cell	A4	s	'2023'
+in_place_xxx	cell	B4	n	1.0
+in_place_xxx	cell	A5	s	'Nov'
+in_place_xxx	cell	B5	n	1.0
+in_place_xxx	cell	A6	s	'2024'
+in_place_xxx	cell	B6	n	878.0
+in_place_xxx	cell	A7	s	'Jan'
+in_place_xxx	cell	B7	n	2.0
+in_place_xxx	cell	A8	s	'Feb'
+in_place_xxx	cell	B8	n	4.0
+in_place_xxx	cell	A9	s	'Mar'
+in_place_xxx	cell	B9	n	32.0
+in_place_xxx	cell	A10	s	'May'
+in_place_xxx	cell	B10	n	8.0
+in_place_xxx	cell	A11	s	'Jun'
+in_place_xxx	cell	B11	n	256.0
+in_place_xxx	cell	A12	s	'Jul'
+in_place_xxx	cell	B12	n	512.0
+in_place_xxx	cell	A13	s	'Dec'
+in_place_xxx	cell	B13	n	64.0
+in_place_xxx	cell	A14	s	'2025'
+in_place_xxx	cell	B14	n	128.0
+in_place_xxx	cell	A15	s	'Feb'
+in_place_xxx	cell	B15	n	128.0
+in_place_xxx	cell	A16	s	'<11/20/2023'
+in_place_xxx	cell	B16	n	16.0
+in_place_xxx	cell	A17	s	'(blank)'
+in_place_xxx	cell	B17	n	16.0
+in_place_xxx	cell	A18	s	'Grand Total'
+in_place_xxx	cell	B18	n	1023.0
+in_place_xxx	field	Date	{"axis":"axisRow"}	[('(blank)', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_xxx	field	Num	{}	[]
+in_place_xxx	field	Region	{}	[]
+in_place_xxx	field	Amount	{}	[]
+in_place_xxx	field	Years (Date)	{"axis":"axisRow"}	[('2023', {}), ('2024', {}), ('2025', {}), ('<11/20/2023', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+in_place_xxx	rowItems	0	{}	[0]
+in_place_xxx	rowItems	1	{"r":"1"}	[11]
+in_place_xxx	rowItems	2	{}	[1]
+in_place_xxx	rowItems	3	{"r":"1"}	[1]
+in_place_xxx	rowItems	4	{"r":"1"}	[2]
+in_place_xxx	rowItems	5	{"r":"1"}	[3]
+in_place_xxx	rowItems	6	{"r":"1"}	[5]
+in_place_xxx	rowItems	7	{"r":"1"}	[6]
+in_place_xxx	rowItems	8	{"r":"1"}	[7]
+in_place_xxx	rowItems	9	{"r":"1"}	[12]
+in_place_xxx	rowItems	10	{}	[2]
+in_place_xxx	rowItems	11	{"r":"1"}	[2]
+in_place_xxx	rowItems	12	{}	[3]
+in_place_xxx	rowItems	13	{"r":"1"}	[0]
+in_place_xxx	rowItems	14	{"t":"grand"}	[0]
+in_place_xxx	colItems	0	{}	[]
+in_place_xxx	filters			''
+in_place_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-03-31T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="4" base="0"><rangePr groupBy="months" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="(blank)"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+in_place_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+in_place_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+in_place_xxx	cacheField	4		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="years" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="5"><s v="&lt;11/20/2023"/><s v="2023"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_xxx	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+in_place_xxx	pivotField	1		'<pivotField showAll="0"/>'
+in_place_xxx	pivotField	2		'<pivotField showAll="0"/>'
+in_place_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+in_place_xxx	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="6"><item x="1"/><item x="2"/><item x="3"/><item x="0"/><item x="4"/><item t="default"/></items></pivotField>'
+in_place_xxx	axes			'<rowFields count="2"><field x="4"/><field x="0"/></rowFields>'
+in_place_xxx	again			'same'
+in_place_xb	cell	A3	s	'Row Labels'
+in_place_xb	cell	B3	s	'Sum of Amount'
+in_place_xb	cell	A4	s	'2023'
+in_place_xb	cell	B4	n	1.0
+in_place_xb	cell	A5	s	'Nov'
+in_place_xb	cell	B5	n	1.0
+in_place_xb	cell	A6	s	'2024'
+in_place_xb	cell	B6	n	846.0
+in_place_xb	cell	A7	s	'Jan'
+in_place_xb	cell	B7	n	2.0
+in_place_xb	cell	A8	s	'Feb'
+in_place_xb	cell	B8	n	4.0
+in_place_xb	cell	A9	s	'May'
+in_place_xb	cell	B9	n	8.0
+in_place_xb	cell	A10	s	'Jun'
+in_place_xb	cell	B10	n	256.0
+in_place_xb	cell	A11	s	'Jul'
+in_place_xb	cell	B11	n	512.0
+in_place_xb	cell	A12	s	'Dec'
+in_place_xb	cell	B12	n	64.0
+in_place_xb	cell	A13	s	'2025'
+in_place_xb	cell	B13	n	128.0
+in_place_xb	cell	A14	s	'Feb'
+in_place_xb	cell	B14	n	128.0
+in_place_xb	cell	A15	s	'<11/20/2023'
+in_place_xb	cell	B15	n	48.0
+in_place_xb	cell	A16	s	'(blank)'
+in_place_xb	cell	B16	n	48.0
+in_place_xb	cell	A17	s	'Grand Total'
+in_place_xb	cell	B17	n	1023.0
+in_place_xb	field	Date	{"axis":"axisRow"}	[('(blank)', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_xb	field	Num	{}	[]
+in_place_xb	field	Region	{}	[]
+in_place_xb	field	Amount	{}	[]
+in_place_xb	field	Years (Date)	{"axis":"axisRow"}	[('2023', {}), ('2024', {}), ('2025', {}), ('<11/20/2023', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_xb	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+in_place_xb	rowItems	0	{}	[0]
+in_place_xb	rowItems	1	{"r":"1"}	[11]
+in_place_xb	rowItems	2	{}	[1]
+in_place_xb	rowItems	3	{"r":"1"}	[1]
+in_place_xb	rowItems	4	{"r":"1"}	[2]
+in_place_xb	rowItems	5	{"r":"1"}	[5]
+in_place_xb	rowItems	6	{"r":"1"}	[6]
+in_place_xb	rowItems	7	{"r":"1"}	[7]
+in_place_xb	rowItems	8	{"r":"1"}	[12]
+in_place_xb	rowItems	9	{}	[2]
+in_place_xb	rowItems	10	{"r":"1"}	[2]
+in_place_xb	rowItems	11	{}	[3]
+in_place_xb	rowItems	12	{"r":"1"}	[0]
+in_place_xb	rowItems	13	{"t":"grand"}	[0]
+in_place_xb	colItems	0	{}	[]
+in_place_xb	filters			''
+in_place_xb	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="9"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="4" base="0"><rangePr groupBy="months" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="(blank)"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_xb	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+in_place_xb	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+in_place_xb	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+in_place_xb	cacheField	4		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="years" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="5"><s v="&lt;11/20/2023"/><s v="2023"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_xb	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+in_place_xb	pivotField	1		'<pivotField showAll="0"/>'
+in_place_xb	pivotField	2		'<pivotField showAll="0"/>'
+in_place_xb	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+in_place_xb	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="6"><item x="1"/><item x="2"/><item x="3"/><item x="0"/><item x="4"/><item t="default"/></items></pivotField>'
+in_place_xb	axes			'<rowFields count="2"><field x="4"/><field x="0"/></rowFields>'
+in_place_xb	again			'same'
+in_place_late_xxx	cell	A3	s	'Row Labels'
+in_place_late_xxx	cell	B3	s	'Sum of Amount'
+in_place_late_xxx	cell	A4	s	'2024'
+in_place_late_xxx	cell	B4	n	876.0
+in_place_late_xxx	cell	A5	s	'Feb'
+in_place_late_xxx	cell	B5	n	4.0
+in_place_late_xxx	cell	A6	s	'Mar'
+in_place_late_xxx	cell	B6	n	32.0
+in_place_late_xxx	cell	A7	s	'May'
+in_place_late_xxx	cell	B7	n	8.0
+in_place_late_xxx	cell	A8	s	'Jun'
+in_place_late_xxx	cell	B8	n	256.0
+in_place_late_xxx	cell	A9	s	'Jul'
+in_place_late_xxx	cell	B9	n	512.0
+in_place_late_xxx	cell	A10	s	'Dec'
+in_place_late_xxx	cell	B10	n	64.0
+in_place_late_xxx	cell	A11	s	'2025'
+in_place_late_xxx	cell	B11	n	128.0
+in_place_late_xxx	cell	A12	s	'Feb'
+in_place_late_xxx	cell	B12	n	128.0
+in_place_late_xxx	cell	A13	s	'<2/1/2024'
+in_place_late_xxx	cell	B13	n	19.0
+in_place_late_xxx	cell	A14	s	'<2/1/2024 or (blank)'
+in_place_late_xxx	cell	B14	n	19.0
+in_place_late_xxx	cell	A15	s	'Grand Total'
+in_place_late_xxx	cell	B15	n	1023.0
+in_place_late_xxx	field	Date	{"axis":"axisRow"}	[('<2/1/2024 or (blank)', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_late_xxx	field	Num	{}	[]
+in_place_late_xxx	field	Region	{}	[]
+in_place_late_xxx	field	Amount	{}	[]
+in_place_late_xxx	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('2025', {}), ('<2/1/2024', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+in_place_late_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+in_place_late_xxx	rowItems	0	{}	[0]
+in_place_late_xxx	rowItems	1	{"r":"1"}	[2]
+in_place_late_xxx	rowItems	2	{"r":"1"}	[3]
+in_place_late_xxx	rowItems	3	{"r":"1"}	[5]
+in_place_late_xxx	rowItems	4	{"r":"1"}	[6]
+in_place_late_xxx	rowItems	5	{"r":"1"}	[7]
+in_place_late_xxx	rowItems	6	{"r":"1"}	[12]
+in_place_late_xxx	rowItems	7	{}	[1]
+in_place_late_xxx	rowItems	8	{"r":"1"}	[2]
+in_place_late_xxx	rowItems	9	{}	[2]
+in_place_late_xxx	rowItems	10	{"r":"1"}	[0]
+in_place_late_xxx	rowItems	11	{"t":"grand"}	[0]
+in_place_late_xxx	colItems	0	{}	[]
+in_place_late_xxx	filters			''
+in_place_late_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-03-31T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="4" base="0"><rangePr autoStart="0" groupBy="months" startDate="2024-02-01T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="&lt;2/1/2024 or (blank)"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_late_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+in_place_late_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+in_place_late_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+in_place_late_xxx	cacheField	4		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr autoStart="0" groupBy="years" startDate="2024-02-01T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="4"><s v="&lt;2/1/2024"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+in_place_late_xxx	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+in_place_late_xxx	pivotField	1		'<pivotField showAll="0"/>'
+in_place_late_xxx	pivotField	2		'<pivotField showAll="0"/>'
+in_place_late_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+in_place_late_xxx	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="5"><item x="1"/><item x="2"/><item x="0"/><item x="3"/><item t="default"/></items></pivotField>'
+in_place_late_xxx	axes			'<rowFields count="2"><field x="4"/><field x="0"/></rowFields>'
+in_place_late_xxx	again			'same'
