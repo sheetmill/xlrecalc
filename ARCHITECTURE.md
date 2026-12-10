@@ -1518,19 +1518,24 @@ date), so they apply first, as one pass over the records; value filters need tot
 left, so each one groups the records kept so far by the outer fields' items and the field's own,
 totals each group with the data field's function, keeps the groups it passes and goes on to the
 next: in the order of `fields`, each field's in the order of its `filters`, which a caller reading a
-file sets to the file's order (Excel ignores `evalOrder`). A date filter that compares with given
-dates compares moments, or with `Filter.whole_day` (Excel's "Whole Days", capture `pivot_whole_day`)
-the record's day against the given moment; before and on or after compare moments either way. A
-filtered item is never hidden: only its records leave the lines, so the item list, the shared items
-and every rule above about items stay as they were. The flags stay apart by field to the end
-(`PivotResult.kept_records`), so a caller can leave one field's filters out (a slicer's items with
-no data) or put them all together (the records a cell adds up): a label's or a date's flags are the
-field's own, while a value filter's, which totals what the other filters left, change with them. One
-`now` serves the relative date filters and the `TODAY` and `NOW` of calculated fields and items, so
-a refresh reads one clock. Label comparisons use the Windows order of text (`COLLATIONS["windows"]`,
-which the captured symbol order matches) on both platforms, and refuse on the Mac what its own
-comparison of symbols would decide. Where a capture shows Excel's result but not its reason (a
-percent over a negative total), `compute` refuses the shape rather than fit one case.
+file sets to the file's order (Excel ignores `evalOrder`). The lines of each axis come from the
+records its own value filters leave, the values from those both axes' leave (capture
+`pivot_filter_axes`): Excel keeps a row that a column field's value filter empties. Beside
+calculated items the totals are taken from the cells, and a label filter tests each item instead of
+each record, so a filtered item's records stay in the pool the formulas read. A date filter that
+compares with given dates compares moments, or with `Filter.whole_day` (Excel's "Whole Days",
+capture `pivot_whole_day`) the record's day against the given moment; before and on or after compare
+moments either way. A filtered item is never hidden: only its records leave the lines, so the item
+list, the shared items and every rule above about items stay as they were. The flags stay apart by
+field to the end (`PivotResult.kept_records`), so a caller can leave one field's filters out (a
+slicer's items with no data) or put them all together (the records a cell adds up): a label's or a
+date's flags are the field's own, while a value filter's, which totals what the other filters left,
+change with them. One `now` serves the relative date filters and the `TODAY` and `NOW` of calculated
+fields and items, so a refresh reads one clock. Label comparisons use the Windows order of text
+(`COLLATIONS["windows"]`, which the captured symbol order matches) on both platforms, and refuse on
+the Mac what its own comparison of symbols would decide. Where a capture shows Excel's result but
+not its reason (a percent over a negative total), `compute` refuses the shape rather than fit one
+case.
 
 "Show items with no data" (`Field.show_items_with_no_data`, capture `pivot_show_all`) adds lines and
 no records: `_axis` lays out, under each parent, the items with records and, for such a field, every

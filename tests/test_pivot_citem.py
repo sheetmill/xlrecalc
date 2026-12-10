@@ -204,6 +204,8 @@ def _excel(case: str, platform: str) -> tuple[dict[str, list[Any]], dict[tuple[i
 
 
 def _text(value: object) -> object:
+    if isinstance(value, dt.datetime):
+        return value.isoformat()
     if isinstance(value, float):
         return str(int(value)) if value.is_integer() else repr(value)
     return value
@@ -216,16 +218,10 @@ def compare(
     lines: dict[str, list[Any]],
     cells: dict[tuple[int, int], object],
     fields: dict[str, list[Any]],
-    values_at: int | None = None,
 ) -> None:
-    """Every line, value and field item Excel shows against ``compute``'s.
-
-    ``values_at``: the values field's place among the column fields, last when ``None``.
-    """
+    """Every line, value and field item Excel shows against ``compute``'s."""
     on_rows = columns_of[:1] == ["rows"]
-    at = len(columns_of) - 1 if on_rows else len(columns_of) if n > 1 else None
-    if values_at is not None:
-        at = values_at
+    at = len(columns_of) - 1 if on_rows else len(columns_of) if n > 1 else None  # Σ Values last
     rows = _po_split(lines["rowItems"], at if on_rows else None)
     columns = _po_split(lines["colItems"], None if on_rows else at)
     columns_of = [] if on_rows else columns_of

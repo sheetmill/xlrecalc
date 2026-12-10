@@ -356,7 +356,10 @@ def test_one_clock_for_date_filters_and_today_in_calculated_fields() -> None:
 @pytest.mark.parametrize(
     ("fields", "kwargs"),
     [
-        ({"C": [Filter("value_greater_than", 1, data_field=0)]}, {"columns": ["C"]}),
+        (
+            {"C": [Filter("value_greater_than", 1, data_field=0)]},
+            {"columns": ["C"], "values": [("V", "sum"), ("V", "count")], "values_position": 0},
+        ),
         ({"C": [Filter("label_equals", "x")]}, {"pages": {"C": None}}),
         ({"R": [Filter("value_top_percent", 50, data_field=0)]}, {"source": _NEGATIVE}),
         ({"R": [Filter("value_top_sum", 2, data_field=0)]}, {"source": _ZEROS}),
@@ -368,7 +371,8 @@ def test_shapes_no_capture_settles_are_refused(fields: dict, kwargs: dict) -> No
     rows = kwargs.pop("rows", ["R"])
     given = {k: Field(filters=tuple(v)) for k, v in fields.items()}
     with pytest.raises(UnsupportedError):
-        compute(source, rows=rows, values=[("V", "sum")], order="build", fields=given, **kwargs)
+        compute(source, rows=rows, order="build", fields=given,
+                **{"values": [("V", "sum")], **kwargs})  # fmt: skip
 
 
 @pytest.mark.parametrize(

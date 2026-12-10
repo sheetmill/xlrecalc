@@ -87,6 +87,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- Value and Top 10 filters on a column field in `xlrecalc.pivot.compute`, and label, value and date filters beside
+  calculated items. A value filter takes lines off its own axis alone: a line of the other axis it leaves empty stays, and
+  an item there has a total of 0 for the value filters after it. A calculated item is filtered as any item, by its name
+  or its total, and an item filtered out can still be named by a formula. A value filter after the values field on its
+  axis raises `UnsupportedError` (Excel filters that data field's lines alone), as does a filter on a page field, which
+  Excel gives no way to make. Capture `pivot_filter_axes` (`capture/pivot_filter_axes_probe.py`, both platforms) checks
+  every line and value (`tests/test_pivot_filter_axes.py`).
 - `xlrecalc.pivot.compute(order="build", calculated_items=...)`: a new pivot table with calculated items, as Excel gives it
   when each is added in turn to the table just built: after all its field's items, in the order given, or placed by its
   name in a sorted field. Capture `pivot_citem_build` (`capture/pivot_citem_build_probe.py`, both platforms: 18 tables,

@@ -63,9 +63,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   every number and the blank come below every text, and texts compare in Excel for Windows' order of
   text (``sort_key``'s, where ``'`` and ``-`` count only to break ties). A value filter tests each
   item's total for its data field (``data_field``): an inner field's inside each item of the fields
-  outside it, a row field's over the row's grand total where there are column fields. A Top 10
-  filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with the
-  last one; by percent or by sum it takes items from the largest (smallest) while their running
+  outside it on its axis, a row field's over the row's grand total where there are column fields, a
+  column field's over the column's (capture ``pivot_filter_axes``, both platforms). It takes lines
+  off its own axis alone: a line of the other axis it leaves empty stays, and an item there takes
+  part in a later value filter with a total of 0, where a label or date filter leaves neither. A Top
+  10 filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with
+  the last one; by percent or by sum it takes items from the largest (smallest) while their running
   total has not reached ``value1`` percent of the field's total, or ``value1``, and keeps at least
   one (``value1`` past the item count keeps them all). A date filter tests each record's date. The
   kinds that compare with given dates compare moments, so that equals 2026-12-09 keeps midnight
@@ -85,12 +88,15 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   ``UnsupportedError`` where no capture settles Excel's result: a label filter on that months base
   (Excel refuses one) or on a field holding dates beside other values, logicals or errors; a date
   filter on a field holding other values beside dates; a filter on any other grouped field or its
-  base, or on a page field; value filters on a column field, after the values field on the rows, or
-  over a data field shown as another or calculated; a total that is an error or empty; by percent or
-  by sum, an item whose total is 0, or by percent, a field total of 0 or less; on the Mac, a label
-  comparison that two different symbols decide (but ``~`` against ``*`` or ``?``), or over ``'``,
-  ``-`` or a character beyond ASCII, since Excel for Mac compares symbols in an order of its own;
-  and any filter beside calculated items but ``date_between``.
+  base, or on a page field (Excel makes none: its object model refuses one, a field moved to the
+  pages loses its filter, and one written in the file filters nothing: capture
+  ``pivot_filter_axes``); a value filter on a field after the values field on its axis (Excel
+  filters that data field's lines alone), or over a data field shown as another or calculated; a
+  total that is an error or empty; by percent or by sum, an item whose total is 0, or by percent, a
+  field total of 0 or less; on the Mac, a label comparison that two different symbols decide (but
+  ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since Excel for
+  Mac compares symbols in an order of its own; and beside calculated items, a date filter but
+  ``date_between``, and that on their own field.
 - **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
@@ -227,9 +233,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   (``Region[-1]``), a position off the list giving ``#REF!``, as does a cell that leads back to
   itself through another field's item (an item naming none of its own field's has a line, its field
   alone on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no
-  record has any more counts as 0, an error carries through. Every total, on rows and columns,
-  combines the visible leaf cells below it with the data field's function, calculated items included
-  (so the grand total counts them again), never a formula over totals. Min, product and
+  record has any more counts as 0, an error carries through. A filter (capture
+  ``pivot_filter_axes``, both platforms) tests a calculated item as any item, a label filter by its
+  name, a value filter by its total, which combines the cells left; an item a filter leaves out can
+  still be named, its cells as they were, and counts in a position. Every total, on rows and
+  columns, combines the visible leaf cells below it with the data field's function, calculated items
+  included (so the grand total counts them again), never a formula over totals. Min, product and
   count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
   counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
   items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
@@ -280,8 +289,9 @@ from __future__ import annotations
 
 import dataclasses
 import datetime as dt
+import functools
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Literal
@@ -659,11 +669,11 @@ class PivotResult:
             keeps the records of the items it keeps; a date filter decides record by record, on a
             grouped field too, so a group may hold records of both kinds. A value filter keeps
             the records of the items it keeps, judged for an inner field within each record's
-            own outer group, over the records the hidden items, the page fields and the filters
-            before it left: an item with none left there is not kept, so these flags change with
-            the other fields' choices, where a label's or a date's do not. The records every
-            field's flags keep, without those of hidden items and of page items not shown, are
-            the table's.
+            own outer group, by the totals of the records the hidden items, the page fields and
+            the filters before it left: an item with no line left there is not kept, so these
+            flags change with the other fields' choices, where a label's or a date's do not. The
+            records every field's flags keep, without those of hidden items and of page items
+            not shown, are the table's. A calculated item has no records, so no flags.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -959,8 +969,8 @@ def compute(
     flags, by_values, labeled = _filtered(
         settings, source, records, rows=rows, columns=columns, pages=page_fields,
         positions=positions, items=new_items, data=data, calculated=calculated,
-        citems=bool(citems), platform=platform_name, today=clock.date(),
-        values_before=at if shown_twice and on == "rows" else None,
+        owners=set(named), platform=platform_name, today=clock.date(),
+        values_before=(on, at) if shown_twice else None,
     )  # fmt: skip
     for name, dropped in gone.items():  # positions given in the old items
         chosen = page_fields.get(name)
@@ -998,7 +1008,8 @@ def compute(
             follows,
         )
 
-    passing = [all(own) for own in zip(*flags.values(), strict=True)] or [True] * records
+    beside = [own for name, own in flags.items() if not citems or name not in positions]
+    passing = [all(own) for own in zip(*beside, strict=True)] or [True] * records
 
     def passes(i: int) -> bool:
         r = real[i]
@@ -1008,20 +1019,23 @@ def compute(
             and passing[r]
         )
 
-    pool = [i for i in range(records) if passes(i)]  # what a calculated item's reference reads
-    keep = [
-        i
-        for i in range(len(real))
-        if passes(i) and all(not new_items[name][positions[name][i]].hidden for name in axes)
-    ]
-    valued: dict[str, set[tuple[tuple[int, ...], int]]] = {}  # each group's items kept
-    for name, rule in by_values:  # value filters, in the file's order, over what is left
-        keep, valued[name] = _by_values(name, rule, keep, rows, positions, source, data, date1904)
-        groups_of = zip(*(positions[f] for f in rows[: rows.index(name) + 1]), strict=True)
-        judged = [(of[:-1], of[-1]) in valued[name] for of in groups_of]  # every record
-        flags[name] = [a and b for a, b in zip(flags.get(name, judged), judged, strict=True)]
-    kept_records = {name: tuple(own) for name, own in flags.items()}
+    def stays(i: int) -> bool:
+        """Its items hidden by no one, and beside calculated items kept by each field's filters.
 
+        There a filter leaves an item's cells to the formulas that name it, as a hidden item's
+        are, and a calculated item is tested as an item.
+        """
+        return all(not new_items[name][positions[name][i]].hidden for name in axes) and (
+            not citems
+            or all(
+                positions[name][i] in labeled[name] if name in labeled else own[real[i]]
+                for name, own in flags.items()
+                if name in positions
+            )
+        )
+
+    pool = [i for i in range(records) if passes(i)]  # what a calculated item's reference reads
+    keep = [i for i in range(len(real)) if passes(i) and stays(i)]
     formulas = (
         _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
     )
@@ -1031,6 +1045,39 @@ def compute(
             data, citems, engine, rows, columns, positions, new_items, source, pool, date1904,
             formulas, follows,
         )  # fmt: skip
+
+    laid = {"rows": keep, "columns": keep}  # each axis's lines: its own value filters alone
+
+    def total(axis: str, d: int, subset: list[int]) -> Value:
+        """An item's total for a data field, over its records (``subset``) the other axis shows.
+
+        0 where the value filters of the other axis left none (capture ``pivot_filter_axes``).
+        """
+        by = data[d]
+        if cells is None:
+            shown = [i for i in subset if i in kept_now]
+            return _cell(source[by.field], shown, by.function, date1904) if shown else 0.0
+        if axis == "rows":
+            pair = cells.tuples(rows, subset), cells.tuples(columns, laid["columns"])
+        else:
+            pair = cells.tuples(rows, laid["rows"]), cells.tuples(columns, subset)
+        got = cells.combined(d, *pair)
+        return 0.0 if got is None and not any(i in kept_now for i in subset) else got
+
+    valued: dict[str, set[tuple[tuple[int, ...], int]]] = {}  # each group's items kept
+    for name, rule in by_values:  # value filters, in the file's order, over what is left
+        axis, fields_of = ("rows", rows) if name in rows else ("columns", columns)
+        outer = fields_of[: fields_of.index(name)]
+        kept_now = set(keep)
+        laid[axis], valued[name] = _by_values(
+            name, rule, laid[axis], outer, positions, functools.partial(total, axis)
+        )
+        there = set(laid[axis])
+        keep = [i for i in keep if i in there]
+        groups_of = zip(*(positions[f][:records] for f in (*outer, name)), strict=True)
+        judged = [(of[:-1], of[-1]) in valued[name] for of in groups_of]  # every record
+        flags[name] = [a and b for a, b in zip(flags.get(name, judged), judged, strict=True)]
+    kept_records = {name: tuple(own) for name, own in flags.items()}
 
     def arrange(name: str, shown: list[int], by_item: dict[int, list[int]]) -> list[int]:
         """A field's items in a group, sorted by a data field's values where it says so."""
@@ -1080,12 +1127,14 @@ def compute(
         )
 
     row_axis = _axis(
-        rows, settings, positions, new_items, keep, rows=True, grand=grand_totals_for_columns,
+        rows, settings, positions, new_items, laid["rows"], rows=True,
+        grand=grand_totals_for_columns,
         arrange=arrange, inner=not last("rows", rows),
         below=at if shown_twice and on == "rows" else 0, admits=admits,
     )  # fmt: skip
     col_axis = _axis(
-        columns, settings, positions, new_items, keep, rows=False, grand=grand_totals_for_rows,
+        columns, settings, positions, new_items, laid["columns"], rows=False,
+        grand=grand_totals_for_rows,
         arrange=arrange, inner=not last("columns", columns), admits=admits,
     )  # fmt: skip
     if citems:
@@ -1786,10 +1835,10 @@ def _filtered(
     items: Mapping[str, tuple[Item, ...]],
     data: Sequence[DataField],
     calculated: Mapping[str, str],
-    citems: bool,
+    owners: set[str],
     platform: str,
     today: dt.date,
-    values_before: int | None,
+    values_before: tuple[str, int] | None,
 ) -> tuple[dict[str, list[bool]], list[tuple[str, Filter]], dict[str, set[int]]]:
     """The records each field's label and date filters keep; the value filters; label passes.
 
@@ -1846,11 +1895,10 @@ def _filtered(
                 raise UnsupportedError(f"a filter on {name!r}, which another field groups")
             elif grouping is not None and on_axis and kind != "date_between":
                 raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by {grouping.by}")
-            elif not on_axis and not months:
-                if kind != "date_between":
-                    continue  # on no axis: Excel keeps it and applies nothing
-            elif citems and kind != "date_between":
-                raise UnsupportedError("a field filter beside calculated items")
+            elif not on_axis and not months and kind != "date_between":
+                continue  # on no axis: Excel keeps it and applies nothing
+            if owners and kind in _flt.DATE and (kind != "date_between" or name in owners):
+                raise UnsupportedError(f"a {kind} filter on {name!r} beside calculated items")
             dates = [isinstance(v, dt.datetime) for v in column]
             if kind in _flt.DATE:
                 if not any(dates):
@@ -1901,9 +1949,10 @@ def _filtered(
                 if rule.data_field >= len(data):
                     continue  # past the data fields: Excel's refresh drops it
                 by = data[rule.data_field]
-                if name in columns:
-                    raise UnsupportedError(f"a value filter on column field {name!r}")
-                if values_before is not None and values_before <= rows.index(name):
+                own_axis = ("rows", rows) if name in rows else ("columns", columns)
+                if values_before is not None and (
+                    values_before[0] == own_axis[0] and values_before[1] <= own_axis[1].index(name)
+                ):  # Excel filters that data field's lines alone (capture pivot_filter_axes)
                     raise UnsupportedError(f"a value filter on {name!r}, after Σ Values")
                 if by.show_as != "no_calculation" or by.field in calculated:
                     raise UnsupportedError(
@@ -1925,21 +1974,17 @@ def _by_values(
     name: str,
     rule: Filter,
     keep: list[int],
-    rows: Sequence[str],
+    outer: Sequence[str],
     positions: Mapping[str, list[int]],
-    source: Mapping[str, Sequence[Value]],
-    data: Sequence[DataField],
-    date1904: bool,
+    total_of: Callable[[int, list[int]], Value],
 ) -> tuple[list[int], set[tuple[tuple[int, ...], int]]]:
     """The records of ``keep`` whose item a value filter keeps, and the items it keeps.
 
-    Each item is tested by its total inside each item of the fields outside it (module
-    docstring, "Field filters").
+    Each item is tested by its total inside each item of the fields outside it on its axis
+    (module docstring, "Field filters").
     """
     from xlrecalc._evaluate import UnsupportedError
 
-    outer = rows[: rows.index(name)]
-    by = data[rule.data_field]  # type: ignore[index]
     groups: dict[tuple[int, ...], dict[int, list[int]]] = {}
     for i in keep:
         prefix = tuple(positions[f][i] for f in outer)
@@ -1948,7 +1993,7 @@ def _by_values(
     for prefix, by_item in groups.items():
         totals = []
         for k, subset in by_item.items():
-            total = _cell(source[by.field], subset, by.function, date1904)
+            total = total_of(rule.data_field, subset)  # type: ignore[arg-type]
             if not isinstance(total, float):
                 raise UnsupportedError(f"a value filter over a total that is {total!r}")
             totals.append((k, total))
