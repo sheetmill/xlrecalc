@@ -137,12 +137,14 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
   below it, in display order, rows before columns: a row total its row's cells, a grand total
   the row totals. Any error among the records makes a value the first error in record order.
-- **Count.** The records holding anything (an error included); none, an empty cell. A total
-  counts its records; with a sum data field in the pivot, a total over records holding an
-  error is the first error in record order (capture ``pivot_options``: row parents, leaf rows and
-  the grand total against column items, column parents' subtotals and the grand total column). A
-  ``count`` subtotal by function over records holding an error is the first error too beside a
-  sum data field; without one it counts them, not captured (``PivotResult.unverified``).
+- **Count.** The records holding anything (an error included); none, an empty cell. A total counts
+  its records; with a sum data field in the pivot, a total over records holding an error is the
+  first error in record order (capture ``pivot_options``: row parents, leaf rows and the grand total
+  against column items, column parents' subtotals and the grand total column). A ``count`` subtotal
+  by function over records holding an error is the first error too beside a sum data field; without
+  one it counts them, alone, and beside a ``max`` subtotal is the first error, as are a leaf row's
+  and the grand total's values in the grand total column (capture ``pivot_gone``; beside another
+  function not captured: ``PivotResult.unverified``).
 
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below
   it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
@@ -157,11 +159,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   dropped, new ones after them (xlio's capture ``pivot_group``).
 - **A grouping removed** (captures ``pivot_group_breaks`` and ``pivot_discrete``, both platforms). A
   refresh that finds a blank, a text, a logical or an error in a field grouped by periods or ranges,
-  or that a date of a group by hand has left a field of dates alone, removes the grouping, without a
-  word: the fields of its groups leave the axes, and the field they grouped stays only if it stood
-  there itself, the dates still in the source in their places and the new values after them, a field
-  grouped in place with its values in first-seen order. With nothing left on the axes the table is
-  its total. ``compute`` gives that table and names the field in :attr:`PivotResult.ungrouped`.
+  or a number not shown as a date beside dates or a date beside numbers, or that a date of a group
+  by hand has left a field of dates alone, removes the grouping, without a word: the fields of its
+  groups leave the axes, and the field they grouped stays only if it stood there itself, the dates
+  still in the source in their places and the new values after them, a field grouped in place with
+  its values in first-seen order. With nothing left on the axes the table is its total. ``compute``
+  gives that table and names the field in :attr:`PivotResult.ungrouped`.
 - **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
   the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a value
   new to the base field is a group of its own, appended to the groups in the base's new shared
@@ -303,7 +306,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   evaluates over the same sums (naming itself through others raises ``UnsupportedError``).
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
-  ``pivot_page_formats``, both platforms).
+  ``pivot_page_formats``, both platforms). Where the refresh drops the item instead of keeping it as
+  missing ("Item order": a field of dates alone), what points at it goes (capture ``pivot_gone``,
+  both platforms): the page shows all, and a data field shown relative to it
+  (``DataField.base_item``) shows its values as they are; an item dropped before it leaves both on
+  their own item, its position one less. ``Field.sort_at`` alone is a place, not an item: Excel
+  sorts at whichever item is there after the refresh, and drops the sort when none is.
 
 Another function or the shape above raises
 ``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
@@ -921,7 +929,7 @@ def compute(
     new_shared: dict[str, tuple[Value, ...]] = {}
     groups: dict[str, GroupResult] = {}
     positions: dict[str, list[int]] = {}  # per field, each record's item position
-    gone: dict[str, list[int]] = {}  # the old items a refresh drops from a field of numbers
+    gone: dict[str, list[int]] = {}  # the old items a refresh drops, by field
     for name in axes:
         old = list((items or {}).get(name, ()))
         old_shared = list((shared_items or {}).get(name, ()))
@@ -954,7 +962,6 @@ def compute(
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if order == "build" else None
         dates = grouped is None and _dates_alone(keys_of)
-        numbers_alone = grouped is None and name not in bases and not dates
         # a field of dates alone drops the items no record has, as a base field does
         by = field.grouping.by if field.grouping is not None else None
         if grouped is not None and by != "discrete" and field.sort == "manual":
@@ -963,7 +970,7 @@ def compute(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
             by_lists,
         )  # fmt: skip
-        if numbers_alone:
+        if grouped is None:
             left = {identity(item.value) for item in new_items[name]}
             everyone = list((items or {}).get(name, ()))
             dropped = [
@@ -1018,16 +1025,28 @@ def compute(
         owners=set(named), platform=platform_name, regional_settings=regional,
         today=clock.date(), values_before=(on, at) if shown_twice else None,
     )  # fmt: skip
-    for name, dropped in gone.items():  # positions given in the old items
+    data = list(data)
+    for name, dropped in gone.items():  # positions given in the old items (capture pivot_gone)
+
+        def moved(k: int, dropped: Any = dropped) -> int | None:
+            return None if k in dropped else k - len([d for d in dropped if d < k])
+
         chosen = page_fields.get(name)
-        if chosen is not None:
-            if chosen in dropped:
-                raise UnsupportedError(f"page field {name!r} showing an item its refresh drops")
-            page_fields[name] = chosen - len([k for k in dropped if k < chosen])
-        pointed = [d.base_field for d in data if isinstance(d.base_item, int)]
-        pointed += [f for spec in settings.values() for f in spec.sort_at or {}]
-        if name in pointed:
-            raise UnsupportedError(f"a position among the items of {name!r}, one of them dropped")
+        if chosen is not None:  # its item dropped, the page shows them all
+            page_fields[name] = moved(chosen)
+        for at_one, one in enumerate(data):
+            if one.base_field == name and isinstance(one.base_item, int):
+                base_item = moved(one.base_item)
+                data[at_one] = (  # its base item dropped, the values are shown as they are
+                    DataField(one.field, one.function)
+                    if base_item is None
+                    else dataclasses.replace(one, base_item=base_item)
+                )
+        for other, own in list(settings.items()):  # a sort keeps the place, whichever item is there
+            if (own.sort_at or {}).get(name, 0) >= len(new_items[name]):
+                settings[other] = dataclasses.replace(
+                    own, sort="manual", sort_by=None, sort_at=None
+                )
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and found[k].missing:
@@ -1192,6 +1211,11 @@ def compute(
             kept_records=kept_records,
         )
     has_sum = any(d.function == "sum" or d.field in calculated for d in data)
+    # subtotals by another function beside the count's, where no data field sums
+    others = {
+        f for n in rows if isinstance(settings.get(n, _DEFAULT).subtotals, tuple)
+        for f in settings[n].subtotals if f != "count"  # type: ignore[union-attr]
+    }  # fmt: skip
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
     counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
@@ -1252,8 +1276,8 @@ def compute(
                 elif by is not None:
                     error = _first_error(column, subset)
                     if by == "count" and error is not None:  # as a count's total
-                        result = error if has_sum else _count(column, subset)
-                        if not has_sum:
+                        result = error if has_sum or others else _count(column, subset)
+                        if not has_sum and (others - {"max"} or col_axis.lines[c].function):
                             unverified.add((r, c, d))
                     else:
                         result = _by_function(column, subset, by, date1904)
@@ -1271,6 +1295,10 @@ def compute(
                     error = _first_error(column, subset)
                     if error is not None and (function == "sum" or has_sum):
                         result = error
+                    elif error is not None and others and col_axis.lines[c].kind == "grand":
+                        result = error  # but the grand total row's counts (capture pivot_gone)
+                        if others - {"max"}:
+                            unverified.add((r, c, d))
                     elif function == "count":
                         result = _count(column, subset)
                     elif not row_axis.leaf(r):
@@ -1316,14 +1344,18 @@ def _ungrouped(
 ) -> tuple[str, ...]:
     """The fields whose grouping a refresh removes (captures pivot_group_breaks, pivot_discrete).
 
-    Grouped by periods or ranges, one holding a blank, a text, a logical or an error; grouped by
-    hand, one of dates alone that lost a date of a group.
+    Grouped by periods or ranges, one holding a blank, a text, a logical, an error or dates beside
+    numbers; grouped by hand, one of dates alone that lost a date of a group.
     """
     lost: dict[str, None] = {}
     for g in groupings.values():
         column = source.get(g.base, ())
         if g.by != "discrete":
-            if any(v is None or isinstance(v, str | bool | ErrorValue) for v in column):
+            dated = [isinstance(v, dt.datetime) for v in column]
+            if (
+                any(v is None or isinstance(v, str | bool | ErrorValue) for v in column)
+                or any(dated) != all(dated)  # numbers beside dates
+            ):
                 lost[g.base] = None
         elif _dates_alone(column):
             held = {identity(v) for v in column}

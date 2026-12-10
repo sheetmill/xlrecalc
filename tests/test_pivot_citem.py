@@ -175,7 +175,14 @@ def compute_file(
             fields[names[k]] = dataclasses.replace(own, show_items_with_no_data=True)
         if pf.get("sortType"):
             by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
-            fields[names[k]] = dataclasses.replace(own, sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]
+            at = {
+                names[int(r.get("field") or 0)]: int(r.find("m:x", _NS).get("v") or 0)  # type: ignore[union-attr]
+                for r in pf.iterfind(".//m:reference", _NS)
+                if r.get("field") != "4294967294"
+            }
+            fields[names[k]] = dataclasses.replace(
+                own, sort=pf.get("sortType"), sort_by=by, sort_at=at or None,  # type: ignore[arg-type]
+            )  # fmt: skip
 
     def axis(tag: str) -> list[str]:
         xs = [int(f.get("x") or 0) for f in table.iterfind(f"m:{tag}/m:field", _NS)]

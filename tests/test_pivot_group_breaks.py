@@ -7,13 +7,13 @@ Excel's refreshed copy gives the lines, the values and the fields that are left.
 from __future__ import annotations
 
 import ast
+import datetime as dt
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from tests import test_pivot_citem as citem
-from xlrecalc import UnsupportedError
 from xlrecalc.pivot import PivotResult
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -21,7 +21,9 @@ FILES = {
     "windows": CAPTURES / "windows" / "pivot_group_breaks.tsv",
     "mac": CAPTURES / "pivot_group_breaks_mac.tsv",
 }
-ARRIVED = {"blank": None, "text": "none", "logical": True, "error": "#N/A", "number": 5.5}
+ARRIVED = {"blank": None, "text": "none", "logical": True, "error": "#N/A", "plain": 5.5,
+           "plain_inside": 45400.0, "date": dt.datetime(2024, 4, 18),
+           "number": dt.datetime(1900, 1, 4, 12)}  # fmt: skip
 
 
 def _cases() -> list[str]:
@@ -54,13 +56,13 @@ def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, lis
 def test_a_value_of_another_kind_removes_the_grouping(
     case: str, platform: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    if case == "g_my_range_number":  # a number is a date there: Excel keeps the grouping
-        with pytest.raises(UnsupportedError):
-            computed(case, tmp_path, platform)
-        return
     monkeypatch.setattr(citem, "FILES", FILES)
     result, n, columns = computed(case, tmp_path, platform)
     lines, cells, fields = citem._excel(case, platform)
+    if case == "g_my_range_number":  # shown as a date, it is one: the grouping stays
+        assert not result.ungrouped
+        citem.compare(result, n, columns, lines, cells, fields)
+        return
     assert result.ungrouped == (("Num",) if case.startswith("n10") else ("Date",))
     assert not result.groups
     assert set(result.items) == {name for name, found in fields.items() if found}

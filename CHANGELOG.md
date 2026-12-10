@@ -99,10 +99,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   all of them. An equals filter the file holds as a list of one text (`<filters><filter val>`) matches the text shown
   whole instead, which `compute` does not do yet. Capture `pivot_number_format` (`capture/pivot_number_format_probe.py`,
   both platforms, 293 cases; `tests/test_pivot_number_format.py`).
+- In `xlrecalc.pivot.compute`, a page field showing an item the refresh drops (a field of dates alone loses the dates no
+  record has) shows all, and values shown relative to one are shown as they are, as in Excel; one dropped before it
+  leaves both on their own item (`compute` took the position in the items left, the wrong one for dates, and raised
+  `UnsupportedError` for numbers); a sort at an item (`Field.sort_at`) keeps its position. Count subtotals beside a max
+  one over errors, without a sum. Capture `pivot_gone` (`capture/pivot_gone_probe.py`, both platforms, 22 cases;
+  `tests/test_pivot_gone.py`).
 - `xlrecalc.pivot.PivotResult.ungrouped`: the fields whose grouping a refresh removes, as Excel does where a field grouped
-  by periods or ranges holds a blank, a text, a logical or an error, or a date grouped by hand has left the source;
+  by periods or ranges holds a blank, a text, a logical, an error or numbers beside dates, or a date grouped by hand has left the source;
   `compute` gives the table without the groups (it raised `UnsupportedError`). Captures `pivot_group_breaks`
-  (`capture/pivot_group_breaks_probe.py`, both platforms, 15 cases) and `pivot_discrete`
+  (`capture/pivot_group_breaks_probe.py`, both platforms, 22 cases) and `pivot_discrete`
   (`tests/test_pivot_group_breaks.py`, `tests/test_pivot_discrete.py`).
 - In `xlrecalc.pivot.compute`, fields grouped by periods or ranges sorted either way, by their groups' texts; value and
   Top 10 filters over a calculated field, or over values shown as another (tested before they are shown); date filters

@@ -197,7 +197,7 @@ def test_names_of_two_lists_are_refused_unless_lists_are_off() -> None:
 
 
 def test_a_position_given_in_the_old_items_follows_a_dropped_one() -> None:
-    """A page's chosen item keeps its place's item; a dropped one is refused."""
+    """A page's chosen item stays chosen; a dropped one gives way to all (``pivot_gone``)."""
     source = {"K": [3.0, "e", 1.0], "R": ["x", "x", "x"], "V": [1.0, 2.0, 4.0]}
     old: list[Any] = ["a", 1.0, 3.0]
     given: dict[str, Any] = {
@@ -205,8 +205,7 @@ def test_a_position_given_in_the_old_items_follows_a_dropped_one() -> None:
         "items": {"K": [Item(v, shared=k) for k, v in enumerate(old)]},
     }  # fmt: skip
     assert compute(source, pages={"K": 2}, **given).values[(0, 0, 0)] == 1.0
-    with pytest.raises(UnsupportedError):
-        compute(source, pages={"K": 0}, **given)
+    assert compute(source, pages={"K": 0}, **given).values[(0, 0, 0)] == 7.0
 
 
 def test_names_are_written_as_read() -> None:

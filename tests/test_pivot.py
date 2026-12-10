@@ -907,15 +907,15 @@ def test_a_count_total_over_an_error_against_a_column_parent_is_verified() -> No
 
 
 def test_a_count_subtotal_by_function_over_an_error_without_a_sum_is_unverified() -> None:
-    """Without a sum data field, a ``count`` subtotal by function over an error counts it; no
-    capture checks that, and those values say so."""
+    """Without a sum data field, a ``count`` subtotal by function beside another but max is not
+    captured over an error (``pivot_gone`` has count alone and beside max), and says so."""
     source = {"R": ["a", "a", "b"], "P": ["x", "y", "x"], "V": [1.0, ErrorValue.NA, 2.0]}
     result = compute(
         source,
         rows=["R", "P"],
         values=[("V", "count")],
-        fields={"R": Field(subtotals=("count", "max"))},
+        fields={"R": Field(subtotals=("count", "average"))},
     )
     flagged = {r for r, _, _ in result.unverified}
     assert flagged
-    assert {result.row_lines[r].function for r in flagged} == {"count"}
+    assert "count" in {result.row_lines[r].function for r in flagged}
