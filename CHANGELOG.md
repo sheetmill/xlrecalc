@@ -87,6 +87,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- In `xlrecalc.pivot.compute`, a field grouped by periods or ranges over a column with blanks keeps its grouping, the
+  blanks in the first group (`(blank)`), as Excel keeps it while the column's values are of the class the cache holds;
+  any blank removed it. Capture `pivot_group_kinds` (`capture/pivot_group_kinds_probe.py`, both platforms, 46 cases;
+  `tests/test_pivot_group_kinds.py`).
+- In `xlrecalc.pivot.compute`, whether a refresh drops an item gone as one of a field of dates alone goes by what the
+  field held, not by the new values: a text in place of a date drops the date, and the grouping by hand it was in, and
+  texts gone from among dates stay as missing items.
 - `Quirks.pivot_wrong_subtotals`, on by default, and `xlrecalc.pivot.compute(..., quirks=)`: a pivot table's
   subtotals by function under the values field show Excel's wrong figures, 0 or `#DIV/0!`, in the totals across the
   other axis (`QUIRKS.md`), where `compute` gave the right ones; off, the right ones. `compute` takes the other quirks

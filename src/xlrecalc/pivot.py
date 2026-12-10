@@ -20,17 +20,17 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   one item; empty text (``=""``) is another, a text item (capture ``pivot_blank``, built on
   Windows, refreshed on both platforms).
 - **Item order.** A refresh never sorts: the items kept keep their places, an item no record has now
-  stays as missing (in a field holding dates alone it is dropped, from the items and the shared
-  items, as a grouping's base field's are; from a field that held numbers and no dates, any item but
-  a number, a text, logical, error or blank, is dropped the same way; every other stays, filtered or
-  hidden or not: captures ``pivot_options`` and ``pivot_keys``), one that returns keeps its place,
-  and new ones are appended in the order the records first show them. The shared items are the
-  records' distinct values in first-seen order, then the ones no record has now, in their old order.
-  An item is shown in its first-seen spelling. A build (``order="build"``) sorts each axis field's
-  items, as an ascending sort does: numbers by value; text by ``sort_key``'s order of text for the
-  platform, case ignored, empty text first, names of months or days before other texts ("Sorted
-  fields"); FALSE, TRUE; errors by ``ERROR.TYPE``; dates; the blank last; items equal there in
-  first-seen order. Its shared items are in first-seen order.
+  stays as missing (in a field that held dates alone, whatever comes in their place, it is dropped,
+  from the items and the shared items, as a grouping's base field's are; from a field that held
+  numbers and no dates, any item but a number, a text, logical, error or blank, is dropped the same
+  way; every other stays, filtered or hidden or not: captures ``pivot_options`` and ``pivot_keys``),
+  one that returns keeps its place, and new ones are appended in the order the records first show
+  them. The shared items are the records' distinct values in first-seen order, then the ones no
+  record has now, in their old order. An item is shown in its first-seen spelling. A build
+  (``order="build"``) sorts each axis field's items, as an ascending sort does: numbers by value;
+  text by ``sort_key``'s order of text for the platform, case ignored, empty text first, names of
+  months or days before other texts ("Sorted fields"); FALSE, TRUE; errors by ``ERROR.TYPE``; dates;
+  the blank last; items equal there in first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows
   at the top of its group in compact and outline form, below it when its subtotals are at the
@@ -158,14 +158,20 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the source's values anew, first seen first, as the cache holds them; a base field's own items
   (given in ``items``, or on an axis) keep their places while a record still has them, the others
   dropped, new ones after them (xlio's capture ``pivot_group``).
-- **A grouping removed** (captures ``pivot_group_breaks`` and ``pivot_discrete``, both platforms). A
-  refresh that finds a blank, a text, a logical or an error in a field grouped by periods or ranges,
-  or a number not shown as a date beside dates or a date beside numbers, or that a date of a group
-  by hand has left a field of dates alone, removes the grouping, without a word: the fields of its
-  groups leave the axes, and the field they grouped stays only if it stood there itself, the dates
-  still in the source in their places and the new values after them, a field grouped in place with
-  its values in first-seen order. With nothing left on the axes the table is its total. ``compute``
-  gives that table and names the field in :attr:`PivotResult.ungrouped`.
+- **A grouping removed** (captures ``pivot_group_breaks``, ``pivot_group_kinds`` and
+  ``pivot_discrete``, both platforms). A field grouped by periods or ranges stays grouped while its
+  values are of the class they were in the cache (``shared_items``): numbers alone, dates alone,
+  dates and blanks, or numbers with blanks, texts, logicals or errors among them, no dates. So a
+  blank there when the column was grouped stays in the first group (named ``(blank)`` beside
+  numbers, ``<10 or (blank)`` after a start given), and one that arrives, or the last one leaving,
+  is a change of class, as is a text joining dates. (A text, logical or error joining numbers
+  grouped over blanks goes to the first group too; Excel saves that table in a file it does not
+  open.) A refresh that finds another class, or that a date of a group by hand has left a field of
+  dates alone, removes the grouping, without a word: the fields of its groups leave the axes, and
+  the field they grouped stays only if it stood there itself, the dates still in the source in their
+  places and the new values after them, a field grouped in place with its values in first-seen
+  order. With nothing left on the axes the table is its total. ``compute`` gives that table and
+  names the field in :attr:`PivotResult.ungrouped`.
 - **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
   the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a value
   new to the base field is a group of its own, appended to the groups in the base's new shared
@@ -831,7 +837,9 @@ def compute(
             come in first-seen order. A grouped base field's own items may be given too, and
             those of any field on no axis (a slicer's or a timeline's, none yet for a new one).
         shared_items: Each axis field's shared items as the cache holds them now, and those of
-            a field another groups by hand (which :attr:`Grouping.discrete` indexes).
+            a column a grouping reads, by hand (which :attr:`Grouping.discrete` indexes) or by
+            periods or ranges: their kinds of values tell whether the grouping stays (module
+            docstring, "A grouping removed"); left out, they are taken as dates or numbers alone.
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
@@ -953,6 +961,14 @@ def compute(
     records = n or 0
     new_items: dict[str, tuple[Item, ...]] = {}
     new_shared: dict[str, tuple[Value, ...]] = {}
+
+    def was_dates(name: str) -> bool:
+        """Whether a field held dates alone before, whose items gone a refresh drops."""
+        known = [i.value for i in (items or {}).get(name, ()) if not i.missing]
+        known = known or list((shared_items or {}).get(name, ()))
+        plain = [v for v in known if v not in named.get(name, ())]  # no calculated item
+        return _dates_alone(plain or source[name])
+
     groups: dict[str, GroupResult] = {}
     positions: dict[str, list[int]] = {}  # per field, each record's item position
     gone: dict[str, list[int]] = {}  # the old items a refresh drops, by field
@@ -969,7 +985,7 @@ def compute(
         if field.grouping is not None and field.grouping.by == "discrete":
             base = field.grouping.base
             old_base = list((shared_items or {}).get(base, ()))
-            drop = _dates_alone(source[base])  # its vanished dates dropped, as any such field's
+            drop = was_dates(base)  # its vanished dates dropped, as any such field's
             _, base_shared, _ = _field(source[base], [], old_base, platform_name, None, None, drop)
             left = {identity(v) for v in base_shared}
             if not drop and any(identity(v) not in left for v in old_base):
@@ -987,7 +1003,7 @@ def compute(
         sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if order == "build" else None
-        dates = grouped is None and _dates_alone(keys_of)
+        dates = grouped is None and was_dates(name)
         # a field of dates alone drops the items no record has, as a base field does
         by = field.grouping.by if field.grouping is not None else None
         if grouped is not None and by != "discrete" and field.sort == "manual":
@@ -1034,7 +1050,7 @@ def compute(
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], off_axis[name] = _field(
                 source[name], list((items or {})[name]), old_shared, platform_name, None, None,
-                _dates_alone(source[name]),
+                was_dates(name),
             )  # fmt: skip
     for name, given in (items or {}).items():  # on no axis (a slicer's field): sorted anew
         if name in new_items or name in groupings or name not in source:
@@ -1042,7 +1058,7 @@ def compute(
         old_shared = list((shared_items or {}).get(name, ()))
         new_items[name], new_shared[name], off_axis[name] = _field(
             source[name], list(given), old_shared, platform_name, "ascending", None,
-            _dates_alone(source[name]), None, by_lists,
+            was_dates(name), None, by_lists,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
     flags, by_values, labeled = _filtered(
@@ -1403,31 +1419,48 @@ def compute(
     )
 
 
+def _kinds(column: Sequence[Value]) -> str:
+    """The class of a grouped column's values: a grouping outlives a refresh while it is one."""
+    dated = any(isinstance(v, dt.datetime) for v in column)
+    others = {identity(v)[0] for v in column} - {"date"}
+    if dated:
+        return "dates" if not others else "dates and blanks" if others == {"blank"} else "mixed"
+    return "numbers" if others <= {"number"} else "numbers and others"
+
+
 def _ungrouped(
     groupings: Mapping[str, Grouping],
     source: Mapping[str, Sequence[Value]],
     shared: Mapping[str, Sequence[Value]],
 ) -> tuple[str, ...]:
-    """The fields whose grouping a refresh removes (captures pivot_group_breaks, pivot_discrete).
+    """The fields whose grouping a refresh removes.
 
-    Grouped by periods or ranges, one holding a blank, a text, a logical, an error or dates beside
-    numbers; grouped by hand, one of dates alone that lost a date of a group.
+    Grouped by periods or ranges, one whose kinds of values are of another class than its shared
+    items' (``_kinds``; captures pivot_group_breaks, pivot_group_kinds); without those, one
+    holding more than dates or numbers. Grouped by hand, one that held dates alone and lost a
+    date of a group (capture pivot_discrete).
     """
+    from xlrecalc._evaluate import UnsupportedError
+
     lost: dict[str, None] = {}
     for g in groupings.values():
         column = source.get(g.base, ())
+        before = shared.get(g.base, ())
         if g.by != "discrete":
-            dated = [isinstance(v, dt.datetime) for v in column]
-            if (
-                any(v is None or isinstance(v, str | bool | ErrorValue) for v in column)
-                or any(dated) != all(dated)  # numbers beside dates
-            ):
+            new = _kinds(column)
+            old = "numbers" if g.by == "range" else "dates"
+            if before and all(isinstance(v, str) for v in before):  # its groups, by their names
+                if g.by == "range" and str(before[0]).endswith("(blank)"):
+                    old = "numbers and others"
+                elif new == "dates and blanks":
+                    raise UnsupportedError(f"{g.base!r}, grouped in place, its old dates not given")
+            elif before:
+                old = _kinds(before)
+            if new != old or new == "mixed":
                 lost[g.base] = None
-        elif _dates_alone(column):
+        elif _dates_alone(before or column):
             held = {identity(v) for v in column}
-            gone = [
-                k for k, v in enumerate(shared.get(g.base, ())) if identity(v) not in held
-            ]  # fmt: skip
+            gone = [k for k, v in enumerate(before) if identity(v) not in held]
             if any(k < len(g.discrete) and list(g.discrete).count(g.discrete[k]) > 1 for k in gone):
                 lost[g.base] = None
     return tuple(lost)

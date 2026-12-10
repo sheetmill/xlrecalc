@@ -36,6 +36,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from xlrecalc._values import ErrorValue
+
 if TYPE_CHECKING:
     import xlformat
 
@@ -89,8 +91,14 @@ def groups(
         values = [v for v in column if isinstance(v, dt.datetime)]
     else:
         raise UnsupportedError(f"a pivot grouped by {by!r}")
-    if len(values) != len(column):
+    rest = {type(v) for v in column if v is None or isinstance(v, str | bool | ErrorValue)}
+    if len(values) + len([v for v in column if type(v) in rest]) != len(column) or (
+        by != "range" and rest - {type(None)}
+    ):
         raise UnsupportedError(f"a pivot's grouped field holding other values than {by} take")
+    blanks = rest == {type(None)}
+    if rest and not blanks and grouping.start is not None:
+        raise UnsupportedError("a pivot grouped from a given start over texts, errors or logicals")
     if not values:
         raise UnsupportedError("a pivot's grouped field without values")
     texts: list[str]
@@ -101,6 +109,8 @@ def groups(
         whole = all(float(v).is_integer() for v in values)
         ranges = _Ranges(start, end, interval, whole)
         texts, place = ranges.items(), ranges.index
+        if blanks:  # named in the first group (capture pivot_group_kinds)
+            texts[0] = "(blank)" if grouping.start is None else f"{texts[0]} or (blank)"
     else:
         start_d = min(values) if grouping.start is None else grouping.start
         end_d = _max_date(values) if grouping.end is None else grouping.end
@@ -118,7 +128,9 @@ def groups(
         kept = [t for t in old if t in new]
         return kept + [t for t in new if t not in kept]
 
-    return Grouped([texts[place(v)] for v in column], result, order, months)
+    first = texts[0]  # where any value but a number or a date goes
+    return Grouped([first if type(v) in rest else texts[place(v)] for v in column], result, order,
+                   months)  # fmt: skip
 
 
 def by_hand(
