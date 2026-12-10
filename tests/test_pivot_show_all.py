@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import ast
 import json
-import math
 import re
 import zipfile
 from pathlib import Path
@@ -178,37 +177,6 @@ def test_items_with_no_data_and_sorted_groups(case: str, platform: str, tmp_path
             expected = [(v, f.get("m") == "1", f.get("h") == "1") for v, f in found]
             got = [(_text(i.value), i.missing, i.hidden) for i in result.items[name]]
             assert got == expected, name
-
-
-@pytest.mark.parametrize("platform", ["windows", "mac"])
-def test_a_value_filter_keeps_records_by_their_own_outer_group(
-    platform: str, tmp_path: Path
-) -> None:
-    """Case ``sa_top``: the top 2 names in each Cat; a name is kept in one and not in the other."""
-    from capture.pivot_filter_probe import FIELDS
-    from capture.pivot_show_all_probe import records
-
-    cells = _excel("sa_top", platform)["cells"]
-    result = _compute("sa_top", tmp_path, platform)
-    assert set(result.kept_records) == {"Name"}
-    column = {f: k for k, f in enumerate(FIELDS)}
-    own = list(zip(records("sa_top"), result.kept_records["Name"], strict=True))
-    by_name: dict[object, set[bool]] = {}
-    for record, kept in own:
-        by_name.setdefault(record[column["Name"]], set()).add(kept)
-    assert {True, False} in by_name.values()
-    labels = next(int(r[1:]) for r, v in cells.items() if v == "Row Labels")
-    for r, line in enumerate(result.row_lines):
-        named = [
-            _text(result.items[f][m].value)
-            for f, m in zip(("Cat", "Name"), line.members, strict=False)
-        ]
-        behind = [
-            record[column["Amount"]] for record, kept in own
-            if kept and [_text(record[column[f]]) for f in ("Cat", "Name")][: len(named)] == named
-        ]  # fmt: skip
-        assert behind
-        assert cells[f"B{labels + 1 + r}"] == math.fsum(behind)
 
 
 def test_an_ascending_sort_of_ranges_is_refused() -> None:

@@ -662,18 +662,14 @@ class PivotResult:
         groups: Each grouped field's groups and bounds.
         calculated_items: The calculated items given, in their order, each formula as Excel
             stores it (module docstring, "Calculated items"): what a refresh writes.
-        kept_records: For each field with filters (:attr:`Field.filters`), by the name ``fields``
-            gives it, whether its own filters, all of them together, keep each source record, in
-            the source's order. A filter Excel drops or ignores (module docstring, "Field
-            filters") counts for nothing, and a field with no other has no entry. A label filter
-            keeps the records of the items it keeps; a date filter decides record by record, on a
-            grouped field too, so a group may hold records of both kinds. A value filter keeps
-            the records of the items it keeps, judged for an inner field within each record's
-            own outer group, by the totals of the records the hidden items, the page fields and
-            the filters before it left: an item with no line left there is not kept, so these
-            flags change with the other fields' choices, where a label's or a date's do not. The
-            records every field's flags keep, without those of hidden items and of page items
-            not shown, are the table's. A calculated item has no records, so no flags.
+        kept_records: For each field with label or date filters (:attr:`Field.filters`), by the
+            name ``fields`` gives it, whether those, all of them together, keep each source
+            record, in the source's order. A value or Top 10 filter counts for nothing, nor does
+            a filter Excel drops or ignores (module docstring, "Field filters"); a field with no
+            other has no entry. A label filter keeps the records of the items it keeps; a date
+            filter decides record by record, on a grouped field too, so a group may hold records
+            of both kinds. A field's flags are its own, whatever the other fields' filters, hidden
+            items and page items leave. A calculated item has no records, so no flags.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -1074,9 +1070,6 @@ def compute(
         )
         there = set(laid[axis])
         keep = [i for i in keep if i in there]
-        groups_of = zip(*(positions[f][:records] for f in (*outer, name)), strict=True)
-        judged = [(of[:-1], of[-1]) in valued[name] for of in groups_of]  # every record
-        flags[name] = [a and b for a, b in zip(flags.get(name, judged), judged, strict=True)]
     kept_records = {name: tuple(own) for name, own in flags.items()}
 
     def arrange(name: str, shown: list[int], by_item: dict[int, list[int]]) -> list[int]:

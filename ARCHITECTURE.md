@@ -1526,16 +1526,15 @@ each record, so a filtered item's records stay in the pool the formulas read. A 
 compares with given dates compares moments, or with `Filter.whole_day` (Excel's "Whole Days",
 capture `pivot_whole_day`) the record's day against the given moment; before and on or after compare
 moments either way. A filtered item is never hidden: only its records leave the lines, so the item
-list, the shared items and every rule above about items stay as they were. The flags stay apart by
-field to the end (`PivotResult.kept_records`), so a caller can leave one field's filters out (a
-slicer's items with no data) or put them all together (the records a cell adds up): a label's or a
-date's flags are the field's own, while a value filter's, which totals what the other filters left,
-change with them. One `now` serves the relative date filters and the `TODAY` and `NOW` of calculated
-fields and items, so a refresh reads one clock. Label comparisons use the Windows order of text
-(`COLLATIONS["windows"]`, which the captured symbol order matches) on both platforms, and refuse on
-the Mac what its own comparison of symbols would decide. Where a capture shows Excel's result but
-not its reason (a percent over a negative total), `compute` refuses the shape rather than fit one
-case.
+list, the shared items and every rule above about items stay as they were. The label and date
+filters' flags stay apart by field (`PivotResult.kept_records`), each field's its own, so a caller
+can leave one field's out (a slicer's items with no data) or put them all together (the records Show
+Details lists); value filters, which neither of those counts, are not among them. One `now` serves
+the relative date filters and the `TODAY` and `NOW` of calculated fields and items, so a refresh
+reads one clock. Label comparisons use the Windows order of text (`COLLATIONS["windows"]`, which the
+captured symbol order matches) on both platforms, and refuse on the Mac what its own comparison of
+symbols would decide. Where a capture shows Excel's result but not its reason (a percent over a
+negative total), `compute` refuses the shape rather than fit one case.
 
 "Show items with no data" (`Field.show_items_with_no_data`, capture `pivot_show_all`) adds lines and
 no records: `_axis` lays out, under each parent, the items with records and, for such a field, every

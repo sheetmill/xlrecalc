@@ -106,17 +106,15 @@ def test_filters_on_columns_and_beside_calculated_items(
     result, n, columns_of = computed(case, tmp_path, platform)
     lines, cells, fields = citem._excel(case, platform)
     citem.compare(result, n, columns_of, lines, cells, fields)
-    if CASES[case][1]:
+    _, items, filters, _ = CASES[case]
+    labels = {f[0] for f in filters if f[1].startswith("caption")}
+    assert set(result.kept_records) == labels  # a value or Top 10 filter has no flags
+    if items or len(labels) < len(filters):
         return
-    source = source_of(case)  # without calculated items, the flags' records give the grand total
-    hidden = {change[2] for change in CASES[case][3] if change[0] == "hide"}
-    kept = [
-        amount
-        for k, (amount, name) in enumerate(zip(source["Amount"], source["Name"], strict=True))
-        if all(own[k] for own in result.kept_records.values()) and name not in hidden
-    ]
-    total = cells.get((max(r for r, _ in cells), max(c for _, c in cells) - n + 1))
-    assert total == (sum(kept) if kept else None)
+    source = source_of(case)  # label filters alone: their records give the grand total
+    kept = zip(*result.kept_records.values(), strict=True)
+    total = sum(v for v, own in zip(source["Amount"], kept, strict=True) if all(own))
+    assert cells[max(cells)] == total
 
 
 @pytest.mark.parametrize("platform", ["windows", "mac"])

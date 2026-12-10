@@ -252,16 +252,23 @@ NOT_APPLIED = {
 
 @pytest.mark.parametrize("platform", ["windows", "mac"])
 @pytest.mark.parametrize("case", _cases())
-def test_the_kept_records_are_the_table_s(case: str, platform: str, tmp_path: Path) -> None:
-    """Capture pivot_filter: the records every field's flags keep, less the hidden items', give
-    each value Excel shows (read from its cells, not from ``compute``'s values) and its lines."""
+def test_the_kept_records_add_up_to_excel_s_cells(case: str, platform: str, tmp_path: Path) -> None:
+    """Capture pivot_filter: the records every field's flags keep, less the hidden items'.
+
+    They give each leaf cell Excel shows (read from its cells, not from ``compute``'s values),
+    since a value filter takes whole items out; and where there is none, every total and line.
+    """
     from capture.pivot_filter_probe import CASES
 
     excel = _excel(case, platform)
     if not excel["rowItems"] or (case in REFUSED and REFUSED[case] in (None, platform)):
         pytest.skip("Excel did not open the case, or compute refuses it")
     result, source = _compute(case, tmp_path, platform), _source(case)
-    applied = set() if case in NOT_APPLIED else {f[0] for f in CASES[case][1]}
+    filters = CASES[case][1]
+    by_value = any(f[1].startswith(("value", "count", "percent", "sum")) for f in filters)
+    applied = {f[0] for f in filters if not f[1].startswith(("value", "count", "percent", "sum"))}
+    if case in NOT_APPLIED:
+        applied, by_value = set(), False
     assert set(result.kept_records) == applied
     count = len(source["Name"])
     assert all(len(own) == count for own in result.kept_records.values())
@@ -288,12 +295,16 @@ def test_the_kept_records_are_the_table_s(case: str, platform: str, tmp_path: Pa
     ]  # fmt: skip
     for n, (axis, lines) in enumerate(((rows, result.row_lines), (columns, result.column_lines))):
         leaves = {line.members for line in lines if len(line.members) == len(axis) > 0}
-        assert leaves == ({members[i][n] for i in kept} if axis else set())
+        ours = {members[i][n] for i in kept} if axis else set()
+        assert leaves <= ours if by_value else leaves == ours
     labels = next(
         int(r[1:]) for r, v in excel["cells"].items() if v == "Row Labels" and r[0] == "A"
     )
     for r, row in enumerate(result.row_lines):
         for c, column in enumerate(result.column_lines):
+            leaf = (len(row.members), len(column.members)) == (len(rows), len(columns))
+            if by_value and not leaf:
+                continue
             behind = [
                 i for i in kept
                 if members[i][0][: len(row.members)] == row.members
@@ -434,8 +445,8 @@ def test_value_filters_on_two_fields_apply_in_the_order_of_fields() -> None:
 
 
 def test_kept_records_are_each_field_s_own() -> None:
-    """One flag per record and field; the fields' flags are apart, and only value filters' follow
-    what the others left."""
+    """One flag per record and field with label or date filters, whatever the others leave; value
+    filters count for nothing."""
     source = {
         "O": ["X", "X", "Y", "Y", "Y"],
         "R": ["a", "b", "a", "b", "c"],
@@ -457,16 +468,10 @@ def test_kept_records_are_each_field_s_own() -> None:
         "O": (False, False, True, True, True),
         "R": (True, True, True, True, False),
     }
-    # a value filter on the inner field: within each record's own outer group (b in X, c in Y)
-    assert kept(R=top) == {"R": (False, True, False, False, True)}
-    # over what the label left: no item of X is judged, so none is kept there
-    assert kept(O=y, R=top) == {
-        "O": (False, False, True, True, True),
-        "R": (False, False, False, False, True),
-    }
-    # two filters on one field, together
+    assert kept(R=top) == {}
+    assert kept(O=y, R=top) == {"O": (False, False, True, True, True)}
     both = Field(filters=(*not_c.filters, *top.filters))
-    assert kept(R=both) == {"R": (False, True, True, False, False)}
+    assert kept(O=y, R=both) == kept(O=y, R=not_c)
 
 
 def test_kept_records_leave_out_filters_excel_does_not_apply() -> None:
