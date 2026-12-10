@@ -72,7 +72,8 @@ Grand Total [45.0, 37.0, 82.0]
 
 A field given no items, one new to the table for instance, comes sorted, as in a new table. An
 `Item` also says whether it is hidden, collapsed (`show_details=False`) or renamed (`caption`). A
-refresh keeps all three.
+refresh keeps all three. A new item beside a hidden one is hidden too, unless the field's
+`include_new_items` is on, Excel's "Include new items in manual filter".
 
 ## Field settings: sorting, filters, groups
 

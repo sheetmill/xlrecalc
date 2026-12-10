@@ -64,12 +64,14 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
 - **Filters.** A hidden item's records, and those of a page field's items but the one chosen, are
   left out of every line and total, whether its field is on an axis or not (a slicer is a manual
   filter on its field: capture ``pivot_slicer``, both platforms). A refresh keeps an item hidden,
-  and hides a field's new items when it has a hidden one (Excel's manual filter, which does not take
-  new items); an item gone stays as it was (a slicer unselecting it is its caller's). A field on no
-  axis given items (a slicer's or a timeline's) comes back with them sorted, as a build orders them,
-  missing items in their place; a grouping's base keeps its places; Excel drops the items of any
-  other field on no axis (capture ``pivot_citem``), so a caller gives none. A timeline is
-  ``date_between`` by whole days on its field (below), which applies on no axis too.
+  and hides a field's new items when it has a hidden one, unless ``Field.include_new_items`` is on
+  (capture ``pivot_new_items``, both platforms: on the rows, the columns, the report filters and no
+  axis, a field of groups too); an item hidden and gone is still hidden when it comes back; an item
+  gone stays as it was (a slicer unselecting it is its caller's). A field on no axis given items (a
+  slicer's or a timeline's) comes back with them sorted, as a build orders them, missing items in
+  their place; a grouping's base keeps its places; Excel drops the items of any other field on no
+  axis (capture ``pivot_citem``), so a caller gives none. A timeline is ``date_between`` by whole
+  days on its field (below), which applies on no axis too.
 - **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies a
   field's label, value and date filters to its items: the records of the items a filter does not
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
@@ -162,9 +164,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   only text give 0, only blanks (or none) an empty cell. A total adds the innermost cells below it,
   in display order, not the subtotals between (captures ``pivot_values`` and ``pivot_moved``): a
   row's total its cells, a total of rows in one column theirs, and where the rows and the columns
-  are both totals, the innermost rows' totals. Where the data fields are not all sums, a total over
-  one innermost row or column adds the records instead, one cell's after another's, which can differ
-  in the last bits. Any error among the records makes a value the first error in record order.
+  are both totals, the innermost rows' totals (a collapsed item's line is an innermost row). Where
+  the data fields are not all sums, a total over one innermost row or column adds the records
+  instead, one cell's after another's, which can differ in the last bits. Any error among the
+  records makes a value the first error in record order.
 - **Count.** The records holding anything (an error included); none, an empty cell. A total counts
   its records; with a sum data field in the pivot, a total over records holding an error is the
   first error in record order (capture ``pivot_options``: row parents, leaf rows and the grand total
@@ -224,13 +227,13 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption, as a text
   (capture ``pivot_discrete``, both platforms: a group and an item of either field).
 - **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each group
-  the items are ordered by the data field's value there (its value before it is shown as another),
-  at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the quicksort of
-  Kernighan and Ritchie's C book (the middle item swapped to the front as the pivot, the items less
-  than it, or descending not less than it, moved before it), an empty value as 0, an error past
-  every number (last, both ways). The items keep their order; only the lines move. A total adds the
-  values below it in item order all the same. A data field shown relative to a previous or next item
-  sorts nothing: Excel drops the sort.
+  the items are ordered by the data field's value there (its value before it is shown as another; a
+  calculated field's own value: capture ``pivot_rest``), at ``sort_at``'s items of the other axis or
+  over all of them, as Excel sorts: the quicksort of Kernighan and Ritchie's C book (the middle item
+  swapped to the front as the pivot, the items less than it, or descending not less than it, moved
+  before it), an empty value as 0, an error past every number (last, both ways). The items keep
+  their order; only the lines move. A total adds the values below it in item order all the same. A
+  data field shown relative to a previous or next item sorts nothing: Excel drops the sort.
 - **The values field** (``values_axis``, ``values_position``; capture ``pivot_options``). With two
   data fields or more, Σ Values is a field of its own on the rows or the columns (by default last on
   the columns); ``compute``'s lines leave it out, the caller repeats them per data field. A row
@@ -618,6 +621,9 @@ class Field:
             tests numbers and dates by the texts it gives, so a caller reading a file must pass
             it: left out on a field that has one, the filter keeps the wrong rows. An id's code
             is ``xlformat.builtin_format``'s for the platform, or the file's ``numFmt``.
+        include_new_items: Excel's "Include new items in manual filter" (Field Settings; the
+            file's ``includeNewItemsInFilter``): beside a hidden item, an item new at a refresh
+            is shown (``True``) or hidden too (``False``, the default).
     """
 
     subtotals: bool | tuple[str, ...] = True
@@ -630,6 +636,7 @@ class Field:
     filters: tuple[Filter, ...] = ()
     show_items_with_no_data: bool = False
     number_format: str | None = None
+    include_new_items: bool = False
 
 
 _DEFAULT = Field()
@@ -1071,7 +1078,7 @@ def compute(
             sort = None  # a build leaves the groups in their own order
         new_items[name], new_shared[name], positions[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
-            by_lists,
+            by_lists, field.include_new_items,
         )  # fmt: skip
         if grouped is None:
             left = {identity(item.value) for item in new_items[name]}
@@ -1111,7 +1118,7 @@ def compute(
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], off_axis[name] = _field(
                 source[name], list((items or {})[name]), old_shared, platform_name, None, None,
-                was_dates(name),
+                was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
             )  # fmt: skip
     for name, given in (items or {}).items():  # on no axis (a slicer's field): sorted anew
         if name in new_items or name in groupings or name not in source:
@@ -1119,7 +1126,7 @@ def compute(
         old_shared = list((shared_items or {}).get(name, ()))
         new_items[name], new_shared[name], off_axis[name] = _field(
             source[name], list(given), old_shared, platform_name, "ascending", None,
-            was_dates(name), None, by_lists,
+            was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
     flags, by_values, labeled = _filtered(
@@ -1275,8 +1282,12 @@ def compute(
         keys = {}
         for k in shown:
             subset = [i for i in by_item[k] if i in scope]
-            key = _cell(source[by.field], subset, by.function, date1904, quirks) if subset else None
-            keys[k] = key
+            if formulas is not None and by.field in calculated:
+                keys[k] = _calculated_over(formulas, by.field, subset, source, date1904)
+            elif subset:
+                keys[k] = _cell(source[by.field], subset, by.function, date1904, quirks)
+            else:
+                keys[k] = None
         return _sorted_by_values(shown, keys, field.sort == "descending")
 
     def last(axis: str, fields: Sequence[str]) -> bool:
@@ -2105,6 +2116,7 @@ def _field(
     base: bool = False,
     by: str | None = None,
     by_lists: bool = True,
+    include_new: bool = False,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
@@ -2120,7 +2132,8 @@ def _field(
         shared = list(grouped.items)
         index = {identity(v): k for k, v in enumerate(shared)}
         ordered = grouped.order([item.value for item in old], shared)
-        filtered = any(item.hidden for item in old)
+        # new groups join the hidden ones a refresh keeps, unless the field includes them
+        filtered = not include_new and any(i.hidden and identity(i.value) in index for i in old)
         olds = {identity(item.value) for item in old}
         made = [
             Item(
@@ -2183,7 +2196,8 @@ def _field(
                 item.caption,
             )
         )
-    filtered = any(item.hidden for item in out)  # new items join a filter's hidden ones
+    # new items join a filter's hidden ones, unless the field includes them
+    filtered = not include_new and any(item.hidden for item in out)
     for key, v in first.items():
         if key not in keys:
             keys.append(key)
@@ -2244,8 +2258,10 @@ def _filtered(
             kind = rule.kind
             if kind not in _flt.KINDS:
                 raise ValueError(f"no filter kind {kind!r}")
-            if column is None:
-                raise ValueError(f"no source column named {name!r}")
+            if column is None:  # a field of groups off the table, its grouping not given
+                if kind in _flt.DATE:
+                    raise UnsupportedError(f"a {kind} filter on {name!r}, no source column")
+                continue  # on no axis: Excel keeps it and applies nothing
             given = kind in _flt.DATE_GIVEN or kind in _flt.LABEL or kind in _flt.VALUE_COMPARED
             two = kind.endswith("between")
             if kind in _flt.DATE_GIVEN and not (

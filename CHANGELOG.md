@@ -18,9 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Excel's eleven summary functions (`DataField`), shown as they are or as any choice of Show Values As: percent of a
     total, of a parent or of an item, differences, running totals, ranks, index;
   - sorting by name, by Excel's lists of months and days, or by a data field's values (`Field`);
-  - hidden, collapsed and renamed items (`Item`), slicers and timelines, and every label, value, Top 10 and date
-    filter of Excel's menus (`Filter`); `PivotResult.kept_records` says which source records the label and date
-    filters keep;
+  - hidden, collapsed and renamed items (`Item`), with Excel's "Include new items in manual filter"
+    (`Field.include_new_items`), slicers and timelines, and every label, value, Top 10 and date filter of Excel's
+    menus (`Filter`); `PivotResult.kept_records` says which source records the label and date filters keep;
   - fields grouped by ranges of numbers, by periods of dates or by hand (`Grouping`); `PivotResult.ungrouped` names
     the fields whose grouping a refresh removes, as Excel does when, say, a text arrives among grouped dates;
   - calculated fields (`calculated_fields=`) and calculated items (`CalculatedItem`), whose formulas

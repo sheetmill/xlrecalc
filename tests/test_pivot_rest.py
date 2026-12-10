@@ -14,7 +14,7 @@ import pytest
 
 from tests import test_pivot_citem as citem
 from tests.test_pivot_group_filters import filters_in
-from xlrecalc import ErrorValue
+from xlrecalc import ErrorValue, UnsupportedError
 from xlrecalc.pivot import Field, Filter, PivotResult, compute
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -35,13 +35,13 @@ def _source(case: str) -> dict[str, list[Any]]:
     from capture import pivot_discrete_probe as discrete
     from capture.pivot_group_filters_probe import AUTO
     from capture.pivot_groups_probe import RECORDS
-    from capture.pivot_rest_probe import BLANKED, SORTS, VALUES
+    from capture.pivot_rest_probe import BLANKED, BY_CALCULATED, SORTS, VALUES
 
     fields: tuple[str, ...] = ("Date", "Short", "Num", "Amount")
     records: Any = RECORDS
     if case in SORTS and SORTS[case][0] == "auto":
         fields, records = ("Date", "Num", "Amount"), AUTO
-    elif case in VALUES:
+    elif case in VALUES or case in BY_CALCULATED:
         fields, records = tuple(calc.FIELDS), calc.RECORDS
     elif case not in SORTS:
         fields = discrete.FIELDS
@@ -90,3 +90,14 @@ def test_labels_match_logicals_and_errors_by_their_texts() -> None:
     assert total("label_begins_with", "TRUE") == 9.0
     assert total("label_begins_with", "#") == 4.0
     assert total("label_does_not_contain", "e") == 20.0
+
+
+def test_a_value_filter_on_a_group_field_off_the_table_applies_nothing() -> None:
+    """Its grouping need not be given; a date filter there is refused, not guessed."""
+    source = {"Region": ["East", "West"], "Amount": [1.0, 2.0]}
+    given = {"rows": ["Region"], "values": [("Amount", "sum")]}
+    kept = {"Years": Field(filters=[Filter("value_greater_than", 100, data_field=0)])}
+    assert compute(source, **given, fields=kept) == compute(source, **given)  # type: ignore[arg-type]
+    timed = {"Years": Field(filters=[Filter("date_this_year")])}
+    with pytest.raises(UnsupportedError, match="'Years'"):
+        compute(source, **given, fields=timed)  # type: ignore[arg-type]

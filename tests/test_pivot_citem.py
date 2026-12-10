@@ -177,8 +177,13 @@ def compute_file(
             fields[names[k]] = dataclasses.replace(own, subtotals=by_function)
         if pf.get("axis") and pf.get("showAll") != "0":  # Show items with no data
             fields[names[k]] = dataclasses.replace(own, show_items_with_no_data=True)
+        if pf.get("includeNewItemsInFilter") == "1":
+            own = fields[names[k]] = dataclasses.replace(
+                fields.get(names[k], Field()), include_new_items=True
+            )
         if pf.get("sortType"):
-            by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
+            measure = pf.find(".//m:reference[@field='4294967294']/m:x", _NS)
+            by = None if measure is None else int(measure.get("v") or 0)  # the data field
             at = {
                 names[int(r.get("field") or 0)]: int(r.find("m:x", _NS).get("v") or 0)  # type: ignore[union-attr]
                 for r in pf.iterfind(".//m:reference", _NS)

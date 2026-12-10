@@ -95,6 +95,11 @@ class Table:
                 self.values[args[0]] = DataField("Amount", FILE_DATA_FUNCTIONS[args[1]])
             elif kind == "subtotals":
                 self._set(args[0], subtotals=tuple(FILE_SUBTOTALS[f] for f in args[1]))
+            elif kind == "collapsed":
+                self.items[args[0]] = [
+                    dataclasses.replace(i, show_details=False) if i.shared == args[1] else i
+                    for i in self.items[args[0]]
+                ]
             elif kind == "hidden":
                 self.items[args[0]] = [
                     dataclasses.replace(i, hidden=i.shared == args[1]) for i in self.items[args[0]]
@@ -168,6 +173,8 @@ def test_a_moved_field(case: str, platform: str, monkeypatch: pytest.MonkeyPatch
     rows = _po_split(lines["rowItems"], None)
     across = _po_split(lines["colItems"], at)
     ours = _po_ours(result.row_lines), _po_ours(result.column_lines)
+    if any(c[0] == "collapsed" for c in CASES[case][2]):  # its line is an item's in the file
+        ours = [(k.replace("default", "data"), m) for k, m in ours[0]], ours[1]
     if table.axes["rows"]:
         assert ours[0] == list(dict.fromkeys((k, m) for k, m, _ in rows))
     if columns:
