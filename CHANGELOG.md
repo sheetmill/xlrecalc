@@ -38,8 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `CUBE` functions, for instance, which xlrecalc never computes by itself. Pass it as `functions=` to `load`,
   `Loader`, `recalculate`, `evaluate`, `Formula.parse` or `ConditionalFormula`'s constructors; it applies to that
   workbook or formula alone. A function receives plain Python values, `OMITTED` for an argument left empty, or a
-  `Reference`, whose new `values()` reads its cells; an override may return `BUILTIN` to leave a call to xlrecalc. A
-  formula calling an overridden function is evaluated on load, except with `recalc_on_load="off"`.
+  `Reference`, whose new `values()` reads its cells; an override may return `BUILTIN` to leave a call to xlrecalc, and
+  either kind may raise `UnsupportedError` to decline one, which keeps the file's value and is reported. A formula
+  calling an overridden function is evaluated on load, except with `recalc_on_load="off"`.
 - `Functions(regex=)`: a regular-expression engine of the caller's for `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and
   the lookups' match mode 3, in place of Python's `re`. It has the shape of `re` (`RegexEngine`, `CompiledPattern`,
   `Match`).
@@ -64,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which the copied formulas then name, as in Excel. `structure.refusal(..., handled=())`: the `copy.` codes for parts
   the caller copies itself, which then refuse nothing.
 - `Report.notes` says what a caller's overrides changed in a workbook's evaluation, and `Report.reasons` gives each
-  unsupported label its class: needs an override, not implemented, custom function, declined by an override, limit or
+  unsupported label its class: needs an override, not implemented, custom function, declined by an override or by a custom function, limit or
   partial.
 - The coverage page says how close each function comes to Excel (exact, last bits, relative tolerance,
   non-deterministic, partial, needs an override, not implemented) and why the four missing `FORECAST.ETS` functions

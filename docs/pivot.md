@@ -70,8 +70,9 @@ Grand Total [45.0, 37.0, 82.0]
 [('East', False), ('North', True), ('West', False), ('South', False)]
 ```
 
-An `Item` also says whether it is hidden, collapsed (`show_details=False`) or renamed (`caption`).
-A refresh keeps all three.
+A field given no items, one new to the table for instance, comes sorted, as in a new table. An
+`Item` also says whether it is hidden, collapsed (`show_details=False`) or renamed (`caption`). A
+refresh keeps all three.
 
 ## Field settings: sorting, filters, groups
 
@@ -134,9 +135,8 @@ setting, rather than give a figure that may be wrong:
   less; a value filter where a total is an error or empty;
 - label filters on dates or numbers whose format names months or days in a language other than
   English, and, for Excel for Mac, comparisons of texts that two different symbols decide;
-- values shown relative to a field that is on no axis, or to a column field with subtotals beside two
-  or more data fields; percent of the parent row or column total on the innermost field's subtotals by
-  function;
+- values shown relative to a column field with subtotals beside two or more data fields; percent of the
+  parent row or column total on the innermost field's subtotals by function;
 - a new table with a field grouped by hand, groups by hand over ranges or periods, and some filters on
   fields grouped by hand;
 - sorting names of two of Excel's lists in one field (`Mon` beside `Jan`);
@@ -181,6 +181,12 @@ other way round from Excel's menus, which `compute` follows: the file's `rowGran
 .. autoclass:: xlrecalc.pivot.GroupResult
 
 .. autoclass:: xlrecalc.pivot.CalculatedItem
+
+.. autodata:: xlrecalc.pivot.FilterKind
+   :no-value:
+
+.. autodata:: xlrecalc.pivot.ShowAs
+   :no-value:
 
 .. autodata:: xlrecalc.pivot.ALL_ITEMS
 

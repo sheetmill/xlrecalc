@@ -45,7 +45,13 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   (``order="build"``) sorts each axis field's items, as an ascending sort does: numbers by value;
   text by ``sort_key``'s order of text for the platform, case ignored, empty text first, names of
   months or days before other texts ("Sorted fields"); FALSE, TRUE; errors by ``ERROR.TYPE``; dates;
-  the blank last; items equal there in first-seen order. Its shared items are in first-seen order.
+  the blank last; items equal there in first-seen order. Its shared items are in first-seen order. A
+  field with no items is sorted the same way on a refresh too (capture ``pivot_moved``, both
+  platforms): one new to the table, or one that comes back after a refresh emptied it, as Excel's
+  refresh empties a field while it is off the table, but for one a slicer, a grouping or a
+  calculated item uses, or the base field of a value shown relative to one of its items
+  (``difference_from`` and the like). Its hidden, renamed and collapsed items are then lost; its
+  settings are not.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows at
   the top of its group in compact and outline form, below it when its subtotals are at the bottom or
@@ -83,11 +89,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   not equal compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both
   keep a half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the
   number equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list
-  of one text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered
-  kinds compare items of the criterion's type alone, dates as their serials; with a text criterion
-  every item by the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and
-  ``-`` count only to break ties). In a between, a text bound after one that is not compares texts
-  alone.
+  of one text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered kinds
+  compare items of the criterion's type alone, dates as their serials; with a text criterion every
+  item by the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-``
+  count only to break ties). In a between, a text bound after one that is not compares texts alone.
 - **Value and Top 10 filters** (capture ``pivot_filter``, both platforms). A value filter tests each
   item's total for its data field (``data_field``), a calculated field's value or, shown as another,
   the value before it is shown (capture ``pivot_rest``, both platforms): an inner field's inside
@@ -136,14 +141,14 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   decide (but ``~`` against ``*`` or ``?``), or a character beyond ASCII, ``'``, or what follows a
   ``-`` both texts hold (a symbol is below every digit and letter there, ``-`` too); and beside
   calculated items, a date filter on grouped dates.
-- **Items with no data** (``Field.show_items_with_no_data``, Excel's "Show items with no data",
-  the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
-  each item of the fields outside it, every item of the field has a line, an item no record has
-  there with empty values, a missing item too (one no record has any more), the groups of a grouped
-  field with none (``<`` and ``>`` included); subtotals and totals add the records alone, so they do
-  not change. A hidden item, its own or an outer one, still has no line; an item a label filter
-  leaves out has none; with a value filter, only the items it keeps in that group have lines, so
-  none without records. On rows or columns alike, subtotals at the top, at the bottom or off; beside
+- **Items with no data** (``Field.show_items_with_no_data``, Excel's "Show items with no data", the
+  file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under each
+  item of the fields outside it, every item of the field has a line, an item no record has there
+  with empty values, a missing item too (one no record has any more), the groups of a grouped field
+  with none (``<`` and ``>`` included); subtotals and totals add the records alone, so they do not
+  change. A hidden item, its own or an outer one, still has no line; an item a label filter leaves
+  out has none; with a value filter, only the items it keeps in that group have lines, so none
+  without records. On rows or columns alike, subtotals at the top, at the bottom or off; beside
   calculated items, a calculated item's cell there is its formula over the empty cells, each taken
   as 0.
 - **Grouped fields sorted** (captures ``pivot_show_all`` and ``pivot_rest``, both platforms). A
@@ -154,9 +159,12 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   order.
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM`` adds a
   range, with Excel's cancellation snapping; text, logicals and blanks are left out; records holding
-  only text give 0, only blanks (or none) an empty cell. A total adds the values below it, in
-  display order, rows before columns: a row total its row's cells, a grand total the row totals. Any
-  error among the records makes a value the first error in record order.
+  only text give 0, only blanks (or none) an empty cell. A total adds the innermost cells below it,
+  in display order, not the subtotals between (captures ``pivot_values`` and ``pivot_moved``): a
+  row's total its cells, a total of rows in one column theirs, and where the rows and the columns
+  are both totals, the innermost rows' totals. Where the data fields are not all sums, a total over
+  one innermost row or column adds the records instead, one cell's after another's, which can differ
+  in the last bits. Any error among the records makes a value the first error in record order.
 - **Count.** The records holding anything (an error included); none, an empty cell. A total counts
   its records; with a sum data field in the pivot, a total over records holding an error is the
   first error in record order (capture ``pivot_options``: row parents, leaf rows and the grand total
@@ -165,9 +173,9 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   one it counts them, alone, and beside a subtotal by another function is the first error, as are a
   leaf row's and the grand total's values in the grand total column (captures ``pivot_gone`` and
   ``pivot_values_first``; beside ``count_numbers`` alone not captured: ``PivotResult.unverified``).
-- **Average, max, min.** A value of its records' numbers, a total too (not of the values below it);
-  the first error in record order makes it that error; no number: average ``#DIV/0!``, max and min 0
-  (not captured).
+- **Average, max, min.** A value of its records' numbers, a total too (not of the values below it;
+  an average's sum is added in a sum's order there); the first error in record order makes it that
+  error; no number: average ``#DIV/0!``, max and min 0 (not captured).
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
@@ -191,22 +199,22 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   order. With nothing left on the axes the table is its total. ``compute`` gives that table and
   names the field in ``PivotResult.ungrouped``.
 - **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
-  the group its base value's shared item has (``Grouping.discrete``, by item identity); a value
-  new to the base field is a group of its own, appended to the groups in the base's new shared
-  items' order. No group is dropped: one no record has now keeps its place, its text and its item,
-  which is not missing and has no line, and a value's group keeps the spelling it had (``apple``
-  beside a base now spelling it ``Apple``). The base field is an ordinary field, on an axis or not:
-  its shared items and items follow the rules above (a value gone stays, missing). The group field
-  keeps its items' order, new ones appended in the groups' order, hidden where the field hides an
-  item; sorted, it orders its groups by their values as a build orders items (numbers, then texts
-  such as ``Group1``, the blank last). A group renamed in Excel keeps its text in the groups and
-  takes the new name as its item's caption (``Item.caption``), by which a sorted field orders it.
-  Groups hold values of any kind, logicals, errors and dates typed. A base of dates alone drops a
-  vanished date, and an ungrouped one's own group and item with it; a vanished date that is grouped
-  makes Excel remove the grouping (above). ``compute`` refuses (``UnsupportedError``) a group by
-  hand over a field grouped by ranges or periods, which Excel's Group regroups instead. Where Excel
-  puts a group it makes (the first selected item's place in the base's order) is the act of
-  grouping, not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
+  the group its base value's shared item has (``Grouping.discrete``, by item identity); a value new
+  to the base field is a group of its own, appended to the groups in the base's new shared items'
+  order. No group is dropped: one no record has now keeps its place, its text and its item, which is
+  not missing and has no line, and a value's group keeps the spelling it had (``apple`` beside a
+  base now spelling it ``Apple``). The base field is an ordinary field, on an axis or not: its
+  shared items and items follow the rules above (a value gone stays, missing). The group field keeps
+  its items' order, new ones appended in the groups' order, hidden where the field hides an item;
+  sorted, it orders its groups by their values as a build orders items (numbers, then texts such as
+  ``Group1``, the blank last). A group renamed in Excel keeps its text in the groups and takes the
+  new name as its item's caption (``Item.caption``), by which a sorted field orders it. Groups hold
+  values of any kind, logicals, errors and dates typed. A base of dates alone drops a vanished date,
+  and an ungrouped one's own group and item with it; a vanished date that is grouped makes Excel
+  remove the grouping (above). ``compute`` refuses (``UnsupportedError``) a group by hand over a
+  field grouped by ranges or periods, which Excel's Group regroups instead. Where Excel puts a group
+  it makes (the first selected item's place in the base's order) is the act of grouping, not a
+  refresh: a build with a field grouped by hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
   ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
@@ -266,22 +274,25 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   ``percent_of_parent_row_total`` and ``percent_of_parent_column_total``: over the line one level up
   (the grand total over itself); ``percent_of_parent_total``: over the base field's line holding it,
   empty on a subtotal by function; a parent of 0 or empty, or an error, the value's or the parent's,
-  gives an empty cell. Relative to the base field's items, lines without the base field empty:
-  ``difference_from``, ``percent_of`` and ``percent_difference_from`` compare with the line holding
-  the base item in its place (a position, or the previous or next item having such a line, the item
-  itself at the ends); none such: ``#N/A``; on the base item's own line, empty (``percent_of``: 1,
-  or ``#DIV/0!`` for 0); ``difference_from`` takes an empty value as 0 and gives an error, the
-  value's first; ``percent_of`` and ``percent_difference_from`` give ``#NULL!`` for an empty value,
-  then the value's error, an empty cell for an empty base or one that is an error, ``#DIV/0!`` for a
-  base of 0. ``running_total_in`` adds the values over the base field's items up to the line's own,
-  in display order, an error among them the first; ``percent_running_total_in`` is that over the
-  last item's, its own error on every line, a total of 0 ``#DIV/0!`` (an empty cell where every
-  value it adds is 0 or empty). ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the
-  dense rank among the base field's items' values, an empty value or an error unranked. Shown
-  relative to a column field with subtotals beside two data fields or more, Excel's subtotal columns
-  mix the data fields: ``compute`` refuses it, as it refuses percent of the parent row or column
-  total on the innermost field's subtotals by function, which Excel divides by the next item's
-  total.
+  gives an empty cell. Where the base field is on neither the rows nor the columns, taken off the
+  table or moved to the report filters, every value is ``#N/A``, totals and empty cells included,
+  but an error in ``percent_running_total_in``, which stays (capture ``pivot_moved``, both
+  platforms); with the field back the values are too. Relative to the base field's items, lines
+  without the base field empty: ``difference_from``, ``percent_of`` and ``percent_difference_from``
+  compare with the line holding the base item in its place (a position, or the previous or next item
+  having such a line, the item itself at the ends); none such: ``#N/A``; on the base item's own
+  line, empty (``percent_of``: 1, or ``#DIV/0!`` for 0); ``difference_from`` takes an empty value as
+  0 and gives an error, the value's first; ``percent_of`` and ``percent_difference_from`` give
+  ``#NULL!`` for an empty value, then the value's error, an empty cell for an empty base or one that
+  is an error, ``#DIV/0!`` for a base of 0. ``running_total_in`` adds the values over the base
+  field's items up to the line's own, in display order, an error among them the first;
+  ``percent_running_total_in`` is that over the last item's, its own error on every line, a total of
+  0 ``#DIV/0!`` (an empty cell where every value it adds is 0 or empty).
+  ``rank_smallest_to_largest`` and ``rank_largest_to_smallest``: the dense rank among the base
+  field's items' values, an empty value or an error unranked. Shown relative to a column field with
+  subtotals beside two data fields or more, Excel's subtotal columns mix the data fields:
+  ``compute`` refuses it, as it refuses percent of the parent row or column total on the innermost
+  field's subtotals by function, which Excel divides by the next item's total.
 - **Calculated items** (``calculated_items``; capture ``pivot_citem``, both platforms). A calculated
   item is an item of its field, kept in its place on a refresh (new items come after it), its shared
   item after the field's others; a sorted field orders it by its name. Excel adds one only to a
@@ -391,11 +402,13 @@ __all__ = [
     "DataField",
     "Field",
     "Filter",
+    "FilterKind",
     "GroupResult",
     "Grouping",
     "Item",
     "Line",
     "PivotResult",
+    "ShowAs",
     "compute",
 ]
 
@@ -539,7 +552,7 @@ class Filter:
     and ``value2`` are the object model's (``PivotFilters.Add2``).
 
     Attributes:
-        kind: The filter's kind, one of those above.
+        kind: The filter's kind, one of those above (:data:`FilterKind`).
         value1: The first value it tests against: a text or number for a label kind, a number
             for a value kind (the count, percent or sum of a Top 10 kind), a date (a
             ``datetime``, its time counting) for a date kind that takes one.
@@ -743,15 +756,16 @@ class DataField:
         function: ``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
             ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"`` or
             ``"varp"``, as Excel's Value Field Settings name them.
-        show_as: How its values are shown, as Excel's Show Values As menu names it (module
-            docstring, "Shown values"): ``"no_calculation"``, ``"percent_of_grand_total"``,
+        show_as: How its values are shown (:data:`ShowAs`), as Excel's Show Values As menu names it
+            (module docstring, "Shown values"): ``"no_calculation"``, ``"percent_of_grand_total"``,
             ``"percent_of_column_total"``, ``"percent_of_row_total"``, ``"percent_of"``,
             ``"percent_of_parent_row_total"``, ``"percent_of_parent_column_total"``,
-            ``"percent_of_parent_total"``, ``"difference_from"``,
-            ``"percent_difference_from"``, ``"running_total_in"``,
-            ``"percent_running_total_in"``, ``"rank_smallest_to_largest"``,
+            ``"percent_of_parent_total"``, ``"difference_from"``, ``"percent_difference_from"``,
+            ``"running_total_in"``, ``"percent_running_total_in"``, ``"rank_smallest_to_largest"``,
             ``"rank_largest_to_smallest"`` or ``"index"``.
-        base_field: The field ``show_as`` refers to (``baseField``), where it needs one.
+        base_field: The field ``show_as`` refers to (``baseField``), where it needs one. It may
+            be off the rows and the columns, where Excel shows ``#N/A``; a field of groups
+            there is to be in ``compute``'s ``fields``.
         base_item: The item it refers to: its position in the base field's items, or
             ``"previous"`` or ``"next"`` (``baseItem``).
     """
@@ -879,8 +893,8 @@ def compute(
         values: The data fields in their order: :class:`DataField`, or ``(field, function)``
             for one shown as it is (functions: ``DataField.function``).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
-            ``shared_items``); a field without them has none yet, and on a refresh its items
-            come in first-seen order. A grouped base field's own items may be given too, and
+            ``shared_items``); a field without them has none yet, and its items come
+            sorted, as a build's. A grouped base field's own items may be given too, and
             those of any field on no axis (a slicer's or a timeline's, none yet for a new one).
         shared_items: Each axis field's shared items as the cache holds them now, and those of
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
@@ -929,20 +943,19 @@ def compute(
             Excel shows the table.
 
     Raises:
-        UnsupportedError: A function other than those above; a value shown relative to a base
-            field on no axis, or to a column field with subtotals beside two data fields or
-            more; a build with a field grouped by hand, or a field grouped by hand over one
-            grouped by ranges or periods; a filter in a shape no capture settles (module
-            docstring, "Filters refused"); a calculated item's formula Excel does not open; names of
-            two custom lists sorted.
-        ValueError: A field the source lacks, columns of different lengths, an unknown
-            ``order``, ``show_as``, subtotal function or ``values_axis``, a
-            ``values_position`` past its axis's fields, a build given ``items`` or
-            ``shared_items``, a value shown relative to an item with no base item, or a field
-            grouped by hand whose ``discrete`` is not one group for each of its base's shared
-            items, or points past its ``items``; a filter of no kind :class:`Filter` lists,
-            without the values or the ``data_field`` its kind takes, or a Top 10 filter keeping
-            a count that is not a whole number from 1 or a percent outside 0 to 100.
+        UnsupportedError: A function other than those above; a value shown relative to a column
+            field with subtotals beside two data fields or more; a build with a field grouped by
+            hand, or a field grouped by hand over one grouped by ranges or periods; a filter in a
+            shape no capture settles (module docstring, "Filters refused"); a calculated item's
+            formula Excel does not open; names of two custom lists sorted.
+        ValueError: A field the source lacks, columns of different lengths, an unknown ``order``,
+            ``show_as``, subtotal function or ``values_axis``, a ``values_position`` past its axis's
+            fields, a build given ``items`` or ``shared_items``, a value shown relative to no field
+            or one not named here, or to an item with no base item, or a field grouped by hand whose
+            ``discrete`` is not one group for each of its base's shared items, or points past its
+            ``items``; a filter of no kind :class:`Filter` lists, without the values or the
+            ``data_field`` its kind takes, or a Top 10 filter keeping a count that is not a whole
+            number from 1 or a percent outside 0 to 100.
     """
     from xlrecalc._evaluate import UnsupportedError
     from xlrecalc._platform import resolve
@@ -995,7 +1008,7 @@ def compute(
     for each in data:
         if each.function not in _FUNCTIONS | _MORE:
             raise UnsupportedError(f"a pivot's data field summarized by {each.function}")
-    _check_shown(data, rows, columns, settings)
+    _check_shown(data, rows, columns, settings, {*source, *axes, *settings, *calculated})
     on = values_axis
     if on not in ("rows", "columns"):
         raise ValueError(f"values_axis is 'rows' or 'columns', not {on!r}")
@@ -1046,9 +1059,11 @@ def compute(
             )
             groups[name] = grouped.result
             keys_of = grouped.column
-        sort = field.sort if field.sort != "manual" else "ascending" if order == "build" else None
+        # a build's fields, and one with no items yet, are sorted (capture pivot_moved)
+        fresh = order == "build" or (grouped is None and not (items or {}).get(name))
+        sort = field.sort if field.sort != "manual" else "ascending" if fresh else None
         if field.sort_by is not None:  # sorted by values: the lines, not the items
-            sort = "ascending" if order == "build" else None
+            sort = "ascending" if fresh else None
         dates = grouped is None and was_dates(name)
         # a field of dates alone drops the items no record has, as a base field does
         by = field.grouping.by if field.grouping is not None else None
@@ -1332,6 +1347,33 @@ def compute(
     unverified: set[tuple[int, int, int]] = set()
     counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
     numeric = any(counts) and not all(counts)
+    plain = all(d.function == "sum" for d in data)
+
+    def added(
+        r: int,
+        c: int,
+        subset: list[int],
+        column: Sequence[Value],
+        cell: Callable[[int, int], Value] | None,
+    ) -> Value:
+        """A total's sum in the order Excel adds it (module docstring, "Sum").
+
+        ``cell`` gives a Sum's cells; ``None`` for the sum an average divides.
+        """
+        rows_under, columns_under = row_axis.leaves(r), col_axis.leaves(c)
+        if row_axis.leaf(r) or col_axis.leaf(c):
+            if cell is not None and plain:
+                return _add([cell(x, y) for x in rows_under for y in columns_under], quirks)
+            place = (col_axis.cells_of(c) if row_axis.leaf(r) else row_axis.cells_of(r)).get
+            ordered = sorted(subset, key=lambda i: place(i, 0))
+            return _cell(column, ordered, "sum", date1904, quirks)
+        if cell is not None:
+            return _add([cell(x, c) for x in rows_under], quirks)
+        here = col_axis.sets[c]
+        parts = [[i for i in row_axis.records[x] if i in here] for x in rows_under]
+        return _add([added(x, c, part, column, None) for x, part in
+                     zip(rows_under, parts, strict=True) if part], quirks)  # fmt: skip
+
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         if formulas is not None and name in calculated:
@@ -1417,6 +1459,14 @@ def compute(
                     result = None if blank else float(len(numbers))
                 elif function in _MORE:
                     result = _by_function(column, subset, function, date1904, quirks)
+                elif (
+                    function == "average"
+                    and not (row_axis.leaf(r) and col_axis.leaf(c))
+                    and _first_error(column, subset) is None
+                    and (n := len([i for i in subset if _number(column[i], date1904) is not None]))
+                    and isinstance(total := added(r, c, subset, column, None), float)
+                ):
+                    result = total / n
                 elif (row_axis.leaf(r) and col_axis.leaf(c)) or function not in ("sum", "count"):
                     result = _cell(column, subset, function, date1904, quirks)
                 else:
@@ -1429,10 +1479,8 @@ def compute(
                             unverified.add((r, c, d))
                     elif function == "count":
                         result = _count(column, subset)
-                    elif not row_axis.leaf(r):
-                        result = _add([value(k, c) for k in row_axis.children[r]], quirks)
                     else:
-                        result = _add([value(r, k) for k in col_axis.children[c]], quirks)
+                        result = added(r, c, subset, column, value)
             cache[(r, c)] = result
             return result
 
@@ -1552,11 +1600,15 @@ def _without_groups(
     gone = added | in_place
     axes = {*rows, *columns, *pages} - added
     own = dict(items)  # the dates a record still has keep their places, on an axis
-    for name in set(lost) - in_place:
-        held = {identity(v) for v in source[name]}
-        kept_items = [i for i in own.pop(name, ()) if identity(i.value) in held]
-        if name in axes and kept_items:
-            own[name] = kept_items
+    for name in lost:
+        first: dict[tuple[Any, ...], Value] = {}
+        for v in source[name]:
+            first.setdefault(identity(v), v)
+        given = own.pop(name, ())
+        if name not in axes or not (given or name in in_place):
+            continue  # one with no items is sorted
+        kept_items = [] if name in in_place else [i for i in given if identity(i.value) in first]
+        own[name] = kept_items or [Item(v) for v in first.values()]
     result = compute(
         source,
         rows=[n for n in rows if n not in added],
@@ -1564,7 +1616,7 @@ def _without_groups(
         values=values,
         values_axis=values_axis,
         values_position=values_position,
-        items={n: v for n, v in own.items() if n not in gone},
+        items={n: v for n, v in own.items() if n not in added},
         shared_items={n: v for n, v in shared_items.items() if n not in gone and n not in lost},
         fields=kept,
         pages={n: k for n, k in pages.items() if n not in added},
@@ -2438,6 +2490,7 @@ class _Axis:
     hidden: frozenset[int] = frozenset()  # lines holding a group's totals, not shown
     totals: dict[tuple[int, ...], int] = field(default_factory=dict)  # group -> its totals' line
     index: dict[tuple[Any, ...], int] = field(default_factory=dict)  # (members, kind, function)
+    placed: dict[int, dict[int, int]] = field(default_factory=dict)  # ``cells_of``, as asked for
 
     def __post_init__(self) -> None:
         for k, line in enumerate(self.lines):
@@ -2448,6 +2501,23 @@ class _Axis:
         if k in self.collapsed:
             return True
         return self.fields == 0 or (line.kind == "item" and len(line.members) == self.fields)
+
+    def leaves(self, k: int) -> list[int]:
+        """The innermost lines a total covers, in display order."""
+        out, left = [], [k]
+        while left:
+            line = left.pop()
+            if self.leaf(line):
+                out.append(line)
+            else:
+                left += reversed(self.children[line])
+        return out
+
+    def cells_of(self, k: int) -> dict[int, int]:
+        """Each record a total covers to the place of its innermost line among them."""
+        if k not in self.placed:
+            self.placed[k] = {i: n for n, x in enumerate(self.leaves(k)) for i in self.sets[x]}
+        return self.placed[k]
 
 
 _ORDER = ("sum", "count", "average", "max", "min", "product", "count_numbers", "stdev", "stdevp",
@@ -2736,7 +2806,7 @@ _SHOW_AS = frozenset(ShowAs.__args__)  # type: ignore[attr-defined]
 
 def _check_shown(
     data: Sequence[DataField], rows: Sequence[str], columns: Sequence[str],
-    settings: Mapping[str, Field],
+    settings: Mapping[str, Field], known: set[str],
 ) -> None:  # fmt: skip
     """Each data field's ``show_as`` with what it needs; the shape Excel gets wrong refused."""
     from xlrecalc._evaluate import UnsupportedError
@@ -2746,8 +2816,8 @@ def _check_shown(
             raise ValueError(f"unknown show_as {d.show_as!r}")
         if d.show_as not in _BASED:
             continue
-        if d.base_field not in (*rows, *columns):
-            raise UnsupportedError(f"{d.show_as} of a base field on no axis: {d.base_field!r}")
+        if d.base_field not in known:
+            raise ValueError(f"{d.show_as} needs a base field: no field named {d.base_field!r}")
         if d.show_as in _ITEMED and d.base_item is None:
             raise ValueError(f"{d.show_as} needs a base item")
         if (
@@ -2815,6 +2885,9 @@ def _shown(
                 raise UnsupportedError(f"{form} on the innermost field's subtotals by function")
             pv = raw[(parent, c)] if on_rows else raw[(r, parent)]
             out[(r, c)] = _of_parent(v, pv)
+        elif spec.base_field not in (*rows, *columns):  # capture pivot_moved
+            running = form == "percent_running_total_in" and isinstance(v, ErrorValue)
+            out[(r, c)] = v if running else ErrorValue.NA
         else:
             out[(r, c)] = _based(spec, raw, ra, ca, rows, columns, r, c, unverified, d)
     return out
