@@ -118,6 +118,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_show_all.tsv",
         "pivot_slicer.tsv",
         "pivot_values.tsv",
+        "pivot_whole_day.tsv",
         "precision.tsv",
         "rate_method.tsv",
         "regex_family.tsv",
@@ -231,6 +232,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's cases",
     "pivot_show_all": "its job is written by capture/pivot_show_all_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
+    "pivot_whole_day": "its job is written by capture/pivot_whole_day_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's cases",
     "pivot_grand_totals": "its job is written by capture/pivot_grand_totals_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_options": "its job is written by capture/pivot_options_probe.py's own job(), not by "
@@ -334,6 +337,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_show_all":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_show_all_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_whole_day":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_whole_day_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -511,6 +519,7 @@ COMPARED_ELSEWHERE = {
     "pivot_filter": "tests/test_pivot_filter.py, on both platforms",
     "pivot_keys": "tests/test_pivot_keys.py, on both platforms",
     "pivot_show_all": "tests/test_pivot_show_all.py, on both platforms",
+    "pivot_whole_day": "tests/test_pivot_whole_day.py, on both platforms",
     "pivot_grand_totals": "tests/test_pivot_grand_totals.py: Excel for Mac's own cases, the object "
     "model's (its ribbon has no key tips)",
     "pivot_discrete": "tests/test_pivot_discrete.py, on both platforms",
