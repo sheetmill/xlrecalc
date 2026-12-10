@@ -25,8 +25,6 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-import openpyxl
-
 from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -198,6 +196,8 @@ EDITS: list[tuple[str, str, str, Sheets]] = [
 
 def build(path: Path, calc: str, sheets: Sheets) -> None:
     """The workbook: formulas, their cached values written into the XML, and ``calc``."""
+    import openpyxl
+
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
     for name, cells in sheets:

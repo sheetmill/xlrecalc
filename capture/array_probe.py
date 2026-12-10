@@ -28,9 +28,6 @@ import sys
 import zipfile
 from pathlib import Path
 
-import openpyxl
-from openpyxl.worksheet.formula import ArrayFormula
-
 from capture import _cli
 from capture._file import Book, number_text, text_escape
 from capture.edition import edition_line
@@ -173,6 +170,9 @@ def _col(n: int) -> str:
 
 def build(path: Path) -> None:
     cells, dynamic = layout()
+    import openpyxl
+    from openpyxl.worksheet.formula import ArrayFormula
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "probe"

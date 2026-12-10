@@ -21,8 +21,6 @@ import sys
 import zipfile
 from pathlib import Path
 
-import openpyxl
-
 from capture import _cli
 from capture._file import Book, number_text
 from capture.array_probe import add_dynamic
@@ -46,6 +44,8 @@ def _col(n: int) -> str:
 def build(path: Path, suite: str) -> list[tuple[str, str, str]]:
     """The workbook for a suite; returns its (kind, cell, text) inputs."""
     inputs = layout(suite)
+    import openpyxl
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "probe"

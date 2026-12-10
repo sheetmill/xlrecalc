@@ -302,7 +302,7 @@ def test_writing_the_job_again_gives_the_same_files(path: Path, tmp_path: Path) 
 
 @pytest.mark.parametrize("path", CAPTURES, ids=lambda p: p.stem)
 def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
-    pytest.importorskip("openpyxl")  # capture.suites imports the pipeline, which needs it
+    pytest.importorskip("openpyxl")  # many probes build their workbooks with it
     from capture.job import DISPLAY, PROBES
     from capture.suites import SUITES
 
@@ -664,7 +664,6 @@ def test_the_package_on_windows_gives_every_value_the_capture_holds(suite: str) 
     as ``tests/test_captures.py`` classifies the Mac's: Excel's value bit for bit or within the
     function's declared tolerance, a listed deviation (the Mac's, or ``WINDOWS_DEVIATIONS``) that
     must still differ where the Mac's must, an exempt row, or a function not computed."""
-    pytest.importorskip("openpyxl")  # tests.test_captures reads the suites
     from tests.test_captures import SUITES, outcomes
 
     assert suite in SUITES

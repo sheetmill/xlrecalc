@@ -49,6 +49,7 @@ def _data_sort(values: list[object], platform: str, **options: object) -> list[i
 
 @pytest.mark.parametrize("platform", ["mac", "windows"])
 def test_the_order_is_excel_s(platform: str) -> None:
+    pytest.importorskip("openpyxl")  # the probe builds its workbook with it
     from capture.sort_probe import CASES, MONTHS
     from openpyxl.utils import get_column_letter
 

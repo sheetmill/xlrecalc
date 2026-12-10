@@ -29,9 +29,6 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-import openpyxl
-from openpyxl.utils import get_column_letter
-
 from capture import _cli
 from capture.edition import edition_line
 from capture.excel_watch import osascript_or_exit
@@ -80,12 +77,16 @@ class Result:
 
 def formula_text(case: Case, row: int) -> str:
     """The case's formula with each ``{k}`` replaced by its input cell in ``row``."""
+    from openpyxl.utils import get_column_letter
+
     return re.sub(r"\{(\d+)\}", lambda m: f"{get_column_letter(1 + int(m[1]))}{row}", case.formula)
 
 
 def build(
     path: Path, cases: list[Case], date1904: bool = False, fixed: dict[str, Input] | None = None
 ) -> None:
+    import openpyxl
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "cases"

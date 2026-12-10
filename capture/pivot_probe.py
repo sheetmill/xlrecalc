@@ -24,8 +24,6 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-import openpyxl
-
 NAME = "pivot_values"
 HEADER = "# columns: kind, where, type, value (Python repr)"
 KEYS = [  # non-ASCII as escapes: several look like ASCII letters
@@ -51,6 +49,8 @@ PIVOTS = [
 
 def build(path: Path) -> None:
     """The workbook: the two tables on ``Data`` and an empty ``Out`` for the pivots."""
+    import openpyxl
+
     wb = openpyxl.Workbook()
     data = wb.active
     data.title = "Data"

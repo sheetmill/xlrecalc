@@ -35,8 +35,6 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-import openpyxl
-
 from capture import _cli
 from capture.edition import edition_line
 from capture.iterate_probe import osascript
@@ -66,6 +64,8 @@ EDITS = [
 
 def build(path: Path) -> None:
     """The workbook: the two sources on ``Data`` and an empty ``Out`` for the pivots."""
+    import openpyxl
+
     wb = openpyxl.Workbook()
     data = wb.active
     data.title = "Data"

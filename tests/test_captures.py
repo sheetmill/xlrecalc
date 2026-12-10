@@ -1390,7 +1390,6 @@ def test_exemptions_are_listed_reasons():
 
 def test_every_suite_generates_its_captured_formulas():
     """Each suite's generator still gives the formulas its capture holds, in order."""
-    pytest.importorskip("openpyxl")  # capture.suites imports the pipeline, which needs it
     from capture.suites import SUITES as GENERATORS
 
     for name in SUITES:
@@ -1401,7 +1400,6 @@ def test_every_suite_generates_its_captured_formulas():
 
 def test_slow_cases_are_what_the_slow_probe_generates():
     """Each set in ``slow_cases.tsv`` holds its generator's cases in order: a rerun remakes it."""
-    pytest.importorskip("openpyxl")  # capture.slow_probe imports the pipeline, which needs it
     from capture.slow_probe import SETS
 
     path = Path(__file__).parent / "captures" / "slow_cases.tsv"
