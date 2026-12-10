@@ -111,11 +111,11 @@ def test_subtotals_by_function_in_the_grand_total_column(
 
 
 def test_off_the_subtotals_are_the_functions_over_the_records(tmp_path: Path) -> None:
-    """``Quirks.subtotals_under_values_field`` off: each function over the records, empty for a
+    """``Quirks.pivot_wrong_subtotals`` off: each function over the records, empty for a
     calculated field; everything else as with it on."""
     from capture.pivot_values_first_probe import RECORDS
 
-    off = Quirks(subtotals_under_values_field=False)
+    off = Quirks(pivot_wrong_subtotals=False)
     right, _, _ = computed("k_sum_max", tmp_path, "windows", quirks=off)
     wrong, _, _ = computed("k_sum_max", tmp_path, "windows")
     last = len(right.column_lines) - 1

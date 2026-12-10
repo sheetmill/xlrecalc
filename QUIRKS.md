@@ -83,7 +83,7 @@ for Mac and for Windows, which agree): arrays of pairs 1, 4, 7, 8 and 16 units i
 apart, as the last operation and nested, in dynamic and legacy array formulas, and `SUM` and
 `SUMPRODUCT` of array expressions.
 
-## `subtotals_under_values_field`
+## `pivot_wrong_subtotals`
 
 **Excel**: in a pivot table, the subtotals by function of a field (Field Settings, "Custom") show wrong
 figures in the totals across the other axis when the values field (Σ Values) stands outside that field on

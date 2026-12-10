@@ -87,6 +87,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `Quirks.pivot_wrong_subtotals`, on by default, and `xlrecalc.pivot.compute(..., quirks=)`: a pivot table's
+  subtotals by function under the values field show Excel's wrong figures, 0 or `#DIV/0!`, in the totals across the
+  other axis (`QUIRKS.md`), where `compute` gave the right ones; off, the right ones. `compute` takes the other quirks
+  too. Without a data field that needs more than counts, count and count numbers totals over errors count them.
+  Capture `pivot_values_first` (`capture/pivot_values_first_probe.py`, both platforms, 58 cases;
+  `tests/test_pivot_values_first.py`).
 - A calculated item that names itself, or two that name each other, is `#REF!` in `xlrecalc.pivot.compute`, as in Excel
   (it raised `UnsupportedError`). Capture `pivot_keys`, 8 cases more on both platforms.
 - `xlrecalc.pivot.Field.number_format`: the pivot field's number format code (`None`: General), in whose text a label

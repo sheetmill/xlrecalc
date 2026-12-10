@@ -214,7 +214,7 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   alone on its axis. Where a row's and a column's subtotals by function cross, the cell holds the
   function's value when the two are the same, else it is empty, as is any value shown there. Under
   the values field they go wrong in Excel (capture ``pivot_values_first``, both platforms), and so
-  here unless ``Quirks.subtotals_under_values_field`` is off: with two data fields or more, for a
+  here unless ``Quirks.pivot_wrong_subtotals`` is off: with two data fields or more, for a
   field inside Σ Values but not innermost, in the totals across the other axis (the Grand Total
   column and column fields' subtotals; with Σ Values on the columns, the total rows). There such a
   subtotal has only the statistics that the data fields together keep, of whatever source field, and
@@ -272,29 +272,30 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   that name and no field is called so, or by its position among the items shown, hidden and missing
   ones not counted, absolute (``Region[1]``) or from the calculated item's own place
   (``Region[-1]``), a position off the list giving ``#REF!``, as does a cell that leads back to
-  itself, its item naming itself or through another field's (an item naming none of its own field's
-  has a line, its field alone on its axis: ``compute`` refuses it beside others); a hidden item can
-  be named, an item no record has any more counts as 0, an error carries through. A filter (captures
-  ``pivot_filter_axes`` and ``pivot_citem_dates``, both platforms) on another field takes that
-  field's items out for a calculated item too; on its own it tests the calculated item as any item,
-  a label filter by its name, a value filter by its total, which combines the cells left; an item a
-  filter leaves out can still be named, its cells as they were, and counts in a position. Every
-  total, on rows and columns, combines the visible leaf cells below it with the data field's
-  function, calculated items included (so the grand total counts them again), never a formula over
-  totals. Min, product and count_numbers data fields take their own functions: a cell's as any
-  pivot's (a count_numbers cell counting past errors), a total the smallest, the product or the sum
-  of the cells. Two calculated items on different fields meet in the list's order, which Excel's
-  Solve Order dialog rewrites. A calculated field beside them evaluates its formula last, over each
-  field's Sum at the cell: a calculated item's Sum is its formula over the other items' Sums, a
-  total's the Sums of its leaf cells added, calculated items included. A field grouped by hand over
-  a field with calculated items groups a calculated item as any item (one in no group is a group of
-  its own): its records' copies take its group, and a reference to an item reads that item's cell in
-  that item's own group. Excel refuses to refresh beside calculated items an average, stdev or var
-  data field, two data fields over one source field, the field on the page axis and subtotals by
-  function; ``compute`` raises ``UnsupportedError`` for those and for what no capture settles
-  (grouping by ranges or periods). Values shown as another are computed from these values, a sort by
-  values orders the items by them (a calculated item's too), the values field may be on the rows,
-  and a collapsed item's line combines the cells it hides.
+  itself, through another field's item or its own item naming itself, even where ``IF`` or
+  ``IFERROR`` would pass over it (an item naming none of its own field's has a line, its field alone
+  on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no record
+  has any more counts as 0, an error carries through. A filter (captures ``pivot_filter_axes`` and
+  ``pivot_citem_dates``, both platforms) on another field takes that field's items out for a
+  calculated item too; on its own it tests the calculated item as any item, a label filter by its
+  name, a value filter by its total, which combines the cells left; an item a filter leaves out can
+  still be named, its cells as they were, and counts in a position. Every total, on rows and
+  columns, combines the visible leaf cells below it with the data field's function, calculated items
+  included (so the grand total counts them again), never a formula over totals. Min, product and
+  count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
+  counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
+  items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
+  calculated field beside them evaluates its formula last, over each field's Sum at the cell: a
+  calculated item's Sum is its formula over the other items' Sums, a total's the Sums of its leaf
+  cells added, calculated items included. A field grouped by hand over a field with calculated items
+  groups a calculated item as any item (one in no group is a group of its own): its records' copies
+  take its group, and a reference to an item reads that item's cell in that item's own group. Excel
+  refuses to refresh beside calculated items an average, stdev or var data field, two data fields
+  over one source field, the field on the page axis and subtotals by function; ``compute`` raises
+  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods).
+  Values shown as another are computed from these values, a sort by values orders the items by them
+  (a calculated item's too), the values field may be on the rows, and a collapsed item's line
+  combines the cells it hides.
 - **Calculated items' formulas** (``PivotResult.calculated_items``; capture ``pivot_keys``, both
   platforms). Excel rewrites a formula as it opens a file, and so does ``compute``: each item as
   ``Field[Item]``, spelled as the field and the item are, a name quoted (``'New York'``, ``'2024'``,
@@ -1243,8 +1244,8 @@ def compute(
     # All that a subtotal by function of a field inside the values field has in the totals across
     # the other axis, the innermost field's apart: the statistics the data fields keep, and those
     # the innermost field's own functions and the fields' outside need
-    # (``Quirks.subtotals_under_values_field``; capture pivot_values_first).
-    faulty = shown_twice and quirks.subtotals_under_values_field
+    # (``Quirks.pivot_wrong_subtotals``; capture pivot_values_first).
+    faulty = shown_twice and quirks.pivot_wrong_subtotals
     along = rows if on == "rows" else columns
     asked = {f for n in (*along[:at], *along[at:][-1:]) for f in _by_functions(settings, n)}
     held: frozenset[str] = frozenset().union(*(

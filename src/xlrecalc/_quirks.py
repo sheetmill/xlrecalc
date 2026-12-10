@@ -30,7 +30,7 @@ class Quirks:
         cancellation_snapping: A formula whose last operation is an addition or subtraction
             gives 0 when the result is less than 8 units in the last place of the left
             operand (``=0.1+0.2-0.3`` is 0).
-        subtotals_under_values_field: In a pivot table with two data fields or more, the subtotals
+        pivot_wrong_subtotals: In a pivot table with two data fields or more, the subtotals
             by function of a field inside the values field (Σ Values) show wrong figures in the
             totals across the other axis: 0 or ``#DIV/0!`` where no data field keeps the
             statistic the function needs (``xlrecalc.pivot.compute``).
@@ -40,7 +40,7 @@ class Quirks:
     fifteen_digit_precision: bool = True
     comparison_rounding: bool = True
     cancellation_snapping: bool = True
-    subtotals_under_values_field: bool = True
+    pivot_wrong_subtotals: bool = True
 
     EXCEL: ClassVar[Quirks]
     STRICT: ClassVar[Quirks]
@@ -59,5 +59,5 @@ Quirks.STRICT = Quirks(
     fifteen_digit_precision=False,
     comparison_rounding=False,
     cancellation_snapping=False,
-    subtotals_under_values_field=False,
+    pivot_wrong_subtotals=False,
 )
