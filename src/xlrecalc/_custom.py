@@ -19,7 +19,8 @@ A custom function supplies a name the formula's text gives that is none of Excel
 workbook's VBA function), ``_xll.NAME`` (an XLL add-in's), ``_xludf.NAME`` or ``[n]!NAME`` (an add-
 in workbook's, through an external link); Excel's own names are refused, so one never shadows a
 built-in. It receives every argument evaluated, a reference to one cell as its value and to a range
-as rows of values (as VBA's ``Range.Value``), and is never applied element by element.
+as rows of values (as VBA's ``Range.Value``), and is never applied element by element. It may raise
+``UnsupportedError`` to decline a call too.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from __future__ import annotations
 import math
 from collections import ChainMap
 from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Protocol
 
@@ -155,10 +157,11 @@ class Functions:
 
     **What it returns.** A number, ``str``, ``bool``, :class:`ErrorValue`, ``None`` for a blank,
     or rows of those (equally long sequences) for an array; anything else is ``#VALUE!``. An
-    override may return :data:`BUILTIN` to have the call computed as without it, or raise
-    :class:`UnsupportedError` to decline it: the cell keeps the value the file holds and the
-    report names it. Any other exception, and any a custom function raises, is the cell's
-    ``#VALUE!`` in a workbook and an entry of ``Report.exceptions``; ``evaluate`` raises it.
+    override may return :data:`BUILTIN` to have the call computed as without it. Either may raise
+    :class:`UnsupportedError` to decline a call: the cell keeps the value the file holds and the
+    report names it, as for a function xlrecalc does not compute; ``evaluate`` raises it. Any
+    other exception is the cell's ``#VALUE!`` in a workbook and an entry of
+    ``Report.exceptions``; ``evaluate`` raises it too.
 
     Args:
         regex: The regular-expression engine (a ``RegexEngine``) of ``REGEXTEST``,
@@ -212,7 +215,8 @@ class Functions:
         Args:
             name: The name, as the formula bar shows it, in any case.
             fn: Called with every argument evaluated (a range as rows of values, ``OMITTED`` for
-                one left empty); returns a value or rows of values.
+                one left empty); returns a value or rows of values, or raises
+                ``UnsupportedError`` to decline the call.
             volatile: Whether cells calling it are evaluated at every recalculation.
 
         Returns:
@@ -369,6 +373,17 @@ def _label(key: str) -> str:
     return key
 
 
+@contextmanager
+def _declining(label: str) -> Iterator[None]:
+    """A caller's function that raises ``UnsupportedError`` declines the call, under ``label``."""
+    from xlrecalc._evaluate import UnsupportedError
+
+    try:
+        yield
+    except UnsupportedError as exc:
+        raise NotImplementedFormError(label) from exc
+
+
 def _override(key: str, fn: Callable[..., Any], builtin: Any) -> Callable[..., Any]:
     """A registry entry calling ``fn`` where the built-in's core would be called."""
     label = _label(key)
@@ -384,14 +399,8 @@ def _override(key: str, fn: Callable[..., Any], builtin: Any) -> Callable[..., A
         return core(ctx, *args)
 
     def body(ctx: Any, *args: Any) -> Any:
-        try:
+        with _declining(f"{label} declined by its override"):
             result = fn(*(to_public(a, ctx) for a in args))
-        except Exception as exc:
-            from xlrecalc._evaluate import UnsupportedError
-
-            if isinstance(exc, UnsupportedError):
-                raise NotImplementedFormError(f"{label} declined by its override") from exc
-            raise
         if result is BUILTIN:
             return fallback(ctx, args)
         return from_public(result)
@@ -403,7 +412,9 @@ def _override(key: str, fn: Callable[..., Any], builtin: Any) -> Callable[..., A
 
 def _custom(key: str, fn: Callable[..., Any]) -> Callable[..., Any]:
     def body(ctx: Any, *args: Any) -> Any:
-        return from_public(fn(*(to_public(a, ctx, references=False) for a in args)))
+        given = [to_public(a, ctx, references=False) for a in args]
+        with _declining(f"{_label(key)} declined by its custom function"):
+            return from_public(fn(*given))
 
     return _plain(body)
 

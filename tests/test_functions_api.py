@@ -89,6 +89,30 @@ def test_a_function_value_is_called_with_public_values() -> None:
     assert blank == [None]
 
 
+def test_a_custom_function_declines_a_call() -> None:
+    """``UnsupportedError`` keeps the file's value and reports the cell; another error does not."""
+
+    def declines(*args: object) -> object:
+        raise UnsupportedError("no rate")
+
+    def fails(*args: object) -> object:
+        raise KeyError("rate")
+
+    label = "EURO declined by its custom function"
+    wb = _book(Functions().custom("EURO", declines))
+    wb.recalculate(full=True)
+    assert wb.value("Data!D1") == 7.0
+    assert wb.report.unsupported == {"WEBSERVICE": 1, label: 1}
+    assert wb.report.reasons[label] == "declined by a custom function"
+    assert not wb.report.exceptions
+    with pytest.raises(UnsupportedError, match=label):
+        xlrecalc.evaluate("=EURO(1)", functions=Functions().custom("EURO", declines))
+    wb = _book(Functions().custom("EURO", fails))
+    wb.recalculate(full=True)
+    assert wb.value("Data!D1") == ErrorValue.VALUE
+    assert list(wb.report.exceptions.values()) == ["KeyError: 'rate'"]
+
+
 def test_an_argument_left_empty_or_off_the_end() -> None:
     got = []
     f = Functions().override("FIXED", lambda *a: got.append(a) or BUILTIN)

@@ -138,6 +138,7 @@ NEEDS_OVERRIDE = "needs an override"
 NOT_IMPLEMENTED = "not implemented"
 CUSTOM_FUNCTION = "custom function"
 DECLINED = "declined by an override"
+DECLINED_CUSTOM = "declined by a custom function"
 LIMIT = "limit"
 PARTIAL = "partial"
 
@@ -149,7 +150,8 @@ def reason(label: str) -> str:
     ``RTD``, the ``CUBE`` functions...), computed only through ``Functions.override``; ``"not
     implemented"``: another of Excel's functions the package does not compute; ``"custom
     function"``: a name Excel does not have itself, a macro's or an add-in's function
-    (``Functions.custom`` supplies it); ``"declined by an override"``; ``"limit"``: past one of
+    (``Functions.custom`` supplies it); ``"declined by an override"`` or ``"declined by a custom
+    function"``, the caller's own raising ``UnsupportedError``; ``"limit"``: past one of
     ``ReadLimits``' limits; ``"partial"``: a case of a function or a form the package does not
     compute.
     """
@@ -158,6 +160,8 @@ def reason(label: str) -> str:
 
     if label.endswith("declined by its override"):
         return DECLINED
+    if label.endswith("declined by its custom function"):
+        return DECLINED_CUSTOM
     if label.startswith(
         ("an array of more than", "function steps past", "iterative calculation past")
     ):
