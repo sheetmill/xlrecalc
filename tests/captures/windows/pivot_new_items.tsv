@@ -1,0 +1,1851 @@
+# suite: pivot_new_items
+# generator: capture/pivot_new_items_probe.py
+# method: the job beside this file (pivot_new_items.job.json) opens each case's workbook,
+#   refreshes its pivot table and saves a copy, then refreshes it again and saves another
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "columns_gone_off.xlsx": {
+#      "bytes": 11132,
+#      "sha256": "e5e525761e15caffe9d32b439a5fa672c14598b9534f178b2ee2529b3a6c3747"
+#     },
+#     "columns_gone_on.xlsx": {
+#      "bytes": 11149,
+#      "sha256": "c6434a087281d46ad0af4dc8e33f3346646d9f9ed6e33cb610b70b223fbadaa5"
+#     },
+#     "columns_new_off.xlsx": {
+#      "bytes": 11134,
+#      "sha256": "e7c5a46eeee291df212db7dbe262ce7fd73f20e71bc16d32d9ae5c50cd2a9aa6"
+#     },
+#     "columns_new_on.xlsx": {
+#      "bytes": 11151,
+#      "sha256": "bd79bff59d415baff74f736793249808124c62ab68ea2391ae9bf74e043a2d40"
+#     },
+#     "dates_gone_new_off.xlsx": {
+#      "bytes": 10747,
+#      "sha256": "9c0aca0251442b52731600443e4dc70d7f44a8a5c65ca2ad65fd527d15bdb1d9"
+#     },
+#     "dates_gone_new_on.xlsx": {
+#      "bytes": 10762,
+#      "sha256": "dd0db22d2ac9a52c622e938df6645b384942d2da2fe817376c2b531cca4b025f"
+#     },
+#     "dates_new_off.xlsx": {
+#      "bytes": 10753,
+#      "sha256": "2b181ad75e31ad0620163831e51f5204345e8fda3625f56d7c591aa0420ad6c9"
+#     },
+#     "dates_new_on.xlsx": {
+#      "bytes": 10768,
+#      "sha256": "949a666968dfd47472a702ae466842d34eaed172b946f0013ee3b82673b03407"
+#     },
+#     "filters_gone_new_off.xlsx": {
+#      "bytes": 11096,
+#      "sha256": "a13b6499551e5bfb4832aeb93df3193e67b58f3062d53468fdb9f1693d172659"
+#     },
+#     "filters_gone_new_on.xlsx": {
+#      "bytes": 11111,
+#      "sha256": "7fc2d3558db5ba76527d0cb11d0ff9368a1d4eced5caa6af18a3b944f91cc186"
+#     },
+#     "filters_gone_off.xlsx": {
+#      "bytes": 11095,
+#      "sha256": "4bc112e2606e2479d9cb51cabc02c166e0e179cb6d232fe250afcc8cd5ac5539"
+#     },
+#     "filters_gone_on.xlsx": {
+#      "bytes": 11110,
+#      "sha256": "90c331fed0d9639a05aacd74486e11cd4d4d4a77b2e6041a42a62a3122c8a1d3"
+#     },
+#     "filters_new_off.xlsx": {
+#      "bytes": 11097,
+#      "sha256": "a71d4b7611df773648ea8ac32cf2d29a3930fa1ffa59c9e9f76c6a2a93d0d426"
+#     },
+#     "filters_new_on.xlsx": {
+#      "bytes": 11112,
+#      "sha256": "220485cae6c940c9286d4bdc3aa076e6af1ad11655a5a6dd056c2da5881678f5"
+#     },
+#     "hand_base_new_off.xlsx": {
+#      "bytes": 11872,
+#      "sha256": "e159ecf849bb5247d0357039b4353a0c2e4e1979ad15f09882472c2cfc2a6143"
+#     },
+#     "hand_base_new_on.xlsx": {
+#      "bytes": 11887,
+#      "sha256": "7816714b965124f601d13fc7a14c1241afe37a6e47b776f2dfe1e17c85580dd0"
+#     },
+#     "hand_new_off.xlsx": {
+#      "bytes": 11868,
+#      "sha256": "d6544f30aef9a6f0e8c154b59a6a802a57ad47d01d604962ab3dc2d52680c4ec"
+#     },
+#     "hand_new_on.xlsx": {
+#      "bytes": 11884,
+#      "sha256": "8d5553a6392ee214e033a4b3eae8f3328fc91e2dbf0cef188c8e1c3b9965135c"
+#     },
+#     "inner_new_off.xlsx": {
+#      "bytes": 11128,
+#      "sha256": "909c41a7e8fd00c74887e6eb9ba0acb123d10ced02a57855e2135a01ac48386f"
+#     },
+#     "inner_new_on.xlsx": {
+#      "bytes": 11145,
+#      "sha256": "2fbcd2081da14f26009f843389e1522683a6c6bca8c55ba256e03e73d32ca8ac"
+#     },
+#     "ranges_new_off.xlsx": {
+#      "bytes": 13019,
+#      "sha256": "37d40ecfb67b184ab8808b2884faf0cd8b8c0ed276372db933ca2ef3c8acd8c0"
+#     },
+#     "ranges_new_on.xlsx": {
+#      "bytes": 13034,
+#      "sha256": "03676b1e31ff117ea0a49ace1afa781b5fb25b48cc2d944ef890c88250bf098e"
+#     },
+#     "rows_back_new_off.xlsx": {
+#      "bytes": 11027,
+#      "sha256": "3b4c84cc24d972f0997e66789b5b594fc8a31d2bdcee53a72278857ef5abb12d"
+#     },
+#     "rows_back_new_on.xlsx": {
+#      "bytes": 11042,
+#      "sha256": "3f3e6230d161718083774bfcf5b6d01bd2cf968e5a378246e9de54492f3d322d"
+#     },
+#     "rows_back_off.xlsx": {
+#      "bytes": 11027,
+#      "sha256": "9f1724366ef7d6e2805e9b6fee8645692e724aa49a122c0a113ea5f63821c4a2"
+#     },
+#     "rows_back_on.xlsx": {
+#      "bytes": 11042,
+#      "sha256": "7bfe07b3f985f8c2e73f292033038d94234388c49d4188b62380cc755c32384f"
+#     },
+#     "rows_gone_new_off.xlsx": {
+#      "bytes": 11013,
+#      "sha256": "c8d4ba45a7d05047ded4f81a9e6a7d53406d4bd5169b3845b22fee32b908d20b"
+#     },
+#     "rows_gone_new_on.xlsx": {
+#      "bytes": 11029,
+#      "sha256": "7eb9af37e75330df2598acb3451a8d1907b1ee6aea821e139cc8d2a88c524ce0"
+#     },
+#     "rows_gone_off.xlsx": {
+#      "bytes": 11012,
+#      "sha256": "3eb6acf95dcca968d79bff9ff841589a75e23a85f51ced4c8b8516ba6b418d55"
+#     },
+#     "rows_gone_on.xlsx": {
+#      "bytes": 11028,
+#      "sha256": "b5de75fa1eb4519fd4840832d063e22adf285f6568e64d25dbf02d3cce66db8b"
+#     },
+#     "rows_new_off.xlsx": {
+#      "bytes": 11015,
+#      "sha256": "9ddd8576691c38a0cbab685d549491f83f2e4241d783e3d79eab07c025e27acb"
+#     },
+#     "rows_new_on.xlsx": {
+#      "bytes": 11031,
+#      "sha256": "320cb1832c4a5924bc4369fc5747d97eb2d6c2d3700a2584e97e34fc7f320f9e"
+#     },
+#     "rows_sorted_new_off.xlsx": {
+#      "bytes": 11030,
+#      "sha256": "d42f0318cfc37fb5d49d064bc3bc90b477fbf912a8e4bdb9dad27c226e502f19"
+#     },
+#     "rows_sorted_new_on.xlsx": {
+#      "bytes": 11046,
+#      "sha256": "79c8b29fbc7c6f6f5cba4f4a1ccd86b018b9cf46505f98c6316664bf131c60bc"
+#     },
+#     "slicer_gone_off.xlsx": {
+#      "bytes": 15153,
+#      "sha256": "b3dab58387bc5e8f39a2e6f1f91f5ec1e33b934b31041ded1c469231fe3af535"
+#     },
+#     "slicer_gone_on.xlsx": {
+#      "bytes": 15169,
+#      "sha256": "75136f6f602310fb3dd9a96f65609233ecd158e13b7e8ee828cf61abf0cd8066"
+#     },
+#     "slicer_new_off.xlsx": {
+#      "bytes": 15162,
+#      "sha256": "deaba74977d2334b961d25c184189ed794cdf8ec07434ab6b353282f589d19b2"
+#     },
+#     "slicer_new_on.xlsx": {
+#      "bytes": 15178,
+#      "sha256": "6539cfa0f6d3ac0de35ab9e73e9388e49d0ca53e15cd03870d00b03e81b21322"
+#     },
+#     "slicer_off_axis_gone_new_off.xlsx": {
+#      "bytes": 15152,
+#      "sha256": "2f59a25946cba44df443b4173f98e199c97dd5b13d459d73887fc0f154a0e599"
+#     },
+#     "slicer_off_axis_gone_new_on.xlsx": {
+#      "bytes": 15167,
+#      "sha256": "a4d8ee6fd1ac4f65c2efa118d077e6c953d2cba2d321cd701baa794f1fcaa529"
+#     },
+#     "slicer_off_axis_new_off.xlsx": {
+#      "bytes": 15156,
+#      "sha256": "7fccbad90546d071ddd587e15168e58a6930b219459be26473717fee57a324cf"
+#     },
+#     "slicer_off_axis_new_on.xlsx": {
+#      "bytes": 15171,
+#      "sha256": "cc72683c62b82c6f28c3b91b488342f20a70c4c31cabc6fe1c8ba4e72b350536"
+#     },
+#     "years_new_off.xlsx": {
+#      "bytes": 12874,
+#      "sha256": "989af74362be035404eb61dd98f8556b9f7a7c16c47d7549571960fc49b30d37"
+#     },
+#     "years_new_on.xlsx": {
+#      "bytes": 12891,
+#      "sha256": "84f2a75a1a95431c2d1d6cbdb72995d8acf50ffb30bb5b4265ec2c2c31c50775"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261210-143838-new-items",
+#    "manifest_sha256": "ad6fcd0f019fa85a0b215ad1b7e3d000ba3816f5b7e0c2bc4ba58ab16685ae46",
+#    "runner_version": "0.1.104"
+#   }
+# columns: case, kind, where, attributes or type, value (Python repr)
+rows_new_off	cell	A3	s	'Row Labels'
+rows_new_off	cell	B3	s	'Sum of Qty'
+rows_new_off	cell	A4	s	'East'
+rows_new_off	cell	B4	n	24.0
+rows_new_off	cell	A5	s	'North'
+rows_new_off	cell	B5	n	23.0
+rows_new_off	cell	A6	s	'Grand Total'
+rows_new_off	cell	B6	n	47.0
+rows_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1'}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_new_off	field	Item	{}	[]
+rows_new_off	field	Price	{}	[]
+rows_new_off	field	Qty	{}	[]
+rows_new_off	field	Sales	{}	[]
+rows_new_off	field	Unit Price	{}	[]
+rows_new_off	field	QtyT	{}	[]
+rows_new_off	field	QtyE	{}	[]
+rows_new_off	field	Zero	{}	[]
+rows_new_off	field	Flag	{}	[]
+rows_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_new_off	rowItems	0	{}	[0]
+rows_new_off	rowItems	1	{}	[1]
+rows_new_off	rowItems	2	{"t":"grand"}	[0]
+rows_new_off	colItems	0	{}	[]
+rows_new_off	filters			''
+rows_new_off	pages			[]
+rows_new_off	again			'same'
+rows_new_on	cell	A3	s	'Row Labels'
+rows_new_on	cell	B3	s	'Sum of Qty'
+rows_new_on	cell	A4	s	'East'
+rows_new_on	cell	B4	n	24.0
+rows_new_on	cell	A5	s	'North'
+rows_new_on	cell	B5	n	23.0
+rows_new_on	cell	A6	s	'South'
+rows_new_on	cell	B6	n	15.0
+rows_new_on	cell	A7	s	'Grand Total'
+rows_new_on	cell	B7	n	62.0
+rows_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1'}), ('South', {}), (None, {'t': 'default'})]
+rows_new_on	field	Item	{}	[]
+rows_new_on	field	Price	{}	[]
+rows_new_on	field	Qty	{}	[]
+rows_new_on	field	Sales	{}	[]
+rows_new_on	field	Unit Price	{}	[]
+rows_new_on	field	QtyT	{}	[]
+rows_new_on	field	QtyE	{}	[]
+rows_new_on	field	Zero	{}	[]
+rows_new_on	field	Flag	{}	[]
+rows_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_new_on	rowItems	0	{}	[0]
+rows_new_on	rowItems	1	{}	[1]
+rows_new_on	rowItems	2	{}	[3]
+rows_new_on	rowItems	3	{"t":"grand"}	[0]
+rows_new_on	colItems	0	{}	[]
+rows_new_on	filters			''
+rows_new_on	pages			[]
+rows_new_on	again			'same'
+rows_gone_off	cell	A3	s	'Row Labels'
+rows_gone_off	cell	B3	s	'Sum of Qty'
+rows_gone_off	cell	A4	s	'East'
+rows_gone_off	cell	B4	n	54.0
+rows_gone_off	cell	A5	s	'North'
+rows_gone_off	cell	B5	n	38.0
+rows_gone_off	cell	A6	s	'Grand Total'
+rows_gone_off	cell	B6	n	92.0
+rows_gone_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+rows_gone_off	field	Item	{}	[]
+rows_gone_off	field	Price	{}	[]
+rows_gone_off	field	Qty	{}	[]
+rows_gone_off	field	Sales	{}	[]
+rows_gone_off	field	Unit Price	{}	[]
+rows_gone_off	field	QtyT	{}	[]
+rows_gone_off	field	QtyE	{}	[]
+rows_gone_off	field	Zero	{}	[]
+rows_gone_off	field	Flag	{}	[]
+rows_gone_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_gone_off	rowItems	0	{}	[0]
+rows_gone_off	rowItems	1	{}	[1]
+rows_gone_off	rowItems	2	{"t":"grand"}	[0]
+rows_gone_off	colItems	0	{}	[]
+rows_gone_off	filters			''
+rows_gone_off	pages			[]
+rows_gone_off	again			'same'
+rows_gone_on	cell	A3	s	'Row Labels'
+rows_gone_on	cell	B3	s	'Sum of Qty'
+rows_gone_on	cell	A4	s	'East'
+rows_gone_on	cell	B4	n	54.0
+rows_gone_on	cell	A5	s	'North'
+rows_gone_on	cell	B5	n	38.0
+rows_gone_on	cell	A6	s	'Grand Total'
+rows_gone_on	cell	B6	n	92.0
+rows_gone_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+rows_gone_on	field	Item	{}	[]
+rows_gone_on	field	Price	{}	[]
+rows_gone_on	field	Qty	{}	[]
+rows_gone_on	field	Sales	{}	[]
+rows_gone_on	field	Unit Price	{}	[]
+rows_gone_on	field	QtyT	{}	[]
+rows_gone_on	field	QtyE	{}	[]
+rows_gone_on	field	Zero	{}	[]
+rows_gone_on	field	Flag	{}	[]
+rows_gone_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_gone_on	rowItems	0	{}	[0]
+rows_gone_on	rowItems	1	{}	[1]
+rows_gone_on	rowItems	2	{"t":"grand"}	[0]
+rows_gone_on	colItems	0	{}	[]
+rows_gone_on	filters			''
+rows_gone_on	pages			[]
+rows_gone_on	again			'same'
+rows_gone_new_off	cell	A3	s	'Row Labels'
+rows_gone_new_off	cell	B3	s	'Sum of Qty'
+rows_gone_new_off	cell	A4	s	'East'
+rows_gone_new_off	cell	B4	n	24.0
+rows_gone_new_off	cell	A5	s	'North'
+rows_gone_new_off	cell	B5	n	38.0
+rows_gone_new_off	cell	A6	s	'Grand Total'
+rows_gone_new_off	cell	B6	n	62.0
+rows_gone_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1', 'm': '1'}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_gone_new_off	field	Item	{}	[]
+rows_gone_new_off	field	Price	{}	[]
+rows_gone_new_off	field	Qty	{}	[]
+rows_gone_new_off	field	Sales	{}	[]
+rows_gone_new_off	field	Unit Price	{}	[]
+rows_gone_new_off	field	QtyT	{}	[]
+rows_gone_new_off	field	QtyE	{}	[]
+rows_gone_new_off	field	Zero	{}	[]
+rows_gone_new_off	field	Flag	{}	[]
+rows_gone_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_gone_new_off	rowItems	0	{}	[0]
+rows_gone_new_off	rowItems	1	{}	[1]
+rows_gone_new_off	rowItems	2	{"t":"grand"}	[0]
+rows_gone_new_off	colItems	0	{}	[]
+rows_gone_new_off	filters			''
+rows_gone_new_off	pages			[]
+rows_gone_new_off	again			'same'
+rows_gone_new_on	cell	A3	s	'Row Labels'
+rows_gone_new_on	cell	B3	s	'Sum of Qty'
+rows_gone_new_on	cell	A4	s	'East'
+rows_gone_new_on	cell	B4	n	24.0
+rows_gone_new_on	cell	A5	s	'North'
+rows_gone_new_on	cell	B5	n	38.0
+rows_gone_new_on	cell	A6	s	'South'
+rows_gone_new_on	cell	B6	n	30.0
+rows_gone_new_on	cell	A7	s	'Grand Total'
+rows_gone_new_on	cell	B7	n	92.0
+rows_gone_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1', 'm': '1'}), ('South', {}), (None, {'t': 'default'})]
+rows_gone_new_on	field	Item	{}	[]
+rows_gone_new_on	field	Price	{}	[]
+rows_gone_new_on	field	Qty	{}	[]
+rows_gone_new_on	field	Sales	{}	[]
+rows_gone_new_on	field	Unit Price	{}	[]
+rows_gone_new_on	field	QtyT	{}	[]
+rows_gone_new_on	field	QtyE	{}	[]
+rows_gone_new_on	field	Zero	{}	[]
+rows_gone_new_on	field	Flag	{}	[]
+rows_gone_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_gone_new_on	rowItems	0	{}	[0]
+rows_gone_new_on	rowItems	1	{}	[1]
+rows_gone_new_on	rowItems	2	{}	[3]
+rows_gone_new_on	rowItems	3	{"t":"grand"}	[0]
+rows_gone_new_on	colItems	0	{}	[]
+rows_gone_new_on	filters			''
+rows_gone_new_on	pages			[]
+rows_gone_new_on	again			'same'
+rows_back_off	cell	A3	s	'Row Labels'
+rows_back_off	cell	B3	s	'Sum of Qty'
+rows_back_off	cell	A4	s	'East'
+rows_back_off	cell	B4	n	24.0
+rows_back_off	cell	A5	s	'North'
+rows_back_off	cell	B5	n	23.0
+rows_back_off	cell	A6	s	'West'
+rows_back_off	cell	B6	n	30.0
+rows_back_off	cell	A7	s	'Grand Total'
+rows_back_off	cell	B7	n	77.0
+rows_back_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_back_off	field	Item	{}	[]
+rows_back_off	field	Price	{}	[]
+rows_back_off	field	Qty	{}	[]
+rows_back_off	field	Sales	{}	[]
+rows_back_off	field	Unit Price	{}	[]
+rows_back_off	field	QtyT	{}	[]
+rows_back_off	field	QtyE	{}	[]
+rows_back_off	field	Zero	{}	[]
+rows_back_off	field	Flag	{}	[]
+rows_back_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_back_off	rowItems	0	{}	[0]
+rows_back_off	rowItems	1	{}	[1]
+rows_back_off	rowItems	2	{}	[2]
+rows_back_off	rowItems	3	{"t":"grand"}	[0]
+rows_back_off	colItems	0	{}	[]
+rows_back_off	filters			''
+rows_back_off	pages			[]
+rows_back_off	again			'same'
+rows_back_on	cell	A3	s	'Row Labels'
+rows_back_on	cell	B3	s	'Sum of Qty'
+rows_back_on	cell	A4	s	'East'
+rows_back_on	cell	B4	n	24.0
+rows_back_on	cell	A5	s	'North'
+rows_back_on	cell	B5	n	23.0
+rows_back_on	cell	A6	s	'West'
+rows_back_on	cell	B6	n	30.0
+rows_back_on	cell	A7	s	'Grand Total'
+rows_back_on	cell	B7	n	77.0
+rows_back_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_back_on	field	Item	{}	[]
+rows_back_on	field	Price	{}	[]
+rows_back_on	field	Qty	{}	[]
+rows_back_on	field	Sales	{}	[]
+rows_back_on	field	Unit Price	{}	[]
+rows_back_on	field	QtyT	{}	[]
+rows_back_on	field	QtyE	{}	[]
+rows_back_on	field	Zero	{}	[]
+rows_back_on	field	Flag	{}	[]
+rows_back_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_back_on	rowItems	0	{}	[0]
+rows_back_on	rowItems	1	{}	[1]
+rows_back_on	rowItems	2	{}	[2]
+rows_back_on	rowItems	3	{"t":"grand"}	[0]
+rows_back_on	colItems	0	{}	[]
+rows_back_on	filters			''
+rows_back_on	pages			[]
+rows_back_on	again			'same'
+rows_back_new_off	cell	A3	s	'Row Labels'
+rows_back_new_off	cell	B3	s	'Sum of Qty'
+rows_back_new_off	cell	A4	s	'East'
+rows_back_new_off	cell	B4	n	24.0
+rows_back_new_off	cell	A5	s	'North'
+rows_back_new_off	cell	B5	n	23.0
+rows_back_new_off	cell	A6	s	'Grand Total'
+rows_back_new_off	cell	B6	n	47.0
+rows_back_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1'}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_back_new_off	field	Item	{}	[]
+rows_back_new_off	field	Price	{}	[]
+rows_back_new_off	field	Qty	{}	[]
+rows_back_new_off	field	Sales	{}	[]
+rows_back_new_off	field	Unit Price	{}	[]
+rows_back_new_off	field	QtyT	{}	[]
+rows_back_new_off	field	QtyE	{}	[]
+rows_back_new_off	field	Zero	{}	[]
+rows_back_new_off	field	Flag	{}	[]
+rows_back_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_back_new_off	rowItems	0	{}	[0]
+rows_back_new_off	rowItems	1	{}	[1]
+rows_back_new_off	rowItems	2	{"t":"grand"}	[0]
+rows_back_new_off	colItems	0	{}	[]
+rows_back_new_off	filters			''
+rows_back_new_off	pages			[]
+rows_back_new_off	again			'same'
+rows_back_new_on	cell	A3	s	'Row Labels'
+rows_back_new_on	cell	B3	s	'Sum of Qty'
+rows_back_new_on	cell	A4	s	'East'
+rows_back_new_on	cell	B4	n	24.0
+rows_back_new_on	cell	A5	s	'North'
+rows_back_new_on	cell	B5	n	23.0
+rows_back_new_on	cell	A6	s	'Grand Total'
+rows_back_new_on	cell	B6	n	47.0
+rows_back_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {'h': '1'}), ('South', {'h': '1'}), (None, {'t': 'default'})]
+rows_back_new_on	field	Item	{}	[]
+rows_back_new_on	field	Price	{}	[]
+rows_back_new_on	field	Qty	{}	[]
+rows_back_new_on	field	Sales	{}	[]
+rows_back_new_on	field	Unit Price	{}	[]
+rows_back_new_on	field	QtyT	{}	[]
+rows_back_new_on	field	QtyE	{}	[]
+rows_back_new_on	field	Zero	{}	[]
+rows_back_new_on	field	Flag	{}	[]
+rows_back_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_back_new_on	rowItems	0	{}	[0]
+rows_back_new_on	rowItems	1	{}	[1]
+rows_back_new_on	rowItems	2	{"t":"grand"}	[0]
+rows_back_new_on	colItems	0	{}	[]
+rows_back_new_on	filters			''
+rows_back_new_on	pages			[]
+rows_back_new_on	again			'same'
+rows_sorted_new_off	cell	A3	s	'Row Labels'
+rows_sorted_new_off	cell	B3	s	'Sum of Qty'
+rows_sorted_new_off	cell	A4	s	'East'
+rows_sorted_new_off	cell	B4	n	24.0
+rows_sorted_new_off	cell	A5	s	'North'
+rows_sorted_new_off	cell	B5	n	23.0
+rows_sorted_new_off	cell	A6	s	'Grand Total'
+rows_sorted_new_off	cell	B6	n	47.0
+rows_sorted_new_off	field	Region	{"axis":"axisRow","sortType":"ascending"}	[('Aland', {'h': '1'}), ('East', {}), ('North', {}), ('West', {'h': '1'}), (None, {'t': 'default'})]
+rows_sorted_new_off	field	Item	{}	[]
+rows_sorted_new_off	field	Price	{}	[]
+rows_sorted_new_off	field	Qty	{}	[]
+rows_sorted_new_off	field	Sales	{}	[]
+rows_sorted_new_off	field	Unit Price	{}	[]
+rows_sorted_new_off	field	QtyT	{}	[]
+rows_sorted_new_off	field	QtyE	{}	[]
+rows_sorted_new_off	field	Zero	{}	[]
+rows_sorted_new_off	field	Flag	{}	[]
+rows_sorted_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_sorted_new_off	rowItems	0	{}	[1]
+rows_sorted_new_off	rowItems	1	{}	[2]
+rows_sorted_new_off	rowItems	2	{"t":"grand"}	[0]
+rows_sorted_new_off	colItems	0	{}	[]
+rows_sorted_new_off	filters			''
+rows_sorted_new_off	pages			[]
+rows_sorted_new_off	again			'same'
+rows_sorted_new_on	cell	A3	s	'Row Labels'
+rows_sorted_new_on	cell	B3	s	'Sum of Qty'
+rows_sorted_new_on	cell	A4	s	'Aland'
+rows_sorted_new_on	cell	B4	n	15.0
+rows_sorted_new_on	cell	A5	s	'East'
+rows_sorted_new_on	cell	B5	n	24.0
+rows_sorted_new_on	cell	A6	s	'North'
+rows_sorted_new_on	cell	B6	n	23.0
+rows_sorted_new_on	cell	A7	s	'Grand Total'
+rows_sorted_new_on	cell	B7	n	62.0
+rows_sorted_new_on	field	Region	{"axis":"axisRow","sortType":"ascending"}	[('Aland', {}), ('East', {}), ('North', {}), ('West', {'h': '1'}), (None, {'t': 'default'})]
+rows_sorted_new_on	field	Item	{}	[]
+rows_sorted_new_on	field	Price	{}	[]
+rows_sorted_new_on	field	Qty	{}	[]
+rows_sorted_new_on	field	Sales	{}	[]
+rows_sorted_new_on	field	Unit Price	{}	[]
+rows_sorted_new_on	field	QtyT	{}	[]
+rows_sorted_new_on	field	QtyE	{}	[]
+rows_sorted_new_on	field	Zero	{}	[]
+rows_sorted_new_on	field	Flag	{}	[]
+rows_sorted_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+rows_sorted_new_on	rowItems	0	{}	[0]
+rows_sorted_new_on	rowItems	1	{}	[1]
+rows_sorted_new_on	rowItems	2	{}	[2]
+rows_sorted_new_on	rowItems	3	{"t":"grand"}	[0]
+rows_sorted_new_on	colItems	0	{}	[]
+rows_sorted_new_on	filters			''
+rows_sorted_new_on	pages			[]
+rows_sorted_new_on	again			'same'
+inner_new_off	cell	A3	s	'Row Labels'
+inner_new_off	cell	B3	s	'Sum of Qty'
+inner_new_off	cell	A4	s	'East'
+inner_new_off	cell	B4	n	12.0
+inner_new_off	cell	A5	s	'A'
+inner_new_off	cell	B5	n	12.0
+inner_new_off	cell	A6	s	'North'
+inner_new_off	cell	B6	n	18.0
+inner_new_off	cell	A7	s	'A'
+inner_new_off	cell	B7	n	18.0
+inner_new_off	cell	A8	s	'West'
+inner_new_off	cell	B8	n	16.0
+inner_new_off	cell	A9	s	'A'
+inner_new_off	cell	B9	n	16.0
+inner_new_off	cell	A10	s	'Grand Total'
+inner_new_off	cell	B10	n	46.0
+inner_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+inner_new_off	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {'h': '1'}), ('C', {'h': '1'}), (None, {'t': 'default'})]
+inner_new_off	field	Price	{}	[]
+inner_new_off	field	Qty	{}	[]
+inner_new_off	field	Sales	{}	[]
+inner_new_off	field	Unit Price	{}	[]
+inner_new_off	field	QtyT	{}	[]
+inner_new_off	field	QtyE	{}	[]
+inner_new_off	field	Zero	{}	[]
+inner_new_off	field	Flag	{}	[]
+inner_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+inner_new_off	rowItems	0	{}	[0]
+inner_new_off	rowItems	1	{"r":"1"}	[0]
+inner_new_off	rowItems	2	{}	[1]
+inner_new_off	rowItems	3	{"r":"1"}	[0]
+inner_new_off	rowItems	4	{}	[2]
+inner_new_off	rowItems	5	{"r":"1"}	[0]
+inner_new_off	rowItems	6	{"t":"grand"}	[0]
+inner_new_off	colItems	0	{}	[]
+inner_new_off	filters			''
+inner_new_off	pages			[]
+inner_new_off	again			'same'
+inner_new_on	cell	A3	s	'Row Labels'
+inner_new_on	cell	B3	s	'Sum of Qty'
+inner_new_on	cell	A4	s	'East'
+inner_new_on	cell	B4	n	16.0
+inner_new_on	cell	A5	s	'A'
+inner_new_on	cell	B5	n	12.0
+inner_new_on	cell	A6	s	'C'
+inner_new_on	cell	B6	n	4.0
+inner_new_on	cell	A7	s	'North'
+inner_new_on	cell	B7	n	18.0
+inner_new_on	cell	A8	s	'A'
+inner_new_on	cell	B8	n	18.0
+inner_new_on	cell	A9	s	'West'
+inner_new_on	cell	B9	n	16.0
+inner_new_on	cell	A10	s	'A'
+inner_new_on	cell	B10	n	16.0
+inner_new_on	cell	A11	s	'Grand Total'
+inner_new_on	cell	B11	n	50.0
+inner_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+inner_new_on	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {'h': '1'}), ('C', {}), (None, {'t': 'default'})]
+inner_new_on	field	Price	{}	[]
+inner_new_on	field	Qty	{}	[]
+inner_new_on	field	Sales	{}	[]
+inner_new_on	field	Unit Price	{}	[]
+inner_new_on	field	QtyT	{}	[]
+inner_new_on	field	QtyE	{}	[]
+inner_new_on	field	Zero	{}	[]
+inner_new_on	field	Flag	{}	[]
+inner_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+inner_new_on	rowItems	0	{}	[0]
+inner_new_on	rowItems	1	{"r":"1"}	[0]
+inner_new_on	rowItems	2	{"r":"1"}	[2]
+inner_new_on	rowItems	3	{}	[1]
+inner_new_on	rowItems	4	{"r":"1"}	[0]
+inner_new_on	rowItems	5	{}	[2]
+inner_new_on	rowItems	6	{"r":"1"}	[0]
+inner_new_on	rowItems	7	{"t":"grand"}	[0]
+inner_new_on	colItems	0	{}	[]
+inner_new_on	filters			''
+inner_new_on	pages			[]
+inner_new_on	again			'same'
+columns_new_off	cell	A3	s	'Sum of Qty'
+columns_new_off	cell	B3	s	'Column Labels'
+columns_new_off	cell	A4	s	'Row Labels'
+columns_new_off	cell	B4	s	'A'
+columns_new_off	cell	C4	s	'Grand Total'
+columns_new_off	cell	A5	s	'East'
+columns_new_off	cell	B5	n	12.0
+columns_new_off	cell	C5	n	12.0
+columns_new_off	cell	A6	s	'North'
+columns_new_off	cell	B6	n	18.0
+columns_new_off	cell	C6	n	18.0
+columns_new_off	cell	A7	s	'West'
+columns_new_off	cell	B7	n	16.0
+columns_new_off	cell	C7	n	16.0
+columns_new_off	cell	A8	s	'Grand Total'
+columns_new_off	cell	B8	n	46.0
+columns_new_off	cell	C8	n	46.0
+columns_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+columns_new_off	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {'h': '1'}), ('C', {'h': '1'}), (None, {'t': 'default'})]
+columns_new_off	field	Price	{}	[]
+columns_new_off	field	Qty	{}	[]
+columns_new_off	field	Sales	{}	[]
+columns_new_off	field	Unit Price	{}	[]
+columns_new_off	field	QtyT	{}	[]
+columns_new_off	field	QtyE	{}	[]
+columns_new_off	field	Zero	{}	[]
+columns_new_off	field	Flag	{}	[]
+columns_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+columns_new_off	rowItems	0	{}	[0]
+columns_new_off	rowItems	1	{}	[1]
+columns_new_off	rowItems	2	{}	[2]
+columns_new_off	rowItems	3	{"t":"grand"}	[0]
+columns_new_off	colItems	0	{}	[0]
+columns_new_off	colItems	1	{"t":"grand"}	[0]
+columns_new_off	filters			''
+columns_new_off	pages			[]
+columns_new_off	again			'same'
+columns_new_on	cell	A3	s	'Sum of Qty'
+columns_new_on	cell	B3	s	'Column Labels'
+columns_new_on	cell	A4	s	'Row Labels'
+columns_new_on	cell	B4	s	'A'
+columns_new_on	cell	C4	s	'C'
+columns_new_on	cell	D4	s	'Grand Total'
+columns_new_on	cell	A5	s	'East'
+columns_new_on	cell	B5	n	12.0
+columns_new_on	cell	C5	n	4.0
+columns_new_on	cell	D5	n	16.0
+columns_new_on	cell	A6	s	'North'
+columns_new_on	cell	B6	n	18.0
+columns_new_on	cell	D6	n	18.0
+columns_new_on	cell	A7	s	'West'
+columns_new_on	cell	B7	n	16.0
+columns_new_on	cell	D7	n	16.0
+columns_new_on	cell	A8	s	'Grand Total'
+columns_new_on	cell	B8	n	46.0
+columns_new_on	cell	C8	n	4.0
+columns_new_on	cell	D8	n	50.0
+columns_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+columns_new_on	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {'h': '1'}), ('C', {}), (None, {'t': 'default'})]
+columns_new_on	field	Price	{}	[]
+columns_new_on	field	Qty	{}	[]
+columns_new_on	field	Sales	{}	[]
+columns_new_on	field	Unit Price	{}	[]
+columns_new_on	field	QtyT	{}	[]
+columns_new_on	field	QtyE	{}	[]
+columns_new_on	field	Zero	{}	[]
+columns_new_on	field	Flag	{}	[]
+columns_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+columns_new_on	rowItems	0	{}	[0]
+columns_new_on	rowItems	1	{}	[1]
+columns_new_on	rowItems	2	{}	[2]
+columns_new_on	rowItems	3	{"t":"grand"}	[0]
+columns_new_on	colItems	0	{}	[0]
+columns_new_on	colItems	1	{}	[2]
+columns_new_on	colItems	2	{"t":"grand"}	[0]
+columns_new_on	filters			''
+columns_new_on	pages			[]
+columns_new_on	again			'same'
+columns_gone_off	cell	A3	s	'Sum of Qty'
+columns_gone_off	cell	B3	s	'Column Labels'
+columns_gone_off	cell	A4	s	'Row Labels'
+columns_gone_off	cell	B4	s	'A'
+columns_gone_off	cell	C4	s	'Grand Total'
+columns_gone_off	cell	A5	s	'East'
+columns_gone_off	cell	B5	n	24.0
+columns_gone_off	cell	C5	n	24.0
+columns_gone_off	cell	A6	s	'North'
+columns_gone_off	cell	B6	n	38.0
+columns_gone_off	cell	C6	n	38.0
+columns_gone_off	cell	A7	s	'West'
+columns_gone_off	cell	B7	n	30.0
+columns_gone_off	cell	C7	n	30.0
+columns_gone_off	cell	A8	s	'Grand Total'
+columns_gone_off	cell	B8	n	92.0
+columns_gone_off	cell	C8	n	92.0
+columns_gone_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+columns_gone_off	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+columns_gone_off	field	Price	{}	[]
+columns_gone_off	field	Qty	{}	[]
+columns_gone_off	field	Sales	{}	[]
+columns_gone_off	field	Unit Price	{}	[]
+columns_gone_off	field	QtyT	{}	[]
+columns_gone_off	field	QtyE	{}	[]
+columns_gone_off	field	Zero	{}	[]
+columns_gone_off	field	Flag	{}	[]
+columns_gone_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+columns_gone_off	rowItems	0	{}	[0]
+columns_gone_off	rowItems	1	{}	[1]
+columns_gone_off	rowItems	2	{}	[2]
+columns_gone_off	rowItems	3	{"t":"grand"}	[0]
+columns_gone_off	colItems	0	{}	[0]
+columns_gone_off	colItems	1	{"t":"grand"}	[0]
+columns_gone_off	filters			''
+columns_gone_off	pages			[]
+columns_gone_off	again			'same'
+columns_gone_on	cell	A3	s	'Sum of Qty'
+columns_gone_on	cell	B3	s	'Column Labels'
+columns_gone_on	cell	A4	s	'Row Labels'
+columns_gone_on	cell	B4	s	'A'
+columns_gone_on	cell	C4	s	'Grand Total'
+columns_gone_on	cell	A5	s	'East'
+columns_gone_on	cell	B5	n	24.0
+columns_gone_on	cell	C5	n	24.0
+columns_gone_on	cell	A6	s	'North'
+columns_gone_on	cell	B6	n	38.0
+columns_gone_on	cell	C6	n	38.0
+columns_gone_on	cell	A7	s	'West'
+columns_gone_on	cell	B7	n	30.0
+columns_gone_on	cell	C7	n	30.0
+columns_gone_on	cell	A8	s	'Grand Total'
+columns_gone_on	cell	B8	n	92.0
+columns_gone_on	cell	C8	n	92.0
+columns_gone_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+columns_gone_on	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+columns_gone_on	field	Price	{}	[]
+columns_gone_on	field	Qty	{}	[]
+columns_gone_on	field	Sales	{}	[]
+columns_gone_on	field	Unit Price	{}	[]
+columns_gone_on	field	QtyT	{}	[]
+columns_gone_on	field	QtyE	{}	[]
+columns_gone_on	field	Zero	{}	[]
+columns_gone_on	field	Flag	{}	[]
+columns_gone_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+columns_gone_on	rowItems	0	{}	[0]
+columns_gone_on	rowItems	1	{}	[1]
+columns_gone_on	rowItems	2	{}	[2]
+columns_gone_on	rowItems	3	{"t":"grand"}	[0]
+columns_gone_on	colItems	0	{}	[0]
+columns_gone_on	colItems	1	{"t":"grand"}	[0]
+columns_gone_on	filters			''
+columns_gone_on	pages			[]
+columns_gone_on	again			'same'
+filters_new_off	cell	A1	s	'Item'
+filters_new_off	cell	B1	s	'A'
+filters_new_off	cell	A3	s	'Row Labels'
+filters_new_off	cell	B3	s	'Sum of Qty'
+filters_new_off	cell	A4	s	'East'
+filters_new_off	cell	B4	n	12.0
+filters_new_off	cell	A5	s	'North'
+filters_new_off	cell	B5	n	18.0
+filters_new_off	cell	A6	s	'West'
+filters_new_off	cell	B6	n	16.0
+filters_new_off	cell	A7	s	'Grand Total'
+filters_new_off	cell	B7	n	46.0
+filters_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_new_off	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1'}), ('C', {'h': '1'}), (None, {'t': 'default'})]
+filters_new_off	field	Price	{}	[]
+filters_new_off	field	Qty	{}	[]
+filters_new_off	field	Sales	{}	[]
+filters_new_off	field	Unit Price	{}	[]
+filters_new_off	field	QtyT	{}	[]
+filters_new_off	field	QtyE	{}	[]
+filters_new_off	field	Zero	{}	[]
+filters_new_off	field	Flag	{}	[]
+filters_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_new_off	rowItems	0	{}	[0]
+filters_new_off	rowItems	1	{}	[1]
+filters_new_off	rowItems	2	{}	[2]
+filters_new_off	rowItems	3	{"t":"grand"}	[0]
+filters_new_off	colItems	0	{}	[]
+filters_new_off	filters			''
+filters_new_off	pages			['<pageField fld="1" hier="-1"/>']
+filters_new_off	again			'same'
+filters_new_on	cell	A1	s	'Item'
+filters_new_on	cell	B1	s	'(Multiple Items)'
+filters_new_on	cell	A3	s	'Row Labels'
+filters_new_on	cell	B3	s	'Sum of Qty'
+filters_new_on	cell	A4	s	'East'
+filters_new_on	cell	B4	n	16.0
+filters_new_on	cell	A5	s	'North'
+filters_new_on	cell	B5	n	18.0
+filters_new_on	cell	A6	s	'West'
+filters_new_on	cell	B6	n	16.0
+filters_new_on	cell	A7	s	'Grand Total'
+filters_new_on	cell	B7	n	50.0
+filters_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_new_on	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1'}), ('C', {}), (None, {'t': 'default'})]
+filters_new_on	field	Price	{}	[]
+filters_new_on	field	Qty	{}	[]
+filters_new_on	field	Sales	{}	[]
+filters_new_on	field	Unit Price	{}	[]
+filters_new_on	field	QtyT	{}	[]
+filters_new_on	field	QtyE	{}	[]
+filters_new_on	field	Zero	{}	[]
+filters_new_on	field	Flag	{}	[]
+filters_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_new_on	rowItems	0	{}	[0]
+filters_new_on	rowItems	1	{}	[1]
+filters_new_on	rowItems	2	{}	[2]
+filters_new_on	rowItems	3	{"t":"grand"}	[0]
+filters_new_on	colItems	0	{}	[]
+filters_new_on	filters			''
+filters_new_on	pages			['<pageField fld="1" hier="-1"/>']
+filters_new_on	again			'same'
+filters_gone_off	cell	A1	s	'Item'
+filters_gone_off	cell	B1	s	'A'
+filters_gone_off	cell	A3	s	'Row Labels'
+filters_gone_off	cell	B3	s	'Sum of Qty'
+filters_gone_off	cell	A4	s	'East'
+filters_gone_off	cell	B4	n	24.0
+filters_gone_off	cell	A5	s	'North'
+filters_gone_off	cell	B5	n	38.0
+filters_gone_off	cell	A6	s	'West'
+filters_gone_off	cell	B6	n	30.0
+filters_gone_off	cell	A7	s	'Grand Total'
+filters_gone_off	cell	B7	n	92.0
+filters_gone_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_gone_off	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+filters_gone_off	field	Price	{}	[]
+filters_gone_off	field	Qty	{}	[]
+filters_gone_off	field	Sales	{}	[]
+filters_gone_off	field	Unit Price	{}	[]
+filters_gone_off	field	QtyT	{}	[]
+filters_gone_off	field	QtyE	{}	[]
+filters_gone_off	field	Zero	{}	[]
+filters_gone_off	field	Flag	{}	[]
+filters_gone_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_gone_off	rowItems	0	{}	[0]
+filters_gone_off	rowItems	1	{}	[1]
+filters_gone_off	rowItems	2	{}	[2]
+filters_gone_off	rowItems	3	{"t":"grand"}	[0]
+filters_gone_off	colItems	0	{}	[]
+filters_gone_off	filters			''
+filters_gone_off	pages			['<pageField fld="1" hier="-1"/>']
+filters_gone_off	again			'same'
+filters_gone_on	cell	A1	s	'Item'
+filters_gone_on	cell	B1	s	'A'
+filters_gone_on	cell	A3	s	'Row Labels'
+filters_gone_on	cell	B3	s	'Sum of Qty'
+filters_gone_on	cell	A4	s	'East'
+filters_gone_on	cell	B4	n	24.0
+filters_gone_on	cell	A5	s	'North'
+filters_gone_on	cell	B5	n	38.0
+filters_gone_on	cell	A6	s	'West'
+filters_gone_on	cell	B6	n	30.0
+filters_gone_on	cell	A7	s	'Grand Total'
+filters_gone_on	cell	B7	n	92.0
+filters_gone_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_gone_on	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), (None, {'t': 'default'})]
+filters_gone_on	field	Price	{}	[]
+filters_gone_on	field	Qty	{}	[]
+filters_gone_on	field	Sales	{}	[]
+filters_gone_on	field	Unit Price	{}	[]
+filters_gone_on	field	QtyT	{}	[]
+filters_gone_on	field	QtyE	{}	[]
+filters_gone_on	field	Zero	{}	[]
+filters_gone_on	field	Flag	{}	[]
+filters_gone_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_gone_on	rowItems	0	{}	[0]
+filters_gone_on	rowItems	1	{}	[1]
+filters_gone_on	rowItems	2	{}	[2]
+filters_gone_on	rowItems	3	{"t":"grand"}	[0]
+filters_gone_on	colItems	0	{}	[]
+filters_gone_on	filters			''
+filters_gone_on	pages			['<pageField fld="1" hier="-1"/>']
+filters_gone_on	again			'same'
+filters_gone_new_off	cell	A1	s	'Item'
+filters_gone_new_off	cell	B1	s	'A'
+filters_gone_new_off	cell	A3	s	'Row Labels'
+filters_gone_new_off	cell	B3	s	'Sum of Qty'
+filters_gone_new_off	cell	A4	s	'East'
+filters_gone_new_off	cell	B4	n	16.0
+filters_gone_new_off	cell	A5	s	'North'
+filters_gone_new_off	cell	B5	n	18.0
+filters_gone_new_off	cell	A6	s	'West'
+filters_gone_new_off	cell	B6	n	16.0
+filters_gone_new_off	cell	A7	s	'Grand Total'
+filters_gone_new_off	cell	B7	n	50.0
+filters_gone_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_gone_new_off	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), ('C', {'h': '1'}), (None, {'t': 'default'})]
+filters_gone_new_off	field	Price	{}	[]
+filters_gone_new_off	field	Qty	{}	[]
+filters_gone_new_off	field	Sales	{}	[]
+filters_gone_new_off	field	Unit Price	{}	[]
+filters_gone_new_off	field	QtyT	{}	[]
+filters_gone_new_off	field	QtyE	{}	[]
+filters_gone_new_off	field	Zero	{}	[]
+filters_gone_new_off	field	Flag	{}	[]
+filters_gone_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_gone_new_off	rowItems	0	{}	[0]
+filters_gone_new_off	rowItems	1	{}	[1]
+filters_gone_new_off	rowItems	2	{}	[2]
+filters_gone_new_off	rowItems	3	{"t":"grand"}	[0]
+filters_gone_new_off	colItems	0	{}	[]
+filters_gone_new_off	filters			''
+filters_gone_new_off	pages			['<pageField fld="1" hier="-1"/>']
+filters_gone_new_off	again			'same'
+filters_gone_new_on	cell	A1	s	'Item'
+filters_gone_new_on	cell	B1	s	'(All)'
+filters_gone_new_on	cell	A3	s	'Row Labels'
+filters_gone_new_on	cell	B3	s	'Sum of Qty'
+filters_gone_new_on	cell	A4	s	'East'
+filters_gone_new_on	cell	B4	n	24.0
+filters_gone_new_on	cell	A5	s	'North'
+filters_gone_new_on	cell	B5	n	38.0
+filters_gone_new_on	cell	A6	s	'West'
+filters_gone_new_on	cell	B6	n	30.0
+filters_gone_new_on	cell	A7	s	'Grand Total'
+filters_gone_new_on	cell	B7	n	92.0
+filters_gone_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+filters_gone_new_on	field	Item	{"axis":"axisPage"}	[('A', {}), ('B', {'h': '1', 'm': '1'}), ('C', {}), (None, {'t': 'default'})]
+filters_gone_new_on	field	Price	{}	[]
+filters_gone_new_on	field	Qty	{}	[]
+filters_gone_new_on	field	Sales	{}	[]
+filters_gone_new_on	field	Unit Price	{}	[]
+filters_gone_new_on	field	QtyT	{}	[]
+filters_gone_new_on	field	QtyE	{}	[]
+filters_gone_new_on	field	Zero	{}	[]
+filters_gone_new_on	field	Flag	{}	[]
+filters_gone_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+filters_gone_new_on	rowItems	0	{}	[0]
+filters_gone_new_on	rowItems	1	{}	[1]
+filters_gone_new_on	rowItems	2	{}	[2]
+filters_gone_new_on	rowItems	3	{"t":"grand"}	[0]
+filters_gone_new_on	colItems	0	{}	[]
+filters_gone_new_on	filters			''
+filters_gone_new_on	pages			['<pageField fld="1" hier="-1"/>']
+filters_gone_new_on	again			'same'
+dates_new_off	cell	A1	s	'Key'
+dates_new_off	cell	B1	s	'(Multiple Items)'
+dates_new_off	cell	A3	s	'Row Labels'
+dates_new_off	cell	B3	s	'Sum of Qty'
+dates_new_off	cell	A4	s	'A'
+dates_new_off	cell	B4	n	42244.0
+dates_new_off	cell	A5	s	'B'
+dates_new_off	cell	B5	n	23050.0
+dates_new_off	cell	A6	s	'Grand Total'
+dates_new_off	cell	B6	n	65294.0
+dates_new_off	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {'h': '1'}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {'h': '1'}), (None, {'t': 'default'})]
+dates_new_off	field	Region	{}	[]
+dates_new_off	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dates_new_off	field	Qty	{}	[]
+dates_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+dates_new_off	rowItems	0	{}	[0]
+dates_new_off	rowItems	1	{}	[1]
+dates_new_off	rowItems	2	{"t":"grand"}	[0]
+dates_new_off	colItems	0	{}	[]
+dates_new_off	filters			''
+dates_new_off	pages			['<pageField fld="0" hier="-1"/>']
+dates_new_off	again			'same'
+dates_new_on	cell	A1	s	'Key'
+dates_new_on	cell	B1	s	'(Multiple Items)'
+dates_new_on	cell	A3	s	'Row Labels'
+dates_new_on	cell	B3	s	'Sum of Qty'
+dates_new_on	cell	A4	s	'A'
+dates_new_on	cell	B4	n	42245.0
+dates_new_on	cell	A5	s	'B'
+dates_new_on	cell	B5	n	23050.0
+dates_new_on	cell	A6	s	'Grand Total'
+dates_new_on	cell	B6	n	65295.0
+dates_new_on	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {'h': '1'}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {}), (None, {'t': 'default'})]
+dates_new_on	field	Region	{}	[]
+dates_new_on	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dates_new_on	field	Qty	{}	[]
+dates_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+dates_new_on	rowItems	0	{}	[0]
+dates_new_on	rowItems	1	{}	[1]
+dates_new_on	rowItems	2	{"t":"grand"}	[0]
+dates_new_on	colItems	0	{}	[]
+dates_new_on	filters			''
+dates_new_on	pages			['<pageField fld="0" hier="-1"/>']
+dates_new_on	again			'same'
+dates_gone_new_off	cell	A1	s	'Key'
+dates_gone_new_off	cell	B1	s	'(All)'
+dates_gone_new_off	cell	A3	s	'Row Labels'
+dates_gone_new_off	cell	B3	s	'Sum of Qty'
+dates_gone_new_off	cell	A4	s	'A'
+dates_gone_new_off	cell	B4	n	42405.0
+dates_gone_new_off	cell	A5	s	'B'
+dates_gone_new_off	cell	B5	n	23130.0
+dates_gone_new_off	cell	A6	s	'Grand Total'
+dates_gone_new_off	cell	B6	n	65535.0
+dates_gone_new_off	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {}), (None, {'t': 'default'})]
+dates_gone_new_off	field	Region	{}	[]
+dates_gone_new_off	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dates_gone_new_off	field	Qty	{}	[]
+dates_gone_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+dates_gone_new_off	rowItems	0	{}	[0]
+dates_gone_new_off	rowItems	1	{}	[1]
+dates_gone_new_off	rowItems	2	{"t":"grand"}	[0]
+dates_gone_new_off	colItems	0	{}	[]
+dates_gone_new_off	filters			''
+dates_gone_new_off	pages			['<pageField fld="0" hier="-1"/>']
+dates_gone_new_off	again			'same'
+dates_gone_new_on	cell	A1	s	'Key'
+dates_gone_new_on	cell	B1	s	'(All)'
+dates_gone_new_on	cell	A3	s	'Row Labels'
+dates_gone_new_on	cell	B3	s	'Sum of Qty'
+dates_gone_new_on	cell	A4	s	'A'
+dates_gone_new_on	cell	B4	n	42405.0
+dates_gone_new_on	cell	A5	s	'B'
+dates_gone_new_on	cell	B5	n	23130.0
+dates_gone_new_on	cell	A6	s	'Grand Total'
+dates_gone_new_on	cell	B6	n	65535.0
+dates_gone_new_on	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {}), (None, {'t': 'default'})]
+dates_gone_new_on	field	Region	{}	[]
+dates_gone_new_on	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dates_gone_new_on	field	Qty	{}	[]
+dates_gone_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+dates_gone_new_on	rowItems	0	{}	[0]
+dates_gone_new_on	rowItems	1	{}	[1]
+dates_gone_new_on	rowItems	2	{"t":"grand"}	[0]
+dates_gone_new_on	colItems	0	{}	[]
+dates_gone_new_on	filters			''
+dates_gone_new_on	pages			['<pageField fld="0" hier="-1"/>']
+dates_gone_new_on	again			'same'
+ranges_new_off	cell	A3	s	'Row Labels'
+ranges_new_off	cell	B3	s	'Sum of Amount'
+ranges_new_off	cell	A4	s	'0-10'
+ranges_new_off	cell	B4	n	1049602.0
+ranges_new_off	cell	A5	s	'10-20'
+ranges_new_off	cell	B5	n	18432.0
+ranges_new_off	cell	A6	s	'20-30'
+ranges_new_off	cell	B6	n	36876.0
+ranges_new_off	cell	A7	s	'30-40'
+ranges_new_off	cell	B7	n	2170880.0
+ranges_new_off	cell	A8	s	'40-50'
+ranges_new_off	cell	B8	n	131088.0
+ranges_new_off	cell	A9	s	'50-60'
+ranges_new_off	cell	B9	n	524320.0
+ranges_new_off	cell	A10	s	'60-70'
+ranges_new_off	cell	B10	n	4194496.0
+ranges_new_off	cell	A11	s	'70-80'
+ranges_new_off	cell	B11	n	262400.0
+ranges_new_off	cell	A12	s	'90-100'
+ranges_new_off	cell	B12	n	8388608.0
+ranges_new_off	cell	A13	s	'100-110'
+ranges_new_off	cell	B13	n	513.0
+ranges_new_off	cell	A14	s	'Grand Total'
+ranges_new_off	cell	B14	n	16777215.0
+ranges_new_off	field	Date	{}	[]
+ranges_new_off	field	Short	{}	[]
+ranges_new_off	field	Num	{"axis":"axisRow"}	[('<0', {}), ('0-10', {}), ('10-20', {}), ('20-30', {}), ('30-40', {}), ('40-50', {}), ('50-60', {}), ('60-70', {}), ('70-80', {}), ('80-90', {}), ('90-100', {}), ('100-110', {}), ('>110', {}), (None, {'t': 'default'})]
+ranges_new_off	field	Amount	{}	[]
+ranges_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+ranges_new_off	rowItems	0	{}	[1]
+ranges_new_off	rowItems	1	{}	[2]
+ranges_new_off	rowItems	2	{}	[3]
+ranges_new_off	rowItems	3	{}	[4]
+ranges_new_off	rowItems	4	{}	[5]
+ranges_new_off	rowItems	5	{}	[6]
+ranges_new_off	rowItems	6	{}	[7]
+ranges_new_off	rowItems	7	{}	[8]
+ranges_new_off	rowItems	8	{}	[10]
+ranges_new_off	rowItems	9	{}	[11]
+ranges_new_off	rowItems	10	{"t":"grand"}	[0]
+ranges_new_off	colItems	0	{}	[]
+ranges_new_off	filters			''
+ranges_new_off	pages			[]
+ranges_new_off	again			'same'
+ranges_new_on	cell	A3	s	'Row Labels'
+ranges_new_on	cell	B3	s	'Sum of Amount'
+ranges_new_on	cell	A4	s	'0-10'
+ranges_new_on	cell	B4	n	1049602.0
+ranges_new_on	cell	A5	s	'10-20'
+ranges_new_on	cell	B5	n	18432.0
+ranges_new_on	cell	A6	s	'20-30'
+ranges_new_on	cell	B6	n	36876.0
+ranges_new_on	cell	A7	s	'30-40'
+ranges_new_on	cell	B7	n	2170880.0
+ranges_new_on	cell	A8	s	'40-50'
+ranges_new_on	cell	B8	n	131088.0
+ranges_new_on	cell	A9	s	'50-60'
+ranges_new_on	cell	B9	n	524320.0
+ranges_new_on	cell	A10	s	'60-70'
+ranges_new_on	cell	B10	n	4194496.0
+ranges_new_on	cell	A11	s	'70-80'
+ranges_new_on	cell	B11	n	262400.0
+ranges_new_on	cell	A12	s	'90-100'
+ranges_new_on	cell	B12	n	8388608.0
+ranges_new_on	cell	A13	s	'100-110'
+ranges_new_on	cell	B13	n	513.0
+ranges_new_on	cell	A14	s	'Grand Total'
+ranges_new_on	cell	B14	n	16777215.0
+ranges_new_on	field	Date	{}	[]
+ranges_new_on	field	Short	{}	[]
+ranges_new_on	field	Num	{"axis":"axisRow"}	[('<0', {}), ('0-10', {}), ('10-20', {}), ('20-30', {}), ('30-40', {}), ('40-50', {}), ('50-60', {}), ('60-70', {}), ('70-80', {}), ('80-90', {}), ('90-100', {}), ('100-110', {}), ('>110', {}), (None, {'t': 'default'})]
+ranges_new_on	field	Amount	{}	[]
+ranges_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+ranges_new_on	rowItems	0	{}	[1]
+ranges_new_on	rowItems	1	{}	[2]
+ranges_new_on	rowItems	2	{}	[3]
+ranges_new_on	rowItems	3	{}	[4]
+ranges_new_on	rowItems	4	{}	[5]
+ranges_new_on	rowItems	5	{}	[6]
+ranges_new_on	rowItems	6	{}	[7]
+ranges_new_on	rowItems	7	{}	[8]
+ranges_new_on	rowItems	8	{}	[10]
+ranges_new_on	rowItems	9	{}	[11]
+ranges_new_on	rowItems	10	{"t":"grand"}	[0]
+ranges_new_on	colItems	0	{}	[]
+ranges_new_on	filters			''
+ranges_new_on	pages			[]
+ranges_new_on	again			'same'
+years_new_off	cell	A3	s	'Row Labels'
+years_new_off	cell	B3	s	'Sum of Amount'
+years_new_off	cell	A4	s	'2024'
+years_new_off	cell	B4	n	261888.0
+years_new_off	cell	A5	s	'2025'
+years_new_off	cell	B5	n	16515072.0
+years_new_off	cell	A6	s	'Grand Total'
+years_new_off	cell	B6	n	16776960.0
+years_new_off	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2026-05-05T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+years_new_off	field	Short	{}	[]
+years_new_off	field	Num	{}	[]
+years_new_off	field	Amount	{}	[]
+years_new_off	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'h': '1'}), ('2024', {}), ('2025', {}), ('<1/1/2023', {'h': '1'}), ('2026', {'h': '1'}), ('>5/6/2026', {'h': '1'}), (None, {'t': 'default'})]
+years_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+years_new_off	rowItems	0	{}	[1]
+years_new_off	rowItems	1	{}	[2]
+years_new_off	rowItems	2	{"t":"grand"}	[0]
+years_new_off	colItems	0	{}	[]
+years_new_off	filters			''
+years_new_off	pages			[]
+years_new_off	again			'same'
+years_new_on	cell	A3	s	'Row Labels'
+years_new_on	cell	B3	s	'Sum of Amount'
+years_new_on	cell	A4	s	'2024'
+years_new_on	cell	B4	n	261888.0
+years_new_on	cell	A5	s	'2025'
+years_new_on	cell	B5	n	16515072.0
+years_new_on	cell	A6	s	'2026'
+years_new_on	cell	B6	n	8.0
+years_new_on	cell	A7	s	'Grand Total'
+years_new_on	cell	B7	n	16776968.0
+years_new_on	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2026-05-05T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+years_new_on	field	Short	{}	[]
+years_new_on	field	Num	{}	[]
+years_new_on	field	Amount	{}	[]
+years_new_on	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'h': '1'}), ('2024', {}), ('2025', {}), ('<1/1/2023', {}), ('2026', {}), ('>5/6/2026', {}), (None, {'t': 'default'})]
+years_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+years_new_on	rowItems	0	{}	[1]
+years_new_on	rowItems	1	{}	[2]
+years_new_on	rowItems	2	{}	[4]
+years_new_on	rowItems	3	{"t":"grand"}	[0]
+years_new_on	colItems	0	{}	[]
+years_new_on	filters			''
+years_new_on	pages			[]
+years_new_on	again			'same'
+hand_new_off	cell	A3	s	'Row Labels'
+hand_new_off	cell	B3	s	'Sum of Amount'
+hand_new_off	cell	A4	s	'apple'
+hand_new_off	cell	B4	n	128.0
+hand_new_off	cell	A5	s	'APPLE'
+hand_new_off	cell	B5	n	128.0
+hand_new_off	cell	A6	s	'Banana'
+hand_new_off	cell	B6	n	514.0
+hand_new_off	cell	A7	s	'Banana'
+hand_new_off	cell	B7	n	514.0
+hand_new_off	cell	A8	s	'Group1'
+hand_new_off	cell	B8	n	1308.0
+hand_new_off	cell	A9	s	'cherry'
+hand_new_off	cell	B9	n	260.0
+hand_new_off	cell	A10	s	'date'
+hand_new_off	cell	B10	n	1032.0
+hand_new_off	cell	A11	s	'Elder'
+hand_new_off	cell	B11	n	16.0
+hand_new_off	cell	A12	s	'(blank)'
+hand_new_off	cell	B12	n	64.0
+hand_new_off	cell	A13	s	'(blank)'
+hand_new_off	cell	B13	n	64.0
+hand_new_off	cell	A14	s	'Grand Total'
+hand_new_off	cell	B14	n	2014.0
+hand_new_off	field	Item	{"axis":"axisRow"}	[('APPLE', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_new_off	field	Num	{}	[]
+hand_new_off	field	Region	{}	[]
+hand_new_off	field	Amount	{}	[]
+hand_new_off	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {'h': '1'}), (None, {}), ('kiwi', {'h': '1'}), (None, {'t': 'default'})]
+hand_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+hand_new_off	rowItems	0	{}	[0]
+hand_new_off	rowItems	1	{"r":"1"}	[0]
+hand_new_off	rowItems	2	{}	[1]
+hand_new_off	rowItems	3	{"r":"1"}	[1]
+hand_new_off	rowItems	4	{}	[2]
+hand_new_off	rowItems	5	{"r":"1"}	[2]
+hand_new_off	rowItems	6	{"r":"1"}	[3]
+hand_new_off	rowItems	7	{"r":"1"}	[4]
+hand_new_off	rowItems	8	{}	[4]
+hand_new_off	rowItems	9	{"r":"1"}	[6]
+hand_new_off	rowItems	10	{"t":"grand"}	[0]
+hand_new_off	colItems	0	{}	[]
+hand_new_off	filters			''
+hand_new_off	pages			[]
+hand_new_off	again			'same'
+hand_new_on	cell	A3	s	'Row Labels'
+hand_new_on	cell	B3	s	'Sum of Amount'
+hand_new_on	cell	A4	s	'apple'
+hand_new_on	cell	B4	n	128.0
+hand_new_on	cell	A5	s	'APPLE'
+hand_new_on	cell	B5	n	128.0
+hand_new_on	cell	A6	s	'Banana'
+hand_new_on	cell	B6	n	514.0
+hand_new_on	cell	A7	s	'Banana'
+hand_new_on	cell	B7	n	514.0
+hand_new_on	cell	A8	s	'Group1'
+hand_new_on	cell	B8	n	1308.0
+hand_new_on	cell	A9	s	'cherry'
+hand_new_on	cell	B9	n	260.0
+hand_new_on	cell	A10	s	'date'
+hand_new_on	cell	B10	n	1032.0
+hand_new_on	cell	A11	s	'Elder'
+hand_new_on	cell	B11	n	16.0
+hand_new_on	cell	A12	s	'(blank)'
+hand_new_on	cell	B12	n	64.0
+hand_new_on	cell	A13	s	'(blank)'
+hand_new_on	cell	B13	n	64.0
+hand_new_on	cell	A14	s	'kiwi'
+hand_new_on	cell	B14	n	1.0
+hand_new_on	cell	A15	s	'kiwi'
+hand_new_on	cell	B15	n	1.0
+hand_new_on	cell	A16	s	'Grand Total'
+hand_new_on	cell	B16	n	2015.0
+hand_new_on	field	Item	{"axis":"axisRow"}	[('APPLE', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_new_on	field	Num	{}	[]
+hand_new_on	field	Region	{}	[]
+hand_new_on	field	Amount	{}	[]
+hand_new_on	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {'h': '1'}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+hand_new_on	rowItems	0	{}	[0]
+hand_new_on	rowItems	1	{"r":"1"}	[0]
+hand_new_on	rowItems	2	{}	[1]
+hand_new_on	rowItems	3	{"r":"1"}	[1]
+hand_new_on	rowItems	4	{}	[2]
+hand_new_on	rowItems	5	{"r":"1"}	[2]
+hand_new_on	rowItems	6	{"r":"1"}	[3]
+hand_new_on	rowItems	7	{"r":"1"}	[4]
+hand_new_on	rowItems	8	{}	[4]
+hand_new_on	rowItems	9	{"r":"1"}	[6]
+hand_new_on	rowItems	10	{}	[5]
+hand_new_on	rowItems	11	{"r":"1"}	[7]
+hand_new_on	rowItems	12	{"t":"grand"}	[0]
+hand_new_on	colItems	0	{}	[]
+hand_new_on	filters			''
+hand_new_on	pages			[]
+hand_new_on	again			'same'
+hand_base_new_off	cell	A3	s	'Row Labels'
+hand_base_new_off	cell	B3	s	'Sum of Amount'
+hand_base_new_off	cell	A4	s	'apple'
+hand_base_new_off	cell	B4	n	128.0
+hand_base_new_off	cell	A5	s	'APPLE'
+hand_base_new_off	cell	B5	n	128.0
+hand_base_new_off	cell	A6	s	'Group1'
+hand_base_new_off	cell	B6	n	1308.0
+hand_base_new_off	cell	A7	s	'cherry'
+hand_base_new_off	cell	B7	n	260.0
+hand_base_new_off	cell	A8	s	'date'
+hand_base_new_off	cell	B8	n	1032.0
+hand_base_new_off	cell	A9	s	'Elder'
+hand_base_new_off	cell	B9	n	16.0
+hand_base_new_off	cell	A10	s	'fig'
+hand_base_new_off	cell	B10	n	2080.0
+hand_base_new_off	cell	A11	s	'fig'
+hand_base_new_off	cell	B11	n	2080.0
+hand_base_new_off	cell	A12	s	'(blank)'
+hand_base_new_off	cell	B12	n	64.0
+hand_base_new_off	cell	A13	s	'(blank)'
+hand_base_new_off	cell	B13	n	64.0
+hand_base_new_off	cell	A14	s	'Grand Total'
+hand_base_new_off	cell	B14	n	3580.0
+hand_base_new_off	field	Item	{"axis":"axisRow"}	[('APPLE', {}), ('Banana', {'h': '1'}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), ('kiwi', {'h': '1'}), (None, {'t': 'default'})]
+hand_base_new_off	field	Num	{}	[]
+hand_base_new_off	field	Region	{}	[]
+hand_base_new_off	field	Amount	{}	[]
+hand_base_new_off	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_base_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+hand_base_new_off	rowItems	0	{}	[0]
+hand_base_new_off	rowItems	1	{"r":"1"}	[0]
+hand_base_new_off	rowItems	2	{}	[2]
+hand_base_new_off	rowItems	3	{"r":"1"}	[2]
+hand_base_new_off	rowItems	4	{"r":"1"}	[3]
+hand_base_new_off	rowItems	5	{"r":"1"}	[4]
+hand_base_new_off	rowItems	6	{}	[3]
+hand_base_new_off	rowItems	7	{"r":"1"}	[5]
+hand_base_new_off	rowItems	8	{}	[4]
+hand_base_new_off	rowItems	9	{"r":"1"}	[6]
+hand_base_new_off	rowItems	10	{"t":"grand"}	[0]
+hand_base_new_off	colItems	0	{}	[]
+hand_base_new_off	filters			''
+hand_base_new_off	pages			[]
+hand_base_new_off	again			'same'
+hand_base_new_on	cell	A3	s	'Row Labels'
+hand_base_new_on	cell	B3	s	'Sum of Amount'
+hand_base_new_on	cell	A4	s	'apple'
+hand_base_new_on	cell	B4	n	128.0
+hand_base_new_on	cell	A5	s	'APPLE'
+hand_base_new_on	cell	B5	n	128.0
+hand_base_new_on	cell	A6	s	'Group1'
+hand_base_new_on	cell	B6	n	1308.0
+hand_base_new_on	cell	A7	s	'cherry'
+hand_base_new_on	cell	B7	n	260.0
+hand_base_new_on	cell	A8	s	'date'
+hand_base_new_on	cell	B8	n	1032.0
+hand_base_new_on	cell	A9	s	'Elder'
+hand_base_new_on	cell	B9	n	16.0
+hand_base_new_on	cell	A10	s	'fig'
+hand_base_new_on	cell	B10	n	2080.0
+hand_base_new_on	cell	A11	s	'fig'
+hand_base_new_on	cell	B11	n	2080.0
+hand_base_new_on	cell	A12	s	'(blank)'
+hand_base_new_on	cell	B12	n	64.0
+hand_base_new_on	cell	A13	s	'(blank)'
+hand_base_new_on	cell	B13	n	64.0
+hand_base_new_on	cell	A14	s	'kiwi'
+hand_base_new_on	cell	B14	n	1.0
+hand_base_new_on	cell	A15	s	'kiwi'
+hand_base_new_on	cell	B15	n	1.0
+hand_base_new_on	cell	A16	s	'Grand Total'
+hand_base_new_on	cell	B16	n	3581.0
+hand_base_new_on	field	Item	{"axis":"axisRow"}	[('APPLE', {}), ('Banana', {'h': '1'}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_base_new_on	field	Num	{}	[]
+hand_base_new_on	field	Region	{}	[]
+hand_base_new_on	field	Amount	{}	[]
+hand_base_new_on	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), ('kiwi', {}), (None, {'t': 'default'})]
+hand_base_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+hand_base_new_on	rowItems	0	{}	[0]
+hand_base_new_on	rowItems	1	{"r":"1"}	[0]
+hand_base_new_on	rowItems	2	{}	[2]
+hand_base_new_on	rowItems	3	{"r":"1"}	[2]
+hand_base_new_on	rowItems	4	{"r":"1"}	[3]
+hand_base_new_on	rowItems	5	{"r":"1"}	[4]
+hand_base_new_on	rowItems	6	{}	[3]
+hand_base_new_on	rowItems	7	{"r":"1"}	[5]
+hand_base_new_on	rowItems	8	{}	[4]
+hand_base_new_on	rowItems	9	{"r":"1"}	[6]
+hand_base_new_on	rowItems	10	{}	[5]
+hand_base_new_on	rowItems	11	{"r":"1"}	[7]
+hand_base_new_on	rowItems	12	{"t":"grand"}	[0]
+hand_base_new_on	colItems	0	{}	[]
+hand_base_new_on	filters			''
+hand_base_new_on	pages			[]
+hand_base_new_on	again			'same'
+slicer_new_off	cell	A3	s	'Row Labels'
+slicer_new_off	cell	B3	s	'Sum of Amount'
+slicer_new_off	cell	A4	s	'East'
+slicer_new_off	cell	B4	n	48.0
+slicer_new_off	cell	A5	s	'West'
+slicer_new_off	cell	B5	n	32.0
+slicer_new_off	cell	A6	s	'Grand Total'
+slicer_new_off	cell	B6	n	80.0
+slicer_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1'}), ('South', {'h': '1'}), ('West', {}), ('Alpha', {'h': '1'}), (None, {'t': 'default'})]
+slicer_new_off	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_new_off	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_new_off	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_new_off	field	Amount	{}	[]
+slicer_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_new_off	rowItems	0	{}	[0]
+slicer_new_off	rowItems	1	{}	[3]
+slicer_new_off	rowItems	2	{"t":"grand"}	[0]
+slicer_new_off	colItems	0	{}	[]
+slicer_new_off	filters			''
+slicer_new_off	pages			[]
+slicer_new_off	again			'same'
+slicer_new_on	cell	A3	s	'Row Labels'
+slicer_new_on	cell	B3	s	'Sum of Amount'
+slicer_new_on	cell	A4	s	'East'
+slicer_new_on	cell	B4	n	48.0
+slicer_new_on	cell	A5	s	'West'
+slicer_new_on	cell	B5	n	32.0
+slicer_new_on	cell	A6	s	'Alpha'
+slicer_new_on	cell	B6	n	11.0
+slicer_new_on	cell	A7	s	'Grand Total'
+slicer_new_on	cell	B7	n	91.0
+slicer_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1'}), ('South', {'h': '1'}), ('West', {}), ('Alpha', {}), (None, {'t': 'default'})]
+slicer_new_on	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_new_on	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_new_on	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_new_on	field	Amount	{}	[]
+slicer_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_new_on	rowItems	0	{}	[0]
+slicer_new_on	rowItems	1	{}	[3]
+slicer_new_on	rowItems	2	{}	[4]
+slicer_new_on	rowItems	3	{"t":"grand"}	[0]
+slicer_new_on	colItems	0	{}	[]
+slicer_new_on	filters			''
+slicer_new_on	pages			[]
+slicer_new_on	again			'same'
+slicer_gone_off	cell	A3	s	'Row Labels'
+slicer_gone_off	cell	B3	s	'Sum of Amount'
+slicer_gone_off	cell	A4	s	'East'
+slicer_gone_off	cell	B4	n	78.0
+slicer_gone_off	cell	A5	s	'South'
+slicer_gone_off	cell	B5	n	34.0
+slicer_gone_off	cell	A6	s	'West'
+slicer_gone_off	cell	B6	n	43.0
+slicer_gone_off	cell	A7	s	'Grand Total'
+slicer_gone_off	cell	B7	n	155.0
+slicer_gone_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1', 'm': '1'}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_gone_off	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_gone_off	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_gone_off	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_gone_off	field	Amount	{}	[]
+slicer_gone_off	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_gone_off	rowItems	0	{}	[0]
+slicer_gone_off	rowItems	1	{}	[2]
+slicer_gone_off	rowItems	2	{}	[3]
+slicer_gone_off	rowItems	3	{"t":"grand"}	[0]
+slicer_gone_off	colItems	0	{}	[]
+slicer_gone_off	filters			''
+slicer_gone_off	pages			[]
+slicer_gone_off	again			'same'
+slicer_gone_on	cell	A3	s	'Row Labels'
+slicer_gone_on	cell	B3	s	'Sum of Amount'
+slicer_gone_on	cell	A4	s	'East'
+slicer_gone_on	cell	B4	n	78.0
+slicer_gone_on	cell	A5	s	'South'
+slicer_gone_on	cell	B5	n	34.0
+slicer_gone_on	cell	A6	s	'West'
+slicer_gone_on	cell	B6	n	43.0
+slicer_gone_on	cell	A7	s	'Grand Total'
+slicer_gone_on	cell	B7	n	155.0
+slicer_gone_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {'h': '1', 'm': '1'}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_gone_on	field	Product	{}	[('Apple', {}), ('banana', {}), ('cherry', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_gone_on	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_gone_on	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_gone_on	field	Amount	{}	[]
+slicer_gone_on	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_gone_on	rowItems	0	{}	[0]
+slicer_gone_on	rowItems	1	{}	[2]
+slicer_gone_on	rowItems	2	{}	[3]
+slicer_gone_on	rowItems	3	{"t":"grand"}	[0]
+slicer_gone_on	colItems	0	{}	[]
+slicer_gone_on	filters			''
+slicer_gone_on	pages			[]
+slicer_gone_on	again			'same'
+slicer_off_axis_new_off	cell	A3	s	'Row Labels'
+slicer_off_axis_new_off	cell	B3	s	'Sum of Amount'
+slicer_off_axis_new_off	cell	A4	s	'East'
+slicer_off_axis_new_off	cell	B4	n	32.0
+slicer_off_axis_new_off	cell	A5	s	'North'
+slicer_off_axis_new_off	cell	B5	n	17.0
+slicer_off_axis_new_off	cell	A6	s	'South'
+slicer_off_axis_new_off	cell	B6	n	15.0
+slicer_off_axis_new_off	cell	A7	s	'West'
+slicer_off_axis_new_off	cell	B7	n	14.0
+slicer_off_axis_new_off	cell	A8	s	'Grand Total'
+slicer_off_axis_new_off	cell	B8	n	78.0
+slicer_off_axis_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_off	field	Product	{}	[('Apple', {}), ('banana', {'h': '1'}), ('cherry', {'h': '1'}), ('kiwi', {'h': '1'}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_off_axis_new_off	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_off	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_off	field	Amount	{}	[]
+slicer_off_axis_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_off_axis_new_off	rowItems	0	{}	[0]
+slicer_off_axis_new_off	rowItems	1	{}	[1]
+slicer_off_axis_new_off	rowItems	2	{}	[2]
+slicer_off_axis_new_off	rowItems	3	{}	[3]
+slicer_off_axis_new_off	rowItems	4	{"t":"grand"}	[0]
+slicer_off_axis_new_off	colItems	0	{}	[]
+slicer_off_axis_new_off	filters			''
+slicer_off_axis_new_off	pages			[]
+slicer_off_axis_new_off	again			'same'
+slicer_off_axis_new_on	cell	A3	s	'Row Labels'
+slicer_off_axis_new_on	cell	B3	s	'Sum of Amount'
+slicer_off_axis_new_on	cell	A4	s	'East'
+slicer_off_axis_new_on	cell	B4	n	32.0
+slicer_off_axis_new_on	cell	A5	s	'North'
+slicer_off_axis_new_on	cell	B5	n	17.0
+slicer_off_axis_new_on	cell	A6	s	'South'
+slicer_off_axis_new_on	cell	B6	n	15.0
+slicer_off_axis_new_on	cell	A7	s	'West'
+slicer_off_axis_new_on	cell	B7	n	25.0
+slicer_off_axis_new_on	cell	A8	s	'Grand Total'
+slicer_off_axis_new_on	cell	B8	n	89.0
+slicer_off_axis_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_on	field	Product	{}	[('Apple', {}), ('banana', {'h': '1'}), ('cherry', {'h': '1'}), ('kiwi', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_off_axis_new_on	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_on	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_off_axis_new_on	field	Amount	{}	[]
+slicer_off_axis_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_off_axis_new_on	rowItems	0	{}	[0]
+slicer_off_axis_new_on	rowItems	1	{}	[1]
+slicer_off_axis_new_on	rowItems	2	{}	[2]
+slicer_off_axis_new_on	rowItems	3	{}	[3]
+slicer_off_axis_new_on	rowItems	4	{"t":"grand"}	[0]
+slicer_off_axis_new_on	colItems	0	{}	[]
+slicer_off_axis_new_on	filters			''
+slicer_off_axis_new_on	pages			[]
+slicer_off_axis_new_on	again			'same'
+slicer_off_axis_gone_new_off	cell	A3	s	'Row Labels'
+slicer_off_axis_gone_new_off	cell	B3	s	'Sum of Amount'
+slicer_off_axis_gone_new_off	cell	A4	s	'East'
+slicer_off_axis_gone_new_off	cell	B4	n	48.0
+slicer_off_axis_gone_new_off	cell	A5	s	'North'
+slicer_off_axis_gone_new_off	cell	B5	n	17.0
+slicer_off_axis_gone_new_off	cell	A6	s	'South'
+slicer_off_axis_gone_new_off	cell	B6	n	34.0
+slicer_off_axis_gone_new_off	cell	A7	s	'West'
+slicer_off_axis_gone_new_off	cell	B7	n	25.0
+slicer_off_axis_gone_new_off	cell	A8	s	'Grand Total'
+slicer_off_axis_gone_new_off	cell	B8	n	124.0
+slicer_off_axis_gone_new_off	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_off	field	Product	{}	[('Apple', {}), ('banana', {'h': '1', 'm': '1'}), ('cherry', {}), ('kiwi', {'h': '1'}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_off	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_off	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_off	field	Amount	{}	[]
+slicer_off_axis_gone_new_off	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_off_axis_gone_new_off	rowItems	0	{}	[0]
+slicer_off_axis_gone_new_off	rowItems	1	{}	[1]
+slicer_off_axis_gone_new_off	rowItems	2	{}	[2]
+slicer_off_axis_gone_new_off	rowItems	3	{}	[3]
+slicer_off_axis_gone_new_off	rowItems	4	{"t":"grand"}	[0]
+slicer_off_axis_gone_new_off	colItems	0	{}	[]
+slicer_off_axis_gone_new_off	filters			''
+slicer_off_axis_gone_new_off	pages			[]
+slicer_off_axis_gone_new_off	again			'same'
+slicer_off_axis_gone_new_on	cell	A3	s	'Row Labels'
+slicer_off_axis_gone_new_on	cell	B3	s	'Sum of Amount'
+slicer_off_axis_gone_new_on	cell	A4	s	'East'
+slicer_off_axis_gone_new_on	cell	B4	n	48.0
+slicer_off_axis_gone_new_on	cell	A5	s	'North'
+slicer_off_axis_gone_new_on	cell	B5	n	30.0
+slicer_off_axis_gone_new_on	cell	A6	s	'South'
+slicer_off_axis_gone_new_on	cell	B6	n	34.0
+slicer_off_axis_gone_new_on	cell	A7	s	'West'
+slicer_off_axis_gone_new_on	cell	B7	n	43.0
+slicer_off_axis_gone_new_on	cell	A8	s	'Grand Total'
+slicer_off_axis_gone_new_on	cell	B8	n	155.0
+slicer_off_axis_gone_new_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_on	field	Product	{}	[('Apple', {}), ('banana', {'h': '1', 'm': '1'}), ('cherry', {}), ('kiwi', {}), ('pear', {}), (None, {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_on	field	Code	{}	[('2', {}), ('3', {}), ('10', {}), ('25', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_on	field	Date	{}	[('2024-01-20T00:00:00', {}), ('2024-03-05T00:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-11-30T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('2025-06-09T00:00:00', {}), ('2025-09-22T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+slicer_off_axis_gone_new_on	field	Amount	{}	[]
+slicer_off_axis_gone_new_on	data	0	{"baseField":"0","baseItem":"0","fld":"4","name":"Sum of Amount"}	
+slicer_off_axis_gone_new_on	rowItems	0	{}	[0]
+slicer_off_axis_gone_new_on	rowItems	1	{}	[1]
+slicer_off_axis_gone_new_on	rowItems	2	{}	[2]
+slicer_off_axis_gone_new_on	rowItems	3	{}	[3]
+slicer_off_axis_gone_new_on	rowItems	4	{"t":"grand"}	[0]
+slicer_off_axis_gone_new_on	colItems	0	{}	[]
+slicer_off_axis_gone_new_on	filters			''
+slicer_off_axis_gone_new_on	pages			[]
+slicer_off_axis_gone_new_on	again			'same'

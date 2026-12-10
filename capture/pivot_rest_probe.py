@@ -107,7 +107,10 @@ BLANKED: dict[str, Any] = {
     "b_label_blank": F("Name", "captionEqual", "(blank)"),
     "b_top": _top("Name", "count", 2),
 }
-CASES = (*SORTS, *VALUES, *MIXED, *BLANKED)
+# Region sorted by a calculated field's values, whose order is not the Sum of Qty's
+BY_CALCULATED = {"o_calc_up": "ascending", "o_calc_down": "descending"}
+_RATIO = ("calc_field", "Ratio", "Price/Qty", "Sum of Ratio")
+CASES = (*SORTS, *VALUES, *MIXED, *BLANKED, *BY_CALCULATED)
 
 
 def case_file(case: str, path: Path) -> None:
@@ -122,6 +125,20 @@ def case_file(case: str, path: Path) -> None:
         element = re.sub(r"\s+sortType=\"\w+\"", "", m[0])
         element = element.replace("<pivotField", f'<pivotField sortType="{order}"', 1)
         book.put(_TABLE, text[: m.start()] + element + text[m.end() :])
+        book.save(path)
+        return
+    if case in BY_CALCULATED:
+        ci._write("r", [], [_RATIO], path)
+        book = _Book(path)
+        scope = (
+            '<autoSortScope><pivotArea dataOnly="0" outline="0" fieldPosition="0"><references '
+            'count="1"><reference field="4294967294" count="1" selected="0"><x v="1"/></reference>'
+            "</references></pivotArea></autoSortScope></pivotField>"
+        )
+        book.sub(
+            _TABLE, r"<pivotField (.*?)</pivotField>",
+            rf'<pivotField sortType="{BY_CALCULATED[case]}" \1{scope}',
+        )  # fmt: skip
         book.save(path)
         return
     if case in VALUES:

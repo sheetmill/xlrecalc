@@ -5845,6 +5845,217 @@ t_no_columns_nested	colItems	0	{}	[0]
 t_no_columns_nested	colItems	1	{"i":"1"}	[1]
 t_no_columns_nested	pages			[]
 t_no_columns_nested	again			["t_no_columns_nested\tcell\tA3\ts\t'Row Labels'", "t_no_columns_nested\tcell\tB3\ts\t'Sum of Amount'", "t_no_columns_nested\tcell\tC3\ts\t'Count of Amount2'", "t_no_columns_nested\tcell\tA4\ts\t'East'", 't_no_columns_nested\tcell\tB4\tn\t1330.43001', 't_no_columns_nested\tcell\tC4\tn\t6.0', "t_no_columns_nested\tcell\tA5\ts\t'A'", 't_no_columns_nested\tcell\tB5\tn\t1234.6599999999999', 't_no_columns_nested\tcell\tC5\tn\t2.0', "t_no_columns_nested\tcell\tA6\ts\t'B'", 't_no_columns_nested\tcell\tB6\tn\t0.7', 't_no_columns_nested\tcell\tC6\tn\t1.0', "t_no_columns_nested\tcell\tA7\ts\t'C'", 't_no_columns_nested\tcell\tB7\tn\t98.37', 't_no_columns_nested\tcell\tC7\tn\t1.0', "t_no_columns_nested\tcell\tA8\ts\t'D'", 't_no_columns_nested\tcell\tB8\tn\t-3.2999899999999998', 't_no_columns_nested\tcell\tC8\tn\t2.0', "t_no_columns_nested\tcell\tA9\ts\t'North'", 't_no_columns_nested\tcell\tB9\tn\t12382.8439', 't_no_columns_nested\tcell\tC9\tn\t4.0', "t_no_columns_nested\tcell\tA10\ts\t'A'", 't_no_columns_nested\tcell\tB10\tn\t5.55', 't_no_columns_nested\tcell\tC10\tn\t1.0', "t_no_columns_nested\tcell\tA11\ts\t'B'", 't_no_columns_nested\tcell\tB11\tn\t12345.678', 't_no_columns_nested\tcell\tC11\tn\t1.0', "t_no_columns_nested\tcell\tA12\ts\t'C'", 't_no_columns_nested\tcell\tB12\tn\t31.6159', 't_no_columns_nested\tcell\tC12\tn\t2.0', "t_no_columns_nested\tcell\tA13\ts\t'West'", 't_no_columns_nested\tcell\tB13\tn\t1000079.47', 't_no_columns_nested\tcell\tC13\tn\t5.0', "t_no_columns_nested\tcell\tA14\ts\t'A'", 't_no_columns_nested\tcell\tB14\tn\t77.77', 't_no_columns_nested\tcell\tC14\tn\t1.0', "t_no_columns_nested\tcell\tA15\ts\t'B'", 't_no_columns_nested\tcell\tB15\tn\t1000000.4', 't_no_columns_nested\tcell\tC15\tn\t2.0', "t_no_columns_nested\tcell\tA16\ts\t'C'", 't_no_columns_nested\tcell\tB16\tn\t2.2', 't_no_columns_nested\tcell\tC16\tn\t1.0', "t_no_columns_nested\tcell\tA17\ts\t'D'", 't_no_columns_nested\tcell\tB17\tn\t-0.9', 't_no_columns_nested\tcell\tC17\tn\t1.0', "t_no_columns_nested\tcell\tA18\ts\t'Grand Total'", 't_no_columns_nested\tcell\tB18\tn\t1013792.74391', 't_no_columns_nested\tcell\tC18\tn\t15.0', 't_no_columns_nested\tfield\tRegion\t{"axis":"axisRow"}\t[(\'East\', {}), (\'North\', {}), (\'West\', {}), (None, {\'t\': \'default\'})]', 't_no_columns_nested\tfield\tProduct\t{"axis":"axisRow"}\t[(\'A\', {}), (\'B\', {}), (\'C\', {}), (\'D\', {}), (None, {\'t\': \'default\'})]', 't_no_columns_nested\tfield\tYear\t{}\t[]', 't_no_columns_nested\tfield\tAmount\t{}\t[]', 't_no_columns_nested\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}\t', 't_no_columns_nested\tdata\t1\t{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}\t', 't_no_columns_nested\trowItems\t0\t{}\t[0]', 't_no_columns_nested\trowItems\t1\t{"r":"1"}\t[0]', 't_no_columns_nested\trowItems\t2\t{"r":"1"}\t[1]', 't_no_columns_nested\trowItems\t3\t{"r":"1"}\t[2]', 't_no_columns_nested\trowItems\t4\t{"r":"1"}\t[3]', 't_no_columns_nested\trowItems\t5\t{}\t[1]', 't_no_columns_nested\trowItems\t6\t{"r":"1"}\t[0]', 't_no_columns_nested\trowItems\t7\t{"r":"1"}\t[1]', 't_no_columns_nested\trowItems\t8\t{"r":"1"}\t[2]', 't_no_columns_nested\trowItems\t9\t{}\t[2]', 't_no_columns_nested\trowItems\t10\t{"r":"1"}\t[0]', 't_no_columns_nested\trowItems\t11\t{"r":"1"}\t[1]', 't_no_columns_nested\trowItems\t12\t{"r":"1"}\t[2]', 't_no_columns_nested\trowItems\t13\t{"r":"1"}\t[3]', 't_no_columns_nested\trowItems\t14\t{"t":"grand"}\t[0]', 't_no_columns_nested\tcolItems\t0\t{}\t[0]', 't_no_columns_nested\tcolItems\t1\t{"i":"1"}\t[1]', 't_no_columns_nested\tpages\t\t\t[]']
+t_collapsed	cell	B3	s	'Column Labels'
+t_collapsed	cell	B4	n	2023.0
+t_collapsed	cell	D4	n	2024.0
+t_collapsed	cell	F4	s	'Total Sum of Amount'
+t_collapsed	cell	G4	s	'Total Count of Amount2'
+t_collapsed	cell	A5	s	'Row Labels'
+t_collapsed	cell	B5	s	'Sum of Amount'
+t_collapsed	cell	C5	s	'Count of Amount2'
+t_collapsed	cell	D5	s	'Sum of Amount'
+t_collapsed	cell	E5	s	'Count of Amount2'
+t_collapsed	cell	A6	s	'East'
+t_collapsed	cell	B6	n	37.1
+t_collapsed	cell	C6	n	3.0
+t_collapsed	cell	D6	n	18.0
+t_collapsed	cell	E6	n	3.0
+t_collapsed	cell	F6	n	55.099999999999994
+t_collapsed	cell	G6	n	6.0
+t_collapsed	cell	A7	s	'North'
+t_collapsed	cell	B7	n	20.0
+t_collapsed	cell	C7	n	2.0
+t_collapsed	cell	D7	n	25.2
+t_collapsed	cell	E7	n	2.0
+t_collapsed	cell	F7	n	45.2
+t_collapsed	cell	G7	n	4.0
+t_collapsed	cell	A8	s	'A'
+t_collapsed	cell	D8	n	25.2
+t_collapsed	cell	E8	n	1.0
+t_collapsed	cell	F8	n	25.2
+t_collapsed	cell	G8	n	1.0
+t_collapsed	cell	A9	s	'B'
+t_collapsed	cell	B9	n	20.0
+t_collapsed	cell	C9	n	1.0
+t_collapsed	cell	F9	n	20.0
+t_collapsed	cell	G9	n	1.0
+t_collapsed	cell	A10	s	'C'
+t_collapsed	cell	B10	n	0.0
+t_collapsed	cell	C10	n	1.0
+t_collapsed	cell	D10	n	0.0
+t_collapsed	cell	E10	n	1.0
+t_collapsed	cell	F10	n	0.0
+t_collapsed	cell	G10	n	2.0
+t_collapsed	cell	A11	s	'West'
+t_collapsed	cell	B11	n	75.0
+t_collapsed	cell	C11	n	3.0
+t_collapsed	cell	D11	n	65.0
+t_collapsed	cell	E11	n	2.0
+t_collapsed	cell	F11	n	140.0
+t_collapsed	cell	G11	n	5.0
+t_collapsed	cell	A12	s	'A'
+t_collapsed	cell	B12	n	40.0
+t_collapsed	cell	C12	n	1.0
+t_collapsed	cell	F12	n	40.0
+t_collapsed	cell	G12	n	1.0
+t_collapsed	cell	A13	s	'B'
+t_collapsed	cell	B13	n	20.0
+t_collapsed	cell	C13	n	1.0
+t_collapsed	cell	D13	n	60.0
+t_collapsed	cell	E13	n	1.0
+t_collapsed	cell	F13	n	80.0
+t_collapsed	cell	G13	n	2.0
+t_collapsed	cell	A14	s	'C'
+t_collapsed	cell	B14	n	15.0
+t_collapsed	cell	C14	n	1.0
+t_collapsed	cell	F14	n	15.0
+t_collapsed	cell	G14	n	1.0
+t_collapsed	cell	A15	s	'D'
+t_collapsed	cell	D15	n	5.0
+t_collapsed	cell	E15	n	1.0
+t_collapsed	cell	F15	n	5.0
+t_collapsed	cell	G15	n	1.0
+t_collapsed	cell	A16	s	'Grand Total'
+t_collapsed	cell	B16	n	132.1
+t_collapsed	cell	C16	n	8.0
+t_collapsed	cell	D16	n	108.2
+t_collapsed	cell	E16	n	7.0
+t_collapsed	cell	F16	n	240.3
+t_collapsed	cell	G16	n	15.0
+t_collapsed	field	Region	{"axis":"axisRow"}	[('East', {'sd': '0'}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+t_collapsed	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+t_collapsed	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+t_collapsed	field	Amount	{}	[]
+t_collapsed	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+t_collapsed	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+t_collapsed	rowItems	0	{}	[0]
+t_collapsed	rowItems	1	{}	[1]
+t_collapsed	rowItems	2	{"r":"1"}	[0]
+t_collapsed	rowItems	3	{"r":"1"}	[1]
+t_collapsed	rowItems	4	{"r":"1"}	[2]
+t_collapsed	rowItems	5	{}	[2]
+t_collapsed	rowItems	6	{"r":"1"}	[0]
+t_collapsed	rowItems	7	{"r":"1"}	[1]
+t_collapsed	rowItems	8	{"r":"1"}	[2]
+t_collapsed	rowItems	9	{"r":"1"}	[3]
+t_collapsed	rowItems	10	{"t":"grand"}	[0]
+t_collapsed	colItems	0	{}	[0, 0]
+t_collapsed	colItems	1	{"i":"1","r":"1"}	[1]
+t_collapsed	colItems	2	{}	[1, 0]
+t_collapsed	colItems	3	{"i":"1","r":"1"}	[1]
+t_collapsed	colItems	4	{"t":"grand"}	[0]
+t_collapsed	colItems	5	{"i":"1","t":"grand"}	[0]
+t_collapsed	pages			[]
+t_collapsed	again			'same'
+t_collapsed_all	cell	B3	s	'Column Labels'
+t_collapsed_all	cell	B4	n	2023.0
+t_collapsed_all	cell	D4	n	2024.0
+t_collapsed_all	cell	F4	s	'Total Sum of Amount'
+t_collapsed_all	cell	G4	s	'Total Count of Amount2'
+t_collapsed_all	cell	A5	s	'Row Labels'
+t_collapsed_all	cell	B5	s	'Sum of Amount'
+t_collapsed_all	cell	C5	s	'Count of Amount2'
+t_collapsed_all	cell	D5	s	'Sum of Amount'
+t_collapsed_all	cell	E5	s	'Count of Amount2'
+t_collapsed_all	cell	A6	s	'East'
+t_collapsed_all	cell	B6	n	-2.5
+t_collapsed_all	cell	C6	n	3.0
+t_collapsed_all	cell	D6	n	1332.9300099999998
+t_collapsed_all	cell	E6	n	3.0
+t_collapsed_all	cell	F6	n	1330.4300099999998
+t_collapsed_all	cell	G6	n	6.0
+t_collapsed_all	cell	A7	s	'North'
+t_collapsed_all	cell	B7	n	12345.878
+t_collapsed_all	cell	C7	n	2.0
+t_collapsed_all	cell	D7	n	36.9659
+t_collapsed_all	cell	E7	n	2.0
+t_collapsed_all	cell	F7	n	12382.8439
+t_collapsed_all	cell	G7	n	4.0
+t_collapsed_all	cell	A8	s	'West'
+t_collapsed_all	cell	B8	n	1000080.07
+t_collapsed_all	cell	C8	n	3.0
+t_collapsed_all	cell	D8	n	-0.6000000000000001
+t_collapsed_all	cell	E8	n	2.0
+t_collapsed_all	cell	F8	n	1000079.47
+t_collapsed_all	cell	G8	n	5.0
+t_collapsed_all	cell	A9	s	'Grand Total'
+t_collapsed_all	cell	B9	n	1012423.448
+t_collapsed_all	cell	C9	n	8.0
+t_collapsed_all	cell	D9	n	1369.2959099999996
+t_collapsed_all	cell	E9	n	7.0
+t_collapsed_all	cell	F9	n	1013792.74391
+t_collapsed_all	cell	G9	n	15.0
+t_collapsed_all	field	Region	{"axis":"axisRow"}	[('East', {'sd': '0'}), ('North', {'sd': '0'}), ('West', {'sd': '0'}), (None, {'t': 'default'})]
+t_collapsed_all	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+t_collapsed_all	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+t_collapsed_all	field	Amount	{}	[]
+t_collapsed_all	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+t_collapsed_all	data	1	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Amount2","subtotal":"count"}	
+t_collapsed_all	rowItems	0	{}	[0]
+t_collapsed_all	rowItems	1	{}	[1]
+t_collapsed_all	rowItems	2	{}	[2]
+t_collapsed_all	rowItems	3	{"t":"grand"}	[0]
+t_collapsed_all	colItems	0	{}	[0, 0]
+t_collapsed_all	colItems	1	{"i":"1","r":"1"}	[1]
+t_collapsed_all	colItems	2	{}	[1, 0]
+t_collapsed_all	colItems	3	{"i":"1","r":"1"}	[1]
+t_collapsed_all	colItems	4	{"t":"grand"}	[0]
+t_collapsed_all	colItems	5	{"i":"1","t":"grand"}	[0]
+t_collapsed_all	pages			[]
+t_collapsed_all	again			'same'
+t_collapsed_one	cell	A3	s	'Sum of Amount'
+t_collapsed_one	cell	B3	s	'Column Labels'
+t_collapsed_one	cell	A4	s	'Row Labels'
+t_collapsed_one	cell	B4	n	2023.0
+t_collapsed_one	cell	C4	n	2024.0
+t_collapsed_one	cell	D4	s	'Grand Total'
+t_collapsed_one	cell	A5	s	'East'
+t_collapsed_one	cell	B5	n	-2.5
+t_collapsed_one	cell	C5	n	1332.9300099999998
+t_collapsed_one	cell	D5	n	1330.4300099999998
+t_collapsed_one	cell	A6	s	'North'
+t_collapsed_one	cell	B6	n	12345.878
+t_collapsed_one	cell	C6	n	36.9659
+t_collapsed_one	cell	D6	n	12382.8439
+t_collapsed_one	cell	A7	s	'West'
+t_collapsed_one	cell	B7	n	1000080.07
+t_collapsed_one	cell	C7	n	-0.6000000000000001
+t_collapsed_one	cell	D7	n	1000079.47
+t_collapsed_one	cell	A8	s	'A'
+t_collapsed_one	cell	B8	n	77.77
+t_collapsed_one	cell	D8	n	77.77
+t_collapsed_one	cell	A9	s	'B'
+t_collapsed_one	cell	B9	n	1000000.1
+t_collapsed_one	cell	C9	n	0.3
+t_collapsed_one	cell	D9	n	1000000.4
+t_collapsed_one	cell	A10	s	'C'
+t_collapsed_one	cell	B10	n	2.2
+t_collapsed_one	cell	D10	n	2.2
+t_collapsed_one	cell	A11	s	'D'
+t_collapsed_one	cell	C11	n	-0.9
+t_collapsed_one	cell	D11	n	-0.9
+t_collapsed_one	cell	A12	s	'Grand Total'
+t_collapsed_one	cell	B12	n	1012423.448
+t_collapsed_one	cell	C12	n	1369.2959099999996
+t_collapsed_one	cell	D12	n	1013792.74391
+t_collapsed_one	field	Region	{"axis":"axisRow"}	[('East', {'sd': '0'}), ('North', {'sd': '0'}), ('West', {}), (None, {'t': 'default'})]
+t_collapsed_one	field	Product	{"axis":"axisRow"}	[('A', {}), ('B', {}), ('C', {}), ('D', {}), (None, {'t': 'default'})]
+t_collapsed_one	field	Year	{"axis":"axisCol"}	[('2023', {}), ('2024', {}), (None, {'t': 'default'})]
+t_collapsed_one	field	Amount	{}	[]
+t_collapsed_one	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+t_collapsed_one	rowItems	0	{}	[0]
+t_collapsed_one	rowItems	1	{}	[1]
+t_collapsed_one	rowItems	2	{}	[2]
+t_collapsed_one	rowItems	3	{"r":"1"}	[0]
+t_collapsed_one	rowItems	4	{"r":"1"}	[1]
+t_collapsed_one	rowItems	5	{"r":"1"}	[2]
+t_collapsed_one	rowItems	6	{"r":"1"}	[3]
+t_collapsed_one	rowItems	7	{"t":"grand"}	[0]
+t_collapsed_one	colItems	0	{}	[0]
+t_collapsed_one	colItems	1	{}	[1]
+t_collapsed_one	colItems	2	{"t":"grand"}	[0]
+t_collapsed_one	pages			[]
+t_collapsed_one	again			'same'
 t_one_no_columns_nested	cell	A3	s	'Row Labels'
 t_one_no_columns_nested	cell	B3	s	'Sum of Amount'
 t_one_no_columns_nested	cell	A4	s	'East'

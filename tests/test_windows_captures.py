@@ -122,6 +122,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_groups.tsv",
         "pivot_keys.tsv",
         "pivot_moved.tsv",
+        "pivot_new_items.tsv",
         "pivot_number_format.tsv",
         "pivot_options.tsv",
         "pivot_rest.tsv",
@@ -236,6 +237,8 @@ TWO_PHASE = {
     "pivot_group_filters": "its job is written by capture/pivot_group_filters_probe.py's own "
     "job(), not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_breaks": "its job is written by capture/pivot_group_breaks_probe.py's own job(), "
+    "not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_new_items": "its job is written by capture/pivot_new_items_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_moved": "its job is written by capture/pivot_moved_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
@@ -390,6 +393,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_number_format":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_number_format_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_new_items":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_new_items_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -610,6 +618,7 @@ COMPARED_ELSEWHERE = {
     "pivot_values_first": "tests/test_pivot_values_first.py, on both platforms",
     "pivot_group_kinds": "tests/test_pivot_group_kinds.py, on both platforms",
     "pivot_rest": "tests/test_pivot_rest.py, on both platforms",
+    "pivot_new_items": "tests/test_pivot_new_items.py, on both platforms",
     "pivot_moved": "tests/test_pivot_moved.py, on both platforms",
     "pivot_gone": "tests/test_pivot_gone.py, on both platforms",
     "pivot_number_format": "tests/test_pivot_number_format.py, on both platforms",

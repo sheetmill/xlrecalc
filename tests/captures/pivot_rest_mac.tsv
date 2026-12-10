@@ -1,7 +1,7 @@
 # suite: pivot_rest
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
-# captured: 2026-12-09
+# captured: 2026-12-10
 # generator: capture/pivot_rest_probe.py (mac),
 #   capture/pivot_refresh_only.applescript
 # method: each case's workbook opened, its pivot table refreshed, a copy saved; the copy
@@ -1590,3 +1590,75 @@ b_top	rowItems	2	{"t":"grand"}	[0]
 b_top	colItems	0	{}	[]
 b_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
 b_top	again			'same'
+o_calc_up	cell	A3	s	'Row Labels'
+o_calc_up	cell	B3	s	'Sum of Qty'
+o_calc_up	cell	C3	s	'Sum of Ratio'
+o_calc_up	cell	A4	s	'North'
+o_calc_up	cell	B4	n	38.0
+o_calc_up	cell	C4	n	0.47368421052631576
+o_calc_up	cell	A5	s	'West'
+o_calc_up	cell	B5	n	30.0
+o_calc_up	cell	C5	n	0.6666666666666666
+o_calc_up	cell	A6	s	'East'
+o_calc_up	cell	B6	n	24.0
+o_calc_up	cell	C6	n	0.75
+o_calc_up	cell	A7	s	'Grand Total'
+o_calc_up	cell	B7	n	92.0
+o_calc_up	cell	C7	n	0.6086956521739131
+o_calc_up	field	Region	{"autoSortScope":"[[\"4294967294\",[\"1\"]]]","axis":"axisRow","sortType":"ascending"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+o_calc_up	field	Item	{}	[]
+o_calc_up	field	Price	{}	[]
+o_calc_up	field	Qty	{}	[]
+o_calc_up	field	Sales	{}	[]
+o_calc_up	field	Unit Price	{}	[]
+o_calc_up	field	QtyT	{}	[]
+o_calc_up	field	QtyE	{}	[]
+o_calc_up	field	Zero	{}	[]
+o_calc_up	field	Flag	{}	[]
+o_calc_up	field	Ratio	{"defaultSubtotal":"0"}	[]
+o_calc_up	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+o_calc_up	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Ratio"}	
+o_calc_up	rowItems	0	{}	[1]
+o_calc_up	rowItems	1	{}	[2]
+o_calc_up	rowItems	2	{}	[0]
+o_calc_up	rowItems	3	{"t":"grand"}	[0]
+o_calc_up	colItems	0	{}	[0]
+o_calc_up	colItems	1	{"i":"1"}	[1]
+o_calc_up	filters			''
+o_calc_up	again			'same'
+o_calc_down	cell	A3	s	'Row Labels'
+o_calc_down	cell	B3	s	'Sum of Qty'
+o_calc_down	cell	C3	s	'Sum of Ratio'
+o_calc_down	cell	A4	s	'East'
+o_calc_down	cell	B4	n	24.0
+o_calc_down	cell	C4	n	0.75
+o_calc_down	cell	A5	s	'West'
+o_calc_down	cell	B5	n	30.0
+o_calc_down	cell	C5	n	0.6666666666666666
+o_calc_down	cell	A6	s	'North'
+o_calc_down	cell	B6	n	38.0
+o_calc_down	cell	C6	n	0.47368421052631576
+o_calc_down	cell	A7	s	'Grand Total'
+o_calc_down	cell	B7	n	92.0
+o_calc_down	cell	C7	n	0.6086956521739131
+o_calc_down	field	Region	{"autoSortScope":"[[\"4294967294\",[\"1\"]]]","axis":"axisRow","sortType":"descending"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+o_calc_down	field	Item	{}	[]
+o_calc_down	field	Price	{}	[]
+o_calc_down	field	Qty	{}	[]
+o_calc_down	field	Sales	{}	[]
+o_calc_down	field	Unit Price	{}	[]
+o_calc_down	field	QtyT	{}	[]
+o_calc_down	field	QtyE	{}	[]
+o_calc_down	field	Zero	{}	[]
+o_calc_down	field	Flag	{}	[]
+o_calc_down	field	Ratio	{"defaultSubtotal":"0"}	[]
+o_calc_down	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+o_calc_down	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Ratio"}	
+o_calc_down	rowItems	0	{}	[0]
+o_calc_down	rowItems	1	{}	[2]
+o_calc_down	rowItems	2	{}	[1]
+o_calc_down	rowItems	3	{"t":"grand"}	[0]
+o_calc_down	colItems	0	{}	[0]
+o_calc_down	colItems	1	{"i":"1"}	[1]
+o_calc_down	filters			''
+o_calc_down	again			'same'

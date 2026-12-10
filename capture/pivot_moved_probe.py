@@ -18,7 +18,7 @@ off or added. A copy is saved, the table refreshed and another copy saved.
   leaves the rows or the columns, for nowhere or for the report filters, and comes back.
 - ``d_*``: a value field taken off, with the sort, the filter or the form it had.
 - ``t_*``: totals of amounts whose sum depends on the order they are added in, in its last bits:
-  one value field or two, cells of one record or several.
+  one value field or two, cells of one record or several, items collapsed.
 
 Windows: ``pivot_settings``, ``press_keys`` (a value field is taken off from its label's menu) and
 ``refresh_pivot``, steps of the job format's version after the one ``capture/job.py`` cites; Mac:
@@ -208,6 +208,11 @@ CASES: dict[str, tuple[str, str | None, list[tuple[Any, ...]], list[Step]]] = {
     "t_two_sums_nested": ("rc", "decimals", [("data_function", 1, "sum")], [R]),
     "t_no_columns": ("rc", "decimals", [], [R, _PROD, _hide("Year")]),
     "t_no_columns_nested": ("rc", "decimals", [], [R, _hide("Year")]),
+    "t_collapsed": ("rc", None, [("collapsed", "Region", 0)], [R]),
+    "t_collapsed_all": ("rc", "decimals", [("collapsed", "Region", 0), ("collapsed", "Region", 1),
+                                           ("collapsed", "Region", 2)], [R]),
+    "t_collapsed_one": ("r1", "decimals", [("collapsed", "Region", 0),
+                                           ("collapsed", "Region", 2)], [R]),
     "t_one_no_columns_nested": ("r1", "decimals", [], [R, _hide("Year")]),
 }  # fmt: skip
 
@@ -261,15 +266,16 @@ def case_file(case: str, path: Path) -> None:
     book = _Book(TEMPLATES / f"{base}.xlsx")
     if source:
         book.put(_DATA, _rewritten(book.get(_DATA), SOURCES[source]))
-    own = {"sorted", "hidden", "value_filter"}
+    own = {"sorted", "hidden", "collapsed", "value_filter"}
     xml = patch(book.get(_TABLE), [c for c in changes if c[0] not in own], names)
     for kind, name, *args in (c for c in changes if c[0] in own):
         if kind == "sorted":
             head = f'<pivotField sortType="{args[0]}" '
             xml = _field(xml, names, name, lambda e, h=head: e.replace("<pivotField ", h, 1))
-        elif kind == "hidden":
+        elif kind in ("hidden", "collapsed"):
             x = f'<item x="{args[0]}"/>'
-            h = f'<item h="1" x="{args[0]}"/>'
+            flag = 'h="1"' if kind == "hidden" else 'sd="0"'
+            h = f'<item {flag} x="{args[0]}"/>'
             xml = _field(xml, names, name, lambda e, x=x, h=h: e.replace(x, h, 1))
         else:
             test, value, measure = args

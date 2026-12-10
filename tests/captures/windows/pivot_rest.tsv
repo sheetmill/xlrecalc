@@ -311,232 +311,240 @@
 #    "inputs": {
 #     "b_after.xlsx": {
 #      "bytes": 11801,
-#      "sha256": "f1b20231ab7ba15e19cf510e947b0c24b251a6629a263ff650bb28beb84539de"
+#      "sha256": "e04eb6fbb5e2fc1112f45938f1c22689eb30b8ef82384d062faa6ee86976ca81"
 #     },
 #     "b_december.xlsx": {
 #      "bytes": 11711,
-#      "sha256": "1385687af57c6b2eeb9850dc5c680498271288294fe023199ee5b1469b3c1d60"
+#      "sha256": "f5831f4312139a8775f2bd503835f9f6ba7429b9c5e2e9d70e47c43e523c0a7e"
 #     },
 #     "b_label.xlsx": {
 #      "bytes": 11741,
-#      "sha256": "c54f76d319c787d98dbbe5753ae63683b411bba8eac2e992fb882e3f747b4b3a"
+#      "sha256": "75cb3e617b63506f83e8efc21a6b0d3c6352c55138e079f9bb1cc0ba7fab6b81"
 #     },
 #     "b_label_blank.xlsx": {
 #      "bytes": 11741,
-#      "sha256": "5f12e4aba338558f10009364887149b894c244c0bace0fed94383db6c86d3e20"
+#      "sha256": "b4d68271ef25a6a48997569113f50f1efe60deef1ff12c5b81c65fe8b046249a"
 #     },
 #     "b_not_equal.xlsx": {
 #      "bytes": 11821,
-#      "sha256": "6730261da7f0f6089ff6cfab078eb0d2d6283367d359efd3768661eccd6b1022"
+#      "sha256": "6bf2bee02497b3f667eea08c55624a54959dfa75957ffeaecc2398a4e1fdd9ab"
 #     },
 #     "b_top.xlsx": {
 #      "bytes": 11725,
-#      "sha256": "a3c585d859542a1778e3fd8d820a022cf55cda611d6ee062c4c0ba66a238d146"
+#      "sha256": "4af4adc724449d7ce24b61a96a6e4f8f67bdd2458e5f452dfcefad1d3a6f7c52"
+#     },
+#     "o_calc_down.xlsx": {
+#      "bytes": 11179,
+#      "sha256": "c216303a1c7005cef026baa2aefe6abd9a0d7f49198fab634629dcf07145cf83"
+#     },
+#     "o_calc_up.xlsx": {
+#      "bytes": 11178,
+#      "sha256": "cc1820cecef781c17395b4e109ca1c89d863bb89e6253c241e7701792c2a6557"
 #     },
 #     "s_auto_months_asc.xlsx": {
 #      "bytes": 11837,
-#      "sha256": "eb733b62ff25523ef21954705d199e7e435f9a21fef65a8e9e9854ea3fc57ef1"
+#      "sha256": "b1928d7a18e37278996ea97db066fac7f9e8d6831082cd3b58a96dc5bbceb9b9"
 #     },
 #     "s_auto_months_desc.xlsx": {
 #      "bytes": 11837,
-#      "sha256": "4318a911036958001036a29e7125342301999dc8663439e75fe7cfa4cfddb9fb"
+#      "sha256": "c116f4bd098110801257abbc73d4731c5d90da7c3558ee7c225a005b75037f1a"
 #     },
 #     "s_auto_quarters_asc.xlsx": {
 #      "bytes": 11838,
-#      "sha256": "9f2fad8b8e7549fa2b9fe906658590772d1237866c82d8b24aed3a2e4bfe8fd8"
+#      "sha256": "bdf4a98838d02edaf0cc2884b50a235dfeb21a46ff895a0ea1c6db2142dd1dfd"
 #     },
 #     "s_auto_quarters_desc.xlsx": {
 #      "bytes": 11838,
-#      "sha256": "2268761ec44eb7f5989ff24fc6c981d41e49ecac76dd214e58dc7b7f92779e4d"
+#      "sha256": "1828d67b7a1604d159b53112b26ead9faafa8fd5c221de9cbba6426ce1ae885d"
 #     },
 #     "s_auto_years_asc.xlsx": {
 #      "bytes": 11839,
-#      "sha256": "7b09595079751c44e17dcb63894692de5f351f2cd83dc884e0f84d7223c078ca"
+#      "sha256": "dfe5dba01832a22cf819c17fe0010058ca3da55c66aa33ce7a957ba13ae23383"
 #     },
 #     "s_auto_years_desc.xlsx": {
 #      "bytes": 11838,
-#      "sha256": "0b0ff379c4beb8d22efa26aed2830254ccb1e210456e1a808310400e53e88517"
+#      "sha256": "c0be9fcc1c53bad59ee1d0e6ae41f69bae705f0c15dcc9756fd10a390219e976"
 #     },
 #     "s_g_d7_days_asc.xlsx": {
 #      "bytes": 13797,
-#      "sha256": "951350526536694b448ce20512ad9b9ddd45c8c94cf0ca847aee42407ebc2359"
+#      "sha256": "31fc4a235ae2a3692cd1239c6da24bd327cf55af12bb9f61afb078431d7953e3"
 #     },
 #     "s_g_d7_days_desc.xlsx": {
 #      "bytes": 13796,
-#      "sha256": "1aabfaba2633db2e456cf1b5d1afc641493ead166c348f7e379098900a08933e"
+#      "sha256": "55f3f37d3535449dbe99a82a8d796f9cdbbe03cb97cac9ec005fb289a41e43bf"
 #     },
 #     "s_g_d_day_asc.xlsx": {
 #      "bytes": 15002,
-#      "sha256": "af2840c031e23b7b3274528721ff406716be3945347027e7a732d0c93ba9d3e6"
+#      "sha256": "9d4e2671adbd599b63fe5d625c3bd94d61a2ba8bd944e67de5fa03c3e8fd00c3"
 #     },
 #     "s_g_d_day_desc.xlsx": {
 #      "bytes": 15002,
-#      "sha256": "4f9231c8ad7acd06c4346547ba8d4f8a517df3f814a12ffac50d441ddcecdb2b"
+#      "sha256": "8e3f2dea57c9f4ca3653d37f5ba9a2e6abbd8b2734444d3a67955fe914443286"
 #     },
 #     "s_g_my_range_months_asc.xlsx": {
 #      "bytes": 13220,
-#      "sha256": "015b6d0f9f6dc29ece84121c3fdff114b84be0114f343ab3423e7f474961a875"
+#      "sha256": "397d0afdb9609cd84dbcfe7a2b33bbf2811d02dce61b6e14d2b589e3b6b6002e"
 #     },
 #     "s_g_my_range_months_desc.xlsx": {
 #      "bytes": 13219,
-#      "sha256": "32dc79961ae19e9b9b7a0334838eff3d93699cb2d5dac4257dbc031975cd77d7"
+#      "sha256": "961164c5ff6c8092d1383123210df0121d83ba9375978e10f4e4e77a973f8b91"
 #     },
 #     "s_g_my_range_years_asc.xlsx": {
 #      "bytes": 13219,
-#      "sha256": "0968be4db83ea68ef376eadfaa3e851a0c374113171f2a2799b4dbd54d222d3f"
+#      "sha256": "6f75c2caa4204e921ccaf8195e1dc0a5e90cdd6b77cecc37a62274009d17c326"
 #     },
 #     "s_g_my_range_years_desc.xlsx": {
 #      "bytes": 13219,
-#      "sha256": "3600cdc861a6cee043195872ba210194d583307f29e14f383ad21a3cfdc63cee"
+#      "sha256": "7d3766aba934f1b61d7be92d41938c613eb503fd606a43088adc26d9bb2523e5"
 #     },
 #     "s_g_q_quarters_asc.xlsx": {
 #      "bytes": 12923,
-#      "sha256": "b8b2421219e94bc7411b1dddb96446d329f82545aa76b2ab1abc1785fad6e2cb"
+#      "sha256": "9b34477728334db79f614bf8b3f523c91af2e3719a688f7d1e09c2f65269c088"
 #     },
 #     "s_g_q_quarters_desc.xlsx": {
 #      "bytes": 12923,
-#      "sha256": "71fa581b83997e8043209fa0cd3087c253a3725b97ddb69671771ee5970d9f22"
+#      "sha256": "4fbb70ac620cde0fdb04f16d6b3f6d0e341ed62114458ffdd43b2170c47c9a90"
 #     },
 #     "s_g_y_year_asc.xlsx": {
 #      "bytes": 12891,
-#      "sha256": "6de652d40f09aca73bbccb35203ddf2a535de808a198a4b130093bba13681ae5"
+#      "sha256": "c12544b0429401b3b298ef916ecc4946ae44ab111e3374f8a373a3c7dbd96134"
 #     },
 #     "s_g_y_year_desc.xlsx": {
 #      "bytes": 12891,
-#      "sha256": "0e326595c5ce9399fc3cf67889e53aea6bb607241875fbf84a467a40d1de36d1"
+#      "sha256": "7a51bdf26965883172cfbbf1c4ab1b1d4369ae29f9ac136ebbceb729afd5a370"
 #     },
 #     "s_n10_num_asc.xlsx": {
 #      "bytes": 13040,
-#      "sha256": "202d9f6fa8d04b7d2faa9b8880e6621b713bc4470640aaa8ee08e03f5f4b49d9"
+#      "sha256": "aa449f876ce802251c07a3d0425d5cf10b91843ac8901084ecee7fc9ade8de68"
 #     },
 #     "s_n10_num_desc.xlsx": {
 #      "bytes": 13040,
-#      "sha256": "6878d40fc73fc35fec8856a7d51e7f0dcd63bde5bc1a180919a9e797efe4c787"
+#      "sha256": "7953d1de27def85d35abef0fc79579f7bcba7d3948821b1114b345228e97ffd9"
 #     },
 #     "v_beside_calc.xlsx": {
 #      "bytes": 11196,
-#      "sha256": "fddc262004438d852279003a578f3b245959054534041693e6ca56ca4b5ea485"
+#      "sha256": "ae09541aedeca20b50906909b4b0f2d5b97bfe163be92a87a2c1e4721d868fa3"
 #     },
 #     "v_calc_bottom.xlsx": {
 #      "bytes": 11167,
-#      "sha256": "7e393bfa34539c2bb33d3f647f6b254a7e3f3111dd6849630e07067bf0852388"
+#      "sha256": "2128ad6e025a74caf26bd9eacd911ab1b068eb6800c982a3a664b72052248c4e"
 #     },
 #     "v_calc_gt.xlsx": {
 #      "bytes": 11196,
-#      "sha256": "d5649f3e72fd5b73724bb99bbc86e5bedc3b2af67cc4cbcd58226370b80f9ba3"
+#      "sha256": "265c71352fc8fe9fc2ea631c82832dee90537716beb89ef2061035dde77fa9ae"
 #     },
 #     "v_calc_top.xlsx": {
 #      "bytes": 11164,
-#      "sha256": "4ef28a7d0da90748bbd3a68e99194a2a66db35504747fbdbb502c134bb95c824"
+#      "sha256": "fe4faa404c50eb1657b0c552e5db14889c89b3c2288729daecdff523a048cbcb"
 #     },
 #     "v_diff_gt.xlsx": {
 #      "bytes": 11123,
-#      "sha256": "36ce06d31fffe4fd3068df98006664d204ef29435c40a4c9d678ab41c1cf516d"
+#      "sha256": "6245c0710e89d67fee53288e6921f95f9396d923301c2f8d3c4eaebe87903c1b"
 #     },
 #     "v_diff_top.xlsx": {
 #      "bytes": 11094,
-#      "sha256": "46cab8d60bb0eb3316b3c8d73b49f742d1dcf63d3bfca7f337ea2b3df6c0d92a"
+#      "sha256": "e94cb2991d24b30397b3fc1add0f5df6cdac27a8f27f97e29eb467163a585d5b"
 #     },
 #     "v_pct_gt.xlsx": {
 #      "bytes": 11132,
-#      "sha256": "c301dfaed806e0309bd7ab54d89e79170cd13bf1d9c5d94f651bf79f3461d589"
+#      "sha256": "b8d15e6c629bbbe1a8ffad1144564ef27be5808bcc4615fbcf2e48e99d9d813c"
 #     },
 #     "v_pct_gt_raw.xlsx": {
 #      "bytes": 11129,
-#      "sha256": "0e7b3f43a0afb4718321641bbf02928e699140f52a3ed5fa41f3e995166a2683"
+#      "sha256": "1c8b2cd85cf74282a5c6fd3cb602415a037b0e484793b80ba7bc2f47fecf9fde"
 #     },
 #     "v_pct_top.xlsx": {
 #      "bytes": 11098,
-#      "sha256": "9841b881af0d0598a41e974720a4ade02bfaa81830078e3293cf819cfa4282e7"
+#      "sha256": "9edbfd87fc03b4c4ac3fe75bf2fccaa515194bb7bb628218cb88e85e917fc5ef"
 #     },
 #     "v_run_gt.xlsx": {
 #      "bytes": 11124,
-#      "sha256": "cb1f19bd8bd40f3d44eae4bf990e56271417442332776e5882ca88c76a6aed95"
+#      "sha256": "5285498d6afd692bde87f38bdbe6eb6dd4b633df62d80eaa968f93af0d987076"
 #     },
 #     "v_run_gt_raw.xlsx": {
 #      "bytes": 11124,
-#      "sha256": "c5403a0719c11f3bdffa9d89dd534fdd2fde874d69e31028a6b4ac49490d2782"
+#      "sha256": "e4ba9e64bb75f01fef2fd71dcd934861a6b026284e599e927b95098b8f0de8d4"
 #     },
 #     "v_run_top.xlsx": {
 #      "bytes": 11093,
-#      "sha256": "6f0f11fa9abd0136647e970b91e23ef3e4973ffb3386ba733f500188870f71b6"
+#      "sha256": "0f00d0f802ff5ffc12445132a1e7e905c55730880deda92eea566bc7c5d2541a"
 #     },
 #     "x_begins_t.xlsx": {
 #      "bytes": 11835,
-#      "sha256": "67d6e77dedc41c11eff0a39f8f403e3206fa5bbb9b497f7129a705c96865c2d1"
+#      "sha256": "5495311cb734213104b11a97d932f9f7873e0ef984ac65a8c3cebbd26660971e"
 #     },
 #     "x_contains_2.xlsx": {
 #      "bytes": 11835,
-#      "sha256": "4c9b22d82eef375521df8cb9656d808b27a62f57a2885a5fe212cc7a5b83da96"
+#      "sha256": "a650820998c16ea8bf66157f46e4a745f887eb1c9d9feba6f61b0ab6876d2abd"
 #     },
 #     "x_contains_2_14.xlsx": {
 #      "bytes": 11848,
-#      "sha256": "0fdcea737db0420d06e84c22b599cfef3d22d662ac6c972abe9b184fbf4c58f5"
+#      "sha256": "7f1de3536cf59d384b5c6cfca91fdf453bf84e637c51142ffef9be784e2bdfe3"
 #     },
 #     "x_contains_colon.xlsx": {
 #      "bytes": 11836,
-#      "sha256": "31d33f1a677e4bb213713f12bcc8e3607e8b4264666335218479d4a51395290e"
+#      "sha256": "8310ef8c3e15e1bc77bf4120c66342967949f9000678da8697be3d0faf81d914"
 #     },
 #     "x_contains_colon_14.xlsx": {
 #      "bytes": 11849,
-#      "sha256": "40ad8810eac4b41e33def0295fd0b388386cb208e5eb53cf17f6f8a046195a60"
+#      "sha256": "4db02ebc0f1a3c95461bf32748af77ca42a6dcb6e2edb038a1a15e662b738a49"
 #     },
 #     "x_contains_dash.xlsx": {
 #      "bytes": 11834,
-#      "sha256": "46fc9a1f4c12132da97e96da605f235678a0f62d87331c65c54ca8ecd7a45d03"
+#      "sha256": "34cf71419d90b20ba9235bfef82b0814ffa5d86813b32c72474780a58261f6f0"
 #     },
 #     "x_contains_slash.xlsx": {
 #      "bytes": 11836,
-#      "sha256": "0d9fc8f4df435a1307e95d92de6a5afad4ff735c7ecc7064caa00dd6a29f7aaa"
+#      "sha256": "1f479783aced60041d52ce777b07b0e78d0caf50f2b687e8f00ee82b8ae550db"
 #     },
 #     "x_contains_slash_14.xlsx": {
 #      "bytes": 11848,
-#      "sha256": "a8c36642c76583383d7a54a14f74082599aed4f8d5d1c4ea9f7d3c2bd0f1e197"
+#      "sha256": "6892343ddec2c3da9153831ab7d9348eefda4449a8824d2adb4ed24b447828d2"
 #     },
 #     "x_date_after.xlsx": {
 #      "bytes": 11895,
-#      "sha256": "8970699d1f6567daeaecfc7a929c435399434d40fabe0c6c1583b009dddf8834"
+#      "sha256": "d95409f07da786a35b43a6ba01666623ed8d49f42feb761c40444e4d1ad5757f"
 #     },
 #     "x_date_december.xlsx": {
 #      "bytes": 11809,
-#      "sha256": "fb56a8a114da3595375720092a50f1ea0873363d5dbd95129e921c825352c15e"
+#      "sha256": "0c9b33d50ca0958d1b1d0d9f7d41085cc709f414ab266940904d7716586c9a03"
 #     },
 #     "x_error.xlsx": {
 #      "bytes": 11836,
-#      "sha256": "b7c594a2a91b802001c48252c15bd24be0af49acb06756f5f9a20ee6bdb8d97f"
+#      "sha256": "0c2fd83c53f44b344446abb5c1f8ce46e5df404505dd92b0258e6dd6c882e4fd"
 #     },
 #     "x_gt_0.xlsx": {
 #      "bytes": 11839,
-#      "sha256": "bac29d0500dfe80dd69ee7f7a8a28c848bd64378fa5511616316f450c2aea23d"
+#      "sha256": "a58e923db21ecf1f865ca34fae46be11db823f447a9d80defa3f39035a60b66d"
 #     },
 #     "x_gt_a.xlsx": {
 #      "bytes": 11842,
-#      "sha256": "f5b47e2e763cf0b07e73af2b503aab82ce5f1b9cee9c629fd137bd7980799c8d"
+#      "sha256": "aa7d68722aa2159604f5b6cf6de6848d90caf4141fb338abe81c22d4b99c00eb"
 #     },
 #     "x_lt_99999.xlsx": {
 #      "bytes": 11843,
-#      "sha256": "6f80c7cf9a48c9d892a62afbfc700abfbbe3c7bff599fd97c6ee075537b8c2e4"
+#      "sha256": "045f717a826512855a436b12dc00339a86d777c78fed165e75d265823f12d361"
 #     },
 #     "x_lt_a.xlsx": {
 #      "bytes": 11840,
-#      "sha256": "b54c67a02e832679a105b55722f70b1f88a4ca1bbbb1240596345fc918b5efe4"
+#      "sha256": "8fe87f292f3f692276a74be7532436e96b19049e37636946f1dbd525b899dda2"
 #     },
 #     "x_not_error.xlsx": {
 #      "bytes": 11853,
-#      "sha256": "866be6f516c44b5a784fcc31b5b0444a02e10897b8c354246fe9ca9c1bd821e5"
+#      "sha256": "03c6a55b071ed7fd657fe8ed7da3c448308d79fb3d1eef36cf4ffbb4528bfc98"
 #     },
 #     "x_top.xlsx": {
 #      "bytes": 11821,
-#      "sha256": "b491e85d8a85b474f87090262067c29031c285bd6f504e376e36e2cfcfdafc1b"
+#      "sha256": "07ab81c955f0166c7b1ac73eb93309d5ffa9129caa7c8b4be865344a68749ce8"
 #     },
 #     "x_true.xlsx": {
 #      "bytes": 11833,
-#      "sha256": "c6671f678c865b6880ddc53d01dd7329cb73bb7acd00e789b1fea5f3cb2d3d4d"
+#      "sha256": "adebc22eb2661c735f2ddb5b79168a25039aed58605951c21d15c415c4a28a58"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261209-220046-pivot-rest",
-#    "manifest_sha256": "db2f2ab06ccbcd5c312debe04ed6f08fafea0c73363c35580fd32dff99735ac5",
-#    "runner_version": "0.1.103"
+#    "job_id": "xlrecalc-20261210-144658-pivot-rest",
+#    "manifest_sha256": "746a88514f4616b990ae45825a7fa42c5330f0661e0bd21ba3cf123022f8c2f2",
+#    "runner_version": "0.1.104"
 #   }
 # columns: case, kind, where, attributes or type, value (Python repr)
 s_g_my_range_months_asc	cell	A3	s	'Row Labels'
@@ -2122,3 +2130,75 @@ b_top	rowItems	2	{"t":"grand"}	[0]
 b_top	colItems	0	{}	[]
 b_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
 b_top	again			'same'
+o_calc_up	cell	A3	s	'Row Labels'
+o_calc_up	cell	B3	s	'Sum of Qty'
+o_calc_up	cell	C3	s	'Sum of Ratio'
+o_calc_up	cell	A4	s	'North'
+o_calc_up	cell	B4	n	38.0
+o_calc_up	cell	C4	n	0.47368421052631576
+o_calc_up	cell	A5	s	'West'
+o_calc_up	cell	B5	n	30.0
+o_calc_up	cell	C5	n	0.6666666666666666
+o_calc_up	cell	A6	s	'East'
+o_calc_up	cell	B6	n	24.0
+o_calc_up	cell	C6	n	0.75
+o_calc_up	cell	A7	s	'Grand Total'
+o_calc_up	cell	B7	n	92.0
+o_calc_up	cell	C7	n	0.6086956521739131
+o_calc_up	field	Region	{"autoSortScope":"[[\"4294967294\",[\"1\"]]]","axis":"axisRow","sortType":"ascending"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+o_calc_up	field	Item	{}	[]
+o_calc_up	field	Price	{}	[]
+o_calc_up	field	Qty	{}	[]
+o_calc_up	field	Sales	{}	[]
+o_calc_up	field	Unit Price	{}	[]
+o_calc_up	field	QtyT	{}	[]
+o_calc_up	field	QtyE	{}	[]
+o_calc_up	field	Zero	{}	[]
+o_calc_up	field	Flag	{}	[]
+o_calc_up	field	Ratio	{"defaultSubtotal":"0"}	[]
+o_calc_up	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+o_calc_up	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Ratio"}	
+o_calc_up	rowItems	0	{}	[1]
+o_calc_up	rowItems	1	{}	[2]
+o_calc_up	rowItems	2	{}	[0]
+o_calc_up	rowItems	3	{"t":"grand"}	[0]
+o_calc_up	colItems	0	{}	[0]
+o_calc_up	colItems	1	{"i":"1"}	[1]
+o_calc_up	filters			''
+o_calc_up	again			'same'
+o_calc_down	cell	A3	s	'Row Labels'
+o_calc_down	cell	B3	s	'Sum of Qty'
+o_calc_down	cell	C3	s	'Sum of Ratio'
+o_calc_down	cell	A4	s	'East'
+o_calc_down	cell	B4	n	24.0
+o_calc_down	cell	C4	n	0.75
+o_calc_down	cell	A5	s	'West'
+o_calc_down	cell	B5	n	30.0
+o_calc_down	cell	C5	n	0.6666666666666666
+o_calc_down	cell	A6	s	'North'
+o_calc_down	cell	B6	n	38.0
+o_calc_down	cell	C6	n	0.47368421052631576
+o_calc_down	cell	A7	s	'Grand Total'
+o_calc_down	cell	B7	n	92.0
+o_calc_down	cell	C7	n	0.6086956521739131
+o_calc_down	field	Region	{"autoSortScope":"[[\"4294967294\",[\"1\"]]]","axis":"axisRow","sortType":"descending"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+o_calc_down	field	Item	{}	[]
+o_calc_down	field	Price	{}	[]
+o_calc_down	field	Qty	{}	[]
+o_calc_down	field	Sales	{}	[]
+o_calc_down	field	Unit Price	{}	[]
+o_calc_down	field	QtyT	{}	[]
+o_calc_down	field	QtyE	{}	[]
+o_calc_down	field	Zero	{}	[]
+o_calc_down	field	Flag	{}	[]
+o_calc_down	field	Ratio	{"defaultSubtotal":"0"}	[]
+o_calc_down	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+o_calc_down	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Ratio"}	
+o_calc_down	rowItems	0	{}	[0]
+o_calc_down	rowItems	1	{}	[2]
+o_calc_down	rowItems	2	{}	[1]
+o_calc_down	rowItems	3	{"t":"grand"}	[0]
+o_calc_down	colItems	0	{}	[0]
+o_calc_down	colItems	1	{"i":"1"}	[1]
+o_calc_down	filters			''
+o_calc_down	again			'same'
