@@ -1,0 +1,2376 @@
+# suite: pivot_group_kinds
+# generator: capture/pivot_group_kinds_probe.py
+# method: the job beside this file (pivot_group_kinds.job.json) opens each case's workbook,
+#   refreshes its pivot table and saves a copy, then refreshes it again and saves another
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "auto_be.xlsx": {
+#      "bytes": 11827,
+#      "sha256": "05c1a8d104150b600aa2d56ef9ab38b3d606451a661a8169827c07ffba62b808"
+#     },
+#     "auto_bt.xlsx": {
+#      "bytes": 11841,
+#      "sha256": "81c0c66927b2113aa11a67536cc032f15023c53024ef8bd81b6f061a289be1ad"
+#     },
+#     "auto_te.xlsx": {
+#      "bytes": 11847,
+#      "sha256": "f07e481d66d1ec711c83c223bba65418a65e1496ebe4e222034a33af98efe7bf"
+#     },
+#     "below_xxx.xlsx": {
+#      "bytes": 10883,
+#      "sha256": "5faf83ac770239643884aac8b15455a07fa70ea74fd89315ba0d6ce6f902d417"
+#     },
+#     "bounded_n.xlsx": {
+#      "bytes": 10884,
+#      "sha256": "b1715d4615dae87c2db714eb11744b03c5ef7e06003ffa5d458de1304cccb813"
+#     },
+#     "bounded_xxx.xlsx": {
+#      "bytes": 10882,
+#      "sha256": "00610004bc41fb303787c9a1927d3d879d2b70fa0449179ff68f3e47d321a11d"
+#     },
+#     "dated_bd.xlsx": {
+#      "bytes": 10209,
+#      "sha256": "15f7d9b11c05d1d8a830e1b860478ee112ac6a972385bb58771acf3d3b16f917"
+#     },
+#     "dated_dd.xlsx": {
+#      "bytes": 10207,
+#      "sha256": "199ef5472f432bef557693910d3c83a0a8664f56995e1d3c57c0d3b3ba43aa2f"
+#     },
+#     "dated_dt.xlsx": {
+#      "bytes": 10229,
+#      "sha256": "9baeacbf74f910cf5243610e66743a62fba2f4c6a6260f925c7c0f58f26a2046"
+#     },
+#     "dated_nd.xlsx": {
+#      "bytes": 10208,
+#      "sha256": "129602a30e46ea10ddfe3761f2e8c93b78e8f92386ff8d97c2c45ecfd9993864"
+#     },
+#     "dates_bb.xlsx": {
+#      "bytes": 11634,
+#      "sha256": "9d99cc37878583bb0470161f21f396baa8cc782de4d1095fc78c0e116ed0b9f4"
+#     },
+#     "dates_dd.xlsx": {
+#      "bytes": 11632,
+#      "sha256": "77452612e5fe72f53340a5997a0cb98ba5828fb67ee89b840b625caa9d6ef093"
+#     },
+#     "dates_nn.xlsx": {
+#      "bytes": 11633,
+#      "sha256": "4bea4ab6c3a6d8c9b79ff2af6f4c1038c7718beb9be46d2ecbf542db622d7429"
+#     },
+#     "dates_tt.xlsx": {
+#      "bytes": 11656,
+#      "sha256": "c06e0399b9484f191020b78520490a8584f938258fd2bbf6db32a021503110dc"
+#     },
+#     "dates_tx.xlsx": {
+#      "bytes": 11660,
+#      "sha256": "106d8135dc481c27c26d43ca400bcd665d3a7609945545ee6a2decd562f3b0e5"
+#     },
+#     "days_e.xlsx": {
+#      "bytes": 11585,
+#      "sha256": "70140792213f55a2c8ffd45a95a0e0867b0df6d15ea54186c97a6a184f21064f"
+#     },
+#     "days_xe.xlsx": {
+#      "bytes": 11584,
+#      "sha256": "13010827d206e50bd7e7a95e489a4132c2ef387f157873b3bc54c252f9b29543"
+#     },
+#     "late_xxx.xlsx": {
+#      "bytes": 11164,
+#      "sha256": "3bac9f1a55904606c3504c265acedd16c642d1dcf9b9c6c7ea084659204ceafe"
+#     },
+#     "months_d.xlsx": {
+#      "bytes": 11147,
+#      "sha256": "f2f30d270d02861ce999bf16a3fe6405f26cd1b0e26884ca2ff4555154144750"
+#     },
+#     "months_e.xlsx": {
+#      "bytes": 11157,
+#      "sha256": "94ebe93afc8fd4b5fbd73f2ea0cdc56a17745ceb42b240599974655f37107a91"
+#     },
+#     "months_l.xlsx": {
+#      "bytes": 11152,
+#      "sha256": "1427403c924a43b0e5ea42e0fb9750830c55adac4759ad141bb39aaedf5cf16b"
+#     },
+#     "months_n.xlsx": {
+#      "bytes": 11148,
+#      "sha256": "6769fec57bd9b9e7695830016f3afba4ac34fd83afda29daff68c586330bdc39"
+#     },
+#     "months_t.xlsx": {
+#      "bytes": 11172,
+#      "sha256": "b64389866c68446095552a24047b3f6e2af89934ea0bc56ab5f57826a523342d"
+#     },
+#     "months_xb.xlsx": {
+#      "bytes": 11148,
+#      "sha256": "c06a58a493b9e16d1f85947d52856e3ab28239c06cb3c6ee7f407a8be6c475fe"
+#     },
+#     "months_xe.xlsx": {
+#      "bytes": 11156,
+#      "sha256": "912d37b0f588bd166efdde512e14bebc21a99775cfd0cef9166908d524f68c94"
+#     },
+#     "months_xl.xlsx": {
+#      "bytes": 11152,
+#      "sha256": "3d4d5e24d57ab18e09cb98831ef9b4d80ad20f2730778a026bdf1ba312cdb455"
+#     },
+#     "months_xn.xlsx": {
+#      "bytes": 11147,
+#      "sha256": "1d336c8e9d5d6fe45a0d0fa3a06851178e283ff7caae0ff5ae92d50a8182dd40"
+#     },
+#     "months_xt.xlsx": {
+#      "bytes": 11172,
+#      "sha256": "f4020178728ca8777555d31da6f1671be10b150f28fc59c3fbfad3c52981e062"
+#     },
+#     "months_xxx.xlsx": {
+#      "bytes": 11150,
+#      "sha256": "a0829db79ee62c3ae3e53882243a85bee4779446b75edd294bed256ceb2f542f"
+#     },
+#     "n10_be.xlsx": {
+#      "bytes": 13036,
+#      "sha256": "5a7bb276549b79dcb665448fa1180201132733a5cad0bdd22c53074f7801f872"
+#     },
+#     "n10_bt.xlsx": {
+#      "bytes": 13052,
+#      "sha256": "bddf525bb7bcc915e1c2c3af887c3fc0378542a1741edef8c558e06d5bd4ced5"
+#     },
+#     "n10_te.xlsx": {
+#      "bytes": 13059,
+#      "sha256": "3f472880fb256e4609f4c4216dc0137b03a05f336392f0ffd0983ded144357e5"
+#     },
+#     "numbers_d.xlsx": {
+#      "bytes": 10878,
+#      "sha256": "276eb80ab4e734cfa80dac1c8d35b5ccc7c5e8e256ee1ccb5599c91c5f064ff1"
+#     },
+#     "numbers_e.xlsx": {
+#      "bytes": 10887,
+#      "sha256": "2ce9a40e5e1c64ffb2416d73c3942dbb626f77503cb667940772eced1ab46e9a"
+#     },
+#     "numbers_l.xlsx": {
+#      "bytes": 10882,
+#      "sha256": "d6a52c310eb6c2cdee2bb7f661b1f2ae7fca2e8b66bf7ec47968bd3c81c7a116"
+#     },
+#     "numbers_n.xlsx": {
+#      "bytes": 10877,
+#      "sha256": "0b8d1e4f0d60e05f0d669a92db3cb889f249d7456257efd9c3925bd83397397d"
+#     },
+#     "numbers_t.xlsx": {
+#      "bytes": 10902,
+#      "sha256": "f2c6d0625ebc41f5ba4d8e1f35deffd8751fe2bc225a88b1d6a13c866279c0ba"
+#     },
+#     "numbers_te.xlsx": {
+#      "bytes": 10909,
+#      "sha256": "839604b0528299af88a34858ce66d2746f7b27d8506c9dffeb6dc1b24444a1c3"
+#     },
+#     "numbers_tt.xlsx": {
+#      "bytes": 10901,
+#      "sha256": "e6088969540cf746f31f39bf7ee8d004db9c74c07c50ee8029511b4944a6e78e"
+#     },
+#     "numbers_xb.xlsx": {
+#      "bytes": 10874,
+#      "sha256": "a13de4861e6bf6a11263f1e3ea22682114aa238f4601261c153f79ca9dca4988"
+#     },
+#     "numbers_xd.xlsx": {
+#      "bytes": 10875,
+#      "sha256": "154fa7ba5f7727224b426dffc8da4e25b56267d45105d1e1c91868083029f56e"
+#     },
+#     "numbers_xe.xlsx": {
+#      "bytes": 10883,
+#      "sha256": "523c45c01108a53956b8bbcb148dd4c211afe2a8b3a09f0c85cc7fb6f992a3ae"
+#     },
+#     "numbers_xl.xlsx": {
+#      "bytes": 10879,
+#      "sha256": "625927cba1b5209d1e7416063867993330d1127b5953adfd8116bad871db88a0"
+#     },
+#     "numbers_xt.xlsx": {
+#      "bytes": 10898,
+#      "sha256": "8b6c6c451c711ffa00fa620b4b25cd1feedc35d1914d9cffc6d5f12eb7b6556b"
+#     },
+#     "numbers_xte.xlsx": {
+#      "bytes": 10905,
+#      "sha256": "2648ee255c2432b1f219ff5b097737fc44d5ff195b53780821a0e36789d028a9"
+#     },
+#     "numbers_xxx.xlsx": {
+#      "bytes": 10875,
+#      "sha256": "540977aef35fd9bfed5bf1885ecbdbad283c02f0dd2d55d46598bca6fd9b4ed9"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261210-111638-group-kinds",
+#    "manifest_sha256": "03baebc26a63e009d26f10a9fd7fac37d409b7a42c56deca33a090283bd01260",
+#    "runner_version": "0.1.103"
+#   }
+# columns: case, kind, where, attributes or type, value (Python repr)
+numbers_xxx	cell	A3	s	'Row Labels'
+numbers_xxx	cell	B3	s	'Sum of Amount'
+numbers_xxx	cell	A4	s	'(blank)'
+numbers_xxx	cell	B4	n	16.0
+numbers_xxx	cell	A5	s	'2.5-12.5'
+numbers_xxx	cell	B5	n	515.0
+numbers_xxx	cell	A6	s	'12.5-22.5'
+numbers_xxx	cell	B6	n	36.0
+numbers_xxx	cell	A7	s	'22.5-32.5'
+numbers_xxx	cell	B7	n	192.0
+numbers_xxx	cell	A8	s	'32.5-42.5'
+numbers_xxx	cell	B8	n	8.0
+numbers_xxx	cell	A9	s	'42.5-52.5'
+numbers_xxx	cell	B9	n	256.0
+numbers_xxx	cell	A10	s	'Grand Total'
+numbers_xxx	cell	B10	n	1023.0
+numbers_xxx	field	Date	{}	[]
+numbers_xxx	field	Num	{"axis":"axisRow"}	[('(blank)', {}), ('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), (None, {'t': 'default'})]
+numbers_xxx	field	Region	{}	[]
+numbers_xxx	field	Amount	{}	[]
+numbers_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xxx	rowItems	0	{}	[0]
+numbers_xxx	rowItems	1	{}	[1]
+numbers_xxx	rowItems	2	{}	[2]
+numbers_xxx	rowItems	3	{}	[3]
+numbers_xxx	rowItems	4	{}	[4]
+numbers_xxx	rowItems	5	{}	[5]
+numbers_xxx	rowItems	6	{"t":"grand"}	[0]
+numbers_xxx	colItems	0	{}	[]
+numbers_xxx	filters			''
+numbers_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="(blank)"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xxx	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xxx	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item t="default"/></items></pivotField>'
+numbers_xxx	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xxx	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xxx	again			'same'
+numbers_n	cell	A3	s	'Row Labels'
+numbers_n	cell	B3	s	'Sum of Amount'
+numbers_n	cell	A4	n	2.5
+numbers_n	cell	B4	n	1.0
+numbers_n	cell	A5	n	7.0
+numbers_n	cell	B5	n	18.0
+numbers_n	cell	A6	n	13.25
+numbers_n	cell	B6	n	4.0
+numbers_n	cell	A7	n	40.0
+numbers_n	cell	B7	n	8.0
+numbers_n	cell	A8	n	12.5
+numbers_n	cell	B8	n	32.0
+numbers_n	cell	A9	n	22.5
+numbers_n	cell	B9	n	64.0
+numbers_n	cell	A10	n	30.0
+numbers_n	cell	B10	n	128.0
+numbers_n	cell	A11	n	52.5
+numbers_n	cell	B11	n	256.0
+numbers_n	cell	A12	n	3.0
+numbers_n	cell	B12	n	512.0
+numbers_n	cell	A13	s	'Grand Total'
+numbers_n	cell	B13	n	1023.0
+numbers_n	field	Date	{}	[]
+numbers_n	field	Num	{"axis":"axisRow"}	[('2.5', {}), ('7', {}), ('13.25', {}), ('40', {}), ('12.5', {}), ('22.5', {}), ('30', {}), ('52.5', {}), ('3', {}), (None, {'t': 'default'})]
+numbers_n	field	Region	{}	[]
+numbers_n	field	Amount	{}	[]
+numbers_n	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_n	rowItems	0	{}	[0]
+numbers_n	rowItems	1	{}	[1]
+numbers_n	rowItems	2	{}	[2]
+numbers_n	rowItems	3	{}	[3]
+numbers_n	rowItems	4	{}	[4]
+numbers_n	rowItems	5	{}	[5]
+numbers_n	rowItems	6	{}	[6]
+numbers_n	rowItems	7	{}	[7]
+numbers_n	rowItems	8	{}	[8]
+numbers_n	rowItems	9	{"t":"grand"}	[0]
+numbers_n	colItems	0	{}	[]
+numbers_n	filters			''
+numbers_n	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_n	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="2.5" maxValue="52.5" count="9"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems></cacheField>'
+numbers_n	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_n	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_n	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_n	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="10"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item t="default"/></items></pivotField>'
+numbers_n	pivotField	2		'<pivotField showAll="0"/>'
+numbers_n	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_n	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_n	again			'same'
+numbers_t	cell	A3	s	'Row Labels'
+numbers_t	cell	B3	s	'Sum of Amount'
+numbers_t	cell	A4	s	'2.5-12.5'
+numbers_t	cell	B4	n	515.0
+numbers_t	cell	A5	s	'12.5-22.5'
+numbers_t	cell	B5	n	36.0
+numbers_t	cell	A6	s	'22.5-32.5'
+numbers_t	cell	B6	n	192.0
+numbers_t	cell	A7	s	'32.5-42.5'
+numbers_t	cell	B7	n	8.0
+numbers_t	cell	A8	s	'42.5-52.5'
+numbers_t	cell	B8	n	256.0
+numbers_t	cell	A9	s	'>52.5'
+numbers_t	cell	B9	n	16.0
+numbers_t	cell	A10	s	'Grand Total'
+numbers_t	cell	B10	n	1023.0
+numbers_t	field	Date	{}	[]
+numbers_t	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_t	field	Region	{}	[]
+numbers_t	field	Amount	{}	[]
+numbers_t	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_t	rowItems	0	{}	[0]
+numbers_t	rowItems	1	{}	[1]
+numbers_t	rowItems	2	{}	[2]
+numbers_t	rowItems	3	{}	[3]
+numbers_t	rowItems	4	{}	[4]
+numbers_t	rowItems	5	{}	[5]
+numbers_t	rowItems	6	{"t":"grand"}	[0]
+numbers_t	colItems	0	{}	[]
+numbers_t	filters			''
+numbers_t	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_t	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_t	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_t	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_t	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_t	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_t	pivotField	2		'<pivotField showAll="0"/>'
+numbers_t	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_t	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_t	again			["numbers_t\tcell\tA3\ts\t'Row Labels'", "numbers_t\tcell\tB3\ts\t'Sum of Amount'", "numbers_t\tcell\tA4\ts\t'2.5-12.5'", 'numbers_t\tcell\tB4\tn\t515.0', "numbers_t\tcell\tA5\ts\t'12.5-22.5'", 'numbers_t\tcell\tB5\tn\t36.0', "numbers_t\tcell\tA6\ts\t'22.5-32.5'", 'numbers_t\tcell\tB6\tn\t192.0', "numbers_t\tcell\tA7\ts\t'32.5-42.5'", 'numbers_t\tcell\tB7\tn\t8.0', "numbers_t\tcell\tA8\ts\t'42.5-52.5'", 'numbers_t\tcell\tB8\tn\t256.0', "numbers_t\tcell\tA9\ts\t'<2.5'", 'numbers_t\tcell\tB9\tn\t16.0', "numbers_t\tcell\tA10\ts\t'Grand Total'", 'numbers_t\tcell\tB10\tn\t1023.0', 'numbers_t\tfield\tDate\t{}\t[]', 'numbers_t\tfield\tNum\t{"axis":"axisRow"}\t[(\'2.5-12.5\', {}), (\'12.5-22.5\', {}), (\'22.5-32.5\', {}), (\'32.5-42.5\', {}), (\'42.5-52.5\', {}), (\'>52.5\', {}), (\'<2.5\', {}), (None, {\'t\': \'default\'})]', 'numbers_t\tfield\tRegion\t{}\t[]', 'numbers_t\tfield\tAmount\t{}\t[]', 'numbers_t\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}\t', 'numbers_t\trowItems\t0\t{}\t[0]', 'numbers_t\trowItems\t1\t{}\t[1]', 'numbers_t\trowItems\t2\t{}\t[2]', 'numbers_t\trowItems\t3\t{}\t[3]', 'numbers_t\trowItems\t4\t{}\t[4]', 'numbers_t\trowItems\t5\t{}\t[6]', 'numbers_t\trowItems\t6\t{"t":"grand"}\t[0]', 'numbers_t\tcolItems\t0\t{}\t[]', "numbers_t\tfilters\t\t\t''", 'numbers_t\tcacheField\t0\t\t\'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>\'', 'numbers_t\tcacheField\t1\t\t\'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>\'', 'numbers_t\tcacheField\t2\t\t\'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>\'', 'numbers_t\tcacheField\t3\t\t\'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>\'', 'numbers_t\tpivotField\t0\t\t\'<pivotField numFmtId="164" showAll="0"/>\'', 'numbers_t\tpivotField\t1\t\t\'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>\'', 'numbers_t\tpivotField\t2\t\t\'<pivotField showAll="0"/>\'', 'numbers_t\tpivotField\t3\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'numbers_t\taxes\t\t\t\'<rowFields count="1"><field x="1"/></rowFields>\'']
+numbers_e	cell	A3	s	'Row Labels'
+numbers_e	cell	B3	s	'Sum of Amount'
+numbers_e	cell	A4	s	'2.5-12.5'
+numbers_e	cell	B4	n	515.0
+numbers_e	cell	A5	s	'12.5-22.5'
+numbers_e	cell	B5	n	36.0
+numbers_e	cell	A6	s	'22.5-32.5'
+numbers_e	cell	B6	n	192.0
+numbers_e	cell	A7	s	'32.5-42.5'
+numbers_e	cell	B7	n	8.0
+numbers_e	cell	A8	s	'42.5-52.5'
+numbers_e	cell	B8	n	256.0
+numbers_e	cell	A9	s	'<2.5'
+numbers_e	cell	B9	n	16.0
+numbers_e	cell	A10	s	'Grand Total'
+numbers_e	cell	B10	n	1023.0
+numbers_e	field	Date	{}	[]
+numbers_e	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_e	field	Region	{}	[]
+numbers_e	field	Amount	{}	[]
+numbers_e	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_e	rowItems	0	{}	[0]
+numbers_e	rowItems	1	{}	[1]
+numbers_e	rowItems	2	{}	[2]
+numbers_e	rowItems	3	{}	[3]
+numbers_e	rowItems	4	{}	[4]
+numbers_e	rowItems	5	{}	[6]
+numbers_e	rowItems	6	{"t":"grand"}	[0]
+numbers_e	colItems	0	{}	[]
+numbers_e	filters			''
+numbers_e	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_e	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><e v="#N/A"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_e	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_e	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_e	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_e	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_e	pivotField	2		'<pivotField showAll="0"/>'
+numbers_e	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_e	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_e	again			'same'
+numbers_l	cell	A3	s	'Row Labels'
+numbers_l	cell	B3	s	'Sum of Amount'
+numbers_l	cell	A4	s	'2.5-12.5'
+numbers_l	cell	B4	n	515.0
+numbers_l	cell	A5	s	'12.5-22.5'
+numbers_l	cell	B5	n	36.0
+numbers_l	cell	A6	s	'22.5-32.5'
+numbers_l	cell	B6	n	192.0
+numbers_l	cell	A7	s	'32.5-42.5'
+numbers_l	cell	B7	n	8.0
+numbers_l	cell	A8	s	'42.5-52.5'
+numbers_l	cell	B8	n	256.0
+numbers_l	cell	A9	s	'<2.5'
+numbers_l	cell	B9	n	16.0
+numbers_l	cell	A10	s	'Grand Total'
+numbers_l	cell	B10	n	1023.0
+numbers_l	field	Date	{}	[]
+numbers_l	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_l	field	Region	{}	[]
+numbers_l	field	Amount	{}	[]
+numbers_l	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_l	rowItems	0	{}	[0]
+numbers_l	rowItems	1	{}	[1]
+numbers_l	rowItems	2	{}	[2]
+numbers_l	rowItems	3	{}	[3]
+numbers_l	rowItems	4	{}	[4]
+numbers_l	rowItems	5	{}	[6]
+numbers_l	rowItems	6	{"t":"grand"}	[0]
+numbers_l	colItems	0	{}	[]
+numbers_l	filters			''
+numbers_l	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_l	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><b v="1"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_l	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_l	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_l	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_l	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_l	pivotField	2		'<pivotField showAll="0"/>'
+numbers_l	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_l	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_l	again			'same'
+numbers_d	cell	A3	s	'Row Labels'
+numbers_d	cell	B3	s	'Sum of Amount'
+numbers_d	cell	A4	n	2.5
+numbers_d	cell	B4	n	1.0
+numbers_d	cell	A5	n	7.0
+numbers_d	cell	B5	n	2.0
+numbers_d	cell	A6	n	13.25
+numbers_d	cell	B6	n	4.0
+numbers_d	cell	A7	n	40.0
+numbers_d	cell	B7	n	8.0
+numbers_d	cell	A8	n	45351.0
+numbers_d	cell	B8	n	16.0
+numbers_d	cell	A9	n	12.5
+numbers_d	cell	B9	n	32.0
+numbers_d	cell	A10	n	22.5
+numbers_d	cell	B10	n	64.0
+numbers_d	cell	A11	n	30.0
+numbers_d	cell	B11	n	128.0
+numbers_d	cell	A12	n	52.5
+numbers_d	cell	B12	n	256.0
+numbers_d	cell	A13	n	3.0
+numbers_d	cell	B13	n	512.0
+numbers_d	cell	A14	s	'Grand Total'
+numbers_d	cell	B14	n	1023.0
+numbers_d	field	Date	{}	[]
+numbers_d	field	Num	{"axis":"axisRow"}	[('2.5', {}), ('7', {}), ('13.25', {}), ('40', {}), ('2024-02-29T00:00:00', {}), ('12.5', {}), ('22.5', {}), ('30', {}), ('52.5', {}), ('3', {}), (None, {'t': 'default'})]
+numbers_d	field	Region	{}	[]
+numbers_d	field	Amount	{}	[]
+numbers_d	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_d	rowItems	0	{}	[0]
+numbers_d	rowItems	1	{}	[1]
+numbers_d	rowItems	2	{}	[2]
+numbers_d	rowItems	3	{}	[3]
+numbers_d	rowItems	4	{}	[4]
+numbers_d	rowItems	5	{}	[5]
+numbers_d	rowItems	6	{}	[6]
+numbers_d	rowItems	7	{}	[7]
+numbers_d	rowItems	8	{}	[8]
+numbers_d	rowItems	9	{}	[9]
+numbers_d	rowItems	10	{"t":"grand"}	[0]
+numbers_d	colItems	0	{}	[]
+numbers_d	filters			''
+numbers_d	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_d	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsDate="1" containsString="0" containsMixedTypes="1" minDate="1899-12-31T00:05:04" maxDate="1900-01-02T17:15:04" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><d v="2024-02-29T00:00:00"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems></cacheField>'
+numbers_d	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_d	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_d	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_d	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item t="default"/></items></pivotField>'
+numbers_d	pivotField	2		'<pivotField showAll="0"/>'
+numbers_d	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_d	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_d	again			'same'
+numbers_xt	cell	A3	s	'Row Labels'
+numbers_xt	cell	B3	s	'Sum of Amount'
+numbers_xt	cell	A4	s	'2.5-12.5'
+numbers_xt	cell	B4	n	515.0
+numbers_xt	cell	A5	s	'12.5-22.5'
+numbers_xt	cell	B5	n	4.0
+numbers_xt	cell	A6	s	'22.5-32.5'
+numbers_xt	cell	B6	n	192.0
+numbers_xt	cell	A7	s	'32.5-42.5'
+numbers_xt	cell	B7	n	8.0
+numbers_xt	cell	A8	s	'42.5-52.5'
+numbers_xt	cell	B8	n	256.0
+numbers_xt	cell	A9	s	'>52.5'
+numbers_xt	cell	B9	n	32.0
+numbers_xt	cell	A10	s	'<2.5'
+numbers_xt	cell	B10	n	16.0
+numbers_xt	cell	A11	s	'Grand Total'
+numbers_xt	cell	B11	n	1023.0
+numbers_xt	field	Date	{}	[]
+numbers_xt	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_xt	field	Region	{}	[]
+numbers_xt	field	Amount	{}	[]
+numbers_xt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xt	rowItems	0	{}	[0]
+numbers_xt	rowItems	1	{}	[1]
+numbers_xt	rowItems	2	{}	[2]
+numbers_xt	rowItems	3	{}	[3]
+numbers_xt	rowItems	4	{}	[4]
+numbers_xt	rowItems	5	{}	[5]
+numbers_xt	rowItems	6	{}	[6]
+numbers_xt	rowItems	7	{"t":"grand"}	[0]
+numbers_xt	colItems	0	{}	[]
+numbers_xt	filters			''
+numbers_xt	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xt	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><s v="none"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xt	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xt	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xt	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xt	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_xt	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xt	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xt	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xt	again			["numbers_xt\tcell\tA3\ts\t'Row Labels'", "numbers_xt\tcell\tB3\ts\t'Sum of Amount'", "numbers_xt\tcell\tA4\ts\t'2.5-12.5'", 'numbers_xt\tcell\tB4\tn\t515.0', "numbers_xt\tcell\tA5\ts\t'12.5-22.5'", 'numbers_xt\tcell\tB5\tn\t4.0', "numbers_xt\tcell\tA6\ts\t'22.5-32.5'", 'numbers_xt\tcell\tB6\tn\t192.0', "numbers_xt\tcell\tA7\ts\t'32.5-42.5'", 'numbers_xt\tcell\tB7\tn\t8.0', "numbers_xt\tcell\tA8\ts\t'42.5-52.5'", 'numbers_xt\tcell\tB8\tn\t256.0', "numbers_xt\tcell\tA9\ts\t'<2.5'", 'numbers_xt\tcell\tB9\tn\t48.0', "numbers_xt\tcell\tA10\ts\t'Grand Total'", 'numbers_xt\tcell\tB10\tn\t1023.0', 'numbers_xt\tfield\tDate\t{}\t[]', 'numbers_xt\tfield\tNum\t{"axis":"axisRow"}\t[(\'2.5-12.5\', {}), (\'12.5-22.5\', {}), (\'22.5-32.5\', {}), (\'32.5-42.5\', {}), (\'42.5-52.5\', {}), (\'>52.5\', {}), (\'<2.5\', {}), (None, {\'t\': \'default\'})]', 'numbers_xt\tfield\tRegion\t{}\t[]', 'numbers_xt\tfield\tAmount\t{}\t[]', 'numbers_xt\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}\t', 'numbers_xt\trowItems\t0\t{}\t[0]', 'numbers_xt\trowItems\t1\t{}\t[1]', 'numbers_xt\trowItems\t2\t{}\t[2]', 'numbers_xt\trowItems\t3\t{}\t[3]', 'numbers_xt\trowItems\t4\t{}\t[4]', 'numbers_xt\trowItems\t5\t{}\t[6]', 'numbers_xt\trowItems\t6\t{"t":"grand"}\t[0]', 'numbers_xt\tcolItems\t0\t{}\t[]', "numbers_xt\tfilters\t\t\t''", 'numbers_xt\tcacheField\t0\t\t\'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>\'', 'numbers_xt\tcacheField\t1\t\t\'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><s v="none"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>\'', 'numbers_xt\tcacheField\t2\t\t\'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>\'', 'numbers_xt\tcacheField\t3\t\t\'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>\'', 'numbers_xt\tpivotField\t0\t\t\'<pivotField numFmtId="164" showAll="0"/>\'', 'numbers_xt\tpivotField\t1\t\t\'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>\'', 'numbers_xt\tpivotField\t2\t\t\'<pivotField showAll="0"/>\'', 'numbers_xt\tpivotField\t3\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'numbers_xt\taxes\t\t\t\'<rowFields count="1"><field x="1"/></rowFields>\'']
+numbers_xe	cell	A3	s	'Row Labels'
+numbers_xe	cell	B3	s	'Sum of Amount'
+numbers_xe	cell	A4	s	'2.5-12.5'
+numbers_xe	cell	B4	n	515.0
+numbers_xe	cell	A5	s	'12.5-22.5'
+numbers_xe	cell	B5	n	4.0
+numbers_xe	cell	A6	s	'22.5-32.5'
+numbers_xe	cell	B6	n	192.0
+numbers_xe	cell	A7	s	'32.5-42.5'
+numbers_xe	cell	B7	n	8.0
+numbers_xe	cell	A8	s	'42.5-52.5'
+numbers_xe	cell	B8	n	256.0
+numbers_xe	cell	A9	s	'<2.5'
+numbers_xe	cell	B9	n	48.0
+numbers_xe	cell	A10	s	'Grand Total'
+numbers_xe	cell	B10	n	1023.0
+numbers_xe	field	Date	{}	[]
+numbers_xe	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_xe	field	Region	{}	[]
+numbers_xe	field	Amount	{}	[]
+numbers_xe	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xe	rowItems	0	{}	[0]
+numbers_xe	rowItems	1	{}	[1]
+numbers_xe	rowItems	2	{}	[2]
+numbers_xe	rowItems	3	{}	[3]
+numbers_xe	rowItems	4	{}	[4]
+numbers_xe	rowItems	5	{}	[6]
+numbers_xe	rowItems	6	{"t":"grand"}	[0]
+numbers_xe	colItems	0	{}	[]
+numbers_xe	filters			''
+numbers_xe	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xe	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><e v="#N/A"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xe	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xe	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xe	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xe	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_xe	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xe	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xe	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xe	again			'same'
+numbers_xl	cell	A3	s	'Row Labels'
+numbers_xl	cell	B3	s	'Sum of Amount'
+numbers_xl	cell	A4	s	'2.5-12.5'
+numbers_xl	cell	B4	n	515.0
+numbers_xl	cell	A5	s	'12.5-22.5'
+numbers_xl	cell	B5	n	4.0
+numbers_xl	cell	A6	s	'22.5-32.5'
+numbers_xl	cell	B6	n	192.0
+numbers_xl	cell	A7	s	'32.5-42.5'
+numbers_xl	cell	B7	n	8.0
+numbers_xl	cell	A8	s	'42.5-52.5'
+numbers_xl	cell	B8	n	256.0
+numbers_xl	cell	A9	s	'<2.5'
+numbers_xl	cell	B9	n	48.0
+numbers_xl	cell	A10	s	'Grand Total'
+numbers_xl	cell	B10	n	1023.0
+numbers_xl	field	Date	{}	[]
+numbers_xl	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_xl	field	Region	{}	[]
+numbers_xl	field	Amount	{}	[]
+numbers_xl	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xl	rowItems	0	{}	[0]
+numbers_xl	rowItems	1	{}	[1]
+numbers_xl	rowItems	2	{}	[2]
+numbers_xl	rowItems	3	{}	[3]
+numbers_xl	rowItems	4	{}	[4]
+numbers_xl	rowItems	5	{}	[6]
+numbers_xl	rowItems	6	{"t":"grand"}	[0]
+numbers_xl	colItems	0	{}	[]
+numbers_xl	filters			''
+numbers_xl	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xl	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><b v="1"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xl	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xl	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xl	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xl	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_xl	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xl	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xl	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xl	again			'same'
+numbers_xd	cell	A3	s	'Row Labels'
+numbers_xd	cell	B3	s	'Sum of Amount'
+numbers_xd	cell	A4	n	2.5
+numbers_xd	cell	B4	n	1.0
+numbers_xd	cell	A5	n	7.0
+numbers_xd	cell	B5	n	2.0
+numbers_xd	cell	A6	n	13.25
+numbers_xd	cell	B6	n	4.0
+numbers_xd	cell	A7	n	40.0
+numbers_xd	cell	B7	n	8.0
+numbers_xd	cell	A8	s	'(blank)'
+numbers_xd	cell	B8	n	16.0
+numbers_xd	cell	A9	n	45351.0
+numbers_xd	cell	B9	n	32.0
+numbers_xd	cell	A10	n	22.5
+numbers_xd	cell	B10	n	64.0
+numbers_xd	cell	A11	n	30.0
+numbers_xd	cell	B11	n	128.0
+numbers_xd	cell	A12	n	52.5
+numbers_xd	cell	B12	n	256.0
+numbers_xd	cell	A13	n	3.0
+numbers_xd	cell	B13	n	512.0
+numbers_xd	cell	A14	s	'Grand Total'
+numbers_xd	cell	B14	n	1023.0
+numbers_xd	field	Date	{}	[]
+numbers_xd	field	Num	{"axis":"axisRow"}	[('2.5', {}), ('7', {}), ('13.25', {}), ('40', {}), (None, {}), ('2024-02-29T00:00:00', {}), ('22.5', {}), ('30', {}), ('52.5', {}), ('3', {}), (None, {'t': 'default'})]
+numbers_xd	field	Region	{}	[]
+numbers_xd	field	Amount	{}	[]
+numbers_xd	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xd	rowItems	0	{}	[0]
+numbers_xd	rowItems	1	{}	[1]
+numbers_xd	rowItems	2	{}	[2]
+numbers_xd	rowItems	3	{}	[3]
+numbers_xd	rowItems	4	{}	[4]
+numbers_xd	rowItems	5	{}	[5]
+numbers_xd	rowItems	6	{}	[6]
+numbers_xd	rowItems	7	{}	[7]
+numbers_xd	rowItems	8	{}	[8]
+numbers_xd	rowItems	9	{}	[9]
+numbers_xd	rowItems	10	{"t":"grand"}	[0]
+numbers_xd	colItems	0	{}	[]
+numbers_xd	filters			''
+numbers_xd	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xd	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsDate="1" containsString="0" containsBlank="1" containsMixedTypes="1" minDate="1899-12-31T00:05:04" maxDate="1900-01-02T17:15:04" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><d v="2024-02-29T00:00:00"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems></cacheField>'
+numbers_xd	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xd	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xd	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xd	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item t="default"/></items></pivotField>'
+numbers_xd	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xd	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xd	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xd	again			'same'
+numbers_te	cell	A3	s	'Row Labels'
+numbers_te	cell	B3	s	'Sum of Amount'
+numbers_te	cell	A4	s	'2.5-12.5'
+numbers_te	cell	B4	n	515.0
+numbers_te	cell	A5	s	'12.5-22.5'
+numbers_te	cell	B5	n	4.0
+numbers_te	cell	A6	s	'22.5-32.5'
+numbers_te	cell	B6	n	192.0
+numbers_te	cell	A7	s	'32.5-42.5'
+numbers_te	cell	B7	n	8.0
+numbers_te	cell	A8	s	'42.5-52.5'
+numbers_te	cell	B8	n	256.0
+numbers_te	cell	A9	s	'>52.5'
+numbers_te	cell	B9	n	16.0
+numbers_te	cell	A10	s	'<2.5'
+numbers_te	cell	B10	n	32.0
+numbers_te	cell	A11	s	'Grand Total'
+numbers_te	cell	B11	n	1023.0
+numbers_te	field	Date	{}	[]
+numbers_te	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_te	field	Region	{}	[]
+numbers_te	field	Amount	{}	[]
+numbers_te	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_te	rowItems	0	{}	[0]
+numbers_te	rowItems	1	{}	[1]
+numbers_te	rowItems	2	{}	[2]
+numbers_te	rowItems	3	{}	[3]
+numbers_te	rowItems	4	{}	[4]
+numbers_te	rowItems	5	{}	[5]
+numbers_te	rowItems	6	{}	[6]
+numbers_te	rowItems	7	{"t":"grand"}	[0]
+numbers_te	colItems	0	{}	[]
+numbers_te	filters			''
+numbers_te	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_te	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><e v="#N/A"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_te	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_te	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_te	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_te	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_te	pivotField	2		'<pivotField showAll="0"/>'
+numbers_te	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_te	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_te	again			["numbers_te\tcell\tA3\ts\t'Row Labels'", "numbers_te\tcell\tB3\ts\t'Sum of Amount'", "numbers_te\tcell\tA4\ts\t'2.5-12.5'", 'numbers_te\tcell\tB4\tn\t515.0', "numbers_te\tcell\tA5\ts\t'12.5-22.5'", 'numbers_te\tcell\tB5\tn\t4.0', "numbers_te\tcell\tA6\ts\t'22.5-32.5'", 'numbers_te\tcell\tB6\tn\t192.0', "numbers_te\tcell\tA7\ts\t'32.5-42.5'", 'numbers_te\tcell\tB7\tn\t8.0', "numbers_te\tcell\tA8\ts\t'42.5-52.5'", 'numbers_te\tcell\tB8\tn\t256.0', "numbers_te\tcell\tA9\ts\t'<2.5'", 'numbers_te\tcell\tB9\tn\t48.0', "numbers_te\tcell\tA10\ts\t'Grand Total'", 'numbers_te\tcell\tB10\tn\t1023.0', 'numbers_te\tfield\tDate\t{}\t[]', 'numbers_te\tfield\tNum\t{"axis":"axisRow"}\t[(\'2.5-12.5\', {}), (\'12.5-22.5\', {}), (\'22.5-32.5\', {}), (\'32.5-42.5\', {}), (\'42.5-52.5\', {}), (\'>52.5\', {}), (\'<2.5\', {}), (None, {\'t\': \'default\'})]', 'numbers_te\tfield\tRegion\t{}\t[]', 'numbers_te\tfield\tAmount\t{}\t[]', 'numbers_te\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}\t', 'numbers_te\trowItems\t0\t{}\t[0]', 'numbers_te\trowItems\t1\t{}\t[1]', 'numbers_te\trowItems\t2\t{}\t[2]', 'numbers_te\trowItems\t3\t{}\t[3]', 'numbers_te\trowItems\t4\t{}\t[4]', 'numbers_te\trowItems\t5\t{}\t[6]', 'numbers_te\trowItems\t6\t{"t":"grand"}\t[0]', 'numbers_te\tcolItems\t0\t{}\t[]', "numbers_te\tfilters\t\t\t''", 'numbers_te\tcacheField\t0\t\t\'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>\'', 'numbers_te\tcacheField\t1\t\t\'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><e v="#N/A"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>\'', 'numbers_te\tcacheField\t2\t\t\'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>\'', 'numbers_te\tcacheField\t3\t\t\'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>\'', 'numbers_te\tpivotField\t0\t\t\'<pivotField numFmtId="164" showAll="0"/>\'', 'numbers_te\tpivotField\t1\t\t\'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>\'', 'numbers_te\tpivotField\t2\t\t\'<pivotField showAll="0"/>\'', 'numbers_te\tpivotField\t3\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'numbers_te\taxes\t\t\t\'<rowFields count="1"><field x="1"/></rowFields>\'']
+numbers_xte	cell	A3	s	'Row Labels'
+numbers_xte	cell	B3	s	'Sum of Amount'
+numbers_xte	cell	A4	s	'2.5-12.5'
+numbers_xte	cell	B4	n	515.0
+numbers_xte	cell	A5	s	'12.5-22.5'
+numbers_xte	cell	B5	n	4.0
+numbers_xte	cell	A6	s	'22.5-32.5'
+numbers_xte	cell	B6	n	128.0
+numbers_xte	cell	A7	s	'32.5-42.5'
+numbers_xte	cell	B7	n	8.0
+numbers_xte	cell	A8	s	'42.5-52.5'
+numbers_xte	cell	B8	n	256.0
+numbers_xte	cell	A9	s	'>52.5'
+numbers_xte	cell	B9	n	32.0
+numbers_xte	cell	A10	s	'<2.5'
+numbers_xte	cell	B10	n	80.0
+numbers_xte	cell	A11	s	'Grand Total'
+numbers_xte	cell	B11	n	1023.0
+numbers_xte	field	Date	{}	[]
+numbers_xte	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_xte	field	Region	{}	[]
+numbers_xte	field	Amount	{}	[]
+numbers_xte	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xte	rowItems	0	{}	[0]
+numbers_xte	rowItems	1	{}	[1]
+numbers_xte	rowItems	2	{}	[2]
+numbers_xte	rowItems	3	{}	[3]
+numbers_xte	rowItems	4	{}	[4]
+numbers_xte	rowItems	5	{}	[5]
+numbers_xte	rowItems	6	{}	[6]
+numbers_xte	rowItems	7	{"t":"grand"}	[0]
+numbers_xte	colItems	0	{}	[]
+numbers_xte	filters			''
+numbers_xte	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xte	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><s v="none"/><e v="#N/A"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xte	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xte	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xte	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xte	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_xte	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xte	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xte	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xte	again			'same'
+numbers_tt	cell	A3	s	'Row Labels'
+numbers_tt	cell	B3	s	'Sum of Amount'
+numbers_tt	cell	A4	s	'2.5-12.5'
+numbers_tt	cell	B4	n	515.0
+numbers_tt	cell	A5	s	'12.5-22.5'
+numbers_tt	cell	B5	n	4.0
+numbers_tt	cell	A6	s	'22.5-32.5'
+numbers_tt	cell	B6	n	192.0
+numbers_tt	cell	A7	s	'32.5-42.5'
+numbers_tt	cell	B7	n	8.0
+numbers_tt	cell	A8	s	'42.5-52.5'
+numbers_tt	cell	B8	n	256.0
+numbers_tt	cell	A9	s	'>52.5'
+numbers_tt	cell	B9	n	48.0
+numbers_tt	cell	A10	s	'Grand Total'
+numbers_tt	cell	B10	n	1023.0
+numbers_tt	field	Date	{}	[]
+numbers_tt	field	Num	{"axis":"axisRow"}	[('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), ('<2.5', {}), (None, {'t': 'default'})]
+numbers_tt	field	Region	{}	[]
+numbers_tt	field	Amount	{}	[]
+numbers_tt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_tt	rowItems	0	{}	[0]
+numbers_tt	rowItems	1	{}	[1]
+numbers_tt	rowItems	2	{}	[2]
+numbers_tt	rowItems	3	{}	[3]
+numbers_tt	rowItems	4	{}	[4]
+numbers_tt	rowItems	5	{}	[5]
+numbers_tt	rowItems	6	{"t":"grand"}	[0]
+numbers_tt	colItems	0	{}	[]
+numbers_tt	filters			''
+numbers_tt	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_tt	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="9"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_tt	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_tt	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_tt	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_tt	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>'
+numbers_tt	pivotField	2		'<pivotField showAll="0"/>'
+numbers_tt	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_tt	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_tt	again			["numbers_tt\tcell\tA3\ts\t'Row Labels'", "numbers_tt\tcell\tB3\ts\t'Sum of Amount'", "numbers_tt\tcell\tA4\ts\t'2.5-12.5'", 'numbers_tt\tcell\tB4\tn\t515.0', "numbers_tt\tcell\tA5\ts\t'12.5-22.5'", 'numbers_tt\tcell\tB5\tn\t4.0', "numbers_tt\tcell\tA6\ts\t'22.5-32.5'", 'numbers_tt\tcell\tB6\tn\t192.0', "numbers_tt\tcell\tA7\ts\t'32.5-42.5'", 'numbers_tt\tcell\tB7\tn\t8.0', "numbers_tt\tcell\tA8\ts\t'42.5-52.5'", 'numbers_tt\tcell\tB8\tn\t256.0', "numbers_tt\tcell\tA9\ts\t'<2.5'", 'numbers_tt\tcell\tB9\tn\t48.0', "numbers_tt\tcell\tA10\ts\t'Grand Total'", 'numbers_tt\tcell\tB10\tn\t1023.0', 'numbers_tt\tfield\tDate\t{}\t[]', 'numbers_tt\tfield\tNum\t{"axis":"axisRow"}\t[(\'2.5-12.5\', {}), (\'12.5-22.5\', {}), (\'22.5-32.5\', {}), (\'32.5-42.5\', {}), (\'42.5-52.5\', {}), (\'>52.5\', {}), (\'<2.5\', {}), (None, {\'t\': \'default\'})]', 'numbers_tt\tfield\tRegion\t{}\t[]', 'numbers_tt\tfield\tAmount\t{}\t[]', 'numbers_tt\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}\t', 'numbers_tt\trowItems\t0\t{}\t[0]', 'numbers_tt\trowItems\t1\t{}\t[1]', 'numbers_tt\trowItems\t2\t{}\t[2]', 'numbers_tt\trowItems\t3\t{}\t[3]', 'numbers_tt\trowItems\t4\t{}\t[4]', 'numbers_tt\trowItems\t5\t{}\t[6]', 'numbers_tt\trowItems\t6\t{"t":"grand"}\t[0]', 'numbers_tt\tcolItems\t0\t{}\t[]', "numbers_tt\tfilters\t\t\t''", 'numbers_tt\tcacheField\t0\t\t\'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>\'', 'numbers_tt\tcacheField\t1\t\t\'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="9"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><s v="none"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;2.5"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>\'', 'numbers_tt\tcacheField\t2\t\t\'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>\'', 'numbers_tt\tcacheField\t3\t\t\'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>\'', 'numbers_tt\tpivotField\t0\t\t\'<pivotField numFmtId="164" showAll="0"/>\'', 'numbers_tt\tpivotField\t1\t\t\'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="0"/><item t="default"/></items></pivotField>\'', 'numbers_tt\tpivotField\t2\t\t\'<pivotField showAll="0"/>\'', 'numbers_tt\tpivotField\t3\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'numbers_tt\taxes\t\t\t\'<rowFields count="1"><field x="1"/></rowFields>\'']
+numbers_xb	cell	A3	s	'Row Labels'
+numbers_xb	cell	B3	s	'Sum of Amount'
+numbers_xb	cell	A4	s	'(blank)'
+numbers_xb	cell	B4	n	48.0
+numbers_xb	cell	A5	s	'2.5-12.5'
+numbers_xb	cell	B5	n	515.0
+numbers_xb	cell	A6	s	'12.5-22.5'
+numbers_xb	cell	B6	n	4.0
+numbers_xb	cell	A7	s	'22.5-32.5'
+numbers_xb	cell	B7	n	192.0
+numbers_xb	cell	A8	s	'32.5-42.5'
+numbers_xb	cell	B8	n	8.0
+numbers_xb	cell	A9	s	'42.5-52.5'
+numbers_xb	cell	B9	n	256.0
+numbers_xb	cell	A10	s	'Grand Total'
+numbers_xb	cell	B10	n	1023.0
+numbers_xb	field	Date	{}	[]
+numbers_xb	field	Num	{"axis":"axisRow"}	[('(blank)', {}), ('2.5-12.5', {}), ('12.5-22.5', {}), ('22.5-32.5', {}), ('32.5-42.5', {}), ('42.5-52.5', {}), ('>52.5', {}), (None, {'t': 'default'})]
+numbers_xb	field	Region	{}	[]
+numbers_xb	field	Amount	{}	[]
+numbers_xb	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+numbers_xb	rowItems	0	{}	[0]
+numbers_xb	rowItems	1	{}	[1]
+numbers_xb	rowItems	2	{}	[2]
+numbers_xb	rowItems	3	{}	[3]
+numbers_xb	rowItems	4	{}	[4]
+numbers_xb	rowItems	5	{}	[5]
+numbers_xb	rowItems	6	{"t":"grand"}	[0]
+numbers_xb	colItems	0	{}	[]
+numbers_xb	filters			''
+numbers_xb	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+numbers_xb	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="9"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr startNum="2.5" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="(blank)"/><s v="2.5-12.5"/><s v="12.5-22.5"/><s v="22.5-32.5"/><s v="32.5-42.5"/><s v="42.5-52.5"/><s v="&gt;52.5"/></groupItems></fieldGroup></cacheField>'
+numbers_xb	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+numbers_xb	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+numbers_xb	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+numbers_xb	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item t="default"/></items></pivotField>'
+numbers_xb	pivotField	2		'<pivotField showAll="0"/>'
+numbers_xb	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+numbers_xb	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+numbers_xb	again			'same'
+months_xxx	cell	A3	s	'Row Labels'
+months_xxx	cell	B3	s	'Sum of Amount'
+months_xxx	cell	A4	s	'2023'
+months_xxx	cell	B4	n	1.0
+months_xxx	cell	A5	s	'Nov'
+months_xxx	cell	B5	n	1.0
+months_xxx	cell	A6	s	'2024'
+months_xxx	cell	B6	n	878.0
+months_xxx	cell	A7	s	'Jan'
+months_xxx	cell	B7	n	2.0
+months_xxx	cell	A8	s	'Feb'
+months_xxx	cell	B8	n	4.0
+months_xxx	cell	A9	s	'Mar'
+months_xxx	cell	B9	n	32.0
+months_xxx	cell	A10	s	'May'
+months_xxx	cell	B10	n	8.0
+months_xxx	cell	A11	s	'Jun'
+months_xxx	cell	B11	n	256.0
+months_xxx	cell	A12	s	'Jul'
+months_xxx	cell	B12	n	512.0
+months_xxx	cell	A13	s	'Dec'
+months_xxx	cell	B13	n	64.0
+months_xxx	cell	A14	s	'2025'
+months_xxx	cell	B14	n	128.0
+months_xxx	cell	A15	s	'Feb'
+months_xxx	cell	B15	n	128.0
+months_xxx	cell	A16	s	'<11/20/2023'
+months_xxx	cell	B16	n	16.0
+months_xxx	cell	A17	s	'<11/20/2023'
+months_xxx	cell	B17	n	16.0
+months_xxx	cell	A18	s	'Grand Total'
+months_xxx	cell	B18	n	1023.0
+months_xxx	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+months_xxx	field	Num	{}	[]
+months_xxx	field	Region	{}	[]
+months_xxx	field	Amount	{}	[]
+months_xxx	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+months_xxx	field	Years (Date)	{"axis":"axisRow"}	[('2023', {}), ('2024', {}), ('2025', {}), ('<11/20/2023', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+months_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xxx	rowItems	0	{}	[0]
+months_xxx	rowItems	1	{"r":"1"}	[11]
+months_xxx	rowItems	2	{}	[1]
+months_xxx	rowItems	3	{"r":"1"}	[1]
+months_xxx	rowItems	4	{"r":"1"}	[2]
+months_xxx	rowItems	5	{"r":"1"}	[3]
+months_xxx	rowItems	6	{"r":"1"}	[5]
+months_xxx	rowItems	7	{"r":"1"}	[6]
+months_xxx	rowItems	8	{"r":"1"}	[7]
+months_xxx	rowItems	9	{"r":"1"}	[12]
+months_xxx	rowItems	10	{}	[2]
+months_xxx	rowItems	11	{"r":"1"}	[2]
+months_xxx	rowItems	12	{}	[3]
+months_xxx	rowItems	13	{"r":"1"}	[0]
+months_xxx	rowItems	14	{"t":"grand"}	[0]
+months_xxx	colItems	0	{}	[]
+months_xxx	filters			''
+months_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-03-31T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="5"/></cacheField>'
+months_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xxx	cacheField	4		'<cacheField name="Months (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="months" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="&lt;11/20/2023"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+months_xxx	cacheField	5		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="years" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="5"><s v="&lt;11/20/2023"/><s v="2023"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+months_xxx	pivotField	0		'<pivotField numFmtId="164" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="5"/><item x="3"/><item x="8"/><item x="9"/><item x="6"/><item x="7"/><item x="4"/><item t="default"/></items></pivotField>'
+months_xxx	pivotField	1		'<pivotField showAll="0"/>'
+months_xxx	pivotField	2		'<pivotField showAll="0"/>'
+months_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xxx	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+months_xxx	pivotField	5		'<pivotField axis="axisRow" showAll="0"><items count="6"><item x="1"/><item x="2"/><item x="3"/><item x="0"/><item x="4"/><item t="default"/></items></pivotField>'
+months_xxx	axes			'<rowFields count="2"><field x="5"/><field x="4"/></rowFields>'
+months_xxx	again			'same'
+months_d	cell	A3	s	'Sum of Amount'
+months_d	cell	A4	n	1023.0
+months_d	field	Date	{}	[]
+months_d	field	Num	{}	[]
+months_d	field	Region	{}	[]
+months_d	field	Amount	{}	[]
+months_d	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_d	rowItems	0	{}	[]
+months_d	colItems	0	{}	[]
+months_d	filters			''
+months_d	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_d	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_d	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_d	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_d	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_d	pivotField	1		'<pivotField showAll="0"/>'
+months_d	pivotField	2		'<pivotField showAll="0"/>'
+months_d	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_d	axes			''
+months_d	again			'same'
+months_t	cell	A3	s	'Sum of Amount'
+months_t	cell	A4	n	1023.0
+months_t	field	Date	{}	[]
+months_t	field	Num	{}	[]
+months_t	field	Region	{}	[]
+months_t	field	Amount	{}	[]
+months_t	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_t	rowItems	0	{}	[]
+months_t	colItems	0	{}	[]
+months_t	filters			''
+months_t	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_t	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_t	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_t	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_t	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_t	pivotField	1		'<pivotField showAll="0"/>'
+months_t	pivotField	2		'<pivotField showAll="0"/>'
+months_t	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_t	axes			''
+months_t	again			'same'
+months_e	cell	A3	s	'Sum of Amount'
+months_e	cell	A4	n	1023.0
+months_e	field	Date	{}	[]
+months_e	field	Num	{}	[]
+months_e	field	Region	{}	[]
+months_e	field	Amount	{}	[]
+months_e	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_e	rowItems	0	{}	[]
+months_e	colItems	0	{}	[]
+months_e	filters			''
+months_e	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_e	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_e	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_e	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_e	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_e	pivotField	1		'<pivotField showAll="0"/>'
+months_e	pivotField	2		'<pivotField showAll="0"/>'
+months_e	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_e	axes			''
+months_e	again			'same'
+months_l	cell	A3	s	'Sum of Amount'
+months_l	cell	A4	n	1023.0
+months_l	field	Date	{}	[]
+months_l	field	Num	{}	[]
+months_l	field	Region	{}	[]
+months_l	field	Amount	{}	[]
+months_l	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_l	rowItems	0	{}	[]
+months_l	colItems	0	{}	[]
+months_l	filters			''
+months_l	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_l	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_l	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_l	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_l	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_l	pivotField	1		'<pivotField showAll="0"/>'
+months_l	pivotField	2		'<pivotField showAll="0"/>'
+months_l	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_l	axes			''
+months_l	again			'same'
+months_n	cell	A3	s	'Sum of Amount'
+months_n	cell	A4	n	1023.0
+months_n	field	Date	{}	[]
+months_n	field	Num	{}	[]
+months_n	field	Region	{}	[]
+months_n	field	Amount	{}	[]
+months_n	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_n	rowItems	0	{}	[]
+months_n	colItems	0	{}	[]
+months_n	filters			''
+months_n	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsDate="1" containsString="0" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_n	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_n	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_n	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_n	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_n	pivotField	1		'<pivotField showAll="0"/>'
+months_n	pivotField	2		'<pivotField showAll="0"/>'
+months_n	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_n	axes			''
+months_n	again			'same'
+months_xt	cell	A3	s	'Sum of Amount'
+months_xt	cell	A4	n	1023.0
+months_xt	field	Date	{}	[]
+months_xt	field	Num	{}	[]
+months_xt	field	Region	{}	[]
+months_xt	field	Amount	{}	[]
+months_xt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xt	rowItems	0	{}	[]
+months_xt	colItems	0	{}	[]
+months_xt	filters			''
+months_xt	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_xt	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xt	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xt	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xt	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_xt	pivotField	1		'<pivotField showAll="0"/>'
+months_xt	pivotField	2		'<pivotField showAll="0"/>'
+months_xt	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xt	axes			''
+months_xt	again			'same'
+months_xe	cell	A3	s	'Sum of Amount'
+months_xe	cell	A4	n	1023.0
+months_xe	field	Date	{}	[]
+months_xe	field	Num	{}	[]
+months_xe	field	Region	{}	[]
+months_xe	field	Amount	{}	[]
+months_xe	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xe	rowItems	0	{}	[]
+months_xe	colItems	0	{}	[]
+months_xe	filters			''
+months_xe	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_xe	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xe	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xe	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xe	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_xe	pivotField	1		'<pivotField showAll="0"/>'
+months_xe	pivotField	2		'<pivotField showAll="0"/>'
+months_xe	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xe	axes			''
+months_xe	again			'same'
+months_xl	cell	A3	s	'Sum of Amount'
+months_xl	cell	A4	n	1023.0
+months_xl	field	Date	{}	[]
+months_xl	field	Num	{}	[]
+months_xl	field	Region	{}	[]
+months_xl	field	Amount	{}	[]
+months_xl	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xl	rowItems	0	{}	[]
+months_xl	colItems	0	{}	[]
+months_xl	filters			''
+months_xl	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_xl	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xl	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xl	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xl	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_xl	pivotField	1		'<pivotField showAll="0"/>'
+months_xl	pivotField	2		'<pivotField showAll="0"/>'
+months_xl	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xl	axes			''
+months_xl	again			'same'
+months_xn	cell	A3	s	'Sum of Amount'
+months_xn	cell	A4	n	1023.0
+months_xn	field	Date	{}	[]
+months_xn	field	Num	{}	[]
+months_xn	field	Region	{}	[]
+months_xn	field	Amount	{}	[]
+months_xn	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xn	rowItems	0	{}	[]
+months_xn	colItems	0	{}	[]
+months_xn	filters			''
+months_xn	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsString="0" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+months_xn	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xn	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xn	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xn	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+months_xn	pivotField	1		'<pivotField showAll="0"/>'
+months_xn	pivotField	2		'<pivotField showAll="0"/>'
+months_xn	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xn	axes			''
+months_xn	again			'same'
+months_xb	cell	A3	s	'Row Labels'
+months_xb	cell	B3	s	'Sum of Amount'
+months_xb	cell	A4	s	'2023'
+months_xb	cell	B4	n	1.0
+months_xb	cell	A5	s	'Nov'
+months_xb	cell	B5	n	1.0
+months_xb	cell	A6	s	'2024'
+months_xb	cell	B6	n	846.0
+months_xb	cell	A7	s	'Jan'
+months_xb	cell	B7	n	2.0
+months_xb	cell	A8	s	'Feb'
+months_xb	cell	B8	n	4.0
+months_xb	cell	A9	s	'May'
+months_xb	cell	B9	n	8.0
+months_xb	cell	A10	s	'Jun'
+months_xb	cell	B10	n	256.0
+months_xb	cell	A11	s	'Jul'
+months_xb	cell	B11	n	512.0
+months_xb	cell	A12	s	'Dec'
+months_xb	cell	B12	n	64.0
+months_xb	cell	A13	s	'2025'
+months_xb	cell	B13	n	128.0
+months_xb	cell	A14	s	'Feb'
+months_xb	cell	B14	n	128.0
+months_xb	cell	A15	s	'<11/20/2023'
+months_xb	cell	B15	n	48.0
+months_xb	cell	A16	s	'<11/20/2023'
+months_xb	cell	B16	n	48.0
+months_xb	cell	A17	s	'Grand Total'
+months_xb	cell	B17	n	1023.0
+months_xb	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+months_xb	field	Num	{}	[]
+months_xb	field	Region	{}	[]
+months_xb	field	Amount	{}	[]
+months_xb	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+months_xb	field	Years (Date)	{"axis":"axisRow"}	[('2023', {}), ('2024', {}), ('2025', {}), ('<11/20/2023', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+months_xb	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+months_xb	rowItems	0	{}	[0]
+months_xb	rowItems	1	{"r":"1"}	[11]
+months_xb	rowItems	2	{}	[1]
+months_xb	rowItems	3	{"r":"1"}	[1]
+months_xb	rowItems	4	{"r":"1"}	[2]
+months_xb	rowItems	5	{"r":"1"}	[5]
+months_xb	rowItems	6	{"r":"1"}	[6]
+months_xb	rowItems	7	{"r":"1"}	[7]
+months_xb	rowItems	8	{"r":"1"}	[12]
+months_xb	rowItems	9	{}	[2]
+months_xb	rowItems	10	{"r":"1"}	[2]
+months_xb	rowItems	11	{}	[3]
+months_xb	rowItems	12	{"r":"1"}	[0]
+months_xb	rowItems	13	{"t":"grand"}	[0]
+months_xb	colItems	0	{}	[]
+months_xb	filters			''
+months_xb	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="9"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="5"/></cacheField>'
+months_xb	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+months_xb	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+months_xb	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+months_xb	cacheField	4		'<cacheField name="Months (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="months" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="&lt;11/20/2023"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+months_xb	cacheField	5		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr groupBy="years" startDate="2023-11-20T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="5"><s v="&lt;11/20/2023"/><s v="2023"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+months_xb	pivotField	0		'<pivotField numFmtId="164" showAll="0"><items count="10"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="7"/><item x="8"/><item x="5"/><item x="6"/><item x="4"/><item t="default"/></items></pivotField>'
+months_xb	pivotField	1		'<pivotField showAll="0"/>'
+months_xb	pivotField	2		'<pivotField showAll="0"/>'
+months_xb	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+months_xb	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+months_xb	pivotField	5		'<pivotField axis="axisRow" showAll="0"><items count="6"><item x="1"/><item x="2"/><item x="3"/><item x="0"/><item x="4"/><item t="default"/></items></pivotField>'
+months_xb	axes			'<rowFields count="2"><field x="5"/><field x="4"/></rowFields>'
+months_xb	again			'same'
+days_e	cell	A3	s	'Sum of Amount'
+days_e	cell	A4	n	1023.0
+days_e	field	Date	{}	[]
+days_e	field	Num	{}	[]
+days_e	field	Region	{}	[]
+days_e	field	Amount	{}	[]
+days_e	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+days_e	rowItems	0	{}	[]
+days_e	colItems	0	{}	[]
+days_e	filters			''
+days_e	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+days_e	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+days_e	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+days_e	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+days_e	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+days_e	pivotField	1		'<pivotField showAll="0"/>'
+days_e	pivotField	2		'<pivotField showAll="0"/>'
+days_e	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+days_e	axes			''
+days_e	again			'same'
+days_xe	cell	A3	s	'Sum of Amount'
+days_xe	cell	A4	n	1023.0
+days_xe	field	Date	{}	[]
+days_xe	field	Num	{}	[]
+days_xe	field	Region	{}	[]
+days_xe	field	Amount	{}	[]
+days_xe	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+days_xe	rowItems	0	{}	[]
+days_xe	colItems	0	{}	[]
+days_xe	filters			''
+days_xe	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+days_xe	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+days_xe	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+days_xe	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+days_xe	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+days_xe	pivotField	1		'<pivotField showAll="0"/>'
+days_xe	pivotField	2		'<pivotField showAll="0"/>'
+days_xe	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+days_xe	axes			''
+days_xe	again			'same'
+bounded_xxx	cell	A3	s	'Row Labels'
+bounded_xxx	cell	B3	s	'Sum of Amount'
+bounded_xxx	cell	A4	s	'<10 or (blank)'
+bounded_xxx	cell	B4	n	531.0
+bounded_xxx	cell	A5	s	'10-20'
+bounded_xxx	cell	B5	n	36.0
+bounded_xxx	cell	A6	s	'20-30'
+bounded_xxx	cell	B6	n	64.0
+bounded_xxx	cell	A7	s	'30-40'
+bounded_xxx	cell	B7	n	128.0
+bounded_xxx	cell	A8	s	'40-50'
+bounded_xxx	cell	B8	n	8.0
+bounded_xxx	cell	A9	s	'50-60'
+bounded_xxx	cell	B9	n	256.0
+bounded_xxx	cell	A10	s	'Grand Total'
+bounded_xxx	cell	B10	n	1023.0
+bounded_xxx	field	Date	{}	[]
+bounded_xxx	field	Num	{"axis":"axisRow"}	[('<10 or (blank)', {}), ('10-20', {}), ('20-30', {}), ('30-40', {}), ('40-50', {}), ('50-60', {}), ('>60', {}), (None, {'t': 'default'})]
+bounded_xxx	field	Region	{}	[]
+bounded_xxx	field	Amount	{}	[]
+bounded_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+bounded_xxx	rowItems	0	{}	[0]
+bounded_xxx	rowItems	1	{}	[1]
+bounded_xxx	rowItems	2	{}	[2]
+bounded_xxx	rowItems	3	{}	[3]
+bounded_xxx	rowItems	4	{}	[4]
+bounded_xxx	rowItems	5	{}	[5]
+bounded_xxx	rowItems	6	{"t":"grand"}	[0]
+bounded_xxx	colItems	0	{}	[]
+bounded_xxx	filters			''
+bounded_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+bounded_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr autoStart="0" startNum="10" endNum="52.5" groupInterval="10"/><groupItems count="7"><s v="&lt;10 or (blank)"/><s v="10-20"/><s v="20-30"/><s v="30-40"/><s v="40-50"/><s v="50-60"/><s v="&gt;60"/></groupItems></fieldGroup></cacheField>'
+bounded_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+bounded_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+bounded_xxx	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+bounded_xxx	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="8"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item t="default"/></items></pivotField>'
+bounded_xxx	pivotField	2		'<pivotField showAll="0"/>'
+bounded_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+bounded_xxx	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+bounded_xxx	again			'same'
+bounded_n	cell	A3	s	'Row Labels'
+bounded_n	cell	B3	s	'Sum of Amount'
+bounded_n	cell	A4	n	2.5
+bounded_n	cell	B4	n	1.0
+bounded_n	cell	A5	n	7.0
+bounded_n	cell	B5	n	18.0
+bounded_n	cell	A6	n	13.25
+bounded_n	cell	B6	n	4.0
+bounded_n	cell	A7	n	40.0
+bounded_n	cell	B7	n	8.0
+bounded_n	cell	A8	n	12.5
+bounded_n	cell	B8	n	32.0
+bounded_n	cell	A9	n	22.5
+bounded_n	cell	B9	n	64.0
+bounded_n	cell	A10	n	30.0
+bounded_n	cell	B10	n	128.0
+bounded_n	cell	A11	n	52.5
+bounded_n	cell	B11	n	256.0
+bounded_n	cell	A12	n	3.0
+bounded_n	cell	B12	n	512.0
+bounded_n	cell	A13	s	'Grand Total'
+bounded_n	cell	B13	n	1023.0
+bounded_n	field	Date	{}	[]
+bounded_n	field	Num	{"axis":"axisRow"}	[('2.5', {}), ('7', {}), ('13.25', {}), ('40', {}), ('12.5', {}), ('22.5', {}), ('30', {}), ('52.5', {}), ('3', {}), (None, {'t': 'default'})]
+bounded_n	field	Region	{}	[]
+bounded_n	field	Amount	{}	[]
+bounded_n	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+bounded_n	rowItems	0	{}	[0]
+bounded_n	rowItems	1	{}	[1]
+bounded_n	rowItems	2	{}	[2]
+bounded_n	rowItems	3	{}	[3]
+bounded_n	rowItems	4	{}	[4]
+bounded_n	rowItems	5	{}	[5]
+bounded_n	rowItems	6	{}	[6]
+bounded_n	rowItems	7	{}	[7]
+bounded_n	rowItems	8	{}	[8]
+bounded_n	rowItems	9	{"t":"grand"}	[0]
+bounded_n	colItems	0	{}	[]
+bounded_n	filters			''
+bounded_n	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+bounded_n	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="2.5" maxValue="52.5" count="9"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems></cacheField>'
+bounded_n	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+bounded_n	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+bounded_n	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+bounded_n	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="10"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item t="default"/></items></pivotField>'
+bounded_n	pivotField	2		'<pivotField showAll="0"/>'
+bounded_n	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+bounded_n	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+bounded_n	again			'same'
+below_xxx	cell	A3	s	'Row Labels'
+below_xxx	cell	B3	s	'Sum of Amount'
+below_xxx	cell	A4	s	'<2 or (blank)'
+below_xxx	cell	B4	n	16.0
+below_xxx	cell	A5	s	'2-12'
+below_xxx	cell	B5	n	515.0
+below_xxx	cell	A6	s	'12-22'
+below_xxx	cell	B6	n	36.0
+below_xxx	cell	A7	s	'22-32'
+below_xxx	cell	B7	n	192.0
+below_xxx	cell	A8	s	'32-42'
+below_xxx	cell	B8	n	8.0
+below_xxx	cell	A9	s	'52-62'
+below_xxx	cell	B9	n	256.0
+below_xxx	cell	A10	s	'Grand Total'
+below_xxx	cell	B10	n	1023.0
+below_xxx	field	Date	{}	[]
+below_xxx	field	Num	{"axis":"axisRow"}	[('<2 or (blank)', {}), ('2-12', {}), ('12-22', {}), ('22-32', {}), ('32-42', {}), ('42-52', {}), ('52-62', {}), ('>62', {}), (None, {'t': 'default'})]
+below_xxx	field	Region	{}	[]
+below_xxx	field	Amount	{}	[]
+below_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+below_xxx	rowItems	0	{}	[0]
+below_xxx	rowItems	1	{}	[1]
+below_xxx	rowItems	2	{}	[2]
+below_xxx	rowItems	3	{}	[3]
+below_xxx	rowItems	4	{}	[4]
+below_xxx	rowItems	5	{}	[6]
+below_xxx	rowItems	6	{"t":"grand"}	[0]
+below_xxx	colItems	0	{}	[]
+below_xxx	filters			''
+below_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+below_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5" count="10"><n v="2.5"/><n v="7"/><n v="13.25"/><n v="40"/><m/><n v="12.5"/><n v="22.5"/><n v="30"/><n v="52.5"/><n v="3"/></sharedItems><fieldGroup base="1"><rangePr autoStart="0" startNum="2" endNum="52.5" groupInterval="10"/><groupItems count="8"><s v="&lt;2 or (blank)"/><s v="2-12"/><s v="12-22"/><s v="22-32"/><s v="32-42"/><s v="42-52"/><s v="52-62"/><s v="&gt;62"/></groupItems></fieldGroup></cacheField>'
+below_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+below_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+below_xxx	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+below_xxx	pivotField	1		'<pivotField axis="axisRow" showAll="0"><items count="9"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item t="default"/></items></pivotField>'
+below_xxx	pivotField	2		'<pivotField showAll="0"/>'
+below_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+below_xxx	axes			'<rowFields count="1"><field x="1"/></rowFields>'
+below_xxx	again			'same'
+late_xxx	cell	A3	s	'Row Labels'
+late_xxx	cell	B3	s	'Sum of Amount'
+late_xxx	cell	A4	s	'2024'
+late_xxx	cell	B4	n	876.0
+late_xxx	cell	A5	s	'Feb'
+late_xxx	cell	B5	n	4.0
+late_xxx	cell	A6	s	'Mar'
+late_xxx	cell	B6	n	32.0
+late_xxx	cell	A7	s	'May'
+late_xxx	cell	B7	n	8.0
+late_xxx	cell	A8	s	'Jun'
+late_xxx	cell	B8	n	256.0
+late_xxx	cell	A9	s	'Jul'
+late_xxx	cell	B9	n	512.0
+late_xxx	cell	A10	s	'Dec'
+late_xxx	cell	B10	n	64.0
+late_xxx	cell	A11	s	'2025'
+late_xxx	cell	B11	n	128.0
+late_xxx	cell	A12	s	'Feb'
+late_xxx	cell	B12	n	128.0
+late_xxx	cell	A13	s	'<2/1/2024'
+late_xxx	cell	B13	n	19.0
+late_xxx	cell	A14	s	'<2/1/2024'
+late_xxx	cell	B14	n	19.0
+late_xxx	cell	A15	s	'Grand Total'
+late_xxx	cell	B15	n	1023.0
+late_xxx	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+late_xxx	field	Num	{}	[]
+late_xxx	field	Region	{}	[]
+late_xxx	field	Amount	{}	[]
+late_xxx	field	Months (Date)	{"axis":"axisRow"}	[('<2/1/2024', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+late_xxx	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('2025', {}), ('<2/1/2024', {}), ('>2/15/2025', {}), (None, {'t': 'default'})]
+late_xxx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+late_xxx	rowItems	0	{}	[0]
+late_xxx	rowItems	1	{"r":"1"}	[2]
+late_xxx	rowItems	2	{"r":"1"}	[3]
+late_xxx	rowItems	3	{"r":"1"}	[5]
+late_xxx	rowItems	4	{"r":"1"}	[6]
+late_xxx	rowItems	5	{"r":"1"}	[7]
+late_xxx	rowItems	6	{"r":"1"}	[12]
+late_xxx	rowItems	7	{}	[1]
+late_xxx	rowItems	8	{"r":"1"}	[2]
+late_xxx	rowItems	9	{}	[2]
+late_xxx	rowItems	10	{"r":"1"}	[0]
+late_xxx	rowItems	11	{"t":"grand"}	[0]
+late_xxx	colItems	0	{}	[]
+late_xxx	filters			''
+late_xxx	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><d v="2024-03-31T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems><fieldGroup par="5"/></cacheField>'
+late_xxx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsString="0" containsBlank="1" containsNumber="1" minValue="2.5" maxValue="52.5"/></cacheField>'
+late_xxx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+late_xxx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+late_xxx	cacheField	4		'<cacheField name="Months (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr autoStart="0" groupBy="months" startDate="2024-02-01T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="14"><s v="&lt;2/1/2024"/><s v="Jan"/><s v="Feb"/><s v="Mar"/><s v="Apr"/><s v="May"/><s v="Jun"/><s v="Jul"/><s v="Aug"/><s v="Sep"/><s v="Oct"/><s v="Nov"/><s v="Dec"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+late_xxx	cacheField	5		'<cacheField name="Years (Date)" numFmtId="0" databaseField="0"><fieldGroup base="0"><rangePr autoStart="0" groupBy="years" startDate="2024-02-01T00:00:00" endDate="2025-02-15T00:00:00"/><groupItems count="4"><s v="&lt;2/1/2024"/><s v="2024"/><s v="2025"/><s v="&gt;2/15/2025"/></groupItems></fieldGroup></cacheField>'
+late_xxx	pivotField	0		'<pivotField numFmtId="164" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="5"/><item x="3"/><item x="8"/><item x="9"/><item x="6"/><item x="7"/><item x="4"/><item t="default"/></items></pivotField>'
+late_xxx	pivotField	1		'<pivotField showAll="0"/>'
+late_xxx	pivotField	2		'<pivotField showAll="0"/>'
+late_xxx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+late_xxx	pivotField	4		'<pivotField axis="axisRow" showAll="0"><items count="15"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item t="default"/></items></pivotField>'
+late_xxx	pivotField	5		'<pivotField axis="axisRow" showAll="0"><items count="5"><item x="1"/><item x="2"/><item x="0"/><item x="3"/><item t="default"/></items></pivotField>'
+late_xxx	axes			'<rowFields count="2"><field x="5"/><field x="4"/></rowFields>'
+late_xxx	again			'same'
+dates_dd	cell	A3	s	'Row Labels'
+dates_dd	cell	B3	s	'Sum of Amount'
+dates_dd	cell	A4	n	45351.0
+dates_dd	cell	B4	n	195.0
+dates_dd	cell	A5	n	45352.0
+dates_dd	cell	B5	n	260.0
+dates_dd	cell	A6	n	45477.0
+dates_dd	cell	B6	n	520.0
+dates_dd	cell	A7	n	45657.0
+dates_dd	cell	B7	n	1040.0
+dates_dd	cell	A8	n	45658.0
+dates_dd	cell	B8	n	2080.0
+dates_dd	cell	A9	s	'Grand Total'
+dates_dd	cell	B9	n	4095.0
+dates_dd	field	Item	{"axis":"axisRow"}	[('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {'t': 'default'})]
+dates_dd	field	Num	{}	[]
+dates_dd	field	Region	{}	[]
+dates_dd	field	Amount	{}	[]
+dates_dd	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+dates_dd	rowItems	0	{}	[0]
+dates_dd	rowItems	1	{}	[1]
+dates_dd	rowItems	2	{}	[2]
+dates_dd	rowItems	3	{}	[3]
+dates_dd	rowItems	4	{}	[4]
+dates_dd	rowItems	5	{"t":"grand"}	[0]
+dates_dd	colItems	0	{}	[]
+dates_dd	filters			''
+dates_dd	cacheField	0		'<cacheField name="Item" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2024-02-29T00:00:00" maxDate="2025-01-02T00:00:00" count="5"><d v="2024-02-29T00:00:00"/><d v="2024-03-01T00:00:00"/><d v="2024-07-04T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-01-01T00:00:00"/></sharedItems></cacheField>'
+dates_dd	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="-7" maxValue="99"/></cacheField>'
+dates_dd	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+dates_dd	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="2048"/></cacheField>'
+dates_dd	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="6"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item t="default"/></items></pivotField>'
+dates_dd	pivotField	1		'<pivotField showAll="0"/>'
+dates_dd	pivotField	2		'<pivotField showAll="0"/>'
+dates_dd	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+dates_dd	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dates_dd	again			'same'
+dates_tt	cell	A3	s	'Row Labels'
+dates_tt	cell	B3	s	'Sum of Amount'
+dates_tt	cell	A4	n	45351.0
+dates_tt	cell	B4	n	130.0
+dates_tt	cell	A5	n	45352.0
+dates_tt	cell	B5	n	260.0
+dates_tt	cell	A6	n	45477.0
+dates_tt	cell	B6	n	520.0
+dates_tt	cell	A7	n	45657.0
+dates_tt	cell	B7	n	1040.0
+dates_tt	cell	A8	n	45658.0
+dates_tt	cell	B8	n	2080.0
+dates_tt	cell	A9	s	'none'
+dates_tt	cell	B9	n	65.0
+dates_tt	cell	A10	s	'Grand Total'
+dates_tt	cell	B10	n	4095.0
+dates_tt	field	Item	{"axis":"axisRow"}	[('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('none', {}), (None, {'t': 'default'})]
+dates_tt	field	Num	{}	[]
+dates_tt	field	Region	{}	[]
+dates_tt	field	Amount	{}	[]
+dates_tt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+dates_tt	rowItems	0	{}	[0]
+dates_tt	rowItems	1	{}	[1]
+dates_tt	rowItems	2	{}	[2]
+dates_tt	rowItems	3	{}	[3]
+dates_tt	rowItems	4	{}	[4]
+dates_tt	rowItems	5	{}	[5]
+dates_tt	rowItems	6	{"t":"grand"}	[0]
+dates_tt	colItems	0	{}	[]
+dates_tt	filters			''
+dates_tt	cacheField	0		'<cacheField name="Item" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2024-02-29T00:00:00" maxDate="2025-01-02T00:00:00" count="6"><s v="none"/><d v="2024-02-29T00:00:00"/><d v="2024-03-01T00:00:00"/><d v="2024-07-04T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-01-01T00:00:00"/></sharedItems></cacheField>'
+dates_tt	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="-7" maxValue="99"/></cacheField>'
+dates_tt	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+dates_tt	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="2048"/></cacheField>'
+dates_tt	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="7"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="0"/><item t="default"/></items></pivotField>'
+dates_tt	pivotField	1		'<pivotField showAll="0"/>'
+dates_tt	pivotField	2		'<pivotField showAll="0"/>'
+dates_tt	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+dates_tt	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dates_tt	again			'same'
+dates_bb	cell	A3	s	'Row Labels'
+dates_bb	cell	B3	s	'Sum of Amount'
+dates_bb	cell	A4	n	45351.0
+dates_bb	cell	B4	n	130.0
+dates_bb	cell	A5	n	45352.0
+dates_bb	cell	B5	n	260.0
+dates_bb	cell	A6	n	45477.0
+dates_bb	cell	B6	n	520.0
+dates_bb	cell	A7	n	45657.0
+dates_bb	cell	B7	n	1040.0
+dates_bb	cell	A8	n	45658.0
+dates_bb	cell	B8	n	2080.0
+dates_bb	cell	A9	s	'(blank)'
+dates_bb	cell	B9	n	65.0
+dates_bb	cell	A10	s	'Grand Total'
+dates_bb	cell	B10	n	4095.0
+dates_bb	field	Item	{"axis":"axisRow"}	[('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+dates_bb	field	Num	{}	[]
+dates_bb	field	Region	{}	[]
+dates_bb	field	Amount	{}	[]
+dates_bb	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+dates_bb	rowItems	0	{}	[0]
+dates_bb	rowItems	1	{}	[1]
+dates_bb	rowItems	2	{}	[2]
+dates_bb	rowItems	3	{}	[3]
+dates_bb	rowItems	4	{}	[4]
+dates_bb	rowItems	5	{}	[5]
+dates_bb	rowItems	6	{"t":"grand"}	[0]
+dates_bb	colItems	0	{}	[]
+dates_bb	filters			''
+dates_bb	cacheField	0		'<cacheField name="Item" numFmtId="0"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2024-02-29T00:00:00" maxDate="2025-01-02T00:00:00" count="6"><m/><d v="2024-02-29T00:00:00"/><d v="2024-03-01T00:00:00"/><d v="2024-07-04T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-01-01T00:00:00"/></sharedItems></cacheField>'
+dates_bb	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="-7" maxValue="99"/></cacheField>'
+dates_bb	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+dates_bb	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="2048"/></cacheField>'
+dates_bb	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="7"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="0"/><item t="default"/></items></pivotField>'
+dates_bb	pivotField	1		'<pivotField showAll="0"/>'
+dates_bb	pivotField	2		'<pivotField showAll="0"/>'
+dates_bb	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+dates_bb	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dates_bb	again			'same'
+dates_nn	cell	A3	s	'Row Labels'
+dates_nn	cell	B3	s	'Sum of Amount'
+dates_nn	cell	A4	n	45351.0
+dates_nn	cell	B4	n	130.0
+dates_nn	cell	A5	n	45352.0
+dates_nn	cell	B5	n	260.0
+dates_nn	cell	A6	n	45477.0
+dates_nn	cell	B6	n	520.0
+dates_nn	cell	A7	n	45657.0
+dates_nn	cell	B7	n	1040.0
+dates_nn	cell	A8	n	45658.0
+dates_nn	cell	B8	n	2080.0
+dates_nn	cell	A9	n	7.0
+dates_nn	cell	B9	n	65.0
+dates_nn	cell	A10	s	'Grand Total'
+dates_nn	cell	B10	n	4095.0
+dates_nn	field	Item	{"axis":"axisRow"}	[('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('7', {}), (None, {'t': 'default'})]
+dates_nn	field	Num	{}	[]
+dates_nn	field	Region	{}	[]
+dates_nn	field	Amount	{}	[]
+dates_nn	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+dates_nn	rowItems	0	{}	[0]
+dates_nn	rowItems	1	{}	[1]
+dates_nn	rowItems	2	{}	[2]
+dates_nn	rowItems	3	{}	[3]
+dates_nn	rowItems	4	{}	[4]
+dates_nn	rowItems	5	{}	[5]
+dates_nn	rowItems	6	{"t":"grand"}	[0]
+dates_nn	colItems	0	{}	[]
+dates_nn	filters			''
+dates_nn	cacheField	0		'<cacheField name="Item" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsDate="1" containsString="0" containsMixedTypes="1" minDate="1899-12-31T00:29:04" maxDate="2025-01-02T00:00:00" count="6"><n v="7"/><d v="2024-02-29T00:00:00"/><d v="2024-03-01T00:00:00"/><d v="2024-07-04T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-01-01T00:00:00"/></sharedItems></cacheField>'
+dates_nn	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="-7" maxValue="99"/></cacheField>'
+dates_nn	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+dates_nn	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="2048"/></cacheField>'
+dates_nn	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="7"><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="0"/><item t="default"/></items></pivotField>'
+dates_nn	pivotField	1		'<pivotField showAll="0"/>'
+dates_nn	pivotField	2		'<pivotField showAll="0"/>'
+dates_nn	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+dates_nn	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dates_nn	again			'same'
+dates_tx	cell	A3	s	'Row Labels'
+dates_tx	cell	B3	s	'Sum of Amount'
+dates_tx	cell	A4	n	45296.0
+dates_tx	cell	B4	n	64.0
+dates_tx	cell	A5	n	45351.0
+dates_tx	cell	B5	n	130.0
+dates_tx	cell	A6	n	45352.0
+dates_tx	cell	B6	n	260.0
+dates_tx	cell	A7	n	45477.0
+dates_tx	cell	B7	n	520.0
+dates_tx	cell	A8	n	45657.0
+dates_tx	cell	B8	n	1040.0
+dates_tx	cell	A9	n	45658.0
+dates_tx	cell	B9	n	2080.0
+dates_tx	cell	A10	s	'none'
+dates_tx	cell	B10	n	1.0
+dates_tx	cell	A11	s	'Grand Total'
+dates_tx	cell	B11	n	4095.0
+dates_tx	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('none', {}), (None, {'t': 'default'})]
+dates_tx	field	Num	{}	[]
+dates_tx	field	Region	{}	[]
+dates_tx	field	Amount	{}	[]
+dates_tx	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+dates_tx	rowItems	0	{}	[0]
+dates_tx	rowItems	1	{}	[1]
+dates_tx	rowItems	2	{}	[2]
+dates_tx	rowItems	3	{}	[3]
+dates_tx	rowItems	4	{}	[4]
+dates_tx	rowItems	5	{}	[5]
+dates_tx	rowItems	6	{}	[6]
+dates_tx	rowItems	7	{"t":"grand"}	[0]
+dates_tx	colItems	0	{}	[]
+dates_tx	filters			''
+dates_tx	cacheField	0		'<cacheField name="Item" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2024-01-05T00:00:00" maxDate="2025-01-02T00:00:00" count="7"><s v="none"/><d v="2024-02-29T00:00:00"/><d v="2024-03-01T00:00:00"/><d v="2024-07-04T00:00:00"/><d v="2024-12-31T00:00:00"/><d v="2025-01-01T00:00:00"/><d v="2024-01-05T00:00:00"/></sharedItems></cacheField>'
+dates_tx	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="-7" maxValue="99"/></cacheField>'
+dates_tx	cacheField	2		'<cacheField name="Region" numFmtId="0"><sharedItems/></cacheField>'
+dates_tx	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="2048"/></cacheField>'
+dates_tx	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="8"><item x="6"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="0"/><item t="default"/></items></pivotField>'
+dates_tx	pivotField	1		'<pivotField showAll="0"/>'
+dates_tx	pivotField	2		'<pivotField showAll="0"/>'
+dates_tx	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+dates_tx	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dates_tx	again			'same'
+dated_dd	cell	A3	s	'Row Labels'
+dated_dd	cell	B3	s	'Sum of Qty'
+dated_dd	cell	A4	n	45356.0
+dated_dd	cell	B4	n	5.0
+dated_dd	cell	A5	n	45351.0
+dated_dd	cell	B5	n	10.0
+dated_dd	cell	A6	s	'Grand Total'
+dated_dd	cell	B6	n	15.0
+dated_dd	field	Key	{"axis":"axisRow"}	[('a', {'m': '1'}), ('b', {'m': '1'}), ('2024-03-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), (None, {'t': 'default'})]
+dated_dd	field	Qty	{}	[]
+dated_dd	data	0	{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}	
+dated_dd	rowItems	0	{}	[2]
+dated_dd	rowItems	1	{}	[3]
+dated_dd	rowItems	2	{"t":"grand"}	[0]
+dated_dd	colItems	0	{}	[]
+dated_dd	filters			''
+dated_dd	cacheField	0		'<cacheField name="Key" numFmtId="164"><sharedItems containsNonDate="0" containsDate="1" containsMixedTypes="1" minDate="2024-02-29T00:00:00" maxDate="2024-03-06T00:00:00" count="4"><d v="2024-02-29T00:00:00"/><d v="2024-03-05T00:00:00"/><s v="b" u="1"/><s v="a" u="1"/></sharedItems></cacheField>'
+dated_dd	cacheField	1		'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>'
+dated_dd	pivotField	0		'<pivotField axis="axisRow" showAll="0"><items count="5"><item m="1" x="3"/><item m="1" x="2"/><item x="1"/><item x="0"/><item t="default"/></items></pivotField>'
+dated_dd	pivotField	1		'<pivotField dataField="1" showAll="0"/>'
+dated_dd	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dated_dd	again			["dated_dd\tcell\tA3\ts\t'Row Labels'", "dated_dd\tcell\tB3\ts\t'Sum of Qty'", 'dated_dd\tcell\tA4\tn\t45356.0', 'dated_dd\tcell\tB4\tn\t5.0', 'dated_dd\tcell\tA5\tn\t45351.0', 'dated_dd\tcell\tB5\tn\t10.0', "dated_dd\tcell\tA6\ts\t'Grand Total'", 'dated_dd\tcell\tB6\tn\t15.0', 'dated_dd\tfield\tKey\t{"axis":"axisRow"}\t[(\'2024-03-05T00:00:00\', {}), (\'2024-02-29T00:00:00\', {}), (None, {\'t\': \'default\'})]', 'dated_dd\tfield\tQty\t{}\t[]', 'dated_dd\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}\t', 'dated_dd\trowItems\t0\t{}\t[0]', 'dated_dd\trowItems\t1\t{}\t[1]', 'dated_dd\trowItems\t2\t{"t":"grand"}\t[0]', 'dated_dd\tcolItems\t0\t{}\t[]', "dated_dd\tfilters\t\t\t''", 'dated_dd\tcacheField\t0\t\t\'<cacheField name="Key" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2024-02-29T00:00:00" maxDate="2024-03-06T00:00:00" count="2"><d v="2024-02-29T00:00:00"/><d v="2024-03-05T00:00:00"/></sharedItems></cacheField>\'', 'dated_dd\tcacheField\t1\t\t\'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>\'', 'dated_dd\tpivotField\t0\t\t\'<pivotField axis="axisRow" showAll="0"><items count="3"><item x="1"/><item x="0"/><item t="default"/></items></pivotField>\'', 'dated_dd\tpivotField\t1\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'dated_dd\taxes\t\t\t\'<rowFields count="1"><field x="0"/></rowFields>\'']
+dated_dt	cell	A3	s	'Row Labels'
+dated_dt	cell	B3	s	'Sum of Qty'
+dated_dt	cell	A4	n	45356.0
+dated_dt	cell	B4	n	5.0
+dated_dt	cell	A5	n	45351.0
+dated_dt	cell	B5	n	3.0
+dated_dt	cell	A6	s	'none'
+dated_dt	cell	B6	n	7.0
+dated_dt	cell	A7	s	'Grand Total'
+dated_dt	cell	B7	n	15.0
+dated_dt	field	Key	{"axis":"axisRow"}	[('a', {'m': '1'}), ('b', {'m': '1'}), ('2024-03-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('none', {}), (None, {'t': 'default'})]
+dated_dt	field	Qty	{}	[]
+dated_dt	data	0	{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}	
+dated_dt	rowItems	0	{}	[2]
+dated_dt	rowItems	1	{}	[3]
+dated_dt	rowItems	2	{}	[4]
+dated_dt	rowItems	3	{"t":"grand"}	[0]
+dated_dt	colItems	0	{}	[]
+dated_dt	filters			''
+dated_dt	cacheField	0		'<cacheField name="Key" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2024-02-29T00:00:00" maxDate="2024-03-06T00:00:00" count="5"><d v="2024-02-29T00:00:00"/><d v="2024-03-05T00:00:00"/><s v="none"/><s v="b" u="1"/><s v="a" u="1"/></sharedItems></cacheField>'
+dated_dt	cacheField	1		'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>'
+dated_dt	pivotField	0		'<pivotField axis="axisRow" showAll="0"><items count="6"><item m="1" x="4"/><item m="1" x="3"/><item x="1"/><item x="0"/><item x="2"/><item t="default"/></items></pivotField>'
+dated_dt	pivotField	1		'<pivotField dataField="1" showAll="0"/>'
+dated_dt	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dated_dt	again			'same'
+dated_bd	cell	A3	s	'Row Labels'
+dated_bd	cell	B3	s	'Sum of Qty'
+dated_bd	cell	A4	n	45356.0
+dated_bd	cell	B4	n	5.0
+dated_bd	cell	A5	s	'(blank)'
+dated_bd	cell	B5	n	3.0
+dated_bd	cell	A6	n	45351.0
+dated_bd	cell	B6	n	7.0
+dated_bd	cell	A7	s	'Grand Total'
+dated_bd	cell	B7	n	15.0
+dated_bd	field	Key	{"axis":"axisRow"}	[('a', {'m': '1'}), ('b', {'m': '1'}), ('2024-03-05T00:00:00', {}), (None, {}), ('2024-02-29T00:00:00', {}), (None, {'t': 'default'})]
+dated_bd	field	Qty	{}	[]
+dated_bd	data	0	{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}	
+dated_bd	rowItems	0	{}	[2]
+dated_bd	rowItems	1	{}	[3]
+dated_bd	rowItems	2	{}	[4]
+dated_bd	rowItems	3	{"t":"grand"}	[0]
+dated_bd	colItems	0	{}	[]
+dated_bd	filters			''
+dated_bd	cacheField	0		'<cacheField name="Key" numFmtId="0"><sharedItems containsNonDate="0" containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2024-02-29T00:00:00" maxDate="2024-03-06T00:00:00" count="5"><m/><d v="2024-03-05T00:00:00"/><d v="2024-02-29T00:00:00"/><s v="b" u="1"/><s v="a" u="1"/></sharedItems></cacheField>'
+dated_bd	cacheField	1		'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>'
+dated_bd	pivotField	0		'<pivotField axis="axisRow" showAll="0"><items count="6"><item m="1" x="4"/><item m="1" x="3"/><item x="1"/><item x="0"/><item x="2"/><item t="default"/></items></pivotField>'
+dated_bd	pivotField	1		'<pivotField dataField="1" showAll="0"/>'
+dated_bd	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dated_bd	again			["dated_bd\tcell\tA3\ts\t'Row Labels'", "dated_bd\tcell\tB3\ts\t'Sum of Qty'", 'dated_bd\tcell\tA4\tn\t45356.0', 'dated_bd\tcell\tB4\tn\t5.0', "dated_bd\tcell\tA5\ts\t'(blank)'", 'dated_bd\tcell\tB5\tn\t3.0', 'dated_bd\tcell\tA6\tn\t45351.0', 'dated_bd\tcell\tB6\tn\t7.0', "dated_bd\tcell\tA7\ts\t'Grand Total'", 'dated_bd\tcell\tB7\tn\t15.0', 'dated_bd\tfield\tKey\t{"axis":"axisRow"}\t[(\'2024-03-05T00:00:00\', {}), (None, {}), (\'2024-02-29T00:00:00\', {}), (None, {\'t\': \'default\'})]', 'dated_bd\tfield\tQty\t{}\t[]', 'dated_bd\tdata\t0\t{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}\t', 'dated_bd\trowItems\t0\t{}\t[0]', 'dated_bd\trowItems\t1\t{}\t[1]', 'dated_bd\trowItems\t2\t{}\t[2]', 'dated_bd\trowItems\t3\t{"t":"grand"}\t[0]', 'dated_bd\tcolItems\t0\t{}\t[]', "dated_bd\tfilters\t\t\t''", 'dated_bd\tcacheField\t0\t\t\'<cacheField name="Key" numFmtId="0"><sharedItems containsNonDate="0" containsDate="1" containsString="0" containsBlank="1" minDate="2024-02-29T00:00:00" maxDate="2024-03-06T00:00:00" count="3"><m/><d v="2024-03-05T00:00:00"/><d v="2024-02-29T00:00:00"/></sharedItems></cacheField>\'', 'dated_bd\tcacheField\t1\t\t\'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>\'', 'dated_bd\tpivotField\t0\t\t\'<pivotField axis="axisRow" showAll="0"><items count="4"><item x="1"/><item x="0"/><item x="2"/><item t="default"/></items></pivotField>\'', 'dated_bd\tpivotField\t1\t\t\'<pivotField dataField="1" showAll="0"/>\'', 'dated_bd\taxes\t\t\t\'<rowFields count="1"><field x="0"/></rowFields>\'']
+dated_nd	cell	A3	s	'Row Labels'
+dated_nd	cell	B3	s	'Sum of Qty'
+dated_nd	cell	A4	n	45356.0
+dated_nd	cell	B4	n	5.0
+dated_nd	cell	A5	n	7.0
+dated_nd	cell	B5	n	3.0
+dated_nd	cell	A6	n	45351.0
+dated_nd	cell	B6	n	7.0
+dated_nd	cell	A7	s	'Grand Total'
+dated_nd	cell	B7	n	15.0
+dated_nd	field	Key	{"axis":"axisRow"}	[('a', {'m': '1'}), ('b', {'m': '1'}), ('2024-03-05T00:00:00', {}), ('7', {}), ('2024-02-29T00:00:00', {}), (None, {'t': 'default'})]
+dated_nd	field	Qty	{}	[]
+dated_nd	data	0	{"baseField":"0","baseItem":"0","fld":"1","name":"Sum of Qty"}	
+dated_nd	rowItems	0	{}	[2]
+dated_nd	rowItems	1	{}	[3]
+dated_nd	rowItems	2	{}	[4]
+dated_nd	rowItems	3	{"t":"grand"}	[0]
+dated_nd	colItems	0	{}	[]
+dated_nd	filters			''
+dated_nd	cacheField	0		'<cacheField name="Key" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="1899-12-31T00:29:04" maxDate="2024-03-06T00:00:00" count="5"><n v="7"/><d v="2024-03-05T00:00:00"/><d v="2024-02-29T00:00:00"/><s v="b" u="1"/><s v="a" u="1"/></sharedItems></cacheField>'
+dated_nd	cacheField	1		'<cacheField name="Qty" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="3" maxValue="7"/></cacheField>'
+dated_nd	pivotField	0		'<pivotField axis="axisRow" showAll="0"><items count="6"><item m="1" x="4"/><item m="1" x="3"/><item x="1"/><item x="0"/><item x="2"/><item t="default"/></items></pivotField>'
+dated_nd	pivotField	1		'<pivotField dataField="1" showAll="0"/>'
+dated_nd	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+dated_nd	again			'same'
+n10_bt	cell	A3	s	'Row Labels'
+n10_bt	cell	B3	s	'Sum of Amount'
+n10_bt	cell	A4	n	-1.0
+n10_bt	cell	B4	n	1.0
+n10_bt	cell	A5	n	0.0
+n10_bt	cell	B5	n	2.0
+n10_bt	cell	A6	n	24.999
+n10_bt	cell	B6	n	4.0
+n10_bt	cell	A7	n	25.0
+n10_bt	cell	B7	n	8.0
+n10_bt	cell	A8	s	'(blank)'
+n10_bt	cell	B8	n	16.0
+n10_bt	cell	A9	s	'none'
+n10_bt	cell	B9	n	32.0
+n10_bt	cell	A10	n	60.0
+n10_bt	cell	B10	n	64.0
+n10_bt	cell	A11	n	60.5
+n10_bt	cell	B11	n	128.0
+n10_bt	cell	A12	n	75.0
+n10_bt	cell	B12	n	256.0
+n10_bt	cell	A13	n	100.0
+n10_bt	cell	B13	n	512.0
+n10_bt	cell	A14	n	9.0
+n10_bt	cell	B14	n	1024.0
+n10_bt	cell	A15	n	19.0
+n10_bt	cell	B15	n	2048.0
+n10_bt	cell	A16	n	29.0001
+n10_bt	cell	B16	n	4096.0
+n10_bt	cell	A17	n	39.0
+n10_bt	cell	B17	n	8192.0
+n10_bt	cell	A18	n	10.0
+n10_bt	cell	B18	n	16384.0
+n10_bt	cell	A19	n	20.0
+n10_bt	cell	B19	n	32768.0
+n10_bt	cell	A20	n	30.0
+n10_bt	cell	B20	n	65536.0
+n10_bt	cell	A21	n	40.0
+n10_bt	cell	B21	n	131072.0
+n10_bt	cell	A22	n	74.99
+n10_bt	cell	B22	n	262144.0
+n10_bt	cell	A23	n	50.0001
+n10_bt	cell	B23	n	524288.0
+n10_bt	cell	A24	n	0.5
+n10_bt	cell	B24	n	1048576.0
+n10_bt	cell	A25	n	33.0
+n10_bt	cell	B25	n	2097152.0
+n10_bt	cell	A26	n	61.0
+n10_bt	cell	B26	n	4194304.0
+n10_bt	cell	A27	n	99.9999
+n10_bt	cell	B27	n	8388608.0
+n10_bt	cell	A28	s	'Grand Total'
+n10_bt	cell	B28	n	16777215.0
+n10_bt	field	Date	{}	[]
+n10_bt	field	Short	{}	[]
+n10_bt	field	Num	{"axis":"axisRow"}	[('-1', {}), ('0', {}), ('24.998999999999999', {}), ('25', {}), (None, {}), ('none', {}), ('60', {}), ('60.5', {}), ('75', {}), ('100', {}), ('9', {}), ('19', {}), ('29.0001', {}), ('39', {}), ('10', {}), ('20', {}), ('30', {}), ('40', {}), ('74.989999999999995', {}), ('50.000100000000003', {}), ('0.5', {}), ('33', {}), ('61', {}), ('99.999899999999997', {}), (None, {'t': 'default'})]
+n10_bt	field	Amount	{}	[]
+n10_bt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+n10_bt	rowItems	0	{}	[0]
+n10_bt	rowItems	1	{}	[1]
+n10_bt	rowItems	2	{}	[2]
+n10_bt	rowItems	3	{}	[3]
+n10_bt	rowItems	4	{}	[4]
+n10_bt	rowItems	5	{}	[5]
+n10_bt	rowItems	6	{}	[6]
+n10_bt	rowItems	7	{}	[7]
+n10_bt	rowItems	8	{}	[8]
+n10_bt	rowItems	9	{}	[9]
+n10_bt	rowItems	10	{}	[10]
+n10_bt	rowItems	11	{}	[11]
+n10_bt	rowItems	12	{}	[12]
+n10_bt	rowItems	13	{}	[13]
+n10_bt	rowItems	14	{}	[14]
+n10_bt	rowItems	15	{}	[15]
+n10_bt	rowItems	16	{}	[16]
+n10_bt	rowItems	17	{}	[17]
+n10_bt	rowItems	18	{}	[18]
+n10_bt	rowItems	19	{}	[19]
+n10_bt	rowItems	20	{}	[20]
+n10_bt	rowItems	21	{}	[21]
+n10_bt	rowItems	22	{}	[22]
+n10_bt	rowItems	23	{}	[23]
+n10_bt	rowItems	24	{"t":"grand"}	[0]
+n10_bt	colItems	0	{}	[]
+n10_bt	filters			''
+n10_bt	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_bt	cacheField	1		'<cacheField name="Short" numFmtId="14"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_bt	cacheField	2		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="-1" maxValue="100" count="24"><n v="-1"/><n v="0"/><n v="24.998999999999999"/><n v="25"/><m/><s v="none"/><n v="60"/><n v="60.5"/><n v="75"/><n v="100"/><n v="9"/><n v="19"/><n v="29.0001"/><n v="39"/><n v="10"/><n v="20"/><n v="30"/><n v="40"/><n v="74.989999999999995"/><n v="50.000100000000003"/><n v="0.5"/><n v="33"/><n v="61"/><n v="99.999899999999997"/></sharedItems></cacheField>'
+n10_bt	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="8388608"/></cacheField>'
+n10_bt	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+n10_bt	pivotField	1		'<pivotField numFmtId="14" showAll="0"/>'
+n10_bt	pivotField	2		'<pivotField axis="axisRow" showAll="0"><items count="25"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item x="14"/><item x="15"/><item x="16"/><item x="17"/><item x="18"/><item x="19"/><item x="20"/><item x="21"/><item x="22"/><item x="23"/><item t="default"/></items></pivotField>'
+n10_bt	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+n10_bt	axes			'<rowFields count="1"><field x="2"/></rowFields>'
+n10_bt	again			'same'
+n10_be	cell	A3	s	'Row Labels'
+n10_be	cell	B3	s	'Sum of Amount'
+n10_be	cell	A4	n	-1.0
+n10_be	cell	B4	n	1.0
+n10_be	cell	A5	n	0.0
+n10_be	cell	B5	n	2.0
+n10_be	cell	A6	n	24.999
+n10_be	cell	B6	n	4.0
+n10_be	cell	A7	n	25.0
+n10_be	cell	B7	n	8.0
+n10_be	cell	A8	s	'(blank)'
+n10_be	cell	B8	n	16.0
+n10_be	cell	A9	s	'#N/A'
+n10_be	cell	B9	n	32.0
+n10_be	cell	A10	n	60.0
+n10_be	cell	B10	n	64.0
+n10_be	cell	A11	n	60.5
+n10_be	cell	B11	n	128.0
+n10_be	cell	A12	n	75.0
+n10_be	cell	B12	n	256.0
+n10_be	cell	A13	n	100.0
+n10_be	cell	B13	n	512.0
+n10_be	cell	A14	n	9.0
+n10_be	cell	B14	n	1024.0
+n10_be	cell	A15	n	19.0
+n10_be	cell	B15	n	2048.0
+n10_be	cell	A16	n	29.0001
+n10_be	cell	B16	n	4096.0
+n10_be	cell	A17	n	39.0
+n10_be	cell	B17	n	8192.0
+n10_be	cell	A18	n	10.0
+n10_be	cell	B18	n	16384.0
+n10_be	cell	A19	n	20.0
+n10_be	cell	B19	n	32768.0
+n10_be	cell	A20	n	30.0
+n10_be	cell	B20	n	65536.0
+n10_be	cell	A21	n	40.0
+n10_be	cell	B21	n	131072.0
+n10_be	cell	A22	n	74.99
+n10_be	cell	B22	n	262144.0
+n10_be	cell	A23	n	50.0001
+n10_be	cell	B23	n	524288.0
+n10_be	cell	A24	n	0.5
+n10_be	cell	B24	n	1048576.0
+n10_be	cell	A25	n	33.0
+n10_be	cell	B25	n	2097152.0
+n10_be	cell	A26	n	61.0
+n10_be	cell	B26	n	4194304.0
+n10_be	cell	A27	n	99.9999
+n10_be	cell	B27	n	8388608.0
+n10_be	cell	A28	s	'Grand Total'
+n10_be	cell	B28	n	16777215.0
+n10_be	field	Date	{}	[]
+n10_be	field	Short	{}	[]
+n10_be	field	Num	{"axis":"axisRow"}	[('-1', {}), ('0', {}), ('24.998999999999999', {}), ('25', {}), (None, {}), ('#N/A', {}), ('60', {}), ('60.5', {}), ('75', {}), ('100', {}), ('9', {}), ('19', {}), ('29.0001', {}), ('39', {}), ('10', {}), ('20', {}), ('30', {}), ('40', {}), ('74.989999999999995', {}), ('50.000100000000003', {}), ('0.5', {}), ('33', {}), ('61', {}), ('99.999899999999997', {}), (None, {'t': 'default'})]
+n10_be	field	Amount	{}	[]
+n10_be	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+n10_be	rowItems	0	{}	[0]
+n10_be	rowItems	1	{}	[1]
+n10_be	rowItems	2	{}	[2]
+n10_be	rowItems	3	{}	[3]
+n10_be	rowItems	4	{}	[4]
+n10_be	rowItems	5	{}	[5]
+n10_be	rowItems	6	{}	[6]
+n10_be	rowItems	7	{}	[7]
+n10_be	rowItems	8	{}	[8]
+n10_be	rowItems	9	{}	[9]
+n10_be	rowItems	10	{}	[10]
+n10_be	rowItems	11	{}	[11]
+n10_be	rowItems	12	{}	[12]
+n10_be	rowItems	13	{}	[13]
+n10_be	rowItems	14	{}	[14]
+n10_be	rowItems	15	{}	[15]
+n10_be	rowItems	16	{}	[16]
+n10_be	rowItems	17	{}	[17]
+n10_be	rowItems	18	{}	[18]
+n10_be	rowItems	19	{}	[19]
+n10_be	rowItems	20	{}	[20]
+n10_be	rowItems	21	{}	[21]
+n10_be	rowItems	22	{}	[22]
+n10_be	rowItems	23	{}	[23]
+n10_be	rowItems	24	{"t":"grand"}	[0]
+n10_be	colItems	0	{}	[]
+n10_be	filters			''
+n10_be	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_be	cacheField	1		'<cacheField name="Short" numFmtId="14"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_be	cacheField	2		'<cacheField name="Num" numFmtId="0"><sharedItems containsBlank="1" containsMixedTypes="1" containsNumber="1" minValue="-1" maxValue="100" count="24"><n v="-1"/><n v="0"/><n v="24.998999999999999"/><n v="25"/><m/><e v="#N/A"/><n v="60"/><n v="60.5"/><n v="75"/><n v="100"/><n v="9"/><n v="19"/><n v="29.0001"/><n v="39"/><n v="10"/><n v="20"/><n v="30"/><n v="40"/><n v="74.989999999999995"/><n v="50.000100000000003"/><n v="0.5"/><n v="33"/><n v="61"/><n v="99.999899999999997"/></sharedItems></cacheField>'
+n10_be	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="8388608"/></cacheField>'
+n10_be	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+n10_be	pivotField	1		'<pivotField numFmtId="14" showAll="0"/>'
+n10_be	pivotField	2		'<pivotField axis="axisRow" showAll="0"><items count="25"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item x="14"/><item x="15"/><item x="16"/><item x="17"/><item x="18"/><item x="19"/><item x="20"/><item x="21"/><item x="22"/><item x="23"/><item t="default"/></items></pivotField>'
+n10_be	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+n10_be	axes			'<rowFields count="1"><field x="2"/></rowFields>'
+n10_be	again			'same'
+n10_te	cell	A3	s	'Row Labels'
+n10_te	cell	B3	s	'Sum of Amount'
+n10_te	cell	A4	n	-1.0
+n10_te	cell	B4	n	1.0
+n10_te	cell	A5	n	0.0
+n10_te	cell	B5	n	2.0
+n10_te	cell	A6	n	24.999
+n10_te	cell	B6	n	4.0
+n10_te	cell	A7	n	25.0
+n10_te	cell	B7	n	8.0
+n10_te	cell	A8	s	'none'
+n10_te	cell	B8	n	16.0
+n10_te	cell	A9	s	'#N/A'
+n10_te	cell	B9	n	32.0
+n10_te	cell	A10	n	60.0
+n10_te	cell	B10	n	64.0
+n10_te	cell	A11	n	60.5
+n10_te	cell	B11	n	128.0
+n10_te	cell	A12	n	75.0
+n10_te	cell	B12	n	256.0
+n10_te	cell	A13	n	100.0
+n10_te	cell	B13	n	512.0
+n10_te	cell	A14	n	9.0
+n10_te	cell	B14	n	1024.0
+n10_te	cell	A15	n	19.0
+n10_te	cell	B15	n	2048.0
+n10_te	cell	A16	n	29.0001
+n10_te	cell	B16	n	4096.0
+n10_te	cell	A17	n	39.0
+n10_te	cell	B17	n	8192.0
+n10_te	cell	A18	n	10.0
+n10_te	cell	B18	n	16384.0
+n10_te	cell	A19	n	20.0
+n10_te	cell	B19	n	32768.0
+n10_te	cell	A20	n	30.0
+n10_te	cell	B20	n	65536.0
+n10_te	cell	A21	n	40.0
+n10_te	cell	B21	n	131072.0
+n10_te	cell	A22	n	74.99
+n10_te	cell	B22	n	262144.0
+n10_te	cell	A23	n	50.0001
+n10_te	cell	B23	n	524288.0
+n10_te	cell	A24	n	0.5
+n10_te	cell	B24	n	1048576.0
+n10_te	cell	A25	n	33.0
+n10_te	cell	B25	n	2097152.0
+n10_te	cell	A26	n	61.0
+n10_te	cell	B26	n	4194304.0
+n10_te	cell	A27	n	99.9999
+n10_te	cell	B27	n	8388608.0
+n10_te	cell	A28	s	'Grand Total'
+n10_te	cell	B28	n	16777215.0
+n10_te	field	Date	{}	[]
+n10_te	field	Short	{}	[]
+n10_te	field	Num	{"axis":"axisRow"}	[('-1', {}), ('0', {}), ('24.998999999999999', {}), ('25', {}), ('none', {}), ('#N/A', {}), ('60', {}), ('60.5', {}), ('75', {}), ('100', {}), ('9', {}), ('19', {}), ('29.0001', {}), ('39', {}), ('10', {}), ('20', {}), ('30', {}), ('40', {}), ('74.989999999999995', {}), ('50.000100000000003', {}), ('0.5', {}), ('33', {}), ('61', {}), ('99.999899999999997', {}), (None, {'t': 'default'})]
+n10_te	field	Amount	{}	[]
+n10_te	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+n10_te	rowItems	0	{}	[0]
+n10_te	rowItems	1	{}	[1]
+n10_te	rowItems	2	{}	[2]
+n10_te	rowItems	3	{}	[3]
+n10_te	rowItems	4	{}	[4]
+n10_te	rowItems	5	{}	[5]
+n10_te	rowItems	6	{}	[6]
+n10_te	rowItems	7	{}	[7]
+n10_te	rowItems	8	{}	[8]
+n10_te	rowItems	9	{}	[9]
+n10_te	rowItems	10	{}	[10]
+n10_te	rowItems	11	{}	[11]
+n10_te	rowItems	12	{}	[12]
+n10_te	rowItems	13	{}	[13]
+n10_te	rowItems	14	{}	[14]
+n10_te	rowItems	15	{}	[15]
+n10_te	rowItems	16	{}	[16]
+n10_te	rowItems	17	{}	[17]
+n10_te	rowItems	18	{}	[18]
+n10_te	rowItems	19	{}	[19]
+n10_te	rowItems	20	{}	[20]
+n10_te	rowItems	21	{}	[21]
+n10_te	rowItems	22	{}	[22]
+n10_te	rowItems	23	{}	[23]
+n10_te	rowItems	24	{"t":"grand"}	[0]
+n10_te	colItems	0	{}	[]
+n10_te	filters			''
+n10_te	cacheField	0		'<cacheField name="Date" numFmtId="164"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_te	cacheField	1		'<cacheField name="Short" numFmtId="14"><sharedItems containsSemiMixedTypes="0" containsNonDate="0" containsDate="1" containsString="0" minDate="2023-01-01T00:00:00" maxDate="2025-02-15T00:00:00"/></cacheField>'
+n10_te	cacheField	2		'<cacheField name="Num" numFmtId="0"><sharedItems containsMixedTypes="1" containsNumber="1" minValue="-1" maxValue="100" count="24"><n v="-1"/><n v="0"/><n v="24.998999999999999"/><n v="25"/><s v="none"/><e v="#N/A"/><n v="60"/><n v="60.5"/><n v="75"/><n v="100"/><n v="9"/><n v="19"/><n v="29.0001"/><n v="39"/><n v="10"/><n v="20"/><n v="30"/><n v="40"/><n v="74.989999999999995"/><n v="50.000100000000003"/><n v="0.5"/><n v="33"/><n v="61"/><n v="99.999899999999997"/></sharedItems></cacheField>'
+n10_te	cacheField	3		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="8388608"/></cacheField>'
+n10_te	pivotField	0		'<pivotField numFmtId="164" showAll="0"/>'
+n10_te	pivotField	1		'<pivotField numFmtId="14" showAll="0"/>'
+n10_te	pivotField	2		'<pivotField axis="axisRow" showAll="0"><items count="25"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="4"/><item x="5"/><item x="6"/><item x="7"/><item x="8"/><item x="9"/><item x="10"/><item x="11"/><item x="12"/><item x="13"/><item x="14"/><item x="15"/><item x="16"/><item x="17"/><item x="18"/><item x="19"/><item x="20"/><item x="21"/><item x="22"/><item x="23"/><item t="default"/></items></pivotField>'
+n10_te	pivotField	3		'<pivotField dataField="1" showAll="0"/>'
+n10_te	axes			'<rowFields count="1"><field x="2"/></rowFields>'
+n10_te	again			'same'
+auto_bt	cell	A3	s	'Row Labels'
+auto_bt	cell	B3	s	'Sum of Amount'
+auto_bt	cell	A4	n	45250.0
+auto_bt	cell	B4	n	1.0
+auto_bt	cell	A5	n	45296.0
+auto_bt	cell	B5	n	2.0
+auto_bt	cell	A6	n	45351.0
+auto_bt	cell	B6	n	4.0
+auto_bt	cell	A7	n	45413.0
+auto_bt	cell	B7	n	8.0
+auto_bt	cell	A8	n	45458.0
+auto_bt	cell	B8	n	256.0
+auto_bt	cell	A9	n	45477.0
+auto_bt	cell	B9	n	512.0
+auto_bt	cell	A10	n	45657.0
+auto_bt	cell	B10	n	64.0
+auto_bt	cell	A11	n	45702.0
+auto_bt	cell	B11	n	128.0
+auto_bt	cell	A12	s	'(blank)'
+auto_bt	cell	B12	n	16.0
+auto_bt	cell	A13	s	'none'
+auto_bt	cell	B13	n	32.0
+auto_bt	cell	A14	s	'Grand Total'
+auto_bt	cell	B14	n	1023.0
+auto_bt	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {}), ('none', {}), (None, {'t': 'default'})]
+auto_bt	field	Num	{}	[]
+auto_bt	field	Amount	{}	[]
+auto_bt	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_bt	rowItems	0	{}	[0]
+auto_bt	rowItems	1	{}	[1]
+auto_bt	rowItems	2	{}	[2]
+auto_bt	rowItems	3	{}	[3]
+auto_bt	rowItems	4	{}	[4]
+auto_bt	rowItems	5	{}	[5]
+auto_bt	rowItems	6	{}	[6]
+auto_bt	rowItems	7	{}	[7]
+auto_bt	rowItems	8	{}	[8]
+auto_bt	rowItems	9	{}	[9]
+auto_bt	rowItems	10	{"t":"grand"}	[0]
+auto_bt	colItems	0	{}	[]
+auto_bt	filters			''
+auto_bt	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><s v="none"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems></cacheField>'
+auto_bt	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="2.5" maxValue="58.75"/></cacheField>'
+auto_bt	cacheField	2		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+auto_bt	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="8"/><item x="9"/><item x="6"/><item x="7"/><item x="4"/><item x="5"/><item t="default"/></items></pivotField>'
+auto_bt	pivotField	1		'<pivotField showAll="0"/>'
+auto_bt	pivotField	2		'<pivotField dataField="1" showAll="0"/>'
+auto_bt	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+auto_bt	again			'same'
+auto_be	cell	A3	s	'Row Labels'
+auto_be	cell	B3	s	'Sum of Amount'
+auto_be	cell	A4	n	45250.0
+auto_be	cell	B4	n	1.0
+auto_be	cell	A5	n	45296.0
+auto_be	cell	B5	n	2.0
+auto_be	cell	A6	n	45351.0
+auto_be	cell	B6	n	4.0
+auto_be	cell	A7	n	45413.0
+auto_be	cell	B7	n	8.0
+auto_be	cell	A8	n	45458.0
+auto_be	cell	B8	n	256.0
+auto_be	cell	A9	n	45477.0
+auto_be	cell	B9	n	512.0
+auto_be	cell	A10	n	45657.0
+auto_be	cell	B10	n	64.0
+auto_be	cell	A11	n	45702.0
+auto_be	cell	B11	n	128.0
+auto_be	cell	A12	s	'(blank)'
+auto_be	cell	B12	n	16.0
+auto_be	cell	A13	s	'#N/A'
+auto_be	cell	B13	n	32.0
+auto_be	cell	A14	s	'Grand Total'
+auto_be	cell	B14	n	1023.0
+auto_be	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {}), ('#N/A', {}), (None, {'t': 'default'})]
+auto_be	field	Num	{}	[]
+auto_be	field	Amount	{}	[]
+auto_be	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_be	rowItems	0	{}	[0]
+auto_be	rowItems	1	{}	[1]
+auto_be	rowItems	2	{}	[2]
+auto_be	rowItems	3	{}	[3]
+auto_be	rowItems	4	{}	[4]
+auto_be	rowItems	5	{}	[5]
+auto_be	rowItems	6	{}	[6]
+auto_be	rowItems	7	{}	[7]
+auto_be	rowItems	8	{}	[8]
+auto_be	rowItems	9	{}	[9]
+auto_be	rowItems	10	{"t":"grand"}	[0]
+auto_be	colItems	0	{}	[]
+auto_be	filters			''
+auto_be	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsBlank="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><m/><e v="#N/A"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems></cacheField>'
+auto_be	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="2.5" maxValue="58.75"/></cacheField>'
+auto_be	cacheField	2		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+auto_be	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="8"/><item x="9"/><item x="6"/><item x="7"/><item x="4"/><item x="5"/><item t="default"/></items></pivotField>'
+auto_be	pivotField	1		'<pivotField showAll="0"/>'
+auto_be	pivotField	2		'<pivotField dataField="1" showAll="0"/>'
+auto_be	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+auto_be	again			'same'
+auto_te	cell	A3	s	'Row Labels'
+auto_te	cell	B3	s	'Sum of Amount'
+auto_te	cell	A4	n	45250.0
+auto_te	cell	B4	n	1.0
+auto_te	cell	A5	n	45296.0
+auto_te	cell	B5	n	2.0
+auto_te	cell	A6	n	45351.0
+auto_te	cell	B6	n	4.0
+auto_te	cell	A7	n	45413.0
+auto_te	cell	B7	n	8.0
+auto_te	cell	A8	n	45458.0
+auto_te	cell	B8	n	256.0
+auto_te	cell	A9	n	45477.0
+auto_te	cell	B9	n	512.0
+auto_te	cell	A10	n	45657.0
+auto_te	cell	B10	n	64.0
+auto_te	cell	A11	n	45702.0
+auto_te	cell	B11	n	128.0
+auto_te	cell	A12	s	'none'
+auto_te	cell	B12	n	16.0
+auto_te	cell	A13	s	'#N/A'
+auto_te	cell	B13	n	32.0
+auto_te	cell	A14	s	'Grand Total'
+auto_te	cell	B14	n	1023.0
+auto_te	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), ('none', {}), ('#N/A', {}), (None, {'t': 'default'})]
+auto_te	field	Num	{}	[]
+auto_te	field	Amount	{}	[]
+auto_te	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_te	rowItems	0	{}	[0]
+auto_te	rowItems	1	{}	[1]
+auto_te	rowItems	2	{}	[2]
+auto_te	rowItems	3	{}	[3]
+auto_te	rowItems	4	{}	[4]
+auto_te	rowItems	5	{}	[5]
+auto_te	rowItems	6	{}	[6]
+auto_te	rowItems	7	{}	[7]
+auto_te	rowItems	8	{}	[8]
+auto_te	rowItems	9	{}	[9]
+auto_te	rowItems	10	{"t":"grand"}	[0]
+auto_te	colItems	0	{}	[]
+auto_te	filters			''
+auto_te	cacheField	0		'<cacheField name="Date" numFmtId="0"><sharedItems containsDate="1" containsMixedTypes="1" minDate="2023-11-20T00:00:00" maxDate="2025-02-15T00:00:00" count="10"><d v="2023-11-20T00:00:00"/><d v="2024-01-05T00:00:00"/><d v="2024-02-29T00:00:00"/><d v="2024-05-01T00:00:00"/><s v="none"/><e v="#N/A"/><d v="2024-12-31T00:00:00"/><d v="2025-02-14T00:00:00"/><d v="2024-06-15T00:00:00"/><d v="2024-07-04T00:00:00"/></sharedItems></cacheField>'
+auto_te	cacheField	1		'<cacheField name="Num" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" minValue="2.5" maxValue="58.75"/></cacheField>'
+auto_te	cacheField	2		'<cacheField name="Amount" numFmtId="0"><sharedItems containsSemiMixedTypes="0" containsString="0" containsNumber="1" containsInteger="1" minValue="1" maxValue="512"/></cacheField>'
+auto_te	pivotField	0		'<pivotField axis="axisRow" numFmtId="164" showAll="0"><items count="11"><item x="0"/><item x="1"/><item x="2"/><item x="3"/><item x="8"/><item x="9"/><item x="6"/><item x="7"/><item x="4"/><item x="5"/><item t="default"/></items></pivotField>'
+auto_te	pivotField	1		'<pivotField showAll="0"/>'
+auto_te	pivotField	2		'<pivotField dataField="1" showAll="0"/>'
+auto_te	axes			'<rowFields count="1"><field x="0"/></rowFields>'
+auto_te	again			'same'
