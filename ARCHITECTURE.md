@@ -37,12 +37,13 @@ Excel's results are captured for the tests. Measured numbers are in `bench/resul
 ### 1.2 Non-goals
 
 - Rendering or formatting cells; the companion packages do that.
-- VBA, macros, pivot tables, charts, data tables (`t="dataTable"`), what-if analysis, Power
-  Query, cube functions (they keep their cached values).
-- Reaching outside the workbook. `WEBSERVICE`, `STOCKHISTORY`, `TRANSLATE`, `IMAGE`, `RTD` and the `CUBE`
-  functions need a provider: the engine never reaches out by itself, by default or from anything a
-  workbook says, and they keep their cached values and are reported, as an absent function does. Whether
-  a caller can supply one under that name is for the design of callbacks (§12).
+- VBA, macros, charts, pivot tables in a workbook being recalculated (`xlrecalc.pivot` computes one
+  for a caller, §8.6), data tables (`t="dataTable"`), what-if analysis, Power Query, cube functions
+  (they keep their cached values).
+- Reaching outside the workbook. `WEBSERVICE`, `STOCKHISTORY`, `TRANSLATE`, `IMAGE`, `RTD` and the
+  `CUBE` functions need a provider: the engine never reaches out by itself, by default or from
+  anything a workbook says, and they keep their cached values and are reported, as an absent
+  function does, unless the caller supplies one (`Functions.override`, §8.5).
 - `CALL` and `REGISTER.ID` stay unsupported: a workbook must not be able to name native code for the
   package to run. This can be revisited if a legitimate use and a safe way appear, and someone's own
   extension, running on their own system, may implement them.
@@ -1457,7 +1458,7 @@ sort does (types in turn, text in `sort_key`'s order for the platform, case igno
 and keeps the shared items in first-seen order. Empty text is an item of its own, first among the
 text in a build, apart from the blank (capture `pivot_blank`).
 
-Capture `pivot_options` (94 cases, the same on both platforms) gives the rest. A sort by a data
+Capture `pivot_options` (165 cases, the same on both platforms) gives the rest. A sort by a data
 field's values orders the lines in each group by the quicksort of Kernighan and Ritchie's C book
 (middle item as the pivot; less than it ascending, not less than it descending; an empty value as
 0), which fixes the order of ties; the items stay in place and totals add in item order. A
@@ -1491,9 +1492,11 @@ field does on a refresh, or by its groups' values when sorted. A renamed group k
 takes the name as the item's caption (`Item.caption`), by which a sorted field orders it, as it
 orders any item renamed. Groups hold logicals, errors and dates as typed values. A base of dates
 alone drops a vanished date with its own group; a vanished grouped date makes Excel remove the
-grouping, and `compute` refuses it, as it refuses a group by hand over a field grouped by ranges,
-which Excel's Group regroups instead. Excel's placing of a new group (where the first selected item
-was) belongs to the act of grouping, so `compute` refuses a build with a field grouped by hand.
+grouping, as a value of another kind does in a field grouped by ranges or periods, and `compute`
+gives the table without it (`PivotResult.ungrouped`). It refuses a group by hand over a field
+grouped by ranges, which Excel's Group regroups instead. Excel's placing of a new group (where the
+first selected item was) belongs to the act of grouping, so `compute` refuses a build with a field
+grouped by hand.
 
 Calculated fields (`calculated_fields`, capture `pivot_calc`: 24 cases, the same on both
 platforms) are evaluated by the engine: each value cell, totals included, is the formula once over
@@ -1549,7 +1552,7 @@ other item `compute`'s `admits` lets in (not hidden, passing the field's label f
 value filter in that group). Those lines hold no records, so their values are empty and every total
 stays the records' own.
 
-Calculated items (`calculated_items`, capture `pivot_citem`: 62 cases, the same on both platforms)
+Calculated items (`calculated_items`, capture `pivot_citem`: 64 cases, the same on both platforms)
 are items whose cells a formula computes from other items' cells, in three passes: plain cells from
 records; a calculated item's cell, its formula over the cells at the items it names (the later
 calculated item's where two meet); then every total from the visible leaf cells, calculated ones
@@ -2101,7 +2104,6 @@ way), errors are one by their text, and a blank is never a duplicate. `criterion
 
 | question | leaning |
 |---|---|
-| callbacks | what is not Excel's own computation (custom functions, database connections, outside providers) is a callback the caller supplies, never something the engine reaches for; registration per workbook or engine, not process-wide; a rule for a file naming a function not installed. Their API is settled before any function that needs one is built |
 | numpy | optional extra, never required |
 
 ## 13. Roadmap
@@ -2132,7 +2134,7 @@ In this order: an order, not a promise or a date.
 6. For one formula outside a workbook: the statistic rule types (top 10, above average) as a
    whole rule, if a caller's use of `sort_key` and `equal` shows quirks they cannot carry,
    structured references given table definitions (Excel refuses them in a rule, but not
-   elsewhere), and `Workbook.evaluate`; then callbacks (§12).
+   elsewhere), and `Workbook.evaluate`.
 7. A strict option for `recalculate` and `Workbook.save` that raises where a cell cannot be
    computed (`Report.uncomputed`), rather than writing it with the file's value or none; and
    streams as well as paths for `save` and `recalculate`, as `load` takes one.

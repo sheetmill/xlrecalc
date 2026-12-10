@@ -198,6 +198,28 @@ union or an array of references given to a function no capture shows reading one
 `UnsupportedError`, and `Formula.unsupported` names those the formula's text shows before
 evaluating.
 
+## Your own functions
+
+A workbook may call a function Excel does not have, a macro's or an add-in's, or one that reaches
+outside the workbook (`WEBSERVICE`). `Functions` supplies both: `custom` gives a function a name of
+its own, `override` replaces one of Excel's. `functions=` takes it on `load`, `recalculate`,
+`evaluate` and the rest, for that workbook or formula alone:
+
+```python
+>>> functions = xlrecalc.Functions()
+>>> _ = functions.custom("MARGIN", lambda price, cost: (price - cost) / price)
+>>> _ = functions.override("WEBSERVICE", lambda url: "offline")
+>>> xlrecalc.evaluate("=MARGIN(A1,B1)", {"A1": 20, "B1": 15}, functions=functions)
+0.25
+>>> xlrecalc.evaluate('=WEBSERVICE("https://example.com")', functions=functions)
+'offline'
+```
+
+A custom function receives a range as rows of values and a blank as `None`, and returns a value or
+rows of values. An override receives what Excel's function works on, and may return
+`xlrecalc.BUILTIN` to leave a call to xlrecalc. `Functions`' reference says the rest: arguments left
+empty, references, errors.
+
 ## Conditional formats and SORT's order
 
 `ConditionalFormula` tells which cells a conditional format marks, from its rule as the file stores
@@ -249,6 +271,10 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   Excel function, whether it is computed, and the captured evidence for it. Any of Excel's
   functions can be overridden, and a workbook's macro or add-in functions supplied, per workbook
   (`xlrecalc.Functions`): `WEBSERVICE`, `RTD` and the `CUBE` functions are computed only that way.
+- **Pivot tables**: `xlrecalc.pivot.compute` gives what Excel shows in a pivot table, refreshed or
+  new, from its source and its fields
+  ([Pivot tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html)). `recalculate` and `load`
+  leave a workbook's pivot tables as they are.
 - **Evidence**: 127,019 formulas computed by Excel and compared with xlrecalc's results: 126,158
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
@@ -270,7 +296,7 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   intersection, structured references to tables (`Sales[Amount]`, `[@Amount]`), circular
   references and iterative calculation, as Excel computes them
   ([circular references](https://xlrecalc.readthedocs.io/en/latest/iteration.html)).
-  Four quirks can be turned off (`Quirks`).
+  Five quirks can be turned off (`Quirks`).
 - **Regular expressions**: Excel's are PCRE2's; xlrecalc runs them in Python's `re` after
   translating PCRE2's syntax. A construct `re` cannot run faithfully is reported (the coverage
   page lists them), and Excel's step limit is estimated, not counted. A caller can supply another

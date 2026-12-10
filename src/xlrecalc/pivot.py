@@ -1,24 +1,39 @@
-"""A pivot table's items, lines and values when Excel refreshes it: the core subset's computation.
+"""What Excel shows in a pivot table: its items, its lines and its values, computed from the source.
 
-The subset: one source range in the workbook, row, column and page fields, sum, count, average, max
-and min, values shown as another value (:class:`DataField`), compact, outline or tabular form,
-subtotals at the top, at the bottom, off or by function, grand totals on or off, items hidden,
-sorted by their values, by a data field's values or in their manual order, fields grouped by ranges,
-by periods or by hand (:class:`Grouping`), calculated fields and items, label, value and date
-filters (:class:`Filter`). ``compute`` takes the source as columns of typed values and the pivot's
-current items, and returns what a refresh gives: each axis field's items, the cache's shared items,
-the row and column lines and every value. Numbers and orders only: the parts and the cells are the
-caller's (xlio writes them).
+:func:`compute` takes the source range as columns of values, the pivot table's fields and their
+settings, and gives what Excel's own refresh of that table gives: each field's items in order, the
+rows and the columns, and the value of every cell. With ``order="build"`` it gives a new table as
+Excel first builds it. It computes numbers and orders only: it reads and writes no file, so finding
+the table's definition in a workbook, and writing the result back, are the caller's.
 
-The rules, from Excel's own refreshes and builds (Excel for Mac and Excel for Windows alike),
-capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_lines.json``):
+It covers the pivot tables made from one range of a workbook: row, column and page fields; Excel's
+eleven summary functions, shown as they are or as another value (percent of a total, running totals,
+ranks and the rest of Show Values As); compact, outline and tabular form; subtotals and grand
+totals; sorting; hidden, renamed and collapsed items; label, value, Top 10 and date filters, slicers
+and timelines; groups by ranges, by periods and by hand; calculated fields and items. Where Excel's
+result is not known, :class:`~xlrecalc.UnsupportedError` is raised rather than a figure that may be
+wrong (one rare subtotal is given and named in ``PivotResult.unverified``). Distinct Count and
+the other functions of the data model are not computed, and a setting of the table that ``compute``
+has no argument for is the caller's to look for in its definition.
+
+The words: a *shared item* is a distinct value of a field, as the pivot table's cache in the file
+lists them; an *item* is a shared item in its place in a field, with its settings (hidden,
+collapsed, renamed); a *missing* item is one no record has any more; a *line* is a row or a column
+of the table; *Σ Values* is the field Excel adds for the data fields when there are two or more; a
+*record* is a row of the source.
+
+**The rules.** What follows is how Excel behaves, rule by rule, for who needs to know why a table
+looks as it does. Each comes from tables Excel for Windows and Excel for Mac refreshed or built,
+which agree unless a rule says otherwise; a name such as ``pivot_filter`` is that of the capture
+showing it, in ``tests/captures/`` (the others are xlio's, kept in
+``tests/captures/xlio_pivot_lines.json``).
 
 - **Item identity.** Values are one item when they are of one type and, for text, equal letter by
   letter after each letter's simple upper case (``a``/``A``, ``i``/``I`` and the dotless i, the
   three sigmas, ``ǅ``/``Ǆ``/``ǆ``; but ``ß`` and ``ẞ``, ``İ`` and ``i``, the ohm and Kelvin signs
   and the ``ﬁ`` ligature apart, as ``"1"`` and 1, ``"TRUE"`` and TRUE, ``æ`` and ``ae``). Blanks are
-  one item; empty text (``=""``) is another, a text item (capture ``pivot_blank``, built on
-  Windows, refreshed on both platforms).
+  one item; empty text (``=""``) is another, a text item (capture ``pivot_blank``, built on Windows,
+  refreshed on both platforms).
 - **Item order.** A refresh never sorts: the items kept keep their places, an item no record has now
   stays as missing (in a field that held dates alone, whatever comes in their place, it is dropped,
   from the items and the shared items, as a grouping's base field's are; from a field that held
@@ -32,14 +47,13 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   months or days before other texts ("Sorted fields"); FALSE, TRUE; errors by ``ERROR.TYPE``; dates;
   the blank last; items equal there in first-seen order. Its shared items are in first-seen order.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
-  combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows
-  at the top of its group in compact and outline form, below it when its subtotals are at the
-  bottom or the form is tabular; in the columns after its group. A row parent whose totals are
-  not at the top has a line of its own all the same, of kind ``item`` with empty cells (none in
-  tabular form); with its subtotals off a column parent has no line. A grand total last, unless
-  turned off: the row lines' by ``grand_totals_for_columns`` (the Grand Total row at the bottom),
-  the column lines', where there are column fields, by ``grand_totals_for_rows`` (the Grand Total
-  column at the right).
+  combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows at
+  the top of its group in compact and outline form, below it when its subtotals are at the bottom or
+  the form is tabular; in the columns after its group. A row parent whose totals are not at the top
+  has a line of its own all the same, of kind ``item`` with empty cells (none in tabular form); with
+  its subtotals off a column parent has no line. A grand total last, unless turned off: the row
+  lines' by ``grand_totals_for_columns`` (the Grand Total row at the bottom), the column lines',
+  where there are column fields, by ``grand_totals_for_rows`` (the Grand Total column at the right).
   Column lines leave the values field out: ``values`` holds each data field's.
 - **Filters.** A hidden item's records, and those of a page field's items but the one chosen, are
   left out of every line and total, whether its field is on an axis or not (a slicer is a manual
@@ -55,10 +69,11 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
   place. Label and date filters apply first, on every field, then the value filters in the order of
   ``fields`` and, on each field, of its ``filters`` (the file's order: Excel ignores ``evalOrder``),
-  each over the items the others left. A label filter tests the text the pivot table shows for the
-  item (capture ``pivot_number_format``, both platforms): its new name when it is renamed
+  each over the items the others left. A filter that keeps nothing leaves the table empty.
+- **Label filters** (captures ``pivot_filter`` and ``pivot_number_format``, both platforms). A label
+  filter tests the text the pivot table shows for the item: its new name when it is renamed
   (``Item.caption``, a text like any other), a number or a date in the pivot field's own format
-  (:attr:`Field.number_format`; the source cells', the cache field's and the cells' own count for
+  (``Field.number_format``; the source cells', the cache field's and the cells' own count for
   nothing), ``TRUE`` or ``FALSE``, an error's text, ``(blank)``. In General a number has its 15
   digits and a date the regional settings' short date, with its time when it has one; spaces a
   format adds count, and its section for texts does not apply. The kinds that match take ``*``,
@@ -68,56 +83,60 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   not equal compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both
   keep a half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the
   number equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list
-  of one text (:attr:`Filter.match_shown_text`) matches the text shown whole instead. The ordered
+  of one text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered
   kinds compare items of the criterion's type alone, dates as their serials; with a text criterion
   every item by the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and
   ``-`` count only to break ties). In a between, a text bound after one that is not compares texts
-  alone. A value filter tests each item's total for its data field (``data_field``), a calculated
-  field's value or, shown as another, the value before it is shown (capture ``pivot_rest``, both
-  platforms): an inner field's inside each item of the fields outside it on its axis, a row field's
-  over the row's grand total where there are column fields, a column field's over the column's
-  (capture ``pivot_filter_axes``, both platforms). It takes lines off its own axis alone: a line of
-  the other axis it leaves empty stays, and an item there takes part in a later value filter with a
-  total of 0, where a label or date filter leaves neither. A Top 10 filter keeps the ``value1``
-  items with the largest (smallest) totals, and every item tied with the last one; by percent or by
-  sum it takes items from the largest (smallest) while their running total has not reached
-  ``value1`` percent of the field's total, or ``value1``, and keeps at least one (``value1`` past
-  the item count keeps them all). A date filter tests each record's date, and keeps no blank. The
-  kinds that compare with given dates compare moments, so that equals 2026-12-09 keeps midnight
-  alone and a between ends at its last day's midnight; with :attr:`Filter.whole_day` (Excel's "Whole
-  Days"; capture ``pivot_whole_day``, both platforms) the record's time is dropped first, so each
-  keeps the whole of its days. A given date's own time is never dropped (whole days equal to 15:30
-  are none), and ``date_before`` and ``date_after_or_equal_to`` compare the moments either way. The
-  relative kinds test whole days, with ``whole_day`` or not, against ``now``: weeks Sunday to
-  Saturday, calendar months and quarters, the year to date from January 1 to today,
-  ``date_quarter_n`` and the months in any year. A filter that keeps nothing leaves the table empty.
-  A filter on a field on no axis is kept by Excel and applies nothing, but for ``date_between`` (a
-  timeline's, through its own cache: the caller passes no other) and the date filters of grouped
-  dates. On a grouped field (capture ``pivot_group_filters``, both platforms): a value filter on a
-  field of groups (``Years``, ``Months``, days or ranges of numbers, groups by hand) tests its
-  groups' totals as any field's. Date filters sit on the dates the groups are of, whichever field
-  Excel was asked to filter, and filter the records by their dates, the dates on an axis or not; a
-  value filter on those dates applies only while they are on an axis. Excel makes no label filter on
-  groups by periods or ranges, nor on their dates: one in the file on a field of periods is kept and
-  applies nothing, and a date filter there is dropped, so ``compute`` ignores both. Excel's refresh
-  drops a label filter on a field of dates alone, a date filter on a field holding anything but
-  dates and blanks, a calculated item, which is a text, among it (captures ``pivot_rest`` and
-  ``pivot_citem_dates``, both platforms), and a value filter whose data field is past the data
-  fields, and ``compute`` ignores them alike. ``compute`` raises ``UnsupportedError`` where no
-  capture settles Excel's result or it is not told enough: a label filter on a field grouped by
-  ranges of numbers (Excel makes none), or on dates grouped by hand; one that tests a number or a
-  date by its text in a format naming months or days in a language other than English; a timeline's
-  dates on such a field; a date filter on a field grouped by hand or its groups, any filter on such
-  a field on no axis, or on dates whose groups are on neither the rows nor the columns; one on a
-  page field (Excel makes none: its object model refuses one, a field moved to the pages loses its
-  filter, and one written in the file filters nothing: capture ``pivot_filter_axes``); a value
-  filter on a field after the values field on its axis (Excel filters that data field's lines
-  alone); a total that is an error or empty; by percent or by sum, an item whose total is 0, or by
-  percent, a field total of 0 or less; on the Mac, whose order of symbols is its own, a label
-  comparison that two different symbols decide (but ``~`` against ``*`` or ``?``), or a character
-  beyond ASCII, ``'``, or what follows a ``-`` both texts hold (a symbol is below every digit and
-  letter there, ``-`` too); and beside calculated items, a date filter on grouped dates.
-- **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
+  alone.
+- **Value and Top 10 filters** (capture ``pivot_filter``, both platforms). A value filter tests each
+  item's total for its data field (``data_field``), a calculated field's value or, shown as another,
+  the value before it is shown (capture ``pivot_rest``, both platforms): an inner field's inside
+  each item of the fields outside it on its axis, a row field's over the row's grand total where
+  there are column fields, a column field's over the column's (capture ``pivot_filter_axes``, both
+  platforms). It takes lines off its own axis alone: a line of the other axis it leaves empty stays,
+  and an item there takes part in a later value filter with a total of 0, where a label or date
+  filter leaves neither. A Top 10 filter keeps the ``value1`` items with the largest (smallest)
+  totals, and every item tied with the last one; by percent or by sum it takes items from the
+  largest (smallest) while their running total has not reached ``value1`` percent of the field's
+  total, or ``value1``, and keeps at least one (``value1`` past the item count keeps them all).
+- **Date filters** (capture ``pivot_filter``, both platforms). A date filter tests each record's
+  date, and keeps no blank. The kinds that compare with given dates compare moments, so that equals
+  2026-12-09 keeps midnight alone and a between ends at its last day's midnight; with
+  ``Filter.whole_day`` (Excel's "Whole Days"; capture ``pivot_whole_day``, both platforms) the
+  record's time is dropped first, so each keeps the whole of its days. A given date's own time is
+  never dropped (whole days equal to 15:30 are none), and ``date_before`` and
+  ``date_after_or_equal_to`` compare the moments either way. The relative kinds test whole days,
+  with ``whole_day`` or not, against ``now``: weeks Sunday to Saturday, calendar months and
+  quarters, the year to date from January 1 to today, ``date_quarter_n`` and the months in any year.
+- **Filters on grouped fields and off the axes.** A filter on a field on no axis is kept by Excel
+  and applies nothing, but for ``date_between`` (a timeline's, through its own cache: the caller
+  passes no other) and the date filters of grouped dates. On a grouped field (capture
+  ``pivot_group_filters``, both platforms): a value filter on a field of groups (``Years``,
+  ``Months``, days or ranges of numbers, groups by hand) tests its groups' totals as any field's.
+  Date filters sit on the dates the groups are of, whichever field Excel was asked to filter, and
+  filter the records by their dates, the dates on an axis or not; a value filter on those dates
+  applies only while they are on an axis. Excel makes no label filter on groups by periods or
+  ranges, nor on their dates: one in the file on a field of periods is kept and applies nothing, and
+  a date filter there is dropped, so ``compute`` ignores both.
+- **Filters Excel drops.** Excel's refresh drops a label filter on a field of dates alone, a date
+  filter on a field holding anything but dates and blanks, a calculated item, which is a text, among
+  it (captures ``pivot_rest`` and ``pivot_citem_dates``, both platforms), and a value filter whose
+  data field is past the data fields, and ``compute`` ignores them alike.
+- **Filters refused.** ``compute`` raises ``UnsupportedError`` where no capture settles Excel's
+  result or it is not told enough: a label filter on a field grouped by ranges of numbers (Excel
+  makes none), or on dates grouped by hand; one that tests a number or a date by its text in a
+  format naming months or days in a language other than English; a timeline's dates on such a field;
+  a date filter on a field grouped by hand or its groups, any filter on such a field on no axis, or
+  on dates whose groups are on neither the rows nor the columns; one on a page field (Excel makes
+  none: its object model refuses one, a field moved to the pages loses its filter, and one written
+  in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field after the
+  values field on its axis (Excel filters that data field's lines alone); a total that is an error
+  or empty; by percent or by sum, an item whose total is 0, or by percent, a field total of 0 or
+  less; on the Mac, whose order of symbols is its own, a label comparison that two different symbols
+  decide (but ``~`` against ``*`` or ``?``), or a character beyond ASCII, ``'``, or what follows a
+  ``-`` both texts hold (a symbol is below every digit and letter there, ``-`` too); and beside
+  calculated items, a date filter on grouped dates.
+- **Items with no data** (``Field.show_items_with_no_data``, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
   there with empty values, a missing item too (one no record has any more), the groups of a grouped
@@ -133,11 +152,11 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   ``1-Apr``, ``1-Aug`` (on Windows the hyphen counts only to break ties, so ``1-1`` comes before
   ``10-10``; on the Mac after it); descending is the reverse. Not sorted, the groups keep their own
   order.
-- **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
-  adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
-  records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
-  below it, in display order, rows before columns: a row total its row's cells, a grand total
-  the row totals. Any error among the records makes a value the first error in record order.
+- **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM`` adds a
+  range, with Excel's cancellation snapping; text, logicals and blanks are left out; records holding
+  only text give 0, only blanks (or none) an empty cell. A total adds the values below it, in
+  display order, rows before columns: a row total its row's cells, a grand total the row totals. Any
+  error among the records makes a value the first error in record order.
 - **Count.** The records holding anything (an error included); none, an empty cell. A total counts
   its records; with a sum data field in the pivot, a total over records holding an error is the
   first error in record order (capture ``pivot_options``: row parents, leaf rows and the grand total
@@ -146,10 +165,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   one it counts them, alone, and beside a subtotal by another function is the first error, as are a
   leaf row's and the grand total's values in the grand total column (captures ``pivot_gone`` and
   ``pivot_values_first``; beside ``count_numbers`` alone not captured: ``PivotResult.unverified``).
-
-- **Average, max, min.** A value of its records' numbers, a total too (not of the values below
-  it); the first error in record order makes it that error; no number: average ``#DIV/0!``, max
-  and min 0 (not captured).
+- **Average, max, min.** A value of its records' numbers, a total too (not of the values below it);
+  the first error in record order makes it that error; no number: average ``#DIV/0!``, max and min 0
+  (not captured).
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
@@ -171,9 +189,9 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the field they grouped stays only if it stood there itself, the dates still in the source in their
   places and the new values after them, a field grouped in place with its values in first-seen
   order. With nothing left on the axes the table is its total. ``compute`` gives that table and
-  names the field in :attr:`PivotResult.ungrouped`.
+  names the field in ``PivotResult.ungrouped``.
 - **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
-  the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a value
+  the group its base value's shared item has (``Grouping.discrete``, by item identity); a value
   new to the base field is a group of its own, appended to the groups in the base's new shared
   items' order. No group is dropped: one no record has now keeps its place, its text and its item,
   which is not missing and has no line, and a value's group keeps the spelling it had (``apple``
@@ -197,18 +215,18 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field grouped by
   hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption, as a text
   (capture ``pivot_discrete``, both platforms: a group and an item of either field).
-- **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each
-  group the items are ordered by the data field's value there (its value before it is shown as
-  another), at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the
-  quicksort of Kernighan and Ritchie's C book (the middle item swapped to the front as the
-  pivot, the items less than it, or descending not less than it, moved before it), an empty
-  value as 0, an error past every number (last, both ways). The items keep their order; only the
-  lines move. A total adds the values below it in item order all the same. A data field shown
-  relative to a previous or next item sorts nothing: Excel drops the sort.
-- **The values field** (``values_axis``, ``values_position``; capture ``pivot_options``). With
-  two data fields or more, Σ Values is a field of its own on the rows or the columns (by default
-  last on the columns); ``compute``'s lines leave it out, the caller repeats them per data
-  field. A row field with Σ Values after it on the rows has its subtotals below its group.
+- **Sorted by values** (``Field.sort_by``; capture ``pivot_options``, both platforms). In each group
+  the items are ordered by the data field's value there (its value before it is shown as another),
+  at ``sort_at``'s items of the other axis or over all of them, as Excel sorts: the quicksort of
+  Kernighan and Ritchie's C book (the middle item swapped to the front as the pivot, the items less
+  than it, or descending not less than it, moved before it), an empty value as 0, an error past
+  every number (last, both ways). The items keep their order; only the lines move. A total adds the
+  values below it in item order all the same. A data field shown relative to a previous or next item
+  sorts nothing: Excel drops the sort.
+- **The values field** (``values_axis``, ``values_position``; capture ``pivot_options``). With two
+  data fields or more, Σ Values is a field of its own on the rows or the columns (by default last on
+  the columns); ``compute``'s lines leave it out, the caller repeats them per data field. A row
+  field with Σ Values after it on the rows has its subtotals below its group.
 - **Subtotals by function** (``Field.subtotals``; capture ``pivot_options``). One function takes the
   automatic subtotal's place; two or more are lines below the group, one per function in the order
   sum, count, average, max, min, product, count_numbers, stdev, stdevp, var, varp, the parent's own
@@ -220,18 +238,17 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   alone on its axis. Where a row's and a column's subtotals by function cross, the cell holds the
   function's value when the two are the same, else it is empty, as is any value shown there. Under
   the values field they go wrong in Excel (capture ``pivot_values_first``, both platforms), and so
-  here unless ``Quirks.pivot_wrong_subtotals`` is off: with two data fields or more, for a
-  field inside Σ Values but not innermost, in the totals across the other axis (the Grand Total
-  column and column fields' subtotals; with Σ Values on the columns, the total rows). There such a
-  subtotal has only the statistics that the data fields together keep, of whatever source field, and
-  that the subtotals by function of the innermost field and of the fields outside Σ Values need
-  (where it crosses the other axis's subtotal by the same function it is right): a sum, max, min,
-  product or count_numbers none keeps is 0; an average without the count of numbers (kept by
-  average, count_numbers, stdev, stdevp, var and varp) is ``#DIV/0!``, without the sum 0; a
-  deviation or a variance without that count is ``#DIV/0!``, without the squares 0; a count is
-  right. An error among the records shows only where more than counts are kept, and a calculated
-  field shows its total, empty elsewhere. Variance is (Σx² - (Σx)²/n)/(n - 1), the population's
-  (nΣx² - (Σx)²)/n².
+  here unless ``Quirks.pivot_wrong_subtotals`` is off: with two data fields or more, for a field
+  inside Σ Values but not innermost, in the totals across the other axis (the Grand Total column and
+  column fields' subtotals; with Σ Values on the columns, the total rows). There such a subtotal has
+  only the statistics that the data fields together keep, of whatever source field, and that the
+  subtotals by function of the innermost field and of the fields outside Σ Values need (where it
+  crosses the other axis's subtotal by the same function it is right): a sum, max, min, product or
+  count_numbers none keeps is 0; an average without the count of numbers (kept by average,
+  count_numbers, stdev, stdevp, var and varp) is ``#DIV/0!``, without the sum 0; a deviation or a
+  variance without that count is ``#DIV/0!``, without the squares 0; a count is right. An error
+  among the records shows only where more than counts are kept, and a calculated field shows its
+  total, empty elsewhere. Variance is (Σx² - (Σx)²/n)/(n - 1), the population's (nΣx² - (Σx)²)/n².
 - **Product, count_numbers, stdev, stdevp, var, varp** as a data field's function (capture
   ``pivot_options``): of the records' numbers, a value and a total alike; records all blank give an
   empty cell; an error among the records gives the first one, but ``count_numbers`` counts past
@@ -336,9 +353,7 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   their own item, its position one less. ``Field.sort_at`` alone is a place, not an item: Excel
   sorts at whichever item is there after the refresh, and drops the sort when none is.
 
-Another function or the shape above raises
-``UnsupportedError`` or is outside what ``compute`` is told; it is the caller's to check those in
-the definition. The names of the file's functions, forms and filters are in
+The names the file uses for the functions, forms and filters map to this module's through
 :data:`FILE_SHOW_AS`, :data:`FILE_SUBTOTALS`, :data:`FILE_DATA_FUNCTIONS` and
 :data:`FILE_FILTER_KINDS`.
 """
@@ -385,8 +400,8 @@ __all__ = [
 ]
 
 ALL_ITEMS = -1
-"""A line's member standing for every item of its field: the outer members of the innermost
-field's subtotals by function (the file's 1048832)."""
+"""In a line's members, every item of that field, as the outer members of the innermost field's
+subtotals by function are (the file's 1048832)."""
 
 Value = float | str | bool | ErrorValue | dt.datetime | None
 """A source cell's value as ``compute`` takes it: ``None`` for a blank, ``datetime`` for a date."""
@@ -490,11 +505,31 @@ them (:data:`FILE_FILTER_KINDS` for the file's names)."""
 class Filter:
     """A filter on a field's items (the file's ``filter``), as Excel's field filters name them.
 
-    Label kinds test the text each item is shown by (:attr:`Field.number_format`) against
+    The kinds, by Excel's menus:
+
+    - Label Filters: ``label_equals``, ``label_does_not_equal``, ``label_begins_with``,
+      ``label_does_not_begin_with``, ``label_ends_with``, ``label_does_not_end_with``,
+      ``label_contains``, ``label_does_not_contain``, ``label_greater_than``,
+      ``label_greater_than_or_equal_to``, ``label_less_than``, ``label_less_than_or_equal_to``,
+      ``label_between``, ``label_not_between``;
+    - Value Filters: ``value_equals``, ``value_does_not_equal``, ``value_greater_than``,
+      ``value_greater_than_or_equal_to``, ``value_less_than``, ``value_less_than_or_equal_to``,
+      ``value_between``, ``value_not_between``, and Top 10's ``value_top_items``,
+      ``value_bottom_items``, ``value_top_percent``, ``value_bottom_percent``, ``value_top_sum``,
+      ``value_bottom_sum``;
+    - Date Filters, against given dates: ``date_equals``, ``date_does_not_equal``, ``date_before``,
+      ``date_before_or_equal_to``, ``date_after``, ``date_after_or_equal_to``, ``date_between``,
+      ``date_not_between``;
+    - Date Filters, against ``compute``'s ``now``: ``date_yesterday``, ``date_today``,
+      ``date_tomorrow``, ``date_last_``, ``date_this_`` and ``date_next_`` followed by ``week``,
+      ``month``, ``quarter`` or ``year``, ``date_year_to_date``; and in any year, ``date_quarter_1``
+      to ``date_quarter_4`` and ``date_january`` to ``date_december``.
+
+    Label kinds test the text each item is shown by (``Field.number_format``) against
     ``value1`` (and ``value2`` for between): ``*``, ``?`` and ``~`` are wildcards for the kinds
     that match (equals, begins with, ends with, contains, and their negations); equals and the
     ordered kinds compare values with a criterion that is or reads as a number (``30%``, a
-    date), a logical or an error, and texts in Excel's order otherwise (module docstring, "Field
+    date), a logical or an error, and texts in Excel's order otherwise (module docstring, "Label
     filters"). A file holds the criterion twice: Excel applies the one in ``customFilter@val``,
     not ``filter@stringValue1``, where they differ. Value kinds test each item's total for the
     data field ``data_field`` against ``value1`` (and ``value2``); the Top 10 kinds keep the
@@ -504,13 +539,13 @@ class Filter:
     and ``value2`` are the object model's (``PivotFilters.Add2``).
 
     Attributes:
-        kind: The filter's kind and test (:data:`FilterKind`).
+        kind: The filter's kind, one of those above.
         value1: The first value it tests against: a text or number for a label kind, a number
             for a value kind (the count, percent or sum of a Top 10 kind), a date (a
             ``datetime``, its time counting) for a date kind that takes one.
         value2: The second, for the between kinds.
         data_field: For a value kind, the data field whose totals it tests: its position in
-            ``values`` (as :attr:`Field.sort_by`; the file's ``iMeasureFld``).
+            ``values`` (as ``Field.sort_by``; the file's ``iMeasureFld``).
         whole_day: For a date kind that takes dates, Excel's "Whole Days" (the object model's
             ``WholeDayFilter``, the file's ``x15:pivotFilter useWholeDay``): a record's time of
             day is ignored. ``False``, the default, is the box as Excel's dialog opens, not
@@ -522,7 +557,7 @@ class Filter:
             logical or any criterion given to ``PivotFilters.Add2``), which matches the text
             shown whole, without case or wildcards and never by value (``0.12`` keeps 0.1234
             shown so, ``0.5`` no half shown as ``50%``); ``False``, the default, where it is a
-            ``customFilter``, which compares values (module docstring, "Field filters"). The
+            ``customFilter``, which compares values (module docstring, "Label filters"). The
             other kinds are the same either way.
     """
 
@@ -593,7 +628,7 @@ class GroupResult:
 
     Attributes:
         items: Every group's text in the groups' order, ``<`` and ``>`` first and last; grouped
-            by hand, the groups as :attr:`Grouping.items` holds them, each new value of the
+            by hand, the groups as ``Grouping.items`` holds them, each new value of the
             base field appended as a group of its own.
         start: The first group's start, given or computed (``startNum``, ``startDate``);
             ``None`` grouped by hand.
@@ -615,7 +650,7 @@ class Line:
 
     ``kind`` is ``"item"`` for a line of every field, ``"subtotal"`` for a parent's (fewer
     members), ``"grand"`` for the grand total (none). ``function`` is a subtotal's function
-    where the field's subtotals are by function (:attr:`Field.subtotals`), else ``None``. The
+    where the field's subtotals are by function (``Field.subtotals``), else ``None``. The
     innermost field's subtotals by function come after every group, one per item and function,
     their outer members :data:`ALL_ITEMS`.
     """
@@ -646,7 +681,7 @@ FILE_SHOW_AS: Mapping[str, ShowAs] = MappingProxyType({
     "rankAscending": "rank_smallest_to_largest", "rankDescending": "rank_largest_to_smallest",
     "index": "index",
 })  # fmt: skip
-"""The file's ``showDataAs`` and ``x14:dataField@pivotShowAs`` names to :data:`ShowAs`'s."""
+"""The file's names (``showDataAs``, ``x14:dataField@pivotShowAs``) to ``DataField.show_as``'s."""
 
 FILE_SUBTOTALS: Mapping[str, str] = MappingProxyType({
     "sum": "sum", "countA": "count", "avg": "average", "max": "max", "min": "min",
@@ -654,14 +689,14 @@ FILE_SUBTOTALS: Mapping[str, str] = MappingProxyType({
     "var": "var", "varP": "varp",
 })  # fmt: skip
 """The file's subtotal functions (``<item t>``, ``sumSubtotal`` and the like) to the names of
-:attr:`Field.subtotals` and :attr:`Line.function`. ``count`` there is ``count_numbers`` here."""
+``Field.subtotals`` and ``Line.function``. ``count`` there is ``count_numbers`` here."""
 
 FILE_DATA_FUNCTIONS: Mapping[str, str] = MappingProxyType({
     "sum": "sum", "count": "count", "average": "average", "max": "max", "min": "min",
     "product": "product", "countNums": "count_numbers", "stdDev": "stdev", "stdDevp": "stdevp",
     "var": "var", "varp": "varp",
 })  # fmt: skip
-"""The file's data-field functions (``dataField@subtotal``) to :attr:`DataField.function`'s."""
+"""The file's data-field functions (``dataField@subtotal``) to ``DataField.function``'s."""
 
 FILE_FILTER_KINDS: Mapping[str, FilterKind] = MappingProxyType({
     "captionEqual": "label_equals", "captionNotEqual": "label_does_not_equal",
@@ -694,7 +729,7 @@ FILE_FILTER_KINDS: Mapping[str, FilterKind] = MappingProxyType({
     "M8": "date_august", "M9": "date_september", "M10": "date_october", "M11": "date_november",
     "M12": "date_december",
 })  # fmt: skip
-"""The file's filter types (``filter@type``, ST_PivotFilterType) to :data:`FilterKind`'s. The
+"""The file's filter types (``filter@type``, ST_PivotFilterType) to ``Filter.kind``'s. The
 Top 10 types ``count``, ``percent`` and ``sum`` give the top kinds; with the filter's
 ``top10 top="0"`` they are the bottom ones (``value_bottom_items`` and the like)."""
 
@@ -708,7 +743,14 @@ class DataField:
         function: ``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
             ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"`` or
             ``"varp"``, as Excel's Value Field Settings name them.
-        show_as: How its values are shown (:data:`ShowAs`; module docstring, "Shown values").
+        show_as: How its values are shown, as Excel's Show Values As menu names it (module
+            docstring, "Shown values"): ``"no_calculation"``, ``"percent_of_grand_total"``,
+            ``"percent_of_column_total"``, ``"percent_of_row_total"``, ``"percent_of"``,
+            ``"percent_of_parent_row_total"``, ``"percent_of_parent_column_total"``,
+            ``"percent_of_parent_total"``, ``"difference_from"``,
+            ``"percent_difference_from"``, ``"running_total_in"``,
+            ``"percent_running_total_in"``, ``"rank_smallest_to_largest"``,
+            ``"rank_largest_to_smallest"`` or ``"index"``.
         base_field: The field ``show_as`` refers to (``baseField``), where it needs one.
         base_item: The item it refers to: its position in the base field's items, or
             ``"previous"`` or ``"next"`` (``baseItem``).
@@ -738,11 +780,11 @@ class PivotResult:
         groups: Each grouped field's groups and bounds.
         calculated_items: The calculated items given, in their order, each formula as Excel
             stores it (module docstring, "Calculated items"): what a refresh writes.
-        kept_records: For each field with label or date filters (:attr:`Field.filters`), by the
+        kept_records: For each field with label or date filters (``Field.filters``), by the
             name ``fields`` gives it, whether those, all of them together, keep each source
             record, in the source's order. A value or Top 10 filter counts for nothing, nor does
-            a filter Excel drops or ignores (module docstring, "Field filters"); a field with no
-            other has no entry. A label filter keeps the records of the items it keeps; a date
+            a filter Excel drops or ignores (module docstring, "Filters Excel drops"); a field with
+            no other has no entry. A label filter keeps the records of the items it keeps; a date
             filter decides record by record, on a grouped field too, so a group may hold records
             of both kinds. A field's flags are its own, whatever the other fields' filters, hidden
             items and page items leave. A calculated item has no records, so no flags.
@@ -807,7 +849,11 @@ def compute(
     sort_using_custom_lists: bool = True,
     quirks: Quirks | None = None,
 ) -> PivotResult:
-    """A refresh or a build of a core-subset pivot table (module docstring).
+    """What a refresh of a pivot table gives, or with ``order="build"`` a new one.
+
+    The least it takes is the source, the row fields and the data fields; a refresh also takes the
+    items and shared items the table holds, which decide the order of what it gives. Excel's rules
+    are in the module docstring.
 
     The grand totals' flags are named as Excel's UI and object model name them (capture
     ``pivot_grand_totals``: PivotTable Design > Grand Totals, the PivotTable Options dialog,
@@ -831,13 +877,13 @@ def compute(
         rows: The row fields, outermost first.
         columns: The column fields, outermost first.
         values: The data fields in their order: :class:`DataField`, or ``(field, function)``
-            for one shown as it is (functions: :attr:`DataField.function`).
+            for one shown as it is (functions: ``DataField.function``).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and on a refresh its items
             come in first-seen order. A grouped base field's own items may be given too, and
             those of any field on no axis (a slicer's or a timeline's, none yet for a new one).
         shared_items: Each axis field's shared items as the cache holds them now, and those of
-            a column a grouping reads, by hand (which :attr:`Grouping.discrete` indexes) or by
+            a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
             docstring, "A grouping removed"); left out, they are taken as dates or numbers alone.
         date1904: The workbook's date system, for a date summed as its serial.
@@ -848,7 +894,7 @@ def compute(
             (``sort_key``); ``None`` for the default.
         fields: Each axis field's settings (:class:`Field`); a field left out has the defaults.
             Their order is the order in which the value filters of different fields apply
-            (:attr:`Field.filters`): a caller reading a file gives the fields in the order of
+            (``Field.filters``): a caller reading a file gives the fields in the order of
             the file's filters.
         pages: The page fields, each to the position of the item it shows in its ``items``,
             or ``None`` for all of them. A page field has items and shared items as an axis
@@ -887,14 +933,14 @@ def compute(
             field on no axis, or to a column field with subtotals beside two data fields or
             more; a build with a field grouped by hand, or a field grouped by hand over one
             grouped by ranges or periods; a filter in a shape no capture settles (module
-            docstring, "Field filters"); a calculated item's formula Excel does not open; names of
+            docstring, "Filters refused"); a calculated item's formula Excel does not open; names of
             two custom lists sorted.
         ValueError: A field the source lacks, columns of different lengths, an unknown
             ``order``, ``show_as``, subtotal function or ``values_axis``, a
             ``values_position`` past its axis's fields, a build given ``items`` or
             ``shared_items``, a value shown relative to an item with no base item, or a field
             grouped by hand whose ``discrete`` is not one group for each of its base's shared
-            items, or points past its ``items``; a filter of no kind :data:`FilterKind` names,
+            items, or points past its ``items``; a filter of no kind :class:`Filter` lists,
             without the values or the ``data_field`` its kind takes, or a Top 10 filter keeping
             a count that is not a whole number from 1 or a percent outside 0 to 100.
     """
@@ -2128,7 +2174,8 @@ def _filtered(
     The value filters apply after the others (module docstring, "Field filters").
 
     Raises:
-        UnsupportedError: A filter in a shape no capture settles (module docstring).
+        UnsupportedError: A filter in a shape no capture settles (module docstring, "Filters
+            refused").
         ValueError: An unknown kind, a filter on a field the source lacks, or values of the
             wrong type for the kind.
     """

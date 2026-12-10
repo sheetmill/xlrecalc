@@ -80,7 +80,5 @@
 .. autodata:: xlrecalc.__version__
 ```
 
-## Pivot tables
-
-.. automodule:: xlrecalc.pivot
-   :members: compute, PivotResult, Line, Item
+Pivot tables have [a page of their own](pivot.md), and edits of a workbook's structure
+[another](structure.md).

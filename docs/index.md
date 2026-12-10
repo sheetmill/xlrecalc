@@ -30,6 +30,7 @@ xlrecalc is part of the [sheetmill](https://github.com/sheetmill) project, with
 
 usage
 iteration
+pivot
 coverage
 quirks
 glossary

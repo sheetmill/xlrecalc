@@ -8,355 +8,92 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `xlrecalc.pivot.compute(..., fields=, pages=, grand_totals_for_rows=True, grand_totals_for_columns=True, regional_settings=)`
-  and `xlrecalc.pivot.Field(subtotals=True, subtotal_top=True, form="compact", sort="manual", grouping=None)`:
-  subtotals at the bottom or off, grand totals off, outline and tabular form, fields sorted ascending or descending,
-  page fields showing all items or one, hidden items (`Item.hidden`; a refresh hides a filtered field's new items),
-  and data fields summarized by `average`, `max` and `min`. A `subtotal` line holds a parent's totals; a row
-  parent's line without them is `item`; column lines leave the values field out. Checked against xlio's pivot
-  captures, every case on both platforms (70 cases of `tests/captures/xlio_pivot_lines.json`, written by
-  `tools/pivot_lines_fixture.py`).
-- `compute`'s grand-total flags are named as Excel's UI and object model name them: `grand_totals_for_rows` is the Grand
-  Total column at the right, which totals each row ("On for Rows Only", "Show grand totals for rows",
-  `PivotTable.RowGrand`, the file's `colGrandTotals`), `grand_totals_for_columns` the Grand Total row at the bottom (the
-  file's `rowGrandTotals`); the file format, and xlio after it, name them the other way round. Capture
-  `pivot_grand_totals` (`capture/pivot_grand_totals_probe.py`: Excel for Windows' Grand Totals menu choices and
-  PivotTable Options check boxes by real key presses, and `RowGrand` and `ColumnGrand`; Excel for Mac's `row grand` and
-  `column grand`) shows each one's meaning (`tests/test_pivot_grand_totals.py`).
-- `xlrecalc.pivot.Grouping(base, by, start=None, end=None, interval=None, discrete=(), items=())` (a field's
-  `Field.grouping`) and `PivotResult.groups` (`GroupResult(items, start, end, discrete=())`): fields grouped by ranges
-  of numbers or by periods of dates (seconds to years, days in steps): bounds (automatic: the smallest value, the
-  largest or the cache's `maxDate`), the groups' texts (`<` and `>` with the short date of `regional_settings`, whose
-  default follows the platform's en-US preset), which group each value falls in, and the item order of a build and a
-  refresh (surviving texts keep their places; a months field keeps calendar order). Every field Excel grouped in the
-  grouping captures, 95 on both platforms: its texts and its automatic bounds (`tests/captures/pivot_groups.json`,
-  written by `tools/pivot_groups_fixture.py`). Capture `pivot_groups` (both platforms: nine grouped pivots refreshed
-  over records on the groups' edges, each Amount a power of two) checks which group each value falls in, the lines'
-  order and every sum; it also shows a date field's automatic end to be its whole-day dates' next day where one is later
-  than its latest time (2025-02-14 beside 2025-02-14 09:30 ends at 2025-02-15). A source column a grouping reads has the
-  source's values anew as its shared items (a column grouped by itself too; its items stay the group texts), and a base
-  field's own items, given or on an axis, keep their places, lost ones dropped and new ones after them: `compute`
-  returns them in `items` and `shared_items`. `Item.show_details` (`sd`) collapses an outer item to one `subtotal` line
-  of its group's totals; a refresh keeps it, new items come expanded, and a months field's positions keep their states.
-  xlio's captures `pivot_group` (both platforms) and `pivot_autogroup` (Excel for Windows' automatic date grouping, some
-  groups collapsed) are in `tests/captures/xlio_pivot_lines.json` (81 cases).
-- Fields grouped by hand in `xlrecalc.pivot.compute` (`Grouping(base, "discrete", discrete=..., items=...)`, the
-  file's `discretePr` and `groupItems`): each record in its base value's group, a value new to the base appended as a
-  group of its own (`GroupResult.discrete` maps the base's new shared items), no group dropped, the base an ordinary
-  field, the group field's items kept in place or sorted by the groups' values; a build with such a field raises
-  `UnsupportedError`. Groups hold logicals, errors and dates as typed values; a base of dates alone drops a vanished
-  date with its own group, and a refresh dropping a grouped date (where Excel removes the grouping) or a group by hand
-  over a field grouped by ranges (which Excel's Group regroups instead) raises `UnsupportedError`. Capture
-  `pivot_discrete` (`capture/pivot_discrete_probe.py`, both platforms, identical: seven pivot tables built by Excel
-  for Windows over texts, numbers, dates alone and every kind of value, items grouped by hand through each platform's
-  own command, refreshed over new records; seventeen grouped copies changed in file form and refreshed) checks every
-  item, shared item, group, line and sum of its 30 cases (`tests/test_pivot_discrete.py`).
-- `xlrecalc.pivot.Item.caption` (default `None`): the name a renamed item is shown by (the file's `n`), kept by a
-  refresh; a sorted field orders a captioned item by its caption, as a text, a group or not (capture `pivot_discrete`,
-  both platforms).
-- Calculated fields in `xlrecalc.pivot.compute` (`calculated_fields=`, each calculated field's formula by its name, with
-  or without `=`, as xlio's `CacheField.formula` gives it): each value cell, totals included, is the formula evaluated
-  once over the Sums of the cell's own records (numbers only, the first error in record order), a cell without records
-  over zeros; Count, Average and Max over one give that value; a subtotal by function leaves the cell empty; values
-  shown as another follow. The engine evaluates the formula, field names bound to the sums (any case, quoted or with
-  a space unquoted, another calculated field's over the same sums; a cycle raises `UnsupportedError`). Capture
-  `pivot_calc` (`capture/pivot_calc_probe.py`, both platforms, identical: 24 cases on five pivot tables built by Excel
-  for Windows, calculated fields written in file form and refreshed) checks every line and value
-  (`tests/test_pivot_calc.py`).
-- `xlrecalc.pivot.Filter(kind, value1=None, value2=None)` and `Field.filters` (default `()`): a field's filters;
-  `"date_between"` keeps the records whose date falls on a day from `value1`'s to `value2`'s, both included, whatever
-  the time, on an axis or not (a timeline's filter); a date filter on a field holding anything but dates raises
-  `UnsupportedError`. The other kinds: field filters, below.
-- `compute`'s hidden items filter records whatever their field's place: `items` may name a field on no axis (a
-  slicer's or a timeline's, with no items yet for a new one), whose items come back sorted, missing ones in their
-  place. Capture `pivot_slicer` (`capture/pivot_slicer_probe.py`, both platforms, identical: 21 cases on four pivot
-  tables built by Excel for Windows with slicers added by Excel, selections, a timeline and records changed in file
-  form) checks every line, value and field item (`tests/test_pivot_slicer.py`).
-- Field filters in `xlrecalc.pivot.compute`: `Filter(kind, value1=None, value2=None, data_field=None)` takes every
-  label, value, Top 10 and date filter of Excel's menus (`label_equals` ... `label_not_between`, `value_equals` ...
-  `value_not_between`, `value_top_items`, `value_bottom_items`, `value_top_percent`, `value_bottom_percent`,
-  `value_top_sum`, `value_bottom_sum`, `date_equals` ... `date_december`), `data_field` naming a value filter's data
-  field by its position in `values`; `compute(now=)` is the refresh's moment, for the relative date filters and for
-  `TODAY` and `NOW` in calculated fields and items (`None`: the system's local time, read once);
-  `xlrecalc.pivot.FILE_FILTER_KINDS` maps the file's filter types to the kinds. Label and date filters apply first, then
-  value filters in the order of `fields` and, on each field, of `Field.filters` (the file's order; `evalOrder` is
-  ignored, as Excel ignores it); the records of the items a filter leaves out leave every line and total, and the items
-  are not hidden. Excel's dropped filters (a label filter on dates, a date filter without dates, a data field past the
-  data fields) and filters on a field on no axis are ignored, as Excel ignores them, but a timeline's `date_between` and
-  the date filters on the base of a field grouped by months alone. Shapes no capture settles raise `UnsupportedError`
-  (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
-  platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
-  refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
-- In `xlrecalc.pivot.compute`, a field grouped by periods or ranges over a column with blanks keeps its grouping, the
-  blanks in the first group (`(blank)`), as Excel keeps it while the column's values are of the class the cache holds;
-  any blank removed it. Capture `pivot_group_kinds` (`capture/pivot_group_kinds_probe.py`, both platforms, 46 cases;
-  `tests/test_pivot_group_kinds.py`).
-- In `xlrecalc.pivot.compute`, whether a refresh drops an item gone as one of a field of dates alone goes by what the
-  field held, not by the new values: a text in place of a date drops the date, and the grouping by hand it was in, and
-  texts gone from among dates stay as missing items.
-- `Quirks.pivot_wrong_subtotals`, on by default, and `xlrecalc.pivot.compute(..., quirks=)`: a pivot table's
-  subtotals by function under the values field show Excel's wrong figures, 0 or `#DIV/0!`, in the totals across the
-  other axis (`QUIRKS.md`), where `compute` gave the right ones; off, the right ones. `compute` takes the other quirks
-  too. Without a data field that needs more than counts, count and count numbers totals over errors count them.
-  Capture `pivot_values_first` (`capture/pivot_values_first_probe.py`, both platforms, 58 cases;
-  `tests/test_pivot_values_first.py`).
-- A calculated item that names itself, or two that name each other, is `#REF!` in `xlrecalc.pivot.compute`, as in Excel
-  (it raised `UnsupportedError`). Capture `pivot_keys`, 8 cases more on both platforms.
-- `xlrecalc.pivot.Field.number_format`: the pivot field's number format code (`None`: General), in whose text a label
-  filter tests numbers and dates. A caller reading a file passes the one `pivotField@numFmtId` names (not the cache
-  field's, nor the source cells'); left out on a formatted field, the filter keeps the wrong rows. Label filters over
-  dates beside other values or a calculated item, which raised `UnsupportedError`, now compute, in General by the
-  short date; so do a not between over every kind of value and bounds of two kinds. One whose text names months or days
-  in a language other than English raises it. Label filters also read their criterion as Excel does, where they took
-  `30%`, `1,000`, `$5`, `1/1/2025`, `TRUE` and `#N/A` for texts: equals and does not equal compare values with those (a
-  half shown as `50%` equals `0.5`, 0.1234 shown as `0.12` does not equal `0.12`), the ordered kinds compare items of
-  the criterion's type, and a text criterion compares a number by the text shown; a renamed item is its new name in
-  all of them. An equals filter the file holds as a list of one text (`<filters><filter val>`) matches the text shown
-  whole: `xlrecalc.pivot.Filter.match_shown_text`. Capture `pivot_number_format` (`capture/pivot_number_format_probe.py`,
-  both platforms, 293 cases; `tests/test_pivot_number_format.py`).
-- In `xlrecalc.pivot.compute`, a page field showing an item the refresh drops (a field of dates alone loses the dates no
-  record has) shows all, and values shown relative to one are shown as they are, as in Excel; one dropped before it
-  leaves both on their own item (`compute` took the position in the items left, the wrong one for dates, and raised
-  `UnsupportedError` for numbers); a sort at an item (`Field.sort_at`) keeps its position. Count subtotals beside a max
-  one over errors, without a sum. Capture `pivot_gone` (`capture/pivot_gone_probe.py`, both platforms, 22 cases;
-  `tests/test_pivot_gone.py`).
-- `xlrecalc.pivot.PivotResult.ungrouped`: the fields whose grouping a refresh removes, as Excel does where a field grouped
-  by periods or ranges holds a blank, a text, a logical, an error or numbers beside dates, or a date grouped by hand has left the source;
-  `compute` gives the table without the groups (it raised `UnsupportedError`). Captures `pivot_group_breaks`
-  (`capture/pivot_group_breaks_probe.py`, both platforms, 22 cases) and `pivot_discrete`
-  (`tests/test_pivot_group_breaks.py`, `tests/test_pivot_discrete.py`).
-- In `xlrecalc.pivot.compute`, fields grouped by periods or ranges sorted either way, by their groups' texts; value and
-  Top 10 filters over a calculated field, or over values shown as another (tested before they are shown); date filters
-  on dates with blanks, and ignored, as Excel's refresh drops them, on fields of mixed kinds; label filters over
-  logicals and errors, and over dates. Capture `pivot_rest`
-  (`capture/pivot_rest_probe.py`, both platforms, 56 cases) checks them (`tests/test_pivot_rest.py`).
-- Filters on grouped fields in `xlrecalc.pivot.compute`, the Years, Quarters and Months fields Excel adds by itself among
-  them: a value or Top 10 filter on any field of groups, and date filters on the dates they group, on an axis or not,
-  record by record (they raised `UnsupportedError` but for months alone). A label filter on a field of periods, and a
-  date filter on the field of groups itself, which Excel makes neither of, are ignored, as Excel ignores them. Capture
-  `pivot_group_filters` (`capture/pivot_group_filters_probe.py`, both platforms: 70 filters tried by Excel for Windows on
-  six grouped tables, and 64 cases refreshed) checks every line and value (`tests/test_pivot_group_filters.py`).
-- Value and Top 10 filters on a column field in `xlrecalc.pivot.compute`, and label, value and date filters beside
-  calculated items. A value filter takes lines off its own axis alone: a line of the other axis it leaves empty stays,
-  and an item there has a total of 0 for the value filters after it. A calculated item is filtered as any item, by its
-  name or its total, and an item filtered out can still be named by a formula. A value filter after the values field on
-  its axis raises `UnsupportedError` (Excel filters that data field's lines alone), as does a filter on a page field,
-  which Excel gives no way to make. A date filter on a calculated item's own field is ignored, as Excel's refresh drops
-  it (the item is a text), and a label filter there raises `UnsupportedError`. Capture `pivot_filter_axes`
-  (`capture/pivot_filter_axes_probe.py`) and capture `pivot_citem_dates` (`capture/pivot_citem_dates_probe.py`: date
-  filters on a calculated item's own field and on another), each on both platforms, check every line and value
-  (`tests/test_pivot_filter_axes.py`, `tests/test_pivot_citem_dates.py`).
-- `xlrecalc.pivot.compute(order="build", calculated_items=...)`: a new pivot table with calculated items, as Excel gives it
-  when each is added in turn to the table just built: after all its field's items, in the order given, or placed by its
-  name in a sorted field. Capture `pivot_citem_build` (`capture/pivot_citem_build_probe.py`, both platforms: 18 tables,
-  the items added through Excel for Windows' dialog and through Excel for Mac's object model, then refreshed) checks
-  every line, value, item and formula, and that a refresh changes nothing (`tests/test_pivot_citem_build.py`).
-- `xlrecalc.pivot.Filter.whole_day`: Excel's "Whole Days" for the date filters that compare with given dates (the object
-  model's `WholeDayFilter`, the file's `x15:pivotFilter useWholeDay`). Without it the dates are compared with their
-  times: equals 2026-12-09 keeps midnight alone, and a between ends at its last day's midnight. With it a record's time
-  is dropped, never the given date's (`value1` and `value2` keep theirs), and before and on or after compare the
-  moments either way; the relative filters test whole days with or without it. Capture `pivot_whole_day`
-  (`capture/pivot_whole_day_probe.py`, both platforms, 135 cases refreshed twice: the eight comparisons over midnights
-  and times, the relative filters, a field grouped by months; 52 of them filters Excel for Windows made through its
-  menus and its object model, which mark whole days only where they are chosen) checks every value and `kept_records`
-  (`tests/test_pivot_whole_day.py`).
-- `xlrecalc.pivot.PivotResult.kept_records`: for each field with label or date filters, one flag per source record, in the
-  source's order, saying whether those filters keep it, whatever the other fields' choices; a date filter decides record
-  by record, on a grouped field too. Value and Top 10 filters do not count, and a field with only those, or only filters
-  Excel drops or ignores, has no entry. In capture `pivot_filter`, on both platforms, the flagged records without the
-  hidden items' add up to every leaf cell Excel shows, and to its totals where no value filter takes items out
-  (`tests/test_pivot_filter.py`).
-- `xlrecalc.pivot.Field(show_items_with_no_data=False)`, Excel's "Show items with no data" (the file's `showAll`): under
-  each item of the fields outside it, every item of the field not hidden has a line, empty where no record has it,
-  missing items and empty groups included, but those a label filter leaves out and, with a value filter, those it does
-  not keep there; totals unchanged. Capture `pivot_show_all` (`capture/pivot_show_all_probe.py`, both platforms: 22
-  cases on nine pivot tables built by Excel for Windows, inner and outer fields on rows and columns, subtotals at the
-  top, the bottom or off, hidden items, label and Top 10 filters, a vanished item, months and ranges) and two cases of
-  `pivot_citem` beside calculated items check it (`tests/test_pivot_show_all.py`).
-- `xlrecalc.pivot.PivotResult.calculated_items`: the calculated items given to `compute`, each formula as Excel stores
-  it (`East + 'West'` as `Region[East]+Region[West]`, `'New York'*2` as `Region['New York']*2`), names quoted where
-  Excel quotes them and spaces kept where it keeps them. A bare name may be any field's item, if one field's alone; a
-  formula Excel does not open raises `UnsupportedError`. Capture `pivot_keys` (`capture/pivot_keys_probe.py`, both
-  platforms, identical: 149 cases on 18 pivot tables built by Excel for Windows: spellings of formulas, positions, items
-  gone from fields of each kind, names of months and days) checks them (`tests/test_pivot_keys.py`).
-- `xlrecalc.pivot.compute(sort_using_custom_lists=True)`: Excel's "Use Custom Lists when sorting"
-  (`PivotTable.SortUsingCustomLists`, the file's `customListSort`). A build and a sorted field order names of months and
-  days by the calendar, before other texts; names of two lists together raise `UnsupportedError` (capture `pivot_keys`).
-- Calculated items in `xlrecalc.pivot.compute` (`calculated_items=`, a list of `CalculatedItem(field, name, formula)` in
-  the file's order, which decides where two meet): a cell at a calculated item is its formula over the cells at the
-  items it names (`Field[Item]`, a bare or quoted name, an absolute or relative position), the later item's where two
-  meet; every total combines the visible leaf cells, calculated ones included; hidden items stay referable, an item no
-  record has counts as 0, errors carry through. Min, product and count_numbers data fields; a calculated field beside
-  them (its formula last, over each field's Sum, a calculated item's Sum its formula over the other items' Sums); a
-  field grouped by hand over a field with calculated items; a position off the list giving `#REF!`. Excel's refusals
-  beside calculated items (average, stdev, var, two data fields over one source field, the field on the page axis,
-  subtotals by function) and what no capture settles (grouping by ranges or periods) raise `UnsupportedError`; values
-  shown as another, sorts by values, the values field on the rows and collapsed items are computed beside them. Capture
-  `pivot_citem` (`capture/pivot_citem_probe.py`, both platforms, identical: 62 cases on `pivot_calc`'s templates: 56
-  written in Excel's own form, 6 made by Excel for Windows through its dialogs, items added in either order, the Solve
-  Order dialog's Move Up, two items grouped before or after an item is added; six refused by Excel) checks every line,
-  value and field item (`tests/test_pivot_citem.py`); it also shows Excel dropping the items of a field on no axis that
-  no slicer, timeline or grouping uses.
-- `xlrecalc.pivot.DataField(field, function="sum", show_as="no_calculation", base_field=None, base_item=None)`, taken
-  by `compute`'s `values` beside `(field, function)`: values shown as Excel's Show Values As menu names them
-  (`percent_of_grand_total`, `percent_of_column_total`, `percent_of_row_total`, `percent_of`,
-  `percent_of_parent_row_total`, `percent_of_parent_column_total`, `percent_of_parent_total`, `difference_from`,
-  `percent_difference_from`, `running_total_in`, `percent_running_total_in`, `rank_smallest_to_largest`,
-  `rank_largest_to_smallest`, `index`), the base item a position or `"previous"` or `"next"`.
-  `Field.subtotals` takes subtotals by function besides `True` and `False` (`"sum"`, `"count"`, `"average"`,
-  `"max"`, `"min"`, `"product"`, `"count_numbers"`, `"stdev"`, `"stdevp"`, `"var"`, `"varp"`), each line's in
-  `Line.function`, the innermost field's lines after every group with outer members `xlrecalc.pivot.ALL_ITEMS`.
-  `Field.sort_by` and `Field.sort_at` sort a field's items in each group by a data field's values, over all of the
-  other axis or at its chosen items, in Excel's order for ties, empty values and errors (by the values before they
-  are shown; Excel drops the sort where the data field is shown relative to a previous or next item). `DataField`
-  and `values` take every function of Excel's Value Field Settings: `"product"`, `"count_numbers"`, `"stdev"`,
-  `"stdevp"`, `"var"` and `"varp"` besides the five. `compute(..., values_axis="columns", values_position=None)`
-  says where Σ Values is with two data fields or more: it decides whether the innermost field has its subtotals by
-  function and whether a row field's subtotals go below its group. `xlrecalc.pivot.FILE_SHOW_AS`,
-  `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` map the file's names to these. Capture `pivot_options`: eighteen pivot
-  tables built by Excel for Windows (over records with ties, text, logicals, blanks and errors, fields of dates,
-  numbers, logicals and mixed kinds, and two column fields), 165 cases each changing one table's definition or its
-  source, refreshed by Excel for Windows 16.0.20527 and Excel for Mac 16.115, the same 24,938 rows on both; `compute`
-  gives every item, line and value of 153 bit for bit, and refuses the other 12: a value shown relative to a column
-  field with subtotals beside two data fields (Excel's subtotal columns then mix the data fields), and percent of the
-  parent row or column total on the innermost field's subtotals by function (Excel divides by the next item's
-  total). Where a row's and a column's subtotals by function cross, the cell holds the function's value when the two
-  are the same and is empty otherwise; a `count` subtotal by function over an error beside a sum is the error;
-  percent of the parent total is empty on a subtotal by function. The capture also shows that
-  where a data field counting (`count`, `count_numbers`) stands beside one that does not, a parent row's grand total
-  leaves out its leaf rows holding no number and no error, which `compute` now does. A page field's chosen item that no record has
-  after a refresh gives way to the next item with records, wrapping, as xlio's capture `pivot_page_formats` shows.
-- `xlrecalc.pivot.compute(..., order="build", platform=None)`: a new pivot's items in the order Excel builds them,
-  each axis field sorted as an ascending sort does: numbers, text in `sort_key`'s order for the platform (case
-  ignored), FALSE, TRUE, errors by `ERROR.TYPE`, dates, the blank last; the shared items in first-seen order. Checked
-  against Excel for Windows' builds of two fields and Excel for Mac's ascending sort of one. `order="refresh"`, the
-  default, is the refresh as before.
-  Capture `pivot_blank` (built on Windows, refreshed on both platforms) shows empty text (`=""`, an empty inline
-  string) as a text item of its own, apart from the blank, first among the text in a build, kept as any item by a
-  refresh: as `compute` takes it.
-- `structure.Edit.copy_range(..., tables=)` and `Edit.copy_sheet(..., tables=)`: each table copied whole, mapped to
-  the name the caller gives its copy; formulas copied that name it name the copy, as Excel writes a copied table's
-  calculated column and totals (xlio's capture `copies`, both platforms). `structure.refusal(..., handled=())`: the
-  `copy.` codes whose parts the caller makes itself (`copy.table`, `copy.threaded_comments`, `copy.drawing`, ...),
-  which then refuse nothing while every other check still applies.
-- `structure.Edit.sort(sheet, box, order, *, by_columns=False)`: Data > Sort's rearrangement of a range's rows (or
-  columns), `order[i]` the line landing at `i`, for a caller that works the order out with `sort_key`. Each cell goes
-  with its line, its formula re-anchored as a copy; formulas outside the range, references into it and defined names
-  do not change; a shared formula the range touches is written plainly (capture `sort_order`, both platforms).
-  Notes, their boxes and threaded comments on cells of the range go with their lines (`edit_notes`,
-  `edit_note_shapes`, `edit_threaded_comments`), and so does a hyperlink over cells of one line of it (`edit_sheet`);
-  a link over lines the sort parts, or reaching outside the range, stays, as do conditional formats and validations
-  (xlcraft's captures `sort_moves` and `sort_more`, both platforms). `refusal` refuses a merge meeting the range
-  (`sort.merged`) and an array formula in it (`sort.array`); the other part editors leave their parts as they are.
-- `sort_key(..., case_sensitive=False, custom_list=None)`: Data > Sort's "case sensitive" (lowercase first, letter by
-  letter from the left) and a custom list's order (its items first, without case, the rest after), as Excel for Mac
-  and Excel for Windows sort (capture `sort_order`). Its docstring says what a caller does for Data > Sort beyond
-  `SORT`'s order: every error ties, and a descending sort keeps ties in their first order and blanks last.
-- `xlrecalc.criterion(criteria, *, platform=None, date1904=False, now=None)`: the test `COUNTIF` applies to each
-  cell for a criterion (an operator and value, a wildcard pattern, or a plain value), made once and applied to
-  public cell values, as the engine's `COUNTIF` gives it on both platforms.
-- `EUROCONVERT`, as Excel for Windows computes it with its Euro Currency Tools add-in (capture
-  `windows/euroconvert_typed`, every row): a file holds the add-in's calls as `[1]!EUROCONVERT(...)`, which is
-  computed on either platform; a call `[n]!NAME` of a custom function is supplied by `Functions.custom` too.
-- `xlrecalc.pivot.compute`: what Excel's refresh of a pivot table computes in the core subset (row and column
-  fields, sum and count, compact layout), as items, lines and values for xlio to write: items identified by type and
-  by each letter's simple upper case, kept in place and appended in first-seen order, sums in record order with
-  cancellation snapping and totals over the values below them (capture `pivot_values`, Windows), the first error in
-  record order, and Count's totals as Excel gives them beside a Sum field.
-- `GROUPBY` and `PIVOTBY`, as Excel for Mac and Excel for Windows compute them (captures `dyn_groupby`, 57
-  cases, and `dyn_pivotby`, 26 cases, the same cells on both platforms): headers, total depths, sorts by key and by
-  value, filters, several fields, `PERCENTOF` relative to each of `PIVOTBY`'s totals, and several functions through
-  `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
-- `INFO`, as Excel for Mac and Excel for Windows answer it (capture `info_types`): the platform's `system`, `release`
-  and `osversion`, the workbook's `recalc`, `origin` and `numfile`, `#N/A` for the memory types. The machine's
-  `directory` is reported; an override of `INFO` supplies it.
-- Overrides of Excel's functions and custom functions: `xlrecalc.Functions`, with `override(name, fn,
-  volatile=None)` and `custom(name, fn, volatile=False)`, taken by `load`, `Loader`, `recalculate`, `evaluate`,
-  `Formula.parse` and `ConditionalFormula`'s constructors as `functions=`, and copied there. An override receives the
-  arguments the built-in's own code receives, in public form (`xlrecalc.OMITTED` for one not given, a `Reference`,
-  whose new `values()` reads it, where the function takes a reference), and may return `xlrecalc.BUILTIN` to fall
-  back or raise `UnsupportedError` to decline. A custom function serves a name Excel does not have, bare, `_xll.` or
-  `_xludf.`; Excel's names are refused, so one never shadows a built-in. A formula calling an overridden function is
-  evaluated on load, except with `recalc_on_load="off"`.
-- A regular-expression engine of the caller's (`Functions(regex=)`, a `RegexEngine` compiling to a
-  `CompiledPattern` of `Match`es, as `re` does) for `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and the lookups'
-  match mode 3, which keep Excel's argument rules and search through it.
-- The coverage page gives each function's fidelity class (exact, last bits, relative tolerance, non-deterministic,
-  partial, needs an override, not implemented) and counts them.
-- `Report.notes` (what the overrides changed) and `Report.reasons` (each unsupported label's class: needs an
-  override, not implemented, custom function, declined by an override, limit, partial).
-- A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`), written
-  `_xleta.SUM` in a file: computed, and written so by `set_formula` and `file_formula`, which keep a name anywhere
-  else (a defined name such as `Rate`) as a name. `Workbook.formula` shows it without the prefix.
+- **Pivot tables.** `xlrecalc.pivot.compute` gives what Excel shows in a pivot table, from the source's columns and
+  the table's fields: each field's items in order, the rows and columns, and every value. It computes a refresh of a
+  table that exists (`order="refresh"`, the default) or a new table (`order="build"`); reading the table from a file
+  and writing it back are the caller's. The new page [Pivot
+  tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html) has examples, the limits and Excel's rules. It covers:
+  - row, column and page fields; the compact, outline and tabular forms; subtotals automatic, off, at the top or
+    bottom, or by one or several functions; grand totals for rows and for columns; items with no data;
+  - Excel's eleven summary functions (`DataField`), shown as they are or as any choice of Show Values As: percent of a
+    total, of a parent or of an item, differences, running totals, ranks, index;
+  - sorting by name, by Excel's lists of months and days, or by a data field's values (`Field`);
+  - hidden, collapsed and renamed items (`Item`), slicers and timelines, and every label, value, Top 10 and date
+    filter of Excel's menus (`Filter`); `PivotResult.kept_records` says which source records the label and date
+    filters keep;
+  - fields grouped by ranges of numbers, by periods of dates or by hand (`Grouping`); `PivotResult.ungrouped` names
+    the fields whose grouping a refresh removes, as Excel does when, say, a text arrives among grouped dates;
+  - calculated fields (`calculated_fields=`) and calculated items (`CalculatedItem`), whose formulas
+    `PivotResult.calculated_items` gives as Excel stores them;
+  - the file's own names for functions, filters and settings, mapped by `FILE_DATA_FUNCTIONS`, `FILE_SUBTOTALS`,
+    `FILE_SHOW_AS` and `FILE_FILTER_KINDS`.
+
+  Every rule comes from pivot tables that Excel for Windows and Excel for Mac built or refreshed (the `pivot_`
+  captures of `CAPTURING.md`). Where they do not settle Excel's result, `compute` raises `UnsupportedError`.
+- `Quirks.pivot_wrong_subtotals`, on by default as every quirk: in some pivot tables with two data fields or more,
+  Excel shows 0 or `#DIV/0!` for subtotals by function in the Grand Total column. `compute` shows the same; with the
+  quirk off, the right figures (`QUIRKS.md`).
+- **Your own functions.** `xlrecalc.Functions` supplies functions a workbook calls and Excel does not have (macros',
+  add-ins'), with `custom(name, fn)`, and replaces Excel's own, with `override(name, fn)`: `WEBSERVICE`, `RTD` and the
+  `CUBE` functions, for instance, which xlrecalc never computes by itself. Pass it as `functions=` to `load`,
+  `Loader`, `recalculate`, `evaluate`, `Formula.parse` or `ConditionalFormula`'s constructors; it applies to that
+  workbook or formula alone. A function receives plain Python values, `OMITTED` for an argument left empty, or a
+  `Reference`, whose new `values()` reads its cells; an override may return `BUILTIN` to leave a call to xlrecalc. A
+  formula calling an overridden function is evaluated on load, except with `recalc_on_load="off"`.
+- `Functions(regex=)`: a regular-expression engine of the caller's for `REGEXTEST`, `REGEXEXTRACT`, `REGEXREPLACE` and
+  the lookups' match mode 3, in place of Python's `re`. It has the shape of `re` (`RegexEngine`, `CompiledPattern`,
+  `Match`).
+- `GROUPBY` and `PIVOTBY`: headers, total depths, sorts, filters, several fields, `PERCENTOF` and several functions
+  through `HSTACK`. The combinations no capture shows are reported, not computed (`QUIRKS.md`).
+- A function given by its name where a function value belongs (`BYROW(A1:B9,SUM)`, `GROUPBY(...,SUM)`). `set_formula`
+  and `file_formula` write it as a file holds it (`_xleta.SUM`), and `Workbook.formula` shows it plain.
+- `INFO`: the platform's `system`, `release` and `osversion`, the workbook's `recalc`, `origin` and `numfile`, and
+  `#N/A` for the memory types, as Excel gives it. `INFO("directory")` is the machine's, so it is reported; an override
+  supplies it.
+- `EUROCONVERT`, as Excel for Windows computes it with its Euro Currency Tools add-in, where the file holds the
+  add-in's call (`[1]!EUROCONVERT(...)`), on either platform.
+- `xlrecalc.criterion(criteria, *, platform=None, date1904=False, now=None)`: the test `COUNTIF` applies to each cell
+  for a criterion such as `">=3"` or `"a*"`, as a function of one value.
+- `sort_key(..., case_sensitive=False, custom_list=None)`: the order of Data > Sort with "Case sensitive" or a custom
+  list. Its docstring says what else a caller does to sort as Data > Sort does.
+- `structure.Edit.sort(sheet, box, order, *, by_columns=False)`: the rearrangement Data > Sort makes of a range's rows
+  or columns. Formulas, notes, threaded comments and a hyperlink on one line go with their lines; conditional formats,
+  validations, defined names and formulas elsewhere stay, as in Excel. `refusal` refuses a merge that meets the range
+  (`sort.merged`) and an array formula in it (`sort.array`).
+- `structure.Edit.copy_range(..., tables=)` and `Edit.copy_sheet(..., tables=)`: the name of each copied table's copy,
+  which the copied formulas then name, as in Excel. `structure.refusal(..., handled=())`: the `copy.` codes for parts
+  the caller copies itself, which then refuse nothing.
+- `Report.notes` says what a caller's overrides changed in a workbook's evaluation, and `Report.reasons` gives each
+  unsupported label its class: needs an override, not implemented, custom function, declined by an override, limit or
+  partial.
+- The coverage page says how close each function comes to Excel (exact, last bits, relative tolerance,
+  non-deterministic, partial, needs an override, not implemented) and why the four missing `FORECAST.ETS` functions
+  are not implemented.
 
 ### Changed
-- `xlrecalc.pivot.PivotResult.unverified` no longer holds a Count total over records holding an error beside a sum
-  against a column field's items, the grand total column or a column parent's subtotal: capture `pivot_options` checks it in 16 cases (base
-  `fe`: row parents, leaf rows and the grand total) and against a column parent's subtotal (base `e4`), each
-  matching Excel on both platforms. It holds a `count` subtotal by function over an error without a sum data field,
-  which no capture checks, and nothing else.
-- A structured reference without its table's name outside every table, or naming a table the workbook lacks, is
-  `#REF!`, as Excel for Mac and Excel for Windows take it on opening (capture `unqualified`). Before, the cell kept
-  its cached value and was reported.
-- A union of ranges given to a function is computed as capture `union_args` shows Excel reading it on both platforms
-  (each registered function given `($AA$1:$AA$2,$AA$4)` at each argument taking a range or an array, 279 rows): 272
-  rows match, and a function's rule may depend on the argument the union is given at. Most are `#VALUE!` (the
-  database, paired-array, date-list, matrix and dynamic-array functions); the regressions are `#REF!`; `AND`, `OR`,
-  `XOR` and `NPV` read each area, `PERCENTRANK`, `TRIMMEAN`, `ZTEST`, `IRR` and `MIRR` every cell as one array; a pad
-  or fallback a result does not use leaves it as it is. Before, those cells kept their cached values and were
-  reported. Capture `union_spills` (both platforms, 123 rows) reads the rest whole: `HSTACK` and `VSTACK` take each
-  area as an argument, `TOCOL`, `TOROW` and `FREQUENCY` read the cells as one array, and `CELL` reads the first
-  area's first cell, its `"address"` giving that cell's address then each other area's (`$AA$1,$AA$4`); `ABS` of a union is `#VALUE!` (two rows, both platforms), as `evaluate` already gave it.
-- A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUM(INDEX(Z1:Z4,ROW(Z1:Z2)))`,
-  `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is computed as capture `array_refs` shows Excel computing it, now with its
-  Windows twin (the same 8,602 cells): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each reference, `SUMPRODUCT`
-  reads their values, and `SUM` applies to each in a legacy formula and reads their values in a dynamic-array
-  formula; in a legacy formula that is not an array formula, `INDEX` given an array of row numbers gives the first
-  one's reference. Every cell of the capture matches on both platforms (16 formulas were listed before). Another
-  function given one, or an operator, is still reported, and `evaluate` now reports it too, where it returned a
-  value no capture checked.
-- The database functions compute a computed criterion that reads outside the database and criteria ranges or gives
-  something other than a logical, as capture `database_family` shows on both platforms (52 more criteria): it is
-  evaluated in the criteria cell's place (`ROW()` is that cell's), references with absolute rows are read where they
-  are, and on the database's sheet a reference with a relative row reaches only the records, a range keeping its
-  cells among them and a reference with none failing the record; a reference to another sheet is read where it is
-  written, unmoved. TRUE, a number other than 0 and the text "TRUE" in any case match; an error matches nothing and is not the
-  call's result. Before, such a criterion was reported. A criterion calling a defined name is still reported.
-- `FORMULATEXT` of a legacy formula computes the `@` forms capture `formulatext_names` shows on both platforms, which
-  were reported: a defined name shows `@` as what it names would (`=@Many`, `=One`); a table's column taken as a value
-  is shown as one row's cell (`=T[@A]`), the table's other parts by their shape; `IF` and `IFNA` show it before the
-  call when a branch is a range; a parenthesized range inside the parentheses (`=(@A1:A3)`); a union never; `CELL`,
-  `TRIMRANGE` and `REGEXEXTRACT` always; a `LAMBDA` called in place before the call and before each use of a
-  parameter taken as a value. Structured references are shown as the formula bar shows them.
-- `CELL("width")` under any Normal font xlformat measures, through xlformat's column model for the platform, rounded
-  half up, and with a `defaultColWidth` or a `baseColWidth` other than 8 (capture `cell_width`: eight fonts, 1,152
-  rows on each platform, 42 widths differing between them); the second element is TRUE for a column at a
-  `defaultColWidth` too. Before, only Calibri 11 was computed.
-- The coverage page says why `FORECAST.ETS`, `FORECAST.ETS.CONFINT`, `FORECAST.ETS.SEASONALITY` and
-  `FORECAST.ETS.STAT` are not implemented: how Excel chooses the smoothing parameters, and detects a season, is not
-  known. `Functions.override` can supply them.
-- `EUROCONVERT` written in a file without the add-in's workbook (`EUROCONVERT(...)`, `_xlfn.EUROCONVERT(...)`) is
-  `#NAME?` under `platform="windows"` as under `"mac"`, as Excel for Windows gives it: the add-in's calls are held as
-  `[1]!EUROCONVERT(...)`. Before, the cell kept its cached value and was reported.
-- `ENCODEURL` counts as implemented on the coverage page: under `platform="mac"` it is `#NAME?` because Excel for Mac
-  gives `#NAME?`, which is no missing case.
-- The documentation names the renderer [sheetmosaic](https://pypi.org/project/sheetmosaic/), the
-  name sheetpeek now goes by.
+- A structured reference that names no table outside every table, or a table the workbook lacks, is `#REF!`, as in
+  Excel. The cell kept its cached value and was reported.
+- A union of ranges given to a function (`LARGE((A1:A2,A4),1)`) is computed for each function Excel was captured
+  computing one with: most functions give `#VALUE!`, others read each area, or all the cells as one array. Many such
+  cells kept their cached values and were reported.
+- A function given an array of references (`SUMPRODUCT(N(OFFSET(A1,{0;1;2},0)))`) is computed for `N`, `ROW`,
+  `SUBTOTAL`, `COUNTIF`, `SUMPRODUCT` and `SUM`, in legacy and dynamic-array formulas alike. Another function given
+  one is still reported, and `evaluate` raises `UnsupportedError` for it, where it returned a value that could be
+  wrong.
+- The database functions (`DSUM` and its family) compute a criterion that is a formula reading outside the database,
+  or giving a number or a text. One calling a defined name is still reported.
+- `FORMULATEXT` shows the `@` Excel shows in a legacy formula before names, tables' columns, parenthesized ranges,
+  calls of `IF` and `IFNA`, and `LAMBDA`s. Such formulas were reported.
+- `CELL("width")` is computed for any Normal font xlformat measures and for a file's own default column width, where
+  only Calibri 11 was.
+- `EUROCONVERT` written in a file without the add-in's workbook is `#NAME?` under `platform="windows"` too, as in
+  Excel. The cell kept its cached value and was reported.
+- The coverage page counts `ENCODEURL` as implemented: it is `#NAME?` under `platform="mac"`, as in Excel for Mac.
+- The documentation names [sheetmosaic](https://pypi.org/project/sheetmosaic/), the package that was sheetpeek.
 
 ### Fixed
-- `xlrecalc.pivot.compute` kept every item gone from the source as missing; Excel drops a text, logical, error or blank
-  gone from a field that held numbers and no dates. A position in a calculated item's formula (`Region[1]`) counted
-  hidden and missing items, which Excel skips (capture `pivot_keys`, both platforms).
-- `xlrecalc.pivot.compute` ignored a descending sort on a field grouped by ranges or by months; Excel orders ranges by
-  their texts in the platform's order of text and reverses the months (capture `pivot_show_all`, both platforms). An
-  ascending sort of such a field, other periods sorted and a sorted field showing its `<` or `>` group raise
-  `UnsupportedError`.
-- A workbook in which one formula holding a structured reference without its table's name sits in two tables (a
-  totals row's `SUBTOTAL(109,[Qty])` as XlsxWriter writes it, in two tables of a sheet) loads: each reads the table
-  holding it. Before, the second raised `FormulaSyntaxError`.
-- `xlrecalc.pivot.compute`: a refresh drops an item no record has any more from a field holding dates alone, from
-  its items and its shared items, as Excel does; it had kept it as a missing item, as Excel does for text, numbers,
-  logicals and a date among other kinds (capture `pivot_options`, both platforms).
+- A workbook whose tables share one formula holding a structured reference without its table's name (a totals row's
+  `SUBTOTAL(109,[Qty])` in two tables of a sheet, as XlsxWriter writes it) loads. It raised `FormulaSyntaxError`.
 
 ## [0.16.0] - 2026-12-07
 
