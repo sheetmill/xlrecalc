@@ -119,6 +119,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_group_filters.tsv",
         "pivot_groups.tsv",
         "pivot_keys.tsv",
+        "pivot_number_format.tsv",
         "pivot_options.tsv",
         "pivot_rest.tsv",
         "pivot_show_all.tsv",
@@ -234,6 +235,8 @@ TWO_PHASE = {
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_rest": "its job is written by capture/pivot_rest_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_number_format": "its job is written by capture/pivot_number_format_probe.py's own "
+    "job(), not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_calc": "its job is written by capture/pivot_calc_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
     "pivot_discrete": "its job is written by capture/pivot_discrete_probe.py's own job(), not by "
@@ -370,6 +373,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_group_breaks":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_group_breaks_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_number_format":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_number_format_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -568,6 +576,7 @@ COMPARED_ELSEWHERE = {
     "pivot_group_filters": "tests/test_pivot_group_filters.py, on both platforms",
     "pivot_group_breaks": "tests/test_pivot_group_breaks.py, on both platforms",
     "pivot_rest": "tests/test_pivot_rest.py, on both platforms",
+    "pivot_number_format": "tests/test_pivot_number_format.py, on both platforms",
     "pivot_slicer": "tests/test_pivot_slicer.py, on both platforms",
     "pivot_filter": "tests/test_pivot_filter.py, on both platforms",
     "pivot_keys": "tests/test_pivot_keys.py, on both platforms",
