@@ -11,6 +11,7 @@ from __future__ import annotations
 import ast
 import datetime as dt
 import json
+import math
 import re
 import zipfile
 from pathlib import Path
@@ -20,7 +21,17 @@ import pytest
 
 from tests.test_pivot import _po_ours
 from xlrecalc import UnsupportedError
-from xlrecalc.pivot import FILE_FILTER_KINDS, Field, Filter, Grouping, Item, PivotResult, compute
+from xlrecalc.pivot import (
+    FILE_FILTER_KINDS,
+    CalculatedItem,
+    Field,
+    Filter,
+    Grouping,
+    Item,
+    PivotResult,
+    compute,
+    identity,
+)
 
 CAPTURES = Path(__file__).with_name("captures")
 FILES = {
@@ -86,9 +97,41 @@ def _filters(case: str, axes: set[str], bases: set[str]) -> dict[str, list[Filte
     return out
 
 
+def _source(case: str) -> dict[str, list[Any]]:
+    """The case's records by field, as a caller gives them."""
+    from capture.pivot_filter_probe import CASES, fields_of, records
+
+    return {
+        name: [float(v) if isinstance(v, int) else v for v in column]
+        for name, column in zip(
+            fields_of(CASES[case][0]), zip(*records(case), strict=True), strict=True
+        )
+    }
+
+
+def _axes(table: str, names: list[str]) -> tuple[list[str], list[str], list[str]]:
+    """The row, column and data fields' names, from the table's part."""
+
+    def axis(tag: str) -> list[str]:
+        m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", table, re.S)
+        xs = [int(x) for x in re.findall(r'<field x="(-?\d+)"', m[1])] if m else []
+        return [names[x] for x in xs if x >= 0]
+
+    data = [names[int(f)] for f in re.findall(r'<dataField [^>]*?fld="(\d+)"', table)]
+    return axis("rowFields"), axis("colFields"), data
+
+
+def _layout(case: str, tmp: Path) -> tuple[list[str], list[str], list[str]]:
+    """The row, column and data fields of the case's workbook (``_compute`` writes it)."""
+    with zipfile.ZipFile(tmp / f"{case}.xlsx") as z:
+        cache = z.read("xl/pivotCache/pivotCacheDefinition1.xml").decode("utf-8")
+        table = z.read("xl/pivotTables/pivotTable1.xml").decode("utf-8")
+    return _axes(table, re.findall(r'<cacheField name="([^"]*)"', cache))
+
+
 def _compute(case: str, tmp: Path, platform: str) -> PivotResult:
     """``compute`` over the case's workbook before the refresh."""
-    from capture.pivot_filter_probe import CASES, case_file, fields_of, records
+    from capture.pivot_filter_probe import case_file
     from capture.pivot_slicer_probe import shared_values
 
     path = tmp / f"{case}.xlsx"
@@ -108,13 +151,7 @@ def _compute(case: str, tmp: Path, platform: str) -> PivotResult:
                 Item(shared[names[k]][int(x)], False, int(x), bool(h)) for x, h in found
             ]
 
-    def axis(tag: str) -> list[str]:
-        m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", table, re.S)
-        xs = [int(x) for x in re.findall(r'<field x="(-?\d+)"', m[1])] if m else []
-        return [names[x] for x in xs if x >= 0]
-
-    rows, columns = axis("rowFields"), axis("colFields")
-    data = [names[int(f)] for f in re.findall(r'<dataField [^>]*?fld="(\d+)"', table)]
+    rows, columns, data = _axes(table, names)
     fields: dict[str, Field] = {}
     bases = set()
     blocks = re.findall(r'<cacheField name="([^"]*)"[^>]*>(.*?)</cacheField>', cache, re.S)
@@ -126,14 +163,8 @@ def _compute(case: str, tmp: Path, platform: str) -> PivotResult:
     for name, given in _filters(case, {*rows, *columns}, bases).items():
         settings = fields.get(name, Field())
         fields[name] = Field(grouping=settings.grouping, filters=tuple(given))
-    source: dict[str, list[Any]] = {
-        name: [float(v) if isinstance(v, int) else v for v in column]
-        for name, column in zip(
-            fields_of(CASES[case][0]), zip(*records(case), strict=True), strict=True
-        )
-    }
     return compute(
-        source, rows=rows, columns=columns, values=[(d, "sum") for d in data], items=items,
+        _source(case), rows=rows, columns=columns, values=[(d, "sum") for d in data], items=items,
         shared_items=shared, fields=fields, platform=platform, now=_refresh_day(platform),
     )  # fmt: skip
 
@@ -206,6 +237,69 @@ def test_field_filters(case: str, platform: str, tmp_path: Path) -> None:
         expected = [(v, f.get("m") == "1", f.get("h") == "1") for v, f in found]
         got = [(_text(i.value), i.missing, i.hidden) for i in result.items[name]]
         assert got == expected, name
+
+
+# Cases whose filters Excel drops (a label filter on dates, a date filter on numbers, a value
+# filter past the data fields) or keeps and does not apply (on no axis, by value on a months base).
+NOT_APPLIED = {
+    "l_date_begins", "h_date_contains", "h_num_date", "p_measure_oob", "n_date_between", "g_top",
+    "g_value",
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+@pytest.mark.parametrize("case", _cases())
+def test_the_kept_records_are_the_table_s(case: str, platform: str, tmp_path: Path) -> None:
+    """Capture pivot_filter: the records every field's flags keep, less the hidden items', give
+    each value Excel shows (read from its cells, not from ``compute``'s values) and its lines."""
+    from capture.pivot_filter_probe import CASES
+
+    excel = _excel(case, platform)
+    if not excel["rowItems"] or (case in REFUSED and REFUSED[case] in (None, platform)):
+        pytest.skip("Excel did not open the case, or compute refuses it")
+    result, source = _compute(case, tmp_path, platform), _source(case)
+    applied = set() if case in NOT_APPLIED else {f[0] for f in CASES[case][1]}
+    assert set(result.kept_records) == applied
+    count = len(source["Name"])
+    assert all(len(own) == count for own in result.kept_records.values())
+    rows, columns, data = _layout(case, tmp_path)
+
+    def item(name: str, i: int) -> int:
+        """The position of record ``i``'s item in ``name``'s items."""
+        value = f"{source['Date'][i]:%b}" if name not in source else source[name][i]
+        (at,) = [
+            k for k, it in enumerate(result.items[name]) if identity(it.value) == identity(value)
+        ]
+        return at
+
+    members = [tuple(tuple(item(f, i) for f in axis) for axis in (rows, columns))
+               for i in range(count)]  # fmt: skip
+    kept = [
+        i for i in range(count)
+        if all(own[i] for own in result.kept_records.values())
+        and not any(
+            result.items[f][m].hidden
+            for axis, at in zip((rows, columns), members[i], strict=True)
+            for f, m in zip(axis, at, strict=True)
+        )
+    ]  # fmt: skip
+    for n, (axis, lines) in enumerate(((rows, result.row_lines), (columns, result.column_lines))):
+        leaves = {line.members for line in lines if len(line.members) == len(axis) > 0}
+        assert leaves == ({members[i][n] for i in kept} if axis else set())
+    labels = next(
+        int(r[1:]) for r, v in excel["cells"].items() if v == "Row Labels" and r[0] == "A"
+    )
+    for r, row in enumerate(result.row_lines):
+        for c, column in enumerate(result.column_lines):
+            behind = [
+                i for i in kept
+                if members[i][0][: len(row.members)] == row.members
+                and members[i][1][: len(column.members)] == column.members
+            ]  # fmt: skip
+            for d, name in enumerate(data):
+                where = f"{_column(1 + c * len(data) + d)}{labels + 1 + r}"
+                total = math.fsum(source[name][i] for i in behind) if behind else None
+                assert excel["cells"].get(where) == total, where
 
 
 def test_kinds_are_the_file_s_types_one_to_one() -> None:
@@ -330,3 +424,83 @@ def test_value_filters_on_two_fields_apply_in_the_order_of_fields() -> None:
 
     assert shown({"O": outer, "R": inner}) == [("Y", "d"), ("Y", "e")]  # Y 130 against X 125
     assert shown({"R": inner, "O": outer}) == [("X", "a"), ("X", "b")]  # then X 120 against Y 105
+
+
+def test_kept_records_are_each_field_s_own() -> None:
+    """One flag per record and field; the fields' flags are apart, and only value filters' follow
+    what the others left."""
+    source = {
+        "O": ["X", "X", "Y", "Y", "Y"],
+        "R": ["a", "b", "a", "b", "c"],
+        "V": [1.0, 2.0, 8.0, 4.0, 9.0],
+    }
+    top = Field(filters=(Filter("value_top_items", 1, data_field=0),))
+    y = Field(filters=(Filter("label_equals", "y"),))
+    not_c = Field(filters=(Filter("label_does_not_equal", "c"),))
+
+    def kept(**fields: Field) -> dict[str, tuple[bool, ...]]:
+        result = compute(source, rows=["O", "R"], values=[("V", "sum")], order="build",
+                         fields=fields)  # fmt: skip
+        return dict(result.kept_records)
+
+    assert kept() == {}
+    assert kept(O=Field()) == {}
+    # labels: each field's own, whatever the other keeps
+    assert kept(O=y, R=not_c) == {
+        "O": (False, False, True, True, True),
+        "R": (True, True, True, True, False),
+    }
+    # a value filter on the inner field: within each record's own outer group (b in X, c in Y)
+    assert kept(R=top) == {"R": (False, True, False, False, True)}
+    # over what the label left: no item of X is judged, so none is kept there
+    assert kept(O=y, R=top) == {
+        "O": (False, False, True, True, True),
+        "R": (False, False, False, False, True),
+    }
+    # two filters on one field, together
+    both = Field(filters=(*not_c.filters, *top.filters))
+    assert kept(R=both) == {"R": (False, True, True, False, False)}
+
+
+def test_kept_records_leave_out_filters_excel_does_not_apply() -> None:
+    off = {"C": Field(filters=(Filter("label_equals", "x"),))}  # on no axis
+    past = {"R": Field(filters=(Filter("value_greater_than", 1, data_field=1),))}
+    beside = {"R": Field(filters=(*past["R"].filters, Filter("label_equals", "a")))}
+    for fields, expected in (
+        (off, {}), (past, {}), (beside, {"R": (True, False, False, True)}),
+    ):  # fmt: skip
+        result = compute(_SOURCE, rows=["R"], values=[("V", "sum")], order="build", fields=fields)
+        assert result.kept_records == expected
+
+
+def test_a_date_filter_beside_a_months_group_keeps_records_not_items() -> None:
+    """Its flags are by its own field's name, and December holds records of both kinds."""
+    fields = {
+        "Months": Field(grouping=Grouping("D", "months")),
+        "D": Field(filters=(Filter("date_equals", dt.datetime(2026, 12, 9)),)),
+    }
+    result = compute(_SOURCE, rows=["Months"], values=[("V", "sum")], order="build", fields=fields)
+    assert result.kept_records == {"D": (True, False, False, False)}
+    assert result.values[(0, 0, 0)] == 1.0
+
+
+def test_a_timeline_s_dates_and_hidden_items_beside_kept_records() -> None:
+    """``date_between`` has flags on no axis and beside calculated items; hidden items have none."""
+    span = Filter("date_between", dt.datetime(2026, 12, 8), dt.datetime(2026, 12, 9))
+    items = {"R": [Item("a", False, 0, True), Item("b", False, 1), Item("c", False, 2)]}
+    shared = {"R": ["a", "b", "c"]}
+    result = compute(_SOURCE, rows=["R"], values=[("V", "sum")], items=items, shared_items=shared,
+                     fields={"D": Field(filters=(span,))})  # fmt: skip
+    assert result.kept_records == {"D": (True, True, False, False)}
+    assert [line.members for line in result.row_lines] == [(1,), ()]
+    items["R"] = [
+        Item("a", False, 0),
+        Item("b", False, 1),
+        Item("c", False, 2),
+        Item("t", False, 3),
+    ]
+    shared["R"].append("t")
+    result = compute(_SOURCE, rows=["R"], values=[("V", "sum")], items=items, shared_items=shared,
+                     calculated_items=[CalculatedItem("R", "t", "a+b")],
+                     fields={"D": Field(filters=(span,))})  # fmt: skip
+    assert result.kept_records == {"D": (True, True, False, False)}

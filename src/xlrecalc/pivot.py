@@ -638,6 +638,18 @@ class PivotResult:
         groups: Each grouped field's groups and bounds.
         calculated_items: The calculated items given, in their order, each formula as Excel
             stores it (module docstring, "Calculated items"): what a refresh writes.
+        kept_records: For each field with filters (:attr:`Field.filters`), by the name ``fields``
+            gives it, whether its own filters, all of them together, keep each source record, in
+            the source's order. A filter Excel drops or ignores (module docstring, "Field
+            filters") counts for nothing, and a field with no other has no entry. A label filter
+            keeps the records of the items it keeps; a date filter decides record by record, on a
+            grouped field too, so a group may hold records of both kinds. A value filter keeps
+            the records of the items it keeps, judged for an inner field within each record's
+            own outer group, over the records the hidden items, the page fields and the filters
+            before it left: an item with none left there is not kept, so these flags change with
+            the other fields' choices, where a label's or a date's do not. The records every
+            field's flags keep, without those of hidden items and of page items not shown, are
+            the table's.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -648,6 +660,7 @@ class PivotResult:
     unverified: frozenset[tuple[int, int, int]] = field(default_factory=frozenset)
     groups: Mapping[str, GroupResult] = field(default_factory=dict)
     calculated_items: tuple[CalculatedItem, ...] = ()
+    kept_records: Mapping[str, tuple[bool, ...]] = field(default_factory=dict)
 
 
 def identity(value: Value) -> tuple[Any, ...]:
@@ -928,7 +941,7 @@ def compute(
             _dates_alone(source[name]), None, by_lists,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
-    kept_by, by_values, labeled = _filtered(
+    flags, by_values, labeled = _filtered(
         settings, source, records, rows=rows, columns=columns, pages=page_fields,
         positions=positions, items=new_items, data=data, calculated=calculated,
         citems=bool(citems), platform=platform_name, today=clock.date(),
@@ -971,12 +984,14 @@ def compute(
             follows,
         )
 
+    passing = [all(own) for own in zip(*flags.values(), strict=True)] or [True] * records
+
     def passes(i: int) -> bool:
         r = real[i]
         return (
             all(not new_items[name][at[r]].hidden for name, at in off_axis.items())
             and all(k is None or positions[name][i] == k for name, k in page_fields.items())
-            and kept_by[r]
+            and passing[r]
         )
 
     pool = [i for i in range(records) if passes(i)]  # what a calculated item's reference reads
@@ -988,6 +1003,10 @@ def compute(
     valued: dict[str, set[tuple[tuple[int, ...], int]]] = {}  # each group's items kept
     for name, rule in by_values:  # value filters, in the file's order, over what is left
         keep, valued[name] = _by_values(name, rule, keep, rows, positions, source, data, date1904)
+        groups_of = zip(*(positions[f] for f in rows[: rows.index(name) + 1]), strict=True)
+        judged = [(of[:-1], of[-1]) in valued[name] for of in groups_of]  # every record
+        flags[name] = [a and b for a, b in zip(flags.get(name, judged), judged, strict=True)]
+    kept_records = {name: tuple(own) for name, own in flags.items()}
 
     formulas = (
         _calc.Calculated(calculated, list(source), platform_name, clock) if calculated else None
@@ -1062,6 +1081,7 @@ def compute(
             calculated_items=tuple(
                 dataclasses.replace(c, formula=engine.text[(c.field, c.name)]) for c in citems
             ),
+            kept_records=kept_records,
         )
     has_sum = any(d.function == "sum" or d.field in calculated for d in data)
     out: dict[tuple[int, int, int], Value] = {}
@@ -1177,6 +1197,7 @@ def compute(
             if r in row_at and c in col_at
         ),
         groups,
+        kept_records=kept_records,
     )
 
 
@@ -1758,10 +1779,11 @@ def _filtered(
     platform: str,
     today: dt.date,
     values_before: int | None,
-) -> tuple[list[bool], list[tuple[str, Filter]], dict[str, set[int]]]:
-    """Whether each record passes the label and date filters; the value filters; label passes.
+) -> tuple[dict[str, list[bool]], list[tuple[str, Filter]], dict[str, set[int]]]:
+    """The records each field's label and date filters keep; the value filters; label passes.
 
-    The value filters come in order, and the items each field's label filters keep by field.
+    The records are a flag each, by field; a field none of whose filters apply has no entry. The
+    value filters come in order, and the items each field's label filters keep by field.
 
     The value filters apply after the others (module docstring, "Field filters").
 
@@ -1772,7 +1794,7 @@ def _filtered(
     """
     from xlrecalc._evaluate import UnsupportedError
 
-    kept = [True] * records
+    kept: dict[str, list[bool]] = {}
     later: list[tuple[str, Filter]] = []
     labeled: dict[str, set[int]] = {}
     groupings = {n: f.grouping for n, f in settings.items() if f.grouping is not None}
@@ -1824,8 +1846,9 @@ def _filtered(
                     continue  # a date filter on a field without dates: Excel's refresh drops it
                 if not all(dates):
                     raise UnsupportedError(f"a date filter on {name!r}, which holds other values")
+                own = kept.setdefault(name, [True] * records)
                 for i, v in enumerate(column):
-                    kept[i] = kept[i] and _flt.date_keeps(kind, v, rule.value1, rule.value2, today)  # type: ignore[arg-type]
+                    own[i] = own[i] and _flt.date_keeps(kind, v, rule.value1, rule.value2, today)  # type: ignore[arg-type]
             elif kind in _flt.LABEL:
                 if months:
                     raise UnsupportedError(f"a label filter on {name!r}, grouped by months")
@@ -1846,9 +1869,10 @@ def _filtered(
                     )
                     for item in items[name]
                 ]  # fmt: skip
+                own = kept.setdefault(name, [True] * records)
                 at = positions[name]
                 for i in range(records):
-                    kept[i] = kept[i] and ok[at[i]]
+                    own[i] = own[i] and ok[at[i]]
                 passing = {k for k, yes in enumerate(ok) if yes}
                 labeled[name] = labeled.get(name, passing) & passing
             else:

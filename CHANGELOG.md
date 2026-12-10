@@ -87,6 +87,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.PivotResult.kept_records`: for each field with filters, one flag per source record, in the source's
+  order, saying whether that field's own filters keep it; a filter Excel drops or ignores gives no entry. A value filter
+  on an inner field is judged within each record's outer group, a date filter record by record, on a grouped field too.
+  In every case of capture `pivot_filter` that Excel opened and `compute` takes, the records all the flags keep, without
+  the hidden items', add up to each value Excel shows (`tests/test_pivot_filter.py`).
 - `xlrecalc.pivot.Field(show_items_with_no_data=False)`, Excel's "Show items with no data" (the file's `showAll`): under
   each item of the fields outside it, every item of the field not hidden has a line, empty where no record has it,
   missing items and empty groups included, but those a label filter leaves out and, with a value filter, those it does
