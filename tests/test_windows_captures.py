@@ -115,10 +115,12 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_filter.tsv",
         "pivot_filter_axes.tsv",
         "pivot_grand_totals.tsv",
+        "pivot_group_breaks.tsv",
         "pivot_group_filters.tsv",
         "pivot_groups.tsv",
         "pivot_keys.tsv",
         "pivot_options.tsv",
+        "pivot_rest.tsv",
         "pivot_show_all.tsv",
         "pivot_slicer.tsv",
         "pivot_values.tsv",
@@ -228,6 +230,10 @@ TWO_PHASE = {
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_filters": "its job is written by capture/pivot_group_filters_probe.py's own "
     "job(), not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_group_breaks": "its job is written by capture/pivot_group_breaks_probe.py's own job(), "
+    "not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_rest": "its job is written by capture/pivot_rest_probe.py's own job(), "
+    "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_calc": "its job is written by capture/pivot_calc_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
     "pivot_discrete": "its job is written by capture/pivot_discrete_probe.py's own job(), not by "
@@ -359,6 +365,16 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_group_filters":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_group_filters_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_group_breaks":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_group_breaks_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_rest":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_rest_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -550,6 +566,8 @@ COMPARED_ELSEWHERE = {
     "pivot_citem_build": "tests/test_pivot_citem_build.py, on both platforms",
     "pivot_citem_dates": "tests/test_pivot_citem_dates.py, on both platforms",
     "pivot_group_filters": "tests/test_pivot_group_filters.py, on both platforms",
+    "pivot_group_breaks": "tests/test_pivot_group_breaks.py, on both platforms",
+    "pivot_rest": "tests/test_pivot_rest.py, on both platforms",
     "pivot_slicer": "tests/test_pivot_slicer.py, on both platforms",
     "pivot_filter": "tests/test_pivot_filter.py, on both platforms",
     "pivot_keys": "tests/test_pivot_keys.py, on both platforms",

@@ -1,0 +1,2124 @@
+# suite: pivot_rest
+# generator: capture/pivot_rest_probe.py
+# method: the job beside this file (pivot_rest.job.json) opens each case's workbook,
+#   refreshes its pivot table and saves a copy, then refreshes it again and saves another
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "b_after.xlsx": {
+#      "bytes": 11801,
+#      "sha256": "f1b20231ab7ba15e19cf510e947b0c24b251a6629a263ff650bb28beb84539de"
+#     },
+#     "b_december.xlsx": {
+#      "bytes": 11711,
+#      "sha256": "1385687af57c6b2eeb9850dc5c680498271288294fe023199ee5b1469b3c1d60"
+#     },
+#     "b_label.xlsx": {
+#      "bytes": 11741,
+#      "sha256": "c54f76d319c787d98dbbe5753ae63683b411bba8eac2e992fb882e3f747b4b3a"
+#     },
+#     "b_label_blank.xlsx": {
+#      "bytes": 11741,
+#      "sha256": "5f12e4aba338558f10009364887149b894c244c0bace0fed94383db6c86d3e20"
+#     },
+#     "b_not_equal.xlsx": {
+#      "bytes": 11821,
+#      "sha256": "6730261da7f0f6089ff6cfab078eb0d2d6283367d359efd3768661eccd6b1022"
+#     },
+#     "b_top.xlsx": {
+#      "bytes": 11725,
+#      "sha256": "a3c585d859542a1778e3fd8d820a022cf55cda611d6ee062c4c0ba66a238d146"
+#     },
+#     "s_auto_months_asc.xlsx": {
+#      "bytes": 11837,
+#      "sha256": "eb733b62ff25523ef21954705d199e7e435f9a21fef65a8e9e9854ea3fc57ef1"
+#     },
+#     "s_auto_months_desc.xlsx": {
+#      "bytes": 11837,
+#      "sha256": "4318a911036958001036a29e7125342301999dc8663439e75fe7cfa4cfddb9fb"
+#     },
+#     "s_auto_quarters_asc.xlsx": {
+#      "bytes": 11838,
+#      "sha256": "9f2fad8b8e7549fa2b9fe906658590772d1237866c82d8b24aed3a2e4bfe8fd8"
+#     },
+#     "s_auto_quarters_desc.xlsx": {
+#      "bytes": 11838,
+#      "sha256": "2268761ec44eb7f5989ff24fc6c981d41e49ecac76dd214e58dc7b7f92779e4d"
+#     },
+#     "s_auto_years_asc.xlsx": {
+#      "bytes": 11839,
+#      "sha256": "7b09595079751c44e17dcb63894692de5f351f2cd83dc884e0f84d7223c078ca"
+#     },
+#     "s_auto_years_desc.xlsx": {
+#      "bytes": 11838,
+#      "sha256": "0b0ff379c4beb8d22efa26aed2830254ccb1e210456e1a808310400e53e88517"
+#     },
+#     "s_g_d7_days_asc.xlsx": {
+#      "bytes": 13797,
+#      "sha256": "951350526536694b448ce20512ad9b9ddd45c8c94cf0ca847aee42407ebc2359"
+#     },
+#     "s_g_d7_days_desc.xlsx": {
+#      "bytes": 13796,
+#      "sha256": "1aabfaba2633db2e456cf1b5d1afc641493ead166c348f7e379098900a08933e"
+#     },
+#     "s_g_d_day_asc.xlsx": {
+#      "bytes": 15002,
+#      "sha256": "af2840c031e23b7b3274528721ff406716be3945347027e7a732d0c93ba9d3e6"
+#     },
+#     "s_g_d_day_desc.xlsx": {
+#      "bytes": 15002,
+#      "sha256": "4f9231c8ad7acd06c4346547ba8d4f8a517df3f814a12ffac50d441ddcecdb2b"
+#     },
+#     "s_g_my_range_months_asc.xlsx": {
+#      "bytes": 13220,
+#      "sha256": "015b6d0f9f6dc29ece84121c3fdff114b84be0114f343ab3423e7f474961a875"
+#     },
+#     "s_g_my_range_months_desc.xlsx": {
+#      "bytes": 13219,
+#      "sha256": "32dc79961ae19e9b9b7a0334838eff3d93699cb2d5dac4257dbc031975cd77d7"
+#     },
+#     "s_g_my_range_years_asc.xlsx": {
+#      "bytes": 13219,
+#      "sha256": "0968be4db83ea68ef376eadfaa3e851a0c374113171f2a2799b4dbd54d222d3f"
+#     },
+#     "s_g_my_range_years_desc.xlsx": {
+#      "bytes": 13219,
+#      "sha256": "3600cdc861a6cee043195872ba210194d583307f29e14f383ad21a3cfdc63cee"
+#     },
+#     "s_g_q_quarters_asc.xlsx": {
+#      "bytes": 12923,
+#      "sha256": "b8b2421219e94bc7411b1dddb96446d329f82545aa76b2ab1abc1785fad6e2cb"
+#     },
+#     "s_g_q_quarters_desc.xlsx": {
+#      "bytes": 12923,
+#      "sha256": "71fa581b83997e8043209fa0cd3087c253a3725b97ddb69671771ee5970d9f22"
+#     },
+#     "s_g_y_year_asc.xlsx": {
+#      "bytes": 12891,
+#      "sha256": "6de652d40f09aca73bbccb35203ddf2a535de808a198a4b130093bba13681ae5"
+#     },
+#     "s_g_y_year_desc.xlsx": {
+#      "bytes": 12891,
+#      "sha256": "0e326595c5ce9399fc3cf67889e53aea6bb607241875fbf84a467a40d1de36d1"
+#     },
+#     "s_n10_num_asc.xlsx": {
+#      "bytes": 13040,
+#      "sha256": "202d9f6fa8d04b7d2faa9b8880e6621b713bc4470640aaa8ee08e03f5f4b49d9"
+#     },
+#     "s_n10_num_desc.xlsx": {
+#      "bytes": 13040,
+#      "sha256": "6878d40fc73fc35fec8856a7d51e7f0dcd63bde5bc1a180919a9e797efe4c787"
+#     },
+#     "v_beside_calc.xlsx": {
+#      "bytes": 11196,
+#      "sha256": "fddc262004438d852279003a578f3b245959054534041693e6ca56ca4b5ea485"
+#     },
+#     "v_calc_bottom.xlsx": {
+#      "bytes": 11167,
+#      "sha256": "7e393bfa34539c2bb33d3f647f6b254a7e3f3111dd6849630e07067bf0852388"
+#     },
+#     "v_calc_gt.xlsx": {
+#      "bytes": 11196,
+#      "sha256": "d5649f3e72fd5b73724bb99bbc86e5bedc3b2af67cc4cbcd58226370b80f9ba3"
+#     },
+#     "v_calc_top.xlsx": {
+#      "bytes": 11164,
+#      "sha256": "4ef28a7d0da90748bbd3a68e99194a2a66db35504747fbdbb502c134bb95c824"
+#     },
+#     "v_diff_gt.xlsx": {
+#      "bytes": 11123,
+#      "sha256": "36ce06d31fffe4fd3068df98006664d204ef29435c40a4c9d678ab41c1cf516d"
+#     },
+#     "v_diff_top.xlsx": {
+#      "bytes": 11094,
+#      "sha256": "46cab8d60bb0eb3316b3c8d73b49f742d1dcf63d3bfca7f337ea2b3df6c0d92a"
+#     },
+#     "v_pct_gt.xlsx": {
+#      "bytes": 11132,
+#      "sha256": "c301dfaed806e0309bd7ab54d89e79170cd13bf1d9c5d94f651bf79f3461d589"
+#     },
+#     "v_pct_gt_raw.xlsx": {
+#      "bytes": 11129,
+#      "sha256": "0e7b3f43a0afb4718321641bbf02928e699140f52a3ed5fa41f3e995166a2683"
+#     },
+#     "v_pct_top.xlsx": {
+#      "bytes": 11098,
+#      "sha256": "9841b881af0d0598a41e974720a4ade02bfaa81830078e3293cf819cfa4282e7"
+#     },
+#     "v_run_gt.xlsx": {
+#      "bytes": 11124,
+#      "sha256": "cb1f19bd8bd40f3d44eae4bf990e56271417442332776e5882ca88c76a6aed95"
+#     },
+#     "v_run_gt_raw.xlsx": {
+#      "bytes": 11124,
+#      "sha256": "c5403a0719c11f3bdffa9d89dd534fdd2fde874d69e31028a6b4ac49490d2782"
+#     },
+#     "v_run_top.xlsx": {
+#      "bytes": 11093,
+#      "sha256": "6f0f11fa9abd0136647e970b91e23ef3e4973ffb3386ba733f500188870f71b6"
+#     },
+#     "x_begins_t.xlsx": {
+#      "bytes": 11835,
+#      "sha256": "67d6e77dedc41c11eff0a39f8f403e3206fa5bbb9b497f7129a705c96865c2d1"
+#     },
+#     "x_contains_2.xlsx": {
+#      "bytes": 11835,
+#      "sha256": "4c9b22d82eef375521df8cb9656d808b27a62f57a2885a5fe212cc7a5b83da96"
+#     },
+#     "x_contains_2_14.xlsx": {
+#      "bytes": 11848,
+#      "sha256": "0fdcea737db0420d06e84c22b599cfef3d22d662ac6c972abe9b184fbf4c58f5"
+#     },
+#     "x_contains_colon.xlsx": {
+#      "bytes": 11836,
+#      "sha256": "31d33f1a677e4bb213713f12bcc8e3607e8b4264666335218479d4a51395290e"
+#     },
+#     "x_contains_colon_14.xlsx": {
+#      "bytes": 11849,
+#      "sha256": "40ad8810eac4b41e33def0295fd0b388386cb208e5eb53cf17f6f8a046195a60"
+#     },
+#     "x_contains_dash.xlsx": {
+#      "bytes": 11834,
+#      "sha256": "46fc9a1f4c12132da97e96da605f235678a0f62d87331c65c54ca8ecd7a45d03"
+#     },
+#     "x_contains_slash.xlsx": {
+#      "bytes": 11836,
+#      "sha256": "0d9fc8f4df435a1307e95d92de6a5afad4ff735c7ecc7064caa00dd6a29f7aaa"
+#     },
+#     "x_contains_slash_14.xlsx": {
+#      "bytes": 11848,
+#      "sha256": "a8c36642c76583383d7a54a14f74082599aed4f8d5d1c4ea9f7d3c2bd0f1e197"
+#     },
+#     "x_date_after.xlsx": {
+#      "bytes": 11895,
+#      "sha256": "8970699d1f6567daeaecfc7a929c435399434d40fabe0c6c1583b009dddf8834"
+#     },
+#     "x_date_december.xlsx": {
+#      "bytes": 11809,
+#      "sha256": "fb56a8a114da3595375720092a50f1ea0873363d5dbd95129e921c825352c15e"
+#     },
+#     "x_error.xlsx": {
+#      "bytes": 11836,
+#      "sha256": "b7c594a2a91b802001c48252c15bd24be0af49acb06756f5f9a20ee6bdb8d97f"
+#     },
+#     "x_gt_0.xlsx": {
+#      "bytes": 11839,
+#      "sha256": "bac29d0500dfe80dd69ee7f7a8a28c848bd64378fa5511616316f450c2aea23d"
+#     },
+#     "x_gt_a.xlsx": {
+#      "bytes": 11842,
+#      "sha256": "f5b47e2e763cf0b07e73af2b503aab82ce5f1b9cee9c629fd137bd7980799c8d"
+#     },
+#     "x_lt_99999.xlsx": {
+#      "bytes": 11843,
+#      "sha256": "6f80c7cf9a48c9d892a62afbfc700abfbbe3c7bff599fd97c6ee075537b8c2e4"
+#     },
+#     "x_lt_a.xlsx": {
+#      "bytes": 11840,
+#      "sha256": "b54c67a02e832679a105b55722f70b1f88a4ca1bbbb1240596345fc918b5efe4"
+#     },
+#     "x_not_error.xlsx": {
+#      "bytes": 11853,
+#      "sha256": "866be6f516c44b5a784fcc31b5b0444a02e10897b8c354246fe9ca9c1bd821e5"
+#     },
+#     "x_top.xlsx": {
+#      "bytes": 11821,
+#      "sha256": "b491e85d8a85b474f87090262067c29031c285bd6f504e376e36e2cfcfdafc1b"
+#     },
+#     "x_true.xlsx": {
+#      "bytes": 11833,
+#      "sha256": "c6671f678c865b6880ddc53d01dd7329cb73bb7acd00e789b1fea5f3cb2d3d4d"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261209-220046-pivot-rest",
+#    "manifest_sha256": "db2f2ab06ccbcd5c312debe04ed6f08fafea0c73363c35580fd32dff99735ac5",
+#    "runner_version": "0.1.103"
+#   }
+# columns: case, kind, where, attributes or type, value (Python repr)
+s_g_my_range_months_asc	cell	A3	s	'Row Labels'
+s_g_my_range_months_asc	cell	B3	s	'Sum of Amount'
+s_g_my_range_months_asc	cell	A4	s	'2024'
+s_g_my_range_months_asc	cell	B4	n	16128.0
+s_g_my_range_months_asc	cell	A5	s	'Jan'
+s_g_my_range_months_asc	cell	B5	n	256.0
+s_g_my_range_months_asc	cell	A6	s	'Feb'
+s_g_my_range_months_asc	cell	B6	n	512.0
+s_g_my_range_months_asc	cell	A7	s	'Mar'
+s_g_my_range_months_asc	cell	B7	n	1024.0
+s_g_my_range_months_asc	cell	A8	s	'Jun'
+s_g_my_range_months_asc	cell	B8	n	2048.0
+s_g_my_range_months_asc	cell	A9	s	'Jul'
+s_g_my_range_months_asc	cell	B9	n	4096.0
+s_g_my_range_months_asc	cell	A10	s	'Sep'
+s_g_my_range_months_asc	cell	B10	n	8192.0
+s_g_my_range_months_asc	cell	A11	s	'<1/1/2024'
+s_g_my_range_months_asc	cell	B11	n	255.0
+s_g_my_range_months_asc	cell	A12	s	'<1/1/2024'
+s_g_my_range_months_asc	cell	B12	n	255.0
+s_g_my_range_months_asc	cell	A13	s	'>9/30/2024'
+s_g_my_range_months_asc	cell	B13	n	16760832.0
+s_g_my_range_months_asc	cell	A14	s	'>9/30/2024'
+s_g_my_range_months_asc	cell	B14	n	16760832.0
+s_g_my_range_months_asc	cell	A15	s	'Grand Total'
+s_g_my_range_months_asc	cell	B15	n	16777215.0
+s_g_my_range_months_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_my_range_months_asc	field	Short	{}	[]
+s_g_my_range_months_asc	field	Num	{}	[]
+s_g_my_range_months_asc	field	Amount	{}	[]
+s_g_my_range_months_asc	field	Months (Date)	{"axis":"axisRow","sortType":"ascending"}	[('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('<1/1/2024', {}), ('>9/30/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_months_asc	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/2024', {}), ('>9/30/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_months_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_my_range_months_asc	rowItems	0	{}	[0]
+s_g_my_range_months_asc	rowItems	1	{"r":"1"}	[0]
+s_g_my_range_months_asc	rowItems	2	{"r":"1"}	[1]
+s_g_my_range_months_asc	rowItems	3	{"r":"1"}	[2]
+s_g_my_range_months_asc	rowItems	4	{"r":"1"}	[5]
+s_g_my_range_months_asc	rowItems	5	{"r":"1"}	[6]
+s_g_my_range_months_asc	rowItems	6	{"r":"1"}	[8]
+s_g_my_range_months_asc	rowItems	7	{}	[1]
+s_g_my_range_months_asc	rowItems	8	{"r":"1"}	[12]
+s_g_my_range_months_asc	rowItems	9	{}	[2]
+s_g_my_range_months_asc	rowItems	10	{"r":"1"}	[13]
+s_g_my_range_months_asc	rowItems	11	{"t":"grand"}	[0]
+s_g_my_range_months_asc	colItems	0	{}	[]
+s_g_my_range_months_asc	filters			''
+s_g_my_range_months_asc	again			'same'
+s_g_my_range_months_desc	cell	A3	s	'Row Labels'
+s_g_my_range_months_desc	cell	B3	s	'Sum of Amount'
+s_g_my_range_months_desc	cell	A4	s	'2024'
+s_g_my_range_months_desc	cell	B4	n	16128.0
+s_g_my_range_months_desc	cell	A5	s	'Sep'
+s_g_my_range_months_desc	cell	B5	n	8192.0
+s_g_my_range_months_desc	cell	A6	s	'Jul'
+s_g_my_range_months_desc	cell	B6	n	4096.0
+s_g_my_range_months_desc	cell	A7	s	'Jun'
+s_g_my_range_months_desc	cell	B7	n	2048.0
+s_g_my_range_months_desc	cell	A8	s	'Mar'
+s_g_my_range_months_desc	cell	B8	n	1024.0
+s_g_my_range_months_desc	cell	A9	s	'Feb'
+s_g_my_range_months_desc	cell	B9	n	512.0
+s_g_my_range_months_desc	cell	A10	s	'Jan'
+s_g_my_range_months_desc	cell	B10	n	256.0
+s_g_my_range_months_desc	cell	A11	s	'<1/1/2024'
+s_g_my_range_months_desc	cell	B11	n	255.0
+s_g_my_range_months_desc	cell	A12	s	'<1/1/2024'
+s_g_my_range_months_desc	cell	B12	n	255.0
+s_g_my_range_months_desc	cell	A13	s	'>9/30/2024'
+s_g_my_range_months_desc	cell	B13	n	16760832.0
+s_g_my_range_months_desc	cell	A14	s	'>9/30/2024'
+s_g_my_range_months_desc	cell	B14	n	16760832.0
+s_g_my_range_months_desc	cell	A15	s	'Grand Total'
+s_g_my_range_months_desc	cell	B15	n	16777215.0
+s_g_my_range_months_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_my_range_months_desc	field	Short	{}	[]
+s_g_my_range_months_desc	field	Num	{}	[]
+s_g_my_range_months_desc	field	Amount	{}	[]
+s_g_my_range_months_desc	field	Months (Date)	{"axis":"axisRow","sortType":"descending"}	[('>9/30/2024', {}), ('<1/1/2024', {}), ('Dec', {}), ('Nov', {}), ('Oct', {}), ('Sep', {}), ('Aug', {}), ('Jul', {}), ('Jun', {}), ('May', {}), ('Apr', {}), ('Mar', {}), ('Feb', {}), ('Jan', {}), (None, {'t': 'default'})]
+s_g_my_range_months_desc	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/2024', {}), ('>9/30/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_months_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_my_range_months_desc	rowItems	0	{}	[0]
+s_g_my_range_months_desc	rowItems	1	{"r":"1"}	[5]
+s_g_my_range_months_desc	rowItems	2	{"r":"1"}	[7]
+s_g_my_range_months_desc	rowItems	3	{"r":"1"}	[8]
+s_g_my_range_months_desc	rowItems	4	{"r":"1"}	[11]
+s_g_my_range_months_desc	rowItems	5	{"r":"1"}	[12]
+s_g_my_range_months_desc	rowItems	6	{"r":"1"}	[13]
+s_g_my_range_months_desc	rowItems	7	{}	[1]
+s_g_my_range_months_desc	rowItems	8	{"r":"1"}	[1]
+s_g_my_range_months_desc	rowItems	9	{}	[2]
+s_g_my_range_months_desc	rowItems	10	{"r":"1"}	[0]
+s_g_my_range_months_desc	rowItems	11	{"t":"grand"}	[0]
+s_g_my_range_months_desc	colItems	0	{}	[]
+s_g_my_range_months_desc	filters			''
+s_g_my_range_months_desc	again			'same'
+s_g_my_range_years_asc	cell	A3	s	'Row Labels'
+s_g_my_range_years_asc	cell	B3	s	'Sum of Amount'
+s_g_my_range_years_asc	cell	A4	s	'<1/1/2024'
+s_g_my_range_years_asc	cell	B4	n	255.0
+s_g_my_range_years_asc	cell	A5	s	'<1/1/2024'
+s_g_my_range_years_asc	cell	B5	n	255.0
+s_g_my_range_years_asc	cell	A6	s	'>9/30/2024'
+s_g_my_range_years_asc	cell	B6	n	16760832.0
+s_g_my_range_years_asc	cell	A7	s	'>9/30/2024'
+s_g_my_range_years_asc	cell	B7	n	16760832.0
+s_g_my_range_years_asc	cell	A8	s	'2024'
+s_g_my_range_years_asc	cell	B8	n	16128.0
+s_g_my_range_years_asc	cell	A9	s	'Jan'
+s_g_my_range_years_asc	cell	B9	n	256.0
+s_g_my_range_years_asc	cell	A10	s	'Feb'
+s_g_my_range_years_asc	cell	B10	n	512.0
+s_g_my_range_years_asc	cell	A11	s	'Mar'
+s_g_my_range_years_asc	cell	B11	n	1024.0
+s_g_my_range_years_asc	cell	A12	s	'Jun'
+s_g_my_range_years_asc	cell	B12	n	2048.0
+s_g_my_range_years_asc	cell	A13	s	'Jul'
+s_g_my_range_years_asc	cell	B13	n	4096.0
+s_g_my_range_years_asc	cell	A14	s	'Sep'
+s_g_my_range_years_asc	cell	B14	n	8192.0
+s_g_my_range_years_asc	cell	A15	s	'Grand Total'
+s_g_my_range_years_asc	cell	B15	n	16777215.0
+s_g_my_range_years_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_my_range_years_asc	field	Short	{}	[]
+s_g_my_range_years_asc	field	Num	{}	[]
+s_g_my_range_years_asc	field	Amount	{}	[]
+s_g_my_range_years_asc	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/2024', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_years_asc	field	Years (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<1/1/2024', {}), ('>9/30/2024', {}), ('2024', {}), (None, {'t': 'default'})]
+s_g_my_range_years_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_my_range_years_asc	rowItems	0	{}	[0]
+s_g_my_range_years_asc	rowItems	1	{"r":"1"}	[0]
+s_g_my_range_years_asc	rowItems	2	{}	[1]
+s_g_my_range_years_asc	rowItems	3	{"r":"1"}	[13]
+s_g_my_range_years_asc	rowItems	4	{}	[2]
+s_g_my_range_years_asc	rowItems	5	{"r":"1"}	[1]
+s_g_my_range_years_asc	rowItems	6	{"r":"1"}	[2]
+s_g_my_range_years_asc	rowItems	7	{"r":"1"}	[3]
+s_g_my_range_years_asc	rowItems	8	{"r":"1"}	[6]
+s_g_my_range_years_asc	rowItems	9	{"r":"1"}	[7]
+s_g_my_range_years_asc	rowItems	10	{"r":"1"}	[9]
+s_g_my_range_years_asc	rowItems	11	{"t":"grand"}	[0]
+s_g_my_range_years_asc	colItems	0	{}	[]
+s_g_my_range_years_asc	filters			''
+s_g_my_range_years_asc	again			'same'
+s_g_my_range_years_desc	cell	A3	s	'Row Labels'
+s_g_my_range_years_desc	cell	B3	s	'Sum of Amount'
+s_g_my_range_years_desc	cell	A4	s	'2024'
+s_g_my_range_years_desc	cell	B4	n	16128.0
+s_g_my_range_years_desc	cell	A5	s	'Jan'
+s_g_my_range_years_desc	cell	B5	n	256.0
+s_g_my_range_years_desc	cell	A6	s	'Feb'
+s_g_my_range_years_desc	cell	B6	n	512.0
+s_g_my_range_years_desc	cell	A7	s	'Mar'
+s_g_my_range_years_desc	cell	B7	n	1024.0
+s_g_my_range_years_desc	cell	A8	s	'Jun'
+s_g_my_range_years_desc	cell	B8	n	2048.0
+s_g_my_range_years_desc	cell	A9	s	'Jul'
+s_g_my_range_years_desc	cell	B9	n	4096.0
+s_g_my_range_years_desc	cell	A10	s	'Sep'
+s_g_my_range_years_desc	cell	B10	n	8192.0
+s_g_my_range_years_desc	cell	A11	s	'>9/30/2024'
+s_g_my_range_years_desc	cell	B11	n	16760832.0
+s_g_my_range_years_desc	cell	A12	s	'>9/30/2024'
+s_g_my_range_years_desc	cell	B12	n	16760832.0
+s_g_my_range_years_desc	cell	A13	s	'<1/1/2024'
+s_g_my_range_years_desc	cell	B13	n	255.0
+s_g_my_range_years_desc	cell	A14	s	'<1/1/2024'
+s_g_my_range_years_desc	cell	B14	n	255.0
+s_g_my_range_years_desc	cell	A15	s	'Grand Total'
+s_g_my_range_years_desc	cell	B15	n	16777215.0
+s_g_my_range_years_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_my_range_years_desc	field	Short	{}	[]
+s_g_my_range_years_desc	field	Num	{}	[]
+s_g_my_range_years_desc	field	Amount	{}	[]
+s_g_my_range_years_desc	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/2024', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_years_desc	field	Years (Date)	{"axis":"axisRow","sortType":"descending"}	[('2024', {}), ('>9/30/2024', {}), ('<1/1/2024', {}), (None, {'t': 'default'})]
+s_g_my_range_years_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_my_range_years_desc	rowItems	0	{}	[0]
+s_g_my_range_years_desc	rowItems	1	{"r":"1"}	[1]
+s_g_my_range_years_desc	rowItems	2	{"r":"1"}	[2]
+s_g_my_range_years_desc	rowItems	3	{"r":"1"}	[3]
+s_g_my_range_years_desc	rowItems	4	{"r":"1"}	[6]
+s_g_my_range_years_desc	rowItems	5	{"r":"1"}	[7]
+s_g_my_range_years_desc	rowItems	6	{"r":"1"}	[9]
+s_g_my_range_years_desc	rowItems	7	{}	[1]
+s_g_my_range_years_desc	rowItems	8	{"r":"1"}	[13]
+s_g_my_range_years_desc	rowItems	9	{}	[2]
+s_g_my_range_years_desc	rowItems	10	{"r":"1"}	[0]
+s_g_my_range_years_desc	rowItems	11	{"t":"grand"}	[0]
+s_g_my_range_years_desc	colItems	0	{}	[]
+s_g_my_range_years_desc	filters			''
+s_g_my_range_years_desc	again			'same'
+s_g_q_quarters_asc	cell	A3	s	'Row Labels'
+s_g_q_quarters_asc	cell	B3	s	'Sum of Amount'
+s_g_q_quarters_asc	cell	A4	s	'Qtr1'
+s_g_q_quarters_asc	cell	B4	n	16516895.0
+s_g_q_quarters_asc	cell	A5	s	'Qtr2'
+s_g_q_quarters_asc	cell	B5	n	2080.0
+s_g_q_quarters_asc	cell	A6	s	'Qtr3'
+s_g_q_quarters_asc	cell	B6	n	28672.0
+s_g_q_quarters_asc	cell	A7	s	'Qtr4'
+s_g_q_quarters_asc	cell	B7	n	229568.0
+s_g_q_quarters_asc	cell	A8	s	'Grand Total'
+s_g_q_quarters_asc	cell	B8	n	16777215.0
+s_g_q_quarters_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_q_quarters_asc	field	Short	{}	[]
+s_g_q_quarters_asc	field	Num	{}	[]
+s_g_q_quarters_asc	field	Amount	{}	[]
+s_g_q_quarters_asc	field	Quarters (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<1/1/2023', {}), ('>2/15/2025', {}), ('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), (None, {'t': 'default'})]
+s_g_q_quarters_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_q_quarters_asc	rowItems	0	{}	[2]
+s_g_q_quarters_asc	rowItems	1	{}	[3]
+s_g_q_quarters_asc	rowItems	2	{}	[4]
+s_g_q_quarters_asc	rowItems	3	{}	[5]
+s_g_q_quarters_asc	rowItems	4	{"t":"grand"}	[0]
+s_g_q_quarters_asc	colItems	0	{}	[]
+s_g_q_quarters_asc	filters			''
+s_g_q_quarters_asc	again			'same'
+s_g_q_quarters_desc	cell	A3	s	'Row Labels'
+s_g_q_quarters_desc	cell	B3	s	'Sum of Amount'
+s_g_q_quarters_desc	cell	A4	s	'Qtr4'
+s_g_q_quarters_desc	cell	B4	n	229568.0
+s_g_q_quarters_desc	cell	A5	s	'Qtr3'
+s_g_q_quarters_desc	cell	B5	n	28672.0
+s_g_q_quarters_desc	cell	A6	s	'Qtr2'
+s_g_q_quarters_desc	cell	B6	n	2080.0
+s_g_q_quarters_desc	cell	A7	s	'Qtr1'
+s_g_q_quarters_desc	cell	B7	n	16516895.0
+s_g_q_quarters_desc	cell	A8	s	'Grand Total'
+s_g_q_quarters_desc	cell	B8	n	16777215.0
+s_g_q_quarters_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_q_quarters_desc	field	Short	{}	[]
+s_g_q_quarters_desc	field	Num	{}	[]
+s_g_q_quarters_desc	field	Amount	{}	[]
+s_g_q_quarters_desc	field	Quarters (Date)	{"axis":"axisRow","sortType":"descending"}	[('Qtr4', {}), ('Qtr3', {}), ('Qtr2', {}), ('Qtr1', {}), ('>2/15/2025', {}), ('<1/1/2023', {}), (None, {'t': 'default'})]
+s_g_q_quarters_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_q_quarters_desc	rowItems	0	{}	[0]
+s_g_q_quarters_desc	rowItems	1	{}	[1]
+s_g_q_quarters_desc	rowItems	2	{}	[2]
+s_g_q_quarters_desc	rowItems	3	{}	[3]
+s_g_q_quarters_desc	rowItems	4	{"t":"grand"}	[0]
+s_g_q_quarters_desc	colItems	0	{}	[]
+s_g_q_quarters_desc	filters			''
+s_g_q_quarters_desc	again			'same'
+s_g_d7_days_asc	cell	A3	s	'Row Labels'
+s_g_d7_days_asc	cell	B3	s	'Sum of Amount'
+s_g_d7_days_asc	cell	A4	s	'1/1/2023 - 1/7/2023'
+s_g_d7_days_asc	cell	B4	n	3.0
+s_g_d7_days_asc	cell	A5	s	'1/12/2025 - 1/18/2025'
+s_g_d7_days_asc	cell	B5	n	2097152.0
+s_g_d7_days_asc	cell	A6	s	'1/5/2025 - 1/11/2025'
+s_g_d7_days_asc	cell	B6	n	1572864.0
+s_g_d7_days_asc	cell	A7	s	'1/8/2023 - 1/14/2023'
+s_g_d7_days_asc	cell	B7	n	4.0
+s_g_d7_days_asc	cell	A8	s	'11/17/2024 - 11/23/2024'
+s_g_d7_days_asc	cell	B8	n	65536.0
+s_g_d7_days_asc	cell	A9	s	'11/19/2023 - 11/25/2023'
+s_g_d7_days_asc	cell	B9	n	64.0
+s_g_d7_days_asc	cell	A10	s	'12/29/2024 - 1/4/2025'
+s_g_d7_days_asc	cell	B10	n	393216.0
+s_g_d7_days_asc	cell	A11	s	'12/31/2023 - 1/6/2024'
+s_g_d7_days_asc	cell	B11	n	384.0
+s_g_d7_days_asc	cell	A12	s	'2/25/2024 - 3/2/2024'
+s_g_d7_days_asc	cell	B12	n	1536.0
+s_g_d7_days_asc	cell	A13	s	'2/26/2023 - 3/4/2023'
+s_g_d7_days_asc	cell	B13	n	8.0
+s_g_d7_days_asc	cell	A14	s	'2/9/2025 - 2/15/2025'
+s_g_d7_days_asc	cell	B14	n	12582912.0
+s_g_d7_days_asc	cell	A15	s	'3/26/2023 - 4/1/2023'
+s_g_d7_days_asc	cell	B15	n	48.0
+s_g_d7_days_asc	cell	A16	s	'6/30/2024 - 7/6/2024'
+s_g_d7_days_asc	cell	B16	n	6144.0
+s_g_d7_days_asc	cell	A17	s	'9/29/2024 - 10/5/2024'
+s_g_d7_days_asc	cell	B17	n	57344.0
+s_g_d7_days_asc	cell	A18	s	'Grand Total'
+s_g_d7_days_asc	cell	B18	n	16777215.0
+s_g_d7_days_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_d7_days_asc	field	Short	{}	[]
+s_g_d7_days_asc	field	Num	{}	[]
+s_g_d7_days_asc	field	Amount	{}	[]
+s_g_d7_days_asc	field	Days (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<1/1/2023', {}), ('>2/15/2025', {}), ('1/1/2023 - 1/7/2023', {}), ('1/12/2025 - 1/18/2025', {}), ('1/14/2024 - 1/20/2024', {}), ('1/15/2023 - 1/21/2023', {}), ('1/19/2025 - 1/25/2025', {}), ('1/21/2024 - 1/27/2024', {}), ('1/22/2023 - 1/28/2023', {}), ('1/26/2025 - 2/1/2025', {}), ('1/28/2024 - 2/3/2024', {}), ('1/29/2023 - 2/4/2023', {}), ('1/5/2025 - 1/11/2025', {}), ('1/7/2024 - 1/13/2024', {}), ('1/8/2023 - 1/14/2023', {}), ('10/1/2023 - 10/7/2023', {}), ('10/13/2024 - 10/19/2024', {}), ('10/15/2023 - 10/21/2023', {}), ('10/20/2024 - 10/26/2024', {}), ('10/22/2023 - 10/28/2023', {}), ('10/27/2024 - 11/2/2024', {}), ('10/29/2023 - 11/4/2023', {}), ('10/6/2024 - 10/12/2024', {}), ('10/8/2023 - 10/14/2023', {}), ('11/10/2024 - 11/16/2024', {}), ('11/12/2023 - 11/18/2023', {}), ('11/17/2024 - 11/23/2024', {}), ('11/19/2023 - 11/25/2023', {}), ('11/24/2024 - 11/30/2024', {}), ('11/26/2023 - 12/2/2023', {}), ('11/3/2024 - 11/9/2024', {}), ('11/5/2023 - 11/11/2023', {}), ('12/1/2024 - 12/7/2024', {}), ('12/10/2023 - 12/16/2023', {}), ('12/15/2024 - 12/21/2024', {}), ('12/17/2023 - 12/23/2023', {}), ('12/22/2024 - 12/28/2024', {}), ('12/24/2023 - 12/30/2023', {}), ('12/29/2024 - 1/4/2025', {}), ('12/3/2023 - 12/9/2023', {}), ('12/31/2023 - 1/6/2024', {}), ('12/8/2024 - 12/14/2024', {}), ('2/11/2024 - 2/17/2024', {}), ('2/12/2023 - 2/18/2023', {}), ('2/18/2024 - 2/24/2024', {}), ('2/19/2023 - 2/25/2023', {}), ('2/2/2025 - 2/8/2025', {}), ('2/25/2024 - 3/2/2024', {}), ('2/26/2023 - 3/4/2023', {}), ('2/4/2024 - 2/10/2024', {}), ('2/5/2023 - 2/11/2023', {}), ('2/9/2025 - 2/15/2025', {}), ('3/10/2024 - 3/16/2024', {}), ('3/12/2023 - 3/18/2023', {}), ('3/17/2024 - 3/23/2024', {}), ('3/19/2023 - 3/25/2023', {}), ('3/24/2024 - 3/30/2024', {}), ('3/26/2023 - 4/1/2023', {}), ('3/3/2024 - 3/9/2024', {}), ('3/31/2024 - 4/6/2024', {}), ('3/5/2023 - 3/11/2023', {}), ('4/14/2024 - 4/20/2024', {}), ('4/16/2023 - 4/22/2023', {}), ('4/2/2023 - 4/8/2023', {}), ('4/21/2024 - 4/27/2024', {}), ('4/23/2023 - 4/29/2023', {}), ('4/28/2024 - 5/4/2024', {}), ('4/30/2023 - 5/6/2023', {}), ('4/7/2024 - 4/13/2024', {}), ('4/9/2023 - 4/15/2023', {}), ('5/12/2024 - 5/18/2024', {}), ('5/14/2023 - 5/20/2023', {}), ('5/19/2024 - 5/25/2024', {}), ('5/21/2023 - 5/27/2023', {}), ('5/26/2024 - 6/1/2024', {}), ('5/28/2023 - 6/3/2023', {}), ('5/5/2024 - 5/11/2024', {}), ('5/7/2023 - 5/13/2023', {}), ('6/11/2023 - 6/17/2023', {}), ('6/16/2024 - 6/22/2024', {}), ('6/18/2023 - 6/24/2023', {}), ('6/2/2024 - 6/8/2024', {}), ('6/23/2024 - 6/29/2024', {}), ('6/25/2023 - 7/1/2023', {}), ('6/30/2024 - 7/6/2024', {}), ('6/4/2023 - 6/10/2023', {}), ('6/9/2024 - 6/15/2024', {}), ('7/14/2024 - 7/20/2024', {}), ('7/16/2023 - 7/22/2023', {}), ('7/2/2023 - 7/8/2023', {}), ('7/21/2024 - 7/27/2024', {}), ('7/23/2023 - 7/29/2023', {}), ('7/28/2024 - 8/3/2024', {}), ('7/30/2023 - 8/5/2023', {}), ('7/7/2024 - 7/13/2024', {}), ('7/9/2023 - 7/15/2023', {}), ('8/11/2024 - 8/17/2024', {}), ('8/13/2023 - 8/19/2023', {}), ('8/18/2024 - 8/24/2024', {}), ('8/20/2023 - 8/26/2023', {}), ('8/25/2024 - 8/31/2024', {}), ('8/27/2023 - 9/2/2023', {}), ('8/4/2024 - 8/10/2024', {}), ('8/6/2023 - 8/12/2023', {}), ('9/1/2024 - 9/7/2024', {}), ('9/10/2023 - 9/16/2023', {}), ('9/15/2024 - 9/21/2024', {}), ('9/17/2023 - 9/23/2023', {}), ('9/22/2024 - 9/28/2024', {}), ('9/24/2023 - 9/30/2023', {}), ('9/29/2024 - 10/5/2024', {}), ('9/3/2023 - 9/9/2023', {}), ('9/8/2024 - 9/14/2024', {}), (None, {'t': 'default'})]
+s_g_d7_days_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_d7_days_asc	rowItems	0	{}	[2]
+s_g_d7_days_asc	rowItems	1	{}	[3]
+s_g_d7_days_asc	rowItems	2	{}	[12]
+s_g_d7_days_asc	rowItems	3	{}	[14]
+s_g_d7_days_asc	rowItems	4	{}	[26]
+s_g_d7_days_asc	rowItems	5	{}	[27]
+s_g_d7_days_asc	rowItems	6	{}	[38]
+s_g_d7_days_asc	rowItems	7	{}	[40]
+s_g_d7_days_asc	rowItems	8	{}	[47]
+s_g_d7_days_asc	rowItems	9	{}	[48]
+s_g_d7_days_asc	rowItems	10	{}	[51]
+s_g_d7_days_asc	rowItems	11	{}	[57]
+s_g_d7_days_asc	rowItems	12	{}	[84]
+s_g_d7_days_asc	rowItems	13	{}	[110]
+s_g_d7_days_asc	rowItems	14	{"t":"grand"}	[0]
+s_g_d7_days_asc	colItems	0	{}	[]
+s_g_d7_days_asc	filters			''
+s_g_d7_days_asc	again			'same'
+s_g_d7_days_desc	cell	A3	s	'Row Labels'
+s_g_d7_days_desc	cell	B3	s	'Sum of Amount'
+s_g_d7_days_desc	cell	A4	s	'9/29/2024 - 10/5/2024'
+s_g_d7_days_desc	cell	B4	n	57344.0
+s_g_d7_days_desc	cell	A5	s	'6/30/2024 - 7/6/2024'
+s_g_d7_days_desc	cell	B5	n	6144.0
+s_g_d7_days_desc	cell	A6	s	'3/26/2023 - 4/1/2023'
+s_g_d7_days_desc	cell	B6	n	48.0
+s_g_d7_days_desc	cell	A7	s	'2/9/2025 - 2/15/2025'
+s_g_d7_days_desc	cell	B7	n	12582912.0
+s_g_d7_days_desc	cell	A8	s	'2/26/2023 - 3/4/2023'
+s_g_d7_days_desc	cell	B8	n	8.0
+s_g_d7_days_desc	cell	A9	s	'2/25/2024 - 3/2/2024'
+s_g_d7_days_desc	cell	B9	n	1536.0
+s_g_d7_days_desc	cell	A10	s	'12/31/2023 - 1/6/2024'
+s_g_d7_days_desc	cell	B10	n	384.0
+s_g_d7_days_desc	cell	A11	s	'12/29/2024 - 1/4/2025'
+s_g_d7_days_desc	cell	B11	n	393216.0
+s_g_d7_days_desc	cell	A12	s	'11/19/2023 - 11/25/2023'
+s_g_d7_days_desc	cell	B12	n	64.0
+s_g_d7_days_desc	cell	A13	s	'11/17/2024 - 11/23/2024'
+s_g_d7_days_desc	cell	B13	n	65536.0
+s_g_d7_days_desc	cell	A14	s	'1/8/2023 - 1/14/2023'
+s_g_d7_days_desc	cell	B14	n	4.0
+s_g_d7_days_desc	cell	A15	s	'1/5/2025 - 1/11/2025'
+s_g_d7_days_desc	cell	B15	n	1572864.0
+s_g_d7_days_desc	cell	A16	s	'1/12/2025 - 1/18/2025'
+s_g_d7_days_desc	cell	B16	n	2097152.0
+s_g_d7_days_desc	cell	A17	s	'1/1/2023 - 1/7/2023'
+s_g_d7_days_desc	cell	B17	n	3.0
+s_g_d7_days_desc	cell	A18	s	'Grand Total'
+s_g_d7_days_desc	cell	B18	n	16777215.0
+s_g_d7_days_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_d7_days_desc	field	Short	{}	[]
+s_g_d7_days_desc	field	Num	{}	[]
+s_g_d7_days_desc	field	Amount	{}	[]
+s_g_d7_days_desc	field	Days (Date)	{"axis":"axisRow","sortType":"descending"}	[('9/8/2024 - 9/14/2024', {}), ('9/3/2023 - 9/9/2023', {}), ('9/29/2024 - 10/5/2024', {}), ('9/24/2023 - 9/30/2023', {}), ('9/22/2024 - 9/28/2024', {}), ('9/17/2023 - 9/23/2023', {}), ('9/15/2024 - 9/21/2024', {}), ('9/10/2023 - 9/16/2023', {}), ('9/1/2024 - 9/7/2024', {}), ('8/6/2023 - 8/12/2023', {}), ('8/4/2024 - 8/10/2024', {}), ('8/27/2023 - 9/2/2023', {}), ('8/25/2024 - 8/31/2024', {}), ('8/20/2023 - 8/26/2023', {}), ('8/18/2024 - 8/24/2024', {}), ('8/13/2023 - 8/19/2023', {}), ('8/11/2024 - 8/17/2024', {}), ('7/9/2023 - 7/15/2023', {}), ('7/7/2024 - 7/13/2024', {}), ('7/30/2023 - 8/5/2023', {}), ('7/28/2024 - 8/3/2024', {}), ('7/23/2023 - 7/29/2023', {}), ('7/21/2024 - 7/27/2024', {}), ('7/2/2023 - 7/8/2023', {}), ('7/16/2023 - 7/22/2023', {}), ('7/14/2024 - 7/20/2024', {}), ('6/9/2024 - 6/15/2024', {}), ('6/4/2023 - 6/10/2023', {}), ('6/30/2024 - 7/6/2024', {}), ('6/25/2023 - 7/1/2023', {}), ('6/23/2024 - 6/29/2024', {}), ('6/2/2024 - 6/8/2024', {}), ('6/18/2023 - 6/24/2023', {}), ('6/16/2024 - 6/22/2024', {}), ('6/11/2023 - 6/17/2023', {}), ('5/7/2023 - 5/13/2023', {}), ('5/5/2024 - 5/11/2024', {}), ('5/28/2023 - 6/3/2023', {}), ('5/26/2024 - 6/1/2024', {}), ('5/21/2023 - 5/27/2023', {}), ('5/19/2024 - 5/25/2024', {}), ('5/14/2023 - 5/20/2023', {}), ('5/12/2024 - 5/18/2024', {}), ('4/9/2023 - 4/15/2023', {}), ('4/7/2024 - 4/13/2024', {}), ('4/30/2023 - 5/6/2023', {}), ('4/28/2024 - 5/4/2024', {}), ('4/23/2023 - 4/29/2023', {}), ('4/21/2024 - 4/27/2024', {}), ('4/2/2023 - 4/8/2023', {}), ('4/16/2023 - 4/22/2023', {}), ('4/14/2024 - 4/20/2024', {}), ('3/5/2023 - 3/11/2023', {}), ('3/31/2024 - 4/6/2024', {}), ('3/3/2024 - 3/9/2024', {}), ('3/26/2023 - 4/1/2023', {}), ('3/24/2024 - 3/30/2024', {}), ('3/19/2023 - 3/25/2023', {}), ('3/17/2024 - 3/23/2024', {}), ('3/12/2023 - 3/18/2023', {}), ('3/10/2024 - 3/16/2024', {}), ('2/9/2025 - 2/15/2025', {}), ('2/5/2023 - 2/11/2023', {}), ('2/4/2024 - 2/10/2024', {}), ('2/26/2023 - 3/4/2023', {}), ('2/25/2024 - 3/2/2024', {}), ('2/2/2025 - 2/8/2025', {}), ('2/19/2023 - 2/25/2023', {}), ('2/18/2024 - 2/24/2024', {}), ('2/12/2023 - 2/18/2023', {}), ('2/11/2024 - 2/17/2024', {}), ('12/8/2024 - 12/14/2024', {}), ('12/31/2023 - 1/6/2024', {}), ('12/3/2023 - 12/9/2023', {}), ('12/29/2024 - 1/4/2025', {}), ('12/24/2023 - 12/30/2023', {}), ('12/22/2024 - 12/28/2024', {}), ('12/17/2023 - 12/23/2023', {}), ('12/15/2024 - 12/21/2024', {}), ('12/10/2023 - 12/16/2023', {}), ('12/1/2024 - 12/7/2024', {}), ('11/5/2023 - 11/11/2023', {}), ('11/3/2024 - 11/9/2024', {}), ('11/26/2023 - 12/2/2023', {}), ('11/24/2024 - 11/30/2024', {}), ('11/19/2023 - 11/25/2023', {}), ('11/17/2024 - 11/23/2024', {}), ('11/12/2023 - 11/18/2023', {}), ('11/10/2024 - 11/16/2024', {}), ('10/8/2023 - 10/14/2023', {}), ('10/6/2024 - 10/12/2024', {}), ('10/29/2023 - 11/4/2023', {}), ('10/27/2024 - 11/2/2024', {}), ('10/22/2023 - 10/28/2023', {}), ('10/20/2024 - 10/26/2024', {}), ('10/15/2023 - 10/21/2023', {}), ('10/13/2024 - 10/19/2024', {}), ('10/1/2023 - 10/7/2023', {}), ('1/8/2023 - 1/14/2023', {}), ('1/7/2024 - 1/13/2024', {}), ('1/5/2025 - 1/11/2025', {}), ('1/29/2023 - 2/4/2023', {}), ('1/28/2024 - 2/3/2024', {}), ('1/26/2025 - 2/1/2025', {}), ('1/22/2023 - 1/28/2023', {}), ('1/21/2024 - 1/27/2024', {}), ('1/19/2025 - 1/25/2025', {}), ('1/15/2023 - 1/21/2023', {}), ('1/14/2024 - 1/20/2024', {}), ('1/12/2025 - 1/18/2025', {}), ('1/1/2023 - 1/7/2023', {}), ('>2/15/2025', {}), ('<1/1/2023', {}), (None, {'t': 'default'})]
+s_g_d7_days_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_d7_days_desc	rowItems	0	{}	[2]
+s_g_d7_days_desc	rowItems	1	{}	[28]
+s_g_d7_days_desc	rowItems	2	{}	[55]
+s_g_d7_days_desc	rowItems	3	{}	[61]
+s_g_d7_days_desc	rowItems	4	{}	[64]
+s_g_d7_days_desc	rowItems	5	{}	[65]
+s_g_d7_days_desc	rowItems	6	{}	[72]
+s_g_d7_days_desc	rowItems	7	{}	[74]
+s_g_d7_days_desc	rowItems	8	{}	[85]
+s_g_d7_days_desc	rowItems	9	{}	[86]
+s_g_d7_days_desc	rowItems	10	{}	[98]
+s_g_d7_days_desc	rowItems	11	{}	[100]
+s_g_d7_days_desc	rowItems	12	{}	[109]
+s_g_d7_days_desc	rowItems	13	{}	[110]
+s_g_d7_days_desc	rowItems	14	{"t":"grand"}	[0]
+s_g_d7_days_desc	colItems	0	{}	[]
+s_g_d7_days_desc	filters			''
+s_g_d7_days_desc	again			'same'
+s_g_d_day_asc	cell	A3	s	'Row Labels'
+s_g_d_day_asc	cell	B3	s	'Sum of Amount'
+s_g_d_day_asc	cell	A4	s	'14-Feb'
+s_g_d_day_asc	cell	B4	n	12582912.0
+s_g_d_day_asc	cell	A5	s	'14-Jan'
+s_g_d_day_asc	cell	B5	n	2097152.0
+s_g_d_day_asc	cell	A6	s	'1-Apr'
+s_g_d_day_asc	cell	B6	n	32.0
+s_g_d_day_asc	cell	A7	s	'1-Jan'
+s_g_d_day_asc	cell	B7	n	262401.0
+s_g_d_day_asc	cell	A8	s	'1-Jul'
+s_g_d_day_asc	cell	B8	n	4096.0
+s_g_d_day_asc	cell	A9	s	'1-Mar'
+s_g_d_day_asc	cell	B9	n	1024.0
+s_g_d_day_asc	cell	A10	s	'1-Oct'
+s_g_d_day_asc	cell	B10	n	32768.0
+s_g_d_day_asc	cell	A11	s	'20-Nov'
+s_g_d_day_asc	cell	B11	n	65600.0
+s_g_d_day_asc	cell	A12	s	'28-Feb'
+s_g_d_day_asc	cell	B12	n	8.0
+s_g_d_day_asc	cell	A13	s	'29-Feb'
+s_g_d_day_asc	cell	B13	n	512.0
+s_g_d_day_asc	cell	A14	s	'30-Jun'
+s_g_d_day_asc	cell	B14	n	2048.0
+s_g_d_day_asc	cell	A15	s	'30-Sep'
+s_g_d_day_asc	cell	B15	n	24576.0
+s_g_d_day_asc	cell	A16	s	'31-Dec'
+s_g_d_day_asc	cell	B16	n	131200.0
+s_g_d_day_asc	cell	A17	s	'31-Mar'
+s_g_d_day_asc	cell	B17	n	16.0
+s_g_d_day_asc	cell	A18	s	'7-Jan'
+s_g_d_day_asc	cell	B18	n	524290.0
+s_g_d_day_asc	cell	A19	s	'8-Jan'
+s_g_d_day_asc	cell	B19	n	1048580.0
+s_g_d_day_asc	cell	A20	s	'Grand Total'
+s_g_d_day_asc	cell	B20	n	16777215.0
+s_g_d_day_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_d_day_asc	field	Short	{}	[]
+s_g_d_day_asc	field	Num	{}	[]
+s_g_d_day_asc	field	Amount	{}	[]
+s_g_d_day_asc	field	Days (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<1/1/2023', {}), ('>2/15/2025', {}), ('10-Apr', {}), ('10-Aug', {}), ('10-Dec', {}), ('10-Feb', {}), ('10-Jan', {}), ('10-Jul', {}), ('10-Jun', {}), ('10-Mar', {}), ('10-May', {}), ('10-Nov', {}), ('10-Oct', {}), ('10-Sep', {}), ('11-Apr', {}), ('11-Aug', {}), ('11-Dec', {}), ('11-Feb', {}), ('11-Jan', {}), ('11-Jul', {}), ('11-Jun', {}), ('11-Mar', {}), ('11-May', {}), ('11-Nov', {}), ('11-Oct', {}), ('11-Sep', {}), ('12-Apr', {}), ('12-Aug', {}), ('12-Dec', {}), ('12-Feb', {}), ('12-Jan', {}), ('12-Jul', {}), ('12-Jun', {}), ('12-Mar', {}), ('12-May', {}), ('12-Nov', {}), ('12-Oct', {}), ('12-Sep', {}), ('13-Apr', {}), ('13-Aug', {}), ('13-Dec', {}), ('13-Feb', {}), ('13-Jan', {}), ('13-Jul', {}), ('13-Jun', {}), ('13-Mar', {}), ('13-May', {}), ('13-Nov', {}), ('13-Oct', {}), ('13-Sep', {}), ('14-Apr', {}), ('14-Aug', {}), ('14-Dec', {}), ('14-Feb', {}), ('14-Jan', {}), ('14-Jul', {}), ('14-Jun', {}), ('14-Mar', {}), ('14-May', {}), ('14-Nov', {}), ('14-Oct', {}), ('14-Sep', {}), ('15-Apr', {}), ('15-Aug', {}), ('15-Dec', {}), ('15-Feb', {}), ('15-Jan', {}), ('15-Jul', {}), ('15-Jun', {}), ('15-Mar', {}), ('15-May', {}), ('15-Nov', {}), ('15-Oct', {}), ('15-Sep', {}), ('16-Apr', {}), ('16-Aug', {}), ('16-Dec', {}), ('16-Feb', {}), ('16-Jan', {}), ('16-Jul', {}), ('16-Jun', {}), ('16-Mar', {}), ('16-May', {}), ('16-Nov', {}), ('16-Oct', {}), ('16-Sep', {}), ('17-Apr', {}), ('17-Aug', {}), ('17-Dec', {}), ('17-Feb', {}), ('17-Jan', {}), ('17-Jul', {}), ('17-Jun', {}), ('17-Mar', {}), ('17-May', {}), ('17-Nov', {}), ('17-Oct', {}), ('17-Sep', {}), ('18-Apr', {}), ('18-Aug', {}), ('18-Dec', {}), ('18-Feb', {}), ('18-Jan', {}), ('18-Jul', {}), ('18-Jun', {}), ('18-Mar', {}), ('18-May', {}), ('18-Nov', {}), ('18-Oct', {}), ('18-Sep', {}), ('19-Apr', {}), ('19-Aug', {}), ('19-Dec', {}), ('19-Feb', {}), ('19-Jan', {}), ('19-Jul', {}), ('19-Jun', {}), ('19-Mar', {}), ('19-May', {}), ('19-Nov', {}), ('19-Oct', {}), ('19-Sep', {}), ('1-Apr', {}), ('1-Aug', {}), ('1-Dec', {}), ('1-Feb', {}), ('1-Jan', {}), ('1-Jul', {}), ('1-Jun', {}), ('1-Mar', {}), ('1-May', {}), ('1-Nov', {}), ('1-Oct', {}), ('1-Sep', {}), ('20-Apr', {}), ('20-Aug', {}), ('20-Dec', {}), ('20-Feb', {}), ('20-Jan', {}), ('20-Jul', {}), ('20-Jun', {}), ('20-Mar', {}), ('20-May', {}), ('20-Nov', {}), ('20-Oct', {}), ('20-Sep', {}), ('21-Apr', {}), ('21-Aug', {}), ('21-Dec', {}), ('21-Feb', {}), ('21-Jan', {}), ('21-Jul', {}), ('21-Jun', {}), ('21-Mar', {}), ('21-May', {}), ('21-Nov', {}), ('21-Oct', {}), ('21-Sep', {}), ('22-Apr', {}), ('22-Aug', {}), ('22-Dec', {}), ('22-Feb', {}), ('22-Jan', {}), ('22-Jul', {}), ('22-Jun', {}), ('22-Mar', {}), ('22-May', {}), ('22-Nov', {}), ('22-Oct', {}), ('22-Sep', {}), ('23-Apr', {}), ('23-Aug', {}), ('23-Dec', {}), ('23-Feb', {}), ('23-Jan', {}), ('23-Jul', {}), ('23-Jun', {}), ('23-Mar', {}), ('23-May', {}), ('23-Nov', {}), ('23-Oct', {}), ('23-Sep', {}), ('24-Apr', {}), ('24-Aug', {}), ('24-Dec', {}), ('24-Feb', {}), ('24-Jan', {}), ('24-Jul', {}), ('24-Jun', {}), ('24-Mar', {}), ('24-May', {}), ('24-Nov', {}), ('24-Oct', {}), ('24-Sep', {}), ('25-Apr', {}), ('25-Aug', {}), ('25-Dec', {}), ('25-Feb', {}), ('25-Jan', {}), ('25-Jul', {}), ('25-Jun', {}), ('25-Mar', {}), ('25-May', {}), ('25-Nov', {}), ('25-Oct', {}), ('25-Sep', {}), ('26-Apr', {}), ('26-Aug', {}), ('26-Dec', {}), ('26-Feb', {}), ('26-Jan', {}), ('26-Jul', {}), ('26-Jun', {}), ('26-Mar', {}), ('26-May', {}), ('26-Nov', {}), ('26-Oct', {}), ('26-Sep', {}), ('27-Apr', {}), ('27-Aug', {}), ('27-Dec', {}), ('27-Feb', {}), ('27-Jan', {}), ('27-Jul', {}), ('27-Jun', {}), ('27-Mar', {}), ('27-May', {}), ('27-Nov', {}), ('27-Oct', {}), ('27-Sep', {}), ('28-Apr', {}), ('28-Aug', {}), ('28-Dec', {}), ('28-Feb', {}), ('28-Jan', {}), ('28-Jul', {}), ('28-Jun', {}), ('28-Mar', {}), ('28-May', {}), ('28-Nov', {}), ('28-Oct', {}), ('28-Sep', {}), ('29-Apr', {}), ('29-Aug', {}), ('29-Dec', {}), ('29-Feb', {}), ('29-Jan', {}), ('29-Jul', {}), ('29-Jun', {}), ('29-Mar', {}), ('29-May', {}), ('29-Nov', {}), ('29-Oct', {}), ('29-Sep', {}), ('2-Apr', {}), ('2-Aug', {}), ('2-Dec', {}), ('2-Feb', {}), ('2-Jan', {}), ('2-Jul', {}), ('2-Jun', {}), ('2-Mar', {}), ('2-May', {}), ('2-Nov', {}), ('2-Oct', {}), ('2-Sep', {}), ('30-Apr', {}), ('30-Aug', {}), ('30-Dec', {}), ('30-Jan', {}), ('30-Jul', {}), ('30-Jun', {}), ('30-Mar', {}), ('30-May', {}), ('30-Nov', {}), ('30-Oct', {}), ('30-Sep', {}), ('31-Aug', {}), ('31-Dec', {}), ('31-Jan', {}), ('31-Jul', {}), ('31-Mar', {}), ('31-May', {}), ('31-Oct', {}), ('3-Apr', {}), ('3-Aug', {}), ('3-Dec', {}), ('3-Feb', {}), ('3-Jan', {}), ('3-Jul', {}), ('3-Jun', {}), ('3-Mar', {}), ('3-May', {}), ('3-Nov', {}), ('3-Oct', {}), ('3-Sep', {}), ('4-Apr', {}), ('4-Aug', {}), ('4-Dec', {}), ('4-Feb', {}), ('4-Jan', {}), ('4-Jul', {}), ('4-Jun', {}), ('4-Mar', {}), ('4-May', {}), ('4-Nov', {}), ('4-Oct', {}), ('4-Sep', {}), ('5-Apr', {}), ('5-Aug', {}), ('5-Dec', {}), ('5-Feb', {}), ('5-Jan', {}), ('5-Jul', {}), ('5-Jun', {}), ('5-Mar', {}), ('5-May', {}), ('5-Nov', {}), ('5-Oct', {}), ('5-Sep', {}), ('6-Apr', {}), ('6-Aug', {}), ('6-Dec', {}), ('6-Feb', {}), ('6-Jan', {}), ('6-Jul', {}), ('6-Jun', {}), ('6-Mar', {}), ('6-May', {}), ('6-Nov', {}), ('6-Oct', {}), ('6-Sep', {}), ('7-Apr', {}), ('7-Aug', {}), ('7-Dec', {}), ('7-Feb', {}), ('7-Jan', {}), ('7-Jul', {}), ('7-Jun', {}), ('7-Mar', {}), ('7-May', {}), ('7-Nov', {}), ('7-Oct', {}), ('7-Sep', {}), ('8-Apr', {}), ('8-Aug', {}), ('8-Dec', {}), ('8-Feb', {}), ('8-Jan', {}), ('8-Jul', {}), ('8-Jun', {}), ('8-Mar', {}), ('8-May', {}), ('8-Nov', {}), ('8-Oct', {}), ('8-Sep', {}), ('9-Apr', {}), ('9-Aug', {}), ('9-Dec', {}), ('9-Feb', {}), ('9-Jan', {}), ('9-Jul', {}), ('9-Jun', {}), ('9-Mar', {}), ('9-May', {}), ('9-Nov', {}), ('9-Oct', {}), ('9-Sep', {}), (None, {'t': 'default'})]
+s_g_d_day_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_d_day_asc	rowItems	0	{}	[53]
+s_g_d_day_asc	rowItems	1	{}	[54]
+s_g_d_day_asc	rowItems	2	{}	[122]
+s_g_d_day_asc	rowItems	3	{}	[126]
+s_g_d_day_asc	rowItems	4	{}	[127]
+s_g_d_day_asc	rowItems	5	{}	[129]
+s_g_d_day_asc	rowItems	6	{}	[132]
+s_g_d_day_asc	rowItems	7	{}	[143]
+s_g_d_day_asc	rowItems	8	{}	[233]
+s_g_d_day_asc	rowItems	9	{}	[245]
+s_g_d_day_asc	rowItems	10	{}	[271]
+s_g_d_day_asc	rowItems	11	{}	[276]
+s_g_d_day_asc	rowItems	12	{}	[278]
+s_g_d_day_asc	rowItems	13	{}	[281]
+s_g_d_day_asc	rowItems	14	{}	[336]
+s_g_d_day_asc	rowItems	15	{}	[348]
+s_g_d_day_asc	rowItems	16	{"t":"grand"}	[0]
+s_g_d_day_asc	colItems	0	{}	[]
+s_g_d_day_asc	filters			''
+s_g_d_day_asc	again			'same'
+s_g_d_day_desc	cell	A3	s	'Row Labels'
+s_g_d_day_desc	cell	B3	s	'Sum of Amount'
+s_g_d_day_desc	cell	A4	s	'8-Jan'
+s_g_d_day_desc	cell	B4	n	1048580.0
+s_g_d_day_desc	cell	A5	s	'7-Jan'
+s_g_d_day_desc	cell	B5	n	524290.0
+s_g_d_day_desc	cell	A6	s	'31-Mar'
+s_g_d_day_desc	cell	B6	n	16.0
+s_g_d_day_desc	cell	A7	s	'31-Dec'
+s_g_d_day_desc	cell	B7	n	131200.0
+s_g_d_day_desc	cell	A8	s	'30-Sep'
+s_g_d_day_desc	cell	B8	n	24576.0
+s_g_d_day_desc	cell	A9	s	'30-Jun'
+s_g_d_day_desc	cell	B9	n	2048.0
+s_g_d_day_desc	cell	A10	s	'29-Feb'
+s_g_d_day_desc	cell	B10	n	512.0
+s_g_d_day_desc	cell	A11	s	'28-Feb'
+s_g_d_day_desc	cell	B11	n	8.0
+s_g_d_day_desc	cell	A12	s	'20-Nov'
+s_g_d_day_desc	cell	B12	n	65600.0
+s_g_d_day_desc	cell	A13	s	'1-Oct'
+s_g_d_day_desc	cell	B13	n	32768.0
+s_g_d_day_desc	cell	A14	s	'1-Mar'
+s_g_d_day_desc	cell	B14	n	1024.0
+s_g_d_day_desc	cell	A15	s	'1-Jul'
+s_g_d_day_desc	cell	B15	n	4096.0
+s_g_d_day_desc	cell	A16	s	'1-Jan'
+s_g_d_day_desc	cell	B16	n	262401.0
+s_g_d_day_desc	cell	A17	s	'1-Apr'
+s_g_d_day_desc	cell	B17	n	32.0
+s_g_d_day_desc	cell	A18	s	'14-Jan'
+s_g_d_day_desc	cell	B18	n	2097152.0
+s_g_d_day_desc	cell	A19	s	'14-Feb'
+s_g_d_day_desc	cell	B19	n	12582912.0
+s_g_d_day_desc	cell	A20	s	'Grand Total'
+s_g_d_day_desc	cell	B20	n	16777215.0
+s_g_d_day_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_d_day_desc	field	Short	{}	[]
+s_g_d_day_desc	field	Num	{}	[]
+s_g_d_day_desc	field	Amount	{}	[]
+s_g_d_day_desc	field	Days (Date)	{"axis":"axisRow","sortType":"descending"}	[('9-Sep', {}), ('9-Oct', {}), ('9-Nov', {}), ('9-May', {}), ('9-Mar', {}), ('9-Jun', {}), ('9-Jul', {}), ('9-Jan', {}), ('9-Feb', {}), ('9-Dec', {}), ('9-Aug', {}), ('9-Apr', {}), ('8-Sep', {}), ('8-Oct', {}), ('8-Nov', {}), ('8-May', {}), ('8-Mar', {}), ('8-Jun', {}), ('8-Jul', {}), ('8-Jan', {}), ('8-Feb', {}), ('8-Dec', {}), ('8-Aug', {}), ('8-Apr', {}), ('7-Sep', {}), ('7-Oct', {}), ('7-Nov', {}), ('7-May', {}), ('7-Mar', {}), ('7-Jun', {}), ('7-Jul', {}), ('7-Jan', {}), ('7-Feb', {}), ('7-Dec', {}), ('7-Aug', {}), ('7-Apr', {}), ('6-Sep', {}), ('6-Oct', {}), ('6-Nov', {}), ('6-May', {}), ('6-Mar', {}), ('6-Jun', {}), ('6-Jul', {}), ('6-Jan', {}), ('6-Feb', {}), ('6-Dec', {}), ('6-Aug', {}), ('6-Apr', {}), ('5-Sep', {}), ('5-Oct', {}), ('5-Nov', {}), ('5-May', {}), ('5-Mar', {}), ('5-Jun', {}), ('5-Jul', {}), ('5-Jan', {}), ('5-Feb', {}), ('5-Dec', {}), ('5-Aug', {}), ('5-Apr', {}), ('4-Sep', {}), ('4-Oct', {}), ('4-Nov', {}), ('4-May', {}), ('4-Mar', {}), ('4-Jun', {}), ('4-Jul', {}), ('4-Jan', {}), ('4-Feb', {}), ('4-Dec', {}), ('4-Aug', {}), ('4-Apr', {}), ('3-Sep', {}), ('3-Oct', {}), ('3-Nov', {}), ('3-May', {}), ('3-Mar', {}), ('3-Jun', {}), ('3-Jul', {}), ('3-Jan', {}), ('3-Feb', {}), ('3-Dec', {}), ('3-Aug', {}), ('3-Apr', {}), ('31-Oct', {}), ('31-May', {}), ('31-Mar', {}), ('31-Jul', {}), ('31-Jan', {}), ('31-Dec', {}), ('31-Aug', {}), ('30-Sep', {}), ('30-Oct', {}), ('30-Nov', {}), ('30-May', {}), ('30-Mar', {}), ('30-Jun', {}), ('30-Jul', {}), ('30-Jan', {}), ('30-Dec', {}), ('30-Aug', {}), ('30-Apr', {}), ('2-Sep', {}), ('2-Oct', {}), ('2-Nov', {}), ('2-May', {}), ('2-Mar', {}), ('2-Jun', {}), ('2-Jul', {}), ('2-Jan', {}), ('2-Feb', {}), ('2-Dec', {}), ('2-Aug', {}), ('2-Apr', {}), ('29-Sep', {}), ('29-Oct', {}), ('29-Nov', {}), ('29-May', {}), ('29-Mar', {}), ('29-Jun', {}), ('29-Jul', {}), ('29-Jan', {}), ('29-Feb', {}), ('29-Dec', {}), ('29-Aug', {}), ('29-Apr', {}), ('28-Sep', {}), ('28-Oct', {}), ('28-Nov', {}), ('28-May', {}), ('28-Mar', {}), ('28-Jun', {}), ('28-Jul', {}), ('28-Jan', {}), ('28-Feb', {}), ('28-Dec', {}), ('28-Aug', {}), ('28-Apr', {}), ('27-Sep', {}), ('27-Oct', {}), ('27-Nov', {}), ('27-May', {}), ('27-Mar', {}), ('27-Jun', {}), ('27-Jul', {}), ('27-Jan', {}), ('27-Feb', {}), ('27-Dec', {}), ('27-Aug', {}), ('27-Apr', {}), ('26-Sep', {}), ('26-Oct', {}), ('26-Nov', {}), ('26-May', {}), ('26-Mar', {}), ('26-Jun', {}), ('26-Jul', {}), ('26-Jan', {}), ('26-Feb', {}), ('26-Dec', {}), ('26-Aug', {}), ('26-Apr', {}), ('25-Sep', {}), ('25-Oct', {}), ('25-Nov', {}), ('25-May', {}), ('25-Mar', {}), ('25-Jun', {}), ('25-Jul', {}), ('25-Jan', {}), ('25-Feb', {}), ('25-Dec', {}), ('25-Aug', {}), ('25-Apr', {}), ('24-Sep', {}), ('24-Oct', {}), ('24-Nov', {}), ('24-May', {}), ('24-Mar', {}), ('24-Jun', {}), ('24-Jul', {}), ('24-Jan', {}), ('24-Feb', {}), ('24-Dec', {}), ('24-Aug', {}), ('24-Apr', {}), ('23-Sep', {}), ('23-Oct', {}), ('23-Nov', {}), ('23-May', {}), ('23-Mar', {}), ('23-Jun', {}), ('23-Jul', {}), ('23-Jan', {}), ('23-Feb', {}), ('23-Dec', {}), ('23-Aug', {}), ('23-Apr', {}), ('22-Sep', {}), ('22-Oct', {}), ('22-Nov', {}), ('22-May', {}), ('22-Mar', {}), ('22-Jun', {}), ('22-Jul', {}), ('22-Jan', {}), ('22-Feb', {}), ('22-Dec', {}), ('22-Aug', {}), ('22-Apr', {}), ('21-Sep', {}), ('21-Oct', {}), ('21-Nov', {}), ('21-May', {}), ('21-Mar', {}), ('21-Jun', {}), ('21-Jul', {}), ('21-Jan', {}), ('21-Feb', {}), ('21-Dec', {}), ('21-Aug', {}), ('21-Apr', {}), ('20-Sep', {}), ('20-Oct', {}), ('20-Nov', {}), ('20-May', {}), ('20-Mar', {}), ('20-Jun', {}), ('20-Jul', {}), ('20-Jan', {}), ('20-Feb', {}), ('20-Dec', {}), ('20-Aug', {}), ('20-Apr', {}), ('1-Sep', {}), ('1-Oct', {}), ('1-Nov', {}), ('1-May', {}), ('1-Mar', {}), ('1-Jun', {}), ('1-Jul', {}), ('1-Jan', {}), ('1-Feb', {}), ('1-Dec', {}), ('1-Aug', {}), ('1-Apr', {}), ('19-Sep', {}), ('19-Oct', {}), ('19-Nov', {}), ('19-May', {}), ('19-Mar', {}), ('19-Jun', {}), ('19-Jul', {}), ('19-Jan', {}), ('19-Feb', {}), ('19-Dec', {}), ('19-Aug', {}), ('19-Apr', {}), ('18-Sep', {}), ('18-Oct', {}), ('18-Nov', {}), ('18-May', {}), ('18-Mar', {}), ('18-Jun', {}), ('18-Jul', {}), ('18-Jan', {}), ('18-Feb', {}), ('18-Dec', {}), ('18-Aug', {}), ('18-Apr', {}), ('17-Sep', {}), ('17-Oct', {}), ('17-Nov', {}), ('17-May', {}), ('17-Mar', {}), ('17-Jun', {}), ('17-Jul', {}), ('17-Jan', {}), ('17-Feb', {}), ('17-Dec', {}), ('17-Aug', {}), ('17-Apr', {}), ('16-Sep', {}), ('16-Oct', {}), ('16-Nov', {}), ('16-May', {}), ('16-Mar', {}), ('16-Jun', {}), ('16-Jul', {}), ('16-Jan', {}), ('16-Feb', {}), ('16-Dec', {}), ('16-Aug', {}), ('16-Apr', {}), ('15-Sep', {}), ('15-Oct', {}), ('15-Nov', {}), ('15-May', {}), ('15-Mar', {}), ('15-Jun', {}), ('15-Jul', {}), ('15-Jan', {}), ('15-Feb', {}), ('15-Dec', {}), ('15-Aug', {}), ('15-Apr', {}), ('14-Sep', {}), ('14-Oct', {}), ('14-Nov', {}), ('14-May', {}), ('14-Mar', {}), ('14-Jun', {}), ('14-Jul', {}), ('14-Jan', {}), ('14-Feb', {}), ('14-Dec', {}), ('14-Aug', {}), ('14-Apr', {}), ('13-Sep', {}), ('13-Oct', {}), ('13-Nov', {}), ('13-May', {}), ('13-Mar', {}), ('13-Jun', {}), ('13-Jul', {}), ('13-Jan', {}), ('13-Feb', {}), ('13-Dec', {}), ('13-Aug', {}), ('13-Apr', {}), ('12-Sep', {}), ('12-Oct', {}), ('12-Nov', {}), ('12-May', {}), ('12-Mar', {}), ('12-Jun', {}), ('12-Jul', {}), ('12-Jan', {}), ('12-Feb', {}), ('12-Dec', {}), ('12-Aug', {}), ('12-Apr', {}), ('11-Sep', {}), ('11-Oct', {}), ('11-Nov', {}), ('11-May', {}), ('11-Mar', {}), ('11-Jun', {}), ('11-Jul', {}), ('11-Jan', {}), ('11-Feb', {}), ('11-Dec', {}), ('11-Aug', {}), ('11-Apr', {}), ('10-Sep', {}), ('10-Oct', {}), ('10-Nov', {}), ('10-May', {}), ('10-Mar', {}), ('10-Jun', {}), ('10-Jul', {}), ('10-Jan', {}), ('10-Feb', {}), ('10-Dec', {}), ('10-Aug', {}), ('10-Apr', {}), ('>2/15/2025', {}), ('<1/1/2023', {}), (None, {'t': 'default'})]
+s_g_d_day_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_d_day_desc	rowItems	0	{}	[19]
+s_g_d_day_desc	rowItems	1	{}	[31]
+s_g_d_day_desc	rowItems	2	{}	[86]
+s_g_d_day_desc	rowItems	3	{}	[89]
+s_g_d_day_desc	rowItems	4	{}	[91]
+s_g_d_day_desc	rowItems	5	{}	[96]
+s_g_d_day_desc	rowItems	6	{}	[122]
+s_g_d_day_desc	rowItems	7	{}	[134]
+s_g_d_day_desc	rowItems	8	{}	[224]
+s_g_d_day_desc	rowItems	9	{}	[235]
+s_g_d_day_desc	rowItems	10	{}	[238]
+s_g_d_day_desc	rowItems	11	{}	[240]
+s_g_d_day_desc	rowItems	12	{}	[241]
+s_g_d_day_desc	rowItems	13	{}	[245]
+s_g_d_day_desc	rowItems	14	{}	[313]
+s_g_d_day_desc	rowItems	15	{}	[314]
+s_g_d_day_desc	rowItems	16	{"t":"grand"}	[0]
+s_g_d_day_desc	colItems	0	{}	[]
+s_g_d_day_desc	filters			''
+s_g_d_day_desc	again			'same'
+s_g_y_year_asc	cell	A3	s	'Row Labels'
+s_g_y_year_asc	cell	B3	s	'Sum of Amount'
+s_g_y_year_asc	cell	A4	s	'2023'
+s_g_y_year_asc	cell	B4	n	255.0
+s_g_y_year_asc	cell	A5	s	'2024'
+s_g_y_year_asc	cell	B5	n	261888.0
+s_g_y_year_asc	cell	A6	s	'2025'
+s_g_y_year_asc	cell	B6	n	16515072.0
+s_g_y_year_asc	cell	A7	s	'Grand Total'
+s_g_y_year_asc	cell	B7	n	16777215.0
+s_g_y_year_asc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_y_year_asc	field	Short	{}	[]
+s_g_y_year_asc	field	Num	{}	[]
+s_g_y_year_asc	field	Amount	{}	[]
+s_g_y_year_asc	field	Years (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<1/1/2023', {}), ('>2/15/2025', {}), ('2023', {}), ('2024', {}), ('2025', {}), (None, {'t': 'default'})]
+s_g_y_year_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_y_year_asc	rowItems	0	{}	[2]
+s_g_y_year_asc	rowItems	1	{}	[3]
+s_g_y_year_asc	rowItems	2	{}	[4]
+s_g_y_year_asc	rowItems	3	{"t":"grand"}	[0]
+s_g_y_year_asc	colItems	0	{}	[]
+s_g_y_year_asc	filters			''
+s_g_y_year_asc	again			'same'
+s_g_y_year_desc	cell	A3	s	'Row Labels'
+s_g_y_year_desc	cell	B3	s	'Sum of Amount'
+s_g_y_year_desc	cell	A4	s	'2025'
+s_g_y_year_desc	cell	B4	n	16515072.0
+s_g_y_year_desc	cell	A5	s	'2024'
+s_g_y_year_desc	cell	B5	n	261888.0
+s_g_y_year_desc	cell	A6	s	'2023'
+s_g_y_year_desc	cell	B6	n	255.0
+s_g_y_year_desc	cell	A7	s	'Grand Total'
+s_g_y_year_desc	cell	B7	n	16777215.0
+s_g_y_year_desc	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_g_y_year_desc	field	Short	{}	[]
+s_g_y_year_desc	field	Num	{}	[]
+s_g_y_year_desc	field	Amount	{}	[]
+s_g_y_year_desc	field	Years (Date)	{"axis":"axisRow","sortType":"descending"}	[('2025', {}), ('2024', {}), ('2023', {}), ('>2/15/2025', {}), ('<1/1/2023', {}), (None, {'t': 'default'})]
+s_g_y_year_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_g_y_year_desc	rowItems	0	{}	[0]
+s_g_y_year_desc	rowItems	1	{}	[1]
+s_g_y_year_desc	rowItems	2	{}	[2]
+s_g_y_year_desc	rowItems	3	{"t":"grand"}	[0]
+s_g_y_year_desc	colItems	0	{}	[]
+s_g_y_year_desc	filters			''
+s_g_y_year_desc	again			'same'
+s_n10_num_asc	cell	A3	s	'Row Labels'
+s_n10_num_asc	cell	B3	s	'Sum of Amount'
+s_n10_num_asc	cell	A4	s	'-1-9'
+s_n10_num_asc	cell	B4	n	1048579.0
+s_n10_num_asc	cell	A5	s	'19-29'
+s_n10_num_asc	cell	B5	n	34828.0
+s_n10_num_asc	cell	A6	s	'29-39'
+s_n10_num_asc	cell	B6	n	2166784.0
+s_n10_num_asc	cell	A7	s	'39-49'
+s_n10_num_asc	cell	B7	n	139264.0
+s_n10_num_asc	cell	A8	s	'49-59'
+s_n10_num_asc	cell	B8	n	524336.0
+s_n10_num_asc	cell	A9	s	'59-69'
+s_n10_num_asc	cell	B9	n	4194496.0
+s_n10_num_asc	cell	A10	s	'69-79'
+s_n10_num_asc	cell	B10	n	262400.0
+s_n10_num_asc	cell	A11	s	'9-19'
+s_n10_num_asc	cell	B11	n	17408.0
+s_n10_num_asc	cell	A12	s	'99-109'
+s_n10_num_asc	cell	B12	n	8389120.0
+s_n10_num_asc	cell	A13	s	'Grand Total'
+s_n10_num_asc	cell	B13	n	16777215.0
+s_n10_num_asc	field	Date	{}	[]
+s_n10_num_asc	field	Short	{}	[]
+s_n10_num_asc	field	Num	{"axis":"axisRow","sortType":"ascending"}	[('<-1', {}), ('>109', {}), ('-1-9', {}), ('19-29', {}), ('29-39', {}), ('39-49', {}), ('49-59', {}), ('59-69', {}), ('69-79', {}), ('79-89', {}), ('89-99', {}), ('9-19', {}), ('99-109', {}), (None, {'t': 'default'})]
+s_n10_num_asc	field	Amount	{}	[]
+s_n10_num_asc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_n10_num_asc	rowItems	0	{}	[2]
+s_n10_num_asc	rowItems	1	{}	[3]
+s_n10_num_asc	rowItems	2	{}	[4]
+s_n10_num_asc	rowItems	3	{}	[5]
+s_n10_num_asc	rowItems	4	{}	[6]
+s_n10_num_asc	rowItems	5	{}	[7]
+s_n10_num_asc	rowItems	6	{}	[8]
+s_n10_num_asc	rowItems	7	{}	[11]
+s_n10_num_asc	rowItems	8	{}	[12]
+s_n10_num_asc	rowItems	9	{"t":"grand"}	[0]
+s_n10_num_asc	colItems	0	{}	[]
+s_n10_num_asc	filters			''
+s_n10_num_asc	again			'same'
+s_n10_num_desc	cell	A3	s	'Row Labels'
+s_n10_num_desc	cell	B3	s	'Sum of Amount'
+s_n10_num_desc	cell	A4	s	'99-109'
+s_n10_num_desc	cell	B4	n	8389120.0
+s_n10_num_desc	cell	A5	s	'9-19'
+s_n10_num_desc	cell	B5	n	17408.0
+s_n10_num_desc	cell	A6	s	'69-79'
+s_n10_num_desc	cell	B6	n	262400.0
+s_n10_num_desc	cell	A7	s	'59-69'
+s_n10_num_desc	cell	B7	n	4194496.0
+s_n10_num_desc	cell	A8	s	'49-59'
+s_n10_num_desc	cell	B8	n	524336.0
+s_n10_num_desc	cell	A9	s	'39-49'
+s_n10_num_desc	cell	B9	n	139264.0
+s_n10_num_desc	cell	A10	s	'29-39'
+s_n10_num_desc	cell	B10	n	2166784.0
+s_n10_num_desc	cell	A11	s	'19-29'
+s_n10_num_desc	cell	B11	n	34828.0
+s_n10_num_desc	cell	A12	s	'-1-9'
+s_n10_num_desc	cell	B12	n	1048579.0
+s_n10_num_desc	cell	A13	s	'Grand Total'
+s_n10_num_desc	cell	B13	n	16777215.0
+s_n10_num_desc	field	Date	{}	[]
+s_n10_num_desc	field	Short	{}	[]
+s_n10_num_desc	field	Num	{"axis":"axisRow","sortType":"descending"}	[('99-109', {}), ('9-19', {}), ('89-99', {}), ('79-89', {}), ('69-79', {}), ('59-69', {}), ('49-59', {}), ('39-49', {}), ('29-39', {}), ('19-29', {}), ('-1-9', {}), ('>109', {}), ('<-1', {}), (None, {'t': 'default'})]
+s_n10_num_desc	field	Amount	{}	[]
+s_n10_num_desc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+s_n10_num_desc	rowItems	0	{}	[0]
+s_n10_num_desc	rowItems	1	{}	[1]
+s_n10_num_desc	rowItems	2	{}	[4]
+s_n10_num_desc	rowItems	3	{}	[5]
+s_n10_num_desc	rowItems	4	{}	[6]
+s_n10_num_desc	rowItems	5	{}	[7]
+s_n10_num_desc	rowItems	6	{}	[8]
+s_n10_num_desc	rowItems	7	{}	[9]
+s_n10_num_desc	rowItems	8	{}	[10]
+s_n10_num_desc	rowItems	9	{"t":"grand"}	[0]
+s_n10_num_desc	colItems	0	{}	[]
+s_n10_num_desc	filters			''
+s_n10_num_desc	again			'same'
+s_auto_months_asc	cell	A3	s	'Row Labels'
+s_auto_months_asc	cell	B3	s	'Sum of Amount'
+s_auto_months_asc	cell	A4	s	'2023'
+s_auto_months_asc	cell	B4	n	1.0
+s_auto_months_asc	cell	A5	s	'2024'
+s_auto_months_asc	cell	B5	n	894.0
+s_auto_months_asc	cell	A6	s	'2025'
+s_auto_months_asc	cell	B6	n	128.0
+s_auto_months_asc	cell	A7	s	'Grand Total'
+s_auto_months_asc	cell	B7	n	1023.0
+s_auto_months_asc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_months_asc	field	Num	{}	[]
+s_auto_months_asc	field	Amount	{}	[]
+s_auto_months_asc	field	Months (Date)	{"axis":"axisRow","sortType":"ascending"}	[('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('<11/20/2023', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_asc	field	Quarters (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_asc	field	Years (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_asc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_months_asc	rowItems	0	{}	[1]
+s_auto_months_asc	rowItems	1	{}	[2]
+s_auto_months_asc	rowItems	2	{}	[3]
+s_auto_months_asc	rowItems	3	{"t":"grand"}	[0]
+s_auto_months_asc	colItems	0	{}	[]
+s_auto_months_asc	filters			''
+s_auto_months_asc	again			'same'
+s_auto_months_desc	cell	A3	s	'Row Labels'
+s_auto_months_desc	cell	B3	s	'Sum of Amount'
+s_auto_months_desc	cell	A4	s	'2023'
+s_auto_months_desc	cell	B4	n	1.0
+s_auto_months_desc	cell	A5	s	'2024'
+s_auto_months_desc	cell	B5	n	894.0
+s_auto_months_desc	cell	A6	s	'2025'
+s_auto_months_desc	cell	B6	n	128.0
+s_auto_months_desc	cell	A7	s	'Grand Total'
+s_auto_months_desc	cell	B7	n	1023.0
+s_auto_months_desc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_months_desc	field	Num	{}	[]
+s_auto_months_desc	field	Amount	{}	[]
+s_auto_months_desc	field	Months (Date)	{"axis":"axisRow","sortType":"descending"}	[('>2/15/2025', {'sd': '0'}), ('<11/20/2023', {'sd': '0'}), ('Dec', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Jun', {'sd': '0'}), ('May', {'sd': '0'}), ('Apr', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Jan', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_desc	field	Quarters (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_desc	field	Years (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_months_desc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_months_desc	rowItems	0	{}	[1]
+s_auto_months_desc	rowItems	1	{}	[2]
+s_auto_months_desc	rowItems	2	{}	[3]
+s_auto_months_desc	rowItems	3	{"t":"grand"}	[0]
+s_auto_months_desc	colItems	0	{}	[]
+s_auto_months_desc	filters			''
+s_auto_months_desc	again			'same'
+s_auto_quarters_asc	cell	A3	s	'Row Labels'
+s_auto_quarters_asc	cell	B3	s	'Sum of Amount'
+s_auto_quarters_asc	cell	A4	s	'2023'
+s_auto_quarters_asc	cell	B4	n	1.0
+s_auto_quarters_asc	cell	A5	s	'2024'
+s_auto_quarters_asc	cell	B5	n	894.0
+s_auto_quarters_asc	cell	A6	s	'2025'
+s_auto_quarters_asc	cell	B6	n	128.0
+s_auto_quarters_asc	cell	A7	s	'Grand Total'
+s_auto_quarters_asc	cell	B7	n	1023.0
+s_auto_quarters_asc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_quarters_asc	field	Num	{}	[]
+s_auto_quarters_asc	field	Amount	{}	[]
+s_auto_quarters_asc	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_asc	field	Quarters (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<11/20/2023', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_asc	field	Years (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_asc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_quarters_asc	rowItems	0	{}	[1]
+s_auto_quarters_asc	rowItems	1	{}	[2]
+s_auto_quarters_asc	rowItems	2	{}	[3]
+s_auto_quarters_asc	rowItems	3	{"t":"grand"}	[0]
+s_auto_quarters_asc	colItems	0	{}	[]
+s_auto_quarters_asc	filters			''
+s_auto_quarters_asc	again			'same'
+s_auto_quarters_desc	cell	A3	s	'Row Labels'
+s_auto_quarters_desc	cell	B3	s	'Sum of Amount'
+s_auto_quarters_desc	cell	A4	s	'2023'
+s_auto_quarters_desc	cell	B4	n	1.0
+s_auto_quarters_desc	cell	A5	s	'2024'
+s_auto_quarters_desc	cell	B5	n	894.0
+s_auto_quarters_desc	cell	A6	s	'2025'
+s_auto_quarters_desc	cell	B6	n	128.0
+s_auto_quarters_desc	cell	A7	s	'Grand Total'
+s_auto_quarters_desc	cell	B7	n	1023.0
+s_auto_quarters_desc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_quarters_desc	field	Num	{}	[]
+s_auto_quarters_desc	field	Amount	{}	[]
+s_auto_quarters_desc	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_desc	field	Quarters (Date)	{"axis":"axisRow","sortType":"descending"}	[('Qtr4', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), ('<11/20/2023', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_desc	field	Years (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_quarters_desc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_quarters_desc	rowItems	0	{}	[1]
+s_auto_quarters_desc	rowItems	1	{}	[2]
+s_auto_quarters_desc	rowItems	2	{}	[3]
+s_auto_quarters_desc	rowItems	3	{"t":"grand"}	[0]
+s_auto_quarters_desc	colItems	0	{}	[]
+s_auto_quarters_desc	filters			''
+s_auto_quarters_desc	again			'same'
+s_auto_years_asc	cell	A3	s	'Row Labels'
+s_auto_years_asc	cell	B3	s	'Sum of Amount'
+s_auto_years_asc	cell	A4	s	'2023'
+s_auto_years_asc	cell	B4	n	1.0
+s_auto_years_asc	cell	A5	s	'2024'
+s_auto_years_asc	cell	B5	n	894.0
+s_auto_years_asc	cell	A6	s	'2025'
+s_auto_years_asc	cell	B6	n	128.0
+s_auto_years_asc	cell	A7	s	'Grand Total'
+s_auto_years_asc	cell	B7	n	1023.0
+s_auto_years_asc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_years_asc	field	Num	{}	[]
+s_auto_years_asc	field	Amount	{}	[]
+s_auto_years_asc	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_asc	field	Quarters (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_asc	field	Years (Date)	{"axis":"axisRow","sortType":"ascending"}	[('<11/20/2023', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), ('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_asc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_years_asc	rowItems	0	{}	[2]
+s_auto_years_asc	rowItems	1	{}	[3]
+s_auto_years_asc	rowItems	2	{}	[4]
+s_auto_years_asc	rowItems	3	{"t":"grand"}	[0]
+s_auto_years_asc	colItems	0	{}	[]
+s_auto_years_asc	filters			''
+s_auto_years_asc	again			'same'
+s_auto_years_desc	cell	A3	s	'Row Labels'
+s_auto_years_desc	cell	B3	s	'Sum of Amount'
+s_auto_years_desc	cell	A4	s	'2025'
+s_auto_years_desc	cell	B4	n	128.0
+s_auto_years_desc	cell	A5	s	'2024'
+s_auto_years_desc	cell	B5	n	894.0
+s_auto_years_desc	cell	A6	s	'2023'
+s_auto_years_desc	cell	B6	n	1.0
+s_auto_years_desc	cell	A7	s	'Grand Total'
+s_auto_years_desc	cell	B7	n	1023.0
+s_auto_years_desc	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+s_auto_years_desc	field	Num	{}	[]
+s_auto_years_desc	field	Amount	{}	[]
+s_auto_years_desc	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_desc	field	Quarters (Date)	{"axis":"axisRow"}	[('<11/20/2023', {'sd': '0'}), ('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_desc	field	Years (Date)	{"axis":"axisRow","sortType":"descending"}	[('2025', {'sd': '0'}), ('2024', {'sd': '0'}), ('2023', {'sd': '0'}), ('>2/15/2025', {'sd': '0'}), ('<11/20/2023', {'sd': '0'}), (None, {'t': 'default'})]
+s_auto_years_desc	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+s_auto_years_desc	rowItems	0	{}	[0]
+s_auto_years_desc	rowItems	1	{}	[1]
+s_auto_years_desc	rowItems	2	{}	[2]
+s_auto_years_desc	rowItems	3	{"t":"grand"}	[0]
+s_auto_years_desc	colItems	0	{}	[]
+s_auto_years_desc	filters			''
+s_auto_years_desc	again			'same'
+v_calc_gt	cell	A3	s	'Row Labels'
+v_calc_gt	cell	B3	s	'Sum of Qty'
+v_calc_gt	cell	C3	s	'Sum of Rev'
+v_calc_gt	cell	A4	s	'North'
+v_calc_gt	cell	B4	n	38.0
+v_calc_gt	cell	C4	n	684.0
+v_calc_gt	cell	A5	s	'West'
+v_calc_gt	cell	B5	n	30.0
+v_calc_gt	cell	C5	n	600.0
+v_calc_gt	cell	A6	s	'Grand Total'
+v_calc_gt	cell	B6	n	68.0
+v_calc_gt	cell	C6	n	2584.0
+v_calc_gt	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_calc_gt	field	Item	{}	[]
+v_calc_gt	field	Price	{}	[]
+v_calc_gt	field	Qty	{}	[]
+v_calc_gt	field	Sales	{}	[]
+v_calc_gt	field	Unit Price	{}	[]
+v_calc_gt	field	QtyT	{}	[]
+v_calc_gt	field	QtyE	{}	[]
+v_calc_gt	field	Zero	{}	[]
+v_calc_gt	field	Flag	{}	[]
+v_calc_gt	field	Rev	{"defaultSubtotal":"0"}	[]
+v_calc_gt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+v_calc_gt	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+v_calc_gt	rowItems	0	{}	[1]
+v_calc_gt	rowItems	1	{}	[2]
+v_calc_gt	rowItems	2	{"t":"grand"}	[0]
+v_calc_gt	colItems	0	{}	[0]
+v_calc_gt	colItems	1	{"i":"1"}	[1]
+v_calc_gt	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="1" stringValue1="450"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="450"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_calc_gt	again			'same'
+v_calc_top	cell	A3	s	'Row Labels'
+v_calc_top	cell	B3	s	'Sum of Qty'
+v_calc_top	cell	C3	s	'Sum of Rev'
+v_calc_top	cell	A4	s	'North'
+v_calc_top	cell	B4	n	38.0
+v_calc_top	cell	C4	n	684.0
+v_calc_top	cell	A5	s	'Grand Total'
+v_calc_top	cell	B5	n	38.0
+v_calc_top	cell	C5	n	684.0
+v_calc_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_calc_top	field	Item	{}	[]
+v_calc_top	field	Price	{}	[]
+v_calc_top	field	Qty	{}	[]
+v_calc_top	field	Sales	{}	[]
+v_calc_top	field	Unit Price	{}	[]
+v_calc_top	field	QtyT	{}	[]
+v_calc_top	field	QtyE	{}	[]
+v_calc_top	field	Zero	{}	[]
+v_calc_top	field	Flag	{}	[]
+v_calc_top	field	Rev	{"defaultSubtotal":"0"}	[]
+v_calc_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+v_calc_top	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+v_calc_top	rowItems	0	{}	[1]
+v_calc_top	rowItems	1	{"t":"grand"}	[0]
+v_calc_top	colItems	0	{}	[0]
+v_calc_top	colItems	1	{"i":"1"}	[1]
+v_calc_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="1"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+v_calc_top	again			'same'
+v_calc_bottom	cell	A3	s	'Row Labels'
+v_calc_bottom	cell	B3	s	'Sum of Qty'
+v_calc_bottom	cell	C3	s	'Sum of Rev'
+v_calc_bottom	cell	A4	s	'East'
+v_calc_bottom	cell	B4	n	24.0
+v_calc_bottom	cell	C4	n	432.0
+v_calc_bottom	cell	A5	s	'Grand Total'
+v_calc_bottom	cell	B5	n	24.0
+v_calc_bottom	cell	C5	n	432.0
+v_calc_bottom	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_calc_bottom	field	Item	{}	[]
+v_calc_bottom	field	Price	{}	[]
+v_calc_bottom	field	Qty	{}	[]
+v_calc_bottom	field	Sales	{}	[]
+v_calc_bottom	field	Unit Price	{}	[]
+v_calc_bottom	field	QtyT	{}	[]
+v_calc_bottom	field	QtyE	{}	[]
+v_calc_bottom	field	Zero	{}	[]
+v_calc_bottom	field	Flag	{}	[]
+v_calc_bottom	field	Rev	{"defaultSubtotal":"0"}	[]
+v_calc_bottom	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+v_calc_bottom	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+v_calc_bottom	rowItems	0	{}	[0]
+v_calc_bottom	rowItems	1	{"t":"grand"}	[0]
+v_calc_bottom	colItems	0	{}	[0]
+v_calc_bottom	colItems	1	{"i":"1"}	[1]
+v_calc_bottom	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="1"><autoFilter ref="A1"><filterColumn colId="0"><top10 top="0" val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+v_calc_bottom	again			'same'
+v_beside_calc	cell	A3	s	'Row Labels'
+v_beside_calc	cell	B3	s	'Sum of Qty'
+v_beside_calc	cell	C3	s	'Sum of Rev'
+v_beside_calc	cell	A4	s	'North'
+v_beside_calc	cell	B4	n	38.0
+v_beside_calc	cell	C4	n	684.0
+v_beside_calc	cell	A5	s	'West'
+v_beside_calc	cell	B5	n	30.0
+v_beside_calc	cell	C5	n	600.0
+v_beside_calc	cell	A6	s	'Grand Total'
+v_beside_calc	cell	B6	n	68.0
+v_beside_calc	cell	C6	n	2584.0
+v_beside_calc	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_beside_calc	field	Item	{}	[]
+v_beside_calc	field	Price	{}	[]
+v_beside_calc	field	Qty	{}	[]
+v_beside_calc	field	Sales	{}	[]
+v_beside_calc	field	Unit Price	{}	[]
+v_beside_calc	field	QtyT	{}	[]
+v_beside_calc	field	QtyE	{}	[]
+v_beside_calc	field	Zero	{}	[]
+v_beside_calc	field	Flag	{}	[]
+v_beside_calc	field	Rev	{"defaultSubtotal":"0"}	[]
+v_beside_calc	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+v_beside_calc	data	1	{"baseField":"0","baseItem":"0","fld":"10","name":"Sum of Rev"}	
+v_beside_calc	rowItems	0	{}	[1]
+v_beside_calc	rowItems	1	{}	[2]
+v_beside_calc	rowItems	2	{"t":"grand"}	[0]
+v_beside_calc	colItems	0	{}	[0]
+v_beside_calc	colItems	1	{"i":"1"}	[1]
+v_beside_calc	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="29"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="29"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_beside_calc	again			'same'
+v_pct_gt	cell	A3	s	'Row Labels'
+v_pct_gt	cell	B3	s	'Sum of Qty'
+v_pct_gt	cell	A4	s	'East'
+v_pct_gt	cell	B4	n	0.2608695652173913
+v_pct_gt	cell	A5	s	'North'
+v_pct_gt	cell	B5	n	0.41304347826086957
+v_pct_gt	cell	A6	s	'West'
+v_pct_gt	cell	B6	n	0.32608695652173914
+v_pct_gt	cell	A7	s	'Grand Total'
+v_pct_gt	cell	B7	n	1.0
+v_pct_gt	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_pct_gt	field	Item	{}	[]
+v_pct_gt	field	Price	{}	[]
+v_pct_gt	field	Qty	{}	[]
+v_pct_gt	field	Sales	{}	[]
+v_pct_gt	field	Unit Price	{}	[]
+v_pct_gt	field	QtyT	{}	[]
+v_pct_gt	field	QtyE	{}	[]
+v_pct_gt	field	Zero	{}	[]
+v_pct_gt	field	Flag	{}	[]
+v_pct_gt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"percentOfTotal"}	
+v_pct_gt	rowItems	0	{}	[0]
+v_pct_gt	rowItems	1	{}	[1]
+v_pct_gt	rowItems	2	{}	[2]
+v_pct_gt	rowItems	3	{"t":"grand"}	[0]
+v_pct_gt	colItems	0	{}	[]
+v_pct_gt	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="0.35"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="0.35"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_pct_gt	again			'same'
+v_pct_gt_raw	cell	A3	s	'Row Labels'
+v_pct_gt_raw	cell	B3	s	'Sum of Qty'
+v_pct_gt_raw	cell	A4	s	'North'
+v_pct_gt_raw	cell	B4	n	1.0
+v_pct_gt_raw	cell	A5	s	'Grand Total'
+v_pct_gt_raw	cell	B5	n	1.0
+v_pct_gt_raw	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_pct_gt_raw	field	Item	{}	[]
+v_pct_gt_raw	field	Price	{}	[]
+v_pct_gt_raw	field	Qty	{}	[]
+v_pct_gt_raw	field	Sales	{}	[]
+v_pct_gt_raw	field	Unit Price	{}	[]
+v_pct_gt_raw	field	QtyT	{}	[]
+v_pct_gt_raw	field	QtyE	{}	[]
+v_pct_gt_raw	field	Zero	{}	[]
+v_pct_gt_raw	field	Flag	{}	[]
+v_pct_gt_raw	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"percentOfTotal"}	
+v_pct_gt_raw	rowItems	0	{}	[1]
+v_pct_gt_raw	rowItems	1	{"t":"grand"}	[0]
+v_pct_gt_raw	colItems	0	{}	[]
+v_pct_gt_raw	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="35"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="35"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_pct_gt_raw	again			'same'
+v_pct_top	cell	A3	s	'Row Labels'
+v_pct_top	cell	B3	s	'Sum of Qty'
+v_pct_top	cell	A4	s	'North'
+v_pct_top	cell	B4	n	1.0
+v_pct_top	cell	A5	s	'Grand Total'
+v_pct_top	cell	B5	n	1.0
+v_pct_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_pct_top	field	Item	{}	[]
+v_pct_top	field	Price	{}	[]
+v_pct_top	field	Qty	{}	[]
+v_pct_top	field	Sales	{}	[]
+v_pct_top	field	Unit Price	{}	[]
+v_pct_top	field	QtyT	{}	[]
+v_pct_top	field	QtyE	{}	[]
+v_pct_top	field	Zero	{}	[]
+v_pct_top	field	Flag	{}	[]
+v_pct_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"percentOfTotal"}	
+v_pct_top	rowItems	0	{}	[1]
+v_pct_top	rowItems	1	{"t":"grand"}	[0]
+v_pct_top	colItems	0	{}	[]
+v_pct_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+v_pct_top	again			'same'
+v_run_gt	cell	A3	s	'Row Labels'
+v_run_gt	cell	B3	s	'Sum of Qty'
+v_run_gt	cell	A4	s	'Grand Total'
+v_run_gt	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_run_gt	field	Item	{}	[]
+v_run_gt	field	Price	{}	[]
+v_run_gt	field	Qty	{}	[]
+v_run_gt	field	Sales	{}	[]
+v_run_gt	field	Unit Price	{}	[]
+v_run_gt	field	QtyT	{}	[]
+v_run_gt	field	QtyE	{}	[]
+v_run_gt	field	Zero	{}	[]
+v_run_gt	field	Flag	{}	[]
+v_run_gt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"runTotal"}	
+v_run_gt	rowItems	0	{"t":"grand"}	[0]
+v_run_gt	colItems	0	{}	[]
+v_run_gt	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="60"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="60"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_run_gt	again			'same'
+v_run_gt_raw	cell	A3	s	'Row Labels'
+v_run_gt_raw	cell	B3	s	'Sum of Qty'
+v_run_gt_raw	cell	A4	s	'North'
+v_run_gt_raw	cell	B4	n	38.0
+v_run_gt_raw	cell	A5	s	'West'
+v_run_gt_raw	cell	B5	n	68.0
+v_run_gt_raw	cell	A6	s	'Grand Total'
+v_run_gt_raw	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_run_gt_raw	field	Item	{}	[]
+v_run_gt_raw	field	Price	{}	[]
+v_run_gt_raw	field	Qty	{}	[]
+v_run_gt_raw	field	Sales	{}	[]
+v_run_gt_raw	field	Unit Price	{}	[]
+v_run_gt_raw	field	QtyT	{}	[]
+v_run_gt_raw	field	QtyE	{}	[]
+v_run_gt_raw	field	Zero	{}	[]
+v_run_gt_raw	field	Flag	{}	[]
+v_run_gt_raw	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"runTotal"}	
+v_run_gt_raw	rowItems	0	{}	[1]
+v_run_gt_raw	rowItems	1	{}	[2]
+v_run_gt_raw	rowItems	2	{"t":"grand"}	[0]
+v_run_gt_raw	colItems	0	{}	[]
+v_run_gt_raw	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="29"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="29"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_run_gt_raw	again			'same'
+v_run_top	cell	A3	s	'Row Labels'
+v_run_top	cell	B3	s	'Sum of Qty'
+v_run_top	cell	A4	s	'North'
+v_run_top	cell	B4	n	38.0
+v_run_top	cell	A5	s	'Grand Total'
+v_run_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_run_top	field	Item	{}	[]
+v_run_top	field	Price	{}	[]
+v_run_top	field	Qty	{}	[]
+v_run_top	field	Sales	{}	[]
+v_run_top	field	Unit Price	{}	[]
+v_run_top	field	QtyT	{}	[]
+v_run_top	field	QtyE	{}	[]
+v_run_top	field	Zero	{}	[]
+v_run_top	field	Flag	{}	[]
+v_run_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"runTotal"}	
+v_run_top	rowItems	0	{}	[1]
+v_run_top	rowItems	1	{"t":"grand"}	[0]
+v_run_top	colItems	0	{}	[]
+v_run_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+v_run_top	again			'same'
+v_diff_gt	cell	A3	s	'Row Labels'
+v_diff_gt	cell	B3	s	'Sum of Qty'
+v_diff_gt	cell	A4	s	'East'
+v_diff_gt	cell	A5	s	'North'
+v_diff_gt	cell	B5	n	14.0
+v_diff_gt	cell	A6	s	'West'
+v_diff_gt	cell	B6	n	6.0
+v_diff_gt	cell	A7	s	'Grand Total'
+v_diff_gt	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_diff_gt	field	Item	{}	[]
+v_diff_gt	field	Price	{}	[]
+v_diff_gt	field	Qty	{}	[]
+v_diff_gt	field	Sales	{}	[]
+v_diff_gt	field	Unit Price	{}	[]
+v_diff_gt	field	QtyT	{}	[]
+v_diff_gt	field	QtyE	{}	[]
+v_diff_gt	field	Zero	{}	[]
+v_diff_gt	field	Flag	{}	[]
+v_diff_gt	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"difference"}	
+v_diff_gt	rowItems	0	{}	[0]
+v_diff_gt	rowItems	1	{}	[1]
+v_diff_gt	rowItems	2	{}	[2]
+v_diff_gt	rowItems	3	{"t":"grand"}	[0]
+v_diff_gt	colItems	0	{}	[]
+v_diff_gt	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="10"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="10"/></customFilters></filterColumn></autoFilter></filter></filters>'
+v_diff_gt	again			'same'
+v_diff_top	cell	A3	s	'Row Labels'
+v_diff_top	cell	B3	s	'Sum of Qty'
+v_diff_top	cell	A4	s	'North'
+v_diff_top	cell	B4	e	'#N/A'
+v_diff_top	cell	A5	s	'Grand Total'
+v_diff_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+v_diff_top	field	Item	{}	[]
+v_diff_top	field	Price	{}	[]
+v_diff_top	field	Qty	{}	[]
+v_diff_top	field	Sales	{}	[]
+v_diff_top	field	Unit Price	{}	[]
+v_diff_top	field	QtyT	{}	[]
+v_diff_top	field	QtyE	{}	[]
+v_diff_top	field	Zero	{}	[]
+v_diff_top	field	Flag	{}	[]
+v_diff_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty","showDataAs":"difference"}	
+v_diff_top	rowItems	0	{}	[1]
+v_diff_top	rowItems	1	{"t":"grand"}	[0]
+v_diff_top	colItems	0	{}	[]
+v_diff_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+v_diff_top	again			'same'
+x_contains_2	cell	A3	s	'Row Labels'
+x_contains_2	cell	B3	s	'Sum of Amount'
+x_contains_2	cell	A4	n	45413.0
+x_contains_2	cell	B4	n	64.0
+x_contains_2	cell	A5	s	'Grand Total'
+x_contains_2	cell	B5	n	64.0
+x_contains_2	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_2	field	Num	{}	[]
+x_contains_2	field	Region	{}	[]
+x_contains_2	field	Amount	{}	[]
+x_contains_2	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_2	rowItems	0	{}	[6]
+x_contains_2	rowItems	1	{"t":"grand"}	[0]
+x_contains_2	colItems	0	{}	[]
+x_contains_2	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="2"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*2*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_2	again			'same'
+x_contains_2_14	cell	A3	s	'Row Labels'
+x_contains_2_14	cell	B3	s	'Sum of Amount'
+x_contains_2_14	cell	A4	n	45413.0
+x_contains_2_14	cell	B4	n	64.0
+x_contains_2_14	cell	A5	s	'Grand Total'
+x_contains_2_14	cell	B5	n	64.0
+x_contains_2_14	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_2_14	field	Num	{}	[]
+x_contains_2_14	field	Region	{}	[]
+x_contains_2_14	field	Amount	{}	[]
+x_contains_2_14	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_2_14	rowItems	0	{}	[6]
+x_contains_2_14	rowItems	1	{"t":"grand"}	[0]
+x_contains_2_14	colItems	0	{}	[]
+x_contains_2_14	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="2"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*2*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_2_14	again			'same'
+x_contains_slash	cell	A3	s	'Row Labels'
+x_contains_slash	cell	B3	s	'Sum of Amount'
+x_contains_slash	cell	A4	s	'#DIV/0!'
+x_contains_slash	cell	B4	n	2080.0
+x_contains_slash	cell	A5	s	'#N/A'
+x_contains_slash	cell	B5	n	1040.0
+x_contains_slash	cell	A6	n	45413.0
+x_contains_slash	cell	B6	n	64.0
+x_contains_slash	cell	A7	s	'Grand Total'
+x_contains_slash	cell	B7	n	3184.0
+x_contains_slash	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_slash	field	Num	{}	[]
+x_contains_slash	field	Region	{}	[]
+x_contains_slash	field	Amount	{}	[]
+x_contains_slash	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_slash	rowItems	0	{}	[4]
+x_contains_slash	rowItems	1	{}	[5]
+x_contains_slash	rowItems	2	{}	[6]
+x_contains_slash	rowItems	3	{"t":"grand"}	[0]
+x_contains_slash	colItems	0	{}	[]
+x_contains_slash	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="/"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*/*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_slash	again			'same'
+x_contains_slash_14	cell	A3	s	'Row Labels'
+x_contains_slash_14	cell	B3	s	'Sum of Amount'
+x_contains_slash_14	cell	A4	n	3.5
+x_contains_slash_14	cell	B4	n	1.0
+x_contains_slash_14	cell	A5	s	'#DIV/0!'
+x_contains_slash_14	cell	B5	n	2080.0
+x_contains_slash_14	cell	A6	s	'#N/A'
+x_contains_slash_14	cell	B6	n	1040.0
+x_contains_slash_14	cell	A7	n	45413.0
+x_contains_slash_14	cell	B7	n	64.0
+x_contains_slash_14	cell	A8	s	'Grand Total'
+x_contains_slash_14	cell	B8	n	3185.0
+x_contains_slash_14	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_slash_14	field	Num	{}	[]
+x_contains_slash_14	field	Region	{}	[]
+x_contains_slash_14	field	Amount	{}	[]
+x_contains_slash_14	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_slash_14	rowItems	0	{}	[0]
+x_contains_slash_14	rowItems	1	{}	[4]
+x_contains_slash_14	rowItems	2	{}	[5]
+x_contains_slash_14	rowItems	3	{}	[6]
+x_contains_slash_14	rowItems	4	{"t":"grand"}	[0]
+x_contains_slash_14	colItems	0	{}	[]
+x_contains_slash_14	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="/"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*/*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_slash_14	again			'same'
+x_contains_dash	cell	A3	s	'Row Labels'
+x_contains_dash	cell	B3	s	'Sum of Amount'
+x_contains_dash	cell	A4	s	'Grand Total'
+x_contains_dash	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_dash	field	Num	{}	[]
+x_contains_dash	field	Region	{}	[]
+x_contains_dash	field	Amount	{}	[]
+x_contains_dash	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_dash	rowItems	0	{"t":"grand"}	[0]
+x_contains_dash	colItems	0	{}	[]
+x_contains_dash	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="-"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*-*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_dash	again			'same'
+x_contains_colon	cell	A3	s	'Row Labels'
+x_contains_colon	cell	B3	s	'Sum of Amount'
+x_contains_colon	cell	A4	s	'Grand Total'
+x_contains_colon	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_colon	field	Num	{}	[]
+x_contains_colon	field	Region	{}	[]
+x_contains_colon	field	Amount	{}	[]
+x_contains_colon	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_colon	rowItems	0	{"t":"grand"}	[0]
+x_contains_colon	colItems	0	{}	[]
+x_contains_colon	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1=":"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*:*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_colon	again			'same'
+x_contains_colon_14	cell	A3	s	'Row Labels'
+x_contains_colon_14	cell	B3	s	'Sum of Amount'
+x_contains_colon_14	cell	A4	s	'Grand Total'
+x_contains_colon_14	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_contains_colon_14	field	Num	{}	[]
+x_contains_colon_14	field	Region	{}	[]
+x_contains_colon_14	field	Amount	{}	[]
+x_contains_colon_14	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_contains_colon_14	rowItems	0	{"t":"grand"}	[0]
+x_contains_colon_14	colItems	0	{}	[]
+x_contains_colon_14	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1=":"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*:*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_contains_colon_14	again			'same'
+x_true	cell	A3	s	'Row Labels'
+x_true	cell	B3	s	'Sum of Amount'
+x_true	cell	A4	s	'TRUE'
+x_true	cell	B4	n	260.0
+x_true	cell	A5	s	'Grand Total'
+x_true	cell	B5	n	260.0
+x_true	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_true	field	Num	{}	[]
+x_true	field	Region	{}	[]
+x_true	field	Amount	{}	[]
+x_true	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_true	rowItems	0	{}	[3]
+x_true	rowItems	1	{"t":"grand"}	[0]
+x_true	colItems	0	{}	[]
+x_true	filters			'<filters count="1"><filter fld="0" type="captionEqual" evalOrder="-1" id="1" stringValue1="TRUE"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="TRUE"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_true	again			'same'
+x_begins_t	cell	A3	s	'Row Labels'
+x_begins_t	cell	B3	s	'Sum of Amount'
+x_begins_t	cell	A4	s	'TRUE'
+x_begins_t	cell	B4	n	260.0
+x_begins_t	cell	A5	s	'Grand Total'
+x_begins_t	cell	B5	n	260.0
+x_begins_t	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_begins_t	field	Num	{}	[]
+x_begins_t	field	Region	{}	[]
+x_begins_t	field	Amount	{}	[]
+x_begins_t	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_begins_t	rowItems	0	{}	[3]
+x_begins_t	rowItems	1	{"t":"grand"}	[0]
+x_begins_t	colItems	0	{}	[]
+x_begins_t	filters			'<filters count="1"><filter fld="0" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="t"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="t*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_begins_t	again			'same'
+x_error	cell	A3	s	'Row Labels'
+x_error	cell	B3	s	'Sum of Amount'
+x_error	cell	A4	s	'#DIV/0!'
+x_error	cell	B4	n	2080.0
+x_error	cell	A5	s	'#N/A'
+x_error	cell	B5	n	1040.0
+x_error	cell	A6	s	'Grand Total'
+x_error	cell	B6	n	3120.0
+x_error	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_error	field	Num	{}	[]
+x_error	field	Region	{}	[]
+x_error	field	Amount	{}	[]
+x_error	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_error	rowItems	0	{}	[4]
+x_error	rowItems	1	{}	[5]
+x_error	rowItems	2	{"t":"grand"}	[0]
+x_error	colItems	0	{}	[]
+x_error	filters			'<filters count="1"><filter fld="0" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="#"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="#*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_error	again			'same'
+x_not_error	cell	A3	s	'Row Labels'
+x_not_error	cell	B3	s	'Sum of Amount'
+x_not_error	cell	A4	n	3.5
+x_not_error	cell	B4	n	1.0
+x_not_error	cell	A5	s	'pear'
+x_not_error	cell	B5	n	2.0
+x_not_error	cell	A6	s	'FALSE'
+x_not_error	cell	B6	n	520.0
+x_not_error	cell	A7	s	'TRUE'
+x_not_error	cell	B7	n	260.0
+x_not_error	cell	A8	n	45413.0
+x_not_error	cell	B8	n	64.0
+x_not_error	cell	A9	s	'(blank)'
+x_not_error	cell	B9	n	128.0
+x_not_error	cell	A10	s	'Grand Total'
+x_not_error	cell	B10	n	975.0
+x_not_error	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_not_error	field	Num	{}	[]
+x_not_error	field	Region	{}	[]
+x_not_error	field	Amount	{}	[]
+x_not_error	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_not_error	rowItems	0	{}	[0]
+x_not_error	rowItems	1	{}	[1]
+x_not_error	rowItems	2	{}	[2]
+x_not_error	rowItems	3	{}	[3]
+x_not_error	rowItems	4	{}	[6]
+x_not_error	rowItems	5	{}	[7]
+x_not_error	rowItems	6	{"t":"grand"}	[0]
+x_not_error	colItems	0	{}	[]
+x_not_error	filters			'<filters count="1"><filter fld="0" type="captionNotBeginsWith" evalOrder="-1" id="1" stringValue1="#"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="notEqual" val="#*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_not_error	again			'same'
+x_gt_a	cell	A3	s	'Row Labels'
+x_gt_a	cell	B3	s	'Sum of Amount'
+x_gt_a	cell	A4	s	'pear'
+x_gt_a	cell	B4	n	2.0
+x_gt_a	cell	A5	s	'FALSE'
+x_gt_a	cell	B5	n	520.0
+x_gt_a	cell	A6	s	'TRUE'
+x_gt_a	cell	B6	n	260.0
+x_gt_a	cell	A7	s	'Grand Total'
+x_gt_a	cell	B7	n	782.0
+x_gt_a	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_gt_a	field	Num	{}	[]
+x_gt_a	field	Region	{}	[]
+x_gt_a	field	Amount	{}	[]
+x_gt_a	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_gt_a	rowItems	0	{}	[1]
+x_gt_a	rowItems	1	{}	[2]
+x_gt_a	rowItems	2	{}	[3]
+x_gt_a	rowItems	3	{"t":"grand"}	[0]
+x_gt_a	colItems	0	{}	[]
+x_gt_a	filters			'<filters count="1"><filter fld="0" type="captionGreaterThan" evalOrder="-1" id="1" stringValue1="a"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="a"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_gt_a	again			'same'
+x_lt_a	cell	A3	s	'Row Labels'
+x_lt_a	cell	B3	s	'Sum of Amount'
+x_lt_a	cell	A4	n	3.5
+x_lt_a	cell	B4	n	1.0
+x_lt_a	cell	A5	s	'#DIV/0!'
+x_lt_a	cell	B5	n	2080.0
+x_lt_a	cell	A6	s	'#N/A'
+x_lt_a	cell	B6	n	1040.0
+x_lt_a	cell	A7	n	45413.0
+x_lt_a	cell	B7	n	64.0
+x_lt_a	cell	A8	s	'(blank)'
+x_lt_a	cell	B8	n	128.0
+x_lt_a	cell	A9	s	'Grand Total'
+x_lt_a	cell	B9	n	3313.0
+x_lt_a	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_lt_a	field	Num	{}	[]
+x_lt_a	field	Region	{}	[]
+x_lt_a	field	Amount	{}	[]
+x_lt_a	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_lt_a	rowItems	0	{}	[0]
+x_lt_a	rowItems	1	{}	[4]
+x_lt_a	rowItems	2	{}	[5]
+x_lt_a	rowItems	3	{}	[6]
+x_lt_a	rowItems	4	{}	[7]
+x_lt_a	rowItems	5	{"t":"grand"}	[0]
+x_lt_a	colItems	0	{}	[]
+x_lt_a	filters			'<filters count="1"><filter fld="0" type="captionLessThan" evalOrder="-1" id="1" stringValue1="a"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="a"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_lt_a	again			'same'
+x_gt_0	cell	A3	s	'Row Labels'
+x_gt_0	cell	B3	s	'Sum of Amount'
+x_gt_0	cell	A4	n	3.5
+x_gt_0	cell	B4	n	1.0
+x_gt_0	cell	A5	n	45413.0
+x_gt_0	cell	B5	n	64.0
+x_gt_0	cell	A6	s	'Grand Total'
+x_gt_0	cell	B6	n	65.0
+x_gt_0	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_gt_0	field	Num	{}	[]
+x_gt_0	field	Region	{}	[]
+x_gt_0	field	Amount	{}	[]
+x_gt_0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_gt_0	rowItems	0	{}	[0]
+x_gt_0	rowItems	1	{}	[6]
+x_gt_0	rowItems	2	{"t":"grand"}	[0]
+x_gt_0	colItems	0	{}	[]
+x_gt_0	filters			'<filters count="1"><filter fld="0" type="captionGreaterThan" evalOrder="-1" id="1" stringValue1="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="0"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_gt_0	again			'same'
+x_lt_99999	cell	A3	s	'Row Labels'
+x_lt_99999	cell	B3	s	'Sum of Amount'
+x_lt_99999	cell	A4	n	3.5
+x_lt_99999	cell	B4	n	1.0
+x_lt_99999	cell	A5	n	45413.0
+x_lt_99999	cell	B5	n	64.0
+x_lt_99999	cell	A6	s	'Grand Total'
+x_lt_99999	cell	B6	n	65.0
+x_lt_99999	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_lt_99999	field	Num	{}	[]
+x_lt_99999	field	Region	{}	[]
+x_lt_99999	field	Amount	{}	[]
+x_lt_99999	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_lt_99999	rowItems	0	{}	[0]
+x_lt_99999	rowItems	1	{}	[6]
+x_lt_99999	rowItems	2	{"t":"grand"}	[0]
+x_lt_99999	colItems	0	{}	[]
+x_lt_99999	filters			'<filters count="1"><filter fld="0" type="captionLessThan" evalOrder="-1" id="1" stringValue1="99999"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="99999"/></customFilters></filterColumn></autoFilter></filter></filters>'
+x_lt_99999	again			'same'
+x_date_after	cell	A3	s	'Row Labels'
+x_date_after	cell	B3	s	'Sum of Amount'
+x_date_after	cell	A4	n	3.5
+x_date_after	cell	B4	n	1.0
+x_date_after	cell	A5	s	'pear'
+x_date_after	cell	B5	n	2.0
+x_date_after	cell	A6	s	'FALSE'
+x_date_after	cell	B6	n	520.0
+x_date_after	cell	A7	s	'TRUE'
+x_date_after	cell	B7	n	260.0
+x_date_after	cell	A8	s	'#DIV/0!'
+x_date_after	cell	B8	n	2080.0
+x_date_after	cell	A9	s	'#N/A'
+x_date_after	cell	B9	n	1040.0
+x_date_after	cell	A10	n	45413.0
+x_date_after	cell	B10	n	64.0
+x_date_after	cell	A11	s	'(blank)'
+x_date_after	cell	B11	n	128.0
+x_date_after	cell	A12	s	'Grand Total'
+x_date_after	cell	B12	n	4095.0
+x_date_after	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_date_after	field	Num	{}	[]
+x_date_after	field	Region	{}	[]
+x_date_after	field	Amount	{}	[]
+x_date_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_date_after	rowItems	0	{}	[0]
+x_date_after	rowItems	1	{}	[1]
+x_date_after	rowItems	2	{}	[2]
+x_date_after	rowItems	3	{}	[3]
+x_date_after	rowItems	4	{}	[4]
+x_date_after	rowItems	5	{}	[5]
+x_date_after	rowItems	6	{}	[6]
+x_date_after	rowItems	7	{}	[7]
+x_date_after	rowItems	8	{"t":"grand"}	[0]
+x_date_after	colItems	0	{}	[]
+x_date_after	filters			''
+x_date_after	again			'same'
+x_date_december	cell	A3	s	'Row Labels'
+x_date_december	cell	B3	s	'Sum of Amount'
+x_date_december	cell	A4	n	3.5
+x_date_december	cell	B4	n	1.0
+x_date_december	cell	A5	s	'pear'
+x_date_december	cell	B5	n	2.0
+x_date_december	cell	A6	s	'FALSE'
+x_date_december	cell	B6	n	520.0
+x_date_december	cell	A7	s	'TRUE'
+x_date_december	cell	B7	n	260.0
+x_date_december	cell	A8	s	'#DIV/0!'
+x_date_december	cell	B8	n	2080.0
+x_date_december	cell	A9	s	'#N/A'
+x_date_december	cell	B9	n	1040.0
+x_date_december	cell	A10	n	45413.0
+x_date_december	cell	B10	n	64.0
+x_date_december	cell	A11	s	'(blank)'
+x_date_december	cell	B11	n	128.0
+x_date_december	cell	A12	s	'Grand Total'
+x_date_december	cell	B12	n	4095.0
+x_date_december	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_date_december	field	Num	{}	[]
+x_date_december	field	Region	{}	[]
+x_date_december	field	Amount	{}	[]
+x_date_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_date_december	rowItems	0	{}	[0]
+x_date_december	rowItems	1	{}	[1]
+x_date_december	rowItems	2	{}	[2]
+x_date_december	rowItems	3	{}	[3]
+x_date_december	rowItems	4	{}	[4]
+x_date_december	rowItems	5	{}	[5]
+x_date_december	rowItems	6	{}	[6]
+x_date_december	rowItems	7	{}	[7]
+x_date_december	rowItems	8	{"t":"grand"}	[0]
+x_date_december	colItems	0	{}	[]
+x_date_december	filters			''
+x_date_december	again			'same'
+x_top	cell	A3	s	'Row Labels'
+x_top	cell	B3	s	'Sum of Amount'
+x_top	cell	A4	s	'#DIV/0!'
+x_top	cell	B4	n	2080.0
+x_top	cell	A5	s	'#N/A'
+x_top	cell	B5	n	1040.0
+x_top	cell	A6	s	'Grand Total'
+x_top	cell	B6	n	3120.0
+x_top	field	Item	{"axis":"axisRow"}	[('3.5', {}), ('pear', {}), ('0', {}), ('1', {}), ('#DIV/0!', {}), ('#N/A', {}), ('2024-05-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+x_top	field	Num	{}	[]
+x_top	field	Region	{}	[]
+x_top	field	Amount	{}	[]
+x_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+x_top	rowItems	0	{}	[4]
+x_top	rowItems	1	{}	[5]
+x_top	rowItems	2	{"t":"grand"}	[0]
+x_top	colItems	0	{}	[]
+x_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
+x_top	again			'same'
+b_after	cell	A3	s	'Row Labels'
+b_after	cell	B3	s	'Sum of Amount'
+b_after	cell	A4	n	45477.0
+b_after	cell	B4	n	520.0
+b_after	cell	A5	n	45657.0
+b_after	cell	B5	n	1024.0
+b_after	cell	A6	n	45658.0
+b_after	cell	B6	n	2080.0
+b_after	cell	A7	s	'Grand Total'
+b_after	cell	B7	n	3624.0
+b_after	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_after	field	Num	{}	[]
+b_after	field	Region	{}	[]
+b_after	field	Amount	{}	[]
+b_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_after	rowItems	0	{}	[3]
+b_after	rowItems	1	{}	[4]
+b_after	rowItems	2	{}	[5]
+b_after	rowItems	3	{"t":"grand"}	[0]
+b_after	colItems	0	{}	[]
+b_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+b_after	again			'same'
+b_not_equal	cell	A3	s	'Row Labels'
+b_not_equal	cell	B3	s	'Sum of Amount'
+b_not_equal	cell	A4	n	45351.0
+b_not_equal	cell	B4	n	130.0
+b_not_equal	cell	A5	n	45352.0
+b_not_equal	cell	B5	n	260.0
+b_not_equal	cell	A6	n	45477.0
+b_not_equal	cell	B6	n	520.0
+b_not_equal	cell	A7	n	45657.0
+b_not_equal	cell	B7	n	1024.0
+b_not_equal	cell	A8	n	45658.0
+b_not_equal	cell	B8	n	2080.0
+b_not_equal	cell	A9	s	'Grand Total'
+b_not_equal	cell	B9	n	4014.0
+b_not_equal	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_not_equal	field	Num	{}	[]
+b_not_equal	field	Region	{}	[]
+b_not_equal	field	Amount	{}	[]
+b_not_equal	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_not_equal	rowItems	0	{}	[1]
+b_not_equal	rowItems	1	{}	[2]
+b_not_equal	rowItems	2	{}	[3]
+b_not_equal	rowItems	3	{}	[4]
+b_not_equal	rowItems	4	{}	[5]
+b_not_equal	rowItems	5	{"t":"grand"}	[0]
+b_not_equal	colItems	0	{}	[]
+b_not_equal	filters			'<filters count="1"><filter fld="0" type="dateNotEqual" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="45296"/><customFilter operator="greaterThanOrEqual" val="45297"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+b_not_equal	again			'same'
+b_december	cell	A3	s	'Row Labels'
+b_december	cell	B3	s	'Sum of Amount'
+b_december	cell	A4	n	45657.0
+b_december	cell	B4	n	1024.0
+b_december	cell	A5	s	'Grand Total'
+b_december	cell	B5	n	1024.0
+b_december	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_december	field	Num	{}	[]
+b_december	field	Region	{}	[]
+b_december	field	Amount	{}	[]
+b_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_december	rowItems	0	{}	[4]
+b_december	rowItems	1	{"t":"grand"}	[0]
+b_december	colItems	0	{}	[]
+b_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+b_december	again			'same'
+b_label	cell	A3	s	'Row Labels'
+b_label	cell	B3	s	'Sum of Amount'
+b_label	cell	A4	n	45296.0
+b_label	cell	B4	n	65.0
+b_label	cell	A5	n	45351.0
+b_label	cell	B5	n	130.0
+b_label	cell	A6	n	45352.0
+b_label	cell	B6	n	260.0
+b_label	cell	A7	n	45477.0
+b_label	cell	B7	n	520.0
+b_label	cell	A8	n	45657.0
+b_label	cell	B8	n	1024.0
+b_label	cell	A9	n	45658.0
+b_label	cell	B9	n	2080.0
+b_label	cell	A10	s	'(blank)'
+b_label	cell	B10	n	16.0
+b_label	cell	A11	s	'Grand Total'
+b_label	cell	B11	n	4095.0
+b_label	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_label	field	Num	{}	[]
+b_label	field	Region	{}	[]
+b_label	field	Amount	{}	[]
+b_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_label	rowItems	0	{}	[0]
+b_label	rowItems	1	{}	[1]
+b_label	rowItems	2	{}	[2]
+b_label	rowItems	3	{}	[3]
+b_label	rowItems	4	{}	[4]
+b_label	rowItems	5	{}	[5]
+b_label	rowItems	6	{}	[6]
+b_label	rowItems	7	{"t":"grand"}	[0]
+b_label	colItems	0	{}	[]
+b_label	filters			''
+b_label	again			'same'
+b_label_blank	cell	A3	s	'Row Labels'
+b_label_blank	cell	B3	s	'Sum of Amount'
+b_label_blank	cell	A4	n	45296.0
+b_label_blank	cell	B4	n	65.0
+b_label_blank	cell	A5	n	45351.0
+b_label_blank	cell	B5	n	130.0
+b_label_blank	cell	A6	n	45352.0
+b_label_blank	cell	B6	n	260.0
+b_label_blank	cell	A7	n	45477.0
+b_label_blank	cell	B7	n	520.0
+b_label_blank	cell	A8	n	45657.0
+b_label_blank	cell	B8	n	1024.0
+b_label_blank	cell	A9	n	45658.0
+b_label_blank	cell	B9	n	2080.0
+b_label_blank	cell	A10	s	'(blank)'
+b_label_blank	cell	B10	n	16.0
+b_label_blank	cell	A11	s	'Grand Total'
+b_label_blank	cell	B11	n	4095.0
+b_label_blank	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_label_blank	field	Num	{}	[]
+b_label_blank	field	Region	{}	[]
+b_label_blank	field	Amount	{}	[]
+b_label_blank	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_label_blank	rowItems	0	{}	[0]
+b_label_blank	rowItems	1	{}	[1]
+b_label_blank	rowItems	2	{}	[2]
+b_label_blank	rowItems	3	{}	[3]
+b_label_blank	rowItems	4	{}	[4]
+b_label_blank	rowItems	5	{}	[5]
+b_label_blank	rowItems	6	{}	[6]
+b_label_blank	rowItems	7	{"t":"grand"}	[0]
+b_label_blank	colItems	0	{}	[]
+b_label_blank	filters			''
+b_label_blank	again			'same'
+b_top	cell	A3	s	'Row Labels'
+b_top	cell	B3	s	'Sum of Amount'
+b_top	cell	A4	n	45657.0
+b_top	cell	B4	n	1024.0
+b_top	cell	A5	n	45658.0
+b_top	cell	B5	n	2080.0
+b_top	cell	A6	s	'Grand Total'
+b_top	cell	B6	n	3104.0
+b_top	field	Item	{"axis":"axisRow"}	[('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-01-01T00:00:00', {}), (None, {}), (None, {'t': 'default'})]
+b_top	field	Num	{}	[]
+b_top	field	Region	{}	[]
+b_top	field	Amount	{}	[]
+b_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+b_top	rowItems	0	{}	[4]
+b_top	rowItems	1	{}	[5]
+b_top	rowItems	2	{"t":"grand"}	[0]
+b_top	colItems	0	{}	[]
+b_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
+b_top	again			'same'
