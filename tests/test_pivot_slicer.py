@@ -80,7 +80,7 @@ def _compute(case: str, tmp: Path) -> PivotResult:
         m = re.search(r'<selection startDate="([^"]*)" endDate="([^"]*)"', timeline)
         if m:
             start, end = dt.datetime.fromisoformat(m[1]), dt.datetime.fromisoformat(m[2])
-            fields["Date"] = Field(filters=(Filter("date_between", start, end),))
+            fields["Date"] = Field(filters=(Filter("date_between", start, end, whole_day=True),))
     pages = {names[int(f)]: None for f in re.findall(r'<pageField fld="(\d+)"', table)}
     source: dict[str, list[Any]] = {
         name: [float(v) if isinstance(v, int) else v for v in column]

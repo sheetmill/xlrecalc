@@ -93,7 +93,10 @@ def _filters(case: str, axes: set[str], bases: set[str]) -> dict[str, list[Filte
             v2 = dt.datetime.fromisoformat(v2) if v2 else None
         if name == "date_between" and field not in axes and field not in bases:
             continue  # a timeline's filter applies on no axis; a pivot filter there is no timeline
-        out.setdefault(field, []).append(Filter(name, v1, v2, options.get("measure")))
+        out.setdefault(field, []).append(Filter(
+            name, v1, v2, options.get("measure"),
+            whole_day=kind.startswith("date"),  # the marker filter_xml writes
+        ))  # fmt: skip
     return out
 
 
@@ -477,7 +480,7 @@ def test_a_date_filter_beside_a_months_group_keeps_records_not_items() -> None:
     """Its flags are by its own field's name, and December holds records of both kinds."""
     fields = {
         "Months": Field(grouping=Grouping("D", "months")),
-        "D": Field(filters=(Filter("date_equals", dt.datetime(2026, 12, 9)),)),
+        "D": Field(filters=(Filter("date_equals", dt.datetime(2026, 12, 9), whole_day=True),)),
     }
     result = compute(_SOURCE, rows=["Months"], values=[("V", "sum")], order="build", fields=fields)
     assert result.kept_records == {"D": (True, False, False, False)}
@@ -486,7 +489,9 @@ def test_a_date_filter_beside_a_months_group_keeps_records_not_items() -> None:
 
 def test_a_timeline_s_dates_and_hidden_items_beside_kept_records() -> None:
     """``date_between`` has flags on no axis and beside calculated items; hidden items have none."""
-    span = Filter("date_between", dt.datetime(2026, 12, 8), dt.datetime(2026, 12, 9))
+    span = Filter(
+        "date_between", dt.datetime(2026, 12, 8), dt.datetime(2026, 12, 9), whole_day=True
+    )
     items = {"R": [Item("a", False, 0, True), Item("b", False, 1), Item("c", False, 2)]}
     shared = {"R": ["a", "b", "c"]}
     result = compute(_SOURCE, rows=["R"], values=[("V", "sum")], items=items, shared_items=shared,

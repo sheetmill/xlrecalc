@@ -87,6 +87,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.Filter.whole_day`: Excel's "Whole Days" for the date filters that compare with given dates (the object
+  model's `WholeDayFilter`, the file's `x15:pivotFilter useWholeDay`). Without it the dates are compared with their
+  times: equals 2026-12-09 keeps midnight alone, and a between ends at its last day's midnight. With it a record's time
+  is dropped, never the given date's (`value1` and `value2` keep theirs), and before and on or after compare the
+  moments either way; the relative filters test whole days with or without it. Capture `pivot_whole_day`
+  (`capture/pivot_whole_day_probe.py`, both platforms, 135 cases refreshed twice: the eight comparisons over midnights
+  and times, the relative filters, a field grouped by months; 52 of them filters Excel for Windows made through its
+  menus and its object model, which mark whole days only where they are chosen) checks every value and `kept_records`
+  (`tests/test_pivot_whole_day.py`).
 - `xlrecalc.pivot.PivotResult.kept_records`: for each field with filters, one flag per source record, in the source's
   order, saying whether that field's own filters keep it; a filter Excel drops or ignores gives no entry. A value filter
   on an inner field is judged within each record's outer group, a date filter record by record, on a grouped field too.

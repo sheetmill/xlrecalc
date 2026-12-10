@@ -180,30 +180,34 @@ def _quarters(day: dt.date) -> int:
     return day.year * 4 + (day.month - 1) // 3
 
 
-def date_keeps(kind: str, when: dt.datetime, value1: Any, value2: Any, today: dt.date) -> bool:
+def date_keeps(
+    kind: str, when: dt.datetime, value1: Any, value2: Any, today: dt.date, whole_day: bool
+) -> bool:
     """Whether a date filter keeps a record dated ``when``.
 
-    Whole days, weeks Sunday to Saturday, calendar quarters and months; ``date_quarter_n`` and
-    the months ignore the year.
+    The comparisons with given dates are of moments; with ``whole_day`` the record's time is
+    dropped first (the given dates' never are), but for before and on or after, which compare
+    the moments either way. The relative kinds are of whole days, weeks Sunday to Saturday,
+    calendar quarters and months; ``date_quarter_n`` and the months ignore the year.
     """
-    d = when.date()
     if kind in DATE_GIVEN:
-        a: dt.date = value1.date()
+        if whole_day and kind not in ("date_before", "date_after_or_equal_to"):
+            when = dt.datetime.combine(when.date(), dt.time())
         if kind == "date_equals":
-            return d == a
+            return when == value1  # type: ignore[no-any-return]
         if kind == "date_does_not_equal":
-            return d != a
+            return when != value1  # type: ignore[no-any-return]
         if kind == "date_before":
-            return d < a
+            return when < value1  # type: ignore[no-any-return]
         if kind == "date_before_or_equal_to":
-            return d <= a
+            return when <= value1  # type: ignore[no-any-return]
         if kind == "date_after":
-            return d > a
+            return when > value1  # type: ignore[no-any-return]
         if kind == "date_after_or_equal_to":
-            return d >= a
-        last: dt.date = value2.date()
-        inside = a <= d <= last
+            return when >= value1  # type: ignore[no-any-return]
+        inside = value1 <= when <= value2
         return inside if kind == "date_between" else not inside
+    d = when.date()
     day = dt.timedelta(days=1)
     if kind in ("date_tomorrow", "date_today", "date_yesterday"):
         return (
