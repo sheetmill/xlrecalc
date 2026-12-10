@@ -35,23 +35,20 @@ def _cases() -> list[str]:
     return list(CASES)
 
 
-def _listed(path: Path) -> bool:
-    """Whether the workbook holds its equals as a list of one text, matched as shown."""
-    with zipfile.ZipFile(path) as z:
-        return b"<filters><filter val=" in z.read("xl/pivotTables/pivotTable1.xml")
-
-
-def _rule(case: str) -> Filter:
-    """The filter Excel applies: ``customFilter@val``'s criterion where the file's two differ."""
+def _rule(case: str, path: Path) -> Filter:
+    """The filter Excel applies: ``customFilter@val``'s criterion where the file's two differ; an
+    equals in the form the workbook holds it."""
     from capture.pivot_number_format_probe import CASES, MADE
 
+    with zipfile.ZipFile(path) as z:
+        listed = b"<filters><filter val=" in z.read("xl/pivotTables/pivotTable1.xml")
     spec = CASES[case]
     if isinstance(spec, str):
         _, _, kind, *texts = MADE[spec.removeprefix("made:")]
-        return Filter(FILE_FILTER_KINDS[f"caption{kind}"], *texts)
+        return Filter(FILE_FILTER_KINDS[f"caption{kind}"], *texts, match_shown_text=listed)
     _, kind, first, second, options = spec[3]
     return Filter(FILE_FILTER_KINDS[kind], options.get("val", first).rstrip("*")
-                  if "val" in options else first, second)  # fmt: skip
+                  if "val" in options else first, second, match_shown_text=listed)  # fmt: skip
 
 
 def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, list[str]]:
@@ -60,11 +57,9 @@ def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, lis
 
     path = tmp / f"{case}.xlsx"
     case_file(case, path)
-    if _listed(path):
-        pytest.skip("an equals held as a list of one text, which compute is not told")
     source = source_of(case)
     name = next(iter({"Item", "When"} & set(source)))
-    return citem.compute_file(path, source, {name: (_rule(case),)}, platform=platform)
+    return citem.compute_file(path, source, {name: (_rule(case, path),)}, platform=platform)
 
 
 @pytest.mark.parametrize("platform", ["windows", "mac"])

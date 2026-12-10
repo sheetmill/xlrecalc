@@ -97,7 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   half shown as `50%` equals `0.5`, 0.1234 shown as `0.12` does not equal `0.12`), the ordered kinds compare items of
   the criterion's type, and a text criterion compares a number by the text shown; a renamed item is its new name in
   all of them. An equals filter the file holds as a list of one text (`<filters><filter val>`) matches the text shown
-  whole instead, which `compute` does not do yet. Capture `pivot_number_format` (`capture/pivot_number_format_probe.py`,
+  whole: `xlrecalc.pivot.Filter.match_shown_text`. Capture `pivot_number_format` (`capture/pivot_number_format_probe.py`,
   both platforms, 293 cases; `tests/test_pivot_number_format.py`).
 - In `xlrecalc.pivot.compute`, a page field showing an item the refresh drops (a field of dates alone loses the dates no
   record has) shows all, and values shown relative to one are shown as they are, as in Excel; one dropped before it

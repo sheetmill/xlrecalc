@@ -165,6 +165,7 @@ def label_keeps(
     refuse: Callable[[str], Exception],
     date1904: bool,
     today: dt.date,
+    match_shown_text: bool = False,
 ) -> bool:
     """Whether a label filter keeps the item of ``value``, whose text ``shown`` gives.
 
@@ -172,7 +173,11 @@ def label_keeps(
     without case, but equals and does not equal compare values when the criterion reads as a
     number, a logical or an error. The ordered kinds compare values of the criterion's type; with
     a text, every item by its text, in Excel's order of text (Windows' word sort), without case.
+    With ``match_shown_text`` equals matches the whole text, without wildcards.
     """
+    if match_shown_text and kind == "label_equals":
+        literal = re.sub(r"([*?~])", r"~\1", caption(value1, None))
+        return wildcard(utf16_units(literal)).fullmatch(utf16_units(shown())) is not None
     target = operand(value1, date1904, today)
     if kind in ("label_equals", "label_does_not_equal") and not isinstance(target, str):
         equal = _compared(value, target) == 0
