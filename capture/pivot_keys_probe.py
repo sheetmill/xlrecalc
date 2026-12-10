@@ -18,6 +18,7 @@ copy. The cases:
   reading as a number, a cell, a logical, a function or another field; spaces, case and numbers.
 - ``p_*``: positions (``Key[1]``, ``Key[-1]``) where an item is gone from the source or hidden.
 - ``g_*``: an item gone from a field of texts, of texts beside another kind, or of other kinds.
+- ``i_*``: an item whose formula names itself, or another that names it.
 - ``c_*``: names of months and days, built, sorted either way, and sorted without custom lists.
 
 A case Excel does not open or refresh is a row of kind ``error``.
@@ -252,6 +253,15 @@ CASES: dict[str, tuple[str, list[tuple[Any, ...]]]] = {
     "q_signs_3": ("signs", [("item", "Key", "Z", _quoted(*_SIGNS[22:]))]),
     # the spaces Excel keeps
     **{f"s_{k:02}": _f(formula) for k, formula in enumerate(_SPACED)},
+    # an item naming itself
+    "i_itself": _f("Key[Z]+1"),
+    "i_with_item": _f("East+Z"),
+    "i_untaken": _f("IF(East>0,East,Z)"),
+    "i_taken": _f("IF(East<0,East,Z)"),
+    "i_caught": _f("IFERROR(Z,7)"),
+    "i_counted": _f("COUNT(East,Z)"),
+    "i_column": _f("Key[Z]+1", "names_two"),
+    "i_mutual": ("names", [("item", "Key", "Y", "Key[Z]+1"), ("item", "Key", "Z", "Key[Y]+1")]),
 }
 
 

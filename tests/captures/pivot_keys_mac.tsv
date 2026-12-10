@@ -1,7 +1,7 @@
 # suite: pivot_keys
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
-# captured: 2026-12-09
+# captured: 2026-12-10
 # generator: capture/pivot_keys_probe.py (mac), capture/pivot_refresh_only.applescript
 # method: each case's workbook opened, its pivot table refreshed, a copy saved
 # columns: case, kind, where, attributes or type, value (Python repr)
@@ -7716,3 +7716,625 @@ s_32	rowItems	20	{"t":"grand"}	[0]
 s_32	colItems	0	{}	[]
 s_32	formula			'IF(Key[East]> 1,Key[West], -Key[West] )'
 s_32	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_itself	cell	A3	s	'Row Labels'
+i_itself	cell	B3	s	'Sum of Qty'
+i_itself	cell	A4	s	'1st'
+i_itself	cell	B4	n	59.0
+i_itself	cell	A5	s	'2024'
+i_itself	cell	B5	n	23.0
+i_itself	cell	A6	s	'A.B'
+i_itself	cell	B6	n	61.0
+i_itself	cell	A7	s	'A]B'
+i_itself	cell	B7	n	37.0
+i_itself	cell	A8	s	'A_B'
+i_itself	cell	B8	n	67.0
+i_itself	cell	A9	s	'a-b'
+i_itself	cell	B9	n	31.0
+i_itself	cell	A10	s	'café'
+i_itself	cell	B10	n	53.0
+i_itself	cell	A11	s	'East'
+i_itself	cell	B11	n	3.0
+i_itself	cell	A12	s	'Item'
+i_itself	cell	B12	n	17.0
+i_itself	cell	A13	s	'Key'
+i_itself	cell	B13	n	71.0
+i_itself	cell	A14	s	'New York'
+i_itself	cell	B14	n	7.0
+i_itself	cell	A15	s	"O'Brien"
+i_itself	cell	B15	n	11.0
+i_itself	cell	A16	s	'Q1'
+i_itself	cell	B16	n	19.0
+i_itself	cell	A17	s	'Qty'
+i_itself	cell	B17	n	13.0
+i_itself	cell	A18	s	'R1C1'
+i_itself	cell	B18	n	29.0
+i_itself	cell	A19	s	'SUM'
+i_itself	cell	B19	n	43.0
+i_itself	cell	A20	s	'TRUE'
+i_itself	cell	B20	n	41.0
+i_itself	cell	A21	s	'West'
+i_itself	cell	B21	n	5.0
+i_itself	cell	A22	s	'x"y'
+i_itself	cell	B22	n	47.0
+i_itself	cell	A23	s	'Z'
+i_itself	cell	B23	e	'#REF!'
+i_itself	cell	A24	s	'Grand Total'
+i_itself	cell	B24	e	'#REF!'
+i_itself	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_itself	field	Item	{}	[]
+i_itself	field	Sales Rep	{}	[]
+i_itself	field	Qty	{}	[]
+i_itself	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_itself	rowItems	0	{}	[0]
+i_itself	rowItems	1	{}	[1]
+i_itself	rowItems	2	{}	[2]
+i_itself	rowItems	3	{}	[3]
+i_itself	rowItems	4	{}	[4]
+i_itself	rowItems	5	{}	[5]
+i_itself	rowItems	6	{}	[6]
+i_itself	rowItems	7	{}	[7]
+i_itself	rowItems	8	{}	[8]
+i_itself	rowItems	9	{}	[9]
+i_itself	rowItems	10	{}	[10]
+i_itself	rowItems	11	{}	[11]
+i_itself	rowItems	12	{}	[12]
+i_itself	rowItems	13	{}	[13]
+i_itself	rowItems	14	{}	[14]
+i_itself	rowItems	15	{}	[15]
+i_itself	rowItems	16	{}	[16]
+i_itself	rowItems	17	{}	[17]
+i_itself	rowItems	18	{}	[18]
+i_itself	rowItems	19	{}	[19]
+i_itself	rowItems	20	{"t":"grand"}	[0]
+i_itself	colItems	0	{}	[]
+i_itself	formula			'Key[Z]+1'
+i_itself	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_with_item	cell	A3	s	'Row Labels'
+i_with_item	cell	B3	s	'Sum of Qty'
+i_with_item	cell	A4	s	'1st'
+i_with_item	cell	B4	n	59.0
+i_with_item	cell	A5	s	'2024'
+i_with_item	cell	B5	n	23.0
+i_with_item	cell	A6	s	'A.B'
+i_with_item	cell	B6	n	61.0
+i_with_item	cell	A7	s	'A]B'
+i_with_item	cell	B7	n	37.0
+i_with_item	cell	A8	s	'A_B'
+i_with_item	cell	B8	n	67.0
+i_with_item	cell	A9	s	'a-b'
+i_with_item	cell	B9	n	31.0
+i_with_item	cell	A10	s	'café'
+i_with_item	cell	B10	n	53.0
+i_with_item	cell	A11	s	'East'
+i_with_item	cell	B11	n	3.0
+i_with_item	cell	A12	s	'Item'
+i_with_item	cell	B12	n	17.0
+i_with_item	cell	A13	s	'Key'
+i_with_item	cell	B13	n	71.0
+i_with_item	cell	A14	s	'New York'
+i_with_item	cell	B14	n	7.0
+i_with_item	cell	A15	s	"O'Brien"
+i_with_item	cell	B15	n	11.0
+i_with_item	cell	A16	s	'Q1'
+i_with_item	cell	B16	n	19.0
+i_with_item	cell	A17	s	'Qty'
+i_with_item	cell	B17	n	13.0
+i_with_item	cell	A18	s	'R1C1'
+i_with_item	cell	B18	n	29.0
+i_with_item	cell	A19	s	'SUM'
+i_with_item	cell	B19	n	43.0
+i_with_item	cell	A20	s	'TRUE'
+i_with_item	cell	B20	n	41.0
+i_with_item	cell	A21	s	'West'
+i_with_item	cell	B21	n	5.0
+i_with_item	cell	A22	s	'x"y'
+i_with_item	cell	B22	n	47.0
+i_with_item	cell	A23	s	'Z'
+i_with_item	cell	B23	e	'#REF!'
+i_with_item	cell	A24	s	'Grand Total'
+i_with_item	cell	B24	e	'#REF!'
+i_with_item	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_with_item	field	Item	{}	[]
+i_with_item	field	Sales Rep	{}	[]
+i_with_item	field	Qty	{}	[]
+i_with_item	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_with_item	rowItems	0	{}	[0]
+i_with_item	rowItems	1	{}	[1]
+i_with_item	rowItems	2	{}	[2]
+i_with_item	rowItems	3	{}	[3]
+i_with_item	rowItems	4	{}	[4]
+i_with_item	rowItems	5	{}	[5]
+i_with_item	rowItems	6	{}	[6]
+i_with_item	rowItems	7	{}	[7]
+i_with_item	rowItems	8	{}	[8]
+i_with_item	rowItems	9	{}	[9]
+i_with_item	rowItems	10	{}	[10]
+i_with_item	rowItems	11	{}	[11]
+i_with_item	rowItems	12	{}	[12]
+i_with_item	rowItems	13	{}	[13]
+i_with_item	rowItems	14	{}	[14]
+i_with_item	rowItems	15	{}	[15]
+i_with_item	rowItems	16	{}	[16]
+i_with_item	rowItems	17	{}	[17]
+i_with_item	rowItems	18	{}	[18]
+i_with_item	rowItems	19	{}	[19]
+i_with_item	rowItems	20	{"t":"grand"}	[0]
+i_with_item	colItems	0	{}	[]
+i_with_item	formula			'Key[East]+Key[Z]'
+i_with_item	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_untaken	cell	A3	s	'Row Labels'
+i_untaken	cell	B3	s	'Sum of Qty'
+i_untaken	cell	A4	s	'1st'
+i_untaken	cell	B4	n	59.0
+i_untaken	cell	A5	s	'2024'
+i_untaken	cell	B5	n	23.0
+i_untaken	cell	A6	s	'A.B'
+i_untaken	cell	B6	n	61.0
+i_untaken	cell	A7	s	'A]B'
+i_untaken	cell	B7	n	37.0
+i_untaken	cell	A8	s	'A_B'
+i_untaken	cell	B8	n	67.0
+i_untaken	cell	A9	s	'a-b'
+i_untaken	cell	B9	n	31.0
+i_untaken	cell	A10	s	'café'
+i_untaken	cell	B10	n	53.0
+i_untaken	cell	A11	s	'East'
+i_untaken	cell	B11	n	3.0
+i_untaken	cell	A12	s	'Item'
+i_untaken	cell	B12	n	17.0
+i_untaken	cell	A13	s	'Key'
+i_untaken	cell	B13	n	71.0
+i_untaken	cell	A14	s	'New York'
+i_untaken	cell	B14	n	7.0
+i_untaken	cell	A15	s	"O'Brien"
+i_untaken	cell	B15	n	11.0
+i_untaken	cell	A16	s	'Q1'
+i_untaken	cell	B16	n	19.0
+i_untaken	cell	A17	s	'Qty'
+i_untaken	cell	B17	n	13.0
+i_untaken	cell	A18	s	'R1C1'
+i_untaken	cell	B18	n	29.0
+i_untaken	cell	A19	s	'SUM'
+i_untaken	cell	B19	n	43.0
+i_untaken	cell	A20	s	'TRUE'
+i_untaken	cell	B20	n	41.0
+i_untaken	cell	A21	s	'West'
+i_untaken	cell	B21	n	5.0
+i_untaken	cell	A22	s	'x"y'
+i_untaken	cell	B22	n	47.0
+i_untaken	cell	A23	s	'Z'
+i_untaken	cell	B23	e	'#REF!'
+i_untaken	cell	A24	s	'Grand Total'
+i_untaken	cell	B24	e	'#REF!'
+i_untaken	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_untaken	field	Item	{}	[]
+i_untaken	field	Sales Rep	{}	[]
+i_untaken	field	Qty	{}	[]
+i_untaken	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_untaken	rowItems	0	{}	[0]
+i_untaken	rowItems	1	{}	[1]
+i_untaken	rowItems	2	{}	[2]
+i_untaken	rowItems	3	{}	[3]
+i_untaken	rowItems	4	{}	[4]
+i_untaken	rowItems	5	{}	[5]
+i_untaken	rowItems	6	{}	[6]
+i_untaken	rowItems	7	{}	[7]
+i_untaken	rowItems	8	{}	[8]
+i_untaken	rowItems	9	{}	[9]
+i_untaken	rowItems	10	{}	[10]
+i_untaken	rowItems	11	{}	[11]
+i_untaken	rowItems	12	{}	[12]
+i_untaken	rowItems	13	{}	[13]
+i_untaken	rowItems	14	{}	[14]
+i_untaken	rowItems	15	{}	[15]
+i_untaken	rowItems	16	{}	[16]
+i_untaken	rowItems	17	{}	[17]
+i_untaken	rowItems	18	{}	[18]
+i_untaken	rowItems	19	{}	[19]
+i_untaken	rowItems	20	{"t":"grand"}	[0]
+i_untaken	colItems	0	{}	[]
+i_untaken	formula			'IF(Key[East]>0,Key[East],Key[Z])'
+i_untaken	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_taken	cell	A3	s	'Row Labels'
+i_taken	cell	B3	s	'Sum of Qty'
+i_taken	cell	A4	s	'1st'
+i_taken	cell	B4	n	59.0
+i_taken	cell	A5	s	'2024'
+i_taken	cell	B5	n	23.0
+i_taken	cell	A6	s	'A.B'
+i_taken	cell	B6	n	61.0
+i_taken	cell	A7	s	'A]B'
+i_taken	cell	B7	n	37.0
+i_taken	cell	A8	s	'A_B'
+i_taken	cell	B8	n	67.0
+i_taken	cell	A9	s	'a-b'
+i_taken	cell	B9	n	31.0
+i_taken	cell	A10	s	'café'
+i_taken	cell	B10	n	53.0
+i_taken	cell	A11	s	'East'
+i_taken	cell	B11	n	3.0
+i_taken	cell	A12	s	'Item'
+i_taken	cell	B12	n	17.0
+i_taken	cell	A13	s	'Key'
+i_taken	cell	B13	n	71.0
+i_taken	cell	A14	s	'New York'
+i_taken	cell	B14	n	7.0
+i_taken	cell	A15	s	"O'Brien"
+i_taken	cell	B15	n	11.0
+i_taken	cell	A16	s	'Q1'
+i_taken	cell	B16	n	19.0
+i_taken	cell	A17	s	'Qty'
+i_taken	cell	B17	n	13.0
+i_taken	cell	A18	s	'R1C1'
+i_taken	cell	B18	n	29.0
+i_taken	cell	A19	s	'SUM'
+i_taken	cell	B19	n	43.0
+i_taken	cell	A20	s	'TRUE'
+i_taken	cell	B20	n	41.0
+i_taken	cell	A21	s	'West'
+i_taken	cell	B21	n	5.0
+i_taken	cell	A22	s	'x"y'
+i_taken	cell	B22	n	47.0
+i_taken	cell	A23	s	'Z'
+i_taken	cell	B23	e	'#REF!'
+i_taken	cell	A24	s	'Grand Total'
+i_taken	cell	B24	e	'#REF!'
+i_taken	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_taken	field	Item	{}	[]
+i_taken	field	Sales Rep	{}	[]
+i_taken	field	Qty	{}	[]
+i_taken	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_taken	rowItems	0	{}	[0]
+i_taken	rowItems	1	{}	[1]
+i_taken	rowItems	2	{}	[2]
+i_taken	rowItems	3	{}	[3]
+i_taken	rowItems	4	{}	[4]
+i_taken	rowItems	5	{}	[5]
+i_taken	rowItems	6	{}	[6]
+i_taken	rowItems	7	{}	[7]
+i_taken	rowItems	8	{}	[8]
+i_taken	rowItems	9	{}	[9]
+i_taken	rowItems	10	{}	[10]
+i_taken	rowItems	11	{}	[11]
+i_taken	rowItems	12	{}	[12]
+i_taken	rowItems	13	{}	[13]
+i_taken	rowItems	14	{}	[14]
+i_taken	rowItems	15	{}	[15]
+i_taken	rowItems	16	{}	[16]
+i_taken	rowItems	17	{}	[17]
+i_taken	rowItems	18	{}	[18]
+i_taken	rowItems	19	{}	[19]
+i_taken	rowItems	20	{"t":"grand"}	[0]
+i_taken	colItems	0	{}	[]
+i_taken	formula			'IF(Key[East]<0,Key[East],Key[Z])'
+i_taken	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_caught	cell	A3	s	'Row Labels'
+i_caught	cell	B3	s	'Sum of Qty'
+i_caught	cell	A4	s	'1st'
+i_caught	cell	B4	n	59.0
+i_caught	cell	A5	s	'2024'
+i_caught	cell	B5	n	23.0
+i_caught	cell	A6	s	'A.B'
+i_caught	cell	B6	n	61.0
+i_caught	cell	A7	s	'A]B'
+i_caught	cell	B7	n	37.0
+i_caught	cell	A8	s	'A_B'
+i_caught	cell	B8	n	67.0
+i_caught	cell	A9	s	'a-b'
+i_caught	cell	B9	n	31.0
+i_caught	cell	A10	s	'café'
+i_caught	cell	B10	n	53.0
+i_caught	cell	A11	s	'East'
+i_caught	cell	B11	n	3.0
+i_caught	cell	A12	s	'Item'
+i_caught	cell	B12	n	17.0
+i_caught	cell	A13	s	'Key'
+i_caught	cell	B13	n	71.0
+i_caught	cell	A14	s	'New York'
+i_caught	cell	B14	n	7.0
+i_caught	cell	A15	s	"O'Brien"
+i_caught	cell	B15	n	11.0
+i_caught	cell	A16	s	'Q1'
+i_caught	cell	B16	n	19.0
+i_caught	cell	A17	s	'Qty'
+i_caught	cell	B17	n	13.0
+i_caught	cell	A18	s	'R1C1'
+i_caught	cell	B18	n	29.0
+i_caught	cell	A19	s	'SUM'
+i_caught	cell	B19	n	43.0
+i_caught	cell	A20	s	'TRUE'
+i_caught	cell	B20	n	41.0
+i_caught	cell	A21	s	'West'
+i_caught	cell	B21	n	5.0
+i_caught	cell	A22	s	'x"y'
+i_caught	cell	B22	n	47.0
+i_caught	cell	A23	s	'Z'
+i_caught	cell	B23	e	'#REF!'
+i_caught	cell	A24	s	'Grand Total'
+i_caught	cell	B24	e	'#REF!'
+i_caught	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_caught	field	Item	{}	[]
+i_caught	field	Sales Rep	{}	[]
+i_caught	field	Qty	{}	[]
+i_caught	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_caught	rowItems	0	{}	[0]
+i_caught	rowItems	1	{}	[1]
+i_caught	rowItems	2	{}	[2]
+i_caught	rowItems	3	{}	[3]
+i_caught	rowItems	4	{}	[4]
+i_caught	rowItems	5	{}	[5]
+i_caught	rowItems	6	{}	[6]
+i_caught	rowItems	7	{}	[7]
+i_caught	rowItems	8	{}	[8]
+i_caught	rowItems	9	{}	[9]
+i_caught	rowItems	10	{}	[10]
+i_caught	rowItems	11	{}	[11]
+i_caught	rowItems	12	{}	[12]
+i_caught	rowItems	13	{}	[13]
+i_caught	rowItems	14	{}	[14]
+i_caught	rowItems	15	{}	[15]
+i_caught	rowItems	16	{}	[16]
+i_caught	rowItems	17	{}	[17]
+i_caught	rowItems	18	{}	[18]
+i_caught	rowItems	19	{}	[19]
+i_caught	rowItems	20	{"t":"grand"}	[0]
+i_caught	colItems	0	{}	[]
+i_caught	formula			'IFERROR(Key[Z],7)'
+i_caught	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_counted	cell	A3	s	'Row Labels'
+i_counted	cell	B3	s	'Sum of Qty'
+i_counted	cell	A4	s	'1st'
+i_counted	cell	B4	n	59.0
+i_counted	cell	A5	s	'2024'
+i_counted	cell	B5	n	23.0
+i_counted	cell	A6	s	'A.B'
+i_counted	cell	B6	n	61.0
+i_counted	cell	A7	s	'A]B'
+i_counted	cell	B7	n	37.0
+i_counted	cell	A8	s	'A_B'
+i_counted	cell	B8	n	67.0
+i_counted	cell	A9	s	'a-b'
+i_counted	cell	B9	n	31.0
+i_counted	cell	A10	s	'café'
+i_counted	cell	B10	n	53.0
+i_counted	cell	A11	s	'East'
+i_counted	cell	B11	n	3.0
+i_counted	cell	A12	s	'Item'
+i_counted	cell	B12	n	17.0
+i_counted	cell	A13	s	'Key'
+i_counted	cell	B13	n	71.0
+i_counted	cell	A14	s	'New York'
+i_counted	cell	B14	n	7.0
+i_counted	cell	A15	s	"O'Brien"
+i_counted	cell	B15	n	11.0
+i_counted	cell	A16	s	'Q1'
+i_counted	cell	B16	n	19.0
+i_counted	cell	A17	s	'Qty'
+i_counted	cell	B17	n	13.0
+i_counted	cell	A18	s	'R1C1'
+i_counted	cell	B18	n	29.0
+i_counted	cell	A19	s	'SUM'
+i_counted	cell	B19	n	43.0
+i_counted	cell	A20	s	'TRUE'
+i_counted	cell	B20	n	41.0
+i_counted	cell	A21	s	'West'
+i_counted	cell	B21	n	5.0
+i_counted	cell	A22	s	'x"y'
+i_counted	cell	B22	n	47.0
+i_counted	cell	A23	s	'Z'
+i_counted	cell	B23	e	'#REF!'
+i_counted	cell	A24	s	'Grand Total'
+i_counted	cell	B24	e	'#REF!'
+i_counted	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_counted	field	Item	{}	[]
+i_counted	field	Sales Rep	{}	[]
+i_counted	field	Qty	{}	[]
+i_counted	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_counted	rowItems	0	{}	[0]
+i_counted	rowItems	1	{}	[1]
+i_counted	rowItems	2	{}	[2]
+i_counted	rowItems	3	{}	[3]
+i_counted	rowItems	4	{}	[4]
+i_counted	rowItems	5	{}	[5]
+i_counted	rowItems	6	{}	[6]
+i_counted	rowItems	7	{}	[7]
+i_counted	rowItems	8	{}	[8]
+i_counted	rowItems	9	{}	[9]
+i_counted	rowItems	10	{}	[10]
+i_counted	rowItems	11	{}	[11]
+i_counted	rowItems	12	{}	[12]
+i_counted	rowItems	13	{}	[13]
+i_counted	rowItems	14	{}	[14]
+i_counted	rowItems	15	{}	[15]
+i_counted	rowItems	16	{}	[16]
+i_counted	rowItems	17	{}	[17]
+i_counted	rowItems	18	{}	[18]
+i_counted	rowItems	19	{}	[19]
+i_counted	rowItems	20	{"t":"grand"}	[0]
+i_counted	colItems	0	{}	[]
+i_counted	formula			'COUNT(Key[East],Key[Z])'
+i_counted	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_column	cell	A3	s	'Sum of Qty'
+i_column	cell	B3	s	'Column Labels'
+i_column	cell	A4	s	'Row Labels'
+i_column	cell	B4	s	'A'
+i_column	cell	C4	s	'B'
+i_column	cell	D4	s	'East'
+i_column	cell	E4	s	'Grand Total'
+i_column	cell	A5	s	'1st'
+i_column	cell	B5	n	59.0
+i_column	cell	E5	n	59.0
+i_column	cell	A6	s	'2024'
+i_column	cell	C6	n	23.0
+i_column	cell	E6	n	23.0
+i_column	cell	A7	s	'A.B'
+i_column	cell	C7	n	61.0
+i_column	cell	E7	n	61.0
+i_column	cell	A8	s	'A]B'
+i_column	cell	C8	n	37.0
+i_column	cell	E8	n	37.0
+i_column	cell	A9	s	'A_B'
+i_column	cell	D9	n	67.0
+i_column	cell	E9	n	67.0
+i_column	cell	A10	s	'a-b'
+i_column	cell	B10	n	31.0
+i_column	cell	E10	n	31.0
+i_column	cell	A11	s	'café'
+i_column	cell	D11	n	53.0
+i_column	cell	E11	n	53.0
+i_column	cell	A12	s	'East'
+i_column	cell	B12	n	3.0
+i_column	cell	E12	n	3.0
+i_column	cell	A13	s	'Item'
+i_column	cell	D13	n	17.0
+i_column	cell	E13	n	17.0
+i_column	cell	A14	s	'Key'
+i_column	cell	B14	n	71.0
+i_column	cell	E14	n	71.0
+i_column	cell	A15	s	'New York'
+i_column	cell	D15	n	7.0
+i_column	cell	E15	n	7.0
+i_column	cell	A16	s	"O'Brien"
+i_column	cell	B16	n	11.0
+i_column	cell	E16	n	11.0
+i_column	cell	A17	s	'Q1'
+i_column	cell	B17	n	19.0
+i_column	cell	E17	n	19.0
+i_column	cell	A18	s	'Qty'
+i_column	cell	C18	n	13.0
+i_column	cell	E18	n	13.0
+i_column	cell	A19	s	'R1C1'
+i_column	cell	D19	n	29.0
+i_column	cell	E19	n	29.0
+i_column	cell	A20	s	'SUM'
+i_column	cell	B20	n	43.0
+i_column	cell	E20	n	43.0
+i_column	cell	A21	s	'TRUE'
+i_column	cell	D21	n	41.0
+i_column	cell	E21	n	41.0
+i_column	cell	A22	s	'West'
+i_column	cell	C22	n	5.0
+i_column	cell	E22	n	5.0
+i_column	cell	A23	s	'x"y'
+i_column	cell	C23	n	47.0
+i_column	cell	E23	n	47.0
+i_column	cell	A24	s	'Z'
+i_column	cell	B24	e	'#REF!'
+i_column	cell	C24	e	'#REF!'
+i_column	cell	D24	e	'#REF!'
+i_column	cell	E24	e	'#REF!'
+i_column	cell	A25	s	'Grand Total'
+i_column	cell	B25	e	'#REF!'
+i_column	cell	C25	e	'#REF!'
+i_column	cell	D25	e	'#REF!'
+i_column	cell	E25	e	'#REF!'
+i_column	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_column	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('East', {}), (None, {'t': 'default'})]
+i_column	field	Sales Rep	{}	[]
+i_column	field	Qty	{}	[]
+i_column	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_column	rowItems	0	{}	[0]
+i_column	rowItems	1	{}	[1]
+i_column	rowItems	2	{}	[2]
+i_column	rowItems	3	{}	[3]
+i_column	rowItems	4	{}	[4]
+i_column	rowItems	5	{}	[5]
+i_column	rowItems	6	{}	[6]
+i_column	rowItems	7	{}	[7]
+i_column	rowItems	8	{}	[8]
+i_column	rowItems	9	{}	[9]
+i_column	rowItems	10	{}	[10]
+i_column	rowItems	11	{}	[11]
+i_column	rowItems	12	{}	[12]
+i_column	rowItems	13	{}	[13]
+i_column	rowItems	14	{}	[14]
+i_column	rowItems	15	{}	[15]
+i_column	rowItems	16	{}	[16]
+i_column	rowItems	17	{}	[17]
+i_column	rowItems	18	{}	[18]
+i_column	rowItems	19	{}	[19]
+i_column	rowItems	20	{"t":"grand"}	[0]
+i_column	colItems	0	{}	[0]
+i_column	colItems	1	{}	[1]
+i_column	colItems	2	{}	[2]
+i_column	colItems	3	{"t":"grand"}	[0]
+i_column	formula			'Key[Z]+1'
+i_column	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_column	shared	Item		[('s', 'A', {}), ('s', 'B', {}), ('s', 'East', {})]
+i_mutual	cell	A3	s	'Row Labels'
+i_mutual	cell	B3	s	'Sum of Qty'
+i_mutual	cell	A4	s	'1st'
+i_mutual	cell	B4	n	59.0
+i_mutual	cell	A5	s	'2024'
+i_mutual	cell	B5	n	23.0
+i_mutual	cell	A6	s	'A.B'
+i_mutual	cell	B6	n	61.0
+i_mutual	cell	A7	s	'A]B'
+i_mutual	cell	B7	n	37.0
+i_mutual	cell	A8	s	'A_B'
+i_mutual	cell	B8	n	67.0
+i_mutual	cell	A9	s	'a-b'
+i_mutual	cell	B9	n	31.0
+i_mutual	cell	A10	s	'café'
+i_mutual	cell	B10	n	53.0
+i_mutual	cell	A11	s	'East'
+i_mutual	cell	B11	n	3.0
+i_mutual	cell	A12	s	'Item'
+i_mutual	cell	B12	n	17.0
+i_mutual	cell	A13	s	'Key'
+i_mutual	cell	B13	n	71.0
+i_mutual	cell	A14	s	'New York'
+i_mutual	cell	B14	n	7.0
+i_mutual	cell	A15	s	"O'Brien"
+i_mutual	cell	B15	n	11.0
+i_mutual	cell	A16	s	'Q1'
+i_mutual	cell	B16	n	19.0
+i_mutual	cell	A17	s	'Qty'
+i_mutual	cell	B17	n	13.0
+i_mutual	cell	A18	s	'R1C1'
+i_mutual	cell	B18	n	29.0
+i_mutual	cell	A19	s	'SUM'
+i_mutual	cell	B19	n	43.0
+i_mutual	cell	A20	s	'TRUE'
+i_mutual	cell	B20	n	41.0
+i_mutual	cell	A21	s	'West'
+i_mutual	cell	B21	n	5.0
+i_mutual	cell	A22	s	'x"y'
+i_mutual	cell	B22	n	47.0
+i_mutual	cell	A23	s	'Y'
+i_mutual	cell	B23	e	'#REF!'
+i_mutual	cell	A24	s	'Z'
+i_mutual	cell	B24	e	'#REF!'
+i_mutual	cell	A25	s	'Grand Total'
+i_mutual	cell	B25	e	'#REF!'
+i_mutual	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Y', {'f': '1'}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_mutual	field	Item	{}	[]
+i_mutual	field	Sales Rep	{}	[]
+i_mutual	field	Qty	{}	[]
+i_mutual	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_mutual	rowItems	0	{}	[0]
+i_mutual	rowItems	1	{}	[1]
+i_mutual	rowItems	2	{}	[2]
+i_mutual	rowItems	3	{}	[3]
+i_mutual	rowItems	4	{}	[4]
+i_mutual	rowItems	5	{}	[5]
+i_mutual	rowItems	6	{}	[6]
+i_mutual	rowItems	7	{}	[7]
+i_mutual	rowItems	8	{}	[8]
+i_mutual	rowItems	9	{}	[9]
+i_mutual	rowItems	10	{}	[10]
+i_mutual	rowItems	11	{}	[11]
+i_mutual	rowItems	12	{}	[12]
+i_mutual	rowItems	13	{}	[13]
+i_mutual	rowItems	14	{}	[14]
+i_mutual	rowItems	15	{}	[15]
+i_mutual	rowItems	16	{}	[16]
+i_mutual	rowItems	17	{}	[17]
+i_mutual	rowItems	18	{}	[18]
+i_mutual	rowItems	19	{}	[19]
+i_mutual	rowItems	20	{}	[20]
+i_mutual	rowItems	21	{"t":"grand"}	[0]
+i_mutual	colItems	0	{}	[]
+i_mutual	formula			'Key[Z]+1'
+i_mutual	formula			'Key[Y]+1'
+i_mutual	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Y', {'f': '1'}), ('s', 'Z', {'f': '1'})]

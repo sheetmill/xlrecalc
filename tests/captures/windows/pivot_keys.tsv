@@ -311,603 +311,635 @@
 #    "inputs": {
 #     "c_built.xlsx": {
 #      "bytes": 10826,
-#      "sha256": "6841252dec91e9ffe309a8c3979a33f30ca407d69f00d26fe82e1585ef3a129f"
+#      "sha256": "1b755841e27b57858963ded12c042a3f1e1569daf7fe94863f711ca55e9fac8f"
 #     },
 #     "c_days.xlsx": {
 #      "bytes": 10266,
-#      "sha256": "b48292877d69005599df951de6aa9040aa534cddee1df91893e1562e8829d933"
+#      "sha256": "17c597a8c6534ce4d93b32f37bcc4959ab1c340027eb98169a0197485a76875d"
 #     },
 #     "c_days_down.xlsx": {
 #      "bytes": 10304,
-#      "sha256": "6d89dfac2bcf1a624e766b372f0f4214b3d85df83fc36db7db4fd2e66d69cc25"
+#      "sha256": "699c173e17265eab5acdf7c403820f9355e29e5cacc967dc2ab0956228c74dcc"
 #     },
 #     "c_days_up.xlsx": {
 #      "bytes": 10304,
-#      "sha256": "7b02b8b5dcd4e2f68334c317a4ea13f17dfa89030c8aed0660a1312e689fa620"
+#      "sha256": "feb1c5e064f07a5a6680716fbce804bf1f04392d0768ccc3cda0e821db9fd6da"
 #     },
 #     "c_down.xlsx": {
 #      "bytes": 10865,
-#      "sha256": "77f9b1584ba6371eb3eb8f3c76aaefa709259b1ef728509d6f7804020bc07f20"
+#      "sha256": "375d1774b368c79a1d2432ff3cbf1aca30b60374409010a5215f340c6f0cf55a"
 #     },
 #     "c_down_no_lists.xlsx": {
 #      "bytes": 10853,
-#      "sha256": "5a2d35469e79ee1698d9848a0325c432accdb2803eaa78d270fed44ed9f24394"
+#      "sha256": "9da59be1a4aba1b139c1c91f4c2a049ae6258f6a6a33bee7a496d24bd7a31e7e"
 #     },
 #     "c_may.xlsx": {
 #      "bytes": 10176,
-#      "sha256": "78c2f9562640bc1fb56da10266ddc706cb1fdb9c5e21c4691a0b4b1f525411f8"
+#      "sha256": "28157dbf0f1c4fee5354cf1f7e82377ea5b9580b626016794a89c65d4acf2fd1"
 #     },
 #     "c_may_down.xlsx": {
 #      "bytes": 10191,
-#      "sha256": "6e6e8af9aa13ce6fba92fab7643c2d257f82f97ee24752708df136340fafc020"
+#      "sha256": "f26c25851d7fcc57f798372fc47c77c25420db69af665bfcbfcdd436ac7a98dc"
 #     },
 #     "c_months.xlsx": {
 #      "bytes": 10281,
-#      "sha256": "33103bef953449d46a110b4da0ceaf4ddc7eaab09d795665cdc69c143d19c20a"
+#      "sha256": "9cf1685c692fa0b3f8e75efdb8b8f3fc881a9beea4a6256ddc4b4568ce4aa6d1"
 #     },
 #     "c_months_down.xlsx": {
 #      "bytes": 10318,
-#      "sha256": "e37b3a74f835199d27e34a39f669a7e16910d8a8982e3405f02c8d7cee3aab83"
+#      "sha256": "1bd22b39c8350eb8873ea3567d9f60ae8cc7fd637ca9dbfd18dee8dca4ff86bb"
 #     },
 #     "c_months_up.xlsx": {
 #      "bytes": 10317,
-#      "sha256": "ceb0c0749b52726a35fe82d18476c3270b03555c30e5634574df394e73e120a7"
+#      "sha256": "e9058885059e86ef4c504b0a44576086ac6943678bebe5d923279474a53819d2"
 #     },
 #     "c_new.xlsx": {
 #      "bytes": 10850,
-#      "sha256": "9976596314a21d2d782c56f6b4ad193f0f6f3d95180938113cba411c8b97fc3e"
+#      "sha256": "a0a6daeaeb50f8b380cbdeca8b5491be21981dd839ea822f1a2bd6cf43c8c523"
 #     },
 #     "c_up.xlsx": {
 #      "bytes": 10864,
-#      "sha256": "d4945b713882388d827bf0db55ac0b897217c8dc87a3cc0893f52ec02e010126"
+#      "sha256": "8af9e21000ebc8897b8431dd9a6cbb7faa27efac3ec06f91e5d73a8dc3e62bdd"
 #     },
 #     "c_up_no_lists.xlsx": {
 #      "bytes": 10852,
-#      "sha256": "9fde800e4919f958fd8ece88cd8cb51c507394a6651e60a1803bb28a0e3917ac"
+#      "sha256": "c443c720a57f42e5e8d5c18bb24d1c964d008652d0f55030ef10705c79150e7e"
 #     },
 #     "f_accent.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "92699c8ba39741432e7897cf405f3ee467fcaff765085373f1f5a30d2c0466b6"
+#      "sha256": "8aa620fc8ca1f0f3de1039f001830b425ce640c91a611d6a7d6c9ddd75a77fb6"
 #     },
 #     "f_bare.xlsx": {
 #      "bytes": 11278,
-#      "sha256": "1df702cf2d4908ddced295290c73434b8461739440f13f6b28fb0b826bd06028"
+#      "sha256": "65b6173eb3f2f379612b7468ad03f3953565b43ce28001430f624c1936705590"
 #     },
 #     "f_bracket_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "b3c58cc38f47fea7870f68c164c27d9e01e09950da7713efb575899bfcb0abb4"
+#      "sha256": "403b4f7c39406e8e35059b04d1b1bf68b1c79b0b65052eaece48c0182a82038b"
 #     },
 #     "f_bracket_in_quoted.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "ade9000687f7321408e85e891c4e1c2b56411b8e41bfffbebd931ed35a25e40a"
+#      "sha256": "8de1b4781b4ea21b5e3eceeef85dd0aef677dde026f2412cf8c856c14292d60e"
 #     },
 #     "f_bracket_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "2ac157afc5056103f06426031685d35c891f374387c5a02ce8daeb60510c1dbc"
+#      "sha256": "d41f19e994a6f8c125e435845b84e7d5e22e16bfc3dc4a87e7829e85e95b6951"
 #     },
 #     "f_case.xlsx": {
 #      "bytes": 11283,
-#      "sha256": "e077bfb21f26836ff9461b3e5ea83042c40f6d24d224f722bcd0d4dac7fc9e99"
+#      "sha256": "62933d78294d7482b4bb7260ab5410e75a58b0a0c8ade88ab17935c7fa83c0ef"
 #     },
 #     "f_cell.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "88868ae602df17dfe8cd05e699ad4056efca5cdb580951b65de1c6f2c0c77f35"
+#      "sha256": "82536685f021166d9ee2986fbeab39ec5745989ab1eed597d9dea613bc357096"
 #     },
 #     "f_cell_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "1f66a2652aa58dc12016866a6f68cd4c3f6b7611078c60f1cdcb2a6cdf69cfdb"
+#      "sha256": "6b31517bc6838306466b1571390d0c4ca3b959caf6f0aca729be8c499f596280"
 #     },
 #     "f_cell_in_quoted.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "48dce54ca2ba4ce0790e5ef7629ab35ecea00f4676925cad2d7a34a7a367a56c"
+#      "sha256": "5c97f8d9ec63390fcbec528e4cd9ac700a837c7a267fc86bf35885e4aa6dbfa9"
 #     },
 #     "f_cell_quoted.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "86d08af29906549ebfd6ceb8a2db8206d946b4f19ce6d7e87f12bbdd61b29779"
+#      "sha256": "12d70fa2b3ba378e8bab2aefdf682b34886cacd74e21c016b48636cc4f46361c"
 #     },
 #     "f_data_field.xlsx": {
 #      "bytes": 11276,
-#      "sha256": "af4f1ad0993f6632686421490d9a0aa4b54607ad81cea5b7d1cd74662ca67da4"
+#      "sha256": "00f075635f9f80f2fd606a271d6662a548cf38da9c20232829e01e1e13935ce0"
 #     },
 #     "f_digit.xlsx": {
 #      "bytes": 11276,
-#      "sha256": "b7de5a450e6413d3002c303171ea6bdc4564efe47955fe6f1c1db66e10749ef9"
+#      "sha256": "d5ec02a3c315b6b08b20a1837f3a5f32f6cf939f12ae6956c67b23cd8c032e0d"
 #     },
 #     "f_digit_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "e222734395013d381983d3bd98f9c5fbbe01273117474ba13d9c85d68039ff9f"
+#      "sha256": "99e2e1f21ade8b705459a1e799fc0696fcd1d5dd63979a8e2e06152faa782313"
 #     },
 #     "f_digit_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "7f2b214fbd2f70ee9e1800d0f8bacdcf4d91df24450c006be596b9a65181e927"
+#      "sha256": "647399b11d9edecf27e2e6b8bfb5c139ae3454ac16458c2bd4cd6c672b4209db"
 #     },
 #     "f_dot.xlsx": {
 #      "bytes": 11278,
-#      "sha256": "b60a18a4c6a9778c6676726afaca6c36b9bdcf8ecdbf7b39577d01e391a3a98c"
+#      "sha256": "a1c457a6b6fbc51f75383d1929addbfd6b963b09859e7274635480d9f4caf9f7"
 #     },
 #     "f_double_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "11152474a6cc4a4e4c94647273e5021907a17608fee17f0fce4d2913c3566579"
+#      "sha256": "ebb6dda1c47a28ab452308871f66609b06fa835f6a00906537b6dd054d3a9d54"
 #     },
 #     "f_double_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "02ac2bc75adb647d318b5d391ad8edb0437030e13f233a2bf222deb6ee4824d3"
+#      "sha256": "44632d57e8342584387d7dd91b0633b5e487d3506ea92da6ac95e184d03a1ed2"
 #     },
 #     "f_equals.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "d7a63bc01c005ba41f3ba431023d66322293b822ca4f9a8d7dd8af1f613df974"
+#      "sha256": "5ffb75aeb6ded6a40a3fcad656bf2751f055afe2a29298a7ed17fd21500f6aed"
 #     },
 #     "f_field.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "418ee670b1e4d9ff0f3d3ad2a96ddf71d7602334409b78ec285b0ace79c8accb"
+#      "sha256": "078b05f42055c7460d35ba5567a68f9853c45aa9d766c90424d24927384c0cd0"
 #     },
 #     "f_field_in.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "cd7ae5b206ab923e9785127fc1b07cb9f6c2c996c05d974167d5948eddb99cbf"
+#      "sha256": "5d566989a79d5255ed10ee4676ccd405ae7a99a0b373139cf1689cc21a840615"
 #     },
 #     "f_field_quoted.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "5e057c3b9a82f5001c48397bd31e2281a1341ac8c620dd3434c96fe8025eed8d"
+#      "sha256": "8ee00656aa756dcc9ffdcf6f7bf5853d15ec6ca6b677714f779309f17930fd10"
 #     },
 #     "f_function.xlsx": {
 #      "bytes": 11287,
-#      "sha256": "c24ac1a492bf3ae13b0e69ae7855d643cf8a10bacc7ec193c9778ecd37bb2577"
+#      "sha256": "eeee1b4f6588e3c1fbf2ce7c0f55ebeb498367036ac8423bcb47fcf6742ad209"
 #     },
 #     "f_hyphen.xlsx": {
 #      "bytes": 11274,
-#      "sha256": "078243972d994f1a5b22bd738580ed67f316db0a81360b585491a3666a712d00"
+#      "sha256": "45e60535856c93a8cf50dd8b6ed88368a12242691e5974a49262b5d1c94fc075"
 #     },
 #     "f_hyphen_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "4e66a7e95e726b262da9231e1ea449426b1a62dc0d1726e6d0a70c24b2569198"
+#      "sha256": "c7d68238b9c94cb6e8cc5a497751ed0c36e941f25cc399fccca38e5a8bdf8a42"
 #     },
 #     "f_hyphen_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "afd94e5c057c114e83ed0bdb411c6b51aab7911425c5a9b1fc777eea625bf6e6"
+#      "sha256": "82adf642c3fec753d6ec9645815811a7801d36a587b9588a22d98b0576771538"
 #     },
 #     "f_if.xlsx": {
 #      "bytes": 11295,
-#      "sha256": "d626cd63eb34e1861dea8dd9c206eea053fbad86b0b0b765e697d32516b1ed90"
+#      "sha256": "7909da9441654dfe91b3ae8156f46e2bfae257c9dd2bb89420e42b31e5767f83"
 #     },
 #     "f_key.xlsx": {
 #      "bytes": 11286,
-#      "sha256": "2ed4d26b5d47f720aa7d8071f5c200172801002b34513e666f33f874bcd70d6e"
+#      "sha256": "dc811c4ff3424563f4db398d278f76546567bb7762e5b66f7ad1e5be47aac8e9"
 #     },
 #     "f_key_case.xlsx": {
 #      "bytes": 11285,
-#      "sha256": "44f3a333a6e93fda4c313e7b432e3d9e18ba859606a5b0d3d42d7b327fb19cc8"
+#      "sha256": "ccf6d03f7301d78d21addcc5da4fba23e074f8421a94ff7bb94e49e46182a402"
 #     },
 #     "f_key_quoted.xlsx": {
 #      "bytes": 11286,
-#      "sha256": "c0bc25ac65c2fb735dddda805cd6620b587806072bbe3297ad850007bd347aaf"
+#      "sha256": "edb993997459eb27f1b02ca6a607514b1302b3e9eadba70f4e128907316d3d64"
 #     },
 #     "f_named.xlsx": {
 #      "bytes": 11310,
-#      "sha256": "c33fbc5b7a4ed74104bc81aecd925215d05961b31e07e9243c3dde5de8eb8623"
+#      "sha256": "60a5ad5ec6855fb776be19a5dfd227f80e29fbb26b6f7d717dbcf7d5d453108f"
 #     },
 #     "f_number_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "1529ec7911ffe970f6a7d9c21557582b775d60644e5e5b8157f0cfc4a8820117"
+#      "sha256": "ab75b7f1e245754e84caef2ef7e578583b1edcd7fb195da2823b72343e253aa4"
 #     },
 #     "f_number_in_quoted.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "7afdb577478f80579ad72b392b70a1a06d0c1f5234f2fbd7c475191658edc044"
+#      "sha256": "c31215861d9cf9303c6e503e88968271b2d646beb8600ba485ab2fdd76eb39af"
 #     },
 #     "f_number_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "014d40e2566c1a5490e606730b572cf68afdfb803433da7e6e4d9a6e8313c344"
+#      "sha256": "41033dec12b7b677165aa1b1fee0f007baa7b8f5eb05aa9ecc2e63e7909b8f5a"
 #     },
 #     "f_numbers.xlsx": {
 #      "bytes": 11294,
-#      "sha256": "a4f90ab5985783afb28762603e04c03eefa6405366ff8a10f3034be39dcb25f6"
+#      "sha256": "9f78511307748edf0590dcf63ea12f05eb397a0a4697236194026bf58c1629e9"
 #     },
 #     "f_other_item.xlsx": {
 #      "bytes": 11276,
-#      "sha256": "ab322cb0d00d6af8ab2b00cc9b671ee1e4d5d32bb8d5446bf8c0de1a3349b944"
+#      "sha256": "b7ce81a7d9da544dcba1f7e9ff4f95680a0d48df5102159146f6d9bfff3f7ba4"
 #     },
 #     "f_own_field.xlsx": {
 #      "bytes": 11276,
-#      "sha256": "b5679bc8ea02f04aa53fe6f012f140b520197d3ccf406f140a509b4c193da321"
+#      "sha256": "59b9fcdc82f54c28b50bdbb43c1801a615af788dcfec46980db92841cd241bd3"
 #     },
 #     "f_position.xlsx": {
 #      "bytes": 11287,
-#      "sha256": "074774eeaa28bc78d69097d1b1d110f675e29c6be145afdd2f11fb0e4d4205e8"
+#      "sha256": "49d835a1c5f7ea64bf95a261cf042c34388905945afd34e34c6836b9e82a940b"
 #     },
 #     "f_quote_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "505e71733be85a2d72f8c87789740130498e72f4c1df3a39ead3f14d0d82f185"
+#      "sha256": "c976903414ca01d80e2d02f92c6f8545bd661f466152d3b69072b835b5fb3591"
 #     },
 #     "f_quote_in_quoted.xlsx": {
 #      "bytes": 11286,
-#      "sha256": "3baeb45f8e826c1c1fa1c44d6341d669789937bc24af20af8bc64f4641ebdec5"
+#      "sha256": "4e2cc5a86a830718d27136eb35b0a99792abd42ac0660f5e1684b9387b01493d"
 #     },
 #     "f_quote_quoted.xlsx": {
 #      "bytes": 11283,
-#      "sha256": "39ac27eefcf65d7165ffac15bfd3301757db9aced4abb7a5f4e07768c1f4f464"
+#      "sha256": "97f39c33f76819f888e617f6f5a26730654ae1a74e57ac9169961dea76bb7082"
 #     },
 #     "f_r1c1.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "c7b608efef9526b525922612cc96b902499a40036082702923cf6f50333700b3"
+#      "sha256": "2b92db3128525b9f79f5c4ad3a315e1086af6e628a98ce2f5bd85d7d70656e70"
 #     },
 #     "f_r1c1_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "ce23f79a54e39b6e684bb327d4c32158f7c9311fdfb8c1127312b9d2ac295624"
+#      "sha256": "d80a67d14ea82cab730f8fbf2f0d7819eb64d78131b2caf3e695276705f4cf62"
 #     },
 #     "f_rep.xlsx": {
 #      "bytes": 10892,
-#      "sha256": "3526702d577fdecfd099c0dd5adb6674e49395571bf98a63f12deec291a9b3f0"
+#      "sha256": "53fd7f1e24da52ada0ac63afd2e96fcc878a620dbef16b4fb687a675ef2f7667"
 #     },
 #     "f_rep_bare.xlsx": {
 #      "bytes": 10898,
-#      "sha256": "b870a2a66f94551311a0b911f27acb20ca8ab09132ac69d287a2d07328c4584b"
+#      "sha256": "1a728c1c2692e874e0fa94ec6336a8f2feec8dfbca1ab7fe0c24657f53aa489d"
 #     },
 #     "f_rep_quoted.xlsx": {
 #      "bytes": 10903,
-#      "sha256": "3605053d49fb6d77f9e453ea904b2c28389c8c72832ccfe330eb2ab9e5859716"
+#      "sha256": "5df7cba77cf383c344265772c993e54c8f669b961642e7da57e339612f12d95b"
 #     },
 #     "f_signs.xlsx": {
 #      "bytes": 11287,
-#      "sha256": "6f201965778d62986018dfc2baf733fa39e386f5bc135316109ed1fc4ee9fffe"
+#      "sha256": "e0fff34f819074f25c0c1194aed492733b1e3a211414d58feaa1d5478136e083"
 #     },
 #     "f_space.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "658c7c60197e7ecd38f78a3156af3ce4555d3b2c544ccf2c1bd71407fbf39ded"
+#      "sha256": "5d0c92952db7da406a44b1cccd0eab07abebab86ff10265e7dfb92e228857904"
 #     },
 #     "f_space_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "147ffd81b6b9273a31bdbaff3cc41034b8973e0d09a5889b709c29d053bf696b"
+#      "sha256": "61d2c396f9150ed19dd72513ab385ce3844e20be212fc9469bd6dd7caad4fc5b"
 #     },
 #     "f_space_in_quoted.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "896616260b22e2e2c24422282610833cdc3fbc084364426b72bbd7fdeaeebbc2"
+#      "sha256": "865f4d30f64ce3b3afc4a7fd5b5d81d4cbbff95da700430a3132d5ee4d32b7a5"
 #     },
 #     "f_space_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "3ef94c3996439638eb780d5a71846b023afbca8a3520135525b1d686153d3419"
+#      "sha256": "d53f1129c2d26c17b97ffe87c24c6140830d0f2db719983ab6a8d7ee3a6e11c3"
 #     },
 #     "f_spaces.xlsx": {
 #      "bytes": 11292,
-#      "sha256": "31c24ec66328c5e860f110858c369bce635e34c2b381443596b3f6a83457692c"
+#      "sha256": "1a581a7bc851ec5b86c73382ccdc1978b3fdc222cae22725d8c6b04b2e094e14"
 #     },
 #     "f_string.xlsx": {
 #      "bytes": 11303,
-#      "sha256": "159c678f780316f75970f9606ab95a90cf529f75fac3865a5f82a348a6f84dff"
+#      "sha256": "a8e0d149fb6d3f1d766f43ce407dc733c18a15b8a111d8e4666cfb12d0d740cd"
 #     },
 #     "f_sum.xlsx": {
 #      "bytes": 11276,
-#      "sha256": "39c7f7be670797439ad863bb7f134a0696c3fd38318a75afe34d2e9e487d2a69"
+#      "sha256": "bfd2a0b5d6c4955a5c75b105dac0256243716ea44af86d6dc383407cfa95e561"
 #     },
 #     "f_sum_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "01dfa616ecb6d851a49ccbcfe22a75a41a8c0b1160a8de93e535843b1799ae3d"
+#      "sha256": "2c5de2499e4842f6dc485cfc51612562dbb1530f9e64dd30796c06afccf81854"
 #     },
 #     "f_true.xlsx": {
 #      "bytes": 11278,
-#      "sha256": "8953e84a112102cc87751712772ef3f0bdadc0dd28afd3b0c00af39a7be7853c"
+#      "sha256": "64d16daff4309e2bd15f10a91e64bccfe9470b126623ca3835c0e17da2772c84"
 #     },
 #     "f_true_in.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "a7812968eac999e3cf4989805a1b4282fdcfa22d75c01034097d17cb36d4f698"
+#      "sha256": "f6df0cd1e9fdd25239992f276c0068add4195f6176c8f4f7b4390e91eb046995"
 #     },
 #     "f_true_quoted.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "9c0255f466811042322f4f8247ad70651091c09f6ba733c93d7f2bdf33bccdb1"
+#      "sha256": "79425727042bb16fc5551a6b6969e9a4d409ec48c28eacb79b34d71169110860"
 #     },
 #     "f_two_fields.xlsx": {
 #      "bytes": 11590,
-#      "sha256": "b87ea1af35f0f731957409296a2c1351dd995e6aa724e79b254e4abe0d1fff2e"
+#      "sha256": "59d1631dd0a8a9a9b253141b2acf6b778ce517e770d6dc37436831e2400a8311"
 #     },
 #     "f_two_other.xlsx": {
 #      "bytes": 11590,
-#      "sha256": "210dd4e516dfdb072cc3678dd89beb502c41eb3b9704b2053cbc365f0b33d42b"
+#      "sha256": "526d5e3c9b7cf3aa4ceaad0631877e483ec57e892e47e0d54204d9a22fb93777"
 #     },
 #     "f_two_other_in.xlsx": {
 #      "bytes": 11594,
-#      "sha256": "6200dc335a5b9b9078783c35247a15490b3cd74e1de0d251c9d063ae6b1cb9eb"
+#      "sha256": "5a62d92b6f64bcbeed7283a462c1d7c630126b2f307d30d1390a440a961d28fa"
 #     },
 #     "f_unknown.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "31e4bf1adaee6db20e7a18e81d88e548c94fca9b57eaf500ee8e10f094c25e02"
+#      "sha256": "5c3645ad32c48c31bd5905a8e5056209c3dc01d39e273d42d5192827d80c2bab"
 #     },
 #     "g_blank_blank.xlsx": {
 #      "bytes": 10139,
-#      "sha256": "c0fe7615c5663db8f4fb38ab1f5eab0bb151da29a774cfeebbaeb67dacd8cd24"
+#      "sha256": "f6c4b11bb4c2fd3527cb6fd1d4104b4bda09b0691a7251acef61a355e614a755"
 #     },
 #     "g_blank_text.xlsx": {
 #      "bytes": 10135,
-#      "sha256": "70377aba3b0b24c8e608e08217341a777949d5a84977e448aa9a6e27486d7b72"
+#      "sha256": "6cea8852d1fc7634d5b6637ae96205fa64c49910ab25bf8e516bfd9ea2529b23"
 #     },
 #     "g_bool_bool.xlsx": {
 #      "bytes": 10138,
-#      "sha256": "caafba015bffd24be806f45bef612436585fe2fef03206e662c8d266d5889cbd"
+#      "sha256": "6f9c96128f7cd9fcde4ef2f94e6a3bb2ffde5bceb71618e49ad213069788c81a"
 #     },
 #     "g_bool_text.xlsx": {
 #      "bytes": 10140,
-#      "sha256": "d9f16f7a4ff85d4eaa0ae1cc4287227e8b95681a002d58a8b35b74f2a7f5b663"
+#      "sha256": "07ce37f899c53f9c8ae81fb853a7e588f8782ddedbbbfd96aee4656866375838"
 #     },
 #     "g_date_date.xlsx": {
 #      "bytes": 10224,
-#      "sha256": "f799482fccaaf3da40cbd31b3f25df4d54621796778159ca0ba65370ee36c421"
+#      "sha256": "cad5870a13dce98422b8ab09630601aa284d52cbf56d4a7bfaa872359b0196d4"
 #     },
 #     "g_date_text.xlsx": {
 #      "bytes": 10228,
-#      "sha256": "141ef8bad83ca4609e9cd98c4dc460c65bcba52fd8ad212b82d10193eabb3065"
+#      "sha256": "55d61d630d8364b82670e39d398976fdb314a72fb467f10d0cd74114d6942cca"
 #     },
 #     "g_error_error.xlsx": {
 #      "bytes": 10141,
-#      "sha256": "26e6b60538b38dd3c07f4837169b282e184b4537842bb6a366c627c30ea43c3f"
+#      "sha256": "55a0eaf48a6c1a652e736f3b82efcba1d315d72be8ccd2178dd4e770eb9f7426"
 #     },
 #     "g_error_text.xlsx": {
 #      "bytes": 10147,
-#      "sha256": "85041f425bd8860bed6fbd7039db660381ef305333c7beaef414e8e0a78b4c31"
+#      "sha256": "3139a07ca809a87daa766d333bbe7f532fbf7a1dbcfb2547bf07a51dc672cb68"
 #     },
 #     "g_number_both.xlsx": {
 #      "bytes": 10185,
-#      "sha256": "07530b2f5c5a62bcd9b728c40a772d3c7b00ce8feffb4af4caa14b69dd28c3f9"
+#      "sha256": "dae9e92181251b189d228da4b18f698d5db159cfbcd3b5a33e45b23740d17406"
 #     },
 #     "g_number_no_number.xlsx": {
 #      "bytes": 10190,
-#      "sha256": "99e32ce18fbad64baf3303948a6ade39d7900b998e5029a3f58152567bd93f4b"
+#      "sha256": "0b7799bf5806346a91d450d6408f6614204d006f8c2ad2adeebd782ae0efbf58"
 #     },
 #     "g_number_no_text.xlsx": {
 #      "bytes": 10166,
-#      "sha256": "0a6015c210dccccf7e387498ed6833f3c55c63987016cd29b8a13e661c841bd9"
+#      "sha256": "3bd54cdf5ae9af77b93d32bf623fb6b88ee143e9594ac22518febf7d93c4a40e"
 #     },
 #     "g_number_number.xlsx": {
 #      "bytes": 10169,
-#      "sha256": "be9ea8c1d3b37f225bb7d1217662bd90be215efad86266a93615ee798a806693"
+#      "sha256": "fa32712bff8cc5e77c1729af67f94e4d3f89cae943cbabbb6878e8cfaf103bde"
 #     },
 #     "g_number_text.xlsx": {
 #      "bytes": 10184,
-#      "sha256": "ab880560d7cdee44e8f96224fdd583105a665e2fc9d6b07ccf361a5e9e0e8e5c"
+#      "sha256": "be0f2b1c975a1b673330a0ec9b12be92a367da08b81b0caec6539882d2a55d68"
 #     },
 #     "g_number_text_hidden.xlsx": {
 #      "bytes": 10188,
-#      "sha256": "ce95581c4de16b72a0fcd9273020e788cbd03aa4b35978b516ea42fa476f2da7"
+#      "sha256": "4ae827852464ddae6a0bf79070397781c32fedc1910bfe5d3fb7b55914a487cf"
 #     },
 #     "g_number_text_label.xlsx": {
 #      "bytes": 10284,
-#      "sha256": "80770ae18622b524369175a9aa9da46c1ce819a3091d71e42bd1653c0cb375dd"
+#      "sha256": "7495a9c3ca0875fe560686ef024ccbb2aa008ae1b89b1717f7185d8423852a10"
 #     },
 #     "g_numbers_blank.xlsx": {
 #      "bytes": 10124,
-#      "sha256": "866dc9de05d81e12ea2deb5f597804c52c78c120b7c480be393ea7ffa6e29b5f"
+#      "sha256": "0709c7cdf598504ba8e7a951d948dab718669858ace3aed5f5f578869f28a921"
 #     },
 #     "g_numbers_blank_blank.xlsx": {
 #      "bytes": 10126,
-#      "sha256": "a2b1d52ba63e2abe9d0840bc17e6e4a033303307d121086149c730e8b13f4c3a"
+#      "sha256": "750c343d4015a2f3ea20bbfddfef7d2a747ef19ce62f988097ecea9ecd778103"
 #     },
 #     "g_numbers_bool.xlsx": {
 #      "bytes": 10126,
-#      "sha256": "a851f038244f36cd654090760f2b8809729db590a3d07c4d563dc340e7609c9a"
+#      "sha256": "d69042a81fb9eebf8864d6222a7f76b0807865c500eca4a308df9fdea51c1804"
 #     },
 #     "g_numbers_bool_bool.xlsx": {
 #      "bytes": 10124,
-#      "sha256": "2b477506292185fa7113e1d28d623bb4bd4f4f47fc02f6256dc3af8752a2183a"
+#      "sha256": "6e5d5feffd9d3c698b05585cbe2110f0ac0572c95b287575e16577b1b77de966"
 #     },
 #     "g_numbers_error.xlsx": {
 #      "bytes": 10137,
-#      "sha256": "9acaf742e6641f232b1323752bc6ed85d60bac256a042837b1739cb049497435"
+#      "sha256": "72fed4c7757f049f16f0c49e2b82415832fabd9a655d7aef2cd6e8df489632c1"
 #     },
 #     "g_numbers_error_error.xlsx": {
 #      "bytes": 10129,
-#      "sha256": "3b7b103558ef8cec51a7fbc16ce1eb45e4fdbfa10d8d50cf234f2b6ed2700e06"
+#      "sha256": "3547f9ed86fabea7081634f69ad44c887bd84f0f391f1322066281f0c9231404"
 #     },
 #     "g_numbers_to_text.xlsx": {
 #      "bytes": 10170,
-#      "sha256": "9b4889bb2ac92f1f8ec1a8f6a7d34e2aaed5e77a69fbf019d5c8716607c2bd0d"
+#      "sha256": "5e7f0bebc953b2d1a3212bb593dd3bd1442fa375c2e47d1fe66ef382dadb9f9d"
 #     },
 #     "g_texts.xlsx": {
 #      "bytes": 10177,
-#      "sha256": "4ce42117aa2db26b04d35b1ab36eb3331e0426313f1b02eb3143fc98b4f606a8"
+#      "sha256": "bf391d5300b191e22fdd30f9b789d9b84e11517c99cae73a6b43ae2f816c86c6"
 #     },
 #     "g_texts_hidden.xlsx": {
 #      "bytes": 10180,
-#      "sha256": "f1a52a33b55dc42a74b6f6bfe96af045a6d0d6e380e4b472f15bd769088e348f"
+#      "sha256": "f0273181147d2c17b9bbfaa38c2113f597944f0b2f9004185faa56addb969bad"
 #     },
 #     "g_texts_label.xlsx": {
 #      "bytes": 10277,
-#      "sha256": "dcdbb68ae105639230f25a55243239b353db192a5898c5fe765a89959e481667"
+#      "sha256": "14fd23529a76945918fbb4efc598be73d47ee6a9a249fa87e65b973aab02d16f"
 #     },
 #     "g_texts_to_blank.xlsx": {
 #      "bytes": 10159,
-#      "sha256": "29002ceca89d42e3a09a655b975050f77b50a3779287b95d25b521238357f469"
+#      "sha256": "15a8e13feb8fd046a55f78acd4cbee521dce64d81a58664ee9b3b9ea37e64dc2"
 #     },
 #     "g_texts_to_number.xlsx": {
 #      "bytes": 10159,
-#      "sha256": "e75d8fa590eb6e9a45d56c05ee0880ee8c32ffe9127b8931737df1829a0fa953"
+#      "sha256": "276bd25ced47dcccdb09b5203d7803e7a0a9d1d7d288872a4dc3bccbccb3132e"
+#     },
+#     "i_caught.xlsx": {
+#      "bytes": 11286,
+#      "sha256": "8afed39da9439547b227701c4bae905cd33aa823393fbe52baad110db8d61680"
+#     },
+#     "i_column.xlsx": {
+#      "bytes": 11593,
+#      "sha256": "799c9004153f1daf314200c6cf8afe291834be3bc567209c3cb7affe61a8b3ee"
+#     },
+#     "i_counted.xlsx": {
+#      "bytes": 11287,
+#      "sha256": "31d26d37448a9d65f6d30c3dfef5f43f8a2a5426be7928fa91c06f9750cff981"
+#     },
+#     "i_itself.xlsx": {
+#      "bytes": 11280,
+#      "sha256": "9a1f7c2ae344c9fe5f7e499db63bf5f2fa28cae3a3727be90885e8d57ff906dd"
+#     },
+#     "i_mutual.xlsx": {
+#      "bytes": 11306,
+#      "sha256": "85e1e6a373dcd80a6ece48ccbf6072c6e7bdf01fca95868e498e0b91bdb7e011"
+#     },
+#     "i_taken.xlsx": {
+#      "bytes": 11291,
+#      "sha256": "166db9b2d414a9d0a60fb248a287e8e9adfd0246bbf84b4d842a2c06c0aff645"
+#     },
+#     "i_untaken.xlsx": {
+#      "bytes": 11290,
+#      "sha256": "e93847c974288669b6806b3159addd7d20130246afd4effdec86929e94872902"
+#     },
+#     "i_with_item.xlsx": {
+#      "bytes": 11278,
+#      "sha256": "fb0b338517b6b0d4298708e200cf5993061db3c1d1f9298461141b970b8164ae"
 #     },
 #     "p_after.xlsx": {
 #      "bytes": 10276,
-#      "sha256": "7dc2a2d9811e1ec81f906a98b527ffac425d9f9f25213eb2b3599f27ad835d8d"
+#      "sha256": "5ea2b7e2f2f7ec8eb50ea62845cf91323a32892e9025fd4962ec849b237fea6f"
 #     },
 #     "p_back.xlsx": {
 #      "bytes": 10278,
-#      "sha256": "34835293f60eb3b384901e855feb369b676b47af0fc98b3d5130175ff5aac8e7"
+#      "sha256": "d785332618e5ba0e5368738857afb02e04a5f50ad427d5d85c3476badb368938"
 #     },
 #     "p_back_past.xlsx": {
 #      "bytes": 10277,
-#      "sha256": "3843dcd199494f00ce2966cfee1e8fb476b2fbf75285f031611e4992179242e7"
+#      "sha256": "d2147f9677b617fc55e60f451a922992fd25c54ffc90d9bcdcab3e1daf899a8f"
 #     },
 #     "p_back_two.xlsx": {
 #      "bytes": 10278,
-#      "sha256": "05edd50cbbc0e22db2423c9ef0a2cd4f94b3071f22e1ae152edc9801f028b854"
+#      "sha256": "4f790c3a75da541aada08b850ce31027eaf23d905f7c9d13e9e70af4d56199e3"
 #     },
 #     "p_first.xlsx": {
 #      "bytes": 10280,
-#      "sha256": "63c4b2edf623857f90c0d5d9769f2b4b9489005084dea5f83b5ab38b91356cb3"
+#      "sha256": "40cd48982bbfbe73af658f6c9c31d60503ec077f36e79be1cf5adb788352cb2a"
 #     },
 #     "p_hidden.xlsx": {
 #      "bytes": 10281,
-#      "sha256": "0405a6872c007d1f0a25728ace10d13158446d7092aaefb0df304cfea1cca990"
+#      "sha256": "99c326fddb45835f592926a243c0b7a0494825c5c18c0ea73889280a35392422"
 #     },
 #     "p_hidden_back.xlsx": {
 #      "bytes": 10282,
-#      "sha256": "fcacafe47433d9bee32e4ddad4acbbce6afca5beb1378716cb906a93906a1899"
+#      "sha256": "1602bf22d152ca827baa73bd0d0378dd3c983a9510f73ff481568f46509350be"
 #     },
 #     "p_middle.xlsx": {
 #      "bytes": 10278,
-#      "sha256": "25c577140af5539b4a9f15d0b92a34cb9895b018357c7c772404a7cf6ec9ed27"
+#      "sha256": "2bbed3eb4de252f96f04921ec39ad34de3221cd579ab089c20f22f4ade85d4c6"
 #     },
 #     "p_next.xlsx": {
 #      "bytes": 10278,
-#      "sha256": "beda1edc5d348692eefd13510affbe6e29d6552c426f2fbd5d30fdf0f906a365"
+#      "sha256": "d324b2c7a55bd4d4a712d98ab360622590aa7a223bea19923a8b42c2292b675e"
 #     },
 #     "p_past.xlsx": {
 #      "bytes": 10276,
-#      "sha256": "99deda97ad4e4bd9e4edd30cb17589ef2b7d706f2098327e47b43cb12973bed8"
+#      "sha256": "d5a17d9d7be4ee7a449b30dbc009b574b4798aab817a122ea8daad6fd9202d26"
 #     },
 #     "p_texts.xlsx": {
 #      "bytes": 10287,
-#      "sha256": "e52aceccd2440a3c2759994f71116d0e13a30704f61f0996a2c34aa0ada326e7"
+#      "sha256": "8f3e888182eacca83c192fe77ba9806f51117247172e777b42c30507104c877f"
 #     },
 #     "q_signs_1.xlsx": {
 #      "bytes": 11677,
-#      "sha256": "d9e4c9af403b9dd91d17c0d73f756aa2daaa2e7e9993d69dee75df68d424ccdb"
+#      "sha256": "f487c916e696a5a5cd0d48d3696e44a18193b4f21ad074b38910d607591ffb66"
 #     },
 #     "q_signs_2.xlsx": {
 #      "bytes": 11674,
-#      "sha256": "9bbe74e43bdb165765a1c2cc835cd58964bf167b633d9f271e7cbdcf21f0e8b5"
+#      "sha256": "e58ee48c4f7881431241ca583a951605e2cc7d77365a7b5459b77099e01d683a"
 #     },
 #     "q_signs_3.xlsx": {
 #      "bytes": 11672,
-#      "sha256": "b9600ced8cb6d1daee5a7a1b3dbc21fe80e0002850d49bfc8579c3601900d598"
+#      "sha256": "9372f6c8ae3bf593acae7c67a731ff362a893d412f9fa165ff07ce719598ee23"
 #     },
 #     "s_00.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "191c857d77721d387e7baa1eb2d874108fac8b60e0c41409b981fc913382ac9c"
+#      "sha256": "86969aec42a5d06604bf37753d433e31e63b61028160ed1473bac05437164803"
 #     },
 #     "s_01.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "302acc3d5a903dd4b31fb508a8ba50ad0eb81475c282f65b55f42095f0a3f83e"
+#      "sha256": "b5e1a2e0f463671f9488f3f8e541db25e106755bf66ea308b94c9005ab5a2e34"
 #     },
 #     "s_02.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "32dd8dde7ffe5c8729e1f51784adfea903b0f19ed9467d11626521d080d9163e"
+#      "sha256": "ce83d12bf759a089309fa6ae150b45a941aa89d6c08f11697882a5cbcba7f034"
 #     },
 #     "s_03.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "648b6fd00b7b043aa90776b790f017b615a7fb73442386305ebd6ecfbb77aa8c"
+#      "sha256": "433792cac823a56159a682cf5b01b85c093ec0fc98b1568984fe6d01ff09b82e"
 #     },
 #     "s_04.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "a79aa6343692a98e9f20a0b04ac503a2c3e9e4f0a8c8b0e160c1bc385a29cef9"
+#      "sha256": "8562bc42d7c898f540c6e2c2b5c9de610c74b32c6b47c9ca49e7672f2b9b28a7"
 #     },
 #     "s_05.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "1562dcf91586b4797c8b1c783492a7f66a12c5c7da0fecaca38b77a04156c019"
+#      "sha256": "b623418bc6f9900270477ffe6bd154002530b280c10f803ff183a523b2f41873"
 #     },
 #     "s_06.xlsx": {
 #      "bytes": 11278,
-#      "sha256": "8e00e38ab6f7ffd0785d7c616cd44a9b7c1afa62850b6fa8312ff96a5689c6ca"
+#      "sha256": "906210aef37168032e8c7b16ea0ec492b34fcb30be35c2f98699152ddacc28d9"
 #     },
 #     "s_07.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "45c11d533f94a44b9be0590b9d40bb0bc7eadce24a318879daed1df23882e8f7"
+#      "sha256": "16ab8120b4d20abd32785670ccf60a8ad92c50bd9a5fee8322e9234a6d7cc7db"
 #     },
 #     "s_08.xlsx": {
 #      "bytes": 11283,
-#      "sha256": "70164f05e7f384bf41f7511d2c97652064028d8ba45ff52f944b96aafd3daea0"
+#      "sha256": "3e738138c861946b2263df06102cd92f1ff2160117f1de862a46a75c7e15ee7d"
 #     },
 #     "s_09.xlsx": {
 #      "bytes": 11285,
-#      "sha256": "6cea4ec31d261ed7b18b47b48d020f331eaca7448837572a8b9cdbeb7ea33ae6"
+#      "sha256": "0394d407858efab94de30abb20438a0bc3db3b80ee79cf057427e18730481179"
 #     },
 #     "s_10.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "40606018dcb418c0515f46bd1bb323be2fca9299d9111ecc2f50a1c887f3ed5c"
+#      "sha256": "b50fdc8e566de7e8a007cfaf2291bd2131a21c3225061cef851ca39abc173a19"
 #     },
 #     "s_11.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "83ddec48884c9c8850739fbf80602538911e23d2185847d8c8736ca94c6dee88"
+#      "sha256": "23d0fee751a4b5aecfd011fdded3eed4d8e4550bd6dc19657c2b5b84cb2d7401"
 #     },
 #     "s_12.xlsx": {
 #      "bytes": 11277,
-#      "sha256": "f8c80da22bba6694a54657eb4f8496a94415d8abda146de1a5f2a19c308d2b8e"
+#      "sha256": "c810d8d6ad895b1ba91ac64584bd91396a71507dd0d1555b9d8628fd3e4f1961"
 #     },
 #     "s_13.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "f30e6f2c1e55a665c3aa118c65892f34242f7331d202964b38bf13a085f39763"
+#      "sha256": "e94dc353dbc5a8eee686293120730f1f9c210950fe534cf484c0a28030c8c91a"
 #     },
 #     "s_14.xlsx": {
 #      "bytes": 11279,
-#      "sha256": "b745a88d88d9e01b358d42a2f537a3bee9aa6f2623e799c7b8f9a7534e1f9625"
+#      "sha256": "6bbd52f25baa02e72d417150ba246a1eea5de403b163dd2c075c843615c579fb"
 #     },
 #     "s_15.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "cbcb2198ff8d03a8adabd51c7d67ffc13b42d1add5465fcb806a3add409c71b8"
+#      "sha256": "dbb05ff7e0cc281b193a8ecbe964548731ac4304c18272b4501f3b502873b3cf"
 #     },
 #     "s_16.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "92a71d0e3994db85fe71a823fa764232345aef0b0814563d6d07558409ef4169"
+#      "sha256": "488dab04a7dddeb2958e4d618d69df2d594c8605fcc6af70c86f3ed9f986adbb"
 #     },
 #     "s_17.xlsx": {
 #      "bytes": 11285,
-#      "sha256": "4fa3214ab48e8cfec684f22f9e43f6da5d7d8dbeddc3ca46d51043170715079c"
+#      "sha256": "64e1240cb3b790ab6b12a2e6e6a3cdf47bb95ea80ffce4ef890a53fe1d254a49"
 #     },
 #     "s_18.xlsx": {
 #      "bytes": 11280,
-#      "sha256": "1647b594fb18c71b06959e6495725afefa2fa24f8535257ff4de70e80ed1db59"
+#      "sha256": "c581d9d096f2ba10255ac8ab1d9d3f72936160507afb0ea00912f5a0319417c6"
 #     },
 #     "s_19.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "0852817bdb676e64e9372df9be208cbcb7e95f5cddc6c9571f6c88c72fcd7488"
+#      "sha256": "e17fb31544ed9f279896e587c7c696bdbc7f95497f742635d30658f2cdcafca0"
 #     },
 #     "s_20.xlsx": {
 #      "bytes": 11287,
-#      "sha256": "388faa643164fe894e5227311c32a3d947c1ffad8bca6bfb4015b8994b40c701"
+#      "sha256": "a6f21a183f3142881ca3ce3bdacb2d43cf9d77279f72ded32ec35d7a3ac4fca7"
 #     },
 #     "s_21.xlsx": {
 #      "bytes": 11283,
-#      "sha256": "898088e3f7ec8677ef07ced9cb496b40e2ecc37c5b62d86e984653fb81e8ee81"
+#      "sha256": "2b8747eb94c732d00292424500f2c9a44b0996d7557ca1a24b4535b31a371a8e"
 #     },
 #     "s_22.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "bfd7a7aae596a74cc8effe27a25610db9ece60014d45d0e425bae2d2c5a0ebc0"
+#      "sha256": "c11c32d8802091e619512cf4020d175186ac2e804e732135308980ad5dbadcef"
 #     },
 #     "s_23.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "09cfe9d69249284740a5ad2ca168e086fafd121b3add7cf270b3346dda839816"
+#      "sha256": "48104e62e649f6eca1fb1756b867bf526ff9a2710d87f6e22b89429da2ed3b4c"
 #     },
 #     "s_24.xlsx": {
 #      "bytes": 11281,
-#      "sha256": "3a89e3db88b18daa5466df0aec60ad7bb138449a7572dc4f7112b71ea4b1846c"
+#      "sha256": "bd6a37405dd1f76c456e3d09c602235c77d4fa298115946bda1f9cbd3b300f2e"
 #     },
 #     "s_25.xlsx": {
 #      "bytes": 11291,
-#      "sha256": "7ead83e1ed7b24e87a9f60412edf95d89e55068f64a181589e244426537b7415"
+#      "sha256": "62474aca9ef54c9f374af248789406070afdb45783e28de6413643b2a9a5c114"
 #     },
 #     "s_26.xlsx": {
 #      "bytes": 11286,
-#      "sha256": "939ffd5b98c8aca5b2c1376b824a05c3598139cc85eab5ebd2fa6ff516c6ac54"
+#      "sha256": "1ffddd24a28cbb89bae9c4731cc6dbea5e63405e048016cd9531210fba7a1bde"
 #     },
 #     "s_27.xlsx": {
 #      "bytes": 11284,
-#      "sha256": "72148dc139b40d200a27a1a2ac708427f24f8868672a2b1d497b99294d210c1e"
+#      "sha256": "ab5011309ff2f417d2f18c1367f53bd58a647bd298cd4cdf5d1a641a3006015d"
 #     },
 #     "s_28.xlsx": {
 #      "bytes": 11286,
-#      "sha256": "e8aeb0d21080f7ea558fb8c658403505da097bfce6f4d9425c87c1f34bbce700"
+#      "sha256": "1c1dd11685013df5516d0d88450c1161e92398df0164dc8da94eb28ff6f12bf9"
 #     },
 #     "s_29.xlsx": {
 #      "bytes": 11285,
-#      "sha256": "d5af3be1f79029886bd9ba4689ecfe1e6980b64e20c00ca826f12b757233bc40"
+#      "sha256": "e94d9da0bc479705c2b8c2ffbd59fde7d92f87daf84723011e630506dad8c0b7"
 #     },
 #     "s_30.xlsx": {
 #      "bytes": 11282,
-#      "sha256": "d55634d3b0f3fbfc3ca205f44dfd34422be39e31cb69eca9713e740017ddea5f"
+#      "sha256": "5ff1296c58909dfd140ab3f9ff2f52cd60068f167a647ccedb95cf77ae5daf1d"
 #     },
 #     "s_31.xlsx": {
 #      "bytes": 11275,
-#      "sha256": "7a1bd31912a5019b158f458b3447c8c3f1e139544378ac35df7037580a1ee858"
+#      "sha256": "6f4a2c89e93494a4a6ede45ff704d6203d79c494e003013fc99d0fb350a029ae"
 #     },
 #     "s_32.xlsx": {
 #      "bytes": 11296,
-#      "sha256": "02d9c41ee339549718d6ab9c404aca5d0a2ac70b631490f76dd32f6291affca5"
+#      "sha256": "1ff2c2e8b61d8bf9bd172b5e27b1358732b73c64ba2f3e658eda6080519df29a"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261209-152814-pivot-keys",
-#    "manifest_sha256": "d826ff13e4441472b5e468d9280965ff46669f8101e5536f4ac4b4a991b208c3",
+#    "job_id": "xlrecalc-20261210-095810-pivot-keys",
+#    "manifest_sha256": "1761873aaedfdbc960d3adce0a358cd76c180b23edb2218928d1c9f51ae6f9f7",
 #    "runner_version": "0.1.103"
 #   }
 # columns: case, kind, where, attributes or type, value (Python repr)
@@ -8622,3 +8654,625 @@ s_32	rowItems	20	{"t":"grand"}	[0]
 s_32	colItems	0	{}	[]
 s_32	formula			'IF(Key[East]> 1,Key[West], -Key[West] )'
 s_32	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_itself	cell	A3	s	'Row Labels'
+i_itself	cell	B3	s	'Sum of Qty'
+i_itself	cell	A4	s	'1st'
+i_itself	cell	B4	n	59.0
+i_itself	cell	A5	s	'2024'
+i_itself	cell	B5	n	23.0
+i_itself	cell	A6	s	'A.B'
+i_itself	cell	B6	n	61.0
+i_itself	cell	A7	s	'A]B'
+i_itself	cell	B7	n	37.0
+i_itself	cell	A8	s	'A_B'
+i_itself	cell	B8	n	67.0
+i_itself	cell	A9	s	'a-b'
+i_itself	cell	B9	n	31.0
+i_itself	cell	A10	s	'café'
+i_itself	cell	B10	n	53.0
+i_itself	cell	A11	s	'East'
+i_itself	cell	B11	n	3.0
+i_itself	cell	A12	s	'Item'
+i_itself	cell	B12	n	17.0
+i_itself	cell	A13	s	'Key'
+i_itself	cell	B13	n	71.0
+i_itself	cell	A14	s	'New York'
+i_itself	cell	B14	n	7.0
+i_itself	cell	A15	s	"O'Brien"
+i_itself	cell	B15	n	11.0
+i_itself	cell	A16	s	'Q1'
+i_itself	cell	B16	n	19.0
+i_itself	cell	A17	s	'Qty'
+i_itself	cell	B17	n	13.0
+i_itself	cell	A18	s	'R1C1'
+i_itself	cell	B18	n	29.0
+i_itself	cell	A19	s	'SUM'
+i_itself	cell	B19	n	43.0
+i_itself	cell	A20	s	'TRUE'
+i_itself	cell	B20	n	41.0
+i_itself	cell	A21	s	'West'
+i_itself	cell	B21	n	5.0
+i_itself	cell	A22	s	'x"y'
+i_itself	cell	B22	n	47.0
+i_itself	cell	A23	s	'Z'
+i_itself	cell	B23	e	'#REF!'
+i_itself	cell	A24	s	'Grand Total'
+i_itself	cell	B24	e	'#REF!'
+i_itself	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_itself	field	Item	{}	[]
+i_itself	field	Sales Rep	{}	[]
+i_itself	field	Qty	{}	[]
+i_itself	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_itself	rowItems	0	{}	[0]
+i_itself	rowItems	1	{}	[1]
+i_itself	rowItems	2	{}	[2]
+i_itself	rowItems	3	{}	[3]
+i_itself	rowItems	4	{}	[4]
+i_itself	rowItems	5	{}	[5]
+i_itself	rowItems	6	{}	[6]
+i_itself	rowItems	7	{}	[7]
+i_itself	rowItems	8	{}	[8]
+i_itself	rowItems	9	{}	[9]
+i_itself	rowItems	10	{}	[10]
+i_itself	rowItems	11	{}	[11]
+i_itself	rowItems	12	{}	[12]
+i_itself	rowItems	13	{}	[13]
+i_itself	rowItems	14	{}	[14]
+i_itself	rowItems	15	{}	[15]
+i_itself	rowItems	16	{}	[16]
+i_itself	rowItems	17	{}	[17]
+i_itself	rowItems	18	{}	[18]
+i_itself	rowItems	19	{}	[19]
+i_itself	rowItems	20	{"t":"grand"}	[0]
+i_itself	colItems	0	{}	[]
+i_itself	formula			'Key[Z]+1'
+i_itself	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_with_item	cell	A3	s	'Row Labels'
+i_with_item	cell	B3	s	'Sum of Qty'
+i_with_item	cell	A4	s	'1st'
+i_with_item	cell	B4	n	59.0
+i_with_item	cell	A5	s	'2024'
+i_with_item	cell	B5	n	23.0
+i_with_item	cell	A6	s	'A.B'
+i_with_item	cell	B6	n	61.0
+i_with_item	cell	A7	s	'A]B'
+i_with_item	cell	B7	n	37.0
+i_with_item	cell	A8	s	'A_B'
+i_with_item	cell	B8	n	67.0
+i_with_item	cell	A9	s	'a-b'
+i_with_item	cell	B9	n	31.0
+i_with_item	cell	A10	s	'café'
+i_with_item	cell	B10	n	53.0
+i_with_item	cell	A11	s	'East'
+i_with_item	cell	B11	n	3.0
+i_with_item	cell	A12	s	'Item'
+i_with_item	cell	B12	n	17.0
+i_with_item	cell	A13	s	'Key'
+i_with_item	cell	B13	n	71.0
+i_with_item	cell	A14	s	'New York'
+i_with_item	cell	B14	n	7.0
+i_with_item	cell	A15	s	"O'Brien"
+i_with_item	cell	B15	n	11.0
+i_with_item	cell	A16	s	'Q1'
+i_with_item	cell	B16	n	19.0
+i_with_item	cell	A17	s	'Qty'
+i_with_item	cell	B17	n	13.0
+i_with_item	cell	A18	s	'R1C1'
+i_with_item	cell	B18	n	29.0
+i_with_item	cell	A19	s	'SUM'
+i_with_item	cell	B19	n	43.0
+i_with_item	cell	A20	s	'TRUE'
+i_with_item	cell	B20	n	41.0
+i_with_item	cell	A21	s	'West'
+i_with_item	cell	B21	n	5.0
+i_with_item	cell	A22	s	'x"y'
+i_with_item	cell	B22	n	47.0
+i_with_item	cell	A23	s	'Z'
+i_with_item	cell	B23	e	'#REF!'
+i_with_item	cell	A24	s	'Grand Total'
+i_with_item	cell	B24	e	'#REF!'
+i_with_item	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_with_item	field	Item	{}	[]
+i_with_item	field	Sales Rep	{}	[]
+i_with_item	field	Qty	{}	[]
+i_with_item	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_with_item	rowItems	0	{}	[0]
+i_with_item	rowItems	1	{}	[1]
+i_with_item	rowItems	2	{}	[2]
+i_with_item	rowItems	3	{}	[3]
+i_with_item	rowItems	4	{}	[4]
+i_with_item	rowItems	5	{}	[5]
+i_with_item	rowItems	6	{}	[6]
+i_with_item	rowItems	7	{}	[7]
+i_with_item	rowItems	8	{}	[8]
+i_with_item	rowItems	9	{}	[9]
+i_with_item	rowItems	10	{}	[10]
+i_with_item	rowItems	11	{}	[11]
+i_with_item	rowItems	12	{}	[12]
+i_with_item	rowItems	13	{}	[13]
+i_with_item	rowItems	14	{}	[14]
+i_with_item	rowItems	15	{}	[15]
+i_with_item	rowItems	16	{}	[16]
+i_with_item	rowItems	17	{}	[17]
+i_with_item	rowItems	18	{}	[18]
+i_with_item	rowItems	19	{}	[19]
+i_with_item	rowItems	20	{"t":"grand"}	[0]
+i_with_item	colItems	0	{}	[]
+i_with_item	formula			'Key[East]+Key[Z]'
+i_with_item	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_untaken	cell	A3	s	'Row Labels'
+i_untaken	cell	B3	s	'Sum of Qty'
+i_untaken	cell	A4	s	'1st'
+i_untaken	cell	B4	n	59.0
+i_untaken	cell	A5	s	'2024'
+i_untaken	cell	B5	n	23.0
+i_untaken	cell	A6	s	'A.B'
+i_untaken	cell	B6	n	61.0
+i_untaken	cell	A7	s	'A]B'
+i_untaken	cell	B7	n	37.0
+i_untaken	cell	A8	s	'A_B'
+i_untaken	cell	B8	n	67.0
+i_untaken	cell	A9	s	'a-b'
+i_untaken	cell	B9	n	31.0
+i_untaken	cell	A10	s	'café'
+i_untaken	cell	B10	n	53.0
+i_untaken	cell	A11	s	'East'
+i_untaken	cell	B11	n	3.0
+i_untaken	cell	A12	s	'Item'
+i_untaken	cell	B12	n	17.0
+i_untaken	cell	A13	s	'Key'
+i_untaken	cell	B13	n	71.0
+i_untaken	cell	A14	s	'New York'
+i_untaken	cell	B14	n	7.0
+i_untaken	cell	A15	s	"O'Brien"
+i_untaken	cell	B15	n	11.0
+i_untaken	cell	A16	s	'Q1'
+i_untaken	cell	B16	n	19.0
+i_untaken	cell	A17	s	'Qty'
+i_untaken	cell	B17	n	13.0
+i_untaken	cell	A18	s	'R1C1'
+i_untaken	cell	B18	n	29.0
+i_untaken	cell	A19	s	'SUM'
+i_untaken	cell	B19	n	43.0
+i_untaken	cell	A20	s	'TRUE'
+i_untaken	cell	B20	n	41.0
+i_untaken	cell	A21	s	'West'
+i_untaken	cell	B21	n	5.0
+i_untaken	cell	A22	s	'x"y'
+i_untaken	cell	B22	n	47.0
+i_untaken	cell	A23	s	'Z'
+i_untaken	cell	B23	e	'#REF!'
+i_untaken	cell	A24	s	'Grand Total'
+i_untaken	cell	B24	e	'#REF!'
+i_untaken	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_untaken	field	Item	{}	[]
+i_untaken	field	Sales Rep	{}	[]
+i_untaken	field	Qty	{}	[]
+i_untaken	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_untaken	rowItems	0	{}	[0]
+i_untaken	rowItems	1	{}	[1]
+i_untaken	rowItems	2	{}	[2]
+i_untaken	rowItems	3	{}	[3]
+i_untaken	rowItems	4	{}	[4]
+i_untaken	rowItems	5	{}	[5]
+i_untaken	rowItems	6	{}	[6]
+i_untaken	rowItems	7	{}	[7]
+i_untaken	rowItems	8	{}	[8]
+i_untaken	rowItems	9	{}	[9]
+i_untaken	rowItems	10	{}	[10]
+i_untaken	rowItems	11	{}	[11]
+i_untaken	rowItems	12	{}	[12]
+i_untaken	rowItems	13	{}	[13]
+i_untaken	rowItems	14	{}	[14]
+i_untaken	rowItems	15	{}	[15]
+i_untaken	rowItems	16	{}	[16]
+i_untaken	rowItems	17	{}	[17]
+i_untaken	rowItems	18	{}	[18]
+i_untaken	rowItems	19	{}	[19]
+i_untaken	rowItems	20	{"t":"grand"}	[0]
+i_untaken	colItems	0	{}	[]
+i_untaken	formula			'IF(Key[East]>0,Key[East],Key[Z])'
+i_untaken	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_taken	cell	A3	s	'Row Labels'
+i_taken	cell	B3	s	'Sum of Qty'
+i_taken	cell	A4	s	'1st'
+i_taken	cell	B4	n	59.0
+i_taken	cell	A5	s	'2024'
+i_taken	cell	B5	n	23.0
+i_taken	cell	A6	s	'A.B'
+i_taken	cell	B6	n	61.0
+i_taken	cell	A7	s	'A]B'
+i_taken	cell	B7	n	37.0
+i_taken	cell	A8	s	'A_B'
+i_taken	cell	B8	n	67.0
+i_taken	cell	A9	s	'a-b'
+i_taken	cell	B9	n	31.0
+i_taken	cell	A10	s	'café'
+i_taken	cell	B10	n	53.0
+i_taken	cell	A11	s	'East'
+i_taken	cell	B11	n	3.0
+i_taken	cell	A12	s	'Item'
+i_taken	cell	B12	n	17.0
+i_taken	cell	A13	s	'Key'
+i_taken	cell	B13	n	71.0
+i_taken	cell	A14	s	'New York'
+i_taken	cell	B14	n	7.0
+i_taken	cell	A15	s	"O'Brien"
+i_taken	cell	B15	n	11.0
+i_taken	cell	A16	s	'Q1'
+i_taken	cell	B16	n	19.0
+i_taken	cell	A17	s	'Qty'
+i_taken	cell	B17	n	13.0
+i_taken	cell	A18	s	'R1C1'
+i_taken	cell	B18	n	29.0
+i_taken	cell	A19	s	'SUM'
+i_taken	cell	B19	n	43.0
+i_taken	cell	A20	s	'TRUE'
+i_taken	cell	B20	n	41.0
+i_taken	cell	A21	s	'West'
+i_taken	cell	B21	n	5.0
+i_taken	cell	A22	s	'x"y'
+i_taken	cell	B22	n	47.0
+i_taken	cell	A23	s	'Z'
+i_taken	cell	B23	e	'#REF!'
+i_taken	cell	A24	s	'Grand Total'
+i_taken	cell	B24	e	'#REF!'
+i_taken	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_taken	field	Item	{}	[]
+i_taken	field	Sales Rep	{}	[]
+i_taken	field	Qty	{}	[]
+i_taken	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_taken	rowItems	0	{}	[0]
+i_taken	rowItems	1	{}	[1]
+i_taken	rowItems	2	{}	[2]
+i_taken	rowItems	3	{}	[3]
+i_taken	rowItems	4	{}	[4]
+i_taken	rowItems	5	{}	[5]
+i_taken	rowItems	6	{}	[6]
+i_taken	rowItems	7	{}	[7]
+i_taken	rowItems	8	{}	[8]
+i_taken	rowItems	9	{}	[9]
+i_taken	rowItems	10	{}	[10]
+i_taken	rowItems	11	{}	[11]
+i_taken	rowItems	12	{}	[12]
+i_taken	rowItems	13	{}	[13]
+i_taken	rowItems	14	{}	[14]
+i_taken	rowItems	15	{}	[15]
+i_taken	rowItems	16	{}	[16]
+i_taken	rowItems	17	{}	[17]
+i_taken	rowItems	18	{}	[18]
+i_taken	rowItems	19	{}	[19]
+i_taken	rowItems	20	{"t":"grand"}	[0]
+i_taken	colItems	0	{}	[]
+i_taken	formula			'IF(Key[East]<0,Key[East],Key[Z])'
+i_taken	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_caught	cell	A3	s	'Row Labels'
+i_caught	cell	B3	s	'Sum of Qty'
+i_caught	cell	A4	s	'1st'
+i_caught	cell	B4	n	59.0
+i_caught	cell	A5	s	'2024'
+i_caught	cell	B5	n	23.0
+i_caught	cell	A6	s	'A.B'
+i_caught	cell	B6	n	61.0
+i_caught	cell	A7	s	'A]B'
+i_caught	cell	B7	n	37.0
+i_caught	cell	A8	s	'A_B'
+i_caught	cell	B8	n	67.0
+i_caught	cell	A9	s	'a-b'
+i_caught	cell	B9	n	31.0
+i_caught	cell	A10	s	'café'
+i_caught	cell	B10	n	53.0
+i_caught	cell	A11	s	'East'
+i_caught	cell	B11	n	3.0
+i_caught	cell	A12	s	'Item'
+i_caught	cell	B12	n	17.0
+i_caught	cell	A13	s	'Key'
+i_caught	cell	B13	n	71.0
+i_caught	cell	A14	s	'New York'
+i_caught	cell	B14	n	7.0
+i_caught	cell	A15	s	"O'Brien"
+i_caught	cell	B15	n	11.0
+i_caught	cell	A16	s	'Q1'
+i_caught	cell	B16	n	19.0
+i_caught	cell	A17	s	'Qty'
+i_caught	cell	B17	n	13.0
+i_caught	cell	A18	s	'R1C1'
+i_caught	cell	B18	n	29.0
+i_caught	cell	A19	s	'SUM'
+i_caught	cell	B19	n	43.0
+i_caught	cell	A20	s	'TRUE'
+i_caught	cell	B20	n	41.0
+i_caught	cell	A21	s	'West'
+i_caught	cell	B21	n	5.0
+i_caught	cell	A22	s	'x"y'
+i_caught	cell	B22	n	47.0
+i_caught	cell	A23	s	'Z'
+i_caught	cell	B23	e	'#REF!'
+i_caught	cell	A24	s	'Grand Total'
+i_caught	cell	B24	e	'#REF!'
+i_caught	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_caught	field	Item	{}	[]
+i_caught	field	Sales Rep	{}	[]
+i_caught	field	Qty	{}	[]
+i_caught	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_caught	rowItems	0	{}	[0]
+i_caught	rowItems	1	{}	[1]
+i_caught	rowItems	2	{}	[2]
+i_caught	rowItems	3	{}	[3]
+i_caught	rowItems	4	{}	[4]
+i_caught	rowItems	5	{}	[5]
+i_caught	rowItems	6	{}	[6]
+i_caught	rowItems	7	{}	[7]
+i_caught	rowItems	8	{}	[8]
+i_caught	rowItems	9	{}	[9]
+i_caught	rowItems	10	{}	[10]
+i_caught	rowItems	11	{}	[11]
+i_caught	rowItems	12	{}	[12]
+i_caught	rowItems	13	{}	[13]
+i_caught	rowItems	14	{}	[14]
+i_caught	rowItems	15	{}	[15]
+i_caught	rowItems	16	{}	[16]
+i_caught	rowItems	17	{}	[17]
+i_caught	rowItems	18	{}	[18]
+i_caught	rowItems	19	{}	[19]
+i_caught	rowItems	20	{"t":"grand"}	[0]
+i_caught	colItems	0	{}	[]
+i_caught	formula			'IFERROR(Key[Z],7)'
+i_caught	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_counted	cell	A3	s	'Row Labels'
+i_counted	cell	B3	s	'Sum of Qty'
+i_counted	cell	A4	s	'1st'
+i_counted	cell	B4	n	59.0
+i_counted	cell	A5	s	'2024'
+i_counted	cell	B5	n	23.0
+i_counted	cell	A6	s	'A.B'
+i_counted	cell	B6	n	61.0
+i_counted	cell	A7	s	'A]B'
+i_counted	cell	B7	n	37.0
+i_counted	cell	A8	s	'A_B'
+i_counted	cell	B8	n	67.0
+i_counted	cell	A9	s	'a-b'
+i_counted	cell	B9	n	31.0
+i_counted	cell	A10	s	'café'
+i_counted	cell	B10	n	53.0
+i_counted	cell	A11	s	'East'
+i_counted	cell	B11	n	3.0
+i_counted	cell	A12	s	'Item'
+i_counted	cell	B12	n	17.0
+i_counted	cell	A13	s	'Key'
+i_counted	cell	B13	n	71.0
+i_counted	cell	A14	s	'New York'
+i_counted	cell	B14	n	7.0
+i_counted	cell	A15	s	"O'Brien"
+i_counted	cell	B15	n	11.0
+i_counted	cell	A16	s	'Q1'
+i_counted	cell	B16	n	19.0
+i_counted	cell	A17	s	'Qty'
+i_counted	cell	B17	n	13.0
+i_counted	cell	A18	s	'R1C1'
+i_counted	cell	B18	n	29.0
+i_counted	cell	A19	s	'SUM'
+i_counted	cell	B19	n	43.0
+i_counted	cell	A20	s	'TRUE'
+i_counted	cell	B20	n	41.0
+i_counted	cell	A21	s	'West'
+i_counted	cell	B21	n	5.0
+i_counted	cell	A22	s	'x"y'
+i_counted	cell	B22	n	47.0
+i_counted	cell	A23	s	'Z'
+i_counted	cell	B23	e	'#REF!'
+i_counted	cell	A24	s	'Grand Total'
+i_counted	cell	B24	e	'#REF!'
+i_counted	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_counted	field	Item	{}	[]
+i_counted	field	Sales Rep	{}	[]
+i_counted	field	Qty	{}	[]
+i_counted	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_counted	rowItems	0	{}	[0]
+i_counted	rowItems	1	{}	[1]
+i_counted	rowItems	2	{}	[2]
+i_counted	rowItems	3	{}	[3]
+i_counted	rowItems	4	{}	[4]
+i_counted	rowItems	5	{}	[5]
+i_counted	rowItems	6	{}	[6]
+i_counted	rowItems	7	{}	[7]
+i_counted	rowItems	8	{}	[8]
+i_counted	rowItems	9	{}	[9]
+i_counted	rowItems	10	{}	[10]
+i_counted	rowItems	11	{}	[11]
+i_counted	rowItems	12	{}	[12]
+i_counted	rowItems	13	{}	[13]
+i_counted	rowItems	14	{}	[14]
+i_counted	rowItems	15	{}	[15]
+i_counted	rowItems	16	{}	[16]
+i_counted	rowItems	17	{}	[17]
+i_counted	rowItems	18	{}	[18]
+i_counted	rowItems	19	{}	[19]
+i_counted	rowItems	20	{"t":"grand"}	[0]
+i_counted	colItems	0	{}	[]
+i_counted	formula			'COUNT(Key[East],Key[Z])'
+i_counted	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_column	cell	A3	s	'Sum of Qty'
+i_column	cell	B3	s	'Column Labels'
+i_column	cell	A4	s	'Row Labels'
+i_column	cell	B4	s	'A'
+i_column	cell	C4	s	'B'
+i_column	cell	D4	s	'East'
+i_column	cell	E4	s	'Grand Total'
+i_column	cell	A5	s	'1st'
+i_column	cell	B5	n	59.0
+i_column	cell	E5	n	59.0
+i_column	cell	A6	s	'2024'
+i_column	cell	C6	n	23.0
+i_column	cell	E6	n	23.0
+i_column	cell	A7	s	'A.B'
+i_column	cell	C7	n	61.0
+i_column	cell	E7	n	61.0
+i_column	cell	A8	s	'A]B'
+i_column	cell	C8	n	37.0
+i_column	cell	E8	n	37.0
+i_column	cell	A9	s	'A_B'
+i_column	cell	D9	n	67.0
+i_column	cell	E9	n	67.0
+i_column	cell	A10	s	'a-b'
+i_column	cell	B10	n	31.0
+i_column	cell	E10	n	31.0
+i_column	cell	A11	s	'café'
+i_column	cell	D11	n	53.0
+i_column	cell	E11	n	53.0
+i_column	cell	A12	s	'East'
+i_column	cell	B12	n	3.0
+i_column	cell	E12	n	3.0
+i_column	cell	A13	s	'Item'
+i_column	cell	D13	n	17.0
+i_column	cell	E13	n	17.0
+i_column	cell	A14	s	'Key'
+i_column	cell	B14	n	71.0
+i_column	cell	E14	n	71.0
+i_column	cell	A15	s	'New York'
+i_column	cell	D15	n	7.0
+i_column	cell	E15	n	7.0
+i_column	cell	A16	s	"O'Brien"
+i_column	cell	B16	n	11.0
+i_column	cell	E16	n	11.0
+i_column	cell	A17	s	'Q1'
+i_column	cell	B17	n	19.0
+i_column	cell	E17	n	19.0
+i_column	cell	A18	s	'Qty'
+i_column	cell	C18	n	13.0
+i_column	cell	E18	n	13.0
+i_column	cell	A19	s	'R1C1'
+i_column	cell	D19	n	29.0
+i_column	cell	E19	n	29.0
+i_column	cell	A20	s	'SUM'
+i_column	cell	B20	n	43.0
+i_column	cell	E20	n	43.0
+i_column	cell	A21	s	'TRUE'
+i_column	cell	D21	n	41.0
+i_column	cell	E21	n	41.0
+i_column	cell	A22	s	'West'
+i_column	cell	C22	n	5.0
+i_column	cell	E22	n	5.0
+i_column	cell	A23	s	'x"y'
+i_column	cell	C23	n	47.0
+i_column	cell	E23	n	47.0
+i_column	cell	A24	s	'Z'
+i_column	cell	B24	e	'#REF!'
+i_column	cell	C24	e	'#REF!'
+i_column	cell	D24	e	'#REF!'
+i_column	cell	E24	e	'#REF!'
+i_column	cell	A25	s	'Grand Total'
+i_column	cell	B25	e	'#REF!'
+i_column	cell	C25	e	'#REF!'
+i_column	cell	D25	e	'#REF!'
+i_column	cell	E25	e	'#REF!'
+i_column	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_column	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), ('East', {}), (None, {'t': 'default'})]
+i_column	field	Sales Rep	{}	[]
+i_column	field	Qty	{}	[]
+i_column	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_column	rowItems	0	{}	[0]
+i_column	rowItems	1	{}	[1]
+i_column	rowItems	2	{}	[2]
+i_column	rowItems	3	{}	[3]
+i_column	rowItems	4	{}	[4]
+i_column	rowItems	5	{}	[5]
+i_column	rowItems	6	{}	[6]
+i_column	rowItems	7	{}	[7]
+i_column	rowItems	8	{}	[8]
+i_column	rowItems	9	{}	[9]
+i_column	rowItems	10	{}	[10]
+i_column	rowItems	11	{}	[11]
+i_column	rowItems	12	{}	[12]
+i_column	rowItems	13	{}	[13]
+i_column	rowItems	14	{}	[14]
+i_column	rowItems	15	{}	[15]
+i_column	rowItems	16	{}	[16]
+i_column	rowItems	17	{}	[17]
+i_column	rowItems	18	{}	[18]
+i_column	rowItems	19	{}	[19]
+i_column	rowItems	20	{"t":"grand"}	[0]
+i_column	colItems	0	{}	[0]
+i_column	colItems	1	{}	[1]
+i_column	colItems	2	{}	[2]
+i_column	colItems	3	{"t":"grand"}	[0]
+i_column	formula			'Key[Z]+1'
+i_column	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Z', {'f': '1'})]
+i_column	shared	Item		[('s', 'A', {}), ('s', 'B', {}), ('s', 'East', {})]
+i_mutual	cell	A3	s	'Row Labels'
+i_mutual	cell	B3	s	'Sum of Qty'
+i_mutual	cell	A4	s	'1st'
+i_mutual	cell	B4	n	59.0
+i_mutual	cell	A5	s	'2024'
+i_mutual	cell	B5	n	23.0
+i_mutual	cell	A6	s	'A.B'
+i_mutual	cell	B6	n	61.0
+i_mutual	cell	A7	s	'A]B'
+i_mutual	cell	B7	n	37.0
+i_mutual	cell	A8	s	'A_B'
+i_mutual	cell	B8	n	67.0
+i_mutual	cell	A9	s	'a-b'
+i_mutual	cell	B9	n	31.0
+i_mutual	cell	A10	s	'café'
+i_mutual	cell	B10	n	53.0
+i_mutual	cell	A11	s	'East'
+i_mutual	cell	B11	n	3.0
+i_mutual	cell	A12	s	'Item'
+i_mutual	cell	B12	n	17.0
+i_mutual	cell	A13	s	'Key'
+i_mutual	cell	B13	n	71.0
+i_mutual	cell	A14	s	'New York'
+i_mutual	cell	B14	n	7.0
+i_mutual	cell	A15	s	"O'Brien"
+i_mutual	cell	B15	n	11.0
+i_mutual	cell	A16	s	'Q1'
+i_mutual	cell	B16	n	19.0
+i_mutual	cell	A17	s	'Qty'
+i_mutual	cell	B17	n	13.0
+i_mutual	cell	A18	s	'R1C1'
+i_mutual	cell	B18	n	29.0
+i_mutual	cell	A19	s	'SUM'
+i_mutual	cell	B19	n	43.0
+i_mutual	cell	A20	s	'TRUE'
+i_mutual	cell	B20	n	41.0
+i_mutual	cell	A21	s	'West'
+i_mutual	cell	B21	n	5.0
+i_mutual	cell	A22	s	'x"y'
+i_mutual	cell	B22	n	47.0
+i_mutual	cell	A23	s	'Y'
+i_mutual	cell	B23	e	'#REF!'
+i_mutual	cell	A24	s	'Z'
+i_mutual	cell	B24	e	'#REF!'
+i_mutual	cell	A25	s	'Grand Total'
+i_mutual	cell	B25	e	'#REF!'
+i_mutual	field	Key	{"axis":"axisRow"}	[('1st', {}), ('2024', {}), ('A.B', {}), ('A]B', {}), ('A_B', {}), ('a-b', {}), ('café', {}), ('East', {}), ('Item', {}), ('Key', {}), ('New York', {}), ("O'Brien", {}), ('Q1', {}), ('Qty', {}), ('R1C1', {}), ('SUM', {}), ('TRUE', {}), ('West', {}), ('x"y', {}), ('Y', {'f': '1'}), ('Z', {'f': '1'}), (None, {'t': 'default'})]
+i_mutual	field	Item	{}	[]
+i_mutual	field	Sales Rep	{}	[]
+i_mutual	field	Qty	{}	[]
+i_mutual	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+i_mutual	rowItems	0	{}	[0]
+i_mutual	rowItems	1	{}	[1]
+i_mutual	rowItems	2	{}	[2]
+i_mutual	rowItems	3	{}	[3]
+i_mutual	rowItems	4	{}	[4]
+i_mutual	rowItems	5	{}	[5]
+i_mutual	rowItems	6	{}	[6]
+i_mutual	rowItems	7	{}	[7]
+i_mutual	rowItems	8	{}	[8]
+i_mutual	rowItems	9	{}	[9]
+i_mutual	rowItems	10	{}	[10]
+i_mutual	rowItems	11	{}	[11]
+i_mutual	rowItems	12	{}	[12]
+i_mutual	rowItems	13	{}	[13]
+i_mutual	rowItems	14	{}	[14]
+i_mutual	rowItems	15	{}	[15]
+i_mutual	rowItems	16	{}	[16]
+i_mutual	rowItems	17	{}	[17]
+i_mutual	rowItems	18	{}	[18]
+i_mutual	rowItems	19	{}	[19]
+i_mutual	rowItems	20	{}	[20]
+i_mutual	rowItems	21	{"t":"grand"}	[0]
+i_mutual	colItems	0	{}	[]
+i_mutual	formula			'Key[Z]+1'
+i_mutual	formula			'Key[Y]+1'
+i_mutual	shared	Key		[('s', 'East', {}), ('s', 'West', {}), ('s', 'New York', {}), ('s', "O'Brien", {}), ('s', 'Qty', {}), ('s', 'Item', {}), ('s', 'Q1', {}), ('s', '2024', {}), ('s', 'R1C1', {}), ('s', 'a-b', {}), ('s', 'A]B', {}), ('s', 'TRUE', {}), ('s', 'SUM', {}), ('s', 'x"y', {}), ('s', 'café', {}), ('s', '1st', {}), ('s', 'A.B', {}), ('s', 'A_B', {}), ('s', 'Key', {}), ('s', 'Y', {'f': '1'}), ('s', 'Z', {'f': '1'})]
