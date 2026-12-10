@@ -97,6 +97,7 @@ def compute_file(
         cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
         table = ET.fromstring(z.read("xl/pivotTables/pivotTable1.xml"))
     names, shared, groups, calculated = [], {}, {}, {}
+    ranges: dict[str, tuple[int, Grouping]] = {}
     for f in cache.iterfind(".//m:cacheField", _NS):
         names.append(f.get("name") or "")
         values = [_typed(x) for x in f.iterfind("m:sharedItems/*", _NS)]
@@ -111,6 +112,21 @@ def compute_file(
                 [int(x.get("v") or 0) for x in group.iterfind("m:discretePr/m:x", _NS)],
                 [_typed(x) for x in group.iterfind("m:groupItems/*", _NS)],
             )
+        ranged = None if group is None else group.find("m:rangePr", _NS)
+        if group is not None and ranged is not None:  # by periods or ranges of numbers
+            own, a = len(names) - 1, ranged.attrib
+            base, by = int(group.get("base") or own), a.get("groupBy", "range")
+            ends: list[Any] = [a.get("startDate"), a.get("endDate")]
+            ends = [e and dt.datetime.fromisoformat(e) for e in ends]
+            if by == "range":
+                ends = [float(a.get("startNum") or 0), float(a.get("endNum") or 0)]
+            start, end = (
+                None if a.get(auto) != "0" else e
+                for auto, e in zip(("autoStart", "autoEnd"), ends, strict=True)
+            )
+            step = float(a.get("groupInterval", 1))
+            ranges[names[-1]] = (base, Grouping("", by, start, end, step))  # type: ignore[arg-type]
+            shared[names[-1]] = [_typed(x) for x in group.iterfind("m:groupItems/*", _NS)]
     citems = []
     for c in cache.iterfind(".//m:calculatedItem", _NS):
         ref = c.find(".//m:reference", _NS)
@@ -123,6 +139,8 @@ def compute_file(
         name: Field(grouping=Grouping(names[base], "discrete", discrete=xs, items=texts))
         for name, (base, xs, texts) in groups.items()
     }
+    for name, (base, grouping) in ranges.items():
+        fields[name] = Field(grouping=dataclasses.replace(grouping, base=names[base]))
     for k, pf in enumerate(table.iterfind("m:pivotFields/m:pivotField", _NS)):
         xs = [i for i in pf.iterfind("m:items/m:item", _NS) if i.get("x") is not None]
         values = groups[names[k]][2] if names[k] in groups else shared.get(names[k], [])

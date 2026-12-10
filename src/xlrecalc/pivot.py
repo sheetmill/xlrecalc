@@ -80,24 +80,30 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   Saturday, calendar months and quarters, the year to date from January 1 to today,
   ``date_quarter_n`` and the months in any year. A filter that keeps nothing leaves the table empty.
   A filter on a field on no axis is kept by Excel and applies nothing, but for ``date_between`` (a
-  timeline's, through its own cache: the caller passes no other) and the base of a field grouped by
-  months alone on an axis (Excel for Windows' default grouping of a date field), whose date filters
-  filter the records by their dates and whose value filters do nothing. Excel's refresh drops a
-  label filter on a field of dates alone, a date filter on a field without dates or with a
+  timeline's, through its own cache: the caller passes no other) and the date filters of grouped
+  dates. On a grouped field (capture ``pivot_group_filters``, both platforms): a value filter on a
+  field of groups (``Years``, ``Months``, days or ranges of numbers, groups by hand) tests its
+  groups' totals as any field's. Date filters sit on the dates the groups are of, whichever field
+  Excel was asked to filter, and filter the records by their dates, the dates on an axis or not; a
+  value filter on those dates applies only while they are on an axis. Excel makes no label filter on
+  groups by periods or ranges, nor on their dates: one in the file on a field of periods is kept and
+  applies nothing, and a date filter there is dropped, so ``compute`` ignores both. Excel's refresh
+  drops a label filter on a field of dates alone, a date filter on a field without dates or with a
   calculated item, which is a text (capture ``pivot_citem_dates``, both platforms), and a value
   filter whose data field is past the data fields, and ``compute`` ignores them alike. ``compute``
-  raises ``UnsupportedError`` where no capture settles Excel's result: a label filter on that months
-  base (Excel refuses one) or on a field holding logicals, errors, or dates beside other values, a
-  calculated item among them; a date filter on a field holding other values beside dates; a filter
-  on any other grouped field or its base, or on a page field (Excel makes none: its object model
-  refuses one, a field moved to the pages loses its filter, and one written in the file filters
-  nothing: capture ``pivot_filter_axes``); a value filter on a field after the values field on its
-  axis (Excel filters that data field's lines alone), or over a data field shown as another or
-  calculated; a total that is an error or empty; by percent or by sum, an item whose total is 0, or
-  by percent, a field total of 0 or less; on the Mac, a label comparison that two different symbols
-  decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since
-  Excel for Mac compares symbols in an order of its own; and beside calculated items, a date filter
-  on a field grouped by months.
+  raises ``UnsupportedError`` where no capture settles Excel's result: a label filter on a field
+  grouped by ranges of numbers (Excel makes none) or holding logicals, errors, or dates beside other
+  values, a calculated item among them; a date filter on a field holding other values beside dates;
+  a date filter on a field grouped by hand or its groups, any filter on such a field on no axis, or
+  on dates whose groups are on neither the rows nor the columns; one on a page field (Excel makes
+  none: its object model refuses one, a field moved to the pages loses its filter, and one written
+  in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field after the
+  values field on its axis (Excel filters that data field's lines alone), or over a data field shown
+  as another or calculated; a total that is an error or empty; by percent or by sum, an item whose
+  total is 0, or by percent, a field total of 0 or less; on the Mac, a label comparison that two
+  different symbols decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character
+  beyond ASCII, since Excel for Mac compares symbols in an order of its own; and beside calculated
+  items, a date filter on grouped dates.
 - **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
@@ -1875,29 +1881,36 @@ def _filtered(
                 raise ValueError(f"a {kind} filter takes {'two values' if two else 'a value'}")
             on_axis = name in rows or name in columns
             beside = [(n, g) for n, g in groupings.items() if g.base == name and n != name]
-            # the base of a field grouped by months alone on an axis (Excel for Windows' default)
-            months = (
-                not on_axis
-                and name not in pages
-                and len(beside) == 1
-                and beside[0][1].by == "months"
-                and beside[0][0] in (*rows, *columns)
-            )
+            # the fields grouping it by periods adds (Years, Quarters, Months), and groups by hand
+            periods = [n for n, g in beside if g.by != "discrete"]
+            by_hand = [n for n, g in beside if g.by == "discrete"]
             if name in pages:
                 if kind != "date_between":
                     raise UnsupportedError(f"a {kind} filter on page field {name!r}")
-            elif beside and not months:
-                raise UnsupportedError(f"a filter on {name!r}, which another field groups")
+            elif periods and not on_axis and not any(n in rows or n in columns for n in periods):
+                raise UnsupportedError(f"a filter on {name!r}, its groups on neither axis")
+            elif by_hand and (not on_axis or kind in _flt.DATE):
+                raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by hand")
             elif grouping is not None and on_axis and kind != "date_between":
-                raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by {grouping.by}")
-            elif not on_axis and not months and kind != "date_between":
+                if grouping.by == "discrete":
+                    if kind in _flt.DATE:
+                        raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by hand")
+                elif grouping.base != name:
+                    if kind not in _flt.VALUE:
+                        continue  # Excel keeps a label filter there and applies nothing, and
+                        # drops a date one: its own are on the dates (pivot_group_filters)
+                elif grouping.by != "range" or kind in _flt.LABEL:
+                    raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by {grouping.by}")
+            elif not on_axis and not periods and kind != "date_between":
                 continue  # on no axis: Excel keeps it and applies nothing
             if name in owners and kind in _flt.DATE:
                 continue  # its calculated item is a text: dropped (capture pivot_citem_dates)
-            if owners and months and kind in _flt.DATE:
+            if owners and periods and kind in _flt.DATE:
                 raise UnsupportedError(
                     f"a {kind} filter on {name!r}, grouped, beside calculated items"
                 )
+            if grouping is not None and grouping.by == "discrete":
+                column = [item.value for item in items[name]]  # its groups
             dates = [isinstance(v, dt.datetime) for v in column]
             if kind in _flt.DATE:
                 if not any(dates):
@@ -1915,8 +1928,6 @@ def _filtered(
                         rule.whole_day,
                     )
             elif kind in _flt.LABEL:
-                if months:
-                    raise UnsupportedError(f"a label filter on {name!r}, grouped by months")
                 if _dates_alone(column) and name not in owners:
                     continue  # a label filter on a field of dates: Excel's refresh drops it
                 if any(dates) or any(isinstance(v, bool | ErrorValue) for v in column):
@@ -1943,8 +1954,8 @@ def _filtered(
             else:
                 if rule.data_field is None or rule.data_field < 0:
                     raise ValueError(f"a {kind} filter takes data_field, a data field's position")
-                if months:
-                    continue  # on a field grouped by months: Excel keeps it and applies nothing
+                if not on_axis:
+                    continue  # on the dates of groups: Excel keeps it and applies nothing
                 if rule.data_field >= len(data):
                     continue  # past the data fields: Excel's refresh drops it
                 by = data[rule.data_field]

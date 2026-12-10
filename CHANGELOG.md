@@ -87,6 +87,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- Filters on grouped fields in `xlrecalc.pivot.compute`, the Years, Quarters and Months fields Excel adds by itself among
+  them: a value or Top 10 filter on any field of groups, and date filters on the dates they group, on an axis or not,
+  record by record (they raised `UnsupportedError` but for months alone). A label filter on a field of periods, and a
+  date filter on the field of groups itself, which Excel makes neither of, are ignored, as Excel ignores them. Capture
+  `pivot_group_filters` (`capture/pivot_group_filters_probe.py`, both platforms: 70 filters tried by Excel for Windows on
+  six grouped tables, and 64 cases refreshed) checks every line and value (`tests/test_pivot_group_filters.py`).
 - Value and Top 10 filters on a column field in `xlrecalc.pivot.compute`, and label, value and date filters beside
   calculated items. A value filter takes lines off its own axis alone: a line of the other axis it leaves empty stays,
   and an item there has a total of 0 for the value filters after it. A calculated item is filtered as any item, by its
