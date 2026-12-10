@@ -73,6 +73,8 @@ def caption(value: Any, renamed: str | None) -> str:
         return renamed
     if value is None:
         return "(blank)"
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
     if isinstance(value, float):
         return number_to_text(value)
     return str(value)

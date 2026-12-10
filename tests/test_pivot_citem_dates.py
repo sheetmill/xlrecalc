@@ -83,7 +83,9 @@ def test_excel_drops_a_date_filter_on_the_calculated_item_s_own_field() -> None:
 def test_date_filters_beside_calculated_items(
     case: str, platform: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    if case.startswith("d_label"):  # the text a label filter tests a date by is not settled
+    if (
+        case.startswith("d_label") and case != "d_label_less"
+    ):  # the text a label filter tests a date by is not settled
         with pytest.raises(UnsupportedError):
             computed(case, tmp_path, platform)
         return

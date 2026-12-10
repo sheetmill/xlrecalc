@@ -56,28 +56,30 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   place. Label and date filters apply first, on every field, then the value filters in the order of
   ``fields`` and, on each field, of its ``filters`` (the file's order: Excel ignores ``evalOrder``),
   each over the items the others left. A label filter tests the item's caption (its
-  ``Item.caption``, a number's text, ``(blank)`` for the blank) without case: the kinds that match
-  take ``*``, ``?`` and ``~`` as ``COUNTIF`` does (a number matches by its text: begins with ``1``
-  keeps 10 and 1000); the ordered kinds with a criterion that is or reads as a number (the file
-  keeps no type: ``"5"`` is 5) compare the numeric items alone, by value; with a text criterion
-  every number and the blank come below every text, and texts compare in Excel for Windows' order of
-  text (``sort_key``'s, where ``'`` and ``-`` count only to break ties). A value filter tests each
-  item's total for its data field (``data_field``): an inner field's inside each item of the fields
-  outside it on its axis, a row field's over the row's grand total where there are column fields, a
-  column field's over the column's (capture ``pivot_filter_axes``, both platforms). It takes lines
-  off its own axis alone: a line of the other axis it leaves empty stays, and an item there takes
-  part in a later value filter with a total of 0, where a label or date filter leaves neither. A Top
-  10 filter keeps the ``value1`` items with the largest (smallest) totals, and every item tied with
-  the last one; by percent or by sum it takes items from the largest (smallest) while their running
-  total has not reached ``value1`` percent of the field's total, or ``value1``, and keeps at least
-  one (``value1`` past the item count keeps them all). A date filter tests each record's date. The
-  kinds that compare with given dates compare moments, so that equals 2026-12-09 keeps midnight
-  alone and a between ends at its last day's midnight; with :attr:`Filter.whole_day` (Excel's "Whole
-  Days"; capture ``pivot_whole_day``, both platforms) the record's time is dropped first, so each
-  keeps the whole of its days. A given date's own time is never dropped (whole days equal to 15:30
-  are none), and ``date_before`` and ``date_after_or_equal_to`` compare the moments either way. The
-  relative kinds test whole days, with ``whole_day`` or not, against ``now``: weeks Sunday to
-  Saturday, calendar months and quarters, the year to date from January 1 to today,
+  ``Item.caption``, a number's text, ``TRUE`` or ``FALSE``, an error's, ``(blank)`` for the blank)
+  without case: the kinds that match take ``*``, ``?`` and ``~`` as ``COUNTIF`` does (a number
+  matches by its text: begins with ``1`` keeps 10 and 1000); the ordered kinds with a criterion that
+  is or reads as a number (the file keeps no type: ``"5"`` is 5) compare the numeric items alone, by
+  value, dates as their serials; with a text criterion every number and the blank come below every
+  text, and texts compare in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-``
+  count only to break ties). A value filter tests each item's total for its data field
+  (``data_field``), a calculated field's value or, shown as another, the value before it is shown
+  (capture ``pivot_rest``, both platforms): an inner field's inside each item of the fields outside
+  it on its axis, a row field's over the row's grand total where there are column fields, a column
+  field's over the column's (capture ``pivot_filter_axes``, both platforms). It takes lines off its
+  own axis alone: a line of the other axis it leaves empty stays, and an item there takes part in a
+  later value filter with a total of 0, where a label or date filter leaves neither. A Top 10 filter
+  keeps the ``value1`` items with the largest (smallest) totals, and every item tied with the last
+  one; by percent or by sum it takes items from the largest (smallest) while their running total has
+  not reached ``value1`` percent of the field's total, or ``value1``, and keeps at least one
+  (``value1`` past the item count keeps them all). A date filter tests each record's date, and keeps
+  no blank. The kinds that compare with given dates compare moments, so that equals 2026-12-09 keeps
+  midnight alone and a between ends at its last day's midnight; with :attr:`Filter.whole_day`
+  (Excel's "Whole Days"; capture ``pivot_whole_day``, both platforms) the record's time is dropped
+  first, so each keeps the whole of its days. A given date's own time is never dropped (whole days
+  equal to 15:30 are none), and ``date_before`` and ``date_after_or_equal_to`` compare the moments
+  either way. The relative kinds test whole days, with ``whole_day`` or not, against ``now``: weeks
+  Sunday to Saturday, calendar months and quarters, the year to date from January 1 to today,
   ``date_quarter_n`` and the months in any year. A filter that keeps nothing leaves the table empty.
   A filter on a field on no axis is kept by Excel and applies nothing, but for ``date_between`` (a
   timeline's, through its own cache: the caller passes no other) and the date filters of grouped
@@ -88,22 +90,22 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   value filter on those dates applies only while they are on an axis. Excel makes no label filter on
   groups by periods or ranges, nor on their dates: one in the file on a field of periods is kept and
   applies nothing, and a date filter there is dropped, so ``compute`` ignores both. Excel's refresh
-  drops a label filter on a field of dates alone, a date filter on a field without dates or with a
-  calculated item, which is a text (capture ``pivot_citem_dates``, both platforms), and a value
-  filter whose data field is past the data fields, and ``compute`` ignores them alike. ``compute``
-  raises ``UnsupportedError`` where no capture settles Excel's result: a label filter on a field
-  grouped by ranges of numbers (Excel makes none) or holding logicals, errors, or dates beside other
-  values, a calculated item among them; a date filter on a field holding other values beside dates;
-  a date filter on a field grouped by hand or its groups, any filter on such a field on no axis, or
-  on dates whose groups are on neither the rows nor the columns; one on a page field (Excel makes
-  none: its object model refuses one, a field moved to the pages loses its filter, and one written
-  in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field after the
-  values field on its axis (Excel filters that data field's lines alone), or over a data field shown
-  as another or calculated; a total that is an error or empty; by percent or by sum, an item whose
-  total is 0, or by percent, a field total of 0 or less; on the Mac, a label comparison that two
-  different symbols decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character
-  beyond ASCII, since Excel for Mac compares symbols in an order of its own; and beside calculated
-  items, a date filter on grouped dates.
+  drops a label filter on a field of dates alone, a date filter on a field holding anything but
+  dates and blanks, a calculated item, which is a text, among it (captures ``pivot_rest`` and
+  ``pivot_citem_dates``, both platforms), and a value filter whose data field is past the data
+  fields, and ``compute`` ignores them alike. ``compute`` raises ``UnsupportedError`` where no
+  capture settles Excel's result or it is not told enough: a label filter that matches texts on a
+  field holding dates beside other values, which tests a date by its text in the field's number
+  format, or one on a field grouped by ranges of numbers (Excel makes none); a timeline's dates on
+  such a field; a date filter on a field grouped by hand or its groups, any filter on such a field
+  on no axis, or on dates whose groups are on neither the rows nor the columns; one on a page field
+  (Excel makes none: its object model refuses one, a field moved to the pages loses its filter, and
+  one written in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field
+  after the values field on its axis (Excel filters that data field's lines alone); a total that is
+  an error or empty; by percent or by sum, an item whose total is 0, or by percent, a field total of
+  0 or less; on the Mac, a label comparison that two different symbols decide (but ``~`` against
+  ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since Excel for Mac compares
+  symbols in an order of its own; and beside calculated items, a date filter on grouped dates.
 - **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
@@ -114,12 +116,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   none without records. On rows or columns alike, subtotals at the top, at the bottom or off; beside
   calculated items, a calculated item's cell there is its formula over the empty cells, each taken
   as 0.
-- **Grouped fields sorted** (capture ``pivot_show_all``, both platforms). Sorted descending, a field
-  grouped by ranges orders its groups by their texts, as a sorted field orders texts (on Windows
-  ``1-1`` before ``10-10``, the hyphen counting only to break ties; on the Mac after it); one
-  grouped by months reverses the months, its ``<`` and ``>`` items first. ``compute`` raises
-  ``UnsupportedError`` for an ascending sort of either, for other periods sorted, and for a sorted
-  field whose ``<`` or ``>`` group has a line.
+- **Grouped fields sorted** (captures ``pivot_show_all`` and ``pivot_rest``, both platforms). A
+  field grouped by periods or ranges sorts its groups by their texts, as a sorted field orders
+  texts: names of months first, in the year's order, ``<`` and ``>`` among the others, days as
+  ``1-Apr``, ``1-Aug`` (on Windows the hyphen counts only to break ties, so ``1-1`` comes before
+  ``10-10``; on the Mac after it); descending is the reverse. Not sorted, the groups keep their own
+  order.
 - **Sum.** A cell adds its records' numbers (a date as its serial) in record order as ``SUM``
   adds a range, with Excel's cancellation snapping; text, logicals and blanks are left out;
   records holding only text give 0, only blanks (or none) an empty cell. A total adds the values
@@ -909,18 +911,12 @@ def compute(
         numbers_alone = grouped is None and name not in bases and not dates
         # a field of dates alone drops the items no record has, as a base field does
         by = field.grouping.by if field.grouping is not None else None
-        if (grouped is not None and by not in ("discrete", None) and field.sort != "manual"
-                and (field.sort == "ascending" or by not in ("range", "months"))):  # fmt: skip
-            raise UnsupportedError(f"{name!r}, grouped by {by}, sorted {field.sort}")
+        if grouped is not None and by != "discrete" and field.sort == "manual":
+            sort = None  # a build leaves the groups in their own order
         new_items[name], new_shared[name], positions[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
             by_lists,
         )  # fmt: skip
-        if grouped is not None and by != "discrete" and field.sort == "descending":
-            for j, item in enumerate(new_items[name]):
-                ends = isinstance(item.value, str) and item.value[:1] in "<>"
-                if ends and (j in positions[name] or field.show_items_with_no_data):
-                    raise UnsupportedError(f"{name!r} sorted with its group {item.value!r} shown")
         if numbers_alone:
             left = {identity(item.value) for item in new_items[name]}
             everyone = list((items or {}).get(name, ()))
@@ -972,7 +968,7 @@ def compute(
     clock = now if now is not None else dt.datetime.now()
     flags, by_values, labeled = _filtered(
         settings, source, records, rows=rows, columns=columns, pages=page_fields,
-        positions=positions, items=new_items, data=data, calculated=calculated,
+        positions=positions, items=new_items, data=data, date1904=date1904,
         owners=set(named), platform=platform_name, today=clock.date(),
         values_before=(on, at) if shown_twice else None,
     )  # fmt: skip
@@ -1060,6 +1056,8 @@ def compute(
         by = data[d]
         if cells is None:
             shown = [i for i in subset if i in kept_now]
+            if formulas is not None and by.field in calculated:
+                return _calculated_over(formulas, by.field, shown, source, date1904)
             return _cell(source[by.field], shown, by.function, date1904) if shown else 0.0
         if axis == "rows":
             pair = cells.tuples(rows, subset), cells.tuples(columns, laid["columns"])
@@ -1285,6 +1283,17 @@ def _calculated(
     if row_axis.lines[r].function or col_axis.lines[c].function:
         return None
     subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+    return _calculated_over(formulas, name, subset, source, date1904)
+
+
+def _calculated_over(
+    formulas: _calc.Calculated,
+    name: str,
+    subset: list[int],
+    source: Mapping[str, Sequence[Value]],
+    date1904: bool,
+) -> Value:
+    """A calculated field's value over records: its formula over their Sums, 0 for none."""
 
     def sums(field: str) -> Value:
         got = _cell(source[field], subset, "sum", date1904) if subset else None
@@ -1767,12 +1776,11 @@ def _field(
             made.sort(key=lambda item: _sort_key(item, platform))
             if sort == "descending":
                 made.reverse()
-        elif sort == "descending" and by == "range":  # by their texts (capture pivot_show_all)
-            made.sort(key=lambda item: _sort_key(item, platform), reverse=True)
-        elif sort == "descending":  # periods: the groups' order reversed, < and > first
-            ends = [i for i in made if isinstance(i.value, str) and i.value[:1] in "<>"]
-            ends.sort(key=lambda item: _sort_key(item, platform), reverse=True)
-            made = ends + [i for i in reversed(made) if i not in ends]
+        elif sort is not None:  # periods and ranges: as texts (capture pivot_rest)
+            names = _calendar(made) if by_lists else None
+            made.sort(key=lambda item: _sort_key(item, platform, names))
+            if sort == "descending":
+                made.reverse()
         at = {identity(item.value): k for k, item in enumerate(made)}
         return tuple(made), tuple(shared), [at[identity(v)] for v in column]
     shared = list(first.values())
@@ -1835,7 +1843,7 @@ def _filtered(
     positions: Mapping[str, list[int]],
     items: Mapping[str, tuple[Item, ...]],
     data: Sequence[DataField],
-    calculated: Mapping[str, str],
+    date1904: bool,
     owners: set[str],
     platform: str,
     today: dt.date,
@@ -1911,28 +1919,27 @@ def _filtered(
                 )
             if grouping is not None and grouping.by == "discrete":
                 column = [item.value for item in items[name]]  # its groups
-            dates = [isinstance(v, dt.datetime) for v in column]
             if kind in _flt.DATE:
-                if not any(dates):
-                    continue  # a date filter on a field without dates: Excel's refresh drops it
-                if not all(dates):
-                    raise UnsupportedError(f"a date filter on {name!r}, which holds other values")
+                if not _dates_alone(column):
+                    if not on_axis and any(isinstance(v, dt.datetime) for v in column):
+                        raise UnsupportedError(f"a timeline's dates on {name!r}, of mixed kinds")
+                    continue  # no dates, or other values beside them: Excel's refresh drops it
                 own = kept.setdefault(name, [True] * records)
                 for i, v in enumerate(column):
-                    own[i] = own[i] and _flt.date_keeps(
-                        kind,
-                        v,  # type: ignore[arg-type]
-                        rule.value1,
-                        rule.value2,
-                        today,
-                        rule.whole_day,
+                    own[i] = (  # a blank is kept by none
+                        own[i]
+                        and isinstance(v, dt.datetime)
+                        and _flt.date_keeps(
+                            kind, v, rule.value1, rule.value2, today, rule.whole_day
+                        )
                     )
             elif kind in _flt.LABEL:
                 if _dates_alone(column) and name not in owners:
                     continue  # a label filter on a field of dates: Excel's refresh drops it
-                if any(dates) or any(isinstance(v, bool | ErrorValue) for v in column):
+                dated = any(isinstance(v, dt.datetime) for v in column)
+                if dated and kind in _flt.LABEL_MATCHES:  # by the text its number format gives
                     raise UnsupportedError(
-                        f"a label filter on {name!r}, holding dates, logicals or errors"
+                        f"a label filter on {name!r}, holding dates, by a text they match"
                     )
 
                 def refuse(why: str) -> UnsupportedError:
@@ -1940,7 +1947,12 @@ def _filtered(
 
                 ok = [
                     _flt.label_keeps(
-                        kind, item.value, _flt.caption(item.value, item.caption), rule.value1,
+                        kind,
+                        _number(item.value, date1904)
+                        if isinstance(item.value, dt.datetime)
+                        else item.value,
+                        _flt.caption(item.value, item.caption),
+                        rule.value1,
                         rule.value2, platform, refuse,
                     )
                     for item in items[name]
@@ -1958,16 +1970,11 @@ def _filtered(
                     continue  # on the dates of groups: Excel keeps it and applies nothing
                 if rule.data_field >= len(data):
                     continue  # past the data fields: Excel's refresh drops it
-                by = data[rule.data_field]
                 own_axis = ("rows", rows) if name in rows else ("columns", columns)
                 if values_before is not None and (
                     values_before[0] == own_axis[0] and values_before[1] <= own_axis[1].index(name)
                 ):  # Excel filters that data field's lines alone (capture pivot_filter_axes)
                     raise UnsupportedError(f"a value filter on {name!r}, after Σ Values")
-                if by.show_as != "no_calculation" or by.field in calculated:
-                    raise UnsupportedError(
-                        "a value filter on a data field shown as another or calculated"
-                    )
                 numbers = [rule.value1] + ([rule.value2] if two else [])
                 if not all(isinstance(x, int | float) and not isinstance(x, bool) for x in numbers):
                     raise ValueError(f"a {kind} filter takes numbers")

@@ -60,6 +60,10 @@ def _typed(x: ET.Element) -> object:
     tag, v = x.tag.split("}")[1], x.get("v") or ""
     if tag == "n":
         return float(v)
+    if tag == "b":
+        return v == "1"
+    if tag == "e":
+        return ErrorValue(v)
     if tag == "d":
         return dt.datetime.fromisoformat(v)
     return None if tag == "m" else v
@@ -150,18 +154,19 @@ def compute_file(
                      i.get("h") == "1", i.get("sd") != "0")
                 for i in xs
             ]  # fmt: skip
+        own = fields.get(names[k], Field())
         by_function = tuple(
             FILE_SUBTOTALS[a.removesuffix("Subtotal")]
             for a, v in pf.attrib.items()
             if a.endswith("Subtotal") and a != "defaultSubtotal" and v == "1"
         )
         if by_function:
-            fields[names[k]] = Field(subtotals=by_function)
+            fields[names[k]] = dataclasses.replace(own, subtotals=by_function)
         if pf.get("axis") and pf.get("showAll") != "0":  # Show items with no data
-            fields[names[k]] = Field(show_items_with_no_data=True)
+            fields[names[k]] = dataclasses.replace(own, show_items_with_no_data=True)
         if pf.get("sortType"):
             by = 0 if pf.find("m:autoSortScope", _NS) is not None else None  # by Sum of Qty
-            fields[names[k]] = Field(sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]
+            fields[names[k]] = dataclasses.replace(own, sort=pf.get("sortType"), sort_by=by)  # type: ignore[arg-type]
 
     def axis(tag: str) -> list[str]:
         xs = [int(f.get("x") or 0) for f in table.iterfind(f"m:{tag}/m:field", _NS)]
@@ -222,11 +227,22 @@ def _excel(case: str, platform: str) -> tuple[dict[str, list[Any]], dict[tuple[i
 
 
 def _text(value: object) -> object:
+    if isinstance(value, bool):
+        return str(int(value))
+    if isinstance(value, ErrorValue):
+        return str(value)
     if isinstance(value, dt.datetime):
         return value.isoformat()
     if isinstance(value, float):
         return str(int(value)) if value.is_integer() else repr(value)
     return value
+
+
+def _shortest(text: object) -> object:
+    """An item's text in the file, a number of 17 digits in its shortest form."""
+    if isinstance(text, str) and re.fullmatch(r"-?\d+\.\d{12,}", text):
+        return repr(float(text))
+    return text
 
 
 def compare(
@@ -261,7 +277,7 @@ def compare(
             assert got == cells.get((first_row + y, first_column + x)), (y, x, r, c, d)
     for name, found in fields.items():
         if found:
-            expected = [(v, f.get("m") == "1", f.get("h") == "1") for v, f in found]
+            expected = [(_shortest(v), f.get("m") == "1", f.get("h") == "1") for v, f in found]
             got_items = [(_text(i.value), i.missing, i.hidden) for i in result.items[name]]
             assert got_items == expected, name
 

@@ -18,7 +18,6 @@ import pytest
 
 from tests.test_pivot import _po_ours
 from tests.test_pivot_filter import _text
-from xlrecalc import UnsupportedError
 from xlrecalc.pivot import FILE_FILTER_KINDS, Field, Filter, Grouping, Item, PivotResult, compute
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -177,10 +176,3 @@ def test_items_with_no_data_and_sorted_groups(case: str, platform: str, tmp_path
             expected = [(v, f.get("m") == "1", f.get("h") == "1") for v, f in found]
             got = [(_text(i.value), i.missing, i.hidden) for i in result.items[name]]
             assert got == expected, name
-
-
-def test_an_ascending_sort_of_ranges_is_refused() -> None:
-    source = {"Q": [1.0, 2.0, 15.0], "V": [1.0, 2.0, 3.0]}
-    field = Field(grouping=Grouping("Q", "range", 0.0, 20.0, 10.0), sort="ascending")
-    with pytest.raises(UnsupportedError):
-        compute(source, rows=["Q"], values=[("V", "sum")], fields={"Q": field})

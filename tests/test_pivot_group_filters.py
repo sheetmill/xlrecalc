@@ -43,6 +43,8 @@ def filters_in(path: Path) -> dict[str, tuple[Filter, ...]]:
     for head, body in re.findall(r"<filter (.*?)>(.*?)</filter>(?=<filter |</filters>)", table):
         attrs = dict(re.findall(r'(\w+)="([^"]*)"', head))
         kind = FILE_FILTER_KINDS[attrs["type"]]
+        if re.search(r'<top10\b[^>]*\btop="0"', body):
+            kind = kind.replace("_top_", "_bottom_")  # type: ignore[assignment]
         values: list[Any] = re.findall(r'<(?:customFilter|top10)\b[^>]*?\bval="([^"]*)"', body)
         if kind.startswith("label_"):
             values = [attrs["stringValue1"]]
