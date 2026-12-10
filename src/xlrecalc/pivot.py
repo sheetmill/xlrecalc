@@ -261,29 +261,30 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   that name and no field is called so, or by its position among the items shown, hidden and missing
   ones not counted, absolute (``Region[1]``) or from the calculated item's own place
   (``Region[-1]``), a position off the list giving ``#REF!``, as does a cell that leads back to
-  itself through another field's item (an item naming none of its own field's has a line, its field
-  alone on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no
-  record has any more counts as 0, an error carries through. A filter (captures
-  ``pivot_filter_axes`` and ``pivot_citem_dates``, both platforms) on another field takes that
-  field's items out for a calculated item too; on its own it tests the calculated item as any item,
-  a label filter by its name, a value filter by its total, which combines the cells left; an item a
-  filter leaves out can still be named, its cells as they were, and counts in a position. Every
-  total, on rows and columns, combines the visible leaf cells below it with the data field's
-  function, calculated items included (so the grand total counts them again), never a formula over
-  totals. Min, product and count_numbers data fields take their own functions: a cell's as any
-  pivot's (a count_numbers cell counting past errors), a total the smallest, the product or the sum
-  of the cells. Two calculated items on different fields meet in the list's order, which Excel's
-  Solve Order dialog rewrites. A calculated field beside them evaluates its formula last, over each
-  field's Sum at the cell: a calculated item's Sum is its formula over the other items' Sums, a
-  total's the Sums of its leaf cells added, calculated items included. A field grouped by hand over
-  a field with calculated items groups a calculated item as any item (one in no group is a group of
-  its own): its records' copies take its group, and a reference to an item reads that item's cell in
-  that item's own group. Excel refuses to refresh beside calculated items an average, stdev or var
-  data field, two data fields over one source field, the field on the page axis and subtotals by
-  function; ``compute`` raises ``UnsupportedError`` for those and for what no capture settles
-  (grouping by ranges or periods). Values shown as another are computed from these values, a sort by
-  values orders the items by them (a calculated item's too), the values field may be on the rows,
-  and a collapsed item's line combines the cells it hides.
+  itself, through another field's item or its own item naming itself, even where ``IF`` or
+  ``IFERROR`` would pass over it (an item naming none of its own field's has a line, its field alone
+  on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no record
+  has any more counts as 0, an error carries through. A filter (captures ``pivot_filter_axes`` and
+  ``pivot_citem_dates``, both platforms) on another field takes that field's items out for a
+  calculated item too; on its own it tests the calculated item as any item, a label filter by its
+  name, a value filter by its total, which combines the cells left; an item a filter leaves out can
+  still be named, its cells as they were, and counts in a position. Every total, on rows and
+  columns, combines the visible leaf cells below it with the data field's function, calculated items
+  included (so the grand total counts them again), never a formula over totals. Min, product and
+  count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
+  counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
+  items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
+  calculated field beside them evaluates its formula last, over each field's Sum at the cell: a
+  calculated item's Sum is its formula over the other items' Sums, a total's the Sums of its leaf
+  cells added, calculated items included. A field grouped by hand over a field with calculated items
+  groups a calculated item as any item (one in no group is a group of its own): its records' copies
+  take its group, and a reference to an item reads that item's cell in that item's own group. Excel
+  refuses to refresh beside calculated items an average, stdev or var data field, two data fields
+  over one source field, the field on the page axis and subtotals by function; ``compute`` raises
+  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods).
+  Values shown as another are computed from these values, a sort by values orders the items by them
+  (a calculated item's too), the values field may be on the rows, and a collapsed item's line
+  combines the cells it hides.
 - **Calculated items' formulas** (``PivotResult.calculated_items``; capture ``pivot_keys``, both
   platforms). Excel rewrites a formula as it opens a file, and so does ``compute``: each item as
   ``Field[Item]``, spelled as the field and the item are, a name quoted (``'New York'``, ``'2024'``,
@@ -296,15 +297,19 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
 - **Calculated fields** (``calculated_fields``; capture ``pivot_calc``, both platforms). A value
   cell of a data field over one, its totals included, is the formula evaluated once over the cell's
   own records: each field it names stands for that field's Sum there (numbers only, text, logicals
-  and blanks left out, the first error in record order), never a sum of the cells below; a cell
-  without records evaluates over sums of 0, where an ordinary field's is empty. The data field's
-  function is ignored (Count, Average and Max give that value); a subtotal by function leaves the
-  cell empty; values shown as another are computed from these values. The formula is Excel's (the
-  engine evaluates it: the left operand's error first, ``IF`` evaluating one branch), its result a
-  number, a logical shown as 1 or 0, an error, or ``#VALUE!`` for a text. Field names match
-  without regard to case, quoted as a sheet name is (``'Unit Price'``, ``'Bob''s'``) or with a
-  space unquoted; a name of no field is ``#NAME?``, and a calculated field may name another, which
-  evaluates over the same sums (naming itself through others raises ``UnsupportedError``).
+  and blanks left out, the first error in record order), never a sum of the cells below: a total of
+  ``Price*Qty`` is the total price times the total quantity, not the rows' products added, as
+  Microsoft documents ("Calculated field returns incorrect grand total in Excel",
+  support.microsoft.com/help/211470), and a ratio such as ``Profit/Sales`` is right in every total
+  for the same reason; a cell without records evaluates over sums of 0, where an ordinary field's is
+  empty. The data field's function is ignored (Count, Average and Max give that value); a subtotal
+  by function leaves the cell empty; values shown as another are computed from these values. The
+  formula is Excel's (the engine evaluates it: the left operand's error first, ``IF`` evaluating one
+  branch), its result a number, a logical shown as 1 or 0, an error, or ``#VALUE!`` for a text.
+  Field names match without regard to case, quoted as a sheet name is (``'Unit Price'``,
+  ``'Bob''s'``) or with a space unquoted; a name of no field is ``#NAME?``, and a calculated field
+  may name another, which evaluates over the same sums (naming itself through others raises
+  ``UnsupportedError``).
 - **Pages.** A page field's chosen item that no record has now gives way to the next item with
   records, in item order, wrapping to the first; never to all of them (xlio's capture
   ``pivot_page_formats``, both platforms). Where the refresh drops the item instead of keeping it as
@@ -1736,6 +1741,8 @@ class _Cells:
             _, f = max(at)
             p = coords[f]
 
+            itself = False
+
             def bind(ref: _citems.Ref) -> Value:
                 if ref.field not in coords:
                     raise UnsupportedError(f"a calculated item naming {ref.field!r}, on no axis")
@@ -1754,13 +1761,15 @@ class _Cells:
                     tuple(moved[x] for x in self.columns),
                 )
                 if there in self.open:  # back to a cell it is part of (capture pivot_keys)
-                    if ref.field == f:
-                        raise UnsupportedError(f"calculated item {ref.name!r} naming itself")
+                    nonlocal itself
+                    itself = itself or there == key
                     return ErrorValue.REF
                 return self.cell(*there)
 
             self.open.add(key)
             got = self.engine.value(f, str(items[f][p].value), bind)
+            if itself:  # whatever the formula does with it (``IF``, ``IFERROR``)
+                got = ErrorValue.REF
             self.open.discard(key)
         self.memo[key] = got
         return got

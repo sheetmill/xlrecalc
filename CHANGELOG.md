@@ -87,6 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- A calculated item that names itself, or two that name each other, is `#REF!` in `xlrecalc.pivot.compute`, as in Excel
+  (it raised `UnsupportedError`). Capture `pivot_keys`, 8 cases more on both platforms.
 - `xlrecalc.pivot.Field.number_format`: the pivot field's number format code (`None`: General), in whose text a label
   filter tests numbers and dates. A caller reading a file passes the one `pivotField@numFmtId` names (not the cache
   field's, nor the source cells'); left out on a formatted field, the filter keeps the wrong rows. Label filters over
