@@ -133,7 +133,7 @@ setting, rather than give a figure that may be wrong:
 
 - a value filter on a field placed after the values field on its axis;
 - percent or sum Top 10 filters where an item's total is 0 or, for percent, the field's total is 0 or
-  less; a value filter where a total is an error or empty;
+  less; a value filter where a total is an error;
 - label filters on dates or numbers whose format names months or days in a language other than
   English, and, for Excel for Mac, comparisons of texts that two different symbols decide;
 - values shown relative to a column field with subtotals beside two or more data fields; percent of the
@@ -147,10 +147,14 @@ It also refuses what Excel refuses, such as a filter on a page field, or an aver
 calculated item. Distinct Count and pivot tables on the data model, on an external source or on
 several ranges are out of its reach.
 
-Excel itself goes wrong in one place: in some tables with two data fields or more, subtotals by
-function show 0 or `#DIV/0!` in the Grand Total column. `compute` gives the figures Excel shows;
-`quirks=xlrecalc.Quirks(pivot_wrong_subtotals=False)` gives the right ones
-([Quirks](quirks.md), `pivot_wrong_subtotals`).
+Excel itself goes wrong in two places, and `compute` gives the figures Excel shows:
+
+- in some tables with two data fields or more, subtotals by function show 0 or `#DIV/0!` in the Grand
+  Total column. `quirks=xlrecalc.Quirks(pivot_wrong_subtotals=False)` gives the right ones
+  ([Quirks](quirks.md), `pivot_wrong_subtotals`);
+- beside a Max, a Min or a Product, the grand totals of a Count leave out the rows whose counted
+  values are all texts, so a count of names beside a maximum has an empty Grand Total, although each
+  row's own count is right.
 
 ## Files
 

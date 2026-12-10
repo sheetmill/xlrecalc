@@ -48,16 +48,14 @@ def computed(
 
 
 def shown(
-    case: str, platform: str, result: PivotResult, n: int
+    case: str, platform: str, result: PivotResult, n: int, place: tuple[str, int] | None
 ) -> dict[tuple[int, int, int], object]:
     """Excel's value cells by row line, column line and data field.
 
     In the rows and in the columns, a data field's lines come in ``compute``'s order; a row parent
-    has a line of its own in each data field's only where the values field comes first.
+    has a line of its own in each data field's only where the values field comes first. ``place``:
+    the values field's axis and position from 1, ``None`` for last on the columns.
     """
-    from capture.pivot_values_first_probe import CASES
-
-    place = CASES[case][1]
     lines, cells, _ = citem._excel(case, platform)
     on_rows = place is not None and place[0] == "rows"
     at = None if n < 2 else (place[1] - 1 if place else len(lines["colItems"][0][1]) - 1)
@@ -101,9 +99,11 @@ def shown(
 def test_subtotals_by_function_in_the_grand_total_column(
     case: str, platform: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    from capture.pivot_values_first_probe import CASES
+
     monkeypatch.setattr(citem, "FILES", FILES)
     result, n, _ = computed(case, tmp_path, platform)
-    excel = shown(case, platform, result, n)
+    excel = shown(case, platform, result, n, CASES[case][1])
     ours = {k: str(v) if isinstance(v, ErrorValue) else v for k, v in result.values.items()}
     own_lines = {k[0] for k in excel}  # a parent's label line holds no value
     assert all(v is None for k, v in ours.items() if k[0] not in own_lines)

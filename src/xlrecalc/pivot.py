@@ -105,7 +105,9 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   filter leaves neither. A Top 10 filter keeps the ``value1`` items with the largest (smallest)
   totals, and every item tied with the last one; by percent or by sum it takes items from the
   largest (smallest) while their running total has not reached ``value1`` percent of the field's
-  total, or ``value1``, and keeps at least one (``value1`` past the item count keeps them all).
+  total, or ``value1``, and keeps at least one (``value1`` past the item count keeps them all). An
+  empty total is tested as 0, but a Grand Total that Excel leaves empty or short ("Totals beside a
+  max, min or product") is tested as it is shown (capture ``pivot_count_totals``, both platforms).
 - **Date filters** (capture ``pivot_filter``, both platforms). A date filter tests each record's
   date, and keeps no blank. The kinds that compare with given dates compare moments, so that equals
   2026-12-09 keeps midnight alone and a between ends at its last day's midnight; with
@@ -137,8 +139,8 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   on dates whose groups are on neither the rows nor the columns; one on a page field (Excel makes
   none: its object model refuses one, a field moved to the pages loses its filter, and one written
   in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field after the
-  values field on its axis (Excel filters that data field's lines alone); a total that is an error
-  or empty; by percent or by sum, an item whose total is 0, or by percent, a field total of 0 or
+  values field on its axis (Excel filters that data field's lines alone); a total that is an error;
+  by percent or by sum, an item whose total is 0, or by percent, a field total of 0 or
   less; on the Mac, whose order of symbols is its own, a label comparison that two different symbols
   decide (but ``~`` against ``*`` or ``?``), or a character beyond ASCII, ``'``, or what follows a
   ``-`` both texts hold (a symbol is below every digit and letter there, ``-`` too); and beside
@@ -169,16 +171,28 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   instead, one cell's after another's, which can differ in the last bits. Any error among the
   records makes a value the first error in record order.
 - **Count.** The records holding anything (an error included); none, an empty cell. A total counts
-  its records; with a sum data field in the pivot, a total over records holding an error is the
-  first error in record order (capture ``pivot_options``: row parents, leaf rows and the grand total
-  against column items, column parents' subtotals and the grand total column). A ``count`` subtotal
-  by function over records holding an error is the first error too beside a sum data field; without
-  one it counts them, alone, and beside a subtotal by another function is the first error, as are a
-  leaf row's and the grand total's values in the grand total column (captures ``pivot_gone`` and
-  ``pivot_values_first``; beside ``count_numbers`` alone not captured: ``PivotResult.unverified``).
+  its records; beside a data field that is no count (``count`` and ``count_numbers`` are), a
+  calculated field among them, a total over records holding an error is the first error in record
+  order (captures ``pivot_options`` and ``pivot_count_totals``: row parents, leaf rows and the grand
+  total against column items, column parents' subtotals and the grand total column). A ``count``
+  subtotal by function over records holding an error is the first error too beside such a data
+  field; without one it counts them, alone, and beside a subtotal by another function is the first
+  error, as are a leaf row's and the grand total's values in the grand total column (captures
+  ``pivot_gone`` and ``pivot_values_first``; beside ``count_numbers`` alone not captured:
+  ``PivotResult.unverified``).
 - **Average, max, min.** A value of its records' numbers, a total too (not of the values below it;
   an average's sum is added in a sum's order there); the first error in record order makes it that
-  error; no number: average ``#DIV/0!``, max and min 0 (not captured).
+  error; no number: average ``#DIV/0!``, max and min 0 (capture ``pivot_count_totals``).
+- **Totals beside a max, min or product** (capture ``pivot_count_totals``, both platforms). Where a
+  data field takes max, min or product, a calculated field too, or a row field has a subtotal by one
+  of them, each data field leaves out of the totals that stand in both a total row and a total
+  column (a row parent or the grand total, against the grand total column or a column parent's) the
+  innermost rows in which its own field holds no number, date or error there: texts, logicals and
+  blanks alone. So a count of texts beside a max has empty grand totals, and its filters and sorts
+  go by them; a row's own total, a column's and a table of one axis have them all. A collapsed
+  item's line is one innermost row. A calculated field's values leave nothing out; beside calculated
+  items the rule is the same, a calculated item's row staying. Beside sums, counts, averages and
+  deviations alone, nothing is left out.
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
@@ -265,11 +279,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   ``pivot_options``): of the records' numbers, a value and a total alike; records all blank give an
   empty cell; an error among the records gives the first one, but ``count_numbers`` counts past
   errors in a cell (a cell of one error is 0) and gives the first error in a total, unless every
-  data field counts; stdev and var of fewer than two numbers ``#DIV/0!``.
-- **A parent row's grand total** (capture ``pivot_options``). Where a data field counting
-  (``count``, ``count_numbers``) stands beside one that does not, a parent row's cell in the grand
-  total column, and the grand total's, leaves out the records of its leaf rows holding no number and
-  no error (text, logicals and blanks only); with none left, every data field's cell there is empty.
+  data field counts; stdev and var of fewer than two numbers ``#DIV/0!``. A product's total where
+  the rows and the columns are both totals multiplies the innermost rows' totals, in display order,
+  and one over a single innermost row or column the records, one cell's after another's (capture
+  ``pivot_count_totals``: the last digits tell).
 - **Shown values** (``DataField.show_as``; capture ``pivot_options``; the names are those of Excel's
   Show Values As menu). The values of the lines above, then shown, an empty line staying empty.
   ``percent_of_grand_total``, ``percent_of_row_total`` and ``percent_of_column_total``: over the
@@ -321,7 +334,8 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   columns, combines the visible leaf cells below it with the data field's function, calculated items
   included (so the grand total counts them again), never a formula over totals. Min, product and
   count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
-  counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
+  counting past errors), a total the smallest, the product or the sum of the cells, those of no
+  number left out (capture ``pivot_count_totals``). Two calculated
   items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
   calculated field beside them evaluates its formula last, over each field's Sum at the cell: a
   calculated item's Sum is its formula over the other items' Sums, a total's the Sums of its leaf
@@ -413,6 +427,7 @@ __all__ = [
     "Line",
     "PivotResult",
     "ShowAs",
+    "SummaryFunction",
     "compute",
 ]
 
@@ -493,6 +508,14 @@ class CalculatedItem:
     field: str
     name: str
     formula: str
+
+
+SummaryFunction = Literal[
+    "sum", "count", "average", "max", "min", "product", "count_numbers", "stdev", "stdevp", "var",
+    "varp",
+]  # fmt: skip
+"""How values are summarized, as Excel's Field Settings and Value Field Settings name the functions
+(:data:`FILE_DATA_FUNCTIONS` and :data:`FILE_SUBTOTALS` for the file's names)."""
 
 
 FilterKind = Literal[
@@ -592,10 +615,11 @@ class Field:
 
     Attributes:
         subtotals: ``True``: its automatic subtotals (``defaultSubtotal``), by each data field's
-            own function; ``False``: none; or its subtotals by function, as Excel's Value Field
-            Settings name them (``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
-            ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"``,
-            ``"varp"``; the file's ``sumSubtotal`` and the like, :data:`FILE_SUBTOTALS`).
+            own function; ``False``: none; or its subtotals by function
+            (:data:`SummaryFunction`), as Excel's Field Settings name them (``"sum"``,
+            ``"count"``, ``"average"``, ``"max"``, ``"min"``, ``"product"``,
+            ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"``, ``"varp"``; the file's
+            ``sumSubtotal`` and the like, :data:`FILE_SUBTOTALS`).
         subtotal_top: A row field's subtotals are at the top of its groups (``subtotalTop``), in
             compact or outline form.
         form: ``"compact"``, ``"outline"`` or ``"tabular"`` (Excel's layout names): in tabular
@@ -627,7 +651,7 @@ class Field:
             is shown (``True``) or hidden too (``False``, the default).
     """
 
-    subtotals: bool | tuple[str, ...] = True
+    subtotals: bool | tuple[SummaryFunction, ...] = True
     subtotal_top: bool = True
     form: Literal["compact", "outline", "tabular"] = "compact"
     sort: Literal["manual", "ascending", "descending"] = "manual"
@@ -678,7 +702,7 @@ class Line:
 
     members: tuple[int, ...]
     kind: Literal["item", "subtotal", "grand"]
-    function: str | None = None
+    function: SummaryFunction | None = None
 
 
 ShowAs = Literal[
@@ -704,7 +728,7 @@ FILE_SHOW_AS: Mapping[str, ShowAs] = MappingProxyType({
 })  # fmt: skip
 """The file's names (``showDataAs``, ``x14:dataField@pivotShowAs``) to ``DataField.show_as``'s."""
 
-FILE_SUBTOTALS: Mapping[str, str] = MappingProxyType({
+FILE_SUBTOTALS: Mapping[str, SummaryFunction] = MappingProxyType({
     "sum": "sum", "countA": "count", "avg": "average", "max": "max", "min": "min",
     "product": "product", "count": "count_numbers", "stdDev": "stdev", "stdDevP": "stdevp",
     "var": "var", "varP": "varp",
@@ -712,7 +736,7 @@ FILE_SUBTOTALS: Mapping[str, str] = MappingProxyType({
 """The file's subtotal functions (``<item t>``, ``sumSubtotal`` and the like) to the names of
 ``Field.subtotals`` and ``Line.function``. ``count`` there is ``count_numbers`` here."""
 
-FILE_DATA_FUNCTIONS: Mapping[str, str] = MappingProxyType({
+FILE_DATA_FUNCTIONS: Mapping[str, SummaryFunction] = MappingProxyType({
     "sum": "sum", "count": "count", "average": "average", "max": "max", "min": "min",
     "product": "product", "countNums": "count_numbers", "stdDev": "stdev", "stdDevp": "stdevp",
     "var": "var", "varp": "varp",
@@ -761,9 +785,10 @@ class DataField:
 
     Attributes:
         field: The source column.
-        function: ``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
+        function: How its values are summarized (:data:`SummaryFunction`), as Excel's Value Field
+            Settings name it: ``"sum"``, ``"count"``, ``"average"``, ``"max"``, ``"min"``,
             ``"product"``, ``"count_numbers"``, ``"stdev"``, ``"stdevp"``, ``"var"`` or
-            ``"varp"``, as Excel's Value Field Settings name them.
+            ``"varp"``.
         show_as: How its values are shown (:data:`ShowAs`), as Excel's Show Values As menu names it
             (module docstring, "Shown values"): ``"no_calculation"``, ``"percent_of_grand_total"``,
             ``"percent_of_column_total"``, ``"percent_of_row_total"``, ``"percent_of"``,
@@ -779,7 +804,7 @@ class DataField:
     """
 
     field: str
-    function: str = "sum"
+    function: SummaryFunction = "sum"
     show_as: ShowAs = "no_calculation"
     base_field: str | None = None
     base_item: int | Literal["previous", "next"] | None = None
@@ -977,7 +1002,7 @@ def compute(
     by_hand = {g.base for g in groupings.values() if g.by == "discrete"}
     bases = {g.base for g in groupings.values() if g.by != "discrete"} - set(groupings)
     axes = (*rows, *columns, *page_fields)
-    data = [v if isinstance(v, DataField) else DataField(*v) for v in values]
+    data = [v if isinstance(v, DataField) else DataField(v[0], v[1]) for v in values]  # type: ignore[arg-type]
     n = None
     calculated = dict(calculated_fields or {})
     citems = list(calculated_items)
@@ -1218,31 +1243,83 @@ def compute(
         if calculated
         else None
     )
+    # A total of totals leaves out its innermost rows holding no number of its data field, where a
+    # max, min or product is kept (module docstring, "Max, min and product beside others").
+    cutting = bool(rows and columns) and not _ABSORBING.isdisjoint(
+        [*(d.function for d in data), *(f for n in rows for f in _by_functions(settings, n))]
+    )
+    collapsing = {
+        n: {k for k, item in enumerate(new_items[n]) if not item.show_details}
+        for n in (*rows, *columns)
+    }
+
+    def innermost(fields: Sequence[str], members: Mapping[str, int]) -> bool:
+        """A line at these items is an innermost one: all its axis's, or down to one collapsed."""
+        for f in fields:
+            if f not in members:
+                return False
+            if members[f] in collapsing[f]:
+                return True
+        return True
+
     cells = None
     if citems:
         cells = _Cells(
             data, citems, engine, rows, columns, positions, new_items, source, pool, date1904,
-            formulas, follows,
+            formulas, follows, cutting,
         )  # fmt: skip
+
+    @functools.cache
+    def row_of(i: int) -> tuple[int, ...]:
+        """A record's innermost row."""
+        out = []
+        for f in rows:
+            out.append(positions[f][i])
+            if out[-1] in collapsing[f]:
+                break
+        return tuple(out)
+
+    def solid(name: str, subset: list[int]) -> list[int]:
+        """``subset`` without the records of the innermost rows that hold no number there."""
+        column = source[name]
+        full = {
+            row_of(i)
+            for i in subset
+            if isinstance(column[i], ErrorValue) or _number(column[i], date1904) is not None
+        }
+        return [i for i in subset if row_of(i) in full]
+
+    def whole(by: DataField, subset: list[int], members: Mapping[str, int]) -> Value:
+        """A data field's value at some items, over their records, as the table's line has it."""
+        if cutting and not innermost(rows, members) and not innermost(columns, members):
+            subset = solid(by.field, subset)
+        return _cell(source[by.field], subset, by.function, date1904, quirks) if subset else None
 
     laid = {"rows": keep, "columns": keep}  # each axis's lines: its own value filters alone
 
-    def total(axis: str, d: int, subset: list[int]) -> Value:
+    def total(axis: str, d: int, subset: list[int], depth: int) -> Value:
         """An item's total for a data field, over its records (``subset``) the other axis shows.
+
+        ``depth``: how many of its axis's fields the item and those outside it are.
 
         0 where the value filters of the other axis left none (capture ``pivot_filter_axes``).
         """
         by = data[d]
+        own = (rows if axis == "rows" else columns)[:depth]
+        members = {f: positions[f][subset[0]] for f in own}
         if cells is None:
             shown = [i for i in subset if i in kept_now]
             if formulas is not None and by.field in calculated:
                 return _calculated_over(formulas, by.field, shown, source, date1904)
-            return _cell(source[by.field], shown, by.function, date1904, quirks) if shown else 0.0
+            if not shown:
+                return 0.0
+            return whole(by, shown, members)
         if axis == "rows":
             pair = cells.tuples(rows, subset), cells.tuples(columns, laid["columns"])
         else:
             pair = cells.tuples(rows, laid["rows"]), cells.tuples(columns, subset)
-        got = cells.combined(d, *pair)
+        totals = not innermost(rows, members) and not innermost(columns, members)
+        got = cells.combined(d, *pair, totals)
         return 0.0 if got is None and not any(i in kept_now for i in subset) else got
 
     valued: dict[str, set[tuple[tuple[int, ...], int]]] = {}  # each group's items kept
@@ -1251,7 +1328,12 @@ def compute(
         outer = fields_of[: fields_of.index(name)]
         kept_now = set(keep)
         laid[axis], valued[name] = _by_values(
-            name, rule, laid[axis], outer, positions, functools.partial(total, axis)
+            name,
+            rule,
+            laid[axis],
+            outer,
+            positions,
+            functools.partial(total, axis, depth=len(outer) + 1),
         )
         there = set(laid[axis])
         keep = [i for i in keep if i in there]
@@ -1273,7 +1355,10 @@ def compute(
             for k in shown:
                 mine = cells.tuples(own, by_item[k])
                 pair = (mine, across) if own is rows else (across, mine)
-                keys[k] = cells.combined(field.sort_by, *pair)
+                at_item = {f: positions[f][by_item[k][0]] for f in own[: own.index(name) + 1]}
+                at_item |= dict(field.sort_at or {})
+                totals = not innermost(rows, at_item) and not innermost(columns, at_item)
+                keys[k] = cells.combined(field.sort_by, *pair, totals)
             return _sorted_by_values(shown, keys, field.sort == "descending")
         by = data[field.sort_by]
         if by.base_item in ("previous", "next"):
@@ -1287,7 +1372,9 @@ def compute(
             if formulas is not None and by.field in calculated:
                 keys[k] = _calculated_over(formulas, by.field, subset, source, date1904)
             elif subset:
-                keys[k] = _cell(source[by.field], subset, by.function, date1904, quirks)
+                own = rows if name in rows else columns
+                members = {f: positions[f][subset[0]] for f in own[: own.index(name) + 1]}
+                keys[k] = whole(by, subset, members | dict(field.sort_at or {}))
             else:
                 keys[k] = None
         return _sorted_by_values(shown, keys, field.sort == "descending")
@@ -1328,7 +1415,6 @@ def compute(
             ),
             kept_records=kept_records,
         )
-    has_sum = any(d.function == "sum" or d.field in calculated for d in data)
     # subtotals by another function beside the count's, where no data field sums
     others = {f for n in rows for f in _by_functions(settings, n) if f != "count"}
     # All that a subtotal by function of a field inside the values field has in the totals across
@@ -1343,6 +1429,7 @@ def compute(
     ), *(_KEEPS.get(f, ()) for f in asked))  # fmt: skip
     # the functions such totals take an error from
     with_totals = others & asked if faulty and on == "rows" and columns else others
+    # a data field that is no count: the totals of counts take an error from their records
     loud = any(d.function not in ("count", "count_numbers") or d.field in calculated for d in data)
 
     def short(r: int, c: int) -> str | None:
@@ -1358,8 +1445,6 @@ def compute(
 
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
-    counts = [d.function in ("count", "count_numbers") and d.field not in calculated for d in data]
-    numeric = any(counts) and not all(counts)
     plain = all(d.function == "sum" for d in data)
 
     def added(
@@ -1387,6 +1472,21 @@ def compute(
         return _add([added(x, c, part, column, None) for x, part in
                      zip(rows_under, parts, strict=True) if part], quirks)  # fmt: skip
 
+    def multiplied(r: int, c: int, subset: list[int], column: Sequence[Value]) -> Value:
+        """A product, its numbers in the order Excel multiplies them (module docstring)."""
+        if row_axis.leaf(r) or col_axis.leaf(c):
+            place = (col_axis.cells_of(c) if row_axis.leaf(r) else row_axis.cells_of(r)).get
+            ordered = sorted(subset, key=lambda i: place(i, 0))
+            return _by_function(column, ordered, "product", date1904, quirks)
+        here, product, some = col_axis.sets[c], 1.0, False
+        for x in row_axis.leaves(r):
+            part = [i for i in row_axis.records[x] if i in here]
+            if any(_number(column[i], date1904) is not None for i in part):
+                value = multiplied(x, c, part, column)
+                assert isinstance(value, float)
+                product, some = product * value, True
+        return product if some else _by_function(column, subset, "product", date1904, quirks)
+
     for d, spec in enumerate(data):
         name, function = spec.field, spec.function
         if formulas is not None and name in calculated:
@@ -1411,12 +1511,6 @@ def compute(
                 out[(r, c, d)] = v
             continue
         column = source[name]
-        # A parent row's total in the grand total column leaves out its leaf rows holding no
-        # number and no error, where a count stands beside another function (pivot_options).
-        counted: set[tuple[int, ...]] = set()
-        for i in range(records):
-            if isinstance(column[i], ErrorValue) or _number(column[i], date1904) is not None:
-                counted.add(tuple(positions[f][i] for f in rows))
         cache: dict[tuple[int, int], Value] = {}
 
         def value(
@@ -1424,9 +1518,9 @@ def compute(
             c: int,
             d: int = d,
             column: Sequence[Value] = column,
+            name: str = name,
             function: str = function,
             cache: dict[tuple[int, int], Value] = cache,
-            counted: set[tuple[int, ...]] = counted,
         ) -> Value:
             got = cache.get((r, c), _UNSET)
             if got is not _UNSET:
@@ -1435,15 +1529,8 @@ def compute(
                 result: Value = None
             else:
                 subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
-                if (
-                    numeric
-                    and columns
-                    and col_axis.lines[c].kind == "grand"
-                    and rows
-                    and (not row_axis.leaf(r) or row_axis.lines[r].kind == "grand")
-                ):
-                    subset = [i for i in subset
-                              if tuple(positions[f][i] for f in rows) in counted]  # fmt: skip
+                if cutting and not row_axis.leaf(r) and not col_axis.leaf(c):
+                    subset = solid(name, subset)
                 by = row_axis.lines[r].function or col_axis.lines[c].function
                 if not subset:
                     result = None
@@ -1455,10 +1542,8 @@ def compute(
                 elif by is not None:
                     error = _first_error(column, subset)
                     if by == "count" and error is not None:  # as a count's total
-                        result = error if has_sum or others else _count(column, subset)
-                        if not has_sum and (
-                            others == {"count_numbers"} or col_axis.lines[c].function
-                        ):
+                        result = error if loud or others else _count(column, subset)
+                        if not loud and (others == {"count_numbers"} or col_axis.lines[c].function):
                             unverified.add((r, c, d))
                     else:
                         result = _by_function(column, subset, by, date1904, quirks)
@@ -1470,6 +1555,8 @@ def compute(
                     blank = all(column[i] is None for i in subset)
                     numbers = [i for i in subset if _number(column[i], date1904) is not None]
                     result = None if blank else float(len(numbers))
+                elif function == "product" and _first_error(column, subset) is None:
+                    result = multiplied(r, c, subset, column)
                 elif function in _MORE:
                     result = _by_function(column, subset, function, date1904, quirks)
                 elif (
@@ -1484,7 +1571,7 @@ def compute(
                     result = _cell(column, subset, function, date1904, quirks)
                 else:
                     error = _first_error(column, subset)
-                    if error is not None and (function == "sum" or has_sum):
+                    if error is not None and (function == "sum" or loud):
                         result = error
                     elif error is not None and with_totals and col_axis.lines[c].kind == "grand":
                         result = error  # but the grand total row's counts (capture pivot_gone)
@@ -1891,7 +1978,9 @@ class _Cells:
         date1904: bool,
         formulas: _calc.Calculated | None = None,
         follows: Mapping[str, tuple[str, dict[int, int]]] | None = None,
+        cutting: bool = False,
     ) -> None:
+        self.cutting = cutting
         self.formulas, self.follows = formulas, dict(follows or {})
         self.data, self.engine, self.rows, self.columns = data, engine, rows, columns
         self.positions, self.items, self.source, self.pool = positions, items, source, pool
@@ -1976,14 +2065,49 @@ class _Cells:
         self.memo[key] = got
         return got
 
+    def holds(self, spec: DataField, rm: tuple[int, ...], cm: tuple[int, ...]) -> bool:
+        """A cell's records hold a number or an error, or it is a calculated item's, not empty."""
+        coords = [*zip(self.rows, rm, strict=True), *zip(self.columns, cm, strict=True)]
+        if any((f, str(self.items[f][p].value)) in self.rank for f, p in coords):
+            return self.cell(spec, rm, cm) is not None
+        column = self.source[spec.field]
+        return any(
+            isinstance(column[i], ErrorValue) or _number(column[i], self.date1904) is not None
+            for i in self.pool
+            if all(self.positions[f][i] == p for f, p in coords)
+        )
+
+    def innermost(self, rm: tuple[int, ...]) -> tuple[int, ...]:
+        """The innermost row of a leaf cell: itself, or the collapsed item it is under."""
+        for k, (f, p) in enumerate(zip(self.rows, rm, strict=True)):
+            if not self.items[f][p].show_details:
+                return rm[: k + 1]
+        return rm
+
     def combined(
-        self, d: int, rows: Sequence[tuple[int, ...]], columns: Sequence[tuple[int, ...]]
+        self,
+        d: int,
+        rows: Sequence[tuple[int, ...]],
+        columns: Sequence[tuple[int, ...]],
+        total: bool = False,
     ) -> Value:
-        """A value over leaf cells: their cells combined, a calculated field's formula last."""
+        """A value over leaf cells: their cells combined, a calculated field's formula last.
+
+        ``total``: of totals on both axes, which may leave innermost rows out (``cutting``).
+        """
         spec = self.data[d]
         if self.formulas is not None and spec.field in self.formulas.calculated:
             return self.calculated(spec.field, rows, columns)
-        parts = [self.cell(spec, rm, cm) for rm in rows for cm in columns]
+        if total and self.cutting:
+            full = {self.innermost(rm) for rm in rows
+                    if any(self.holds(spec, rm, cm) for cm in columns)}  # fmt: skip
+            rows = [rm for rm in rows if self.innermost(rm) in full]
+            if not rows:
+                return None
+        pairs = [(rm, cm) for rm in rows for cm in columns]
+        if spec.function in _ABSORBING and len(pairs) > 1:  # a cell of no number shows 0, adds none
+            pairs = [pair for pair in pairs if self.holds(spec, *pair)] or pairs
+        parts = [self.cell(spec, *pair) for pair in pairs]
         return parts[0] if len(parts) == 1 else _combined(parts, spec.function, self.quirks)
 
     def calculated(
@@ -2044,7 +2168,10 @@ def _with_items(
                     raw[(r, c)] = None
                     continue
                 raw[(r, c)] = cells.combined(
-                    d, cells.leaves(row_axis, rows, r), cells.leaves(col_axis, columns, c)
+                    d,
+                    cells.leaves(row_axis, rows, r),
+                    cells.leaves(col_axis, columns, c),
+                    not row_axis.leaf(r) and not col_axis.leaf(c),
                 )
         if spec.show_as != "no_calculation":
             raw = _shown(spec, raw, row_axis, col_axis, rows, columns, unverified, d)
@@ -2415,6 +2542,8 @@ def _by_values(
         totals = []
         for k, subset in by_item.items():
             total = total_of(rule.data_field, subset)  # type: ignore[arg-type]
+            if total is None:
+                total = 0.0  # (capture pivot_count_totals)
             if not isinstance(total, float):
                 raise UnsupportedError(f"a value filter over a total that is {total!r}")
             totals.append((k, total))
@@ -2538,12 +2667,14 @@ class _Axis:
         return self.placed[k]
 
 
-_ORDER = ("sum", "count", "average", "max", "min", "product", "count_numbers", "stdev", "stdevp",
-          "var", "varp")  # fmt: skip
+_ORDER: tuple[SummaryFunction, ...] = (
+    "sum", "count", "average", "max", "min", "product", "count_numbers", "stdev", "stdevp", "var",
+    "varp",
+)  # fmt: skip
 """The subtotal functions in the order Excel shows them (capture ``pivot_options``)."""
 
 
-def _functions(field: Field) -> tuple[str | None, ...]:
+def _functions(field: Field) -> tuple[SummaryFunction | None, ...]:
     """A field's subtotals: ``(None,)`` for the automatic one, else its functions in order."""
     if field.subtotals is True:
         return (None,)
@@ -2770,6 +2901,8 @@ def _by_functions(settings: Mapping[str, Field], name: str) -> tuple[str, ...]:
     return given if isinstance(given, tuple) else ()
 
 
+_ABSORBING = frozenset({"max", "min", "product"})
+"""The functions that make the totals of totals leave out innermost rows without numbers."""
 _MOMENTS = frozenset({"count_numbers", "sum", "squares"})
 _KEEPS: Mapping[str, frozenset[str]] = MappingProxyType({
     "sum": frozenset({"sum"}), "max": frozenset({"max"}), "min": frozenset({"min"}),

@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html) has examples, the limits and Excel's rules. It covers:
   - row, column and page fields; the compact, outline and tabular forms; subtotals automatic, off, at the top or
     bottom, or by one or several functions; grand totals for rows and for columns; items with no data;
-  - Excel's eleven summary functions (`DataField`), shown as they are or as any choice of Show Values As: percent of a
-    total, of a parent or of an item, differences, running totals, ranks, index;
+  - Excel's eleven summary functions (`DataField`, `SummaryFunction`), shown as they are or as any choice of Show
+    Values As: percent of a total, of a parent or of an item, differences, running totals, ranks, index;
   - sorting by name, by Excel's lists of months and days, or by a data field's values (`Field`);
   - hidden, collapsed and renamed items (`Item`), with Excel's "Include new items in manual filter"
     (`Field.include_new_items`), slicers and timelines, and every label, value, Top 10 and date filter of Excel's

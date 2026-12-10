@@ -1454,8 +1454,8 @@ type and text equal letter by letter after each letter's simple upper case (unli
 appended in first-seen order; a cell's sum added in record order as `SUM` adds a range, with
 cancellation snapping, and a total from the innermost cells below it in display order, or from their
 records cell after cell where a data field is no sum (capture `pivot_moved`, which tells the two
-apart by their last bits); the first error in record order; Count's totals the first error when the
-pivot has a sum data field. A build (`order="build"`, for a new pivot) sorts each field's items as
+apart by their last bits); the first error in record order; Count's totals the first error when a
+data field of the pivot is no count. A build (`order="build"`, for a new pivot) sorts each field's items as
 Excel's ascending sort does (types in turn, text in `sort_key`'s order for the platform, case
 ignored, the blank last) and keeps the shared items in first-seen order; a refresh sorts a field
 that has no items the same way (capture `pivot_moved`). Empty text is an item of its own, first
@@ -1475,9 +1475,7 @@ and the columns makes every such value `#N/A` (capture `pivot_moved`). The data 
 eleven functions. A sort by values uses the values before they are shown, puts errors last, and is
 dropped by Excel where the data field is shown relative to a previous or next item. Where Σ Values
 sits (`values_axis`, `values_position`) decides whether the innermost field has its subtotals by
-function and whether a row field's subtotals go below its group. Where a counting data field stands
-beside one that does not, a parent row's cell in the grand total column leaves out the leaf rows
-that hold neither a number nor an error. A refresh drops an item no record has any more from a field
+function and whether a row field's subtotals go below its group. A refresh drops an item no record has any more from a field
 holding dates alone, where it keeps one of any other field as missing. `compute` refuses two shapes
 rather than be wrong: a value shown relative to a column field with subtotals beside two data fields
 or more, where Excel's own subtotal columns mix the data fields, and percent of the parent row or
@@ -1485,6 +1483,13 @@ column total on the innermost field's subtotals by function, which Excel divides
 total. `FILE_SHOW_AS`, `FILE_SUBTOTALS` and `FILE_DATA_FUNCTIONS` give the file's names of the forms
 and functions. A page field's chosen item that no record has after a refresh gives way to the next
 item with records, wrapping (xlio's capture `pivot_page_formats`).
+
+Capture `pivot_count_totals` (151 cases, the same on both platforms) settles the totals of data
+fields over different fields. Where a max, a min or a product is kept, by a data field or a row
+field's subtotal by function, a total across both axes leaves out, data field by data field, the
+innermost rows whose own values hold no number, date or error: a count of texts beside a max has an
+empty grand total, beside a sum a full one. Value filters and sorts use those totals, an empty one
+as 0. `compute` cuts the records (`solid`) only where that holds (`cutting`).
 
 Capture `pivot_discrete` (30 cases, the same on both platforms) settles groups made by hand
 (`Grouping(by="discrete")`, the file's `discretePr` and `groupItems`). Each record goes to the group
