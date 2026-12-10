@@ -1,0 +1,1758 @@
+# suite: pivot_group_filters
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-09
+# generator: capture/pivot_group_filters_probe.py (mac),
+#   capture/pivot_refresh_only.applescript
+# method: each case's workbook opened, its pivot table refreshed, a copy saved; the copy
+#   opened and refreshed the same way
+# columns: case, kind, where, attributes or type, value (Python repr)
+auto_years_over	cell	A3	s	'Row Labels'
+auto_years_over	cell	B3	s	'Sum of Amount'
+auto_years_over	cell	A4	s	'2024'
+auto_years_over	cell	B4	n	894.0
+auto_years_over	cell	A5	s	'Grand Total'
+auto_years_over	cell	B5	n	894.0
+auto_years_over	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_years_over	field	Num	{}	[]
+auto_years_over	field	Amount	{}	[]
+auto_years_over	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_years_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_over	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_over	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_years_over	rowItems	0	{}	[1]
+auto_years_over	rowItems	1	{"t":"grand"}	[0]
+auto_years_over	colItems	0	{}	[]
+auto_years_over	filters			'<filters count="1"><filter fld="5" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="200"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_years_over	again			'same'
+auto_years_top	cell	A3	s	'Row Labels'
+auto_years_top	cell	B3	s	'Sum of Amount'
+auto_years_top	cell	A4	s	'2024'
+auto_years_top	cell	B4	n	894.0
+auto_years_top	cell	A5	s	'Grand Total'
+auto_years_top	cell	B5	n	894.0
+auto_years_top	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_years_top	field	Num	{}	[]
+auto_years_top	field	Amount	{}	[]
+auto_years_top	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_years_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_top	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_years_top	rowItems	0	{}	[1]
+auto_years_top	rowItems	1	{"t":"grand"}	[0]
+auto_years_top	colItems	0	{}	[]
+auto_years_top	filters			'<filters count="1"><filter fld="5" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+auto_years_top	again			'same'
+auto_years_after	cell	A3	s	'Row Labels'
+auto_years_after	cell	B3	s	'Sum of Amount'
+auto_years_after	cell	A4	s	'2024'
+auto_years_after	cell	B4	n	848.0
+auto_years_after	cell	A5	s	'2025'
+auto_years_after	cell	B5	n	128.0
+auto_years_after	cell	A6	s	'Grand Total'
+auto_years_after	cell	B6	n	976.0
+auto_years_after	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_years_after	field	Num	{}	[]
+auto_years_after	field	Amount	{}	[]
+auto_years_after	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_years_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_after	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_after	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_years_after	rowItems	0	{}	[1]
+auto_years_after	rowItems	1	{}	[2]
+auto_years_after	rowItems	2	{"t":"grand"}	[0]
+auto_years_after	colItems	0	{}	[]
+auto_years_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_years_after	again			'same'
+auto_years_december	cell	A3	s	'Row Labels'
+auto_years_december	cell	B3	s	'Sum of Amount'
+auto_years_december	cell	A4	s	'2024'
+auto_years_december	cell	B4	n	64.0
+auto_years_december	cell	A5	s	'Grand Total'
+auto_years_december	cell	B5	n	64.0
+auto_years_december	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_years_december	field	Num	{}	[]
+auto_years_december	field	Amount	{}	[]
+auto_years_december	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_years_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_december	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_years_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_years_december	rowItems	0	{}	[1]
+auto_years_december	rowItems	1	{"t":"grand"}	[0]
+auto_years_december	colItems	0	{}	[]
+auto_years_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+auto_years_december	again			'same'
+auto_quarters_over	cell	A3	s	'Row Labels'
+auto_quarters_over	cell	B3	s	'Sum of Amount'
+auto_quarters_over	cell	A4	s	'2024'
+auto_quarters_over	cell	B4	n	856.0
+auto_quarters_over	cell	A5	s	'2025'
+auto_quarters_over	cell	B5	n	128.0
+auto_quarters_over	cell	A6	s	'Grand Total'
+auto_quarters_over	cell	B6	n	984.0
+auto_quarters_over	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_quarters_over	field	Num	{}	[]
+auto_quarters_over	field	Amount	{}	[]
+auto_quarters_over	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_quarters_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_over	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_over	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_quarters_over	rowItems	0	{}	[1]
+auto_quarters_over	rowItems	1	{}	[2]
+auto_quarters_over	rowItems	2	{"t":"grand"}	[0]
+auto_quarters_over	colItems	0	{}	[]
+auto_quarters_over	filters			'<filters count="1"><filter fld="4" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="40"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_quarters_over	again			'same'
+auto_quarters_top	cell	A3	s	'Row Labels'
+auto_quarters_top	cell	B3	s	'Sum of Amount'
+auto_quarters_top	cell	A4	s	'2023'
+auto_quarters_top	cell	B4	n	1.0
+auto_quarters_top	cell	A5	s	'2024'
+auto_quarters_top	cell	B5	n	528.0
+auto_quarters_top	cell	A6	s	'2025'
+auto_quarters_top	cell	B6	n	128.0
+auto_quarters_top	cell	A7	s	'Grand Total'
+auto_quarters_top	cell	B7	n	657.0
+auto_quarters_top	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_quarters_top	field	Num	{}	[]
+auto_quarters_top	field	Amount	{}	[]
+auto_quarters_top	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_quarters_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_top	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_quarters_top	rowItems	0	{}	[0]
+auto_quarters_top	rowItems	1	{}	[1]
+auto_quarters_top	rowItems	2	{}	[2]
+auto_quarters_top	rowItems	3	{"t":"grand"}	[0]
+auto_quarters_top	colItems	0	{}	[]
+auto_quarters_top	filters			'<filters count="1"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+auto_quarters_top	again			'same'
+auto_quarters_after	cell	A3	s	'Row Labels'
+auto_quarters_after	cell	B3	s	'Sum of Amount'
+auto_quarters_after	cell	A4	s	'2024'
+auto_quarters_after	cell	B4	n	848.0
+auto_quarters_after	cell	A5	s	'2025'
+auto_quarters_after	cell	B5	n	128.0
+auto_quarters_after	cell	A6	s	'Grand Total'
+auto_quarters_after	cell	B6	n	976.0
+auto_quarters_after	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_quarters_after	field	Num	{}	[]
+auto_quarters_after	field	Amount	{}	[]
+auto_quarters_after	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_quarters_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_after	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_after	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_quarters_after	rowItems	0	{}	[1]
+auto_quarters_after	rowItems	1	{}	[2]
+auto_quarters_after	rowItems	2	{"t":"grand"}	[0]
+auto_quarters_after	colItems	0	{}	[]
+auto_quarters_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_quarters_after	again			'same'
+auto_quarters_december	cell	A3	s	'Row Labels'
+auto_quarters_december	cell	B3	s	'Sum of Amount'
+auto_quarters_december	cell	A4	s	'2024'
+auto_quarters_december	cell	B4	n	64.0
+auto_quarters_december	cell	A5	s	'Grand Total'
+auto_quarters_december	cell	B5	n	64.0
+auto_quarters_december	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_quarters_december	field	Num	{}	[]
+auto_quarters_december	field	Amount	{}	[]
+auto_quarters_december	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_quarters_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_december	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_quarters_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_quarters_december	rowItems	0	{}	[1]
+auto_quarters_december	rowItems	1	{"t":"grand"}	[0]
+auto_quarters_december	colItems	0	{}	[]
+auto_quarters_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+auto_quarters_december	again			'same'
+auto_months_over	cell	A3	s	'Row Labels'
+auto_months_over	cell	B3	s	'Sum of Amount'
+auto_months_over	cell	A4	s	'2024'
+auto_months_over	cell	B4	n	768.0
+auto_months_over	cell	A5	s	'2025'
+auto_months_over	cell	B5	n	128.0
+auto_months_over	cell	A6	s	'Grand Total'
+auto_months_over	cell	B6	n	896.0
+auto_months_over	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_months_over	field	Num	{}	[]
+auto_months_over	field	Amount	{}	[]
+auto_months_over	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_months_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_over	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_over	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_months_over	rowItems	0	{}	[1]
+auto_months_over	rowItems	1	{}	[2]
+auto_months_over	rowItems	2	{"t":"grand"}	[0]
+auto_months_over	colItems	0	{}	[]
+auto_months_over	filters			'<filters count="1"><filter fld="3" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="100"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_months_over	again			'same'
+auto_months_top	cell	A3	s	'Row Labels'
+auto_months_top	cell	B3	s	'Sum of Amount'
+auto_months_top	cell	A4	s	'2023'
+auto_months_top	cell	B4	n	1.0
+auto_months_top	cell	A5	s	'2024'
+auto_months_top	cell	B5	n	864.0
+auto_months_top	cell	A6	s	'2025'
+auto_months_top	cell	B6	n	128.0
+auto_months_top	cell	A7	s	'Grand Total'
+auto_months_top	cell	B7	n	993.0
+auto_months_top	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_months_top	field	Num	{}	[]
+auto_months_top	field	Amount	{}	[]
+auto_months_top	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_months_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_top	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_months_top	rowItems	0	{}	[0]
+auto_months_top	rowItems	1	{}	[1]
+auto_months_top	rowItems	2	{}	[2]
+auto_months_top	rowItems	3	{"t":"grand"}	[0]
+auto_months_top	colItems	0	{}	[]
+auto_months_top	filters			'<filters count="1"><filter fld="3" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+auto_months_top	again			'same'
+auto_months_after	cell	A3	s	'Row Labels'
+auto_months_after	cell	B3	s	'Sum of Amount'
+auto_months_after	cell	A4	s	'2024'
+auto_months_after	cell	B4	n	848.0
+auto_months_after	cell	A5	s	'2025'
+auto_months_after	cell	B5	n	128.0
+auto_months_after	cell	A6	s	'Grand Total'
+auto_months_after	cell	B6	n	976.0
+auto_months_after	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_months_after	field	Num	{}	[]
+auto_months_after	field	Amount	{}	[]
+auto_months_after	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_months_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_after	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_after	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_months_after	rowItems	0	{}	[1]
+auto_months_after	rowItems	1	{}	[2]
+auto_months_after	rowItems	2	{"t":"grand"}	[0]
+auto_months_after	colItems	0	{}	[]
+auto_months_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_months_after	again			'same'
+auto_months_december	cell	A3	s	'Row Labels'
+auto_months_december	cell	B3	s	'Sum of Amount'
+auto_months_december	cell	A4	s	'2024'
+auto_months_december	cell	B4	n	64.0
+auto_months_december	cell	A5	s	'Grand Total'
+auto_months_december	cell	B5	n	64.0
+auto_months_december	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_months_december	field	Num	{}	[]
+auto_months_december	field	Amount	{}	[]
+auto_months_december	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_months_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_december	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_months_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_months_december	rowItems	0	{}	[1]
+auto_months_december	rowItems	1	{"t":"grand"}	[0]
+auto_months_december	colItems	0	{}	[]
+auto_months_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+auto_months_december	again			'same'
+auto_date_over	cell	A3	s	'Row Labels'
+auto_date_over	cell	B3	s	'Sum of Amount'
+auto_date_over	cell	A4	s	'2024'
+auto_date_over	cell	B4	n	768.0
+auto_date_over	cell	A5	s	'2025'
+auto_date_over	cell	B5	n	128.0
+auto_date_over	cell	A6	s	'Grand Total'
+auto_date_over	cell	B6	n	896.0
+auto_date_over	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_date_over	field	Num	{}	[]
+auto_date_over	field	Amount	{}	[]
+auto_date_over	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_date_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_over	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_over	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_date_over	rowItems	0	{}	[1]
+auto_date_over	rowItems	1	{}	[2]
+auto_date_over	rowItems	2	{"t":"grand"}	[0]
+auto_date_over	colItems	0	{}	[]
+auto_date_over	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="100"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_date_over	again			'same'
+auto_date_top	cell	A3	s	'Row Labels'
+auto_date_top	cell	B3	s	'Sum of Amount'
+auto_date_top	cell	A4	s	'2023'
+auto_date_top	cell	B4	n	1.0
+auto_date_top	cell	A5	s	'2024'
+auto_date_top	cell	B5	n	894.0
+auto_date_top	cell	A6	s	'2025'
+auto_date_top	cell	B6	n	128.0
+auto_date_top	cell	A7	s	'Grand Total'
+auto_date_top	cell	B7	n	1023.0
+auto_date_top	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_date_top	field	Num	{}	[]
+auto_date_top	field	Amount	{}	[]
+auto_date_top	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_date_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_top	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_date_top	rowItems	0	{}	[0]
+auto_date_top	rowItems	1	{}	[1]
+auto_date_top	rowItems	2	{}	[2]
+auto_date_top	rowItems	3	{"t":"grand"}	[0]
+auto_date_top	colItems	0	{}	[]
+auto_date_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+auto_date_top	again			'same'
+auto_date_after	cell	A3	s	'Row Labels'
+auto_date_after	cell	B3	s	'Sum of Amount'
+auto_date_after	cell	A4	s	'2024'
+auto_date_after	cell	B4	n	848.0
+auto_date_after	cell	A5	s	'2025'
+auto_date_after	cell	B5	n	128.0
+auto_date_after	cell	A6	s	'Grand Total'
+auto_date_after	cell	B6	n	976.0
+auto_date_after	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_date_after	field	Num	{}	[]
+auto_date_after	field	Amount	{}	[]
+auto_date_after	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_date_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_after	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_after	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_date_after	rowItems	0	{}	[1]
+auto_date_after	rowItems	1	{}	[2]
+auto_date_after	rowItems	2	{"t":"grand"}	[0]
+auto_date_after	colItems	0	{}	[]
+auto_date_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+auto_date_after	again			'same'
+auto_date_december	cell	A3	s	'Row Labels'
+auto_date_december	cell	B3	s	'Sum of Amount'
+auto_date_december	cell	A4	s	'2024'
+auto_date_december	cell	B4	n	64.0
+auto_date_december	cell	A5	s	'Grand Total'
+auto_date_december	cell	B5	n	64.0
+auto_date_december	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+auto_date_december	field	Num	{}	[]
+auto_date_december	field	Amount	{}	[]
+auto_date_december	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+auto_date_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_december	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+auto_date_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+auto_date_december	rowItems	0	{}	[1]
+auto_date_december	rowItems	1	{"t":"grand"}	[0]
+auto_date_december	colItems	0	{}	[]
+auto_date_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+auto_date_december	again			'same'
+g_my_range_years_over	cell	A3	s	'Row Labels'
+g_my_range_years_over	cell	B3	s	'Sum of Amount'
+g_my_range_years_over	cell	A4	s	'>9/30/24'
+g_my_range_years_over	cell	B4	n	16760832.0
+g_my_range_years_over	cell	A5	s	'>9/30/24'
+g_my_range_years_over	cell	B5	n	16760832.0
+g_my_range_years_over	cell	A6	s	'Grand Total'
+g_my_range_years_over	cell	B6	n	16760832.0
+g_my_range_years_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_years_over	field	Short	{}	[]
+g_my_range_years_over	field	Num	{}	[]
+g_my_range_years_over	field	Amount	{}	[]
+g_my_range_years_over	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_over	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_years_over	rowItems	0	{}	[2]
+g_my_range_years_over	rowItems	1	{"r":"1"}	[13]
+g_my_range_years_over	rowItems	2	{"t":"grand"}	[0]
+g_my_range_years_over	colItems	0	{}	[]
+g_my_range_years_over	filters			'<filters count="1"><filter fld="5" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="100000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_years_over	again			'same'
+g_my_range_years_top	cell	A3	s	'Row Labels'
+g_my_range_years_top	cell	B3	s	'Sum of Amount'
+g_my_range_years_top	cell	A4	s	'>9/30/24'
+g_my_range_years_top	cell	B4	n	16760832.0
+g_my_range_years_top	cell	A5	s	'>9/30/24'
+g_my_range_years_top	cell	B5	n	16760832.0
+g_my_range_years_top	cell	A6	s	'Grand Total'
+g_my_range_years_top	cell	B6	n	16760832.0
+g_my_range_years_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_years_top	field	Short	{}	[]
+g_my_range_years_top	field	Num	{}	[]
+g_my_range_years_top	field	Amount	{}	[]
+g_my_range_years_top	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_top	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_years_top	rowItems	0	{}	[2]
+g_my_range_years_top	rowItems	1	{"r":"1"}	[13]
+g_my_range_years_top	rowItems	2	{"t":"grand"}	[0]
+g_my_range_years_top	colItems	0	{}	[]
+g_my_range_years_top	filters			'<filters count="1"><filter fld="5" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_years_top	again			'same'
+g_my_range_years_after	cell	A3	s	'Row Labels'
+g_my_range_years_after	cell	B3	s	'Sum of Amount'
+g_my_range_years_after	cell	A4	s	'2024'
+g_my_range_years_after	cell	B4	n	14336.0
+g_my_range_years_after	cell	A5	s	'Jun'
+g_my_range_years_after	cell	B5	n	2048.0
+g_my_range_years_after	cell	A6	s	'Jul'
+g_my_range_years_after	cell	B6	n	4096.0
+g_my_range_years_after	cell	A7	s	'Sep'
+g_my_range_years_after	cell	B7	n	8192.0
+g_my_range_years_after	cell	A8	s	'>9/30/24'
+g_my_range_years_after	cell	B8	n	16760832.0
+g_my_range_years_after	cell	A9	s	'>9/30/24'
+g_my_range_years_after	cell	B9	n	16760832.0
+g_my_range_years_after	cell	A10	s	'Grand Total'
+g_my_range_years_after	cell	B10	n	16775168.0
+g_my_range_years_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_years_after	field	Short	{}	[]
+g_my_range_years_after	field	Num	{}	[]
+g_my_range_years_after	field	Amount	{}	[]
+g_my_range_years_after	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_after	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_years_after	rowItems	0	{}	[0]
+g_my_range_years_after	rowItems	1	{"r":"1"}	[6]
+g_my_range_years_after	rowItems	2	{"r":"1"}	[7]
+g_my_range_years_after	rowItems	3	{"r":"1"}	[9]
+g_my_range_years_after	rowItems	4	{}	[2]
+g_my_range_years_after	rowItems	5	{"r":"1"}	[13]
+g_my_range_years_after	rowItems	6	{"t":"grand"}	[0]
+g_my_range_years_after	colItems	0	{}	[]
+g_my_range_years_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_years_after	again			'same'
+g_my_range_years_december	cell	A3	s	'Row Labels'
+g_my_range_years_december	cell	B3	s	'Sum of Amount'
+g_my_range_years_december	cell	A4	s	'<1/1/24'
+g_my_range_years_december	cell	B4	n	128.0
+g_my_range_years_december	cell	A5	s	'<1/1/24'
+g_my_range_years_december	cell	B5	n	128.0
+g_my_range_years_december	cell	A6	s	'>9/30/24'
+g_my_range_years_december	cell	B6	n	131072.0
+g_my_range_years_december	cell	A7	s	'>9/30/24'
+g_my_range_years_december	cell	B7	n	131072.0
+g_my_range_years_december	cell	A8	s	'Grand Total'
+g_my_range_years_december	cell	B8	n	131200.0
+g_my_range_years_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_years_december	field	Short	{}	[]
+g_my_range_years_december	field	Num	{}	[]
+g_my_range_years_december	field	Amount	{}	[]
+g_my_range_years_december	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_december	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_years_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_years_december	rowItems	0	{}	[1]
+g_my_range_years_december	rowItems	1	{"r":"1"}	[0]
+g_my_range_years_december	rowItems	2	{}	[2]
+g_my_range_years_december	rowItems	3	{"r":"1"}	[13]
+g_my_range_years_december	rowItems	4	{"t":"grand"}	[0]
+g_my_range_years_december	colItems	0	{}	[]
+g_my_range_years_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_years_december	again			'same'
+g_my_range_months_over	cell	A3	s	'Row Labels'
+g_my_range_months_over	cell	B3	s	'Sum of Amount'
+g_my_range_months_over	cell	A4	s	'2024'
+g_my_range_months_over	cell	B4	n	8192.0
+g_my_range_months_over	cell	A5	s	'Sep'
+g_my_range_months_over	cell	B5	n	8192.0
+g_my_range_months_over	cell	A6	s	'>9/30/24'
+g_my_range_months_over	cell	B6	n	16760832.0
+g_my_range_months_over	cell	A7	s	'>9/30/24'
+g_my_range_months_over	cell	B7	n	16760832.0
+g_my_range_months_over	cell	A8	s	'Grand Total'
+g_my_range_months_over	cell	B8	n	16769024.0
+g_my_range_months_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_months_over	field	Short	{}	[]
+g_my_range_months_over	field	Num	{}	[]
+g_my_range_months_over	field	Amount	{}	[]
+g_my_range_months_over	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_over	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_months_over	rowItems	0	{}	[0]
+g_my_range_months_over	rowItems	1	{"r":"1"}	[9]
+g_my_range_months_over	rowItems	2	{}	[2]
+g_my_range_months_over	rowItems	3	{"r":"1"}	[13]
+g_my_range_months_over	rowItems	4	{"t":"grand"}	[0]
+g_my_range_months_over	colItems	0	{}	[]
+g_my_range_months_over	filters			'<filters count="1"><filter fld="4" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_months_over	again			'same'
+g_my_range_months_top	cell	A3	s	'Row Labels'
+g_my_range_months_top	cell	B3	s	'Sum of Amount'
+g_my_range_months_top	cell	A4	s	'2024'
+g_my_range_months_top	cell	B4	n	8192.0
+g_my_range_months_top	cell	A5	s	'Sep'
+g_my_range_months_top	cell	B5	n	8192.0
+g_my_range_months_top	cell	A6	s	'<1/1/24'
+g_my_range_months_top	cell	B6	n	255.0
+g_my_range_months_top	cell	A7	s	'<1/1/24'
+g_my_range_months_top	cell	B7	n	255.0
+g_my_range_months_top	cell	A8	s	'>9/30/24'
+g_my_range_months_top	cell	B8	n	16760832.0
+g_my_range_months_top	cell	A9	s	'>9/30/24'
+g_my_range_months_top	cell	B9	n	16760832.0
+g_my_range_months_top	cell	A10	s	'Grand Total'
+g_my_range_months_top	cell	B10	n	16769279.0
+g_my_range_months_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_months_top	field	Short	{}	[]
+g_my_range_months_top	field	Num	{}	[]
+g_my_range_months_top	field	Amount	{}	[]
+g_my_range_months_top	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_top	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_months_top	rowItems	0	{}	[0]
+g_my_range_months_top	rowItems	1	{"r":"1"}	[9]
+g_my_range_months_top	rowItems	2	{}	[1]
+g_my_range_months_top	rowItems	3	{"r":"1"}	[0]
+g_my_range_months_top	rowItems	4	{}	[2]
+g_my_range_months_top	rowItems	5	{"r":"1"}	[13]
+g_my_range_months_top	rowItems	6	{"t":"grand"}	[0]
+g_my_range_months_top	colItems	0	{}	[]
+g_my_range_months_top	filters			'<filters count="1"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_months_top	again			'same'
+g_my_range_months_after	cell	A3	s	'Row Labels'
+g_my_range_months_after	cell	B3	s	'Sum of Amount'
+g_my_range_months_after	cell	A4	s	'2024'
+g_my_range_months_after	cell	B4	n	14336.0
+g_my_range_months_after	cell	A5	s	'Jun'
+g_my_range_months_after	cell	B5	n	2048.0
+g_my_range_months_after	cell	A6	s	'Jul'
+g_my_range_months_after	cell	B6	n	4096.0
+g_my_range_months_after	cell	A7	s	'Sep'
+g_my_range_months_after	cell	B7	n	8192.0
+g_my_range_months_after	cell	A8	s	'>9/30/24'
+g_my_range_months_after	cell	B8	n	16760832.0
+g_my_range_months_after	cell	A9	s	'>9/30/24'
+g_my_range_months_after	cell	B9	n	16760832.0
+g_my_range_months_after	cell	A10	s	'Grand Total'
+g_my_range_months_after	cell	B10	n	16775168.0
+g_my_range_months_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_months_after	field	Short	{}	[]
+g_my_range_months_after	field	Num	{}	[]
+g_my_range_months_after	field	Amount	{}	[]
+g_my_range_months_after	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_after	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_months_after	rowItems	0	{}	[0]
+g_my_range_months_after	rowItems	1	{"r":"1"}	[6]
+g_my_range_months_after	rowItems	2	{"r":"1"}	[7]
+g_my_range_months_after	rowItems	3	{"r":"1"}	[9]
+g_my_range_months_after	rowItems	4	{}	[2]
+g_my_range_months_after	rowItems	5	{"r":"1"}	[13]
+g_my_range_months_after	rowItems	6	{"t":"grand"}	[0]
+g_my_range_months_after	colItems	0	{}	[]
+g_my_range_months_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_months_after	again			'same'
+g_my_range_months_december	cell	A3	s	'Row Labels'
+g_my_range_months_december	cell	B3	s	'Sum of Amount'
+g_my_range_months_december	cell	A4	s	'<1/1/24'
+g_my_range_months_december	cell	B4	n	128.0
+g_my_range_months_december	cell	A5	s	'<1/1/24'
+g_my_range_months_december	cell	B5	n	128.0
+g_my_range_months_december	cell	A6	s	'>9/30/24'
+g_my_range_months_december	cell	B6	n	131072.0
+g_my_range_months_december	cell	A7	s	'>9/30/24'
+g_my_range_months_december	cell	B7	n	131072.0
+g_my_range_months_december	cell	A8	s	'Grand Total'
+g_my_range_months_december	cell	B8	n	131200.0
+g_my_range_months_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_months_december	field	Short	{}	[]
+g_my_range_months_december	field	Num	{}	[]
+g_my_range_months_december	field	Amount	{}	[]
+g_my_range_months_december	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_december	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_months_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_months_december	rowItems	0	{}	[1]
+g_my_range_months_december	rowItems	1	{"r":"1"}	[0]
+g_my_range_months_december	rowItems	2	{}	[2]
+g_my_range_months_december	rowItems	3	{"r":"1"}	[13]
+g_my_range_months_december	rowItems	4	{"t":"grand"}	[0]
+g_my_range_months_december	colItems	0	{}	[]
+g_my_range_months_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_months_december	again			'same'
+g_my_range_date_over	cell	A3	s	'Row Labels'
+g_my_range_date_over	cell	B3	s	'Sum of Amount'
+g_my_range_date_over	cell	A4	s	'2024'
+g_my_range_date_over	cell	B4	n	16128.0
+g_my_range_date_over	cell	A5	s	'Jan'
+g_my_range_date_over	cell	B5	n	256.0
+g_my_range_date_over	cell	A6	s	'Feb'
+g_my_range_date_over	cell	B6	n	512.0
+g_my_range_date_over	cell	A7	s	'Mar'
+g_my_range_date_over	cell	B7	n	1024.0
+g_my_range_date_over	cell	A8	s	'Jun'
+g_my_range_date_over	cell	B8	n	2048.0
+g_my_range_date_over	cell	A9	s	'Jul'
+g_my_range_date_over	cell	B9	n	4096.0
+g_my_range_date_over	cell	A10	s	'Sep'
+g_my_range_date_over	cell	B10	n	8192.0
+g_my_range_date_over	cell	A11	s	'<1/1/24'
+g_my_range_date_over	cell	B11	n	255.0
+g_my_range_date_over	cell	A12	s	'<1/1/24'
+g_my_range_date_over	cell	B12	n	255.0
+g_my_range_date_over	cell	A13	s	'>9/30/24'
+g_my_range_date_over	cell	B13	n	16760832.0
+g_my_range_date_over	cell	A14	s	'>9/30/24'
+g_my_range_date_over	cell	B14	n	16760832.0
+g_my_range_date_over	cell	A15	s	'Grand Total'
+g_my_range_date_over	cell	B15	n	16777215.0
+g_my_range_date_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_date_over	field	Short	{}	[]
+g_my_range_date_over	field	Num	{}	[]
+g_my_range_date_over	field	Amount	{}	[]
+g_my_range_date_over	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_over	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_date_over	rowItems	0	{}	[0]
+g_my_range_date_over	rowItems	1	{"r":"1"}	[1]
+g_my_range_date_over	rowItems	2	{"r":"1"}	[2]
+g_my_range_date_over	rowItems	3	{"r":"1"}	[3]
+g_my_range_date_over	rowItems	4	{"r":"1"}	[6]
+g_my_range_date_over	rowItems	5	{"r":"1"}	[7]
+g_my_range_date_over	rowItems	6	{"r":"1"}	[9]
+g_my_range_date_over	rowItems	7	{}	[1]
+g_my_range_date_over	rowItems	8	{"r":"1"}	[0]
+g_my_range_date_over	rowItems	9	{}	[2]
+g_my_range_date_over	rowItems	10	{"r":"1"}	[13]
+g_my_range_date_over	rowItems	11	{"t":"grand"}	[0]
+g_my_range_date_over	colItems	0	{}	[]
+g_my_range_date_over	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_date_over	again			'same'
+g_my_range_date_top	cell	A3	s	'Row Labels'
+g_my_range_date_top	cell	B3	s	'Sum of Amount'
+g_my_range_date_top	cell	A4	s	'2024'
+g_my_range_date_top	cell	B4	n	16128.0
+g_my_range_date_top	cell	A5	s	'Jan'
+g_my_range_date_top	cell	B5	n	256.0
+g_my_range_date_top	cell	A6	s	'Feb'
+g_my_range_date_top	cell	B6	n	512.0
+g_my_range_date_top	cell	A7	s	'Mar'
+g_my_range_date_top	cell	B7	n	1024.0
+g_my_range_date_top	cell	A8	s	'Jun'
+g_my_range_date_top	cell	B8	n	2048.0
+g_my_range_date_top	cell	A9	s	'Jul'
+g_my_range_date_top	cell	B9	n	4096.0
+g_my_range_date_top	cell	A10	s	'Sep'
+g_my_range_date_top	cell	B10	n	8192.0
+g_my_range_date_top	cell	A11	s	'<1/1/24'
+g_my_range_date_top	cell	B11	n	255.0
+g_my_range_date_top	cell	A12	s	'<1/1/24'
+g_my_range_date_top	cell	B12	n	255.0
+g_my_range_date_top	cell	A13	s	'>9/30/24'
+g_my_range_date_top	cell	B13	n	16760832.0
+g_my_range_date_top	cell	A14	s	'>9/30/24'
+g_my_range_date_top	cell	B14	n	16760832.0
+g_my_range_date_top	cell	A15	s	'Grand Total'
+g_my_range_date_top	cell	B15	n	16777215.0
+g_my_range_date_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_date_top	field	Short	{}	[]
+g_my_range_date_top	field	Num	{}	[]
+g_my_range_date_top	field	Amount	{}	[]
+g_my_range_date_top	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_top	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_date_top	rowItems	0	{}	[0]
+g_my_range_date_top	rowItems	1	{"r":"1"}	[1]
+g_my_range_date_top	rowItems	2	{"r":"1"}	[2]
+g_my_range_date_top	rowItems	3	{"r":"1"}	[3]
+g_my_range_date_top	rowItems	4	{"r":"1"}	[6]
+g_my_range_date_top	rowItems	5	{"r":"1"}	[7]
+g_my_range_date_top	rowItems	6	{"r":"1"}	[9]
+g_my_range_date_top	rowItems	7	{}	[1]
+g_my_range_date_top	rowItems	8	{"r":"1"}	[0]
+g_my_range_date_top	rowItems	9	{}	[2]
+g_my_range_date_top	rowItems	10	{"r":"1"}	[13]
+g_my_range_date_top	rowItems	11	{"t":"grand"}	[0]
+g_my_range_date_top	colItems	0	{}	[]
+g_my_range_date_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_date_top	again			'same'
+g_my_range_date_after	cell	A3	s	'Row Labels'
+g_my_range_date_after	cell	B3	s	'Sum of Amount'
+g_my_range_date_after	cell	A4	s	'2024'
+g_my_range_date_after	cell	B4	n	14336.0
+g_my_range_date_after	cell	A5	s	'Jun'
+g_my_range_date_after	cell	B5	n	2048.0
+g_my_range_date_after	cell	A6	s	'Jul'
+g_my_range_date_after	cell	B6	n	4096.0
+g_my_range_date_after	cell	A7	s	'Sep'
+g_my_range_date_after	cell	B7	n	8192.0
+g_my_range_date_after	cell	A8	s	'>9/30/24'
+g_my_range_date_after	cell	B8	n	16760832.0
+g_my_range_date_after	cell	A9	s	'>9/30/24'
+g_my_range_date_after	cell	B9	n	16760832.0
+g_my_range_date_after	cell	A10	s	'Grand Total'
+g_my_range_date_after	cell	B10	n	16775168.0
+g_my_range_date_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_date_after	field	Short	{}	[]
+g_my_range_date_after	field	Num	{}	[]
+g_my_range_date_after	field	Amount	{}	[]
+g_my_range_date_after	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_after	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_date_after	rowItems	0	{}	[0]
+g_my_range_date_after	rowItems	1	{"r":"1"}	[6]
+g_my_range_date_after	rowItems	2	{"r":"1"}	[7]
+g_my_range_date_after	rowItems	3	{"r":"1"}	[9]
+g_my_range_date_after	rowItems	4	{}	[2]
+g_my_range_date_after	rowItems	5	{"r":"1"}	[13]
+g_my_range_date_after	rowItems	6	{"t":"grand"}	[0]
+g_my_range_date_after	colItems	0	{}	[]
+g_my_range_date_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_my_range_date_after	again			'same'
+g_my_range_date_december	cell	A3	s	'Row Labels'
+g_my_range_date_december	cell	B3	s	'Sum of Amount'
+g_my_range_date_december	cell	A4	s	'<1/1/24'
+g_my_range_date_december	cell	B4	n	128.0
+g_my_range_date_december	cell	A5	s	'<1/1/24'
+g_my_range_date_december	cell	B5	n	128.0
+g_my_range_date_december	cell	A6	s	'>9/30/24'
+g_my_range_date_december	cell	B6	n	131072.0
+g_my_range_date_december	cell	A7	s	'>9/30/24'
+g_my_range_date_december	cell	B7	n	131072.0
+g_my_range_date_december	cell	A8	s	'Grand Total'
+g_my_range_date_december	cell	B8	n	131200.0
+g_my_range_date_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_my_range_date_december	field	Short	{}	[]
+g_my_range_date_december	field	Num	{}	[]
+g_my_range_date_december	field	Amount	{}	[]
+g_my_range_date_december	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_december	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('<1/1/24', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+g_my_range_date_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_my_range_date_december	rowItems	0	{}	[1]
+g_my_range_date_december	rowItems	1	{"r":"1"}	[0]
+g_my_range_date_december	rowItems	2	{}	[2]
+g_my_range_date_december	rowItems	3	{"r":"1"}	[13]
+g_my_range_date_december	rowItems	4	{"t":"grand"}	[0]
+g_my_range_date_december	colItems	0	{}	[]
+g_my_range_date_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_my_range_date_december	again			'same'
+g_q_quarters_over	cell	A3	s	'Row Labels'
+g_q_quarters_over	cell	B3	s	'Sum of Amount'
+g_q_quarters_over	cell	A4	s	'Qtr1'
+g_q_quarters_over	cell	B4	n	16516895.0
+g_q_quarters_over	cell	A5	s	'Qtr4'
+g_q_quarters_over	cell	B5	n	229568.0
+g_q_quarters_over	cell	A6	s	'Grand Total'
+g_q_quarters_over	cell	B6	n	16746463.0
+g_q_quarters_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_quarters_over	field	Short	{}	[]
+g_q_quarters_over	field	Num	{}	[]
+g_q_quarters_over	field	Amount	{}	[]
+g_q_quarters_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_quarters_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_quarters_over	rowItems	0	{}	[0]
+g_q_quarters_over	rowItems	1	{}	[3]
+g_q_quarters_over	rowItems	2	{"t":"grand"}	[0]
+g_q_quarters_over	colItems	0	{}	[]
+g_q_quarters_over	filters			'<filters count="1"><filter fld="4" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="100000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_q_quarters_over	again			'same'
+g_q_quarters_top	cell	A3	s	'Row Labels'
+g_q_quarters_top	cell	B3	s	'Sum of Amount'
+g_q_quarters_top	cell	A4	s	'Qtr1'
+g_q_quarters_top	cell	B4	n	16516895.0
+g_q_quarters_top	cell	A5	s	'Grand Total'
+g_q_quarters_top	cell	B5	n	16516895.0
+g_q_quarters_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_quarters_top	field	Short	{}	[]
+g_q_quarters_top	field	Num	{}	[]
+g_q_quarters_top	field	Amount	{}	[]
+g_q_quarters_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_quarters_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_quarters_top	rowItems	0	{}	[0]
+g_q_quarters_top	rowItems	1	{"t":"grand"}	[0]
+g_q_quarters_top	colItems	0	{}	[]
+g_q_quarters_top	filters			'<filters count="1"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_q_quarters_top	again			'same'
+g_q_quarters_after	cell	A3	s	'Row Labels'
+g_q_quarters_after	cell	B3	s	'Sum of Amount'
+g_q_quarters_after	cell	A4	s	'Qtr1'
+g_q_quarters_after	cell	B4	n	16515072.0
+g_q_quarters_after	cell	A5	s	'Qtr2'
+g_q_quarters_after	cell	B5	n	2048.0
+g_q_quarters_after	cell	A6	s	'Qtr3'
+g_q_quarters_after	cell	B6	n	28672.0
+g_q_quarters_after	cell	A7	s	'Qtr4'
+g_q_quarters_after	cell	B7	n	229376.0
+g_q_quarters_after	cell	A8	s	'Grand Total'
+g_q_quarters_after	cell	B8	n	16775168.0
+g_q_quarters_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_quarters_after	field	Short	{}	[]
+g_q_quarters_after	field	Num	{}	[]
+g_q_quarters_after	field	Amount	{}	[]
+g_q_quarters_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_quarters_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_quarters_after	rowItems	0	{}	[0]
+g_q_quarters_after	rowItems	1	{}	[1]
+g_q_quarters_after	rowItems	2	{}	[2]
+g_q_quarters_after	rowItems	3	{}	[3]
+g_q_quarters_after	rowItems	4	{"t":"grand"}	[0]
+g_q_quarters_after	colItems	0	{}	[]
+g_q_quarters_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_q_quarters_after	again			'same'
+g_q_quarters_december	cell	A3	s	'Row Labels'
+g_q_quarters_december	cell	B3	s	'Sum of Amount'
+g_q_quarters_december	cell	A4	s	'Qtr4'
+g_q_quarters_december	cell	B4	n	131200.0
+g_q_quarters_december	cell	A5	s	'Grand Total'
+g_q_quarters_december	cell	B5	n	131200.0
+g_q_quarters_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_quarters_december	field	Short	{}	[]
+g_q_quarters_december	field	Num	{}	[]
+g_q_quarters_december	field	Amount	{}	[]
+g_q_quarters_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_quarters_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_quarters_december	rowItems	0	{}	[3]
+g_q_quarters_december	rowItems	1	{"t":"grand"}	[0]
+g_q_quarters_december	colItems	0	{}	[]
+g_q_quarters_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_q_quarters_december	again			'same'
+g_q_date_over	cell	A3	s	'Row Labels'
+g_q_date_over	cell	B3	s	'Sum of Amount'
+g_q_date_over	cell	A4	s	'Qtr1'
+g_q_date_over	cell	B4	n	16516895.0
+g_q_date_over	cell	A5	s	'Qtr2'
+g_q_date_over	cell	B5	n	2080.0
+g_q_date_over	cell	A6	s	'Qtr3'
+g_q_date_over	cell	B6	n	28672.0
+g_q_date_over	cell	A7	s	'Qtr4'
+g_q_date_over	cell	B7	n	229568.0
+g_q_date_over	cell	A8	s	'Grand Total'
+g_q_date_over	cell	B8	n	16777215.0
+g_q_date_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_date_over	field	Short	{}	[]
+g_q_date_over	field	Num	{}	[]
+g_q_date_over	field	Amount	{}	[]
+g_q_date_over	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_date_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_date_over	rowItems	0	{}	[0]
+g_q_date_over	rowItems	1	{}	[1]
+g_q_date_over	rowItems	2	{}	[2]
+g_q_date_over	rowItems	3	{}	[3]
+g_q_date_over	rowItems	4	{"t":"grand"}	[0]
+g_q_date_over	colItems	0	{}	[]
+g_q_date_over	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_q_date_over	again			'same'
+g_q_date_top	cell	A3	s	'Row Labels'
+g_q_date_top	cell	B3	s	'Sum of Amount'
+g_q_date_top	cell	A4	s	'Qtr1'
+g_q_date_top	cell	B4	n	16516895.0
+g_q_date_top	cell	A5	s	'Qtr2'
+g_q_date_top	cell	B5	n	2080.0
+g_q_date_top	cell	A6	s	'Qtr3'
+g_q_date_top	cell	B6	n	28672.0
+g_q_date_top	cell	A7	s	'Qtr4'
+g_q_date_top	cell	B7	n	229568.0
+g_q_date_top	cell	A8	s	'Grand Total'
+g_q_date_top	cell	B8	n	16777215.0
+g_q_date_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_date_top	field	Short	{}	[]
+g_q_date_top	field	Num	{}	[]
+g_q_date_top	field	Amount	{}	[]
+g_q_date_top	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_date_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_date_top	rowItems	0	{}	[0]
+g_q_date_top	rowItems	1	{}	[1]
+g_q_date_top	rowItems	2	{}	[2]
+g_q_date_top	rowItems	3	{}	[3]
+g_q_date_top	rowItems	4	{"t":"grand"}	[0]
+g_q_date_top	colItems	0	{}	[]
+g_q_date_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_q_date_top	again			'same'
+g_q_date_after	cell	A3	s	'Row Labels'
+g_q_date_after	cell	B3	s	'Sum of Amount'
+g_q_date_after	cell	A4	s	'Qtr1'
+g_q_date_after	cell	B4	n	16515072.0
+g_q_date_after	cell	A5	s	'Qtr2'
+g_q_date_after	cell	B5	n	2048.0
+g_q_date_after	cell	A6	s	'Qtr3'
+g_q_date_after	cell	B6	n	28672.0
+g_q_date_after	cell	A7	s	'Qtr4'
+g_q_date_after	cell	B7	n	229376.0
+g_q_date_after	cell	A8	s	'Grand Total'
+g_q_date_after	cell	B8	n	16775168.0
+g_q_date_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_date_after	field	Short	{}	[]
+g_q_date_after	field	Num	{}	[]
+g_q_date_after	field	Amount	{}	[]
+g_q_date_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_date_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_date_after	rowItems	0	{}	[0]
+g_q_date_after	rowItems	1	{}	[1]
+g_q_date_after	rowItems	2	{}	[2]
+g_q_date_after	rowItems	3	{}	[3]
+g_q_date_after	rowItems	4	{"t":"grand"}	[0]
+g_q_date_after	colItems	0	{}	[]
+g_q_date_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_q_date_after	again			'same'
+g_q_date_december	cell	A3	s	'Row Labels'
+g_q_date_december	cell	B3	s	'Sum of Amount'
+g_q_date_december	cell	A4	s	'Qtr4'
+g_q_date_december	cell	B4	n	131200.0
+g_q_date_december	cell	A5	s	'Grand Total'
+g_q_date_december	cell	B5	n	131200.0
+g_q_date_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_q_date_december	field	Short	{}	[]
+g_q_date_december	field	Num	{}	[]
+g_q_date_december	field	Amount	{}	[]
+g_q_date_december	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_q_date_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_q_date_december	rowItems	0	{}	[3]
+g_q_date_december	rowItems	1	{"t":"grand"}	[0]
+g_q_date_december	colItems	0	{}	[]
+g_q_date_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_q_date_december	again			'same'
+g_d7_days_over	cell	A3	s	'Row Labels'
+g_d7_days_over	cell	B3	s	'Sum of Amount'
+g_d7_days_over	cell	A4	s	'6/30/24 - 7/6/24'
+g_d7_days_over	cell	B4	n	6144.0
+g_d7_days_over	cell	A5	s	'9/29/24 - 10/5/24'
+g_d7_days_over	cell	B5	n	57344.0
+g_d7_days_over	cell	A6	s	'11/17/24 - 11/23/24'
+g_d7_days_over	cell	B6	n	65536.0
+g_d7_days_over	cell	A7	s	'12/29/24 - 1/4/25'
+g_d7_days_over	cell	B7	n	393216.0
+g_d7_days_over	cell	A8	s	'1/5/25 - 1/11/25'
+g_d7_days_over	cell	B8	n	1572864.0
+g_d7_days_over	cell	A9	s	'1/12/25 - 1/18/25'
+g_d7_days_over	cell	B9	n	2097152.0
+g_d7_days_over	cell	A10	s	'2/9/25 - 2/15/25'
+g_d7_days_over	cell	B10	n	12582912.0
+g_d7_days_over	cell	A11	s	'Grand Total'
+g_d7_days_over	cell	B11	n	16775168.0
+g_d7_days_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_days_over	field	Short	{}	[]
+g_d7_days_over	field	Num	{}	[]
+g_d7_days_over	field	Amount	{}	[]
+g_d7_days_over	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_days_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_days_over	rowItems	0	{}	[79]
+g_d7_days_over	rowItems	1	{}	[92]
+g_d7_days_over	rowItems	2	{}	[99]
+g_d7_days_over	rowItems	3	{}	[105]
+g_d7_days_over	rowItems	4	{}	[106]
+g_d7_days_over	rowItems	5	{}	[107]
+g_d7_days_over	rowItems	6	{}	[111]
+g_d7_days_over	rowItems	7	{"t":"grand"}	[0]
+g_d7_days_over	colItems	0	{}	[]
+g_d7_days_over	filters			'<filters count="1"><filter fld="4" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_d7_days_over	again			'same'
+g_d7_days_top	cell	A3	s	'Row Labels'
+g_d7_days_top	cell	B3	s	'Sum of Amount'
+g_d7_days_top	cell	A4	s	'2/9/25 - 2/15/25'
+g_d7_days_top	cell	B4	n	12582912.0
+g_d7_days_top	cell	A5	s	'Grand Total'
+g_d7_days_top	cell	B5	n	12582912.0
+g_d7_days_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_days_top	field	Short	{}	[]
+g_d7_days_top	field	Num	{}	[]
+g_d7_days_top	field	Amount	{}	[]
+g_d7_days_top	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_days_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_days_top	rowItems	0	{}	[111]
+g_d7_days_top	rowItems	1	{"t":"grand"}	[0]
+g_d7_days_top	colItems	0	{}	[]
+g_d7_days_top	filters			'<filters count="1"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_d7_days_top	again			'same'
+g_d7_days_after	cell	A3	s	'Row Labels'
+g_d7_days_after	cell	B3	s	'Sum of Amount'
+g_d7_days_after	cell	A4	s	'6/30/24 - 7/6/24'
+g_d7_days_after	cell	B4	n	6144.0
+g_d7_days_after	cell	A5	s	'9/29/24 - 10/5/24'
+g_d7_days_after	cell	B5	n	57344.0
+g_d7_days_after	cell	A6	s	'11/17/24 - 11/23/24'
+g_d7_days_after	cell	B6	n	65536.0
+g_d7_days_after	cell	A7	s	'12/29/24 - 1/4/25'
+g_d7_days_after	cell	B7	n	393216.0
+g_d7_days_after	cell	A8	s	'1/5/25 - 1/11/25'
+g_d7_days_after	cell	B8	n	1572864.0
+g_d7_days_after	cell	A9	s	'1/12/25 - 1/18/25'
+g_d7_days_after	cell	B9	n	2097152.0
+g_d7_days_after	cell	A10	s	'2/9/25 - 2/15/25'
+g_d7_days_after	cell	B10	n	12582912.0
+g_d7_days_after	cell	A11	s	'Grand Total'
+g_d7_days_after	cell	B11	n	16775168.0
+g_d7_days_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_days_after	field	Short	{}	[]
+g_d7_days_after	field	Num	{}	[]
+g_d7_days_after	field	Amount	{}	[]
+g_d7_days_after	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_days_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_days_after	rowItems	0	{}	[79]
+g_d7_days_after	rowItems	1	{}	[92]
+g_d7_days_after	rowItems	2	{}	[99]
+g_d7_days_after	rowItems	3	{}	[105]
+g_d7_days_after	rowItems	4	{}	[106]
+g_d7_days_after	rowItems	5	{}	[107]
+g_d7_days_after	rowItems	6	{}	[111]
+g_d7_days_after	rowItems	7	{"t":"grand"}	[0]
+g_d7_days_after	colItems	0	{}	[]
+g_d7_days_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_d7_days_after	again			'same'
+g_d7_days_december	cell	A3	s	'Row Labels'
+g_d7_days_december	cell	B3	s	'Sum of Amount'
+g_d7_days_december	cell	A4	s	'12/31/23 - 1/6/24'
+g_d7_days_december	cell	B4	n	128.0
+g_d7_days_december	cell	A5	s	'12/29/24 - 1/4/25'
+g_d7_days_december	cell	B5	n	131072.0
+g_d7_days_december	cell	A6	s	'Grand Total'
+g_d7_days_december	cell	B6	n	131200.0
+g_d7_days_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_days_december	field	Short	{}	[]
+g_d7_days_december	field	Num	{}	[]
+g_d7_days_december	field	Amount	{}	[]
+g_d7_days_december	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_days_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_days_december	rowItems	0	{}	[53]
+g_d7_days_december	rowItems	1	{}	[105]
+g_d7_days_december	rowItems	2	{"t":"grand"}	[0]
+g_d7_days_december	colItems	0	{}	[]
+g_d7_days_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_d7_days_december	again			'same'
+g_d7_date_over	cell	A3	s	'Row Labels'
+g_d7_date_over	cell	B3	s	'Sum of Amount'
+g_d7_date_over	cell	A4	s	'1/1/23 - 1/7/23'
+g_d7_date_over	cell	B4	n	3.0
+g_d7_date_over	cell	A5	s	'1/8/23 - 1/14/23'
+g_d7_date_over	cell	B5	n	4.0
+g_d7_date_over	cell	A6	s	'2/26/23 - 3/4/23'
+g_d7_date_over	cell	B6	n	8.0
+g_d7_date_over	cell	A7	s	'3/26/23 - 4/1/23'
+g_d7_date_over	cell	B7	n	48.0
+g_d7_date_over	cell	A8	s	'11/19/23 - 11/25/23'
+g_d7_date_over	cell	B8	n	64.0
+g_d7_date_over	cell	A9	s	'12/31/23 - 1/6/24'
+g_d7_date_over	cell	B9	n	384.0
+g_d7_date_over	cell	A10	s	'2/25/24 - 3/2/24'
+g_d7_date_over	cell	B10	n	1536.0
+g_d7_date_over	cell	A11	s	'6/30/24 - 7/6/24'
+g_d7_date_over	cell	B11	n	6144.0
+g_d7_date_over	cell	A12	s	'9/29/24 - 10/5/24'
+g_d7_date_over	cell	B12	n	57344.0
+g_d7_date_over	cell	A13	s	'11/17/24 - 11/23/24'
+g_d7_date_over	cell	B13	n	65536.0
+g_d7_date_over	cell	A14	s	'12/29/24 - 1/4/25'
+g_d7_date_over	cell	B14	n	393216.0
+g_d7_date_over	cell	A15	s	'1/5/25 - 1/11/25'
+g_d7_date_over	cell	B15	n	1572864.0
+g_d7_date_over	cell	A16	s	'1/12/25 - 1/18/25'
+g_d7_date_over	cell	B16	n	2097152.0
+g_d7_date_over	cell	A17	s	'2/9/25 - 2/15/25'
+g_d7_date_over	cell	B17	n	12582912.0
+g_d7_date_over	cell	A18	s	'Grand Total'
+g_d7_date_over	cell	B18	n	16777215.0
+g_d7_date_over	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_date_over	field	Short	{}	[]
+g_d7_date_over	field	Num	{}	[]
+g_d7_date_over	field	Amount	{}	[]
+g_d7_date_over	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_date_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_date_over	rowItems	0	{}	[1]
+g_d7_date_over	rowItems	1	{}	[2]
+g_d7_date_over	rowItems	2	{}	[9]
+g_d7_date_over	rowItems	3	{}	[13]
+g_d7_date_over	rowItems	4	{}	[47]
+g_d7_date_over	rowItems	5	{}	[53]
+g_d7_date_over	rowItems	6	{}	[61]
+g_d7_date_over	rowItems	7	{}	[79]
+g_d7_date_over	rowItems	8	{}	[92]
+g_d7_date_over	rowItems	9	{}	[99]
+g_d7_date_over	rowItems	10	{}	[105]
+g_d7_date_over	rowItems	11	{}	[106]
+g_d7_date_over	rowItems	12	{}	[107]
+g_d7_date_over	rowItems	13	{}	[111]
+g_d7_date_over	rowItems	14	{"t":"grand"}	[0]
+g_d7_date_over	colItems	0	{}	[]
+g_d7_date_over	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_d7_date_over	again			'same'
+g_d7_date_top	cell	A3	s	'Row Labels'
+g_d7_date_top	cell	B3	s	'Sum of Amount'
+g_d7_date_top	cell	A4	s	'1/1/23 - 1/7/23'
+g_d7_date_top	cell	B4	n	3.0
+g_d7_date_top	cell	A5	s	'1/8/23 - 1/14/23'
+g_d7_date_top	cell	B5	n	4.0
+g_d7_date_top	cell	A6	s	'2/26/23 - 3/4/23'
+g_d7_date_top	cell	B6	n	8.0
+g_d7_date_top	cell	A7	s	'3/26/23 - 4/1/23'
+g_d7_date_top	cell	B7	n	48.0
+g_d7_date_top	cell	A8	s	'11/19/23 - 11/25/23'
+g_d7_date_top	cell	B8	n	64.0
+g_d7_date_top	cell	A9	s	'12/31/23 - 1/6/24'
+g_d7_date_top	cell	B9	n	384.0
+g_d7_date_top	cell	A10	s	'2/25/24 - 3/2/24'
+g_d7_date_top	cell	B10	n	1536.0
+g_d7_date_top	cell	A11	s	'6/30/24 - 7/6/24'
+g_d7_date_top	cell	B11	n	6144.0
+g_d7_date_top	cell	A12	s	'9/29/24 - 10/5/24'
+g_d7_date_top	cell	B12	n	57344.0
+g_d7_date_top	cell	A13	s	'11/17/24 - 11/23/24'
+g_d7_date_top	cell	B13	n	65536.0
+g_d7_date_top	cell	A14	s	'12/29/24 - 1/4/25'
+g_d7_date_top	cell	B14	n	393216.0
+g_d7_date_top	cell	A15	s	'1/5/25 - 1/11/25'
+g_d7_date_top	cell	B15	n	1572864.0
+g_d7_date_top	cell	A16	s	'1/12/25 - 1/18/25'
+g_d7_date_top	cell	B16	n	2097152.0
+g_d7_date_top	cell	A17	s	'2/9/25 - 2/15/25'
+g_d7_date_top	cell	B17	n	12582912.0
+g_d7_date_top	cell	A18	s	'Grand Total'
+g_d7_date_top	cell	B18	n	16777215.0
+g_d7_date_top	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_date_top	field	Short	{}	[]
+g_d7_date_top	field	Num	{}	[]
+g_d7_date_top	field	Amount	{}	[]
+g_d7_date_top	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_date_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_date_top	rowItems	0	{}	[1]
+g_d7_date_top	rowItems	1	{}	[2]
+g_d7_date_top	rowItems	2	{}	[9]
+g_d7_date_top	rowItems	3	{}	[13]
+g_d7_date_top	rowItems	4	{}	[47]
+g_d7_date_top	rowItems	5	{}	[53]
+g_d7_date_top	rowItems	6	{}	[61]
+g_d7_date_top	rowItems	7	{}	[79]
+g_d7_date_top	rowItems	8	{}	[92]
+g_d7_date_top	rowItems	9	{}	[99]
+g_d7_date_top	rowItems	10	{}	[105]
+g_d7_date_top	rowItems	11	{}	[106]
+g_d7_date_top	rowItems	12	{}	[107]
+g_d7_date_top	rowItems	13	{}	[111]
+g_d7_date_top	rowItems	14	{"t":"grand"}	[0]
+g_d7_date_top	colItems	0	{}	[]
+g_d7_date_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_d7_date_top	again			'same'
+g_d7_date_after	cell	A3	s	'Row Labels'
+g_d7_date_after	cell	B3	s	'Sum of Amount'
+g_d7_date_after	cell	A4	s	'6/30/24 - 7/6/24'
+g_d7_date_after	cell	B4	n	6144.0
+g_d7_date_after	cell	A5	s	'9/29/24 - 10/5/24'
+g_d7_date_after	cell	B5	n	57344.0
+g_d7_date_after	cell	A6	s	'11/17/24 - 11/23/24'
+g_d7_date_after	cell	B6	n	65536.0
+g_d7_date_after	cell	A7	s	'12/29/24 - 1/4/25'
+g_d7_date_after	cell	B7	n	393216.0
+g_d7_date_after	cell	A8	s	'1/5/25 - 1/11/25'
+g_d7_date_after	cell	B8	n	1572864.0
+g_d7_date_after	cell	A9	s	'1/12/25 - 1/18/25'
+g_d7_date_after	cell	B9	n	2097152.0
+g_d7_date_after	cell	A10	s	'2/9/25 - 2/15/25'
+g_d7_date_after	cell	B10	n	12582912.0
+g_d7_date_after	cell	A11	s	'Grand Total'
+g_d7_date_after	cell	B11	n	16775168.0
+g_d7_date_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_date_after	field	Short	{}	[]
+g_d7_date_after	field	Num	{}	[]
+g_d7_date_after	field	Amount	{}	[]
+g_d7_date_after	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_date_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_date_after	rowItems	0	{}	[79]
+g_d7_date_after	rowItems	1	{}	[92]
+g_d7_date_after	rowItems	2	{}	[99]
+g_d7_date_after	rowItems	3	{}	[105]
+g_d7_date_after	rowItems	4	{}	[106]
+g_d7_date_after	rowItems	5	{}	[107]
+g_d7_date_after	rowItems	6	{}	[111]
+g_d7_date_after	rowItems	7	{"t":"grand"}	[0]
+g_d7_date_after	colItems	0	{}	[]
+g_d7_date_after	filters			'<filters count="1"><filter fld="0" type="dateNewerThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="45444"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_d7_date_after	again			'same'
+g_d7_date_december	cell	A3	s	'Row Labels'
+g_d7_date_december	cell	B3	s	'Sum of Amount'
+g_d7_date_december	cell	A4	s	'12/31/23 - 1/6/24'
+g_d7_date_december	cell	B4	n	128.0
+g_d7_date_december	cell	A5	s	'12/29/24 - 1/4/25'
+g_d7_date_december	cell	B5	n	131072.0
+g_d7_date_december	cell	A6	s	'Grand Total'
+g_d7_date_december	cell	B6	n	131200.0
+g_d7_date_december	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+g_d7_date_december	field	Short	{}	[]
+g_d7_date_december	field	Num	{}	[]
+g_d7_date_december	field	Amount	{}	[]
+g_d7_date_december	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+g_d7_date_december	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_d7_date_december	rowItems	0	{}	[53]
+g_d7_date_december	rowItems	1	{}	[105]
+g_d7_date_december	rowItems	2	{"t":"grand"}	[0]
+g_d7_date_december	colItems	0	{}	[]
+g_d7_date_december	filters			'<filters count="1"><filter fld="0" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+g_d7_date_december	again			'same'
+n10_num_over	cell	A3	s	'Row Labels'
+n10_num_over	cell	B3	s	'Sum of Amount'
+n10_num_over	cell	A4	s	'-1-9'
+n10_num_over	cell	B4	n	1048579.0
+n10_num_over	cell	A5	s	'9-19'
+n10_num_over	cell	B5	n	17408.0
+n10_num_over	cell	A6	s	'19-29'
+n10_num_over	cell	B6	n	34828.0
+n10_num_over	cell	A7	s	'29-39'
+n10_num_over	cell	B7	n	2166784.0
+n10_num_over	cell	A8	s	'39-49'
+n10_num_over	cell	B8	n	139264.0
+n10_num_over	cell	A9	s	'49-59'
+n10_num_over	cell	B9	n	524336.0
+n10_num_over	cell	A10	s	'59-69'
+n10_num_over	cell	B10	n	4194496.0
+n10_num_over	cell	A11	s	'69-79'
+n10_num_over	cell	B11	n	262400.0
+n10_num_over	cell	A12	s	'99-109'
+n10_num_over	cell	B12	n	8389120.0
+n10_num_over	cell	A13	s	'Grand Total'
+n10_num_over	cell	B13	n	16777215.0
+n10_num_over	field	Date	{}	[]
+n10_num_over	field	Short	{}	[]
+n10_num_over	field	Num	{"axis":"axisRow"}	[('<-1', {}), ('-1-9', {}), ('9-19', {}), ('19-29', {}), ('29-39', {}), ('39-49', {}), ('49-59', {}), ('59-69', {}), ('69-79', {}), ('79-89', {}), ('89-99', {}), ('99-109', {}), ('>109', {}), (None, {'t': 'default'})]
+n10_num_over	field	Amount	{}	[]
+n10_num_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+n10_num_over	rowItems	0	{}	[1]
+n10_num_over	rowItems	1	{}	[2]
+n10_num_over	rowItems	2	{}	[3]
+n10_num_over	rowItems	3	{}	[4]
+n10_num_over	rowItems	4	{}	[5]
+n10_num_over	rowItems	5	{}	[6]
+n10_num_over	rowItems	6	{}	[7]
+n10_num_over	rowItems	7	{}	[8]
+n10_num_over	rowItems	8	{}	[11]
+n10_num_over	rowItems	9	{"t":"grand"}	[0]
+n10_num_over	colItems	0	{}	[]
+n10_num_over	filters			'<filters count="1"><filter fld="2" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="5000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+n10_num_over	again			'same'
+n10_num_top	cell	A3	s	'Row Labels'
+n10_num_top	cell	B3	s	'Sum of Amount'
+n10_num_top	cell	A4	s	'99-109'
+n10_num_top	cell	B4	n	8389120.0
+n10_num_top	cell	A5	s	'Grand Total'
+n10_num_top	cell	B5	n	8389120.0
+n10_num_top	field	Date	{}	[]
+n10_num_top	field	Short	{}	[]
+n10_num_top	field	Num	{"axis":"axisRow"}	[('<-1', {}), ('-1-9', {}), ('9-19', {}), ('19-29', {}), ('29-39', {}), ('39-49', {}), ('49-59', {}), ('59-69', {}), ('69-79', {}), ('79-89', {}), ('89-99', {}), ('99-109', {}), ('>109', {}), (None, {'t': 'default'})]
+n10_num_top	field	Amount	{}	[]
+n10_num_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+n10_num_top	rowItems	0	{}	[11]
+n10_num_top	rowItems	1	{"t":"grand"}	[0]
+n10_num_top	colItems	0	{}	[]
+n10_num_top	filters			'<filters count="1"><filter fld="2" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+n10_num_top	again			'same'
+g_t_mid_group_label	cell	A3	s	'Row Labels'
+g_t_mid_group_label	cell	B3	s	'Sum of Amount'
+g_t_mid_group_label	cell	A4	s	'apple'
+g_t_mid_group_label	cell	B4	n	129.0
+g_t_mid_group_label	cell	A5	s	'apple'
+g_t_mid_group_label	cell	B5	n	129.0
+g_t_mid_group_label	cell	A6	s	'Banana'
+g_t_mid_group_label	cell	B6	n	514.0
+g_t_mid_group_label	cell	A7	s	'Banana'
+g_t_mid_group_label	cell	B7	n	514.0
+g_t_mid_group_label	cell	A8	s	'(blank)'
+g_t_mid_group_label	cell	B8	n	64.0
+g_t_mid_group_label	cell	A9	s	'(blank)'
+g_t_mid_group_label	cell	B9	n	64.0
+g_t_mid_group_label	cell	A10	s	'Grand Total'
+g_t_mid_group_label	cell	B10	n	707.0
+g_t_mid_group_label	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_label	field	Num	{}	[]
+g_t_mid_group_label	field	Region	{}	[]
+g_t_mid_group_label	field	Amount	{}	[]
+g_t_mid_group_label	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_group_label	rowItems	0	{}	[0]
+g_t_mid_group_label	rowItems	1	{"r":"1"}	[0]
+g_t_mid_group_label	rowItems	2	{}	[1]
+g_t_mid_group_label	rowItems	3	{"r":"1"}	[1]
+g_t_mid_group_label	rowItems	4	{}	[4]
+g_t_mid_group_label	rowItems	5	{"r":"1"}	[6]
+g_t_mid_group_label	rowItems	6	{"t":"grand"}	[0]
+g_t_mid_group_label	colItems	0	{}	[]
+g_t_mid_group_label	filters			'<filters count="1"><filter fld="4" type="captionContains" evalOrder="-1" id="1" stringValue1="a"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*a*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_t_mid_group_label	again			'same'
+g_t_mid_group_over	cell	A3	s	'Row Labels'
+g_t_mid_group_over	cell	B3	s	'Sum of Amount'
+g_t_mid_group_over	cell	A4	s	'apple'
+g_t_mid_group_over	cell	B4	n	129.0
+g_t_mid_group_over	cell	A5	s	'apple'
+g_t_mid_group_over	cell	B5	n	129.0
+g_t_mid_group_over	cell	A6	s	'Banana'
+g_t_mid_group_over	cell	B6	n	514.0
+g_t_mid_group_over	cell	A7	s	'Banana'
+g_t_mid_group_over	cell	B7	n	514.0
+g_t_mid_group_over	cell	A8	s	'Group1'
+g_t_mid_group_over	cell	B8	n	1308.0
+g_t_mid_group_over	cell	A9	s	'cherry'
+g_t_mid_group_over	cell	B9	n	260.0
+g_t_mid_group_over	cell	A10	s	'date'
+g_t_mid_group_over	cell	B10	n	1032.0
+g_t_mid_group_over	cell	A11	s	'Elder'
+g_t_mid_group_over	cell	B11	n	16.0
+g_t_mid_group_over	cell	A12	s	'fig'
+g_t_mid_group_over	cell	B12	n	2080.0
+g_t_mid_group_over	cell	A13	s	'fig'
+g_t_mid_group_over	cell	B13	n	2080.0
+g_t_mid_group_over	cell	A14	s	'(blank)'
+g_t_mid_group_over	cell	B14	n	64.0
+g_t_mid_group_over	cell	A15	s	'(blank)'
+g_t_mid_group_over	cell	B15	n	64.0
+g_t_mid_group_over	cell	A16	s	'Grand Total'
+g_t_mid_group_over	cell	B16	n	4095.0
+g_t_mid_group_over	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_over	field	Num	{}	[]
+g_t_mid_group_over	field	Region	{}	[]
+g_t_mid_group_over	field	Amount	{}	[]
+g_t_mid_group_over	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_group_over	rowItems	0	{}	[0]
+g_t_mid_group_over	rowItems	1	{"r":"1"}	[0]
+g_t_mid_group_over	rowItems	2	{}	[1]
+g_t_mid_group_over	rowItems	3	{"r":"1"}	[1]
+g_t_mid_group_over	rowItems	4	{}	[2]
+g_t_mid_group_over	rowItems	5	{"r":"1"}	[2]
+g_t_mid_group_over	rowItems	6	{"r":"1"}	[3]
+g_t_mid_group_over	rowItems	7	{"r":"1"}	[4]
+g_t_mid_group_over	rowItems	8	{}	[3]
+g_t_mid_group_over	rowItems	9	{"r":"1"}	[5]
+g_t_mid_group_over	rowItems	10	{}	[4]
+g_t_mid_group_over	rowItems	11	{"r":"1"}	[6]
+g_t_mid_group_over	rowItems	12	{"t":"grand"}	[0]
+g_t_mid_group_over	colItems	0	{}	[]
+g_t_mid_group_over	filters			'<filters count="1"><filter fld="4" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="10"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_t_mid_group_over	again			'same'
+g_t_mid_group_top	cell	A3	s	'Row Labels'
+g_t_mid_group_top	cell	B3	s	'Sum of Amount'
+g_t_mid_group_top	cell	A4	s	'fig'
+g_t_mid_group_top	cell	B4	n	2080.0
+g_t_mid_group_top	cell	A5	s	'fig'
+g_t_mid_group_top	cell	B5	n	2080.0
+g_t_mid_group_top	cell	A6	s	'Grand Total'
+g_t_mid_group_top	cell	B6	n	2080.0
+g_t_mid_group_top	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_top	field	Num	{}	[]
+g_t_mid_group_top	field	Region	{}	[]
+g_t_mid_group_top	field	Amount	{}	[]
+g_t_mid_group_top	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_group_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_group_top	rowItems	0	{}	[3]
+g_t_mid_group_top	rowItems	1	{"r":"1"}	[5]
+g_t_mid_group_top	rowItems	2	{"t":"grand"}	[0]
+g_t_mid_group_top	colItems	0	{}	[]
+g_t_mid_group_top	filters			'<filters count="1"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_t_mid_group_top	again			'same'
+g_t_mid_item_label	cell	A3	s	'Row Labels'
+g_t_mid_item_label	cell	B3	s	'Sum of Amount'
+g_t_mid_item_label	cell	A4	s	'apple'
+g_t_mid_item_label	cell	B4	n	129.0
+g_t_mid_item_label	cell	A5	s	'apple'
+g_t_mid_item_label	cell	B5	n	129.0
+g_t_mid_item_label	cell	A6	s	'Banana'
+g_t_mid_item_label	cell	B6	n	514.0
+g_t_mid_item_label	cell	A7	s	'Banana'
+g_t_mid_item_label	cell	B7	n	514.0
+g_t_mid_item_label	cell	A8	s	'Group1'
+g_t_mid_item_label	cell	B8	n	1032.0
+g_t_mid_item_label	cell	A9	s	'date'
+g_t_mid_item_label	cell	B9	n	1032.0
+g_t_mid_item_label	cell	A10	s	'(blank)'
+g_t_mid_item_label	cell	B10	n	64.0
+g_t_mid_item_label	cell	A11	s	'(blank)'
+g_t_mid_item_label	cell	B11	n	64.0
+g_t_mid_item_label	cell	A12	s	'Grand Total'
+g_t_mid_item_label	cell	B12	n	1739.0
+g_t_mid_item_label	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_label	field	Num	{}	[]
+g_t_mid_item_label	field	Region	{}	[]
+g_t_mid_item_label	field	Amount	{}	[]
+g_t_mid_item_label	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_item_label	rowItems	0	{}	[0]
+g_t_mid_item_label	rowItems	1	{"r":"1"}	[0]
+g_t_mid_item_label	rowItems	2	{}	[1]
+g_t_mid_item_label	rowItems	3	{"r":"1"}	[1]
+g_t_mid_item_label	rowItems	4	{}	[2]
+g_t_mid_item_label	rowItems	5	{"r":"1"}	[3]
+g_t_mid_item_label	rowItems	6	{}	[4]
+g_t_mid_item_label	rowItems	7	{"r":"1"}	[6]
+g_t_mid_item_label	rowItems	8	{"t":"grand"}	[0]
+g_t_mid_item_label	colItems	0	{}	[]
+g_t_mid_item_label	filters			'<filters count="1"><filter fld="0" type="captionContains" evalOrder="-1" id="1" stringValue1="a"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*a*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_t_mid_item_label	again			'same'
+g_t_mid_item_over	cell	A3	s	'Row Labels'
+g_t_mid_item_over	cell	B3	s	'Sum of Amount'
+g_t_mid_item_over	cell	A4	s	'apple'
+g_t_mid_item_over	cell	B4	n	129.0
+g_t_mid_item_over	cell	A5	s	'apple'
+g_t_mid_item_over	cell	B5	n	129.0
+g_t_mid_item_over	cell	A6	s	'Banana'
+g_t_mid_item_over	cell	B6	n	514.0
+g_t_mid_item_over	cell	A7	s	'Banana'
+g_t_mid_item_over	cell	B7	n	514.0
+g_t_mid_item_over	cell	A8	s	'Group1'
+g_t_mid_item_over	cell	B8	n	1308.0
+g_t_mid_item_over	cell	A9	s	'cherry'
+g_t_mid_item_over	cell	B9	n	260.0
+g_t_mid_item_over	cell	A10	s	'date'
+g_t_mid_item_over	cell	B10	n	1032.0
+g_t_mid_item_over	cell	A11	s	'Elder'
+g_t_mid_item_over	cell	B11	n	16.0
+g_t_mid_item_over	cell	A12	s	'fig'
+g_t_mid_item_over	cell	B12	n	2080.0
+g_t_mid_item_over	cell	A13	s	'fig'
+g_t_mid_item_over	cell	B13	n	2080.0
+g_t_mid_item_over	cell	A14	s	'(blank)'
+g_t_mid_item_over	cell	B14	n	64.0
+g_t_mid_item_over	cell	A15	s	'(blank)'
+g_t_mid_item_over	cell	B15	n	64.0
+g_t_mid_item_over	cell	A16	s	'Grand Total'
+g_t_mid_item_over	cell	B16	n	4095.0
+g_t_mid_item_over	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_over	field	Num	{}	[]
+g_t_mid_item_over	field	Region	{}	[]
+g_t_mid_item_over	field	Amount	{}	[]
+g_t_mid_item_over	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_over	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_item_over	rowItems	0	{}	[0]
+g_t_mid_item_over	rowItems	1	{"r":"1"}	[0]
+g_t_mid_item_over	rowItems	2	{}	[1]
+g_t_mid_item_over	rowItems	3	{"r":"1"}	[1]
+g_t_mid_item_over	rowItems	4	{}	[2]
+g_t_mid_item_over	rowItems	5	{"r":"1"}	[2]
+g_t_mid_item_over	rowItems	6	{"r":"1"}	[3]
+g_t_mid_item_over	rowItems	7	{"r":"1"}	[4]
+g_t_mid_item_over	rowItems	8	{}	[3]
+g_t_mid_item_over	rowItems	9	{"r":"1"}	[5]
+g_t_mid_item_over	rowItems	10	{}	[4]
+g_t_mid_item_over	rowItems	11	{"r":"1"}	[6]
+g_t_mid_item_over	rowItems	12	{"t":"grand"}	[0]
+g_t_mid_item_over	colItems	0	{}	[]
+g_t_mid_item_over	filters			'<filters count="1"><filter fld="0" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="10"/></customFilters></filterColumn></autoFilter></filter></filters>'
+g_t_mid_item_over	again			'same'
+g_t_mid_item_top	cell	A3	s	'Row Labels'
+g_t_mid_item_top	cell	B3	s	'Sum of Amount'
+g_t_mid_item_top	cell	A4	s	'apple'
+g_t_mid_item_top	cell	B4	n	129.0
+g_t_mid_item_top	cell	A5	s	'apple'
+g_t_mid_item_top	cell	B5	n	129.0
+g_t_mid_item_top	cell	A6	s	'Banana'
+g_t_mid_item_top	cell	B6	n	514.0
+g_t_mid_item_top	cell	A7	s	'Banana'
+g_t_mid_item_top	cell	B7	n	514.0
+g_t_mid_item_top	cell	A8	s	'Group1'
+g_t_mid_item_top	cell	B8	n	1032.0
+g_t_mid_item_top	cell	A9	s	'date'
+g_t_mid_item_top	cell	B9	n	1032.0
+g_t_mid_item_top	cell	A10	s	'fig'
+g_t_mid_item_top	cell	B10	n	2080.0
+g_t_mid_item_top	cell	A11	s	'fig'
+g_t_mid_item_top	cell	B11	n	2080.0
+g_t_mid_item_top	cell	A12	s	'(blank)'
+g_t_mid_item_top	cell	B12	n	64.0
+g_t_mid_item_top	cell	A13	s	'(blank)'
+g_t_mid_item_top	cell	B13	n	64.0
+g_t_mid_item_top	cell	A14	s	'Grand Total'
+g_t_mid_item_top	cell	B14	n	3819.0
+g_t_mid_item_top	field	Item	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('cherry', {}), ('date', {}), ('Elder', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_top	field	Num	{}	[]
+g_t_mid_item_top	field	Region	{}	[]
+g_t_mid_item_top	field	Amount	{}	[]
+g_t_mid_item_top	field	Item2	{"axis":"axisRow"}	[('apple', {}), ('Banana', {}), ('Group1', {}), ('fig', {}), (None, {}), (None, {'t': 'default'})]
+g_t_mid_item_top	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+g_t_mid_item_top	rowItems	0	{}	[0]
+g_t_mid_item_top	rowItems	1	{"r":"1"}	[0]
+g_t_mid_item_top	rowItems	2	{}	[1]
+g_t_mid_item_top	rowItems	3	{"r":"1"}	[1]
+g_t_mid_item_top	rowItems	4	{}	[2]
+g_t_mid_item_top	rowItems	5	{"r":"1"}	[3]
+g_t_mid_item_top	rowItems	6	{}	[3]
+g_t_mid_item_top	rowItems	7	{"r":"1"}	[5]
+g_t_mid_item_top	rowItems	8	{}	[4]
+g_t_mid_item_top	rowItems	9	{"r":"1"}	[6]
+g_t_mid_item_top	rowItems	10	{"t":"grand"}	[0]
+g_t_mid_item_top	colItems	0	{}	[]
+g_t_mid_item_top	filters			'<filters count="1"><filter fld="0" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+g_t_mid_item_top	again			'same'
+w_months_label	cell	A3	s	'Row Labels'
+w_months_label	cell	B3	s	'Sum of Amount'
+w_months_label	cell	A4	s	'2023'
+w_months_label	cell	B4	n	1.0
+w_months_label	cell	A5	s	'2024'
+w_months_label	cell	B5	n	894.0
+w_months_label	cell	A6	s	'2025'
+w_months_label	cell	B6	n	128.0
+w_months_label	cell	A7	s	'Grand Total'
+w_months_label	cell	B7	n	1023.0
+w_months_label	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_months_label	field	Num	{}	[]
+w_months_label	field	Amount	{}	[]
+w_months_label	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+w_months_label	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_months_label	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_months_label	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+w_months_label	rowItems	0	{}	[0]
+w_months_label	rowItems	1	{}	[1]
+w_months_label	rowItems	2	{}	[2]
+w_months_label	rowItems	3	{"t":"grand"}	[0]
+w_months_label	colItems	0	{}	[]
+w_months_label	filters			'<filters count="1"><filter fld="3" type="captionContains" evalOrder="-1" id="1" stringValue1="J"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*J*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+w_months_label	again			'same'
+w_quarters_label	cell	A3	s	'Row Labels'
+w_quarters_label	cell	B3	s	'Sum of Amount'
+w_quarters_label	cell	A4	s	'Qtr1'
+w_quarters_label	cell	B4	n	16516895.0
+w_quarters_label	cell	A5	s	'Qtr2'
+w_quarters_label	cell	B5	n	2080.0
+w_quarters_label	cell	A6	s	'Qtr3'
+w_quarters_label	cell	B6	n	28672.0
+w_quarters_label	cell	A7	s	'Qtr4'
+w_quarters_label	cell	B7	n	229568.0
+w_quarters_label	cell	A8	s	'Grand Total'
+w_quarters_label	cell	B8	n	16777215.0
+w_quarters_label	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_quarters_label	field	Short	{}	[]
+w_quarters_label	field	Num	{}	[]
+w_quarters_label	field	Amount	{}	[]
+w_quarters_label	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_quarters_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_quarters_label	rowItems	0	{}	[0]
+w_quarters_label	rowItems	1	{}	[1]
+w_quarters_label	rowItems	2	{}	[2]
+w_quarters_label	rowItems	3	{}	[3]
+w_quarters_label	rowItems	4	{"t":"grand"}	[0]
+w_quarters_label	colItems	0	{}	[]
+w_quarters_label	filters			'<filters count="1"><filter fld="4" type="captionContains" evalOrder="-1" id="1" stringValue1="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*1*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+w_quarters_label	again			'same'
+w_days_label	cell	A3	s	'Row Labels'
+w_days_label	cell	B3	s	'Sum of Amount'
+w_days_label	cell	A4	s	'1/1/23 - 1/7/23'
+w_days_label	cell	B4	n	3.0
+w_days_label	cell	A5	s	'1/8/23 - 1/14/23'
+w_days_label	cell	B5	n	4.0
+w_days_label	cell	A6	s	'2/26/23 - 3/4/23'
+w_days_label	cell	B6	n	8.0
+w_days_label	cell	A7	s	'3/26/23 - 4/1/23'
+w_days_label	cell	B7	n	48.0
+w_days_label	cell	A8	s	'11/19/23 - 11/25/23'
+w_days_label	cell	B8	n	64.0
+w_days_label	cell	A9	s	'12/31/23 - 1/6/24'
+w_days_label	cell	B9	n	384.0
+w_days_label	cell	A10	s	'2/25/24 - 3/2/24'
+w_days_label	cell	B10	n	1536.0
+w_days_label	cell	A11	s	'6/30/24 - 7/6/24'
+w_days_label	cell	B11	n	6144.0
+w_days_label	cell	A12	s	'9/29/24 - 10/5/24'
+w_days_label	cell	B12	n	57344.0
+w_days_label	cell	A13	s	'11/17/24 - 11/23/24'
+w_days_label	cell	B13	n	65536.0
+w_days_label	cell	A14	s	'12/29/24 - 1/4/25'
+w_days_label	cell	B14	n	393216.0
+w_days_label	cell	A15	s	'1/5/25 - 1/11/25'
+w_days_label	cell	B15	n	1572864.0
+w_days_label	cell	A16	s	'1/12/25 - 1/18/25'
+w_days_label	cell	B16	n	2097152.0
+w_days_label	cell	A17	s	'2/9/25 - 2/15/25'
+w_days_label	cell	B17	n	12582912.0
+w_days_label	cell	A18	s	'Grand Total'
+w_days_label	cell	B18	n	16777215.0
+w_days_label	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_days_label	field	Short	{}	[]
+w_days_label	field	Num	{}	[]
+w_days_label	field	Amount	{}	[]
+w_days_label	field	Days (Date)	{"axis":"axisRow"}	[('<1/1/23', {}), ('1/1/23 - 1/7/23', {}), ('1/8/23 - 1/14/23', {}), ('1/15/23 - 1/21/23', {}), ('1/22/23 - 1/28/23', {}), ('1/29/23 - 2/4/23', {}), ('2/5/23 - 2/11/23', {}), ('2/12/23 - 2/18/23', {}), ('2/19/23 - 2/25/23', {}), ('2/26/23 - 3/4/23', {}), ('3/5/23 - 3/11/23', {}), ('3/12/23 - 3/18/23', {}), ('3/19/23 - 3/25/23', {}), ('3/26/23 - 4/1/23', {}), ('4/2/23 - 4/8/23', {}), ('4/9/23 - 4/15/23', {}), ('4/16/23 - 4/22/23', {}), ('4/23/23 - 4/29/23', {}), ('4/30/23 - 5/6/23', {}), ('5/7/23 - 5/13/23', {}), ('5/14/23 - 5/20/23', {}), ('5/21/23 - 5/27/23', {}), ('5/28/23 - 6/3/23', {}), ('6/4/23 - 6/10/23', {}), ('6/11/23 - 6/17/23', {}), ('6/18/23 - 6/24/23', {}), ('6/25/23 - 7/1/23', {}), ('7/2/23 - 7/8/23', {}), ('7/9/23 - 7/15/23', {}), ('7/16/23 - 7/22/23', {}), ('7/23/23 - 7/29/23', {}), ('7/30/23 - 8/5/23', {}), ('8/6/23 - 8/12/23', {}), ('8/13/23 - 8/19/23', {}), ('8/20/23 - 8/26/23', {}), ('8/27/23 - 9/2/23', {}), ('9/3/23 - 9/9/23', {}), ('9/10/23 - 9/16/23', {}), ('9/17/23 - 9/23/23', {}), ('9/24/23 - 9/30/23', {}), ('10/1/23 - 10/7/23', {}), ('10/8/23 - 10/14/23', {}), ('10/15/23 - 10/21/23', {}), ('10/22/23 - 10/28/23', {}), ('10/29/23 - 11/4/23', {}), ('11/5/23 - 11/11/23', {}), ('11/12/23 - 11/18/23', {}), ('11/19/23 - 11/25/23', {}), ('11/26/23 - 12/2/23', {}), ('12/3/23 - 12/9/23', {}), ('12/10/23 - 12/16/23', {}), ('12/17/23 - 12/23/23', {}), ('12/24/23 - 12/30/23', {}), ('12/31/23 - 1/6/24', {}), ('1/7/24 - 1/13/24', {}), ('1/14/24 - 1/20/24', {}), ('1/21/24 - 1/27/24', {}), ('1/28/24 - 2/3/24', {}), ('2/4/24 - 2/10/24', {}), ('2/11/24 - 2/17/24', {}), ('2/18/24 - 2/24/24', {}), ('2/25/24 - 3/2/24', {}), ('3/3/24 - 3/9/24', {}), ('3/10/24 - 3/16/24', {}), ('3/17/24 - 3/23/24', {}), ('3/24/24 - 3/30/24', {}), ('3/31/24 - 4/6/24', {}), ('4/7/24 - 4/13/24', {}), ('4/14/24 - 4/20/24', {}), ('4/21/24 - 4/27/24', {}), ('4/28/24 - 5/4/24', {}), ('5/5/24 - 5/11/24', {}), ('5/12/24 - 5/18/24', {}), ('5/19/24 - 5/25/24', {}), ('5/26/24 - 6/1/24', {}), ('6/2/24 - 6/8/24', {}), ('6/9/24 - 6/15/24', {}), ('6/16/24 - 6/22/24', {}), ('6/23/24 - 6/29/24', {}), ('6/30/24 - 7/6/24', {}), ('7/7/24 - 7/13/24', {}), ('7/14/24 - 7/20/24', {}), ('7/21/24 - 7/27/24', {}), ('7/28/24 - 8/3/24', {}), ('8/4/24 - 8/10/24', {}), ('8/11/24 - 8/17/24', {}), ('8/18/24 - 8/24/24', {}), ('8/25/24 - 8/31/24', {}), ('9/1/24 - 9/7/24', {}), ('9/8/24 - 9/14/24', {}), ('9/15/24 - 9/21/24', {}), ('9/22/24 - 9/28/24', {}), ('9/29/24 - 10/5/24', {}), ('10/6/24 - 10/12/24', {}), ('10/13/24 - 10/19/24', {}), ('10/20/24 - 10/26/24', {}), ('10/27/24 - 11/2/24', {}), ('11/3/24 - 11/9/24', {}), ('11/10/24 - 11/16/24', {}), ('11/17/24 - 11/23/24', {}), ('11/24/24 - 11/30/24', {}), ('12/1/24 - 12/7/24', {}), ('12/8/24 - 12/14/24', {}), ('12/15/24 - 12/21/24', {}), ('12/22/24 - 12/28/24', {}), ('12/29/24 - 1/4/25', {}), ('1/5/25 - 1/11/25', {}), ('1/12/25 - 1/18/25', {}), ('1/19/25 - 1/25/25', {}), ('1/26/25 - 2/1/25', {}), ('2/2/25 - 2/8/25', {}), ('2/9/25 - 2/15/25', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_days_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_days_label	rowItems	0	{}	[1]
+w_days_label	rowItems	1	{}	[2]
+w_days_label	rowItems	2	{}	[9]
+w_days_label	rowItems	3	{}	[13]
+w_days_label	rowItems	4	{}	[47]
+w_days_label	rowItems	5	{}	[53]
+w_days_label	rowItems	6	{}	[61]
+w_days_label	rowItems	7	{}	[79]
+w_days_label	rowItems	8	{}	[92]
+w_days_label	rowItems	9	{}	[99]
+w_days_label	rowItems	10	{}	[105]
+w_days_label	rowItems	11	{}	[106]
+w_days_label	rowItems	12	{}	[107]
+w_days_label	rowItems	13	{}	[111]
+w_days_label	rowItems	14	{"t":"grand"}	[0]
+w_days_label	colItems	0	{}	[]
+w_days_label	filters			'<filters count="1"><filter fld="4" type="captionContains" evalOrder="-1" id="1" stringValue1="2024"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*2024*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+w_days_label	again			'same'
+w_num_label	cell	A3	s	'Row Labels'
+w_num_label	cell	B3	s	'Sum of Amount'
+w_num_label	cell	A4	s	'Grand Total'
+w_num_label	field	Date	{}	[]
+w_num_label	field	Short	{}	[]
+w_num_label	field	Num	{"axis":"axisRow"}	[('<-1', {}), ('-1-9', {}), ('9-19', {}), ('19-29', {}), ('29-39', {}), ('39-49', {}), ('49-59', {}), ('59-69', {}), ('69-79', {}), ('79-89', {}), ('89-99', {}), ('99-109', {}), ('>109', {}), (None, {'t': 'default'})]
+w_num_label	field	Amount	{}	[]
+w_num_label	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_num_label	rowItems	0	{"t":"grand"}	[0]
+w_num_label	colItems	0	{}	[]
+w_num_label	filters			'<filters count="1"><filter fld="2" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="1*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+w_num_label	again			'same'
+w_date_label	cell	A3	s	'Row Labels'
+w_date_label	cell	B3	s	'Sum of Amount'
+w_date_label	cell	A4	s	'2023'
+w_date_label	cell	B4	n	1.0
+w_date_label	cell	A5	s	'2024'
+w_date_label	cell	B5	n	894.0
+w_date_label	cell	A6	s	'2025'
+w_date_label	cell	B6	n	128.0
+w_date_label	cell	A7	s	'Grand Total'
+w_date_label	cell	B7	n	1023.0
+w_date_label	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_date_label	field	Num	{}	[]
+w_date_label	field	Amount	{}	[]
+w_date_label	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+w_date_label	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_date_label	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_date_label	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+w_date_label	rowItems	0	{}	[0]
+w_date_label	rowItems	1	{}	[1]
+w_date_label	rowItems	2	{}	[2]
+w_date_label	rowItems	3	{"t":"grand"}	[0]
+w_date_label	colItems	0	{}	[]
+w_date_label	filters			''
+w_date_label	again			'same'
+w_date_label_off	cell	A3	s	'Row Labels'
+w_date_label_off	cell	B3	s	'Sum of Amount'
+w_date_label_off	cell	A4	s	'Qtr1'
+w_date_label_off	cell	B4	n	16516895.0
+w_date_label_off	cell	A5	s	'Qtr2'
+w_date_label_off	cell	B5	n	2080.0
+w_date_label_off	cell	A6	s	'Qtr3'
+w_date_label_off	cell	B6	n	28672.0
+w_date_label_off	cell	A7	s	'Qtr4'
+w_date_label_off	cell	B7	n	229568.0
+w_date_label_off	cell	A8	s	'Grand Total'
+w_date_label_off	cell	B8	n	16777215.0
+w_date_label_off	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_date_label_off	field	Short	{}	[]
+w_date_label_off	field	Num	{}	[]
+w_date_label_off	field	Amount	{}	[]
+w_date_label_off	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_date_label_off	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_date_label_off	rowItems	0	{}	[0]
+w_date_label_off	rowItems	1	{}	[1]
+w_date_label_off	rowItems	2	{}	[2]
+w_date_label_off	rowItems	3	{}	[3]
+w_date_label_off	rowItems	4	{"t":"grand"}	[0]
+w_date_label_off	colItems	0	{}	[]
+w_date_label_off	filters			''
+w_date_label_off	again			'same'
+w_years_after	cell	A3	s	'Row Labels'
+w_years_after	cell	B3	s	'Sum of Amount'
+w_years_after	cell	A4	s	'2023'
+w_years_after	cell	B4	n	1.0
+w_years_after	cell	A5	s	'2024'
+w_years_after	cell	B5	n	894.0
+w_years_after	cell	A6	s	'2025'
+w_years_after	cell	B6	n	128.0
+w_years_after	cell	A7	s	'Grand Total'
+w_years_after	cell	B7	n	1023.0
+w_years_after	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_years_after	field	Num	{}	[]
+w_years_after	field	Amount	{}	[]
+w_years_after	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+w_years_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_years_after	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_years_after	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+w_years_after	rowItems	0	{}	[0]
+w_years_after	rowItems	1	{}	[1]
+w_years_after	rowItems	2	{}	[2]
+w_years_after	rowItems	3	{"t":"grand"}	[0]
+w_years_after	colItems	0	{}	[]
+w_years_after	filters			''
+w_years_after	again			'same'
+w_quarters_after	cell	A3	s	'Row Labels'
+w_quarters_after	cell	B3	s	'Sum of Amount'
+w_quarters_after	cell	A4	s	'Qtr1'
+w_quarters_after	cell	B4	n	16516895.0
+w_quarters_after	cell	A5	s	'Qtr2'
+w_quarters_after	cell	B5	n	2080.0
+w_quarters_after	cell	A6	s	'Qtr3'
+w_quarters_after	cell	B6	n	28672.0
+w_quarters_after	cell	A7	s	'Qtr4'
+w_quarters_after	cell	B7	n	229568.0
+w_quarters_after	cell	A8	s	'Grand Total'
+w_quarters_after	cell	B8	n	16777215.0
+w_quarters_after	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_quarters_after	field	Short	{}	[]
+w_quarters_after	field	Num	{}	[]
+w_quarters_after	field	Amount	{}	[]
+w_quarters_after	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/1/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_quarters_after	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_quarters_after	rowItems	0	{}	[0]
+w_quarters_after	rowItems	1	{}	[1]
+w_quarters_after	rowItems	2	{}	[2]
+w_quarters_after	rowItems	3	{}	[3]
+w_quarters_after	rowItems	4	{"t":"grand"}	[0]
+w_quarters_after	colItems	0	{}	[]
+w_quarters_after	filters			''
+w_quarters_after	again			'same'
+w_years_months	cell	A3	s	'Row Labels'
+w_years_months	cell	B3	s	'Sum of Amount'
+w_years_months	cell	A4	s	'>9/30/24'
+w_years_months	cell	B4	n	16760832.0
+w_years_months	cell	A5	s	'>9/30/24'
+w_years_months	cell	B5	n	16760832.0
+w_years_months	cell	A6	s	'Grand Total'
+w_years_months	cell	B6	n	16760832.0
+w_years_months	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_years_months	field	Short	{}	[]
+w_years_months	field	Num	{}	[]
+w_years_months	field	Amount	{}	[]
+w_years_months	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_years_months	field	Years (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('2024', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_years_months	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_years_months	rowItems	0	{}	[2]
+w_years_months	rowItems	1	{"r":"1"}	[13]
+w_years_months	rowItems	2	{"t":"grand"}	[0]
+w_years_months	colItems	0	{}	[]
+w_years_months	filters			'<filters count="2"><filter fld="5" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter><filter fld="4" type="count" evalOrder="-1" id="2" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+w_years_months	again			'same'
+w_months_years	cell	A3	s	'Row Labels'
+w_months_years	cell	B3	s	'Sum of Amount'
+w_months_years	cell	A4	s	'>9/30/24'
+w_months_years	cell	B4	n	16760832.0
+w_months_years	cell	A5	s	'>9/30/24'
+w_months_years	cell	B5	n	16760832.0
+w_months_years	cell	A6	s	'Grand Total'
+w_months_years	cell	B6	n	16760832.0
+w_months_years	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_months_years	field	Short	{}	[]
+w_months_years	field	Num	{}	[]
+w_months_years	field	Amount	{}	[]
+w_months_years	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_months_years	field	Years (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('2024', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_months_years	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_months_years	rowItems	0	{}	[2]
+w_months_years	rowItems	1	{"r":"1"}	[13]
+w_months_years	rowItems	2	{"t":"grand"}	[0]
+w_months_years	colItems	0	{}	[]
+w_months_years	filters			'<filters count="2"><filter fld="4" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter><filter fld="5" type="count" evalOrder="-1" id="2" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+w_months_years	again			'same'
+w_after_months	cell	A3	s	'Row Labels'
+w_after_months	cell	B3	s	'Sum of Amount'
+w_after_months	cell	A4	s	'<1/1/24'
+w_after_months	cell	B4	n	16.0
+w_after_months	cell	A5	s	'<1/1/24'
+w_after_months	cell	B5	n	16.0
+w_after_months	cell	A6	s	'2024'
+w_after_months	cell	B6	n	1024.0
+w_after_months	cell	A7	s	'Mar'
+w_after_months	cell	B7	n	1024.0
+w_after_months	cell	A8	s	'Grand Total'
+w_after_months	cell	B8	n	1040.0
+w_after_months	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-01T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-09-30T00:00:01', {}), ('2024-10-01T00:00:00', {}), ('2025-01-01T00:00:00', {}), ('2025-02-14T09:30:00', {}), ('2023-01-01T00:00:00', {}), ('2023-01-07T23:59:59', {}), ('2023-01-08T00:00:00', {}), ('2023-02-28T00:00:00', {}), ('2023-03-31T23:59:59', {}), ('2023-04-01T00:00:00', {}), ('2023-12-31T12:00:00', {}), ('2024-03-01T00:00:00', {}), ('2024-06-30T23:00:00', {}), ('2024-07-01T00:00:00', {}), ('2024-09-30T00:00:00', {}), ('2024-11-20T00:00:00', {}), ('2024-12-31T23:59:59', {}), ('2025-01-07T00:00:00', {}), ('2025-01-08T00:00:00', {}), ('2025-01-14T06:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_after_months	field	Short	{}	[]
+w_after_months	field	Num	{}	[]
+w_after_months	field	Amount	{}	[]
+w_after_months	field	Months (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_after_months	field	Years (Date)	{"axis":"axisRow"}	[('<1/1/24', {}), ('2024', {}), ('>9/30/24', {}), (None, {'t': 'default'})]
+w_after_months	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Amount"}	
+w_after_months	rowItems	0	{}	[0]
+w_after_months	rowItems	1	{"r":"1"}	[0]
+w_after_months	rowItems	2	{}	[1]
+w_after_months	rowItems	3	{"r":"1"}	[3]
+w_after_months	rowItems	4	{"t":"grand"}	[0]
+w_after_months	colItems	0	{}	[]
+w_after_months	filters			'<filters count="2"><filter fld="0" type="M3" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M3"/></filterColumn></autoFilter></filter><filter fld="4" type="count" evalOrder="-1" id="2" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+w_after_months	again			'same'
+w_months_years_auto	cell	A3	s	'Row Labels'
+w_months_years_auto	cell	B3	s	'Sum of Amount'
+w_months_years_auto	cell	A4	s	'2024'
+w_months_years_auto	cell	B4	n	864.0
+w_months_years_auto	cell	A5	s	'Grand Total'
+w_months_years_auto	cell	B5	n	864.0
+w_months_years_auto	field	Date	{"axis":"axisRow"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-02-29T00:00:00', {}), ('2024-03-31T00:00:00', {}), ('2024-05-01T00:00:00', {}), ('2024-06-15T00:00:00', {}), ('2024-07-04T00:00:00', {}), ('2024-08-20T00:00:00', {}), ('2024-12-31T00:00:00', {}), ('2025-02-14T00:00:00', {}), (None, {'t': 'default'})]
+w_months_years_auto	field	Num	{}	[]
+w_months_years_auto	field	Amount	{}	[]
+w_months_years_auto	field	Months (Date)	{"axis":"axisRow"}	[('<11/20/23', {'sd': '0'}), ('Jan', {'sd': '0'}), ('Feb', {'sd': '0'}), ('Mar', {'sd': '0'}), ('Apr', {'sd': '0'}), ('May', {'sd': '0'}), ('Jun', {'sd': '0'}), ('Jul', {'sd': '0'}), ('Aug', {'sd': '0'}), ('Sep', {'sd': '0'}), ('Oct', {'sd': '0'}), ('Nov', {'sd': '0'}), ('Dec', {'sd': '0'}), ('>2/15/25', {'sd': '0'}), (None, {'t': 'default'})]
+w_months_years_auto	field	Quarters (Date)	{"axis":"axisRow"}	[('Qtr1', {'sd': '0'}), ('Qtr2', {'sd': '0'}), ('Qtr3', {'sd': '0'}), ('Qtr4', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_months_years_auto	field	Years (Date)	{"axis":"axisRow"}	[('2023', {'sd': '0'}), ('2024', {'sd': '0'}), ('2025', {'sd': '0'}), ('<11/20/23', {}), ('>2/15/25', {}), (None, {'t': 'default'})]
+w_months_years_auto	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Amount"}	
+w_months_years_auto	rowItems	0	{}	[1]
+w_months_years_auto	rowItems	1	{"t":"grand"}	[0]
+w_months_years_auto	colItems	0	{}	[]
+w_months_years_auto	filters			'<filters count="2"><filter fld="3" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter><filter fld="5" type="count" evalOrder="-1" id="2" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+w_months_years_auto	again			'same'
