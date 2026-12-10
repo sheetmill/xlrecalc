@@ -151,7 +151,7 @@ def _ours(lines: tuple[Line, ...]) -> list[tuple[str, tuple[int, ...]]]:
     return out
 
 
-_REFUSED = {"d_mid"}
+_UNGROUPED = {"d_mid"}
 """A refresh dropping a grouped date from a field of dates alone: Excel removes the grouping."""
 
 
@@ -176,12 +176,9 @@ def test_a_refresh_of_groups_by_hand(case: str, before: str, platform: str, tmp_
         state = _State([tuple(r.split("\t")[2:]) for r in rows(case, "in", path)])  # type: ignore[misc]
     records = next_records(case)
     excel = _State(captured[(case, "refreshed")])
-    if case in _REFUSED:
-        assert "Item2" not in excel.cache  # Excel removed the grouping
-        with pytest.raises(UnsupportedError):
-            compute(**_inputs(state, records))
-        return
     result = compute(**_inputs(state, records))
+    assert result.ungrouped == (("Item",) if case in _UNGROUPED else ())
+    assert ("Item2" not in excel.cache and "Num2" not in excel.cache) == bool(result.ungrouped)
     for name, (_, found) in excel.fields.items():
         if found:
             expected = [

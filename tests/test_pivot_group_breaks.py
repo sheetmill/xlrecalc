@@ -1,23 +1,74 @@
-"""Capture ``pivot_group_breaks``: groupings a refresh removes."""
+"""A grouping a refresh removes: ``compute`` against capture ``pivot_group_breaks``.
+
+Each case's workbook before the refresh, grouped, gives ``compute``'s input, the source changed;
+Excel's refreshed copy gives the lines, the values and the fields that are left.
+"""
 
 from __future__ import annotations
 
 import ast
 from pathlib import Path
+from typing import Any
+
+import pytest
 
 from tests import test_pivot_citem as citem
+from xlrecalc import UnsupportedError
+from xlrecalc.pivot import PivotResult
 
 CAPTURES = Path(__file__).with_name("captures")
 FILES = {
     "windows": CAPTURES / "windows" / "pivot_group_breaks.tsv",
     "mac": CAPTURES / "pivot_group_breaks_mac.tsv",
 }
+ARRIVED = {"blank": None, "text": "none", "logical": True, "error": "#N/A", "number": 5.5}
 
 
 def _cases() -> list[str]:
     from capture.pivot_group_breaks_probe import CASES
 
     return list(CASES)
+
+
+def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, list[str]]:
+    """``compute`` over the case's workbook, a value of another kind in its grouped column."""
+    from capture.pivot_group_breaks_probe import CASES, TABLES, case_file
+    from capture.pivot_group_filters_probe import AUTO
+    from capture.pivot_groups_probe import RECORDS
+
+    table, change = CASES[case]
+    path = tmp / f"{case}.xlsx"
+    case_file(case, path)
+    fields = ("Date", "Num", "Amount") if table == "auto" else ("Date", "Short", "Num", "Amount")
+    records: Any = AUTO if table == "auto" else RECORDS
+    source: dict[str, list[Any]] = {
+        f: list(c) for f, c in zip(fields, zip(*records, strict=True), strict=True)
+    }
+    column, row = TABLES[table]
+    source[fields["ABCD".index(column)]][row - 2] = ARRIVED[change]
+    return citem.compute_file(path, source, platform=platform)
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+@pytest.mark.parametrize("case", _cases())
+def test_a_value_of_another_kind_removes_the_grouping(
+    case: str, platform: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if case == "g_my_range_number":  # a number is a date there: Excel keeps the grouping
+        with pytest.raises(UnsupportedError):
+            computed(case, tmp_path, platform)
+        return
+    monkeypatch.setattr(citem, "FILES", FILES)
+    result, n, columns = computed(case, tmp_path, platform)
+    lines, cells, fields = citem._excel(case, platform)
+    assert result.ungrouped == (("Num",) if case.startswith("n10") else ("Date",))
+    assert not result.groups
+    assert set(result.items) == {name for name, found in fields.items() if found}
+    if result.items:
+        citem.compare(result, n, columns, lines, cells, fields)
+    else:  # nothing left on the axes: the total alone, under the data field's name
+        assert [line.kind for line in result.row_lines] == ["grand"]
+        assert cells == {(3, 1): "Sum of Amount", (4, 1): result.values[(0, 0, 0)]}
 
 
 def test_the_parts_lose_the_groups() -> None:

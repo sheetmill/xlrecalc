@@ -145,6 +145,13 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   the source's values anew, first seen first, as the cache holds them; a base field's own items
   (given in ``items``, or on an axis) keep their places while a record still has them, the others
   dropped, new ones after them (xlio's capture ``pivot_group``).
+- **A grouping removed** (captures ``pivot_group_breaks`` and ``pivot_discrete``, both platforms). A
+  refresh that finds a blank, a text, a logical or an error in a field grouped by periods or ranges,
+  or that a date of a group by hand has left a field of dates alone, removes the grouping, without a
+  word: the fields of its groups leave the axes, and the field they grouped stays only if it stood
+  there itself, the dates still in the source in their places and the new values after them, a field
+  grouped in place with its values in first-seen order. With nothing left on the axes the table is
+  its total. ``compute`` gives that table and names the field in :attr:`PivotResult.ungrouped`.
 - **Groups by hand** (``by="discrete"``; capture ``pivot_discrete``, both platforms). A record is in
   the group its base value's shared item has (:attr:`Grouping.discrete`, by item identity); a value
   new to the base field is a group of its own, appended to the groups in the base's new shared
@@ -158,10 +165,10 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   takes the new name as its item's caption (``Item.caption``), by which a sorted field orders it.
   Groups hold values of any kind, logicals, errors and dates typed. A base of dates alone drops a
   vanished date, and an ungrouped one's own group and item with it; a vanished date that is grouped
-  makes Excel remove the grouping, which ``compute`` refuses (``UnsupportedError``), as it refuses a
-  group by hand over a field grouped by ranges or periods, which Excel's Group regroups instead.
-  Where Excel puts a group it makes (the first selected item's place in the base's order) is the act
-  of grouping, not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
+  makes Excel remove the grouping (above). ``compute`` refuses (``UnsupportedError``) a group by
+  hand over a field grouped by ranges or periods, which Excel's Group regroups instead. Where Excel
+  puts a group it makes (the first selected item's place in the base's order) is the act of
+  grouping, not a refresh: a build with a field grouped by hand raises ``UnsupportedError``.
 - **Sorted fields.** Ascending orders the items as a build does, descending the reverse, missing
   items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
   ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
@@ -680,6 +687,9 @@ class PivotResult:
             filter decides record by record, on a grouped field too, so a group may hold records
             of both kinds. A field's flags are its own, whatever the other fields' filters, hidden
             items and page items leave. A calculated item has no records, so no flags.
+        ungrouped: The source fields whose grouping the refresh removed (module docstring, "A
+            grouping removed"): the fields of their groups are in no line and in no other
+            attribute, and the pivot table and its cache are to lose them.
     """
 
     items: Mapping[str, tuple[Item, ...]]
@@ -691,6 +701,7 @@ class PivotResult:
     groups: Mapping[str, GroupResult] = field(default_factory=dict)
     calculated_items: tuple[CalculatedItem, ...] = ()
     kept_records: Mapping[str, tuple[bool, ...]] = field(default_factory=dict)
+    ungrouped: tuple[str, ...] = ()
 
 
 def identity(value: Value) -> tuple[Any, ...]:
@@ -838,6 +849,17 @@ def compute(
     n = None
     calculated = dict(calculated_fields or {})
     citems = list(calculated_items)
+    lost = _ungrouped(groupings, source, shared_items or {}) if order == "refresh" else ()
+    if lost:
+        return _without_groups(
+            lost, groupings, source, settings, rows=rows, columns=columns, pages=page_fields,
+            values=data, values_axis=values_axis, values_position=values_position,
+            items=items or {}, shared_items=shared_items or {}, date1904=date1904,
+            platform=platform, grand_totals_for_rows=grand_totals_for_rows,
+            grand_totals_for_columns=grand_totals_for_columns,
+            regional_settings=regional_settings, calculated_fields=calculated,
+            calculated_items=citems, now=now, sort_using_custom_lists=sort_using_custom_lists,
+        )  # fmt: skip
     named: dict[str, list[str]] = {}  # each field's calculated items' names
     for each_item in citems:
         named.setdefault(each_item.field, []).append(each_item.name)
@@ -1261,6 +1283,93 @@ def compute(
         groups,
         kept_records=kept_records,
     )
+
+
+def _ungrouped(
+    groupings: Mapping[str, Grouping],
+    source: Mapping[str, Sequence[Value]],
+    shared: Mapping[str, Sequence[Value]],
+) -> tuple[str, ...]:
+    """The fields whose grouping a refresh removes (captures pivot_group_breaks, pivot_discrete).
+
+    Grouped by periods or ranges, one holding a blank, a text, a logical or an error; grouped by
+    hand, one of dates alone that lost a date of a group.
+    """
+    lost: dict[str, None] = {}
+    for g in groupings.values():
+        column = source.get(g.base, ())
+        if g.by != "discrete":
+            if any(v is None or isinstance(v, str | bool | ErrorValue) for v in column):
+                lost[g.base] = None
+        elif _dates_alone(column):
+            held = {identity(v) for v in column}
+            gone = [
+                k for k, v in enumerate(shared.get(g.base, ())) if identity(v) not in held
+            ]  # fmt: skip
+            if any(k < len(g.discrete) and list(g.discrete).count(g.discrete[k]) > 1 for k in gone):
+                lost[g.base] = None
+    return tuple(lost)
+
+
+def _without_groups(
+    lost: tuple[str, ...],
+    groupings: Mapping[str, Grouping],
+    source: Mapping[str, Sequence[Value]],
+    settings: Mapping[str, Field],
+    *,
+    rows: Sequence[str],
+    columns: Sequence[str],
+    pages: Mapping[str, int | None],
+    values: Sequence[DataField],
+    values_axis: Literal["rows", "columns"],
+    values_position: int | None,
+    items: Mapping[str, Sequence[Item]],
+    shared_items: Mapping[str, Sequence[Value]],
+    **others: Any,
+) -> PivotResult:
+    """The refresh of a pivot table whose grouping of the fields ``lost`` Excel removes.
+
+    The fields of groups leave the axes; the field they grouped stays where it stood, with its
+    own items, a field grouped in place with none yet (module docstring, "A grouping removed").
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    added = {n for n, g in groupings.items() if g.base in lost and n != g.base}
+    in_place = {n for n, g in groupings.items() if g.base in lost and n == g.base}
+    along = rows if values_axis == "rows" else columns
+    if values_position is not None and added & set(along[:values_position]):
+        raise UnsupportedError("a grouping removed before the values field on its axis")
+    if added & {d.base_field for d in values} or any(
+        added & set(f.sort_at or {}) for n, f in settings.items() if n not in added
+    ):
+        raise UnsupportedError("a grouping removed that a data field or a sort refers to")
+    kept = {n: f for n, f in settings.items() if n not in added}
+    for name in in_place:
+        kept[name] = dataclasses.replace(kept[name], grouping=None)
+    if any(pages.get(n) is not None for n in (*lost, *added)):
+        raise UnsupportedError("a grouping removed from a page field showing one item")
+    gone = added | in_place
+    axes = {*rows, *columns, *pages} - added
+    own = dict(items)  # the dates a record still has keep their places, on an axis
+    for name in set(lost) - in_place:
+        held = {identity(v) for v in source[name]}
+        kept_items = [i for i in own.pop(name, ()) if identity(i.value) in held]
+        if name in axes and kept_items:
+            own[name] = kept_items
+    result = compute(
+        source,
+        rows=[n for n in rows if n not in added],
+        columns=[n for n in columns if n not in added],
+        values=values,
+        values_axis=values_axis,
+        values_position=values_position,
+        items={n: v for n, v in own.items() if n not in gone},
+        shared_items={n: v for n, v in shared_items.items() if n not in gone and n not in lost},
+        fields=kept,
+        pages={n: k for n, k in pages.items() if n not in added},
+        **others,
+    )
+    return dataclasses.replace(result, ungrouped=lost)
 
 
 def _calculated(

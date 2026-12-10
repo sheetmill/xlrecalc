@@ -87,6 +87,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.PivotResult.ungrouped`: the fields whose grouping a refresh removes, as Excel does where a field grouped
+  by periods or ranges holds a blank, a text, a logical or an error, or a date grouped by hand has left the source;
+  `compute` gives the table without the groups (it raised `UnsupportedError`). Captures `pivot_group_breaks`
+  (`capture/pivot_group_breaks_probe.py`, both platforms, 15 cases) and `pivot_discrete`
+  (`tests/test_pivot_group_breaks.py`, `tests/test_pivot_discrete.py`).
 - In `xlrecalc.pivot.compute`, fields grouped by periods or ranges sorted either way, by their groups' texts; value and
   Top 10 filters over a calculated field, or over values shown as another (tested before they are shown); date filters
   on dates with blanks, and ignored, as Excel's refresh drops them, on fields of mixed kinds; label filters over
