@@ -1,0 +1,2262 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261209-181152-citem-build",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_citem_build: items added to tables just built",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "a_one.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_one.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_one.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_one.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_two.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "ZW",
+            {
+              "key": "tab"
+            },
+            "=West*2",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "AA",
+            {
+              "key": "tab"
+            },
+            "=East+North",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_two.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_two.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_named.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_named.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "DD",
+            {
+              "key": "tab"
+            },
+            "=EW*2",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_named.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_named.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_position.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_position.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "P",
+            {
+              "key": "tab"
+            },
+            "=Region[1]+Region[-1]",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_position.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_position.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_outer.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region",
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_outer.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_outer.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_outer.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region",
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_inner.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "D",
+            {
+              "key": "tab"
+            },
+            "=A-B",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_inner.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_both.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region",
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_both.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "D",
+            {
+              "key": "tab"
+            },
+            "=A*B",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_both.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_both.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_both_rev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region",
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_both_rev.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "D",
+            {
+              "key": "tab"
+            },
+            "=A*B",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_both_rev.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_both_rev.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_corner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ],
+          "columns": [
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "D",
+            {
+              "key": "tab"
+            },
+            "=A*B",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_corner_rev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ],
+          "columns": [
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner_rev.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "D",
+            {
+              "key": "tab"
+            },
+            "=A*B",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner_rev.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_corner_rev.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_numbers.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ],
+          "columns": [
+            "Zero"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_numbers.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "S",
+            {
+              "key": "tab"
+            },
+            "='1'+'2'",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_numbers.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_numbers.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_text.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "QtyT"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_text.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A4",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "T",
+            {
+              "key": "tab"
+            },
+            "='1'+'2'",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_text.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_text.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_page.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ],
+          "filters": [
+            "Item"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_page.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_page.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_page.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_two_data.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            },
+            {
+              "field": "Sales",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_two_data.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_two_data.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_two_data.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_asc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "auto_sort": {
+                "order": "ascending",
+                "by": "Region"
+              }
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_asc_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "auto_sort": {
+                "order": "ascending",
+                "by": "Region"
+              }
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc_two.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "ZW",
+            {
+              "key": "tab"
+            },
+            "=West*2",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "AA",
+            {
+              "key": "tab"
+            },
+            "=East+North",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_2"
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc_two.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_asc_two.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_desc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "auto_sort": {
+                "order": "descending",
+                "by": "Region"
+              }
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_desc.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_desc.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_desc.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "a_val.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:J13",
+          "destination": "Pivot!A3",
+          "name": "PT",
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ],
+          "rows": [
+            "Region"
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "auto_sort": {
+                "order": "descending",
+                "by": "Sum of Qty"
+              }
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "a_val.built.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "A5",
+          "keys": [
+            {
+              "chord": [
+                "alt",
+                "q"
+              ]
+            },
+            {
+              "wait": 2
+            },
+            "Calculated Item",
+            {
+              "wait": 4
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "down"
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            },
+            "EW",
+            {
+              "key": "tab"
+            },
+            "=East+West",
+            {
+              "wait": 1
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 2
+            },
+            {
+              "key": "enter"
+            },
+            {
+              "wait": 3
+            }
+          ],
+          "id": "add_1"
+        },
+        {
+          "op": "save_as",
+          "name": "a_val.made.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "a_val.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

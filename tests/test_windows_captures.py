@@ -109,6 +109,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_blank.tsv",
         "pivot_calc.tsv",
         "pivot_citem.tsv",
+        "pivot_citem_build.tsv",
         "pivot_discrete.tsv",
         "pivot_filter.tsv",
         "pivot_grand_totals.tsv",
@@ -218,6 +219,8 @@ TWO_PHASE = {
     "capture/job.py; the input rows are checked against the probe's layout",
     "pivot_citem": "its job is written by capture/pivot_citem_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
+    "pivot_citem_build": "its job is written by capture/pivot_citem_build_probe.py's own job(), "
+    "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_calc": "its job is written by capture/pivot_calc_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's cases",
     "pivot_discrete": "its job is written by capture/pivot_discrete_probe.py's own job(), not by "
@@ -337,6 +340,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_show_all":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_show_all_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_citem_build":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_citem_build_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -515,6 +523,7 @@ COMPARED_ELSEWHERE = {
     "pivot_values": "tests/test_pivot.py: Excel for Mac builds no pivot table through AppleScript",
     "pivot_calc": "tests/test_pivot_calc.py, on both platforms",
     "pivot_citem": "tests/test_pivot_citem.py, on both platforms",
+    "pivot_citem_build": "tests/test_pivot_citem_build.py, on both platforms",
     "pivot_slicer": "tests/test_pivot_slicer.py, on both platforms",
     "pivot_filter": "tests/test_pivot_filter.py, on both platforms",
     "pivot_keys": "tests/test_pivot_keys.py, on both platforms",
