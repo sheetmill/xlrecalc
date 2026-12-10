@@ -2,8 +2,8 @@
 
 Excel behaviors that xlrecalc reproduces on purpose and that a caller may switch off through
 `Quirks` (see [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §4.4). Every entry names the switch, states what Excel does,
-what `strict` does instead, and the evidence: rows captured from Excel 16.115 for Mac (Microsoft 365) under
-`tests/captures/`, with the method in `CAPTURING.md`. `leap_year_1900` and
+what `strict` does instead, and the evidence: rows captured from Excel for Mac and
+Excel for Windows under `tests/captures/`, with the method in `CAPTURING.md`. `leap_year_1900` and
 `fifteen_digit_precision` are shared with xlformat and mean the same there.
 
 Evidence is cited by capture suite and row: a suite (`text_family`, `empty_args`) is a file of
@@ -103,14 +103,15 @@ of a field outside Σ Values needs it too:
 | Average | Average, StdDev, StdDevp, Var or Varp, or Sum beside Count Numbers | 0 beside Count Numbers, else `#DIV/0!` |
 | StdDev, StdDevp, Var, Varp | StdDev, StdDevp, Var or Varp | 0 beside Average or Count Numbers, else `#DIV/0!` |
 
-A table of Sum of Amount and Max of Qty, its values first on the rows, shows an Average subtotal of
-`#DIV/0!` and a Min of 0 in its Grand Total column beside right ones for each year. This is a bug in Excel,
-its reason not known: the figures are as if the subtotals were made from running statistics that only the
-data fields had asked for. A web search found no published report of it.
+A table of Sum of Amount and Max of Qty, its values first on the rows and the years on the columns, shows
+an Average subtotal of `#DIV/0!` and a Min of 0 in its Grand Total column, beside right ones for each year.
+This is a bug in Excel, its reason not known: the figures are as if the subtotals were made from running
+statistics that only the data fields had asked for.
 
-**Strict**: the function over the records, as everywhere else in the table; a calculated field's
-subtotals by function are empty, as elsewhere. Figures written to a file this way last until Excel next
-refreshes the table: it puts its own back.
+**Strict** (`xlrecalc.pivot.compute(..., quirks=xlrecalc.Quirks(pivot_wrong_subtotals=False))`): the
+function over the records, as everywhere else in the table; a calculated field's subtotals by function are
+empty, as elsewhere. Figures written to a file this way last until Excel next refreshes the table: it puts
+its own back.
 
 **Evidence**: capture `pivot_values_first` (Excel for Windows and Excel for Mac, which lay each table out
 themselves and agree on every figure; a refresh changes none): each function kept alone against every

@@ -180,3 +180,27 @@ def test_no_registered_function_is_called_not_implemented():
                 cited = re.findall(r"`(?:_xlfn\.)?([A-Z][A-Z0-9.]*[A-Z0-9])`", before)
                 stale += [(name, c) for c in cited if c in registered]
     assert not stale, stale
+
+
+def test_pivot_classes_list_every_kind_and_form():
+    """``Filter`` and ``DataField`` list the names they take, which the type hints alone hold."""
+    from typing import get_args
+
+    from xlrecalc import pivot
+
+    listed = set(re.findall(r"``\"?([a-z0-9_]+)\"?``", pivot.Filter.__doc__))
+    months = [k for k in get_args(pivot.FilterKind) if k in _CALENDAR]
+    listed |= {f"date_{a}_{b}" for a in _WHEN for b in ("week", "month", "quarter", "year")}
+    assert {"date_quarter_1", "date_quarter_4", "date_january", "date_december"} <= listed
+    assert {f"date_{a}_" for a in _WHEN} <= listed
+    assert set(get_args(pivot.FilterKind)) - listed - set(months) == set()
+    shown = set(re.findall(r'"([a-z_]+)"', pivot.DataField.__doc__))
+    assert set(get_args(pivot.ShowAs)) <= shown
+
+
+_WHEN = ("last", "this", "next")
+_CALENDAR = {"date_quarter_2", "date_quarter_3"} | {
+    f"date_{m}"
+    for m in ("february", "march", "april", "may", "june", "july", "august", "september",
+              "october", "november")
+}  # fmt: skip
