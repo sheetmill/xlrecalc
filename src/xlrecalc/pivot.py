@@ -83,20 +83,21 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   timeline's, through its own cache: the caller passes no other) and the base of a field grouped by
   months alone on an axis (Excel for Windows' default grouping of a date field), whose date filters
   filter the records by their dates and whose value filters do nothing. Excel's refresh drops a
-  label filter on a field of dates alone, a date filter on a field without dates and a value filter
-  whose data field is past the data fields, and ``compute`` ignores them alike. ``compute`` raises
-  ``UnsupportedError`` where no capture settles Excel's result: a label filter on that months base
-  (Excel refuses one) or on a field holding dates beside other values, logicals or errors; a date
-  filter on a field holding other values beside dates; a filter on any other grouped field or its
-  base, or on a page field (Excel makes none: its object model refuses one, a field moved to the
-  pages loses its filter, and one written in the file filters nothing: capture
-  ``pivot_filter_axes``); a value filter on a field after the values field on its axis (Excel
-  filters that data field's lines alone), or over a data field shown as another or calculated; a
-  total that is an error or empty; by percent or by sum, an item whose total is 0, or by percent, a
-  field total of 0 or less; on the Mac, a label comparison that two different symbols decide (but
-  ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since Excel for
-  Mac compares symbols in an order of its own; and beside calculated items, a date filter but
-  ``date_between``, and that on their own field.
+  label filter on a field of dates alone, a date filter on a field without dates or with a
+  calculated item, which is a text (capture ``pivot_citem_dates``, both platforms), and a value
+  filter whose data field is past the data fields, and ``compute`` ignores them alike. ``compute``
+  raises ``UnsupportedError`` where no capture settles Excel's result: a label filter on that months
+  base (Excel refuses one) or on a field holding logicals, errors, or dates beside other values, a
+  calculated item among them; a date filter on a field holding other values beside dates; a filter
+  on any other grouped field or its base, or on a page field (Excel makes none: its object model
+  refuses one, a field moved to the pages loses its filter, and one written in the file filters
+  nothing: capture ``pivot_filter_axes``); a value filter on a field after the values field on its
+  axis (Excel filters that data field's lines alone), or over a data field shown as another or
+  calculated; a total that is an error or empty; by percent or by sum, an item whose total is 0, or
+  by percent, a field total of 0 or less; on the Mac, a label comparison that two different symbols
+  decide (but ``~`` against ``*`` or ``?``), or over ``'``, ``-`` or a character beyond ASCII, since
+  Excel for Mac compares symbols in an order of its own; and beside calculated items, a date filter
+  on a field grouped by months.
 - **Items with no data** (:attr:`Field.show_items_with_no_data`, Excel's "Show items with no data",
   the file's ``showAll``; capture ``pivot_show_all``, both platforms, and ``pivot_citem``). Under
   each item of the fields outside it, every item of the field has a line, an item no record has
@@ -233,26 +234,27 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   (``Region[-1]``), a position off the list giving ``#REF!``, as does a cell that leads back to
   itself through another field's item (an item naming none of its own field's has a line, its field
   alone on its axis: ``compute`` refuses it beside others); a hidden item can be named, an item no
-  record has any more counts as 0, an error carries through. A filter (capture
-  ``pivot_filter_axes``, both platforms) tests a calculated item as any item, a label filter by its
-  name, a value filter by its total, which combines the cells left; an item a filter leaves out can
-  still be named, its cells as they were, and counts in a position. Every total, on rows and
-  columns, combines the visible leaf cells below it with the data field's function, calculated items
-  included (so the grand total counts them again), never a formula over totals. Min, product and
-  count_numbers data fields take their own functions: a cell's as any pivot's (a count_numbers cell
-  counting past errors), a total the smallest, the product or the sum of the cells. Two calculated
-  items on different fields meet in the list's order, which Excel's Solve Order dialog rewrites. A
-  calculated field beside them evaluates its formula last, over each field's Sum at the cell: a
-  calculated item's Sum is its formula over the other items' Sums, a total's the Sums of its leaf
-  cells added, calculated items included. A field grouped by hand over a field with calculated items
-  groups a calculated item as any item (one in no group is a group of its own): its records' copies
-  take its group, and a reference to an item reads that item's cell in that item's own group. Excel
-  refuses to refresh beside calculated items an average, stdev or var data field, two data fields
-  over one source field, the field on the page axis and subtotals by function; ``compute`` raises
-  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods).
-  Values shown as another are computed from these values, a sort by values orders the items by them
-  (a calculated item's too), the values field may be on the rows, and a collapsed item's line
-  combines the cells it hides.
+  record has any more counts as 0, an error carries through. A filter (captures
+  ``pivot_filter_axes`` and ``pivot_citem_dates``, both platforms) on another field takes that
+  field's items out for a calculated item too; on its own it tests the calculated item as any item,
+  a label filter by its name, a value filter by its total, which combines the cells left; an item a
+  filter leaves out can still be named, its cells as they were, and counts in a position. Every
+  total, on rows and columns, combines the visible leaf cells below it with the data field's
+  function, calculated items included (so the grand total counts them again), never a formula over
+  totals. Min, product and count_numbers data fields take their own functions: a cell's as any
+  pivot's (a count_numbers cell counting past errors), a total the smallest, the product or the sum
+  of the cells. Two calculated items on different fields meet in the list's order, which Excel's
+  Solve Order dialog rewrites. A calculated field beside them evaluates its formula last, over each
+  field's Sum at the cell: a calculated item's Sum is its formula over the other items' Sums, a
+  total's the Sums of its leaf cells added, calculated items included. A field grouped by hand over
+  a field with calculated items groups a calculated item as any item (one in no group is a group of
+  its own): its records' copies take its group, and a reference to an item reads that item's cell in
+  that item's own group. Excel refuses to refresh beside calculated items an average, stdev or var
+  data field, two data fields over one source field, the field on the page axis and subtotals by
+  function; ``compute`` raises ``UnsupportedError`` for those and for what no capture settles
+  (grouping by ranges or periods). Values shown as another are computed from these values, a sort by
+  values orders the items by them (a calculated item's too), the values field may be on the rows,
+  and a collapsed item's line combines the cells it hides.
 - **Calculated items' formulas** (``PivotResult.calculated_items``; capture ``pivot_keys``, both
   platforms). Excel rewrites a formula as it opens a file, and so does ``compute``: each item as
   ``Field[Item]``, spelled as the field and the item are, a name quoted (``'New York'``, ``'2024'``,
@@ -1890,8 +1892,12 @@ def _filtered(
                 raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by {grouping.by}")
             elif not on_axis and not months and kind != "date_between":
                 continue  # on no axis: Excel keeps it and applies nothing
-            if owners and kind in _flt.DATE and (kind != "date_between" or name in owners):
-                raise UnsupportedError(f"a {kind} filter on {name!r} beside calculated items")
+            if name in owners and kind in _flt.DATE:
+                continue  # its calculated item is a text: dropped (capture pivot_citem_dates)
+            if owners and months and kind in _flt.DATE:
+                raise UnsupportedError(
+                    f"a {kind} filter on {name!r}, grouped, beside calculated items"
+                )
             dates = [isinstance(v, dt.datetime) for v in column]
             if kind in _flt.DATE:
                 if not any(dates):
@@ -1911,7 +1917,7 @@ def _filtered(
             elif kind in _flt.LABEL:
                 if months:
                     raise UnsupportedError(f"a label filter on {name!r}, grouped by months")
-                if _dates_alone(column):
+                if _dates_alone(column) and name not in owners:
                     continue  # a label filter on a field of dates: Excel's refresh drops it
                 if any(dates) or any(isinstance(v, bool | ErrorValue) for v in column):
                     raise UnsupportedError(

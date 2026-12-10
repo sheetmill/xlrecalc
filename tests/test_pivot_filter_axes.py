@@ -16,11 +16,8 @@ from tests import test_pivot_citem as citem
 from xlrecalc import UnsupportedError
 from xlrecalc.pivot import (
     FILE_FILTER_KINDS,
-    CalculatedItem,
-    Field,
     Filter,
     PivotResult,
-    compute,
 )
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -150,22 +147,3 @@ def test_excel_makes_no_filter_on_a_page_field() -> None:
         (filters,) = [r[4] for r in found if r[0] == case and r[1] == "filters"]
         assert "<pageField " in pages
         assert filters == "''"
-
-
-def test_date_filters_no_capture_settles_beside_calculated_items_are_refused() -> None:
-    day = dt.datetime(2026, 12, 9)
-    source = {"R": ["a", "b"], "D": [day, day], "V": [1.0, 2.0]}
-
-    def filtered(rule: Filter, field: str, formula: str) -> PivotResult:
-        return compute(
-            source, rows=["R", "D"], values=[("V", "sum")], order="build", now=day,
-            calculated_items=[CalculatedItem(field, "t", formula)],
-            fields={"D": Field(filters=(rule,))},
-        )  # fmt: skip
-
-    span = Filter("date_between", day, day, whole_day=True)
-    with pytest.raises(UnsupportedError):
-        filtered(Filter("date_today"), "R", "a+b")
-    with pytest.raises(UnsupportedError):
-        filtered(span, "D", "D[1]*2")
-    assert filtered(span, "R", "a+b").kept_records == {"D": (True, True)}
