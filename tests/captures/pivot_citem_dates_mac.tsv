@@ -1,0 +1,2105 @@
+# suite: pivot_citem_dates
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-09
+# refreshed in the month of: 2026-12-01
+# generator: capture/pivot_citem_dates_probe.py (mac),
+#   capture/pivot_refresh_only.applescript
+# method: each case's workbook opened, its pivot table refreshed, a copy saved
+# columns: case, kind, where, attributes or type, value (Python repr)
+rc_eq_on	cell	A3	s	'Sum of Qty'
+rc_eq_on	cell	B3	s	'Column Labels'
+rc_eq_on	cell	A4	s	'Row Labels'
+rc_eq_on	cell	B4	n	46365.416666666664
+rc_eq_on	cell	C4	n	46365.625
+rc_eq_on	cell	D4	s	'Grand Total'
+rc_eq_on	cell	A5	s	'East'
+rc_eq_on	cell	B5	n	8.0
+rc_eq_on	cell	C5	n	16.0
+rc_eq_on	cell	D5	n	24.0
+rc_eq_on	cell	A6	s	'North'
+rc_eq_on	cell	B6	n	256.0
+rc_eq_on	cell	C6	n	512.0
+rc_eq_on	cell	D6	n	768.0
+rc_eq_on	cell	A7	s	'West'
+rc_eq_on	cell	B7	n	8192.0
+rc_eq_on	cell	C7	n	16384.0
+rc_eq_on	cell	D7	n	24576.0
+rc_eq_on	cell	A8	s	'EW'
+rc_eq_on	cell	B8	n	8200.0
+rc_eq_on	cell	C8	n	16400.0
+rc_eq_on	cell	D8	n	24600.0
+rc_eq_on	cell	A9	s	'Grand Total'
+rc_eq_on	cell	B9	n	16656.0
+rc_eq_on	cell	C9	n	33312.0
+rc_eq_on	cell	D9	n	49968.0
+rc_eq_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_eq_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_eq_on	field	Qty	{}	[]
+rc_eq_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_eq_on	rowItems	0	{}	[0]
+rc_eq_on	rowItems	1	{}	[1]
+rc_eq_on	rowItems	2	{}	[2]
+rc_eq_on	rowItems	3	{}	[3]
+rc_eq_on	rowItems	4	{"t":"grand"}	[0]
+rc_eq_on	colItems	0	{}	[3]
+rc_eq_on	colItems	1	{}	[4]
+rc_eq_on	colItems	2	{"t":"grand"}	[0]
+rc_eq_on	formula			'Region[East]+Region[West]'
+rc_eq_on	filters			'<filters count="1"><filter fld="1" type="dateEqual" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+rc_ne_on	cell	A3	s	'Sum of Qty'
+rc_ne_on	cell	B3	s	'Column Labels'
+rc_ne_on	cell	A4	s	'Row Labels'
+rc_ne_on	cell	B4	n	46006.0
+rc_ne_on	cell	C4	n	46346.0
+rc_ne_on	cell	D4	n	46364.0
+rc_ne_on	cell	E4	s	'Grand Total'
+rc_ne_on	cell	A5	s	'East'
+rc_ne_on	cell	B5	n	1.0
+rc_ne_on	cell	C5	n	2.0
+rc_ne_on	cell	D5	n	4.0
+rc_ne_on	cell	E5	n	7.0
+rc_ne_on	cell	A6	s	'North'
+rc_ne_on	cell	B6	n	32.0
+rc_ne_on	cell	C6	n	64.0
+rc_ne_on	cell	E6	n	96.0
+rc_ne_on	cell	A7	s	'West'
+rc_ne_on	cell	B7	n	1024.0
+rc_ne_on	cell	C7	n	2048.0
+rc_ne_on	cell	D7	n	4096.0
+rc_ne_on	cell	E7	n	7168.0
+rc_ne_on	cell	A8	s	'EW'
+rc_ne_on	cell	B8	n	1025.0
+rc_ne_on	cell	C8	n	2050.0
+rc_ne_on	cell	D8	n	4100.0
+rc_ne_on	cell	E8	n	7175.0
+rc_ne_on	cell	A9	s	'Grand Total'
+rc_ne_on	cell	B9	n	2082.0
+rc_ne_on	cell	C9	n	4164.0
+rc_ne_on	cell	D9	n	8200.0
+rc_ne_on	cell	E9	n	14446.0
+rc_ne_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_ne_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_ne_on	field	Qty	{}	[]
+rc_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_ne_on	rowItems	0	{}	[0]
+rc_ne_on	rowItems	1	{}	[1]
+rc_ne_on	rowItems	2	{}	[2]
+rc_ne_on	rowItems	3	{}	[3]
+rc_ne_on	rowItems	4	{"t":"grand"}	[0]
+rc_ne_on	colItems	0	{}	[0]
+rc_ne_on	colItems	1	{}	[1]
+rc_ne_on	colItems	2	{}	[2]
+rc_ne_on	colItems	3	{"t":"grand"}	[0]
+rc_ne_on	formula			'Region[East]+Region[West]'
+rc_ne_on	filters			'<filters count="1"><filter fld="1" type="dateNotEqual" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="notEqual" val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+rc_before	cell	A3	s	'Sum of Qty'
+rc_before	cell	B3	s	'Column Labels'
+rc_before	cell	A4	s	'Row Labels'
+rc_before	cell	B4	n	46006.0
+rc_before	cell	C4	n	46346.0
+rc_before	cell	D4	n	46364.0
+rc_before	cell	E4	s	'Grand Total'
+rc_before	cell	A5	s	'East'
+rc_before	cell	B5	n	1.0
+rc_before	cell	C5	n	2.0
+rc_before	cell	D5	n	4.0
+rc_before	cell	E5	n	7.0
+rc_before	cell	A6	s	'North'
+rc_before	cell	B6	n	32.0
+rc_before	cell	C6	n	64.0
+rc_before	cell	E6	n	96.0
+rc_before	cell	A7	s	'West'
+rc_before	cell	B7	n	1024.0
+rc_before	cell	C7	n	2048.0
+rc_before	cell	D7	n	4096.0
+rc_before	cell	E7	n	7168.0
+rc_before	cell	A8	s	'EW'
+rc_before	cell	B8	n	1025.0
+rc_before	cell	C8	n	2050.0
+rc_before	cell	D8	n	4100.0
+rc_before	cell	E8	n	7175.0
+rc_before	cell	A9	s	'Grand Total'
+rc_before	cell	B9	n	2082.0
+rc_before	cell	C9	n	4164.0
+rc_before	cell	D9	n	8200.0
+rc_before	cell	E9	n	14446.0
+rc_before	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_before	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_before	field	Qty	{}	[]
+rc_before	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_before	rowItems	0	{}	[0]
+rc_before	rowItems	1	{}	[1]
+rc_before	rowItems	2	{}	[2]
+rc_before	rowItems	3	{}	[3]
+rc_before	rowItems	4	{"t":"grand"}	[0]
+rc_before	colItems	0	{}	[0]
+rc_before	colItems	1	{}	[1]
+rc_before	colItems	2	{}	[2]
+rc_before	colItems	3	{"t":"grand"}	[0]
+rc_before	formula			'Region[East]+Region[West]'
+rc_before	filters			'<filters count="1"><filter fld="1" type="dateOlderThan" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="46365"/></customFilters></filterColumn></autoFilter></filter></filters>'
+rc_between	cell	A3	s	'Sum of Qty'
+rc_between	cell	B3	s	'Column Labels'
+rc_between	cell	A4	s	'Row Labels'
+rc_between	cell	B4	n	46364.0
+rc_between	cell	C4	s	'Grand Total'
+rc_between	cell	A5	s	'East'
+rc_between	cell	B5	n	4.0
+rc_between	cell	C5	n	4.0
+rc_between	cell	A6	s	'West'
+rc_between	cell	B6	n	4096.0
+rc_between	cell	C6	n	4096.0
+rc_between	cell	A7	s	'EW'
+rc_between	cell	B7	n	4100.0
+rc_between	cell	C7	n	4100.0
+rc_between	cell	A8	s	'Grand Total'
+rc_between	cell	B8	n	8200.0
+rc_between	cell	C8	n	8200.0
+rc_between	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_between	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_between	field	Qty	{}	[]
+rc_between	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_between	rowItems	0	{}	[0]
+rc_between	rowItems	1	{}	[2]
+rc_between	rowItems	2	{}	[3]
+rc_between	rowItems	3	{"t":"grand"}	[0]
+rc_between	colItems	0	{}	[2]
+rc_between	colItems	1	{"t":"grand"}	[0]
+rc_between	formula			'Region[East]+Region[West]'
+rc_between	filters			'<filters count="1"><filter fld="1" type="dateBetween" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters and="1"><customFilter operator="greaterThanOrEqual" val="46364"/><customFilter operator="lessThanOrEqual" val="46365"/></customFilters></filterColumn></autoFilter></filter></filters>'
+rc_between_on	cell	A3	s	'Sum of Qty'
+rc_between_on	cell	B3	s	'Column Labels'
+rc_between_on	cell	A4	s	'Row Labels'
+rc_between_on	cell	B4	n	46364.0
+rc_between_on	cell	C4	n	46365.416666666664
+rc_between_on	cell	D4	n	46365.625
+rc_between_on	cell	E4	s	'Grand Total'
+rc_between_on	cell	A5	s	'East'
+rc_between_on	cell	B5	n	4.0
+rc_between_on	cell	C5	n	8.0
+rc_between_on	cell	D5	n	16.0
+rc_between_on	cell	E5	n	28.0
+rc_between_on	cell	A6	s	'North'
+rc_between_on	cell	C6	n	256.0
+rc_between_on	cell	D6	n	512.0
+rc_between_on	cell	E6	n	768.0
+rc_between_on	cell	A7	s	'West'
+rc_between_on	cell	B7	n	4096.0
+rc_between_on	cell	C7	n	8192.0
+rc_between_on	cell	D7	n	16384.0
+rc_between_on	cell	E7	n	28672.0
+rc_between_on	cell	A8	s	'EW'
+rc_between_on	cell	B8	n	4100.0
+rc_between_on	cell	C8	n	8200.0
+rc_between_on	cell	D8	n	16400.0
+rc_between_on	cell	E8	n	28700.0
+rc_between_on	cell	A9	s	'Grand Total'
+rc_between_on	cell	B9	n	8200.0
+rc_between_on	cell	C9	n	16656.0
+rc_between_on	cell	D9	n	33312.0
+rc_between_on	cell	E9	n	58168.0
+rc_between_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_between_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_between_on	field	Qty	{}	[]
+rc_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_between_on	rowItems	0	{}	[0]
+rc_between_on	rowItems	1	{}	[1]
+rc_between_on	rowItems	2	{}	[2]
+rc_between_on	rowItems	3	{}	[3]
+rc_between_on	rowItems	4	{"t":"grand"}	[0]
+rc_between_on	colItems	0	{}	[2]
+rc_between_on	colItems	1	{}	[3]
+rc_between_on	colItems	2	{}	[4]
+rc_between_on	colItems	3	{"t":"grand"}	[0]
+rc_between_on	formula			'Region[East]+Region[West]'
+rc_between_on	filters			'<filters count="1"><filter fld="1" type="dateBetween" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters and="1"><customFilter operator="greaterThanOrEqual" val="46364"/><customFilter operator="lessThanOrEqual" val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+rc_notbetween_on	cell	A3	s	'Sum of Qty'
+rc_notbetween_on	cell	B3	s	'Column Labels'
+rc_notbetween_on	cell	A4	s	'Row Labels'
+rc_notbetween_on	cell	B4	n	46006.0
+rc_notbetween_on	cell	C4	n	46346.0
+rc_notbetween_on	cell	D4	s	'Grand Total'
+rc_notbetween_on	cell	A5	s	'East'
+rc_notbetween_on	cell	B5	n	1.0
+rc_notbetween_on	cell	C5	n	2.0
+rc_notbetween_on	cell	D5	n	3.0
+rc_notbetween_on	cell	A6	s	'North'
+rc_notbetween_on	cell	B6	n	32.0
+rc_notbetween_on	cell	C6	n	64.0
+rc_notbetween_on	cell	D6	n	96.0
+rc_notbetween_on	cell	A7	s	'West'
+rc_notbetween_on	cell	B7	n	1024.0
+rc_notbetween_on	cell	C7	n	2048.0
+rc_notbetween_on	cell	D7	n	3072.0
+rc_notbetween_on	cell	A8	s	'EW'
+rc_notbetween_on	cell	B8	n	1025.0
+rc_notbetween_on	cell	C8	n	2050.0
+rc_notbetween_on	cell	D8	n	3075.0
+rc_notbetween_on	cell	A9	s	'Grand Total'
+rc_notbetween_on	cell	B9	n	2082.0
+rc_notbetween_on	cell	C9	n	4164.0
+rc_notbetween_on	cell	D9	n	6246.0
+rc_notbetween_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_notbetween_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_notbetween_on	field	Qty	{}	[]
+rc_notbetween_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_notbetween_on	rowItems	0	{}	[0]
+rc_notbetween_on	rowItems	1	{}	[1]
+rc_notbetween_on	rowItems	2	{}	[2]
+rc_notbetween_on	rowItems	3	{}	[3]
+rc_notbetween_on	rowItems	4	{"t":"grand"}	[0]
+rc_notbetween_on	colItems	0	{}	[0]
+rc_notbetween_on	colItems	1	{}	[1]
+rc_notbetween_on	colItems	2	{"t":"grand"}	[0]
+rc_notbetween_on	formula			'Region[East]+Region[West]'
+rc_notbetween_on	filters			'<filters count="1"><filter fld="1" type="dateNotBetween" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="46364"/><customFilter operator="greaterThan" val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+rc_month	cell	A3	s	'Sum of Qty'
+rc_month	cell	B3	s	'Column Labels'
+rc_month	cell	A4	s	'Row Labels'
+rc_month	cell	B4	n	46364.0
+rc_month	cell	C4	n	46365.416666666664
+rc_month	cell	D4	n	46365.625
+rc_month	cell	E4	s	'Grand Total'
+rc_month	cell	A5	s	'East'
+rc_month	cell	B5	n	4.0
+rc_month	cell	C5	n	8.0
+rc_month	cell	D5	n	16.0
+rc_month	cell	E5	n	28.0
+rc_month	cell	A6	s	'North'
+rc_month	cell	C6	n	256.0
+rc_month	cell	D6	n	512.0
+rc_month	cell	E6	n	768.0
+rc_month	cell	A7	s	'West'
+rc_month	cell	B7	n	4096.0
+rc_month	cell	C7	n	8192.0
+rc_month	cell	D7	n	16384.0
+rc_month	cell	E7	n	28672.0
+rc_month	cell	A8	s	'EW'
+rc_month	cell	B8	n	4100.0
+rc_month	cell	C8	n	8200.0
+rc_month	cell	D8	n	16400.0
+rc_month	cell	E8	n	28700.0
+rc_month	cell	A9	s	'Grand Total'
+rc_month	cell	B9	n	8200.0
+rc_month	cell	C9	n	16656.0
+rc_month	cell	D9	n	33312.0
+rc_month	cell	E9	n	58168.0
+rc_month	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_month	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_month	field	Qty	{}	[]
+rc_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_month	rowItems	0	{}	[0]
+rc_month	rowItems	1	{}	[1]
+rc_month	rowItems	2	{}	[2]
+rc_month	rowItems	3	{}	[3]
+rc_month	rowItems	4	{"t":"grand"}	[0]
+rc_month	colItems	0	{}	[2]
+rc_month	colItems	1	{}	[3]
+rc_month	colItems	2	{}	[4]
+rc_month	colItems	3	{"t":"grand"}	[0]
+rc_month	formula			'Region[East]+Region[West]'
+rc_month	filters			'<filters count="1"><filter fld="1" type="thisMonth" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="thisMonth" val="46357" maxVal="46388"/></filterColumn></autoFilter></filter></filters>'
+rc_december	cell	A3	s	'Sum of Qty'
+rc_december	cell	B3	s	'Column Labels'
+rc_december	cell	A4	s	'Row Labels'
+rc_december	cell	B4	n	46006.0
+rc_december	cell	C4	n	46364.0
+rc_december	cell	D4	n	46365.416666666664
+rc_december	cell	E4	n	46365.625
+rc_december	cell	F4	s	'Grand Total'
+rc_december	cell	A5	s	'East'
+rc_december	cell	B5	n	1.0
+rc_december	cell	C5	n	4.0
+rc_december	cell	D5	n	8.0
+rc_december	cell	E5	n	16.0
+rc_december	cell	F5	n	29.0
+rc_december	cell	A6	s	'North'
+rc_december	cell	B6	n	32.0
+rc_december	cell	D6	n	256.0
+rc_december	cell	E6	n	512.0
+rc_december	cell	F6	n	800.0
+rc_december	cell	A7	s	'West'
+rc_december	cell	B7	n	1024.0
+rc_december	cell	C7	n	4096.0
+rc_december	cell	D7	n	8192.0
+rc_december	cell	E7	n	16384.0
+rc_december	cell	F7	n	29696.0
+rc_december	cell	A8	s	'EW'
+rc_december	cell	B8	n	1025.0
+rc_december	cell	C8	n	4100.0
+rc_december	cell	D8	n	8200.0
+rc_december	cell	E8	n	16400.0
+rc_december	cell	F8	n	29725.0
+rc_december	cell	A9	s	'Grand Total'
+rc_december	cell	B9	n	2082.0
+rc_december	cell	C9	n	8200.0
+rc_december	cell	D9	n	16656.0
+rc_december	cell	E9	n	33312.0
+rc_december	cell	F9	n	60250.0
+rc_december	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+rc_december	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+rc_december	field	Qty	{}	[]
+rc_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+rc_december	rowItems	0	{}	[0]
+rc_december	rowItems	1	{}	[1]
+rc_december	rowItems	2	{}	[2]
+rc_december	rowItems	3	{}	[3]
+rc_december	rowItems	4	{"t":"grand"}	[0]
+rc_december	colItems	0	{}	[0]
+rc_december	colItems	1	{}	[2]
+rc_december	colItems	2	{}	[3]
+rc_december	colItems	3	{}	[4]
+rc_december	colItems	4	{"t":"grand"}	[0]
+rc_december	formula			'Region[East]+Region[West]'
+rc_december	filters			'<filters count="1"><filter fld="1" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+ri_ne_on	cell	A3	s	'Row Labels'
+ri_ne_on	cell	B3	s	'Sum of Qty'
+ri_ne_on	cell	A4	s	'East'
+ri_ne_on	cell	B4	n	7.0
+ri_ne_on	cell	A5	n	46006.0
+ri_ne_on	cell	B5	n	1.0
+ri_ne_on	cell	A6	n	46346.0
+ri_ne_on	cell	B6	n	2.0
+ri_ne_on	cell	A7	n	46364.0
+ri_ne_on	cell	B7	n	4.0
+ri_ne_on	cell	A8	s	'North'
+ri_ne_on	cell	B8	n	96.0
+ri_ne_on	cell	A9	n	46006.0
+ri_ne_on	cell	B9	n	32.0
+ri_ne_on	cell	A10	n	46346.0
+ri_ne_on	cell	B10	n	64.0
+ri_ne_on	cell	A11	s	'West'
+ri_ne_on	cell	B11	n	7168.0
+ri_ne_on	cell	A12	n	46006.0
+ri_ne_on	cell	B12	n	1024.0
+ri_ne_on	cell	A13	n	46346.0
+ri_ne_on	cell	B13	n	2048.0
+ri_ne_on	cell	A14	n	46364.0
+ri_ne_on	cell	B14	n	4096.0
+ri_ne_on	cell	A15	s	'EW'
+ri_ne_on	cell	B15	n	7175.0
+ri_ne_on	cell	A16	n	46006.0
+ri_ne_on	cell	B16	n	1025.0
+ri_ne_on	cell	A17	n	46346.0
+ri_ne_on	cell	B17	n	2050.0
+ri_ne_on	cell	A18	n	46364.0
+ri_ne_on	cell	B18	n	4100.0
+ri_ne_on	cell	A19	s	'Grand Total'
+ri_ne_on	cell	B19	n	14446.0
+ri_ne_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+ri_ne_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+ri_ne_on	field	Qty	{}	[]
+ri_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+ri_ne_on	rowItems	0	{}	[0]
+ri_ne_on	rowItems	1	{"r":"1"}	[0]
+ri_ne_on	rowItems	2	{"r":"1"}	[1]
+ri_ne_on	rowItems	3	{"r":"1"}	[2]
+ri_ne_on	rowItems	4	{}	[1]
+ri_ne_on	rowItems	5	{"r":"1"}	[0]
+ri_ne_on	rowItems	6	{"r":"1"}	[1]
+ri_ne_on	rowItems	7	{}	[2]
+ri_ne_on	rowItems	8	{"r":"1"}	[0]
+ri_ne_on	rowItems	9	{"r":"1"}	[1]
+ri_ne_on	rowItems	10	{"r":"1"}	[2]
+ri_ne_on	rowItems	11	{}	[3]
+ri_ne_on	rowItems	12	{"r":"1"}	[0]
+ri_ne_on	rowItems	13	{"r":"1"}	[1]
+ri_ne_on	rowItems	14	{"r":"1"}	[2]
+ri_ne_on	rowItems	15	{"t":"grand"}	[0]
+ri_ne_on	colItems	0	{}	[]
+ri_ne_on	formula			'Region[East]+Region[West]'
+ri_ne_on	filters			'<filters count="1"><filter fld="1" type="dateNotEqual" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="notEqual" val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+ri_between_on	cell	A3	s	'Row Labels'
+ri_between_on	cell	B3	s	'Sum of Qty'
+ri_between_on	cell	A4	s	'East'
+ri_between_on	cell	B4	n	28.0
+ri_between_on	cell	A5	n	46364.0
+ri_between_on	cell	B5	n	4.0
+ri_between_on	cell	A6	n	46365.416666666664
+ri_between_on	cell	B6	n	8.0
+ri_between_on	cell	A7	n	46365.625
+ri_between_on	cell	B7	n	16.0
+ri_between_on	cell	A8	s	'North'
+ri_between_on	cell	B8	n	768.0
+ri_between_on	cell	A9	n	46365.416666666664
+ri_between_on	cell	B9	n	256.0
+ri_between_on	cell	A10	n	46365.625
+ri_between_on	cell	B10	n	512.0
+ri_between_on	cell	A11	s	'West'
+ri_between_on	cell	B11	n	28672.0
+ri_between_on	cell	A12	n	46364.0
+ri_between_on	cell	B12	n	4096.0
+ri_between_on	cell	A13	n	46365.416666666664
+ri_between_on	cell	B13	n	8192.0
+ri_between_on	cell	A14	n	46365.625
+ri_between_on	cell	B14	n	16384.0
+ri_between_on	cell	A15	s	'EW'
+ri_between_on	cell	B15	n	28700.0
+ri_between_on	cell	A16	n	46364.0
+ri_between_on	cell	B16	n	4100.0
+ri_between_on	cell	A17	n	46365.416666666664
+ri_between_on	cell	B17	n	8200.0
+ri_between_on	cell	A18	n	46365.625
+ri_between_on	cell	B18	n	16400.0
+ri_between_on	cell	A19	s	'Grand Total'
+ri_between_on	cell	B19	n	58168.0
+ri_between_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+ri_between_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+ri_between_on	field	Qty	{}	[]
+ri_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+ri_between_on	rowItems	0	{}	[0]
+ri_between_on	rowItems	1	{"r":"1"}	[2]
+ri_between_on	rowItems	2	{"r":"1"}	[3]
+ri_between_on	rowItems	3	{"r":"1"}	[4]
+ri_between_on	rowItems	4	{}	[1]
+ri_between_on	rowItems	5	{"r":"1"}	[3]
+ri_between_on	rowItems	6	{"r":"1"}	[4]
+ri_between_on	rowItems	7	{}	[2]
+ri_between_on	rowItems	8	{"r":"1"}	[2]
+ri_between_on	rowItems	9	{"r":"1"}	[3]
+ri_between_on	rowItems	10	{"r":"1"}	[4]
+ri_between_on	rowItems	11	{}	[3]
+ri_between_on	rowItems	12	{"r":"1"}	[2]
+ri_between_on	rowItems	13	{"r":"1"}	[3]
+ri_between_on	rowItems	14	{"r":"1"}	[4]
+ri_between_on	rowItems	15	{"t":"grand"}	[0]
+ri_between_on	colItems	0	{}	[]
+ri_between_on	formula			'Region[East]+Region[West]'
+ri_between_on	filters			'<filters count="1"><filter fld="1" type="dateBetween" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><customFilters and="1"><customFilter operator="greaterThanOrEqual" val="46364"/><customFilter operator="lessThanOrEqual" val="46365"/></customFilters></filterColumn></autoFilter><extLst><ext uri="{0605FD5F-26C8-4aeb-8148-2DB25E43C511}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main"><x15:pivotFilter useWholeDay="1"/></ext></extLst></filter></filters>'
+ri_month	cell	A3	s	'Row Labels'
+ri_month	cell	B3	s	'Sum of Qty'
+ri_month	cell	A4	s	'East'
+ri_month	cell	B4	n	28.0
+ri_month	cell	A5	n	46364.0
+ri_month	cell	B5	n	4.0
+ri_month	cell	A6	n	46365.416666666664
+ri_month	cell	B6	n	8.0
+ri_month	cell	A7	n	46365.625
+ri_month	cell	B7	n	16.0
+ri_month	cell	A8	s	'North'
+ri_month	cell	B8	n	768.0
+ri_month	cell	A9	n	46365.416666666664
+ri_month	cell	B9	n	256.0
+ri_month	cell	A10	n	46365.625
+ri_month	cell	B10	n	512.0
+ri_month	cell	A11	s	'West'
+ri_month	cell	B11	n	28672.0
+ri_month	cell	A12	n	46364.0
+ri_month	cell	B12	n	4096.0
+ri_month	cell	A13	n	46365.416666666664
+ri_month	cell	B13	n	8192.0
+ri_month	cell	A14	n	46365.625
+ri_month	cell	B14	n	16384.0
+ri_month	cell	A15	s	'EW'
+ri_month	cell	B15	n	28700.0
+ri_month	cell	A16	n	46364.0
+ri_month	cell	B16	n	4100.0
+ri_month	cell	A17	n	46365.416666666664
+ri_month	cell	B17	n	8200.0
+ri_month	cell	A18	n	46365.625
+ri_month	cell	B18	n	16400.0
+ri_month	cell	A19	s	'Grand Total'
+ri_month	cell	B19	n	58168.0
+ri_month	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+ri_month	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+ri_month	field	Qty	{}	[]
+ri_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+ri_month	rowItems	0	{}	[0]
+ri_month	rowItems	1	{"r":"1"}	[2]
+ri_month	rowItems	2	{"r":"1"}	[3]
+ri_month	rowItems	3	{"r":"1"}	[4]
+ri_month	rowItems	4	{}	[1]
+ri_month	rowItems	5	{"r":"1"}	[3]
+ri_month	rowItems	6	{"r":"1"}	[4]
+ri_month	rowItems	7	{}	[2]
+ri_month	rowItems	8	{"r":"1"}	[2]
+ri_month	rowItems	9	{"r":"1"}	[3]
+ri_month	rowItems	10	{"r":"1"}	[4]
+ri_month	rowItems	11	{}	[3]
+ri_month	rowItems	12	{"r":"1"}	[2]
+ri_month	rowItems	13	{"r":"1"}	[3]
+ri_month	rowItems	14	{"r":"1"}	[4]
+ri_month	rowItems	15	{"t":"grand"}	[0]
+ri_month	colItems	0	{}	[]
+ri_month	formula			'Region[East]+Region[West]'
+ri_month	filters			'<filters count="1"><filter fld="1" type="thisMonth" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="thisMonth" val="46357" maxVal="46388"/></filterColumn></autoFilter></filter></filters>'
+ri_december	cell	A3	s	'Row Labels'
+ri_december	cell	B3	s	'Sum of Qty'
+ri_december	cell	A4	s	'East'
+ri_december	cell	B4	n	29.0
+ri_december	cell	A5	n	46006.0
+ri_december	cell	B5	n	1.0
+ri_december	cell	A6	n	46364.0
+ri_december	cell	B6	n	4.0
+ri_december	cell	A7	n	46365.416666666664
+ri_december	cell	B7	n	8.0
+ri_december	cell	A8	n	46365.625
+ri_december	cell	B8	n	16.0
+ri_december	cell	A9	s	'North'
+ri_december	cell	B9	n	800.0
+ri_december	cell	A10	n	46006.0
+ri_december	cell	B10	n	32.0
+ri_december	cell	A11	n	46365.416666666664
+ri_december	cell	B11	n	256.0
+ri_december	cell	A12	n	46365.625
+ri_december	cell	B12	n	512.0
+ri_december	cell	A13	s	'West'
+ri_december	cell	B13	n	29696.0
+ri_december	cell	A14	n	46006.0
+ri_december	cell	B14	n	1024.0
+ri_december	cell	A15	n	46364.0
+ri_december	cell	B15	n	4096.0
+ri_december	cell	A16	n	46365.416666666664
+ri_december	cell	B16	n	8192.0
+ri_december	cell	A17	n	46365.625
+ri_december	cell	B17	n	16384.0
+ri_december	cell	A18	s	'EW'
+ri_december	cell	B18	n	29725.0
+ri_december	cell	A19	n	46006.0
+ri_december	cell	B19	n	1025.0
+ri_december	cell	A20	n	46364.0
+ri_december	cell	B20	n	4100.0
+ri_december	cell	A21	n	46365.416666666664
+ri_december	cell	B21	n	8200.0
+ri_december	cell	A22	n	46365.625
+ri_december	cell	B22	n	16400.0
+ri_december	cell	A23	s	'Grand Total'
+ri_december	cell	B23	n	60250.0
+ri_december	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+ri_december	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+ri_december	field	Qty	{}	[]
+ri_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+ri_december	rowItems	0	{}	[0]
+ri_december	rowItems	1	{"r":"1"}	[0]
+ri_december	rowItems	2	{"r":"1"}	[2]
+ri_december	rowItems	3	{"r":"1"}	[3]
+ri_december	rowItems	4	{"r":"1"}	[4]
+ri_december	rowItems	5	{}	[1]
+ri_december	rowItems	6	{"r":"1"}	[0]
+ri_december	rowItems	7	{"r":"1"}	[3]
+ri_december	rowItems	8	{"r":"1"}	[4]
+ri_december	rowItems	9	{}	[2]
+ri_december	rowItems	10	{"r":"1"}	[0]
+ri_december	rowItems	11	{"r":"1"}	[2]
+ri_december	rowItems	12	{"r":"1"}	[3]
+ri_december	rowItems	13	{"r":"1"}	[4]
+ri_december	rowItems	14	{}	[3]
+ri_december	rowItems	15	{"r":"1"}	[0]
+ri_december	rowItems	16	{"r":"1"}	[2]
+ri_december	rowItems	17	{"r":"1"}	[3]
+ri_december	rowItems	18	{"r":"1"}	[4]
+ri_december	rowItems	19	{"t":"grand"}	[0]
+ri_december	colItems	0	{}	[]
+ri_december	formula			'Region[East]+Region[West]'
+ri_december	filters			'<filters count="1"><filter fld="1" type="M12" evalOrder="-1" id="1"><autoFilter ref="A1"><filterColumn colId="0"><dynamicFilter type="M12"/></filterColumn></autoFilter></filter></filters>'
+d_eq_on	cell	A3	s	'Row Labels'
+d_eq_on	cell	B3	s	'Sum of Qty'
+d_eq_on	cell	A4	n	46006.0
+d_eq_on	cell	B4	n	1057.0
+d_eq_on	cell	A5	n	46346.0
+d_eq_on	cell	B5	n	2114.0
+d_eq_on	cell	A6	n	46364.0
+d_eq_on	cell	B6	n	4100.0
+d_eq_on	cell	A7	n	46365.416666666664
+d_eq_on	cell	B7	n	8456.0
+d_eq_on	cell	A8	n	46365.625
+d_eq_on	cell	B8	n	16912.0
+d_eq_on	cell	A9	s	'T'
+d_eq_on	cell	B9	n	9513.0
+d_eq_on	cell	A10	s	'Grand Total'
+d_eq_on	cell	B10	n	42152.0
+d_eq_on	field	Region	{}	[]
+d_eq_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_eq_on	field	Qty	{}	[]
+d_eq_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_eq_on	rowItems	0	{}	[0]
+d_eq_on	rowItems	1	{}	[1]
+d_eq_on	rowItems	2	{}	[2]
+d_eq_on	rowItems	3	{}	[3]
+d_eq_on	rowItems	4	{}	[4]
+d_eq_on	rowItems	5	{}	[5]
+d_eq_on	rowItems	6	{"t":"grand"}	[0]
+d_eq_on	colItems	0	{}	[]
+d_eq_on	formula			'When[1]+When[4]'
+d_eq_on	filters			''
+d_ne_on	cell	A3	s	'Row Labels'
+d_ne_on	cell	B3	s	'Sum of Qty'
+d_ne_on	cell	A4	n	46006.0
+d_ne_on	cell	B4	n	1057.0
+d_ne_on	cell	A5	n	46346.0
+d_ne_on	cell	B5	n	2114.0
+d_ne_on	cell	A6	n	46364.0
+d_ne_on	cell	B6	n	4100.0
+d_ne_on	cell	A7	n	46365.416666666664
+d_ne_on	cell	B7	n	8456.0
+d_ne_on	cell	A8	n	46365.625
+d_ne_on	cell	B8	n	16912.0
+d_ne_on	cell	A9	s	'T'
+d_ne_on	cell	B9	n	9513.0
+d_ne_on	cell	A10	s	'Grand Total'
+d_ne_on	cell	B10	n	42152.0
+d_ne_on	field	Region	{}	[]
+d_ne_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_ne_on	field	Qty	{}	[]
+d_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_ne_on	rowItems	0	{}	[0]
+d_ne_on	rowItems	1	{}	[1]
+d_ne_on	rowItems	2	{}	[2]
+d_ne_on	rowItems	3	{}	[3]
+d_ne_on	rowItems	4	{}	[4]
+d_ne_on	rowItems	5	{}	[5]
+d_ne_on	rowItems	6	{"t":"grand"}	[0]
+d_ne_on	colItems	0	{}	[]
+d_ne_on	formula			'When[1]+When[4]'
+d_ne_on	filters			''
+d_before	cell	A3	s	'Row Labels'
+d_before	cell	B3	s	'Sum of Qty'
+d_before	cell	A4	n	46006.0
+d_before	cell	B4	n	1057.0
+d_before	cell	A5	n	46346.0
+d_before	cell	B5	n	2114.0
+d_before	cell	A6	n	46364.0
+d_before	cell	B6	n	4100.0
+d_before	cell	A7	n	46365.416666666664
+d_before	cell	B7	n	8456.0
+d_before	cell	A8	n	46365.625
+d_before	cell	B8	n	16912.0
+d_before	cell	A9	s	'T'
+d_before	cell	B9	n	9513.0
+d_before	cell	A10	s	'Grand Total'
+d_before	cell	B10	n	42152.0
+d_before	field	Region	{}	[]
+d_before	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_before	field	Qty	{}	[]
+d_before	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_before	rowItems	0	{}	[0]
+d_before	rowItems	1	{}	[1]
+d_before	rowItems	2	{}	[2]
+d_before	rowItems	3	{}	[3]
+d_before	rowItems	4	{}	[4]
+d_before	rowItems	5	{}	[5]
+d_before	rowItems	6	{"t":"grand"}	[0]
+d_before	colItems	0	{}	[]
+d_before	formula			'When[1]+When[4]'
+d_before	filters			''
+d_between	cell	A3	s	'Row Labels'
+d_between	cell	B3	s	'Sum of Qty'
+d_between	cell	A4	n	46006.0
+d_between	cell	B4	n	1057.0
+d_between	cell	A5	n	46346.0
+d_between	cell	B5	n	2114.0
+d_between	cell	A6	n	46364.0
+d_between	cell	B6	n	4100.0
+d_between	cell	A7	n	46365.416666666664
+d_between	cell	B7	n	8456.0
+d_between	cell	A8	n	46365.625
+d_between	cell	B8	n	16912.0
+d_between	cell	A9	s	'T'
+d_between	cell	B9	n	9513.0
+d_between	cell	A10	s	'Grand Total'
+d_between	cell	B10	n	42152.0
+d_between	field	Region	{}	[]
+d_between	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_between	field	Qty	{}	[]
+d_between	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_between	rowItems	0	{}	[0]
+d_between	rowItems	1	{}	[1]
+d_between	rowItems	2	{}	[2]
+d_between	rowItems	3	{}	[3]
+d_between	rowItems	4	{}	[4]
+d_between	rowItems	5	{}	[5]
+d_between	rowItems	6	{"t":"grand"}	[0]
+d_between	colItems	0	{}	[]
+d_between	formula			'When[1]+When[4]'
+d_between	filters			''
+d_between_on	cell	A3	s	'Row Labels'
+d_between_on	cell	B3	s	'Sum of Qty'
+d_between_on	cell	A4	n	46006.0
+d_between_on	cell	B4	n	1057.0
+d_between_on	cell	A5	n	46346.0
+d_between_on	cell	B5	n	2114.0
+d_between_on	cell	A6	n	46364.0
+d_between_on	cell	B6	n	4100.0
+d_between_on	cell	A7	n	46365.416666666664
+d_between_on	cell	B7	n	8456.0
+d_between_on	cell	A8	n	46365.625
+d_between_on	cell	B8	n	16912.0
+d_between_on	cell	A9	s	'T'
+d_between_on	cell	B9	n	9513.0
+d_between_on	cell	A10	s	'Grand Total'
+d_between_on	cell	B10	n	42152.0
+d_between_on	field	Region	{}	[]
+d_between_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_between_on	field	Qty	{}	[]
+d_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_between_on	rowItems	0	{}	[0]
+d_between_on	rowItems	1	{}	[1]
+d_between_on	rowItems	2	{}	[2]
+d_between_on	rowItems	3	{}	[3]
+d_between_on	rowItems	4	{}	[4]
+d_between_on	rowItems	5	{}	[5]
+d_between_on	rowItems	6	{"t":"grand"}	[0]
+d_between_on	colItems	0	{}	[]
+d_between_on	formula			'When[1]+When[4]'
+d_between_on	filters			''
+d_notbetween_on	cell	A3	s	'Row Labels'
+d_notbetween_on	cell	B3	s	'Sum of Qty'
+d_notbetween_on	cell	A4	n	46006.0
+d_notbetween_on	cell	B4	n	1057.0
+d_notbetween_on	cell	A5	n	46346.0
+d_notbetween_on	cell	B5	n	2114.0
+d_notbetween_on	cell	A6	n	46364.0
+d_notbetween_on	cell	B6	n	4100.0
+d_notbetween_on	cell	A7	n	46365.416666666664
+d_notbetween_on	cell	B7	n	8456.0
+d_notbetween_on	cell	A8	n	46365.625
+d_notbetween_on	cell	B8	n	16912.0
+d_notbetween_on	cell	A9	s	'T'
+d_notbetween_on	cell	B9	n	9513.0
+d_notbetween_on	cell	A10	s	'Grand Total'
+d_notbetween_on	cell	B10	n	42152.0
+d_notbetween_on	field	Region	{}	[]
+d_notbetween_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_notbetween_on	field	Qty	{}	[]
+d_notbetween_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_notbetween_on	rowItems	0	{}	[0]
+d_notbetween_on	rowItems	1	{}	[1]
+d_notbetween_on	rowItems	2	{}	[2]
+d_notbetween_on	rowItems	3	{}	[3]
+d_notbetween_on	rowItems	4	{}	[4]
+d_notbetween_on	rowItems	5	{}	[5]
+d_notbetween_on	rowItems	6	{"t":"grand"}	[0]
+d_notbetween_on	colItems	0	{}	[]
+d_notbetween_on	formula			'When[1]+When[4]'
+d_notbetween_on	filters			''
+d_month	cell	A3	s	'Row Labels'
+d_month	cell	B3	s	'Sum of Qty'
+d_month	cell	A4	n	46006.0
+d_month	cell	B4	n	1057.0
+d_month	cell	A5	n	46346.0
+d_month	cell	B5	n	2114.0
+d_month	cell	A6	n	46364.0
+d_month	cell	B6	n	4100.0
+d_month	cell	A7	n	46365.416666666664
+d_month	cell	B7	n	8456.0
+d_month	cell	A8	n	46365.625
+d_month	cell	B8	n	16912.0
+d_month	cell	A9	s	'T'
+d_month	cell	B9	n	9513.0
+d_month	cell	A10	s	'Grand Total'
+d_month	cell	B10	n	42152.0
+d_month	field	Region	{}	[]
+d_month	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_month	field	Qty	{}	[]
+d_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_month	rowItems	0	{}	[0]
+d_month	rowItems	1	{}	[1]
+d_month	rowItems	2	{}	[2]
+d_month	rowItems	3	{}	[3]
+d_month	rowItems	4	{}	[4]
+d_month	rowItems	5	{}	[5]
+d_month	rowItems	6	{"t":"grand"}	[0]
+d_month	colItems	0	{}	[]
+d_month	formula			'When[1]+When[4]'
+d_month	filters			''
+d_december	cell	A3	s	'Row Labels'
+d_december	cell	B3	s	'Sum of Qty'
+d_december	cell	A4	n	46006.0
+d_december	cell	B4	n	1057.0
+d_december	cell	A5	n	46346.0
+d_december	cell	B5	n	2114.0
+d_december	cell	A6	n	46364.0
+d_december	cell	B6	n	4100.0
+d_december	cell	A7	n	46365.416666666664
+d_december	cell	B7	n	8456.0
+d_december	cell	A8	n	46365.625
+d_december	cell	B8	n	16912.0
+d_december	cell	A9	s	'T'
+d_december	cell	B9	n	9513.0
+d_december	cell	A10	s	'Grand Total'
+d_december	cell	B10	n	42152.0
+d_december	field	Region	{}	[]
+d_december	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_december	field	Qty	{}	[]
+d_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_december	rowItems	0	{}	[0]
+d_december	rowItems	1	{}	[1]
+d_december	rowItems	2	{}	[2]
+d_december	rowItems	3	{}	[3]
+d_december	rowItems	4	{}	[4]
+d_december	rowItems	5	{}	[5]
+d_december	rowItems	6	{"t":"grand"}	[0]
+d_december	colItems	0	{}	[]
+d_december	formula			'When[1]+When[4]'
+d_december	filters			''
+dc_eq_on	cell	A3	s	'Sum of Qty'
+dc_eq_on	cell	B3	s	'Column Labels'
+dc_eq_on	cell	A4	s	'Row Labels'
+dc_eq_on	cell	B4	n	46006.0
+dc_eq_on	cell	C4	n	46346.0
+dc_eq_on	cell	D4	n	46364.0
+dc_eq_on	cell	E4	n	46365.416666666664
+dc_eq_on	cell	F4	n	46365.625
+dc_eq_on	cell	G4	s	'T'
+dc_eq_on	cell	H4	s	'Grand Total'
+dc_eq_on	cell	A5	s	'East'
+dc_eq_on	cell	B5	n	1.0
+dc_eq_on	cell	C5	n	2.0
+dc_eq_on	cell	D5	n	4.0
+dc_eq_on	cell	E5	n	8.0
+dc_eq_on	cell	F5	n	16.0
+dc_eq_on	cell	G5	n	9.0
+dc_eq_on	cell	H5	n	40.0
+dc_eq_on	cell	A6	s	'North'
+dc_eq_on	cell	B6	n	32.0
+dc_eq_on	cell	C6	n	64.0
+dc_eq_on	cell	E6	n	256.0
+dc_eq_on	cell	F6	n	512.0
+dc_eq_on	cell	G6	n	288.0
+dc_eq_on	cell	H6	n	1152.0
+dc_eq_on	cell	A7	s	'West'
+dc_eq_on	cell	B7	n	1024.0
+dc_eq_on	cell	C7	n	2048.0
+dc_eq_on	cell	D7	n	4096.0
+dc_eq_on	cell	E7	n	8192.0
+dc_eq_on	cell	F7	n	16384.0
+dc_eq_on	cell	G7	n	9216.0
+dc_eq_on	cell	H7	n	40960.0
+dc_eq_on	cell	A8	s	'Grand Total'
+dc_eq_on	cell	B8	n	1057.0
+dc_eq_on	cell	C8	n	2114.0
+dc_eq_on	cell	D8	n	4100.0
+dc_eq_on	cell	E8	n	8456.0
+dc_eq_on	cell	F8	n	16912.0
+dc_eq_on	cell	G8	n	9513.0
+dc_eq_on	cell	H8	n	42152.0
+dc_eq_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_eq_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_eq_on	field	Qty	{}	[]
+dc_eq_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_eq_on	rowItems	0	{}	[0]
+dc_eq_on	rowItems	1	{}	[1]
+dc_eq_on	rowItems	2	{}	[2]
+dc_eq_on	rowItems	3	{"t":"grand"}	[0]
+dc_eq_on	colItems	0	{}	[0]
+dc_eq_on	colItems	1	{}	[1]
+dc_eq_on	colItems	2	{}	[2]
+dc_eq_on	colItems	3	{}	[3]
+dc_eq_on	colItems	4	{}	[4]
+dc_eq_on	colItems	5	{}	[5]
+dc_eq_on	colItems	6	{"t":"grand"}	[0]
+dc_eq_on	formula			'When[1]+When[4]'
+dc_eq_on	filters			''
+dc_ne_on	cell	A3	s	'Sum of Qty'
+dc_ne_on	cell	B3	s	'Column Labels'
+dc_ne_on	cell	A4	s	'Row Labels'
+dc_ne_on	cell	B4	n	46006.0
+dc_ne_on	cell	C4	n	46346.0
+dc_ne_on	cell	D4	n	46364.0
+dc_ne_on	cell	E4	n	46365.416666666664
+dc_ne_on	cell	F4	n	46365.625
+dc_ne_on	cell	G4	s	'T'
+dc_ne_on	cell	H4	s	'Grand Total'
+dc_ne_on	cell	A5	s	'East'
+dc_ne_on	cell	B5	n	1.0
+dc_ne_on	cell	C5	n	2.0
+dc_ne_on	cell	D5	n	4.0
+dc_ne_on	cell	E5	n	8.0
+dc_ne_on	cell	F5	n	16.0
+dc_ne_on	cell	G5	n	9.0
+dc_ne_on	cell	H5	n	40.0
+dc_ne_on	cell	A6	s	'North'
+dc_ne_on	cell	B6	n	32.0
+dc_ne_on	cell	C6	n	64.0
+dc_ne_on	cell	E6	n	256.0
+dc_ne_on	cell	F6	n	512.0
+dc_ne_on	cell	G6	n	288.0
+dc_ne_on	cell	H6	n	1152.0
+dc_ne_on	cell	A7	s	'West'
+dc_ne_on	cell	B7	n	1024.0
+dc_ne_on	cell	C7	n	2048.0
+dc_ne_on	cell	D7	n	4096.0
+dc_ne_on	cell	E7	n	8192.0
+dc_ne_on	cell	F7	n	16384.0
+dc_ne_on	cell	G7	n	9216.0
+dc_ne_on	cell	H7	n	40960.0
+dc_ne_on	cell	A8	s	'Grand Total'
+dc_ne_on	cell	B8	n	1057.0
+dc_ne_on	cell	C8	n	2114.0
+dc_ne_on	cell	D8	n	4100.0
+dc_ne_on	cell	E8	n	8456.0
+dc_ne_on	cell	F8	n	16912.0
+dc_ne_on	cell	G8	n	9513.0
+dc_ne_on	cell	H8	n	42152.0
+dc_ne_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_ne_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_ne_on	field	Qty	{}	[]
+dc_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_ne_on	rowItems	0	{}	[0]
+dc_ne_on	rowItems	1	{}	[1]
+dc_ne_on	rowItems	2	{}	[2]
+dc_ne_on	rowItems	3	{"t":"grand"}	[0]
+dc_ne_on	colItems	0	{}	[0]
+dc_ne_on	colItems	1	{}	[1]
+dc_ne_on	colItems	2	{}	[2]
+dc_ne_on	colItems	3	{}	[3]
+dc_ne_on	colItems	4	{}	[4]
+dc_ne_on	colItems	5	{}	[5]
+dc_ne_on	colItems	6	{"t":"grand"}	[0]
+dc_ne_on	formula			'When[1]+When[4]'
+dc_ne_on	filters			''
+dc_before	cell	A3	s	'Sum of Qty'
+dc_before	cell	B3	s	'Column Labels'
+dc_before	cell	A4	s	'Row Labels'
+dc_before	cell	B4	n	46006.0
+dc_before	cell	C4	n	46346.0
+dc_before	cell	D4	n	46364.0
+dc_before	cell	E4	n	46365.416666666664
+dc_before	cell	F4	n	46365.625
+dc_before	cell	G4	s	'T'
+dc_before	cell	H4	s	'Grand Total'
+dc_before	cell	A5	s	'East'
+dc_before	cell	B5	n	1.0
+dc_before	cell	C5	n	2.0
+dc_before	cell	D5	n	4.0
+dc_before	cell	E5	n	8.0
+dc_before	cell	F5	n	16.0
+dc_before	cell	G5	n	9.0
+dc_before	cell	H5	n	40.0
+dc_before	cell	A6	s	'North'
+dc_before	cell	B6	n	32.0
+dc_before	cell	C6	n	64.0
+dc_before	cell	E6	n	256.0
+dc_before	cell	F6	n	512.0
+dc_before	cell	G6	n	288.0
+dc_before	cell	H6	n	1152.0
+dc_before	cell	A7	s	'West'
+dc_before	cell	B7	n	1024.0
+dc_before	cell	C7	n	2048.0
+dc_before	cell	D7	n	4096.0
+dc_before	cell	E7	n	8192.0
+dc_before	cell	F7	n	16384.0
+dc_before	cell	G7	n	9216.0
+dc_before	cell	H7	n	40960.0
+dc_before	cell	A8	s	'Grand Total'
+dc_before	cell	B8	n	1057.0
+dc_before	cell	C8	n	2114.0
+dc_before	cell	D8	n	4100.0
+dc_before	cell	E8	n	8456.0
+dc_before	cell	F8	n	16912.0
+dc_before	cell	G8	n	9513.0
+dc_before	cell	H8	n	42152.0
+dc_before	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_before	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_before	field	Qty	{}	[]
+dc_before	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_before	rowItems	0	{}	[0]
+dc_before	rowItems	1	{}	[1]
+dc_before	rowItems	2	{}	[2]
+dc_before	rowItems	3	{"t":"grand"}	[0]
+dc_before	colItems	0	{}	[0]
+dc_before	colItems	1	{}	[1]
+dc_before	colItems	2	{}	[2]
+dc_before	colItems	3	{}	[3]
+dc_before	colItems	4	{}	[4]
+dc_before	colItems	5	{}	[5]
+dc_before	colItems	6	{"t":"grand"}	[0]
+dc_before	formula			'When[1]+When[4]'
+dc_before	filters			''
+dc_between	cell	A3	s	'Sum of Qty'
+dc_between	cell	B3	s	'Column Labels'
+dc_between	cell	A4	s	'Row Labels'
+dc_between	cell	B4	n	46006.0
+dc_between	cell	C4	n	46346.0
+dc_between	cell	D4	n	46364.0
+dc_between	cell	E4	n	46365.416666666664
+dc_between	cell	F4	n	46365.625
+dc_between	cell	G4	s	'T'
+dc_between	cell	H4	s	'Grand Total'
+dc_between	cell	A5	s	'East'
+dc_between	cell	B5	n	1.0
+dc_between	cell	C5	n	2.0
+dc_between	cell	D5	n	4.0
+dc_between	cell	E5	n	8.0
+dc_between	cell	F5	n	16.0
+dc_between	cell	G5	n	9.0
+dc_between	cell	H5	n	40.0
+dc_between	cell	A6	s	'North'
+dc_between	cell	B6	n	32.0
+dc_between	cell	C6	n	64.0
+dc_between	cell	E6	n	256.0
+dc_between	cell	F6	n	512.0
+dc_between	cell	G6	n	288.0
+dc_between	cell	H6	n	1152.0
+dc_between	cell	A7	s	'West'
+dc_between	cell	B7	n	1024.0
+dc_between	cell	C7	n	2048.0
+dc_between	cell	D7	n	4096.0
+dc_between	cell	E7	n	8192.0
+dc_between	cell	F7	n	16384.0
+dc_between	cell	G7	n	9216.0
+dc_between	cell	H7	n	40960.0
+dc_between	cell	A8	s	'Grand Total'
+dc_between	cell	B8	n	1057.0
+dc_between	cell	C8	n	2114.0
+dc_between	cell	D8	n	4100.0
+dc_between	cell	E8	n	8456.0
+dc_between	cell	F8	n	16912.0
+dc_between	cell	G8	n	9513.0
+dc_between	cell	H8	n	42152.0
+dc_between	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_between	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_between	field	Qty	{}	[]
+dc_between	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_between	rowItems	0	{}	[0]
+dc_between	rowItems	1	{}	[1]
+dc_between	rowItems	2	{}	[2]
+dc_between	rowItems	3	{"t":"grand"}	[0]
+dc_between	colItems	0	{}	[0]
+dc_between	colItems	1	{}	[1]
+dc_between	colItems	2	{}	[2]
+dc_between	colItems	3	{}	[3]
+dc_between	colItems	4	{}	[4]
+dc_between	colItems	5	{}	[5]
+dc_between	colItems	6	{"t":"grand"}	[0]
+dc_between	formula			'When[1]+When[4]'
+dc_between	filters			''
+dc_between_on	cell	A3	s	'Sum of Qty'
+dc_between_on	cell	B3	s	'Column Labels'
+dc_between_on	cell	A4	s	'Row Labels'
+dc_between_on	cell	B4	n	46006.0
+dc_between_on	cell	C4	n	46346.0
+dc_between_on	cell	D4	n	46364.0
+dc_between_on	cell	E4	n	46365.416666666664
+dc_between_on	cell	F4	n	46365.625
+dc_between_on	cell	G4	s	'T'
+dc_between_on	cell	H4	s	'Grand Total'
+dc_between_on	cell	A5	s	'East'
+dc_between_on	cell	B5	n	1.0
+dc_between_on	cell	C5	n	2.0
+dc_between_on	cell	D5	n	4.0
+dc_between_on	cell	E5	n	8.0
+dc_between_on	cell	F5	n	16.0
+dc_between_on	cell	G5	n	9.0
+dc_between_on	cell	H5	n	40.0
+dc_between_on	cell	A6	s	'North'
+dc_between_on	cell	B6	n	32.0
+dc_between_on	cell	C6	n	64.0
+dc_between_on	cell	E6	n	256.0
+dc_between_on	cell	F6	n	512.0
+dc_between_on	cell	G6	n	288.0
+dc_between_on	cell	H6	n	1152.0
+dc_between_on	cell	A7	s	'West'
+dc_between_on	cell	B7	n	1024.0
+dc_between_on	cell	C7	n	2048.0
+dc_between_on	cell	D7	n	4096.0
+dc_between_on	cell	E7	n	8192.0
+dc_between_on	cell	F7	n	16384.0
+dc_between_on	cell	G7	n	9216.0
+dc_between_on	cell	H7	n	40960.0
+dc_between_on	cell	A8	s	'Grand Total'
+dc_between_on	cell	B8	n	1057.0
+dc_between_on	cell	C8	n	2114.0
+dc_between_on	cell	D8	n	4100.0
+dc_between_on	cell	E8	n	8456.0
+dc_between_on	cell	F8	n	16912.0
+dc_between_on	cell	G8	n	9513.0
+dc_between_on	cell	H8	n	42152.0
+dc_between_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_between_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_between_on	field	Qty	{}	[]
+dc_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_between_on	rowItems	0	{}	[0]
+dc_between_on	rowItems	1	{}	[1]
+dc_between_on	rowItems	2	{}	[2]
+dc_between_on	rowItems	3	{"t":"grand"}	[0]
+dc_between_on	colItems	0	{}	[0]
+dc_between_on	colItems	1	{}	[1]
+dc_between_on	colItems	2	{}	[2]
+dc_between_on	colItems	3	{}	[3]
+dc_between_on	colItems	4	{}	[4]
+dc_between_on	colItems	5	{}	[5]
+dc_between_on	colItems	6	{"t":"grand"}	[0]
+dc_between_on	formula			'When[1]+When[4]'
+dc_between_on	filters			''
+dc_notbetween_on	cell	A3	s	'Sum of Qty'
+dc_notbetween_on	cell	B3	s	'Column Labels'
+dc_notbetween_on	cell	A4	s	'Row Labels'
+dc_notbetween_on	cell	B4	n	46006.0
+dc_notbetween_on	cell	C4	n	46346.0
+dc_notbetween_on	cell	D4	n	46364.0
+dc_notbetween_on	cell	E4	n	46365.416666666664
+dc_notbetween_on	cell	F4	n	46365.625
+dc_notbetween_on	cell	G4	s	'T'
+dc_notbetween_on	cell	H4	s	'Grand Total'
+dc_notbetween_on	cell	A5	s	'East'
+dc_notbetween_on	cell	B5	n	1.0
+dc_notbetween_on	cell	C5	n	2.0
+dc_notbetween_on	cell	D5	n	4.0
+dc_notbetween_on	cell	E5	n	8.0
+dc_notbetween_on	cell	F5	n	16.0
+dc_notbetween_on	cell	G5	n	9.0
+dc_notbetween_on	cell	H5	n	40.0
+dc_notbetween_on	cell	A6	s	'North'
+dc_notbetween_on	cell	B6	n	32.0
+dc_notbetween_on	cell	C6	n	64.0
+dc_notbetween_on	cell	E6	n	256.0
+dc_notbetween_on	cell	F6	n	512.0
+dc_notbetween_on	cell	G6	n	288.0
+dc_notbetween_on	cell	H6	n	1152.0
+dc_notbetween_on	cell	A7	s	'West'
+dc_notbetween_on	cell	B7	n	1024.0
+dc_notbetween_on	cell	C7	n	2048.0
+dc_notbetween_on	cell	D7	n	4096.0
+dc_notbetween_on	cell	E7	n	8192.0
+dc_notbetween_on	cell	F7	n	16384.0
+dc_notbetween_on	cell	G7	n	9216.0
+dc_notbetween_on	cell	H7	n	40960.0
+dc_notbetween_on	cell	A8	s	'Grand Total'
+dc_notbetween_on	cell	B8	n	1057.0
+dc_notbetween_on	cell	C8	n	2114.0
+dc_notbetween_on	cell	D8	n	4100.0
+dc_notbetween_on	cell	E8	n	8456.0
+dc_notbetween_on	cell	F8	n	16912.0
+dc_notbetween_on	cell	G8	n	9513.0
+dc_notbetween_on	cell	H8	n	42152.0
+dc_notbetween_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_notbetween_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_notbetween_on	field	Qty	{}	[]
+dc_notbetween_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_notbetween_on	rowItems	0	{}	[0]
+dc_notbetween_on	rowItems	1	{}	[1]
+dc_notbetween_on	rowItems	2	{}	[2]
+dc_notbetween_on	rowItems	3	{"t":"grand"}	[0]
+dc_notbetween_on	colItems	0	{}	[0]
+dc_notbetween_on	colItems	1	{}	[1]
+dc_notbetween_on	colItems	2	{}	[2]
+dc_notbetween_on	colItems	3	{}	[3]
+dc_notbetween_on	colItems	4	{}	[4]
+dc_notbetween_on	colItems	5	{}	[5]
+dc_notbetween_on	colItems	6	{"t":"grand"}	[0]
+dc_notbetween_on	formula			'When[1]+When[4]'
+dc_notbetween_on	filters			''
+dc_month	cell	A3	s	'Sum of Qty'
+dc_month	cell	B3	s	'Column Labels'
+dc_month	cell	A4	s	'Row Labels'
+dc_month	cell	B4	n	46006.0
+dc_month	cell	C4	n	46346.0
+dc_month	cell	D4	n	46364.0
+dc_month	cell	E4	n	46365.416666666664
+dc_month	cell	F4	n	46365.625
+dc_month	cell	G4	s	'T'
+dc_month	cell	H4	s	'Grand Total'
+dc_month	cell	A5	s	'East'
+dc_month	cell	B5	n	1.0
+dc_month	cell	C5	n	2.0
+dc_month	cell	D5	n	4.0
+dc_month	cell	E5	n	8.0
+dc_month	cell	F5	n	16.0
+dc_month	cell	G5	n	9.0
+dc_month	cell	H5	n	40.0
+dc_month	cell	A6	s	'North'
+dc_month	cell	B6	n	32.0
+dc_month	cell	C6	n	64.0
+dc_month	cell	E6	n	256.0
+dc_month	cell	F6	n	512.0
+dc_month	cell	G6	n	288.0
+dc_month	cell	H6	n	1152.0
+dc_month	cell	A7	s	'West'
+dc_month	cell	B7	n	1024.0
+dc_month	cell	C7	n	2048.0
+dc_month	cell	D7	n	4096.0
+dc_month	cell	E7	n	8192.0
+dc_month	cell	F7	n	16384.0
+dc_month	cell	G7	n	9216.0
+dc_month	cell	H7	n	40960.0
+dc_month	cell	A8	s	'Grand Total'
+dc_month	cell	B8	n	1057.0
+dc_month	cell	C8	n	2114.0
+dc_month	cell	D8	n	4100.0
+dc_month	cell	E8	n	8456.0
+dc_month	cell	F8	n	16912.0
+dc_month	cell	G8	n	9513.0
+dc_month	cell	H8	n	42152.0
+dc_month	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_month	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_month	field	Qty	{}	[]
+dc_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_month	rowItems	0	{}	[0]
+dc_month	rowItems	1	{}	[1]
+dc_month	rowItems	2	{}	[2]
+dc_month	rowItems	3	{"t":"grand"}	[0]
+dc_month	colItems	0	{}	[0]
+dc_month	colItems	1	{}	[1]
+dc_month	colItems	2	{}	[2]
+dc_month	colItems	3	{}	[3]
+dc_month	colItems	4	{}	[4]
+dc_month	colItems	5	{}	[5]
+dc_month	colItems	6	{"t":"grand"}	[0]
+dc_month	formula			'When[1]+When[4]'
+dc_month	filters			''
+dc_december	cell	A3	s	'Sum of Qty'
+dc_december	cell	B3	s	'Column Labels'
+dc_december	cell	A4	s	'Row Labels'
+dc_december	cell	B4	n	46006.0
+dc_december	cell	C4	n	46346.0
+dc_december	cell	D4	n	46364.0
+dc_december	cell	E4	n	46365.416666666664
+dc_december	cell	F4	n	46365.625
+dc_december	cell	G4	s	'T'
+dc_december	cell	H4	s	'Grand Total'
+dc_december	cell	A5	s	'East'
+dc_december	cell	B5	n	1.0
+dc_december	cell	C5	n	2.0
+dc_december	cell	D5	n	4.0
+dc_december	cell	E5	n	8.0
+dc_december	cell	F5	n	16.0
+dc_december	cell	G5	n	9.0
+dc_december	cell	H5	n	40.0
+dc_december	cell	A6	s	'North'
+dc_december	cell	B6	n	32.0
+dc_december	cell	C6	n	64.0
+dc_december	cell	E6	n	256.0
+dc_december	cell	F6	n	512.0
+dc_december	cell	G6	n	288.0
+dc_december	cell	H6	n	1152.0
+dc_december	cell	A7	s	'West'
+dc_december	cell	B7	n	1024.0
+dc_december	cell	C7	n	2048.0
+dc_december	cell	D7	n	4096.0
+dc_december	cell	E7	n	8192.0
+dc_december	cell	F7	n	16384.0
+dc_december	cell	G7	n	9216.0
+dc_december	cell	H7	n	40960.0
+dc_december	cell	A8	s	'Grand Total'
+dc_december	cell	B8	n	1057.0
+dc_december	cell	C8	n	2114.0
+dc_december	cell	D8	n	4100.0
+dc_december	cell	E8	n	8456.0
+dc_december	cell	F8	n	16912.0
+dc_december	cell	G8	n	9513.0
+dc_december	cell	H8	n	42152.0
+dc_december	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_december	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_december	field	Qty	{}	[]
+dc_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_december	rowItems	0	{}	[0]
+dc_december	rowItems	1	{}	[1]
+dc_december	rowItems	2	{}	[2]
+dc_december	rowItems	3	{"t":"grand"}	[0]
+dc_december	colItems	0	{}	[0]
+dc_december	colItems	1	{}	[1]
+dc_december	colItems	2	{}	[2]
+dc_december	colItems	3	{}	[3]
+dc_december	colItems	4	{}	[4]
+dc_december	colItems	5	{}	[5]
+dc_december	colItems	6	{"t":"grand"}	[0]
+dc_december	formula			'When[1]+When[4]'
+dc_december	filters			''
+di_ne_on	cell	A3	s	'Row Labels'
+di_ne_on	cell	B3	s	'Sum of Qty'
+di_ne_on	cell	A4	s	'East'
+di_ne_on	cell	B4	n	40.0
+di_ne_on	cell	A5	n	46006.0
+di_ne_on	cell	B5	n	1.0
+di_ne_on	cell	A6	n	46346.0
+di_ne_on	cell	B6	n	2.0
+di_ne_on	cell	A7	n	46364.0
+di_ne_on	cell	B7	n	4.0
+di_ne_on	cell	A8	n	46365.416666666664
+di_ne_on	cell	B8	n	8.0
+di_ne_on	cell	A9	n	46365.625
+di_ne_on	cell	B9	n	16.0
+di_ne_on	cell	A10	s	'T'
+di_ne_on	cell	B10	n	9.0
+di_ne_on	cell	A11	s	'North'
+di_ne_on	cell	B11	n	1152.0
+di_ne_on	cell	A12	n	46006.0
+di_ne_on	cell	B12	n	32.0
+di_ne_on	cell	A13	n	46346.0
+di_ne_on	cell	B13	n	64.0
+di_ne_on	cell	A14	n	46365.416666666664
+di_ne_on	cell	B14	n	256.0
+di_ne_on	cell	A15	n	46365.625
+di_ne_on	cell	B15	n	512.0
+di_ne_on	cell	A16	s	'T'
+di_ne_on	cell	B16	n	288.0
+di_ne_on	cell	A17	s	'West'
+di_ne_on	cell	B17	n	40960.0
+di_ne_on	cell	A18	n	46006.0
+di_ne_on	cell	B18	n	1024.0
+di_ne_on	cell	A19	n	46346.0
+di_ne_on	cell	B19	n	2048.0
+di_ne_on	cell	A20	n	46364.0
+di_ne_on	cell	B20	n	4096.0
+di_ne_on	cell	A21	n	46365.416666666664
+di_ne_on	cell	B21	n	8192.0
+di_ne_on	cell	A22	n	46365.625
+di_ne_on	cell	B22	n	16384.0
+di_ne_on	cell	A23	s	'T'
+di_ne_on	cell	B23	n	9216.0
+di_ne_on	cell	A24	s	'Grand Total'
+di_ne_on	cell	B24	n	42152.0
+di_ne_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+di_ne_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+di_ne_on	field	Qty	{}	[]
+di_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+di_ne_on	rowItems	0	{}	[0]
+di_ne_on	rowItems	1	{"r":"1"}	[0]
+di_ne_on	rowItems	2	{"r":"1"}	[1]
+di_ne_on	rowItems	3	{"r":"1"}	[2]
+di_ne_on	rowItems	4	{"r":"1"}	[3]
+di_ne_on	rowItems	5	{"r":"1"}	[4]
+di_ne_on	rowItems	6	{"r":"1"}	[5]
+di_ne_on	rowItems	7	{}	[1]
+di_ne_on	rowItems	8	{"r":"1"}	[0]
+di_ne_on	rowItems	9	{"r":"1"}	[1]
+di_ne_on	rowItems	10	{"r":"1"}	[3]
+di_ne_on	rowItems	11	{"r":"1"}	[4]
+di_ne_on	rowItems	12	{"r":"1"}	[5]
+di_ne_on	rowItems	13	{}	[2]
+di_ne_on	rowItems	14	{"r":"1"}	[0]
+di_ne_on	rowItems	15	{"r":"1"}	[1]
+di_ne_on	rowItems	16	{"r":"1"}	[2]
+di_ne_on	rowItems	17	{"r":"1"}	[3]
+di_ne_on	rowItems	18	{"r":"1"}	[4]
+di_ne_on	rowItems	19	{"r":"1"}	[5]
+di_ne_on	rowItems	20	{"t":"grand"}	[0]
+di_ne_on	colItems	0	{}	[]
+di_ne_on	formula			'When[1]+When[4]'
+di_ne_on	filters			''
+di_between_on	cell	A3	s	'Row Labels'
+di_between_on	cell	B3	s	'Sum of Qty'
+di_between_on	cell	A4	s	'East'
+di_between_on	cell	B4	n	40.0
+di_between_on	cell	A5	n	46006.0
+di_between_on	cell	B5	n	1.0
+di_between_on	cell	A6	n	46346.0
+di_between_on	cell	B6	n	2.0
+di_between_on	cell	A7	n	46364.0
+di_between_on	cell	B7	n	4.0
+di_between_on	cell	A8	n	46365.416666666664
+di_between_on	cell	B8	n	8.0
+di_between_on	cell	A9	n	46365.625
+di_between_on	cell	B9	n	16.0
+di_between_on	cell	A10	s	'T'
+di_between_on	cell	B10	n	9.0
+di_between_on	cell	A11	s	'North'
+di_between_on	cell	B11	n	1152.0
+di_between_on	cell	A12	n	46006.0
+di_between_on	cell	B12	n	32.0
+di_between_on	cell	A13	n	46346.0
+di_between_on	cell	B13	n	64.0
+di_between_on	cell	A14	n	46365.416666666664
+di_between_on	cell	B14	n	256.0
+di_between_on	cell	A15	n	46365.625
+di_between_on	cell	B15	n	512.0
+di_between_on	cell	A16	s	'T'
+di_between_on	cell	B16	n	288.0
+di_between_on	cell	A17	s	'West'
+di_between_on	cell	B17	n	40960.0
+di_between_on	cell	A18	n	46006.0
+di_between_on	cell	B18	n	1024.0
+di_between_on	cell	A19	n	46346.0
+di_between_on	cell	B19	n	2048.0
+di_between_on	cell	A20	n	46364.0
+di_between_on	cell	B20	n	4096.0
+di_between_on	cell	A21	n	46365.416666666664
+di_between_on	cell	B21	n	8192.0
+di_between_on	cell	A22	n	46365.625
+di_between_on	cell	B22	n	16384.0
+di_between_on	cell	A23	s	'T'
+di_between_on	cell	B23	n	9216.0
+di_between_on	cell	A24	s	'Grand Total'
+di_between_on	cell	B24	n	42152.0
+di_between_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+di_between_on	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+di_between_on	field	Qty	{}	[]
+di_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+di_between_on	rowItems	0	{}	[0]
+di_between_on	rowItems	1	{"r":"1"}	[0]
+di_between_on	rowItems	2	{"r":"1"}	[1]
+di_between_on	rowItems	3	{"r":"1"}	[2]
+di_between_on	rowItems	4	{"r":"1"}	[3]
+di_between_on	rowItems	5	{"r":"1"}	[4]
+di_between_on	rowItems	6	{"r":"1"}	[5]
+di_between_on	rowItems	7	{}	[1]
+di_between_on	rowItems	8	{"r":"1"}	[0]
+di_between_on	rowItems	9	{"r":"1"}	[1]
+di_between_on	rowItems	10	{"r":"1"}	[3]
+di_between_on	rowItems	11	{"r":"1"}	[4]
+di_between_on	rowItems	12	{"r":"1"}	[5]
+di_between_on	rowItems	13	{}	[2]
+di_between_on	rowItems	14	{"r":"1"}	[0]
+di_between_on	rowItems	15	{"r":"1"}	[1]
+di_between_on	rowItems	16	{"r":"1"}	[2]
+di_between_on	rowItems	17	{"r":"1"}	[3]
+di_between_on	rowItems	18	{"r":"1"}	[4]
+di_between_on	rowItems	19	{"r":"1"}	[5]
+di_between_on	rowItems	20	{"t":"grand"}	[0]
+di_between_on	colItems	0	{}	[]
+di_between_on	formula			'When[1]+When[4]'
+di_between_on	filters			''
+di_month	cell	A3	s	'Row Labels'
+di_month	cell	B3	s	'Sum of Qty'
+di_month	cell	A4	s	'East'
+di_month	cell	B4	n	40.0
+di_month	cell	A5	n	46006.0
+di_month	cell	B5	n	1.0
+di_month	cell	A6	n	46346.0
+di_month	cell	B6	n	2.0
+di_month	cell	A7	n	46364.0
+di_month	cell	B7	n	4.0
+di_month	cell	A8	n	46365.416666666664
+di_month	cell	B8	n	8.0
+di_month	cell	A9	n	46365.625
+di_month	cell	B9	n	16.0
+di_month	cell	A10	s	'T'
+di_month	cell	B10	n	9.0
+di_month	cell	A11	s	'North'
+di_month	cell	B11	n	1152.0
+di_month	cell	A12	n	46006.0
+di_month	cell	B12	n	32.0
+di_month	cell	A13	n	46346.0
+di_month	cell	B13	n	64.0
+di_month	cell	A14	n	46365.416666666664
+di_month	cell	B14	n	256.0
+di_month	cell	A15	n	46365.625
+di_month	cell	B15	n	512.0
+di_month	cell	A16	s	'T'
+di_month	cell	B16	n	288.0
+di_month	cell	A17	s	'West'
+di_month	cell	B17	n	40960.0
+di_month	cell	A18	n	46006.0
+di_month	cell	B18	n	1024.0
+di_month	cell	A19	n	46346.0
+di_month	cell	B19	n	2048.0
+di_month	cell	A20	n	46364.0
+di_month	cell	B20	n	4096.0
+di_month	cell	A21	n	46365.416666666664
+di_month	cell	B21	n	8192.0
+di_month	cell	A22	n	46365.625
+di_month	cell	B22	n	16384.0
+di_month	cell	A23	s	'T'
+di_month	cell	B23	n	9216.0
+di_month	cell	A24	s	'Grand Total'
+di_month	cell	B24	n	42152.0
+di_month	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+di_month	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+di_month	field	Qty	{}	[]
+di_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+di_month	rowItems	0	{}	[0]
+di_month	rowItems	1	{"r":"1"}	[0]
+di_month	rowItems	2	{"r":"1"}	[1]
+di_month	rowItems	3	{"r":"1"}	[2]
+di_month	rowItems	4	{"r":"1"}	[3]
+di_month	rowItems	5	{"r":"1"}	[4]
+di_month	rowItems	6	{"r":"1"}	[5]
+di_month	rowItems	7	{}	[1]
+di_month	rowItems	8	{"r":"1"}	[0]
+di_month	rowItems	9	{"r":"1"}	[1]
+di_month	rowItems	10	{"r":"1"}	[3]
+di_month	rowItems	11	{"r":"1"}	[4]
+di_month	rowItems	12	{"r":"1"}	[5]
+di_month	rowItems	13	{}	[2]
+di_month	rowItems	14	{"r":"1"}	[0]
+di_month	rowItems	15	{"r":"1"}	[1]
+di_month	rowItems	16	{"r":"1"}	[2]
+di_month	rowItems	17	{"r":"1"}	[3]
+di_month	rowItems	18	{"r":"1"}	[4]
+di_month	rowItems	19	{"r":"1"}	[5]
+di_month	rowItems	20	{"t":"grand"}	[0]
+di_month	colItems	0	{}	[]
+di_month	formula			'When[1]+When[4]'
+di_month	filters			''
+di_december	cell	A3	s	'Row Labels'
+di_december	cell	B3	s	'Sum of Qty'
+di_december	cell	A4	s	'East'
+di_december	cell	B4	n	40.0
+di_december	cell	A5	n	46006.0
+di_december	cell	B5	n	1.0
+di_december	cell	A6	n	46346.0
+di_december	cell	B6	n	2.0
+di_december	cell	A7	n	46364.0
+di_december	cell	B7	n	4.0
+di_december	cell	A8	n	46365.416666666664
+di_december	cell	B8	n	8.0
+di_december	cell	A9	n	46365.625
+di_december	cell	B9	n	16.0
+di_december	cell	A10	s	'T'
+di_december	cell	B10	n	9.0
+di_december	cell	A11	s	'North'
+di_december	cell	B11	n	1152.0
+di_december	cell	A12	n	46006.0
+di_december	cell	B12	n	32.0
+di_december	cell	A13	n	46346.0
+di_december	cell	B13	n	64.0
+di_december	cell	A14	n	46365.416666666664
+di_december	cell	B14	n	256.0
+di_december	cell	A15	n	46365.625
+di_december	cell	B15	n	512.0
+di_december	cell	A16	s	'T'
+di_december	cell	B16	n	288.0
+di_december	cell	A17	s	'West'
+di_december	cell	B17	n	40960.0
+di_december	cell	A18	n	46006.0
+di_december	cell	B18	n	1024.0
+di_december	cell	A19	n	46346.0
+di_december	cell	B19	n	2048.0
+di_december	cell	A20	n	46364.0
+di_december	cell	B20	n	4096.0
+di_december	cell	A21	n	46365.416666666664
+di_december	cell	B21	n	8192.0
+di_december	cell	A22	n	46365.625
+di_december	cell	B22	n	16384.0
+di_december	cell	A23	s	'T'
+di_december	cell	B23	n	9216.0
+di_december	cell	A24	s	'Grand Total'
+di_december	cell	B24	n	42152.0
+di_december	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+di_december	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+di_december	field	Qty	{}	[]
+di_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+di_december	rowItems	0	{}	[0]
+di_december	rowItems	1	{"r":"1"}	[0]
+di_december	rowItems	2	{"r":"1"}	[1]
+di_december	rowItems	3	{"r":"1"}	[2]
+di_december	rowItems	4	{"r":"1"}	[3]
+di_december	rowItems	5	{"r":"1"}	[4]
+di_december	rowItems	6	{"r":"1"}	[5]
+di_december	rowItems	7	{}	[1]
+di_december	rowItems	8	{"r":"1"}	[0]
+di_december	rowItems	9	{"r":"1"}	[1]
+di_december	rowItems	10	{"r":"1"}	[3]
+di_december	rowItems	11	{"r":"1"}	[4]
+di_december	rowItems	12	{"r":"1"}	[5]
+di_december	rowItems	13	{}	[2]
+di_december	rowItems	14	{"r":"1"}	[0]
+di_december	rowItems	15	{"r":"1"}	[1]
+di_december	rowItems	16	{"r":"1"}	[2]
+di_december	rowItems	17	{"r":"1"}	[3]
+di_december	rowItems	18	{"r":"1"}	[4]
+di_december	rowItems	19	{"r":"1"}	[5]
+di_december	rowItems	20	{"t":"grand"}	[0]
+di_december	colItems	0	{}	[]
+di_december	formula			'When[1]+When[4]'
+di_december	filters			''
+both_ne_on	cell	A3	s	'Sum of Qty'
+both_ne_on	cell	B3	s	'Column Labels'
+both_ne_on	cell	A4	s	'Row Labels'
+both_ne_on	cell	B4	n	46006.0
+both_ne_on	cell	C4	n	46346.0
+both_ne_on	cell	D4	n	46364.0
+both_ne_on	cell	E4	n	46365.416666666664
+both_ne_on	cell	F4	n	46365.625
+both_ne_on	cell	G4	s	'T'
+both_ne_on	cell	H4	s	'Grand Total'
+both_ne_on	cell	A5	s	'East'
+both_ne_on	cell	B5	n	1.0
+both_ne_on	cell	C5	n	2.0
+both_ne_on	cell	D5	n	4.0
+both_ne_on	cell	E5	n	8.0
+both_ne_on	cell	F5	n	16.0
+both_ne_on	cell	G5	n	9.0
+both_ne_on	cell	H5	n	40.0
+both_ne_on	cell	A6	s	'North'
+both_ne_on	cell	B6	n	32.0
+both_ne_on	cell	C6	n	64.0
+both_ne_on	cell	E6	n	256.0
+both_ne_on	cell	F6	n	512.0
+both_ne_on	cell	G6	n	288.0
+both_ne_on	cell	H6	n	1152.0
+both_ne_on	cell	A7	s	'West'
+both_ne_on	cell	B7	n	1024.0
+both_ne_on	cell	C7	n	2048.0
+both_ne_on	cell	D7	n	4096.0
+both_ne_on	cell	E7	n	8192.0
+both_ne_on	cell	F7	n	16384.0
+both_ne_on	cell	G7	n	9216.0
+both_ne_on	cell	H7	n	40960.0
+both_ne_on	cell	A8	s	'EW'
+both_ne_on	cell	B8	n	1025.0
+both_ne_on	cell	C8	n	2050.0
+both_ne_on	cell	D8	n	4100.0
+both_ne_on	cell	E8	n	8200.0
+both_ne_on	cell	F8	n	16400.0
+both_ne_on	cell	G8	n	9225.0
+both_ne_on	cell	H8	n	41000.0
+both_ne_on	cell	A9	s	'Grand Total'
+both_ne_on	cell	B9	n	2082.0
+both_ne_on	cell	C9	n	4164.0
+both_ne_on	cell	D9	n	8200.0
+both_ne_on	cell	E9	n	16656.0
+both_ne_on	cell	F9	n	33312.0
+both_ne_on	cell	G9	n	18738.0
+both_ne_on	cell	H9	n	83152.0
+both_ne_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+both_ne_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+both_ne_on	field	Qty	{}	[]
+both_ne_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+both_ne_on	rowItems	0	{}	[0]
+both_ne_on	rowItems	1	{}	[1]
+both_ne_on	rowItems	2	{}	[2]
+both_ne_on	rowItems	3	{}	[3]
+both_ne_on	rowItems	4	{"t":"grand"}	[0]
+both_ne_on	colItems	0	{}	[0]
+both_ne_on	colItems	1	{}	[1]
+both_ne_on	colItems	2	{}	[2]
+both_ne_on	colItems	3	{}	[3]
+both_ne_on	colItems	4	{}	[4]
+both_ne_on	colItems	5	{}	[5]
+both_ne_on	colItems	6	{"t":"grand"}	[0]
+both_ne_on	formula			'Region[East]+Region[West]'
+both_ne_on	formula			'When[1]+When[4]'
+both_ne_on	filters			''
+both_between_on	cell	A3	s	'Sum of Qty'
+both_between_on	cell	B3	s	'Column Labels'
+both_between_on	cell	A4	s	'Row Labels'
+both_between_on	cell	B4	n	46006.0
+both_between_on	cell	C4	n	46346.0
+both_between_on	cell	D4	n	46364.0
+both_between_on	cell	E4	n	46365.416666666664
+both_between_on	cell	F4	n	46365.625
+both_between_on	cell	G4	s	'T'
+both_between_on	cell	H4	s	'Grand Total'
+both_between_on	cell	A5	s	'East'
+both_between_on	cell	B5	n	1.0
+both_between_on	cell	C5	n	2.0
+both_between_on	cell	D5	n	4.0
+both_between_on	cell	E5	n	8.0
+both_between_on	cell	F5	n	16.0
+both_between_on	cell	G5	n	9.0
+both_between_on	cell	H5	n	40.0
+both_between_on	cell	A6	s	'North'
+both_between_on	cell	B6	n	32.0
+both_between_on	cell	C6	n	64.0
+both_between_on	cell	E6	n	256.0
+both_between_on	cell	F6	n	512.0
+both_between_on	cell	G6	n	288.0
+both_between_on	cell	H6	n	1152.0
+both_between_on	cell	A7	s	'West'
+both_between_on	cell	B7	n	1024.0
+both_between_on	cell	C7	n	2048.0
+both_between_on	cell	D7	n	4096.0
+both_between_on	cell	E7	n	8192.0
+both_between_on	cell	F7	n	16384.0
+both_between_on	cell	G7	n	9216.0
+both_between_on	cell	H7	n	40960.0
+both_between_on	cell	A8	s	'EW'
+both_between_on	cell	B8	n	1025.0
+both_between_on	cell	C8	n	2050.0
+both_between_on	cell	D8	n	4100.0
+both_between_on	cell	E8	n	8200.0
+both_between_on	cell	F8	n	16400.0
+both_between_on	cell	G8	n	9225.0
+both_between_on	cell	H8	n	41000.0
+both_between_on	cell	A9	s	'Grand Total'
+both_between_on	cell	B9	n	2082.0
+both_between_on	cell	C9	n	4164.0
+both_between_on	cell	D9	n	8200.0
+both_between_on	cell	E9	n	16656.0
+both_between_on	cell	F9	n	33312.0
+both_between_on	cell	G9	n	18738.0
+both_between_on	cell	H9	n	83152.0
+both_between_on	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+both_between_on	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+both_between_on	field	Qty	{}	[]
+both_between_on	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+both_between_on	rowItems	0	{}	[0]
+both_between_on	rowItems	1	{}	[1]
+both_between_on	rowItems	2	{}	[2]
+both_between_on	rowItems	3	{}	[3]
+both_between_on	rowItems	4	{"t":"grand"}	[0]
+both_between_on	colItems	0	{}	[0]
+both_between_on	colItems	1	{}	[1]
+both_between_on	colItems	2	{}	[2]
+both_between_on	colItems	3	{}	[3]
+both_between_on	colItems	4	{}	[4]
+both_between_on	colItems	5	{}	[5]
+both_between_on	colItems	6	{"t":"grand"}	[0]
+both_between_on	formula			'Region[East]+Region[West]'
+both_between_on	formula			'When[1]+When[4]'
+both_between_on	filters			''
+both_month	cell	A3	s	'Sum of Qty'
+both_month	cell	B3	s	'Column Labels'
+both_month	cell	A4	s	'Row Labels'
+both_month	cell	B4	n	46006.0
+both_month	cell	C4	n	46346.0
+both_month	cell	D4	n	46364.0
+both_month	cell	E4	n	46365.416666666664
+both_month	cell	F4	n	46365.625
+both_month	cell	G4	s	'T'
+both_month	cell	H4	s	'Grand Total'
+both_month	cell	A5	s	'East'
+both_month	cell	B5	n	1.0
+both_month	cell	C5	n	2.0
+both_month	cell	D5	n	4.0
+both_month	cell	E5	n	8.0
+both_month	cell	F5	n	16.0
+both_month	cell	G5	n	9.0
+both_month	cell	H5	n	40.0
+both_month	cell	A6	s	'North'
+both_month	cell	B6	n	32.0
+both_month	cell	C6	n	64.0
+both_month	cell	E6	n	256.0
+both_month	cell	F6	n	512.0
+both_month	cell	G6	n	288.0
+both_month	cell	H6	n	1152.0
+both_month	cell	A7	s	'West'
+both_month	cell	B7	n	1024.0
+both_month	cell	C7	n	2048.0
+both_month	cell	D7	n	4096.0
+both_month	cell	E7	n	8192.0
+both_month	cell	F7	n	16384.0
+both_month	cell	G7	n	9216.0
+both_month	cell	H7	n	40960.0
+both_month	cell	A8	s	'EW'
+both_month	cell	B8	n	1025.0
+both_month	cell	C8	n	2050.0
+both_month	cell	D8	n	4100.0
+both_month	cell	E8	n	8200.0
+both_month	cell	F8	n	16400.0
+both_month	cell	G8	n	9225.0
+both_month	cell	H8	n	41000.0
+both_month	cell	A9	s	'Grand Total'
+both_month	cell	B9	n	2082.0
+both_month	cell	C9	n	4164.0
+both_month	cell	D9	n	8200.0
+both_month	cell	E9	n	16656.0
+both_month	cell	F9	n	33312.0
+both_month	cell	G9	n	18738.0
+both_month	cell	H9	n	83152.0
+both_month	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+both_month	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+both_month	field	Qty	{}	[]
+both_month	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+both_month	rowItems	0	{}	[0]
+both_month	rowItems	1	{}	[1]
+both_month	rowItems	2	{}	[2]
+both_month	rowItems	3	{}	[3]
+both_month	rowItems	4	{"t":"grand"}	[0]
+both_month	colItems	0	{}	[0]
+both_month	colItems	1	{}	[1]
+both_month	colItems	2	{}	[2]
+both_month	colItems	3	{}	[3]
+both_month	colItems	4	{}	[4]
+both_month	colItems	5	{}	[5]
+both_month	colItems	6	{"t":"grand"}	[0]
+both_month	formula			'Region[East]+Region[West]'
+both_month	formula			'When[1]+When[4]'
+both_month	filters			''
+both_december	cell	A3	s	'Sum of Qty'
+both_december	cell	B3	s	'Column Labels'
+both_december	cell	A4	s	'Row Labels'
+both_december	cell	B4	n	46006.0
+both_december	cell	C4	n	46346.0
+both_december	cell	D4	n	46364.0
+both_december	cell	E4	n	46365.416666666664
+both_december	cell	F4	n	46365.625
+both_december	cell	G4	s	'T'
+both_december	cell	H4	s	'Grand Total'
+both_december	cell	A5	s	'East'
+both_december	cell	B5	n	1.0
+both_december	cell	C5	n	2.0
+both_december	cell	D5	n	4.0
+both_december	cell	E5	n	8.0
+both_december	cell	F5	n	16.0
+both_december	cell	G5	n	9.0
+both_december	cell	H5	n	40.0
+both_december	cell	A6	s	'North'
+both_december	cell	B6	n	32.0
+both_december	cell	C6	n	64.0
+both_december	cell	E6	n	256.0
+both_december	cell	F6	n	512.0
+both_december	cell	G6	n	288.0
+both_december	cell	H6	n	1152.0
+both_december	cell	A7	s	'West'
+both_december	cell	B7	n	1024.0
+both_december	cell	C7	n	2048.0
+both_december	cell	D7	n	4096.0
+both_december	cell	E7	n	8192.0
+both_december	cell	F7	n	16384.0
+both_december	cell	G7	n	9216.0
+both_december	cell	H7	n	40960.0
+both_december	cell	A8	s	'EW'
+both_december	cell	B8	n	1025.0
+both_december	cell	C8	n	2050.0
+both_december	cell	D8	n	4100.0
+both_december	cell	E8	n	8200.0
+both_december	cell	F8	n	16400.0
+both_december	cell	G8	n	9225.0
+both_december	cell	H8	n	41000.0
+both_december	cell	A9	s	'Grand Total'
+both_december	cell	B9	n	2082.0
+both_december	cell	C9	n	4164.0
+both_december	cell	D9	n	8200.0
+both_december	cell	E9	n	16656.0
+both_december	cell	F9	n	33312.0
+both_december	cell	G9	n	18738.0
+both_december	cell	H9	n	83152.0
+both_december	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+both_december	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+both_december	field	Qty	{}	[]
+both_december	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+both_december	rowItems	0	{}	[0]
+both_december	rowItems	1	{}	[1]
+both_december	rowItems	2	{}	[2]
+both_december	rowItems	3	{}	[3]
+both_december	rowItems	4	{"t":"grand"}	[0]
+both_december	colItems	0	{}	[0]
+both_december	colItems	1	{}	[1]
+both_december	colItems	2	{}	[2]
+both_december	colItems	3	{}	[3]
+both_december	colItems	4	{}	[4]
+both_december	colItems	5	{}	[5]
+both_december	colItems	6	{"t":"grand"}	[0]
+both_december	formula			'Region[East]+Region[West]'
+both_december	formula			'When[1]+When[4]'
+both_december	filters			''
+ri_top	cell	A3	s	'Row Labels'
+ri_top	cell	B3	s	'Sum of Qty'
+ri_top	cell	A4	s	'East'
+ri_top	cell	B4	n	16.0
+ri_top	cell	A5	n	46365.625
+ri_top	cell	B5	n	16.0
+ri_top	cell	A6	s	'North'
+ri_top	cell	B6	n	512.0
+ri_top	cell	A7	n	46365.625
+ri_top	cell	B7	n	512.0
+ri_top	cell	A8	s	'West'
+ri_top	cell	B8	n	16384.0
+ri_top	cell	A9	n	46365.625
+ri_top	cell	B9	n	16384.0
+ri_top	cell	A10	s	'EW'
+ri_top	cell	B10	n	16400.0
+ri_top	cell	A11	n	46365.625
+ri_top	cell	B11	n	16400.0
+ri_top	cell	A12	s	'Grand Total'
+ri_top	cell	B12	n	33312.0
+ri_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), ('EW', {'f': '1'}), (None, {'t': 'default'})]
+ri_top	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), (None, {'t': 'default'})]
+ri_top	field	Qty	{}	[]
+ri_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+ri_top	rowItems	0	{}	[0]
+ri_top	rowItems	1	{"r":"1"}	[4]
+ri_top	rowItems	2	{}	[1]
+ri_top	rowItems	3	{"r":"1"}	[4]
+ri_top	rowItems	4	{}	[2]
+ri_top	rowItems	5	{"r":"1"}	[4]
+ri_top	rowItems	6	{}	[3]
+ri_top	rowItems	7	{"r":"1"}	[4]
+ri_top	rowItems	8	{"t":"grand"}	[0]
+ri_top	colItems	0	{}	[]
+ri_top	formula			'Region[East]+Region[West]'
+ri_top	filters			'<filters count="1"><filter fld="1" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
+d_top	cell	A3	s	'Row Labels'
+d_top	cell	B3	s	'Sum of Qty'
+d_top	cell	A4	n	46365.625
+d_top	cell	B4	n	16912.0
+d_top	cell	A5	s	'T'
+d_top	cell	B5	n	9513.0
+d_top	cell	A6	s	'Grand Total'
+d_top	cell	B6	n	26425.0
+d_top	field	Region	{}	[]
+d_top	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_top	field	Qty	{}	[]
+d_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_top	rowItems	0	{}	[4]
+d_top	rowItems	1	{}	[5]
+d_top	rowItems	2	{"t":"grand"}	[0]
+d_top	colItems	0	{}	[]
+d_top	formula			'When[1]+When[4]'
+d_top	filters			'<filters count="1"><filter fld="1" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="2" filterVal="2"/></filterColumn></autoFilter></filter></filters>'
+d_gt	cell	A3	s	'Row Labels'
+d_gt	cell	B3	s	'Sum of Qty'
+d_gt	cell	A4	n	46365.625
+d_gt	cell	B4	n	16912.0
+d_gt	cell	A5	s	'T'
+d_gt	cell	B5	n	9513.0
+d_gt	cell	A6	s	'Grand Total'
+d_gt	cell	B6	n	26425.0
+d_gt	field	Region	{}	[]
+d_gt	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_gt	field	Qty	{}	[]
+d_gt	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_gt	rowItems	0	{}	[4]
+d_gt	rowItems	1	{}	[5]
+d_gt	rowItems	2	{"t":"grand"}	[0]
+d_gt	colItems	0	{}	[]
+d_gt	formula			'When[1]+When[4]'
+d_gt	filters			'<filters count="1"><filter fld="1" type="valueGreaterThan" evalOrder="-1" id="1" iMeasureFld="0" stringValue1="9000"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="greaterThan" val="9000"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label	cell	A3	s	'Row Labels'
+d_label	cell	B3	s	'Sum of Qty'
+d_label	cell	A4	s	'T'
+d_label	cell	B4	n	9513.0
+d_label	cell	A5	s	'Grand Total'
+d_label	cell	B5	n	9513.0
+d_label	field	Region	{}	[]
+d_label	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label	field	Qty	{}	[]
+d_label	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label	rowItems	0	{}	[5]
+d_label	rowItems	1	{"t":"grand"}	[0]
+d_label	colItems	0	{}	[]
+d_label	formula			'When[1]+When[4]'
+d_label	filters			'<filters count="1"><filter fld="1" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="T"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="T*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_12	cell	A3	s	'Row Labels'
+d_label_12	cell	B3	s	'Sum of Qty'
+d_label_12	cell	A4	s	'Grand Total'
+d_label_12	field	Region	{}	[]
+d_label_12	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_12	field	Qty	{}	[]
+d_label_12	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_12	rowItems	0	{"t":"grand"}	[0]
+d_label_12	colItems	0	{}	[]
+d_label_12	formula			'When[1]+When[4]'
+d_label_12	filters			'<filters count="1"><filter fld="1" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="12"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="12*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_2026	cell	A3	s	'Row Labels'
+d_label_2026	cell	B3	s	'Sum of Qty'
+d_label_2026	cell	A4	n	46346.0
+d_label_2026	cell	B4	n	2114.0
+d_label_2026	cell	A5	n	46364.0
+d_label_2026	cell	B5	n	4100.0
+d_label_2026	cell	A6	n	46365.416666666664
+d_label_2026	cell	B6	n	8456.0
+d_label_2026	cell	A7	n	46365.625
+d_label_2026	cell	B7	n	16912.0
+d_label_2026	cell	A8	s	'Grand Total'
+d_label_2026	cell	B8	n	31582.0
+d_label_2026	field	Region	{}	[]
+d_label_2026	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_2026	field	Qty	{}	[]
+d_label_2026	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_2026	rowItems	0	{}	[1]
+d_label_2026	rowItems	1	{}	[2]
+d_label_2026	rowItems	2	{}	[3]
+d_label_2026	rowItems	3	{}	[4]
+d_label_2026	rowItems	4	{"t":"grand"}	[0]
+d_label_2026	colItems	0	{}	[]
+d_label_2026	formula			'When[1]+When[4]'
+d_label_2026	filters			'<filters count="1"><filter fld="1" type="captionBeginsWith" evalOrder="-1" id="1" stringValue1="2026"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="2026*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_slash	cell	A3	s	'Row Labels'
+d_label_slash	cell	B3	s	'Sum of Qty'
+d_label_slash	cell	A4	s	'Grand Total'
+d_label_slash	field	Region	{}	[]
+d_label_slash	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_slash	field	Qty	{}	[]
+d_label_slash	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_slash	rowItems	0	{"t":"grand"}	[0]
+d_label_slash	colItems	0	{}	[]
+d_label_slash	formula			'When[1]+When[4]'
+d_label_slash	filters			'<filters count="1"><filter fld="1" type="captionContains" evalOrder="-1" id="1" stringValue1="/"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*/*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_colon	cell	A3	s	'Row Labels'
+d_label_colon	cell	B3	s	'Sum of Qty'
+d_label_colon	cell	A4	n	46006.0
+d_label_colon	cell	B4	n	1057.0
+d_label_colon	cell	A5	n	46346.0
+d_label_colon	cell	B5	n	2114.0
+d_label_colon	cell	A6	n	46364.0
+d_label_colon	cell	B6	n	4100.0
+d_label_colon	cell	A7	n	46365.416666666664
+d_label_colon	cell	B7	n	8456.0
+d_label_colon	cell	A8	n	46365.625
+d_label_colon	cell	B8	n	16912.0
+d_label_colon	cell	A9	s	'Grand Total'
+d_label_colon	cell	B9	n	32639.0
+d_label_colon	field	Region	{}	[]
+d_label_colon	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_colon	field	Qty	{}	[]
+d_label_colon	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_colon	rowItems	0	{}	[0]
+d_label_colon	rowItems	1	{}	[1]
+d_label_colon	rowItems	2	{}	[2]
+d_label_colon	rowItems	3	{}	[3]
+d_label_colon	rowItems	4	{}	[4]
+d_label_colon	rowItems	5	{"t":"grand"}	[0]
+d_label_colon	colItems	0	{}	[]
+d_label_colon	formula			'When[1]+When[4]'
+d_label_colon	filters			'<filters count="1"><filter fld="1" type="captionContains" evalOrder="-1" id="1" stringValue1=":"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter val="*:*"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_not	cell	A3	s	'Row Labels'
+d_label_not	cell	B3	s	'Sum of Qty'
+d_label_not	cell	A4	n	46006.0
+d_label_not	cell	B4	n	1057.0
+d_label_not	cell	A5	n	46346.0
+d_label_not	cell	B5	n	2114.0
+d_label_not	cell	A6	n	46364.0
+d_label_not	cell	B6	n	4100.0
+d_label_not	cell	A7	n	46365.416666666664
+d_label_not	cell	B7	n	8456.0
+d_label_not	cell	A8	n	46365.625
+d_label_not	cell	B8	n	16912.0
+d_label_not	cell	A9	s	'Grand Total'
+d_label_not	cell	B9	n	32639.0
+d_label_not	field	Region	{}	[]
+d_label_not	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_not	field	Qty	{}	[]
+d_label_not	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_not	rowItems	0	{}	[0]
+d_label_not	rowItems	1	{}	[1]
+d_label_not	rowItems	2	{}	[2]
+d_label_not	rowItems	3	{}	[3]
+d_label_not	rowItems	4	{}	[4]
+d_label_not	rowItems	5	{"t":"grand"}	[0]
+d_label_not	colItems	0	{}	[]
+d_label_not	formula			'When[1]+When[4]'
+d_label_not	filters			'<filters count="1"><filter fld="1" type="captionNotEqual" evalOrder="-1" id="1" stringValue1="T"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="notEqual" val="T"/></customFilters></filterColumn></autoFilter></filter></filters>'
+d_label_less	cell	A3	s	'Row Labels'
+d_label_less	cell	B3	s	'Sum of Qty'
+d_label_less	cell	A4	n	46006.0
+d_label_less	cell	B4	n	1057.0
+d_label_less	cell	A5	n	46346.0
+d_label_less	cell	B5	n	2114.0
+d_label_less	cell	A6	n	46364.0
+d_label_less	cell	B6	n	4100.0
+d_label_less	cell	A7	n	46365.416666666664
+d_label_less	cell	B7	n	8456.0
+d_label_less	cell	A8	n	46365.625
+d_label_less	cell	B8	n	16912.0
+d_label_less	cell	A9	s	'T'
+d_label_less	cell	B9	n	9513.0
+d_label_less	cell	A10	s	'Grand Total'
+d_label_less	cell	B10	n	42152.0
+d_label_less	field	Region	{}	[]
+d_label_less	field	When	{"axis":"axisRow"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+d_label_less	field	Qty	{}	[]
+d_label_less	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+d_label_less	rowItems	0	{}	[0]
+d_label_less	rowItems	1	{}	[1]
+d_label_less	rowItems	2	{}	[2]
+d_label_less	rowItems	3	{}	[3]
+d_label_less	rowItems	4	{}	[4]
+d_label_less	rowItems	5	{}	[5]
+d_label_less	rowItems	6	{"t":"grand"}	[0]
+d_label_less	colItems	0	{}	[]
+d_label_less	formula			'When[1]+When[4]'
+d_label_less	filters			'<filters count="1"><filter fld="1" type="captionLessThan" evalOrder="-1" id="1" stringValue1="U"><autoFilter ref="A1"><filterColumn colId="0"><customFilters><customFilter operator="lessThan" val="U"/></customFilters></filterColumn></autoFilter></filter></filters>'
+dc_top	cell	A3	s	'Sum of Qty'
+dc_top	cell	B3	s	'Column Labels'
+dc_top	cell	A4	s	'Row Labels'
+dc_top	cell	B4	n	46365.625
+dc_top	cell	C4	s	'Grand Total'
+dc_top	cell	A5	s	'East'
+dc_top	cell	B5	n	16.0
+dc_top	cell	C5	n	16.0
+dc_top	cell	A6	s	'North'
+dc_top	cell	B6	n	512.0
+dc_top	cell	C6	n	512.0
+dc_top	cell	A7	s	'West'
+dc_top	cell	B7	n	16384.0
+dc_top	cell	C7	n	16384.0
+dc_top	cell	A8	s	'Grand Total'
+dc_top	cell	B8	n	16912.0
+dc_top	cell	C8	n	16912.0
+dc_top	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('West', {}), (None, {'t': 'default'})]
+dc_top	field	When	{"axis":"axisCol"}	[('2025-12-15T00:00:00', {}), ('2026-11-20T00:00:00', {}), ('2026-12-08T00:00:00', {}), ('2026-12-09T10:00:00', {}), ('2026-12-09T15:00:00', {}), ('T', {'f': '1'}), (None, {'t': 'default'})]
+dc_top	field	Qty	{}	[]
+dc_top	data	0	{"baseField":"0","baseItem":"0","fld":"2","name":"Sum of Qty"}	
+dc_top	rowItems	0	{}	[0]
+dc_top	rowItems	1	{}	[1]
+dc_top	rowItems	2	{}	[2]
+dc_top	rowItems	3	{"t":"grand"}	[0]
+dc_top	colItems	0	{}	[4]
+dc_top	colItems	1	{"t":"grand"}	[0]
+dc_top	formula			'When[1]+When[4]'
+dc_top	filters			'<filters count="1"><filter fld="1" type="count" evalOrder="-1" id="1" iMeasureFld="0"><autoFilter ref="A1"><filterColumn colId="0"><top10 val="1" filterVal="1"/></filterColumn></autoFilter></filter></filters>'
