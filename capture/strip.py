@@ -1,8 +1,8 @@
 """A copy of an Excel-saved workbook without the folder it was saved in or the user who saved it.
 
 Excel writes both into a file it saves (``x15ac:absPath`` in ``xl/workbook.xml``,
-``cp:lastModifiedBy`` in ``docProps/core.xml``); a workbook committed as evidence carries neither
-(``tests/test_fixtures.py``). Standard library only.
+``cp:lastModifiedBy`` in ``docProps/core.xml``, ``refreshedBy`` in a pivot cache); a workbook
+committed as evidence carries none of them (``tests/test_fixtures.py``). Standard library only.
 """
 
 from __future__ import annotations
@@ -29,4 +29,6 @@ def strip(source: Path, target: Path) -> None:
                 data = re.sub(
                     rb"<cp:lastModifiedBy>[^<]*</cp:lastModifiedBy>|<cp:lastModifiedBy/>", b"", data
                 )
+            if item.filename.startswith("xl/pivotCache/pivotCacheDefinition"):
+                data = re.sub(rb' refreshedBy="[^"]*"', b"", data)
             out.writestr(item, data)

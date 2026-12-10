@@ -1,0 +1,3402 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261210-133440-pivot-moved",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_moved: fields moved in each case",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "n_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_rows_refreshed.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_rows_refreshed.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_rows_refreshed.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_two.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_two.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_text_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_text_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_text_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_text_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_same_source.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_same_source.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_same_source.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_one_refresh.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_one_refresh.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_one_refresh.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_months_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_months_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_months_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_numbers_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_numbers_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_numbers_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_numbers_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_dates_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_dates_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_dates_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_dates_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_dates_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_dates_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_kinds_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_rows.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_kinds_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_kinds_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_kinds_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_descending.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_descending.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_descending.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_by_value.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_by_value.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_by_value.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_hidden.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_hidden.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_hidden.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_text.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_text.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_text.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_numbers_cols.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "columns"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_numbers_cols.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_numbers_cols.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_hidden.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_hidden.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_hidden.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_then_new.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_then_new.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_then_new.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_difference.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_difference.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_difference.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_percent.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_percent.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_percent.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_percent_diff.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_percent_diff.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_percent_diff.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_running.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_running.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_running.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_pct_running.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct_running.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct_running.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_rank_up.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_up.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_up.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_rank_down.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_down.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_down.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_parent.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_parent.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_parent.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_previous.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_previous.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_previous.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_difference_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_difference_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_difference_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_running_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_running_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_running_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_parent_filters.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "filters"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_parent_filters.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_parent_filters.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_rank_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_year.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_rank_year.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_count.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_errors.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_errors.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_errors.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_empty_cells.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_empty_cells.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_empty_cells.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_outer_column.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Channel",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_outer_column.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_outer_column.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_by_function.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_by_function.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_by_function.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_function_cross.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_function_cross.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_function_cross.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_sorted.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_sorted.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_sorted.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_sorted_previous.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_sorted_previous.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_sorted_previous.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_filtered.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_filtered.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_filtered.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_back.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_back.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_back.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_back_emptied.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "rows"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_back_emptied.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_back_emptied.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_first.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_first.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_first.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_second.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "C5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_second.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_second.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_shown_again.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "add_data_field": "Amount",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_shown_again.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_shown_again.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_sorted.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_sorted.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_sorted.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_sorted_other.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_sorted_other.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_sorted_other.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "d_filtered.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "sheet": "Pivot",
+          "select": "B5",
+          "keys": [
+            {
+              "key": "shift_f10"
+            },
+            {
+              "wait": 1
+            },
+            "v",
+            {
+              "wait": 1
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "d_filtered.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "d_filtered.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_errors_all.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_errors_all.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_errors_all.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_one.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_one.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_one_nested.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_nested.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_nested.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_one_columns.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_columns.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_columns.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_one_total.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_total.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_total.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_count.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_count_nested.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_nested.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_nested.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_count_columns.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_columns.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_columns.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_count_total.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_total.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_total.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_two_sums.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_two_sums.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_two_sums.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_max.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_max.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_max.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_average.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_average.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_average.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_count_numbers.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_numbers.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_count_numbers.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_two_sums_nested.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_two_sums_nested.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_two_sums_nested.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_no_columns.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Product",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_no_columns.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_no_columns.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_no_columns_nested.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_no_columns_nested.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_no_columns_nested.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_one_no_columns_nested.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Year",
+              "orientation": "hidden"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_no_columns_nested.moved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_one_no_columns_nested.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}
