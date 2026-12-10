@@ -1550,7 +1550,9 @@ field beside them is evaluated last, over Sum cells: `_Cells` computes each sour
 cell by the same three passes (a calculated item's Sum its formula over the other items' Sums), adds
 them for a total and applies the field's formula to the result. A field grouped by hand over a field
 with calculated items follows it: a copied record takes the calculated item's group, and a reference
-moving to another item moves the group coordinate to that item's group.
+moving to another item moves the group coordinate to that item's group. A build lays its items out
+sorted and then adds the calculated ones as Excel's dialog does, last or by name in a sorted field
+(capture `pivot_citem_build`).
 
 The pass over a calculated item's formula that puts in the generated names also writes the formula
 as Excel stores it (`Items.text`, returned in `PivotResult.calculated_items`; capture `pivot_keys`),

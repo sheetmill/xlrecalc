@@ -214,9 +214,12 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   total.
 - **Calculated items** (``calculated_items``; capture ``pivot_citem``, both platforms). A calculated
   item is an item of its field, kept in its place on a refresh (new items come after it), its shared
-  item after the field's others; a sorted field orders it by its name. Its lines are laid out where
-  the items it names on its own field have records. A cell at a calculated item is its formula over
-  the cells at the items it names, the same data field and the other coordinates the same; where two
+  item after the field's others; a sorted field orders it by its name. Excel adds one only to a
+  table that exists, so a build with calculated items is a build and then each added in turn
+  (capture ``pivot_citem_build``, both platforms): after all its field's items, the blank included,
+  in the order given, or by its name at once in a sorted field. Its lines are laid out where the
+  items it names on its own field have records. A cell at a calculated item is its formula over the
+  cells at the items it names, the same data field and the other coordinates the same; where two
   calculated items meet, the later one in the list's formula over the earlier one's cells. An item
   is named ``Field[Item]``, by its name alone (bare or quoted) where one field alone has an item of
   that name and no field is called so, or by its position among the items shown, hidden and missing
@@ -237,10 +240,10 @@ capture ``pivot_values`` and xlio's pivot captures (``tests/captures/xlio_pivot_
   take its group, and a reference to an item reads that item's cell in that item's own group. Excel
   refuses to refresh beside calculated items an average, stdev or var data field, two data fields
   over one source field, the field on the page axis and subtotals by function; ``compute`` raises
-  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods, a
-  build). Values shown as another are computed from these values, a sort by values orders the items
-  by them (a calculated item's too), the values field may be on the rows, and a collapsed item's
-  line combines the cells it hides.
+  ``UnsupportedError`` for those and for what no capture settles (grouping by ranges or periods).
+  Values shown as another are computed from these values, a sort by values orders the items by them
+  (a calculated item's too), the values field may be on the rows, and a collapsed item's line
+  combines the cells it hides.
 - **Calculated items' formulas** (``PivotResult.calculated_items``; capture ``pivot_keys``, both
   platforms). Excel rewrites a formula as it opens a file, and so does ``compute``: each item as
   ``Field[Item]``, spelled as the field and the item are, a name quoted (``'New York'``, ``'2024'``,
@@ -779,7 +782,8 @@ def compute(
             it); a data field names one as it names a source column.
         calculated_items: The calculated items (:class:`CalculatedItem`), in the file's order
             (``calculatedItems``), which decides where two of them meet; each is an item of its
-            field, in ``items`` and ``shared_items`` as the pivot holds it.
+            field, in ``items`` and ``shared_items`` as the pivot holds it. A build adds each to
+            the table it makes, in this order.
         now: The moment of the refresh: the day the relative date filters (``date_today``,
             ``date_this_week`` ...) count from, and ``TODAY`` and ``NOW`` in calculated fields
             and items; ``None``: the system's local time, read once.
@@ -920,7 +924,7 @@ def compute(
                 positions[name],
                 mine,
                 placed,
-                sort,
+                field.sort if field.sort != "manual" and field.sort_by is None else None,
                 platform_name,
                 by_lists,
             )
@@ -976,8 +980,7 @@ def compute(
     real = list(range(records))  # each record's own, a calculated item's copies included
     if citems:
         _check_citems(
-            citems, data, rows, columns, page_fields, settings, calculated, order,
-            values_axis == "rows",
+            citems, data, rows, columns, page_fields, settings, calculated, values_axis == "rows",
         )  # fmt: skip
         engine = _citems.Items(
             [(ci.field, ci.name, ci.formula) for ci in citems],
@@ -1282,7 +1285,6 @@ def _check_citems(
     pages: Mapping[str, int | None],
     settings: Mapping[str, Field],
     calculated: Mapping[str, str],
-    order: str,
     values_on_rows: bool,
 ) -> None:
     """Refuse what Excel refuses to refresh beside calculated items, and what no capture settles.
@@ -1291,15 +1293,13 @@ def _check_citems(
         UnsupportedError: A data field summarized by average, stdev or var (Excel refuses them);
             two data fields over one source field (Excel refuses them); a calculated item's
             field as a page field (Excel refuses it) or on no axis; subtotals by function (Excel
-            refuses them); a field grouped, or a build (not captured).
+            refuses them); a field grouped (not captured).
     """
     from xlrecalc._evaluate import UnsupportedError
 
     def no(what: str) -> UnsupportedError:
         return UnsupportedError(f"a pivot with calculated items and {what}")
 
-    if order == "build":
-        raise no("a build")
     for d in data:
         if (
             d.function in ("average", "stdev", "stdevp", "var", "varp")

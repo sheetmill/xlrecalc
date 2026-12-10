@@ -87,6 +87,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.compute(order="build", calculated_items=...)`: a new pivot table with calculated items, as Excel gives it
+  when each is added in turn to the table just built: after all its field's items, in the order given, or placed by its
+  name in a sorted field. Capture `pivot_citem_build` (`capture/pivot_citem_build_probe.py`, both platforms: 18 tables,
+  the items added through Excel for Windows' dialog and through Excel for Mac's object model, then refreshed) checks
+  every line, value, item and formula, and that a refresh changes nothing (`tests/test_pivot_citem_build.py`).
 - `xlrecalc.pivot.Filter.whole_day`: Excel's "Whole Days" for the date filters that compare with given dates (the object
   model's `WholeDayFilter`, the file's `x15:pivotFilter useWholeDay`). Without it the dates are compared with their
   times: equals 2026-12-09 keeps midnight alone, and a between ends at its last day's midnight. With it a record's time

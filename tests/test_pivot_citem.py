@@ -8,10 +8,13 @@ items, compared bit for bit. A case Excel refuses to refresh, ``compute`` refuse
 from __future__ import annotations
 
 import ast
+import dataclasses
+import datetime as dt
 import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +31,7 @@ from xlrecalc.pivot import (
     CalculatedItem,
     DataField,
     Field,
+    Filter,
     Grouping,
     Item,
     PivotResult,
@@ -56,13 +60,15 @@ def _typed(x: ET.Element) -> object:
     tag, v = x.tag.split("}")[1], x.get("v") or ""
     if tag == "n":
         return float(v)
+    if tag == "d":
+        return dt.datetime.fromisoformat(v)
     return None if tag == "m" else v
 
 
 def _value(v: object) -> object:
     if isinstance(v, str) and v.startswith("#"):
         return ErrorValue(v)
-    if isinstance(v, bool) or v is None or isinstance(v, str):
+    if isinstance(v, bool) or v is None or isinstance(v, str | dt.datetime):
         return v
     return float(v)  # type: ignore[arg-type]
 
@@ -73,6 +79,20 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
 
     path = tmp / f"{case}.xlsx"
     case_file(case, path)
+    return compute_file(path, source(case))
+
+
+def compute_file(
+    path: Path,
+    source: Mapping[str, Sequence[object]],
+    filters: Mapping[str, tuple[Filter, ...]] | None = None,
+    **kwargs: Any,
+) -> tuple[PivotResult, int, list[str]]:
+    """``compute`` over a workbook's pivot table as it stands, with ``filters`` by field.
+
+    Gives the result, how many data fields there are, and the column fields (``"rows"`` first
+    where the values field is on the rows).
+    """
     with zipfile.ZipFile(path) as z:
         cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
         table = ET.fromstring(z.read("xl/pivotTables/pivotTable1.xml"))
@@ -143,12 +163,14 @@ def _compute(case: str, tmp: Path) -> tuple[PivotResult, int, list[str]]:
         item = int(d.get("baseItem") or 0) if form in _ITEMED else None
         function = FILE_DATA_FUNCTIONS[d.get("subtotal") or "sum"]
         data.append(DataField(names[int(d.get("fld") or 0)], function, form, base, item))  # type: ignore[arg-type]
-    src = {name: [_value(v) for v in column] for name, column in source(case).items()}
+    src = {name: [_value(v) for v in column] for name, column in source.items()}
+    for name, given in (filters or {}).items():  # in the file's order, which value filters take
+        fields[name] = dataclasses.replace(fields.pop(name, Field()), filters=given)
     on = "rows" if table.get("dataOnRows") == "1" else "columns"
     result = compute(
         src, rows=axis("rowFields"), columns=axis("colFields"), values=data, items=items,
         shared_items=shared, fields=fields, pages=pages, calculated_items=citems, values_axis=on,
-        calculated_fields=calculated,
+        calculated_fields=calculated, **kwargs,
     )  # fmt: skip
     return result, len(data), axis("colFields") if on == "columns" else ["rows", *axis("rowFields")]
 
@@ -187,27 +209,23 @@ def _text(value: object) -> object:
     return value
 
 
-def _cases() -> list[str]:
-    from capture.pivot_citem_probe import CASES
+def compare(
+    result: PivotResult,
+    n: int,
+    columns_of: list[str],
+    lines: dict[str, list[Any]],
+    cells: dict[tuple[int, int], object],
+    fields: dict[str, list[Any]],
+    values_at: int | None = None,
+) -> None:
+    """Every line, value and field item Excel shows against ``compute``'s.
 
-    return list(CASES)
-
-
-@pytest.mark.parametrize("platform", ["windows", "mac"])
-@pytest.mark.parametrize("case", _cases())
-def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
-    """Capture pivot_citem: every line, value and field item of a pivot with calculated items."""
-    from capture.pivot_citem_probe import REFUSED
-
-    if case in REFUSED:
-        assert any(r.split("\t")[:2] == [case, "refused"] for r in _body(FILES[platform]))
-        with pytest.raises(UnsupportedError):
-            _compute(case, tmp_path)
-        return
-    result, n, columns_of = _compute(case, tmp_path)
-    lines, cells, fields = _excel(case, platform)
+    ``values_at``: the values field's place among the column fields, last when ``None``.
+    """
     on_rows = columns_of[:1] == ["rows"]
-    at = len(columns_of) - 1 if on_rows else len(columns_of) if n > 1 else None  # Σ Values last
+    at = len(columns_of) - 1 if on_rows else len(columns_of) if n > 1 else None
+    if values_at is not None:
+        at = values_at
     rows = _po_split(lines["rowItems"], at if on_rows else None)
     columns = _po_split(lines["colItems"], None if on_rows else at)
     columns_of = [] if on_rows else columns_of
@@ -227,13 +245,35 @@ def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
             value = result.values[(r, c, d)]
             got = str(value) if isinstance(value, ErrorValue) else value
             assert got == cells.get((first_row + y, first_column + x)), (y, x, r, c, d)
-    if case == "z_offaxis":  # a field on no axis, no slicer's or grouping's: Excel drops its items
-        assert fields["Item"] == []
     for name, found in fields.items():
         if found:
             expected = [(v, f.get("m") == "1", f.get("h") == "1") for v, f in found]
             got_items = [(_text(i.value), i.missing, i.hidden) for i in result.items[name]]
             assert got_items == expected, name
+
+
+def _cases() -> list[str]:
+    from capture.pivot_citem_probe import CASES
+
+    return list(CASES)
+
+
+@pytest.mark.parametrize("platform", ["windows", "mac"])
+@pytest.mark.parametrize("case", _cases())
+def test_calculated_items(case: str, platform: str, tmp_path: Path) -> None:
+    """Capture pivot_citem: every line, value and field item of a pivot with calculated items."""
+    from capture.pivot_citem_probe import REFUSED
+
+    if case in REFUSED:
+        assert any(r.split("\t")[:2] == [case, "refused"] for r in _body(FILES[platform]))
+        with pytest.raises(UnsupportedError):
+            _compute(case, tmp_path)
+        return
+    result, n, columns_of = _compute(case, tmp_path)
+    found = _excel(case, platform)
+    compare(result, n, columns_of, *found)
+    if case == "z_offaxis":  # a field on no axis, no slicer's or grouping's: Excel drops its items
+        assert found[2]["Item"] == []
 
 
 @pytest.mark.parametrize(
