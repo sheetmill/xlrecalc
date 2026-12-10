@@ -455,6 +455,12 @@ engine for Excel for Windows and classifies every row against the Windows captur
 `tests/test_dynamic_arrays.py` and the three `cf_` display captures in `tests/test_cf_display.py`,
 on both).
 
+The pivot tables' workbooks (`tests/captures/pivot_*/`) name no account: where Excel had written the name of
+the account it ran under, in the pivot cache's `refreshedBy`, they now say `user`, and nothing else in them
+differs. The jobs took them as inputs before that, so for these workbooks, and for the case files made from
+them, the checksums a manifest records are not those of the files here. `capture/strip.py` writes `user` in a
+new one, and `tests/test_fixtures.py` looks for a name or a home path in every committed file.
+
 | capture | rows | what it records |
 |---|---|---|
 | `tests/captures/windows/clean_controls.tsv` (job `windows/clean_controls.job.json`) | 510 | the suite `clean_controls` computed by Excel 16.0.20527.20196 (Microsoft 365) on Windows, locale en-US: `CLEAN` removes codes 1 to 31 and U+0080 to U+009F and keeps 127, as on the Mac; no row differs from the Mac capture. The package, computing for Windows, gives every row |
