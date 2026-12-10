@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from xlrecalc._numtext import number_to_text
+from xlrecalc._quirks import Quirks
 from xlrecalc._values import ErrorValue
 
 _WORD = re.compile(r"[^\W\d][\w.?\\]*|\\[\w.?\\]*")
@@ -80,9 +81,11 @@ class Items:
         fields: Sequence[str],
         platform: str,
         now: dt.datetime | None = None,
+        quirks: Quirks = Quirks.EXCEL,
     ) -> None:
         from xlrecalc._evaluate import Formula
 
+        self.quirks = quirks
         self.now = now  # one clock for every formula (TODAY, NOW)
 
         self._fields = {f.lower(): f for f in fields}
@@ -93,7 +96,10 @@ class Items:
         for field, name, formula in formulas:
             text = formula[1:] if formula.startswith("=") else formula
             rewritten, refs, self.text[(field, name)] = self._rewrite(text)
-            self._compiled[(field, name)] = (Formula.parse(rewritten, platform=platform), refs)
+            self._compiled[(field, name)] = (
+                Formula.parse(rewritten, platform=platform, quirks=quirks),
+                refs,
+            )
 
     def _rewrite(self, text: str) -> tuple[str, list[Ref], str]:
         """The formula for the engine, its references, and its text as Excel stores it.

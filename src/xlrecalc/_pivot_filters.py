@@ -104,6 +104,7 @@ def shown_text(
     regional_settings: xlformat.RegionalSettings,
     *,
     date1904: bool,
+    quirks: Quirks,
 ) -> str:
     """The text a label filter tests: the item as the pivot table shows it.
 
@@ -116,13 +117,18 @@ def shown_text(
     code = number_format or "General"
     if code.casefold() == "general":
         if not isinstance(value, dt.datetime):
-            return number_to_text(serial)
+            return number_to_text(serial, quirks)
         timed = value.time() != dt.time()
         code = xlformat.builtin_format(
             22 if timed else 14, platform=platform, regional_settings=regional_settings
         )
     return xlformat.format_value(
-        serial, code, platform=platform, regional_settings=regional_settings, date1904=date1904
+        serial,
+        code,
+        platform=platform,
+        regional_settings=regional_settings,
+        date1904=date1904,
+        quirks=quirks.to_xlformat(),
     )
 
 
@@ -142,7 +148,7 @@ def foreign_names(code: str) -> bool:
     return False
 
 
-def operand(value: Any, date1904: bool, today: dt.date) -> Any:
+def operand(value: Any, date1904: bool, today: dt.date, quirks: Quirks) -> Any:
     """What a criterion compares with: a number (a date's serial), a logical, an error or a text.
 
     A text is read as ``COUNTIF`` reads its criterion (``"30%"``, ``"1,000"``, ``"$5"``,
@@ -152,7 +158,7 @@ def operand(value: Any, date1904: bool, today: dt.date) -> Any:
         return float(value) if isinstance(value, int) and not isinstance(value, bool) else value
     if m := _FRACTION.fullmatch(value):
         return float(m[1]) / float(m[2])
-    return criterion_value(value, Quirks.EXCEL, date1904, today)
+    return criterion_value(value, quirks, date1904, today)
 
 
 def label_keeps(
@@ -165,6 +171,7 @@ def label_keeps(
     refuse: Callable[[str], Exception],
     date1904: bool,
     today: dt.date,
+    quirks: Quirks,
     match_shown_text: bool = False,
 ) -> bool:
     """Whether a label filter keeps the item of ``value``, whose text ``shown`` gives.
@@ -178,14 +185,14 @@ def label_keeps(
     if match_shown_text and kind == "label_equals":
         literal = re.sub(r"([*?~])", r"~\1", caption(value1, None))
         return wildcard(utf16_units(literal)).fullmatch(utf16_units(shown())) is not None
-    target = operand(value1, date1904, today)
+    target = operand(value1, date1904, today, quirks)
     if kind in ("label_equals", "label_does_not_equal") and not isinstance(target, str):
-        equal = _compared(value, target) == 0
+        equal = _compared(value, target, quirks) == 0
         if kind == "label_does_not_equal":
             return not equal
         if isinstance(target, float) and isinstance(value, str):  # "7.0" is equal to 7
-            number = text_to_number(value, date1904=date1904, today=today)
-            equal = number is not None and numbers_equal(number, target)
+            number = text_to_number(value, quirks, date1904=date1904, today=today)
+            equal = number is not None and numbers_equal(number, target, quirks)
         return equal
     if kind in LABEL_MATCHES:
         pattern, keeps = LABEL_MATCHES[kind]
@@ -194,13 +201,13 @@ def label_keeps(
         return (found is not None) == keeps
     targets = [target]
     if kind in ("label_between", "label_not_between"):
-        targets.append(operand(value2, date1904, today))
+        targets.append(operand(value2, date1904, today, quirks))
     if any(t is NOTHING for t in targets):
         raise refuse("a label comparison with an error newer than Excel 2007's")
     signs: list[int | None] = []  # None: the item is not of the kind the bound compares
     for t in targets:
         if not isinstance(t, str):
-            signs.append(_compared(value, t))
+            signs.append(_compared(value, t, quirks))
         elif isinstance(targets[0], str) or isinstance(value, str):
             signs.append(_text_sign(shown(), t, platform, refuse))
         else:
@@ -227,7 +234,7 @@ def _text_sign(item: str, criterion: str, platform: str, refuse: Callable[[str],
     return sign
 
 
-def _compared(value: Any, target: Any) -> int | None:
+def _compared(value: Any, target: Any, quirks: Quirks) -> int | None:
     """The sign of ``value`` against a number, a logical or an error; ``None`` for another type."""
     if isinstance(target, ErrorValue):
         return 0 if isinstance(value, ErrorValue) and str(value) == str(target) else None
@@ -237,7 +244,7 @@ def _compared(value: Any, target: Any) -> int | None:
         return None
     if not isinstance(target, float) or not isinstance(value, int | float):
         return None
-    return 0 if numbers_equal(value, target) else 1 if value > target else -1
+    return 0 if numbers_equal(value, target, quirks) else 1 if value > target else -1
 
 
 def _mac_sign(item: str, criterion: str, refuse: Callable[[str], Exception]) -> int:

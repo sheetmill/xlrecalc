@@ -83,6 +83,40 @@ for Mac and for Windows, which agree): arrays of pairs 1, 4, 7, 8 and 16 units i
 apart, as the last operation and nested, in dynamic and legacy array formulas, and `SUM` and
 `SUMPRODUCT` of array expressions.
 
+## `subtotals_under_values_field`
+
+**Excel**: in a pivot table, the subtotals by function of a field (Field Settings, "Custom") show wrong
+figures in the totals across the other axis when the values field (Σ Values) stands outside that field on
+its axis. All of these must hold: two data fields or more, Σ Values on the rows above the field, another
+row field inside it, and a column field; the wrong figures are then in the Grand Total column and in the
+column fields' subtotals, while each column's own are right. With Σ Values on the columns, the total rows
+go wrong the same way. A subtotal there is right only when the data fields, together and whatever column
+they summarize, keep the statistic it needs, or a subtotal by function of the axis's innermost field or
+of a field outside Σ Values needs it too:
+
+| Subtotal | Right when one of those is | Otherwise |
+|---|---|---|
+| Count | always | |
+| Sum | Sum, Average, StdDev, StdDevp, Var or Varp | 0 |
+| Max, Min, Product | the same function | 0 |
+| Count Numbers | Count Numbers, Average, StdDev, StdDevp, Var or Varp | 0 |
+| Average | Average, StdDev, StdDevp, Var or Varp, or Sum beside Count Numbers | 0 beside Count Numbers, else `#DIV/0!` |
+| StdDev, StdDevp, Var, Varp | StdDev, StdDevp, Var or Varp | 0 beside Average or Count Numbers, else `#DIV/0!` |
+
+A table of Sum of Amount and Max of Qty, its values first on the rows, shows an Average subtotal of
+`#DIV/0!` and a Min of 0 in its Grand Total column beside right ones for each year. This is a bug in Excel,
+its reason not known: the figures are as if the subtotals were made from running statistics that only the
+data fields had asked for. A web search found no published report of it.
+
+**Strict**: the function over the records, as everywhere else in the table; a calculated field's
+subtotals by function are empty, as elsewhere. Figures written to a file this way last until Excel next
+refreshes the table: it puts its own back.
+
+**Evidence**: capture `pivot_values_first` (Excel for Windows and Excel for Mac, which lay each table out
+themselves and agree on every figure; a refresh changes none): each function kept alone against every
+subtotal, data fields over two columns, three row fields, one and two column fields, blanks, texts,
+errors, hidden items, a calculated field, values shown as others, and the positions where Excel is right.
+
 ## Excel semantics, not quirks
 
 `CHAR` and `CODE` number characters in the platform's set, with en-US regional settings: Excel

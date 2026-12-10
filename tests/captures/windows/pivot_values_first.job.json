@@ -1,0 +1,3018 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261210-100431-pivot-values-first",
+  "package": "xlrecalc",
+  "purpose": "probe pivot_values_first: each case laid out and refreshed",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "k_sum.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_count.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_average.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_average.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_average.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_max.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_max.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_max.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_min.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_min.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_min.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_product.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_product.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_product.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_count_nums.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_count_nums.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_count_nums.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_stdev.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_stdev.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_stdev.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_stdevp.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_stdevp.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_stdevp.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_var.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_var.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_var.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_varp.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_varp.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_varp.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_sum_max.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_max.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_max.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_avg_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_avg_count.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_avg_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_var_min.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_var_min.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_var_min.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_sum_avg.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_avg.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_avg.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_three.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_three.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_three.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_one_kept.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_one_kept.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_one_kept.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_one_not.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_one_not.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_one_not.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "average",
+                "min"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_two.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_two.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_inner.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "n_both.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count",
+                "max"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "n_both.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "n_both.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r3_outer.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "r3_outer.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r3_outer.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r3_middle.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "r3_middle.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r3_middle.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r3_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Kind",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "r3_inner.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r3_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r3_two.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "var"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "r3_two.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r3_two.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "r1.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "r1.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "r1.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "m_mixed.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "m_mixed.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "m_mixed.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "m_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "m_count.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "m_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_sum.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_sum.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_sum.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_count.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_count.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_count.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "h_region.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_region.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_item.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "h_item.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_item.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "h_year.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "h_year.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "f_calc.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "f_calc.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "f_calc.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_pct.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_run.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_run.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_run.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "s_pct_col.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct_col.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "s_pct_col.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "c2_rows.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "c2_rows.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "c2_rows.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "c2_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "sum",
+                "count",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "c2_year.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "c2_year.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "c2_both.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count",
+                "sum"
+              ]
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "count",
+                "sum"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "c2_both.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "c2_both.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_year.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "columns",
+              "values_position": 1
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_year.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_year.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "t_region.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "columns",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "t_region.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "t_region.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_between.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 2
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_between.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_between.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_last.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 3
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_last.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_last.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_columns.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_columns.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_columns.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_r3_second.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 2
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_r3_second.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_r3_second.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_cols0.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_cols0.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_cols0.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "p_one.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "p_one.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "p_one.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_inner.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_outside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 2
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_outside.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_outside.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_outer_other.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 2
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "product"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_outer_other.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_outer_other.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_both_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_both_inside.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_both_inside.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_columns.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_columns.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_columns.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "k_sum_nums.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "sum",
+                "count",
+                "average",
+                "max",
+                "min",
+                "product",
+                "count_nums",
+                "stdev",
+                "stdevp",
+                "var",
+                "varp"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_nums.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "k_sum_nums.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_t_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "columns",
+              "values_position": 1
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Half",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_t_inner.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_t_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_t_outside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "columns",
+              "values_position": 2
+            },
+            {
+              "field": "Year",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            },
+            {
+              "field": "Half",
+              "subtotals": [
+                "min",
+                "average"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_t_outside.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "g_t_outside.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_inner.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count",
+                "max"
+              ]
+            },
+            {
+              "field": "Item",
+              "subtotals": [
+                "max"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_inner.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_inner.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "e_outer.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_settings",
+          "pivot": "PT",
+          "settings": [
+            {
+              "values_orientation": "rows",
+              "values_position": 1
+            },
+            {
+              "field": "Region",
+              "subtotals": [
+                "count",
+                "max"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "e_outer.laid.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "e_outer.again.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

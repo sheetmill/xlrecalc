@@ -10,6 +10,7 @@ from __future__ import annotations
 import ast
 import dataclasses
 import datetime as dt
+import functools
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -91,9 +92,12 @@ def compute_file(
     path: Path,
     source: Mapping[str, Sequence[object]],
     filters: Mapping[str, tuple[Filter, ...]] | None = None,
+    subtotals: Mapping[str, tuple[str, ...]] | None = None,
+    values_at: tuple[str, int] | None = None,
     **kwargs: Any,
 ) -> tuple[PivotResult, int, list[str]]:
-    """``compute`` over a workbook's pivot table as it stands, with ``filters`` by field.
+    """``compute`` over a workbook's pivot table as it stands, with ``filters`` by field, and
+    ``subtotals`` by function and the values field's axis and place where given.
 
     Gives the result, how many data fields there are, and the column fields (``"rows"`` first
     where the values field is on the rows).
@@ -205,7 +209,11 @@ def compute_file(
     src = {name: [_value(v) for v in column] for name, column in source.items()}
     for name, given in (filters or {}).items():  # in the file's order, which value filters take
         fields[name] = dataclasses.replace(fields.pop(name, Field()), filters=given)
+    for name, functions in (subtotals or {}).items():
+        fields[name] = dataclasses.replace(fields.get(name, Field()), subtotals=functions)
     on = "rows" if table.get("dataOnRows") == "1" else "columns"
+    if values_at is not None:
+        on, kwargs["values_position"] = values_at
     result = compute(
         src, rows=axis("rowFields"), columns=axis("colFields"), values=data, items=items,
         shared_items=shared, fields=fields, pages=pages, calculated_items=citems, values_axis=on,
@@ -228,7 +236,8 @@ def _excel(case: str, platform: str) -> tuple[dict[str, list[Any]], dict[tuple[i
         if kind == "cell":
             m = re.fullmatch(r"([A-Z]+)(\d+)", where)
             assert m is not None
-            cells[(int(m[2]), ord(m[1]) - 64)] = ast.literal_eval(value)
+            column = functools.reduce(lambda n, c: 26 * n + ord(c) - 64, m[1], 0)
+            cells[(int(m[2]), column)] = ast.literal_eval(value)
         elif kind == "field":
             fields[where] = [i for i in ast.literal_eval(value) if "t" not in i[1]]
         elif kind in lines:

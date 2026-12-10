@@ -18,6 +18,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
+from xlrecalc._quirks import Quirks
 from xlrecalc._values import ErrorValue
 
 _WORD = re.compile(r"[A-Za-z_\\][A-Za-z0-9_.\\]*")
@@ -44,9 +45,11 @@ class Calculated:
         fields: Sequence[str],
         platform: str,
         now: dt.datetime | None = None,
+        quirks: Quirks = Quirks.EXCEL,
     ) -> None:
         from xlrecalc._evaluate import Formula
 
+        self.quirks = quirks
         self.now = now  # one clock for every formula (TODAY, NOW)
 
         names = [*fields, *formulas]
@@ -58,7 +61,10 @@ class Calculated:
         for name, formula in formulas.items():
             text = formula[1:] if formula.startswith("=") else formula
             rewritten, refs = self._rewrite(text)
-            self._compiled[name] = (Formula.parse(rewritten, platform=platform), refs)
+            self._compiled[name] = (
+                Formula.parse(rewritten, platform=platform, quirks=quirks),
+                refs,
+            )
         self.uses: dict[str, set[str]] = {}  # each calculated field's source fields, through others
         for name in formulas:
             self.uses[name] = self._sources(name, [])
