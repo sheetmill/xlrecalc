@@ -66,7 +66,36 @@ def test_omitted_references_and_results() -> None:
         "ISREF", lambda r: seen.append(r) or (isinstance(r, Reference) and r.values() == ((5.0,),))
     )
     assert xlrecalc.evaluate("=ISREF(A2)", {"A2": 5}, functions=g) is True
-    assert seen[0].a1 == "A2" or seen[0].first_row == 2
+    assert seen[0] == Reference(None, 2, 1, 2, 1)
+    assert seen[0].a1 == "A2"
+    xlrecalc.evaluate("=ISREF(A2)", functions=g, sheet="Data")
+    assert seen[1].a1 == "'Data'!A2"
+
+
+def test_a_function_value_is_called_with_public_values() -> None:
+    """A ``LAMBDA`` argument takes what a cell can hold, an ``int`` and rows too, and gives it."""
+    given = [2, 2.0, "a", True, None, ErrorValue.NA, [[1, 2]]]
+    expected = ["21", "21", "a1", "TRUE1", "1", ErrorValue.NA, (("11", "21"),)]
+    for value, result in zip(given, expected, strict=True):
+        got = []
+        f = Functions().custom("CALL1", lambda fn, v=value, got=got: got.append(fn(v)) or 0)
+        g = Functions().override("MAP", lambda a, fn, v=value, got=got: got.append(fn(v)) or 0)
+        xlrecalc.evaluate("=CALL1(LAMBDA(x,x&1))", functions=f)
+        xlrecalc.evaluate("=MAP({1},LAMBDA(x,x&1))", functions=g)
+        assert got == [result, result]
+    blank = []
+    h = Functions().custom("CALL1", lambda fn: blank.append(fn(None)) or 0)
+    xlrecalc.evaluate("=CALL1(LAMBDA(x,x))", functions=h)
+    assert blank == [None]
+
+
+def test_an_argument_left_empty_or_off_the_end() -> None:
+    got = []
+    f = Functions().override("FIXED", lambda *a: got.append(a) or BUILTIN)
+    f.override("ROUND", lambda *a: got.append(a) or BUILTIN)
+    for formula in ("=FIXED(2.5)", "=FIXED(2.5,)", "=ROUND(2.5,)"):
+        xlrecalc.evaluate(formula, functions=f)
+    assert got == [(2.5,), (2.5, OMITTED), (2.5, 0.0)]
 
 
 def test_results_no_cell_holds_are_value_errors() -> None:

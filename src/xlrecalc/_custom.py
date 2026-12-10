@@ -52,7 +52,12 @@ class _Marker:
 
 
 OMITTED: Any = _Marker("OMITTED")
-"""An argument the formula does not give (``ROUND(2.5,)`` or ``ROUND(2.5)``'s second)."""
+"""What a function of the caller's receives for an argument left empty (``MYFUNC(1,,2)``'s second).
+
+An override receives it where Excel's function tells an empty argument from a value
+(``FIXED(2.5,)``); where Excel reads one as 0, the override receives 0 (``ROUND(2.5,)``). An
+argument left off the end (``FIXED(2.5)``) is not passed at all: give the function's parameter a
+default."""
 
 BUILTIN: Any = _Marker("BUILTIN")
 """Returned by an override: compute this call as the package does without the override."""
@@ -133,7 +138,27 @@ class Functions:
 
     ``functions=`` on ``load``, ``Loader``, ``recalculate``, ``evaluate``, ``Formula.parse`` and
     ``ConditionalFormula``'s constructors takes one; each takes a copy, so registering later changes
-    nothing already loaded or parsed. As ``sqlite3``'s ``create_function``, per connection.
+    nothing already loaded or parsed: they belong to a workbook or a formula, never to the process,
+    as functions made with ``sqlite3``'s ``create_function`` belong to a connection.
+
+    **What a function receives.** Numbers as ``float``, texts as ``str``, logicals as ``bool``,
+    errors as :class:`ErrorValue`, a blank as ``None``, an argument left empty as
+    :data:`OMITTED`, an array as a tuple of rows. A custom function (:meth:`custom`) receives a
+    reference to one cell as the cell's value and one to a range as rows of values, and is
+    called once a call. An override (:meth:`override`) receives what Excel's own function
+    works on: arguments already converted (``"2"`` as 2.0 where Excel takes a number), a
+    :class:`Reference`, read with :meth:`Reference.values`, where the function takes a
+    reference, a callable where it takes a ``LAMBDA``; given an array for a one-value argument
+    it is called for each element, and an error among such arguments is the result without a
+    call. An override of a function xlrecalc does not compute (``WEBSERVICE``) receives every
+    argument as the formula gives it.
+
+    **What it returns.** A number, ``str``, ``bool``, :class:`ErrorValue`, ``None`` for a blank,
+    or rows of those (equally long sequences) for an array; anything else is ``#VALUE!``. An
+    override may return :data:`BUILTIN` to have the call computed as without it, or raise
+    :class:`UnsupportedError` to decline it: the cell keeps the value the file holds and the
+    report names it. Any other exception, and any a custom function raises, is the cell's
+    ``#VALUE!`` in a workbook and an entry of ``Report.exceptions``; ``evaluate`` raises it.
 
     Args:
         regex: The regular-expression engine (a ``RegexEngine``) of ``REGEXTEST``,
@@ -153,8 +178,8 @@ class Functions:
 
         Args:
             name: The function's name, in any case, without a file prefix.
-            fn: Called with the arguments in public form (module docstring); returns a value,
-                rows of values, ``BUILTIN``, or raises ``UnsupportedError`` to decline.
+            fn: Called with the arguments as the class's description says; returns a value,
+                rows of values, or ``BUILTIN``, or raises ``UnsupportedError`` to decline.
             volatile: Whether cells calling it are evaluated at every recalculation; ``None``
                 keeps the built-in's (``RAND`` volatile, ``WEBSERVICE`` not). It changes no
                 opening rule: ``recalc_on_load`` still decides what loading evaluates.
@@ -187,7 +212,7 @@ class Functions:
         Args:
             name: The name, as the formula bar shows it, in any case.
             fn: Called with every argument evaluated (a range as rows of values, ``OMITTED`` for
-                one not given); returns a value or rows of values.
+                one left empty); returns a value or rows of values.
             volatile: Whether cells calling it are evaluated at every recalculation.
 
         Returns:
@@ -279,8 +304,14 @@ def to_public(value: Any, ctx: Any, *, references: bool = True) -> Any:
     if type(value) is tuple:
         return _rows(value)
     if type(value) is Lambda:
-        return lambda *args: from_public(ctx.ops.helper_call(value, tuple(args)))
+        return lambda *args: _call_value(value, args, ctx)
     return value
+
+
+def _call_value(fn: Lambda, args: tuple[Any, ...], ctx: Any) -> Any:
+    """A function value called by the caller's function: public arguments in, a public value out."""
+    given = tuple(MISSING if a is OMITTED else from_public(a) for a in args)
+    return to_public(ctx.ops.helper_call(fn, given), ctx, references=False)
 
 
 def _rows(array: Any) -> tuple[tuple[Any, ...], ...]:
@@ -288,10 +319,12 @@ def _rows(array: Any) -> tuple[tuple[Any, ...], ...]:
 
 
 def _reference(ref: Ref, ctx: Any) -> Any:
-    from xlrecalc._evaluate import Reference
+    from xlrecalc._evaluate import OWN_SHEET, Reference
 
     sheets = getattr(ctx, "sheets", None)
     name = sheets[ref.sheet].name if sheets is not None and ref.sheet is not None else None
+    if name == OWN_SHEET:  # ``evaluate`` without ``sheet=``: the formula's own, unnamed
+        name = None
     return Reference(
         name, ref.r1 + 1, ref.c1 + 1, ref.r2 + 1, ref.c2 + 1, _read=lambda: _rows(to_array(ref))
     )

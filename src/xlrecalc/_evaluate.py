@@ -34,7 +34,7 @@ from xlrecalc._workbook import _REF, FormulaError, _axis, _constant, _file_formu
 
 __all__ = ["Formula", "Reference", "UnsupportedError", "evaluate"]
 
-_OWN = "*"  # the formula's own sheet when it has no name: no sheet can be called that
+OWN_SHEET = "*"  # the formula's own sheet when it has no name: no sheet can be called that
 
 
 class UnsupportedError(FormulaError):
@@ -391,7 +391,7 @@ class _AdHoc(Engine):
         super().__init__(**options)
         self.info_state = None  # no workbook: INFO's file kinds are reported
         self.own = sheet
-        self.add_sheet(sheet if sheet is not None else _OWN)
+        self.add_sheet(sheet if sheet is not None else OWN_SHEET)
         self._resolver: Resolver | None = None
         self._resolved: dict[int, list[tuple[int, int, int, int]]] = {}  # boxes of many cells
         self._resolved_cells: set[tuple[int, int, int]] = set()  # (sheet, row, col) asked alone
