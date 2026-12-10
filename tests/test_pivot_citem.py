@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from xlformat import builtin_format
 
 from tests.test_pivot import _po_split
 from tests.test_pivot_discrete import _ours as _po_ours
@@ -100,6 +101,11 @@ def compute_file(
     with zipfile.ZipFile(path) as z:
         cache = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
         table = ET.fromstring(z.read("xl/pivotTables/pivotTable1.xml"))
+        styles = ET.fromstring(z.read("xl/styles.xml"))
+    formats = {
+        str(n): builtin_format(n, platform=kwargs.get("platform", "windows"))
+        for n in (2, 3, 4, 7, 9, 10, 11, 12, 14, 15, 20, 22, 44, 49)
+    } | {f.get("numFmtId"): f.get("formatCode") for f in styles.iterfind(".//m:numFmt", _NS)}
     names, shared, groups, calculated = [], {}, {}, {}
     ranges: dict[str, tuple[int, Grouping]] = {}
     for f in cache.iterfind(".//m:cacheField", _NS):
@@ -151,10 +157,13 @@ def compute_file(
         if xs:
             items[names[k]] = [
                 Item(values[int(i.get("x") or 0)], False, int(i.get("x") or 0),
-                     i.get("h") == "1", i.get("sd") != "0")
+                     i.get("h") == "1", i.get("sd") != "0", i.get("n"))
                 for i in xs
             ]  # fmt: skip
         own = fields.get(names[k], Field())
+        if code := formats.get(pf.get("numFmtId") or "0"):
+            own = dataclasses.replace(own, number_format=code)
+            fields[names[k]] = own
         by_function = tuple(
             FILE_SUBTOTALS[a.removesuffix("Subtotal")]
             for a, v in pf.attrib.items()

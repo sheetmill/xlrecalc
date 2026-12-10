@@ -14,7 +14,7 @@ import pytest
 
 from tests import test_pivot_citem as citem
 from tests.test_pivot_group_filters import filters_in
-from xlrecalc import ErrorValue, UnsupportedError
+from xlrecalc import ErrorValue
 from xlrecalc.pivot import Field, Filter, PivotResult, compute
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -22,11 +22,6 @@ FILES = {
     "windows": CAPTURES / "windows" / "pivot_rest.tsv",
     "mac": CAPTURES / "pivot_rest_mac.tsv",
 }
-# a label filter matching dates or other numbers by their text in the field's number format, which
-# compute does not know
-BY_FORMAT = {f"x_contains_{x}" for x in (
-    "2", "2_14", "slash", "slash_14", "dash", "colon", "colon_14",
-)} | {"x_true", "x_begins_t", "x_error", "x_not_error"}  # fmt: skip
 
 
 def _cases() -> list[str]:
@@ -70,10 +65,6 @@ def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, lis
 def test_sorts_and_filters(
     case: str, platform: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    if case in BY_FORMAT:
-        with pytest.raises(UnsupportedError):
-            computed(case, tmp_path, platform)
-        return
     monkeypatch.setattr(citem, "FILES", FILES)
     result, n, columns = computed(case, tmp_path, platform)
     citem.compare(result, n, columns, *citem._excel(case, platform))
@@ -95,6 +86,7 @@ def test_labels_match_logicals_and_errors_by_their_texts() -> None:
                          fields={"R": Field(filters=(rule,))})  # fmt: skip
         return result.values[(len(result.row_lines) - 1, 0, 0)]
 
-    assert total("label_equals", "TRUE") == 9.0
+    assert total("label_equals", "TRUE") == 1.0  # the logical alone
+    assert total("label_begins_with", "TRUE") == 9.0
     assert total("label_begins_with", "#") == 4.0
     assert total("label_does_not_contain", "e") == 20.0

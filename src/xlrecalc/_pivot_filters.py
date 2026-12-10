@@ -12,9 +12,20 @@ import re
 from collections.abc import Callable, Sequence
 from typing import Any
 
+import xlformat
+
 from xlrecalc._arith import plain_sum
-from xlrecalc._compare import COLLATIONS, utf16_units, wildcard
-from xlrecalc._numtext import number_to_text
+from xlrecalc._compare import (
+    COLLATIONS,
+    NOTHING,
+    criterion_value,
+    numbers_equal,
+    utf16_units,
+    wildcard,
+)
+from xlrecalc._numtext import number_to_text, text_to_number
+from xlrecalc._quirks import Quirks
+from xlrecalc._values import ErrorValue
 
 LABEL_MATCHES = {
     "label_equals": ("{}", True),
@@ -62,13 +73,17 @@ DATE = DATE_GIVEN | DATE_DYNAMIC
 
 KINDS = LABEL | VALUE | DATE
 
-_NUMBER = re.compile(r"[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
+_FRACTION = re.compile(r"\s*(\d+)/(\d*[1-9]\d*)\s*")
+_LOCALE = re.compile(r"\[\$[^\]-]*-([^\],]+)[^\]]*\]")
+_HEX = re.compile(r"[0-9A-Fa-f]+")
+_QUOTED = re.compile(r'"[^"]*"|\\.|\[[^\]]*\]')
+_NAMED = re.compile(r"mmm|ddd|aaa", re.I)
 _WINDOWS_KEY = COLLATIONS["windows"]
 _SETTLED_ON_MAC = frozenset("*?~")  # the symbols whose place the Mac's comparisons agree on
 
 
 def caption(value: Any, renamed: str | None) -> str:
-    """The text a label filter tests: an item's caption as Excel shows it (``(blank)``)."""
+    """An item's text with no number format: its new name, a value's text (``(blank)``)."""
     if renamed is not None:
         return renamed
     if value is None:
@@ -80,94 +95,167 @@ def caption(value: Any, renamed: str | None) -> str:
     return str(value)
 
 
-def criterion_number(value: Any) -> float | None:
-    """The criterion as a number when it is one or reads as one (the file keeps no type)."""
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, int | float):
-        return float(value)
-    if isinstance(value, str) and _NUMBER.fullmatch(value.strip()):
-        return float(value)
-    return None
+def shown_text(
+    value: Any,
+    renamed: str | None,
+    number_format: str | None,
+    serial: float | None,
+    platform: Any,
+    regional_settings: xlformat.RegionalSettings,
+    *,
+    date1904: bool,
+) -> str:
+    """The text a label filter tests: the item as the pivot table shows it.
+
+    ``serial`` is a number's value or a date's serial number, ``None`` for any other value, which
+    no number format changes. In General a date shows the short date, with its time when it has
+    one, and a number all its 15 digits.
+    """
+    if renamed is not None or serial is None:
+        return caption(value, renamed)
+    code = number_format or "General"
+    if code.casefold() == "general":
+        if not isinstance(value, dt.datetime):
+            return number_to_text(serial)
+        timed = value.time() != dt.time()
+        code = xlformat.builtin_format(
+            22 if timed else 14, platform=platform, regional_settings=regional_settings
+        )
+    return xlformat.format_value(
+        serial, code, platform=platform, regional_settings=regional_settings, date1904=date1904
+    )
 
 
-def criterion_text(value: Any) -> str:
-    """A criterion as the text a wildcard label filter matches against."""
-    number = criterion_number(value) if not isinstance(value, str) else None
-    return number_to_text(number) if number is not None else str(value)
+def foreign_names(code: str) -> bool:
+    """Whether a format names its months or days in a language other than English.
+
+    ``xlformat`` writes their names in English whatever the format's locale tag (``[$-407]``).
+    """
+    for tag in _LOCALE.findall(code):
+        if not _HEX.fullmatch(tag):
+            english = tag.lower().startswith(("en", "x-sys"))
+        else:
+            lcid = int(tag, 16)
+            english = lcid in (0xF800, 0xF400) or lcid & 0x3FF == 9
+        if not english and _NAMED.search(_QUOTED.sub("", code)):
+            return True
+    return False
+
+
+def operand(value: Any, date1904: bool, today: dt.date) -> Any:
+    """What a criterion compares with: a number (a date's serial), a logical, an error or a text.
+
+    A text is read as ``COUNTIF`` reads its criterion (``"30%"``, ``"1,000"``, ``"$5"``,
+    ``"1/1/2025"``), but two numbers and a slash, which are a fraction here.
+    """
+    if not isinstance(value, str):
+        return float(value) if isinstance(value, int) and not isinstance(value, bool) else value
+    if m := _FRACTION.fullmatch(value):
+        return float(m[1]) / float(m[2])
+    return criterion_value(value, Quirks.EXCEL, date1904, today)
 
 
 def label_keeps(
     kind: str,
     value: Any,
-    shown: str,
+    shown: Callable[[], str],
     value1: Any,
     value2: Any,
     platform: str,
     refuse: Callable[[str], Exception],
+    date1904: bool,
+    today: dt.date,
 ) -> bool:
-    """Whether a label filter keeps the item of ``value`` shown as ``shown``.
+    """Whether a label filter keeps the item of ``value``, whose text ``shown`` gives.
 
-    Wildcard kinds match the caption without case; ordered kinds compare numbers with a numeric
-    criterion, and with a text criterion put numbers and the blank below every text and texts in
-    Excel's order of text (Windows' word sort), without case.
+    ``value`` is a date's serial number, a renamed item's name. The wildcard kinds match the text
+    without case, but equals and does not equal compare values when the criterion reads as a
+    number, a logical or an error. The ordered kinds compare values of the criterion's type; with
+    a text, every item by its text, in Excel's order of text (Windows' word sort), without case.
     """
+    target = operand(value1, date1904, today)
+    if kind in ("label_equals", "label_does_not_equal") and not isinstance(target, str):
+        equal = _compared(value, target) == 0
+        if kind == "label_does_not_equal":
+            return not equal
+        if isinstance(target, float) and isinstance(value, str):  # "7.0" is equal to 7
+            number = text_to_number(value, date1904=date1904, today=today)
+            equal = number is not None and numbers_equal(number, target)
+        return equal
     if kind in LABEL_MATCHES:
         pattern, keeps = LABEL_MATCHES[kind]
-        found = wildcard(utf16_units(pattern.format(criterion_text(value1)))).fullmatch(
-            utf16_units(shown)
-        )
+        text = value1 if isinstance(value1, str) else caption(value1, None)
+        found = wildcard(utf16_units(pattern.format(text))).fullmatch(utf16_units(shown()))
         return (found is not None) == keeps
-    bounds = [value1] if kind not in ("label_between", "label_not_between") else [value1, value2]
-    numbers = [criterion_number(b) for b in bounds]
-    if any(n is None for n in numbers) and not all(n is None for n in numbers):
-        raise refuse("a label filter between a number and a text")
-    is_number = isinstance(value, int | float) and not isinstance(value, bool)
-    if numbers[0] is not None:  # a numeric criterion compares numeric items alone
-        if not is_number:
-            if kind == "label_not_between":
-                raise refuse("a numeric label_not_between over an item that is not a number")
-            return False
-        signs = [(value > n) - (value < n) for n in numbers]
-    elif value is None or is_number:  # below every text
-        signs = [-1] * len(bounds)
-    else:
-        if platform == "mac":
-            for b in bounds:
-                _mac_settled(shown, str(b), refuse)
-        key = _WINDOWS_KEY(shown.casefold())
-        signs = []
-        for b in bounds:
-            other = _WINDOWS_KEY(str(b).casefold())
-            signs.append((key > other) - (key < other))  # type: ignore[operator]
-    s: int = signs[0]
+    targets = [target]
+    if kind in ("label_between", "label_not_between"):
+        targets.append(operand(value2, date1904, today))
+    if any(t is NOTHING for t in targets):
+        raise refuse("a label comparison with an error newer than Excel 2007's")
+    signs: list[int | None] = []  # None: the item is not of the kind the bound compares
+    for t in targets:
+        if not isinstance(t, str):
+            signs.append(_compared(value, t))
+        elif isinstance(targets[0], str) or isinstance(value, str):
+            signs.append(_text_sign(shown(), t, platform, refuse))
+        else:
+            signs.append(None)
+    s = signs[0]
+    if kind == "label_between":
+        return s is not None and s >= 0 and signs[1] is not None and signs[1] <= 0
+    if kind == "label_not_between":
+        return (s is not None and s < 0) or (signs[1] is not None and signs[1] > 0)
+    if s is None:
+        return False
     if kind == "label_greater_than":
         return s > 0
     if kind == "label_greater_than_or_equal_to":
         return s >= 0
-    if kind == "label_less_than":
-        return s < 0
-    if kind == "label_less_than_or_equal_to":
-        return s <= 0
-    inside = s >= 0 and signs[1] <= 0
-    return inside if kind == "label_between" else not inside
+    return s < 0 if kind == "label_less_than" else s <= 0
 
 
-def _mac_settled(item: str, criterion: str, refuse: Callable[[str], Exception]) -> None:
-    """Refuse a comparison on the Mac that its unknown order of symbols would decide."""
+def _text_sign(item: str, criterion: str, platform: str, refuse: Callable[[str], Exception]) -> int:
+    if platform == "mac":
+        return _mac_sign(item, criterion, refuse)
+    a, b = _WINDOWS_KEY(item.casefold()), _WINDOWS_KEY(criterion.casefold())
+    sign: int = (a > b) - (a < b)  # type: ignore[operator]
+    return sign
+
+
+def _compared(value: Any, target: Any) -> int | None:
+    """The sign of ``value`` against a number, a logical or an error; ``None`` for another type."""
+    if isinstance(target, ErrorValue):
+        return 0 if isinstance(value, ErrorValue) and str(value) == str(target) else None
+    if isinstance(target, bool) or isinstance(value, bool):
+        if isinstance(target, bool) and isinstance(value, bool):
+            return value - target
+        return None
+    if not isinstance(target, float) or not isinstance(value, int | float):
+        return None
+    return 0 if numbers_equal(value, target) else 1 if value > target else -1
+
+
+def _mac_sign(item: str, criterion: str, refuse: Callable[[str], Exception]) -> int:
+    """The sign of two texts as Excel for Mac orders them, where the captures decide it.
+
+    The first difference decides: letters and digits as on Windows, a symbol below both, ``-``
+    too, which Windows passes over (captures ``pivot_filter``, ``pivot_number_format``). Two
+    symbols other than ``~`` beside ``*`` or ``?`` are refused, as is a character beyond ASCII
+    and what stands after a ``-`` or a ``'`` the two share.
+    """
     a, b = item.casefold(), criterion.casefold()
-    for text in (a, b):
-        if not text.isascii() or "'" in text or "-" in text:
-            raise refuse("on the Mac, a label comparison over a symbol whose order is not known")
     for x, y in zip(a, b, strict=False):
-        if x != y:  # the first difference decides: two symbols other than ~ beside * or ?
-            if (
-                not x.isalnum()
-                and not y.isalnum()
-                and not ("~" in (x, y) and {x, y} <= _SETTLED_ON_MAC)
-            ):
-                raise refuse("on the Mac, a label comparison between two symbols")
-            return
+        if not (x.isascii() and y.isascii()) or "'" in (x, y) or x == y == "-":
+            raise refuse("on the Mac, a label comparison over a symbol whose order is not known")
+        if x == y:
+            continue
+        if x.isalnum() != y.isalnum():
+            return 1 if x.isalnum() else -1
+        if not x.isalnum() and not ("~" in (x, y) and {x, y} <= _SETTLED_ON_MAC):
+            raise refuse("on the Mac, a label comparison between two symbols")
+        left, right = _WINDOWS_KEY(x), _WINDOWS_KEY(y)
+        return 1 if left > right else -1  # type: ignore[operator]
+    return (len(a) > len(b)) - (len(a) < len(b))
 
 
 def _week_start(day: dt.date) -> dt.date:

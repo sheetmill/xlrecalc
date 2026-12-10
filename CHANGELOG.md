@@ -87,6 +87,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`pivot`'s module docstring, "Field filters"). Capture `pivot_filter` (`capture/pivot_filter_probe.py`, both
   platforms: 124 cases over ten pivot tables built by Excel for Windows, filters written in file form and applied by a
   refresh) checks every line, value and field item (`tests/test_pivot_filter.py`).
+- `xlrecalc.pivot.Field.number_format`: the pivot field's number format code (`None`: General), in whose text a label
+  filter tests numbers and dates. A caller reading a file passes the one `pivotField@numFmtId` names (not the cache
+  field's, nor the source cells'); left out on a formatted field, the filter keeps the wrong rows. Label filters over
+  dates beside other values or a calculated item, which raised `UnsupportedError`, now compute, in General by the
+  short date; so do a not between over every kind of value and bounds of two kinds. One whose text names months or days
+  in a language other than English raises it. Label filters also read their criterion as Excel does, where they took
+  `30%`, `1,000`, `$5`, `1/1/2025`, `TRUE` and `#N/A` for texts: equals and does not equal compare values with those (a
+  half shown as `50%` equals `0.5`, 0.1234 shown as `0.12` does not equal `0.12`), the ordered kinds compare items of
+  the criterion's type, and a text criterion compares a number by the text shown; a renamed item is its new name in
+  all of them. An equals filter the file holds as a list of one text (`<filters><filter val>`) matches the text shown
+  whole instead, which `compute` does not do yet. Capture `pivot_number_format` (`capture/pivot_number_format_probe.py`,
+  both platforms, 293 cases; `tests/test_pivot_number_format.py`).
 - `xlrecalc.pivot.PivotResult.ungrouped`: the fields whose grouping a refresh removes, as Excel does where a field grouped
   by periods or ranges holds a blank, a text, a logical or an error, or a date grouped by hand has left the source;
   `compute` gives the table without the groups (it raised `UnsupportedError`). Captures `pivot_group_breaks`
@@ -95,8 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In `xlrecalc.pivot.compute`, fields grouped by periods or ranges sorted either way, by their groups' texts; value and
   Top 10 filters over a calculated field, or over values shown as another (tested before they are shown); date filters
   on dates with blanks, and ignored, as Excel's refresh drops them, on fields of mixed kinds; label filters over
-  logicals and errors, and the ordered ones over dates. A label filter matching texts on a field holding dates still
-  raises `UnsupportedError`: Excel tests the text the field's number format gives. Capture `pivot_rest`
+  logicals and errors, and over dates. Capture `pivot_rest`
   (`capture/pivot_rest_probe.py`, both platforms, 56 cases) checks them (`tests/test_pivot_rest.py`).
 - Filters on grouped fields in `xlrecalc.pivot.compute`, the Years, Quarters and Months fields Excel adds by itself among
   them: a value or Top 10 filter on any field of groups, and date filters on the dates they group, on an axis or not,

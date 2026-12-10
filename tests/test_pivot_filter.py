@@ -342,7 +342,6 @@ _SOURCE = {
 
 _NEGATIVE = {**_SOURCE, "V": [1.0, -9.0, 1.0, 1.0]}
 _ZEROS = {**_SOURCE, "V": [0.0, 2.0, 3.0, 0.0]}
-_MIXED = {**_SOURCE, "D": [*_SOURCE["D"][:3], "x"]}
 
 
 def _shown(**kwargs: Any) -> list[object]:
@@ -374,7 +373,6 @@ def test_one_clock_for_date_filters_and_today_in_calculated_fields() -> None:
         ({"C": [Filter("label_equals", "x")]}, {"pages": {"C": None}}),
         ({"R": [Filter("value_top_percent", 50, data_field=0)]}, {"source": _NEGATIVE}),
         ({"R": [Filter("value_top_sum", 2, data_field=0)]}, {"source": _ZEROS}),
-        ({"D": [Filter("label_contains", "2")]}, {"rows": ["R", "D"], "source": _MIXED}),
     ],
 )  # fmt: skip
 def test_shapes_no_capture_settles_are_refused(fields: dict, kwargs: dict) -> None:

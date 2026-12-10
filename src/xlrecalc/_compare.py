@@ -56,7 +56,7 @@ _MATCHES_NOTHING: Final = frozenset(USUAL) - _NAMED_BY_TEXT
 """A criterion's text that matches nothing, neither the text nor (shown for ``#CALC!`` only, the
 one newer error a capture's cell holds) the error: the newer codes (capture ``error_text``).
 ``"#EXTERNAL!"`` is text."""
-_NOTHING: Final = object()
+NOTHING: Final = object()
 
 
 def numbers_equal(a: float, b: float, quirks: Quirks = Quirks.EXCEL) -> bool:
@@ -314,8 +314,8 @@ def criterion(
         return lambda cell: cell is BLANK
     if op == "<>" and operand == "":
         return lambda cell: cell is not BLANK
-    target = _criterion_value(operand, quirks, date1904, today)
-    if target is _NOTHING:
+    target = criterion_value(operand, quirks, date1904, today)
+    if target is NOTHING:
         if op in (None, "="):
             return lambda cell: False
         if op == "<>":
@@ -358,15 +358,15 @@ def _or_text_number(
     return test
 
 
-def _criterion_value(
+def criterion_value(
     operand: str, quirks: Quirks, date1904: bool = False, today: dt.date | None = None
 ) -> Any:
-    """The value a criterion's operand stands for; ``_NOTHING`` for a newer error's text."""
+    """The value a criterion's operand stands for; ``NOTHING`` for a newer error's text."""
     upper = operand.upper()
     if upper in _NAMED_BY_TEXT:
         return ErrorValue(upper)
     if upper in _MATCHES_NOTHING:
-        return _NOTHING
+        return NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
     number = text_to_number(operand, quirks, date1904=date1904, today=today)

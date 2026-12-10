@@ -1531,10 +1531,16 @@ filters' flags stay apart by field (`PivotResult.kept_records`), each field's it
 can leave one field's out (a slicer's items with no data) or put them all together (the records Show
 Details lists); value filters, which neither of those counts, are not among them. One `now` serves
 the relative date filters and the `TODAY` and `NOW` of calculated fields and items, so a refresh
-reads one clock. Label comparisons use the Windows order of text (`COLLATIONS["windows"]`, which the
-captured symbol order matches) on both platforms, and refuse on the Mac what its own comparison of
-symbols would decide. Where a capture shows Excel's result but not its reason (a percent over a
-negative total), `compute` refuses the shape rather than fit one case.
+reads one clock. A label filter tests what the table shows: `shown_text` gives an item's new name,
+or a number or a date in the pivot field's own format (`Field.number_format`, through
+`xlformat.format_value`; a date in General by the short date), and `operand` reads the criterion as
+`COUNTIF` does (`_compare.criterion_value`), so equals and the ordered kinds compare values where it
+reads as one (capture `pivot_number_format`). The text is made only when a test needs it, which is
+where a format naming months in a language `xlformat` does not write is refused. Label comparisons
+use the Windows order of text (`COLLATIONS["windows"]`, which the captured symbol order matches) on
+both platforms, and refuse on the Mac what its own comparison of symbols would decide. Where a
+capture shows Excel's result but not its reason (a percent over a negative total), `compute` refuses
+the shape rather than fit one case.
 
 "Show items with no data" (`Field.show_items_with_no_data`, capture `pivot_show_all`) adds lines and
 no records: `_axis` lays out, under each parent, the items with records and, for such a field, every
