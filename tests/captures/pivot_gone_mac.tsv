@@ -1,0 +1,757 @@
+# suite: pivot_gone
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-09
+# generator: capture/pivot_gone_probe.py (mac), capture/pivot_refresh_only.applescript
+# method: each case's workbook opened, its pivot table refreshed, a copy saved; the copy
+#   opened and refreshed the same way
+# columns: case, kind, where, attributes or type, value (Python repr)
+pg_1_g1	cell	A1	s	'Key'
+pg_1_g1	cell	B1	s	'(All)'
+pg_1_g1	cell	A3	s	'Row Labels'
+pg_1_g1	cell	B3	s	'Sum of Qty'
+pg_1_g1	cell	A4	s	'A'
+pg_1_g1	cell	B4	n	42405.0
+pg_1_g1	cell	A5	s	'B'
+pg_1_g1	cell	B5	n	23130.0
+pg_1_g1	cell	A6	s	'Grand Total'
+pg_1_g1	cell	B6	n	65535.0
+pg_1_g1	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+pg_1_g1	field	Region	{}	[]
+pg_1_g1	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_1_g1	field	Qty	{}	[]
+pg_1_g1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_1_g1	rowItems	0	{}	[0]
+pg_1_g1	rowItems	1	{}	[1]
+pg_1_g1	rowItems	2	{"t":"grand"}	[0]
+pg_1_g1	colItems	0	{}	[]
+pg_1_g1	pages			['<pageField fld="0" hier="-1"/>']
+pg_1_g1	again			'same'
+pg_0_g0	cell	A1	s	'Key'
+pg_0_g0	cell	B1	s	'(All)'
+pg_0_g0	cell	A3	s	'Row Labels'
+pg_0_g0	cell	B3	s	'Sum of Qty'
+pg_0_g0	cell	A4	s	'A'
+pg_0_g0	cell	B4	n	42405.0
+pg_0_g0	cell	A5	s	'B'
+pg_0_g0	cell	B5	n	23130.0
+pg_0_g0	cell	A6	s	'Grand Total'
+pg_0_g0	cell	B6	n	65535.0
+pg_0_g0	field	Key	{"axis":"axisPage"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+pg_0_g0	field	Region	{}	[]
+pg_0_g0	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_0_g0	field	Qty	{}	[]
+pg_0_g0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_0_g0	rowItems	0	{}	[0]
+pg_0_g0	rowItems	1	{}	[1]
+pg_0_g0	rowItems	2	{"t":"grand"}	[0]
+pg_0_g0	colItems	0	{}	[]
+pg_0_g0	pages			['<pageField fld="0" hier="-1"/>']
+pg_0_g0	again			'same'
+pg_3_g3	cell	A1	s	'Key'
+pg_3_g3	cell	B1	s	'(All)'
+pg_3_g3	cell	A3	s	'Row Labels'
+pg_3_g3	cell	B3	s	'Sum of Qty'
+pg_3_g3	cell	A4	s	'A'
+pg_3_g3	cell	B4	n	42405.0
+pg_3_g3	cell	A5	s	'B'
+pg_3_g3	cell	B5	n	23130.0
+pg_3_g3	cell	A6	s	'Grand Total'
+pg_3_g3	cell	B6	n	65535.0
+pg_3_g3	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), (None, {'t': 'default'})]
+pg_3_g3	field	Region	{}	[]
+pg_3_g3	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_3_g3	field	Qty	{}	[]
+pg_3_g3	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_3_g3	rowItems	0	{}	[0]
+pg_3_g3	rowItems	1	{}	[1]
+pg_3_g3	rowItems	2	{"t":"grand"}	[0]
+pg_3_g3	colItems	0	{}	[]
+pg_3_g3	pages			['<pageField fld="0" hier="-1"/>']
+pg_3_g3	again			'same'
+pg_2_g0	cell	A1	s	'Key'
+pg_2_g0	cell	B1	n	45381.0
+pg_2_g0	cell	A3	s	'Row Labels'
+pg_2_g0	cell	B3	s	'Sum of Qty'
+pg_2_g0	cell	A4	s	'A'
+pg_2_g0	cell	B4	n	1280.0
+pg_2_g0	cell	A5	s	'B'
+pg_2_g0	cell	B5	n	2560.0
+pg_2_g0	cell	A6	s	'Grand Total'
+pg_2_g0	cell	B6	n	3840.0
+pg_2_g0	field	Key	{"axis":"axisPage"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+pg_2_g0	field	Region	{}	[]
+pg_2_g0	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_2_g0	field	Qty	{}	[]
+pg_2_g0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_2_g0	rowItems	0	{}	[0]
+pg_2_g0	rowItems	1	{}	[1]
+pg_2_g0	rowItems	2	{"t":"grand"}	[0]
+pg_2_g0	colItems	0	{}	[]
+pg_2_g0	pages			['<pageField fld="0" item="1" hier="-1"/>']
+pg_2_g0	again			'same'
+pg_1_g12	cell	A1	s	'Key'
+pg_1_g12	cell	B1	s	'(All)'
+pg_1_g12	cell	A3	s	'Row Labels'
+pg_1_g12	cell	B3	s	'Sum of Qty'
+pg_1_g12	cell	A4	s	'A'
+pg_1_g12	cell	B4	n	42405.0
+pg_1_g12	cell	A5	s	'B'
+pg_1_g12	cell	B5	n	23130.0
+pg_1_g12	cell	A6	s	'Grand Total'
+pg_1_g12	cell	B6	n	65535.0
+pg_1_g12	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+pg_1_g12	field	Region	{}	[]
+pg_1_g12	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_1_g12	field	Qty	{}	[]
+pg_1_g12	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_1_g12	rowItems	0	{}	[0]
+pg_1_g12	rowItems	1	{}	[1]
+pg_1_g12	rowItems	2	{"t":"grand"}	[0]
+pg_1_g12	colItems	0	{}	[]
+pg_1_g12	pages			['<pageField fld="0" hier="-1"/>']
+pg_1_g12	again			'same'
+pg_1_g1_new	cell	A1	s	'Key'
+pg_1_g1_new	cell	B1	s	'(All)'
+pg_1_g1_new	cell	A3	s	'Row Labels'
+pg_1_g1_new	cell	B3	s	'Sum of Qty'
+pg_1_g1_new	cell	A4	s	'A'
+pg_1_g1_new	cell	B4	n	42405.0
+pg_1_g1_new	cell	A5	s	'B'
+pg_1_g1_new	cell	B5	n	23130.0
+pg_1_g1_new	cell	A6	s	'Grand Total'
+pg_1_g1_new	cell	B6	n	65535.0
+pg_1_g1_new	field	Key	{"axis":"axisPage"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {}), (None, {'t': 'default'})]
+pg_1_g1_new	field	Region	{}	[]
+pg_1_g1_new	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pg_1_g1_new	field	Qty	{}	[]
+pg_1_g1_new	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pg_1_g1_new	rowItems	0	{}	[0]
+pg_1_g1_new	rowItems	1	{}	[1]
+pg_1_g1_new	rowItems	2	{"t":"grand"}	[0]
+pg_1_g1_new	colItems	0	{}	[]
+pg_1_g1_new	pages			['<pageField fld="0" hier="-1"/>']
+pg_1_g1_new	again			'same'
+df_1_g1	cell	A3	s	'Sum of Qty'
+df_1_g1	cell	B3	s	'Column Labels'
+df_1_g1	cell	A4	s	'Row Labels'
+df_1_g1	cell	B4	s	'A'
+df_1_g1	cell	C4	s	'B'
+df_1_g1	cell	D4	s	'Grand Total'
+df_1_g1	cell	A5	n	45301.0
+df_1_g1	cell	B5	n	165.0
+df_1_g1	cell	C5	n	90.0
+df_1_g1	cell	D5	n	255.0
+df_1_g1	cell	A6	n	45381.0
+df_1_g1	cell	B6	n	1280.0
+df_1_g1	cell	C6	n	2560.0
+df_1_g1	cell	D6	n	3840.0
+df_1_g1	cell	A7	n	45391.0
+df_1_g1	cell	B7	n	40960.0
+df_1_g1	cell	C7	n	20480.0
+df_1_g1	cell	D7	n	61440.0
+df_1_g1	cell	A8	s	'Grand Total'
+df_1_g1	cell	B8	n	42405.0
+df_1_g1	cell	C8	n	23130.0
+df_1_g1	cell	D8	n	65535.0
+df_1_g1	field	Key	{"axis":"axisRow"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+df_1_g1	field	Region	{}	[]
+df_1_g1	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+df_1_g1	field	Qty	{}	[]
+df_1_g1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+df_1_g1	rowItems	0	{}	[0]
+df_1_g1	rowItems	1	{}	[1]
+df_1_g1	rowItems	2	{}	[2]
+df_1_g1	rowItems	3	{"t":"grand"}	[0]
+df_1_g1	colItems	0	{}	[0]
+df_1_g1	colItems	1	{}	[1]
+df_1_g1	colItems	2	{"t":"grand"}	[0]
+df_1_g1	pages			[]
+df_1_g1	again			'same'
+df_0_g0	cell	A3	s	'Sum of Qty'
+df_0_g0	cell	B3	s	'Column Labels'
+df_0_g0	cell	A4	s	'Row Labels'
+df_0_g0	cell	B4	s	'A'
+df_0_g0	cell	C4	s	'B'
+df_0_g0	cell	D4	s	'Grand Total'
+df_0_g0	cell	A5	n	45342.0
+df_0_g0	cell	B5	n	165.0
+df_0_g0	cell	C5	n	90.0
+df_0_g0	cell	D5	n	255.0
+df_0_g0	cell	A6	n	45381.0
+df_0_g0	cell	B6	n	1280.0
+df_0_g0	cell	C6	n	2560.0
+df_0_g0	cell	D6	n	3840.0
+df_0_g0	cell	A7	n	45391.0
+df_0_g0	cell	B7	n	40960.0
+df_0_g0	cell	C7	n	20480.0
+df_0_g0	cell	D7	n	61440.0
+df_0_g0	cell	A8	s	'Grand Total'
+df_0_g0	cell	B8	n	42405.0
+df_0_g0	cell	C8	n	23130.0
+df_0_g0	cell	D8	n	65535.0
+df_0_g0	field	Key	{"axis":"axisRow"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+df_0_g0	field	Region	{}	[]
+df_0_g0	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+df_0_g0	field	Qty	{}	[]
+df_0_g0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+df_0_g0	rowItems	0	{}	[0]
+df_0_g0	rowItems	1	{}	[1]
+df_0_g0	rowItems	2	{}	[2]
+df_0_g0	rowItems	3	{"t":"grand"}	[0]
+df_0_g0	colItems	0	{}	[0]
+df_0_g0	colItems	1	{}	[1]
+df_0_g0	colItems	2	{"t":"grand"}	[0]
+df_0_g0	pages			[]
+df_0_g0	again			'same'
+df_3_g3	cell	A3	s	'Sum of Qty'
+df_3_g3	cell	B3	s	'Column Labels'
+df_3_g3	cell	A4	s	'Row Labels'
+df_3_g3	cell	B4	s	'A'
+df_3_g3	cell	C4	s	'B'
+df_3_g3	cell	D4	s	'Grand Total'
+df_3_g3	cell	A5	n	45301.0
+df_3_g3	cell	B5	n	40965.0
+df_3_g3	cell	C5	n	20490.0
+df_3_g3	cell	D5	n	61455.0
+df_3_g3	cell	A6	n	45342.0
+df_3_g3	cell	B6	n	160.0
+df_3_g3	cell	C6	n	80.0
+df_3_g3	cell	D6	n	240.0
+df_3_g3	cell	A7	n	45381.0
+df_3_g3	cell	B7	n	1280.0
+df_3_g3	cell	C7	n	2560.0
+df_3_g3	cell	D7	n	3840.0
+df_3_g3	cell	A8	s	'Grand Total'
+df_3_g3	cell	B8	n	42405.0
+df_3_g3	cell	C8	n	23130.0
+df_3_g3	cell	D8	n	65535.0
+df_3_g3	field	Key	{"axis":"axisRow"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), (None, {'t': 'default'})]
+df_3_g3	field	Region	{}	[]
+df_3_g3	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+df_3_g3	field	Qty	{}	[]
+df_3_g3	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+df_3_g3	rowItems	0	{}	[0]
+df_3_g3	rowItems	1	{}	[1]
+df_3_g3	rowItems	2	{}	[2]
+df_3_g3	rowItems	3	{"t":"grand"}	[0]
+df_3_g3	colItems	0	{}	[0]
+df_3_g3	colItems	1	{}	[1]
+df_3_g3	colItems	2	{"t":"grand"}	[0]
+df_3_g3	pages			[]
+df_3_g3	again			'same'
+df_2_g0	cell	A3	s	'Sum of Qty'
+df_2_g0	cell	B3	s	'Column Labels'
+df_2_g0	cell	A4	s	'Row Labels'
+df_2_g0	cell	B4	s	'A'
+df_2_g0	cell	C4	s	'B'
+df_2_g0	cell	D4	s	'Grand Total'
+df_2_g0	cell	A5	n	45342.0
+df_2_g0	cell	B5	n	-1115.0
+df_2_g0	cell	C5	n	-2470.0
+df_2_g0	cell	D5	n	-3585.0
+df_2_g0	cell	A6	n	45381.0
+df_2_g0	cell	A7	n	45391.0
+df_2_g0	cell	B7	n	39680.0
+df_2_g0	cell	C7	n	17920.0
+df_2_g0	cell	D7	n	57600.0
+df_2_g0	cell	A8	s	'Grand Total'
+df_2_g0	field	Key	{"axis":"axisRow"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+df_2_g0	field	Region	{}	[]
+df_2_g0	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+df_2_g0	field	Qty	{}	[]
+df_2_g0	data	0	{"baseField":"0","baseItem":"1","fld":"3","name":"Sum of Qty","showDataAs":"difference"}	
+df_2_g0	rowItems	0	{}	[0]
+df_2_g0	rowItems	1	{}	[1]
+df_2_g0	rowItems	2	{}	[2]
+df_2_g0	rowItems	3	{"t":"grand"}	[0]
+df_2_g0	colItems	0	{}	[0]
+df_2_g0	colItems	1	{}	[1]
+df_2_g0	colItems	2	{"t":"grand"}	[0]
+df_2_g0	pages			[]
+df_2_g0	again			'same'
+df_1_g1_new	cell	A3	s	'Sum of Qty'
+df_1_g1_new	cell	B3	s	'Column Labels'
+df_1_g1_new	cell	A4	s	'Row Labels'
+df_1_g1_new	cell	B4	s	'A'
+df_1_g1_new	cell	C4	s	'B'
+df_1_g1_new	cell	D4	s	'Grand Total'
+df_1_g1_new	cell	A5	n	45301.0
+df_1_g1_new	cell	B5	n	5.0
+df_1_g1_new	cell	C5	n	10.0
+df_1_g1_new	cell	D5	n	15.0
+df_1_g1_new	cell	A6	n	45381.0
+df_1_g1_new	cell	B6	n	1280.0
+df_1_g1_new	cell	C6	n	2560.0
+df_1_g1_new	cell	D6	n	3840.0
+df_1_g1_new	cell	A7	n	45391.0
+df_1_g1_new	cell	B7	n	40960.0
+df_1_g1_new	cell	C7	n	20480.0
+df_1_g1_new	cell	D7	n	61440.0
+df_1_g1_new	cell	A8	n	45347.0
+df_1_g1_new	cell	B8	n	160.0
+df_1_g1_new	cell	C8	n	80.0
+df_1_g1_new	cell	D8	n	240.0
+df_1_g1_new	cell	A9	s	'Grand Total'
+df_1_g1_new	cell	B9	n	42405.0
+df_1_g1_new	cell	C9	n	23130.0
+df_1_g1_new	cell	D9	n	65535.0
+df_1_g1_new	field	Key	{"axis":"axisRow"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), ('2024-02-25T00:00:00', {}), (None, {'t': 'default'})]
+df_1_g1_new	field	Region	{}	[]
+df_1_g1_new	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+df_1_g1_new	field	Qty	{}	[]
+df_1_g1_new	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+df_1_g1_new	rowItems	0	{}	[0]
+df_1_g1_new	rowItems	1	{}	[1]
+df_1_g1_new	rowItems	2	{}	[2]
+df_1_g1_new	rowItems	3	{}	[3]
+df_1_g1_new	rowItems	4	{"t":"grand"}	[0]
+df_1_g1_new	colItems	0	{}	[0]
+df_1_g1_new	colItems	1	{}	[1]
+df_1_g1_new	colItems	2	{"t":"grand"}	[0]
+df_1_g1_new	pages			[]
+df_1_g1_new	again			'same'
+pc_1_g1	cell	A3	s	'Sum of Qty'
+pc_1_g1	cell	B3	s	'Column Labels'
+pc_1_g1	cell	A4	s	'Row Labels'
+pc_1_g1	cell	B4	s	'A'
+pc_1_g1	cell	C4	s	'B'
+pc_1_g1	cell	D4	s	'Grand Total'
+pc_1_g1	cell	A5	n	45301.0
+pc_1_g1	cell	B5	n	165.0
+pc_1_g1	cell	C5	n	90.0
+pc_1_g1	cell	D5	n	255.0
+pc_1_g1	cell	A6	n	45381.0
+pc_1_g1	cell	B6	n	1280.0
+pc_1_g1	cell	C6	n	2560.0
+pc_1_g1	cell	D6	n	3840.0
+pc_1_g1	cell	A7	n	45391.0
+pc_1_g1	cell	B7	n	40960.0
+pc_1_g1	cell	C7	n	20480.0
+pc_1_g1	cell	D7	n	61440.0
+pc_1_g1	cell	A8	s	'Grand Total'
+pc_1_g1	cell	B8	n	42405.0
+pc_1_g1	cell	C8	n	23130.0
+pc_1_g1	cell	D8	n	65535.0
+pc_1_g1	field	Key	{"axis":"axisRow"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+pc_1_g1	field	Region	{}	[]
+pc_1_g1	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pc_1_g1	field	Qty	{}	[]
+pc_1_g1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pc_1_g1	rowItems	0	{}	[0]
+pc_1_g1	rowItems	1	{}	[1]
+pc_1_g1	rowItems	2	{}	[2]
+pc_1_g1	rowItems	3	{"t":"grand"}	[0]
+pc_1_g1	colItems	0	{}	[0]
+pc_1_g1	colItems	1	{}	[1]
+pc_1_g1	colItems	2	{"t":"grand"}	[0]
+pc_1_g1	pages			[]
+pc_1_g1	again			'same'
+so_1_g1	cell	A3	s	'Sum of Qty'
+so_1_g1	cell	B3	s	'Column Labels'
+so_1_g1	cell	A4	s	'Row Labels'
+so_1_g1	cell	B4	n	45301.0
+so_1_g1	cell	C4	n	45381.0
+so_1_g1	cell	D4	n	45391.0
+so_1_g1	cell	E4	s	'Grand Total'
+so_1_g1	cell	A5	s	'B'
+so_1_g1	cell	B5	n	90.0
+so_1_g1	cell	C5	n	2560.0
+so_1_g1	cell	D5	n	20480.0
+so_1_g1	cell	E5	n	23130.0
+so_1_g1	cell	A6	s	'A'
+so_1_g1	cell	B6	n	165.0
+so_1_g1	cell	C6	n	1280.0
+so_1_g1	cell	D6	n	40960.0
+so_1_g1	cell	E6	n	42405.0
+so_1_g1	cell	A7	s	'Grand Total'
+so_1_g1	cell	B7	n	255.0
+so_1_g1	cell	C7	n	3840.0
+so_1_g1	cell	D7	n	61440.0
+so_1_g1	cell	E7	n	65535.0
+so_1_g1	field	Key	{"axis":"axisCol"}	[('2024-01-10T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+so_1_g1	field	Region	{}	[]
+so_1_g1	field	Item	{"autoSortScope":"[[\"4294967294\",[\"0\"]],[\"0\",[\"1\"]]]","axis":"axisRow","sortType":"descending"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+so_1_g1	field	Qty	{}	[]
+so_1_g1	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+so_1_g1	rowItems	0	{}	[1]
+so_1_g1	rowItems	1	{}	[0]
+so_1_g1	rowItems	2	{"t":"grand"}	[0]
+so_1_g1	colItems	0	{}	[0]
+so_1_g1	colItems	1	{}	[1]
+so_1_g1	colItems	2	{}	[2]
+so_1_g1	colItems	3	{"t":"grand"}	[0]
+so_1_g1	pages			[]
+so_1_g1	again			'same'
+so_0_g0	cell	A3	s	'Sum of Qty'
+so_0_g0	cell	B3	s	'Column Labels'
+so_0_g0	cell	A4	s	'Row Labels'
+so_0_g0	cell	B4	n	45342.0
+so_0_g0	cell	C4	n	45381.0
+so_0_g0	cell	D4	n	45391.0
+so_0_g0	cell	E4	s	'Grand Total'
+so_0_g0	cell	A5	s	'A'
+so_0_g0	cell	B5	n	165.0
+so_0_g0	cell	C5	n	1280.0
+so_0_g0	cell	D5	n	40960.0
+so_0_g0	cell	E5	n	42405.0
+so_0_g0	cell	A6	s	'B'
+so_0_g0	cell	B6	n	90.0
+so_0_g0	cell	C6	n	2560.0
+so_0_g0	cell	D6	n	20480.0
+so_0_g0	cell	E6	n	23130.0
+so_0_g0	cell	A7	s	'Grand Total'
+so_0_g0	cell	B7	n	255.0
+so_0_g0	cell	C7	n	3840.0
+so_0_g0	cell	D7	n	61440.0
+so_0_g0	cell	E7	n	65535.0
+so_0_g0	field	Key	{"axis":"axisCol"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+so_0_g0	field	Region	{}	[]
+so_0_g0	field	Item	{"autoSortScope":"[[\"4294967294\",[\"0\"]],[\"0\",[\"0\"]]]","axis":"axisRow","sortType":"descending"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+so_0_g0	field	Qty	{}	[]
+so_0_g0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+so_0_g0	rowItems	0	{}	[0]
+so_0_g0	rowItems	1	{}	[1]
+so_0_g0	rowItems	2	{"t":"grand"}	[0]
+so_0_g0	colItems	0	{}	[0]
+so_0_g0	colItems	1	{}	[1]
+so_0_g0	colItems	2	{}	[2]
+so_0_g0	colItems	3	{"t":"grand"}	[0]
+so_0_g0	pages			[]
+so_0_g0	again			'same'
+so_3_g3	cell	A3	s	'Sum of Qty'
+so_3_g3	cell	B3	s	'Column Labels'
+so_3_g3	cell	A4	s	'Row Labels'
+so_3_g3	cell	B4	n	45301.0
+so_3_g3	cell	C4	n	45342.0
+so_3_g3	cell	D4	n	45381.0
+so_3_g3	cell	E4	s	'Grand Total'
+so_3_g3	cell	A5	s	'A'
+so_3_g3	cell	B5	n	40965.0
+so_3_g3	cell	C5	n	160.0
+so_3_g3	cell	D5	n	1280.0
+so_3_g3	cell	E5	n	42405.0
+so_3_g3	cell	A6	s	'B'
+so_3_g3	cell	B6	n	20490.0
+so_3_g3	cell	C6	n	80.0
+so_3_g3	cell	D6	n	2560.0
+so_3_g3	cell	E6	n	23130.0
+so_3_g3	cell	A7	s	'Grand Total'
+so_3_g3	cell	B7	n	61455.0
+so_3_g3	cell	C7	n	240.0
+so_3_g3	cell	D7	n	3840.0
+so_3_g3	cell	E7	n	65535.0
+so_3_g3	field	Key	{"axis":"axisCol"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), (None, {'t': 'default'})]
+so_3_g3	field	Region	{}	[]
+so_3_g3	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+so_3_g3	field	Qty	{}	[]
+so_3_g3	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+so_3_g3	rowItems	0	{}	[0]
+so_3_g3	rowItems	1	{}	[1]
+so_3_g3	rowItems	2	{"t":"grand"}	[0]
+so_3_g3	colItems	0	{}	[0]
+so_3_g3	colItems	1	{}	[1]
+so_3_g3	colItems	2	{}	[2]
+so_3_g3	colItems	3	{"t":"grand"}	[0]
+so_3_g3	pages			[]
+so_3_g3	again			'same'
+so_2_g0	cell	A3	s	'Sum of Qty'
+so_2_g0	cell	B3	s	'Column Labels'
+so_2_g0	cell	A4	s	'Row Labels'
+so_2_g0	cell	B4	n	45342.0
+so_2_g0	cell	C4	n	45381.0
+so_2_g0	cell	D4	n	45391.0
+so_2_g0	cell	E4	s	'Grand Total'
+so_2_g0	cell	A5	s	'A'
+so_2_g0	cell	B5	n	165.0
+so_2_g0	cell	C5	n	1280.0
+so_2_g0	cell	D5	n	40960.0
+so_2_g0	cell	E5	n	42405.0
+so_2_g0	cell	A6	s	'B'
+so_2_g0	cell	B6	n	90.0
+so_2_g0	cell	C6	n	2560.0
+so_2_g0	cell	D6	n	20480.0
+so_2_g0	cell	E6	n	23130.0
+so_2_g0	cell	A7	s	'Grand Total'
+so_2_g0	cell	B7	n	255.0
+so_2_g0	cell	C7	n	3840.0
+so_2_g0	cell	D7	n	61440.0
+so_2_g0	cell	E7	n	65535.0
+so_2_g0	field	Key	{"axis":"axisCol"}	[('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+so_2_g0	field	Region	{}	[]
+so_2_g0	field	Item	{"autoSortScope":"[[\"4294967294\",[\"0\"]],[\"0\",[\"2\"]]]","axis":"axisRow","sortType":"descending"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+so_2_g0	field	Qty	{}	[]
+so_2_g0	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+so_2_g0	rowItems	0	{}	[0]
+so_2_g0	rowItems	1	{}	[1]
+so_2_g0	rowItems	2	{"t":"grand"}	[0]
+so_2_g0	colItems	0	{}	[0]
+so_2_g0	colItems	1	{}	[1]
+so_2_g0	colItems	2	{}	[2]
+so_2_g0	colItems	3	{"t":"grand"}	[0]
+so_2_g0	pages			[]
+so_2_g0	again			'same'
+ct_count	cell	A3	s	'Count of Qty'
+ct_count	cell	B3	s	'Column Labels'
+ct_count	cell	A4	s	'Row Labels'
+ct_count	cell	B4	n	45301.0
+ct_count	cell	C4	n	45342.0
+ct_count	cell	D4	n	45381.0
+ct_count	cell	E4	n	45391.0
+ct_count	cell	F4	s	'Grand Total'
+ct_count	cell	A5	s	'X'
+ct_count	cell	B5	n	2.0
+ct_count	cell	C5	n	2.0
+ct_count	cell	D5	n	2.0
+ct_count	cell	E5	n	2.0
+ct_count	cell	F5	n	8.0
+ct_count	cell	A6	s	'A'
+ct_count	cell	B6	n	1.0
+ct_count	cell	C6	n	1.0
+ct_count	cell	D6	n	1.0
+ct_count	cell	E6	n	1.0
+ct_count	cell	F6	n	4.0
+ct_count	cell	A7	s	'B'
+ct_count	cell	B7	n	1.0
+ct_count	cell	C7	n	1.0
+ct_count	cell	D7	n	1.0
+ct_count	cell	E7	n	1.0
+ct_count	cell	F7	n	4.0
+ct_count	cell	A8	s	'Y'
+ct_count	cell	B8	n	2.0
+ct_count	cell	C8	n	2.0
+ct_count	cell	D8	n	2.0
+ct_count	cell	E8	n	2.0
+ct_count	cell	F8	n	8.0
+ct_count	cell	A9	s	'A'
+ct_count	cell	B9	n	1.0
+ct_count	cell	C9	n	1.0
+ct_count	cell	D9	n	1.0
+ct_count	cell	E9	n	1.0
+ct_count	cell	F9	n	4.0
+ct_count	cell	A10	s	'B'
+ct_count	cell	B10	n	1.0
+ct_count	cell	C10	n	1.0
+ct_count	cell	D10	n	1.0
+ct_count	cell	E10	n	1.0
+ct_count	cell	F10	n	4.0
+ct_count	cell	A11	s	'Grand Total'
+ct_count	cell	B11	n	4.0
+ct_count	cell	C11	n	4.0
+ct_count	cell	D11	n	4.0
+ct_count	cell	E11	n	4.0
+ct_count	cell	F11	n	16.0
+ct_count	field	Key	{"axis":"axisCol"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+ct_count	field	Region	{"axis":"axisRow","countASubtotal":"1"}	[('X', {}), ('Y', {}), (None, {'t': 'countA'})]
+ct_count	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+ct_count	field	Qty	{}	[]
+ct_count	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Qty","subtotal":"count"}	
+ct_count	rowItems	0	{}	[0]
+ct_count	rowItems	1	{"r":"1"}	[0]
+ct_count	rowItems	2	{"r":"1"}	[1]
+ct_count	rowItems	3	{}	[1]
+ct_count	rowItems	4	{"r":"1"}	[0]
+ct_count	rowItems	5	{"r":"1"}	[1]
+ct_count	rowItems	6	{"t":"grand"}	[0]
+ct_count	colItems	0	{}	[0]
+ct_count	colItems	1	{}	[1]
+ct_count	colItems	2	{}	[2]
+ct_count	colItems	3	{}	[3]
+ct_count	colItems	4	{"t":"grand"}	[0]
+ct_count	pages			[]
+ct_count	again			'same'
+ct_count_max	cell	A3	s	'Count of Qty'
+ct_count_max	cell	B3	s	'Column Labels'
+ct_count_max	cell	A4	s	'Row Labels'
+ct_count_max	cell	B4	n	45301.0
+ct_count_max	cell	C4	n	45342.0
+ct_count_max	cell	D4	n	45381.0
+ct_count_max	cell	E4	n	45391.0
+ct_count_max	cell	F4	s	'Grand Total'
+ct_count_max	cell	A5	s	'X'
+ct_count_max	cell	A6	s	'A'
+ct_count_max	cell	B6	n	1.0
+ct_count_max	cell	C6	n	1.0
+ct_count_max	cell	D6	n	1.0
+ct_count_max	cell	E6	n	1.0
+ct_count_max	cell	F6	n	4.0
+ct_count_max	cell	A7	s	'B'
+ct_count_max	cell	B7	n	1.0
+ct_count_max	cell	C7	n	1.0
+ct_count_max	cell	D7	n	1.0
+ct_count_max	cell	E7	n	1.0
+ct_count_max	cell	F7	e	'#N/A'
+ct_count_max	cell	A8	s	'X Count'
+ct_count_max	cell	B8	n	2.0
+ct_count_max	cell	C8	n	2.0
+ct_count_max	cell	D8	e	'#N/A'
+ct_count_max	cell	E8	n	2.0
+ct_count_max	cell	F8	e	'#N/A'
+ct_count_max	cell	A9	s	'X Max'
+ct_count_max	cell	B9	n	2.0
+ct_count_max	cell	C9	n	32.0
+ct_count_max	cell	D9	e	'#N/A'
+ct_count_max	cell	E9	n	8192.0
+ct_count_max	cell	F9	e	'#N/A'
+ct_count_max	cell	A10	s	'Y'
+ct_count_max	cell	A11	s	'A'
+ct_count_max	cell	B11	n	1.0
+ct_count_max	cell	C11	n	1.0
+ct_count_max	cell	D11	n	1.0
+ct_count_max	cell	E11	n	1.0
+ct_count_max	cell	F11	e	'#N/A'
+ct_count_max	cell	A12	s	'B'
+ct_count_max	cell	B12	n	1.0
+ct_count_max	cell	C12	n	1.0
+ct_count_max	cell	D12	n	1.0
+ct_count_max	cell	E12	n	1.0
+ct_count_max	cell	F12	n	4.0
+ct_count_max	cell	A13	s	'Y Count'
+ct_count_max	cell	B13	e	'#N/A'
+ct_count_max	cell	C13	n	2.0
+ct_count_max	cell	D13	n	2.0
+ct_count_max	cell	E13	n	2.0
+ct_count_max	cell	F13	e	'#N/A'
+ct_count_max	cell	A14	s	'Y Max'
+ct_count_max	cell	B14	e	'#N/A'
+ct_count_max	cell	C14	n	128.0
+ct_count_max	cell	D14	n	2048.0
+ct_count_max	cell	E14	n	32768.0
+ct_count_max	cell	F14	e	'#N/A'
+ct_count_max	cell	A15	s	'Grand Total'
+ct_count_max	cell	B15	n	4.0
+ct_count_max	cell	C15	n	4.0
+ct_count_max	cell	D15	n	4.0
+ct_count_max	cell	E15	n	4.0
+ct_count_max	cell	F15	e	'#N/A'
+ct_count_max	field	Key	{"axis":"axisCol"}	[('2024-01-10T00:00:00', {}), ('2024-02-20T00:00:00', {}), ('2024-03-30T00:00:00', {}), ('2024-04-09T00:00:00', {}), (None, {'t': 'default'})]
+ct_count_max	field	Region	{"axis":"axisRow","countASubtotal":"1","maxSubtotal":"1"}	[('X', {}), ('Y', {}), (None, {'t': 'countA'}), (None, {'t': 'max'})]
+ct_count_max	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+ct_count_max	field	Qty	{}	[]
+ct_count_max	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Count of Qty","subtotal":"count"}	
+ct_count_max	rowItems	0	{}	[0]
+ct_count_max	rowItems	1	{"r":"1"}	[0]
+ct_count_max	rowItems	2	{"r":"1"}	[1]
+ct_count_max	rowItems	3	{"t":"countA"}	[0]
+ct_count_max	rowItems	4	{"t":"max"}	[0]
+ct_count_max	rowItems	5	{}	[1]
+ct_count_max	rowItems	6	{"r":"1"}	[0]
+ct_count_max	rowItems	7	{"r":"1"}	[1]
+ct_count_max	rowItems	8	{"t":"countA"}	[1]
+ct_count_max	rowItems	9	{"t":"max"}	[1]
+ct_count_max	rowItems	10	{"t":"grand"}	[0]
+ct_count_max	colItems	0	{}	[0]
+ct_count_max	colItems	1	{}	[1]
+ct_count_max	colItems	2	{}	[2]
+ct_count_max	colItems	3	{}	[3]
+ct_count_max	colItems	4	{"t":"grand"}	[0]
+ct_count_max	pages			[]
+ct_count_max	again			'same'
+pm_3_g3	cell	A1	s	'Key'
+pm_3_g3	cell	B1	s	'(All)'
+pm_3_g3	cell	A3	s	'Row Labels'
+pm_3_g3	cell	B3	s	'Sum of Qty'
+pm_3_g3	cell	A4	s	'A'
+pm_3_g3	cell	B4	n	42405.0
+pm_3_g3	cell	A5	s	'B'
+pm_3_g3	cell	B5	n	23130.0
+pm_3_g3	cell	A6	s	'Grand Total'
+pm_3_g3	cell	B6	n	65535.0
+pm_3_g3	field	Key	{"axis":"axisPage"}	[('1', {}), ('2', {}), ('s', {}), (None, {'t': 'default'})]
+pm_3_g3	field	Region	{}	[]
+pm_3_g3	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pm_3_g3	field	Qty	{}	[]
+pm_3_g3	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pm_3_g3	rowItems	0	{}	[0]
+pm_3_g3	rowItems	1	{}	[1]
+pm_3_g3	rowItems	2	{"t":"grand"}	[0]
+pm_3_g3	colItems	0	{}	[]
+pm_3_g3	pages			['<pageField fld="0" hier="-1"/>']
+pm_3_g3	again			'same'
+pm_3_g2	cell	A1	s	'Key'
+pm_3_g2	cell	B1	s	't'
+pm_3_g2	cell	A3	s	'Row Labels'
+pm_3_g2	cell	B3	s	'Sum of Qty'
+pm_3_g2	cell	A4	s	'A'
+pm_3_g2	cell	B4	n	40960.0
+pm_3_g2	cell	A5	s	'B'
+pm_3_g2	cell	B5	n	20480.0
+pm_3_g2	cell	A6	s	'Grand Total'
+pm_3_g2	cell	B6	n	61440.0
+pm_3_g2	field	Key	{"axis":"axisPage"}	[('1', {}), ('2', {}), ('t', {}), (None, {'t': 'default'})]
+pm_3_g2	field	Region	{}	[]
+pm_3_g2	field	Item	{"axis":"axisRow"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+pm_3_g2	field	Qty	{}	[]
+pm_3_g2	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+pm_3_g2	rowItems	0	{}	[0]
+pm_3_g2	rowItems	1	{}	[1]
+pm_3_g2	rowItems	2	{"t":"grand"}	[0]
+pm_3_g2	colItems	0	{}	[]
+pm_3_g2	pages			['<pageField fld="0" item="2" hier="-1"/>']
+pm_3_g2	again			'same'
+dm_3_g3	cell	A3	s	'Sum of Qty'
+dm_3_g3	cell	B3	s	'Column Labels'
+dm_3_g3	cell	A4	s	'Row Labels'
+dm_3_g3	cell	B4	s	'A'
+dm_3_g3	cell	C4	s	'B'
+dm_3_g3	cell	D4	s	'Grand Total'
+dm_3_g3	cell	A5	n	1.0
+dm_3_g3	cell	B5	n	40965.0
+dm_3_g3	cell	C5	n	20490.0
+dm_3_g3	cell	D5	n	61455.0
+dm_3_g3	cell	A6	n	2.0
+dm_3_g3	cell	B6	n	160.0
+dm_3_g3	cell	C6	n	80.0
+dm_3_g3	cell	D6	n	240.0
+dm_3_g3	cell	A7	s	's'
+dm_3_g3	cell	B7	n	1280.0
+dm_3_g3	cell	C7	n	2560.0
+dm_3_g3	cell	D7	n	3840.0
+dm_3_g3	cell	A8	s	'Grand Total'
+dm_3_g3	cell	B8	n	42405.0
+dm_3_g3	cell	C8	n	23130.0
+dm_3_g3	cell	D8	n	65535.0
+dm_3_g3	field	Key	{"axis":"axisRow"}	[('1', {}), ('2', {}), ('s', {}), (None, {'t': 'default'})]
+dm_3_g3	field	Region	{}	[]
+dm_3_g3	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dm_3_g3	field	Qty	{}	[]
+dm_3_g3	data	0	{"baseField":"0","baseItem":"0","fld":"3","name":"Sum of Qty"}	
+dm_3_g3	rowItems	0	{}	[0]
+dm_3_g3	rowItems	1	{}	[1]
+dm_3_g3	rowItems	2	{}	[2]
+dm_3_g3	rowItems	3	{"t":"grand"}	[0]
+dm_3_g3	colItems	0	{}	[0]
+dm_3_g3	colItems	1	{}	[1]
+dm_3_g3	colItems	2	{"t":"grand"}	[0]
+dm_3_g3	pages			[]
+dm_3_g3	again			'same'
+dm_3_g2	cell	A3	s	'Sum of Qty'
+dm_3_g2	cell	B3	s	'Column Labels'
+dm_3_g2	cell	A4	s	'Row Labels'
+dm_3_g2	cell	B4	s	'A'
+dm_3_g2	cell	C4	s	'B'
+dm_3_g2	cell	D4	s	'Grand Total'
+dm_3_g2	cell	A5	n	1.0
+dm_3_g2	cell	B5	n	-39675.0
+dm_3_g2	cell	C5	n	-17910.0
+dm_3_g2	cell	D5	n	-57585.0
+dm_3_g2	cell	A6	n	2.0
+dm_3_g2	cell	B6	n	-40800.0
+dm_3_g2	cell	C6	n	-20400.0
+dm_3_g2	cell	D6	n	-61200.0
+dm_3_g2	cell	A7	s	't'
+dm_3_g2	cell	A8	s	'Grand Total'
+dm_3_g2	field	Key	{"axis":"axisRow"}	[('1', {}), ('2', {}), ('t', {}), (None, {'t': 'default'})]
+dm_3_g2	field	Region	{}	[]
+dm_3_g2	field	Item	{"axis":"axisCol"}	[('A', {}), ('B', {}), (None, {'t': 'default'})]
+dm_3_g2	field	Qty	{}	[]
+dm_3_g2	data	0	{"baseField":"0","baseItem":"2","fld":"3","name":"Sum of Qty","showDataAs":"difference"}	
+dm_3_g2	rowItems	0	{}	[0]
+dm_3_g2	rowItems	1	{}	[1]
+dm_3_g2	rowItems	2	{}	[2]
+dm_3_g2	rowItems	3	{"t":"grand"}	[0]
+dm_3_g2	colItems	0	{}	[0]
+dm_3_g2	colItems	1	{}	[1]
+dm_3_g2	colItems	2	{"t":"grand"}	[0]
+dm_3_g2	pages			[]
+dm_3_g2	again			'same'

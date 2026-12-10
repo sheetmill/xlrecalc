@@ -6,7 +6,8 @@
 
 Each case is one of ``capture/pivot_group_filters_probe.py``'s grouped tables (dates grouped by
 Excel itself, by years and months, by quarters, by 7 days, numbers by 10) with one cell of the
-grouped column rewritten (``CHANGES``) after Excel grouped it. Excel opens it, refreshes the table
+grouped column rewritten (``CHANGES``) after Excel grouped it, with the column's number format or,
+for a number among dates and a date among numbers, its own. Excel opens it, refreshes the table
 and saves a copy, then refreshes again and saves another (``refresh_pivot``, a step of the job
 format's version after the one ``capture/job.py`` cites; Mac:
 ``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads what
@@ -48,7 +49,10 @@ CHANGES: dict[str, tuple[str, str]] = {
     "text": (' t="inlineStr"', "<is><t>none</t></is>"),
     "logical": (' t="b"', "<v>1</v>"),
     "error": (' t="e"', "<v>#N/A</v>"),
-    "number": ("", "<v>5.5</v>"),
+    "number": ("", "<v>5.5</v>"),  # with the column's style: among dates, a date
+    "plain": (" ", "<v>5.5</v>"),
+    "plain_inside": (" ", "<v>45400</v>"),
+    "date": (' s="1"', "<v>45400</v>"),  # a date, the style of the dates' column
 }
 # table: (the grouped column, the row rewritten)
 TABLES = {"auto": ("A", 4), "g_my_range": ("A", 12), "g_q": ("A", 12), "g_d7": ("A", 12),
@@ -56,9 +60,16 @@ TABLES = {"auto": ("A", 4), "g_my_range": ("A", 12), "g_q": ("A", 12), "g_d7": (
 CASES: dict[str, tuple[str, str]] = {
     f"{table}_{change}": (table, change)
     for table in TABLES
-    for change in CHANGES
+    for change in ("blank", "text", "logical", "error", "number")
     if change in ("blank", "text") or (table in ("g_my_range", "n10") and change != "number")
     or (table, change) == ("g_my_range", "number")
+}  # fmt: skip
+CASES |= {
+    f"{table}_{change}": (table, change)
+    for table, change in (
+        ("auto", "plain"), ("auto", "plain_inside"), ("g_my_range", "plain"),
+        ("g_my_range", "plain_inside"), ("g_q", "plain_inside"), ("g_d7", "plain"), ("n10", "date"),
+    )
 }  # fmt: skip
 
 
@@ -73,7 +84,10 @@ def case_file(case: str, path: Path) -> None:
 
     def cell(m: re.Match[str]) -> str:
         style = re.search(r'\bs="\d+"', m[1])
-        attrs = f' r="{column}{row}"' + (f" {style[0]}" if style else "") + kind
+        own = change in ("plain", "plain_inside", "date")  # a style of its own, or General
+        attrs = (
+            f' r="{column}{row}"' + (f" {style[0]}" if style and not own else "") + kind.rstrip()
+        )
         return f"<c{attrs}>{body}</c>" if body else f"<c{attrs}/>"
 
     book.sub(sheet, rf'<c r="{column}{row}"([^>]*?)(?:/>|>.*?</c>)', cell)
