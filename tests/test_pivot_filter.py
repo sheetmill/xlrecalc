@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ast
 import datetime as dt
+import itertools
 import json
 import math
 import re
@@ -230,10 +231,12 @@ def test_field_filters(case: str, platform: str, tmp_path: Path) -> None:
     labels = next(
         int(r[1:]) for r, v in excel["cells"].items() if v == "Row Labels" and r[0] == "A"
     )
-    count = len(result.values) // max(1, len(result.row_lines) * len(result.column_lines))
-    for (r, c, d), value in result.values.items():
+    count = 1 + max((d for _, _, d in result.values), default=0)
+    for r, c, d in itertools.product(
+        range(len(result.row_lines)), range(len(result.column_lines)), range(count)
+    ):
         where = f"{_column(1 + c * count + d)}{labels + 1 + r}"
-        assert excel["cells"].get(where) == value, where
+        assert excel["cells"].get(where) == result.values[(r, c, d)], where
     for name, found in excel["fields"].items():
         if not found or name not in result.items:
             continue

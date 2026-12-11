@@ -835,8 +835,11 @@ class PivotResult:
             field's.
         row_lines: The rows, top to bottom.
         column_lines: The columns, left to right; one grand line without column fields.
-        values: ``(row line, column line, data field)`` to its value, ``None`` for an empty cell.
-        unverified: The keys of ``values`` whose rule no capture has checked in that shape.
+        values: ``(row line, column line, data field)`` to its value. ``values[place]`` is
+            ``None`` for an empty cell of the table, and raises ``KeyError`` for a place outside
+            it. Looping over ``values``, its length and ``in`` take only the cells with a value;
+            ``values.get(place, default)`` gives the default for any other.
+        unverified: The places of ``values`` whose rule no capture has checked in that shape.
         groups: Each grouped field's groups and bounds.
         calculated_items: The calculated items given, in their order, each formula as Excel
             stores it (module docstring, "Calculated items"): what a refresh writes.
@@ -994,7 +997,8 @@ def compute(
             hand, or a field grouped by hand over one grouped by ranges or periods; a filter in a
             shape no capture settles (module docstring, "Filters refused"); a calculated item's
             formula Excel does not open; names of two custom lists sorted; a table of more than
-            10,000,000 values, its lines of rows times its lines of columns times its data fields.
+            10,000,000 cells where every one holds a value: lines of rows times lines of columns
+            times the data fields shown as another value or calculated, or beside calculated items.
         ValueError: A field the source lacks, columns of different lengths, an unknown ``order``,
             ``show_as``, subtotal function or ``values_axis``, a ``values_position`` past its axis's
             fields, a build given ``items`` or ``shared_items``, a value shown relative to no field
@@ -1490,7 +1494,9 @@ def compute(
     unverified: set[tuple[int, int, int]] = set()
     # The records of each pair of lines that has some: what follows goes by these, not by every
     # row against every column, most of which are empty in a wide table.
-    _bounded(row_axis, col_axis, len(data))
+    _bounded(row_axis, col_axis, len([  # the data fields with a value in an empty cell
+        d for d in data if d.field in calculated or d.show_as != "no_calculation"
+    ]))  # fmt: skip
     columns_of: dict[int, list[int]] = {}
     for c, line_records in enumerate(col_axis.records):
         for i in line_records:
@@ -1673,12 +1679,7 @@ def compute(
         new_shared,
         tuple(row_axis.lines[k] for k in row_at),
         tuple(col_axis.lines[k] for k in col_at),
-        {
-            (r, c, d): out.get((rk, ck, d))
-            for r, rk in enumerate(row_at)
-            for c, ck in enumerate(col_at)
-            for d in range(len(data))
-        },
+        _placed(out, row_at, col_at, len(data)),
         frozenset(
             (row_at.index(r), col_at.index(c), d)
             for r, c, d in unverified
@@ -1689,8 +1690,46 @@ def compute(
     )
 
 
+class _Values(dict[tuple[int, int, int], Value]):
+    """A table's values by place, without its empty cells, which are ``None`` when asked for.
+
+    A key that is no place of the table raises ``KeyError``, as in any dictionary.
+    """
+
+    size: tuple[int, int, int] = (0, 0, 0)
+    """The table's: its row lines, its column lines and its data fields."""
+
+    def __missing__(self, place: object) -> None:
+        if (
+            isinstance(place, tuple)
+            and len(place) == 3
+            and all(k in range(n) for k, n in zip(place, self.size, strict=True))
+        ):
+            return None
+        raise KeyError(place)
+
+
+def _placed(
+    out: Mapping[tuple[int, int, int], Value],
+    row_at: Sequence[int],
+    col_at: Sequence[int],
+    fields: int,
+) -> _Values:
+    """The values of the lines shown, by their places among those; none for an empty cell."""
+    rows = {k: n for n, k in enumerate(row_at)}
+    columns = {k: n for n, k in enumerate(col_at)}
+    kept = [
+        ((rows[r], columns[c], d), v)
+        for (r, c, d), v in out.items()
+        if v is not None and r in rows and c in columns
+    ]
+    values = _Values(sorted(kept, key=lambda x: x[0]))
+    values.size = (len(row_at), len(col_at), fields)
+    return values
+
+
 _MAX_VALUES = 10_000_000
-"""The most values of a pivot table computed: row lines times column lines times data fields."""
+"""The most cells of a pivot table computed where every one holds a value."""
 
 
 def _bounded(row_axis: _Axis, col_axis: _Axis, fields: int) -> None:
@@ -2305,12 +2344,7 @@ def _with_items(
         dict(shared),
         tuple(row_axis.lines[k] for k in row_at),
         tuple(col_axis.lines[k] for k in col_at),
-        {
-            (r, c, d): out[(rk, ck, d)]
-            for r, rk in enumerate(row_at)
-            for c, ck in enumerate(col_at)
-            for d in range(len(cells.data))
-        },
+        _placed(out, row_at, col_at, len(cells.data)),
         frozenset(),
         groups,
     )

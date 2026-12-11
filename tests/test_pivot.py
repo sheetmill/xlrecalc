@@ -343,7 +343,8 @@ def test_lines_as_xlio_s_captures_show_excel_refreshing(case: dict) -> None:
         assert list(result.shared_items[name]) == [_decoded(v) for v in shared]
     assert [[list(x.members), x.kind] for x in result.row_lines] == excel["row_lines"]
     assert [[list(x.members), x.kind] for x in result.column_lines] == excel["column_lines"]
-    assert dict(result.values) == {(r, c, d): _decoded(v) for r, c, d, v in excel["values"]}
+    held = {(r, c, d): _decoded(v) for r, c, d, v in excel["values"]}
+    assert result.values == {k: v for k, v in held.items() if v is not None}
     assert {
         n: {"items": list(x.items), "start": x.start, "end": x.end}
         for n, x in result.groups.items()

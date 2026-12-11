@@ -47,6 +47,11 @@ def computed(
     )  # fmt: skip
 
 
+def held(values: dict[tuple[int, int, int], object]) -> dict[tuple[int, int, int], object]:
+    """The cells that are not empty: ``PivotResult.values`` has no others."""
+    return {k: v for k, v in values.items() if v is not None}
+
+
 def shown(
     case: str, platform: str, result: PivotResult, n: int, place: tuple[str, int] | None
 ) -> dict[tuple[int, int, int], object]:
@@ -107,7 +112,7 @@ def test_subtotals_by_function_in_the_grand_total_column(
     ours = {k: str(v) if isinstance(v, ErrorValue) else v for k, v in result.values.items()}
     own_lines = {k[0] for k in excel}  # a parent's label line holds no value
     assert all(v is None for k, v in ours.items() if k[0] not in own_lines)
-    assert {k: v for k, v in ours.items() if k[0] in own_lines} == excel
+    assert {k: v for k, v in ours.items() if k[0] in own_lines} == held(excel)
 
 
 def test_off_the_subtotals_are_the_functions_over_the_records(tmp_path: Path) -> None:

@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from tests import test_pivot_citem as citem
-from tests.test_pivot_values_first import shown
+from tests.test_pivot_values_first import held, shown
 from xlrecalc import ErrorValue
 from xlrecalc.pivot import Filter, PivotResult
 
@@ -62,12 +62,12 @@ def test_shapes(case: str, platform: str, tmp_path: Path, monkeypatch: pytest.Mo
     if any(c[0] == "subtotals" for c in CASES[case][1]):  # lines by function: by their places
         excel = shown(case, platform, result, n, None)
         ours = {k: str(v) if isinstance(v, ErrorValue) else v for k, v in result.values.items()}
-        assert {k: v for k, v in ours.items() if k in excel} == excel
+        assert {k: v for k, v in ours.items() if k in excel} == held(excel)
         assert len(result.row_lines) == len(citem._excel(case, platform)[0]["rowItems"])
     elif case in LAST_BITS:
         excel = shown(case, platform, result, n, None)
-        assert result.values.keys() == excel.keys()
-        assert result.values != excel  # one that matches is no deviation any more
+        assert result.values.keys() == held(excel).keys()
+        assert result.values != held(excel)  # one that matches is no deviation any more
         for k, v in excel.items():
             assert result.values[k] == pytest.approx(v, rel=1e-12)
     else:

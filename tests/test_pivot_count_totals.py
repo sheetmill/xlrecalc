@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from tests import test_pivot_citem as citem
-from tests.test_pivot_values_first import shown
+from tests.test_pivot_values_first import held, shown
 from xlrecalc import ErrorValue, Quirks
 from xlrecalc.pivot import Filter, PivotResult, compute
 
@@ -77,7 +77,7 @@ def test_counts_beside_other_functions(
         # lines by function, the values field moved, or no row fields: by the lines' places
         excel = shown(case, platform, result, n, None if at is None else (axis, at + 1))
         ours = {k: str(v) if isinstance(v, ErrorValue) else v for k, v in result.values.items()}
-        assert {k: v for k, v in ours.items() if k in excel} == excel
+        assert {k: v for k, v in ours.items() if k in excel} == held(excel)
     else:
         citem.compare(result, n, columns, *citem._excel(case, platform))
     assert not result.unverified
@@ -106,7 +106,7 @@ def test_off_the_totals_take_in_every_record(
     result, n, _ = computed(case, tmp_path, "windows", quirks=off)
     excel = shown(beside_a_sum, "windows", result, n, None)
     counts = {k: v for k, v in result.values.items() if k[2] == 1}
-    assert counts == {k: v for k, v in excel.items() if k[2] == 1}
+    assert counts == held({k: v for k, v in excel.items() if k[2] == 1})
 
 
 def test_off_a_table_without_a_max_is_the_same(tmp_path: Path) -> None:
