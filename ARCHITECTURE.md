@@ -1530,6 +1530,13 @@ slicer's selection to them and back. A timeline is `Filter("date_between", first
 whole_day=True)` on its field (`Field.filters`), both ends included. A field on no axis given items comes back
 with them sorted, as Excel writes a slicer's or a timeline's field.
 
+On grouped fields (capture `pivot_group_slicers`, 124 cases) the same holds wherever the field is: the groups of a field on
+no axis go through what an axis's do, so that their hidden items leave records out. Where a refresh takes away every
+item a field showed, `_refiltered` shows them all for a slicer and the first alone for items hidden by hand; `compute`
+is not told which it is, and takes a field on an axis as filtered by hand and one on no axis as a slicer's. What it is
+given and cannot apply is refused (`_check_given`): items or settings of a field that is neither a source column nor
+given its grouping would change the table unseen.
+
 Field filters (`Field.filters`, capture `pivot_filter`: 124 cases over ten pivot tables built by
 Excel for Windows) are tests on a field's items, applied as `compute` builds its lines:
 `xlrecalc._pivot_filters` holds the tests, `compute` turns them into the records it keeps. Label and

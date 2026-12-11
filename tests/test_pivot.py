@@ -6,6 +6,7 @@ import ast
 import datetime as dt
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 import xlformat
@@ -114,11 +115,12 @@ def test_errors_counts_blanks_and_text() -> None:
 def test_nested_rows_and_columns_lines() -> None:
     source = {
         "A": ["x", "x", "y"],
+        "A2": ["x", "x", "y"],
         "B": ["1", "2", "1"],
         "C": ["p", "q", "p"],
         "V": [1.0, 2.0, 4.0],
     }
-    result = compute(source, rows=["A", "B"], columns=["A", "C"], values=[("V", "sum")])
+    result = compute(source, rows=["A", "B"], columns=["A2", "C"], values=[("V", "sum")])
     assert [(line.members, line.kind) for line in result.row_lines] == [
         ((0,), "subtotal"),
         ((0, 0), "item"),
@@ -920,3 +922,37 @@ def test_a_count_subtotal_by_function_over_an_error_without_a_sum_is_unverified(
     flagged = {r for r, _, _ in result.unverified}
     assert flagged
     assert "count" in {result.row_lines[r].function for r in flagged}
+
+
+@pytest.mark.parametrize(
+    ("given", "message"),
+    [
+        ({"columns": ["R"]}, "'R' is in two places"),
+        ({"pages": {"C": 2}, "items": {"C": [Item("x"), Item("y")]}}, "shows item 2, of 2"),
+        ({"pages": {"C": -1}, "items": {"C": [Item("x"), Item("y")]}}, "shows item -1, of 2"),
+        ({"fields": {"R": Field(sort="down")}}, "no sort 'down'"),
+        ({"fields": {"R": Field(form="wide")}}, "no form 'wide'"),
+        ({"fields": {"R": Field(sort="ascending", sort_by=1)}}, "by data field 1, of 1"),
+        ({"fields": {"R": Field(sort="ascending", sort_by=-1)}}, "by data field -1, of 1"),
+        ({"fields": {"R": Field(sort="ascending", sort_by=0, sort_at={"C": 0})}}, "on no axis"),
+        ({"fields": {"Y": Field(grouping=Grouping("Day", "years"))}}, "'Y' groups 'Day'"),
+    ],
+)
+def test_what_would_be_dropped_without_a_word_is_refused(given: Any, message: str) -> None:
+    source = {"R": ["a", "b"], "C": ["x", "y"], "V": [1.0, 2.0]}
+    with pytest.raises(ValueError, match=message):
+        compute(source, **({"rows": ["R"], "values": [("V", "sum")]} | given))
+
+
+def test_columns_of_different_lengths_are_refused_wherever_they_are() -> None:
+    with pytest.raises(ValueError, match="differ in length"):
+        compute({"R": ["a", "b"], "V": [1.0, 2.0], "Z": [1.0]}, rows=["R"], values=[("V", "sum")])
+
+
+def test_settings_of_an_unknown_field_are_refused() -> None:
+    source = {"R": ["a", "b"], "V": [1.0, 2.0]}
+    given: Any = {"rows": ["R"], "values": [("V", "sum")]}
+    with pytest.raises(UnsupportedError, match="settings of 'Q'"):
+        compute(source, **given, fields={"Q": Field(sort="descending")})
+    with pytest.raises(UnsupportedError, match="shared items of 'Q'"):
+        compute(source, **given, shared_items={"Q": ["a"]})

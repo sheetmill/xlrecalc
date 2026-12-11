@@ -127,6 +127,13 @@ Coasts [37.5]
 Grand Total [78.5]
 ```
 
+A slicer hides the items it does not choose (`Item(..., hidden=True)`), on a field in the table or
+not. A field of groups that is not in the table, such as `Years`, needs its grouping in `fields` too.
+When a refresh takes away everything that was shown, Excel does one thing for a slicer, showing every
+item, and another for items hidden by hand, showing the first alone. `compute` takes the hidden items
+of a field in the table as hidden by hand, so for a slicer there, hide nothing once none of the items
+it chose has a record.
+
 ## What it does not compute
 
 Where Excel's result is not known, `compute` raises `xlrecalc.UnsupportedError`, whose text names the
@@ -147,7 +154,11 @@ setting, rather than give a figure that may be wrong:
   items, and values shown as a percent or a difference. Other tables are computed however wide, as
   `PivotResult.values` stores no empty cell.
 
-It also refuses what Excel refuses, such as a filter on a page field, or an average beside a
+It also refuses, rather than ignore, what it cannot apply: the items or settings of a field that is
+neither a column of the source nor given its grouping, such as the years a slicer chooses where
+`fields` says nothing of `Years`.
+
+It refuses what Excel refuses, such as a filter on a page field, or an average beside a
 calculated item. Distinct Count and pivot tables on the data model, on an external source or on
 several ranges are out of its reach.
 

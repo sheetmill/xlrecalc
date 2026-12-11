@@ -71,9 +71,27 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   axis, a field of groups too); an item hidden and gone is still hidden when it comes back; an item
   gone stays as it was (a slicer unselecting it is its caller's). A field on no axis given items (a
   slicer's or a timeline's) comes back with them sorted, as a build orders them, missing items in
-  their place; a grouping's base keeps its places; Excel drops the items of any other field on no
-  axis (capture ``pivot_citem``), so a caller gives none. A timeline is ``date_between`` by whole
-  days on its field (below), which applies on no axis too.
+  their place; a grouping's base and its groups keep their places; Excel drops the items of any
+  other field on no axis (capture ``pivot_citem``), so a caller gives none. A timeline is
+  ``date_between`` by whole days on its field (below), which applies on no axis too.
+- **Hidden items of grouped fields** (capture ``pivot_group_slicers``, both platforms). A field of
+  groups (``Years``, ``Months``, ranges of numbers, groups by hand) and the field they group filter
+  by their hidden items wherever they are: on the rows or columns, among the report filters or on no
+  axis, where a slicer hides them. A record stays where each of them shows its item, so years and
+  months chosen off the table keep the months of those years; blank dates are of the first group
+  (``<``). Groups are known by their texts: one a refresh makes anew is hidden beside a hidden one,
+  but a months field's items stay hidden by their places. The texts hold the platform's short dates,
+  so ``<11/20/2023`` is no group on a Mac, which names it ``<11/20/23``. A refresh that removes the
+  grouping drops what was hidden among the groups, and keeps it among the dates themselves.
+- **Everything shown gone** (the same capture). Where every item a field showed has left it (the
+  last date of the one year shown, say) and a hidden one is left, Excel shows the first item alone
+  when the others were hidden by hand, and every item when a slicer chose them; where no hidden one
+  is left either, it shows every item. A slicer chooses no item without a record, so it shows every
+  item too when the ones it chose are kept as missing; hidden by hand, the table is then empty.
+  ``compute`` takes the hidden items of a field on an axis as hidden by hand, and those of a field
+  on no axis as a slicer's, the only thing that hides them there. So a caller with a slicer on an
+  axis's field gives as shown only chosen items the new records have, and hides none where there
+  are none (``groups`` of a call with the grouping tells which groups there are).
 - **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies a
   field's label, value and date filters to its items: the records of the items a filter does not
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
@@ -138,7 +156,8 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   makes none), or on dates grouped by hand; one that tests a number or a date by its text in a
   format naming months or days in a language other than English; a timeline's dates on such a field;
   a date filter on a field grouped by hand or its groups, any filter on such a field on no axis, or
-  on dates whose groups are on neither the rows nor the columns; one on a page field (Excel makes
+  one but a timeline's on dates whose groups are on neither the rows nor the columns; one on a page
+  field (Excel makes
   none: its object model refuses one, a field moved to the pages loses its filter, and one written
   in the file filters nothing: capture ``pivot_filter_axes``); a value filter on a field after the
   values field on its axis (Excel filters that data field's lines alone); a total that is an error;
@@ -829,7 +848,7 @@ class PivotResult:
 
     Attributes:
         items: Each axis field's items, in item order, each grouped base field's own, and those
-            of each field on no axis given items.
+            of each field on no axis given items, groups among them.
         shared_items: Each axis field's shared items, in the cache's order (a grouped field's:
             its groups' texts, or for a source column, its values), and each grouped base
             field's.
@@ -840,7 +859,7 @@ class PivotResult:
             it. Looping over ``values``, its length and ``in`` take only the cells with a value;
             ``values.get(place, default)`` gives the default for any other.
         unverified: The places of ``values`` whose rule no capture has checked in that shape.
-        groups: Each grouped field's groups and bounds.
+        groups: Each grouped field's groups and bounds, on an axis or not.
         calculated_items: The calculated items given, in their order, each formula as Excel
             stores it (module docstring, "Calculated items"): what a refresh writes.
         kept_records: For each field with label or date filters (``Field.filters``), by the
@@ -944,7 +963,9 @@ def compute(
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and its items come
             sorted, as a build's. A grouped base field's own items may be given too, and
-            those of any field on no axis (a slicer's or a timeline's, none yet for a new one).
+            those of any field on no axis (a slicer's or a timeline's, none yet for a new one); a
+            field of groups there needs its ``Field.grouping`` in ``fields``. A hidden item's
+            records are left out, whichever field it is of.
         shared_items: Each axis field's shared items as the cache holds them now, and those of
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
@@ -996,10 +1017,15 @@ def compute(
             field with subtotals beside two data fields or more; a build with a field grouped by
             hand, or a field grouped by hand over one grouped by ranges or periods; a filter in a
             shape no capture settles (module docstring, "Filters refused"); a calculated item's
-            formula Excel does not open; names of two custom lists sorted; a table of more than
+            formula Excel does not open; names of two custom lists sorted; items, shared items or
+            settings (but filters alone) of a field that is no source column and has no grouping
+            given; hidden groups by hand, on no axis, of a field with calculated items; a table of
+            more than
             10,000,000 cells where every one holds a value: lines of rows times lines of columns
             times the data fields shown as another value or calculated, or beside calculated items.
-        ValueError: A field the source lacks, columns of different lengths, an unknown ``order``,
+        ValueError: A field the source lacks, columns of different lengths, a field on two axes or
+            twice on one, a page field showing an item it does not have, a field sorted by a data
+            field or at a field there is none of, an unknown ``order``, ``sort``, ``form``,
             ``show_as``, subtotal function or ``values_axis``, a ``values_position`` past its axis's
             fields, a build given ``items`` or ``shared_items``, a value shown relative to no field
             or one not named here, or to an item with no base item, or a field grouped by hand whose
@@ -1024,6 +1050,7 @@ def compute(
     n = None
     calculated = dict(calculated_fields or {})
     citems = list(calculated_items)
+    _check_given(source, axes, settings, items or {}, shared_items or {}, calculated, len(data))
     lost = _ungrouped(groupings, source, shared_items or {}) if order == "refresh" else ()
     if lost:
         return _without_groups(
@@ -1080,9 +1107,13 @@ def compute(
         return _dates_alone(plain or source[name])
 
     groups: dict[str, GroupResult] = {}
-    positions: dict[str, list[int]] = {}  # per field, each record's item position
+    positions: dict[str, list[int]] = {}  # per axis field, each record's item position
+    off_axis: dict[str, list[int]] = {}  # the same of each field on no axis with items
+    # groups on no axis that a slicer chooses among: refreshed as an axis's are
+    sliced = [name for name in items or {} if name in groupings and name not in axes]
     gone: dict[str, list[int]] = {}  # the old items a refresh drops, by field
-    for name in axes:
+    unsliced = [name for name in groupings if name not in axes and name not in sliced]
+    for name in (*axes, *sliced, *unsliced):
         old = list((items or {}).get(name, ()))
         old_shared = list((shared_items or {}).get(name, ()))
         mine = named.get(name, [])
@@ -1111,6 +1142,8 @@ def compute(
             )  # fmt: skip
             groups[name] = grouped.result
             keys_of = grouped.column
+        if name in unsliced:  # its groups alone, which the pivot's cache holds all the same
+            continue
         # a build's fields, and one with no items yet, are sorted (capture pivot_moved)
         fresh = order == "build" or (grouped is None and not (items or {}).get(name))
         sort = field.sort if field.sort != "manual" else "ascending" if fresh else None
@@ -1121,9 +1154,10 @@ def compute(
         by = field.grouping.by if field.grouping is not None else None
         if grouped is not None and by != "discrete" and field.sort == "manual":
             sort = None  # a build leaves the groups in their own order
-        new_items[name], new_shared[name], positions[name] = _field(
+        places = off_axis if name in sliced else positions
+        new_items[name], new_shared[name], places[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
-            by_lists, field.include_new_items,
+            by_lists, field.include_new_items, name in sliced,
         )  # fmt: skip
         if grouped is None:
             left = {identity(item.value) for item in new_items[name]}
@@ -1152,18 +1186,19 @@ def compute(
     for name in bases:  # a grouped source column no axis shows: its own items all the same
         if name in new_items or name not in source:
             continue
-        made, new_shared[name], _ = _field(
-            source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True
-        )
+        made, new_shared[name], at_items = _field(
+            source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True,
+            include_new=settings.get(name, _DEFAULT).include_new_items, sliced=True,
+        )  # fmt: skip
         if (items or {}).get(name):
-            new_items[name] = made
-    off_axis: dict[str, list[int]] = {}  # fields on no axis with items: each record's position
+            new_items[name], off_axis[name] = made, at_items
     for name in by_hand:  # a base grouped by hand on no axis: its own items all the same
         if name not in new_items and (items or {}).get(name):
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], off_axis[name] = _field(
                 source[name], list((items or {})[name]), old_shared, platform_name, None, None,
                 was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
+                True,
             )  # fmt: skip
     for name, given in (items or {}).items():  # on no axis (a slicer's field): sorted anew
         if name in new_items or name in groupings or name not in source:
@@ -1172,6 +1207,7 @@ def compute(
         new_items[name], new_shared[name], off_axis[name] = _field(
             source[name], list(given), old_shared, platform_name, "ascending", None,
             was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
+                True,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
     flags, by_values, labeled = _filtered(
@@ -1204,6 +1240,8 @@ def compute(
                 )
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
+        if k is not None and not 0 <= k < len(found):
+            raise ValueError(f"page field {name!r} shows item {k}, of {len(found)}")
         if k is not None and found[k].missing:
             ahead = [(k + step) % len(found) for step in range(len(found))]
             page_fields[name] = next((j for j in ahead if not found[j].missing), k)
@@ -1212,6 +1250,12 @@ def compute(
         _check_citems(
             citems, data, rows, columns, page_fields, settings, calculated, values_axis == "rows",
         )  # fmt: skip
+        for name in sliced:
+            base = groupings[name].base
+            if base in named and any(item.hidden for item in new_items[name]):
+                raise UnsupportedError(
+                    f"items of {name!r} hidden on no axis, beside {base!r}'s calculated items"
+                )
         engine = _citems.Items(
             [(ci.field, ci.name, ci.formula) for ci in citems],
             {f: [_name(i.value) for i in new_items[f]] for f in new_items},
@@ -1856,6 +1900,9 @@ def _without_groups(
         for v in source[name]:
             first.setdefault(identity(v), v)
         given = own.pop(name, ())
+        if name not in axes and name not in in_place and any(i.hidden for i in given):
+            own[name] = given  # a slicer's choice among its dates stays; one of groups goes
+            continue
         if name not in axes or not (given or name in in_place):
             continue  # one with no items is sorted
         kept_items = [] if name in in_place else [i for i in given if identity(i.value) in first]
@@ -2401,6 +2448,7 @@ def _field(
     by: str | None = None,
     by_lists: bool = True,
     include_new: bool = False,
+    sliced: bool = False,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
@@ -2408,6 +2456,7 @@ def _field(
     a grouped field's come in its groups' order (:mod:`xlrecalc._pivot_groups`). A ``base``
     field, the source column another field groups, has the source's values anew as its shared
     items and drops an item no record has now, where any other field keeps it as missing.
+    ``sliced``: its hidden items are those a slicer leaves out (``_refiltered``).
     """
     first: dict[tuple[Any, ...], Value] = {}
     for v in column:
@@ -2424,7 +2473,9 @@ def _field(
                 v,
                 False,
                 index[identity(v)],
-                _was_hidden(old, v) or (filtered and identity(v) not in olds),
+                old[k].hidden
+                if grouped.positional and k < len(old)
+                else _was_hidden(old, v) or (filtered and identity(v) not in olds),
                 old[k].show_details
                 if grouped.positional and k < len(old)
                 else _shows_details(old, v),
@@ -2432,6 +2483,7 @@ def _field(
             )
             for k, v in enumerate(ordered)
         ]
+        made = _refiltered(made, old, sliced)
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
             if by_lists and _calendar(made) is not None:
                 from xlrecalc._evaluate import UnsupportedError
@@ -2486,6 +2538,7 @@ def _field(
         if key not in keys:
             keys.append(key)
             out.append(Item(v, False, index[key], filtered))
+    out = _refiltered(out, old, sliced)
     if sort is not None:
         names = _calendar(out) if by_lists else None
         ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
@@ -2565,7 +2618,12 @@ def _filtered(
             if name in pages:
                 if kind != "date_between":
                     raise UnsupportedError(f"a {kind} filter on page field {name!r}")
-            elif periods and not on_axis and not any(n in rows or n in columns for n in periods):
+            elif (
+                periods
+                and not on_axis
+                and kind != "date_between"  # a timeline's, whole dates (pivot_group_slicers)
+                and not any(n in rows or n in columns for n in periods)
+            ):
                 raise UnsupportedError(f"a filter on {name!r}, its groups on neither axis")
             elif by_hand and (not on_axis or kind in _flt.DATE):
                 raise UnsupportedError(f"a {kind} filter on {name!r}, grouped by hand")
@@ -2773,6 +2831,25 @@ def _caption(old: list[Item], value: Value) -> str | None:
 def _shows_details(old: list[Item], value: Value) -> bool:
     key = identity(value)
     return all(item.show_details for item in old if identity(item.value) == key)
+
+
+def _refiltered(new: list[Item], old: list[Item], sliced: bool) -> list[Item]:
+    """A field's items after a refresh, where what its hidden ones left to show may have gone.
+
+    With nothing shown any more, Excel shows every item where a slicer chose them, which chooses
+    none without a record, and the first item alone where they were hidden by hand (capture
+    ``pivot_group_slicers``; module docstring, "Everything shown gone").
+    """
+    if len({item.hidden for item in old}) < 2:  # no choice
+        return new
+    if sliced:
+        chosen = [dataclasses.replace(item, hidden=item.hidden or item.missing) for item in new]
+        if all(item.hidden for item in chosen):
+            return [dataclasses.replace(item, hidden=False) for item in new]
+        return chosen
+    if not all(item.hidden for item in new):
+        return new
+    return [dataclasses.replace(item, hidden=k > 0) for k, item in enumerate(new)]
 
 
 def _was_hidden(old: list[Item], value: Value) -> bool:
@@ -3149,6 +3226,55 @@ _BASED = frozenset(
 )  # fmt: skip
 _ITEMED = frozenset({"percent_of", "difference_from", "percent_difference_from"})
 _SHOW_AS = frozenset(ShowAs.__args__)  # type: ignore[attr-defined]
+
+
+def _check_given(
+    source: Mapping[str, Sequence[Value]],
+    axes: Sequence[str],
+    settings: Mapping[str, Field],
+    items: Mapping[str, Sequence[Item]],
+    shared_items: Mapping[str, Sequence[Value]],
+    calculated: Mapping[str, str],
+    fields: int,
+) -> None:
+    """Refuse what would be read and then left out of the result without a word.
+
+    Raises:
+        UnsupportedError: Items, shared items or settings of a field that is no source column and
+            has no grouping: hidden items and filters there would change the table unseen.
+        ValueError: A source column of another length, a field in two places, a grouping of a
+            field the source lacks, or a ``sort``, ``form``, ``sort_by`` or ``sort_at`` that is
+            none.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    if len({len(column) for column in source.values()}) > 1:
+        raise ValueError("the source's columns differ in length")
+    twice = next((name for name in axes if list(axes).count(name) > 1), None)
+    if twice is not None:
+        raise ValueError(f"{twice!r} is in two places: a field is on one axis, once")
+    for name, spec in settings.items():
+        if spec.grouping is not None and spec.grouping.base not in source:
+            raise ValueError(f"{name!r} groups {spec.grouping.base!r}, no source column")
+        if spec.sort not in ("manual", "ascending", "descending"):
+            raise ValueError(f"no sort {spec.sort!r}")
+        if spec.form not in ("compact", "outline", "tabular"):
+            raise ValueError(f"no form {spec.form!r}")
+        if spec.sort_by is not None and not 0 <= spec.sort_by < fields:
+            raise ValueError(f"{name!r} is sorted by data field {spec.sort_by}, of {fields}")
+        lacking = next((other for other in spec.sort_at or {} if other not in axes), None)
+        if lacking is not None:
+            raise ValueError(f"{name!r} is sorted at an item of {lacking!r}, on no axis")
+    grouped = {name for name, spec in settings.items() if spec.grouping is not None}
+    known = {*source, *grouped}
+    for what, given in (("items", items), ("shared items", shared_items), ("settings", settings)):
+        for name in given:
+            # filters alone are tested later: off the table Excel applies none but a date's
+            fine = given is settings and (name in calculated or settings[name].filters)
+            if name not in known and not fine:
+                raise UnsupportedError(
+                    f"{what} of {name!r}, which is no source column and has no grouping given"
+                )
 
 
 def _check_shown(
