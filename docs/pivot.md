@@ -128,8 +128,8 @@ Grand Total [78.5]
 ```
 
 A file written by another program may hold a pivot table that lists no items for a field, leaving them
-to Excel's first refresh. Excel then lists them as the source first shows them, not sorted; give
-`compute` the field's distinct values in that order as its items.
+to Excel's first refresh. Give such a field an empty list of items: they come as the source first
+shows them, as in Excel. A field that `items` does not name is new to the table, and comes sorted.
 
 A slicer hides the items it does not choose (`Item(..., hidden=True)`), on a field in the table or
 not. A field of groups that is not in the table, such as `Years`, needs its grouping in `fields` too.

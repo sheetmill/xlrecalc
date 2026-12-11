@@ -1,8 +1,7 @@
 """Pivot tables whose file lists no items for a field, against capture ``pivot_unlisted``.
 
-Excel's refresh lists them as the source first shows them. ``compute`` sorts a field given no items,
-as Excel does one just put on the table, so a caller gives such a field its values in that order
-(``compute``'s ``items``). The second refresh, over other records, goes on from the first's items.
+Excel's refresh lists them as the source first shows them, as ``compute`` does for a field given an
+empty list of items. The second refresh, over other records, goes on from the first's items.
 """
 
 from __future__ import annotations
@@ -14,7 +13,7 @@ import pytest
 from capture.pivot_unlisted_probe import CASES, FIELDS, NEXT, RECORDS, case_file
 
 from tests import test_pivot_citem as citem
-from xlrecalc.pivot import Item, PivotResult, compute, identity
+from xlrecalc.pivot import PivotResult, compute
 
 CAPTURES = Path(__file__).with_name("captures")
 FILES = {
@@ -28,13 +27,6 @@ def _source(records: list[tuple[Any, ...]]) -> dict[str, list[Any]]:
     return {name: list(column) for name, column in zip(FIELDS, columns, strict=True)}
 
 
-def _first_seen(column: list[Any]) -> list[Item]:
-    first: dict[Any, Any] = {}
-    for value in column:
-        first.setdefault(identity(value), value)
-    return [Item(value) for value in first.values()]
-
-
 @pytest.mark.parametrize("platform", ["windows", "mac"])
 @pytest.mark.parametrize("case", list(CASES))
 def test_items_a_file_does_not_list(
@@ -45,7 +37,7 @@ def test_items_a_file_does_not_list(
 
     def listed(source: Any, *, items: Any, **given: Any) -> PivotResult:
         axes = (*given["rows"], *given["columns"], *given["pages"])
-        items = {name: items.get(name) or _first_seen(source[name]) for name in axes}
+        items = {name: items.get(name, []) for name in axes}
         calls.append(given)
         return compute(source, items=items, **given)
 

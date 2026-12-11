@@ -57,8 +57,8 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   by a program and not yet refreshed by Excel, is another matter: unless it is sorted, Excel lists
   its items as the source first shows them, of every kind and blanks among them, whatever the
   cache's shared items say, and a later refresh goes on from there (capture ``pivot_unlisted``, both
-  platforms). ``compute`` is not told the one from the other, and sorts; for a field the file lists
-  no items of, the caller gives its distinct values in that order as ``items``.
+  platforms). ``compute`` takes a field ``items`` does not name as new to the table, and one it
+  names with no items as listed without any.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows at
   the top of its group in compact and outline form, below it when its subtotals are at the bottom or
@@ -975,13 +975,13 @@ def compute(
         values: The data fields in their order: :class:`DataField`, or ``(field, function)``
             for one shown as it is (functions: ``DataField.function``).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
-            ``shared_items``); a field without them has none yet, and its items come
-            sorted, as a build's (for one whose file lists none, give its values as the source first
-            shows them: module docstring, "Item order"). A grouped base field's own items may be
-            given too, and
-            those of any field on no axis (a slicer's or a timeline's, none yet for a new one); a
-            field of groups there needs its ``Field.grouping`` in ``fields``. A hidden item's
-            records are left out, whichever field it is of.
+            ``shared_items``). A field left out is new to the table, and its items come sorted, as a
+            build's; one given an empty list is in the table and its file lists none, and they come
+            as the source first shows them (module docstring, "Item order"). A grouped base field's
+            own items may be given too, and those of any field on no axis (a slicer's or a
+            timeline's, none yet for a new one); a field of groups there needs its
+            ``Field.grouping`` in ``fields``. A hidden item's records are left out, whichever field
+            it is of.
         shared_items: Each axis field's shared items as the cache holds them now, and those of
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
@@ -1160,8 +1160,9 @@ def compute(
             keys_of = grouped.column
         if name in unsliced:  # its groups alone, which the pivot's cache holds all the same
             continue
-        # a build's fields, and one with no items yet, are sorted (capture pivot_moved)
-        fresh = order == "build" or (grouped is None and not (items or {}).get(name))
+        # a build's fields, and one just put on the table, are sorted (capture pivot_moved); one
+        # whose file lists no items is not (capture pivot_unlisted)
+        fresh = order == "build" or (grouped is None and name not in (items or {}))
         sort = field.sort if field.sort != "manual" else "ascending" if fresh else None
         if field.sort_by is not None:  # sorted by values: the lines, not the items
             sort = "ascending" if fresh else None

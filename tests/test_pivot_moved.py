@@ -257,10 +257,11 @@ def test_a_field_with_items_takes_new_ones_as_first_seen() -> None:
     held = compute(source, rows=["Key"], values=[("Qty", "sum")], items={"Key": [Item("b")]},
                    shared_items={"Key": ["b"]})  # fmt: skip
     assert [i.value for i in held.items["Key"]] == ["b", "c", "a"]
-    for given in ({}, {"items": {"Key": []}}):
-        new = compute(source, rows=["Key"], values=[("Qty", "sum")], **given)  # type: ignore[arg-type]
-        assert [i.value for i in new.items["Key"]] == ["a", "b", "c"]
-        assert new.shared_items["Key"] == ("c", "b", "a")
+    new = compute(source, rows=["Key"], values=[("Qty", "sum")])
+    assert [i.value for i in new.items["Key"]] == ["a", "b", "c"]
+    assert new.shared_items["Key"] == ("c", "b", "a")
+    unlisted = compute(source, rows=["Key"], values=[("Qty", "sum")], items={"Key": []})
+    assert [i.value for i in unlisted.items["Key"]] == ["c", "b", "a"]
 
 
 def test_a_base_field_must_be_a_field() -> None:
