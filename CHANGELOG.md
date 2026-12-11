@@ -161,8 +161,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A range a dynamic array's formula loses in a structural edit is `#REF!`, as Excel writes it; it was
   `_xlfn.SINGLE(#REF!)`, which Excel shows as `@#REF!`.
 - `structure.refusal` counts a pivot table's report filters, above its location, as its cells: a deletion that takes
-  the location but not them is not made, as in Excel, where it was let through. A pivot table whose location is one
-  cell raised `ValueError` in `refusal`.
+  the location but not them is not made, as in Excel, where it was let through. A deletion that takes a whole pivot
+  table is refused too: Excel deletes the table, and `structure` does not remove its parts, which were left behind
+  naming cells that were gone. A pivot table whose location is one cell raised `ValueError` in `refusal`.
 - `structure.edit_sheet` and the edits made with it work on a sheet with a conditional format without cells, which Excel
   writes when the items of a pivot table's format are gone (`<conditionalFormatting pivot="1">`). Every edit of such a
   sheet failed with an `IndexError`; a data bar without cells could take the next rule along. They are kept as they are.

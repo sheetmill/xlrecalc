@@ -2,7 +2,8 @@
 
 A pivot table's cells are its location and its report filters' cells above it: Excel deletes the
 table with an edit that takes all of them and makes none that takes part of them (xlcraft's capture
-``overwrites``, both platforms: its cases by name below, on its base's table).
+``overwrites``, both platforms: its cases by name below, on its base's table). ``refusal`` refuses
+both: the first because this module does not remove a table's parts.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ TABLE = (
 
 
 @pytest.mark.parametrize(
-    ("case", "edit", "made"),
+    ("case", "edit", "whole"),
     [
         ("gone_rows", Edit.delete_rows("Pivot", 1, 12), True),
         ("gone_exact", Edit.delete_rows("Pivot", 2, 8), True),
@@ -34,10 +35,13 @@ TABLE = (
         ("gone_cells_body", Edit.delete_columns("Pivot", 2, 4, span=(4, 9)), False),
     ],
 )
-def test_a_deletion_takes_the_whole_table_or_is_not_made(case: str, edit: Edit, made: bool):
+def test_a_deletion_of_a_whole_table_or_of_part_of_one_is_refused(
+    case: str, edit: Edit, whole: bool
+) -> None:
     reason = structure.refusal(edit, b"<worksheet/>", [], [TABLE])
-    assert (reason is None) == made, case
-    assert reason is None or reason.code.endswith(".pivot_table")
+    assert reason is not None, case
+    assert reason.code.endswith(".pivot_table")
+    assert reason.message.startswith("a deletion of the whole" if whole else "an edit through")
 
 
 @pytest.mark.parametrize(

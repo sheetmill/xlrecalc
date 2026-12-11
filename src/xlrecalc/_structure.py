@@ -248,6 +248,9 @@ def refusal(
         through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
         if through and not (edit.count < 0 and edit.at <= lo and hi <= end and across):
             return f"{lines}.pivot_table", f"an edit through the pivot table at {place}"
+        if edit.count < 0 and lo <= end and edit.at <= hi:
+            # Excel deletes the whole table with it, whose parts this module does not remove
+            return f"{lines}.pivot_table", f"a deletion of the whole pivot table at {place}"
     sheet_text = sheet_xml.decode("utf-8")
     sheet_filter = re.search(r'<autoFilter\b[^>]*?\bref="([^"]*)"', sheet_text)
     if edit.span is not None and sheet_filter is not None and ":" in sheet_filter.group(1):
