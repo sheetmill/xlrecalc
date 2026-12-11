@@ -120,6 +120,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_group_breaks.tsv",
         "pivot_group_filters.tsv",
         "pivot_group_kinds.tsv",
+        "pivot_group_slicers.tsv",
         "pivot_groups.tsv",
         "pivot_keys.tsv",
         "pivot_moved.tsv",
@@ -239,6 +240,8 @@ TWO_PHASE = {
     "pivot_citem_dates": "its job is written by capture/pivot_citem_dates_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_filters": "its job is written by capture/pivot_group_filters_probe.py's own "
+    "job(), not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_group_slicers": "its job is written by capture/pivot_group_slicers_probe.py's own "
     "job(), not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_breaks": "its job is written by capture/pivot_group_breaks_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
@@ -391,6 +394,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         return
     if path.stem == "pivot_group_filters":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_group_filters_probe import CASES
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_group_slicers":  # a probe's: each case's rows, in the probe's order
+        from capture.pivot_group_slicers_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
         return
@@ -632,6 +640,7 @@ COMPARED_ELSEWHERE = {
     "pivot_citem_build": "tests/test_pivot_citem_build.py, on both platforms",
     "pivot_citem_dates": "tests/test_pivot_citem_dates.py, on both platforms",
     "pivot_group_filters": "tests/test_pivot_group_filters.py, on both platforms",
+    "pivot_group_slicers": "tests/test_pivot_group_slicers.py, on both platforms",
     "pivot_group_breaks": "tests/test_pivot_group_breaks.py, on both platforms",
     "pivot_values_first": "tests/test_pivot_values_first.py, on both platforms",
     "pivot_group_kinds": "tests/test_pivot_group_kinds.py, on both platforms",
