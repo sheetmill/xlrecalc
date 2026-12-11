@@ -129,10 +129,10 @@ Grand Total [78.5]
 
 A slicer hides the items it does not choose (`Item(..., hidden=True)`), on a field in the table or
 not. A field of groups that is not in the table, such as `Years`, needs its grouping in `fields` too.
-When a refresh takes away everything that was shown, Excel does one thing for a slicer, showing every
-item, and another for items hidden by hand, showing the first alone. `compute` takes the hidden items
-of a field in the table as hidden by hand, so for a slicer there, hide nothing once none of the items
-it chose has a record.
+Say that a slicer did it with `Field(hidden_by_slicer=True)`: when a refresh takes away everything that
+was shown, Excel shows every item for a slicer, and the first item alone for items hidden by hand. Off
+the table Excel goes by slicers only, and `compute` takes every hidden item there as a slicer's, so
+leave out what was hidden by hand on a field that has since left the table.
 
 ## What it does not compute
 

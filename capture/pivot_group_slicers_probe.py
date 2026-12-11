@@ -10,20 +10,19 @@ The source (``Data!A1:F13``, ``RECORDS``) holds 12 records of Region, Item, Num,
 and blanks) and Amount, each record's a power of two, so that a sum tells which records it holds.
 Excel for Windows builds each table of ``BASES`` (``PT`` at ``Pivot!A3``, Sum of Amount), groups a
 field through the dialog a person uses (``press_keys``: Alt+Shift+Right; dates by months, or by
-months, quarters and years, numbers by 10, items by hand), moves the fields to the axes named or off
-the table (``pivot_settings``), and adds a slicer on each field named and, where the base has one, a
-timeline (``slicer``, ``timeline``). The copies, stripped, are in
-``tests/captures/pivot_group_slicers_templates/``.
+months, quarters and years, numbers by 10, items by hand), hides an item of some by its menu
+(``HIDDEN``), moves the fields to the axes named or off the table (``pivot_settings``), and adds a
+slicer on each field named and, where the base has one, a timeline (``slicer``, ``timeline``). The
+copies, stripped, are in ``tests/captures/pivot_group_slicers_templates/``.
 
 Each case of ``CASES`` changes a template in file form: the items a slicer chooses (its cache's
-``s`` and the pivot field's hidden items, as Excel writes both; without a slicer, the items
-alone), records of ``Data``, label and
-value filters, a field's "Include new items in manual filter". Excel opens each, refreshes its pivot
-table twice and saves a copy after each (``refresh_pivot``; Mac:
-``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads what
-``pivot_filter``'s does; a row ``again`` says the second copy gives the same, but for the id of
-a timeline's filter. ``pivot_settings``, ``timeline`` and ``refresh_pivot`` are steps of the job
-format's version after the one ``capture/job.py`` cites.
+``s`` and the pivot field's hidden items, as Excel writes both; without a slicer, the items alone),
+the one item a report filter shows, records of ``Data``, label and value filters, a field's "Include
+new items in manual filter". Excel opens each, refreshes its pivot table twice and saves a copy
+after each (``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then
+over its copy). ``rows`` reads what ``pivot_filter``'s does; a row ``again`` says the second copy
+gives the same, but for the id of a timeline's filter. ``pivot_settings``, ``timeline`` and
+``refresh_pivot`` are steps of the job format's version after the one ``capture/job.py`` cites.
 """
 
 from __future__ import annotations
@@ -85,6 +84,11 @@ _BY_10 = _keys("A4", *_OPEN, {"chord": ["alt", "b"]}, {"wait": 1}, "10", {"key":
                {"wait": 2})  # fmt: skip
 _BY_HAND = _keys("A4:A5", {"chord": ["alt", "shift", "right"]}, {"wait": 2})  # ant and bee
 PERIODS = ("Years", "Quarters", "Months")
+
+
+def _hide(cell: str) -> Step:
+    """The cell's item hidden by hand: its menu's Filter > Hide Selected Items."""
+    return _keys(cell, {"key": "shift_f10"}, {"wait": 1}, "t", {"wait": 1}, "h", {"wait": 2})
 
 
 def _moved(to: dict[str, str]) -> Step:
@@ -153,13 +157,23 @@ BASES: dict[str, Base] = {
     "pfm": ("Date", _PERIODS, _off("Date", Years="filters"), [], False),
     "nrm": ("Num", _BY_10, _moved({}), [], False),
     "nfm": ("Num", _BY_10, _moved({"Region": "rows", "Num": "filters"}), [], False),
+    "om": ("Item", {}, _moved({"Region": "rows", "Item": "hidden"}), [], False),
+    "odm": ("Date", {}, _moved({"Region": "rows", "Date": "hidden"}), [], False),
+    "oym": ("Date", _PERIODS, _off("Date"), [], False),
+    "onm": ("Num", _BY_10, _moved({"Region": "rows", "Num": "hidden"}), [], False),
     "wt": ("When", _PERIODS, _off("When"), ["Years"], True),
 }  # fmt: skip
 
+HIDDEN: dict[str, Step] = {
+    "om": _hide("A5"),  # bee
+    "odm": _hide("A6"),  # 2024-03-09
+    "oym": _hide("A5"),  # Qtr4, below 2023
+    "onm": _hide("A5"),  # 13-22
+}
+"""Bases whose item is hidden by hand before the fields move: off the table, with no slicer."""
+
 BEFORE: dict[str, dict[str, object]] = {"x": {"C4": "many"}}
 """A base's records changed before it is built: a text among the numbers of ``x``."""
-
-_DESCENDING = 'sortType="descending" '
 
 # Records rewritten before the refresh: cells of Data; dates as serials.
 _2026 = 46082.0  # 2026-03-01
@@ -178,12 +192,14 @@ EDITS: dict[str, dict[str, object]] = {
     "no_2025": {f"D{r}": 45518.0 for r in (8, 9, 10, 11, 13)},
     "all_dates": {f"D{r}": 46000.0 + r for r in range(2, 14)},  # no date that was there
     "no_text": {"C4": 25.0},
+    "before": {"B3": "aardvark"},  # an item before every other
     "text": {"D4": "soon"},  # a text among the dates
     "text_num": {"C4": "many"},
 }
 # case: (base, changes). ("choose", field, values): its slicer chooses those alone; ("records",
 # edit); ("filter", F(...)): on Region or Years; ("include", field): its "Include new items in
-# manual filter"; ("descending", field): sorted so.
+# manual filter"; ("ascending" or "descending", field): sorted so; ("page", field, value): the one
+# item a report filter shows; ("from", field, value): values shown as the difference from that item.
 Case = tuple[str, list[tuple[Any, ...]]]
 
 
@@ -340,6 +356,39 @@ CASES: dict[str, Case] = {
         )
         for base in bases
     },
+    # a report filter showing one item, beside a slicer that chooses it or with none
+    **{
+        f"{base}_page{case}": (base, [("page", field, value), *edits])
+        for field, value, edit, bases in (
+            ("Item", "bee", "no_bee", ("if", "ifm")),
+            ("Date", D(2024, 3, 31, 18, 30), "no_31", ("df", "dfm")),
+            ("Years", "2023", "no_2023", ("pf", "pfm")),
+            ("Num", "13-22", "nums", ("nf", "nfm")),
+        )
+        for base in bases
+        for case, edits in (("", []), ("_gone", [("records", edit)]))
+    },
+    # an item hidden by hand, its field then taken off the table, which has no slicer
+    **{base: (base, []) for base in HIDDEN},
+    **{f"{base}_new": (base, [("records", "new_year")]) for base in HIDDEN},
+    # an item pointed at, with others before it: sorted, or its end groups named anew
+    "if_page_before": (
+        "if", [("page", "Item", "bee"), ("records", "before"), ("ascending", "Item")]
+    ),
+    "ifm_page_before": (
+        "ifm", [("page", "Item", "bee"), ("records", "before"), ("ascending", "Item")]
+    ),
+    "pfm_page_2024": ("pfm", [("page", "Years", "2024"), ("records", "no_2023")]),
+    "pf_page_2024": ("pf", [("page", "Years", "2024"), ("records", "no_2023")]),
+    "im_from": ("im", [("from", "Item", "bee")]),
+    "im_from_before": (
+        "im", [("from", "Item", "bee"), ("records", "before"), ("ascending", "Item")]
+    ),
+    "pym_from": ("pym", [("from", "Years", "2024")]),
+    "pym_from_2024": ("pym", [("from", "Years", "2024"), ("records", "no_2023")]),
+    "pym_from_gone": ("pym", [("from", "Years", "2023"), ("records", "no_2023")]),
+    "pm_from": ("pm", [("from", "Months", "Mar"), ("records", "no_2023")]),
+    "nrm_from_gone": ("nrm", [("from", "Num", "13-22"), ("records", "nums")]),
 }  # fmt: skip
 
 
@@ -381,7 +430,7 @@ def bases_job(job_id: str, out: Path, only: Sequence[str] = ()) -> Path:
                 {"op": "open"},
                 {"op": "pivot_table", "source": SOURCE, "destination": "Pivot!A3", "name": "PT",
                  "values": SUM, "rows": [field]},
-                *(step for step in (grouped, moved) if step),
+                *(step for step in (grouped, HIDDEN.get(base), moved) if step),
                 *({"op": "slicer", "id": f"slicer_{f.lower()}", "pivot": "PT",
                    "field": field_name(base, f), "sheet": "Pivot"} for f in slicers),
             ]  # fmt: skip
@@ -463,6 +512,24 @@ def _apply(book: _Book, base: str, field: str, wanted: Sequence[object]) -> None
     book.put(_TABLE, text[: m.start()] + hidden + text[m.end() :])
 
 
+def _show_one(book: _Book, base: str, field: str, value: object) -> None:
+    """A report filter showing one item, as Excel writes it: the page field's item, none hidden."""
+    name = field_name(base, field)
+    cache, text = book.get(_CACHE), book.get(_TABLE)
+    x = _pick(field_items(cache, name), [value]).pop()
+    found = re.findall(r"<pivotField\b[^>]*?(?:/>|>.*?</pivotField>)", text, re.S)
+    own = re.findall(r'<item x="(\d+)"/>', found[cache_names(cache).index(name)])
+    book.sub(_TABLE, r"<pageField ", f'<pageField item="{own.index(str(x))}" ')
+    if field in BASES[base][3]:
+        book.sub(
+            book.slicer_cache(name),
+            r'<i x="(\d+)"([^/]*)/>',
+            lambda m: f'<i x="{m[1]}"' + (' s="1"' if int(m[1]) == x else "")
+            + re.sub(r'\s+s="1"', "", m[2]) + "/>",
+            count=0,
+        )  # fmt: skip
+
+
 def case_file(case: str, path: Path) -> None:
     """The template of ``case``'s base with its changes."""
     base, changes = CASES[case]
@@ -473,8 +540,22 @@ def case_file(case: str, path: Path) -> None:
             _apply(book, base, change[1], change[2])
         elif change[0] == "records":
             _records(book, EDITS[change[1]])
-        elif change[0] in ("include", "descending"):
-            added = {"include": 'includeNewItemsInFilter="1" ', "descending": _DESCENDING}
+        elif change[0] == "page":
+            _show_one(book, base, change[1], change[2])
+        elif change[0] == "from":  # Show Values As > Difference From the item
+            x = _pick(field_items(book.get(_CACHE), field_name(base, change[1])), [change[2]]).pop()
+            at = names.index(field_name(base, change[1]))
+            own = re.findall(r"<pivotField\b[^>]*?(?:/>|>.*?</pivotField>)", book.get(_TABLE), re.S)
+            place = re.findall(r'<item x="(\d+)"/>', own[at]).index(str(x))
+            book.sub(
+                _TABLE,
+                r'baseField="\d+" baseItem="\d+"',
+                f'showDataAs="difference" baseField="{at}" baseItem="{place}"',
+            )
+        elif change[0] in ("include", "ascending", "descending"):
+            added = {"include": 'includeNewItemsInFilter="1" '} | {
+                order: f'sortType="{order}" ' for order in ("ascending", "descending")
+            }
             text = book.get(_TABLE)
             found = list(re.finditer(r"<pivotField ", text))
             end = found[names.index(field_name(base, change[1]))].end()

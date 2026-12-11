@@ -1,9 +1,9 @@
 """Slicers and timelines on grouped fields: ``compute`` against capture ``pivot_group_slicers``.
 
 Each case's workbook before the refresh gives ``compute``'s input: the items a slicer leaves out
-hidden, on an axis or not, the filters on the fields the file puts them on. On an axis ``compute``
-takes hidden items as hidden by hand, so ``_mapped`` tells it what a slicer there still chooses, as
-a caller does. Excel's refreshed copy gives every line, value and field item.
+hidden, on an axis or not, each field with a slicer named as such (``Field.hidden_by_slicer``), the
+filters on the fields the file puts them on. Excel's refreshed copy gives every line, value and
+field item.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from capture.pivot_group_slicers_probe import CASES
+from capture.pivot_group_slicers_probe import CASES, HIDDEN
 
 from tests import test_pivot_citem as citem
 from tests.test_pivot_group_filters import filters_in
@@ -33,54 +33,32 @@ def _cases() -> list[str]:
     return list(CASES)
 
 
-def _mapped(case: str, given: dict[str, Any]) -> dict[str, Any]:
-    """``compute``'s arguments with the choice of each slicer on an axis over the new records.
-
-    A slicer chooses no item without a record: with none of its items left it shows them all.
-    """
-    from capture.pivot_group_slicers_probe import BASES, field_name
-
-    base = CASES[case][0]
-    axes = {*given["rows"], *given["columns"], *given["pages"]}
-    items = dict(given["items"])
-    for name in (field_name(base, f) for f in BASES[base][3]):
-        if name not in axes or not any(i.hidden for i in items[name]):
-            continue
-        grouping = given["fields"].get(name, Field()).grouping
-        if grouping is not None and grouping.by == "discrete":
-            continue  # a group by hand stays, with or without records
-        now = given["source"].get(name)
-        if grouping is not None:  # its groups over the new records
-            alone = {"fields": {name: Field(grouping=grouping)}, "platform": given["platform"]}
-            column = {grouping.base: given["source"][grouping.base]}
-            held = compute(column, rows=[], values=[(grouping.base, "count")], **alone)
-            now = held.groups[name].items if name in held.groups else ()
-        left = {i.value for i in items[name] if not i.hidden and i.value in now}
-        items[name] = [
-            dataclasses.replace(i, hidden=bool(left) and i.value not in left) for i in items[name]
-        ]
-    return {**given, "items": items}
-
-
 def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, list[str]]:
-    """``compute`` over the case's workbook before the refresh."""
-    from capture.pivot_group_slicers_probe import FIELDS, case_file, records
+    """``compute`` over the case's workbook before the refresh, as the file has it."""
+    from capture.pivot_group_slicers_probe import BASES, FIELDS, case_file, field_name, records
 
     path = tmp / f"{case}.xlsx"
     case_file(case, path)
     columns: Any = zip(*records(case), strict=True)
     source = {name: list(column) for name, column in zip(FIELDS, columns, strict=True)}
+    base = CASES[case][0]
+
+    def told(source: Any, *, fields: dict[str, Field], **given: Any) -> PivotResult:
+        """``compute``, told which fields have a slicer; off the table, only those hide items."""
+        sliced = {
+            name: dataclasses.replace(fields.get(name, Field()), hidden_by_slicer=True)
+            for name in (field_name(base, f) for f in BASES[base][3])
+        }
+        table = {*given["rows"], *given["columns"], *given["pages"], *sliced}
+        given["items"] = {
+            name: items if name in table else [dataclasses.replace(i, hidden=False) for i in items]
+            for name, items in given["items"].items()
+        }
+        return compute(source, fields={**fields, **sliced}, **given)
+
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(
-            citem,
-            "compute",
-            lambda src, **given: _computed(_mapped(case, {"source": src, **given})),
-        )
+        patch.setattr(citem, "compute", told)
         return citem.compute_file(path, source, filters_in(path), platform=platform)
-
-
-def _computed(given: dict[str, Any]) -> PivotResult:
-    return compute(given.pop("source"), **given)
 
 
 @pytest.mark.parametrize("platform", ["windows", "mac"])
@@ -94,6 +72,9 @@ def test_slicers_on_grouped_fields(
     if result.ungrouped:  # its field's items are given where some are hidden (``compute``)
         assert case in ("p_text", "n_text", "p_text_date")
         fields = {name: found for name, found in fields.items() if name in result.items}
+    if case.removesuffix("_new") in HIDDEN:  # Excel keeps the groups hidden there, to no effect
+        fields = {name: [(v, {}) for v, _ in found] for name, found in fields.items()}
+        fields = {name: found for name, found in fields.items() if name in result.items and found}
     citem.compare(result, n, columns, lines, cells, fields)
 
 
@@ -155,4 +136,35 @@ def test_hidden_groups_of_a_field_with_calculated_items_are_refused() -> None:
             items={"Item": kept, "Item2": _chosen(["Group1", "cat", "Both"], "cat", "Both")},
             shared_items={"Item": ["ant", "bee", "cat", "Both"]},
             calculated_items=[CalculatedItem("Item", "Both", "=ant+bee")],
+        )  # fmt: skip
+
+
+def test_who_hid_the_items_tells_what_shows_once_all_shown_is_gone() -> None:
+    items = {"Item": _chosen(["ant", "dog", "bee", "cat"], "dog")}  # no record of dog
+    source = {name: SOURCE[name] for name in ("Item", "Amount")}
+    given: Any = {"rows": ["Item"], "values": [("Amount", "sum")], "items": items}
+    by_hand = compute(source, **given)
+    assert [line.kind for line in by_hand.row_lines] == ["grand"]  # dog stays, missing
+    sliced = compute(source, **given, fields={"Item": Field(hidden_by_slicer=True)})
+    assert [i.hidden for i in sliced.items["Item"]] == [False] * 4
+    assert sliced.values[(3, 0, 0)] == 15.0
+
+
+def test_a_calculated_item_still_chosen_keeps_a_slicers_choice() -> None:
+    kept = _chosen(["ant", "dog", "bee", "cat", "Both"], "dog", "Both")
+    result = compute(
+        SOURCE, rows=["Item"], values=[("Amount", "sum")],
+        fields={"Item": Field(hidden_by_slicer=True)}, items={"Item": kept},
+        shared_items={"Item": ["ant", "dog", "bee", "cat", "Both"]},
+        calculated_items=[CalculatedItem("Item", "Both", "=ant+bee")],
+    )  # fmt: skip
+    assert {i.value for i in result.items["Item"] if not i.hidden} == {"Both"}
+
+
+def test_a_sort_at_an_item_past_the_items_is_refused() -> None:
+    items = {"Item": [Item(v, False, k) for k, v in enumerate(["ant", "bee", "cat"])]}
+    with pytest.raises(ValueError, match="'Region' is sorted at 'Item''s item 5, of 3"):
+        compute(
+            SOURCE, rows=["Region"], columns=["Item"], values=[("Amount", "sum")], items=items,
+            fields={"Region": Field(sort="descending", sort_by=0, sort_at={"Item": 5})},
         )  # fmt: skip

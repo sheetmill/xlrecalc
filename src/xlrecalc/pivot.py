@@ -88,10 +88,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   when the others were hidden by hand, and every item when a slicer chose them; where no hidden one
   is left either, it shows every item. A slicer chooses no item without a record, so it shows every
   item too when the ones it chose are kept as missing; hidden by hand, the table is then empty.
-  ``compute`` takes the hidden items of a field on an axis as hidden by hand, and those of a field
-  on no axis as a slicer's, the only thing that hides them there. So a caller with a slicer on an
-  axis's field gives as shown only chosen items the new records have, and hides none where there
-  are none (``groups`` of a call with the grouping tells which groups there are).
+  ``Field.hidden_by_slicer`` says which it is. Off the table Excel filters by a slicer's choice
+  alone: items hidden by hand before the field left the table stay hidden in the file, and leave
+  nothing out. ``compute`` takes every hidden item of a field on no axis as a slicer's, so a caller
+  gives those of a field there that has no slicer as shown, or leaves the field out.
 - **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies a
   field's label, value and date filters to its items: the records of the items a filter does not
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
@@ -405,14 +405,16 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   sheet name is (``'Unit Price'``, ``'Bob''s'``) or with a space unquoted; a name of no field is
   ``#NAME?``, and a calculated field may name another, which evaluates over the same sums (naming
   itself through others raises ``UnsupportedError``).
-- **Pages.** A page field's chosen item that no record has now gives way to the next item with
-  records, in item order, wrapping to the first; never to all of them (xlio's capture
-  ``pivot_page_formats``, both platforms). Where the refresh drops the item instead of keeping it as
-  missing ("Item order": a field of dates alone), what points at it goes (capture ``pivot_gone``,
-  both platforms): the page shows all, and a data field shown relative to it
-  (``DataField.base_item``) shows its values as they are; an item dropped before it leaves both on
-  their own item, its position one less. ``Field.sort_at`` alone is a place, not an item: Excel
-  sorts at whichever item is there after the refresh, and drops the sort when none is.
+- **Items pointed at by position.** The item a page field shows and the one values are shown
+  relative to (``DataField.base_item``) are given by their positions among the items the field had,
+  and stay on their item wherever the refresh puts it: a sorted field takes new items in between,
+  one that drops an item moves the later ones up, and groups made anew change their order (captures
+  ``pivot_gone`` and ``pivot_group_slicers``, both platforms). Where the refresh drops the item
+  itself (a date, "Item order", or a group), the page shows all, and the values are shown as they
+  are. A page's item kept as missing gives way to the next item with records, in item order,
+  wrapping to the first (xlio's capture ``pivot_page_formats``, both platforms), but to all of them
+  where a slicer chose it (``Field.hidden_by_slicer``). ``Field.sort_at`` alone is a place, not an
+  item: Excel sorts at whichever item is there after the refresh, and drops the sort when none is.
 
 The names the file uses for the functions, forms and filters map to this module's through
 :data:`FILE_SHOW_AS`, :data:`FILE_SUBTOTALS`, :data:`FILE_DATA_FUNCTIONS` and
@@ -681,6 +683,12 @@ class Field:
         include_new_items: Excel's "Include new items in manual filter" (Field Settings; the
             file's ``includeNewItemsInFilter``): beside a hidden item, an item new at a refresh
             is shown (``True``) or hidden too (``False``, the default).
+        hidden_by_slicer: Who hid the field's hidden items, or chose the one item a report filter
+            shows: a slicer or a timeline (``True``), or a person by hand (``False``). It makes a
+            difference once a refresh leaves none of the items shown with a record: every item
+            shows where a slicer chose them, as it then does in Excel (module docstring,
+            "Everything shown gone"). It matters for a field in the table alone: ``compute`` takes
+            the hidden items of one off the table as a slicer's, whatever this says.
     """
 
     subtotals: bool | tuple[SummaryFunction, ...] = True
@@ -694,6 +702,7 @@ class Field:
     show_items_with_no_data: bool = False
     number_format: str | None = None
     include_new_items: bool = False
+    hidden_by_slicer: bool = False
 
 
 _DEFAULT = Field()
@@ -1111,7 +1120,7 @@ def compute(
     off_axis: dict[str, list[int]] = {}  # the same of each field on no axis with items
     # groups on no axis that a slicer chooses among: refreshed as an axis's are
     sliced = [name for name in items or {} if name in groupings and name not in axes]
-    gone: dict[str, list[int]] = {}  # the old items a refresh drops, by field
+    moves: dict[str, list[int | None]] = {}  # where each old item is now, by field; None: dropped
     unsliced = [name for name in groupings if name not in axes and name not in sliced]
     for name in (*axes, *sliced, *unsliced):
         old = list((items or {}).get(name, ()))
@@ -1157,7 +1166,8 @@ def compute(
         places = off_axis if name in sliced else positions
         new_items[name], new_shared[name], places[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
-            by_lists, field.include_new_items, name in sliced,
+            by_lists, field.include_new_items, name in sliced or field.hidden_by_slicer,
+            any(item.value in mine and not item.hidden for item in (items or {}).get(name, ())),
         )  # fmt: skip
         if grouped is None:
             left = {identity(item.value) for item in new_items[name]}
@@ -1167,7 +1177,6 @@ def compute(
                 if item.value not in mine and identity(item.value) not in left
             ]  # fmt: skip
             if dropped:
-                gone[name] = dropped
                 placed = [(k - len([j for j in dropped if j < k]), item) for k, item in placed]
         if mine:  # calculated items in their places, their shared items last
             new_items[name], new_shared[name], positions[name] = _with_calculated(
@@ -1180,6 +1189,15 @@ def compute(
                 platform_name,
                 by_lists,
             )
+        if name not in sliced and (items or {}).get(name):
+            where = {identity(item.value): k for k, item in enumerate(new_items[name])}
+            moves[name] = [
+                # a months field's items keep their places, whatever the texts of its ends
+                (k if k < len(where) else None)
+                if grouped is not None and grouped.positional
+                else where.get(identity(item.value))
+                for k, item in enumerate((items or {})[name])
+            ]
     for name in groupings:  # a source column grouped by itself: the source's values anew
         if name in source:
             _, new_shared[name], _ = _field(source[name], [], [], platform_name, None, None, True)
@@ -1217,32 +1235,41 @@ def compute(
         today=clock.date(), quirks=quirks, values_before=(on, at) if shown_twice else None,
     )  # fmt: skip
     data = list(data)
-    for name, dropped in gone.items():  # positions given in the old items (capture pivot_gone)
+    for name, spots in moves.items():  # positions given in the old items (capture pivot_gone)
 
-        def moved(k: int, dropped: Any = dropped) -> int | None:
-            return None if k in dropped else k - len([d for d in dropped if d < k])
+        def moved(k: int, what: str, spots: list[int | None] = spots) -> int | None:
+            if not 0 <= k < len(spots):
+                raise ValueError(f"{what} item {k}, of {len(spots)}")
+            return spots[k]
 
         chosen = page_fields.get(name)
         if chosen is not None:  # its item dropped, the page shows them all
-            page_fields[name] = moved(chosen)
+            page_fields[name] = moved(chosen, f"page field {name!r} shows")
         for at_one, one in enumerate(data):
             if one.base_field == name and isinstance(one.base_item, int):
-                base_item = moved(one.base_item)
+                base_item = (  # past the items, it is none of them: #N/A
+                    spots[one.base_item] if 0 <= one.base_item < len(spots) else one.base_item
+                )
                 data[at_one] = (  # its base item dropped, the values are shown as they are
                     DataField(one.field, one.function)
                     if base_item is None
                     else dataclasses.replace(one, base_item=base_item)
                 )
         for other, own in list(settings.items()):  # a sort keeps the place, whichever item is there
-            if (own.sort_at or {}).get(name, 0) >= len(new_items[name]):
-                settings[other] = dataclasses.replace(
-                    own, sort="manual", sort_by=None, sort_at=None
-                )
+            place = (own.sort_at or {}).get(name)
+            if place is not None:
+                moved(place, f"{other!r} is sorted at {name!r}'s")
+                if place >= len(new_items[name]):
+                    settings[other] = dataclasses.replace(
+                        own, sort="manual", sort_by=None, sort_at=None
+                    )
     for name, k in page_fields.items():  # a chosen item gone: the next one with records
         found = new_items[name]
         if k is not None and not 0 <= k < len(found):
             raise ValueError(f"page field {name!r} shows item {k}, of {len(found)}")
-        if k is not None and found[k].missing:
+        if k is not None and found[k].missing and settings.get(name, _DEFAULT).hidden_by_slicer:
+            page_fields[name] = None  # its slicer shows all
+        elif k is not None and found[k].missing:
             ahead = [(k + step) % len(found) for step in range(len(found))]
             page_fields[name] = next((j for j in ahead if not found[j].missing), k)
     real = list(range(records))  # each record's own, a calculated item's copies included
@@ -2449,6 +2476,7 @@ def _field(
     by_lists: bool = True,
     include_new: bool = False,
     sliced: bool = False,
+    still: bool = False,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's new items, its shared items ("Item order") and each record's item position.
 
@@ -2456,7 +2484,8 @@ def _field(
     a grouped field's come in its groups' order (:mod:`xlrecalc._pivot_groups`). A ``base``
     field, the source column another field groups, has the source's values anew as its shared
     items and drops an item no record has now, where any other field keeps it as missing.
-    ``sliced``: its hidden items are those a slicer leaves out (``_refiltered``).
+    ``sliced``: its hidden items are those a slicer leaves out; ``still``: an item not among
+    ``old``, a calculated one, is shown too (``_refiltered``).
     """
     first: dict[tuple[Any, ...], Value] = {}
     for v in column:
@@ -2483,7 +2512,7 @@ def _field(
             )
             for k, v in enumerate(ordered)
         ]
-        made = _refiltered(made, old, sliced)
+        made = _refiltered(made, old, sliced, still)
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
             if by_lists and _calendar(made) is not None:
                 from xlrecalc._evaluate import UnsupportedError
@@ -2538,7 +2567,7 @@ def _field(
         if key not in keys:
             keys.append(key)
             out.append(Item(v, False, index[key], filtered))
-    out = _refiltered(out, old, sliced)
+    out = _refiltered(out, old, sliced, still)
     if sort is not None:
         names = _calendar(out) if by_lists else None
         ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
@@ -2833,7 +2862,7 @@ def _shows_details(old: list[Item], value: Value) -> bool:
     return all(item.show_details for item in old if identity(item.value) == key)
 
 
-def _refiltered(new: list[Item], old: list[Item], sliced: bool) -> list[Item]:
+def _refiltered(new: list[Item], old: list[Item], sliced: bool, still: bool) -> list[Item]:
     """A field's items after a refresh, where what its hidden ones left to show may have gone.
 
     With nothing shown any more, Excel shows every item where a slicer chose them, which chooses
@@ -2844,10 +2873,10 @@ def _refiltered(new: list[Item], old: list[Item], sliced: bool) -> list[Item]:
         return new
     if sliced:
         chosen = [dataclasses.replace(item, hidden=item.hidden or item.missing) for item in new]
-        if all(item.hidden for item in chosen):
+        if not still and all(item.hidden for item in chosen):
             return [dataclasses.replace(item, hidden=False) for item in new]
         return chosen
-    if not all(item.hidden for item in new):
+    if still or not all(item.hidden for item in new):
         return new
     return [dataclasses.replace(item, hidden=k > 0) for k, item in enumerate(new)]
 

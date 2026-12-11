@@ -3217,3 +3217,951 @@ pfm_gone	rowItems	4	{"t":"grand"}	[0]
 pfm_gone	colItems	0	{}	[]
 pfm_gone	filters			''
 pfm_gone	again			'same'
+if_page	cell	A1	s	'Item'
+if_page	cell	B1	s	'bee'
+if_page	cell	A3	s	'Row Labels'
+if_page	cell	B3	s	'Sum of Amount'
+if_page	cell	A4	s	'East'
+if_page	cell	B4	n	1024.0
+if_page	cell	A5	s	'South'
+if_page	cell	B5	n	32.0
+if_page	cell	A6	s	'West'
+if_page	cell	B6	n	2.0
+if_page	cell	A7	s	'Grand Total'
+if_page	cell	B7	n	1058.0
+if_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+if_page	field	Item	{"axis":"axisPage"}	[('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+if_page	field	Num	{}	[]
+if_page	field	Date	{}	[]
+if_page	field	When	{}	[]
+if_page	field	Amount	{}	[]
+if_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+if_page	rowItems	0	{}	[0]
+if_page	rowItems	1	{}	[2]
+if_page	rowItems	2	{}	[3]
+if_page	rowItems	3	{"t":"grand"}	[0]
+if_page	colItems	0	{}	[]
+if_page	filters			''
+if_page	again			'same'
+if_page_gone	cell	A1	s	'Item'
+if_page_gone	cell	B1	s	'(All)'
+if_page_gone	cell	A3	s	'Row Labels'
+if_page_gone	cell	B3	s	'Sum of Amount'
+if_page_gone	cell	A4	s	'East'
+if_page_gone	cell	B4	n	1093.0
+if_page_gone	cell	A5	s	'North'
+if_page_gone	cell	B5	n	2184.0
+if_page_gone	cell	A6	s	'South'
+if_page_gone	cell	B6	n	544.0
+if_page_gone	cell	A7	s	'West'
+if_page_gone	cell	B7	n	274.0
+if_page_gone	cell	A8	s	'Grand Total'
+if_page_gone	cell	B8	n	4095.0
+if_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+if_page_gone	field	Item	{"axis":"axisPage"}	[('ant', {}), ('bee', {'m': '1'}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+if_page_gone	field	Num	{}	[]
+if_page_gone	field	Date	{}	[]
+if_page_gone	field	When	{}	[]
+if_page_gone	field	Amount	{}	[]
+if_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+if_page_gone	rowItems	0	{}	[0]
+if_page_gone	rowItems	1	{}	[1]
+if_page_gone	rowItems	2	{}	[2]
+if_page_gone	rowItems	3	{}	[3]
+if_page_gone	rowItems	4	{"t":"grand"}	[0]
+if_page_gone	colItems	0	{}	[]
+if_page_gone	filters			''
+if_page_gone	again			'same'
+ifm_page	cell	A1	s	'Item'
+ifm_page	cell	B1	s	'bee'
+ifm_page	cell	A3	s	'Row Labels'
+ifm_page	cell	B3	s	'Sum of Amount'
+ifm_page	cell	A4	s	'East'
+ifm_page	cell	B4	n	1024.0
+ifm_page	cell	A5	s	'South'
+ifm_page	cell	B5	n	32.0
+ifm_page	cell	A6	s	'West'
+ifm_page	cell	B6	n	2.0
+ifm_page	cell	A7	s	'Grand Total'
+ifm_page	cell	B7	n	1058.0
+ifm_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+ifm_page	field	Item	{"axis":"axisPage"}	[('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+ifm_page	field	Num	{}	[]
+ifm_page	field	Date	{}	[]
+ifm_page	field	When	{}	[]
+ifm_page	field	Amount	{}	[]
+ifm_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+ifm_page	rowItems	0	{}	[0]
+ifm_page	rowItems	1	{}	[2]
+ifm_page	rowItems	2	{}	[3]
+ifm_page	rowItems	3	{"t":"grand"}	[0]
+ifm_page	colItems	0	{}	[]
+ifm_page	filters			''
+ifm_page	again			'same'
+ifm_page_gone	cell	A1	s	'Item'
+ifm_page_gone	cell	B1	s	'cat'
+ifm_page_gone	cell	A3	s	'Row Labels'
+ifm_page_gone	cell	B3	s	'Sum of Amount'
+ifm_page_gone	cell	A4	s	'East'
+ifm_page_gone	cell	B4	n	1028.0
+ifm_page_gone	cell	A5	s	'North'
+ifm_page_gone	cell	B5	n	128.0
+ifm_page_gone	cell	A6	s	'South'
+ifm_page_gone	cell	B6	n	32.0
+ifm_page_gone	cell	A7	s	'West'
+ifm_page_gone	cell	B7	n	2.0
+ifm_page_gone	cell	A8	s	'Grand Total'
+ifm_page_gone	cell	B8	n	1190.0
+ifm_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+ifm_page_gone	field	Item	{"axis":"axisPage"}	[('ant', {}), ('bee', {'m': '1'}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+ifm_page_gone	field	Num	{}	[]
+ifm_page_gone	field	Date	{}	[]
+ifm_page_gone	field	When	{}	[]
+ifm_page_gone	field	Amount	{}	[]
+ifm_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+ifm_page_gone	rowItems	0	{}	[0]
+ifm_page_gone	rowItems	1	{}	[1]
+ifm_page_gone	rowItems	2	{}	[2]
+ifm_page_gone	rowItems	3	{}	[3]
+ifm_page_gone	rowItems	4	{"t":"grand"}	[0]
+ifm_page_gone	colItems	0	{}	[]
+ifm_page_gone	filters			''
+ifm_page_gone	again			'same'
+df_page	cell	A1	s	'Date'
+df_page	cell	B1	n	45382.770833333336
+df_page	cell	A3	s	'Row Labels'
+df_page	cell	B3	s	'Sum of Amount'
+df_page	cell	A4	s	'North'
+df_page	cell	B4	n	8.0
+df_page	cell	A5	s	'Grand Total'
+df_page	cell	B5	n	8.0
+df_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+df_page	field	Item	{}	[]
+df_page	field	Num	{}	[]
+df_page	field	Date	{"axis":"axisPage"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+df_page	field	When	{}	[]
+df_page	field	Amount	{}	[]
+df_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+df_page	rowItems	0	{}	[1]
+df_page	rowItems	1	{"t":"grand"}	[0]
+df_page	colItems	0	{}	[]
+df_page	filters			''
+df_page	again			'same'
+df_page_gone	cell	A1	s	'Date'
+df_page_gone	cell	B1	s	'(All)'
+df_page_gone	cell	A3	s	'Row Labels'
+df_page_gone	cell	B3	s	'Sum of Amount'
+df_page_gone	cell	A4	s	'East'
+df_page_gone	cell	B4	n	1093.0
+df_page_gone	cell	A5	s	'North'
+df_page_gone	cell	B5	n	2184.0
+df_page_gone	cell	A6	s	'South'
+df_page_gone	cell	B6	n	544.0
+df_page_gone	cell	A7	s	'West'
+df_page_gone	cell	B7	n	274.0
+df_page_gone	cell	A8	s	'Grand Total'
+df_page_gone	cell	B8	n	4095.0
+df_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+df_page_gone	field	Item	{}	[]
+df_page_gone	field	Num	{}	[]
+df_page_gone	field	Date	{"axis":"axisPage"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+df_page_gone	field	When	{}	[]
+df_page_gone	field	Amount	{}	[]
+df_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+df_page_gone	rowItems	0	{}	[0]
+df_page_gone	rowItems	1	{}	[1]
+df_page_gone	rowItems	2	{}	[2]
+df_page_gone	rowItems	3	{}	[3]
+df_page_gone	rowItems	4	{"t":"grand"}	[0]
+df_page_gone	colItems	0	{}	[]
+df_page_gone	filters			''
+df_page_gone	again			'same'
+dfm_page	cell	A1	s	'Date'
+dfm_page	cell	B1	n	45382.770833333336
+dfm_page	cell	A3	s	'Row Labels'
+dfm_page	cell	B3	s	'Sum of Amount'
+dfm_page	cell	A4	s	'North'
+dfm_page	cell	B4	n	8.0
+dfm_page	cell	A5	s	'Grand Total'
+dfm_page	cell	B5	n	8.0
+dfm_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+dfm_page	field	Item	{}	[]
+dfm_page	field	Num	{}	[]
+dfm_page	field	Date	{"axis":"axisPage"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+dfm_page	field	When	{}	[]
+dfm_page	field	Amount	{}	[]
+dfm_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+dfm_page	rowItems	0	{}	[1]
+dfm_page	rowItems	1	{"t":"grand"}	[0]
+dfm_page	colItems	0	{}	[]
+dfm_page	filters			''
+dfm_page	again			'same'
+dfm_page_gone	cell	A1	s	'Date'
+dfm_page_gone	cell	B1	s	'(All)'
+dfm_page_gone	cell	A3	s	'Row Labels'
+dfm_page_gone	cell	B3	s	'Sum of Amount'
+dfm_page_gone	cell	A4	s	'East'
+dfm_page_gone	cell	B4	n	1093.0
+dfm_page_gone	cell	A5	s	'North'
+dfm_page_gone	cell	B5	n	2184.0
+dfm_page_gone	cell	A6	s	'South'
+dfm_page_gone	cell	B6	n	544.0
+dfm_page_gone	cell	A7	s	'West'
+dfm_page_gone	cell	B7	n	274.0
+dfm_page_gone	cell	A8	s	'Grand Total'
+dfm_page_gone	cell	B8	n	4095.0
+dfm_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+dfm_page_gone	field	Item	{}	[]
+dfm_page_gone	field	Num	{}	[]
+dfm_page_gone	field	Date	{"axis":"axisPage"}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+dfm_page_gone	field	When	{}	[]
+dfm_page_gone	field	Amount	{}	[]
+dfm_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+dfm_page_gone	rowItems	0	{}	[0]
+dfm_page_gone	rowItems	1	{}	[1]
+dfm_page_gone	rowItems	2	{}	[2]
+dfm_page_gone	rowItems	3	{}	[3]
+dfm_page_gone	rowItems	4	{"t":"grand"}	[0]
+dfm_page_gone	colItems	0	{}	[]
+dfm_page_gone	filters			''
+dfm_page_gone	again			'same'
+pf_page	cell	A1	s	'Years (Date)'
+pf_page	cell	B1	s	'2023'
+pf_page	cell	A3	s	'Row Labels'
+pf_page	cell	B3	s	'Sum of Amount'
+pf_page	cell	A4	s	'East'
+pf_page	cell	B4	n	1.0
+pf_page	cell	A5	s	'Grand Total'
+pf_page	cell	B5	n	1.0
+pf_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pf_page	field	Item	{}	[]
+pf_page	field	Num	{}	[]
+pf_page	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+pf_page	field	When	{}	[]
+pf_page	field	Amount	{}	[]
+pf_page	field	Months (Date)	{}	[('<11/20/23', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page	field	Years (Date)	{"axis":"axisPage"}	[('2023', {}), ('2024', {}), ('2025', {}), ('2026', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pf_page	rowItems	0	{}	[0]
+pf_page	rowItems	1	{"t":"grand"}	[0]
+pf_page	colItems	0	{}	[]
+pf_page	filters			''
+pf_page	again			'same'
+pf_page_gone	cell	A1	s	'Years (Date)'
+pf_page_gone	cell	B1	s	'(All)'
+pf_page_gone	cell	A3	s	'Row Labels'
+pf_page_gone	cell	B3	s	'Sum of Amount'
+pf_page_gone	cell	A4	s	'East'
+pf_page_gone	cell	B4	n	1093.0
+pf_page_gone	cell	A5	s	'North'
+pf_page_gone	cell	B5	n	2184.0
+pf_page_gone	cell	A6	s	'South'
+pf_page_gone	cell	B6	n	544.0
+pf_page_gone	cell	A7	s	'West'
+pf_page_gone	cell	B7	n	274.0
+pf_page_gone	cell	A8	s	'Grand Total'
+pf_page_gone	cell	B8	n	4095.0
+pf_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pf_page_gone	field	Item	{}	[]
+pf_page_gone	field	Num	{}	[]
+pf_page_gone	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pf_page_gone	field	When	{}	[]
+pf_page_gone	field	Amount	{}	[]
+pf_page_gone	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_gone	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_gone	field	Years (Date)	{"axis":"axisPage"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pf_page_gone	rowItems	0	{}	[0]
+pf_page_gone	rowItems	1	{}	[1]
+pf_page_gone	rowItems	2	{}	[2]
+pf_page_gone	rowItems	3	{}	[3]
+pf_page_gone	rowItems	4	{"t":"grand"}	[0]
+pf_page_gone	colItems	0	{}	[]
+pf_page_gone	filters			''
+pf_page_gone	again			'same'
+pfm_page	cell	A1	s	'Years (Date)'
+pfm_page	cell	B1	s	'2023'
+pfm_page	cell	A3	s	'Row Labels'
+pfm_page	cell	B3	s	'Sum of Amount'
+pfm_page	cell	A4	s	'East'
+pfm_page	cell	B4	n	1.0
+pfm_page	cell	A5	s	'Grand Total'
+pfm_page	cell	B5	n	1.0
+pfm_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pfm_page	field	Item	{}	[]
+pfm_page	field	Num	{}	[]
+pfm_page	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+pfm_page	field	When	{}	[]
+pfm_page	field	Amount	{}	[]
+pfm_page	field	Months (Date)	{}	[('<11/20/23', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page	field	Years (Date)	{"axis":"axisPage"}	[('2023', {}), ('2024', {}), ('2025', {}), ('2026', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pfm_page	rowItems	0	{}	[0]
+pfm_page	rowItems	1	{"t":"grand"}	[0]
+pfm_page	colItems	0	{}	[]
+pfm_page	filters			''
+pfm_page	again			'same'
+pfm_page_gone	cell	A1	s	'Years (Date)'
+pfm_page_gone	cell	B1	s	'(All)'
+pfm_page_gone	cell	A3	s	'Row Labels'
+pfm_page_gone	cell	B3	s	'Sum of Amount'
+pfm_page_gone	cell	A4	s	'East'
+pfm_page_gone	cell	B4	n	1093.0
+pfm_page_gone	cell	A5	s	'North'
+pfm_page_gone	cell	B5	n	2184.0
+pfm_page_gone	cell	A6	s	'South'
+pfm_page_gone	cell	B6	n	544.0
+pfm_page_gone	cell	A7	s	'West'
+pfm_page_gone	cell	B7	n	274.0
+pfm_page_gone	cell	A8	s	'Grand Total'
+pfm_page_gone	cell	B8	n	4095.0
+pfm_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pfm_page_gone	field	Item	{}	[]
+pfm_page_gone	field	Num	{}	[]
+pfm_page_gone	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pfm_page_gone	field	When	{}	[]
+pfm_page_gone	field	Amount	{}	[]
+pfm_page_gone	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_gone	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_gone	field	Years (Date)	{"axis":"axisPage"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pfm_page_gone	rowItems	0	{}	[0]
+pfm_page_gone	rowItems	1	{}	[1]
+pfm_page_gone	rowItems	2	{}	[2]
+pfm_page_gone	rowItems	3	{}	[3]
+pfm_page_gone	rowItems	4	{"t":"grand"}	[0]
+pfm_page_gone	colItems	0	{}	[]
+pfm_page_gone	filters			''
+pfm_page_gone	again			'same'
+nf_page	cell	A1	s	'Num'
+nf_page	cell	B1	s	'13-22'
+nf_page	cell	A3	s	'Row Labels'
+nf_page	cell	B3	s	'Sum of Amount'
+nf_page	cell	A4	s	'East'
+nf_page	cell	B4	n	64.0
+nf_page	cell	A5	s	'North'
+nf_page	cell	B5	n	128.0
+nf_page	cell	A6	s	'Grand Total'
+nf_page	cell	B6	n	192.0
+nf_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+nf_page	field	Item	{}	[]
+nf_page	field	Num	{"axis":"axisPage"}	[('<3', {}), ('3-12', {}), ('13-22', {}), ('23-32', {}), ('33-42', {}), ('43-52', {}), ('>53', {}), (None, {'t': 'default'})]
+nf_page	field	Date	{}	[]
+nf_page	field	When	{}	[]
+nf_page	field	Amount	{}	[]
+nf_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+nf_page	rowItems	0	{}	[0]
+nf_page	rowItems	1	{}	[1]
+nf_page	rowItems	2	{"t":"grand"}	[0]
+nf_page	colItems	0	{}	[]
+nf_page	filters			''
+nf_page	again			'same'
+nf_page_gone	cell	A1	s	'Num'
+nf_page_gone	cell	B1	s	'(All)'
+nf_page_gone	cell	A3	s	'Row Labels'
+nf_page_gone	cell	B3	s	'Sum of Amount'
+nf_page_gone	cell	A4	s	'East'
+nf_page_gone	cell	B4	n	1093.0
+nf_page_gone	cell	A5	s	'North'
+nf_page_gone	cell	B5	n	2184.0
+nf_page_gone	cell	A6	s	'South'
+nf_page_gone	cell	B6	n	544.0
+nf_page_gone	cell	A7	s	'West'
+nf_page_gone	cell	B7	n	274.0
+nf_page_gone	cell	A8	s	'Grand Total'
+nf_page_gone	cell	B8	n	4095.0
+nf_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+nf_page_gone	field	Item	{}	[]
+nf_page_gone	field	Num	{"axis":"axisPage"}	[('<1', {}), ('1-10', {}), ('11-20', {}), ('21-30', {}), ('31-40', {}), ('41-50', {}), ('51-60', {}), ('61-70', {}), ('>71', {}), (None, {'t': 'default'})]
+nf_page_gone	field	Date	{}	[]
+nf_page_gone	field	When	{}	[]
+nf_page_gone	field	Amount	{}	[]
+nf_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+nf_page_gone	rowItems	0	{}	[0]
+nf_page_gone	rowItems	1	{}	[1]
+nf_page_gone	rowItems	2	{}	[2]
+nf_page_gone	rowItems	3	{}	[3]
+nf_page_gone	rowItems	4	{"t":"grand"}	[0]
+nf_page_gone	colItems	0	{}	[]
+nf_page_gone	filters			''
+nf_page_gone	again			'same'
+nfm_page	cell	A1	s	'Num'
+nfm_page	cell	B1	s	'13-22'
+nfm_page	cell	A3	s	'Row Labels'
+nfm_page	cell	B3	s	'Sum of Amount'
+nfm_page	cell	A4	s	'East'
+nfm_page	cell	B4	n	64.0
+nfm_page	cell	A5	s	'North'
+nfm_page	cell	B5	n	128.0
+nfm_page	cell	A6	s	'Grand Total'
+nfm_page	cell	B6	n	192.0
+nfm_page	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+nfm_page	field	Item	{}	[]
+nfm_page	field	Num	{"axis":"axisPage"}	[('<3', {}), ('3-12', {}), ('13-22', {}), ('23-32', {}), ('33-42', {}), ('43-52', {}), ('>53', {}), (None, {'t': 'default'})]
+nfm_page	field	Date	{}	[]
+nfm_page	field	When	{}	[]
+nfm_page	field	Amount	{}	[]
+nfm_page	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+nfm_page	rowItems	0	{}	[0]
+nfm_page	rowItems	1	{}	[1]
+nfm_page	rowItems	2	{"t":"grand"}	[0]
+nfm_page	colItems	0	{}	[]
+nfm_page	filters			''
+nfm_page	again			'same'
+nfm_page_gone	cell	A1	s	'Num'
+nfm_page_gone	cell	B1	s	'(All)'
+nfm_page_gone	cell	A3	s	'Row Labels'
+nfm_page_gone	cell	B3	s	'Sum of Amount'
+nfm_page_gone	cell	A4	s	'East'
+nfm_page_gone	cell	B4	n	1093.0
+nfm_page_gone	cell	A5	s	'North'
+nfm_page_gone	cell	B5	n	2184.0
+nfm_page_gone	cell	A6	s	'South'
+nfm_page_gone	cell	B6	n	544.0
+nfm_page_gone	cell	A7	s	'West'
+nfm_page_gone	cell	B7	n	274.0
+nfm_page_gone	cell	A8	s	'Grand Total'
+nfm_page_gone	cell	B8	n	4095.0
+nfm_page_gone	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+nfm_page_gone	field	Item	{}	[]
+nfm_page_gone	field	Num	{"axis":"axisPage"}	[('<1', {}), ('1-10', {}), ('11-20', {}), ('21-30', {}), ('31-40', {}), ('41-50', {}), ('51-60', {}), ('61-70', {}), ('>71', {}), (None, {'t': 'default'})]
+nfm_page_gone	field	Date	{}	[]
+nfm_page_gone	field	When	{}	[]
+nfm_page_gone	field	Amount	{}	[]
+nfm_page_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+nfm_page_gone	rowItems	0	{}	[0]
+nfm_page_gone	rowItems	1	{}	[1]
+nfm_page_gone	rowItems	2	{}	[2]
+nfm_page_gone	rowItems	3	{}	[3]
+nfm_page_gone	rowItems	4	{"t":"grand"}	[0]
+nfm_page_gone	colItems	0	{}	[]
+nfm_page_gone	filters			''
+nfm_page_gone	again			'same'
+om	cell	A3	s	'Row Labels'
+om	cell	B3	s	'Sum of Amount'
+om	cell	A4	s	'East'
+om	cell	B4	n	1093.0
+om	cell	A5	s	'North'
+om	cell	B5	n	2184.0
+om	cell	A6	s	'South'
+om	cell	B6	n	544.0
+om	cell	A7	s	'West'
+om	cell	B7	n	274.0
+om	cell	A8	s	'Grand Total'
+om	cell	B8	n	4095.0
+om	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+om	field	Item	{}	[]
+om	field	Num	{}	[]
+om	field	Date	{}	[]
+om	field	When	{}	[]
+om	field	Amount	{}	[]
+om	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+om	rowItems	0	{}	[0]
+om	rowItems	1	{}	[1]
+om	rowItems	2	{}	[2]
+om	rowItems	3	{}	[3]
+om	rowItems	4	{"t":"grand"}	[0]
+om	colItems	0	{}	[]
+om	filters			''
+om	again			'same'
+odm	cell	A3	s	'Row Labels'
+odm	cell	B3	s	'Sum of Amount'
+odm	cell	A4	s	'East'
+odm	cell	B4	n	1093.0
+odm	cell	A5	s	'North'
+odm	cell	B5	n	2184.0
+odm	cell	A6	s	'South'
+odm	cell	B6	n	544.0
+odm	cell	A7	s	'West'
+odm	cell	B7	n	274.0
+odm	cell	A8	s	'Grand Total'
+odm	cell	B8	n	4095.0
+odm	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+odm	field	Item	{}	[]
+odm	field	Num	{}	[]
+odm	field	Date	{}	[]
+odm	field	When	{}	[]
+odm	field	Amount	{}	[]
+odm	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+odm	rowItems	0	{}	[0]
+odm	rowItems	1	{}	[1]
+odm	rowItems	2	{}	[2]
+odm	rowItems	3	{}	[3]
+odm	rowItems	4	{"t":"grand"}	[0]
+odm	colItems	0	{}	[]
+odm	filters			''
+odm	again			'same'
+oym	cell	A3	s	'Row Labels'
+oym	cell	B3	s	'Sum of Amount'
+oym	cell	A4	s	'East'
+oym	cell	B4	n	1093.0
+oym	cell	A5	s	'North'
+oym	cell	B5	n	2184.0
+oym	cell	A6	s	'South'
+oym	cell	B6	n	544.0
+oym	cell	A7	s	'West'
+oym	cell	B7	n	274.0
+oym	cell	A8	s	'Grand Total'
+oym	cell	B8	n	4095.0
+oym	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+oym	field	Item	{}	[]
+oym	field	Num	{}	[]
+oym	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+oym	field	When	{}	[]
+oym	field	Amount	{}	[]
+oym	field	Months (Date)	{}	[('<11/20/23', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+oym	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {'h': '1'}), ('<11/20/23', {'h': '1'}), ('>1/1/26', {'h': '1'}), (None, {'t': 'default'})]
+oym	field	Years (Date)	{}	[('2023', {}), ('2024', {}), ('2025', {}), ('2026', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+oym	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+oym	rowItems	0	{}	[0]
+oym	rowItems	1	{}	[1]
+oym	rowItems	2	{}	[2]
+oym	rowItems	3	{}	[3]
+oym	rowItems	4	{"t":"grand"}	[0]
+oym	colItems	0	{}	[]
+oym	filters			''
+oym	again			'same'
+onm	cell	A3	s	'Row Labels'
+onm	cell	B3	s	'Sum of Amount'
+onm	cell	A4	s	'East'
+onm	cell	B4	n	1093.0
+onm	cell	A5	s	'North'
+onm	cell	B5	n	2184.0
+onm	cell	A6	s	'South'
+onm	cell	B6	n	544.0
+onm	cell	A7	s	'West'
+onm	cell	B7	n	274.0
+onm	cell	A8	s	'Grand Total'
+onm	cell	B8	n	4095.0
+onm	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+onm	field	Item	{}	[]
+onm	field	Num	{}	[]
+onm	field	Date	{}	[]
+onm	field	When	{}	[]
+onm	field	Amount	{}	[]
+onm	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+onm	rowItems	0	{}	[0]
+onm	rowItems	1	{}	[1]
+onm	rowItems	2	{}	[2]
+onm	rowItems	3	{}	[3]
+onm	rowItems	4	{"t":"grand"}	[0]
+onm	colItems	0	{}	[]
+onm	filters			''
+onm	again			'same'
+om_new	cell	A3	s	'Row Labels'
+om_new	cell	B3	s	'Sum of Amount'
+om_new	cell	A4	s	'East'
+om_new	cell	B4	n	1093.0
+om_new	cell	A5	s	'North'
+om_new	cell	B5	n	6272.0
+om_new	cell	A6	s	'South'
+om_new	cell	B6	n	544.0
+om_new	cell	A7	s	'West'
+om_new	cell	B7	n	274.0
+om_new	cell	A8	s	'Grand Total'
+om_new	cell	B8	n	8183.0
+om_new	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+om_new	field	Item	{}	[]
+om_new	field	Num	{}	[]
+om_new	field	Date	{}	[]
+om_new	field	When	{}	[]
+om_new	field	Amount	{}	[]
+om_new	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+om_new	rowItems	0	{}	[0]
+om_new	rowItems	1	{}	[1]
+om_new	rowItems	2	{}	[2]
+om_new	rowItems	3	{}	[3]
+om_new	rowItems	4	{"t":"grand"}	[0]
+om_new	colItems	0	{}	[]
+om_new	filters			''
+om_new	again			'same'
+odm_new	cell	A3	s	'Row Labels'
+odm_new	cell	B3	s	'Sum of Amount'
+odm_new	cell	A4	s	'East'
+odm_new	cell	B4	n	1093.0
+odm_new	cell	A5	s	'North'
+odm_new	cell	B5	n	6272.0
+odm_new	cell	A6	s	'South'
+odm_new	cell	B6	n	544.0
+odm_new	cell	A7	s	'West'
+odm_new	cell	B7	n	274.0
+odm_new	cell	A8	s	'Grand Total'
+odm_new	cell	B8	n	8183.0
+odm_new	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+odm_new	field	Item	{}	[]
+odm_new	field	Num	{}	[]
+odm_new	field	Date	{}	[]
+odm_new	field	When	{}	[]
+odm_new	field	Amount	{}	[]
+odm_new	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+odm_new	rowItems	0	{}	[0]
+odm_new	rowItems	1	{}	[1]
+odm_new	rowItems	2	{}	[2]
+odm_new	rowItems	3	{}	[3]
+odm_new	rowItems	4	{"t":"grand"}	[0]
+odm_new	colItems	0	{}	[]
+odm_new	filters			''
+odm_new	again			'same'
+oym_new	cell	A3	s	'Row Labels'
+oym_new	cell	B3	s	'Sum of Amount'
+oym_new	cell	A4	s	'East'
+oym_new	cell	B4	n	1093.0
+oym_new	cell	A5	s	'North'
+oym_new	cell	B5	n	6272.0
+oym_new	cell	A6	s	'South'
+oym_new	cell	B6	n	544.0
+oym_new	cell	A7	s	'West'
+oym_new	cell	B7	n	274.0
+oym_new	cell	A8	s	'Grand Total'
+oym_new	cell	B8	n	8183.0
+oym_new	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+oym_new	field	Item	{}	[]
+oym_new	field	Num	{}	[]
+oym_new	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2026-03-01T00:00:00', {}), (None, {'t': 'default'})]
+oym_new	field	When	{}	[]
+oym_new	field	Amount	{}	[]
+oym_new	field	Months (Date)	{}	[('<11/20/23', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>3/2/26', {}), (None, {'t': 'default'})]
+oym_new	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {'h': '1'}), ('<11/20/23', {'h': '1'}), ('>3/2/26', {'h': '1'}), (None, {'t': 'default'})]
+oym_new	field	Years (Date)	{}	[('2023', {}), ('2024', {}), ('2025', {}), ('2026', {}), ('<11/20/23', {}), ('>3/2/26', {}), (None, {'t': 'default'})]
+oym_new	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+oym_new	rowItems	0	{}	[0]
+oym_new	rowItems	1	{}	[1]
+oym_new	rowItems	2	{}	[2]
+oym_new	rowItems	3	{}	[3]
+oym_new	rowItems	4	{"t":"grand"}	[0]
+oym_new	colItems	0	{}	[]
+oym_new	filters			''
+oym_new	again			'same'
+onm_new	cell	A3	s	'Row Labels'
+onm_new	cell	B3	s	'Sum of Amount'
+onm_new	cell	A4	s	'East'
+onm_new	cell	B4	n	1093.0
+onm_new	cell	A5	s	'North'
+onm_new	cell	B5	n	6272.0
+onm_new	cell	A6	s	'South'
+onm_new	cell	B6	n	544.0
+onm_new	cell	A7	s	'West'
+onm_new	cell	B7	n	274.0
+onm_new	cell	A8	s	'Grand Total'
+onm_new	cell	B8	n	8183.0
+onm_new	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+onm_new	field	Item	{}	[]
+onm_new	field	Num	{}	[]
+onm_new	field	Date	{}	[]
+onm_new	field	When	{}	[]
+onm_new	field	Amount	{}	[]
+onm_new	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+onm_new	rowItems	0	{}	[0]
+onm_new	rowItems	1	{}	[1]
+onm_new	rowItems	2	{}	[2]
+onm_new	rowItems	3	{}	[3]
+onm_new	rowItems	4	{"t":"grand"}	[0]
+onm_new	colItems	0	{}	[]
+onm_new	filters			''
+onm_new	again			'same'
+if_page_before	cell	A1	s	'Item'
+if_page_before	cell	B1	s	'bee'
+if_page_before	cell	A3	s	'Row Labels'
+if_page_before	cell	B3	s	'Sum of Amount'
+if_page_before	cell	A4	s	'East'
+if_page_before	cell	B4	n	1024.0
+if_page_before	cell	A5	s	'South'
+if_page_before	cell	B5	n	32.0
+if_page_before	cell	A6	s	'Grand Total'
+if_page_before	cell	B6	n	1056.0
+if_page_before	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+if_page_before	field	Item	{"axis":"axisPage","sortType":"ascending"}	[('aardvark', {}), ('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+if_page_before	field	Num	{}	[]
+if_page_before	field	Date	{}	[]
+if_page_before	field	When	{}	[]
+if_page_before	field	Amount	{}	[]
+if_page_before	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+if_page_before	rowItems	0	{}	[0]
+if_page_before	rowItems	1	{}	[2]
+if_page_before	rowItems	2	{"t":"grand"}	[0]
+if_page_before	colItems	0	{}	[]
+if_page_before	filters			''
+if_page_before	again			'same'
+ifm_page_before	cell	A1	s	'Item'
+ifm_page_before	cell	B1	s	'bee'
+ifm_page_before	cell	A3	s	'Row Labels'
+ifm_page_before	cell	B3	s	'Sum of Amount'
+ifm_page_before	cell	A4	s	'East'
+ifm_page_before	cell	B4	n	1024.0
+ifm_page_before	cell	A5	s	'South'
+ifm_page_before	cell	B5	n	32.0
+ifm_page_before	cell	A6	s	'Grand Total'
+ifm_page_before	cell	B6	n	1056.0
+ifm_page_before	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+ifm_page_before	field	Item	{"axis":"axisPage","sortType":"ascending"}	[('aardvark', {}), ('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+ifm_page_before	field	Num	{}	[]
+ifm_page_before	field	Date	{}	[]
+ifm_page_before	field	When	{}	[]
+ifm_page_before	field	Amount	{}	[]
+ifm_page_before	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+ifm_page_before	rowItems	0	{}	[0]
+ifm_page_before	rowItems	1	{}	[2]
+ifm_page_before	rowItems	2	{"t":"grand"}	[0]
+ifm_page_before	colItems	0	{}	[]
+ifm_page_before	filters			''
+ifm_page_before	again			'same'
+pfm_page_2024	cell	A1	s	'Years (Date)'
+pfm_page_2024	cell	B1	s	'2024'
+pfm_page_2024	cell	A3	s	'Row Labels'
+pfm_page_2024	cell	B3	s	'Sum of Amount'
+pfm_page_2024	cell	A4	s	'East'
+pfm_page_2024	cell	B4	n	1029.0
+pfm_page_2024	cell	A5	s	'North'
+pfm_page_2024	cell	B5	n	8.0
+pfm_page_2024	cell	A6	s	'South'
+pfm_page_2024	cell	B6	n	32.0
+pfm_page_2024	cell	A7	s	'West'
+pfm_page_2024	cell	B7	n	18.0
+pfm_page_2024	cell	A8	s	'Grand Total'
+pfm_page_2024	cell	B8	n	1087.0
+pfm_page_2024	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pfm_page_2024	field	Item	{}	[]
+pfm_page_2024	field	Num	{}	[]
+pfm_page_2024	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pfm_page_2024	field	When	{}	[]
+pfm_page_2024	field	Amount	{}	[]
+pfm_page_2024	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_2024	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_2024	field	Years (Date)	{"axis":"axisPage"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pfm_page_2024	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pfm_page_2024	rowItems	0	{}	[0]
+pfm_page_2024	rowItems	1	{}	[1]
+pfm_page_2024	rowItems	2	{}	[2]
+pfm_page_2024	rowItems	3	{}	[3]
+pfm_page_2024	rowItems	4	{"t":"grand"}	[0]
+pfm_page_2024	colItems	0	{}	[]
+pfm_page_2024	filters			''
+pfm_page_2024	again			'same'
+pf_page_2024	cell	A1	s	'Years (Date)'
+pf_page_2024	cell	B1	s	'2024'
+pf_page_2024	cell	A3	s	'Row Labels'
+pf_page_2024	cell	B3	s	'Sum of Amount'
+pf_page_2024	cell	A4	s	'East'
+pf_page_2024	cell	B4	n	1029.0
+pf_page_2024	cell	A5	s	'North'
+pf_page_2024	cell	B5	n	8.0
+pf_page_2024	cell	A6	s	'South'
+pf_page_2024	cell	B6	n	32.0
+pf_page_2024	cell	A7	s	'West'
+pf_page_2024	cell	B7	n	18.0
+pf_page_2024	cell	A8	s	'Grand Total'
+pf_page_2024	cell	B8	n	1087.0
+pf_page_2024	field	Region	{"axis":"axisRow"}	[('East', {}), ('North', {}), ('South', {}), ('West', {}), (None, {'t': 'default'})]
+pf_page_2024	field	Item	{}	[]
+pf_page_2024	field	Num	{}	[]
+pf_page_2024	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pf_page_2024	field	When	{}	[]
+pf_page_2024	field	Amount	{}	[]
+pf_page_2024	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_2024	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_2024	field	Years (Date)	{"axis":"axisPage"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pf_page_2024	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pf_page_2024	rowItems	0	{}	[0]
+pf_page_2024	rowItems	1	{}	[1]
+pf_page_2024	rowItems	2	{}	[2]
+pf_page_2024	rowItems	3	{}	[3]
+pf_page_2024	rowItems	4	{"t":"grand"}	[0]
+pf_page_2024	colItems	0	{}	[]
+pf_page_2024	filters			''
+pf_page_2024	again			'same'
+im_from	cell	A3	s	'Row Labels'
+im_from	cell	B3	s	'Sum of Amount'
+im_from	cell	A4	s	'ant'
+im_from	cell	B4	n	-793.0
+im_from	cell	A5	s	'bee'
+im_from	cell	A6	s	'cat'
+im_from	cell	B6	n	-926.0
+im_from	cell	A7	s	'dog'
+im_from	cell	B7	n	1582.0
+im_from	cell	A8	s	'Grand Total'
+im_from	field	Region	{}	[]
+im_from	field	Item	{"axis":"axisRow"}	[('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+im_from	field	Num	{}	[]
+im_from	field	Date	{}	[]
+im_from	field	When	{}	[]
+im_from	field	Amount	{}	[]
+im_from	data	0	{"baseField":"1","baseItem":"1","fld":"5","name":"Sum of Amount","showDataAs":"difference"}	
+im_from	rowItems	0	{}	[0]
+im_from	rowItems	1	{}	[1]
+im_from	rowItems	2	{}	[2]
+im_from	rowItems	3	{}	[3]
+im_from	rowItems	4	{"t":"grand"}	[0]
+im_from	colItems	0	{}	[]
+im_from	filters			''
+im_from	again			'same'
+im_from_before	cell	A3	s	'Row Labels'
+im_from_before	cell	B3	s	'Sum of Amount'
+im_from_before	cell	A4	s	'aardvark'
+im_from_before	cell	B4	n	-1054.0
+im_from_before	cell	A5	s	'ant'
+im_from_before	cell	B5	n	-791.0
+im_from_before	cell	A6	s	'bee'
+im_from_before	cell	A7	s	'cat'
+im_from_before	cell	B7	n	-924.0
+im_from_before	cell	A8	s	'dog'
+im_from_before	cell	B8	n	1584.0
+im_from_before	cell	A9	s	'Grand Total'
+im_from_before	field	Region	{}	[]
+im_from_before	field	Item	{"axis":"axisRow","sortType":"ascending"}	[('aardvark', {}), ('ant', {}), ('bee', {}), ('cat', {}), ('dog', {}), (None, {'t': 'default'})]
+im_from_before	field	Num	{}	[]
+im_from_before	field	Date	{}	[]
+im_from_before	field	When	{}	[]
+im_from_before	field	Amount	{}	[]
+im_from_before	data	0	{"baseField":"1","baseItem":"2","fld":"5","name":"Sum of Amount","showDataAs":"difference"}	
+im_from_before	rowItems	0	{}	[0]
+im_from_before	rowItems	1	{}	[1]
+im_from_before	rowItems	2	{}	[2]
+im_from_before	rowItems	3	{}	[3]
+im_from_before	rowItems	4	{}	[4]
+im_from_before	rowItems	5	{"t":"grand"}	[0]
+im_from_before	colItems	0	{}	[]
+im_from_before	filters			''
+im_from_before	again			'same'
+pym_from	cell	A3	s	'Row Labels'
+pym_from	cell	B3	s	'Sum of Amount'
+pym_from	cell	A4	s	'2023'
+pym_from	cell	B4	n	-1085.0
+pym_from	cell	A5	s	'2024'
+pym_from	cell	A6	s	'2025'
+pym_from	cell	B6	n	1922.0
+pym_from	cell	A7	s	'Grand Total'
+pym_from	field	Region	{}	[]
+pym_from	field	Item	{}	[]
+pym_from	field	Num	{}	[]
+pym_from	field	Date	{}	[('2023-11-20T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), (None, {'t': 'default'})]
+pym_from	field	When	{}	[]
+pym_from	field	Amount	{}	[]
+pym_from	field	Months (Date)	{}	[('<11/20/23', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from	field	Years (Date)	{"axis":"axisRow"}	[('2023', {}), ('2024', {}), ('2025', {}), ('2026', {}), ('<11/20/23', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from	data	0	{"baseField":"8","baseItem":"1","fld":"5","name":"Sum of Amount","showDataAs":"difference"}	
+pym_from	rowItems	0	{}	[0]
+pym_from	rowItems	1	{}	[1]
+pym_from	rowItems	2	{}	[2]
+pym_from	rowItems	3	{"t":"grand"}	[0]
+pym_from	colItems	0	{}	[]
+pym_from	filters			''
+pym_from	again			'same'
+pym_from_2024	cell	A3	s	'Row Labels'
+pym_from_2024	cell	B3	s	'Sum of Amount'
+pym_from_2024	cell	A4	s	'2024'
+pym_from_2024	cell	A5	s	'2025'
+pym_from_2024	cell	B5	n	1921.0
+pym_from_2024	cell	A6	s	'Grand Total'
+pym_from_2024	field	Region	{}	[]
+pym_from_2024	field	Item	{}	[]
+pym_from_2024	field	Num	{}	[]
+pym_from_2024	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pym_from_2024	field	When	{}	[]
+pym_from_2024	field	Amount	{}	[]
+pym_from_2024	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_2024	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_2024	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_2024	data	0	{"baseField":"8","baseItem":"0","fld":"5","name":"Sum of Amount","showDataAs":"difference"}	
+pym_from_2024	rowItems	0	{}	[0]
+pym_from_2024	rowItems	1	{}	[1]
+pym_from_2024	rowItems	2	{"t":"grand"}	[0]
+pym_from_2024	colItems	0	{}	[]
+pym_from_2024	filters			''
+pym_from_2024	again			'same'
+pym_from_gone	cell	A3	s	'Row Labels'
+pym_from_gone	cell	B3	s	'Sum of Amount'
+pym_from_gone	cell	A4	s	'2024'
+pym_from_gone	cell	B4	n	1087.0
+pym_from_gone	cell	A5	s	'2025'
+pym_from_gone	cell	B5	n	3008.0
+pym_from_gone	cell	A6	s	'Grand Total'
+pym_from_gone	cell	B6	n	4095.0
+pym_from_gone	field	Region	{}	[]
+pym_from_gone	field	Item	{}	[]
+pym_from_gone	field	Num	{}	[]
+pym_from_gone	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pym_from_gone	field	When	{}	[]
+pym_from_gone	field	Amount	{}	[]
+pym_from_gone	field	Months (Date)	{}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_gone	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_gone	field	Years (Date)	{"axis":"axisRow"}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pym_from_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+pym_from_gone	rowItems	0	{}	[0]
+pym_from_gone	rowItems	1	{}	[1]
+pym_from_gone	rowItems	2	{"t":"grand"}	[0]
+pym_from_gone	colItems	0	{}	[]
+pym_from_gone	filters			''
+pym_from_gone	again			'same'
+pm_from	cell	A3	s	'Row Labels'
+pm_from	cell	B3	s	'Sum of Amount'
+pm_from	cell	A4	s	'Jan'
+pm_from	cell	B4	n	-1098.0
+pm_from	cell	A5	s	'Mar'
+pm_from	cell	A6	s	'May'
+pm_from	cell	B6	n	-1163.0
+pm_from	cell	A7	s	'Jun'
+pm_from	cell	B7	n	-908.0
+pm_from	cell	A8	s	'Aug'
+pm_from	cell	B8	n	-1148.0
+pm_from	cell	A9	s	'Nov'
+pm_from	cell	B9	n	-620.0
+pm_from	cell	A10	s	'Dec'
+pm_from	cell	B10	n	884.0
+pm_from	cell	A11	s	'Grand Total'
+pm_from	field	Region	{}	[]
+pm_from	field	Item	{}	[]
+pm_from	field	Num	{}	[]
+pm_from	field	Date	{}	[('2024-01-05T00:00:00', {}), ('2024-03-09T00:00:00', {}), ('2024-03-31T18:30:00', {}), ('2024-08-14T00:00:00', {}), ('2024-11-02T00:00:00', {}), ('2025-01-05T00:00:00', {}), ('2025-03-17T00:00:00', {}), ('2025-06-30T00:00:00', {}), ('2025-11-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2024-05-02T00:00:00', {}), (None, {'t': 'default'})]
+pm_from	field	When	{}	[]
+pm_from	field	Amount	{}	[]
+pm_from	field	Months (Date)	{"axis":"axisRow"}	[('<1/5/24', {}), ('Jan', {}), ('Feb', {}), ('Mar', {}), ('Apr', {}), ('May', {}), ('Jun', {}), ('Jul', {}), ('Aug', {}), ('Sep', {}), ('Oct', {}), ('Nov', {}), ('Dec', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pm_from	field	Quarters (Date)	{}	[('Qtr1', {}), ('Qtr2', {}), ('Qtr3', {}), ('Qtr4', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pm_from	field	Years (Date)	{}	[('2024', {}), ('2025', {}), ('2026', {}), ('<1/5/24', {}), ('>1/1/26', {}), (None, {'t': 'default'})]
+pm_from	data	0	{"baseField":"6","baseItem":"3","fld":"5","name":"Sum of Amount","showDataAs":"difference"}	
+pm_from	rowItems	0	{}	[1]
+pm_from	rowItems	1	{}	[3]
+pm_from	rowItems	2	{}	[5]
+pm_from	rowItems	3	{}	[6]
+pm_from	rowItems	4	{}	[8]
+pm_from	rowItems	5	{}	[11]
+pm_from	rowItems	6	{}	[12]
+pm_from	rowItems	7	{"t":"grand"}	[0]
+pm_from	colItems	0	{}	[]
+pm_from	filters			''
+pm_from	again			'same'
+nrm_from_gone	cell	A3	s	'Row Labels'
+nrm_from_gone	cell	B3	s	'Sum of Amount'
+nrm_from_gone	cell	A4	s	'1-10'
+nrm_from_gone	cell	B4	n	17.0
+nrm_from_gone	cell	A5	s	'11-20'
+nrm_from_gone	cell	B5	n	2114.0
+nrm_from_gone	cell	A6	s	'21-30'
+nrm_from_gone	cell	B6	n	132.0
+nrm_from_gone	cell	A7	s	'31-40'
+nrm_from_gone	cell	B7	n	264.0
+nrm_from_gone	cell	A8	s	'41-50'
+nrm_from_gone	cell	B8	n	1056.0
+nrm_from_gone	cell	A9	s	'61-70'
+nrm_from_gone	cell	B9	n	512.0
+nrm_from_gone	cell	A10	s	'Grand Total'
+nrm_from_gone	cell	B10	n	4095.0
+nrm_from_gone	field	Region	{}	[]
+nrm_from_gone	field	Item	{}	[]
+nrm_from_gone	field	Num	{"axis":"axisRow"}	[('<1', {}), ('1-10', {}), ('11-20', {}), ('21-30', {}), ('31-40', {}), ('41-50', {}), ('51-60', {}), ('61-70', {}), ('>71', {}), (None, {'t': 'default'})]
+nrm_from_gone	field	Date	{}	[]
+nrm_from_gone	field	When	{}	[]
+nrm_from_gone	field	Amount	{}	[]
+nrm_from_gone	data	0	{"baseField":"0","baseItem":"0","fld":"5","name":"Sum of Amount"}	
+nrm_from_gone	rowItems	0	{}	[1]
+nrm_from_gone	rowItems	1	{}	[2]
+nrm_from_gone	rowItems	2	{}	[3]
+nrm_from_gone	rowItems	3	{}	[4]
+nrm_from_gone	rowItems	4	{}	[5]
+nrm_from_gone	rowItems	5	{}	[7]
+nrm_from_gone	rowItems	6	{"t":"grand"}	[0]
+nrm_from_gone	colItems	0	{}	[]
+nrm_from_gone	filters			''
+nrm_from_gone	again			'same'
