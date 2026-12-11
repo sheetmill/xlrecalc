@@ -143,6 +143,7 @@ def test_there_is_a_windows_capture() -> None:
         "row_heights.tsv",
         "sort_errors.tsv",
         "sort_order.tsv",
+        "spill_blocks.tsv",
         "statistics.tsv",
         "statistics_family.tsv",
         "structure_controls.tsv",
@@ -236,6 +237,8 @@ TWO_PHASE = {
     "capture/job.py; the rows are checked against the probe's formulas",
     "unqualified": "its job is written by capture/unqualified_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books and cells",
+    "spill_blocks": "its job is written by capture/spill_blocks_probe.py's own job(), not by "
+    "capture/job.py; the input rows are checked against the probe's cases",
     "array_refs": "its job is written by capture/array_ref_probe.py's own job(), not by "
     "capture/job.py; the input rows are checked against the probe's layout",
     "pivot_citem": "its job is written by capture/pivot_citem_probe.py's own job(), not by "
@@ -568,6 +571,13 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         want = [(b, c, f) for b in BOOKS for c, f in width_formulas()]
         assert [(r[0], r[1], r[2]) for r in rows] == want
         return
+    if path.stem == "spill_blocks":  # a probe's: its merges and input rows, then its cells
+        from capture.spill_blocks_probe import CASES, MERGES
+
+        assert [r[1] for r in rows if r[0] == "merge"] == MERGES
+        inputs = [(r[2], ast.literal_eval(r[3]), r[4]) for r in rows if r[0] == "input"]
+        assert inputs == CASES
+        return
     if path.stem == "array_refs":  # a probe's: its input rows, then every cell of the copy
         from capture.array_ref_probe import layout
 
@@ -686,6 +696,7 @@ COMPARED_ELSEWHERE = {
     "sort_order": "tests/test_sort_order.py and tests/test_structure_sort.py, on both platforms",
     "unqualified": "tests/test_unqualified.py, on both platforms",
     "array_refs": "tests/test_array_refs.py, on both platforms",
+    "spill_blocks": "tests/test_spill_blocks.py, on both platforms",
     "structure_edits": "tests/test_structure.py, on both platforms",
     "structure_objects": "tests/test_structure_objects.py, on both platforms",
     "structure_more": "tests/test_structure_more.py, on both platforms",

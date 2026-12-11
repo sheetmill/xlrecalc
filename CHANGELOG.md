@@ -149,6 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `structure.edit_sheet` keeps a sparkline that has no data, or whose data an edit deletes, without data, as Excel does
   (capture `structure_sparklines`), and moves the range of a group's date axis. The sparkline was dropped from the file at
   any inserted or deleted row or column and any renamed or deleted sheet, and the date axis went on reading the old cells.
+- A dynamic array whose spill range meets merged cells or a table, or that spills inside a table, is `#SPILL!`, as in
+  Excel (capture `spill_blocks`). It spilled over them.
 - `structure.edit_sheet` and the edits made with it work on a sheet with a conditional format without cells, which Excel
   writes when the items of a pivot table's format are gone (`<conditionalFormatting pivot="1">`). Every edit of such a
   sheet failed with an `IndexError`; a data bar without cells could take the next rule along. They are kept as they are.

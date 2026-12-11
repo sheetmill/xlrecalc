@@ -16,7 +16,7 @@ import os
 import re
 import warnings
 from array import array
-from collections.abc import Generator, Iterable, Iterator
+from collections.abc import Callable, Generator, Iterable, Iterator, Sequence
 from typing import Any, BinaryIO, Literal
 
 import xlformat
@@ -26,7 +26,7 @@ from xlrecalc._cellinfo import CellStyles, ColumnWidths
 from xlrecalc._custom import Functions
 from xlrecalc._dates import date_serial
 from xlrecalc._displayed import Displayed
-from xlrecalc._engine import Engine, _unqualified, node
+from xlrecalc._engine import Engine, _unqualified, node, unpack
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import CELL_FORMATTING
 from xlrecalc._formula._fastkey import raw_key
@@ -730,6 +730,7 @@ class _Loader:
             engine.add_sheet(sheet.name)
         for name, text, scope in defined_names(book):
             engine.define_name(name, text, scope)
+        engine.merges_of = _merges_reader(book)
         for sheet in book.sheets:  # tables first: formulas anywhere may name them (§5.5)
             if any(r.type.endswith("/table") for r in sheet.relationships):
                 for table in sheet.tables:
@@ -918,6 +919,9 @@ class _Loader:
             for index, s in enumerate(engine.sheets):
                 if s.styles is None:
                     self._read_styles(index)
+        # the merges of sheets with dynamic arrays, which may be blocked by them, while it is open
+        for sheet in sorted({unpack(n)[0] for n, a in engine.anchors.items() if a.dynamic}):
+            engine.merges(sheet)
         return engine
 
     def _read_styles(self, index: int) -> None:
@@ -1060,6 +1064,20 @@ class _SheetLoad:
         state = cls.__new__(cls)
         state.fed, state.running, state.recorded, state.compiled = 0, None, True, True
         return state
+
+
+def _merges_reader(book: Any) -> Callable[[int], Sequence[str]]:
+    """A sheet's merged ranges by its place, read from the file when first asked.
+
+    ``finish`` asks for every sheet with a dynamic array; none are read once the file is closed.
+    """
+
+    def merges(k: int) -> Sequence[str]:
+        if book.closed:
+            return ()
+        return tuple(book.sheets[k].merges)
+
+    return merges
 
 
 _CELL_KIND = re.compile(r'(?i)(?<![\w.])CELL\(\s*(?:"([^"]*)"\s*[,)])?')

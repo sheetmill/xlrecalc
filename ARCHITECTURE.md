@@ -982,31 +982,33 @@ After a full recalculation every formula cell either has a newly computed value 
 row or column repeats across the range, a position past the end of the result is `#N/A`. Their
 cells cannot be changed one by one.
 
-**Dynamic arrays** are evaluated as arrays and spill: a result of `r` by `c` fills the `r` by
-`c` range from the formula's cell, and the file records it as the formula's `ref`. A non-empty
-cell in that range (a constant or a formula) blocks the spill: the formula is `#SPILL!` and
-fills nothing, and clearing the cell lets it spill again. A cell set by hand or read from a file
-makes the dynamic arrays whose range, or wanted range, holds it stale; they are found through an
-index of those ranges per column, kept up to date as the arrays move, so a file of many dynamic
-arrays is read in time in proportion to them (a blocked array a trusting load reads
+**Dynamic arrays** are evaluated as arrays and spill: a result of `r` by `c` fills the `r` by `c`
+range from the formula's cell, and the file records it as the formula's `ref`. A non-empty cell in
+that range (a constant or a formula) blocks the spill: the formula is `#SPILL!` and fills nothing,
+and clearing the cell lets it spill again. So does a range that meets a merged range (the formula's
+own included) or a table, and any spill of a formula inside a table (capture `spill_blocks`): a
+sheet's merges are read from the file when a dynamic array there first spills. A cell set by hand or
+read from a file makes the dynamic arrays whose range, or wanted range, holds it stale; they are
+found through an index of those ranges per column, kept up to date as the arrays move, so a file of
+many dynamic arrays is read in time in proportion to them (a blocked array a trusting load reads
 from a file is evaluated on loading, to the same `#SPILL!`, to learn the range it wants). `A1#`
-(`_xlfn.ANCHORARRAY(A1)`) is the range the dynamic array at A1 spills into; `@x`
-(`_xlfn.SINGLE(x)`) is the implicit intersection of `x`. Excel caches
-`#SPILL!` in a file as `#VALUE!` with a rich value behind it (`vm`, error type 8); the reader
-decodes it, and the writer writes every newer error the same way (xlio's writer). The writer also
-marks each blocked dynamic array's anchor `ca="1" aca="1"` and every formula cell reading it
-`ca="1"`, as Excel does (capture `clock_marks`), so that Excel, opening a file it trusts,
-recalculates them: when the cell in the way is cleared the anchor spills and its readers follow
-(capture `errors_written`, a base Excel saved, written with `full_calc_on_load=False`, on the Mac
-and on Windows; without the marks the anchor spills but its readers keep their stale values). A
-cell given a new value loses its `vm`, which Excel would show over the new `<v>`
-(`capture/vm_probe.py`); one still holding the error its rich value stands for keeps it. The
-other error types decoded are those xlio's capture [`errors`](https://github.com/sheetmill/xlio/blob/main/tests/captures/errors.tsv)
-records (Excel 16.115): 9 `#CONNECT!`, 10 `#BLOCKED!`, 11 `#UNKNOWN!`, 12 `#FIELD!`, 13
-`#CALC!`, 15 `#BUSY!`, 19 `#TIMEOUT!`, each the usual pair of its text; a type that names another
-pair reads as that pair (14 `#CALC!` 15, 16 `#VALUE!` 17, 18 with sub-type 0 `#UNKNOWN!` 19; xlio's
-capture `error_kinds`). `ERROR.TYPE` gives the pair's number (capture `error_pairs`), and
-`#GETTING_DATA` is written as `#N/A`, as Excel writes it back.
+(`_xlfn.ANCHORARRAY(A1)`) is the range the dynamic array at A1 spills into; `@x` (`_xlfn.SINGLE(x)`)
+is the implicit intersection of `x`. Excel caches `#SPILL!` in a file as `#VALUE!` with a rich value
+behind it (`vm`, error type 8); the reader decodes it, and the writer writes every newer error the
+same way (xlio's writer). The writer also marks each blocked dynamic array's anchor `ca="1" aca="1"`
+and every formula cell reading it `ca="1"`, as Excel does (capture `clock_marks`), so that Excel,
+opening a file it trusts, recalculates them: when the cell in the way is cleared the anchor spills
+and its readers follow (capture `errors_written`, a base Excel saved, written with
+`full_calc_on_load=False`, on the Mac and on Windows; without the marks the anchor spills but its
+readers keep their stale values). A cell given a new value loses its `vm`, which Excel would show
+over the new `<v>` (`capture/vm_probe.py`); one still holding the error its rich value stands for
+keeps it. The other error types decoded are those xlio's capture
+[`errors`](https://github.com/sheetmill/xlio/blob/main/tests/captures/errors.tsv) records (Excel
+16.115): 9 `#CONNECT!`, 10 `#BLOCKED!`, 11 `#UNKNOWN!`, 12 `#FIELD!`, 13 `#CALC!`, 15 `#BUSY!`, 19
+`#TIMEOUT!`, each the usual pair of its text; a type that names another pair reads as that pair (14
+`#CALC!` 15, 16 `#VALUE!` 17, 18 with sub-type 0 `#UNKNOWN!` 19; xlio's capture `error_kinds`).
+`ERROR.TYPE` gives the pair's number (capture `error_pairs`), and `#GETTING_DATA` is written as
+`#N/A`, as Excel writes it back.
 
 **Functions that make arrays** (`_functions/_dynamic.py`, `_functions/_reshape.py`; captures
 `dyn_*`) take their array arguments whole in every formula. A count or other one-value argument

@@ -346,6 +346,10 @@ class Engine:
         self._spellings: dict[int, str] = {}  # template id -> the raw-text key it shows
         self.names: dict[tuple[int | None, str], str] = {}  # (sheet scope, folded name) -> text
         self.tables: dict[str, TableInfo] = {}  # folded display name -> its place (§5.5)
+        # a sheet's merged ranges as written (``A1:B2``), read when a dynamic array there first
+        # spills over more than one cell; none where the workbook does not say
+        self.merges_of: Callable[[int], Sequence[str]] | None = None
+        self._merge_boxes: dict[int, list[tuple[int, int, int, int]]] = {}
         # (folded table name, column index) -> the column's calculated formula, in file form
         self.calculated: dict[tuple[str, int], str] = {}
         self._name_templates: dict[tuple[int | None, str], Template | None] = {}
@@ -1042,11 +1046,37 @@ class Engine:
                 entries = columns[c]
                 del entries[bisect.bisect_left(entries, (r1, r2, n))]
 
+    def merges(self, sheet: int) -> list[tuple[int, int, int, int]]:
+        boxes = self._merge_boxes.get(sheet)
+        if boxes is None:
+            boxes = []
+            for area in self.merges_of(sheet) if self.merges_of is not None else ():
+                ends = [_cell_pos(x) for x in area.split(":")]
+                (a, b), (c, d) = ends[0], ends[-1]
+                boxes.append((min(a, c), min(b, d), max(a, c), max(b, d)))
+            self._merge_boxes[sheet] = boxes
+        return boxes
+
     def _blocked(self, sheet: int, box: tuple[int, int, int, int], anchor: int) -> bool:
+        """Whether a dynamic array cannot spill over ``box``, more than its own cell.
+
+        Captured (``spill_blocks``, both platforms): a spill range past the grid, meeting a merged
+        range (its own cell's too) or a table (its header, data or totals rows), or spilled by a
+        formula inside a table, is blocked, as is one holding anything but the array's own cells.
+        """
         s = self.sheets[sheet]
         r1, c1, r2, c2 = box
         if r2 > MAX_ROW or c2 > MAX_COL:
             return True
+        for a, b, c, d in self.merges(sheet):
+            if a <= r2 and r1 <= c and b <= c2 and c1 <= d:
+                return True
+        if self.tables:
+            name = self.sheets[sheet].name.casefold()
+            for t in self.tables.values():
+                meets = t.r1 <= r2 and r1 <= t.r2 and t.c1 <= c2 and c1 <= t.c2
+                if meets and t.sheet.casefold() == name:
+                    return True
         for r in range(r1, r2 + 1):
             for c in range(c1, c2 + 1):
                 key = r * COLS + c
