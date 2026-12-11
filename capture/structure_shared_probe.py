@@ -18,7 +18,8 @@ import re
 import zipfile
 from pathlib import Path
 
-from capture.structure_paste_probe import COLUMNS, Edit, Probe, items, main
+from capture.structure_paste_probe import COLUMNS, Edit, Probe, items
+from capture.structure_paste_probe import main as _main
 
 NAME = "structure_shared"
 
@@ -126,5 +127,11 @@ SHARED = Probe(
     COLUMNS,
 )
 
+
+def main(argv: list[str] | None = None) -> None:
+    """``capture/structure_paste_probe.py``'s actions on this probe."""
+    _main(argv, SHARED, __doc__)
+
+
 if __name__ == "__main__":
-    main(probe=SHARED, doc=__doc__)
+    main()
