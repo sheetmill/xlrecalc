@@ -330,6 +330,10 @@ def _plan_shared(
 ) -> dict[tuple[int, int], str]:
     """Each shared member's new ``<f>`` element, by its old place."""
     out: dict[tuple[int, int], str] = {}
+    if edit.kind in ("copy", "move"):
+        for si, g in groups.items():
+            out |= _plan_pasted(si, g, edit, sheet)
+        return out
     for si, g in groups.items():
         moved: list[tuple[tuple[int, int], tuple[int, int], str]] = []
         for pos in sorted(g.members):
@@ -341,13 +345,14 @@ def _plan_shared(
         if not moved:
             continue
         if edit.kind in ("rows", "columns") and edit.span is not None:
-            # captured (structure_edits, structure_paste): a member whose references cells
-            # shifted across part of the sheet change is written plainly, even when every
-            # member changes alike
+            # captured (structure_edits, structure_paste, structure_shared): a member that cells
+            # shifted across part of the sheet move, or whose references they change, is written
+            # plainly, even when every member changes alike
             changed = [
                 x
                 for x in moved
-                if x[2]
+                if x[0] != x[1]
+                or x[2]
                 != translate(g.text, g.master[0] - 1, g.master[1] - 1, x[0][0] - 1, x[0][1] - 1)
             ]
             for old, _, text in changed:
@@ -355,37 +360,16 @@ def _plan_shared(
             moved = [x for x in moved if x not in changed]
             if not moved:
                 continue
-        if edit.kind == "move":
-            # captured: a member that stays where it is and now reads otherwise is written plainly
-            assert edit.box is not None
-            same = {
-                pos
-                for pos in g.members
-                if (inside(edit.box, *pos) and _same(sheet, edit.sheet))
-                or translate(g.text, g.master[0] - 1, g.master[1] - 1, pos[0] - 1, pos[1] - 1)
-                == next(x[2] for x in moved if x[0] == pos)
-            }
-            kept = [x for x in moved if x[0] in same]
-            moved = [x for x in moved if x[0] not in same] + kept
-            if not kept:
-                for old, _, text in moved:
-                    out[old] = f"<f>{_escape(text)}</f>"
-                continue
-            _, m_new, m_text = kept[0]
-        else:
-            _, m_new, m_text = moved[0]
+        _, m_new, m_text = moved[0]
         shared = [
             (old, new, text)
             for old, new, text in moved
             if translate(m_text, m_new[0] - 1, m_new[1] - 1, new[0] - 1, new[1] - 1) == text
-            and (edit.kind != "move" or old in same)
         ]
         rows = [n[0] for _, n, _ in shared]
         cols = [n[1] for _, n, _ in shared]
         first, last = (f"{_letters(f(cols))}{f(rows)}" for f in (min, max)) if shared else ("", "")
         box = first if first == last else f"{first}:{last}"  # one cell: ``G5`` (captured)
-        if edit.kind == "move":
-            box = g.ref  # captured: a move keeps the group's range as it was
         keep = {old for old, _, _ in shared}
         lead = next((old for old, _, _ in moved if old in keep), None)
         for old, _, text in moved:
@@ -396,6 +380,118 @@ def _plan_shared(
             else:
                 out[old] = f'<f t="shared" si="{si}"/>'
     return out
+
+
+def _own(g: _Shared, at: tuple[int, int]) -> str:
+    """What a shared formula reads at a cell, a member's or one it is filled to."""
+    r, c = at
+    return translate(g.text, g.master[0] - 1, g.master[1] - 1, r - 1, c - 1)
+
+
+def _joined(g: _Shared, edit: Edit) -> set[tuple[int, int]]:
+    """Members a copy of the group's own cells is pasted over, which stay its members.
+
+    Captured (``structure_shared``): they read what they did.
+    """
+    if edit.kind != "copy" or not _same(edit.sheet, edit.to_sheet) or edit.renames:
+        return set()
+    assert edit.box is not None
+    held = set(g.members)
+    inside_box = [pos for pos in g.members if inside(edit.box, *pos)]
+    return {
+        at for dr, dc in _tiles(edit) for r, c in inside_box if (at := (r + dr, c + dc)) in held
+    }
+
+
+def _plan_pasted(si: str, g: _Shared, edit: Edit, sheet: str) -> dict[tuple[int, int], str]:
+    """What a copy or a move leaves of a shared formula on a sheet, by each member's old place.
+
+    Captured (``structure_shared``, ``structure_copy``): the members pasted over go, those moved
+    are written plainly, as is one whose references moved; the rest stay shared, the first of them
+    holding the formula, under the range the group had. A group moved whole with all it reads
+    stays one.
+    """
+    assert edit.box is not None
+    if not g.text:
+        return {}  # a group without its first cell, as a file may hold it: nothing to read
+    members = sorted(g.members)
+    leaving = {
+        pos
+        for pos in members
+        if edit.kind == "move" and _same(sheet, edit.sheet) and inside(edit.box, *pos)
+    }
+    texts = {pos: move(_own(g, pos), edit, host=sheet, cell=pos) for pos in members}
+    dr, dc = edit.offset
+    top, left = members[0]
+    if leaving == set(members) and all(
+        texts[(r, c)] == _own(g, (r + dr, c + dc))
+        and texts[(r, c)] == translate(texts[(top, left)], top - 1, left - 1, r - 1, c - 1)
+        for r, c in members
+    ):
+        staying = members
+    else:
+        joined = _joined(g, edit)
+        over = _same(sheet, edit.to_sheet)
+        staying = [
+            pos
+            for pos in members
+            if pos not in leaving
+            and not (over and inside(edit.target, *pos) and pos not in joined)
+            and texts[pos] == _own(g, pos)
+        ]
+    out = {pos: f"<f>{_escape(texts[pos])}</f>" for pos in members if pos not in staying}
+    if staying:
+        ref = g.ref or _bounds(staying)
+        lead = f'<f t="shared" ref="{ref}" si="{si}">{_escape(texts[staying[0]])}</f>'
+        out |= dict.fromkeys(staying, f'<f t="shared" si="{si}"/>') | {staying[0]: lead}
+    return out
+
+
+def _bounds(cells: Collection[tuple[int, int]]) -> str:
+    rows, columns = [r for r, _ in cells], [c for _, c in cells]
+    return _box_text((min(rows), min(columns), max(rows), max(columns)))
+
+
+def _pasted_groups(
+    groups: Mapping[str, _Shared], edit: Edit, first: int
+) -> dict[tuple[int, int], str]:
+    """The ``<f>`` of each copied member of a shared formula, by its place in the target.
+
+    Captured (``structure_shared``): the copies of a group's cells are one new group, over every
+    time the block is pasted. ``first``: the first group number free.
+    """
+    assert edit.box is not None
+    out: dict[tuple[int, int], str] = {}
+    for g in groups.values():
+        if not g.text:
+            continue
+        joined = _joined(g, edit)
+        taken = [pos for pos in g.members if inside(edit.box, *pos)]
+        left = {
+            at: _renamed(_own(g, at), edit)
+            for dr, dc in _tiles(edit)
+            for pos in taken
+            if (at := (pos[0] + dr, pos[1] + dc)) not in joined
+        }
+        while left:  # past the grid's edge some read #REF!: a group of their own
+            lead = min(left)
+            alike = [
+                at
+                for at in sorted(left)
+                if translate(left[lead], lead[0] - 1, lead[1] - 1, at[0] - 1, at[1] - 1) == left[at]
+            ]
+            ref, text = _bounds(alike), _escape(left[lead])
+            out |= dict.fromkeys(alike, f'<f t="shared" si="{first}"/>')
+            out[lead] = f'<f t="shared" ref="{ref}" si="{first}">{text}</f>'
+            first += 1
+            for at in alike:
+                del left[at]
+    return out
+
+
+def _put_formula(record: str, formula: str) -> str:
+    """A cell record with its ``<f>`` replaced."""
+    return _F.sub(lambda _: formula, record, count=1)
 
 
 def _formula(
@@ -521,7 +617,7 @@ def edit_sheet(
     xml = _ROW.sub(row, xml)
     if paste:
         text = None if source is None else source.decode("utf-8")
-        xml = _paste_cells(xml, edit, sheet, text)
+        xml = _paste_cells(xml, edit, sheet, text, before, shared)
         xml = _paste_merges(xml, edit, sheet, text)
         xml = _paste_links(xml, edit, sheet, text)
         xml = _paste_formats(xml, edit, sheet, text, before)
@@ -1001,6 +1097,27 @@ def _content(ref: str, value: str | _Formula) -> str:
     return f'<c r="{ref}" t="inlineStr"><is><t>{_escape(value)}</t></is></c>'
 
 
+def _released(xml: str, cells: Collection[tuple[int, int]]) -> str:
+    """``xml`` where no shared formula rests on one of ``cells``, about to be written over.
+
+    The next cell of the group holds the formula, as after a paste (capture ``structure_shared``).
+    """
+    heads: dict[tuple[int, int], str] = {}
+    for si, g in _shared_groups(xml).items():
+        left = sorted(set(g.members) - set(cells))
+        if g.text and g.master in cells and left:
+            text, ref = _escape(_own(g, left[0])), g.ref or _bounds(left)
+            heads[left[0]] = f'<f t="shared" ref="{ref}" si="{si}">{text}</f>'
+    if not heads:
+        return xml
+
+    def cell(m: re.Match[str]) -> str:
+        made = heads.get(_pos(_attr(m.group(1), "r") or "A1"))
+        return m.group(0) if made is None else _put_formula(m.group(0), made)
+
+    return _CELLS.sub(cell, xml)
+
+
 def _set_cells(xml: str, cells: Mapping[str, str | _Formula | None]) -> str:
     """Cells emptied or given a text or a formula.
 
@@ -1008,6 +1125,7 @@ def _set_cells(xml: str, cells: Mapping[str, str | _Formula | None]) -> str:
     a formula without a value; a new cell takes the style of the cell before it in its row.
     """
     todo = dict(cells)
+    xml = _released(xml, {_pos(ref) for ref in cells})
 
     def cell(m: re.Match[str]) -> str:
         ref = _attr(m.group(1), "r")
@@ -2098,9 +2216,7 @@ def _add_cells(xml: str, cells: list[tuple[int, int, str]]) -> str:
     return xml[:at] + holder + xml[at:]
 
 
-def _pasted_cell(
-    r: int, c: int, attrs: str, body: str, edit: Edit, dr: int, dc: int, si: Mapping[str, str]
-) -> str:
+def _pasted_cell(r: int, c: int, attrs: str, body: str, edit: Edit, dr: int, dc: int) -> str:
     """A cell record of the block at its place in a tile (offset ``dr``, ``dc``)."""
     attrs = _set_attr(attrs, "r", f"{_letters(c + dc)}{r + dr}")
     if body == "\0":
@@ -2114,9 +2230,6 @@ def _pasted_cell(
                 text = _renamed(translate(text, r - 1, c - 1, r + dr - 1, c + dc - 1), edit)
             if ref is not None:
                 ref = _box_text(_shifted(_area_box(ref), dr, dc))
-            old_si = _attr(f_attrs, "si")
-            if old_si is not None:
-                f_attrs = _set_attr(f_attrs, "si", si[old_si])
         elif ref is not None and _within(_area_box(ref), edit.box or (0, 0, 0, 0)):
             ref = _box_text(_shifted(_area_box(ref), dr, dc))
         if ref is not None:
@@ -2183,7 +2296,7 @@ def _sorted_sheet(xml_bytes: bytes, edit: Edit) -> bytes:
         dr, dc = (0, landing[line] - line) if across else (landing[line] - line, 0)
         if body != "\0":
             body = plain(r, c, attrs, body)
-        placed.append((r + dr, c + dc, _pasted_cell(r, c, attrs, body, _COPY, dr, dc, {})))
+        placed.append((r + dr, c + dc, _pasted_cell(r, c, attrs, body, _COPY, dr, dc)))
     xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
     xml = _add_cells(xml, placed)
     place = _placer(edit)
@@ -2283,29 +2396,54 @@ def _moved_body(body: str, edit: Edit) -> str:
     return body[: f.start()] + f"<f{f_attrs}>{_escape(text)}</f>" + body[f.end() :]
 
 
-def _paste_cells(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
-    """The cells of a copy or move on this sheet: taken from the block, written over the target."""
+def _paste_cells(
+    xml: str,
+    edit: Edit,
+    sheet: str,
+    source: str | None,
+    before: str,
+    planned: Mapping[tuple[int, int], str],
+) -> str:
+    """The cells of a copy or move on this sheet: taken from the block, written over the target.
+
+    ``before``: this sheet as it was; ``planned``: what is left of its shared formulas
+    (:func:`_plan_shared`).
+    """
     assert edit.box is not None
     box, target = edit.box, edit.target
     is_source, is_dest = _same(sheet, edit.sheet), _same(sheet, edit.to_sheet)
     block: list[tuple[int, int, str, str]] = []
     if is_dest:
-        raw = xml if is_source else source
+        # a copy takes the cells as they were, a move as the edit leaves them
+        raw = source if not is_source else before if edit.kind == "copy" else xml
         if raw is None:
             raise ValueError("a copy or move to another sheet needs the source sheet's XML")
         block = _block_cells(raw, box)
         if edit.kind == "move" and not is_source:
-            block = [(r, c, a, b if b == "\0" else _moved_body(b, edit)) for r, c, a, b in block]
+            owns = {
+                pos: _own(g, pos)
+                for g in _shared_groups(raw).values()
+                if g.text
+                for pos in g.members
+            }
+            for k, (r, c, a, b) in enumerate(block):
+                if (r, c) in owns:
+                    b = _put_formula(b, f"<f>{_escape(owns[(r, c)])}</f>")
+                block[k] = (r, c, a, b if b == "\0" else _moved_body(b, edit))
     vacated: set[int] = set()
     if is_source and edit.kind == "move":
         vacated = {r for r, _, _, _ in _block_cells(xml, box)}
         xml = _drop_cells(xml, lambda r, c: not inside(box, r, c))
     if not is_dest:
         return _drop_emptied_rows(_regather(xml), vacated)
+    shared: dict[tuple[int, int], str] = {}  # the copied members of shared formulas
+    if edit.kind == "copy":
+        used = [int(x) for x in re.findall(r'<f\b[^>]*?\bsi="(\d+)"', xml)]
+        groups = _shared_groups(raw or "")
+        shared = _pasted_groups(groups, edit, max(used, default=-1) + 1)
+        for g in groups.values():  # the members pasted over by their own group's cells
+            shared |= {at: planned[at] for at in _joined(g, edit) if at in planned}
     xml = _drop_cells(xml, lambda r, c: not inside(target, r, c))
-    used = [int(x) for x in re.findall(r'<f\b[^>]*?\bsi="(\d+)"', xml)]
-    found = [f for _, _, _, b in block if (f := _F.search(b)) is not None]
-    olds = sorted({g for f in found if (g := _attr(f.group(1), "si")) is not None})
     spilled = {
         (r, c)
         for r, c, a, b in block
@@ -2318,12 +2456,11 @@ def _paste_cells(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
         )
     }
     cells: list[tuple[int, int, str]] = []
-    nxt = max(used, default=-1) + 1
     for dr, dc in _tiles(edit):
-        si = {old: str(nxt + k) for k, old in enumerate(olds)}
-        nxt += len(olds)
         for r, c, a, b in block:
-            text = _pasted_cell(r, c, a, b, edit, dr, dc, si)
+            text = _pasted_cell(r, c, a, b, edit, dr, dc)
+            if (made := shared.get((r + dr, c + dc))) is not None:
+                text = _put_formula(text, made)
             if (r, c) in spilled:  # captured: a spill copied with its cells is blocked by them
                 text = re.sub(
                     r'(<f\b[^>]*?\bref=")[^"]*"', rf'\g<1>{_letters(c + dc)}{r + dr}"', text

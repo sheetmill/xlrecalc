@@ -796,13 +796,14 @@ def edit_sheet(
             objects' and controls' anchors are placed through them, as :func:`edit_drawing`
             places a drawing's; without, rows and columns are counted alike.
 
-    A copy or move (capture ``structure_copy``) writes its block over the target on the
-    destination sheet, cells, merges, hyperlinks, conditional formats and validation with it,
-    and a move empties the block's cells on the source sheet. Shared formulas keep sharing
-    where their cells read alike, a copy's spill copied with its cells is blocked by them, a merge
-    the target meets is unmerged, and the cells written over lose their conditional formats (or
-    validation) only when the block carries some; Excel's order of the ranges a rule is left
-    with is kept.
+    A copy or move (capture ``structure_copy``) writes its block over the target on the destination
+    sheet, cells, merges, hyperlinks, conditional formats and validation with it, and a move
+    empties the block's cells on the source sheet. A formula filled over a range, in the file once,
+    stays with every cell (capture ``structure_shared``): the next cell left holds it when its
+    first cell is pasted over or moved, cells moved have their own written out, and copies share a
+    new one. A copy's spill copied with its cells is blocked by them, a merge the target meets is
+    unmerged, and the cells written over lose their conditional formats (or validation) only when
+    the block carries some; Excel's order of the ranges a rule is left with is kept.
     """
     return _structure.edit_sheet(
         xml,

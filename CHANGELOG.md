@@ -101,6 +101,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation names [sheetmosaic](https://pypi.org/project/sheetmosaic/), the package that was sheetpeek.
 
 ### Fixed
+- **`xlrecalc.structure` loses no formula of a filled range when its cells are copied, moved or pasted over.** Excel
+  keeps a formula filled down or across once, in the range's first cell, and the others point to it. After a copy or a
+  move that replaced the first cell, or took other cells without it, some were left pointing nowhere and lost their
+  formula; after a move they could read `#REF!`, or other cells than before, without a word. Such a copy or move made
+  with an earlier version is worth checking. Now the next cell left takes the formula over, cells that move have their
+  own written out and copies share a new one, as in the files Excel saves (capture `structure_shared`). Rows, columns,
+  sheets and sorts were right.
 - A workbook whose tables share one formula holding a structured reference without its table's name (a totals row's
   `SUBTOTAL(109,[Qty])` in two tables of a sheet, as XlsxWriter writes it) loads. It raised `FormulaSyntaxError`.
 
