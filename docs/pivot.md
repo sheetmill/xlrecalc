@@ -127,16 +127,18 @@ Coasts [37.5]
 Grand Total [78.5]
 ```
 
-A file written by another program may hold a pivot table that lists no items for a field, leaving them
-to Excel's first refresh. Give such a field an empty list of items: they come as the source first
-shows them, as in Excel. A field that `items` does not name is new to the table, and comes sorted.
+A field left out of `items` is not the same as one given `[]`. Leave out a field just put on the
+table: its items come sorted, as Excel sorts them then. Give `[]` for a field whose file lists no
+items, as a program writes a pivot table it does not compute: they come as the source first shows
+them, as in Excel's first refresh.
 
-A slicer hides the items it does not choose (`Item(..., hidden=True)`), on a field in the table or
-not. A field of groups that is not in the table, such as `Years`, needs its grouping in `fields` too.
-Say that a slicer did it with `Field(hidden_by_slicer=True)`: when a refresh takes away everything that
-was shown, Excel shows every item for a slicer, and the first item alone for items hidden by hand. Off
-the table Excel goes by slicers only, and `compute` takes every hidden item there as a slicer's, so
-leave out what was hidden by hand on a field that has since left the table.
+A slicer hides the items it does not choose: `Item(..., hidden=True)`, with
+`Field(hidden_by_slicer=True)` for the field, in the table or off it. The file does not say so on the
+field itself, so a caller reading one sets it for every field that a slicer or a timeline filters. It
+tells two things apart. Off the table, Excel goes by slicers alone, and what a person hid before the
+field left the table leaves nothing out. In the table, when a refresh takes away everything that was
+shown, Excel shows every item for a slicer, and the first alone for items hidden by hand. A field of
+groups that is not in the table, such as `Years`, needs its grouping in `fields` too.
 
 ## What it does not compute
 

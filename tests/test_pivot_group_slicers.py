@@ -44,15 +44,10 @@ def computed(case: str, tmp: Path, platform: str) -> tuple[PivotResult, int, lis
     base = CASES[case][0]
 
     def told(source: Any, *, fields: dict[str, Field], **given: Any) -> PivotResult:
-        """``compute``, told which fields have a slicer; off the table, only those hide items."""
+        """``compute``, told which fields have a slicer."""
         sliced = {
             name: dataclasses.replace(fields.get(name, Field()), hidden_by_slicer=True)
             for name in (field_name(base, f) for f in BASES[base][3])
-        }
-        table = {*given["rows"], *given["columns"], *given["pages"], *sliced}
-        given["items"] = {
-            name: items if name in table else [dataclasses.replace(i, hidden=False) for i in items]
-            for name, items in given["items"].items()
         }
         return compute(source, fields={**fields, **sliced}, **given)
 
@@ -72,9 +67,8 @@ def test_slicers_on_grouped_fields(
     if result.ungrouped:  # its field's items are given where some are hidden (``compute``)
         assert case in ("p_text", "n_text", "p_text_date")
         fields = {name: found for name, found in fields.items() if name in result.items}
-    if case.removesuffix("_new") in HIDDEN:  # Excel keeps the groups hidden there, to no effect
-        fields = {name: [(v, {}) for v, _ in found] for name, found in fields.items()}
-        fields = {name: found for name, found in fields.items() if name in result.items and found}
+    if case.removesuffix("_new") in HIDDEN:  # Excel drops the items of a plain field there
+        fields = {name: found for name, found in fields.items() if name in result.items}
     citem.compare(result, n, columns, lines, cells, fields)
 
 
@@ -108,7 +102,9 @@ def test_groups_chosen_off_the_table_need_their_grouping() -> None:
     years = {"Years": _chosen(["2024", "2025"], "2024")}
     grouped = {"Years": Field(grouping=Grouping("Date", "years"))}
     assert _total() == 15.0
-    assert _total(items=years, fields=grouped) == 3.0
+    assert _total(items=years, fields=grouped) == 15.0  # hidden by hand: off the table, nothing
+    sliced = {"Years": Field(grouping=Grouping("Date", "years"), hidden_by_slicer=True)}
+    assert _total(items=years, fields=sliced) == 3.0
     with pytest.raises(UnsupportedError, match="items of 'Years'"):
         _total(items=years)
     with pytest.raises(UnsupportedError, match="items of 'Reigon'"):
@@ -127,7 +123,8 @@ def test_hidden_groups_of_a_field_with_calculated_items_are_refused() -> None:
     hand = Field(
         grouping=Grouping(
             "Item", "discrete", discrete=(0, 0, 1, 2), items=("Group1", "cat", "Both")
-        )
+        ),
+        hidden_by_slicer=True,
     )
     kept = _chosen(["ant", "bee", "cat", "Both"], "ant", "bee", "cat", "Both")
     with pytest.raises(UnsupportedError, match="'Item2' hidden on no axis"):

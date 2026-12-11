@@ -95,8 +95,7 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   item too when the ones it chose are kept as missing; hidden by hand, the table is then empty.
   ``Field.hidden_by_slicer`` says which it is. Off the table Excel filters by a slicer's choice
   alone: items hidden by hand before the field left the table stay hidden in the file, and leave
-  nothing out. ``compute`` takes every hidden item of a field on no axis as a slicer's, so a caller
-  gives those of a field there that has no slicer as shown, or leaves the field out.
+  nothing out, so there too the setting decides.
 - **Field filters** (:class:`Filter`; capture ``pivot_filter``, both platforms). A refresh applies a
   field's label, value and date filters to its items: the records of the items a filter does not
   keep leave every line and total, as a hidden item's do, but the item is not hidden and keeps its
@@ -689,11 +688,12 @@ class Field:
             file's ``includeNewItemsInFilter``): beside a hidden item, an item new at a refresh
             is shown (``True``) or hidden too (``False``, the default).
         hidden_by_slicer: Who hid the field's hidden items, or chose the one item a report filter
-            shows: a slicer or a timeline (``True``), or a person by hand (``False``). It makes a
-            difference once a refresh leaves none of the items shown with a record: every item
-            shows where a slicer chose them, as it then does in Excel (module docstring,
-            "Everything shown gone"). It matters for a field in the table alone: ``compute`` takes
-            the hidden items of one off the table as a slicer's, whatever this says.
+            shows: a slicer or a timeline (``True``), or a person by hand (``False``). A caller
+            reading a file sets it for every field a slicer or a timeline filters, in the table or
+            off it; the pivot field itself does not say so. Off the table, only a slicer's hidden
+            items leave records out; in it, the two differ once a refresh leaves none of the items
+            shown with a record: every item then shows where a slicer chose them, the first alone
+            where a person did (module docstring, "Everything shown gone").
     """
 
     subtotals: bool | tuple[SummaryFunction, ...] = True
@@ -975,13 +975,13 @@ def compute(
         values: The data fields in their order: :class:`DataField`, or ``(field, function)``
             for one shown as it is (functions: ``DataField.function``).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
-            ``shared_items``). A field left out is new to the table, and its items come sorted, as a
-            build's; one given an empty list is in the table and its file lists none, and they come
-            as the source first shows them (module docstring, "Item order"). A grouped base field's
-            own items may be given too, and those of any field on no axis (a slicer's or a
-            timeline's, none yet for a new one); a field of groups there needs its
-            ``Field.grouping`` in ``fields``. A hidden item's records are left out, whichever field
-            it is of.
+            ``shared_items``). A field left out is not a field given ``[]``: leave out one just put
+            on the table, whose items come sorted, as a build's; give ``[]`` for one in the table
+            whose file lists no items, which come as the source first shows them (module docstring,
+            "Item order"). A grouped base field's own items may be given too, and those of any field
+            on no axis (a slicer's or a timeline's, ``[]`` for a new one's); a field of groups there
+            needs its ``Field.grouping`` in ``fields``. In the table, a hidden item's records are
+            left out; off it, only where a slicer hid it (``Field.hidden_by_slicer``).
         shared_items: Each axis field's shared items as the cache holds them now, and those of
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
@@ -1174,7 +1174,7 @@ def compute(
         places = off_axis if name in sliced else positions
         new_items[name], new_shared[name], places[name] = _field(
             keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
-            by_lists, field.include_new_items, name in sliced or field.hidden_by_slicer,
+            by_lists, field.include_new_items, field.hidden_by_slicer,
             any(item.value in mine and not item.hidden for item in (items or {}).get(name, ())),
         )  # fmt: skip
         if grouped is None:
@@ -1214,7 +1214,8 @@ def compute(
             continue
         made, new_shared[name], at_items = _field(
             source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True,
-            include_new=settings.get(name, _DEFAULT).include_new_items, sliced=True,
+            include_new=settings.get(name, _DEFAULT).include_new_items,
+            sliced=settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
         if (items or {}).get(name):
             new_items[name], off_axis[name] = made, at_items
@@ -1224,7 +1225,7 @@ def compute(
             new_items[name], new_shared[name], off_axis[name] = _field(
                 source[name], list((items or {})[name]), old_shared, platform_name, None, None,
                 was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
-                True,
+                settings.get(name, _DEFAULT).hidden_by_slicer,
             )  # fmt: skip
     for name, given in (items or {}).items():  # on no axis (a slicer's field): sorted anew
         if name in new_items or name in groupings or name not in source:
@@ -1233,7 +1234,7 @@ def compute(
         new_items[name], new_shared[name], off_axis[name] = _field(
             source[name], list(given), old_shared, platform_name, "ascending", None,
             was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
-                True,
+                settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
     clock = now if now is not None else dt.datetime.now()
     flags, by_values, labeled = _filtered(
@@ -1287,7 +1288,8 @@ def compute(
         )  # fmt: skip
         for name in sliced:
             base = groupings[name].base
-            if base in named and any(item.hidden for item in new_items[name]):
+            chosen = settings[name].hidden_by_slicer and any(i.hidden for i in new_items[name])
+            if base in named and chosen:
                 raise UnsupportedError(
                     f"items of {name!r} hidden on no axis, beside {base!r}'s calculated items"
                 )
@@ -1313,7 +1315,12 @@ def compute(
     def passes(i: int) -> bool:
         r = real[i]
         return (
-            all(not new_items[name][at[r]].hidden for name, at in off_axis.items())
+            # off the table a slicer's choice alone filters (capture pivot_group_slicers)
+            all(
+                not new_items[name][at[r]].hidden
+                for name, at in off_axis.items()
+                if settings.get(name, _DEFAULT).hidden_by_slicer
+            )
             and all(
                 not new_items[name][positions[name][i]].hidden
                 and (k is None or positions[name][i] == k)

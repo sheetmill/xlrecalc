@@ -9,6 +9,7 @@ Excel's refreshed copy gives every line, every value and each field's items.
 from __future__ import annotations
 
 import ast
+import dataclasses
 import datetime as dt
 import json
 import re
@@ -81,6 +82,8 @@ def _compute(case: str, tmp: Path) -> PivotResult:
         if m:
             start, end = dt.datetime.fromisoformat(m[1]), dt.datetime.fromisoformat(m[2])
             fields["Date"] = Field(filters=(Filter("date_between", start, end, whole_day=True),))
+    for name in slicers:
+        fields[name] = dataclasses.replace(fields.get(name, Field()), hidden_by_slicer=True)
     pages = {names[int(f)]: None for f in re.findall(r'<pageField fld="(\d+)"', table)}
     source: dict[str, list[Any]] = {
         name: [float(v) if isinstance(v, int) else v for v in column]

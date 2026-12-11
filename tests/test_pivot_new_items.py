@@ -6,6 +6,8 @@ refreshed copy gives every line, value and field item (both platforms).
 
 from __future__ import annotations
 
+import dataclasses
+import functools
 from pathlib import Path
 
 import pytest
@@ -36,6 +38,18 @@ def test_new_items_beside_hidden_ones(
     monkeypatch.setattr(citem, "FILES", FILES)
     path = tmp_path / f"{case}.xlsx"
     case_file(case, path)
+    if case.startswith("slicer"):  # as a caller reading the file says
+        told = functools.partial(dataclasses.replace, hidden_by_slicer=True)
+        monkeypatch.setattr(
+            citem,
+            "compute",
+            lambda source, *, fields, items, **given: compute(
+                source,
+                items=items,
+                fields={**fields, **{n: told(fields.get(n, Field())) for n in items}},
+                **given,
+            ),
+        )
     result, n, columns = citem.compute_file(path, source(case), platform=platform)
     citem.compare(result, n, columns, *citem._excel(case, platform))
 
