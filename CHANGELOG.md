@@ -138,6 +138,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Data Validation, and for validations beside the cells they were on. Moved cells' formats and validations now go on
   reading the cells they read, and formulas over several ranges are measured from the top left of them all, as in Excel
   (capture `structure_rules`).
+- `structure.edit_sheet` keeps a sparkline that has no data, or whose data an edit deletes, without data, as Excel does
+  (capture `structure_sparklines`), and moves the range of a group's date axis. The sparkline was dropped from the file at
+  any inserted or deleted row or column and any renamed or deleted sheet, and the date axis went on reading the old cells.
 - `structure.edit_sheet` and the edits made with it work on a sheet with a conditional format without cells, which Excel
   writes when the items of a pivot table's format are gone (`<conditionalFormatting pivot="1">`). Every edit of such a
   sheet failed with an `IndexError`; a data bar without cells could take the next rule along. They are kept as they are.

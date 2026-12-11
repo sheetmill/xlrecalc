@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261211-104057-structure-sparklines",
+  "package": "xlrecalc",
+  "purpose": "probe structure_sparklines: structural edits on sheets with sparklines without data and with dates",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "structure_sparklines_none.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "none.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_row_above.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!1:1",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "row_above.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_row_at.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!3:3",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "row_at.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_row_after.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!4:4",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "row_after.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_row_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!3:3",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "row_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_row_data.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!2:2",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "row_data.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_rows_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!2:5",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "rows_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_column_at.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!F:F",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "column_at.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_column_after.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!I:I",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "column_after.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_column_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!H:H",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "column_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_columns_data.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!B:E",
+          "shift": "left"
+        },
+        {
+          "op": "save_as",
+          "name": "columns_data.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_column_inside.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!C:C",
+          "shift": "right"
+        },
+        {
+          "op": "save_as",
+          "name": "column_inside.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_dates_row.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!6:6",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "dates_row.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_dates_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!7:7",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "dates_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_cells_after.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "insert",
+          "range": "S!F4:F4",
+          "shift": "down"
+        },
+        {
+          "op": "save_as",
+          "name": "cells_after.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_cells_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!F3:F3",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "cells_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_cells_data.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete",
+          "range": "S!B2:E2",
+          "shift": "up"
+        },
+        {
+          "op": "save_as",
+          "name": "cells_data.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_renamed.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "rename_sheet",
+          "sheet": "S",
+          "name": "New S"
+        },
+        {
+          "op": "save_as",
+          "name": "renamed.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_sheet_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "T"
+        },
+        {
+          "op": "save_as",
+          "name": "sheet_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "structure_sparklines_source_gone.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "delete_sheet",
+          "sheet": "S"
+        },
+        {
+          "op": "save_as",
+          "name": "source_gone.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

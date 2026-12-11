@@ -779,9 +779,10 @@ def edit_sheet(
             pieces in Excel's order, capture ``structure_paste``) and protected ranges; a shared
             formula's member whose references cells shifted across part of the sheet change is
             written plainly; rows inserted take the custom height of the row above them (capture
-            ``structure_notes``). On every sheet, sparklines' data moves; on the edited sheet their
-            cells, a sparkline whose cell or data is deleted going, and the new cells after a
-            sparkline's given one each (capture ``structure_ranges``); its cell watches, scenarios'
+            ``structure_notes``). On every sheet, sparklines' data and date axes move, a sparkline
+            whose data is deleted staying without data; on the edited sheet their cells, a sparkline
+            whose cell is deleted going, and the new cells after a sparkline's given one each
+            (captures ``structure_ranges``, ``structure_sparklines``); its cell watches, scenarios'
             input cells and web publish items' sources too (capture ``structure_extras``), and its
             own sort state, its range and conditions as references (capture ``structure_sort``), and
             its frozen panes' split; its views' cells and selections, and its custom views, are kept

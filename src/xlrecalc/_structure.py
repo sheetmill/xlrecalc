@@ -3221,33 +3221,44 @@ def _copy_sheet_book(xml: str, edit: Edit, relationship: str) -> str:
 
 # A sheet's sparklines, ignored errors and protected ranges (capture ``structure_ranges``)
 
-_SPARKLINE = re.compile(
-    r"<x14:sparkline>\s*<xm:f>(.*?)</xm:f>\s*<xm:sqref>(.*?)</xm:sqref>\s*</x14:sparkline>", re.S
-)
+_SPARKLINE = re.compile(r"<x14:sparkline>(.*?)</x14:sparkline>", re.S)
+_XM_F = re.compile(r"<xm:f>(.*?)</xm:f>", re.S)
+_XM_SQREF = re.compile(r"<xm:sqref>(.*?)</xm:sqref>", re.S)
 
 
 def _sparklines(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
     """Each sparkline's data moved as a reference, and on the edited sheet its cell.
 
-    Captured: a sparkline whose cell is deleted, or whose data is wholly deleted, goes; rows or
-    columns inserted, or cells shifted in, after a sparkline's cell give the new cells one each,
-    their data the one before's moved as far (as a cell's format is given).
+    Captured (``structure_ranges``, ``structure_sparklines``): a sparkline whose cell is deleted
+    goes; one whose data is wholly deleted stays without data, as Excel writes one that never had
+    any; rows or columns inserted, or cells shifted in, after a sparkline's cell give the new cells
+    one each, their data the one before's moved as far (as a cell's format is given), none if it has
+    none. A group's date axis moves as a reference too, and stays without dates when they are gone.
     """
     if "<x14:sparkline>" not in xml:
         return xml
 
+    def moved(data: str) -> str | None:
+        new = move(data, edit, host=None, legacy=False)
+        return None if new != data and "#REF!" in new else new
+
+    def dates(m: re.Match[str]) -> str:
+        new = moved(_unescape(m.group(1)))
+        return "" if new is None else f"<xm:f>{_escape(new)}</xm:f>"
+
     def group(g: re.Match[str]) -> str:
         out: list[str] = []
         for s in _SPARKLINE.finditer(g.group(2)):
-            data, at = _unescape(s.group(1)), s.group(2).strip()
-            new_data = move(data, edit, host=None, legacy=False)
-            if "#REF!" in new_data:
+            f, at = _XM_F.search(s.group(1)), _XM_SQREF.search(s.group(1))
+            if at is None:  # on no cell: not seen, kept
+                out.append(s.group(0))
                 continue
-            found = _cell_after(edit, *_pos(at)) if moves else _pos(at)
-            if found is None:
+            data = None if f is None else moved(_unescape(f.group(1)))
+            here = _pos(at.group(1).strip())
+            place = _cell_after(edit, *here) if moves else here
+            if place is None:
                 continue
-            place = found
-            out.append(_spark(new_data, place))
+            out.append(_spark(data, place))
             if moves and edit.count > 0 and edit.kind in ("rows", "columns"):
                 rows = edit.kind == "rows"
                 line, across = (place[0], place[1]) if rows else (place[1], place[0])
@@ -3255,11 +3266,11 @@ def _sparklines(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
                 if line == edit.at - 1 and inside_span:
                     for k in range(1, edit.count + 1):
                         dr, dc = (k, 0) if rows else (0, k)
-                        grown = translate(new_data, 0, 0, dr, dc)
+                        grown = None if data is None else translate(data, 0, 0, dr, dc)
                         out.append(_spark(grown, (place[0] + dr, place[1] + dc)))
         if not out:
             return ""
-        return f"{g.group(1)}{''.join(out)}{g.group(3)}"
+        return f"{_XM_F.sub(dates, g.group(1))}{''.join(out)}{g.group(3)}"
 
     xml = re.sub(
         r"(<x14:sparklineGroup\b.*?<x14:sparklines>)(.*?)(</x14:sparklines>\s*"
@@ -3270,13 +3281,14 @@ def _sparklines(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
     )
     xml = re.sub(
         r"<ext\b[^>]*>\s*<x14:sparklineGroups\b[^>]*>\s*</x14:sparklineGroups>\s*</ext>", "", xml
-    )  # not captured: the extension of a sheet left with no sparkline goes
+    )  # the extension of a sheet left with no sparkline goes (capture structure_sparklines)
     return re.sub(r"<extLst>\s*</extLst>", "", xml)
 
 
-def _spark(data: str, place: tuple[int, int]) -> str:
+def _spark(data: str | None, place: tuple[int, int]) -> str:
     cell = f"{_letters(place[1])}{place[0]}"
-    return f"<x14:sparkline><xm:f>{_escape(data)}</xm:f><xm:sqref>{cell}</xm:sqref></x14:sparkline>"
+    reads = "" if data is None else f"<xm:f>{_escape(data)}</xm:f>"
+    return f"<x14:sparkline>{reads}<xm:sqref>{cell}</xm:sqref></x14:sparkline>"
 
 
 def _cell_ranges(xml: str, edit: Edit, sheet: str) -> str:
