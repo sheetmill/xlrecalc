@@ -209,7 +209,7 @@ class ConditionalFormula:
                 (an array constant, a structured reference: Excel offers to repair such a file).
             ValueError: ``sqref`` is not a range.
         """
-        rule = _rule_formula(formula, sqref, sheet, quirks, platform, regional_settings)
+        rule = _rule_formula(formula, sqref, sheet, quirks, platform, regional_settings, functions)
         return cls(sqref, (rule,), None)
 
     @classmethod
@@ -369,7 +369,9 @@ class ConditionalFormula:
             areas = _areas(sqref)
             anchor = f"{_letters(min(a[1] for a in areas))}{min(a[0] for a in areas)}"
             formula = _PERIODS[time_period].replace("{c}", anchor)
-            rule = _rule_formula(formula, sqref, sheet, quirks, platform, regional_settings)
+            rule = _rule_formula(
+                formula, sqref, sheet, quirks, platform, regional_settings, functions
+            )
             return cls(sqref, (rule,), None)
         if rule_type in _STATISTICS:
             raise ValueError(
@@ -379,7 +381,9 @@ class ConditionalFormula:
             raise ValueError(f"not a conditional format's rule type: {rule_type!r}")
         if len(formulas) != 1:
             raise ValueError(f"{rule_type} takes one formula, not {len(formulas)}")
-        rule = _rule_formula(formulas[0], sqref, sheet, quirks, platform, regional_settings)
+        rule = _rule_formula(
+            formulas[0], sqref, sheet, quirks, platform, regional_settings, functions
+        )
         return cls(sqref, (rule,), None, error_applies=rule_type == "notContainsBlanks")
 
     @classmethod
@@ -607,9 +611,9 @@ def _rule_formula(
     sqref: str,
     sheet: str | None,
     quirks: Quirks | None,
-    platform: str | xlformat.Platform | None = None,
-    regional_settings: xlformat.RegionalSettings | None = None,
-    functions: Functions | None = None,
+    platform: str | xlformat.Platform | None,
+    regional_settings: xlformat.RegionalSettings | None,
+    functions: Functions | None,
 ) -> Formula:
     reason = _refused(text)
     if reason is not None:

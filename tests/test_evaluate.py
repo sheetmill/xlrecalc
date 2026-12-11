@@ -252,3 +252,21 @@ def test_a_formula_evaluates_again_with_other_values() -> None:
     assert f.evaluate(resolver=lambda r: 5) == ErrorValue("#NAME?")
     assert f.evaluate(resolver=lambda r: 5, names={"Rate": 1}) == 6.0
     assert f.evaluate(names={"Rate": 1}) == 1.0
+
+
+def test_a_conditional_format_calls_the_functions_given() -> None:
+    from xlrecalc import ConditionalFormula, Functions
+
+    functions = Functions()
+    functions.custom("BIG", lambda v: v > 10)
+    functions.override("TODAY", lambda: 50000.0)
+    given = {"sqref": "A1:A2", "functions": functions}
+    values = {"A1": 5, "A2": 50000}
+    for rule in (
+        ConditionalFormula.parse("BIG(A1)", **given),
+        ConditionalFormula.from_rule("expression", ["BIG(A1)"], **given),
+        ConditionalFormula.from_rule("cellIs", ["TODAY()"], operator="equal", **given),
+        ConditionalFormula.from_rule("timePeriod", time_period="today", **given),
+    ):
+        assert [rule.applies(a, values) for a in ("A1", "A2")] == [False, True]
+    assert ConditionalFormula.cfvo("TODAY()", **given).value() == 50000.0
