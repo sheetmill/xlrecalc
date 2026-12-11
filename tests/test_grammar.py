@@ -50,7 +50,7 @@ def test_the_structure_layer_imports_only_the_standard_library_and_the_grammar(m
     path = GRAMMAR.parent / f"{module}.py"
     # structure.sheet_sizes measures through xlformat (the Normal font), outside the layer
     allowed = ("xlrecalc", "xlrecalc._structure") + (
-        ("xlrecalc._sheet_sizes",) if module == "structure" else ()
+        ("xlrecalc._sheet_sizes", "xlrecalc._prefixes") if module == "structure" else ()
     )
     for name in _imports(path):
         top = name.split(".")[0]
@@ -87,5 +87,5 @@ print(sorted(m for m in sys.modules if m.split(".")[0] in ("xlrecalc", "xlio", "
     assert out.returncode == 0, out.stderr
     printed, loaded = out.stdout.splitlines()
     assert printed == "_xlfn.IFNA(A1,1.5)"
-    apart = ("xlrecalc", "xlrecalc._structure", "xlrecalc.structure")
+    apart = ("xlrecalc", "xlrecalc._structure", "xlrecalc.structure", "xlrecalc._prefixes")
     assert all(m in apart or m.startswith("xlrecalc._grammar") for m in eval(loaded))

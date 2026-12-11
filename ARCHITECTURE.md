@@ -1922,12 +1922,14 @@ src/xlrecalc/
   structure.py     the public structural edits: `Edit` and its constructors, the refusal, the
                    edit as made on a sheet with tables, a formula, sheet, workbook, table,
                    notes, drawing, chart and pivot part moved; imports only the standard
-                   library, the grammar, _structure and, for a sheet's sizes, _sheet_sizes
+                   library, the grammar, _structure, _prefixes and, for a sheet's sizes,
+                   _sheet_sizes
   _structure.py    a structural edit applied to a workbook's parts, for a caller to write:
                    renumbering (cells shifted across a span too), shared and array formulas,
                    names, rules, tables, drawing anchors, chart series, notes and threaded
                    comments, pivot caches' sources and pivot tables' places, refusals;
                    imports only the standard library and the grammar
+  _prefixes.py     a part's elements under Excel's prefixes, for the structural rules
   _sheet_sizes.py  a sheet's row heights and column widths as one platform's Excel lays them
                    out (`platform=`), from xlformat in the Normal font, for the anchors
   _formula/        template keys, the raw-text key, code generator, and the file-form printer
@@ -2024,7 +2026,10 @@ xlrecalc.criterion("<>5")("5")                            # True: COUNTIF's test
 ```
 
 `xlrecalc.structure` makes structural edits on a workbook's parts, bytes in and bytes out, for a
-program that writes the parts itself (`docs/structure.md`):
+program that writes the parts itself (`docs/structure.md`). Its rules find elements by the names
+Excel writes; a part named with other prefixes is given Excel's first (`_prefixes.py`: a search for
+its namespace declarations decides, so a part that has Excel's already is passed on as it is), and
+one that cannot be rewritten so raises `ValueError`:
 
 ```python
 from xlrecalc import structure

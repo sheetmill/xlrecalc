@@ -18,6 +18,7 @@ from capture.structure_probe import EDITS, SHEETS, _rels
 from tests.test_mover import to_edit
 from tests.test_structure import _as_excel_writes, _sheet_parts
 from xlrecalc import _structure, structure
+from xlrecalc._prefixes import VML, plain
 from xlrecalc.structure import Edit
 
 CAPTURES = Path(__file__).with_name("captures")
@@ -57,6 +58,16 @@ def public(op: str, sheet: str, target: str) -> Edit:
 
 
 CAPTURED = [e for e in EDITS if e.op != "none"]
+
+
+def _shapes(part: bytes, edit: _structure.Edit) -> bytes:
+    """The private layer's legacy drawing, as the public layer gives it: openpyxl names its
+    namespaces ns0, ns1, ns2, which the public layer gives the names Excel writes first, keeping
+    the part as it was where the edit changes nothing."""
+    own = plain(part, VML)
+    assert own != part
+    made = _structure.edit_vml(own, edit)
+    return part if made == own else made
 
 
 @pytest.mark.parametrize("edit", CAPTURED, ids=lambda e: e.id)
@@ -109,7 +120,7 @@ def test_each_function_gives_the_private_layers_bytes(edit, parts):
         if "/comments" in p and p.endswith(".xml"):
             assert structure.edit_notes(part, made) == _structure.edit_comments(part, made_private)
         elif p.endswith(".vml"):
-            assert structure.edit_note_shapes(part, made) == _structure.edit_vml(part, made_private)
+            assert structure.edit_note_shapes(part, made) == _shapes(part, made_private)
         elif "/threadedComments/" in p:
             assert structure.edit_threaded_comments(part, made) == (
                 _structure.edit_threaded_comments(part, made_private)
@@ -261,7 +272,7 @@ def test_the_notes_functions_give_the_private_layers_bytes(probe, tmp_path):
                 assert structure.edit_notes(part, made) == _structure.edit_comments(part, private)
             elif p.endswith(".vml"):
                 seen.add("shapes")
-                assert structure.edit_note_shapes(part, made) == _structure.edit_vml(part, private)
+                assert structure.edit_note_shapes(part, made) == _shapes(part, private)
             elif "/threadedComments/" in p:
                 seen.add("threaded")
                 assert structure.edit_threaded_comments(part, made) == (

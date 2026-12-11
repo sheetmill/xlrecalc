@@ -4,7 +4,12 @@ Inserting or deleting rows or columns, copying or moving a range, renaming, dele
 sheet, converting a table to a range, renaming a table or a table's column, sorting a range: a
 program that writes a workbook's parts itself asks this module for each part's new bytes. Nothing
 here opens, reads or writes a package; each function takes a part's XML as stored (UTF-8 bytes) and
-returns its new XML, keeping byte for byte the text the edit does not change. References move as
+returns its new XML, keeping byte for byte the text the edit does not change. A part whose elements
+are named with other prefixes than Excel's, as some programs write them (``<x:row>`` for
+``<row>``), is edited as the part Excel would write, and what is returned for it has Excel's
+prefixes, or is the part as it was where the edit changes nothing in it; a part whose prefixes
+cannot be rewritten so (one bound to no namespace, or one of Excel's bound to another namespace
+where it is needed) raises ``ValueError``. References move as
 Excel moves them, captured from Excel for Mac and Excel for Windows (captures ``structure_edits``,
 ``structure_objects``, ``structure_more``, ``structure_places``, ``structure_formats``,
 ``structure_copy``, ``structure_paste``, ``structure_table_names``, ``sort_order``).
@@ -71,6 +76,7 @@ from dataclasses import dataclass
 from xlrecalc import _structure
 from xlrecalc._grammar import _mover
 from xlrecalc._grammar._mover import MAX_COL, MAX_ROW
+from xlrecalc._prefixes import DRAWING, PART, VML, Spellings, plain
 
 __all__ = [
     "Edit",
@@ -481,6 +487,15 @@ class Edit:
         return cls._of(_mover.Edit(kind, sheet, at, count if insert else -count, span=span))
 
 
+def _plain(xml: bytes | None, spellings: Spellings = PART) -> bytes | None:
+    return None if xml is None else plain(xml, spellings)
+
+
+def _kept(xml: bytes, own: bytes, made: bytes) -> bytes:
+    """The part as it was where the edit changes nothing in it, its own prefixes kept."""
+    return xml if made == own else made
+
+
 def _renames(tables: Mapping[str, str] | None) -> tuple[tuple[str, str], ...]:
     """A table mapping as the edit holds it: pairs in order, each name checked."""
     pairs = tuple(sorted((tables or {}).items()))
@@ -524,7 +539,7 @@ def effective_edit(edit: Edit, tables: Sequence[bytes]) -> tuple[Edit, dict[str,
         table insert or delete whole table rows (down, up) or table columns (right, left), as
         Excel's table commands do (captures ``structure_tables``, ``structure_table_commands``).
     """
-    made, cells = _structure.effective_edit(edit._edit, tables)
+    made, cells = _structure.effective_edit(edit._edit, [plain(t) for t in tables])
     return Edit._of(made), cells
 
 
@@ -628,14 +643,14 @@ def refusal(
             raise ValueError(f"handled: {code!r} is not a copy. code")
     got = _structure.refusal(
         edit._edit,
-        sheet_xml,
-        tables,
-        pivots,
-        destination=destination,
-        destination_tables=destination_tables,
-        threaded_comments=threaded_comments,
-        drawing=drawing,
-        workbook=workbook,
+        plain(sheet_xml),
+        [plain(t) for t in tables],
+        [plain(p) for p in pivots],
+        destination=_plain(destination),
+        destination_tables=[plain(t) for t in destination_tables],
+        threaded_comments=_plain(threaded_comments),
+        drawing=_plain(drawing, DRAWING),
+        workbook=_plain(workbook),
         table_names=table_names,
         handled=frozenset(handled),
     )
@@ -671,7 +686,11 @@ def fill_table_column(
         table, or its column holds something in another data row and is not a calculated
         column (a header, a total row, values or a text), and only the cell is set.
     """
-    return _structure.fill_table_column(sheet_xml, table_xml, cell, formula, sheet)
+    sheet_plain, table_plain = plain(sheet_xml), plain(table_xml)
+    got = _structure.fill_table_column(sheet_plain, table_plain, cell, formula, sheet)
+    if got is None:
+        return None
+    return _kept(sheet_xml, sheet_plain, got[0]), _kept(table_xml, table_plain, got[1])
 
 
 def qualify(formula: str, tables: Iterable[tuple[str, bytes]], /, *, sheet: str, cell: str) -> str:
@@ -697,7 +716,8 @@ def qualify(formula: str, tables: Iterable[tuple[str, bytes]], /, *, sheet: str,
     """
     if not re.fullmatch(r"\$?[A-Za-z]{1,3}\$?\d+", cell):
         raise ValueError(f"not a cell's address: {cell!r}")
-    return _structure.qualify_formula(formula, tables, sheet, cell.replace("$", "").upper())
+    plain_tables = [(name, plain(xml)) for name, xml in tables]
+    return _structure.qualify_formula(formula, plain_tables, sheet, cell.replace("$", "").upper())
 
 
 def move(
@@ -806,16 +826,18 @@ def edit_sheet(
     unmerged, and the cells written over lose their conditional formats (or validation) only when
     the block carries some; Excel's order of the ranges a rule is left with is kept.
     """
-    return _structure.edit_sheet(
-        xml,
+    own = plain(xml)
+    made = _structure.edit_sheet(
+        own,
         edit._edit,
         sheet=sheet,
         edited=edited,
         cells=cells,
-        source=source,
-        notes=notes,
+        source=_plain(source),
+        notes=_plain(notes),
         sizes=None if sizes is None else sizes._sizes,
     )
+    return _kept(xml, own, made)
 
 
 def edit_workbook(xml: bytes, edit: Edit, /, *, relationship: str | None = None) -> bytes:
@@ -832,7 +854,8 @@ def edit_workbook(xml: bytes, edit: Edit, /, *, relationship: str | None = None)
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_workbook(xml, edit._edit, relationship)
+    own = plain(xml)
+    return _kept(xml, own, _structure.edit_workbook(own, edit._edit, relationship))
 
 
 def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
@@ -846,7 +869,9 @@ def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_table(xml, edit._edit)
+    own = plain(xml)
+    made = _structure.edit_table(own, edit._edit)
+    return None if made is None else _kept(xml, own, made)
 
 
 def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> bytes:
@@ -861,7 +886,8 @@ def edit_notes(xml: bytes, edit: Edit, /, *, source: bytes | None = None) -> byt
     it on the source sheet's part, then on the destination's with ``source``, the source's part as
     it was before (an empty comments part where the destination has none).
     """
-    return _structure.edit_comments(xml, edit._edit, source)
+    own = plain(xml)
+    return _kept(xml, own, _structure.edit_comments(own, edit._edit, _plain(source)))
 
 
 def edit_note_shapes(
@@ -890,13 +916,15 @@ def edit_note_shapes(
     :func:`edit_notes`. A shape copied, or moved to another sheet, takes a new id of the block of
     1024 the part declares (``o:idmap``), as Excel numbers each drawing's shapes.
     """
-    return _structure.edit_vml(
-        xml,
+    own = plain(xml, VML)
+    made = _structure.edit_vml(
+        own,
         edit._edit,
-        source,
+        _plain(source, VML),
         sizes=None if sizes is None else sizes._sizes,
         host=sheet,
     )
+    return _kept(xml, own, made)
 
 
 def edit_control_properties(xml: bytes, edit: Edit, /, *, sheet: str) -> bytes:
@@ -926,7 +954,8 @@ def edit_threaded_comments(xml: bytes, edit: Edit, /, *, source: bytes | None = 
     """
     if source is not None:
         return xml
-    return _structure.edit_threaded_comments(xml, edit._edit)
+    own = plain(xml)
+    return _kept(xml, own, _structure.edit_threaded_comments(own, edit._edit))
 
 
 class Sizes:
@@ -971,7 +1000,7 @@ def sheet_sizes(
     """
     from xlrecalc._sheet_sizes import sheet_sizes as measure
 
-    return Sizes._of(measure(sheet_xml, styles_xml, platform=platform))
+    return Sizes._of(measure(plain(sheet_xml), _plain(styles_xml), platform=platform))
 
 
 def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> bytes:
@@ -987,7 +1016,9 @@ def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> by
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_drawing(xml, edit._edit, sizes=None if sizes is None else sizes._sizes)
+    own = plain(xml, DRAWING)
+    made = _structure.edit_drawing(own, edit._edit, sizes=None if sizes is None else sizes._sizes)
+    return _kept(xml, own, made)
 
 
 def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
@@ -1001,7 +1032,8 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_chart(xml, edit._edit)
+    own = plain(xml, DRAWING)
+    return _kept(xml, own, _structure.edit_chart(own, edit._edit))
 
 
 def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
@@ -1012,7 +1044,8 @@ def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_pivot_table(xml, edit._edit)
+    own = plain(xml)
+    return _kept(xml, own, _structure.edit_pivot_table(own, edit._edit))
 
 
 def edit_pivot_cache(xml: bytes, edit: Edit, /) -> bytes:
@@ -1024,4 +1057,5 @@ def edit_pivot_cache(xml: bytes, edit: Edit, /) -> bytes:
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
-    return _structure.edit_pivot_cache(xml, edit._edit)
+    own = plain(xml)
+    return _kept(xml, own, _structure.edit_pivot_cache(own, edit._edit))

@@ -102,6 +102,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation names [sheetmosaic](https://pypi.org/project/sheetmosaic/), the package that was sheetpeek.
 
 ### Fixed
+- **Conditional formats and data validations keep their formulas in `xlrecalc.structure`. Files edited with 0.16.0 are
+  worth checking**, those edited with xlcraft 0.1.0 among them: every inserted or deleted row or column, copy, move and
+  renamed or deleted sheet goes through it. Three things went wrong, with no message:
+  - a formula that reads a cell left of its own or above it became `#REF!` after any such edit, on another sheet too: the
+    format `=B2>5` over `C2:C10`, for one (`=$B2>5` did not);
+  - a validation that only shows a message (it allows any value) took the next one in the sheet along: that one's range
+    stayed where it was, or both were deleted;
+  - a copied cell lost its validation, unless it was the sheet's first.
+
+  To find out whether a file was hit, look in Excel for `#REF!` in Conditional Formatting > Manage Rules and Data >
+  Data Validation, and for validations beside the cells they were on. Moved cells' formats and validations now go on
+  reading the cells they read, and formulas over several ranges are measured from the top left of them all, as in Excel
+  (capture `structure_rules`).
 - **`xlrecalc.structure` loses no formula of a filled range when its cells are copied, moved or pasted over. Copies and
   moves made with 0.16.0 are worth checking**, those of xlcraft 0.1.0 (`copy_range`, `move_range`) among them, as it
   makes them through xlrecalc. Excel keeps a formula filled down or across once, in the range's first cell, and the
@@ -125,19 +138,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where they went, for a plain number among formulas, for `#REF!`, and for a formula that reads other cells than its
   neighbors' pattern. Now every cell keeps its formula, written as in the files Excel saves (capture
   `structure_shared`). Inserted and deleted rows and columns, and copied, renamed and deleted sheets, were right.
-- **Conditional formats and data validations keep their formulas in `xlrecalc.structure`. Files edited with 0.16.0 are
-  worth checking**, those edited with xlcraft 0.1.0 among them: every inserted or deleted row or column, copy, move and
-  renamed or deleted sheet goes through it. Three things went wrong, with no message:
-  - a formula that reads a cell left of its own or above it became `#REF!` after any such edit, on another sheet too: the
-    format `=B2>5` over `C2:C10`, for one (`=$B2>5` did not);
-  - a validation that only shows a message (it allows any value) took the next one in the sheet along: that one's range
-    stayed where it was, or both were deleted;
-  - a copied cell lost its validation, unless it was the sheet's first.
-
-  To find out whether a file was hit, look in Excel for `#REF!` in Conditional Formatting > Manage Rules and Data >
-  Data Validation, and for validations beside the cells they were on. Moved cells' formats and validations now go on
-  reading the cells they read, and formulas over several ranges are measured from the top left of them all, as in Excel
-  (capture `structure_rules`).
+- **`xlrecalc.structure` edits a part whose elements are named with other prefixes than Excel's. Files edited with
+  0.16.0 are worth checking** where a program other than Excel wrote them, those edited with xlcraft 0.1.0 among them.
+  Some programs write `<x:row>` where Excel writes `<row>`; 0.16.0 returned such a sheet, workbook, table or pivot
+  table as it was, with no message: no row or column was inserted or deleted there, and formulas on that sheet kept
+  their old references, while the drawings, notes and charts of the same edit moved. Every function of `structure` now
+  gives such a part the result it gives the part Excel would write, with Excel's prefixes, and raises `ValueError` for
+  one whose prefixes cannot be rewritten so. To find out whether a file was hit, look in its sheets' XML for a prefix
+  before `row` or `c` (`<x:row`), and compare the edited sheet's cells with the other parts' references.
 - `structure.edit_sheet` keeps a sparkline that has no data, or whose data an edit deletes, without data, as Excel does
   (capture `structure_sparklines`), and moves the range of a group's date axis. The sparkline was dropped from the file at
   any inserted or deleted row or column and any renamed or deleted sheet, and the date axis went on reading the old cells.
