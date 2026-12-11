@@ -202,8 +202,9 @@ def test_a_moved_field(case: str, platform: str, monkeypatch: pytest.MonkeyPatch
 
 @pytest.mark.parametrize("platform", ["windows", "mac"])
 def test_a_second_refresh_empties_the_fields_off_the_table(platform: str) -> None:
-    """It changes nothing else. A base field keeps its items while a data field shown by a form
-    with a base item (``difference``, ``percent``, ``percentDiff``) names one of them."""
+    """It changes nothing else. A base field has items while a data field shown by a form with a
+    base item (``difference``, ``percent``, ``percentDiff``) names one of them: listed anew, which
+    over the same source gives the same (xlio's capture ``pivot_off_base``: the source's alone)."""
     from capture.pivot_moved_probe import CASES
 
     first: dict[str, list[str]] = {}
@@ -220,6 +221,26 @@ def test_a_second_refresh_empties_the_fields_off_the_table(platform: str) -> Non
         held = {r.split("\t")[2] for r in again
                 if "\tfield\t" in r and "\t{}\t[(" in r}  # fmt: skip
         assert held <= based, case
+
+
+def test_a_base_field_off_the_table_whose_base_item_went() -> None:
+    """xlio's capture ``pivot_off_base``, ``difference_gone``: the difference from East, the first
+    region; Region off the table, every value is ``#N/A``; East gone from the source, the field
+    back has the source's regions, sorted, and the first of them, Alpha, is the base item."""
+    before = ["West", "East", "South", "North"]
+    source = {
+        "Region": ["Alpha" if v == "East" else v for v in before],
+        "Product": ["pear", "pear", "cherry", "cherry"],
+        "Amount": [10.0, 4.0, 20.0, 30.0],
+    }
+    shown = DataField("Amount", "sum", "difference_from", base_field="Region", base_item=0)
+    off = compute(source, rows=["Product"], values=[shown])
+    assert {str(v) for v in off.values.values()} == {"#N/A"}
+    back = compute(source, rows=["Region"], values=[shown])
+    assert [(i.value, i.missing) for i in back.items["Region"]] == [
+        ("Alpha", False), ("North", False), ("South", False), ("West", False),
+    ]  # fmt: skip
+    assert [back.values[(r, 0, 0)] for r in range(5)] == [None, 26.0, 16.0, 6.0, None]
 
 
 def test_a_grouping_removed_keeps_first_seen_order() -> None:

@@ -49,9 +49,11 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   field with no items is sorted the same way on a refresh too (capture ``pivot_moved``, both
   platforms): one new to the table, or one that comes back after a refresh emptied it, as Excel's
   refresh empties a field while it is off the table, but for one a slicer, a grouping or a
-  calculated item uses, or the base field of a value shown relative to one of its items
-  (``difference_from`` and the like). Its hidden, renamed and collapsed items are then lost; its
-  settings are not.
+  calculated item uses. The base field of a value shown relative to one of its items
+  (``difference_from`` and the like) it lists anew instead, the source's items alone, sorted (xlio's
+  capture ``pivot_off_base``), which is what the field gets when it is back;
+  ``DataField.base_item``, a position, is then whichever item is there. Its hidden, renamed and
+  collapsed items are then lost; its settings are not.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows at
   the top of its group in compact and outline form, below it when its subtotals are at the bottom or
