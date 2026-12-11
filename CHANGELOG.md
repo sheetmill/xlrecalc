@@ -125,6 +125,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   where they went, for a plain number among formulas, for `#REF!`, and for a formula that reads other cells than its
   neighbors' pattern. Now every cell keeps its formula, written as in the files Excel saves (capture
   `structure_shared`). Inserted and deleted rows and columns, and copied, renamed and deleted sheets, were right.
+- **Conditional formats and data validations keep their formulas in `xlrecalc.structure`. Files edited with 0.16.0 are
+  worth checking**, those edited with xlcraft 0.1.0 among them: every inserted or deleted row or column, copy, move and
+  renamed or deleted sheet goes through it. Three things went wrong, with no message:
+  - a formula that reads a cell left of its own or above it became `#REF!` after any such edit, on another sheet too: the
+    format `=B2>5` over `C2:C10`, for one (`=$B2>5` did not);
+  - a validation that only shows a message (it allows any value) took the next one in the sheet along: that one's range
+    stayed where it was, or both were deleted;
+  - a copied cell lost its validation, unless it was the sheet's first.
+
+  To find out whether a file was hit, look in Excel for `#REF!` in Conditional Formatting > Manage Rules and Data >
+  Data Validation, and for validations beside the cells they were on. Moved cells' formats and validations now go on
+  reading the cells they read, and formulas over several ranges are measured from the top left of them all, as in Excel
+  (capture `structure_rules`).
+- `structure.edit_sheet` and the edits made with it work on a sheet with a conditional format without cells, which Excel
+  writes when the items of a pivot table's format are gone (`<conditionalFormatting pivot="1">`). Every edit of such a
+  sheet failed with an `IndexError`; a data bar without cells could take the next rule along. They are kept as they are.
 - A workbook whose tables share one formula holding a structured reference without its table's name (a totals row's
   `SUBTOTAL(109,[Qty])` in two tables of a sheet, as XlsxWriter writes it) loads. It raised `FormulaSyntaxError`.
 

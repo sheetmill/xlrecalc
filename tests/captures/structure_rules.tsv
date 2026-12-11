@@ -1,0 +1,763 @@
+# suite: structure_rules
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-11
+# generator: capture/structure_rules_probe.py (base: build; edits: EDITS; each made on a
+#   fresh open of the base by capture/structure_copy.applescript or
+#   capture/structure_edit.applescript, then saved as a copy)
+# edit: none	none	Pivot	-	Pivot	-	the base as Excel saves it, unedited
+# edit: p_row	insert_down	Pivot	1:1	Pivot	-	a row inserted above the table
+# edit: p_row_gone	delete_up	Pivot	1:1	Pivot	-	a row deleted above it
+# edit: p_column	insert_right	Pivot	A:A	Pivot	-	a column inserted before it
+# edit: p_cells	insert_down	Pivot	H2:H3	Pivot	-	cells inserted beside it
+# edit: p_copy	copy	Pivot	F6:F7	Pivot	H6	cells with a rule copied
+# edit: p_cut	cut	Pivot	F6:F7	Pivot	H6	cells with a rule moved
+# edit: p_copy_to	copy	Pivot	F6:F7	Next	H6	copied to the other sheet
+# edit: p_other_gone	delete_sheet	Next2	-	Next2	-	another sheet deleted
+# edit: v_row	insert_down	Next	2:2	Next	-	a row inserted above them
+# edit: v_row_inside	insert_down	Next	5:5	Next	-	a row inserted at some
+# edit: v_row_gone	delete_up	Next	5:5	Next	-	the row of one without a formula
+# edit: v_column	insert_right	Next	I:I	Next	-	a column inserted before them
+# edit: v_column_gone	delete_left	Next	I:I	Next	-	the column of one deleted
+# edit: v_cells	insert_down	Next	I4:I5	Next	-	cells inserted above one
+# edit: v_copy_message	copy	Next	I5	Next	I12	one without a formula copied
+# edit: v_cut_message	cut	Next	I5	Next	I12	one without a formula moved
+# edit: v_copy_formula	copy	Next	J6	Next	J12	one with a formula copied
+# edit: v_cut_formula	cut	Next	J6	Next	J12	one with a formula moved
+# edit: v_cut_part	cut	Next	K4	Next	N4	a cell of one without a formula moved
+# edit: v_over	copy	Next	J6	Next	K4	one with a formula copied onto one without
+# edit: r_cut_rule	cut	Next	P4	Next	P12	a cell with a format that reads its left
+# edit: r_cut_read	cut	Next	O4	Next	O12	the cell such a format reads
+# edit: r_cut_both	cut	Next	O3:P6	Next	O12	the format's cells and those it reads
+# edit: r_copy_rule	copy	Next	P4	Next	W4	a cell with such a format copied
+# edit: r_cut_area	cut	Next	R6	Next	R12	the first range of a format, below the next
+# edit: v_cut_area	cut	Next	T6	Next	T12	the same of a validation
+# edit: v_cut_read	cut	Next	A6	Next	A30	the cell a validation reads
+# edit: v_cut_both	cut	Next	A6:J6	Next	A30	the validation's cell and those it reads
+# edit: r_row_area	delete_up	Next	4:4	Next	-	the row of the second ranges deleted
+# edit: v_copy_to	copy	Next	I5:L6	Next2	I5	copied to the other sheet
+# columns: edit, kind, sheet, key, value; kind result: saved, or refused with Excel's
+#   error number and message; format, validation, x14: each rule in the file's order,
+#   its cells (none: none written)|its type|its message or its rules' types|formulas
+none	result	-	-	saved
+none	format	Next	1	P3:P6|-|expression|O3>5
+none	format	Next	2	S4 R6|-|expression|Q4>5
+none	validation	Next	1	I5|-|Any text
+none	validation	Next	2	J6|whole||A6|B6
+none	validation	Next	3	K3:K6|-|As you like
+none	validation	Next	4	L3 L7|-|Here too
+none	validation	Next	5	M3:M6|list||$A$3:$A$6
+none	validation	Next	6	T6 U4|whole||A4|B4
+none	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+none	format	Pivot	2	B5 B8|-|cellIs|100
+none	format	Pivot	3	B5:C11|-|colorScale
+none	format	Pivot	4	none|-|dataBar
+none	format	Pivot	5	none|-|colorScale
+none	format	Pivot	6	B5:C5|-|cellIs|100
+none	format	Pivot	7	B11|-|colorScale
+none	format	Pivot	8	none|-|colorScale
+none	format	Pivot	9	B6:B7 B5|-|colorScale
+none	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+none	format	Pivot	11	A6:A8|-|cellIs|100
+none	format	Pivot	12	F5:F9|-|colorScale
+none	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+none	x14	Pivot	2	none|-|dataBar
+p_row	result	-	-	saved
+p_row	format	Next	1	P3:P6|-|expression|O3>5
+p_row	format	Next	2	S4 R6|-|expression|Q4>5
+p_row	validation	Next	1	I5|-|Any text
+p_row	validation	Next	2	J6|whole||A6|B6
+p_row	validation	Next	3	K3:K6|-|As you like
+p_row	validation	Next	4	L3 L7|-|Here too
+p_row	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_row	validation	Next	6	T6 U4|whole||A4|B4
+p_row	format	Pivot	1	B7:B8 B10:B11|-|dataBar
+p_row	format	Pivot	2	B6 B9|-|cellIs|100
+p_row	format	Pivot	3	B6:C12|-|colorScale
+p_row	format	Pivot	4	none|-|dataBar
+p_row	format	Pivot	5	none|-|colorScale
+p_row	format	Pivot	6	B6:C6|-|cellIs|100
+p_row	format	Pivot	7	B12|-|colorScale
+p_row	format	Pivot	8	none|-|colorScale
+p_row	format	Pivot	9	B7:B8 B6|-|colorScale
+p_row	format	Pivot	10	A6:A8 D6:D8|-|colorScale
+p_row	format	Pivot	11	A7:A9|-|cellIs|100
+p_row	format	Pivot	12	F6:F10|-|colorScale
+p_row	x14	Pivot	1	B7:B8 B10:B11|-|dataBar
+p_row	x14	Pivot	2	none|-|dataBar
+p_row_gone	result	-	-	saved
+p_row_gone	format	Next	1	P3:P6|-|expression|O3>5
+p_row_gone	format	Next	2	S4 R6|-|expression|Q4>5
+p_row_gone	validation	Next	1	I5|-|Any text
+p_row_gone	validation	Next	2	J6|whole||A6|B6
+p_row_gone	validation	Next	3	K3:K6|-|As you like
+p_row_gone	validation	Next	4	L3 L7|-|Here too
+p_row_gone	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_row_gone	validation	Next	6	T6 U4|whole||A4|B4
+p_row_gone	format	Pivot	1	B5:B6 B8:B9|-|dataBar
+p_row_gone	format	Pivot	2	B4 B7|-|cellIs|100
+p_row_gone	format	Pivot	3	B4:C10|-|colorScale
+p_row_gone	format	Pivot	4	none|-|dataBar
+p_row_gone	format	Pivot	5	none|-|colorScale
+p_row_gone	format	Pivot	6	B4:C4|-|cellIs|100
+p_row_gone	format	Pivot	7	B10|-|colorScale
+p_row_gone	format	Pivot	8	none|-|colorScale
+p_row_gone	format	Pivot	9	B5:B6 B4|-|colorScale
+p_row_gone	format	Pivot	10	A4:A6 D4:D6|-|colorScale
+p_row_gone	format	Pivot	11	A5:A7|-|cellIs|100
+p_row_gone	format	Pivot	12	F4:F8|-|colorScale
+p_row_gone	x14	Pivot	1	B5:B6 B8:B9|-|dataBar
+p_row_gone	x14	Pivot	2	none|-|dataBar
+p_column	result	-	-	saved
+p_column	format	Next	1	P3:P6|-|expression|O3>5
+p_column	format	Next	2	S4 R6|-|expression|Q4>5
+p_column	validation	Next	1	I5|-|Any text
+p_column	validation	Next	2	J6|whole||A6|B6
+p_column	validation	Next	3	K3:K6|-|As you like
+p_column	validation	Next	4	L3 L7|-|Here too
+p_column	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_column	validation	Next	6	T6 U4|whole||A4|B4
+p_column	format	Pivot	1	C6:C7 C9:C10|-|dataBar
+p_column	format	Pivot	2	C5 C8|-|cellIs|100
+p_column	format	Pivot	3	C5:D11|-|colorScale
+p_column	format	Pivot	4	none|-|dataBar
+p_column	format	Pivot	5	none|-|colorScale
+p_column	format	Pivot	6	C5:D5|-|cellIs|100
+p_column	format	Pivot	7	C11|-|colorScale
+p_column	format	Pivot	8	none|-|colorScale
+p_column	format	Pivot	9	C6:C7 C5|-|colorScale
+p_column	format	Pivot	10	B5:B7 E5:E7|-|colorScale
+p_column	format	Pivot	11	B6:B8|-|cellIs|100
+p_column	format	Pivot	12	G5:G9|-|colorScale
+p_column	x14	Pivot	1	C6:C7 C9:C10|-|dataBar
+p_column	x14	Pivot	2	none|-|dataBar
+p_cells	result	-	-	saved
+p_cells	format	Next	1	P3:P6|-|expression|O3>5
+p_cells	format	Next	2	S4 R6|-|expression|Q4>5
+p_cells	validation	Next	1	I5|-|Any text
+p_cells	validation	Next	2	J6|whole||A6|B6
+p_cells	validation	Next	3	K3:K6|-|As you like
+p_cells	validation	Next	4	L3 L7|-|Here too
+p_cells	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_cells	validation	Next	6	T6 U4|whole||A4|B4
+p_cells	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_cells	format	Pivot	2	B5 B8|-|cellIs|100
+p_cells	format	Pivot	3	B5:C11|-|colorScale
+p_cells	format	Pivot	4	none|-|dataBar
+p_cells	format	Pivot	5	none|-|colorScale
+p_cells	format	Pivot	6	B5:C5|-|cellIs|100
+p_cells	format	Pivot	7	B11|-|colorScale
+p_cells	format	Pivot	8	none|-|colorScale
+p_cells	format	Pivot	9	B6:B7 B5|-|colorScale
+p_cells	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+p_cells	format	Pivot	11	A6:A8|-|cellIs|100
+p_cells	format	Pivot	12	F5:F9|-|colorScale
+p_cells	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_cells	x14	Pivot	2	none|-|dataBar
+p_copy	result	-	-	saved
+p_copy	format	Next	1	P3:P6|-|expression|O3>5
+p_copy	format	Next	2	S4 R6|-|expression|Q4>5
+p_copy	validation	Next	1	I5|-|Any text
+p_copy	validation	Next	2	J6|whole||A6|B6
+p_copy	validation	Next	3	K3:K6|-|As you like
+p_copy	validation	Next	4	L3 L7|-|Here too
+p_copy	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_copy	validation	Next	6	T6 U4|whole||A4|B4
+p_copy	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_copy	format	Pivot	2	B5 B8|-|cellIs|100
+p_copy	format	Pivot	3	B5:C11|-|colorScale
+p_copy	format	Pivot	4	none|-|dataBar
+p_copy	format	Pivot	5	none|-|colorScale
+p_copy	format	Pivot	6	B5:C5|-|cellIs|100
+p_copy	format	Pivot	7	B11|-|colorScale
+p_copy	format	Pivot	8	none|-|colorScale
+p_copy	format	Pivot	9	B6:B7 B5|-|colorScale
+p_copy	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+p_copy	format	Pivot	11	A6:A8|-|cellIs|100
+p_copy	format	Pivot	12	F5:F9|-|colorScale
+p_copy	format	Pivot	13	H6:H7|-|colorScale
+p_copy	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_copy	x14	Pivot	2	none|-|dataBar
+p_cut	result	-	-	saved
+p_cut	format	Next	1	P3:P6|-|expression|O3>5
+p_cut	format	Next	2	S4 R6|-|expression|Q4>5
+p_cut	validation	Next	1	I5|-|Any text
+p_cut	validation	Next	2	J6|whole||A6|B6
+p_cut	validation	Next	3	K3:K6|-|As you like
+p_cut	validation	Next	4	L3 L7|-|Here too
+p_cut	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_cut	validation	Next	6	T6 U4|whole||A4|B4
+p_cut	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_cut	format	Pivot	2	B5 B8|-|cellIs|100
+p_cut	format	Pivot	3	B5:C11|-|colorScale
+p_cut	format	Pivot	4	none|-|dataBar
+p_cut	format	Pivot	5	none|-|colorScale
+p_cut	format	Pivot	6	B5:C5|-|cellIs|100
+p_cut	format	Pivot	7	B11|-|colorScale
+p_cut	format	Pivot	8	none|-|colorScale
+p_cut	format	Pivot	9	B6:B7 B5|-|colorScale
+p_cut	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+p_cut	format	Pivot	11	A6:A8|-|cellIs|100
+p_cut	format	Pivot	12	F8:F9 F5 H6:H7|-|colorScale
+p_cut	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_cut	x14	Pivot	2	none|-|dataBar
+p_copy_to	result	-	-	saved
+p_copy_to	format	Next	1	P3:P6|-|expression|O3>5
+p_copy_to	format	Next	2	S4 R6|-|expression|Q4>5
+p_copy_to	format	Next	3	H6:H7|-|colorScale
+p_copy_to	validation	Next	1	I5|-|Any text
+p_copy_to	validation	Next	2	J6|whole||A6|B6
+p_copy_to	validation	Next	3	K3:K6|-|As you like
+p_copy_to	validation	Next	4	L3 L7|-|Here too
+p_copy_to	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_copy_to	validation	Next	6	T6 U4|whole||A4|B4
+p_copy_to	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_copy_to	format	Pivot	2	B5 B8|-|cellIs|100
+p_copy_to	format	Pivot	3	B5:C11|-|colorScale
+p_copy_to	format	Pivot	4	none|-|dataBar
+p_copy_to	format	Pivot	5	none|-|colorScale
+p_copy_to	format	Pivot	6	B5:C5|-|cellIs|100
+p_copy_to	format	Pivot	7	B11|-|colorScale
+p_copy_to	format	Pivot	8	none|-|colorScale
+p_copy_to	format	Pivot	9	B6:B7 B5|-|colorScale
+p_copy_to	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+p_copy_to	format	Pivot	11	A6:A8|-|cellIs|100
+p_copy_to	format	Pivot	12	F5:F9|-|colorScale
+p_copy_to	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_copy_to	x14	Pivot	2	none|-|dataBar
+p_other_gone	result	-	-	saved
+p_other_gone	format	Next	1	P3:P6|-|expression|O3>5
+p_other_gone	format	Next	2	S4 R6|-|expression|Q4>5
+p_other_gone	validation	Next	1	I5|-|Any text
+p_other_gone	validation	Next	2	J6|whole||A6|B6
+p_other_gone	validation	Next	3	K3:K6|-|As you like
+p_other_gone	validation	Next	4	L3 L7|-|Here too
+p_other_gone	validation	Next	5	M3:M6|list||$A$3:$A$6
+p_other_gone	validation	Next	6	T6 U4|whole||A4|B4
+p_other_gone	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_other_gone	format	Pivot	2	B5 B8|-|cellIs|100
+p_other_gone	format	Pivot	3	B5:C11|-|colorScale
+p_other_gone	format	Pivot	4	none|-|dataBar
+p_other_gone	format	Pivot	5	none|-|colorScale
+p_other_gone	format	Pivot	6	B5:C5|-|cellIs|100
+p_other_gone	format	Pivot	7	B11|-|colorScale
+p_other_gone	format	Pivot	8	none|-|colorScale
+p_other_gone	format	Pivot	9	B6:B7 B5|-|colorScale
+p_other_gone	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+p_other_gone	format	Pivot	11	A6:A8|-|cellIs|100
+p_other_gone	format	Pivot	12	F5:F9|-|colorScale
+p_other_gone	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+p_other_gone	x14	Pivot	2	none|-|dataBar
+v_row	result	-	-	saved
+v_row	format	Next	1	P4:P7|-|expression|O4>5
+v_row	format	Next	2	S5 R7|-|expression|Q5>5
+v_row	validation	Next	1	I6|-|Any text
+v_row	validation	Next	2	J7|whole||A7|B7
+v_row	validation	Next	3	K4:K7|-|As you like
+v_row	validation	Next	4	L4 L8|-|Here too
+v_row	validation	Next	5	M4:M7|list||$A$4:$A$7
+v_row	validation	Next	6	T7 U5|whole||A5|B5
+v_row	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row	format	Pivot	2	B5 B8|-|cellIs|100
+v_row	format	Pivot	3	B5:C11|-|colorScale
+v_row	format	Pivot	4	none|-|dataBar
+v_row	format	Pivot	5	none|-|colorScale
+v_row	format	Pivot	6	B5:C5|-|cellIs|100
+v_row	format	Pivot	7	B11|-|colorScale
+v_row	format	Pivot	8	none|-|colorScale
+v_row	format	Pivot	9	B6:B7 B5|-|colorScale
+v_row	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_row	format	Pivot	11	A6:A8|-|cellIs|100
+v_row	format	Pivot	12	F5:F9|-|colorScale
+v_row	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row	x14	Pivot	2	none|-|dataBar
+v_row_inside	result	-	-	saved
+v_row_inside	format	Next	1	P3:P7|-|expression|O3>5
+v_row_inside	format	Next	2	S4:S5 R7|-|expression|Q4>5
+v_row_inside	validation	Next	1	I6|-|Any text
+v_row_inside	validation	Next	2	J7|whole||A7|B7
+v_row_inside	validation	Next	3	K3:K7|-|As you like
+v_row_inside	validation	Next	4	L3 L8|-|Here too
+v_row_inside	validation	Next	5	M3:M7|list||$A$3:$A$7
+v_row_inside	validation	Next	6	T7 U4:U5|whole||A4|B4
+v_row_inside	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row_inside	format	Pivot	2	B5 B8|-|cellIs|100
+v_row_inside	format	Pivot	3	B5:C11|-|colorScale
+v_row_inside	format	Pivot	4	none|-|dataBar
+v_row_inside	format	Pivot	5	none|-|colorScale
+v_row_inside	format	Pivot	6	B5:C5|-|cellIs|100
+v_row_inside	format	Pivot	7	B11|-|colorScale
+v_row_inside	format	Pivot	8	none|-|colorScale
+v_row_inside	format	Pivot	9	B6:B7 B5|-|colorScale
+v_row_inside	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_row_inside	format	Pivot	11	A6:A8|-|cellIs|100
+v_row_inside	format	Pivot	12	F5:F9|-|colorScale
+v_row_inside	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row_inside	x14	Pivot	2	none|-|dataBar
+v_row_gone	result	-	-	saved
+v_row_gone	format	Next	1	P3:P5|-|expression|O3>5
+v_row_gone	format	Next	2	S4 R5|-|expression|Q4>5
+v_row_gone	validation	Next	1	J5|whole||A5|B5
+v_row_gone	validation	Next	2	L3 L6|-|Here too
+v_row_gone	validation	Next	3	T5 U4|whole||A4|B4
+v_row_gone	validation	Next	4	K3:K5|-|As you like
+v_row_gone	validation	Next	5	M3:M5|list||$A$3:$A$5
+v_row_gone	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row_gone	format	Pivot	2	B5 B8|-|cellIs|100
+v_row_gone	format	Pivot	3	B5:C11|-|colorScale
+v_row_gone	format	Pivot	4	none|-|dataBar
+v_row_gone	format	Pivot	5	none|-|colorScale
+v_row_gone	format	Pivot	6	B5:C5|-|cellIs|100
+v_row_gone	format	Pivot	7	B11|-|colorScale
+v_row_gone	format	Pivot	8	none|-|colorScale
+v_row_gone	format	Pivot	9	B6:B7 B5|-|colorScale
+v_row_gone	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_row_gone	format	Pivot	11	A6:A8|-|cellIs|100
+v_row_gone	format	Pivot	12	F5:F9|-|colorScale
+v_row_gone	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_row_gone	x14	Pivot	2	none|-|dataBar
+v_column	result	-	-	saved
+v_column	format	Next	1	Q3:Q6|-|expression|P3>5
+v_column	format	Next	2	T4 S6|-|expression|R4>5
+v_column	validation	Next	1	J5|-|Any text
+v_column	validation	Next	2	K6|whole||A6|B6
+v_column	validation	Next	3	L3:L6|-|As you like
+v_column	validation	Next	4	M3 M7|-|Here too
+v_column	validation	Next	5	N3:N6|list||$A$3:$A$6
+v_column	validation	Next	6	U6 V4|whole||A4|B4
+v_column	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_column	format	Pivot	2	B5 B8|-|cellIs|100
+v_column	format	Pivot	3	B5:C11|-|colorScale
+v_column	format	Pivot	4	none|-|dataBar
+v_column	format	Pivot	5	none|-|colorScale
+v_column	format	Pivot	6	B5:C5|-|cellIs|100
+v_column	format	Pivot	7	B11|-|colorScale
+v_column	format	Pivot	8	none|-|colorScale
+v_column	format	Pivot	9	B6:B7 B5|-|colorScale
+v_column	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_column	format	Pivot	11	A6:A8|-|cellIs|100
+v_column	format	Pivot	12	F5:F9|-|colorScale
+v_column	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_column	x14	Pivot	2	none|-|dataBar
+v_column_gone	result	-	-	saved
+v_column_gone	format	Next	1	O3:O6|-|expression|N3>5
+v_column_gone	format	Next	2	R4 Q6|-|expression|P4>5
+v_column_gone	validation	Next	1	I6|whole||A6|B6
+v_column_gone	validation	Next	2	J3:J6|-|As you like
+v_column_gone	validation	Next	3	K3 K7|-|Here too
+v_column_gone	validation	Next	4	L3:L6|list||$A$3:$A$6
+v_column_gone	validation	Next	5	S6 T4|whole||A4|B4
+v_column_gone	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_column_gone	format	Pivot	2	B5 B8|-|cellIs|100
+v_column_gone	format	Pivot	3	B5:C11|-|colorScale
+v_column_gone	format	Pivot	4	none|-|dataBar
+v_column_gone	format	Pivot	5	none|-|colorScale
+v_column_gone	format	Pivot	6	B5:C5|-|cellIs|100
+v_column_gone	format	Pivot	7	B11|-|colorScale
+v_column_gone	format	Pivot	8	none|-|colorScale
+v_column_gone	format	Pivot	9	B6:B7 B5|-|colorScale
+v_column_gone	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_column_gone	format	Pivot	11	A6:A8|-|cellIs|100
+v_column_gone	format	Pivot	12	F5:F9|-|colorScale
+v_column_gone	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_column_gone	x14	Pivot	2	none|-|dataBar
+v_cells	result	-	-	saved
+v_cells	format	Next	1	P3:P6|-|expression|O3>5
+v_cells	format	Next	2	S4 R6|-|expression|Q4>5
+v_cells	validation	Next	1	I7|-|Any text
+v_cells	validation	Next	2	J6|whole||A6|B6
+v_cells	validation	Next	3	K3:K6|-|As you like
+v_cells	validation	Next	4	L3 L7|-|Here too
+v_cells	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_cells	validation	Next	6	T6 U4|whole||A4|B4
+v_cells	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cells	format	Pivot	2	B5 B8|-|cellIs|100
+v_cells	format	Pivot	3	B5:C11|-|colorScale
+v_cells	format	Pivot	4	none|-|dataBar
+v_cells	format	Pivot	5	none|-|colorScale
+v_cells	format	Pivot	6	B5:C5|-|cellIs|100
+v_cells	format	Pivot	7	B11|-|colorScale
+v_cells	format	Pivot	8	none|-|colorScale
+v_cells	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cells	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cells	format	Pivot	11	A6:A8|-|cellIs|100
+v_cells	format	Pivot	12	F5:F9|-|colorScale
+v_cells	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cells	x14	Pivot	2	none|-|dataBar
+v_copy_message	result	-	-	saved
+v_copy_message	format	Next	1	P3:P6|-|expression|O3>5
+v_copy_message	format	Next	2	S4 R6|-|expression|Q4>5
+v_copy_message	validation	Next	1	I5 I12|-|Any text
+v_copy_message	validation	Next	2	J6|whole||A6|B6
+v_copy_message	validation	Next	3	K3:K6|-|As you like
+v_copy_message	validation	Next	4	L3 L7|-|Here too
+v_copy_message	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_copy_message	validation	Next	6	T6 U4|whole||A4|B4
+v_copy_message	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_message	format	Pivot	2	B5 B8|-|cellIs|100
+v_copy_message	format	Pivot	3	B5:C11|-|colorScale
+v_copy_message	format	Pivot	4	none|-|dataBar
+v_copy_message	format	Pivot	5	none|-|colorScale
+v_copy_message	format	Pivot	6	B5:C5|-|cellIs|100
+v_copy_message	format	Pivot	7	B11|-|colorScale
+v_copy_message	format	Pivot	8	none|-|colorScale
+v_copy_message	format	Pivot	9	B6:B7 B5|-|colorScale
+v_copy_message	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_copy_message	format	Pivot	11	A6:A8|-|cellIs|100
+v_copy_message	format	Pivot	12	F5:F9|-|colorScale
+v_copy_message	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_message	x14	Pivot	2	none|-|dataBar
+v_cut_message	result	-	-	saved
+v_cut_message	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_message	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_message	validation	Next	1	I12|-|Any text
+v_cut_message	validation	Next	2	J6|whole||A6|B6
+v_cut_message	validation	Next	3	K3:K6|-|As you like
+v_cut_message	validation	Next	4	L3 L7|-|Here too
+v_cut_message	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_cut_message	validation	Next	6	T6 U4|whole||A4|B4
+v_cut_message	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_message	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_message	format	Pivot	3	B5:C11|-|colorScale
+v_cut_message	format	Pivot	4	none|-|dataBar
+v_cut_message	format	Pivot	5	none|-|colorScale
+v_cut_message	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_message	format	Pivot	7	B11|-|colorScale
+v_cut_message	format	Pivot	8	none|-|colorScale
+v_cut_message	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_message	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_message	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_message	format	Pivot	12	F5:F9|-|colorScale
+v_cut_message	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_message	x14	Pivot	2	none|-|dataBar
+v_copy_formula	result	-	-	saved
+v_copy_formula	format	Next	1	P3:P6|-|expression|O3>5
+v_copy_formula	format	Next	2	S4 R6|-|expression|Q4>5
+v_copy_formula	validation	Next	1	I5|-|Any text
+v_copy_formula	validation	Next	2	J6 J12|whole||A6|B6
+v_copy_formula	validation	Next	3	K3:K6|-|As you like
+v_copy_formula	validation	Next	4	L3 L7|-|Here too
+v_copy_formula	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_copy_formula	validation	Next	6	T6 U4|whole||A4|B4
+v_copy_formula	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_formula	format	Pivot	2	B5 B8|-|cellIs|100
+v_copy_formula	format	Pivot	3	B5:C11|-|colorScale
+v_copy_formula	format	Pivot	4	none|-|dataBar
+v_copy_formula	format	Pivot	5	none|-|colorScale
+v_copy_formula	format	Pivot	6	B5:C5|-|cellIs|100
+v_copy_formula	format	Pivot	7	B11|-|colorScale
+v_copy_formula	format	Pivot	8	none|-|colorScale
+v_copy_formula	format	Pivot	9	B6:B7 B5|-|colorScale
+v_copy_formula	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_copy_formula	format	Pivot	11	A6:A8|-|cellIs|100
+v_copy_formula	format	Pivot	12	F5:F9|-|colorScale
+v_copy_formula	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_formula	x14	Pivot	2	none|-|dataBar
+v_cut_formula	result	-	-	saved
+v_cut_formula	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_formula	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_formula	validation	Next	1	I5|-|Any text
+v_cut_formula	validation	Next	2	J12|whole||A6|B6
+v_cut_formula	validation	Next	3	K3:K6|-|As you like
+v_cut_formula	validation	Next	4	L3 L7|-|Here too
+v_cut_formula	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_cut_formula	validation	Next	6	T6 U4|whole||A4|B4
+v_cut_formula	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_formula	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_formula	format	Pivot	3	B5:C11|-|colorScale
+v_cut_formula	format	Pivot	4	none|-|dataBar
+v_cut_formula	format	Pivot	5	none|-|colorScale
+v_cut_formula	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_formula	format	Pivot	7	B11|-|colorScale
+v_cut_formula	format	Pivot	8	none|-|colorScale
+v_cut_formula	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_formula	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_formula	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_formula	format	Pivot	12	F5:F9|-|colorScale
+v_cut_formula	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_formula	x14	Pivot	2	none|-|dataBar
+v_cut_part	result	-	-	saved
+v_cut_part	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_part	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_part	validation	Next	1	I5|-|Any text
+v_cut_part	validation	Next	2	J6|whole||A6|B6
+v_cut_part	validation	Next	3	L3 L7|-|Here too
+v_cut_part	validation	Next	4	M3:M6|list||$A$3:$A$6
+v_cut_part	validation	Next	5	T6 U4|whole||A4|B4
+v_cut_part	validation	Next	6	K3 K5:K6 N4|-|As you like
+v_cut_part	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_part	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_part	format	Pivot	3	B5:C11|-|colorScale
+v_cut_part	format	Pivot	4	none|-|dataBar
+v_cut_part	format	Pivot	5	none|-|colorScale
+v_cut_part	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_part	format	Pivot	7	B11|-|colorScale
+v_cut_part	format	Pivot	8	none|-|colorScale
+v_cut_part	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_part	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_part	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_part	format	Pivot	12	F5:F9|-|colorScale
+v_cut_part	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_part	x14	Pivot	2	none|-|dataBar
+v_over	result	-	-	saved
+v_over	format	Next	1	P3:P6|-|expression|O3>5
+v_over	format	Next	2	S4 R6|-|expression|Q4>5
+v_over	validation	Next	1	I5|-|Any text
+v_over	validation	Next	2	J6 K4|whole||A4|B4
+v_over	validation	Next	3	K3 K5:K6|-|As you like
+v_over	validation	Next	4	L3 L7|-|Here too
+v_over	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_over	validation	Next	6	T6 U4|whole||A4|B4
+v_over	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_over	format	Pivot	2	B5 B8|-|cellIs|100
+v_over	format	Pivot	3	B5:C11|-|colorScale
+v_over	format	Pivot	4	none|-|dataBar
+v_over	format	Pivot	5	none|-|colorScale
+v_over	format	Pivot	6	B5:C5|-|cellIs|100
+v_over	format	Pivot	7	B11|-|colorScale
+v_over	format	Pivot	8	none|-|colorScale
+v_over	format	Pivot	9	B6:B7 B5|-|colorScale
+v_over	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_over	format	Pivot	11	A6:A8|-|cellIs|100
+v_over	format	Pivot	12	F5:F9|-|colorScale
+v_over	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_over	x14	Pivot	2	none|-|dataBar
+r_cut_rule	result	-	-	saved
+r_cut_rule	format	Next	1	P5:P6 P3|-|expression|O3>5
+r_cut_rule	format	Next	2	S4 R6|-|expression|Q4>5
+r_cut_rule	format	Next	3	P12|-|expression|O4>5
+r_cut_rule	validation	Next	1	I5|-|Any text
+r_cut_rule	validation	Next	2	J6|whole||A6|B6
+r_cut_rule	validation	Next	3	K3:K6|-|As you like
+r_cut_rule	validation	Next	4	L3 L7|-|Here too
+r_cut_rule	validation	Next	5	M3:M6|list||$A$3:$A$6
+r_cut_rule	validation	Next	6	T6 U4|whole||A4|B4
+r_cut_rule	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_rule	format	Pivot	2	B5 B8|-|cellIs|100
+r_cut_rule	format	Pivot	3	B5:C11|-|colorScale
+r_cut_rule	format	Pivot	4	none|-|dataBar
+r_cut_rule	format	Pivot	5	none|-|colorScale
+r_cut_rule	format	Pivot	6	B5:C5|-|cellIs|100
+r_cut_rule	format	Pivot	7	B11|-|colorScale
+r_cut_rule	format	Pivot	8	none|-|colorScale
+r_cut_rule	format	Pivot	9	B6:B7 B5|-|colorScale
+r_cut_rule	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_cut_rule	format	Pivot	11	A6:A8|-|cellIs|100
+r_cut_rule	format	Pivot	12	F5:F9|-|colorScale
+r_cut_rule	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_rule	x14	Pivot	2	none|-|dataBar
+r_cut_read	result	-	-	saved
+r_cut_read	format	Next	1	P3:P6|-|expression|O3>5
+r_cut_read	format	Next	2	S4 R6|-|expression|Q4>5
+r_cut_read	validation	Next	1	I5|-|Any text
+r_cut_read	validation	Next	2	J6|whole||A6|B6
+r_cut_read	validation	Next	3	K3:K6|-|As you like
+r_cut_read	validation	Next	4	L3 L7|-|Here too
+r_cut_read	validation	Next	5	M3:M6|list||$A$3:$A$6
+r_cut_read	validation	Next	6	T6 U4|whole||A4|B4
+r_cut_read	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_read	format	Pivot	2	B5 B8|-|cellIs|100
+r_cut_read	format	Pivot	3	B5:C11|-|colorScale
+r_cut_read	format	Pivot	4	none|-|dataBar
+r_cut_read	format	Pivot	5	none|-|colorScale
+r_cut_read	format	Pivot	6	B5:C5|-|cellIs|100
+r_cut_read	format	Pivot	7	B11|-|colorScale
+r_cut_read	format	Pivot	8	none|-|colorScale
+r_cut_read	format	Pivot	9	B6:B7 B5|-|colorScale
+r_cut_read	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_cut_read	format	Pivot	11	A6:A8|-|cellIs|100
+r_cut_read	format	Pivot	12	F5:F9|-|colorScale
+r_cut_read	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_read	x14	Pivot	2	none|-|dataBar
+r_cut_both	result	-	-	saved
+r_cut_both	format	Next	1	P12:P15|-|expression|O12>5
+r_cut_both	format	Next	2	S4 R6|-|expression|Q4>5
+r_cut_both	validation	Next	1	I5|-|Any text
+r_cut_both	validation	Next	2	J6|whole||A6|B6
+r_cut_both	validation	Next	3	K3:K6|-|As you like
+r_cut_both	validation	Next	4	L3 L7|-|Here too
+r_cut_both	validation	Next	5	M3:M6|list||$A$3:$A$6
+r_cut_both	validation	Next	6	T6 U4|whole||A4|B4
+r_cut_both	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_both	format	Pivot	2	B5 B8|-|cellIs|100
+r_cut_both	format	Pivot	3	B5:C11|-|colorScale
+r_cut_both	format	Pivot	4	none|-|dataBar
+r_cut_both	format	Pivot	5	none|-|colorScale
+r_cut_both	format	Pivot	6	B5:C5|-|cellIs|100
+r_cut_both	format	Pivot	7	B11|-|colorScale
+r_cut_both	format	Pivot	8	none|-|colorScale
+r_cut_both	format	Pivot	9	B6:B7 B5|-|colorScale
+r_cut_both	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_cut_both	format	Pivot	11	A6:A8|-|cellIs|100
+r_cut_both	format	Pivot	12	F5:F9|-|colorScale
+r_cut_both	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_both	x14	Pivot	2	none|-|dataBar
+r_copy_rule	result	-	-	saved
+r_copy_rule	format	Next	1	P3:P6|-|expression|O3>5
+r_copy_rule	format	Next	2	S4 R6|-|expression|Q4>5
+r_copy_rule	format	Next	3	W4|-|expression|V4>5
+r_copy_rule	validation	Next	1	I5|-|Any text
+r_copy_rule	validation	Next	2	J6|whole||A6|B6
+r_copy_rule	validation	Next	3	K3:K6|-|As you like
+r_copy_rule	validation	Next	4	L3 L7|-|Here too
+r_copy_rule	validation	Next	5	M3:M6|list||$A$3:$A$6
+r_copy_rule	validation	Next	6	T6 U4|whole||A4|B4
+r_copy_rule	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_copy_rule	format	Pivot	2	B5 B8|-|cellIs|100
+r_copy_rule	format	Pivot	3	B5:C11|-|colorScale
+r_copy_rule	format	Pivot	4	none|-|dataBar
+r_copy_rule	format	Pivot	5	none|-|colorScale
+r_copy_rule	format	Pivot	6	B5:C5|-|cellIs|100
+r_copy_rule	format	Pivot	7	B11|-|colorScale
+r_copy_rule	format	Pivot	8	none|-|colorScale
+r_copy_rule	format	Pivot	9	B6:B7 B5|-|colorScale
+r_copy_rule	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_copy_rule	format	Pivot	11	A6:A8|-|cellIs|100
+r_copy_rule	format	Pivot	12	F5:F9|-|colorScale
+r_copy_rule	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_copy_rule	x14	Pivot	2	none|-|dataBar
+r_cut_area	result	-	-	saved
+r_cut_area	format	Next	1	P3:P6|-|expression|O3>5
+r_cut_area	format	Next	2	S4|-|expression|R4>5
+r_cut_area	format	Next	3	R12|-|expression|Q6>5
+r_cut_area	validation	Next	1	I5|-|Any text
+r_cut_area	validation	Next	2	J6|whole||A6|B6
+r_cut_area	validation	Next	3	K3:K6|-|As you like
+r_cut_area	validation	Next	4	L3 L7|-|Here too
+r_cut_area	validation	Next	5	M3:M6|list||$A$3:$A$6
+r_cut_area	validation	Next	6	T6 U4|whole||A4|B4
+r_cut_area	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_area	format	Pivot	2	B5 B8|-|cellIs|100
+r_cut_area	format	Pivot	3	B5:C11|-|colorScale
+r_cut_area	format	Pivot	4	none|-|dataBar
+r_cut_area	format	Pivot	5	none|-|colorScale
+r_cut_area	format	Pivot	6	B5:C5|-|cellIs|100
+r_cut_area	format	Pivot	7	B11|-|colorScale
+r_cut_area	format	Pivot	8	none|-|colorScale
+r_cut_area	format	Pivot	9	B6:B7 B5|-|colorScale
+r_cut_area	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_cut_area	format	Pivot	11	A6:A8|-|cellIs|100
+r_cut_area	format	Pivot	12	F5:F9|-|colorScale
+r_cut_area	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_cut_area	x14	Pivot	2	none|-|dataBar
+v_cut_area	result	-	-	saved
+v_cut_area	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_area	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_area	validation	Next	1	I5|-|Any text
+v_cut_area	validation	Next	2	J6|whole||A6|B6
+v_cut_area	validation	Next	3	K3:K6|-|As you like
+v_cut_area	validation	Next	4	L3 L7|-|Here too
+v_cut_area	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_cut_area	validation	Next	6	U4|whole||B4|C4
+v_cut_area	validation	Next	7	T12|whole||A6|B6
+v_cut_area	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_area	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_area	format	Pivot	3	B5:C11|-|colorScale
+v_cut_area	format	Pivot	4	none|-|dataBar
+v_cut_area	format	Pivot	5	none|-|colorScale
+v_cut_area	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_area	format	Pivot	7	B11|-|colorScale
+v_cut_area	format	Pivot	8	none|-|colorScale
+v_cut_area	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_area	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_area	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_area	format	Pivot	12	F5:F9|-|colorScale
+v_cut_area	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_area	x14	Pivot	2	none|-|dataBar
+v_cut_read	result	-	-	saved
+v_cut_read	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_read	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_read	validation	Next	1	I5|-|Any text
+v_cut_read	validation	Next	2	K3:K6|-|As you like
+v_cut_read	validation	Next	3	L3 L7|-|Here too
+v_cut_read	validation	Next	4	U4|whole||B4|C4
+v_cut_read	validation	Next	5	J6|whole||A30|B6
+v_cut_read	validation	Next	6	M3:M6|list||$A$3:$A$30
+v_cut_read	validation	Next	7	T6|whole||A30|B6
+v_cut_read	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_read	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_read	format	Pivot	3	B5:C11|-|colorScale
+v_cut_read	format	Pivot	4	none|-|dataBar
+v_cut_read	format	Pivot	5	none|-|colorScale
+v_cut_read	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_read	format	Pivot	7	B11|-|colorScale
+v_cut_read	format	Pivot	8	none|-|colorScale
+v_cut_read	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_read	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_read	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_read	format	Pivot	12	F5:F9|-|colorScale
+v_cut_read	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_read	x14	Pivot	2	none|-|dataBar
+v_cut_both	result	-	-	saved
+v_cut_both	format	Next	1	P3:P6|-|expression|O3>5
+v_cut_both	format	Next	2	S4 R6|-|expression|Q4>5
+v_cut_both	validation	Next	1	I5|-|Any text
+v_cut_both	validation	Next	2	J30|whole||A30|B30
+v_cut_both	validation	Next	3	K3:K6|-|As you like
+v_cut_both	validation	Next	4	L3 L7|-|Here too
+v_cut_both	validation	Next	5	U4|whole||B4|C4
+v_cut_both	validation	Next	6	M3:M6|list||$A$3:$A$30
+v_cut_both	validation	Next	7	T6|whole||A30|B30
+v_cut_both	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_both	format	Pivot	2	B5 B8|-|cellIs|100
+v_cut_both	format	Pivot	3	B5:C11|-|colorScale
+v_cut_both	format	Pivot	4	none|-|dataBar
+v_cut_both	format	Pivot	5	none|-|colorScale
+v_cut_both	format	Pivot	6	B5:C5|-|cellIs|100
+v_cut_both	format	Pivot	7	B11|-|colorScale
+v_cut_both	format	Pivot	8	none|-|colorScale
+v_cut_both	format	Pivot	9	B6:B7 B5|-|colorScale
+v_cut_both	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_cut_both	format	Pivot	11	A6:A8|-|cellIs|100
+v_cut_both	format	Pivot	12	F5:F9|-|colorScale
+v_cut_both	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_cut_both	x14	Pivot	2	none|-|dataBar
+r_row_area	result	-	-	saved
+r_row_area	format	Next	1	P3:P5|-|expression|O3>5
+r_row_area	format	Next	2	R5|-|expression|Q5>5
+r_row_area	validation	Next	1	I4|-|Any text
+r_row_area	validation	Next	2	J5|whole||A5|B5
+r_row_area	validation	Next	3	L3 L6|-|Here too
+r_row_area	validation	Next	4	T5|whole||A5|B5
+r_row_area	validation	Next	5	K3:K5|-|As you like
+r_row_area	validation	Next	6	M3:M5|list||$A$3:$A$5
+r_row_area	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_row_area	format	Pivot	2	B5 B8|-|cellIs|100
+r_row_area	format	Pivot	3	B5:C11|-|colorScale
+r_row_area	format	Pivot	4	none|-|dataBar
+r_row_area	format	Pivot	5	none|-|colorScale
+r_row_area	format	Pivot	6	B5:C5|-|cellIs|100
+r_row_area	format	Pivot	7	B11|-|colorScale
+r_row_area	format	Pivot	8	none|-|colorScale
+r_row_area	format	Pivot	9	B6:B7 B5|-|colorScale
+r_row_area	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+r_row_area	format	Pivot	11	A6:A8|-|cellIs|100
+r_row_area	format	Pivot	12	F5:F9|-|colorScale
+r_row_area	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+r_row_area	x14	Pivot	2	none|-|dataBar
+v_copy_to	result	-	-	saved
+v_copy_to	format	Next	1	P3:P6|-|expression|O3>5
+v_copy_to	format	Next	2	S4 R6|-|expression|Q4>5
+v_copy_to	validation	Next	1	I5|-|Any text
+v_copy_to	validation	Next	2	J6|whole||A6|B6
+v_copy_to	validation	Next	3	K3:K6|-|As you like
+v_copy_to	validation	Next	4	L3 L7|-|Here too
+v_copy_to	validation	Next	5	M3:M6|list||$A$3:$A$6
+v_copy_to	validation	Next	6	T6 U4|whole||A4|B4
+v_copy_to	validation	Next2	1	K5:K6|-|As you like
+v_copy_to	validation	Next2	2	J6|whole||A6|B6
+v_copy_to	validation	Next2	3	I5|-|Any text
+v_copy_to	format	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_to	format	Pivot	2	B5 B8|-|cellIs|100
+v_copy_to	format	Pivot	3	B5:C11|-|colorScale
+v_copy_to	format	Pivot	4	none|-|dataBar
+v_copy_to	format	Pivot	5	none|-|colorScale
+v_copy_to	format	Pivot	6	B5:C5|-|cellIs|100
+v_copy_to	format	Pivot	7	B11|-|colorScale
+v_copy_to	format	Pivot	8	none|-|colorScale
+v_copy_to	format	Pivot	9	B6:B7 B5|-|colorScale
+v_copy_to	format	Pivot	10	A5:A7 D5:D7|-|colorScale
+v_copy_to	format	Pivot	11	A6:A8|-|cellIs|100
+v_copy_to	format	Pivot	12	F5:F9|-|colorScale
+v_copy_to	x14	Pivot	1	B6:B7 B9:B10|-|dataBar
+v_copy_to	x14	Pivot	2	none|-|dataBar

@@ -852,10 +852,12 @@ def _sqref(value: str, edit: Edit, sheet: str, moves: bool) -> str:
 
 
 def _top_left(sqref: str) -> tuple[int, int]:
-    """The cell a rule's relative references are measured from: its first range's top-left."""
-    first = sqref.split()[0].split(":")
-    ends = [_pos(c) for c in first]
-    return min(e[0] for e in ends), min(e[1] for e in ends)
+    """The cell a rule's formulas are measured from: the top left of all its ranges together.
+
+    In whatever order they stand (capture ``structure_rules``).
+    """
+    corners = [_pos(x) for area in sqref.split() for x in area.split(":")]
+    return min(r for r, _ in corners), min(c for _, c in corners)
 
 
 def _rule_formulas(body: str, old: str, new: str, edit: Edit, sheet: str) -> str:
@@ -924,8 +926,14 @@ def _regroup(
     sheet: str,
     moves: bool,
     place: Callable[[int, int], tuple[int, int] | None] | None = None,
+    follows: bool = False,
 ) -> list[tuple[str, list[str]]] | None:
     """A rule's cells after the edit, grouped by what their formulas read, as Excel splits a rule.
+
+    ``place``: where a copy or a move puts each cell. A moved cell's formulas go on reading what
+    they read, as a moved formula does. Of a cell that stays, a validation's (``follows``) follow
+    the cells they read when those move, and a conditional format's do so only where the reference
+    is absolute (capture ``structure_rules``).
 
     Each group: its ranges, and its formulas measured from its top-left. ``None`` past the cap.
     """
@@ -933,18 +941,22 @@ def _regroup(
     if len(cells) > _REGROUP_CAP:
         return None
     r0, c0 = _top_left(old)
-    placed: dict[tuple[int, int], tuple[str, ...]] = {}
+    groups: dict[tuple[str, ...], tuple[tuple[int, int], list[str]]] = {}
+    placed: dict[tuple[int, int], tuple[str, ...]] = {}  # each cell's key in ``groups``
     for r, c in cells:
         new = place(r, c) if place is not None else _cell_after(edit, r, c) if moves else (r, c)
         if new is None:
             continue
         own = [translate(f, r0 - 1, c0 - 1, r - 1, c - 1) for f in formulas]
         if place is not None:  # a copy or move: relative parts follow the cell (captured)
-            own = [translate(f, r - 1, c - 1, new[0] - 1, new[1] - 1) for f in own]
-            moved = [move(f, edit, host=sheet, legacy=False, absolute_only=True) for f in own]
+            carried = edit.kind == "move" and _same(edit.sheet, edit.to_sheet) and new != (r, c)
+            if not carried:
+                own = [translate(f, r - 1, c - 1, new[0] - 1, new[1] - 1) for f in own]
+            fixed = not (carried or follows)
+            moved = [move(f, edit, host=sheet, legacy=False, absolute_only=fixed) for f in own]
         else:
             moved = [move(f, edit, host=sheet, legacy=False) for f in own]
-        placed[new] = tuple(translate(f, new[0] - 1, new[1] - 1, 0, 0) for f in moved)
+        placed[new] = _same_reading(groups, new, moved)
     if moves and edit.count > 0 and edit.kind in ("rows", "columns"):
         rows = edit.kind == "rows"
         # inserted lines inside a range or just past its end take the rule (captured), each
@@ -965,16 +977,45 @@ def _regroup(
                     grown = (edit.at + n, k) if rows else (k, edit.at + n)
                     if before in placed:
                         placed[grown] = placed[before]
-    groups: dict[tuple[str, ...], set[tuple[int, int]]] = {}
+    found: dict[tuple[str, ...], set[tuple[int, int]]] = {}
     for pos, key in placed.items():
-        groups.setdefault(key, set()).add(pos)
+        found.setdefault(key, set()).add(pos)
     out = []
-    for key, members in groups.items():
+    for key, members in found.items():
         top = min(r for r, _ in members), min(c for _, c in members)
+        (r, c), texts = groups[key]
         out.append(
-            (_rectangles(members), [translate(f, 0, 0, top[0] - 1, top[1] - 1) for f in key])
+            (
+                _rectangles(members),
+                [translate(f, r - 1, c - 1, top[0] - 1, top[1] - 1) for f in texts],
+            )
         )
     return out
+
+
+_MIDDLE = (524_288, 8_192)  # a cell with as much of the grid above and left of it as not
+
+
+def _same_reading(
+    groups: dict[tuple[str, ...], tuple[tuple[int, int], list[str]]],
+    cell: tuple[int, int],
+    formulas: list[str],
+) -> tuple[str, ...]:
+    """The key in ``groups`` of the cells whose formulas read alike, ``cell`` the first or not.
+
+    The key is the formulas as the grid's middle cell would hold them, where a reference left of
+    the cell or above it is still on the grid, as it is not from ``A1``. A reference half the grid
+    away falls off it there too: such formulas are compared with each group's own.
+    """
+    r, c = cell
+    key = tuple(translate(f, r - 1, c - 1, *_MIDDLE) for f in formulas)
+    if any(k.count("#REF!") > f.count("#REF!") for k, f in zip(key, formulas, strict=True)):
+        for other, ((r0, c0), texts) in groups.items():
+            if [translate(f, r0 - 1, c0 - 1, r - 1, c - 1) for f in texts] == formulas:
+                return other
+        key = (*formulas, f"{r},{c}")
+    groups.setdefault(key, (cell, formulas))
+    return key
 
 
 def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
@@ -1008,22 +1049,20 @@ def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
         return "".join(out)
 
     def plain(m: re.Match[str]) -> str:
-        old = _attr(m.group(2), "sqref") or ""
-        return rewritten(m.group(0), old, 'sqref="{}"')
+        old = _attr(m.group(2), "sqref")
+        return rewritten(m.group(0), old, 'sqref="{}"') if old else m.group(0)
 
-    xml = re.sub(
-        r"<(conditionalFormatting|dataValidation)\b([^>]*)>(.*?)</\1>", plain, xml, flags=re.S
-    )
+    xml = re.sub(_RULE, plain, xml, flags=re.S)
 
     def x14(m: re.Match[str]) -> str:
-        return rewritten(m.group(0), m.group(2), "<xm:sqref>{}</xm:sqref>")
+        cells = re.search(r"<xm:sqref>([^<]+)</xm:sqref>", m.group(0))
+        if cells is None:
+            return m.group(0)
+        return rewritten(m.group(0), cells.group(1), "<xm:sqref>{}</xm:sqref>")
 
+    # each element by itself: one may have no cells (``_RULE``)
     xml = re.sub(
-        r"<x14:(conditionalFormatting|dataValidation)\b[^>]*>.*?<xm:sqref>([^<]*)</xm:sqref>"
-        r".*?</x14:\1>",
-        x14,
-        xml,
-        flags=re.S,
+        r"<x14:(conditionalFormatting|dataValidation)\b[^>]*>.*?</x14:\1>", x14, xml, flags=re.S
     )
     xml = re.sub(r'<dataValidations count="\d+"\s*>\s*</dataValidations>', "", xml)
     return xml
@@ -2614,7 +2653,10 @@ def _paste_links(xml: str, edit: Edit, sheet: str, source: str | None) -> str:
     return _insert_before(xml, block, _AFTER_MERGES[3:])
 
 
-_RULE = r"<(conditionalFormatting|dataValidation)\b([^>]*)>(.*?)</\1>"
+_RULE = r"<(conditionalFormatting|dataValidation)\b([^>]*?)(?:/>|>(.*?)</\1>)"
+"""A conditional format or a validation: its attributes, its content. One may lack either: Excel
+writes a pivot table's format whose items are gone without cells, and a validation that only shows
+a message as an element without content (capture ``structure_rules``)."""
 
 
 def _paste_formats(xml: str, edit: Edit, sheet: str, source: str | None, before: str) -> str:
@@ -2656,9 +2698,12 @@ def _paste_formats(xml: str, edit: Edit, sheet: str, source: str | None, before:
 
     def rule(m: re.Match[str]) -> str:
         kind, attrs, whole = m.group(1), m.group(2), m.group(0)
-        old = _attr(attrs, "sqref") or ""
+        old = _attr(attrs, "sqref")
+        if not old:
+            return whole
         formulas = [_unescape(x.group(3)) for x in re.finditer(_FORMULA, whole, re.S)]
-        groups = _regroup(old, formulas, edit, sheet, True, place=placer(kind))
+        groups = _regroup(old, formulas, edit, sheet, True, place=placer(kind),
+                          follows=kind == "dataValidation")  # fmt: skip
         if groups is None:
             return whole
         if len(groups) == 1 and groups[0][0]:
@@ -2810,16 +2855,18 @@ def _shift_by(d: tuple[int, int]) -> Callable[[int, int], tuple[int, int] | None
 
 def _extend_validation(xml: str, old: str, ranges: str) -> str:
     """The validation over ``old`` (as the block had it) given ``ranges`` too (captured)."""
-
-    def grow(m: re.Match[str]) -> str:
+    cells = set(_cells_of(old))
+    for m in re.finditer(_RULE, xml, re.S):
         sq = _attr(m.group(2), "sqref") or ""
-        if set(_cells_of(old)) & set(_cells_of(sq)) or sq == old:
-            return m.group(0).replace(f'sqref="{sq}"', f'sqref="{sq} {ranges}"', 1)
-        return m.group(0)
-
-    grown = re.sub(r"<(dataValidation)\b([^>]*)>(.*?)</\1>", grow, xml, count=1, flags=re.S)
-    if grown != xml:
-        return grown
+        if m.group(1) == "dataValidation" and (sq == old or cells & set(_cells_of(sq))):
+            (r0, c0), (r1, c1) = _top_left(sq), _top_left(f"{sq} {ranges}")
+            formulas = [
+                translate(_unescape(x.group(3)), r0 - 1, c0 - 1, r1 - 1, c1 - 1)
+                for x in re.finditer(_FORMULA, m.group(0), re.S)
+            ]
+            grown = m.group(0).replace(f'sqref="{sq}"', f'sqref="{sq} {ranges}"', 1)
+            grown = _put_formulas(grown, formulas)
+            return xml[: m.start()] + grown + xml[m.end() :]
     return xml
 
 
