@@ -141,7 +141,9 @@ setting, rather than give a figure that may be wrong:
 - a new table with a field grouped by hand, groups by hand over ranges or periods, and some filters on
   fields grouped by hand;
 - sorting names of two of Excel's lists in one field (`Mon` beside `Jan`);
-- calculated items on a field grouped by ranges or periods, and a few rarer shapes of their formulas.
+- calculated items on a field grouped by ranges or periods, and a few rarer shapes of their formulas;
+- a table of more than 10,000,000 values (its rows times its columns times its data fields), which a
+  field of thousands of items on the columns soon makes; with that field on the rows it is computed.
 
 It also refuses what Excel refuses, such as a filter on a page field, or an average beside a
 calculated item. Distinct Count and pivot tables on the data model, on an external source or on

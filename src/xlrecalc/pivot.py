@@ -991,7 +991,8 @@ def compute(
             field with subtotals beside two data fields or more; a build with a field grouped by
             hand, or a field grouped by hand over one grouped by ranges or periods; a filter in a
             shape no capture settles (module docstring, "Filters refused"); a calculated item's
-            formula Excel does not open; names of two custom lists sorted.
+            formula Excel does not open; names of two custom lists sorted; a table of more than
+            10,000,000 values, its lines of rows times its lines of columns times its data fields.
         ValueError: A field the source lacks, columns of different lengths, an unknown ``order``,
             ``show_as``, subtotal function or ``values_axis``, a ``values_position`` past its axis's
             fields, a build given ``items`` or ``shared_items``, a value shown relative to no field
@@ -1426,8 +1427,13 @@ def compute(
         axis = rows if name in rows else columns
         if any(filtered in axis for filtered, _ in by_values):
             return False  # a value filter on its axis leaves no such line
+        return k in having(name)
+
+    @functools.cache
+    def having(name: str) -> set[int]:
+        """The items of a field that a record its own filters keep has."""
         own, at = flags.get(name), positions[name]
-        return any(at[i] == k and (own is None or own[r]) for i, r in enumerate(real))
+        return {at[i] for i, r in enumerate(real) if own is None or own[r]}
 
     row_axis = _axis(
         rows, settings, positions, new_items, laid["rows"], rows=True,
@@ -1480,6 +1486,18 @@ def compute(
 
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
+    # The records of each pair of lines that has some: what follows goes by these, not by every
+    # row against every column, most of which are empty in a wide table.
+    _bounded(row_axis, col_axis, len(data))
+    columns_of: dict[int, list[int]] = {}
+    for c, line_records in enumerate(col_axis.records):
+        for i in line_records:
+            columns_of.setdefault(i, []).append(c)
+    held_by: dict[tuple[int, int], list[int]] = {}
+    for r, line_records in enumerate(row_axis.records):
+        for i in line_records:
+            for c in columns_of.get(i, ()):
+                held_by.setdefault((r, c), []).append(i)
     plain = all(d.function == "sum" for d in data) and not any(
         _by_functions(settings, n) for n in (*rows, *columns)
     )
@@ -1495,24 +1513,23 @@ def compute(
 
         ``cell`` gives a Sum's cells; ``None`` for the sum an average divides.
         """
-        rows_under, columns_under = row_axis.leaves(r), col_axis.leaves(c)
         if row_axis.leaf(r) or col_axis.leaf(c):
             if cell is not None and plain:
-                return _add([cell(x, y) for x in rows_under for y in columns_under], quirks)
+                if row_axis.leaf(r):
+                    return _add([cell(r, y) for y, _ in col_axis.split(c, subset)], quirks)
+                return _add([cell(x, c) for x, _ in row_axis.split(r, subset)], quirks)
             place = (col_axis.cells_of(c) if row_axis.leaf(r) else row_axis.cells_of(r)).get
             ordered = sorted(subset, key=lambda i: place(i, 0))
             return _cell(column, ordered, "sum", date1904, quirks)
+        under = row_axis.split(r, subset)
         if cell is not None:
-            return _add([cell(x, c) for x in rows_under], quirks)
-        here = col_axis.sets[c]
-        parts = [[i for i in row_axis.records[x] if i in here] for x in rows_under]
-        return _add([added(x, c, part, column, None) for x, part in
-                     zip(rows_under, parts, strict=True) if part], quirks)  # fmt: skip
+            return _add([cell(x, c) for x, _ in under], quirks)
+        return _add([added(x, c, part, column, None) for x, part in under], quirks)
 
     @functools.cache
     def summed(name: str, r: int, c: int) -> Value:
         """A field's Sum at a line pair, as a Sum data field's, for a calculated field."""
-        subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+        subset = held_by.get((r, c))
         if not subset:
             return None
         if (row_axis.leaf(r) and col_axis.leaf(c)) or _first_error(source[name], subset):
@@ -1525,9 +1542,8 @@ def compute(
             place = (col_axis.cells_of(c) if row_axis.leaf(r) else row_axis.cells_of(r)).get
             ordered = sorted(subset, key=lambda i: place(i, 0))
             return _by_function(column, ordered, "product", date1904, quirks)
-        here, product, some = col_axis.sets[c], 1.0, False
-        for x in row_axis.leaves(r):
-            part = [i for i in row_axis.records[x] if i in here]
+        product, some = 1.0, False
+        for x, part in row_axis.split(r, subset):
             if any(_number(column[i], date1904) is not None for i in part):
                 value = multiplied(x, c, part, column)
                 if not isinstance(value, float):
@@ -1577,7 +1593,7 @@ def compute(
             if row_axis.empty[r] or col_axis.empty[c]:
                 result: Value = None
             else:
-                subset = [i for i in row_axis.records[r] if i in col_axis.sets[c]]
+                subset = held_by.get((r, c), [])
                 if cutting and not row_axis.leaf(r) and not col_axis.leaf(c):
                     subset = solid(name, subset)
                 by = row_axis.lines[r].function or col_axis.lines[c].function
@@ -1641,9 +1657,10 @@ def compute(
             cache[(r, c)] = result
             return result
 
-        raw = {(r, c): value(r, c) for r in range(len(row_axis.lines))
-               for c in range(len(col_axis.lines))}  # fmt: skip
-        if spec.show_as != "no_calculation":
+        raw = {pair: value(*pair) for pair in held_by}
+        if spec.show_as != "no_calculation":  # an empty cell may be shown as a value
+            raw = {(r, c): raw.get((r, c)) for r in range(len(row_axis.lines))
+                   for c in range(len(col_axis.lines))}  # fmt: skip
             raw = _shown(spec, raw, row_axis, col_axis, rows, columns, unverified, d)
         for (r, c), v in raw.items():
             out[(r, c, d)] = v
@@ -1655,7 +1672,7 @@ def compute(
         tuple(row_axis.lines[k] for k in row_at),
         tuple(col_axis.lines[k] for k in col_at),
         {
-            (r, c, d): out[(rk, ck, d)]
+            (r, c, d): out.get((rk, ck, d))
             for r, rk in enumerate(row_at)
             for c, ck in enumerate(col_at)
             for d in range(len(data))
@@ -1668,6 +1685,27 @@ def compute(
         groups,
         kept_records=kept_records,
     )
+
+
+_MAX_VALUES = 10_000_000
+"""The most values of a pivot table computed: row lines times column lines times data fields."""
+
+
+def _bounded(row_axis: _Axis, col_axis: _Axis, fields: int) -> None:
+    """Stop before a table whose values would not fit in memory.
+
+    Raises:
+        UnsupportedError: More than ``_MAX_VALUES``.
+    """
+    from xlrecalc._evaluate import UnsupportedError
+
+    rows, columns = len(row_axis.lines), len(col_axis.lines)
+    if rows * columns * fields > _MAX_VALUES:
+        raise UnsupportedError(
+            f"a pivot table of {rows:,} rows by {columns:,} columns"
+            + (f" of {fields} data fields" if fields > 1 else "")
+            + f": more than {_MAX_VALUES:,} values"
+        )
 
 
 def _compacted(records: int, kept: set[int]) -> list[int]:
@@ -2060,6 +2098,12 @@ class _Cells:
         self.data, self.engine, self.rows, self.columns = data, engine, rows, columns
         self.positions, self.items, self.source, self.pool = positions, items, source, pool
         self.date1904, self.quirks = date1904, engine.quirks
+        self.records: dict[tuple[tuple[int, ...], tuple[int, ...]], list[int]] = {}
+        for i in pool:  # the records of each leaf cell
+            at = (
+                tuple(positions[f][i] for f in rows), tuple(positions[f][i] for f in columns)
+            )  # fmt: skip
+            self.records.setdefault(at, []).append(i)
         self.rank = {(c.field, c.name): k for k, c in enumerate(citems)}
         self.open: set[tuple[DataField, tuple[int, ...], tuple[int, ...]]] = set()
         self.memo: dict[tuple[DataField, tuple[int, ...], tuple[int, ...]], Value] = {}
@@ -2089,9 +2133,7 @@ class _Cells:
             if (f, str(items[f][p].value)) in self.rank
         ]
         if not at:
-            subset = [
-                i for i in self.pool if all(self.positions[f][i] == p for f, p in coords.items())
-            ]
+            subset = self.records.get((rm, cm), [])
             column = self.source[spec.field]
             if not subset:
                 got = None
@@ -2148,8 +2190,7 @@ class _Cells:
         column = self.source[spec.field]
         return any(
             isinstance(column[i], ErrorValue) or _number(column[i], self.date1904) is not None
-            for i in self.pool
-            if all(self.positions[f][i] == p for f, p in coords)
+            for i in self.records.get((rm, cm), ())
         )
 
     def innermost(self, rm: tuple[int, ...]) -> tuple[int, ...]:
@@ -2235,6 +2276,9 @@ def _with_items(
     out: dict[tuple[int, int, int], Value] = {}
     unverified: set[tuple[int, int, int]] = set()
     rows, columns = cells.rows, cells.columns
+    _bounded(row_axis, col_axis, len(cells.data))
+    under_row = [cells.leaves(row_axis, rows, r) for r in range(len(row_axis.lines))]
+    under_col = [cells.leaves(col_axis, columns, c) for c in range(len(col_axis.lines))]
     for d, spec in enumerate(cells.data):
         raw: dict[tuple[int, int], Value] = {}
         for r in range(len(row_axis.lines)):
@@ -2244,8 +2288,8 @@ def _with_items(
                     continue
                 raw[(r, c)] = cells.combined(
                     d,
-                    cells.leaves(row_axis, rows, r),
-                    cells.leaves(col_axis, columns, c),
+                    under_row[r],
+                    under_col[c],
                     not row_axis.leaf(r) and not col_axis.leaf(c),
                 )
         if spec.show_as != "no_calculation":
@@ -2713,6 +2757,8 @@ class _Axis:
     totals: dict[tuple[int, ...], int] = field(default_factory=dict)  # group -> its totals' line
     index: dict[tuple[Any, ...], int] = field(default_factory=dict)  # (members, kind, function)
     placed: dict[int, dict[int, int]] = field(default_factory=dict)  # ``cells_of``, as asked for
+    under: dict[int, list[int]] = field(default_factory=dict)  # ``leaves``, as asked for
+    orders: dict[int, dict[tuple[int, ...], list[int]]] = field(default_factory=dict)  # ``_order``
 
     def __post_init__(self) -> None:
         for k, line in enumerate(self.lines):
@@ -2726,6 +2772,20 @@ class _Axis:
 
     def leaves(self, k: int) -> list[int]:
         """The innermost lines a total covers, in display order."""
+        if k not in self.under:
+            self.under[k] = self._leaves(k)
+        return self.under[k]
+
+    def split(self, k: int, subset: list[int]) -> list[tuple[int, list[int]]]:
+        """The innermost lines a total covers that have records of ``subset``, with theirs."""
+        place, parts = self.cells_of(k), {}  # type: ignore[var-annotated]
+        for i in subset:
+            if (at := place.get(i)) is not None:
+                parts.setdefault(at, []).append(i)
+        lines = self.leaves(k)
+        return [(lines[at], parts[at]) for at in sorted(parts)]
+
+    def _leaves(self, k: int) -> list[int]:
         top = self.lines[k]
         if top.members[:1] == (ALL_ITEMS,):  # an innermost item's subtotal by function
             return [
@@ -2981,10 +3041,11 @@ def _by_function(
     total = plain_sum(numbers)
     squares = plain_sum([x * x for x in numbers])
     if total_of is not None:
-        by_record = [_number(v, date1904) for v in column]
+        squared = {i: None if (x := _number(column[i], date1904)) is None else x * x
+                   for i in subset}  # fmt: skip
         total, squares = (
             float(total_of(values))  # type: ignore[arg-type]
-            for values in (column, [None if x is None else x * x for x in by_record])
+            for values in (column, squared)
         )
     if function in ("stdev", "var"):
         variance = (squares - total * total / n) / (n - 1)
@@ -3278,12 +3339,14 @@ def _running(values: list[Value]) -> Value:
 
 def _order(axis: _Axis, prefix: tuple[int, ...], level: int) -> list[int]:
     """The items of the field at ``level`` under ``prefix``, in display order."""
-    seen: dict[int, None] = {}
-    for line in axis.lines:
-        m = line.members
-        if len(m) > level and m[:level] == prefix and m[level] >= 0:
-            seen.setdefault(m[level], None)
-    return list(seen)
+    if level not in axis.orders:
+        found: dict[tuple[int, ...], dict[int, None]] = {}
+        for line in axis.lines:
+            m = line.members
+            if len(m) > level and m[level] >= 0:
+                found.setdefault(m[:level], {}).setdefault(m[level], None)
+        axis.orders[level] = {under: list(seen) for under, seen in found.items()}
+    return axis.orders[level].get(prefix, [])
 
 
 def _number(v: Value, date1904: bool) -> float | None:
