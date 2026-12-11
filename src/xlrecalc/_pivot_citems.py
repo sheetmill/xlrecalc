@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from xlrecalc._numtext import number_to_text
+from xlrecalc._pivot_calc import exact
 from xlrecalc._quirks import Quirks
 from xlrecalc._values import ErrorValue
 
@@ -248,7 +249,8 @@ class Items:
         for k, ref in enumerate(refs):
             got = bind(ref)
             bound[f"_ci{k}"] = 0.0 if got is None else got
-        got = parsed.evaluate(names=bound, now=self.now)
+        cells, names = exact(bound)
+        got = parsed.evaluate(cells, names=names, now=self.now)
         if isinstance(got, bool):
             return 1.0 if got else 0.0
         if isinstance(got, ErrorValue):

@@ -26,6 +26,21 @@ _NUMBER = re.compile(r"(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?")
 _NAME_CHAR = re.compile(r"[A-Za-z0-9_.\\]")
 
 
+def exact(bound: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Cells and names for ``Formula.evaluate`` that give each name its exact value.
+
+    A name's number is read as a formula's is, to 15 digits; one of more is a cell's, taken by
+    value (capture ``pivot_shapes``: a calculated field's sums keep all their digits).
+    """
+    cells: dict[str, Any] = {}
+    names = dict(bound)
+    for name, value in bound.items():
+        if isinstance(value, float) and float(f"{value:.15g}") != value:
+            cell = f"A{len(cells) + 1}"
+            cells[cell], names[name] = value, f"=+{cell.replace('A', '$A$')}"
+    return cells, names
+
+
 class Calculated:
     """The calculated fields of one pivot table, each compiled once.
 
@@ -177,7 +192,8 @@ class Calculated:
             f"_pf{k}": self.value(ref, sums) if ref in self.calculated else sums(ref)
             for k, ref in enumerate(refs)
         }
-        got = parsed.evaluate(names=bound, now=self.now)
+        cells, names = exact(bound)
+        got = parsed.evaluate(cells, names=names, now=self.now)
         if isinstance(got, bool):
             return 1.0 if got else 0.0
         if isinstance(got, ErrorValue):

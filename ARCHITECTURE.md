@@ -1491,6 +1491,12 @@ innermost rows whose own values hold no number, date or error: a count of texts 
 empty grand total, beside a sum a full one. Value filters and sorts use those totals, an empty one
 as 0. `compute` cuts the records (`solid`) only where that holds (`cutting`).
 
+Capture `pivot_shapes` (61 cases, the same on both platforms) tells the order sums are added in once
+a record is left out: Excel fills its place with the last record of its list (`_compacted`), so a
+report filter over several items changes the last bits of cells it takes nothing from. Beside
+calculated items with items hidden on an axis the order is another, not known: a last bit can differ
+there.
+
 Capture `pivot_discrete` (30 cases, the same on both platforms) settles groups made by hand
 (`Grouping(by="discrete")`, the file's `discretePr` and `groupItems`). Each record goes to the group
 its base value's shared item has, by item identity; a value new to the base is a group of its own,
