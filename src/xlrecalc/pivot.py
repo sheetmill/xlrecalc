@@ -53,7 +53,12 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   (``difference_from`` and the like) it lists anew instead, the source's items alone, sorted (xlio's
   capture ``pivot_off_base``), which is what the field gets when it is back;
   ``DataField.base_item``, a position, is then whichever item is there. Its hidden, renamed and
-  collapsed items are then lost; its settings are not.
+  collapsed items are then lost; its settings are not. A field whose *file* lists no items, written
+  by a program and not yet refreshed by Excel, is another matter: unless it is sorted, Excel lists
+  its items as the source first shows them, of every kind and blanks among them, whatever the
+  cache's shared items say, and a later refresh goes on from there (capture ``pivot_unlisted``, both
+  platforms). ``compute`` is not told the one from the other, and sorts; for a field the file lists
+  no items of, the caller gives its distinct values in that order as ``items``.
 - **Lines.** In each axis, the fields' items in item order, missing and hidden ones left out; a
   combination no record has is no line. A ``subtotal`` line holds a parent's totals: in the rows at
   the top of its group in compact and outline form, below it when its subtotals are at the bottom or
@@ -971,7 +976,9 @@ def compute(
             for one shown as it is (functions: ``DataField.function``).
         items: Each axis field's items as the pivot holds them now (``Item.shared`` indexing
             ``shared_items``); a field without them has none yet, and its items come
-            sorted, as a build's. A grouped base field's own items may be given too, and
+            sorted, as a build's (for one whose file lists none, give its values as the source first
+            shows them: module docstring, "Item order"). A grouped base field's own items may be
+            given too, and
             those of any field on no axis (a slicer's or a timeline's, none yet for a new one); a
             field of groups there needs its ``Field.grouping`` in ``fields``. A hidden item's
             records are left out, whichever field it is of.

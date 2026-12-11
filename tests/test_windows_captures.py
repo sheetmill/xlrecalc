@@ -131,6 +131,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_shapes.tsv",
         "pivot_show_all.tsv",
         "pivot_slicer.tsv",
+        "pivot_unlisted.tsv",
         "pivot_values.tsv",
         "pivot_values_first.tsv",
         "pivot_whole_day.tsv",
@@ -243,6 +244,8 @@ TWO_PHASE = {
     "job(), not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_slicers": "its job is written by capture/pivot_group_slicers_probe.py's own "
     "job(), not by capture/job.py; the rows are checked against the probe's cases",
+    "pivot_unlisted": "its job is written by capture/pivot_unlisted_probe.py's own job(), "
+    "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_group_breaks": "its job is written by capture/pivot_group_breaks_probe.py's own job(), "
     "not by capture/job.py; the rows are checked against the probe's cases",
     "pivot_new_items": "its job is written by capture/pivot_new_items_probe.py's own job(), "
@@ -401,6 +404,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         from capture.pivot_group_slicers_probe import CASES
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(CASES)
+        return
+    if path.stem == "pivot_unlisted":  # a probe's: each case's two copies, in the probe's order
+        from capture.pivot_unlisted_probe import CASES
+
+        copies = [name for case in CASES for name in (case, f"{case}.next")]
+        assert list(dict.fromkeys(r[0] for r in rows)) == copies
         return
     if path.stem == "pivot_group_breaks":  # a probe's: each case's rows, in the probe's order
         from capture.pivot_group_breaks_probe import CASES
@@ -641,6 +650,7 @@ COMPARED_ELSEWHERE = {
     "pivot_citem_dates": "tests/test_pivot_citem_dates.py, on both platforms",
     "pivot_group_filters": "tests/test_pivot_group_filters.py, on both platforms",
     "pivot_group_slicers": "tests/test_pivot_group_slicers.py, on both platforms",
+    "pivot_unlisted": "tests/test_pivot_unlisted.py, on both platforms",
     "pivot_group_breaks": "tests/test_pivot_group_breaks.py, on both platforms",
     "pivot_values_first": "tests/test_pivot_values_first.py, on both platforms",
     "pivot_group_kinds": "tests/test_pivot_group_kinds.py, on both platforms",

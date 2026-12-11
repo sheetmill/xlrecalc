@@ -1,0 +1,1938 @@
+# suite: pivot_unlisted
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-11
+# generator: capture/pivot_unlisted_probe.py (mac), capture/pivot_refresh_only.applescript
+# method: each case's workbook opened, its pivot table refreshed, a copy saved; the copy
+#   with other records refreshed the same way
+# columns: case, kind, where, attributes or type, value (Python repr)
+text	cell	A3	s	'Row Labels'
+text	cell	B3	s	'Sum of Amount'
+text	cell	A4	s	'pear'
+text	cell	B4	n	33.0
+text	cell	A5	s	'Mar'
+text	cell	B5	n	1026.0
+text	cell	A6	s	'apple'
+text	cell	B6	n	516.0
+text	cell	A7	s	'fig'
+text	cell	B7	n	72.0
+text	cell	A8	s	'Jan'
+text	cell	B8	n	16.0
+text	cell	A9	s	'10'
+text	cell	B9	n	128.0
+text	cell	A10	s	'cherry'
+text	cell	B10	n	256.0
+text	cell	A11	s	'beet'
+text	cell	B11	n	2048.0
+text	cell	A12	s	'zest'
+text	cell	B12	n	4096.0
+text	cell	A13	s	'Feb'
+text	cell	B13	n	8192.0
+text	cell	A14	s	'Grand Total'
+text	cell	B14	n	16383.0
+text	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+text	field	Num	{}	[]
+text	field	Day	{}	[]
+text	field	Gap	{}	[]
+text	field	Mix	{}	[]
+text	field	Side	{}	[]
+text	field	Amount	{}	[]
+text	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+text	rowItems	0	{}	[0]
+text	rowItems	1	{}	[1]
+text	rowItems	2	{}	[2]
+text	rowItems	3	{}	[3]
+text	rowItems	4	{}	[4]
+text	rowItems	5	{}	[5]
+text	rowItems	6	{}	[6]
+text	rowItems	7	{}	[7]
+text	rowItems	8	{}	[8]
+text	rowItems	9	{}	[9]
+text	rowItems	10	{"t":"grand"}	[0]
+text	colItems	0	{}	[]
+text	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+text.next	cell	A3	s	'Row Labels'
+text.next	cell	B3	s	'Sum of Amount'
+text.next	cell	A4	s	'pear'
+text.next	cell	B4	n	32.0
+text.next	cell	A5	s	'Mar'
+text.next	cell	B5	n	1026.0
+text.next	cell	A6	s	'apple'
+text.next	cell	B6	n	516.0
+text.next	cell	A7	s	'fig'
+text.next	cell	B7	n	8.0
+text.next	cell	A8	s	'Jan'
+text.next	cell	B8	n	16.0
+text.next	cell	A9	s	'10'
+text.next	cell	B9	n	128.0
+text.next	cell	A10	s	'cherry'
+text.next	cell	B10	n	256.0
+text.next	cell	A11	s	'beet'
+text.next	cell	B11	n	2048.0
+text.next	cell	A12	s	'zest'
+text.next	cell	B12	n	4096.0
+text.next	cell	A13	s	'yam'
+text.next	cell	B13	n	1.0
+text.next	cell	A14	s	'acorn'
+text.next	cell	B14	n	64.0
+text.next	cell	A15	s	'Dec'
+text.next	cell	B15	n	8192.0
+text.next	cell	A16	s	'Grand Total'
+text.next	cell	B16	n	16383.0
+text.next	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+text.next	field	Num	{}	[]
+text.next	field	Day	{}	[]
+text.next	field	Gap	{}	[]
+text.next	field	Mix	{}	[]
+text.next	field	Side	{}	[]
+text.next	field	Amount	{}	[]
+text.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+text.next	rowItems	0	{}	[0]
+text.next	rowItems	1	{}	[1]
+text.next	rowItems	2	{}	[2]
+text.next	rowItems	3	{}	[3]
+text.next	rowItems	4	{}	[4]
+text.next	rowItems	5	{}	[5]
+text.next	rowItems	6	{}	[6]
+text.next	rowItems	7	{}	[7]
+text.next	rowItems	8	{}	[8]
+text.next	rowItems	9	{}	[10]
+text.next	rowItems	10	{}	[11]
+text.next	rowItems	11	{}	[12]
+text.next	rowItems	12	{"t":"grand"}	[0]
+text.next	colItems	0	{}	[]
+num	cell	A3	s	'Row Labels'
+num	cell	B3	s	'Sum of Amount'
+num	cell	A4	n	7.0
+num	cell	B4	n	4113.0
+num	cell	A5	n	2.5
+num	cell	B5	n	8322.0
+num	cell	A6	n	30.0
+num	cell	B6	n	516.0
+num	cell	A7	n	-4.0
+num	cell	B7	n	8.0
+num	cell	A8	n	0.0
+num	cell	B8	n	32.0
+num	cell	A9	n	12.0
+num	cell	B9	n	64.0
+num	cell	A10	n	100.0
+num	cell	B10	n	256.0
+num	cell	A11	n	5.0
+num	cell	B11	n	1024.0
+num	cell	A12	n	1.0
+num	cell	B12	n	2048.0
+num	cell	A13	s	'Grand Total'
+num	cell	B13	n	16383.0
+num	field	Text	{}	[]
+num	field	Num	{"axis":"axisRow"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {}), ('100', {}), ('5', {}), ('1', {}), (None, {'t': 'default'})]
+num	field	Day	{}	[]
+num	field	Gap	{}	[]
+num	field	Mix	{}	[]
+num	field	Side	{}	[]
+num	field	Amount	{}	[]
+num	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+num	rowItems	0	{}	[0]
+num	rowItems	1	{}	[1]
+num	rowItems	2	{}	[2]
+num	rowItems	3	{}	[3]
+num	rowItems	4	{}	[4]
+num	rowItems	5	{}	[5]
+num	rowItems	6	{}	[6]
+num	rowItems	7	{}	[7]
+num	rowItems	8	{}	[8]
+num	rowItems	9	{"t":"grand"}	[0]
+num	colItems	0	{}	[]
+num	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+num.next	cell	A3	s	'Row Labels'
+num.next	cell	B3	s	'Sum of Amount'
+num.next	cell	A4	n	7.0
+num.next	cell	B4	n	4112.0
+num.next	cell	A5	n	2.5
+num.next	cell	B5	n	130.0
+num.next	cell	A6	n	30.0
+num.next	cell	B6	n	516.0
+num.next	cell	A7	n	-4.0
+num.next	cell	B7	n	8.0
+num.next	cell	A8	n	0.0
+num.next	cell	B8	n	32.0
+num.next	cell	A9	n	100.0
+num.next	cell	B9	n	256.0
+num.next	cell	A10	n	5.0
+num.next	cell	B10	n	1024.0
+num.next	cell	A11	n	1.0
+num.next	cell	B11	n	2048.0
+num.next	cell	A12	n	6.0
+num.next	cell	B12	n	1.0
+num.next	cell	A13	n	-9.0
+num.next	cell	B13	n	64.0
+num.next	cell	A14	n	55.0
+num.next	cell	B14	n	8192.0
+num.next	cell	A15	s	'Grand Total'
+num.next	cell	B15	n	16383.0
+num.next	field	Text	{}	[]
+num.next	field	Num	{"axis":"axisRow"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {'m': '1'}), ('100', {}), ('5', {}), ('1', {}), ('6', {}), ('-9', {}), ('55', {}), (None, {'t': 'default'})]
+num.next	field	Day	{}	[]
+num.next	field	Gap	{}	[]
+num.next	field	Mix	{}	[]
+num.next	field	Side	{}	[]
+num.next	field	Amount	{}	[]
+num.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+num.next	rowItems	0	{}	[0]
+num.next	rowItems	1	{}	[1]
+num.next	rowItems	2	{}	[2]
+num.next	rowItems	3	{}	[3]
+num.next	rowItems	4	{}	[4]
+num.next	rowItems	5	{}	[6]
+num.next	rowItems	6	{}	[7]
+num.next	rowItems	7	{}	[8]
+num.next	rowItems	8	{}	[9]
+num.next	rowItems	9	{}	[10]
+num.next	rowItems	10	{}	[11]
+num.next	rowItems	11	{"t":"grand"}	[0]
+num.next	colItems	0	{}	[]
+day	cell	A3	s	'Row Labels'
+day	cell	B3	s	'Sum of Amount'
+day	cell	A4	n	45717.0
+day	cell	B4	n	2561.0
+day	cell	A5	n	45296.0
+day	cell	B5	n	4114.0
+day	cell	A6	n	45717.5
+day	cell	B6	n	4.0
+day	cell	A7	n	45116.0
+day	cell	B7	n	72.0
+day	cell	A8	n	46055.0
+day	cell	B8	n	32.0
+day	cell	A9	n	46022.0
+day	cell	B9	n	128.0
+day	cell	A10	n	44655.0
+day	cell	B10	n	8448.0
+day	cell	A11	n	45512.0
+day	cell	B11	n	1024.0
+day	cell	A12	s	'Grand Total'
+day	cell	B12	n	16383.0
+day	field	Text	{}	[]
+day	field	Num	{}	[]
+day	field	Day	{"axis":"axisRow"}	[('2025-03-01T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2025-03-01T12:00:00', {}), ('2023-07-09T00:00:00', {}), ('2026-02-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2022-04-04T00:00:00', {}), ('2024-08-08T00:00:00', {}), (None, {'t': 'default'})]
+day	field	Gap	{}	[]
+day	field	Mix	{}	[]
+day	field	Side	{}	[]
+day	field	Amount	{}	[]
+day	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+day	rowItems	0	{}	[0]
+day	rowItems	1	{}	[1]
+day	rowItems	2	{}	[2]
+day	rowItems	3	{}	[3]
+day	rowItems	4	{}	[4]
+day	rowItems	5	{}	[5]
+day	rowItems	6	{}	[6]
+day	rowItems	7	{}	[7]
+day	rowItems	8	{"t":"grand"}	[0]
+day	colItems	0	{}	[]
+day	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+day.next	cell	A3	s	'Row Labels'
+day.next	cell	B3	s	'Sum of Amount'
+day.next	cell	A4	n	45717.0
+day.next	cell	B4	n	2560.0
+day.next	cell	A5	n	45296.0
+day.next	cell	B5	n	4114.0
+day.next	cell	A6	n	45717.5
+day.next	cell	B6	n	4.0
+day.next	cell	A7	n	45116.0
+day.next	cell	B7	n	8.0
+day.next	cell	A8	n	46055.0
+day.next	cell	B8	n	32.0
+day.next	cell	A9	n	46022.0
+day.next	cell	B9	n	128.0
+day.next	cell	A10	n	44655.0
+day.next	cell	B10	n	8448.0
+day.next	cell	A11	n	45512.0
+day.next	cell	B11	n	1024.0
+day.next	cell	A12	n	45782.0
+day.next	cell	B12	n	1.0
+day.next	cell	A13	n	44197.0
+day.next	cell	B13	n	64.0
+day.next	cell	A14	s	'Grand Total'
+day.next	cell	B14	n	16383.0
+day.next	field	Text	{}	[]
+day.next	field	Num	{}	[]
+day.next	field	Day	{"axis":"axisRow"}	[('2025-03-01T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2025-03-01T12:00:00', {}), ('2023-07-09T00:00:00', {}), ('2026-02-02T00:00:00', {}), ('2025-12-31T00:00:00', {}), ('2022-04-04T00:00:00', {}), ('2024-08-08T00:00:00', {}), ('2025-05-05T00:00:00', {}), ('2021-01-01T00:00:00', {}), (None, {'t': 'default'})]
+day.next	field	Gap	{}	[]
+day.next	field	Mix	{}	[]
+day.next	field	Side	{}	[]
+day.next	field	Amount	{}	[]
+day.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+day.next	rowItems	0	{}	[0]
+day.next	rowItems	1	{}	[1]
+day.next	rowItems	2	{}	[2]
+day.next	rowItems	3	{}	[3]
+day.next	rowItems	4	{}	[4]
+day.next	rowItems	5	{}	[5]
+day.next	rowItems	6	{}	[6]
+day.next	rowItems	7	{}	[7]
+day.next	rowItems	8	{}	[8]
+day.next	rowItems	9	{}	[9]
+day.next	rowItems	10	{"t":"grand"}	[0]
+day.next	colItems	0	{}	[]
+gap	cell	A3	s	'Row Labels'
+gap	cell	B3	s	'Sum of Amount'
+gap	cell	A4	s	'm'
+gap	cell	B4	n	513.0
+gap	cell	A5	s	'(blank)'
+gap	cell	B5	n	1042.0
+gap	cell	A6	s	'c'
+gap	cell	B6	n	68.0
+gap	cell	A7	s	'a'
+gap	cell	B7	n	4360.0
+gap	cell	A8	s	'z'
+gap	cell	B8	n	32.0
+gap	cell	A9	s	'b'
+gap	cell	B9	n	128.0
+gap	cell	A10	s	'k'
+gap	cell	B10	n	2048.0
+gap	cell	A11	s	'd'
+gap	cell	B11	n	8192.0
+gap	cell	A12	s	'Grand Total'
+gap	cell	B12	n	16383.0
+gap	field	Text	{}	[]
+gap	field	Num	{}	[]
+gap	field	Day	{}	[]
+gap	field	Gap	{"axis":"axisRow"}	[('m', {}), (None, {}), ('c', {}), ('a', {}), ('z', {}), ('b', {}), ('k', {}), ('d', {}), (None, {'t': 'default'})]
+gap	field	Mix	{}	[]
+gap	field	Side	{}	[]
+gap	field	Amount	{}	[]
+gap	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+gap	rowItems	0	{}	[0]
+gap	rowItems	1	{}	[1]
+gap	rowItems	2	{}	[2]
+gap	rowItems	3	{}	[3]
+gap	rowItems	4	{}	[4]
+gap	rowItems	5	{}	[5]
+gap	rowItems	6	{}	[6]
+gap	rowItems	7	{}	[7]
+gap	rowItems	8	{"t":"grand"}	[0]
+gap	colItems	0	{}	[]
+gap	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+gap.next	cell	A3	s	'Row Labels'
+gap.next	cell	B3	s	'Sum of Amount'
+gap.next	cell	A4	s	'm'
+gap.next	cell	B4	n	512.0
+gap.next	cell	A5	s	'(blank)'
+gap.next	cell	B5	n	9234.0
+gap.next	cell	A6	s	'c'
+gap.next	cell	B6	n	4.0
+gap.next	cell	A7	s	'a'
+gap.next	cell	B7	n	4424.0
+gap.next	cell	A8	s	'z'
+gap.next	cell	B8	n	32.0
+gap.next	cell	A9	s	'b'
+gap.next	cell	B9	n	128.0
+gap.next	cell	A10	s	'k'
+gap.next	cell	B10	n	2048.0
+gap.next	cell	A11	s	'y'
+gap.next	cell	B11	n	1.0
+gap.next	cell	A12	s	'Grand Total'
+gap.next	cell	B12	n	16383.0
+gap.next	field	Text	{}	[]
+gap.next	field	Num	{}	[]
+gap.next	field	Day	{}	[]
+gap.next	field	Gap	{"axis":"axisRow"}	[('m', {}), (None, {}), ('c', {}), ('a', {}), ('z', {}), ('b', {}), ('k', {}), ('d', {'m': '1'}), ('y', {}), (None, {'t': 'default'})]
+gap.next	field	Mix	{}	[]
+gap.next	field	Side	{}	[]
+gap.next	field	Amount	{}	[]
+gap.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+gap.next	rowItems	0	{}	[0]
+gap.next	rowItems	1	{}	[1]
+gap.next	rowItems	2	{}	[2]
+gap.next	rowItems	3	{}	[3]
+gap.next	rowItems	4	{}	[4]
+gap.next	rowItems	5	{}	[5]
+gap.next	rowItems	6	{}	[6]
+gap.next	rowItems	7	{}	[8]
+gap.next	rowItems	8	{"t":"grand"}	[0]
+gap.next	colItems	0	{}	[]
+mix	cell	A3	s	'Row Labels'
+mix	cell	B3	s	'Sum of Amount'
+mix	cell	A4	s	'pear'
+mix	cell	B4	n	2049.0
+mix	cell	A5	n	10.0
+mix	cell	B5	n	2.0
+mix	cell	A6	n	45662.0
+mix	cell	B6	n	4.0
+mix	cell	A7	s	'(blank)'
+mix	cell	B7	n	8.0
+mix	cell	A8	s	'TRUE'
+mix	cell	B8	n	16.0
+mix	cell	A9	s	'Apple'
+mix	cell	B9	n	32.0
+mix	cell	A10	n	2.0
+mix	cell	B10	n	64.0
+mix	cell	A11	s	'#N/A'
+mix	cell	B11	n	128.0
+mix	cell	A12	n	45296.0
+mix	cell	B12	n	256.0
+mix	cell	A13	s	'10'
+mix	cell	B13	n	512.0
+mix	cell	A14	s	'FALSE'
+mix	cell	B14	n	1024.0
+mix	cell	A15	s	'Mar'
+mix	cell	B15	n	4096.0
+mix	cell	A16	n	-1.0
+mix	cell	B16	n	8192.0
+mix	cell	A17	s	'Grand Total'
+mix	cell	B17	n	16383.0
+mix	field	Text	{}	[]
+mix	field	Num	{}	[]
+mix	field	Day	{}	[]
+mix	field	Gap	{}	[]
+mix	field	Mix	{"axis":"axisRow"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {}), (None, {'t': 'default'})]
+mix	field	Side	{}	[]
+mix	field	Amount	{}	[]
+mix	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+mix	rowItems	0	{}	[0]
+mix	rowItems	1	{}	[1]
+mix	rowItems	2	{}	[2]
+mix	rowItems	3	{}	[3]
+mix	rowItems	4	{}	[4]
+mix	rowItems	5	{}	[5]
+mix	rowItems	6	{}	[6]
+mix	rowItems	7	{}	[7]
+mix	rowItems	8	{}	[8]
+mix	rowItems	9	{}	[9]
+mix	rowItems	10	{}	[10]
+mix	rowItems	11	{}	[11]
+mix	rowItems	12	{}	[12]
+mix	rowItems	13	{"t":"grand"}	[0]
+mix	colItems	0	{}	[]
+mix	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+mix.next	cell	A3	s	'Row Labels'
+mix.next	cell	B3	s	'Sum of Amount'
+mix.next	cell	A4	s	'pear'
+mix.next	cell	B4	n	2048.0
+mix.next	cell	A5	n	10.0
+mix.next	cell	B5	n	2.0
+mix.next	cell	A6	n	45662.0
+mix.next	cell	B6	n	4.0
+mix.next	cell	A7	s	'(blank)'
+mix.next	cell	B7	n	8.0
+mix.next	cell	A8	s	'TRUE'
+mix.next	cell	B8	n	16.0
+mix.next	cell	A9	s	'Apple'
+mix.next	cell	B9	n	32.0
+mix.next	cell	A10	s	'#N/A'
+mix.next	cell	B10	n	128.0
+mix.next	cell	A11	n	45296.0
+mix.next	cell	B11	n	256.0
+mix.next	cell	A12	s	'10'
+mix.next	cell	B12	n	512.0
+mix.next	cell	A13	s	'FALSE'
+mix.next	cell	B13	n	1024.0
+mix.next	cell	A14	s	'Mar'
+mix.next	cell	B14	n	4096.0
+mix.next	cell	A15	s	'yam'
+mix.next	cell	B15	n	1.0
+mix.next	cell	A16	n	1.0
+mix.next	cell	B16	n	64.0
+mix.next	cell	A17	n	43831.0
+mix.next	cell	B17	n	8192.0
+mix.next	cell	A18	s	'Grand Total'
+mix.next	cell	B18	n	16383.0
+mix.next	field	Text	{}	[]
+mix.next	field	Num	{}	[]
+mix.next	field	Day	{}	[]
+mix.next	field	Gap	{}	[]
+mix.next	field	Mix	{"axis":"axisRow"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {'m': '1'}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {'m': '1'}), ('yam', {}), ('1', {}), ('2020-01-01T00:00:00', {}), (None, {'t': 'default'})]
+mix.next	field	Side	{}	[]
+mix.next	field	Amount	{}	[]
+mix.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+mix.next	rowItems	0	{}	[0]
+mix.next	rowItems	1	{}	[1]
+mix.next	rowItems	2	{}	[2]
+mix.next	rowItems	3	{}	[3]
+mix.next	rowItems	4	{}	[4]
+mix.next	rowItems	5	{}	[5]
+mix.next	rowItems	6	{}	[7]
+mix.next	rowItems	7	{}	[8]
+mix.next	rowItems	8	{}	[9]
+mix.next	rowItems	9	{}	[10]
+mix.next	rowItems	10	{}	[11]
+mix.next	rowItems	11	{}	[13]
+mix.next	rowItems	12	{}	[14]
+mix.next	rowItems	13	{}	[15]
+mix.next	rowItems	14	{"t":"grand"}	[0]
+mix.next	colItems	0	{}	[]
+columns	cell	B3	s	'Column Labels'
+columns	cell	B4	s	'pear'
+columns	cell	C4	s	'Mar'
+columns	cell	D4	s	'apple'
+columns	cell	E4	s	'fig'
+columns	cell	F4	s	'Jan'
+columns	cell	G4	s	'10'
+columns	cell	H4	s	'cherry'
+columns	cell	I4	s	'beet'
+columns	cell	J4	s	'zest'
+columns	cell	K4	s	'Feb'
+columns	cell	L4	s	'Grand Total'
+columns	cell	A5	s	'Sum of Amount'
+columns	cell	B5	n	33.0
+columns	cell	C5	n	1026.0
+columns	cell	D5	n	516.0
+columns	cell	E5	n	72.0
+columns	cell	F5	n	16.0
+columns	cell	G5	n	128.0
+columns	cell	H5	n	256.0
+columns	cell	I5	n	2048.0
+columns	cell	J5	n	4096.0
+columns	cell	K5	n	8192.0
+columns	cell	L5	n	16383.0
+columns	field	Text	{"axis":"axisCol"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+columns	field	Num	{}	[]
+columns	field	Day	{}	[]
+columns	field	Gap	{}	[]
+columns	field	Mix	{}	[]
+columns	field	Side	{}	[]
+columns	field	Amount	{}	[]
+columns	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+columns	rowItems	0	{}	[]
+columns	colItems	0	{}	[0]
+columns	colItems	1	{}	[1]
+columns	colItems	2	{}	[2]
+columns	colItems	3	{}	[3]
+columns	colItems	4	{}	[4]
+columns	colItems	5	{}	[5]
+columns	colItems	6	{}	[6]
+columns	colItems	7	{}	[7]
+columns	colItems	8	{}	[8]
+columns	colItems	9	{}	[9]
+columns	colItems	10	{"t":"grand"}	[0]
+columns	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+columns.next	cell	B3	s	'Column Labels'
+columns.next	cell	B4	s	'pear'
+columns.next	cell	C4	s	'Mar'
+columns.next	cell	D4	s	'apple'
+columns.next	cell	E4	s	'fig'
+columns.next	cell	F4	s	'Jan'
+columns.next	cell	G4	s	'10'
+columns.next	cell	H4	s	'cherry'
+columns.next	cell	I4	s	'beet'
+columns.next	cell	J4	s	'zest'
+columns.next	cell	K4	s	'yam'
+columns.next	cell	L4	s	'acorn'
+columns.next	cell	M4	s	'Dec'
+columns.next	cell	N4	s	'Grand Total'
+columns.next	cell	A5	s	'Sum of Amount'
+columns.next	cell	B5	n	32.0
+columns.next	cell	C5	n	1026.0
+columns.next	cell	D5	n	516.0
+columns.next	cell	E5	n	8.0
+columns.next	cell	F5	n	16.0
+columns.next	cell	G5	n	128.0
+columns.next	cell	H5	n	256.0
+columns.next	cell	I5	n	2048.0
+columns.next	cell	J5	n	4096.0
+columns.next	cell	K5	n	1.0
+columns.next	cell	L5	n	64.0
+columns.next	cell	M5	n	8192.0
+columns.next	cell	N5	n	16383.0
+columns.next	field	Text	{"axis":"axisCol"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+columns.next	field	Num	{}	[]
+columns.next	field	Day	{}	[]
+columns.next	field	Gap	{}	[]
+columns.next	field	Mix	{}	[]
+columns.next	field	Side	{}	[]
+columns.next	field	Amount	{}	[]
+columns.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+columns.next	rowItems	0	{}	[]
+columns.next	colItems	0	{}	[0]
+columns.next	colItems	1	{}	[1]
+columns.next	colItems	2	{}	[2]
+columns.next	colItems	3	{}	[3]
+columns.next	colItems	4	{}	[4]
+columns.next	colItems	5	{}	[5]
+columns.next	colItems	6	{}	[6]
+columns.next	colItems	7	{}	[7]
+columns.next	colItems	8	{}	[8]
+columns.next	colItems	9	{}	[10]
+columns.next	colItems	10	{}	[11]
+columns.next	colItems	11	{}	[12]
+columns.next	colItems	12	{"t":"grand"}	[0]
+columns_mix	cell	A3	s	'Sum of Amount'
+columns_mix	cell	B3	s	'Column Labels'
+columns_mix	cell	A4	s	'Row Labels'
+columns_mix	cell	B4	s	'pear'
+columns_mix	cell	C4	n	10.0
+columns_mix	cell	D4	n	45662.0
+columns_mix	cell	E4	s	'(blank)'
+columns_mix	cell	F4	s	'TRUE'
+columns_mix	cell	G4	s	'Apple'
+columns_mix	cell	H4	n	2.0
+columns_mix	cell	I4	s	'#N/A'
+columns_mix	cell	J4	n	45296.0
+columns_mix	cell	K4	s	'10'
+columns_mix	cell	L4	s	'FALSE'
+columns_mix	cell	M4	s	'Mar'
+columns_mix	cell	N4	n	-1.0
+columns_mix	cell	O4	s	'Grand Total'
+columns_mix	cell	A5	s	'y'
+columns_mix	cell	B5	n	1.0
+columns_mix	cell	E5	n	8.0
+columns_mix	cell	I5	n	128.0
+columns_mix	cell	K5	n	512.0
+columns_mix	cell	M5	n	4096.0
+columns_mix	cell	O5	n	4745.0
+columns_mix	cell	A6	s	'x'
+columns_mix	cell	B6	n	2048.0
+columns_mix	cell	C6	n	2.0
+columns_mix	cell	F6	n	16.0
+columns_mix	cell	G6	n	32.0
+columns_mix	cell	J6	n	256.0
+columns_mix	cell	O6	n	2354.0
+columns_mix	cell	A7	s	'z'
+columns_mix	cell	D7	n	4.0
+columns_mix	cell	H7	n	64.0
+columns_mix	cell	L7	n	1024.0
+columns_mix	cell	N7	n	8192.0
+columns_mix	cell	O7	n	9284.0
+columns_mix	cell	A8	s	'Grand Total'
+columns_mix	cell	B8	n	2049.0
+columns_mix	cell	C8	n	2.0
+columns_mix	cell	D8	n	4.0
+columns_mix	cell	E8	n	8.0
+columns_mix	cell	F8	n	16.0
+columns_mix	cell	G8	n	32.0
+columns_mix	cell	H8	n	64.0
+columns_mix	cell	I8	n	128.0
+columns_mix	cell	J8	n	256.0
+columns_mix	cell	K8	n	512.0
+columns_mix	cell	L8	n	1024.0
+columns_mix	cell	M8	n	4096.0
+columns_mix	cell	N8	n	8192.0
+columns_mix	cell	O8	n	16383.0
+columns_mix	field	Text	{}	[]
+columns_mix	field	Num	{}	[]
+columns_mix	field	Day	{}	[]
+columns_mix	field	Gap	{}	[]
+columns_mix	field	Mix	{"axis":"axisCol"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {}), (None, {'t': 'default'})]
+columns_mix	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), (None, {'t': 'default'})]
+columns_mix	field	Amount	{}	[]
+columns_mix	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+columns_mix	rowItems	0	{}	[0]
+columns_mix	rowItems	1	{}	[1]
+columns_mix	rowItems	2	{}	[2]
+columns_mix	rowItems	3	{"t":"grand"}	[0]
+columns_mix	colItems	0	{}	[0]
+columns_mix	colItems	1	{}	[1]
+columns_mix	colItems	2	{}	[2]
+columns_mix	colItems	3	{}	[3]
+columns_mix	colItems	4	{}	[4]
+columns_mix	colItems	5	{}	[5]
+columns_mix	colItems	6	{}	[6]
+columns_mix	colItems	7	{}	[7]
+columns_mix	colItems	8	{}	[8]
+columns_mix	colItems	9	{}	[9]
+columns_mix	colItems	10	{}	[10]
+columns_mix	colItems	11	{}	[11]
+columns_mix	colItems	12	{}	[12]
+columns_mix	colItems	13	{"t":"grand"}	[0]
+columns_mix	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+columns_mix.next	cell	A3	s	'Sum of Amount'
+columns_mix.next	cell	B3	s	'Column Labels'
+columns_mix.next	cell	A4	s	'Row Labels'
+columns_mix.next	cell	B4	s	'pear'
+columns_mix.next	cell	C4	n	10.0
+columns_mix.next	cell	D4	n	45662.0
+columns_mix.next	cell	E4	s	'(blank)'
+columns_mix.next	cell	F4	s	'TRUE'
+columns_mix.next	cell	G4	s	'Apple'
+columns_mix.next	cell	H4	s	'#N/A'
+columns_mix.next	cell	I4	n	45296.0
+columns_mix.next	cell	J4	s	'10'
+columns_mix.next	cell	K4	s	'FALSE'
+columns_mix.next	cell	L4	s	'Mar'
+columns_mix.next	cell	M4	s	'yam'
+columns_mix.next	cell	N4	n	1.0
+columns_mix.next	cell	O4	n	43831.0
+columns_mix.next	cell	P4	s	'Grand Total'
+columns_mix.next	cell	A5	s	'y'
+columns_mix.next	cell	E5	n	8.0
+columns_mix.next	cell	H5	n	128.0
+columns_mix.next	cell	J5	n	512.0
+columns_mix.next	cell	L5	n	4096.0
+columns_mix.next	cell	P5	n	4744.0
+columns_mix.next	cell	A6	s	'x'
+columns_mix.next	cell	B6	n	2048.0
+columns_mix.next	cell	C6	n	2.0
+columns_mix.next	cell	F6	n	16.0
+columns_mix.next	cell	G6	n	32.0
+columns_mix.next	cell	I6	n	256.0
+columns_mix.next	cell	P6	n	2354.0
+columns_mix.next	cell	A7	s	'z'
+columns_mix.next	cell	D7	n	4.0
+columns_mix.next	cell	K7	n	1024.0
+columns_mix.next	cell	O7	n	8192.0
+columns_mix.next	cell	P7	n	9220.0
+columns_mix.next	cell	A8	s	'w'
+columns_mix.next	cell	M8	n	1.0
+columns_mix.next	cell	P8	n	1.0
+columns_mix.next	cell	A9	s	'a'
+columns_mix.next	cell	N9	n	64.0
+columns_mix.next	cell	P9	n	64.0
+columns_mix.next	cell	A10	s	'Grand Total'
+columns_mix.next	cell	B10	n	2048.0
+columns_mix.next	cell	C10	n	2.0
+columns_mix.next	cell	D10	n	4.0
+columns_mix.next	cell	E10	n	8.0
+columns_mix.next	cell	F10	n	16.0
+columns_mix.next	cell	G10	n	32.0
+columns_mix.next	cell	H10	n	128.0
+columns_mix.next	cell	I10	n	256.0
+columns_mix.next	cell	J10	n	512.0
+columns_mix.next	cell	K10	n	1024.0
+columns_mix.next	cell	L10	n	4096.0
+columns_mix.next	cell	M10	n	1.0
+columns_mix.next	cell	N10	n	64.0
+columns_mix.next	cell	O10	n	8192.0
+columns_mix.next	cell	P10	n	16383.0
+columns_mix.next	field	Text	{}	[]
+columns_mix.next	field	Num	{}	[]
+columns_mix.next	field	Day	{}	[]
+columns_mix.next	field	Gap	{}	[]
+columns_mix.next	field	Mix	{"axis":"axisCol"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {'m': '1'}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {'m': '1'}), ('yam', {}), ('1', {}), ('2020-01-01T00:00:00', {}), (None, {'t': 'default'})]
+columns_mix.next	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), ('w', {}), ('a', {}), (None, {'t': 'default'})]
+columns_mix.next	field	Amount	{}	[]
+columns_mix.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+columns_mix.next	rowItems	0	{}	[0]
+columns_mix.next	rowItems	1	{}	[1]
+columns_mix.next	rowItems	2	{}	[2]
+columns_mix.next	rowItems	3	{}	[3]
+columns_mix.next	rowItems	4	{}	[4]
+columns_mix.next	rowItems	5	{"t":"grand"}	[0]
+columns_mix.next	colItems	0	{}	[0]
+columns_mix.next	colItems	1	{}	[1]
+columns_mix.next	colItems	2	{}	[2]
+columns_mix.next	colItems	3	{}	[3]
+columns_mix.next	colItems	4	{}	[4]
+columns_mix.next	colItems	5	{}	[5]
+columns_mix.next	colItems	6	{}	[7]
+columns_mix.next	colItems	7	{}	[8]
+columns_mix.next	colItems	8	{}	[9]
+columns_mix.next	colItems	9	{}	[10]
+columns_mix.next	colItems	10	{}	[11]
+columns_mix.next	colItems	11	{}	[13]
+columns_mix.next	colItems	12	{}	[14]
+columns_mix.next	colItems	13	{}	[15]
+columns_mix.next	colItems	14	{"t":"grand"}	[0]
+nested	cell	A3	s	'Row Labels'
+nested	cell	B3	s	'Sum of Amount'
+nested	cell	A4	s	'y'
+nested	cell	B4	n	4745.0
+nested	cell	A5	s	'pear'
+nested	cell	B5	n	1.0
+nested	cell	A6	s	'apple'
+nested	cell	B6	n	512.0
+nested	cell	A7	s	'fig'
+nested	cell	B7	n	8.0
+nested	cell	A8	s	'10'
+nested	cell	B8	n	128.0
+nested	cell	A9	s	'zest'
+nested	cell	B9	n	4096.0
+nested	cell	A10	s	'x'
+nested	cell	B10	n	2354.0
+nested	cell	A11	s	'pear'
+nested	cell	B11	n	32.0
+nested	cell	A12	s	'Mar'
+nested	cell	B12	n	2.0
+nested	cell	A13	s	'Jan'
+nested	cell	B13	n	16.0
+nested	cell	A14	s	'cherry'
+nested	cell	B14	n	256.0
+nested	cell	A15	s	'beet'
+nested	cell	B15	n	2048.0
+nested	cell	A16	s	'z'
+nested	cell	B16	n	9284.0
+nested	cell	A17	s	'Mar'
+nested	cell	B17	n	1024.0
+nested	cell	A18	s	'apple'
+nested	cell	B18	n	4.0
+nested	cell	A19	s	'fig'
+nested	cell	B19	n	64.0
+nested	cell	A20	s	'Feb'
+nested	cell	B20	n	8192.0
+nested	cell	A21	s	'Grand Total'
+nested	cell	B21	n	16383.0
+nested	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+nested	field	Num	{}	[]
+nested	field	Day	{}	[]
+nested	field	Gap	{}	[]
+nested	field	Mix	{}	[]
+nested	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), (None, {'t': 'default'})]
+nested	field	Amount	{}	[]
+nested	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+nested	rowItems	0	{}	[0]
+nested	rowItems	1	{"r":"1"}	[0]
+nested	rowItems	2	{"r":"1"}	[2]
+nested	rowItems	3	{"r":"1"}	[3]
+nested	rowItems	4	{"r":"1"}	[5]
+nested	rowItems	5	{"r":"1"}	[8]
+nested	rowItems	6	{}	[1]
+nested	rowItems	7	{"r":"1"}	[0]
+nested	rowItems	8	{"r":"1"}	[1]
+nested	rowItems	9	{"r":"1"}	[4]
+nested	rowItems	10	{"r":"1"}	[6]
+nested	rowItems	11	{"r":"1"}	[7]
+nested	rowItems	12	{}	[2]
+nested	rowItems	13	{"r":"1"}	[1]
+nested	rowItems	14	{"r":"1"}	[2]
+nested	rowItems	15	{"r":"1"}	[3]
+nested	rowItems	16	{"r":"1"}	[9]
+nested	rowItems	17	{"t":"grand"}	[0]
+nested	colItems	0	{}	[]
+nested	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+nested.next	cell	A3	s	'Row Labels'
+nested.next	cell	B3	s	'Sum of Amount'
+nested.next	cell	A4	s	'y'
+nested.next	cell	B4	n	4744.0
+nested.next	cell	A5	s	'apple'
+nested.next	cell	B5	n	512.0
+nested.next	cell	A6	s	'fig'
+nested.next	cell	B6	n	8.0
+nested.next	cell	A7	s	'10'
+nested.next	cell	B7	n	128.0
+nested.next	cell	A8	s	'zest'
+nested.next	cell	B8	n	4096.0
+nested.next	cell	A9	s	'x'
+nested.next	cell	B9	n	2354.0
+nested.next	cell	A10	s	'pear'
+nested.next	cell	B10	n	32.0
+nested.next	cell	A11	s	'Mar'
+nested.next	cell	B11	n	2.0
+nested.next	cell	A12	s	'Jan'
+nested.next	cell	B12	n	16.0
+nested.next	cell	A13	s	'cherry'
+nested.next	cell	B13	n	256.0
+nested.next	cell	A14	s	'beet'
+nested.next	cell	B14	n	2048.0
+nested.next	cell	A15	s	'z'
+nested.next	cell	B15	n	9220.0
+nested.next	cell	A16	s	'Mar'
+nested.next	cell	B16	n	1024.0
+nested.next	cell	A17	s	'apple'
+nested.next	cell	B17	n	4.0
+nested.next	cell	A18	s	'Dec'
+nested.next	cell	B18	n	8192.0
+nested.next	cell	A19	s	'w'
+nested.next	cell	B19	n	1.0
+nested.next	cell	A20	s	'yam'
+nested.next	cell	B20	n	1.0
+nested.next	cell	A21	s	'a'
+nested.next	cell	B21	n	64.0
+nested.next	cell	A22	s	'acorn'
+nested.next	cell	B22	n	64.0
+nested.next	cell	A23	s	'Grand Total'
+nested.next	cell	B23	n	16383.0
+nested.next	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+nested.next	field	Num	{}	[]
+nested.next	field	Day	{}	[]
+nested.next	field	Gap	{}	[]
+nested.next	field	Mix	{}	[]
+nested.next	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), ('w', {}), ('a', {}), (None, {'t': 'default'})]
+nested.next	field	Amount	{}	[]
+nested.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+nested.next	rowItems	0	{}	[0]
+nested.next	rowItems	1	{"r":"1"}	[2]
+nested.next	rowItems	2	{"r":"1"}	[3]
+nested.next	rowItems	3	{"r":"1"}	[5]
+nested.next	rowItems	4	{"r":"1"}	[8]
+nested.next	rowItems	5	{}	[1]
+nested.next	rowItems	6	{"r":"1"}	[0]
+nested.next	rowItems	7	{"r":"1"}	[1]
+nested.next	rowItems	8	{"r":"1"}	[4]
+nested.next	rowItems	9	{"r":"1"}	[6]
+nested.next	rowItems	10	{"r":"1"}	[7]
+nested.next	rowItems	11	{}	[2]
+nested.next	rowItems	12	{"r":"1"}	[1]
+nested.next	rowItems	13	{"r":"1"}	[2]
+nested.next	rowItems	14	{"r":"1"}	[12]
+nested.next	rowItems	15	{}	[3]
+nested.next	rowItems	16	{"r":"1"}	[10]
+nested.next	rowItems	17	{}	[4]
+nested.next	rowItems	18	{"r":"1"}	[11]
+nested.next	rowItems	19	{"t":"grand"}	[0]
+nested.next	colItems	0	{}	[]
+nested_columns	cell	A3	s	'Sum of Amount'
+nested_columns	cell	B3	s	'Column Labels'
+nested_columns	cell	B4	s	'y'
+nested_columns	cell	F4	s	'y Total'
+nested_columns	cell	G4	s	'x'
+nested_columns	cell	L4	s	'x Total'
+nested_columns	cell	M4	s	'z'
+nested_columns	cell	Q4	s	'z Total'
+nested_columns	cell	R4	s	'Grand Total'
+nested_columns	cell	A5	s	'Row Labels'
+nested_columns	cell	B5	n	7.0
+nested_columns	cell	C5	n	2.5
+nested_columns	cell	D5	n	30.0
+nested_columns	cell	E5	n	-4.0
+nested_columns	cell	G5	n	7.0
+nested_columns	cell	H5	n	2.5
+nested_columns	cell	I5	n	0.0
+nested_columns	cell	J5	n	100.0
+nested_columns	cell	K5	n	1.0
+nested_columns	cell	M5	n	2.5
+nested_columns	cell	N5	n	30.0
+nested_columns	cell	O5	n	12.0
+nested_columns	cell	P5	n	5.0
+nested_columns	cell	A6	s	'm'
+nested_columns	cell	B6	n	1.0
+nested_columns	cell	D6	n	512.0
+nested_columns	cell	F6	n	513.0
+nested_columns	cell	R6	n	513.0
+nested_columns	cell	A7	s	'(blank)'
+nested_columns	cell	G7	n	16.0
+nested_columns	cell	H7	n	2.0
+nested_columns	cell	L7	n	18.0
+nested_columns	cell	P7	n	1024.0
+nested_columns	cell	Q7	n	1024.0
+nested_columns	cell	R7	n	1042.0
+nested_columns	cell	A8	s	'c'
+nested_columns	cell	N8	n	4.0
+nested_columns	cell	O8	n	64.0
+nested_columns	cell	Q8	n	68.0
+nested_columns	cell	R8	n	68.0
+nested_columns	cell	A9	s	'a'
+nested_columns	cell	B9	n	4096.0
+nested_columns	cell	E9	n	8.0
+nested_columns	cell	F9	n	4104.0
+nested_columns	cell	J9	n	256.0
+nested_columns	cell	L9	n	256.0
+nested_columns	cell	R9	n	4360.0
+nested_columns	cell	A10	s	'z'
+nested_columns	cell	I10	n	32.0
+nested_columns	cell	L10	n	32.0
+nested_columns	cell	R10	n	32.0
+nested_columns	cell	A11	s	'b'
+nested_columns	cell	C11	n	128.0
+nested_columns	cell	F11	n	128.0
+nested_columns	cell	R11	n	128.0
+nested_columns	cell	A12	s	'k'
+nested_columns	cell	K12	n	2048.0
+nested_columns	cell	L12	n	2048.0
+nested_columns	cell	R12	n	2048.0
+nested_columns	cell	A13	s	'd'
+nested_columns	cell	M13	n	8192.0
+nested_columns	cell	Q13	n	8192.0
+nested_columns	cell	R13	n	8192.0
+nested_columns	cell	A14	s	'Grand Total'
+nested_columns	cell	B14	n	4097.0
+nested_columns	cell	C14	n	128.0
+nested_columns	cell	D14	n	512.0
+nested_columns	cell	E14	n	8.0
+nested_columns	cell	F14	n	4745.0
+nested_columns	cell	G14	n	16.0
+nested_columns	cell	H14	n	2.0
+nested_columns	cell	I14	n	32.0
+nested_columns	cell	J14	n	256.0
+nested_columns	cell	K14	n	2048.0
+nested_columns	cell	L14	n	2354.0
+nested_columns	cell	M14	n	8192.0
+nested_columns	cell	N14	n	4.0
+nested_columns	cell	O14	n	64.0
+nested_columns	cell	P14	n	1024.0
+nested_columns	cell	Q14	n	9284.0
+nested_columns	cell	R14	n	16383.0
+nested_columns	field	Text	{}	[]
+nested_columns	field	Num	{"axis":"axisCol"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {}), ('100', {}), ('5', {}), ('1', {}), (None, {'t': 'default'})]
+nested_columns	field	Day	{}	[]
+nested_columns	field	Gap	{"axis":"axisRow"}	[('m', {}), (None, {}), ('c', {}), ('a', {}), ('z', {}), ('b', {}), ('k', {}), ('d', {}), (None, {'t': 'default'})]
+nested_columns	field	Mix	{}	[]
+nested_columns	field	Side	{"axis":"axisCol"}	[('y', {}), ('x', {}), ('z', {}), (None, {'t': 'default'})]
+nested_columns	field	Amount	{}	[]
+nested_columns	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+nested_columns	rowItems	0	{}	[0]
+nested_columns	rowItems	1	{}	[1]
+nested_columns	rowItems	2	{}	[2]
+nested_columns	rowItems	3	{}	[3]
+nested_columns	rowItems	4	{}	[4]
+nested_columns	rowItems	5	{}	[5]
+nested_columns	rowItems	6	{}	[6]
+nested_columns	rowItems	7	{}	[7]
+nested_columns	rowItems	8	{"t":"grand"}	[0]
+nested_columns	colItems	0	{}	[0, 0]
+nested_columns	colItems	1	{"r":"1"}	[1]
+nested_columns	colItems	2	{"r":"1"}	[2]
+nested_columns	colItems	3	{"r":"1"}	[3]
+nested_columns	colItems	4	{"t":"default"}	[0]
+nested_columns	colItems	5	{}	[1, 0]
+nested_columns	colItems	6	{"r":"1"}	[1]
+nested_columns	colItems	7	{"r":"1"}	[4]
+nested_columns	colItems	8	{"r":"1"}	[6]
+nested_columns	colItems	9	{"r":"1"}	[8]
+nested_columns	colItems	10	{"t":"default"}	[1]
+nested_columns	colItems	11	{}	[2, 1]
+nested_columns	colItems	12	{"r":"1"}	[2]
+nested_columns	colItems	13	{"r":"1"}	[5]
+nested_columns	colItems	14	{"r":"1"}	[7]
+nested_columns	colItems	15	{"t":"default"}	[2]
+nested_columns	colItems	16	{"t":"grand"}	[0]
+nested_columns	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+nested_columns.next	cell	A3	s	'Sum of Amount'
+nested_columns.next	cell	B3	s	'Column Labels'
+nested_columns.next	cell	B4	s	'y'
+nested_columns.next	cell	F4	s	'y Total'
+nested_columns.next	cell	G4	s	'x'
+nested_columns.next	cell	L4	s	'x Total'
+nested_columns.next	cell	M4	s	'z'
+nested_columns.next	cell	P4	s	'z Total'
+nested_columns.next	cell	Q4	s	'w'
+nested_columns.next	cell	R4	s	'w Total'
+nested_columns.next	cell	S4	s	'a'
+nested_columns.next	cell	T4	s	'a Total'
+nested_columns.next	cell	U4	s	'Grand Total'
+nested_columns.next	cell	A5	s	'Row Labels'
+nested_columns.next	cell	B5	n	7.0
+nested_columns.next	cell	C5	n	2.5
+nested_columns.next	cell	D5	n	30.0
+nested_columns.next	cell	E5	n	-4.0
+nested_columns.next	cell	G5	n	7.0
+nested_columns.next	cell	H5	n	2.5
+nested_columns.next	cell	I5	n	0.0
+nested_columns.next	cell	J5	n	100.0
+nested_columns.next	cell	K5	n	1.0
+nested_columns.next	cell	M5	n	30.0
+nested_columns.next	cell	N5	n	5.0
+nested_columns.next	cell	O5	n	55.0
+nested_columns.next	cell	Q5	n	6.0
+nested_columns.next	cell	S5	n	-9.0
+nested_columns.next	cell	A6	s	'm'
+nested_columns.next	cell	D6	n	512.0
+nested_columns.next	cell	F6	n	512.0
+nested_columns.next	cell	U6	n	512.0
+nested_columns.next	cell	A7	s	'(blank)'
+nested_columns.next	cell	G7	n	16.0
+nested_columns.next	cell	H7	n	2.0
+nested_columns.next	cell	L7	n	18.0
+nested_columns.next	cell	N7	n	1024.0
+nested_columns.next	cell	O7	n	8192.0
+nested_columns.next	cell	P7	n	9216.0
+nested_columns.next	cell	U7	n	9234.0
+nested_columns.next	cell	A8	s	'c'
+nested_columns.next	cell	M8	n	4.0
+nested_columns.next	cell	P8	n	4.0
+nested_columns.next	cell	U8	n	4.0
+nested_columns.next	cell	A9	s	'a'
+nested_columns.next	cell	B9	n	4096.0
+nested_columns.next	cell	E9	n	8.0
+nested_columns.next	cell	F9	n	4104.0
+nested_columns.next	cell	J9	n	256.0
+nested_columns.next	cell	L9	n	256.0
+nested_columns.next	cell	S9	n	64.0
+nested_columns.next	cell	T9	n	64.0
+nested_columns.next	cell	U9	n	4424.0
+nested_columns.next	cell	A10	s	'z'
+nested_columns.next	cell	I10	n	32.0
+nested_columns.next	cell	L10	n	32.0
+nested_columns.next	cell	U10	n	32.0
+nested_columns.next	cell	A11	s	'b'
+nested_columns.next	cell	C11	n	128.0
+nested_columns.next	cell	F11	n	128.0
+nested_columns.next	cell	U11	n	128.0
+nested_columns.next	cell	A12	s	'k'
+nested_columns.next	cell	K12	n	2048.0
+nested_columns.next	cell	L12	n	2048.0
+nested_columns.next	cell	U12	n	2048.0
+nested_columns.next	cell	A13	s	'y'
+nested_columns.next	cell	Q13	n	1.0
+nested_columns.next	cell	R13	n	1.0
+nested_columns.next	cell	U13	n	1.0
+nested_columns.next	cell	A14	s	'Grand Total'
+nested_columns.next	cell	B14	n	4096.0
+nested_columns.next	cell	C14	n	128.0
+nested_columns.next	cell	D14	n	512.0
+nested_columns.next	cell	E14	n	8.0
+nested_columns.next	cell	F14	n	4744.0
+nested_columns.next	cell	G14	n	16.0
+nested_columns.next	cell	H14	n	2.0
+nested_columns.next	cell	I14	n	32.0
+nested_columns.next	cell	J14	n	256.0
+nested_columns.next	cell	K14	n	2048.0
+nested_columns.next	cell	L14	n	2354.0
+nested_columns.next	cell	M14	n	4.0
+nested_columns.next	cell	N14	n	1024.0
+nested_columns.next	cell	O14	n	8192.0
+nested_columns.next	cell	P14	n	9220.0
+nested_columns.next	cell	Q14	n	1.0
+nested_columns.next	cell	R14	n	1.0
+nested_columns.next	cell	S14	n	64.0
+nested_columns.next	cell	T14	n	64.0
+nested_columns.next	cell	U14	n	16383.0
+nested_columns.next	field	Text	{}	[]
+nested_columns.next	field	Num	{"axis":"axisCol"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {'m': '1'}), ('100', {}), ('5', {}), ('1', {}), ('6', {}), ('-9', {}), ('55', {}), (None, {'t': 'default'})]
+nested_columns.next	field	Day	{}	[]
+nested_columns.next	field	Gap	{"axis":"axisRow"}	[('m', {}), (None, {}), ('c', {}), ('a', {}), ('z', {}), ('b', {}), ('k', {}), ('d', {'m': '1'}), ('y', {}), (None, {'t': 'default'})]
+nested_columns.next	field	Mix	{}	[]
+nested_columns.next	field	Side	{"axis":"axisCol"}	[('y', {}), ('x', {}), ('z', {}), ('w', {}), ('a', {}), (None, {'t': 'default'})]
+nested_columns.next	field	Amount	{}	[]
+nested_columns.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+nested_columns.next	rowItems	0	{}	[0]
+nested_columns.next	rowItems	1	{}	[1]
+nested_columns.next	rowItems	2	{}	[2]
+nested_columns.next	rowItems	3	{}	[3]
+nested_columns.next	rowItems	4	{}	[4]
+nested_columns.next	rowItems	5	{}	[5]
+nested_columns.next	rowItems	6	{}	[6]
+nested_columns.next	rowItems	7	{}	[8]
+nested_columns.next	rowItems	8	{"t":"grand"}	[0]
+nested_columns.next	colItems	0	{}	[0, 0]
+nested_columns.next	colItems	1	{"r":"1"}	[1]
+nested_columns.next	colItems	2	{"r":"1"}	[2]
+nested_columns.next	colItems	3	{"r":"1"}	[3]
+nested_columns.next	colItems	4	{"t":"default"}	[0]
+nested_columns.next	colItems	5	{}	[1, 0]
+nested_columns.next	colItems	6	{"r":"1"}	[1]
+nested_columns.next	colItems	7	{"r":"1"}	[4]
+nested_columns.next	colItems	8	{"r":"1"}	[6]
+nested_columns.next	colItems	9	{"r":"1"}	[8]
+nested_columns.next	colItems	10	{"t":"default"}	[1]
+nested_columns.next	colItems	11	{}	[2, 2]
+nested_columns.next	colItems	12	{"r":"1"}	[7]
+nested_columns.next	colItems	13	{"r":"1"}	[11]
+nested_columns.next	colItems	14	{"t":"default"}	[2]
+nested_columns.next	colItems	15	{}	[3, 9]
+nested_columns.next	colItems	16	{"t":"default"}	[3]
+nested_columns.next	colItems	17	{}	[4, 10]
+nested_columns.next	colItems	18	{"t":"default"}	[4]
+nested_columns.next	colItems	19	{"t":"grand"}	[0]
+page	cell	A1	s	'Text'
+page	cell	B1	s	'(All)'
+page	cell	A2	s	'Mix'
+page	cell	B2	s	'(All)'
+page	cell	A4	s	'Row Labels'
+page	cell	B4	s	'Sum of Amount'
+page	cell	A5	s	'y'
+page	cell	B5	n	4745.0
+page	cell	A6	s	'x'
+page	cell	B6	n	2354.0
+page	cell	A7	s	'z'
+page	cell	B7	n	9284.0
+page	cell	A8	s	'Grand Total'
+page	cell	B8	n	16383.0
+page	field	Text	{"axis":"axisPage"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+page	field	Num	{}	[]
+page	field	Day	{}	[]
+page	field	Gap	{}	[]
+page	field	Mix	{"axis":"axisPage"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {}), (None, {'t': 'default'})]
+page	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), (None, {'t': 'default'})]
+page	field	Amount	{}	[]
+page	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+page	rowItems	0	{}	[0]
+page	rowItems	1	{}	[1]
+page	rowItems	2	{}	[2]
+page	rowItems	3	{"t":"grand"}	[0]
+page	colItems	0	{}	[]
+page	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+page.next	cell	A1	s	'Text'
+page.next	cell	B1	s	'(All)'
+page.next	cell	A2	s	'Mix'
+page.next	cell	B2	s	'(All)'
+page.next	cell	A4	s	'Row Labels'
+page.next	cell	B4	s	'Sum of Amount'
+page.next	cell	A5	s	'y'
+page.next	cell	B5	n	4744.0
+page.next	cell	A6	s	'x'
+page.next	cell	B6	n	2354.0
+page.next	cell	A7	s	'z'
+page.next	cell	B7	n	9220.0
+page.next	cell	A8	s	'w'
+page.next	cell	B8	n	1.0
+page.next	cell	A9	s	'a'
+page.next	cell	B9	n	64.0
+page.next	cell	A10	s	'Grand Total'
+page.next	cell	B10	n	16383.0
+page.next	field	Text	{"axis":"axisPage"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+page.next	field	Num	{}	[]
+page.next	field	Day	{}	[]
+page.next	field	Gap	{}	[]
+page.next	field	Mix	{"axis":"axisPage"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {'m': '1'}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {'m': '1'}), ('yam', {}), ('1', {}), ('2020-01-01T00:00:00', {}), (None, {'t': 'default'})]
+page.next	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), ('w', {}), ('a', {}), (None, {'t': 'default'})]
+page.next	field	Amount	{}	[]
+page.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+page.next	rowItems	0	{}	[0]
+page.next	rowItems	1	{}	[1]
+page.next	rowItems	2	{}	[2]
+page.next	rowItems	3	{}	[3]
+page.next	rowItems	4	{}	[4]
+page.next	rowItems	5	{"t":"grand"}	[0]
+page.next	colItems	0	{}	[]
+ascending	cell	A3	s	'Sum of Amount'
+ascending	cell	B3	s	'Column Labels'
+ascending	cell	A4	s	'Row Labels'
+ascending	cell	B4	n	7.0
+ascending	cell	C4	n	2.5
+ascending	cell	D4	n	30.0
+ascending	cell	E4	n	-4.0
+ascending	cell	F4	n	0.0
+ascending	cell	G4	n	12.0
+ascending	cell	H4	n	100.0
+ascending	cell	I4	n	5.0
+ascending	cell	J4	n	1.0
+ascending	cell	K4	s	'Grand Total'
+ascending	cell	A5	s	'Jan'
+ascending	cell	B5	n	16.0
+ascending	cell	K5	n	16.0
+ascending	cell	A6	s	'Feb'
+ascending	cell	C6	n	8192.0
+ascending	cell	K6	n	8192.0
+ascending	cell	A7	s	'Mar'
+ascending	cell	C7	n	2.0
+ascending	cell	I7	n	1024.0
+ascending	cell	K7	n	1026.0
+ascending	cell	A8	s	'10'
+ascending	cell	C8	n	128.0
+ascending	cell	K8	n	128.0
+ascending	cell	A9	s	'apple'
+ascending	cell	D9	n	516.0
+ascending	cell	K9	n	516.0
+ascending	cell	A10	s	'beet'
+ascending	cell	J10	n	2048.0
+ascending	cell	K10	n	2048.0
+ascending	cell	A11	s	'cherry'
+ascending	cell	H11	n	256.0
+ascending	cell	K11	n	256.0
+ascending	cell	A12	s	'fig'
+ascending	cell	E12	n	8.0
+ascending	cell	G12	n	64.0
+ascending	cell	K12	n	72.0
+ascending	cell	A13	s	'pear'
+ascending	cell	B13	n	1.0
+ascending	cell	F13	n	32.0
+ascending	cell	K13	n	33.0
+ascending	cell	A14	s	'zest'
+ascending	cell	B14	n	4096.0
+ascending	cell	K14	n	4096.0
+ascending	cell	A15	s	'Grand Total'
+ascending	cell	B15	n	4113.0
+ascending	cell	C15	n	8322.0
+ascending	cell	D15	n	516.0
+ascending	cell	E15	n	8.0
+ascending	cell	F15	n	32.0
+ascending	cell	G15	n	64.0
+ascending	cell	H15	n	256.0
+ascending	cell	I15	n	1024.0
+ascending	cell	J15	n	2048.0
+ascending	cell	K15	n	16383.0
+ascending	field	Text	{"axis":"axisRow","sortType":"ascending"}	[('Jan', {}), ('Feb', {}), ('Mar', {}), ('10', {}), ('apple', {}), ('beet', {}), ('cherry', {}), ('fig', {}), ('pear', {}), ('zest', {}), (None, {'t': 'default'})]
+ascending	field	Num	{"axis":"axisCol"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {}), ('100', {}), ('5', {}), ('1', {}), (None, {'t': 'default'})]
+ascending	field	Day	{}	[]
+ascending	field	Gap	{}	[]
+ascending	field	Mix	{}	[]
+ascending	field	Side	{}	[]
+ascending	field	Amount	{}	[]
+ascending	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+ascending	rowItems	0	{}	[0]
+ascending	rowItems	1	{}	[1]
+ascending	rowItems	2	{}	[2]
+ascending	rowItems	3	{}	[3]
+ascending	rowItems	4	{}	[4]
+ascending	rowItems	5	{}	[5]
+ascending	rowItems	6	{}	[6]
+ascending	rowItems	7	{}	[7]
+ascending	rowItems	8	{}	[8]
+ascending	rowItems	9	{}	[9]
+ascending	rowItems	10	{"t":"grand"}	[0]
+ascending	colItems	0	{}	[0]
+ascending	colItems	1	{}	[1]
+ascending	colItems	2	{}	[2]
+ascending	colItems	3	{}	[3]
+ascending	colItems	4	{}	[4]
+ascending	colItems	5	{}	[5]
+ascending	colItems	6	{}	[6]
+ascending	colItems	7	{}	[7]
+ascending	colItems	8	{}	[8]
+ascending	colItems	9	{"t":"grand"}	[0]
+ascending	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+ascending.next	cell	A3	s	'Sum of Amount'
+ascending.next	cell	B3	s	'Column Labels'
+ascending.next	cell	A4	s	'Row Labels'
+ascending.next	cell	B4	n	7.0
+ascending.next	cell	C4	n	2.5
+ascending.next	cell	D4	n	30.0
+ascending.next	cell	E4	n	-4.0
+ascending.next	cell	F4	n	0.0
+ascending.next	cell	G4	n	100.0
+ascending.next	cell	H4	n	5.0
+ascending.next	cell	I4	n	1.0
+ascending.next	cell	J4	n	6.0
+ascending.next	cell	K4	n	-9.0
+ascending.next	cell	L4	n	55.0
+ascending.next	cell	M4	s	'Grand Total'
+ascending.next	cell	A5	s	'Jan'
+ascending.next	cell	B5	n	16.0
+ascending.next	cell	M5	n	16.0
+ascending.next	cell	A6	s	'Mar'
+ascending.next	cell	C6	n	2.0
+ascending.next	cell	H6	n	1024.0
+ascending.next	cell	M6	n	1026.0
+ascending.next	cell	A7	s	'Dec'
+ascending.next	cell	L7	n	8192.0
+ascending.next	cell	M7	n	8192.0
+ascending.next	cell	A8	s	'10'
+ascending.next	cell	C8	n	128.0
+ascending.next	cell	M8	n	128.0
+ascending.next	cell	A9	s	'acorn'
+ascending.next	cell	K9	n	64.0
+ascending.next	cell	M9	n	64.0
+ascending.next	cell	A10	s	'apple'
+ascending.next	cell	D10	n	516.0
+ascending.next	cell	M10	n	516.0
+ascending.next	cell	A11	s	'beet'
+ascending.next	cell	I11	n	2048.0
+ascending.next	cell	M11	n	2048.0
+ascending.next	cell	A12	s	'cherry'
+ascending.next	cell	G12	n	256.0
+ascending.next	cell	M12	n	256.0
+ascending.next	cell	A13	s	'fig'
+ascending.next	cell	E13	n	8.0
+ascending.next	cell	M13	n	8.0
+ascending.next	cell	A14	s	'pear'
+ascending.next	cell	F14	n	32.0
+ascending.next	cell	M14	n	32.0
+ascending.next	cell	A15	s	'yam'
+ascending.next	cell	J15	n	1.0
+ascending.next	cell	M15	n	1.0
+ascending.next	cell	A16	s	'zest'
+ascending.next	cell	B16	n	4096.0
+ascending.next	cell	M16	n	4096.0
+ascending.next	cell	A17	s	'Grand Total'
+ascending.next	cell	B17	n	4112.0
+ascending.next	cell	C17	n	130.0
+ascending.next	cell	D17	n	516.0
+ascending.next	cell	E17	n	8.0
+ascending.next	cell	F17	n	32.0
+ascending.next	cell	G17	n	256.0
+ascending.next	cell	H17	n	1024.0
+ascending.next	cell	I17	n	2048.0
+ascending.next	cell	J17	n	1.0
+ascending.next	cell	K17	n	64.0
+ascending.next	cell	L17	n	8192.0
+ascending.next	cell	M17	n	16383.0
+ascending.next	field	Text	{"axis":"axisRow","sortType":"ascending"}	[('Jan', {}), ('Feb', {'m': '1'}), ('Mar', {}), ('Dec', {}), ('10', {}), ('acorn', {}), ('apple', {}), ('beet', {}), ('cherry', {}), ('fig', {}), ('pear', {}), ('yam', {}), ('zest', {}), (None, {'t': 'default'})]
+ascending.next	field	Num	{"axis":"axisCol"}	[('7', {}), ('2.5', {}), ('30', {}), ('-4', {}), ('0', {}), ('12', {'m': '1'}), ('100', {}), ('5', {}), ('1', {}), ('6', {}), ('-9', {}), ('55', {}), (None, {'t': 'default'})]
+ascending.next	field	Day	{}	[]
+ascending.next	field	Gap	{}	[]
+ascending.next	field	Mix	{}	[]
+ascending.next	field	Side	{}	[]
+ascending.next	field	Amount	{}	[]
+ascending.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+ascending.next	rowItems	0	{}	[0]
+ascending.next	rowItems	1	{}	[2]
+ascending.next	rowItems	2	{}	[3]
+ascending.next	rowItems	3	{}	[4]
+ascending.next	rowItems	4	{}	[5]
+ascending.next	rowItems	5	{}	[6]
+ascending.next	rowItems	6	{}	[7]
+ascending.next	rowItems	7	{}	[8]
+ascending.next	rowItems	8	{}	[9]
+ascending.next	rowItems	9	{}	[10]
+ascending.next	rowItems	10	{}	[11]
+ascending.next	rowItems	11	{}	[12]
+ascending.next	rowItems	12	{"t":"grand"}	[0]
+ascending.next	colItems	0	{}	[0]
+ascending.next	colItems	1	{}	[1]
+ascending.next	colItems	2	{}	[2]
+ascending.next	colItems	3	{}	[3]
+ascending.next	colItems	4	{}	[4]
+ascending.next	colItems	5	{}	[6]
+ascending.next	colItems	6	{}	[7]
+ascending.next	colItems	7	{}	[8]
+ascending.next	colItems	8	{}	[9]
+ascending.next	colItems	9	{}	[10]
+ascending.next	colItems	10	{}	[11]
+ascending.next	colItems	11	{"t":"grand"}	[0]
+descending	cell	A3	s	'Row Labels'
+descending	cell	B3	s	'Sum of Amount'
+descending	cell	A4	s	'(blank)'
+descending	cell	B4	n	8.0
+descending	cell	A5	n	45662.0
+descending	cell	B5	n	4.0
+descending	cell	A6	n	45296.0
+descending	cell	B6	n	256.0
+descending	cell	A7	s	'#N/A'
+descending	cell	B7	n	128.0
+descending	cell	A8	s	'TRUE'
+descending	cell	B8	n	16.0
+descending	cell	A9	s	'FALSE'
+descending	cell	B9	n	1024.0
+descending	cell	A10	s	'pear'
+descending	cell	B10	n	2049.0
+descending	cell	A11	s	'Apple'
+descending	cell	B11	n	32.0
+descending	cell	A12	s	'10'
+descending	cell	B12	n	512.0
+descending	cell	A13	s	'Mar'
+descending	cell	B13	n	4096.0
+descending	cell	A14	n	10.0
+descending	cell	B14	n	2.0
+descending	cell	A15	n	2.0
+descending	cell	B15	n	64.0
+descending	cell	A16	n	-1.0
+descending	cell	B16	n	8192.0
+descending	cell	A17	s	'Grand Total'
+descending	cell	B17	n	16383.0
+descending	field	Text	{}	[]
+descending	field	Num	{}	[]
+descending	field	Day	{}	[]
+descending	field	Gap	{}	[]
+descending	field	Mix	{"axis":"axisRow","sortType":"descending"}	[(None, {}), ('2025-01-05T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('#N/A', {}), ('1', {}), ('0', {}), ('pear', {}), ('Apple', {}), ('10', {}), ('Mar', {}), ('10', {}), ('2', {}), ('-1', {}), (None, {'t': 'default'})]
+descending	field	Side	{}	[]
+descending	field	Amount	{}	[]
+descending	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+descending	rowItems	0	{}	[0]
+descending	rowItems	1	{}	[1]
+descending	rowItems	2	{}	[2]
+descending	rowItems	3	{}	[3]
+descending	rowItems	4	{}	[4]
+descending	rowItems	5	{}	[5]
+descending	rowItems	6	{}	[6]
+descending	rowItems	7	{}	[7]
+descending	rowItems	8	{}	[8]
+descending	rowItems	9	{}	[9]
+descending	rowItems	10	{}	[10]
+descending	rowItems	11	{}	[11]
+descending	rowItems	12	{}	[12]
+descending	rowItems	13	{"t":"grand"}	[0]
+descending	colItems	0	{}	[]
+descending	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+descending.next	cell	A3	s	'Row Labels'
+descending.next	cell	B3	s	'Sum of Amount'
+descending.next	cell	A4	s	'(blank)'
+descending.next	cell	B4	n	8.0
+descending.next	cell	A5	n	45662.0
+descending.next	cell	B5	n	4.0
+descending.next	cell	A6	n	45296.0
+descending.next	cell	B6	n	256.0
+descending.next	cell	A7	n	43831.0
+descending.next	cell	B7	n	8192.0
+descending.next	cell	A8	s	'#N/A'
+descending.next	cell	B8	n	128.0
+descending.next	cell	A9	s	'TRUE'
+descending.next	cell	B9	n	16.0
+descending.next	cell	A10	s	'FALSE'
+descending.next	cell	B10	n	1024.0
+descending.next	cell	A11	s	'yam'
+descending.next	cell	B11	n	1.0
+descending.next	cell	A12	s	'pear'
+descending.next	cell	B12	n	2048.0
+descending.next	cell	A13	s	'Apple'
+descending.next	cell	B13	n	32.0
+descending.next	cell	A14	s	'10'
+descending.next	cell	B14	n	512.0
+descending.next	cell	A15	s	'Mar'
+descending.next	cell	B15	n	4096.0
+descending.next	cell	A16	n	10.0
+descending.next	cell	B16	n	2.0
+descending.next	cell	A17	n	1.0
+descending.next	cell	B17	n	64.0
+descending.next	cell	A18	s	'Grand Total'
+descending.next	cell	B18	n	16383.0
+descending.next	field	Text	{}	[]
+descending.next	field	Num	{}	[]
+descending.next	field	Day	{}	[]
+descending.next	field	Gap	{}	[]
+descending.next	field	Mix	{"axis":"axisRow","sortType":"descending"}	[(None, {}), ('2025-01-05T00:00:00', {}), ('2024-01-05T00:00:00', {}), ('2020-01-01T00:00:00', {}), ('#N/A', {}), ('1', {}), ('0', {}), ('yam', {}), ('pear', {}), ('Apple', {}), ('10', {}), ('Mar', {}), ('10', {}), ('2', {'m': '1'}), ('1', {}), ('-1', {'m': '1'}), (None, {'t': 'default'})]
+descending.next	field	Side	{}	[]
+descending.next	field	Amount	{}	[]
+descending.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+descending.next	rowItems	0	{}	[0]
+descending.next	rowItems	1	{}	[1]
+descending.next	rowItems	2	{}	[2]
+descending.next	rowItems	3	{}	[3]
+descending.next	rowItems	4	{}	[4]
+descending.next	rowItems	5	{}	[5]
+descending.next	rowItems	6	{}	[6]
+descending.next	rowItems	7	{}	[7]
+descending.next	rowItems	8	{}	[8]
+descending.next	rowItems	9	{}	[9]
+descending.next	rowItems	10	{}	[10]
+descending.next	rowItems	11	{}	[11]
+descending.next	rowItems	12	{}	[12]
+descending.next	rowItems	13	{}	[14]
+descending.next	rowItems	14	{"t":"grand"}	[0]
+descending.next	colItems	0	{}	[]
+shared	cell	A3	s	'Row Labels'
+shared	cell	B3	s	'Sum of Amount'
+shared	cell	A4	s	'pear'
+shared	cell	B4	n	33.0
+shared	cell	A5	s	'Mar'
+shared	cell	B5	n	1026.0
+shared	cell	A6	s	'apple'
+shared	cell	B6	n	516.0
+shared	cell	A7	s	'fig'
+shared	cell	B7	n	72.0
+shared	cell	A8	s	'Jan'
+shared	cell	B8	n	16.0
+shared	cell	A9	s	'10'
+shared	cell	B9	n	128.0
+shared	cell	A10	s	'cherry'
+shared	cell	B10	n	256.0
+shared	cell	A11	s	'beet'
+shared	cell	B11	n	2048.0
+shared	cell	A12	s	'zest'
+shared	cell	B12	n	4096.0
+shared	cell	A13	s	'Feb'
+shared	cell	B13	n	8192.0
+shared	cell	A14	s	'Grand Total'
+shared	cell	B14	n	16383.0
+shared	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+shared	field	Num	{}	[]
+shared	field	Day	{}	[]
+shared	field	Gap	{}	[]
+shared	field	Mix	{}	[]
+shared	field	Side	{}	[]
+shared	field	Amount	{}	[]
+shared	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+shared	rowItems	0	{}	[0]
+shared	rowItems	1	{}	[1]
+shared	rowItems	2	{}	[2]
+shared	rowItems	3	{}	[3]
+shared	rowItems	4	{}	[4]
+shared	rowItems	5	{}	[5]
+shared	rowItems	6	{}	[6]
+shared	rowItems	7	{}	[7]
+shared	rowItems	8	{}	[8]
+shared	rowItems	9	{}	[9]
+shared	rowItems	10	{"t":"grand"}	[0]
+shared	colItems	0	{}	[]
+shared	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+shared.next	cell	A3	s	'Row Labels'
+shared.next	cell	B3	s	'Sum of Amount'
+shared.next	cell	A4	s	'pear'
+shared.next	cell	B4	n	32.0
+shared.next	cell	A5	s	'Mar'
+shared.next	cell	B5	n	1026.0
+shared.next	cell	A6	s	'apple'
+shared.next	cell	B6	n	516.0
+shared.next	cell	A7	s	'fig'
+shared.next	cell	B7	n	8.0
+shared.next	cell	A8	s	'Jan'
+shared.next	cell	B8	n	16.0
+shared.next	cell	A9	s	'10'
+shared.next	cell	B9	n	128.0
+shared.next	cell	A10	s	'cherry'
+shared.next	cell	B10	n	256.0
+shared.next	cell	A11	s	'beet'
+shared.next	cell	B11	n	2048.0
+shared.next	cell	A12	s	'zest'
+shared.next	cell	B12	n	4096.0
+shared.next	cell	A13	s	'yam'
+shared.next	cell	B13	n	1.0
+shared.next	cell	A14	s	'acorn'
+shared.next	cell	B14	n	64.0
+shared.next	cell	A15	s	'Dec'
+shared.next	cell	B15	n	8192.0
+shared.next	cell	A16	s	'Grand Total'
+shared.next	cell	B16	n	16383.0
+shared.next	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+shared.next	field	Num	{}	[]
+shared.next	field	Day	{}	[]
+shared.next	field	Gap	{}	[]
+shared.next	field	Mix	{}	[]
+shared.next	field	Side	{}	[]
+shared.next	field	Amount	{}	[]
+shared.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+shared.next	rowItems	0	{}	[0]
+shared.next	rowItems	1	{}	[1]
+shared.next	rowItems	2	{}	[2]
+shared.next	rowItems	3	{}	[3]
+shared.next	rowItems	4	{}	[4]
+shared.next	rowItems	5	{}	[5]
+shared.next	rowItems	6	{}	[6]
+shared.next	rowItems	7	{}	[7]
+shared.next	rowItems	8	{}	[8]
+shared.next	rowItems	9	{}	[10]
+shared.next	rowItems	10	{}	[11]
+shared.next	rowItems	11	{}	[12]
+shared.next	rowItems	12	{"t":"grand"}	[0]
+shared.next	colItems	0	{}	[]
+cached	cell	A3	s	'Row Labels'
+cached	cell	B3	s	'Sum of Amount'
+cached	cell	A4	s	'pear'
+cached	cell	B4	n	33.0
+cached	cell	A5	s	'Mar'
+cached	cell	B5	n	1026.0
+cached	cell	A6	s	'apple'
+cached	cell	B6	n	516.0
+cached	cell	A7	s	'fig'
+cached	cell	B7	n	72.0
+cached	cell	A8	s	'Jan'
+cached	cell	B8	n	16.0
+cached	cell	A9	s	'10'
+cached	cell	B9	n	128.0
+cached	cell	A10	s	'cherry'
+cached	cell	B10	n	256.0
+cached	cell	A11	s	'beet'
+cached	cell	B11	n	2048.0
+cached	cell	A12	s	'zest'
+cached	cell	B12	n	4096.0
+cached	cell	A13	s	'Feb'
+cached	cell	B13	n	8192.0
+cached	cell	A14	s	'Grand Total'
+cached	cell	B14	n	16383.0
+cached	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {}), (None, {'t': 'default'})]
+cached	field	Num	{}	[]
+cached	field	Day	{}	[]
+cached	field	Gap	{}	[]
+cached	field	Mix	{}	[]
+cached	field	Side	{}	[]
+cached	field	Amount	{}	[]
+cached	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+cached	rowItems	0	{}	[0]
+cached	rowItems	1	{}	[1]
+cached	rowItems	2	{}	[2]
+cached	rowItems	3	{}	[3]
+cached	rowItems	4	{}	[4]
+cached	rowItems	5	{}	[5]
+cached	rowItems	6	{}	[6]
+cached	rowItems	7	{}	[7]
+cached	rowItems	8	{}	[8]
+cached	rowItems	9	{}	[9]
+cached	rowItems	10	{"t":"grand"}	[0]
+cached	colItems	0	{}	[]
+cached	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+cached.next	cell	A3	s	'Row Labels'
+cached.next	cell	B3	s	'Sum of Amount'
+cached.next	cell	A4	s	'pear'
+cached.next	cell	B4	n	32.0
+cached.next	cell	A5	s	'Mar'
+cached.next	cell	B5	n	1026.0
+cached.next	cell	A6	s	'apple'
+cached.next	cell	B6	n	516.0
+cached.next	cell	A7	s	'fig'
+cached.next	cell	B7	n	8.0
+cached.next	cell	A8	s	'Jan'
+cached.next	cell	B8	n	16.0
+cached.next	cell	A9	s	'10'
+cached.next	cell	B9	n	128.0
+cached.next	cell	A10	s	'cherry'
+cached.next	cell	B10	n	256.0
+cached.next	cell	A11	s	'beet'
+cached.next	cell	B11	n	2048.0
+cached.next	cell	A12	s	'zest'
+cached.next	cell	B12	n	4096.0
+cached.next	cell	A13	s	'yam'
+cached.next	cell	B13	n	1.0
+cached.next	cell	A14	s	'acorn'
+cached.next	cell	B14	n	64.0
+cached.next	cell	A15	s	'Dec'
+cached.next	cell	B15	n	8192.0
+cached.next	cell	A16	s	'Grand Total'
+cached.next	cell	B16	n	16383.0
+cached.next	field	Text	{"axis":"axisRow"}	[('pear', {}), ('Mar', {}), ('apple', {}), ('fig', {}), ('Jan', {}), ('10', {}), ('cherry', {}), ('beet', {}), ('zest', {}), ('Feb', {'m': '1'}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+cached.next	field	Num	{}	[]
+cached.next	field	Day	{}	[]
+cached.next	field	Gap	{}	[]
+cached.next	field	Mix	{}	[]
+cached.next	field	Side	{}	[]
+cached.next	field	Amount	{}	[]
+cached.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+cached.next	rowItems	0	{}	[0]
+cached.next	rowItems	1	{}	[1]
+cached.next	rowItems	2	{}	[2]
+cached.next	rowItems	3	{}	[3]
+cached.next	rowItems	4	{}	[4]
+cached.next	rowItems	5	{}	[5]
+cached.next	rowItems	6	{}	[6]
+cached.next	rowItems	7	{}	[7]
+cached.next	rowItems	8	{}	[8]
+cached.next	rowItems	9	{}	[10]
+cached.next	rowItems	10	{}	[11]
+cached.next	rowItems	11	{}	[12]
+cached.next	rowItems	12	{"t":"grand"}	[0]
+cached.next	colItems	0	{}	[]
+cached_other	cell	A3	s	'Row Labels'
+cached_other	cell	B3	s	'Sum of Amount'
+cached_other	cell	A4	s	'pear'
+cached_other	cell	B4	n	2049.0
+cached_other	cell	A5	n	10.0
+cached_other	cell	B5	n	2.0
+cached_other	cell	A6	n	45662.0
+cached_other	cell	B6	n	4.0
+cached_other	cell	A7	s	'(blank)'
+cached_other	cell	B7	n	8.0
+cached_other	cell	A8	s	'TRUE'
+cached_other	cell	B8	n	16.0
+cached_other	cell	A9	s	'Apple'
+cached_other	cell	B9	n	32.0
+cached_other	cell	A10	n	2.0
+cached_other	cell	B10	n	64.0
+cached_other	cell	A11	s	'#N/A'
+cached_other	cell	B11	n	128.0
+cached_other	cell	A12	n	45296.0
+cached_other	cell	B12	n	256.0
+cached_other	cell	A13	s	'10'
+cached_other	cell	B13	n	512.0
+cached_other	cell	A14	s	'FALSE'
+cached_other	cell	B14	n	1024.0
+cached_other	cell	A15	s	'Mar'
+cached_other	cell	B15	n	4096.0
+cached_other	cell	A16	n	-1.0
+cached_other	cell	B16	n	8192.0
+cached_other	cell	A17	s	'Grand Total'
+cached_other	cell	B17	n	16383.0
+cached_other	field	Text	{}	[]
+cached_other	field	Num	{}	[]
+cached_other	field	Day	{}	[]
+cached_other	field	Gap	{}	[]
+cached_other	field	Mix	{"axis":"axisRow"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {}), (None, {'t': 'default'})]
+cached_other	field	Side	{}	[]
+cached_other	field	Amount	{}	[]
+cached_other	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+cached_other	rowItems	0	{}	[0]
+cached_other	rowItems	1	{}	[1]
+cached_other	rowItems	2	{}	[2]
+cached_other	rowItems	3	{}	[3]
+cached_other	rowItems	4	{}	[4]
+cached_other	rowItems	5	{}	[5]
+cached_other	rowItems	6	{}	[6]
+cached_other	rowItems	7	{}	[7]
+cached_other	rowItems	8	{}	[8]
+cached_other	rowItems	9	{}	[9]
+cached_other	rowItems	10	{}	[10]
+cached_other	rowItems	11	{}	[11]
+cached_other	rowItems	12	{}	[12]
+cached_other	rowItems	13	{"t":"grand"}	[0]
+cached_other	colItems	0	{}	[]
+cached_other	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+cached_other.next	cell	A3	s	'Row Labels'
+cached_other.next	cell	B3	s	'Sum of Amount'
+cached_other.next	cell	A4	s	'pear'
+cached_other.next	cell	B4	n	2048.0
+cached_other.next	cell	A5	n	10.0
+cached_other.next	cell	B5	n	2.0
+cached_other.next	cell	A6	n	45662.0
+cached_other.next	cell	B6	n	4.0
+cached_other.next	cell	A7	s	'(blank)'
+cached_other.next	cell	B7	n	8.0
+cached_other.next	cell	A8	s	'TRUE'
+cached_other.next	cell	B8	n	16.0
+cached_other.next	cell	A9	s	'Apple'
+cached_other.next	cell	B9	n	32.0
+cached_other.next	cell	A10	s	'#N/A'
+cached_other.next	cell	B10	n	128.0
+cached_other.next	cell	A11	n	45296.0
+cached_other.next	cell	B11	n	256.0
+cached_other.next	cell	A12	s	'10'
+cached_other.next	cell	B12	n	512.0
+cached_other.next	cell	A13	s	'FALSE'
+cached_other.next	cell	B13	n	1024.0
+cached_other.next	cell	A14	s	'Mar'
+cached_other.next	cell	B14	n	4096.0
+cached_other.next	cell	A15	s	'yam'
+cached_other.next	cell	B15	n	1.0
+cached_other.next	cell	A16	n	1.0
+cached_other.next	cell	B16	n	64.0
+cached_other.next	cell	A17	n	43831.0
+cached_other.next	cell	B17	n	8192.0
+cached_other.next	cell	A18	s	'Grand Total'
+cached_other.next	cell	B18	n	16383.0
+cached_other.next	field	Text	{}	[]
+cached_other.next	field	Num	{}	[]
+cached_other.next	field	Day	{}	[]
+cached_other.next	field	Gap	{}	[]
+cached_other.next	field	Mix	{"axis":"axisRow"}	[('pear', {}), ('10', {}), ('2025-01-05T00:00:00', {}), (None, {}), ('1', {}), ('Apple', {}), ('2', {'m': '1'}), ('#N/A', {}), ('2024-01-05T00:00:00', {}), ('10', {}), ('0', {}), ('Mar', {}), ('-1', {'m': '1'}), ('yam', {}), ('1', {}), ('2020-01-01T00:00:00', {}), (None, {'t': 'default'})]
+cached_other.next	field	Side	{}	[]
+cached_other.next	field	Amount	{}	[]
+cached_other.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+cached_other.next	rowItems	0	{}	[0]
+cached_other.next	rowItems	1	{}	[1]
+cached_other.next	rowItems	2	{}	[2]
+cached_other.next	rowItems	3	{}	[3]
+cached_other.next	rowItems	4	{}	[4]
+cached_other.next	rowItems	5	{}	[5]
+cached_other.next	rowItems	6	{}	[7]
+cached_other.next	rowItems	7	{}	[8]
+cached_other.next	rowItems	8	{}	[9]
+cached_other.next	rowItems	9	{}	[10]
+cached_other.next	rowItems	10	{}	[11]
+cached_other.next	rowItems	11	{}	[13]
+cached_other.next	rowItems	12	{}	[14]
+cached_other.next	rowItems	13	{}	[15]
+cached_other.next	rowItems	14	{"t":"grand"}	[0]
+cached_other.next	colItems	0	{}	[]
+partly	cell	A3	s	'Row Labels'
+partly	cell	B3	s	'Sum of Amount'
+partly	cell	A4	s	'Jan'
+partly	cell	B4	n	16.0
+partly	cell	A5	s	'x'
+partly	cell	B5	n	16.0
+partly	cell	A6	s	'Feb'
+partly	cell	B6	n	8192.0
+partly	cell	A7	s	'z'
+partly	cell	B7	n	8192.0
+partly	cell	A8	s	'Mar'
+partly	cell	B8	n	1026.0
+partly	cell	A9	s	'x'
+partly	cell	B9	n	2.0
+partly	cell	A10	s	'z'
+partly	cell	B10	n	1024.0
+partly	cell	A11	s	'10'
+partly	cell	B11	n	128.0
+partly	cell	A12	s	'y'
+partly	cell	B12	n	128.0
+partly	cell	A13	s	'apple'
+partly	cell	B13	n	516.0
+partly	cell	A14	s	'y'
+partly	cell	B14	n	512.0
+partly	cell	A15	s	'z'
+partly	cell	B15	n	4.0
+partly	cell	A16	s	'beet'
+partly	cell	B16	n	2048.0
+partly	cell	A17	s	'x'
+partly	cell	B17	n	2048.0
+partly	cell	A18	s	'cherry'
+partly	cell	B18	n	256.0
+partly	cell	A19	s	'x'
+partly	cell	B19	n	256.0
+partly	cell	A20	s	'fig'
+partly	cell	B20	n	72.0
+partly	cell	A21	s	'y'
+partly	cell	B21	n	8.0
+partly	cell	A22	s	'z'
+partly	cell	B22	n	64.0
+partly	cell	A23	s	'pear'
+partly	cell	B23	n	33.0
+partly	cell	A24	s	'y'
+partly	cell	B24	n	1.0
+partly	cell	A25	s	'x'
+partly	cell	B25	n	32.0
+partly	cell	A26	s	'zest'
+partly	cell	B26	n	4096.0
+partly	cell	A27	s	'y'
+partly	cell	B27	n	4096.0
+partly	cell	A28	s	'Grand Total'
+partly	cell	B28	n	16383.0
+partly	field	Text	{"axis":"axisRow"}	[('Jan', {}), ('Feb', {}), ('Mar', {}), ('10', {}), ('apple', {}), ('beet', {}), ('cherry', {}), ('fig', {}), ('pear', {}), ('zest', {}), (None, {'t': 'default'})]
+partly	field	Num	{}	[]
+partly	field	Day	{}	[]
+partly	field	Gap	{}	[]
+partly	field	Mix	{}	[]
+partly	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), (None, {'t': 'default'})]
+partly	field	Amount	{}	[]
+partly	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+partly	rowItems	0	{}	[0]
+partly	rowItems	1	{"r":"1"}	[1]
+partly	rowItems	2	{}	[1]
+partly	rowItems	3	{"r":"1"}	[2]
+partly	rowItems	4	{}	[2]
+partly	rowItems	5	{"r":"1"}	[1]
+partly	rowItems	6	{"r":"1"}	[2]
+partly	rowItems	7	{}	[3]
+partly	rowItems	8	{"r":"1"}	[0]
+partly	rowItems	9	{}	[4]
+partly	rowItems	10	{"r":"1"}	[0]
+partly	rowItems	11	{"r":"1"}	[2]
+partly	rowItems	12	{}	[5]
+partly	rowItems	13	{"r":"1"}	[1]
+partly	rowItems	14	{}	[6]
+partly	rowItems	15	{"r":"1"}	[1]
+partly	rowItems	16	{}	[7]
+partly	rowItems	17	{"r":"1"}	[0]
+partly	rowItems	18	{"r":"1"}	[2]
+partly	rowItems	19	{}	[8]
+partly	rowItems	20	{"r":"1"}	[0]
+partly	rowItems	21	{"r":"1"}	[1]
+partly	rowItems	22	{}	[9]
+partly	rowItems	23	{"r":"1"}	[0]
+partly	rowItems	24	{"t":"grand"}	[0]
+partly	colItems	0	{}	[]
+partly	fields			['Text', 'Num', 'Day', 'Gap', 'Mix', 'Side', 'Amount']
+partly.next	cell	A3	s	'Row Labels'
+partly.next	cell	B3	s	'Sum of Amount'
+partly.next	cell	A4	s	'Jan'
+partly.next	cell	B4	n	16.0
+partly.next	cell	A5	s	'x'
+partly.next	cell	B5	n	16.0
+partly.next	cell	A6	s	'Mar'
+partly.next	cell	B6	n	1026.0
+partly.next	cell	A7	s	'x'
+partly.next	cell	B7	n	2.0
+partly.next	cell	A8	s	'z'
+partly.next	cell	B8	n	1024.0
+partly.next	cell	A9	s	'10'
+partly.next	cell	B9	n	128.0
+partly.next	cell	A10	s	'y'
+partly.next	cell	B10	n	128.0
+partly.next	cell	A11	s	'apple'
+partly.next	cell	B11	n	516.0
+partly.next	cell	A12	s	'y'
+partly.next	cell	B12	n	512.0
+partly.next	cell	A13	s	'z'
+partly.next	cell	B13	n	4.0
+partly.next	cell	A14	s	'beet'
+partly.next	cell	B14	n	2048.0
+partly.next	cell	A15	s	'x'
+partly.next	cell	B15	n	2048.0
+partly.next	cell	A16	s	'cherry'
+partly.next	cell	B16	n	256.0
+partly.next	cell	A17	s	'x'
+partly.next	cell	B17	n	256.0
+partly.next	cell	A18	s	'fig'
+partly.next	cell	B18	n	8.0
+partly.next	cell	A19	s	'y'
+partly.next	cell	B19	n	8.0
+partly.next	cell	A20	s	'pear'
+partly.next	cell	B20	n	32.0
+partly.next	cell	A21	s	'x'
+partly.next	cell	B21	n	32.0
+partly.next	cell	A22	s	'zest'
+partly.next	cell	B22	n	4096.0
+partly.next	cell	A23	s	'y'
+partly.next	cell	B23	n	4096.0
+partly.next	cell	A24	s	'yam'
+partly.next	cell	B24	n	1.0
+partly.next	cell	A25	s	'w'
+partly.next	cell	B25	n	1.0
+partly.next	cell	A26	s	'acorn'
+partly.next	cell	B26	n	64.0
+partly.next	cell	A27	s	'a'
+partly.next	cell	B27	n	64.0
+partly.next	cell	A28	s	'Dec'
+partly.next	cell	B28	n	8192.0
+partly.next	cell	A29	s	'z'
+partly.next	cell	B29	n	8192.0
+partly.next	cell	A30	s	'Grand Total'
+partly.next	cell	B30	n	16383.0
+partly.next	field	Text	{"axis":"axisRow"}	[('Jan', {}), ('Feb', {'m': '1'}), ('Mar', {}), ('10', {}), ('apple', {}), ('beet', {}), ('cherry', {}), ('fig', {}), ('pear', {}), ('zest', {}), ('yam', {}), ('acorn', {}), ('Dec', {}), (None, {'t': 'default'})]
+partly.next	field	Num	{}	[]
+partly.next	field	Day	{}	[]
+partly.next	field	Gap	{}	[]
+partly.next	field	Mix	{}	[]
+partly.next	field	Side	{"axis":"axisRow"}	[('y', {}), ('x', {}), ('z', {}), ('w', {}), ('a', {}), (None, {'t': 'default'})]
+partly.next	field	Amount	{}	[]
+partly.next	data	0	{"baseField":"0","baseItem":"0","fld":"6","name":"Sum of Amount"}	
+partly.next	rowItems	0	{}	[0]
+partly.next	rowItems	1	{"r":"1"}	[1]
+partly.next	rowItems	2	{}	[2]
+partly.next	rowItems	3	{"r":"1"}	[1]
+partly.next	rowItems	4	{"r":"1"}	[2]
+partly.next	rowItems	5	{}	[3]
+partly.next	rowItems	6	{"r":"1"}	[0]
+partly.next	rowItems	7	{}	[4]
+partly.next	rowItems	8	{"r":"1"}	[0]
+partly.next	rowItems	9	{"r":"1"}	[2]
+partly.next	rowItems	10	{}	[5]
+partly.next	rowItems	11	{"r":"1"}	[1]
+partly.next	rowItems	12	{}	[6]
+partly.next	rowItems	13	{"r":"1"}	[1]
+partly.next	rowItems	14	{}	[7]
+partly.next	rowItems	15	{"r":"1"}	[0]
+partly.next	rowItems	16	{}	[8]
+partly.next	rowItems	17	{"r":"1"}	[1]
+partly.next	rowItems	18	{}	[9]
+partly.next	rowItems	19	{"r":"1"}	[0]
+partly.next	rowItems	20	{}	[10]
+partly.next	rowItems	21	{"r":"1"}	[3]
+partly.next	rowItems	22	{}	[11]
+partly.next	rowItems	23	{"r":"1"}	[4]
+partly.next	rowItems	24	{}	[12]
+partly.next	rowItems	25	{"r":"1"}	[2]
+partly.next	rowItems	26	{"t":"grand"}	[0]
+partly.next	colItems	0	{}	[]
