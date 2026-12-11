@@ -191,6 +191,8 @@ other way round from Excel's menus, which `compute` follows: the file's `rowGran
    :no-value:
 
 .. autodata:: xlrecalc.pivot.ShowAs
+
+.. autodata:: xlrecalc.pivot.SummaryFunction
    :no-value:
 
 .. autodata:: xlrecalc.pivot.ALL_ITEMS
