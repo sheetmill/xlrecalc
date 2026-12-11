@@ -123,7 +123,8 @@ def _letters(col: int) -> str:
 
 def _pos(ref: str) -> tuple[int, int]:
     m = _REF.fullmatch(ref)
-    assert m, ref
+    if m is None:
+        raise ValueError(f"not a cell's address: {ref!r}")
     return int(m[2]), _col(m[1])
 
 
@@ -234,18 +235,23 @@ def refusal(
     lines = "cells" if edit.span is not None else edit.kind
     for part in pivots:
         place = _pivot_place(part)
-        if place is None:
+        found = _pivot_box(part)
+        if place is None or found is None:
             continue
-        (r1, c1), (r2, c2) = (_pos(x) for x in place.split(":"))
+        r1, c1, r2, c2 = found
         lo, hi = (r1, r2) if rows else (c1, c2)
+        side = (c1, c2) if rows else (r1, r2)  # cells shifted across a span: that span's lines
+        if edit.span is not None and (edit.span[1] < side[0] or side[1] < edit.span[0]):
+            continue
+        across = edit.span is None or (edit.span[0] <= side[0] and side[1] <= edit.span[1])
         end = edit.at - edit.count - 1 if edit.count < 0 else edit.at
         through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
-        if through and not (edit.count < 0 and edit.at <= lo and hi <= end):
+        if through and not (edit.count < 0 and edit.at <= lo and hi <= end and across):
             return f"{lines}.pivot_table", f"an edit through the pivot table at {place}"
     sheet_text = sheet_xml.decode("utf-8")
     sheet_filter = re.search(r'<autoFilter\b[^>]*?\bref="([^"]*)"', sheet_text)
     if edit.span is not None and sheet_filter is not None and ":" in sheet_filter.group(1):
-        (r1, c1), (r2, c2) = (_pos(x) for x in sheet_filter.group(1).split(":"))
+        r1, c1, r2, c2 = _area_box(sheet_filter.group(1))
         lo, hi = (c1, c2) if rows else (r1, r2)
         if not (edit.span[1] < lo or hi < edit.span[0]) and edit.at <= (r2 if rows else c2):
             # capture structure_sheet: cells shifted down inside the filter, refused
@@ -273,7 +279,7 @@ def refusal(
         ref = _attr(attrs, "ref")
         if _attr(attrs, "t") != "array" or ref is None or ":" not in ref:
             continue
-        (r1, c1), (r2, c2) = (_pos(x) for x in ref.split(":"))
+        r1, c1, r2, c2 = _area_box(ref)
         a, b = (r1, r2) if rows else (c1, c2)
         lo, hi = (c1, c2) if rows else (r1, r2)
         if edit.span is not None and (edit.span[1] < lo or hi < edit.span[0]):
@@ -314,8 +320,10 @@ def _shared_groups(xml: str) -> dict[str, _Shared]:
             continue
         si = _attr(f.group(1), "si")
         ref = _attr(m.group(1), "r")
-        assert si is not None
-        assert ref is not None
+        if si is None:
+            raise ValueError("a shared formula without its index (si)")
+        if ref is None:
+            raise ValueError("a cell without its address (r)")
         pos = _pos(ref)
         if _attr(f.group(1), "ref") is not None:
             groups.setdefault(si, _Shared(pos, "", []))
@@ -495,11 +503,20 @@ def _put_formula(record: str, formula: str) -> str:
 
 
 def _formula(
-    f_attrs: str, f_text: str | None, edit: Edit, sheet: str, cell: tuple[int, int]
+    f_attrs: str,
+    f_text: str | None,
+    edit: Edit,
+    sheet: str,
+    cell: tuple[int, int],
+    dynamic: bool = False,
 ) -> str | None:
-    """A cell's ``<f>`` with its references moved, or ``None`` when unchanged."""
+    """A cell's ``<f>`` with its references moved, or ``None`` when unchanged.
+
+    A dynamic array's formula has no implicit intersection: a range it loses is ``#REF!``, not
+    ``_xlfn.SINGLE(#REF!)`` (xlcraft's capture ``overwrites``, both platforms).
+    """
     text = _unescape(f_text or "")
-    new_text = move(text, edit, host=sheet, cell=cell) if text else text
+    new_text = move(text, edit, host=sheet, cell=cell, legacy=not dynamic) if text else text
     ref = _attr(f_attrs, "ref")
     new_attrs = f_attrs
     if ref is not None:
@@ -555,14 +572,15 @@ def edit_sheet(
     if moves:
         for area in re.findall(r'<mergeCell ref="([^"]*)"', xml):
             if ":" in area and _cut(area, edit):
-                (r1, c1), (r2, c2) = (_pos(x) for x in area.split(":"))
+                r1, c1, r2, c2 = _area_box(area)
                 covered |= {(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)}
                 covered.discard((r1, c1))
 
     def cell(m: re.Match[str]) -> str:
         attrs, body = m.group(1), m.group(3)
         ref = _attr(attrs, "r")
-        assert ref is not None
+        if ref is None:
+            raise ValueError("a cell without its address (r)")
         old = _pos(ref)
         new = _new_pos(edit, *old, moves)
         if new is None or (old in covered and not _HELD.search(body or "")):
@@ -575,7 +593,8 @@ def edit_sheet(
                 if old in shared:
                     replacement: str | None = shared[old]
                 else:
-                    replacement = _formula(f.group(1), f.group(3), edit, sheet, old)
+                    dynamic = _attr(f.group(1), "t") == "array" and _attr(attrs, "cm") is not None
+                    replacement = _formula(f.group(1), f.group(3), edit, sheet, old, dynamic)
                 if replacement is not None:
                     body = body[: f.start()] + replacement + body[f.end() :]
             return f"<c{attrs}>{body}</c>"
@@ -583,7 +602,10 @@ def edit_sheet(
 
     def row(m: re.Match[str]) -> str:
         attrs, body = m.group(1), m.group(3)
-        r = int(_attr(attrs, "r") or 0)
+        number = _attr(attrs, "r")
+        if number is None or not number.isdigit():
+            raise ValueError(f"a row without its number (r): {number!r}")
+        r = int(number)
         if renumber and edit.kind == "rows":
             new = point(edit.at, edit.count, MAX_ROW, r)
             if new is None:
@@ -621,6 +643,7 @@ def edit_sheet(
         xml = _paste_merges(xml, edit, sheet, text)
         xml = _paste_links(xml, edit, sheet, text)
         xml = _paste_formats(xml, edit, sheet, text, before)
+        xml = _paste_sparklines(xml, edit, sheet, before if text is None else text)
         box = _box(xml)
         if box is not None:
             xml = re.sub(r'<dimension ref="[^"]*"', f'<dimension ref="{box}"', xml, count=1)
@@ -1225,9 +1248,10 @@ class _Table:
 
 def _table(xml: str) -> _Table:
     m = re.search(r"<(?:\w+:)?table\b([^>]*)>", xml)
-    assert m, "not a table part"
+    if m is None:
+        raise ValueError("not a table part")
     attrs = m.group(1)
-    (r1, c1), (r2, c2) = (_pos(x) for x in (_attr(attrs, "ref") or "").split(":"))
+    r1, c1, r2, c2 = _area_box(_attr(attrs, "ref") or "")
     names = re.findall(r'<(?:\w+:)?tableColumn\b[^>]*?\sname="([^"]*)"', xml)
     return _Table(
         _unescape(_attr(attrs, "displayName") or ""),
@@ -1510,7 +1534,7 @@ def edit_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
         ref = f"{_letters(t.c1)}{t.r1}:{_letters(t.c2 + edit.count)}{t.r2}"
     if ref is None:
         return None
-    (r1, c1), (r2, c2) = (_pos(x) for x in ref.split(":"))
+    r1, c1, r2, c2 = _area_box(ref)
     totals = t.totals
     if totals and rows and point(edit.at, edit.count, MAX_ROW, t.r2) is None:
         totals = 0  # not captured: a totals row of more than one row
@@ -2132,6 +2156,27 @@ def edit_threaded_comments(xml_bytes: bytes, edit: Edit) -> bytes:
 def _pivot_place(xml: bytes) -> str | None:
     m = re.search(r'<(?:\w+:)?location\b[^>]*?\bref="([^"]*)"', xml.decode("utf-8"))
     return m.group(1) if m else None
+
+
+def _pivot_box(xml: bytes) -> tuple[int, int, int, int] | None:
+    """A pivot table's cells: its location and, above it, its report filters' cells.
+
+    Excel deletes the table with rows, columns or cells that take all of these, and makes no
+    deletion that takes part of them, its location alone included (xlcraft's capture
+    ``overwrites``, both platforms). The filters stand ``rowPageCount`` rows above the location's
+    first, a row between, two columns each of ``colPageCount`` from its first column.
+    """
+    m = re.search(r"<(?:\w+:)?location\b([^>]*)>", xml.decode("utf-8"))
+    ref = None if m is None else _attr(m.group(1), "ref")
+    if m is None or ref is None:
+        return None
+    r1, c1, r2, c2 = _area_box(ref)
+    pages = int(_attr(m.group(1), "rowPageCount") or 0)
+    across = int(_attr(m.group(1), "colPageCount") or 0)
+    if pages:
+        r1 = max(1, r1 - pages - 1)
+        c2 = max(c2, c1 + 2 * across - 1)
+    return r1, c1, r2, c2
 
 
 def edit_pivot_table(xml_bytes: bytes, edit: Edit) -> bytes:
@@ -2937,11 +2982,11 @@ def _note_moved(whole: str, vml: bool, dr: int, dc: int) -> str:
 def _paste_notes(xml_bytes: bytes, edit: Edit, source: bytes | None, vml: bool) -> bytes:
     """A comments part or its VML after a copy or move of cells (capture ``structure_copy``).
 
-    ``source`` is the source sheet's part when this part is the destination sheet's and the
-    sheets differ; without it, a part of another sheet than the destination is the source's. The
-    notes of the moved block go with their cells, their boxes moved as far; a copied note is a new
-    note on its new cell, its box the source's moved as far (Excel lays out a new box: not
-    reproduced); the notes on cells written over go.
+    ``source`` is the source sheet's part when this part is the destination sheet's and the sheets
+    differ; without it, a part of another sheet than the destination is the source's. The notes of
+    the moved block go with their cells, their boxes moved as far; a copied note is a new note on
+    its new cell, its box the source's moved as far (Excel lays out a new box: not reproduced); the
+    notes on cells written over go.
     """
     assert edit.box is not None
     box, target = edit.box, edit.target
@@ -3283,6 +3328,103 @@ def _sparklines(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
         r"<ext\b[^>]*>\s*<x14:sparklineGroups\b[^>]*>\s*</x14:sparklineGroups>\s*</ext>", "", xml
     )  # the extension of a sheet left with no sparkline goes (capture structure_sparklines)
     return re.sub(r"<extLst>\s*</extLst>", "", xml)
+
+
+_SPARK_EXT = "{05C60535-1F16-4fd2-B633-F4F36F0B64E0}"
+_X14_NS = "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main"
+_XM_NS = "http://schemas.microsoft.com/office/excel/2006/main"
+_GROUP = re.compile(
+    r"(<x14:sparklineGroup\b.*?<x14:sparklines>)(.*?)(</x14:sparklines>\s*</x14:sparklineGroup>)",
+    re.S,
+)
+
+
+def _paste_sparklines(xml: str, edit: Edit, sheet: str, source: str) -> str:
+    """The sparklines of a sheet a copy or move writes to or takes from.
+
+    ``source`` is the source sheet's XML before the edit. Captured (``structure_sparklines``, both
+    platforms): what is pasted over a sparkline's cell takes it away; a sparkline moved on its sheet
+    stays in its group, its data as it was, and one moved to another sheet goes; a copy makes a
+    group of each group it copies from, its settings, data and dates read as relative references
+    from the new cells, on another sheet the data the source sheet names naming that sheet. Data and
+    dates moved are followed (``_sparklines``).
+    """
+    assert edit.box is not None
+    xml = _sparklines(xml, edit, sheet, False)
+    box, tiles = edit.box, _tiles(edit)
+    same = _same(edit.sheet, edit.to_sheet)
+    taken = edit.kind == "move" and _same(sheet, edit.sheet)
+    pasted = _same(sheet, edit.to_sheet)
+    over = [(box[0] + a, box[1] + b, box[2] + a, box[3] + b) for a, b in tiles] if pasted else []
+    if "<x14:sparkline>" in xml and (taken or over):
+
+        def group(g: re.Match[str]) -> str:
+            out: list[str] = []
+            for s in _SPARKLINE.finditer(g.group(2)):
+                at = _XM_SQREF.search(s.group(1))
+                if at is None:
+                    out.append(s.group(0))
+                    continue
+                r, c = _pos(at.group(1).strip())
+                if taken and inside(box, r, c):
+                    if same:
+                        f = _XM_F.search(s.group(1))
+                        data = None if f is None else _unescape(f.group(1))
+                        out.append(_spark(data, (r + tiles[0][0], c + tiles[0][1])))
+                    continue
+                if any(inside(t, r, c) for t in over):
+                    continue
+                out.append(s.group(0))
+            return f"{g.group(1)}{''.join(out)}{g.group(3)}" if out else ""
+
+        xml = _GROUP.sub(group, xml)
+        xml = re.sub(
+            r"<ext\b[^>]*>\s*<x14:sparklineGroups\b[^>]*>\s*</x14:sparklineGroups>\s*</ext>",
+            "",
+            xml,
+        )
+        xml = re.sub(r"<extLst>\s*</extLst>", "", xml)
+    if edit.kind != "copy" or not pasted or "<x14:sparkline>" not in source:
+        return xml
+    rename = None if same else Edit("rename", edit.sheet, name=edit.to_sheet)
+
+    def copied(text: str, dr: int, dc: int) -> str:
+        moved = translate(text, 0, 0, dr, dc)
+        return moved if rename is None else move(moved, rename, host=None, legacy=False)
+
+    made: list[str] = []
+    for g in _GROUP.finditer(source):
+        for dr, dc in tiles:
+            lines: list[str] = []
+            for s in _SPARKLINE.finditer(g.group(2)):
+                at = _XM_SQREF.search(s.group(1))
+                if at is None:
+                    continue
+                r, c = _pos(at.group(1).strip())
+                if inside(box, r, c):
+                    f = _XM_F.search(s.group(1))
+                    data = None if f is None else copied(_unescape(f.group(1)), dr, dc)
+                    lines.append(_spark(data, (r + dr, c + dc)))
+            if lines:
+                head = _XM_F.sub(
+                    lambda m, dr=dr, dc=dc: (
+                        f"<xm:f>{_escape(copied(_unescape(m.group(1)), dr, dc))}</xm:f>"
+                    ),
+                    g.group(1),
+                )
+                made.append(head + "".join(lines) + g.group(3))
+    if not made:
+        return xml
+    groups = re.search(r"<x14:sparklineGroups\b[^>]*>", xml)
+    if groups is not None:
+        return xml[: groups.end()] + "".join(made) + xml[groups.end() :]
+    ext = (
+        f'<ext uri="{_SPARK_EXT}" xmlns:x14="{_X14_NS}"><x14:sparklineGroups xmlns:xm="{_XM_NS}">'
+        f"{''.join(made)}</x14:sparklineGroups></ext>"
+    )
+    if "</extLst>" in xml:
+        return xml.replace("</extLst>", ext + "</extLst>", 1)
+    return xml.replace("</worksheet>", f"<extLst>{ext}</extLst></worksheet>", 1)
 
 
 def _spark(data: str | None, place: tuple[int, int]) -> str:

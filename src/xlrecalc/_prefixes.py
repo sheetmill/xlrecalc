@@ -2,10 +2,12 @@
 
 Internal. ``xlrecalc._structure`` finds elements by the names Excel writes: ``<row>``,
 ``<x14:sparkline>``, ``<xm:f>``. XML lets a file bind any prefix to a namespace, and some programs
-write ``<x:row>``. :func:`plain` gives such a part Excel's prefixes, so that the rules see one
-spelling; a part that has them already, as nearly every file's, is returned as it is after a search
-for its declarations. A part it cannot rewrite without changing what an element is raises
-``ValueError``: an edit never passes over cells it does not recognize.
+write ``<x:row>``; XML also lets an attribute's value stand in single quotes, with spaces around its
+``=`` (``r = '1'``). :func:`plain` gives such a part Excel's prefixes and its attributes as Excel
+writes them, ``r="1"``, so that the rules see one spelling; a part that has them already, as nearly
+every file's, is returned as it is after a search of its declarations and tags. A part it cannot
+rewrite without changing what an element is raises ``ValueError``: an edit never passes over cells
+it does not recognize.
 """
 
 from __future__ import annotations
@@ -87,6 +89,25 @@ def _declarations(xml: bytes) -> Iterator[tuple[bytes, bytes]]:
         if m is not None:
             yield m[1] or b"", m[2] if m[2] is not None else m[3]
         at = xml.find(b"xmlns", at + 5)
+
+
+_SPELLED = re.compile(rb"""\s=|=\s|='""")
+"""Where an attribute may be written otherwise than ``name="value"``: in a tag, or in text."""
+
+
+def _respelled(xml: bytes) -> bool:
+    """Whether a tag of the part writes an attribute otherwise than Excel does."""
+    for m in _SPELLED.finditer(xml):
+        if xml.rfind(b"<", 0, m.start()) > xml.rfind(b">", 0, m.start()):
+            return True
+    return False
+
+
+def _quoted(m: re.Match[bytes]) -> bytes:
+    value = m[4]
+    if value[:1] == b"'":
+        value = b'"' + value[1:-1].replace(b'"', b"&quot;") + b'"'
+    return m[1] + m[2] + b"=" + value
 
 
 def _unusual(xml: bytes, spellings: Spellings) -> bool:
@@ -197,16 +218,17 @@ def _attributes(attrs: bytes, scope: _Scope, local: bytes) -> bytes:
 
 
 def plain(xml: bytes, spellings: Spellings = PART) -> bytes:
-    """``xml`` with Excel's prefixes for the namespaces ``spellings`` names.
+    """``xml`` with Excel's prefixes and its attributes as Excel writes them (``name="value"``).
 
-    The same bytes where the part has them already; otherwise the same XML, every element and
-    attribute in its namespace, its text untouched.
+    The prefixes are those of the namespaces ``spellings`` names. The same bytes where the part has
+    them already; otherwise the same XML, every element and attribute in its namespace, its text
+    untouched.
 
     Raises:
         ValueError: The part's prefixes cannot be rewritten: one is bound to no namespace, or
             Excel's is bound to another namespace where it is needed.
     """
-    if not _unusual(xml, spellings):
+    if not _unusual(xml, spellings) and not _respelled(xml):
         root = _ROOT.match(xml, 0, 65536) if spellings is PART else None
         bound = root is None or re.search(rb"\sxmlns:" + re.escape(root[1]) + rb"\s*=", root[3])
         if root is not None and not bound:
@@ -229,6 +251,8 @@ def plain(xml: bytes, spellings: Spellings = PART) -> bytes:
             return b"</" + made + attrs + b">"
         empty = attrs.endswith(b"/")
         depth += 1
+        if b"=" in attrs:
+            attrs = _ATTRIBUTE.sub(_quoted, attrs)
         if b"xmlns" in attrs:
             scope = _Scope(depth, scope)
             attrs = _declare(attrs, scope, spellings)

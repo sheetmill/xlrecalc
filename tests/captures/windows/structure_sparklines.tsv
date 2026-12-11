@@ -21,6 +21,21 @@
 # edit: renamed	rename	S	New S	S	-	the sheet renamed
 # edit: sheet_gone	delete_sheet	T	-	T	-	the sheet L4 reads deleted
 # edit: source_gone	delete_sheet	S	-	S	-	the sheet T's B2 reads deleted
+# edit: copy_one	copy	S	F2	S	F10	a sparkline copied
+# edit: copy_none	copy	S	F3	S	F11	one without data copied
+# edit: copy_group	copy	S	F2:F5	S	G10	a whole group copied
+# edit: copy_dated	copy	S	J2	S	J10	one of a dated group copied
+# edit: copy_over	copy	S	F2	S	F3	one copied onto another of its group
+# edit: copy_plain	copy	S	B2	S	H2	a plain cell copied onto one
+# edit: copy_to	copy	S	F2:F3	T	F2	copied to the other sheet
+# edit: cut_one	cut	S	F2	S	F10	a sparkline moved
+# edit: cut_group	cut	S	F2:F5	S	G10	a whole group moved
+# edit: cut_data	cut	S	B2:E2	S	B12	the data of F2, J2 and T's B2 moved
+# edit: cut_part	cut	S	C2:D2	S	C12	part of that data moved
+# edit: cut_dates	cut	S	B7:E7	S	B14	a date axis's dates moved
+# edit: cut_plain	cut	S	B2	S	H2	a plain cell moved onto one
+# edit: cut_to	cut	S	F2:F3	T	F2	moved to the other sheet
+# edit: cut_other	cut	T	B5:E5	T	B9	the data on another sheet of L4 moved
 # header (the job's result, copied whole):
 #   {
 #    "addins": [
@@ -329,89 +344,149 @@
 #    "format": 1,
 #    "inputs": {
 #     "structure_sparklines_cells_after.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_cells_data.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_cells_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_column_after.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_column_at.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_column_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_column_inside.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_columns_data.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_dated.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_group.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_none.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_one.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_over.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_plain.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_copy_to.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_data.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_dates.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_group.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_one.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_other.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_part.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_plain.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
+#     },
+#     "structure_sparklines_cut_to.xlsx": {
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_dates_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_dates_row.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_none.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_renamed.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_row_above.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_row_after.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_row_at.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_row_data.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_row_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_rows_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_sheet_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     },
 #     "structure_sparklines_source_gone.xlsx": {
-#      "bytes": 6019,
-#      "sha256": "3790cf385213891e162ea305a977ab10ebccdbddfc0c5039b61a556396ca801b"
+#      "bytes": 6017,
+#      "sha256": "d2e77ab8209bca476d89e1f88efedf753a4bac6926e97458b614de454e00a30e"
 #     }
 #    },
-#    "job_id": "xlrecalc-20261211-104057-structure-sparklines",
-#    "manifest_sha256": "c9cf5607b3b9c9facdfe3edf55b3577654ad3790b792ae157eebbb2641585c87",
-#    "runner_version": "0.1.107"
+#    "job_id": "xlrecalc-20261211-120119-structure-sparklines",
+#    "manifest_sha256": "00a6b078ac9dbad8b17f4f6ab10382248b8c4e0cff33a318aa8235c85d310546",
+#    "runner_version": "0.1.108"
 #   }
 # columns: edit, kind, sheet, key, value; kind result: saved, or refused with Excel's
 #   error number and message; extension: how many lists of groups the sheet holds; group:
@@ -747,3 +822,282 @@ source_gone	extension	T	sparklineGroups	1
 source_gone	group	T	1	dateAxis=0|none
 source_gone	sparkline	T	1:B2	none
 source_gone	sparkline	T	1:B3	none
+copy_one	result	-	-	saved
+copy_one	extension	S	sparklineGroups	1
+copy_one	group	S	1	dateAxis=0|none
+copy_one	sparkline	S	1:F10	S!B10:E10
+copy_one	group	S	2	dateAxis=0|none
+copy_one	sparkline	S	2:L4	T!B5:E5
+copy_one	group	S	3	dateAxis=1|S!B7:E7
+copy_one	sparkline	S	3:J2	S!B2:E2
+copy_one	sparkline	S	3:J3	S!B3:E3
+copy_one	group	S	4	dateAxis=0|none
+copy_one	sparkline	S	4:H2	none
+copy_one	group	S	5	dateAxis=0|none
+copy_one	sparkline	S	5:F2	S!B2:E2
+copy_one	sparkline	S	5:F3	none
+copy_one	sparkline	S	5:F4	S!B4:E4
+copy_one	sparkline	S	5:F5	S!B5:E5
+copy_one	extension	T	sparklineGroups	1
+copy_one	group	T	1	dateAxis=0|none
+copy_one	sparkline	T	1:B2	S!B2:E2
+copy_one	sparkline	T	1:B3	none
+copy_none	result	-	-	saved
+copy_none	extension	S	sparklineGroups	1
+copy_none	group	S	1	dateAxis=0|none
+copy_none	sparkline	S	1:F11	none
+copy_none	group	S	2	dateAxis=0|none
+copy_none	sparkline	S	2:L4	T!B5:E5
+copy_none	group	S	3	dateAxis=1|S!B7:E7
+copy_none	sparkline	S	3:J2	S!B2:E2
+copy_none	sparkline	S	3:J3	S!B3:E3
+copy_none	group	S	4	dateAxis=0|none
+copy_none	sparkline	S	4:H2	none
+copy_none	group	S	5	dateAxis=0|none
+copy_none	sparkline	S	5:F2	S!B2:E2
+copy_none	sparkline	S	5:F3	none
+copy_none	sparkline	S	5:F4	S!B4:E4
+copy_none	sparkline	S	5:F5	S!B5:E5
+copy_none	extension	T	sparklineGroups	1
+copy_none	group	T	1	dateAxis=0|none
+copy_none	sparkline	T	1:B2	S!B2:E2
+copy_none	sparkline	T	1:B3	none
+copy_group	result	-	-	saved
+copy_group	extension	S	sparklineGroups	1
+copy_group	group	S	1	dateAxis=0|none
+copy_group	sparkline	S	1:G10	S!C10:F10
+copy_group	sparkline	S	1:G11	none
+copy_group	sparkline	S	1:G12	S!C12:F12
+copy_group	sparkline	S	1:G13	S!C13:F13
+copy_group	group	S	2	dateAxis=0|none
+copy_group	sparkline	S	2:L4	T!B5:E5
+copy_group	group	S	3	dateAxis=1|S!B7:E7
+copy_group	sparkline	S	3:J2	S!B2:E2
+copy_group	sparkline	S	3:J3	S!B3:E3
+copy_group	group	S	4	dateAxis=0|none
+copy_group	sparkline	S	4:H2	none
+copy_group	group	S	5	dateAxis=0|none
+copy_group	sparkline	S	5:F2	S!B2:E2
+copy_group	sparkline	S	5:F3	none
+copy_group	sparkline	S	5:F4	S!B4:E4
+copy_group	sparkline	S	5:F5	S!B5:E5
+copy_group	extension	T	sparklineGroups	1
+copy_group	group	T	1	dateAxis=0|none
+copy_group	sparkline	T	1:B2	S!B2:E2
+copy_group	sparkline	T	1:B3	none
+copy_dated	result	-	-	saved
+copy_dated	extension	S	sparklineGroups	1
+copy_dated	group	S	1	dateAxis=1|S!B15:E15
+copy_dated	sparkline	S	1:J10	S!B10:E10
+copy_dated	group	S	2	dateAxis=0|none
+copy_dated	sparkline	S	2:L4	T!B5:E5
+copy_dated	group	S	3	dateAxis=1|S!B7:E7
+copy_dated	sparkline	S	3:J2	S!B2:E2
+copy_dated	sparkline	S	3:J3	S!B3:E3
+copy_dated	group	S	4	dateAxis=0|none
+copy_dated	sparkline	S	4:H2	none
+copy_dated	group	S	5	dateAxis=0|none
+copy_dated	sparkline	S	5:F2	S!B2:E2
+copy_dated	sparkline	S	5:F3	none
+copy_dated	sparkline	S	5:F4	S!B4:E4
+copy_dated	sparkline	S	5:F5	S!B5:E5
+copy_dated	extension	T	sparklineGroups	1
+copy_dated	group	T	1	dateAxis=0|none
+copy_dated	sparkline	T	1:B2	S!B2:E2
+copy_dated	sparkline	T	1:B3	none
+copy_over	result	-	-	saved
+copy_over	extension	S	sparklineGroups	1
+copy_over	group	S	1	dateAxis=0|none
+copy_over	sparkline	S	1:F3	S!B3:E3
+copy_over	group	S	2	dateAxis=0|none
+copy_over	sparkline	S	2:L4	T!B5:E5
+copy_over	group	S	3	dateAxis=1|S!B7:E7
+copy_over	sparkline	S	3:J2	S!B2:E2
+copy_over	sparkline	S	3:J3	S!B3:E3
+copy_over	group	S	4	dateAxis=0|none
+copy_over	sparkline	S	4:H2	none
+copy_over	group	S	5	dateAxis=0|none
+copy_over	sparkline	S	5:F2	S!B2:E2
+copy_over	sparkline	S	5:F4	S!B4:E4
+copy_over	sparkline	S	5:F5	S!B5:E5
+copy_over	extension	T	sparklineGroups	1
+copy_over	group	T	1	dateAxis=0|none
+copy_over	sparkline	T	1:B2	S!B2:E2
+copy_over	sparkline	T	1:B3	none
+copy_plain	result	-	-	saved
+copy_plain	extension	S	sparklineGroups	1
+copy_plain	group	S	1	dateAxis=0|none
+copy_plain	sparkline	S	1:L4	T!B5:E5
+copy_plain	group	S	2	dateAxis=1|S!B7:E7
+copy_plain	sparkline	S	2:J2	S!B2:E2
+copy_plain	sparkline	S	2:J3	S!B3:E3
+copy_plain	group	S	3	dateAxis=0|none
+copy_plain	sparkline	S	3:F2	S!B2:E2
+copy_plain	sparkline	S	3:F3	none
+copy_plain	sparkline	S	3:F4	S!B4:E4
+copy_plain	sparkline	S	3:F5	S!B5:E5
+copy_plain	extension	T	sparklineGroups	1
+copy_plain	group	T	1	dateAxis=0|none
+copy_plain	sparkline	T	1:B2	S!B2:E2
+copy_plain	sparkline	T	1:B3	none
+copy_to	result	-	-	saved
+copy_to	extension	S	sparklineGroups	1
+copy_to	group	S	1	dateAxis=0|none
+copy_to	sparkline	S	1:L4	T!B5:E5
+copy_to	group	S	2	dateAxis=1|S!B7:E7
+copy_to	sparkline	S	2:J2	S!B2:E2
+copy_to	sparkline	S	2:J3	S!B3:E3
+copy_to	group	S	3	dateAxis=0|none
+copy_to	sparkline	S	3:H2	none
+copy_to	group	S	4	dateAxis=0|none
+copy_to	sparkline	S	4:F2	S!B2:E2
+copy_to	sparkline	S	4:F3	none
+copy_to	sparkline	S	4:F4	S!B4:E4
+copy_to	sparkline	S	4:F5	S!B5:E5
+copy_to	extension	T	sparklineGroups	1
+copy_to	group	T	1	dateAxis=0|none
+copy_to	sparkline	T	1:F2	T!B2:E2
+copy_to	sparkline	T	1:F3	none
+copy_to	group	T	2	dateAxis=0|none
+copy_to	sparkline	T	2:B2	S!B2:E2
+copy_to	sparkline	T	2:B3	none
+cut_one	result	-	-	saved
+cut_one	extension	S	sparklineGroups	1
+cut_one	group	S	1	dateAxis=0|none
+cut_one	sparkline	S	1:L4	T!B5:E5
+cut_one	group	S	2	dateAxis=1|S!B7:E7
+cut_one	sparkline	S	2:J2	S!B2:E2
+cut_one	sparkline	S	2:J3	S!B3:E3
+cut_one	group	S	3	dateAxis=0|none
+cut_one	sparkline	S	3:H2	none
+cut_one	group	S	4	dateAxis=0|none
+cut_one	sparkline	S	4:F10	S!B2:E2
+cut_one	sparkline	S	4:F3	none
+cut_one	sparkline	S	4:F4	S!B4:E4
+cut_one	sparkline	S	4:F5	S!B5:E5
+cut_one	extension	T	sparklineGroups	1
+cut_one	group	T	1	dateAxis=0|none
+cut_one	sparkline	T	1:B2	S!B2:E2
+cut_one	sparkline	T	1:B3	none
+cut_group	result	-	-	saved
+cut_group	extension	S	sparklineGroups	1
+cut_group	group	S	1	dateAxis=0|none
+cut_group	sparkline	S	1:L4	T!B5:E5
+cut_group	group	S	2	dateAxis=1|S!B7:E7
+cut_group	sparkline	S	2:J2	S!B2:E2
+cut_group	sparkline	S	2:J3	S!B3:E3
+cut_group	group	S	3	dateAxis=0|none
+cut_group	sparkline	S	3:H2	none
+cut_group	group	S	4	dateAxis=0|none
+cut_group	sparkline	S	4:G10	S!B2:E2
+cut_group	sparkline	S	4:G11	none
+cut_group	sparkline	S	4:G12	S!B4:E4
+cut_group	sparkline	S	4:G13	S!B5:E5
+cut_group	extension	T	sparklineGroups	1
+cut_group	group	T	1	dateAxis=0|none
+cut_group	sparkline	T	1:B2	S!B2:E2
+cut_group	sparkline	T	1:B3	none
+cut_data	result	-	-	saved
+cut_data	extension	S	sparklineGroups	1
+cut_data	group	S	1	dateAxis=0|none
+cut_data	sparkline	S	1:L4	T!B5:E5
+cut_data	group	S	2	dateAxis=1|S!B7:E7
+cut_data	sparkline	S	2:J2	S!B12:E12
+cut_data	sparkline	S	2:J3	S!B3:E3
+cut_data	group	S	3	dateAxis=0|none
+cut_data	sparkline	S	3:H2	none
+cut_data	group	S	4	dateAxis=0|none
+cut_data	sparkline	S	4:F2	S!B12:E12
+cut_data	sparkline	S	4:F3	none
+cut_data	sparkline	S	4:F4	S!B4:E4
+cut_data	sparkline	S	4:F5	S!B5:E5
+cut_data	extension	T	sparklineGroups	1
+cut_data	group	T	1	dateAxis=0|none
+cut_data	sparkline	T	1:B2	S!B12:E12
+cut_data	sparkline	T	1:B3	none
+cut_part	result	-	-	saved
+cut_part	extension	S	sparklineGroups	1
+cut_part	group	S	1	dateAxis=0|none
+cut_part	sparkline	S	1:L4	T!B5:E5
+cut_part	group	S	2	dateAxis=1|S!B7:E7
+cut_part	sparkline	S	2:J2	S!B2:E2
+cut_part	sparkline	S	2:J3	S!B3:E3
+cut_part	group	S	3	dateAxis=0|none
+cut_part	sparkline	S	3:H2	none
+cut_part	group	S	4	dateAxis=0|none
+cut_part	sparkline	S	4:F2	S!B2:E2
+cut_part	sparkline	S	4:F3	none
+cut_part	sparkline	S	4:F4	S!B4:E4
+cut_part	sparkline	S	4:F5	S!B5:E5
+cut_part	extension	T	sparklineGroups	1
+cut_part	group	T	1	dateAxis=0|none
+cut_part	sparkline	T	1:B2	S!B2:E2
+cut_part	sparkline	T	1:B3	none
+cut_dates	result	-	-	saved
+cut_dates	extension	S	sparklineGroups	1
+cut_dates	group	S	1	dateAxis=0|none
+cut_dates	sparkline	S	1:L4	T!B5:E5
+cut_dates	group	S	2	dateAxis=1|S!B14:E14
+cut_dates	sparkline	S	2:J2	S!B2:E2
+cut_dates	sparkline	S	2:J3	S!B3:E3
+cut_dates	group	S	3	dateAxis=0|none
+cut_dates	sparkline	S	3:H2	none
+cut_dates	group	S	4	dateAxis=0|none
+cut_dates	sparkline	S	4:F2	S!B2:E2
+cut_dates	sparkline	S	4:F3	none
+cut_dates	sparkline	S	4:F4	S!B4:E4
+cut_dates	sparkline	S	4:F5	S!B5:E5
+cut_dates	extension	T	sparklineGroups	1
+cut_dates	group	T	1	dateAxis=0|none
+cut_dates	sparkline	T	1:B2	S!B2:E2
+cut_dates	sparkline	T	1:B3	none
+cut_plain	result	-	-	saved
+cut_plain	extension	S	sparklineGroups	1
+cut_plain	group	S	1	dateAxis=0|none
+cut_plain	sparkline	S	1:L4	T!B5:E5
+cut_plain	group	S	2	dateAxis=1|S!B7:E7
+cut_plain	sparkline	S	2:J2	S!B2:E2
+cut_plain	sparkline	S	2:J3	S!B3:E3
+cut_plain	group	S	3	dateAxis=0|none
+cut_plain	sparkline	S	3:F2	S!B2:E2
+cut_plain	sparkline	S	3:F3	none
+cut_plain	sparkline	S	3:F4	S!B4:E4
+cut_plain	sparkline	S	3:F5	S!B5:E5
+cut_plain	extension	T	sparklineGroups	1
+cut_plain	group	T	1	dateAxis=0|none
+cut_plain	sparkline	T	1:B2	S!B2:E2
+cut_plain	sparkline	T	1:B3	none
+cut_to	result	-	-	saved
+cut_to	extension	S	sparklineGroups	1
+cut_to	group	S	1	dateAxis=0|none
+cut_to	sparkline	S	1:L4	T!B5:E5
+cut_to	group	S	2	dateAxis=1|S!B7:E7
+cut_to	sparkline	S	2:J2	S!B2:E2
+cut_to	sparkline	S	2:J3	S!B3:E3
+cut_to	group	S	3	dateAxis=0|none
+cut_to	sparkline	S	3:H2	none
+cut_to	group	S	4	dateAxis=0|none
+cut_to	sparkline	S	4:F4	S!B4:E4
+cut_to	sparkline	S	4:F5	S!B5:E5
+cut_to	extension	T	sparklineGroups	1
+cut_to	group	T	1	dateAxis=0|none
+cut_to	sparkline	T	1:B2	S!B2:E2
+cut_to	sparkline	T	1:B3	none
+cut_other	result	-	-	saved
+cut_other	extension	S	sparklineGroups	1
+cut_other	group	S	1	dateAxis=0|none
+cut_other	sparkline	S	1:L4	T!B9:E9
+cut_other	group	S	2	dateAxis=1|S!B7:E7
+cut_other	sparkline	S	2:J2	S!B2:E2
+cut_other	sparkline	S	2:J3	S!B3:E3
+cut_other	group	S	3	dateAxis=0|none
+cut_other	sparkline	S	3:H2	none
+cut_other	group	S	4	dateAxis=0|none
+cut_other	sparkline	S	4:F2	S!B2:E2
+cut_other	sparkline	S	4:F3	none
+cut_other	sparkline	S	4:F4	S!B4:E4
+cut_other	sparkline	S	4:F5	S!B5:E5
+cut_other	extension	T	sparklineGroups	1
+cut_other	group	T	1	dateAxis=0|none
+cut_other	sparkline	T	1:B2	S!B2:E2
+cut_other	sparkline	T	1:B3	none

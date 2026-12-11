@@ -624,10 +624,11 @@ def refusal(
 
     Captured: an insertion through a legacy array (not at its first row or column), through a pivot
     table, or one that pushes a cell with content off the grid is refused; a deletion of part of a
-    legacy array, of rows through a pivot table, or of rows through a table's header row but not the
-    whole table is not made (Excel for Windows refuses it; Excel for Mac makes no change for some,
-    without a message). Cells shifted inside a table follow Excel's table commands, the range giving
-    the count (captures ``structure_tables``, ``structure_table_commands``): down, Insert Table Rows
+    legacy array, of part of a pivot table (its location with the report filters' cells above it:
+    xlcraft's capture ``overwrites``), or of rows through a table's header row but not the whole
+    table is not made (Excel for Windows refuses it; Excel for Mac makes no change for some, without
+    a message). Cells shifted inside a table follow Excel's table commands, the range giving the
+    count (captures ``structure_tables``, ``structure_table_commands``): down, Insert Table Rows
     Above; right, Insert Table Columns to the Left; up, Delete Table Rows; left, Delete Table
     Columns (:func:`effective_edit` gives the edit as made). A range from inside the table past its
     last column inserts as many table columns (captured); cells partly outside the table otherwise
@@ -818,13 +819,16 @@ def edit_sheet(
             places a drawing's; without, rows and columns are counted alike.
 
     A copy or move (capture ``structure_copy``) writes its block over the target on the destination
-    sheet, cells, merges, hyperlinks, conditional formats and validation with it, and a move
-    empties the block's cells on the source sheet. A formula filled over a range, in the file once,
-    stays with every cell (capture ``structure_shared``): the next cell left holds it when its
-    first cell is pasted over or moved, cells moved have their own written out, and copies share a
-    new one. A copy's spill copied with its cells is blocked by them, a merge the target meets is
-    unmerged, and the cells written over lose their conditional formats (or validation) only when
-    the block carries some; Excel's order of the ranges a rule is left with is kept.
+    sheet, cells, merges, hyperlinks, conditional formats and validation with it, and a move empties
+    the block's cells on the source sheet. A formula filled over a range, in the file once, stays
+    with every cell (capture ``structure_shared``): the next cell left holds it when its first cell
+    is pasted over or moved, cells moved have their own written out, and copies share a new one. A
+    copy's spill copied with its cells is blocked by them, a merge the target meets is unmerged, and
+    the cells written over lose their conditional formats (or validation) only when the block
+    carries some; Excel's order of the ranges a rule is left with is kept. Sparklines go with their
+    cells (capture ``structure_sparklines``): a copy makes a new group of each group it copies from,
+    data and dates read from the new cells; a move keeps them in their group, and drops them on
+    another sheet; a sparkline written over goes.
     """
     own = plain(xml)
     made = _structure.edit_sheet(
@@ -1040,7 +1044,7 @@ def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
     """A pivot table part of the edited sheet after ``edit``: its place moved.
 
     Rows or columns inserted or deleted above or before it move it; an edit through it is
-    refused (:func:`refusal`).
+    refused (:func:`refusal`). Its location may be one cell.
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml

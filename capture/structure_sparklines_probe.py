@@ -54,6 +54,22 @@ EDITS: tuple[Edit, ...] = (
     _edit("renamed", "rename", "S", "New S", "-", "the sheet renamed"),
     _edit("sheet_gone", "delete_sheet", "T", "-", "-", "the sheet L4 reads deleted"),
     _edit("source_gone", "delete_sheet", "S", "-", "-", "the sheet T's B2 reads deleted"),
+    # copies and moves (cut and paste) of sparklines' cells and of their data
+    _edit("copy_one", "copy", "S", "F2", "F10", "a sparkline copied"),
+    _edit("copy_none", "copy", "S", "F3", "F11", "one without data copied"),
+    _edit("copy_group", "copy", "S", "F2:F5", "G10", "a whole group copied"),
+    _edit("copy_dated", "copy", "S", "J2", "J10", "one of a dated group copied"),
+    _edit("copy_over", "copy", "S", "F2", "F3", "one copied onto another of its group"),
+    _edit("copy_plain", "copy", "S", "B2", "H2", "a plain cell copied onto one"),
+    _edit("copy_to", "copy", "S", "F2:F3", "F2", "copied to the other sheet", "T"),
+    _edit("cut_one", "cut", "S", "F2", "F10", "a sparkline moved"),
+    _edit("cut_group", "cut", "S", "F2:F5", "G10", "a whole group moved"),
+    _edit("cut_data", "cut", "S", "B2:E2", "B12", "the data of F2, J2 and T's B2 moved"),
+    _edit("cut_part", "cut", "S", "C2:D2", "C12", "part of that data moved"),
+    _edit("cut_dates", "cut", "S", "B7:E7", "B14", "a date axis's dates moved"),
+    _edit("cut_plain", "cut", "S", "B2", "H2", "a plain cell moved onto one"),
+    _edit("cut_to", "cut", "S", "F2:F3", "F2", "moved to the other sheet", "T"),
+    _edit("cut_other", "cut", "T", "B5:E5", "B9", "the data on another sheet of L4 moved"),
 )
 
 

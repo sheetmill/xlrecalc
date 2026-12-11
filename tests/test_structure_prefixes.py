@@ -85,9 +85,30 @@ def prefixed(xml: bytes) -> bytes:
     return out
 
 
+_TAG_ATTRIBUTES = re.compile(rb"<[^!?/][^>]*>")
+
+
+def quoted(xml: bytes) -> bytes:
+    """``xml`` with every attribute in single quotes and spaces around its ``=``."""
+
+    def tag(m: re.Match[bytes]) -> bytes:
+        return re.sub(
+            rb'(\s[^\s=/]+)="([^"]*)"',
+            lambda a: a[1] + b" = '" + a[2].replace(b"'", b"&apos;") + b"'",
+            m[0],
+        )
+
+    out = _TAG_ATTRIBUTES.sub(tag, xml)
+    assert out != xml
+    return out
+
+
 def _tree(xml: bytes) -> Any:
     """An element as its namespaces and names say, its prefixes left out, in nested tuples."""
-    declared = dict(re.findall(rb'xmlns:([\w.-]+)="([^"]*)"', xml))
+    declared = {
+        m[1]: m[2] or m[3]
+        for m in re.finditer(rb"""xmlns:([\w.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""", xml)
+    }
 
     def listed(value: str) -> str:
         return " ".join(declared.get(w.encode(), w.encode()).decode() for w in value.split())
@@ -139,12 +160,15 @@ def _outcome(call: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         return ("raised", type(e).__name__, str(e))
 
 
-def apply(parts: dict[str, bytes], edit: Edit) -> dict[str, Any]:
-    """Every public function's result for ``edit``, by part and by name, as the module says."""
+def apply(
+    parts: dict[str, bytes], edit: Edit, layout: dict[str, bytes] | None = None
+) -> dict[str, Any]:
+    """Every public function's result for ``edit``, by part and by name, as the module says;
+    the sheets and their parts found in ``layout``, the parts as Excel spells them."""
     made_ = edit._edit
-    sheets = _sheets(parts)
+    sheets = _sheets(layout or parts)
     edited = sheets.get(made_.sheet)
-    related = {n: list(_rels(parts, p).values()) for n, p in sheets.items()}
+    related = {n: list(_rels(layout or parts, p).values()) for n, p in sheets.items()}
     mine = related.get(made_.sheet, [])
     tables = [parts[p] for p in mine if "/tables/" in p]
     pivots = [parts[p] for p in mine if "/pivotTables/" in p]
@@ -190,7 +214,13 @@ def apply(parts: dict[str, bytes], edit: Edit) -> dict[str, Any]:
         out["qualify"] = _outcome(
             structure.qualify, "[@[Qty]]*2", every_table, sheet=sheet, cell="A1"
         )
-        place = _structure._table(plain(table).decode())
+        place = _structure._table(
+            plain(
+                dict(every_table)[sheet]
+                if layout is None
+                else layout[next(p for p in related[sheet] if "/tables/" in p)]
+            ).decode()
+        )
         cell = f"{_structure._letters(place.c1)}{place.r1 + 1}"
         out["fill"] = _outcome(
             structure.fill_table_column, parts[sheets[sheet]], table, cell, "1+1", sheet=sheet
@@ -301,14 +331,20 @@ def _sheet_order(edit: Edit, order: list[str]) -> Edit:
     return edit
 
 
+SPELLINGS = {"prefixed": prefixed, "quoted": lambda xml: quoted(prefixed(xml))}
+"""Other spellings of a part: other prefixes, and attributes in single quotes besides."""
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
 @pytest.mark.parametrize(("name", "edit"), list(_cases()))
 def test_a_prefixed_part_is_edited_as_the_plain_one(
-    name: str, edit: Edit, bases: dict[str, Any], tmp_path: Path
+    name: str, edit: Edit, spelling: str, bases: dict[str, Any], tmp_path: Path
 ) -> None:
     parts = _base(bases, name, tmp_path)
     edit = _sheet_order(edit, bases[name + ":order"])
-    other = {p: prefixed(d) if _PARTS.fullmatch(p) else d for p, d in parts.items()}
-    want, got = apply(parts, edit), apply(other, edit)
+    respell = SPELLINGS[spelling]
+    other = {p: respell(d) if _PARTS.fullmatch(p) else d for p, d in parts.items()}
+    want, got = apply(parts, edit), apply(other, edit, parts)
     assert want.keys() == got.keys()
     for key in want:
         assert _same(want[key], got[key]), key
@@ -333,14 +369,18 @@ def _extra_edits(parts: dict[str, bytes]) -> list[Edit]:
     return out
 
 
+@pytest.mark.parametrize("spelling", SPELLINGS)
 @pytest.mark.parametrize("name", ["structure", "structure_more"])
-def test_edits_of_tables_sorts_and_copies_too(name: str, bases: dict[str, Any], tmp_path: Path):
+def test_edits_of_tables_sorts_and_copies_too(
+    name: str, spelling: str, bases: dict[str, Any], tmp_path: Path
+) -> None:
     parts = _base(bases, name, tmp_path)
-    other = {p: prefixed(d) if _PARTS.fullmatch(p) else d for p, d in parts.items()}
+    respell = SPELLINGS[spelling]
+    other = {p: respell(d) if _PARTS.fullmatch(p) else d for p, d in parts.items()}
     edits = _extra_edits(parts)
     assert len(edits) > 2 if name == "structure" else edits
     for edit in edits:
-        want, got = apply(parts, edit), apply(other, edit)
+        want, got = apply(parts, edit), apply(other, edit, parts)
         for key in want:
             assert _same(want[key], got[key]), (edit, key)
 
@@ -443,3 +483,27 @@ def test_every_public_function_raises_for_such_a_part() -> None:
     for call in calls:
         with pytest.raises(ValueError, match="bound to no namespace"):
             call()
+
+
+@pytest.mark.parametrize(
+    ("given", "why"),
+    [
+        ('<worksheet><sheetData><row r="2"><c><v>1</v></c></row></sheetData></worksheet>', "(r)"),
+        ('<worksheet><sheetData><row><c r="A1"/></row></sheetData></worksheet>', "number"),
+        ('<worksheet><sheetData><row r="2"><c r="2B"/></row></sheetData></worksheet>', "address"),
+    ],
+)
+def test_a_sheet_the_rules_cannot_read_raises_a_value_error(given: str, why: str) -> None:
+    with pytest.raises(ValueError, match=re.escape(why)):
+        structure.edit_sheet(given.encode(), Edit.insert_rows("S", 1), sheet="S", edited=True)
+
+
+def test_single_quotes_and_spaces_in_a_tag_only_are_rewritten() -> None:
+    text = b"<worksheet><sheetData><row r = '1'><c r=\"A1\" t=\"str\"><f>A2 = 'x'</f></c></row>"
+    made = plain(text + b"</sheetData></worksheet>")
+    assert made == (
+        b'<worksheet><sheetData><row r="1"><c r="A1" t="str"><f>A2 = \'x\'</f></c></row>'
+        b"</sheetData></worksheet>"
+    )
+    plain_text = b'<worksheet><sheetData><row r="1"><c r="A1"><f>A2 = \'x\'</f></c></row>'
+    assert plain(plain_text) is plain_text  # the text alone writes '=' and quotes

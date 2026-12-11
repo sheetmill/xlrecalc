@@ -149,8 +149,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `structure.edit_sheet` keeps a sparkline that has no data, or whose data an edit deletes, without data, as Excel does
   (capture `structure_sparklines`), and moves the range of a group's date axis. The sparkline was dropped from the file at
   any inserted or deleted row or column and any renamed or deleted sheet, and the date axis went on reading the old cells.
+- `xlrecalc.structure` reads a part whose attributes stand in single quotes or with spaces around their `=` (`r = '1'`), as
+  XML allows. `edit_sheet` stopped on an `AssertionError` for such a sheet, and other functions returned such a part
+  unchanged, with no message. A part that cannot be read, such as a row or cell without its number, raises `ValueError`.
+- Copies and moves of cells with `xlrecalc.structure` take sparklines along as Excel does (capture
+  `structure_sparklines`): a copy makes a new group of the copied sparklines, a move keeps them in their group, and a
+  sparkline whose data or dates move reads them where they went. Sparklines stayed behind, and their data read the old
+  cells.
 - A dynamic array whose spill range meets merged cells or a table, or that spills inside a table, is `#SPILL!`, as in
   Excel (capture `spill_blocks`). It spilled over them.
+- A range a dynamic array's formula loses in a structural edit is `#REF!`, as Excel writes it; it was
+  `_xlfn.SINGLE(#REF!)`, which Excel shows as `@#REF!`.
+- `structure.refusal` counts a pivot table's report filters, above its location, as its cells: a deletion that takes
+  the location but not them is not made, as in Excel, where it was let through. A pivot table whose location is one
+  cell raised `ValueError` in `refusal`.
 - `structure.edit_sheet` and the edits made with it work on a sheet with a conditional format without cells, which Excel
   writes when the items of a pivot table's format are gone (`<conditionalFormatting pivot="1">`). Every edit of such a
   sheet failed with an `IndexError`; a data bar without cells could take the next rule along. They are kept as they are.
