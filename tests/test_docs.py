@@ -182,6 +182,17 @@ def test_no_registered_function_is_called_not_implemented():
     assert not stale, stale
 
 
+def test_the_readme_counts_the_quirks():
+    import dataclasses
+
+    from xlrecalc import Quirks
+
+    counted = re.search(r"(\w+) quirks can be turned off", (ROOT / "README.md").read_text())
+    words = ["Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+    assert counted is not None
+    assert words.index(counted[1]) + 4 == len(dataclasses.fields(Quirks))
+
+
 def test_pivot_classes_list_every_kind_and_form():
     """``Filter`` and ``DataField`` list the names they take, which the type hints alone hold."""
     from typing import get_args

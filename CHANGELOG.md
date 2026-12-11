@@ -68,8 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which the copied formulas then name, as in Excel. `structure.refusal(..., handled=())`: the `copy.` codes for parts
   the caller copies itself, which then refuse nothing.
 - `Report.notes` says what a caller's overrides changed in a workbook's evaluation, and `Report.reasons` gives each
-  unsupported label its class: needs an override, not implemented, custom function, declined by an override or by a custom function, limit or
-  partial.
+  unsupported label its class: needs an override, not implemented, custom function, declined by an override or by a
+  custom function, limit or partial.
 - The coverage page says how close each function comes to Excel (exact, last bits, relative tolerance,
   non-deterministic, partial, needs an override, not implemented) and why the four missing `FORECAST.ETS` functions
   are not implemented.
@@ -101,13 +101,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The documentation names [sheetmosaic](https://pypi.org/project/sheetmosaic/), the package that was sheetpeek.
 
 ### Fixed
-- **`xlrecalc.structure` loses no formula of a filled range when its cells are copied, moved or pasted over.** Excel
-  keeps a formula filled down or across once, in the range's first cell, and the others point to it. After a copy or a
-  move that replaced the first cell, or took other cells without it, some were left pointing nowhere and lost their
-  formula; after a move they could read `#REF!`, or other cells than before, without a word. Such a copy or move made
-  with an earlier version is worth checking. Now the next cell left takes the formula over, cells that move have their
-  own written out and copies share a new one, as in the files Excel saves (capture `structure_shared`). Rows, columns,
-  sheets and sorts were right.
+- **`xlrecalc.structure` loses no formula of a filled range when its cells are copied, moved or pasted over. Copies and
+  moves made with 0.16.0 are worth checking**, those of xlcraft 0.1.0 (`copy_range`, `move_range`) among them, as it
+  makes them through xlrecalc. Excel keeps a formula filled down or across once, in the range's first cell, and the
+  others point to it. When cells of such a range were copied, moved or pasted over, the copies and the cells left
+  could end up in one of three ways, with no message:
+  - without their formula, only its last value left: `B3:B9` after a number was pasted over `B2`, the first cell;
+  - with `#REF!` in their formula: `B5:B9` after `B2:B4` was moved away;
+  - **with a formula that reads the wrong cells**: `=A5*2`, moved from `B5` to `M9`, became `=L9*2`.
+
+  To find out whether a file was hit, start from the workbook as it was before, make the same copy or move with this
+  version, and compare the formulas of the two results. This shows all three:
+
+  ```python
+  from xlrecalc import load
+  made_then, made_now = load("made_then.xlsx"), load("made_now.xlsx")
+  cells = [f"Sheet1!{column}{row}" for column in "ABCDEFGHIJKLM" for row in range(1, 1001)]
+  print([cell for cell in cells if made_then.formula(cell) != made_now.formula(cell)])
+  ```
+
+  Without the earlier workbook, look at the filled ranges the cells came from and were pasted over, and at the cells
+  where they went, for a plain number among formulas, for `#REF!`, and for a formula that reads other cells than its
+  neighbors' pattern. Now every cell keeps its formula, written as in the files Excel saves (capture
+  `structure_shared`). Inserted and deleted rows and columns, and copied, renamed and deleted sheets, were right.
 - A workbook whose tables share one formula holding a structured reference without its table's name (a totals row's
   `SUBTOTAL(109,[Qty])` in two tables of a sheet, as XlsxWriter writes it) loads. It raised `FormulaSyntaxError`.
 

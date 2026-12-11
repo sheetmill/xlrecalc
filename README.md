@@ -296,7 +296,7 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   intersection, structured references to tables (`Sales[Amount]`, `[@Amount]`), circular
   references and iterative calculation, as Excel computes them
   ([circular references](https://xlrecalc.readthedocs.io/en/latest/iteration.html)).
-  Five quirks can be turned off (`Quirks`).
+  Six quirks can be turned off (`Quirks`).
 - **Regular expressions**: Excel's are PCRE2's; xlrecalc runs them in Python's `re` after
   translating PCRE2's syntax. A construct `re` cannot run faithfully is reported (the coverage
   page lists them), and Excel's step limit is estimated, not counted. A caller can supply another
