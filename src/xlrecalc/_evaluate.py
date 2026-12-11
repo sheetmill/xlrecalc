@@ -122,7 +122,10 @@ def evaluate(
         resolver: Called with a :class:`Reference` for what ``values`` does not hold.
         sheet: The name of the formula's own sheet, if references name it.
         at: The cell the formula is evaluated in (default A1).
-        names: Defined names: a value, or a formula text starting with ``=``.
+        names: Defined names: a value, or a formula text starting with ``=``. A number given
+            here keeps all its digits, as one in ``values`` does. Excel keeps 15 digits of a
+            number it reads as text, such as one typed in a name's definition: for that, give
+            the name as formula text, ``names={"x": "=2998.2228999999998"}``.
         legacy: Evaluate as a legacy formula (implicit intersection), not as a formula typed
             in Excel today (a dynamic array).
         quirks: Departures from Excel's behavior, as in :func:`load`.
@@ -301,6 +304,17 @@ class Formula:
     ) -> Any:
         """Its value at ``at`` (default its origin); see :func:`evaluate`.
 
+        Args:
+            values: As :func:`evaluate` takes them.
+            resolver: As :func:`evaluate` takes it.
+            at: The cell it is evaluated in; its relative references move with it.
+            names: Defined names: a value, or a formula text starting with ``=``. A number given
+                here keeps all its digits, as one in ``values`` does. Excel keeps 15 digits of a
+                number it reads as text, such as one typed in a name's definition: for that,
+                give the name as formula text, ``names={"x": "=2998.2228999999998"}``.
+            date1904: The 1904 date system.
+            now: The clock, as :func:`evaluate` takes it.
+
         Raises:
             UnsupportedError: It uses a function or form this package does not compute.
         """
@@ -395,6 +409,7 @@ class _AdHoc(Engine):
         self._resolver: Resolver | None = None
         self._resolved: dict[int, list[tuple[int, int, int, int]]] = {}  # boxes of many cells
         self._resolved_cells: set[tuple[int, int, int]] = set()  # (sheet, row, col) asked alone
+        self._numbers: dict[str, float] = {}  # names given as numbers, folded: all their digits
         self._given: set[tuple[int, int]] = set()  # (sheet, key) of cells the mapping gave
         self.cells = _Resolving(self)
         # No formula cells to evaluate: what OFFSET and INDIRECT read is resolved the same way.
@@ -417,6 +432,7 @@ class _AdHoc(Engine):
         self._given.clear()
         if self.names:
             self.names.clear()
+            self._numbers.clear()
             self._name_templates.clear()
             self._formulas_changed()
         self._resolver = resolver
@@ -434,6 +450,19 @@ class _AdHoc(Engine):
             self._put(sheet, r1 - 1, c1 - 1, r2 - 1, c2 - 1, value, given=True)
         for name, value in names.items():
             self.define_name(name, _name_text(value))
+            if isinstance(value, int | float) and not isinstance(value, bool):
+                self._numbers[name.casefold()] = float(value)
+
+    def name(self, sheet: str | None, name: str) -> Any:
+        """A name's value; one given as a number is that number, not its text read again."""
+        number = self._numbers.get(name.casefold())
+        if number is not None and (
+            sheet is None
+            or sheet == "[0]"
+            or ("[" not in sheet and self.sheet_index(sheet) is not None)
+        ):
+            return number
+        return super().name(sheet, name)
 
     def _put(
         self, sheet: int, r1: int, c1: int, r2: int, c2: int, value: Any, given: bool = False

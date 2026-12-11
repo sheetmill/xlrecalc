@@ -75,6 +75,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are not implemented.
 
 ### Changed
+- **A number given in `names=` keeps all its digits**, as one in `values=` does: `evaluate("=x*3", names={"x":
+  2998.2228999999998})` is 8994.668699999998, where it was 8994.668699999971, the number cut to 15 digits. So with
+  `Formula.evaluate` and `ConditionalFormula`. Excel keeps 15 digits of a number typed in a name's definition; for that,
+  give the name as formula text, `names={"x": "=2998.2228999999998"}`, which is read as before, as a workbook's names
+  are.
 - A structured reference that names no table outside every table, or a table the workbook lacks, is `#REF!`, as in
   Excel. The cell kept its cached value and was reported.
 - A union of ranges given to a function (`LARGE((A1:A2,A4),1)`) is computed for each function Excel was captured

@@ -254,6 +254,52 @@ def test_a_formula_evaluates_again_with_other_values() -> None:
     assert f.evaluate(names={"Rate": 1}) == 1.0
 
 
+LONG = 2998.2228999999998  # more than 15 digits
+
+
+def test_a_number_given_as_a_name_keeps_its_digits() -> None:
+    """As in ``values``; formula text is read to 15 digits, a number typed in a formula's."""
+    cut = evaluate("=2998.2228999999998")
+    assert cut == 2998.22289999999 != LONG
+    assert evaluate("=x", names={"x": LONG}) == LONG
+    assert evaluate("=X*3", names={"x": LONG}) == evaluate("=A1*3", {"A1": LONG}) == LONG * 3
+    assert evaluate("=-x", names={"x": -LONG}) == LONG
+    assert evaluate("=y*3", names={"x": LONG, "y": "=x"}) == LONG * 3  # through another name
+    assert evaluate("=x", names={"x": "=2998.2228999999998"}) == cut
+    assert evaluate("=Here!x", names={"x": LONG}, sheet="Here") == LONG
+    assert evaluate("=SUM(x,x)", names={"x": LONG}) == 2 * LONG
+
+
+def test_a_name_given_again_as_text_is_read_as_text() -> None:
+    f = Formula.parse("=x")
+    assert f.evaluate(names={"x": LONG}) == LONG
+    assert f.evaluate(names={"x": "=2998.2228999999998"}) == 2998.22289999999
+    assert f.evaluate(names={"x": True}) is True
+    assert f.evaluate() == ErrorValue("#NAME?")
+
+
+def test_numbers_given_by_the_caller_keep_their_digits_everywhere() -> None:
+    from xlrecalc import ConditionalFormula, Functions
+
+    seen: list[object] = []
+    functions = Functions()
+    functions.custom("MINE", lambda: LONG)
+    functions.custom("SEEN", lambda v: seen.append(v) or 1.0)
+    functions.override("WEBSERVICE", lambda url: LONG)
+    assert evaluate("=MINE()", functions=functions) == LONG
+    assert evaluate('=WEBSERVICE("u")', functions=functions) == LONG
+    assert evaluate("=SEEN(x)+SEEN(A1)", {"A1": LONG}, names={"x": LONG}, functions=functions) == 2
+    assert seen == [LONG, LONG]
+    assert evaluate("=A1", resolver=lambda r: LONG) == LONG
+    assert ConditionalFormula.cfvo("=x", sqref="A1").value(names={"x": LONG}) == LONG
+    rule = ConditionalFormula.from_rule(
+        "expression", ["=SEEN(x)"], sqref="A1:A2", functions=functions
+    )
+    assert rule.applies("A1", names={"x": LONG})
+    assert rule.applies_many(["A1", "A2"], names={"x": LONG}) == [True, True]
+    assert seen == [LONG] * 5
+
+
 def test_a_conditional_format_calls_the_functions_given() -> None:
     from xlrecalc import ConditionalFormula, Functions
 

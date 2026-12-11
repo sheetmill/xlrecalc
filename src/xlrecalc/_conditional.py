@@ -502,7 +502,7 @@ class ConditionalFormula:
             at: The cell (``"D3"``), one of the range's.
             values: As :func:`evaluate` takes them.
             resolver: As :func:`evaluate` takes it.
-            names: As :func:`evaluate` takes them.
+            names: As :func:`evaluate` takes them: a number keeps all its digits.
             date1904: The 1904 date system.
             now: The clock, as :func:`evaluate` takes it.
 
