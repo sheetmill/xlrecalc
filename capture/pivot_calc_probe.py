@@ -16,15 +16,14 @@ columns Item; ``rz``, rows Region and columns Zero; ``rp``, rows Region and Item
 Its copies, stripped (``capture/strip.py``), are the templates in
 ``tests/captures/pivot_calc_templates/``.
 
-Each case of ``CASES`` writes calculated fields into a template in file form (``case_file``: a
-cache field with a ``formula`` and ``databaseField="0"`` after the source's fields, its pivot
-field, and data fields over it, Σ Values last on the columns), optionally changes the table
-(subtotals by function, a hidden item, a page item), the cache or the source (a column added, a
-header renamed), and Excel opens it, refreshes its pivot table (Windows: the job format's
-``refresh_pivot``, a field of its version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_refresh_only.applescript``) and saves a copy. ``rows`` reads from it every cell of
-``Pivot``, each cache field's formula, each pivot field's items, the data fields, and the row and
-column items.
+Each case of ``CASES`` writes calculated fields into a template in file form (``case_file``: a cache
+field with a ``formula`` and ``databaseField="0"`` after the source's fields, its pivot field, and
+data fields over it, Σ Values last on the columns), optionally changes the table (subtotals by
+function, a hidden item, a page item), the cache or the source (a column added, a header renamed),
+and Excel opens it, refreshes its pivot table (Windows: the job format's ``refresh_pivot``, a field
+of its version ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``) and saves
+a copy. ``rows`` reads from it every cell of ``Pivot``, each cache field's formula, each pivot
+field's items, the data fields, and the row and column items.
 """
 
 from __future__ import annotations

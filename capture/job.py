@@ -4,7 +4,7 @@
     uv run python -m capture.job read SUITE JOB_DIR RESULT_DIR
 
 The job format is sheetmill's, version 1:
-https://github.com/sheetmill/sheetmill/blob/bc3f30ba51666c1f45fd89797f539bee2f33e467/docs/capture-jobs.md
+https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md
 ``write`` makes the job folder, the manifest (``job.json``: open the suite's workbook, save a copy)
 and the workbook in ``files/``, built as ``capture/pipeline.py`` builds it, with its zip entries'
 times and its document properties fixed, so that writing it again gives the same bytes and the
@@ -72,7 +72,7 @@ ADDINS = {
     "euroconvert_typed": ("Euro Currency Tools",),
 }
 """The add-ins a suite's job loads: the manifest's ``addins``, a field of the job format's version
-after the one cited above (``EUROCONVERT`` is the Euro Currency Tools add-in's)."""
+cited above (``EUROCONVERT`` is the Euro Currency Tools add-in's)."""
 
 
 def manifest(

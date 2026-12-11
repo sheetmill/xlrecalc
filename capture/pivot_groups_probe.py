@@ -4,18 +4,18 @@
     uv run python -m capture.pivot_groups_probe read JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_groups_probe mac                     # drives Excel for Mac
 
-Each template in ``tests/captures/pivot_group_templates/`` is a workbook Excel for Mac saved with
-a pivot table (``PT`` on sheet ``Pivot``, Sum of Amount by one grouped field) over
-``Data!A1:D25`` (Date, Short, Num, Amount): dates by days, by 7 days (automatic and fixed
-bounds), by months, quarters and years, months and years with fixed bounds, numbers by 10
-(automatic bounds) and by 25 from 0 to 60. ``build`` writes into each template's ``Data`` the
-same 24 records (``RECORDS``): dates on the periods' edges, with times, the leap day and the
-fixed bounds' days; numbers on the groups' edges, below the start and above a fixed end; each
-record's Amount a power of two of its own, so a group's sum names the records it holds and its
-count. Excel opens each workbook, refreshes its pivot table (Windows: the job format's
-``refresh_pivot``, a field of its version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_refresh_only.applescript``) and saves a copy, from which ``rows`` reads every
-cell of ``Pivot`` and each grouped cache field's ``rangePr`` and ``groupItems``.
+Each template in ``tests/captures/pivot_group_templates/`` is a workbook Excel for Mac saved with a
+pivot table (``PT`` on sheet ``Pivot``, Sum of Amount by one grouped field) over ``Data!A1:D25``
+(Date, Short, Num, Amount): dates by days, by 7 days (automatic and fixed bounds), by months,
+quarters and years, months and years with fixed bounds, numbers by 10 (automatic bounds) and by 25
+from 0 to 60. ``build`` writes into each template's ``Data`` the same 24 records (``RECORDS``):
+dates on the periods' edges, with times, the leap day and the fixed bounds' days; numbers on the
+groups' edges, below the start and above a fixed end; each record's Amount a power of two of its
+own, so a group's sum names the records it holds and its count. Excel opens each workbook, refreshes
+its pivot table (Windows: the job format's ``refresh_pivot``, a field of its version
+``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``) and saves a copy, from
+which ``rows`` reads every cell of ``Pivot`` and each grouped cache field's ``rangePr`` and
+``groupItems``.
 """
 
 from __future__ import annotations

@@ -15,7 +15,7 @@ filter on one in file form (``capture/pivot_whole_day_probe.py``'s, as Excel wri
 makes, or ``capture/pivot_filter_probe.py``'s for a value or label filter); Excel refreshes the
 table (``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript``) and saves a copy, from
 which ``rows`` reads what ``pivot_citem``'s does, and the filters left. ``press_keys`` and
-``refresh_pivot`` are steps of the job format's version after the one ``capture/job.py`` cites.
+``refresh_pivot`` are steps of the job format's version ``capture/job.py`` cites.
 """
 
 from __future__ import annotations

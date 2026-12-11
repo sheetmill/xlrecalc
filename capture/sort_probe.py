@@ -5,18 +5,18 @@
     uv run python -m capture.sort_probe read JOB RESULT # Windows: the capture
 
 Non-interactive. One workbook, a sheet per case (:data:`CASES`). The order cases hold values in
-column A beside their first position in column B, so the sorted column B is the order Excel
-gives: every type, blanks, errors and texts that spell numbers or logicals, ascending and
-descending (``types``, ``types_desc``); case variants with case matched, both ways (``case``,
-``case_desc``); a built-in custom list, the months' short names, with items it lacks
-(``custom``); two keys (``keys``); a header row (``header``); a sort left to right (``across``).
-Sheet ``f`` holds formulas in the sorted range A1:H5 (the same row, the next row and one past
-the range, absolute, mixed, a range, a cell beside the range) and outside it reading into it
-(J1:J4), with numbers in K1:K5 the range reads. Excel sorts each sheet (on the Mac AppleScript's
-``sort``, ``capture/sort_cases.applescript``; on Windows the job format's ``sort``,
-``Worksheet.Sort``, a field of the format's version after the one ``capture/job.py`` cites) and
-saves a copy; each cell's formula and value are read from the copy. Writes
-``tests/captures/sort_order.tsv`` (Mac) and ``tests/captures/windows/sort_order.tsv``.
+column A beside their first position in column B, so the sorted column B is the order Excel gives:
+every type, blanks, errors and texts that spell numbers or logicals, ascending and descending
+(``types``, ``types_desc``); case variants with case matched, both ways (``case``, ``case_desc``); a
+built-in custom list, the months' short names, with items it lacks (``custom``); two keys
+(``keys``); a header row (``header``); a sort left to right (``across``). Sheet ``f`` holds formulas
+in the sorted range A1:H5 (the same row, the next row and one past the range, absolute, mixed, a
+range, a cell beside the range) and outside it reading into it (J1:J4), with numbers in K1:K5 the
+range reads. Excel sorts each sheet (on the Mac AppleScript's ``sort``,
+``capture/sort_cases.applescript``; on Windows the job format's ``sort``, ``Worksheet.Sort``, a
+field of the format's version ``capture/job.py`` cites) and saves a copy; each cell's formula and
+value are read from the copy. Writes ``tests/captures/sort_order.tsv`` (Mac) and
+``tests/captures/windows/sort_order.tsv``.
 """
 
 from __future__ import annotations

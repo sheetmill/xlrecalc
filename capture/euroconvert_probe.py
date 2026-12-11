@@ -1,13 +1,13 @@
 """``EUROCONVERT`` entered with Excel for Windows' Euro Currency Tools add-in loaded.
 
 Its Windows job (``capture/job.py write euroconvert_typed``) names the add-in (the manifest's
-``addins``, a field of the job format's version after the one ``capture/job.py`` cites), opens the
-empty workbook this writes, sets each case of ``capture/suites.py``'s ``euroconvert_family`` in
-column A through ``Range.Formula2`` (as the formula bar enters it, so that Excel binds the call to
-the add-in and stores it as ``[1]!EUROCONVERT(...)``), calculates and saves a copy. ``rows`` reads
-each cell's stored formula, type and value from the copy, and the external link's target.
-Written in a file without the add-in's workbook, the same calls are ``#NAME?``
-(``windows/euroconvert_family``). Excel for Mac has no such add-in.
+``addins``, a field of the job format's version ``capture/job.py`` cites), opens the empty workbook
+this writes, sets each case of ``capture/suites.py``'s ``euroconvert_family`` in column A through
+``Range.Formula2`` (as the formula bar enters it, so that Excel binds the call to the add-in and
+stores it as ``[1]!EUROCONVERT(...)``), calculates and saves a copy. ``rows`` reads each cell's
+stored formula, type and value from the copy, and the external link's target. Written in a file
+without the add-in's workbook, the same calls are ``#NAME?`` (``windows/euroconvert_family``). Excel
+for Mac has no such add-in.
 """
 
 from __future__ import annotations

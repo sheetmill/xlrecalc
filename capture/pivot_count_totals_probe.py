@@ -13,8 +13,8 @@ texts mixed, so that each pair of them meets in one innermost row; those rows ha
 records, so that a count tells which of them it took in. A case of ``CASES`` puts other data fields
 on a table in file form, with a change of its settings or of its source where it names one. Excel
 opens each, refreshes the table and saves a copy (``refresh_pivot``, a step of the job format's
-version after the one ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``).
-``rows`` reads what ``pivot_options``' does.
+version ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``). ``rows`` reads
+what ``pivot_options``' does.
 """
 
 from __future__ import annotations

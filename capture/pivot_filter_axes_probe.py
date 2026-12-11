@@ -20,10 +20,10 @@ not refresh, is a row of kind ``error``.
 
 ``ATTEMPTS``, on Windows alone: the ways a person or a macro might give a page field a filter:
 ``PivotFilters.Add2`` on one (``pivot_filter``), and a row field given a filter and then moved to
-the report filters (``pivot_settings``). A row ``attempt`` holds each step's outcome and the
-filters the field has after it; the copy's ``filters`` follow. ``press_keys``, ``pivot_filter``,
-``pivot_settings`` and ``refresh_pivot`` are steps of the job format's version after the one
-``capture/job.py`` cites.
+the report filters (``pivot_settings``). A row ``attempt`` holds each step's outcome and the filters
+the field has after it; the copy's ``filters`` follow. ``press_keys``, ``pivot_filter``,
+``pivot_settings`` and ``refresh_pivot`` are steps of the job format's version ``capture/job.py``
+cites.
 """
 
 from __future__ import annotations

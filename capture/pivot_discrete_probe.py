@@ -22,16 +22,16 @@ columns Item; ``d``, ``d2``, ``d3`` and ``k``, rows Item. Its copies, stripped
 (``capture/strip.py``), are the templates in ``tests/captures/pivot_discrete_templates/``.
 
 Each case of ``CASES`` opens a template, optionally sorts its field descending in file form and
-refreshes it first, then groups a range of the field's item cells by hand (Group Selection:
-Windows, the job format's ``press_keys`` with the cells selected and Alt+Shift+Right; Mac,
-``capture/pivot_group_items.applescript``'s ``group``), optionally types a new name into the
-group's cell (``RENAMES``: Windows, ``write``), saves a copy, copies ``Next`` over ``Data``,
-refreshes the pivot table (Windows: the job format's ``refresh_pivot``, a field of its version
-after the one ``capture/job.py`` cites) and saves another. Each case of ``REFRESHES`` opens one
-of Windows' grouped copies (the templates ``g_<case>``, ``grouped``) changed in file form, its
-records rewritten, and refreshes it. ``rows`` reads from each copy every cell of ``Pivot``, each
-cache field's shared items and grouping (``fieldGroup``, ``discretePr``, ``groupItems``), each
-pivot field's items, the axes' fields and the lines.
+refreshes it first, then groups a range of the field's item cells by hand (Group Selection: Windows,
+the job format's ``press_keys`` with the cells selected and Alt+Shift+Right; Mac,
+``capture/pivot_group_items.applescript``'s ``group``), optionally types a new name into the group's
+cell (``RENAMES``: Windows, ``write``), saves a copy, copies ``Next`` over ``Data``, refreshes the
+pivot table (Windows: the job format's ``refresh_pivot``, a field of its version ``capture/job.py``
+cites) and saves another. Each case of ``REFRESHES`` opens one of Windows' grouped copies (the
+templates ``g_<case>``, ``grouped``) changed in file form, its records rewritten, and refreshes it.
+``rows`` reads from each copy every cell of ``Pivot``, each cache field's shared items and grouping
+(``fieldGroup``, ``discretePr``, ``groupItems``), each pivot field's items, the axes' fields and the
+lines.
 """
 
 from __future__ import annotations

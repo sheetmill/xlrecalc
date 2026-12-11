@@ -29,7 +29,7 @@ midnight or with a time (``_timed``, ``_late``); on ``dg``, ``g_*``. The made co
 saves another (Windows: ``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript`` over the
 file, then over its copy). ``rows`` reads what ``pivot_filter``'s does; a row ``again`` says the
 second refresh's copy gives the same rows. ``press_keys``, ``pivot_filter`` and ``refresh_pivot``
-are steps of the job format's version after the one ``capture/job.py`` cites.
+are steps of the job format's version ``capture/job.py`` cites.
 """
 
 from __future__ import annotations

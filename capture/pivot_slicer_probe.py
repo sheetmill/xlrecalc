@@ -20,10 +20,10 @@ Each case of ``CASES`` changes a template in file form: a slicer cache's selecti
 ``s``), a slicer's sort order, a timeline on Date (its cache with a selection or none, its view, the
 drawing's anchor, the defined name and the pivot table's ``dateBetween`` filter), and records of
 ``Data`` rewritten (``EDITS``), which the cache does not hold yet. Excel opens each, refreshes its
-pivot table (Windows: the job format's ``refresh_pivot``, a field of its version after the one
-``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``) and saves a copy, from
-which ``rows`` reads every cell of ``Pivot``, each pivot field's items and flags, the data fields
-and the row and column items.
+pivot table (Windows: the job format's ``refresh_pivot``, a field of its version ``capture/job.py``
+cites; Mac: ``capture/pivot_refresh_only.applescript``) and saves a copy, from which ``rows`` reads
+every cell of ``Pivot``, each pivot field's items and flags, the data fields and the row and column
+items.
 """
 
 from __future__ import annotations

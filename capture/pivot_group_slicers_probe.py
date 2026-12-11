@@ -22,7 +22,7 @@ new items in manual filter". Excel opens each, refreshes its pivot table twice a
 after each (``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then
 over its copy). ``rows`` reads what ``pivot_filter``'s does; a row ``again`` says the second copy
 gives the same, but for the id of a timeline's filter. ``pivot_settings``, ``timeline`` and
-``refresh_pivot`` are steps of the job format's version after the one ``capture/job.py`` cites.
+``refresh_pivot`` are steps of the job format's version ``capture/job.py`` cites.
 """
 
 from __future__ import annotations

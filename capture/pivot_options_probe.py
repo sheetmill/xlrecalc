@@ -21,18 +21,17 @@ of Amount alone over ``TEXTS``. Its copies, stripped (``capture/strip.py``), are
 ``tests/captures/pivot_option_templates/``.
 
 Each case of ``CASES`` is a template with its pivot table's definition changed in file form
-(``patch``): a data field shown as another value (``showDataAs``, ``baseField``, ``baseItem``;
-the forms Excel 2010 added as an ``x14:dataField`` extension's ``pivotShowAs``), a field's
-subtotals by one function or several (``defaultSubtotal="0"``, ``sumSubtotal="1"`` and the like,
-one ``<item t="sum"/>`` each), a field's subtotals below its groups (``subtotalTop="0"``), a
-data field's function (``subtotal``), the values field moved among the row or column fields
-(``dataOnRows``, ``dataPosition``, the row and column items one line each until the refresh), or
-a field sorted by a data field's values (``sortType`` and ``autoSortScope``, optionally at one
-item of a column field). Excel opens each case, refreshes its pivot table (Windows: the job format's
-``refresh_pivot``, a field of its version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_refresh_only.applescript``) and saves a copy, from which ``rows`` reads every
-cell of ``Pivot``, each pivot field's items and changed attributes, the data fields, and the row
-and column items (the lines) as Excel wrote them.
+(``patch``): a data field shown as another value (``showDataAs``, ``baseField``, ``baseItem``; the
+forms Excel 2010 added as an ``x14:dataField`` extension's ``pivotShowAs``), a field's subtotals by
+one function or several (``defaultSubtotal="0"``, ``sumSubtotal="1"`` and the like, one ``<item
+t="sum"/>`` each), a field's subtotals below its groups (``subtotalTop="0"``), a data field's
+function (``subtotal``), the values field moved among the row or column fields (``dataOnRows``,
+``dataPosition``, the row and column items one line each until the refresh), or a field sorted by a
+data field's values (``sortType`` and ``autoSortScope``, optionally at one item of a column field).
+Excel opens each case, refreshes its pivot table (Windows: the job format's ``refresh_pivot``, a
+field of its version ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``) and
+saves a copy, from which ``rows`` reads every cell of ``Pivot``, each pivot field's items and
+changed attributes, the data fields, and the row and column items (the lines) as Excel wrote them.
 """
 
 from __future__ import annotations

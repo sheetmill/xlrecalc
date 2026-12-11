@@ -17,7 +17,7 @@ subtotals by function (Windows: ``pivot_settings``; Mac:
 ``capture/pivot_values_first.applescript``), and saves a copy, then refreshes the table
 (``refresh_pivot``) and saves another. ``rows`` reads what ``pivot_options``' does from the first; a
 row ``again`` says the second gives the same. ``pivot_settings`` and ``refresh_pivot`` are steps of
-the job format's version after the one ``capture/job.py`` cites.
+the job format's version ``capture/job.py`` cites.
 """
 
 from __future__ import annotations

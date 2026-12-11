@@ -7,14 +7,13 @@
 Each case is one of ``capture/pivot_group_filters_probe.py``'s grouped tables (dates grouped by
 Excel itself, by years and months, by quarters, by 7 days, numbers by 10) with one cell of the
 grouped column rewritten (``CHANGES``) after Excel grouped it, with the column's number format or,
-for a number among dates and a date among numbers, its own. Excel opens it, refreshes the table
-and saves a copy, then refreshes again and saves another (``refresh_pivot``, a step of the job
-format's version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads what
-``pivot_filter``'s does, the group fields named by their groups, and the parts a writer gives:
-``cacheField``, each cache field's element, and ``pivotField``, each pivot field's, the axes' fields
-(``axes``) and the cell styles' count aside. A row ``again`` says the second copy gives the same. A
-refresh Excel refuses is a row ``error``.
+for a number among dates and a date among numbers, its own. Excel opens it, refreshes the table and
+saves a copy, then refreshes again and saves another (``refresh_pivot``, a step of the job format's
+version ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file,
+then over its copy). ``rows`` reads what ``pivot_filter``'s does, the group fields named by their
+groups, and the parts a writer gives: ``cacheField``, each cache field's element, and
+``pivotField``, each pivot field's, the axes' fields (``axes``) and the cell styles' count aside. A
+row ``again`` says the second copy gives the same. A refresh Excel refuses is a row ``error``.
 """
 
 from __future__ import annotations

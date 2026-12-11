@@ -29,10 +29,10 @@ copies are in ``tests/captures/pivot_number_format_made/``, and cases too.
 
 Excel opens each case, refreshes the table twice and saves a copy after each (``refresh_pivot``;
 Mac: ``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads
-what ``pivot_filter``'s does, and the formats left: the pivot field's, the cache field's and the
-row labels' cells'. A row ``again`` says the second copy gives the same. ``press_keys``,
-``pivot_filter`` and ``refresh_pivot`` are steps of the job format's version after the one
-``capture/job.py`` cites.
+what ``pivot_filter``'s does, and the formats left: the pivot field's, the cache field's and the row
+labels' cells'. A row ``again`` says the second copy gives the same. ``press_keys``,
+``pivot_filter`` and ``refresh_pivot`` are steps of the job format's version ``capture/job.py``
+cites.
 """
 
 from __future__ import annotations

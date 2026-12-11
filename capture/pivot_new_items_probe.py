@@ -10,7 +10,7 @@ file form: an item hidden (``h``), on the rows, the columns or the report filter
 arrives (``_new``), the hidden one has no record any more (``_gone``), both, or a hidden item gone
 before has records again (``back``); and the field's ``includeNewItemsInFilter`` left out (``off``)
 or ``1`` (``on``). Excel opens each, refreshes the table twice and saves a copy after each
-(``refresh_pivot``, a step of the job format's version after the one ``capture/job.py`` cites; Mac:
+(``refresh_pivot``, a step of the job format's version ``capture/job.py`` cites; Mac:
 ``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads what
 ``pivot_options``' does and the page fields (``pages``); a row ``again`` gives the second copy's
 where they differ.

@@ -21,9 +21,9 @@ off or added. A copy is saved, the table refreshed and another copy saved.
   one value field or two, cells of one record or several, items collapsed.
 
 Windows: ``pivot_settings``, ``press_keys`` (a value field is taken off from its label's menu) and
-``refresh_pivot``, steps of the job format's version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_moved.applescript``. ``rows`` reads what ``pivot_options``' does and the page
-fields (``pages``); a row ``again`` says the second copy gives the same.
+``refresh_pivot``, steps of the job format's version ``capture/job.py`` cites; Mac:
+``capture/pivot_moved.applescript``. ``rows`` reads what ``pivot_options``' does and the page fields
+(``pages``); a row ``again`` says the second copy gives the same.
 """
 
 from __future__ import annotations

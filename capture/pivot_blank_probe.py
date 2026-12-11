@@ -2,11 +2,10 @@
 
 Its Windows job (``capture/job.py write pivot_blank``) opens the workbook this writes, builds two
 pivot tables on sheet ``Out`` through the job format's ``pivot_table`` operation and saves a copy
-(``pivot_blank.built.xlsx``); then it changes source cells (``set_text``, ``clear``), refreshes
-both pivots (``refresh_pivot``, a field of the job format's version after the one
-``capture/job.py`` cites) and saves another (``pivot_blank.saved.xlsx``). ``rows`` reads, from
-each copy, every cell of ``Out``, each cache field's shared items and each pivot field's items
-in the pivot's order.
+(``pivot_blank.built.xlsx``); then it changes source cells (``set_text``, ``clear``), refreshes both
+pivots (``refresh_pivot``, a field of the job format's version ``capture/job.py`` cites) and saves
+another (``pivot_blank.saved.xlsx``). ``rows`` reads, from each copy, every cell of ``Out``, each
+cache field's shared items and each pivot field's items in the pivot's order.
 
 - ``Mixed`` (``Data!A1:B9``): keys ``x``, ``=""``, a blank cell, ``y``, an empty inline string,
   the text ``(blank)``, a space and ``x`` again, each with its own power of two in ``V``, so each

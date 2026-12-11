@@ -21,8 +21,8 @@ filter. Those it refuses are ``REFUSED``; the copies of the others, stripped, ar
 file form, as Excel writes those it makes. Excel opens each case, refreshes it twice and saves a
 copy after each (``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript`` over the file,
 then over its copy). ``rows`` reads what ``pivot_filter``'s does, the group fields named by their
-groups; a row ``again`` says the second copy gives the same. ``pivot_filter`` and
-``refresh_pivot`` are steps of the job format's version after the one ``capture/job.py`` cites.
+groups; a row ``again`` says the second copy gives the same. ``pivot_filter`` and ``refresh_pivot``
+are steps of the job format's version ``capture/job.py`` cites.
 """
 
 from __future__ import annotations

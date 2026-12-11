@@ -6,20 +6,19 @@
     uv run python -m capture.pivot_citem_probe read JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_citem_probe mac                        # drives Excel for Mac
 
-The templates are ``capture/pivot_calc_probe.py``'s, built by Excel for Windows over its 12
-records (Sum of Qty: ``r``, rows Region; ``ri``, rows Region and Item; ``rc``, rows Region and
-columns Item; ``rp``, Item a page field). Each case of ``CASES`` writes calculated items into one in
-Excel's own form (``case_file``: the field's shared item ``f="1"`` last, a ``calculatedItem`` with
-its formula and a ``pivotArea`` naming that shared item after the cache's fields, the pivot field's
-``<item f="1">`` before its default item), in the order the case lists them, which is the order of
-``calculatedItems``; and optionally changes the table (data fields added or replacing Sum of Qty,
-an item hidden, the page item, a field sorted descending) or the source (a cell edited, a text
-renamed). Excel opens each, refreshes its pivot table (Windows: the job format's
-``refresh_pivot``, a field of its version after the one ``capture/job.py`` cites; Mac:
-``capture/pivot_refresh_only.applescript``) and saves a copy, from which ``rows`` reads every cell
-of ``Pivot``, each field's items, the data fields, the lines and each calculated item's formula.
-Cases in ``REFUSED`` are ones Excel refuses to refresh: their row records the refusal (Windows: the
-refresh step's error; Mac: its error).
+The templates are ``capture/pivot_calc_probe.py``'s, built by Excel for Windows over its 12 records
+(Sum of Qty: ``r``, rows Region; ``ri``, rows Region and Item; ``rc``, rows Region and columns Item;
+``rp``, Item a page field). Each case of ``CASES`` writes calculated items into one in Excel's own
+form (``case_file``: the field's shared item ``f="1"`` last, a ``calculatedItem`` with its formula
+and a ``pivotArea`` naming that shared item after the cache's fields, the pivot field's ``<item
+f="1">`` before its default item), in the order the case lists them, which is the order of
+``calculatedItems``; and optionally changes the table (data fields added or replacing Sum of Qty, an
+item hidden, the page item, a field sorted descending) or the source (a cell edited, a text
+renamed). Excel opens each, refreshes its pivot table (Windows: the job format's ``refresh_pivot``,
+a field of its version ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``)
+and saves a copy, from which ``rows`` reads every cell of ``Pivot``, each field's items, the data
+fields, the lines and each calculated item's formula. Cases in ``REFUSED`` are ones Excel refuses to
+refresh: their row records the refusal (Windows: the refresh step's error; Mac: its error).
 
 The cases of ``MADE`` are workbooks Excel for Windows makes itself (the ``made`` job, through the
 job format's ``press_keys``): calculated items added through the Insert Calculated Item dialog in

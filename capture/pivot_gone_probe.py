@@ -7,18 +7,18 @@
     uv run python -m capture.pivot_gone_probe mac                        # drives Excel for Mac
 
 A field of dates alone loses the items no record has any more, a field of numbers and texts the
-texts (``pm_*``, ``dm_*``). Excel for Windows builds the tables
-of ``BASES`` (``pivot_table``) over ``RECORDS``: four dates (Key) by Region and Item, each Qty a
-power of two; the copies, stripped, are in ``tests/captures/pivot_gone_templates/``. A case of
-``CASES`` points at one of Key's items in file form: the page shown (``pg_*``), the base item of a
-difference or a percent (``df_*``, ``pc_*``) or the item Item is sorted at (``so_*``); and rewrites
-the source so that the items numbered after ``g`` have no record, another date's or a new one's
-(``_new``) in their place. ``ct_*``: a count of Qty, two of them errors, with Region's subtotals by
-function, count alone or beside max. Excel opens each, refreshes the table twice and saves a copy
-after each (``refresh_pivot``, a step of the job format's version after the one ``capture/job.py``
-cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows``
-reads what ``pivot_options``' does and the page fields (``pages``); a row ``again`` says the second
-copy gives the same.
+texts (``pm_*``, ``dm_*``). Excel for Windows builds the tables of ``BASES`` (``pivot_table``) over
+``RECORDS``: four dates (Key) by Region and Item, each Qty a power of two; the copies, stripped, are
+in ``tests/captures/pivot_gone_templates/``. A case of ``CASES`` points at one of Key's items in
+file form: the page shown (``pg_*``), the base item of a difference or a percent (``df_*``,
+``pc_*``) or the item Item is sorted at (``so_*``); and rewrites the source so that the items
+numbered after ``g`` have no record, another date's or a new one's (``_new``) in their place.
+``ct_*``: a count of Qty, two of them errors, with Region's subtotals by function, count alone or
+beside max. Excel opens each, refreshes the table twice and saves a copy after each
+(``refresh_pivot``, a step of the job format's version ``capture/job.py`` cites; Mac:
+``capture/pivot_refresh_only.applescript`` over the file, then over its copy). ``rows`` reads what
+``pivot_options``' does and the page fields (``pages``); a row ``again`` says the second copy gives
+the same.
 """
 
 from __future__ import annotations
