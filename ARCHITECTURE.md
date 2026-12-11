@@ -243,6 +243,7 @@ shared fields through (`Quirks.to_xlformat`).
 | `comparison_rounding` | the comparison operators and the `COUNTIF`-family criteria treat numbers that agree to 15 significant digits (ties rounded down) as equal (`=0.1+0.2=0.3` is TRUE, `<>` and `>` FALSE); exact lookups do not | IEEE comparison | — |
 | `cancellation_snapping` | a formula whose last operation, outside any parentheses, is an addition or subtraction gives 0 when the result is less than 8 units in the last place of its left operand: `=0.1+0.2-0.3` and `=(0.1+0.2)-0.3` are 0; `=(0.1+0.2-0.3)`, `=0.1+0.2-0.3+0`, `=(0.1+0.2-0.3)*1` and `=IF(TRUE,0.1+0.2-0.3)` are 5.55E-17, and `=(0.1+0.2-0.3)=0` is FALSE. `SUM` does the same over its own additions (`=SUM(0.1,0.2,-0.3)` is 0), over an array too; `SUMPRODUCT` does not. An array result follows the rule element by element, in a dynamic array and a legacy array formula alike | IEEE result | — |
 | `pivot_wrong_subtotals` | in a pivot table with two data fields or more, a field's subtotals by function under the values field are 0 or `#DIV/0!` in the totals across the other axis, unless a data field keeps the statistic they need | the function over the records | — |
+| `pivot_incomplete_totals` | in a pivot table holding a max, a min or a product, a data field's totals across both axes leave out the innermost rows where it holds no number, so a count of texts beside a max has an empty grand total | every record counts, as beside a sum | — |
 
 Matched unconditionally as Excel semantics: `ROUND` and friends rounding the decimal value
 (`ROUND(2.675,2)` is 2.68), `=0^0` and `POWER(0,0)` being `#NUM!`, no subnormal numbers,
@@ -1489,7 +1490,8 @@ fields over different fields. Where a max, a min or a product is kept, by a data
 field's subtotal by function, a total across both axes leaves out, data field by data field, the
 innermost rows whose own values hold no number, date or error: a count of texts beside a max has an
 empty grand total, beside a sum a full one. Value filters and sorts use those totals, an empty one
-as 0. `compute` cuts the records (`solid`) only where that holds (`cutting`).
+as 0. `compute` cuts the records (`solid`) only where that holds (`cutting`), and
+not with `Quirks.pivot_incomplete_totals` off.
 
 Capture `pivot_shapes` (61 cases, the same on both platforms) tells the order sums are added in once
 a record is left out: Excel fills its place with the last record of its list (`_compacted`), so a

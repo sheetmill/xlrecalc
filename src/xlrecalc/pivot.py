@@ -198,7 +198,7 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   go by them; a row's own total, a column's and a table of one axis have them all. A collapsed
   item's line is one innermost row. A calculated field's values leave nothing out; beside calculated
   items the rule is the same, a calculated item's row staying. Beside sums, counts, averages and
-  deviations alone, nothing is left out.
+  deviations alone, nothing is left out, nor anywhere with ``Quirks.pivot_incomplete_totals`` off.
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
@@ -1263,8 +1263,12 @@ def compute(
     )
     # A total of totals leaves out its innermost rows holding no number of its data field, where a
     # max, min or product is kept (module docstring, "Max, min and product beside others").
-    cutting = bool(rows and columns) and not _ABSORBING.isdisjoint(
-        [*(d.function for d in data), *(f for n in rows for f in _by_functions(settings, n))]
+    cutting = (
+        quirks.pivot_incomplete_totals
+        and bool(rows and columns)
+        and not _ABSORBING.isdisjoint(
+            [*(d.function for d in data), *(f for n in rows for f in _by_functions(settings, n))]
+        )
     )
     collapsing = {
         n: {k for k, item in enumerate(new_items[n]) if not item.show_details}

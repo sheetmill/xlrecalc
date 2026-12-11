@@ -34,6 +34,10 @@ class Quirks:
             by function of a field inside the values field (Σ Values) show wrong figures in the
             totals across the other axis: 0 or ``#DIV/0!`` where no data field keeps the
             statistic the function needs (``xlrecalc.pivot.compute``).
+        pivot_incomplete_totals: In a pivot table holding a Max, a Min or a Product, the totals
+            that stand in both a total row and a total column leave out, for each value field,
+            the rows where that field holds no number: the grand total of a count of names
+            beside a maximum is empty (``xlrecalc.pivot.compute``).
     """
 
     leap_year_1900: bool = True
@@ -41,6 +45,7 @@ class Quirks:
     comparison_rounding: bool = True
     cancellation_snapping: bool = True
     pivot_wrong_subtotals: bool = True
+    pivot_incomplete_totals: bool = True
 
     EXCEL: ClassVar[Quirks]
     STRICT: ClassVar[Quirks]
@@ -60,4 +65,5 @@ Quirks.STRICT = Quirks(
     comparison_rounding=False,
     cancellation_snapping=False,
     pivot_wrong_subtotals=False,
+    pivot_incomplete_totals=False,
 )

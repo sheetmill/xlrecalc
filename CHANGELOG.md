@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Quirks.pivot_wrong_subtotals`, on by default as every quirk: in some pivot tables with two data fields or more,
   Excel shows 0 or `#DIV/0!` for subtotals by function in the Grand Total column. `compute` shows the same; with the
   quirk off, the right figures (`QUIRKS.md`).
+- `Quirks.pivot_incomplete_totals`, on by default: where a pivot table holds a Max, a Min or a Product, Excel leaves
+  rows without numbers out of some totals, so that the grand total of a count of names is empty. `compute` shows the
+  same; with the quirk off, totals take in every record (`QUIRKS.md`).
 - **Your own functions.** `xlrecalc.Functions` supplies functions a workbook calls and Excel does not have (macros',
   add-ins'), with `custom(name, fn)`, and replaces Excel's own, with `override(name, fn)`: `WEBSERVICE`, `RTD` and the
   `CUBE` functions, for instance, which xlrecalc never computes by itself. Pass it as `functions=` to `load`,

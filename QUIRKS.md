@@ -118,6 +118,35 @@ themselves and agree on every figure; a refresh changes none): each function kep
 subtotal, data fields over two columns, three row fields, one and two column fields, blanks, texts,
 errors, hidden items, a calculated field, values shown as others, and the positions where Excel is right.
 
+## `pivot_incomplete_totals`
+
+**Excel**: where a pivot table holds a Max, a Min or a Product, some of its totals leave out rows whose
+values are not numbers. Take the count of customers and the largest sale, by region and year:
+
+| | 2025: customers | largest | 2026: customers | largest | Total customers | Total largest |
+|---|---|---|---|---|---|---|
+| East | 2 | 120 | 1 | 200 | 3 | 200 |
+| West | 1 | 50 | 1 | 90 | 2 | 90 |
+| Grand Total | 3 | 120 | 2 | 200 | *(empty)* | 200 |
+
+There are five customers, and the cell that should say so is empty. With Sum in the place of Max it says 5.
+The Max, Min or Product may be any value field's, a calculated field's, or a row field's subtotal by
+function (Field Settings, "Custom"). Then each value field, whatever its function, leaves out the innermost
+rows where it holds no number, date or error (texts, logicals and blanks alone), in the totals that stand in
+both a total row and a total column: a parent row's or the Grand Total row's, in the Grand Total column or a
+column parent's total. A row's own total and a column's are right, as is a table without row fields or
+without column fields. Value filters and sorts by values go by the totals as shown. This looks like a bug in
+Excel, its reason not known.
+
+**Strict** (`xlrecalc.pivot.compute(..., quirks=xlrecalc.Quirks(pivot_incomplete_totals=False))`): a value
+field's totals take in every record, as they do beside a Sum. Figures written to a file this way last until
+Excel next refreshes the table: it puts its own back.
+
+**Evidence**: capture `pivot_count_totals` (Excel for Windows and Excel for Mac, which agree on every
+figure): counts, sums, averages, deviations and extremes side by side over fields of numbers, texts, blanks
+and both mixed, logicals, dates and errors, one and two row and column fields, subtotals by function, hidden
+and collapsed items, filters, sorts, values shown as others, calculated fields and calculated items.
+
 ## Excel semantics, not quirks
 
 `CHAR` and `CODE` number characters in the platform's set, with en-US regional settings: Excel

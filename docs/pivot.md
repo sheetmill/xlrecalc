@@ -154,7 +154,8 @@ Excel itself goes wrong in two places, and `compute` gives the figures Excel sho
   ([Quirks](quirks.md), `pivot_wrong_subtotals`);
 - beside a Max, a Min or a Product, the grand totals of a Count leave out the rows whose counted
   values are all texts, so a count of names beside a maximum has an empty Grand Total, although each
-  row's own count is right.
+  row's own count is right. `quirks=xlrecalc.Quirks(pivot_incomplete_totals=False)` counts every
+  record ([Quirks](quirks.md), `pivot_incomplete_totals`).
 
 ## Files
 
