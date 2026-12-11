@@ -21,12 +21,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-import openpyxl
-from openpyxl.worksheet.table import Table, TableColumn
-
 from capture import _cli
 from capture.array_probe import add_dynamic
-from capture.array_ref_probe import _COLUMNS, rows
 from capture.edition import edition_line
 from capture.pipeline import CAPTURES, CONTAINER, excel_version
 
@@ -57,6 +53,10 @@ CASES: list[tuple[str, str, str]] = [
 
 
 def build(path: Path) -> None:
+    """The workbook (openpyxl's, the dynamic arrays added to its XML)."""
+    import openpyxl
+    from openpyxl.worksheet.table import Table, TableColumn
+
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "probe"
@@ -97,13 +97,15 @@ def _inputs() -> list[str]:
 
 
 def _body(copy: Path) -> list[str]:
+    from capture.array_ref_probe import rows  # it builds its own workbook with openpyxl
+
     return _inputs() + [r for r in rows(copy) if r.startswith("cell")]
 
 
 _HEADER = [
     "# merge rows: merge, its cells (empty); input rows: input, kind, anchor, formula (file form),",
     "#   the question",
-    *_COLUMNS[1:],
+    "# cell rows: cell, address, type, value (repr), formula (repr), f_t, f_ref, cm, vm",
 ]
 
 
