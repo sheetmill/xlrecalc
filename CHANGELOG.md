@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-12
+
 ### Added
 - **Pivot tables.** `xlrecalc.pivot.compute` gives what Excel shows in a pivot table, from the source's columns and
   the table's fields: each field's items in order, the rows and columns, and every value. It computes a refresh of a
@@ -80,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   are not implemented.
 
 ### Changed
+- **Requires `xlio==0.9.*`.** `GETPIVOTDATA` reads the pivot table through xlio 0.9's pivot reader.
 - **A number given in `names=` keeps all its digits**, as one in `values=` does: `evaluate("=x*3", names={"x":
   2998.2228999999998})` is 8994.668699999998, where it was 8994.668699999971, the number cut to 15 digits. So with
   `Formula.evaluate` and `ConditionalFormula`. Excel keeps 15 digits of a number typed in a name's definition; for that,
@@ -1584,7 +1587,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/sheetmill/xlrecalc/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/sheetmill/xlrecalc/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/sheetmill/xlrecalc/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/sheetmill/xlrecalc/compare/v0.13.0...v0.14.0

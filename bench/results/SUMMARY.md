@@ -226,6 +226,12 @@ loads in 15.63 s, evaluates in 12.67 s, writes in 20.72 s, 49.02 s in all, write
 nothing changed in 12.73 s, and peaks at 884 MB (`ru_maxrss`; the other two rounds 876 and
 848 MB). `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in 5.23 s.
 
+At 1,000,000 rows, xlrecalc 0.17.0 on xlio 0.9.0 and xlformat 0.16.0 (Python 3.11.18), three
+rounds before the other release checks, best of three (raw output in `release_0_17_0.jsonl`): it
+loads in 15.72 s, evaluates in 12.60 s, writes in 20.60 s, 48.92 s in all, writes again with
+nothing changed in 12.82 s, and peaks at 1,225 MB (`ru_maxrss`; the other two rounds 1,259 and
+1,225 MB). `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in 5.20 s.
+
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first
