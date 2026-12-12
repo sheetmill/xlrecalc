@@ -1440,29 +1440,32 @@ alone: another engine keeps its own limit.
 
 ### 8.6 Pivot tables
 
-`xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table in its subset (one source range
-in the workbook, row, column and page fields, sum, count, average, max and min, values shown as
-another value, compact, outline or tabular form, subtotals at the top, the bottom, off or by
-function, grand totals on or off, hidden and collapsed items, items sorted by value, by a data
-field's values or in manual order, fields grouped by ranges, periods or by hand; `Field` for each
-field's settings, `Grouping` for its groups, `DataField` for a data field shown as another value)
-computes: each axis field's items and shared items (a grouped base field's too), the row and column
-lines (`subtotal` for a line holding a parent's totals, `item` for the others), and every value, as
-numbers and orders. The parts and the cells are xlio's, and the refresh operation is xlcraft's. Its
-rules are in the module's docstring, from Excel's own refreshes on both platforms, xlio's pivot
-captures (`tests/captures/xlio_pivot_lines.json`, every case of both platforms) and capture
-`pivot_values` (Windows, as Excel for Mac builds no pivot table through AppleScript): one item per
-type and text equal letter by letter after each letter's simple upper case (unlike `=` and `UNIQUE`:
-`ß` and `ẞ` are two items, `æ` and `ae` two on Windows too); no sorting on refresh, new items
-appended in first-seen order; a cell's sum added in record order as `SUM` adds a range, with
-cancellation snapping, and a total from the innermost cells below it in display order, or from their
-records cell after cell where a data field is no sum (capture `pivot_moved`, which tells the two
-apart by their last bits); the first error in record order; Count's totals the first error when a
-data field of the pivot is no count. A build (`order="build"`, for a new pivot) sorts each field's items as
-Excel's ascending sort does (types in turn, text in `sort_key`'s order for the platform, case
-ignored, the blank last) and keeps the shared items in first-seen order; a refresh sorts a field
-that has no items the same way (capture `pivot_moved`). Empty text is an item of its own, first
-among the text in a build, apart from the blank (capture `pivot_blank`).
+`xlrecalc.pivot.compute` gives what Excel's refresh of a pivot table made from one range of a
+workbook gives, or with `order="build"` what Excel first builds: row, column and page fields;
+Excel's eleven summary functions, shown as they are or as another value (Show Values As); compact,
+outline and tabular form; subtotals at the top, the bottom, off or by function, and grand totals;
+sorts by name, by Excel's lists or by a data field's values; hidden, collapsed and renamed items;
+label, value, Top 10 and date filters, slicers and timelines; groups by ranges, by periods or by
+hand; calculated fields and items (`Field` for each field's settings, `Grouping` for its groups,
+`DataField` for a data field, `Filter`, `CalculatedItem`). It computes each axis field's items and
+shared items (a grouped base field's too), the row and column lines (`subtotal` for a line holding a
+parent's totals, `item` for the others), and every value, as numbers and orders; where Excel's
+result is not known, it raises `UnsupportedError`. The parts and the cells are xlio's, and the
+refresh operation is xlcraft's. Its rules are in the module's docstring, from Excel's own refreshes
+on both platforms, xlio's pivot captures (`tests/captures/xlio_pivot_lines.json`, every case of both
+platforms) and capture `pivot_values` (Windows, as Excel for Mac builds no pivot table through
+AppleScript): one item per type and text equal letter by letter after each letter's simple upper
+case (unlike `=` and `UNIQUE`: `ß` and `ẞ` are two items, `æ` and `ae` two on Windows too); no
+sorting on refresh, new items appended in first-seen order; a cell's sum added in record order as
+`SUM` adds a range, with cancellation snapping, and a total from the innermost cells below it in
+display order, or from their records cell after cell where a data field is no sum (capture
+`pivot_moved`, which tells the two apart by their last bits); the first error in record order;
+Count's totals the first error when a data field of the pivot is no count. A build (`order="build"`,
+for a new pivot) sorts each field's items as Excel's ascending sort does (types in turn, text in
+`sort_key`'s order for the platform, case ignored, the blank last) and keeps the shared items in
+first-seen order; a refresh sorts a field that has no items the same way (capture `pivot_moved`).
+Empty text is an item of its own, first among the text in a build, apart from the blank (capture
+`pivot_blank`).
 
 Capture `pivot_options` (165 cases, the same on both platforms) gives the rest. A sort by a data
 field's values orders the lines in each group by the quicksort of Kernighan and Ritchie's C book
@@ -1958,6 +1961,13 @@ src/xlrecalc/
   _regex_screen.py a regular expression's worst-case search estimated before re runs it, for
                    Excel's match limit
   _xpath.py        XPath 1.0 over a parsed XML text, as FILTERXML needs it
+  _custom.py       Functions: overrides of built-in functions and custom functions (§8.5)
+  pivot.py         compute(): a pivot table's items, lines and values, as Excel refreshes or
+                   builds it, and its public settings (§8.6)
+  _pivot_calc.py   a pivot table's calculated fields, each formula over a cell's sums
+  _pivot_citems.py a pivot table's calculated items: their references to items, their values
+  _pivot_filters.py a pivot field's label, value and date filters: which items each keeps
+  _pivot_groups.py a pivot field's groups by ranges, periods or by hand: texts and order
   _functions/      registry and one module per category (§8)
 capture/           capture tooling (not in the wheel)
 tools/             developer tools: the formula round trip over a set of workbooks, the
@@ -1974,7 +1984,7 @@ report = xlrecalc.recalculate("model.xlsx")              # in place, atomically 
 report = xlrecalc.recalculate("model.xlsx", "out.xlsx", recalc_on_load="full")
 # recalculate(source, destination=None, *, recalc_on_load="excel", full_calc_on_load=True,
 #             limits=None, quirks=None, full=None, platform=None,
-#             regional_settings=None) -> Report
+#             regional_settings=None, functions=None, now=None) -> Report
 report.uncomputed                      # {CellRef("Sheet 1", 7, 2), ...}; str(): 'Sheet 1'!B7
 
 wb = xlrecalc.load("model.xlsx")       # cached values trusted per §7.4; or a binary file
