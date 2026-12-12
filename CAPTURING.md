@@ -404,11 +404,13 @@ computes; `tools/prefix_table.py` turns the three captures into the printer's pr
 ## 4. Formulas from other workbooks
 
 Sources analyzed: the Enron spreadsheet corpus (Hermans and Murphy-Hill, MSR 2015, CC BY 4.0;
-15,871 workbooks, 2.1 million distinct formulas) and the test workbooks of xlcalculator (MIT).
+15,871 workbooks, 2.1 million distinct formulas), the test workbooks of xlcalculator (MIT), and
+workbooks from public GitHub repositories under open licenses (`tools/fetch_github.py`, which
+records each file's repository, license, commit and path, to count structured references in use).
 They are used locally, to find the formula forms the project's own corpus must cover and to
 rank functions by use; nothing from them is committed except the aggregate ranking in
-`tools/function_frequency.tsv`, with its attribution. Those workbooks date from about 2001, so
-they cannot contain a newer function, and a count of zero says nothing about one. Rules:
+`tools/function_frequency.tsv`, with its attribution. The Enron workbooks date from about 2001, so
+they cannot contain a newer function, and a count of zero there says nothing about one. Rules:
 
 - Expected values never come from another program or from another file's cached values: a
   formula worth capturing is put into a fresh workbook and Excel computes it.
@@ -421,8 +423,9 @@ they cannot contain a newer function, and a count of zero says nothing about one
 - Third-party files and their contents are never committed. The committed formula corpus
   (`tests/formula_corpus.py`) is written for this project and covers every form the analysis
   found (`tools/formula_census.py` lists the forms a corpus has and ours lacks).
-- `tools/fetch_enron.py` fetches the Enron archive, pinned to its URL and checksums, into a
-  folder outside the repository.
+- `tools/fetch_enron.py` fetches the Enron archive, pinned to its URL and checksums, and
+  `tools/fetch_github.py` the GitHub workbooks, each into a folder outside the repository, `.xlsx`
+  files only.
 
 Local checks, which do nothing when the corpus is absent:
 `tools/formula_roundtrip.py FILE_OR_DIRECTORY ...` reads the `<f>` elements of every worksheet

@@ -1711,7 +1711,9 @@ fetches anything a file names:
 - *No external content.* External links, DDE formulas (`=app|'topic'!item`) and OLE links are
   constants (their cached values); `INDIRECT` into another workbook is `#REF!`; functions that
   would do I/O (`WEBSERVICE`, `RTD`, `CALL`, `REGISTER.ID`) are unsupported and never perform it.
-  Macros (`.xlsm`, `vbaProject.bin`) are never read.
+  A macro-enabled workbook (`.xlsm`) is read as any other, but its VBA project (`vbaProject.bin`)
+  is never read or run. The corpora the developer tools analyze are read as `.xlsx` only, never
+  `.xlsm` (CAPTURING.md §4).
 
 ### 9.2 Surgical writer
 

@@ -5,7 +5,7 @@
 
 Repositories are found by repository search (a license qualifier with spreadsheet words), only
 those whose detected license is one of ``LICENSES``; each is listed once at its default branch's
-commit, and its ``.xlsx`` and ``.xlsm`` files are downloaded at that commit through the contents
+commit, and its ``.xlsx`` files (never ``.xlsm``) are downloaded at that commit through the contents
 API. Requests go through ``gh`` as authenticated, one at a time: a search at most every 10 s, a
 listing or download at most every 2 s. The run stops at once, without retrying, on a 403 or 429,
 a ``retry-after`` header, ``x-ratelimit-remaining: 0``, a secondary rate limit, or three errors in
@@ -15,8 +15,8 @@ memory watchdog) and stops when fewer than 5 do.
 
 Files are stored by their SHA-256 under ``--out``, outside every repository, with
 ``manifest.jsonl`` (repository, license, commit, path, size, SHA-256) and ``stopped.json``. Nothing
-fetched is ever committed. The files are third-party data: read only with xlio, never opened in
-Excel.
+fetched is ever committed. The files are third-party data: read only by this repository's tools
+(``count`` with the standard library's ``zipfile``), never opened in Excel (CAPTURING.md §4).
 """
 
 from __future__ import annotations
@@ -143,7 +143,7 @@ def fetch(out: Path) -> dict[str, object]:
                 continue
             for item in tree.get("tree", []):
                 path = item.get("path", "")
-                if item.get("type") != "blob" or not re.search(r"\.xls[xm]$", path, re.I):
+                if item.get("type") != "blob" or not re.search(r"\.xlsx$", path, re.I):
                     continue
                 size = int(item.get("size") or 0)
                 if size > MAX_FILE:
@@ -200,7 +200,7 @@ def count(folder: Path) -> tuple[int, int, int]:
     from xlrecalc._grammar._tokens import Kind, tokenize
 
     read = tables = using = 0
-    for path in sorted(folder.glob("*.xls[xm]")):
+    for path in sorted(folder.glob("*.xlsx")):
         try:
             z = zipfile.ZipFile(path)
             names = z.namelist()
