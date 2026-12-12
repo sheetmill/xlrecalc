@@ -1,6 +1,6 @@
 """Fetch the Enron spreadsheet corpus for local analysis, pinned to its URL and checksums.
 
-    uv run python tools/fetch_enron.py [DIR]   # default: a corpora folder beside the repository
+    uv run python tools/fetch_enron.py DIR   # a folder outside the repository
 
 The corpus (F. Hermans and E. Murphy-Hill, MSR 2015; figshare,
 doi:10.6084/m9.figshare.1221767, CC BY 4.0) is about 1 GB compressed and holds real business
@@ -27,7 +27,6 @@ URL = "https://ndownloader.figshare.com/files/3242531"
 SIZE = 992_635_888
 MD5 = "188ec98d04c83a4725d9205cc75ce5a2"
 SHA256 = "d73bd1ea5be929236541331a58ef8e255857fb8f7b2397ad629a30425bd9e149"
-DEFAULT = Path(__file__).resolve().parents[2] / "corpora" / "enron"
 
 
 def verified(path: Path) -> bool:
@@ -50,7 +49,10 @@ def download(path: Path) -> None:
 
 
 def main() -> int:
-    destination = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
+    if len(sys.argv) != 2:
+        print("usage: python tools/fetch_enron.py DIR  (a folder outside the repository)")
+        return 2
+    destination = Path(sys.argv[1])
     destination.mkdir(parents=True, exist_ok=True)
     archive = destination / "spreadsheets.7z"
     if not verified(archive):
