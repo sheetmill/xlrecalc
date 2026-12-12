@@ -2171,9 +2171,9 @@ In this order: an order, not a promise or a date.
    `FILTER` whose fill passes, `SORT` of a whole column, which the compiler's containment, the
    spill and the writer would have to carry.
 3. The functions still absent, by family, each family's captures first, one by one; those with large questions of their
-   own (`FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable; `GETPIVOTDATA`'s
-   cases its first capture leaves (page fields showing one item, data fields down the rows, hidden items) by
-   captures of their own.
+   own (`FORECAST.ETS`, the regular-expression constructs `re` lacks) only if tractable; the cases of
+   `GETPIVOTDATA` its first capture leaves open (page fields showing one item, data fields down the rows,
+   hidden items), each after a capture of its own.
    `docs/coverage.md` lists what exists.
 4. A live openpyxl adapter: `xlrecalc.from_openpyxl(workbook)` would build an engine from an
    in-memory openpyxl `Workbook` through its public API only (`iter_rows`, `cell.value` and

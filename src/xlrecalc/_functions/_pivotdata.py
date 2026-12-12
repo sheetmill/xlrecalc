@@ -8,8 +8,9 @@ field (``"Amount"``); fields by their names, case ignored; an item by its value:
 without case, a number equal to the number or a text that reads as it (``"2"`` for 2). A row or
 column field not given takes the total over it. A pair naming no field of the table, an item it
 lacks, or a data field it lacks, is ``#REF!`` (capture ``pivot_read``, xlio's, both platforms).
-What the capture does not decide (a page field, data fields on an axis, hidden items, a value
-cell that is blank, a field given that would leave a gap in its axis) is reported.
+What the capture does not decide (a page field showing one item or named in the call, data fields
+down the rows or beside other fields, a source field two data fields summarize, hidden items, a
+field given below one not given, a blank cell) is reported.
 """
 
 from __future__ import annotations
@@ -147,7 +148,7 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
     note="read from the pivot table's cells, not computed; what the capture does not decide (a "
     "page field showing one item or named, data fields down the rows or beside other fields, a "
     "source field two data fields summarize, hidden items, a field given below one not given, a "
-    "blank cell) is reported",
+    "blank cell) is reported; evidence: xlio's capture pivot_read, ten calls (CAPTURING.md §1)",
 )
 def GETPIVOTDATA(ctx: Context, data: Any, table: Any, *pairs: Any) -> Any:
     """A value of a pivot table's body, read from its cells."""

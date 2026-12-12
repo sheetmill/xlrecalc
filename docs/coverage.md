@@ -233,7 +233,7 @@ Each function's fidelity class:
 | `GCD` | math | implemented | exact | 215 | 215 | 0 |  |  |
 | `GEOMEAN` | statistical | implemented | last bits | 36 | 34 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
-| `GETPIVOTDATA` | lookup and reference | partial | partial | 1 | 1 | 0 |  | read from the pivot table's cells, not computed; what the capture does not decide (a page field showing one item or named, data fields down the rows or beside other fields, a source field two data fields summarize, hidden items, a field given below one not given, a blank cell) is reported |
+| `GETPIVOTDATA` | lookup and reference | partial | partial | 1 | 1 | 0 |  | read from the pivot table's cells, not computed; what the capture does not decide (a page field showing one item or named, data fields down the rows or beside other fields, a source field two data fields summarize, hidden items, a field given below one not given, a blank cell) is reported; evidence: xlio's capture pivot_read, ten calls (CAPTURING.md §1) |
 | `GROUPBY` | lookup and reference | implemented | exact | 107 | 103 | 4 |  |  |
 | `GROWTH` | statistical | implemented | relative tolerance | 27 | 27 | 0 | 5e-14 relative |  |
 | `HARMEAN` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
