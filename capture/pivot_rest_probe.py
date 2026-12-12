@@ -6,16 +6,16 @@
 
 Other probes' tables changed in file form. ``s_*``: a field of groups sorted (``sortType``), over
 ``capture/pivot_group_filters_probe.py``'s tables and ``pivot_groups``' templates ``g_d`` and
-``g_y``. ``v_*``: a value filter over a calculated field, or over Sum of Qty shown as another
-value, on ``capture/pivot_calc_probe.py``'s table ``r`` (rows Region), written as
+``g_y``. ``v_*``: a value filter over a calculated field, or over Sum of Qty shown as another value,
+on ``capture/pivot_calc_probe.py``'s table ``r`` (rows Region), written as
 ``capture/pivot_citem_probe.py`` writes such data fields. ``x_*``: a label or a date filter on a
 field of mixed kinds (a number, a text, logicals, errors, a date and a blank), ``pivot_discrete``'s
 table ``k``, as it is or with the field's number format changed. ``b_*``: one on its table ``d``, a
 field of dates, a record's date (the last one's first record) blanked. Excel opens each, refreshes
-it twice and saves a copy after each (``refresh_pivot``, a step of the job format's version after
-the one ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file,
-then over its copy). ``rows`` reads what ``pivot_filter``'s does, the group fields named by their
-groups; a row ``again`` says the second copy gives the same.
+it twice and saves a copy after each (``refresh_pivot``, a step of the job format's version
+``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then over
+its copy). ``rows`` reads what ``pivot_filter``'s does, the group fields named by their groups; a
+row ``again`` says the second copy gives the same.
 """
 
 from __future__ import annotations

@@ -22,8 +22,8 @@ are sorted, and one case keeps the items of its first field. Excel opens each, r
 saves a copy, then refreshes it over ``Next``'s cells and saves another (``copy_range``,
 ``refresh_pivot``; Mac: ``capture/pivot_refresh_only.applescript``, the first copy's ``Data`` given
 ``Next``'s cells in file form). ``rows`` reads what ``pivot_options``' does from each copy, the
-second as the case ``NAME.next``. ``refresh_pivot`` is a step of the job format's version after the
-one ``capture/job.py`` cites.
+second as the case ``NAME.next``. ``refresh_pivot`` is a step of the job format's version
+``capture/job.py`` cites.
 """
 
 from __future__ import annotations

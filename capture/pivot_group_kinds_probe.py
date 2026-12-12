@@ -12,11 +12,11 @@ those of ``capture/pivot_group_filters_probe.py``, grouped over dates or numbers
 and ``dated`` are not grouped: ``pivot_discrete``' table ``d``, dates alone, one of them gone, and
 ``pivot_keys``' ``text_date``, its texts gone. A case rewrites cells of the column (``CASES``: a
 letter a cell of ``KINDS``), and Excel opens it, refreshes the table and saves a copy, then
-refreshes again and saves another (``refresh_pivot``, a step of the job format's version after the
-one ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then
-over its copy). ``rows`` reads what ``pivot_group_breaks``' does; a row ``again`` says the second
-copy gives the same, or (Mac) that Excel does not open the first: numbers still grouped with another
-kind than blanks among them.
+refreshes again and saves another (``refresh_pivot``, a step of the job format's version
+``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript`` over the file, then over
+its copy). ``rows`` reads what ``pivot_group_breaks``' does; a row ``again`` says the second copy
+gives the same, or (Mac) that Excel does not open the first: numbers still grouped with another kind
+than blanks among them.
 """
 
 from __future__ import annotations

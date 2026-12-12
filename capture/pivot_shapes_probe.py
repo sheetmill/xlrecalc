@@ -13,9 +13,9 @@ decimals whose last bits tell the order they are added in (``page_*``); the inne
 fields, 160 items in each group and many of one total, sorted by the values (``ties_*``); a date, or
 the blank, gone from a field of dates and a blank (``dates_*``); the innermost field's subtotals by
 function where an item has records only under a hidden outer item (``inner_*``). Excel opens each,
-refreshes the table and saves a copy (``refresh_pivot``, a step of the job format's version after
-the one ``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``). ``rows`` reads
-what ``pivot_options``' does.
+refreshes the table and saves a copy (``refresh_pivot``, a step of the job format's version
+``capture/job.py`` cites; Mac: ``capture/pivot_refresh_only.applescript``). ``rows`` reads what
+``pivot_options``' does.
 """
 
 from __future__ import annotations
