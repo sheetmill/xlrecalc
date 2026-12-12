@@ -22,7 +22,8 @@ which the Quirks and Capturing pages cite by section (§), is described in
 
 xlrecalc is part of the [sheetmill](https://github.com/sheetmill) project, with
 [xlformat](https://github.com/sheetmill/xlformat), which applies Excel number formats,
-[xlio](https://github.com/sheetmill/xlio), which reads and surgically writes xlsx files, and
+[xlio](https://github.com/sheetmill/xlio), which reads and surgically writes xlsx files,
+[xlcraft](https://github.com/sheetmill/xlcraft), which edits workbooks as Excel edits them, and
 [sheetmosaic](https://github.com/sheetmill/sheetmosaic), which shows workbooks as Excel does.
 
 ```{toctree}

@@ -20,9 +20,11 @@ A problem in reading the file itself (a zip bomb, a malformed part, a limit of t
 does not hold) belongs to xlio, which xlrecalc reads workbooks with: please report it there
 (https://github.com/sheetmill/xlio/security/advisories/new). A problem in number formatting, which
 xlrecalc's `TEXT` uses, belongs to xlformat
-(https://github.com/sheetmill/xlformat/security/advisories/new), and one in rendering workbooks to
-sheetmosaic (https://github.com/sheetmill/sheetmosaic/security/advisories/new). If you are not sure
-which package is at fault, report it here.
+(https://github.com/sheetmill/xlformat/security/advisories/new), one in rendering workbooks to
+sheetmosaic (https://github.com/sheetmill/sheetmosaic/security/advisories/new), and one in an edit
+xlcraft makes to a workbook to xlcraft (https://github.com/sheetmill/xlcraft/security/advisories/new),
+unless the edit's own parts come from xlrecalc's `structure`. If you are not sure which package is at
+fault, report it here.
 
 ## Supported versions
 

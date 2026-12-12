@@ -103,7 +103,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Conditional formats and data validations keep their formulas in `xlrecalc.structure`. Files edited with 0.16.0 are
-  worth checking**, those edited with xlcraft 0.1.0 among them: every inserted or deleted row or column, copy, move and
+  worth checking**, those edited with [xlcraft](https://github.com/sheetmill/xlcraft) 0.1.0 among them: every inserted or deleted row or column, copy, move and
   renamed or deleted sheet goes through it. Three things went wrong, with no message:
   - a formula that reads a cell left of its own or above it became `#REF!` after any such edit, on another sheet too: the
     format `=B2>5` over `C2:C10`, for one (`=$B2>5` did not);

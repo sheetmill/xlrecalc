@@ -179,7 +179,10 @@ cell must equal what Excel saved.
 Where a fact belongs to [xlio](https://github.com/sheetmill/xlio), which reads and writes the
 files, its capture is cited here rather than repeated: [`errors`](https://github.com/sheetmill/xlio/blob/main/tests/captures/errors.tsv)
 (Excel 16.115) gives the rich-value error types and their `ERROR.TYPE` numbers in
-`tests/test_error_types.py`, and `#GETTING_DATA` written back as `#N/A`.
+`tests/test_error_types.py`, and `#GETTING_DATA` written back as `#N/A`. So are the captures of
+[xlcraft](https://github.com/sheetmill/xlcraft), which makes the edits: [`overwrites`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/overwrites.tsv)
+(a range a dynamic array loses) and its part [`overwrites_4`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/overwrites_4.tsv) (deletions over a pivot table), [`sort_moves`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/sort_moves.tsv) and
+[`sort_more`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/sort_more.tsv) (what a sort takes along), each with its Excel for Mac twin.
 
 ## 2. The pipeline
 
