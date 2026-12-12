@@ -76,6 +76,11 @@ A field given no items, one new to the table for instance, comes sorted, as in a
 refresh keeps all three. A new item beside a hidden one is hidden too, unless the field's
 `include_new_items` is on, Excel's "Include new items in manual filter".
 
+A field left out of `items` is not the same as one given `[]`. Leave out a field just put on the
+table: its items come sorted, as Excel sorts them then. Give `[]` for a field whose file lists no
+items, as a program writes a pivot table it does not compute: they come as the source first shows
+them, as in Excel's first refresh.
+
 ## Field settings: sorting, filters, groups
 
 `fields` gives a field its settings, a `Field`. One sorted by the first data field's values, largest
@@ -127,10 +132,7 @@ Coasts [37.5]
 Grand Total [78.5]
 ```
 
-A field left out of `items` is not the same as one given `[]`. Leave out a field just put on the
-table: its items come sorted, as Excel sorts them then. Give `[]` for a field whose file lists no
-items, as a program writes a pivot table it does not compute: they come as the source first shows
-them, as in Excel's first refresh.
+## Slicers and timelines
 
 A slicer hides the items it does not choose: `Item(..., hidden=True)`, with
 `Field(hidden_by_slicer=True)` for the field, in the table or off it. The file does not say so on the
