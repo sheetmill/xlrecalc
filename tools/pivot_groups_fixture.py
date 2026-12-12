@@ -1,11 +1,14 @@
-"""Write ``tests/captures/pivot_groups.json`` from the grouping captures' saved workbooks.
+"""Write ``tests/captures/pivot_groups.json`` from workbooks Excel saved with grouped pivot fields.
 
-    uv run python tools/pivot_groups_fixture.py DIR OUT
+    uv run python tools/pivot_groups_fixture.py OUT --mac DIR [DIR ...] --windows DIR [DIR ...]
 
-``DIR`` holds the workbooks Excel saved after grouping pivot fields and refreshing them (Excel for
-Mac's under ``mac1x`` and ``mac2x``; Excel for Windows' under ``win2``, ``win3`` and ``win4``, each
-job's ``artifacts``; a Windows save of a file the Mac grouped, ``*.wg.xlsx``, keeps the Mac's texts
-and is left out). For every cache field Excel grouped by ranges or periods it records the base
+The workbooks are pivot tables Excel for Mac and Excel for Windows grouped through their own
+commands and refreshed, saved by scripts kept outside this repository; they are not committed, and
+the fixture is what they record. Capture ``pivot_groups`` (``capture/pivot_groups_probe.py``,
+committed) checks the same rules on chosen values. ``--mac`` folders hold Excel for Mac's saves
+(``*.g*.xlsx``); ``--windows`` folders hold Windows jobs' result folders, each workbook under
+``artifacts`` (a Windows save of a file the Mac grouped, ``*.wg.xlsx``, keeps the Mac's texts and
+is left out). For every cache field Excel grouped by ranges or periods it records the base
 field's values (from the cache's records), the grouping (``rangePr``: by, bounds, step, whether
 each bound is automatic), the platform whose regional preset wrote the short date, and the texts
 Excel wrote (``groupItems``). A date is written as ``{"d": ISO}``.
@@ -13,9 +16,9 @@ Excel wrote (``groupItems``). A date is written as ``{"d": ISO}``.
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
-import sys
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -47,7 +50,7 @@ def _base_values(z: zipfile.ZipFile, cd: ET.Element, base: int) -> list[Any]:
     return out
 
 
-def _fields(path: Path, platform: str, root: Path) -> list[dict[str, Any]]:
+def _fields(path: Path, platform: str) -> list[dict[str, Any]]:
     z = zipfile.ZipFile(path)
     cd = ET.fromstring(z.read("xl/pivotCache/pivotCacheDefinition1.xml"))
     out = []
@@ -59,7 +62,7 @@ def _fields(path: Path, platform: str, root: Path) -> list[dict[str, Any]]:
         dates = "groupBy" in rp
         out.append(
             {
-                "file": str(path.relative_to(root)),
+                "file": path.name,
                 "field": cf.get("name"),
                 "platform": platform,
                 "values": _base_values(z, cd, int(fg.get("base") or 0)),
@@ -76,17 +79,20 @@ def _fields(path: Path, platform: str, root: Path) -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    root, out = Path(sys.argv[1]), Path(sys.argv[2])
-    files = [(p, "mac") for d in ("mac1x", "mac2x") for p in sorted((root / d).glob("*.g*.xlsx"))]
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--mac", type=Path, nargs="+", required=True)
+    parser.add_argument("--windows", type=Path, nargs="+", required=True)
+    args = parser.parse_args()
+    out = args.out
+    files = [(p, "mac") for d in args.mac for p in sorted(d.glob("*.g*.xlsx"))]
     files += [
         (p, "windows")
-        for d in ("win2", "win3", "win4")
-        for p in sorted((root / d).glob("*/artifacts/*.xlsx"))
+        for d in args.windows
+        for p in sorted(d.glob("*/artifacts/*.xlsx"))
         if not p.name.endswith(".wg.xlsx")
     ]
-    fields = [f for p, platform in files for f in _fields(p, platform, root)]
-    for f in fields:  # the run folders' names hold the time each job ran: keep the file name only
-        f["file"] = Path(f["file"]).name
+    fields = [f for p, platform in files for f in _fields(p, platform)]
     text = json.dumps({"generator": "tools/pivot_groups_fixture.py", "fields": fields}, indent=1)
     out.write_text(text + "\n", encoding="utf-8")
     print(f"{len(fields)} grouped fields, {dt.date.today()}")
