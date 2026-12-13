@@ -1,43 +1,57 @@
 """The release checks in one command: the benchmark first, alone, then every other check at once.
 
-    uv run python tools/release_checks.py --out OUT [--rev HEAD] [--bench-rounds 3]
-        [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/amd64] [--docker docker]
-        [--corpus DIR ...] [--corpus-jobs 4] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
-        [--consumer DIR ...] [--cap 5400]
+    uv run python tools/release_checks.py --out OUT [--rev HEAD] [--previous VERSION]
+        [--bench-rounds 3] [--bench-only | --skip-bench]
+        [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/amd64] [--linux-cap 1200]
+        [--linux-lock FILE] [--docker docker]
+        [--corpus DIR ...] [--corpus-jobs 6] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
+        [--consumer DIR[@REF] ...] [--scan-tool FILE] [--cap 5400]
 
 Run from the repository root. Every check runs on a fresh ``git archive`` of ``--rev`` in a folder
-of its own under ``OUT`` with an environment of its own, so the working tree stays free and what
-is checked is the commit. A copy is not a repository, and git is kept from finding one around it
-(``GIT_CEILING_DIRECTORIES``), so a test that lists the committed files falls back to the copy's
-own files wherever ``OUT`` is. Only speed and memory need a quiet machine, so the benchmark runs
-first and alone (``--bench-rounds`` rounds of ``bench/recalc_bench.py`` and
-``bench/engine_bench.py`` at 1,000,000 rows, on the workbooks ``bench/gen.py`` wrote into this
-tree's ``bench/data``; 0 skips it). Then everything else starts at once, each check under a time
-cap (``--cap`` seconds), and the command waits for all of them:
+of its own under ``OUT`` with an environment of its own, so the working tree stays free and what is
+checked is the commit. A copy is not a repository, and git is kept from finding one around it
+(``GIT_CEILING_DIRECTORIES``), so a test that lists the committed files falls back to the copy's own
+files wherever ``OUT`` is.
 
-- ``slow``: ``pytest --tier slow`` (the default tier and the costly cases);
-- ``no-openpyxl``: the default tier with openpyxl uninstalled;
+Only speed and memory need a quiet machine, so the benchmark runs first and alone:
+``--bench-rounds`` rounds of ``bench/recalc_bench.py`` and ``bench/engine_bench.py`` at 1,000,000
+rows, on the workbooks ``bench/gen.py`` wrote into this tree's ``bench/data``. With ``--previous``,
+each round runs the release tagged ``v<VERSION>`` (its own copy, its own locked environment, its own
+bench scripts) and then the candidate, so the two are measured alternately in one session. Every
+run's output is kept (``OUT/bench-<label>-<bench>-<round>.json``) and ``OUT/bench.jsonl`` holds
+every run, each labeled ``previous`` or ``candidate`` with its commit. ``--bench-only`` stops after
+the benchmark, so the machine can be used again before the rest; ``--skip-bench`` (or
+``--bench-rounds 0``) starts with the rest.
+
+Then everything else starts at once, each check under a time cap (``--cap`` seconds), and the
+command waits for all of them:
+
+- ``slow``: ``pytest --tier slow`` (the default tier and the costly cases), on 4 workers;
 - ``build``: CI's build job, outside ``uv run`` in a shell whose ``PATH`` holds only uv,
-  ``/usr/bin`` and ``/bin``: ``uv build``, ``twine check --strict``, the wheel imported in a
-  clean environment, the sdist's tests with only pytest installed;
+  ``/usr/bin`` and ``/bin``: ``uv build``, ``twine check --strict``, the wheel imported in a clean
+  environment, the sdist's tests with only pytest installed, so without openpyxl too;
 - ``docs``: ``sphinx-build -n -W``, ruff, mypy;
 - ``golden``: ``bench/golden.py`` on this tree's ``bench/data``, its two digests (correctness, not
   timing);
 - ``xlformat-newest``: the default tier with the lock upgraded to the newest xlformat released;
-- ``linux-<version>``: the default tier in a ``python:<version>-slim`` container per
-  ``--linux`` version, side by side (the source is unpacked under ``--linux-root``, a folder the
-  container runtime can mount; the log prints the interpreter);
+- ``linux-<version>``: the default tier in a ``python:<version>-slim`` container per ``--linux``
+  version, side by side (the source is unpacked under ``--linux-root``, a folder the container
+  runtime can mount; the log prints the interpreter), each capped at ``--linux-cap`` seconds; the
+  versions run together under ``--linux-lock`` (a directory made and removed as the lock, taken by
+  the first to start and released by the last to end), which other programs' Linux runs share;
 - ``corpus``: ``tools/corpus_compare.py`` over ``--corpus`` with ``--corpus-jobs`` workers, each
-  batch under the memory watchdog, compared with ``--baseline`` and kept as ``--snapshot``. The
-  sweep runs the engine of ``--corpus-rev`` (default ``--rev``) with ``--rev``'s tool, so a
-  released commit's baseline can be made by a later tool;
-- ``consumer-<name>``: each ``--consumer`` checkout's own tests (its committed ``HEAD``, all
-  extras), with this package from a wheel of ``--rev``.
+  batch under the memory watchdog, compared with ``--baseline`` (and ordered by its times, slowest
+  first) and kept as ``--snapshot``. The sweep runs the engine of ``--corpus-rev`` (default
+  ``--rev``) with ``--rev``'s tool, so a released commit's baseline can be made by a later tool;
+- ``consumer-<name>``: each ``--consumer`` checkout's own tests (its committed ``HEAD``, or the
+  commit or branch after ``@``; all extras), with this package from a wheel of ``--rev``;
+- ``scans``: with ``--scan-tool``, that script's content scan of ``v<previous>..<rev>``
+  (``python3 FILE xlrecalc v<previous> --tip <rev> --deep``).
 
 The peaks add up: the corpus workers, the test runs and the containers all run at once, so keep
-their sum well under the machine's memory. ``OUT/summary.txt`` gets one line per check (its
-result, its time, the last lines of its log) and the wall-clock time; each log is
-``OUT/<check>.log``. The exit status is 0 when every check passed.
+their sum well under the machine's memory. ``OUT/summary.txt`` gets the benchmark's figures, one
+line per check (its result, its time, the last lines of its log) and the wall-clock time; each log
+is ``OUT/<check>.log``. The exit status is 0 when every check passed.
 """
 
 from __future__ import annotations
@@ -89,8 +103,16 @@ class Context:
             tar.extractall(folder, filter="data")
         return folder
 
-    def sh(self, check: Check, script: str, cwd: Path, env: dict[str, str] | None = None) -> int:
+    def sh(
+        self,
+        check: Check,
+        script: str,
+        cwd: Path,
+        env: dict[str, str] | None = None,
+        cap: int | None = None,
+    ) -> int:
         """Run a bash script under ``set -o pipefail`` and the time cap, its output to the log."""
+        cap = cap or self.cap
         with check.log.open("a", encoding="utf-8") as log:
             log.write(f"$ {script}\n")
             log.flush()
@@ -101,11 +123,11 @@ class Context:
                     env=env,
                     stdout=log,
                     stderr=subprocess.STDOUT,
-                    timeout=self.cap,
+                    timeout=cap,
                     check=False,
                 ).returncode
             except subprocess.TimeoutExpired:
-                log.write(f"CAPPED after {self.cap} s\n")
+                log.write(f"CAPPED after {cap} s\n")
                 return 124
 
 
@@ -133,18 +155,8 @@ SYNC = "uv sync -q --locked --group dev"
 
 def slow(ctx: Context, check: Check) -> int:
     t = ctx.tree(check.name)
-    return ctx.sh(
-        check, f"{SYNC} && uv run --no-sync pytest -q -p no:randomly --tier slow", t, _env(t)
-    )
-
-
-def no_openpyxl(ctx: Context, check: Check) -> int:
-    t = ctx.tree(check.name)
     script = (
-        f"{SYNC} && uv pip uninstall -q -p .venv openpyxl && "
-        ".venv/bin/python -c 'import importlib.util as u; "
-        'assert u.find_spec("openpyxl") is None\' && '
-        "uv run --no-sync pytest -q -p no:randomly"
+        f"{SYNC} && uv run --no-sync pytest -q -p no:randomly -n 4 --dist loadscope --tier slow"
     )
     return ctx.sh(check, script, t, _env(t))
 
@@ -166,6 +178,8 @@ def build(ctx: Context, check: Check) -> int:
         '../wheel-env/bin/python -I -c "import xlrecalc; print(xlrecalc.__version__)" && '
         "uv venv -q ../sdist-env && uv pip install -q -p ../sdist-env dist/*.tar.gz pytest && "
         "mkdir ../sdist && tar xzf dist/*.tar.gz -C ../sdist && cd ../sdist/xlrecalc-*/ && "
+        "../../sdist-env/bin/python -c 'import importlib.util as u; "
+        'assert u.find_spec("openpyxl") is None\' && '
         "../../sdist-env/bin/python -m pytest -q -p no:cacheprovider"
     )
     return ctx.sh(check, script, t, env)
@@ -219,12 +233,60 @@ def linux(version: str) -> Callable[[Context, Check], int]:
             "-e UV_PROJECT_ENVIRONMENT=/tmp/venv "
             f"-e UV_CACHE_DIR=/tmp/uvc python:{version}-slim bash -c {_quote(inner)}"
         )
-        code = ctx.sh(check, script, t)
+        with _linux_lock(ctx, check):
+            code = ctx.sh(check, script, t, cap=ctx.args.linux_cap)
         if code == 124:
             subprocess.run([docker, "kill", name], capture_output=True, check=False)
         return code
 
     return run
+
+
+_LINUX = threading.Lock()
+_linux_holders = 0
+
+
+class _linux_lock:  # noqa: N801 (a context manager named for what it holds)
+    """The shared Linux lock, held from the first Linux run's start to the last one's end."""
+
+    def __init__(self, ctx: Context, check: Check) -> None:
+        self.path = Path(ctx.args.linux_lock).expanduser() if ctx.args.linux_lock else None
+        self.check, self.rev = check, ctx.rev
+
+    def __enter__(self) -> None:
+        global _linux_holders
+        if self.path is None:
+            return
+        with _LINUX:
+            if _linux_holders == 0:
+                self._take()
+            _linux_holders += 1
+
+    def _take(self) -> None:
+        assert self.path is not None
+        with self.check.log.open("a", encoding="utf-8") as log:
+            while True:
+                try:
+                    self.path.mkdir()
+                    break
+                except FileExistsError:
+                    owner = self.path / "owner"
+                    held = owner.read_text(encoding="utf-8").strip() if owner.exists() else "?"
+                    log.write(f"waiting for the Linux lock, held by: {held}\n")
+                    log.flush()
+                    time.sleep(30)
+        (self.path / "owner").write_text(
+            f"{os.getpid()} xlrecalc {self.rev[:7]} linux {time.ctime()}\n", encoding="utf-8"
+        )
+
+    def __exit__(self, *_: object) -> None:
+        global _linux_holders
+        if self.path is None:
+            return
+        with _LINUX:
+            _linux_holders -= 1
+            if _linux_holders == 0:
+                shutil.rmtree(self.path, ignore_errors=True)
 
 
 def corpus(ctx: Context, check: Check) -> int:
@@ -245,14 +307,22 @@ def corpus(ctx: Context, check: Check) -> int:
     return ctx.sh(check, script, t, _env(t))
 
 
+def scans(ctx: Context, check: Check) -> int:
+    """The scan script's content scan of ``v<previous>..<rev>``."""
+    tool = _quote(str(Path(ctx.args.scan_tool).resolve()))
+    since = f"v{ctx.args.previous}" if ctx.args.previous else "origin/main"
+    return ctx.sh(check, f"python3 {tool} xlrecalc {since} --tip {ctx.rev} --deep", ROOT)
+
+
 def consumer(path: str) -> Callable[[Context, Check], int]:
     def run(ctx: Context, check: Check) -> int:
         assert ctx.wheel is not None
         folder = ctx.out / f"tree-{check.name}"
         folder.mkdir()
-        source = Path(path).resolve()
+        directory, _, ref = path.partition("@")
+        source = Path(directory).resolve()
         archive = subprocess.run(
-            ["git", "archive", "HEAD"], cwd=source, capture_output=True, check=True
+            ["git", "archive", ref or "HEAD"], cwd=source, capture_output=True, check=True
         )
         with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as tar:
             tar.extractall(folder, filter="data")
@@ -289,48 +359,79 @@ def _quote(text: str) -> str:
 
 
 def benchmark(ctx: Context) -> list[dict[str, object]]:
-    """Rounds of the README's benchmark on a copy, alone; one JSON line per run."""
+    """Rounds of the README's benchmark, alone: the previous release and the candidate alternating.
+
+    One JSON line per run, each file kept, each row labeled with its side and its commit.
+    """
     data = _bench_data()
     if not (data / "bench_1000000.xlsx").exists():
         raise SystemExit("bench/data has no 1,000,000-row workbook: run bench/gen.py first")
-    t = ctx.tree("bench")
-    (t / "bench" / "data").symlink_to(data)
     check = Check("bench", lambda c: 0, ctx.out / "bench.log")
-    if ctx.sh(check, SYNC, t, _env(t)):
-        raise SystemExit("the benchmark's environment did not sync")
+    sides: list[tuple[str, str, Path]] = []
+    if ctx.args.previous:
+        tag = f"v{ctx.args.previous}"
+        sides.append(("previous", _rev(tag), ctx.tree("bench-previous", archive=_archive(tag))))
+    sides.append(("candidate", ctx.rev, ctx.tree("bench")))
+    for _, _, t in sides:
+        (t / "bench" / "data").symlink_to(data)
+        if ctx.sh(check, SYNC, t, _env(t)):
+            raise SystemExit(f"the benchmark's environment did not sync: {check.log}")
     results = []
     for k in range(ctx.args.bench_rounds):
-        written = ctx.out / f"bench-{k}"
-        written.mkdir()
-        for bench, command in (
-            ("recalc", f"bench/recalc_bench.py 1000000 {_quote(str(written))}"),
-            ("engine", "bench/engine_bench.py 1000000 --xlsx"),
-        ):
-            out = ctx.out / f"bench-{bench}-{k}.json"
-            if ctx.sh(check, f".venv/bin/python {command} > {_quote(str(out))}", t, _env(t)):
-                raise SystemExit(f"the benchmark failed: {check.log}")
-            row = json.loads(out.read_text(encoding="utf-8").strip().splitlines()[-1])
-            results.append({"bench": bench, "round": k + 1, **row})
+        for label, rev, t in sides:
+            written = ctx.out / f"bench-{label}-{k}"
+            written.mkdir()
+            for bench, command in (
+                ("recalc", f"bench/recalc_bench.py 1000000 {_quote(str(written))}"),
+                ("engine", "bench/engine_bench.py 1000000 --xlsx"),
+            ):
+                out = ctx.out / f"bench-{label}-{bench}-{k}.json"
+                if ctx.sh(check, f".venv/bin/python {command} > {_quote(str(out))}", t, _env(t)):
+                    raise SystemExit(f"the benchmark failed: {check.log}")
+                row = json.loads(out.read_text(encoding="utf-8").strip().splitlines()[-1])
+                if "file" in row:
+                    row["file"] = Path(str(row["file"])).name
+                results.append({"bench": bench, "round": k + 1, "label": label, "rev": rev, **row})
+            shutil.rmtree(written)
     with (ctx.out / "bench.jsonl").open("w", encoding="utf-8") as f:
         f.writelines(json.dumps(r) + "\n" for r in results)
     return results
+
+
+def _bench_line(rows: list[dict[str, object]], label: str, rounds: int) -> str:
+    """The best of the rounds of one side: the recalculation's time and peak, the change of A1."""
+    mine = [r for r in rows if r["label"] == label]
+    recalc = min((r for r in mine if r["bench"] == "recalc"), key=lambda r: r["total_s"])  # type: ignore[arg-type, return-value]
+    engine = min((r for r in mine if r["bench"] == "engine"), key=lambda r: r["reeval_A1_s"])  # type: ignore[arg-type, return-value]
+    peaks = sorted(r["peak_mb"] for r in mine if r["bench"] == "recalc")  # type: ignore[type-var]
+    return (
+        f"{label} {str(recalc['rev'])[:7]}, best of {rounds}: recalculate {recalc['total_s']} s, "
+        f"peak {recalc['peak_mb']} MB (all rounds {', '.join(map(str, peaks))}); "
+        f"change A1 {engine['reeval_A1_s']:.2f} s"
+    )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", required=True)
     parser.add_argument("--rev", default="HEAD")
+    parser.add_argument("--previous", help="the last release, as its tag's version (0.17.0)")
     parser.add_argument("--bench-rounds", type=int, default=3)
+    parser.add_argument("--bench-only", action="store_true", help="the benchmark alone, then stop")
+    parser.add_argument("--skip-bench", action="store_true", help="start after the benchmark")
     parser.add_argument("--linux", nargs="*", default=["3.11", "3.14"])
     parser.add_argument("--linux-root", help="a folder the container runtime can mount")
     parser.add_argument("--linux-platform", default="linux/amd64")
+    parser.add_argument("--linux-cap", type=int, default=1200, help="seconds per Linux run")
+    parser.add_argument("--linux-lock", default="~/.linux-check.lock", help="'' for none")
     parser.add_argument("--docker", default="docker")
     parser.add_argument("--corpus", nargs="*", default=[])
-    parser.add_argument("--corpus-jobs", type=int, default=4)
+    parser.add_argument("--corpus-jobs", type=int, default=6)
     parser.add_argument("--corpus-rev", help="the engine the sweep runs (default: --rev)")
     parser.add_argument("--baseline")
     parser.add_argument("--snapshot")
-    parser.add_argument("--consumer", nargs="*", default=[])
+    parser.add_argument("--consumer", nargs="*", default=[], help="DIR or DIR@REF")
+    parser.add_argument("--scan-tool", help="a script that scans a range of commits (scans)")
     parser.add_argument("--cap", type=int, default=5400, help="seconds per check")
     args = parser.parse_args()
     if args.linux and not args.linux_root:
@@ -339,15 +440,18 @@ def main() -> int:
     ctx.out.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     summary = [f"release checks of {ctx.rev}"]
-    if args.bench_rounds:
+    if args.bench_rounds and not args.skip_bench:
         rows = benchmark(ctx)
-        recalc = min((r for r in rows if r["bench"] == "recalc"), key=lambda r: r["total_s"])  # type: ignore[arg-type, return-value]
-        engine = min((r for r in rows if r["bench"] == "engine"), key=lambda r: r["reeval_A1_s"])  # type: ignore[arg-type, return-value]
-        summary.append(
-            f"bench: {time.monotonic() - start:.0f} s; best of {args.bench_rounds}: recalculate "
-            f"{recalc['total_s']} s, peak {recalc['peak_mb']} MB; "
-            f"change A1 {engine['reeval_A1_s']:.2f} s"
-        )
+        summary.append(f"bench: {time.monotonic() - start:.0f} s, ended {time.ctime()}")
+        summary += [
+            "bench " + _bench_line(rows, label, args.bench_rounds)
+            for label in ("previous", "candidate")
+            if any(r["label"] == label for r in rows)
+        ]
+        if args.bench_only:
+            (ctx.out / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+            print("\n".join(summary))
+            return 0
     dist = ctx.out / "dist"
     tree = ctx.tree("wheel")
     if subprocess.run(
@@ -357,14 +461,17 @@ def main() -> int:
     ctx.wheel = next(dist.glob("*.whl"))
     runs: dict[str, Callable[[Context, Check], int]] = {
         "slow": slow,
-        "no-openpyxl": no_openpyxl,
         "build": build,
         "docs": docs,
         "golden": golden,
         "xlformat-newest": xlformat_newest,
         **{f"linux-{v}": linux(v) for v in args.linux},
         **({"corpus": corpus} if args.corpus else {}),
-        **{f"consumer-{Path(p).resolve().name}": consumer(p) for p in args.consumer},
+        **{
+            f"consumer-{Path(p.partition('@')[0]).resolve().name}": consumer(p)
+            for p in args.consumer
+        },
+        **({"scans": scans} if args.scan_tool else {}),
     }
     checks = [
         Check(name, lambda c, f=f: f(ctx, c), ctx.out / f"{name}.log") for name, f in runs.items()
