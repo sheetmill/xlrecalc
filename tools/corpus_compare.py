@@ -1,27 +1,30 @@
 """Compare the engine with the values Excel cached in a corpus of workbooks.
 
     uv run python tools/corpus_compare.py DIR [DIR...] --out OUT [--sample N] [--seed S]
-        [--jobs 4] [--batch 150] [--limit 600] [--snapshot FILE] [--baseline FILE]
+        [--jobs 6] [--batch 150] [--limit 600] [--snapshot FILE] [--baseline FILE]
 
-Run from the repository root. Every workbook under the directories is evaluated in batches, each
-in a child under the memory watchdog (``tests/watchdog.py``), with a time limit per workbook; one
-JSON line per workbook goes to ``OUT/rows``, a finished workbook is not evaluated again, and the
-run stops at the first batch killed, naming the workbook it was reading. A workbook named in
+Run from the repository root. Every workbook under the directories is evaluated in batches, each in
+a child under the memory watchdog (``tests/watchdog.py``), with a time limit per workbook; one JSON
+line per workbook goes to ``OUT/rows``, a finished workbook is not evaluated again, and the run
+stops at the first batch killed, naming the workbook it was reading. A workbook named in
 ``OUT/skip.txt`` is left out. ``OUT`` then gets ``summary.txt`` and ``mismatches.tsv``. They
-describe someone else's workbooks, so they stay local, as the corpus does. Batches run in
-``--jobs`` workers at once, each batch its own child under the watchdog, so the workers' peaks
-add up: keep their sum well under the machine's memory.
+describe someone else's workbooks, so they stay local, as the corpus does. Batches run in ``--jobs``
+workers at once, each batch its own child under the watchdog, so the workers' peaks add up: keep
+their sum well under the machine's memory. With a ``--baseline`` that records each workbook's time,
+the slowest workbooks go first and a batch holds at most a quarter of one worker's share of the
+expected time, so a slow workbook runs alone and the run does not end waiting on one batch;
+workbooks the baseline does not time go first, as their time is unknown.
 
 A release's run is kept as its baseline, and the next release compares with it instead of running
 the old release again. ``--snapshot FILE`` writes the run's per-workbook results (gzipped JSON
-lines, sorted, each workbook named by its directory's name and its path inside it, the time
-taken left out). ``--baseline FILE`` compares the run with such a file, workbook by workbook and
-field by field, and writes ``OUT/baseline.txt``: the workbooks that differ, with the fields, and
-those in one run only. A value in a mismatch is digested as what it is, not as its ``repr``: a
-number as its ``repr`` (exact), a text as its ``repr``, an error as its text, with its
+lines, sorted, each workbook named by its directory's name and its path inside it, with the time it
+took). ``--baseline FILE`` compares the run with such a file, workbook by workbook and field by
+field, the time left out, and writes ``OUT/baseline.txt``: the workbooks that differ, with the
+fields, and those in one run only. A value in a mismatch is digested as what it is, not as its
+``repr``: a number as its ``repr`` (exact), a text as its ``repr``, an error as its text, with its
 ``ERROR.TYPE`` beside it where that is not the text's usual one (``#CALC! 15``). Every workbook is
-computed as Excel for Mac (``platform="mac"``), not under the default platform, so that the
-counts of one run can be compared with another's across a change of the default.
+computed as Excel for Mac (``platform="mac"``), not under the default platform, so that the counts
+of one run can be compared with another's across a change of the default.
 
 Each formula is evaluated twice:
 
@@ -559,7 +562,8 @@ def drive(args: argparse.Namespace) -> int:
     todo = [p for p in paths if p not in done and p not in skip]
     print(f"{len(paths)} workbooks, {len(done)} done, {len(todo)} to do", flush=True)
     first = 1 + max((int(p.stem) for p in (out / "rows").glob("*.jsonl")), default=0)
-    batches = [todo[i : i + args.batch] for i in range(0, len(todo), args.batch)]
+    times = _baseline_times(Path(args.baseline)) if args.baseline else {}
+    batches = _batches(todo, times, args.batch, args.jobs, _keys(args.directories))
     killed = False
     with ThreadPoolExecutor(args.jobs) as pool:
         pending = iter(enumerate(batches, first))
@@ -587,10 +591,51 @@ def drive(args: argparse.Namespace) -> int:
     return 1 if killed else 0
 
 
+def _baseline_times(path: Path) -> dict[str, float]:
+    """Each workbook's seconds in a baseline that records them, by its name there."""
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return {r["workbook"]: r["seconds"] for r in map(json.loads, f) if "seconds" in r}
+
+
+def _batches(
+    todo: list[str],
+    times: dict[str, float],
+    size: int,
+    jobs: int,
+    key: Callable[[str], str] | None = None,
+) -> list[list[str]]:
+    """The workbooks in batches: slowest first by ``times``, a batch capped by count and by time.
+
+    Without times, batches of ``size`` in the given order. With them, the workbooks the times do not
+    name come first, then the rest slowest first. A batch holds at most ``size`` workbooks and a
+    quarter of one worker's share of the expected time, so a slow workbook runs alone.
+    """
+    if not times:
+        return [todo[i : i + size] for i in range(0, len(todo), size)]
+    name = key or (lambda p: p)
+    expected = {p: times.get(name(p)) for p in todo}
+    order = sorted(todo, key=lambda p: (expected[p] is not None, -(expected[p] or 0.0)))
+    budget = sum(t or 0.0 for t in expected.values()) / jobs / 4
+    batches: list[list[str]] = []
+    batch: list[str] = []
+    spent = 0.0
+    for p in order:
+        cost = expected[p] or 0.0
+        if batch and spent + cost > budget:
+            batches.append(batch)
+            batch, spent = [], 0.0
+        batch.append(p)
+        spent += cost
+        if len(batch) >= size or spent >= budget:
+            batches.append(batch)
+            batch, spent = [], 0.0
+    return [*batches, batch] if batch else batches
+
+
 # Baselines --------------------------------------------------------------------------------------
 
 _UNTIMED = ("seconds",)
-"""Fields a baseline leaves out: they change from run to run without the results changing."""
+"""Fields a baseline comparison leaves out: they change from run to run, the results unchanged."""
 
 
 def _keys(directories: list[str]) -> Callable[[str], str]:
@@ -607,17 +652,21 @@ def _keys(directories: list[str]) -> Callable[[str], str]:
     return key
 
 
-def _results(out: Path, key: Callable[[str], str]) -> dict[str, dict[str, Any]]:
+def _results(
+    out: Path, key: Callable[[str], str], timed: bool = False
+) -> dict[str, dict[str, Any]]:
     results = {}
     for row in _rows(out):
         name = key(row["path"])
-        results[name] = {k: v for k, v in row.items() if k not in _UNTIMED and k != "path"}
+        results[name] = {
+            k: v for k, v in row.items() if (timed or k not in _UNTIMED) and k != "path"
+        }
     return results
 
 
 def write_snapshot(out: Path, key: Callable[[str], str], path: Path) -> None:
-    """The run's per-workbook results as a baseline file (gzipped JSON lines, sorted)."""
-    results = _results(out, key)
+    """The run's per-workbook results and times as a baseline file (gzipped JSON lines, sorted)."""
+    results = _results(out, key, timed=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt", encoding="utf-8") as f:
         for name in sorted(results):
@@ -627,7 +676,10 @@ def write_snapshot(out: Path, key: Callable[[str], str], path: Path) -> None:
 def compare_baseline(out: Path, key: Callable[[str], str], path: Path) -> str:
     """Compare the run with a baseline; write ``OUT/baseline.txt`` and return its first line."""
     with gzip.open(path, "rt", encoding="utf-8") as f:
-        old = {r.pop("workbook"): r for r in map(json.loads, f)}
+        old = {
+            r.pop("workbook"): {k: v for k, v in r.items() if k not in _UNTIMED}
+            for r in map(json.loads, f)
+        }
     new = _results(out, key)
     lines = []
     for name in sorted(old.keys() & new.keys()):
@@ -827,7 +879,7 @@ def main() -> int:
     parser.add_argument("--out")
     parser.add_argument("--sample", type=int)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--batch", type=int, default=150)
     parser.add_argument("--limit", type=int, default=600, help="seconds per workbook")
     parser.add_argument("--worker", help=argparse.SUPPRESS)

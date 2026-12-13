@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 from tools.corpus_compare import (
+    _baseline_times,
+    _batches,
     _keys,
     _short,
     compare,
@@ -175,3 +177,40 @@ def test_a_snapshot_compares_with_a_run_workbook_by_workbook(tmp_path: Path) -> 
     assert head.endswith("3 workbooks, 1 differing, 0 in the baseline only, 1 in this run only")
     lines = (out / "baseline.txt").read_text().splitlines()[1:]
     assert lines == ["corpus/sub/b.xlsx\tcounts", "corpus/c.xlsx\tthis run only"]
+
+
+def test_a_snapshot_records_each_workbooks_time(tmp_path: Path) -> None:
+    import json
+
+    corpus, out = tmp_path / "corpus", tmp_path / "out"
+    (out / "rows").mkdir(parents=True)
+    rows = [
+        {"path": str(corpus / "a.xlsx"), "counts": {}, "seconds": 1.5},
+        {"path": str(corpus / "b.xlsx"), "counts": {}, "seconds": 0.25},
+    ]
+    (out / "rows" / "00001.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    write_snapshot(out, _keys([str(corpus)]), tmp_path / "base.jsonl.gz")
+    assert _baseline_times(tmp_path / "base.jsonl.gz") == {
+        "corpus/a.xlsx": 1.5,
+        "corpus/b.xlsx": 0.25,
+    }
+
+
+def test_batches_go_slowest_first_and_a_slow_workbook_alone() -> None:
+    todo = [f"w{i}" for i in range(10)] + ["new"]
+    times = {f"w{i}": float(i) for i in range(10)}
+    times["w9"] = 100.0
+    batches = _batches(todo, times, size=3, jobs=2)
+    # Unknown times first; then slowest first; the 100 s workbook (over a quarter of a worker's
+    # share, 145 / 2 / 4) alone; no batch over 3 workbooks.
+    assert batches[0][0] == "new"
+    flat = [w for batch in batches for w in batch]
+    assert flat == ["new", "w9", *[f"w{i}" for i in range(8, -1, -1)]]
+    assert batches[:2] == [["new"], ["w9"]]
+    assert all(len(b) <= 3 for b in batches)
+    assert sorted(flat) == sorted(todo)
+
+
+def test_batches_without_times_keep_the_order() -> None:
+    todo = [f"w{i}" for i in range(7)]
+    assert _batches(todo, {}, size=3, jobs=6) == [["w0", "w1", "w2"], ["w3", "w4", "w5"], ["w6"]]
