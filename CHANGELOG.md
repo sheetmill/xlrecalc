@@ -25,10 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   inside a spill). Such a load read a sheet's merged ranges only once the file was closed, which
   found none, so the array went on spilling over the merge.
 - A dynamic array set with `set_formula` on a sheet that held none when loaded is `#SPILL!` over a
-  merged range there, as in Excel (capture `spill_blocks`). That sheet's merged ranges are read when
-  a spill first needs them, from the file the `Workbook` keeps; it spilled over them. Where they
-  cannot be read, a `Loader`'s workbook once its file is closed or a path whose file has changed
-  since loading, the cell is reported uncomputed instead.
+  merged range there, as in Excel (capture `spill_blocks`), where it spilled over the merge. The
+  sheet's merged ranges are now read when a spill first needs them, from the file the `Workbook`
+  keeps. Where they cannot be read (a `Loader`'s workbook once its file is closed, or a path whose
+  file has changed since loading), the cell is reported uncomputed instead of spilling.
 
 ## [0.17.0] - 2026-12-12
 
