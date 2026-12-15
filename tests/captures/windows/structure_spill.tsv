@@ -1,0 +1,652 @@
+# suite: structure_spill
+# generator: capture/structure_spill_probe.py (job: each edit on a copy of the base)
+# method: the job beside this file (structure_spill.job.json)
+# edit: none	none	S	-	S	-	the base as Excel saves it, unedited
+# edit: row_inside	insert_down	S	3:3	S	-	a row inserted through the spill C2:C5
+# edit: rows_inside	insert_down	S	3:4	S	-	two rows inserted through it
+# edit: row_at_anchor	insert_down	S	2:2	S	-	a row inserted at the anchor's row
+# edit: row_after	insert_down	S	6:6	S	-	a row inserted just past the spill
+# edit: row_deleted	delete_up	S	4:4	S	-	a row of the spill deleted
+# edit: row_anchor_deleted	delete_up	S	2:2	S	-	the anchor's row deleted
+# edit: cell_inside	insert_down	S	C3:C3	S	-	a cell inserted inside the spill, cells down
+# edit: cell_deleted	delete_up	S	C4:C4	S	-	a cell of the spill deleted, cells up
+# edit: cells_across	insert_down	S	B3:D3	S	-	cells across the spill inserted, cells down
+# edit: column_inside	insert_right	S	F:F	S	-	a column inserted through the spill E12:H12
+# edit: column_deleted	delete_left	S	G:G	S	-	a column of the spill deleted
+# edit: cell_right	insert_right	S	F12:F12	S	-	a cell inserted inside it, cells right
+# edit: cell_left	delete_left	S	G12:G12	S	-	a cell of it deleted, cells left
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "structure_spill_cell_deleted.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_cell_inside.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_cell_left.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_cell_right.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_cells_across.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_column_deleted.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_column_inside.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_none.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_row_after.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_row_anchor_deleted.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_row_at_anchor.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_row_deleted.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_row_inside.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     },
+#     "structure_spill_rows_inside.xlsx": {
+#      "bytes": 5513,
+#      "sha256": "f8a3c64a2cf4287a25145c042402ff8fcaf8c07d6784ecf33a3ac066161bd875"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261215-151207-structure-spill",
+#    "manifest_sha256": "7933c41d299447a17cc8c46fab826ec7b885b7f5667fa4df640753ecc738ecd0",
+#    "runner_version": "0.1.112"
+#   }
+# columns: edit, kind, sheet, key, value; kind result: saved, or refused with Excel's
+#   error number and message; formula: key the cell, value its t, ref and cm (a dynamic
+#   array's metadata) and its text; value: key the cell, value its type and value
+none	result	-	-	saved
+none	value	S	A2	n|2
+none	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+none	value	S	C2	n|20
+none	value	S	A3	n|3
+none	value	S	C3	n|30
+none	value	S	A4	n|4
+none	value	S	C4	n|40
+none	value	S	A5	n|5
+none	value	S	C5	n|50
+none	value	S	E10	n|5
+none	value	S	F10	n|6
+none	value	S	G10	n|7
+none	value	S	H10	n|8
+none	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+none	value	S	E12	n|50
+none	value	S	F12	n|60
+none	value	S	G12	n|70
+none	value	S	H12	n|80
+row_inside	result	-	-	saved
+row_inside	value	S	A2	n|2
+row_inside	formula	S	C2	t=array,ref=C2:C6,cm|A2:A6*10
+row_inside	value	S	C2	n|20
+row_inside	value	S	C3	n|0
+row_inside	value	S	A4	n|3
+row_inside	value	S	C4	n|30
+row_inside	value	S	A5	n|4
+row_inside	value	S	C5	n|40
+row_inside	value	S	A6	n|5
+row_inside	value	S	C6	n|50
+row_inside	value	S	E11	n|5
+row_inside	value	S	F11	n|6
+row_inside	value	S	G11	n|7
+row_inside	value	S	H11	n|8
+row_inside	formula	S	E13	t=array,ref=E13:H13,cm|E11:H11*10
+row_inside	value	S	E13	n|50
+row_inside	value	S	F13	n|60
+row_inside	value	S	G13	n|70
+row_inside	value	S	H13	n|80
+rows_inside	result	-	-	saved
+rows_inside	value	S	A2	n|2
+rows_inside	formula	S	C2	t=array,ref=C2:C7,cm|A2:A7*10
+rows_inside	value	S	C2	n|20
+rows_inside	value	S	C3	n|0
+rows_inside	value	S	C4	n|0
+rows_inside	value	S	A5	n|3
+rows_inside	value	S	C5	n|30
+rows_inside	value	S	A6	n|4
+rows_inside	value	S	C6	n|40
+rows_inside	value	S	A7	n|5
+rows_inside	value	S	C7	n|50
+rows_inside	value	S	E12	n|5
+rows_inside	value	S	F12	n|6
+rows_inside	value	S	G12	n|7
+rows_inside	value	S	H12	n|8
+rows_inside	formula	S	E14	t=array,ref=E14:H14,cm|E12:H12*10
+rows_inside	value	S	E14	n|50
+rows_inside	value	S	F14	n|60
+rows_inside	value	S	G14	n|70
+rows_inside	value	S	H14	n|80
+row_at_anchor	result	-	-	saved
+row_at_anchor	value	S	A3	n|2
+row_at_anchor	formula	S	C3	t=array,ref=C3:C6,cm|A3:A6*10
+row_at_anchor	value	S	C3	n|20
+row_at_anchor	value	S	A4	n|3
+row_at_anchor	value	S	C4	n|30
+row_at_anchor	value	S	A5	n|4
+row_at_anchor	value	S	C5	n|40
+row_at_anchor	value	S	A6	n|5
+row_at_anchor	value	S	C6	n|50
+row_at_anchor	value	S	E11	n|5
+row_at_anchor	value	S	F11	n|6
+row_at_anchor	value	S	G11	n|7
+row_at_anchor	value	S	H11	n|8
+row_at_anchor	formula	S	E13	t=array,ref=E13:H13,cm|E11:H11*10
+row_at_anchor	value	S	E13	n|50
+row_at_anchor	value	S	F13	n|60
+row_at_anchor	value	S	G13	n|70
+row_at_anchor	value	S	H13	n|80
+row_after	result	-	-	saved
+row_after	value	S	A2	n|2
+row_after	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+row_after	value	S	C2	n|20
+row_after	value	S	A3	n|3
+row_after	value	S	C3	n|30
+row_after	value	S	A4	n|4
+row_after	value	S	C4	n|40
+row_after	value	S	A5	n|5
+row_after	value	S	C5	n|50
+row_after	value	S	E11	n|5
+row_after	value	S	F11	n|6
+row_after	value	S	G11	n|7
+row_after	value	S	H11	n|8
+row_after	formula	S	E13	t=array,ref=E13:H13,cm|E11:H11*10
+row_after	value	S	E13	n|50
+row_after	value	S	F13	n|60
+row_after	value	S	G13	n|70
+row_after	value	S	H13	n|80
+row_deleted	result	-	-	saved
+row_deleted	value	S	A2	n|2
+row_deleted	formula	S	C2	t=array,ref=C2:C4,cm|A2:A4*10
+row_deleted	value	S	C2	n|20
+row_deleted	value	S	A3	n|3
+row_deleted	value	S	C3	n|30
+row_deleted	value	S	A4	n|5
+row_deleted	value	S	C4	n|50
+row_deleted	value	S	E9	n|5
+row_deleted	value	S	F9	n|6
+row_deleted	value	S	G9	n|7
+row_deleted	value	S	H9	n|8
+row_deleted	formula	S	E11	t=array,ref=E11:H11,cm|E9:H9*10
+row_deleted	value	S	E11	n|50
+row_deleted	value	S	F11	n|60
+row_deleted	value	S	G11	n|70
+row_deleted	value	S	H11	n|80
+row_anchor_deleted	result	-	-	saved
+row_anchor_deleted	value	S	A2	n|3
+row_anchor_deleted	value	S	A3	n|4
+row_anchor_deleted	value	S	A4	n|5
+row_anchor_deleted	value	S	E9	n|5
+row_anchor_deleted	value	S	F9	n|6
+row_anchor_deleted	value	S	G9	n|7
+row_anchor_deleted	value	S	H9	n|8
+row_anchor_deleted	formula	S	E11	t=array,ref=E11:H11,cm|E9:H9*10
+row_anchor_deleted	value	S	E11	n|50
+row_anchor_deleted	value	S	F11	n|60
+row_anchor_deleted	value	S	G11	n|70
+row_anchor_deleted	value	S	H11	n|80
+cell_inside	result	-	-	saved
+cell_inside	value	S	A2	n|2
+cell_inside	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+cell_inside	value	S	C2	n|20
+cell_inside	value	S	A3	n|3
+cell_inside	value	S	C3	n|30
+cell_inside	value	S	A4	n|4
+cell_inside	value	S	C4	n|40
+cell_inside	value	S	A5	n|5
+cell_inside	value	S	C5	n|50
+cell_inside	value	S	E10	n|5
+cell_inside	value	S	F10	n|6
+cell_inside	value	S	G10	n|7
+cell_inside	value	S	H10	n|8
+cell_inside	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+cell_inside	value	S	E12	n|50
+cell_inside	value	S	F12	n|60
+cell_inside	value	S	G12	n|70
+cell_inside	value	S	H12	n|80
+cell_deleted	result	-	-	saved
+cell_deleted	value	S	A2	n|2
+cell_deleted	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+cell_deleted	value	S	C2	n|20
+cell_deleted	value	S	A3	n|3
+cell_deleted	value	S	C3	n|30
+cell_deleted	value	S	A4	n|4
+cell_deleted	value	S	C4	n|40
+cell_deleted	value	S	A5	n|5
+cell_deleted	value	S	C5	n|50
+cell_deleted	value	S	E10	n|5
+cell_deleted	value	S	F10	n|6
+cell_deleted	value	S	G10	n|7
+cell_deleted	value	S	H10	n|8
+cell_deleted	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+cell_deleted	value	S	E12	n|50
+cell_deleted	value	S	F12	n|60
+cell_deleted	value	S	G12	n|70
+cell_deleted	value	S	H12	n|80
+cells_across	result	-	-	saved
+cells_across	value	S	A2	n|2
+cells_across	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+cells_across	value	S	C2	n|20
+cells_across	value	S	A3	n|3
+cells_across	value	S	C3	n|30
+cells_across	value	S	A4	n|4
+cells_across	value	S	C4	n|40
+cells_across	value	S	A5	n|5
+cells_across	value	S	C5	n|50
+cells_across	value	S	E10	n|5
+cells_across	value	S	F10	n|6
+cells_across	value	S	G10	n|7
+cells_across	value	S	H10	n|8
+cells_across	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+cells_across	value	S	E12	n|50
+cells_across	value	S	F12	n|60
+cells_across	value	S	G12	n|70
+cells_across	value	S	H12	n|80
+column_inside	result	-	-	saved
+column_inside	value	S	A2	n|2
+column_inside	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+column_inside	value	S	C2	n|20
+column_inside	value	S	A3	n|3
+column_inside	value	S	C3	n|30
+column_inside	value	S	A4	n|4
+column_inside	value	S	C4	n|40
+column_inside	value	S	A5	n|5
+column_inside	value	S	C5	n|50
+column_inside	value	S	E10	n|5
+column_inside	value	S	G10	n|6
+column_inside	value	S	H10	n|7
+column_inside	value	S	I10	n|8
+column_inside	formula	S	E12	t=array,ref=E12:I12,cm|E10:I10*10
+column_inside	value	S	E12	n|50
+column_inside	value	S	F12	n|0
+column_inside	value	S	G12	n|60
+column_inside	value	S	H12	n|70
+column_inside	value	S	I12	n|80
+column_deleted	result	-	-	saved
+column_deleted	value	S	A2	n|2
+column_deleted	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+column_deleted	value	S	C2	n|20
+column_deleted	value	S	A3	n|3
+column_deleted	value	S	C3	n|30
+column_deleted	value	S	A4	n|4
+column_deleted	value	S	C4	n|40
+column_deleted	value	S	A5	n|5
+column_deleted	value	S	C5	n|50
+column_deleted	value	S	E10	n|5
+column_deleted	value	S	F10	n|6
+column_deleted	value	S	G10	n|8
+column_deleted	formula	S	E12	t=array,ref=E12:G12,cm|E10:G10*10
+column_deleted	value	S	E12	n|50
+column_deleted	value	S	F12	n|60
+column_deleted	value	S	G12	n|80
+cell_right	result	-	-	saved
+cell_right	value	S	A2	n|2
+cell_right	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+cell_right	value	S	C2	n|20
+cell_right	value	S	A3	n|3
+cell_right	value	S	C3	n|30
+cell_right	value	S	A4	n|4
+cell_right	value	S	C4	n|40
+cell_right	value	S	A5	n|5
+cell_right	value	S	C5	n|50
+cell_right	value	S	E10	n|5
+cell_right	value	S	F10	n|6
+cell_right	value	S	G10	n|7
+cell_right	value	S	H10	n|8
+cell_right	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+cell_right	value	S	E12	n|50
+cell_right	value	S	F12	n|60
+cell_right	value	S	G12	n|70
+cell_right	value	S	H12	n|80
+cell_left	result	-	-	saved
+cell_left	value	S	A2	n|2
+cell_left	formula	S	C2	t=array,ref=C2:C5,cm|A2:A5*10
+cell_left	value	S	C2	n|20
+cell_left	value	S	A3	n|3
+cell_left	value	S	C3	n|30
+cell_left	value	S	A4	n|4
+cell_left	value	S	C4	n|40
+cell_left	value	S	A5	n|5
+cell_left	value	S	C5	n|50
+cell_left	value	S	E10	n|5
+cell_left	value	S	F10	n|6
+cell_left	value	S	G10	n|7
+cell_left	value	S	H10	n|8
+cell_left	formula	S	E12	t=array,ref=E12:H12,cm|E10:H10*10
+cell_left	value	S	E12	n|50
+cell_left	value	S	F12	n|60
+cell_left	value	S	G12	n|70
+cell_left	value	S	H12	n|80

@@ -18,6 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `table.column_empty`.
 
 ### Fixed
+- `xlrecalc.structure` makes a row, column or cell edit through a dynamic array's spill, as Excel
+  does (capture `structure_spill`, both platforms): `refusal` refused it as `legacy_array`, the code
+  for an edit through part of a legacy array formula, which Excel refuses and `refusal` still does.
+  Whole rows and columns move the formula's ranges and its spill with them; cells shifted inside the
+  spill leave the formula and its spill's size as they were.
 - A dynamic array blocked by a merged range in the file is `#SPILL!` when computed again after a load
   that kept the cached values (`recalc_on_load="off"`, or `"excel"` where the file asks for no full
   calculation), as in Excel (capture `spill_blocks`; xlcraft's capture `overwrites`: a merge made

@@ -314,21 +314,19 @@ def refusal(
                     f"a deletion through the header row of the table {t.name}",
                 )
     xml = sheet_xml.decode("utf-8")
-    for m in _F.finditer(xml):
-        attrs = m.group(1)
-        ref = _attr(attrs, "ref")
-        if _attr(attrs, "t") != "array" or ref is None or ":" not in ref:
+    for r1, c1, r2, c2 in _legacy_arrays(xml):  # a dynamic array's spill is recomputed instead
+        if (r1, c1) == (r2, c2):  # capture structure_spill: Excel makes such an edit
             continue
-        r1, c1, r2, c2 = _area_box(ref)
+        array = _box_text((r1, c1, r2, c2))
         a, b = (r1, r2) if rows else (c1, c2)
         lo, hi = (c1, c2) if rows else (r1, r2)
         if edit.span is not None and (edit.span[1] < lo or hi < edit.span[0]):
             continue
         if edit.count > 0 and a < edit.at <= b:
-            return f"{lines}.legacy_array", f"an insertion through the legacy array {ref}"
+            return f"{lines}.legacy_array", f"an insertion through the legacy array {array}"
         end = edit.at - edit.count - 1
         if edit.count < 0 and edit.at <= b and a <= end and not (edit.at <= a and b <= end):
-            return f"{lines}.legacy_array", f"a deletion through part of the legacy array {ref}"
+            return f"{lines}.legacy_array", f"a deletion through part of the legacy array {array}"
     if edit.count > 0:
         last = MAX_ROW if rows else MAX_COL
         for m in _CELLS.finditer(xml):
@@ -560,7 +558,18 @@ def _formula(
     ref = _attr(f_attrs, "ref")
     new_attrs = f_attrs
     if ref is not None:
-        new_ref = _area(ref, edit, sheet)
+        if dynamic and edit.span is not None and ":" in ref:
+            # cells shifted through a spill leave its size: Excel recomputes the spill from the
+            # formula, whose ranges the shift did not move (capture structure_spill); its anchor
+            # moves as a cell
+            r1, c1, r2, c2 = _area_box(ref)
+            anchor = _area(_box_text((r1, c1, r1, c1)), edit, sheet)
+            new_ref = None
+            if anchor is not None:
+                a, b, _, _ = _area_box(anchor)
+                new_ref = _box_text((a, b, a + r2 - r1, b + c2 - c1))
+        else:
+            new_ref = _area(ref, edit, sheet)
         new_attrs = _set_attr(f_attrs, "ref", new_ref if new_ref is not None else ref)
     if new_text == text and new_attrs == f_attrs:
         return None
