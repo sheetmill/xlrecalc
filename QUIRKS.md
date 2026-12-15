@@ -354,7 +354,7 @@ captures do not decide (a shape its arguments leave open, a name scoped to a she
 branch of `IFS` or `SWITCH`, a table's column of one data row) is not computed, and the cell is reported. Every
 dynamic-array formula is given as the formula bar shows it.
 
-### WEEKNUM with an undocumented type
+### WEEKNUM with an undocumented type, and a DATEDIF row
 
 `WEEKNUM` with a type the documentation lacks gives `#NUM!` here. Excel's result for such a type can change between runs, and even between two cells holding the same formula in one calculation, `#NUM!` or a week number, so no result can be expected to repeat it; every such row of capture `dates_family` is listed, whatever it gives. `DATEDIF` from December 31, 1900 to March
 1, 2000 in `YD` is 60 here and 61 in Excel, where every neighbor fits the rule (one row).
@@ -373,7 +373,7 @@ wildcard's `?` matches one unit, so it takes `??` in `SEARCH` and in criteria (`
 starts only where a character starts; the limit of a text, 32,767, counts units (capture `text_family`, Excel 16.115;
 16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too).
 
-### ENCODEURL, FILTERXML and EUROCONVERT on the Mac
+### ENCODEURL, FILTERXML and EUROCONVERT by platform
 
 `ENCODEURL`, `FILTERXML` and `EUROCONVERT` give `#NAME?` in Excel 16 for Mac in every file form and with any
 arguments (captures `mac_gaps`, `function_names`, `encodeurl`), and so they do under `platform="mac"`: a cell using
@@ -392,20 +392,20 @@ the file does not record.
 
 ### Declared tolerances: statistics_family
 
-Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,
+Within declared tolerances: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,
 `KURT`, `SKEW`, `SKEW.P`, `TRIMMEAN`, `FISHER`, `FISHERINV`, the regression family, `PHI`, `GAUSS`, `CONFIDENCE`) within
 4 units in the last place; `GEOMEAN` near 1E150 and `KURT` and `FORECAST` on a few rows are further, and listed.
 
 ### Declared tolerances: finance_family
 
-Declared tolerances, `finance_family`: `CUMIPMT`, `CUMPRINC`, `DB`, `DDB`, `MIRR` within 8 units in the last place,
+Within declared tolerances: `CUMIPMT`, `CUMPRINC`, `DB`, `DDB`, `MIRR` within 8 units in the last place,
 `EFFECT`, `NOMINAL`, `ISPMT`, `PDURATION`, `RRI`, the discounted securities and Treasury bills within 4. 84 rows of `CUMIPMT`
 and `CUMPRINC` are further, at tiny rates and in tiny principals, where Excel's result carries noise that neither a sum
 of periods nor a difference of balances reproduces (with one more in `empty_args`, 85 rows in all); one row of `TBILLEQ` too.
 
 ### Declared tolerances: distributions_family
 
-Declared tolerances, `distributions_family`: the discrete distributions (`BINOM.DIST`, `BINOMDIST`,
+Within declared tolerances: the discrete distributions (`BINOM.DIST`, `BINOMDIST`,
 `BINOM.DIST.RANGE`, `NEGBINOM.DIST`, `NEGBINOMDIST`, `POISSON.DIST`, `POISSON`, `HYPGEOM.DIST`, `HYPGEOMDIST`)
 within 8 units in the last place; `GAMMA`, `GAMMALN`, `ERF`, `ERFC` and their `.PRECISE` forms, `EXPON.DIST`,
 `WEIBULL.DIST`, `LOGNORM.DIST` and `LOGNORM.INV` within 4 (`EXPON.DIST` matches bit for bit on the reference
@@ -421,7 +421,7 @@ comparison, fits every tie.
 
 ### Declared tolerances: continuous_family
 
-Declared tolerances, `continuous_family` (5,059 rows): the beta, gamma, chi-squared, F and t distributions, their
+Within declared tolerances, on its 5,059 rows: the beta, gamma, chi-squared, F and t distributions, their
 inverses and tests declare a relative tolerance ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md)
 §8.1), each its largest difference from Excel on the capture (in parentheses, on the reference platform,
 `REFERENCE_PLATFORM` in `tests/test_captures.py`) rounded up to a power of ten. 1E-12: `CHISQ.DIST` (3.1E-13), `F.DIST` (7.5E-13), `F.DIST.RT` (6.9E-13),
@@ -485,11 +485,11 @@ sweep fractional periods (5 to 1,131 units in the last place, Excel's rule other
 period by period rounds differently from Excel's, and a straight-line amount computed once or a closed-form book value
 fit no more rows. Listed in `tests/test_captures.py`.
 
-### VDB with an empty factor
+### Empty arguments
 
 An empty argument: `VDB` with an empty `factor` is `#DIV/0!` in Excel and 0 here (two rows of `empty_args`). Two others there carry the known noise of `MULTINOMIAL` and `CUMIPMT`.
 
-### Text order on the Mac
+### Text order
 
 How text orders under `platform="mac"` is captured for printable ASCII, 28 Latin-1 letters and
 signs, and `œ`, `Œ` (every pair of 125 characters, capture `collate_chars`), 40 words
@@ -552,7 +552,7 @@ with the integer flag.
 
 ### Declared tolerances: statistics
 
-Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), statistics: the variances and standard
+Within the tolerances [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1 declares: the variances and standard
 deviations (five formulas tried), `CORREL`, `LINEST` and the normal distribution within 4
 units in the last place on every captured row of `statistics` but 16: five `LINEST`
 statistics within 5E-14 relative (26 to 41 units), the tolerance its fit over several
@@ -563,7 +563,7 @@ the true value than `math.erfc` and does not use Cody's algorithm either.
 
 ### Declared tolerances: regression over several x columns
 
-Declared tolerances, regression over several x columns (captures `linest_multi`, `linest_ill`
+Within declared tolerances (captures `linest_multi`, `linest_ill`
 and `linest_shift`): `LINEST`, `LOGEST`, `TREND` and `GROWTH` within 5E-14 relative. The QR
 steps are Excel's in their order (pivots, layout, centering), not in their last bits: the
 coefficients within 65 units in the last place, the statistics within 203, and up to 312 beside
@@ -589,9 +589,10 @@ of the fit is 7.51, with the zero column and the constant). The package gives Ex
 
 ### Declared tolerances: bonds
 
-Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), bonds: `PRICE` within 8 units in the last
+Within the tolerances [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1 declares: `PRICE` within 8 units in the last
 place (7 at quarterly coupons; two summation orders tried), `DURATION` and `MDURATION`
-within 4, on every captured row of `bonds` but those listed below; `ODDFPRICE` within 5 (no
+within 4, on every captured row of `bonds` but those the entries on odd periods and on `YIELD` with
+one coupon period left describe; `ODDFPRICE` within 5 (no
 tried order of its discounted coupons fits every row) and `ODDFYIELD`, Excel's iteration on
 it, within 1E-9 relative, on every row of `bonds_more`.
 
@@ -627,16 +628,16 @@ Excel (four rows), and `PRICE` at a 1000% yield is 64 units away (one row).
 
 ### Declared tolerances: payments and NPV
 
-Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1): `PMT`, `IPMT` and `PPMT` work with `exp`,
+Within the tolerances [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1 declares: `PMT`, `IPMT` and `PPMT` work with `exp`,
 `log1p` and `expm1`, whose last bits differ between Excel and the platform's math library,
 and `NPV`'s summation of discounted flows could not be reproduced in the last bits by any
 tried order, power or compensated sum; each is within 4 units in the last place of Excel on
 every captured row of `finance`, except six `IPMT` rows at a fractional
 period or late in a long term, 13 to 109 units away, listed in `tests/test_captures.py`.
 
-### Declared tolerances: math_trig and math_info
+### Declared tolerances: math_trig and math_integers
 
-Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), `math_trig` and `math_integers`: trigonometry, hyperbolics,
+Within the tolerances [ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1 declares: trigonometry, hyperbolics,
 logarithms and `SERIESSUM` within 4 units in the last place, for Excel's own math library; `FACT` and `FACTDOUBLE`
 within 8 and `COMBIN`, `COMBINA` and `PERMUT` within 4, for the order Excel multiplies in, which a few tried orders
 did not reproduce. `MULTINOMIAL` is exact, where Excel's result carries noise from its logarithm of the gamma

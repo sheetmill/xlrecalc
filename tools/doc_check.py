@@ -17,8 +17,8 @@ summary and exits 0.
 - **Known deviations.** Each ``### `` heading under ``## Known deviations`` in ``QUIRKS.md`` is one.
   Each must be in the docs (its title, or an ``{include}`` of ``../QUIRKS.md``) and, unless it was
   already a heading at the last release tag (or, before any tag has ``QUIRKS.md``, in the commit
-  that added it; before any tag has a heading under the section, in the commit that added the first,
-  or the headings themselves where they are being added), in ``CHANGELOG.md``. A test marks a
+  that added it; where the tag's section has no heading, every heading counts as released), in
+  ``CHANGELOG.md``. A test marks a
   deviation it allows with the comment ``# known deviation: <title>``, the title exactly as its
   heading; a marker naming no heading fails.
 
@@ -125,9 +125,8 @@ def released(repo: Path, ref: str, current: list[str]) -> set[str]:
     """The deviations already released.
 
     ``QUIRKS.md``'s at the last tag, or before any tag has it, at the commit that added it. Where
-    the tag's section holds no heading (an older form, before the headings), those of the first
-    commit with headings there, or ``current`` where no commit has them yet: the headings are
-    being added.
+    the tag's section holds no heading (an older form, before the headings), ``current``: no
+    heading can be new since a release that had none.
     """
     tag = (_git(repo, "describe", "--tags", "--abbrev=0", ref) or "").strip()
     text = _git(repo, "show", f"{tag}:QUIRKS.md") if tag else None
@@ -136,13 +135,7 @@ def released(repo: Path, ref: str, current: list[str]) -> set[str]:
                  or "").split()  # fmt: skip
         text = _git(repo, "show", f"{first[-1]}:QUIRKS.md") if first else None
     titles = set(_titles(text or ""))
-    if text is not None and SECTION in text and not titles:
-        since = f"{tag}..{ref}" if tag else ref
-        for commit in (_git(repo, "log", "--reverse", "--format=%H", since, "--", "QUIRKS.md")
-                       or "").split():  # fmt: skip
-            titles = set(_titles(_git(repo, "show", f"{commit}:QUIRKS.md") or ""))
-            if titles:
-                return titles
+    if text is not None and SECTION in text and not titles:  # an older form, before the headings
         return set(current)
     return titles
 

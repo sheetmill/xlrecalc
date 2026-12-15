@@ -561,9 +561,10 @@ class Refusal:
     refuses): ``copy.table`` (a copied block holding a table, or a copied sheet with tables),
     ``copy.table_growth`` (a paste onto or beside a table, which Excel grows), ``copy.pivot_table``
     (a copied sheet with pivot tables), ``copy.threaded_comments`` (a thread copied, with cells or
-    with its sheet, or moved to another sheet), ``copy.hyperlink`` and ``copy.drawing`` (a linked
-    hyperlink or a drawing going to another sheet) and ``copy.conditional_format`` (a rule left
-    reading another sheet, which Excel writes in its x14 form).
+    with its sheet, or moved to another sheet), ``copy.hyperlink`` (a hyperlink to a file or address
+    going to another sheet), ``copy.drawing`` (a drawing anchored in the cells, copied, or moved to
+    another sheet) and ``copy.conditional_format`` (a conditional format or validation left reading
+    another sheet, which Excel writes in its x14 form).
 
     A table renamed (:meth:`Edit.rename_table`) is refused with ``table.name_invalid`` (a cell or
     an R1C1 reference, a space, a leading digit or any character but letters, digits, ``_``,

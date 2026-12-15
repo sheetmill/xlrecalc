@@ -24,11 +24,14 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 ## Refusal codes
 
-`refusal` returns a `Refusal` whose `code` says what Excel would not do. A code starting `rows.`
-or `columns.` refuses rows or columns inserted or deleted, one starting `cells.` cells shifted
-across part of the sheet:
+`refusal` returns `None` for an edit this module makes as Excel does, or a `Refusal` whose `code`
+says why it does not. Codes starting `rows.` or `columns.` (rows or columns inserted or deleted),
+`cells.` (cells shifted across part of the sheet), `range.` (a copy or move), `sort.` and `table.`
+(a table or a column renamed) name an edit Excel would not make. A `copy.` code names an edit
+Excel makes whose new parts this module does not write: the caller makes them, naming the code in
+`refusal`'s `handled`, or refuses the edit.
 
-| code | refused |
+| code | refused or left to the caller |
 |---|---|
 | `rows.legacy_array` | through part of a legacy array formula |
 | `rows.off_grid` | pushing cells with content past the last row or column |
@@ -49,7 +52,7 @@ across part of the sheet:
 | `copy.table_growth` | a paste onto or beside a table, which Excel grows |
 | `copy.pivot_table` | a copied sheet with pivot tables |
 | `copy.threaded_comments` | a thread copied with cells or a sheet, or moved to another sheet |
-| `copy.hyperlink` | a linked hyperlink going to another sheet |
+| `copy.hyperlink` | a hyperlink to a file or address going to another sheet |
 | `copy.drawing` | a drawing anchored in the cells, copied or moved to another sheet |
 | `copy.conditional_format` | a conditional format or validation left reading another sheet |
 | `sort.merged` | a merge meeting the sorted range |

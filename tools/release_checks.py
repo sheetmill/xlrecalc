@@ -3,9 +3,9 @@
     uv run python tools/release_checks.py --out OUT [--rev HEAD] [--previous VERSION]
         [--bench-rounds 3] [--bench-only | --skip-bench]
         [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/amd64] [--linux-cap 1200]
-        [--linux-lock FILE] [--docker docker]
+        [--linux-lock DIR] [--docker docker]
         [--corpus DIR ...] [--corpus-jobs 6] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
-        [--consumer DIR[@REF] ...] [--scan-tool FILE] [--cap 5400]
+        [--consumer DIR[@REF] ...] [--scan COMMAND ...] [--cap 5400]
 
 Run from the repository root. Every check runs on a fresh ``git archive`` of ``--rev`` in a folder
 of its own under ``OUT`` with an environment of its own, so the working tree stays free and what is
@@ -37,17 +37,19 @@ command waits for all of them:
 - ``xlformat-newest``: the default tier with the lock upgraded to the newest xlformat released;
 - ``linux-<version>``: the default tier in a ``python:<version>-slim`` container per ``--linux``
   version, side by side (the source is unpacked under ``--linux-root``, a folder the container
-  runtime can mount; the log prints the interpreter), each capped at ``--linux-cap`` seconds; the
-  versions run together under ``--linux-lock`` (a directory made and removed as the lock, taken by
-  the first to start and released by the last to end), which other programs' Linux runs share;
+  runtime can mount; the log prints the interpreter), each capped at ``--linux-cap`` seconds; with
+  ``--linux-lock DIR``, the versions run while holding a lock, the directory made by the first to
+  start and removed by the last to end, so that two runs of this command on one machine take
+  their turns at the container runtime (it waits while the directory exists);
 - ``corpus``: ``tools/corpus_compare.py`` over ``--corpus`` with ``--corpus-jobs`` workers, each
   batch under the memory watchdog, compared with ``--baseline`` (and ordered by its times, slowest
   first) and kept as ``--snapshot``. The sweep runs the engine of ``--corpus-rev`` (default
   ``--rev``) with ``--rev``'s tool, so a released commit's baseline can be made by a later tool;
 - ``consumer-<name>``: each ``--consumer`` checkout's own tests (its committed ``HEAD``, or the
   commit or branch after ``@``; all extras), with this package from a wheel of ``--rev``;
-- ``scans``: with ``--scan-tool``, that script's content scan of ``v<previous>..<rev>``
-  (``python3 FILE xlrecalc v<previous> --tip <rev> --deep``).
+- ``scan-<n>``: each ``--scan``, a command of the caller's, run by ``bash`` from this checkout,
+  given nothing else; it passes when it exits 0 (a public-content scan kept outside the
+  repository, say).
 
 The peaks add up: the corpus workers, the test runs and the containers all run at once, so keep
 their sum well under the machine's memory. ``OUT/summary.txt`` gets the benchmark's figures, one
@@ -249,7 +251,7 @@ _linux_holders = 0
 
 
 class _linux_lock:  # noqa: N801 (a context manager named for what it holds)
-    """The shared Linux lock, held from the first Linux run's start to the last one's end."""
+    """``--linux-lock``, held from the first Linux run's start to the last one's end."""
 
     def __init__(self, ctx: Context, check: Check) -> None:
         self.path = Path(ctx.args.linux_lock).expanduser() if ctx.args.linux_lock else None
@@ -309,11 +311,11 @@ def corpus(ctx: Context, check: Check) -> int:
     return ctx.sh(check, script, t, _env(t))
 
 
-def scans(ctx: Context, check: Check) -> int:
-    """The scan script's content scan of ``v<previous>..<rev>``."""
-    tool = _quote(str(Path(ctx.args.scan_tool).resolve()))
-    since = f"v{ctx.args.previous}" if ctx.args.previous else "origin/main"
-    return ctx.sh(check, f"python3 {tool} xlrecalc {since} --tip {ctx.rev} --deep", ROOT)
+def scan(command: str) -> Callable[[Context, Check], int]:
+    def run(ctx: Context, check: Check) -> int:
+        return ctx.sh(check, command, ROOT)
+
+    return run
 
 
 def consumer(path: str) -> Callable[[Context, Check], int]:
@@ -430,7 +432,7 @@ def main() -> int:
     parser.add_argument("--linux-root", help="a folder the container runtime can mount")
     parser.add_argument("--linux-platform", default="linux/amd64")
     parser.add_argument("--linux-cap", type=int, default=1200, help="seconds per Linux run")
-    parser.add_argument("--linux-lock", default="~/.linux-check.lock", help="'' for none")
+    parser.add_argument("--linux-lock", help="a directory to hold as a lock while Linux runs")
     parser.add_argument("--docker", default="docker")
     parser.add_argument("--corpus", nargs="*", default=[])
     parser.add_argument("--corpus-jobs", type=int, default=6)
@@ -438,7 +440,9 @@ def main() -> int:
     parser.add_argument("--baseline")
     parser.add_argument("--snapshot")
     parser.add_argument("--consumer", nargs="*", default=[], help="DIR or DIR@REF")
-    parser.add_argument("--scan-tool", help="a script that scans a range of commits (scans)")
+    parser.add_argument(
+        "--scan", action="append", default=[], metavar="COMMAND", help="a command run as a check"
+    )
     parser.add_argument("--cap", type=int, default=5400, help="seconds per check")
     args = parser.parse_args()
     if args.linux and not args.linux_root:
@@ -478,7 +482,7 @@ def main() -> int:
             f"consumer-{Path(p.partition('@')[0]).resolve().name}": consumer(p)
             for p in args.consumer
         },
-        **({"scans": scans} if args.scan_tool else {}),
+        **{f"scan-{n}": scan(command) for n, command in enumerate(args.scan, 1)},
     }
     checks = [
         Check(name, lambda c, f=f: f(ctx, c), ctx.out / f"{name}.log") for name, f in runs.items()

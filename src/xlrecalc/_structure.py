@@ -104,7 +104,7 @@ CODES: dict[str, str] = {
     "copy.table_growth": "a paste onto or beside a table, which Excel grows",
     "copy.pivot_table": "a copied sheet with pivot tables",
     "copy.threaded_comments": "a thread copied with cells or a sheet, or moved to another sheet",
-    "copy.hyperlink": "a linked hyperlink going to another sheet",
+    "copy.hyperlink": "a hyperlink to a file or address going to another sheet",
     "copy.drawing": "a drawing anchored in the cells, copied or moved to another sheet",
     "copy.conditional_format": "a conditional format or validation left reading another sheet",
     "sort.merged": "a merge meeting the sorted range",

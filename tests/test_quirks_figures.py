@@ -134,7 +134,7 @@ def test_continuous_tolerances():
 
     family = (_continuous._REL_TAILS, _continuous._REL_SEARCH, _continuous._REL_TEST)
     declared = {k.removeprefix("_XLFN."): s.rel for k, s in SPECS.items() if s.rel_reason in family}
-    entry = _one(r"Declared tolerances, `continuous_family`.*?rows are listed")[0]
+    entry = _one(r"### Declared tolerances: continuous_family.*?rows are listed")[0]
     stated: dict[str, tuple[float, str]] = {}
     for tol, names in re.findall(r"(1E-\d+): ((?:`[A-Z.0-9]+` \([\d.E-]+\)(?:, )?)+)", entry):
         for name, largest in re.findall(r"`([A-Z.0-9]+)` \(([\d.E-]+)\)", names):
