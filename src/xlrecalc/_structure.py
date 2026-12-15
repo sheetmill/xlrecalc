@@ -80,38 +80,33 @@ _REF = re.compile(r"([A-Z]{1,3})(\d+)")
 
 
 # Every code ``refusal`` can return (``structure.Refusal``), with what it refuses (``rows.``,
-# ``columns.`` and ``cells.``: rows or columns inserted or deleted, cells shifted): the docs and the
-# changelog name each one (tools/doc_check.py), and tests/test_structure_codes.py keeps the list
-# whole against the codes this module returns.
+# ``columns.`` and ``cells.``: rows or columns inserted or deleted, cells shifted; ``auto_filter``
+# and ``table`` come only with cells shifted, ``table_header`` only with rows deleted): the docs and
+# the changelog name each one (tools/doc_check.py), and tests/test_structure_codes.py keeps the
+# list whole against the codes this module returns.
 CODES: dict[str, str] = {
     "rows.legacy_array": "through part of a legacy array formula",
     "rows.off_grid": "pushing cells with content past the last row or column",
-    "rows.auto_filter": "through the sheet's auto filter",
     "rows.pivot_table": "through a pivot table, or taking a whole one",
-    "rows.table_header": "a deletion through a table's header but not the whole table",
-    "rows.table": "partly outside a table",
+    "rows.table_header": "rows deleted through a table's header but not the whole table",
     "columns.legacy_array": "through part of a legacy array formula",
     "columns.off_grid": "pushing cells with content past the last row or column",
-    "columns.auto_filter": "through the sheet's auto filter",
     "columns.pivot_table": "through a pivot table, or taking a whole one",
-    "columns.table_header": "a deletion through a table's header but not the whole table",
-    "columns.table": "partly outside a table",
     "cells.legacy_array": "through part of a legacy array formula",
     "cells.off_grid": "pushing cells with content past the last row or column",
-    "cells.auto_filter": "through the sheet's auto filter",
+    "cells.auto_filter": "cells shifted through the sheet's auto filter",
     "cells.pivot_table": "through a pivot table, or taking a whole one",
-    "cells.table_header": "a deletion through a table's header but not the whole table",
-    "cells.table": "partly outside a table",
+    "cells.table": "cells shifted partly outside a table",
     "range.merged": "a copy onto, or a move of, part of a merge",
     "range.legacy_array": "a copy onto, or a move of, part of a legacy array",
     "range.off_grid": "a copy's or move's target past the grid",
     "copy.table": "a copied block holding a table, or a copied sheet with tables",
     "copy.table_growth": "a paste onto or beside a table, which Excel grows",
     "copy.pivot_table": "a copied sheet with pivot tables",
-    "copy.threaded_comments": "a thread copied, or moved to another sheet",
+    "copy.threaded_comments": "a thread copied with cells or a sheet, or moved to another sheet",
     "copy.hyperlink": "a linked hyperlink going to another sheet",
-    "copy.drawing": "a drawing going to another sheet",
-    "copy.conditional_format": "a rule left reading another sheet",
+    "copy.drawing": "a drawing anchored in the cells, copied or moved to another sheet",
+    "copy.conditional_format": "a conditional format or validation left reading another sheet",
     "sort.merged": "a merge meeting the sorted range",
     "sort.array": "an array formula in the sorted range",
     "table.name_invalid": "a table's new name Excel does not take",

@@ -215,3 +215,19 @@ _CALENDAR = {"date_quarter_2", "date_quarter_3"} | {
     for m in ("february", "march", "april", "may", "june", "july", "august", "september",
               "october", "november")
 }  # fmt: skip
+
+
+def test_every_file_the_docs_include_ships_in_the_sdist() -> None:
+    """A page that includes ``../<file>`` builds from the sdist only if the sdist ships the file."""
+    import tomllib
+
+    root = Path(__file__).resolve().parents[1]
+    config = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    shipped = set(config["tool"]["hatch"]["build"]["targets"]["sdist"]["include"])
+    included = {
+        name
+        for page in (root / "docs").glob("*.md")
+        for name in re.findall(r"\{include\}\s+\.\./(\S+)", page.read_text(encoding="utf-8"))
+    }
+    assert included, "no page includes a file"
+    assert included <= shipped, sorted(included - shipped)

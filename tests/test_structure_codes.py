@@ -1,10 +1,10 @@
 """``_structure.CODES`` lists every code ``structure.refusal`` can return, and no other.
 
-The codes are found in the module's source: each string literal ``<kind>.<what>``, and each
-f-string ``{lines}.<what>`` taken with ``rows``, ``columns`` and ``cells`` (a refusal of rows or
-columns inserted or deleted, or of cells shifted). ``tools/doc_check.py`` checks that the docs and
-the changelog name every one.
-"""
+The codes are found in the module's source: each string literal ``<kind>.<what>``, and each f-string
+``{lines}.<what>`` taken with the lines its conditions allow (``LINES``): ``rows`` and ``columns``
+for rows or columns inserted or deleted, ``cells`` for cells shifted. ``auto_filter`` and ``table``
+are refused only for cells shifted (both need a span), ``table_header`` only for rows deleted.
+``tools/doc_check.py`` checks that the docs and the changelog name every one."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ from xlrecalc import _structure
 SOURCE = Path(_structure.__file__)
 LITERAL = re.compile(r"(range|copy|sort|table)\.[a-z_]+")
 ENDING = re.compile(r"\.[a-z_]+")
+EVERY = ("rows", "columns", "cells")
+LINES = {".auto_filter": ("cells",), ".table": ("cells",), ".table_header": ("rows",)}
 
 
 def _returned() -> set[str]:
@@ -45,7 +47,7 @@ def _returned() -> set[str]:
                 and isinstance(ending, str)
                 and ENDING.fullmatch(ending)
             ):
-                found |= {f"{lines}{ending}" for lines in ("rows", "columns", "cells")}
+                found |= {f"{lines}{ending}" for lines in LINES.get(ending, EVERY)}
     return found
 
 
