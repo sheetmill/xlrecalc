@@ -30,7 +30,8 @@ command waits for all of them:
 - ``build``: CI's build job, outside ``uv run`` in a shell whose ``PATH`` holds only uv,
   ``/usr/bin`` and ``/bin``: ``uv build``, ``twine check --strict``, the wheel imported in a clean
   environment, the sdist's tests with only pytest installed, so without openpyxl too;
-- ``docs``: ``sphinx-build -n -W``, ruff, mypy;
+- ``docs``: ``sphinx-build -n -W``, ruff, mypy, and ``tools/doc_check.py`` (the docs and the
+  changelog name every public exception, notice code and known deviation);
 - ``golden``: ``bench/golden.py`` on this tree's ``bench/data``, its two digests (correctness, not
   timing);
 - ``xlformat-newest``: the default tier with the lock upgraded to the newest xlformat released;
@@ -190,7 +191,8 @@ def docs(ctx: Context, check: Check) -> int:
     script = (
         f"{SYNC} --group docs && uv run --no-sync ruff format --check . && "
         "uv run --no-sync ruff check . && uv run --no-sync mypy && "
-        "uv run --no-sync sphinx-build -q -n -W --keep-going docs docs/_build/html"
+        "uv run --no-sync sphinx-build -q -n -W --keep-going docs docs/_build/html && "
+        f"uv run --no-sync python tools/doc_check.py --git {_quote(str(ROOT))} --ref {ctx.rev}"
     )
     return ctx.sh(check, script, t, _env(t))
 

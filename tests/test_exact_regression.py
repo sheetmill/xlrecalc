@@ -27,8 +27,9 @@ def test_a_least_squares_fit_is_the_normal_equations_solution():
 
 
 def test_the_figures_the_documents_state():
-    # QUIRKS.md and tests/test_captures.py: with the constant, Excel within 6.2E-14 of the exact
-    # solution, the package within 3.7E-14, 9.9E-14 apart; without it, Excel within 1.7E-14
+    # known deviation: Declared tolerances: regression over several x columns
+    # With the constant, Excel within 6.2E-14 of the exact solution, the package within 3.7E-14,
+    # 9.9E-14 apart; without it, Excel within 1.7E-14 (also tests/test_captures.py)
     pytest.importorskip("openpyxl")  # capture.suites builds the fit's columns with it
     figures = {k: tuple(float(f"{v:.2g}") for v in d) for k, d in distances().items()}
     assert figures[True] == (6.2e-14, 3.7e-14, 9.9e-14)

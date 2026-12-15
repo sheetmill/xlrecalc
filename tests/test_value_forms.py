@@ -49,7 +49,8 @@ def test_read_as_excel_reads_it(row):
         return
     a1, b1 = row[3], row[4]
     if case == "row 99999999999":
-        # Excel opens it and drops the cell; the reader refuses a row off the sheet (QUIRKS.md).
+        # known deviation: A row off the grid
+        # Excel opens it and drops the cell; the reader refuses a row off the sheet.
         with pytest.raises(PackageError, match="off the sheet"):
             xlrecalc.load(io.BytesIO(data))
         return

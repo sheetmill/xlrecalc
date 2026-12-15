@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The structural edits page lists every code `structure.refusal` returns, with what it refuses:
+  `rows.legacy_array`, `rows.off_grid`, `rows.auto_filter`, `rows.pivot_table`, `rows.table_header`,
+  `rows.table`, `columns.legacy_array`, `columns.off_grid`, `columns.auto_filter`,
+  `columns.pivot_table`, `columns.table_header`, `columns.table`, `cells.legacy_array`,
+  `cells.off_grid`, `cells.auto_filter`, `cells.pivot_table`, `cells.table_header`, `cells.table`,
+  `range.merged`, `range.legacy_array`, `range.off_grid`, `copy.table`, `copy.table_growth`,
+  `copy.pivot_table`, `copy.threaded_comments`, `copy.hyperlink`, `copy.drawing`,
+  `copy.conditional_format`, `sort.merged`, `sort.array`, `table.name_invalid`, `table.name_taken`,
+  `table.column_taken`, `table.column_empty`.
+
 ### Fixed
 - A dynamic array blocked by a merged range in the file is `#SPILL!` when computed again after a load
   that kept the cached values (`recalc_on_load="off"`, or `"excel"` where the file asks for no full

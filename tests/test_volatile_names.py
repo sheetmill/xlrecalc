@@ -24,9 +24,9 @@ from xlrecalc._opening import VOLATILE_FUNCTIONS, Volatility
 
 CAPTURE = Path(__file__).with_name("captures") / "volatile_names.tsv"
 REFS = ("A2", "A3", "A4")
-# A cell volatile only through a defined name, without Excel's ca="1" (a file another program
-# wrote): Excel does not count it volatile until it is entered again, so its save keeps A3; a save
-# here computes it (QUIRKS.md).
+# known deviation: Volatile only through a defined name
+# Without Excel's ca="1" (a file another program wrote), Excel does not count the cell volatile
+# until it is entered again, so its save keeps A3; a save here computes it.
 SAVE_DEVIATIONS = {"offset_name_no_ca"}
 PLANTED = {"A2": 999.0, "A3": 777.0, "A4": 555.0}
 

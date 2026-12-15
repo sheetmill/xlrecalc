@@ -198,373 +198,503 @@ not). An empty argument is `#N/A`.
 
 ## Known deviations
 
-- When rows are inserted below a row fitted to its text, Excel for Windows moves the boxes of the
-  notes below them inconsistently: some as far as the rows inserted, others as if each new row had
-  the fitted row's height, though it saves the new rows at the default height.
-  `structure.edit_note_shapes` moves every box by the rows inserted, as their stored sizes give
-  (capture `windows/note_fit`: 3 of 5 boxes differ, pinned in `tests/test_structure_ranges.py`). A
-  note's box shows only while the note is displayed.
+### Note boxes under rows inserted below a fitted row
 
-- A chart series whose references an edit loses: `structure.edit_chart` writes `#REF!` in each
-  reference, its form and caches kept. Excel rewrites the caches, writes categories that read a
-  deleted sheet as a multi-level reference (capture `structure_paste`, both platforms, pinned in
-  `tests/test_structure_paste.py`), and in a chart left with no series that reads cells moves the
-  series' title and categories into the chart's extensions. The series reads `#REF!` either way.
+When rows are inserted below a row fitted to its text, Excel for Windows moves the boxes of the
+notes below them inconsistently: some as far as the rows inserted, others as if each new row had
+the fitted row's height, though it saves the new rows at the default height.
+`structure.edit_note_shapes` moves every box by the rows inserted, as their stored sizes give
+(capture `windows/note_fit`: 3 of 5 boxes differ, pinned in `tests/test_structure_ranges.py`). A
+note's box shows only while the note is displayed.
 
-- A sheet's copy (`structure.Edit.copy_sheet`) keeps the sheet's formulas in the form the sheet
-  writes them, where Excel's copy may write a run of formulas alike in R1C1 form, written one by
-  one on the sheet, as one shared formula. Excel's own save writes such runs shared (capture
-  `structure_paste`: the unedited save shares B21:B26, C30:H30 and J21:K23 and keeps the pairs,
-  the run of three absolute references and the lone formula as written). The formulas read the same.
+### A chart series that loses its references
 
-- `Workbook.set_formula` and `xlrecalc.file_formula` make no correction to a typed formula: one
-  Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel adds the
-  closing parenthesis without asking to some formulas left open (`=SUM(A1:A3` is stored as
-  `=SUM(A1:A3)`): those that begin with a function call, after minus signs if any, whose opening
-  parenthesis is the only one outside strings, with something after it, and that are well
-  formed once closed. Every other slip typed was answered with a box (capture
-  `typed_completion`, Excel for Windows; `tests/test_file_formula.py` checks the rule against
-  every row). The package refuses both, so a formula never changes without the caller seeing it.
+A chart series whose references an edit loses: `structure.edit_chart` writes `#REF!` in each
+reference, its form and caches kept. Excel rewrites the caches, writes categories that read a
+deleted sheet as a multi-level reference (capture `structure_paste`, both platforms, pinned in
+`tests/test_structure_paste.py`), and in a chart left with no series that reads cells moves the
+series' title and categories into the chart's extensions. The series reads `#REF!` either way.
 
-- `GROUPBY` and `PIVOTBY` (captures `dyn_groupby`, `dyn_pivotby`, Excel for Mac and for Windows alike): `GROUPBY`
-  with `STDEV.P` gives one group a result one unit in the last place from Excel's (20.548046676563256 for
-  20.548046676563253; 1 listed cell on each platform), though `STDEV.P` of the same values matches elsewhere and
-  Excel's total row matches the package's. What no capture shows is reported, not computed: an empty fields or values
-  argument (`empty_args` shows only the first cell, 5 listed rows), field relationship 1 with subtotals, a sort by a
-  value column with several fields, generated headers for several fields or values (and any in `PIVOTBY`), a filter
-  with a header row, a `LAMBDA` among several functions, and several functions over several value columns.
-- `ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
-  `#VALUE!` (capture `error_text`, 2 listed rows).
-- An array past `ReadLimits.max_array_cells` (ten full columns by default) is not made: the formula keeps the value
-  the file holds and is reported. Over a whole sheet this stops `CORREL`, `LINEST`, `XIRR` and `XNPV`; given `CORREL`
-  over the whole sheet Excel too keeps the value the file holds, though it computes `CORREL` over ten columns
-  (captures `array_size`, `array_functions`). `LINEST`, `XIRR` and `XNPV` were not captured at that size. `SUMPRODUCT`
-  over whole columns reads each column down to its last value (a padded array, ARCHITECTURE.md §7.7) and computes over
-  the whole sheet, as Excel does; a whole column times a whole row, every pair, still passes the limit. The database
-  functions walk their non-blank cells, and are computed at any size.
-- Recursion through `LAMBDA` (captures `lambda_depth`, 99 formulas, and `lambda_more`): Excel stops it
-  with `#NUM!` at a budget of 65,536, each call in progress costing 8 plus 4 a parameter (optional
-  ones too, given or not) and 4 a `LET` name its body binds, which the package follows exactly
-  for plain bodies. Excel counts what a body evaluates at its deepest call too: a body that calls
-  `SUM` with four or eight arguments stops one or two calls earlier (3 rows). It also runs a call
-  in tail position, with nothing after it in the body, past the budget, to between 8,000 and
-  10,000 calls (2 rows). The package charges both as any other call. A `LET` name is charged
-  whether or not the branch holding it runs, as in Excel (capture `lambda_more`).
-- A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUBTOTAL(9,OFFSET(...))`,
-  `COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is read as capture `array_refs` shows Excel reading it
-  (both platforms, every cell matched): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each
-  reference, `SUMPRODUCT` reads their values, and `SUM` applies to each reference in a legacy
-  formula (an array formula or not) and reads their values in a dynamic-array formula
-  (`SUM(OFFSET(Z1,{0;1;2;3},0))` is `{1;2;2;3}` in an array formula, 8 in a dynamic one). In a
-  legacy formula that is not an array formula, `INDEX` given an array of row numbers gives the
-  first one's reference (`SUMPRODUCT(INDEX(Z1:Z4,ROW(Z1:Z2)))` is 1 there, 3 in an array formula).
-  Another function given one, or an operator, is not computed: the formula keeps the value the file
-  holds and is reported (`an array of references read by MAX`).
-- A cell volatile only through a defined name, whose formula lacks Excel's `ca="1"` mark (Excel writes it on every such
-  cell; another program may not), in a file whose cached values are trusted. Excel keeps its cached value on opening and
-  does not count it volatile until the formula is entered again, so a save keeps it too (capture `volatile_names`,
-  `offset_name_no_ca`). Until Excel computes the cell, an edit recomputes it neither as volatile nor through the name's
-  references, whatever the volatile function in the name and also where the name names the edited cell (in `OFFSET` or
-  outside it); an edit of a cell its own text names, or a plain name in it, does, and from then on every edit does, one
-  touching no cell it reads too. Until then an edit reaches none of its dependents through it, and a dependent
-  recomputed for another reason reads its cached value. A full calculation, or an opening that computes it
-  (`fullCalcOnLoad`), computes it too (capture `volatile_edit`). xlrecalc does the same, and differs in one way: a save
-  computes it (`Workbook.save`, and the module's `xlrecalc.recalculate`). A marked cell, and one calling a volatile
-  function in its own text, are computed after an edit (`volatile_edit`). Excel's own files mark every volatile cell, so
-  these cases arise in files another tool wrote. A cell marked `ca="1"` without being volatile is recomputed on opening
-  as in Excel, and its dependents follow when its value changes, where Excel keeps an unmarked dependent's cached value
-  (`plain_add_ca`); in a file Excel saved the two agree.
-- A formula set through the API that reads a cycle in a workbook whose cached values are trusted, before
-  any evaluation has reached the cycle, is computed from the cycle's cached value; Excel gives 0 (capture
-  `circular_cached`). Once evaluation has met the cycle, the formula is 0, as in Excel.
-- Regular expressions (capture `regex_family`): a pattern using a PCRE2 construct Python's `re`
-  has no faithful rewriting for (`\K`, a look-behind of varying length, branch reset `(?|`,
-  recursion `(?R)`, a Unicode property `\p{...}`, `\X`, flags set inside the pattern) is not
-  computed, and the cell is reported (14 rows).
-- Regular expressions past Excel's match limit (capture `regex_limit`): Excel gives `#VALUE!`
-  past about 1,000,000 PCRE2 steps. A search whose worst case, estimated from the pattern's shape
-  and the text's length, passes that limit is not run, and the cell is reported and keeps its
-  value (50 rows). The estimate is not PCRE2's step count and errs toward reporting: Excel gives
-  `#VALUE!` on 36 of those rows and answers 14, where PCRE2's own optimizations leave it fewer
-  steps (`(x+x+)+y` is FALSE at every length, by its check for the required `y`).
-- A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions`, `union_args` and
-  `union_spills` (both platforms), `modern` and `info_family` show Excel reading it, function by
-  function and argument by argument; a function given a union that no capture shows is not
-  computed, and the cell keeps the file's value and is reported (`a union of ranges in
-  AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
-  `"address"` is that cell's address, then each other area's (`$AA$1,$AA$4` for
-  `($AA$1:$AA$2,$AA$4)`, `$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`).
-- `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and
-  `info_family`, every row matched on both platforms). Excel shows `@` before a reference to more than one cell or an
-  array constant where one value is taken: the whole formula, an operator's operand, and an argument of a value
-  parameter (`=@A1:A3`, `=LEN(@A1:A3)`, `=COUNTIF(A1:A3,@A1:A3)`, `=TRANSPOSE(@A1:A3)`); a parameter that takes a
-  reference takes a range as it is (`=SUM(A1:A3)`), though an operator inside it takes values (`=SUM(@A1:A3*@B1:B3)`),
-  and one that takes an array keeps arrays (`=SUMPRODUCT(A1:A3*2)`). It shows `@` before a call that may give more
-  than one cell: a function that makes arrays, `INDIRECT`, a spill reference, and calls whose arguments decide their
-  shape (`=@INDEX(A1:A3,0)` but `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`,
-  `=@XLOOKUP(1,A1:A3,B1:C3)` but `=XLOOKUP(1,A1:A3,B1:B3)`, `=@LET(x,A1:A3,x)` but `=LET(x,A1:A3,SUM(x))`), and always
-  before `CELL`, `TRIMRANGE` and `REGEXEXTRACT`. A defined name shows it as what it names would (`=@Many`, `=One`,
-  `=SUM(Many)`); a table's column taken as a value is shown as one row's cell (`=T[@A]+1`, in the table's rows or
-  not), and the table's other parts by their shape (`=@T[#Headers]`, `=@T`, `=T[[#Headers],[A]]`). `IF` and `IFNA`
-  take their branches as they are and show `@` before the call when a branch is a range (`=@IF(B1>0,A1:A3,0)`), where
-  `IFERROR` shows it before the branch; a parenthesized range shows it inside the parentheses (`=(@A1:A3)+1`); a union
-  never shows it (`=(A1,B1)`); a `LAMBDA` called in place shows it before the call and before each use of a parameter
-  taken as a value (`=@LAMBDA(x,@x+1)(A1)`). Each parameter's class is the registry's argument kind. A formula the
-  captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a `LET` name taken as a value, a
-  branch of `IFS` or `SWITCH`, a table's column of one data row) is not computed, and the cell is reported. Every
-  dynamic-array formula is given as the formula bar shows it.
-- `WEEKNUM` with a type the documentation lacks gives `#NUM!` here. Excel's result for such a type can change between runs, and even between two cells holding the same formula in one calculation, `#NUM!` or a week number, so no result can be expected to repeat it; every such row of capture `dates_family` is listed, whatever it gives. `DATEDIF` from December 31, 1900 to March
-  1, 2000 in `YD` is 60 here and 61 in Excel, where every neighbor fits the rule (one row).
-- `FINDB`, `SEARCHB`, `LEFTB`, `RIGHTB`, `MIDB`, `LENB` and `REPLACEB` behave as this English Excel for Mac computes
-  them, counting no text double (capture `text_family`). With a double-byte language as the default, Excel documents
-  them counting such text as two; that belongs to localization, which the package does not do (ARCHITECTURE.md §1.2).
-- A character outside the first plane (an emoji, written as two UTF-16 units) counts as one in `LEN`, `MID`, `REPLACE`,
-  `FIND`, `SEARCH`, `LEFT` and `RIGHT`, and as two in `LENB`, `MIDB` and `REPLACEB`, which can cut it in two; a
-  wildcard's `?` matches one unit, so it takes `??` in `SEARCH` and in criteria (`COUNTIF`, `MATCH`), and a match
-  starts only where a character starts; the limit of a text, 32,767, counts units (capture `text_family`, Excel 16.115;
-  16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too).
-- `ENCODEURL`, `FILTERXML` and `EUROCONVERT` give `#NAME?` in Excel 16 for Mac in every file form and with any
-  arguments (captures `mac_gaps`, `function_names`, `encodeurl`), and so they do under `platform="mac"`: a cell using
-  one computes to `#NAME?` where Excel for Mac computes it. Excel for Windows, the default, knows `ENCODEURL` and
-  `FILTERXML` written with `_xlfn.` only (without it, `#NAME?`, and so under `platform="windows"`): there `ENCODEURL`
-  is computed (capture `windows/encodeurl`; a result of 32,767 characters or more is `#VALUE!`, whatever the
-  argument's length), and so is `FILTERXML` (capture `windows/filterxml_family`, every row; an XPath construct its
-  evaluator does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported).
-  `EUROCONVERT` is `#NAME?` on Windows too in either form (captures `windows/function_names`, `windows/bonds_more`):
-  Excel for Windows computes it only with its Euro Currency Tools add-in loaded, and a file then holds the call as one
-  to the add-in's workbook (`[1]!EUROCONVERT(...)`, through an external link), which the package computes as the
-  add-in does (capture `windows/euroconvert_typed`, every row), on either platform. The link's target is not read: a
-  call `[n]!EUROCONVERT` is taken as the add-in's whatever workbook it names. Any other name the package does not compute (an add-in's
-  function, a name no Excel knows) keeps its cached value and is reported, since what Excel shows depends on add-ins
-  the file does not record.
-- Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,
-  `KURT`, `SKEW`, `SKEW.P`, `TRIMMEAN`, `FISHER`, `FISHERINV`, the regression family, `PHI`, `GAUSS`, `CONFIDENCE`) within
-  4 units in the last place; `GEOMEAN` near 1E150 and `KURT` and `FORECAST` on a few rows are further, and listed.
-- Declared tolerances, `finance_family`: `CUMIPMT`, `CUMPRINC`, `DB`, `DDB`, `MIRR` within 8 units in the last place,
-  `EFFECT`, `NOMINAL`, `ISPMT`, `PDURATION`, `RRI`, the discounted securities and Treasury bills within 4. 84 rows of `CUMIPMT`
-  and `CUMPRINC` are further, at tiny rates and in tiny principals, where Excel's result carries noise that neither a sum
-  of periods nor a difference of balances reproduces (with one more in `empty_args`, 85 rows in all); one row of `TBILLEQ` too.
-- Declared tolerances, `distributions_family`: the discrete distributions (`BINOM.DIST`, `BINOMDIST`,
-  `BINOM.DIST.RANGE`, `NEGBINOM.DIST`, `NEGBINOMDIST`, `POISSON.DIST`, `POISSON`, `HYPGEOM.DIST`, `HYPGEOMDIST`)
-  within 8 units in the last place; `GAMMA`, `GAMMALN`, `ERF`, `ERFC` and their `.PRECISE` forms, `EXPON.DIST`,
-  `WEIBULL.DIST`, `LOGNORM.DIST` and `LOGNORM.INV` within 4 (`EXPON.DIST` matches bit for bit on the reference
-  platform, but about ten of its rows lie within 0.15 units of a rounding midpoint, where another platform's `exp` can
-  round the other way). 121 rows of the discrete ones are further, most at 1,000 trials and more, where Excel's terms
-  are none of the exact count of ways times the powers, `lgamma` or Catherine Loader's saddle-point algorithm (the
-  largest group of known deviations), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
-  groups rest on the platform's math library. `BINOM.INV` and `CRITBINOM` where alpha equals the
-  probability of no success give 1 in Excel with 1, 2 or 4 trials and 0 with 3, where the documented rule gives 0; at
-  a tie past 0 they follow the rule (capture `ties_tiny`, 15 rows, and one of `distributions_family`). No computation of
-  the cumulative probability tried, as a sum of exact terms, of `lgamma` terms or of logarithms, with either
-  comparison, fits every tie.
-- Declared tolerances, `continuous_family` (5,059 rows): the beta, gamma, chi-squared, F and t distributions, their
-  inverses and tests declare a relative tolerance ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md)
-  §8.1), each its largest difference from Excel on the capture (in parentheses, on the reference platform,
-  `REFERENCE_PLATFORM` in `tests/test_captures.py`) rounded up to a power of ten. 1E-12: `CHISQ.DIST` (3.1E-13), `F.DIST` (7.5E-13), `F.DIST.RT` (6.9E-13),
-  `F.INV` (9.4E-13), `T.DIST` (1.4E-13), `T.INV` (7.8E-13), `Z.TEST` (1.6E-13), `ZTEST` (1.6E-13). 1E-13: `BETA.DIST`
-  (4.7E-14), `BETA.INV` (2.8E-14), `CHISQ.DIST.RT` (6.2E-14), `CHISQ.INV` (3.3E-14), `CHISQ.INV.RT` (1.1E-14),
-  `F.INV.RT` (2.8E-14), `GAMMA.DIST` (9.6E-14), `GAMMA.INV` (1.4E-14), `T.DIST.2T` (1.2E-14), `T.DIST.RT` (1.2E-14),
-  `T.INV.2T` (3.7E-14), `TINV` (1.2E-14). 1E-14: `BETADIST` (1.5E-15), `BETAINV` (1.2E-15), `CHIDIST` (8.1E-15),
-  `CHIINV` (1.0E-15), `CONFIDENCE.T` (5.4E-15), `F.TEST` (2.5E-15), `FDIST` (1.7E-15), `FINV` (4.0E-15), `FTEST`
-  (2.5E-15), `GAMMADIST` (1.3E-15), `T.TEST` (2.7E-15), `TDIST` (6.0E-15), `TTEST` (2.7E-15). 1E-15: `CHISQ.TEST`
-  (6.1E-16), `CHITEST` (6.1E-16), `GAMMAINV` (9.2E-16).
-  110 rows are listed. In 97 of them Excel's result is the further from the true value (each group checked against
-  40-digit arithmetic, a closed form or a limit): an inverse at a probability of 1E-300, where Excel's search stops
-  short or gives `#NUM!` (19 rows); `T.INV`, `T.INV.2T`, `CHISQ.INV`, `CHISQ.INV.RT` and `CONFIDENCE.T` at 1E10 degrees
-  of freedom, about 2E-7 from the root or `#NUM!` (22 rows); `T.INV`, `T.INV.2T` and `CONFIDENCE.T` at 1E6 degrees of
-  freedom, 1E-12 to 3E-9 from it (19 rows); `T.INV.2T` near 1 at one degree of freedom, 6E-12 to 3E-5 from
-  tan(π(1 − p)/2) (4 rows); the t distribution at 1E-10, exactly 0.5 in Excel, 1 for two tails, where it is 0.5 and
-  the density times 1E-10 (21 rows); at an extreme shape or value, `#NUM!` where the result exists, 0, a quantile that
-  underflows to 0 or a tail of 2.5E-154 (8 rows), or a search that stops short, 0.999999 or 0.5 for 1 (4 rows).
-  `CHISQ.INV.RT` and `CHIINV` at one degree of freedom invert the left tail at 1 − p, as Excel does, so that a p of
-  at most 2^-54 (about 5.55E-17) is `#NUM!`; Excel's p is a unit of 1.1E-16 from 1 − (1 − p) on some rows, which
-  shows where p is small (12 rows). One row is ours: `BETA.DIST` with both shapes 1E300 is `#NUM!` here, where the
-  continued fraction does not converge within its terms, and 0.5 in Excel (1 row).
-  Seven formulas at a shape of 1.7E308 (`BETA.DIST` and `GAMMA.DIST` cumulative, `BETA.INV`) keep Excel calculating
-  past 90 seconds, alone in a workbook, where the other 55 timed, densities at 1.7E308 among them, take at most 5
-  seconds with the open (`tests/captures/slow_cases.tsv`);
-  they are not captured, and here they give their limits, 0 or 1, or `#NUM!`. Every function here does bounded work on
-  any input: each series and continued fraction stops at 20,000 terms, `#NUM!` past them, and each inverse is a
-  bisection over the doubles' bit patterns, at most 64 evaluations.
-- The platform's math library: three rows match Excel on the reference platform (`REFERENCE_PLATFORM` in `tests/test_captures.py`) (bit for bit, or within the
-  function's declared tolerance) and differ on another, where a last-bit difference in `erfc`, `exp`, `log1p` or `expm1` survives a cancellation: `GAUSS(1E-5)`, which
-  subtracts 0.5 from the normal distribution (as Excel's own result shows), and two rows of `IPMT` with payments due in
-  advance (`empty_args`). They are listed on every platform, so the published counts do not depend on it.
-- The platform's math library, in text: 67 rows of `complex_family` match Excel here and may differ elsewhere. A complex
-  result is text, each part rounded to 15 significant digits, so a declared tolerance in units in the last place cannot
-  apply; where a part computed through `sin`, `cos`, `exp`, `log`, `sinh`, `cosh` or `atan2` lies within one unit in the
-  last place of a midpoint between two 15-digit decimals (63 rows), or an imaginary part is exactly 1, written `i`
-  where the double below it is written `1i` (9 rows, 5 of them among the 63), another platform's last bit can round
-  the text the other way: on Linux, `IMSEC("-2.5-1.5j")` gives `-0.364130793588459+...` where Excel gives
-  `-0.36413079358846+...`. `tests/test_complex_boundary.py` derives the rows. They are listed on every platform.
-- Excel for Windows' math library: under `platform="windows"` every suite of `capture/suites.py` is compared with
-  Excel for Windows' capture (`windows/<suite>`) as with the Mac's. Its last digits differ from Excel for Mac's in 113
-  rows (`ATAN`, `ATAN2`, `TAN`, `COT`, `ACOT`, `LOG`, `LOG10`, the t distribution, `GAMMA.DIST`, `CONFIDENCE.T`,
-  `BESSELJ`, `BESSELY`, and `BETA.INV` and `F.INV` near 1E-150), all within the functions' declared tolerances or
-  among the rows the Mac lists already, but one: `IMCOSH("3+4i")`, whose imaginary part Excel for Windows writes
-  `-7.58155274274654` and Excel for Mac `-7.58155274274655`, which the package gives on both platforms. It is listed
-  for Windows.
-- `VDB` from a fractional start, or late in a schedule, differs in its last bits on 75 of the 317 rows of `finance` that
-  sweep fractional periods (5 to 1,131 units in the last place, Excel's rule otherwise reproduced): the book value carried
-  period by period rounds differently from Excel's, and a straight-line amount computed once or a closed-form book value
-  fit no more rows. Listed in `tests/test_captures.py`.
-- An empty argument: `VDB` with an empty `factor` is `#DIV/0!` in Excel and 0 here (two rows of `empty_args`). Two others there carry the known noise of `MULTINOMIAL` and `CUMIPMT`.
-- How text orders under `platform="mac"` is captured for printable ASCII, 28 Latin-1 letters and
-  signs, and `œ`, `Œ` (every pair of 125 characters, capture `collate_chars`), 40 words
-  (`collate_words`) and the pairs of `modern`, on Excel 16.115 for Mac: one consistent order,
-  followed exactly. Other characters (another script, a symbol outside this set) sort after the
-  letters by code point and controls first, our choice, so they may not sort as Excel sorts them. Sorting, ordered criteria
-  and approximate lookups follow the same order; a criterion's equality (`COUNTIF(r,"ß")` counts
-  `ss`) and `XMATCH`'s binary search follow `=`, while an exact `MATCH`, `VLOOKUP` or `XLOOKUP`
-  scan ignores case only (`MATCH("ß",r,0)` passes over `ss`; capture `collate_functions`). Under
-  `platform="windows"`, the default, text orders as Excel for Windows orders it, with the same uses of `<` and
-  `=` (captures `windows/collate_chars`, `collate_words`, `collate_functions`, `modern`, Excel
-  16.0.20527.20196, locale and sort locale en-US): case is ignored; `'` and `-` count only between
-  texts otherwise equal; other marks follow code order, then `+ < = >`, `« » § µ ¶`, digits and
-  letters; `æ`, `œ`, `þ` equal two letters (`"ae"="æ"` is TRUE, and `UNIQUE` takes them as one);
-  `ª`, `º`, `ð`, `ø` sort right after their base letter and are not equal to it. Characters outside
-  the captured set follow the same rule as on the Mac.
-- A row off Excel's grid in a file (`r="99999999999"`): Excel opens the file and drops the cell
-  (capture `value_forms`), though it refuses rows 0 and 1048577; the reader refuses every row
-  off the grid with a `PackageError`.
-- `VDB` (`finance`) within 4 units in the last place but five rows: the last period of a
-  long schedule (7 to 48 units), and two edge cases Excel answers oddly (`#DIV/0!` for start
-  = end = life at a rate of 1 per period; cost - salvage when salvage exceeds cost).
-- Database functions (`misc`, `database_family`): a computed criterion (a formula under a name the database lacks) is
-  evaluated for each record in the criteria cell's place, a reference with a relative row moved to the record's row
-  (`ROW()` is the criteria cell's); a reference whose rows are absolute, or to another sheet, is read where it is. On
-  the database's sheet a moved reference reaches only the records: a range keeps its cells among them
-  (`COUNTA(A$1:A2)` is 1 for the first record), and a reference with none makes the record fail, beside the database,
-  in its header row or below it. A record matches where the result is TRUE, a number other than 0 or the text "TRUE"
-  in any case; an error does not match, and is not the call's result. A criterion calling a defined name, in a
-  criteria range on a sheet other than the database's, with a relative reference, or testing which error a reference
-  outside the records gives, is not computed, and the cell is reported and keeps the file's value (no captured row
-  does any). `DVAR`, `DVARP`, `DSTDEV` and `DSTDEVP` declare 4 units in the last place for Excel's sum of squares; two
-  rows are 6 and 10 units away. Blank records are counted up to the sheet's last row holding a value, where Excel's
-  used range also counts formatted rows.
-- `GETPIVOTDATA` (xlio's capture `pivot_read`, both platforms): read from the pivot table's cells, which a file holds as
-  Excel last refreshed them, never computed from the records; an edit of the table's source changes nothing until the
-  pivot is refreshed, as in Excel. A page field showing one item or named in the call, data fields down the rows or
-  beside other column fields, a source field two data fields summarize, hidden items, a field given below one not
-  given, and a blank cell are reported.
-- Random numbers: two rows of `misc` draw them (`RANDBETWEEN(1.5,2.5)`, and two draws compared), and four of
-  `empty_args` (`RANDARRAY` with bounds that leave a range), so no result can be expected to repeat Excel's; those six
-  rows are listed whatever the draw. So are the drawn cells of `RANDARRAY`'s six dynamic-array cases (capture
-  `dyn_randarray`), which plain formulas check instead: they count the elements within the bounds, and the whole ones
-  with the integer flag.
-- Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), statistics: the variances and standard
-  deviations (five formulas tried), `CORREL`, `LINEST` and the normal distribution within 4
-  units in the last place on every captured row of `statistics` but 16: five `LINEST`
-  statistics within 5E-14 relative (26 to 41 units), the tolerance its fit over several
-  columns declares; `LINEST` near cancellation (an intercept of -0.02 from means of 7.05 and
-  3.5, 512 units away; R squared of values near 1E9, 25,087 units away), listed; and the normal
-  distribution's lower tail (z of -2.3 and below), 5 to 80 units away, where Excel is closer to
-  the true value than `math.erfc` and does not use Cody's algorithm either.
-- Declared tolerances, regression over several x columns (captures `linest_multi`, `linest_ill`
-  and `linest_shift`): `LINEST`, `LOGEST`, `TREND` and `GROWTH` within 5E-14 relative. The QR
-  steps are Excel's in their order (pivots, layout, centering), not in their last bits: the
-  coefficients within 65 units in the last place, the statistics within 203, and up to 312 beside
-  a zero or constant column or with as many rows as unknowns; the ill-conditioned fit within 226.
-  Listed: a column exactly the sum of two others, with the constant, where the remaining norms
-  tie and rounding in Excel's steps drops another column than the package's (6 rows; r2, F and
-  the sums of squares agree), and `TREND` of that fit at new x values (2 rows); F and `ssresid`
-  of a five-column fit, 5.5E-14 from Excel's (2 rows); `LOGEST` of a nearly exact fit, whose
-  residuals are rounding noise (7 rows; no centering variant and not the column of ones first
-  brings them closer); and one coefficient of an ill-conditioned fit (capture
-  `linest_ill`: 14 columns, a date serial beside the constant), 9.9E-14 from Excel's, the same
-  with the date moved to 1E6 or 1E8 and with the columns permuted (4 rows), where Excel's
-  coefficients are within 6.2E-14 of the exact least-squares solution and the package's within
-  3.7E-14 (solved in rational arithmetic by `tools/exact_regression.py`).
-- `LINEST` and `LOGEST` with an all-zero x column, or with a column holding one value beside the
-  constant: the column's coefficient and standard error are 0, as for a collinear column, but
-  the residual degrees of freedom do not grow, and `ssresid` is too small and `ssreg` too large by
-  the same amount, as Excel gives them (capture `linest_multi`: `ssresid` 2.28 where the residual
-  of the fit is 7.51, with the zero column and the constant). The package gives Excel's values.
-- Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), bonds: `PRICE` within 8 units in the last
-  place (7 at quarterly coupons; two summation orders tried), `DURATION` and `MDURATION`
-  within 4, on every captured row of `bonds` but those listed below; `ODDFPRICE` within 5 (no
-  tried order of its discounted coupons fits every row) and `ODDFYIELD`, Excel's iteration on
-  it, within 1E-9 relative, on every row of `bonds_more`.
-- `AGGREGATE` (capture `aggregate_family`): its sample variance and deviation (functions 7 and
-  10) are `(sum of squares - square of sum / n) / (n - 1)`, whose last bits differ from
-  `VAR.S`'s and `STDEV.S`'s (6.333333333333336 for 3, 5 and 8, where `VAR.S` gives
-  6.333333333333333); the package computes them that way. COUNT and COUNTA count past errors
-  the option keeps, COUNTA counting them.
-- Odd periods and accrued interest as Excel computes them (capture `bonds_more`; every row of
-  `ACCRINT`, `ODDLPRICE` and `ODDLYIELD` matches bit for bit). `ODDFPRICE` discounts a long
-  first period's coupons over one quasi-coupon period more than lies between settlement and
-  the first coupon when the first coupon is the last day of its month; a first period exactly
-  as long as settlement's coupon period, and a first coupon off maturity's coupon dates, are
-  `#NUM!`. `ACCRINT` with `calc_method` FALSE accrues from the quasi-coupon date before the
-  first interest date, even when settlement precedes it (a negative interest), and still adds
-  the part of the period issue falls in. `ODDLPRICE` and `ODDLYIELD` step their quasi-coupon
-  periods from the last interest date without the end-of-month rule, and count basis 0 as the
-  securities industry's 30/360 (the end of February is 30 at both ends).
-- `YIELD` (`bonds`): with one coupon period left Excel's closed form takes A as `COUPDAYBS`,
-  E as the actual period in bases 1 to 3 (360/frequency in 0 and 4) and the days to
-  redemption in the basis's own count; every such row matches. With more periods its
-  iteration on `PRICE` is within the relative tolerance (1E-9); one zero-coupon row is 1.3E-9
-  away. A bond maturing on February 29 gets a 366-day basis-1 `COUPDAYS` from
-  Excel (four rows), and `PRICE` at a 1000% yield is 64 units away (one row).
-- Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1): `PMT`, `IPMT` and `PPMT` work with `exp`,
-  `log1p` and `expm1`, whose last bits differ between Excel and the platform's math library,
-  and `NPV`'s summation of discounted flows could not be reproduced in the last bits by any
-  tried order, power or compensated sum; each is within 4 units in the last place of Excel on
-  every captured row of `finance`, except six `IPMT` rows at a fractional
-  period or late in a long term, 13 to 109 units away, listed in `tests/test_captures.py`.
-- Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), `math_trig` and `math_integers`: trigonometry, hyperbolics,
-  logarithms and `SERIESSUM` within 4 units in the last place, for Excel's own math library; `FACT` and `FACTDOUBLE`
-  within 8 and `COMBIN`, `COMBINA` and `PERMUT` within 4, for the order Excel multiplies in, which a few tried orders
-  did not reproduce. `MULTINOMIAL` is exact, where Excel's result carries noise from its logarithm of the gamma
-  function (279.99999999999966 for 280); 12 rows of `math_integers` listed in `tests/test_captures.py`, with one of
-  `statistics_family` and one of `empty_args`, 14 in all.
-- `IRR`, `RATE`, `YIELD`
-  ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1, §8.2):
-  a relative tolerance of 1E-9, declared per function, since Excel's Newton iterates rest on its
-  own NPV, whose last bits are not reproduced, and Excel guarantees its result only to its
-  documented stopping tolerance. Of the 402 rows of `iterative`, 371 match, exactly or within a
-  tolerance, and 31 are listed, all among its 352 rows of `IRR`, `XIRR` and `RATE` (the other 50
-  are `NPV` and `MIRR`), none of them `RATE`'s: from some guesses Excel's `IRR` reaches another
-  root, a rate where the package gives `#NUM!`, or the reverse; three `IRR` results at a rate of 0
-  differ by less than 1E-14, where a relative tolerance cannot apply; and one is `XIRR`'s (below). Capture
-  `iteration_steps` settles `IRR`'s limit of 29 steps (`IRR` of -1 and X is X - 1 up to 9E6 and
-  `#NUM!` from 1E7, where this method needs 29 and 30 steps); its 22 `RATE` rows match, `RATE`
-  being Newton's method on the equation's future-value form with its own limits (its docstring).
-  Capture `rate_method` (88 rows) settles `RATE`'s limit of 140 steps and the stop at a rate of
-  -100%; its bound on how much one step may multiply the equation's value (45,000) is a declared
-  fit: it gives every outcome of `RATE(4,0,-1000,1100)`, which Excel solves up to a growth of
-  36,869 and refuses from 57,488, but `RATE(12,0,-1000,2000)` from -0.19 is `#NUM!` in Excel at a
-  growth of 22,620, which no single bound explains, and is listed. Excel's actual safeguard is not
-  known. Two more rows are listed for their last digits, about 1.07E-9 relative from Excel's, just
-  past the tolerance; `RATE`'s other rows agree within it. Iteration methods compared with the
-  capture for `IRR`, each in at most five variants of its parameters: Newton on the rate, on 1 +
-  rate and on 1 / (1 + rate), analytic and numerical derivatives, stops on the step or on the NPV,
-  20 to 100 iterations, damping. Excel's iteration is on the Roadmap (ARCHITECTURE.md §13). Each
-  row is listed in `tests/test_captures.py`.
-- `XIRR` (captures `iterative`, `iteration`, `xirr_method`, `xirr_nan`, `xirr_sign_rules`, `empty_args`): no
-  tolerance. Excel brackets a root on points built from the guess and bisects it, and the package does the same: with
-  h the guess's size (1E-5 for a guess of 0), the points are -1 and -h (when -h > -1), 0, then h, 2h, 4h, ... to
-  h × 2^70, and a negative guess stops at 0, so a positive root is `#NUM!` from it, as a negative root is from a guess
-  of 1 or more. A zero counts as negative. At -1, where later flows of both signs make the sum -inf + inf, the point
-  takes the sign of the latest flows' sum, the limit there (capture `xirr_nan`: Excel finds these roots from every
-  guess); other points where the sum is not a number are skipped. Going up from -1, the first sign change that runs
-  toward the first flow's sign is bisected; one that runs the other way is passed over when it ends at or below 0,
-  and is `#NUM!` above 0, as no change is (capture `xirr_sign_rules`: of its 22 rows, written to separate these rules
-  before Excel computed them, 21 match bit for bit). Bisection returns the midpoint once the bracket is narrower than
-  1E-8 × (1 + |a| + |b|), so a result stops up to about 1E-8 short of the root. Dates are truncated to whole days. A
-  guess of -1 or below is `#NUM!`; an empty guess argument is the default 0.1 and a blank cell 0.
-  - The top of the scan is a declared choice: capture `xirr_method` finds roots up to 1.7E15 from the guess 0, 1.1E20
-    from 0.1, 4.5E23 from 1000 and 7.6E30 from 1E10, and `#NUM!` from 2.7E16, 1.8E21, 7.3E24 and 1.2E32. A last
-    point of h × 2^70 or h × 2^71 gives every one of its 182 rows, and no fixed top rate gives all four guesses;
-    h × 2^70 is the one taken.
-  - Listed, 40 rows. Flows with roots 0 and 0.5: Excel bisects 0.5 where the change met at the scan point 0 gives
-    `#NUM!` or another bracket (14 rows of `iteration`, 4 of `xirr_method`). For some negative roots the bracket Excel
-    bisects is not known (17 rows): one of `iterative` (a root near -0.9993 from the guess 0.1), four of `xirr_method`
-    (the root -0.9 from negative guesses; from -0.5 it matches), 11 of `xirr_nan` (from the guess 0.5, the root -0.9,
-    and a root on the scan point -0.5, where a sign read rests on powers at a rounding midpoint and may differ by
-    platform), each a rate within about 1E-8 of Excel's, and one of `xirr_sign_rules` (two negative roots between the
-    scan points -1 and -0.1, where Excel gives -0.3 and the package `#NUM!`). For flows with roots 0.13 and 23, Excel
-    returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), not a root, where the package gives
-    `#NUM!` (two rows of `xirr_method`). Three rows match here but are listed for other platforms (one of `iteration`,
-    two of `xirr_method`): a sign the bisection reads rests on a power within 0.05 units in the last place of a
-    rounding midpoint, which another platform's `pow` may round the other way.
+### A sheet's copy keeps its formulas' form
+
+A sheet's copy (`structure.Edit.copy_sheet`) keeps the sheet's formulas in the form the sheet
+writes them, where Excel's copy may write a run of formulas alike in R1C1 form, written one by
+one on the sheet, as one shared formula. Excel's own save writes such runs shared (capture
+`structure_paste`: the unedited save shares B21:B26, C30:H30 and J21:K23 and keeps the pairs,
+the run of three absolute references and the lone formula as written). The formulas read the same.
+
+### Typed formulas are not corrected
+
+`Workbook.set_formula` and `xlrecalc.file_formula` make no correction to a typed formula: one
+Excel's formula bar would complete or offer to correct raises `FormulaError`. Excel adds the
+closing parenthesis without asking to some formulas left open (`=SUM(A1:A3` is stored as
+`=SUM(A1:A3)`): those that begin with a function call, after minus signs if any, whose opening
+parenthesis is the only one outside strings, with something after it, and that are well
+formed once closed. Every other slip typed was answered with a box (capture
+`typed_completion`, Excel for Windows; `tests/test_file_formula.py` checks the rule against
+every row). The package refuses both, so a formula never changes without the caller seeing it.
+
+### GROUPBY and PIVOTBY
+
+`GROUPBY` and `PIVOTBY` (captures `dyn_groupby`, `dyn_pivotby`, Excel for Mac and for Windows alike): `GROUPBY`
+with `STDEV.P` gives one group a result one unit in the last place from Excel's (20.548046676563256 for
+20.548046676563253; 1 listed cell on each platform), though `STDEV.P` of the same values matches elsewhere and
+Excel's total row matches the package's. What no capture shows is reported, not computed: an empty fields or values
+argument (`empty_args` shows only the first cell, 5 listed rows), field relationship 1 with subtotals, a sort by a
+value column with several fields, generated headers for several fields or values (and any in `PIVOTBY`), a filter
+with a header row, a `LAMBDA` among several functions, and several functions over several value columns.
+
+### ERROR.TYPE of an uncalled LAMBDA
+
+`ERROR.TYPE` of a `LAMBDA` left uncalled is `#N/A` in Excel, as for a value that is not an error; the package gives
+`#VALUE!` (capture `error_text`, 2 listed rows).
+
+### Arrays past the array limit
+
+An array past `ReadLimits.max_array_cells` (ten full columns by default) is not made: the formula keeps the value
+the file holds and is reported. Over a whole sheet this stops `CORREL`, `LINEST`, `XIRR` and `XNPV`; given `CORREL`
+over the whole sheet Excel too keeps the value the file holds, though it computes `CORREL` over ten columns
+(captures `array_size`, `array_functions`). `LINEST`, `XIRR` and `XNPV` were not captured at that size. `SUMPRODUCT`
+over whole columns reads each column down to its last value (a padded array, ARCHITECTURE.md §7.7) and computes over
+the whole sheet, as Excel does; a whole column times a whole row, every pair, still passes the limit. The database
+functions walk their non-blank cells, and are computed at any size.
+
+### Recursion through LAMBDA
+
+Recursion through `LAMBDA` (captures `lambda_depth`, 99 formulas, and `lambda_more`): Excel stops it
+with `#NUM!` at a budget of 65,536, each call in progress costing 8 plus 4 a parameter (optional
+ones too, given or not) and 4 a `LET` name its body binds, which the package follows exactly
+for plain bodies. Excel counts what a body evaluates at its deepest call too: a body that calls
+`SUM` with four or eight arguments stops one or two calls earlier (3 rows). It also runs a call
+in tail position, with nothing after it in the body, past the budget, to between 8,000 and
+10,000 calls (2 rows). The package charges both as any other call. A `LET` name is charged
+whether or not the branch holding it runs, as in Excel (capture `lambda_more`).
+
+### Arrays of references
+
+A function given an array of references (`N(OFFSET(Z1,{0;1;2;3},0))`, `SUBTOTAL(9,OFFSET(...))`,
+`COUNTIF(INDIRECT({"Z1";"Z2"}),">0")`) is read as capture `array_refs` shows Excel reading it
+(both platforms, every cell matched): `N`, `ROW`, `SUBTOTAL` and `COUNTIF` apply to each
+reference, `SUMPRODUCT` reads their values, and `SUM` applies to each reference in a legacy
+formula (an array formula or not) and reads their values in a dynamic-array formula
+(`SUM(OFFSET(Z1,{0;1;2;3},0))` is `{1;2;2;3}` in an array formula, 8 in a dynamic one). In a
+legacy formula that is not an array formula, `INDEX` given an array of row numbers gives the
+first one's reference (`SUMPRODUCT(INDEX(Z1:Z4,ROW(Z1:Z2)))` is 1 there, 3 in an array formula).
+Another function given one, or an operator, is not computed: the formula keeps the value the file
+holds and is reported (`an array of references read by MAX`).
+
+### Volatile only through a defined name
+
+A cell volatile only through a defined name, whose formula lacks Excel's `ca="1"` mark (Excel writes it on every such
+cell; another program may not), in a file whose cached values are trusted. Excel keeps its cached value on opening and
+does not count it volatile until the formula is entered again, so a save keeps it too (capture `volatile_names`,
+`offset_name_no_ca`). Until Excel computes the cell, an edit recomputes it neither as volatile nor through the name's
+references, whatever the volatile function in the name and also where the name names the edited cell (in `OFFSET` or
+outside it); an edit of a cell its own text names, or a plain name in it, does, and from then on every edit does, one
+touching no cell it reads too. Until then an edit reaches none of its dependents through it, and a dependent
+recomputed for another reason reads its cached value. A full calculation, or an opening that computes it
+(`fullCalcOnLoad`), computes it too (capture `volatile_edit`). xlrecalc does the same, and differs in one way: a save
+computes it (`Workbook.save`, and the module's `xlrecalc.recalculate`). A marked cell, and one calling a volatile
+function in its own text, are computed after an edit (`volatile_edit`). Excel's own files mark every volatile cell, so
+these cases arise in files another tool wrote. A cell marked `ca="1"` without being volatile is recomputed on opening
+as in Excel, and its dependents follow when its value changes, where Excel keeps an unmarked dependent's cached value
+(`plain_add_ca`); in a file Excel saved the two agree.
+
+### A formula set through the API that reads a cycle
+
+A formula set through the API that reads a cycle in a workbook whose cached values are trusted, before
+any evaluation has reached the cycle, is computed from the cycle's cached value; Excel gives 0 (capture
+`circular_cached`). Once evaluation has met the cycle, the formula is 0, as in Excel.
+
+### Regular expressions: PCRE2 constructs
+
+Regular expressions (capture `regex_family`): a pattern using a PCRE2 construct Python's `re`
+has no faithful rewriting for (`\K`, a look-behind of varying length, branch reset `(?|`,
+recursion `(?R)`, a Unicode property `\p{...}`, `\X`, flags set inside the pattern) is not
+computed, and the cell is reported (14 rows).
+
+### Regular expressions past Excel's match limit
+
+Regular expressions past Excel's match limit (capture `regex_limit`): Excel gives `#VALUE!`
+past about 1,000,000 PCRE2 steps. A search whose worst case, estimated from the pattern's shape
+and the text's length, passes that limit is not run, and the cell is reported and keeps its
+value (50 rows). The estimate is not PCRE2's step count and errs toward reporting: Excel gives
+`#VALUE!` on 36 of those rows and answers 14, where PCRE2's own optimizations leave it fewer
+steps (`(x+x+)+y` is FALSE at every length, by its check for the required `y`).
+
+### Unions of ranges
+
+A union of ranges (`SUM((A1:A3,C1:C3))`) is read as captures `unions`, `union_args` and
+`union_spills` (both platforms), `modern` and `info_family` show Excel reading it, function by
+function and argument by argument; a function given a union that no capture shows is not
+computed, and the cell keeps the file's value and is reported (`a union of ranges in
+AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
+`"address"` is that cell's address, then each other area's (`$AA$1,$AA$4` for
+`($AA$1:$AA$2,$AA$4)`, `$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`).
+
+### FORMULATEXT's @
+
+`FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and
+`info_family`, every row matched on both platforms). Excel shows `@` before a reference to more than one cell or an
+array constant where one value is taken: the whole formula, an operator's operand, and an argument of a value
+parameter (`=@A1:A3`, `=LEN(@A1:A3)`, `=COUNTIF(A1:A3,@A1:A3)`, `=TRANSPOSE(@A1:A3)`); a parameter that takes a
+reference takes a range as it is (`=SUM(A1:A3)`), though an operator inside it takes values (`=SUM(@A1:A3*@B1:B3)`),
+and one that takes an array keeps arrays (`=SUMPRODUCT(A1:A3*2)`). It shows `@` before a call that may give more
+than one cell: a function that makes arrays, `INDIRECT`, a spill reference, and calls whose arguments decide their
+shape (`=@INDEX(A1:A3,0)` but `=INDEX(A1:A3,1)`, `=@OFFSET(A1,0,0,2)` but `=OFFSET(A1,0,0,1)`,
+`=@XLOOKUP(1,A1:A3,B1:C3)` but `=XLOOKUP(1,A1:A3,B1:B3)`, `=@LET(x,A1:A3,x)` but `=LET(x,A1:A3,SUM(x))`), and always
+before `CELL`, `TRIMRANGE` and `REGEXEXTRACT`. A defined name shows it as what it names would (`=@Many`, `=One`,
+`=SUM(Many)`); a table's column taken as a value is shown as one row's cell (`=T[@A]+1`, in the table's rows or
+not), and the table's other parts by their shape (`=@T[#Headers]`, `=@T`, `=T[[#Headers],[A]]`). `IF` and `IFNA`
+take their branches as they are and show `@` before the call when a branch is a range (`=@IF(B1>0,A1:A3,0)`), where
+`IFERROR` shows it before the branch; a parenthesized range shows it inside the parentheses (`=(@A1:A3)+1`); a union
+never shows it (`=(A1,B1)`); a `LAMBDA` called in place shows it before the call and before each use of a parameter
+taken as a value (`=@LAMBDA(x,@x+1)(A1)`). Each parameter's class is the registry's argument kind. A formula the
+captures do not decide (a shape its arguments leave open, a name scoped to a sheet, a `LET` name taken as a value, a
+branch of `IFS` or `SWITCH`, a table's column of one data row) is not computed, and the cell is reported. Every
+dynamic-array formula is given as the formula bar shows it.
+
+### WEEKNUM with an undocumented type
+
+`WEEKNUM` with a type the documentation lacks gives `#NUM!` here. Excel's result for such a type can change between runs, and even between two cells holding the same formula in one calculation, `#NUM!` or a week number, so no result can be expected to repeat it; every such row of capture `dates_family` is listed, whatever it gives. `DATEDIF` from December 31, 1900 to March
+1, 2000 in `YD` is 60 here and 61 in Excel, where every neighbor fits the rule (one row).
+
+### The B functions
+
+`FINDB`, `SEARCHB`, `LEFTB`, `RIGHTB`, `MIDB`, `LENB` and `REPLACEB` behave as this English Excel for Mac computes
+them, counting no text double (capture `text_family`). With a double-byte language as the default, Excel documents
+them counting such text as two; that belongs to localization, which the package does not do (ARCHITECTURE.md §1.2).
+
+### Characters outside the first plane
+
+A character outside the first plane (an emoji, written as two UTF-16 units) counts as one in `LEN`, `MID`, `REPLACE`,
+`FIND`, `SEARCH`, `LEFT` and `RIGHT`, and as two in `LENB`, `MIDB` and `REPLACEB`, which can cut it in two; a
+wildcard's `?` matches one unit, so it takes `??` in `SEARCH` and in criteria (`COUNTIF`, `MATCH`), and a match
+starts only where a character starts; the limit of a text, 32,767, counts units (capture `text_family`, Excel 16.115;
+16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too).
+
+### ENCODEURL, FILTERXML and EUROCONVERT on the Mac
+
+`ENCODEURL`, `FILTERXML` and `EUROCONVERT` give `#NAME?` in Excel 16 for Mac in every file form and with any
+arguments (captures `mac_gaps`, `function_names`, `encodeurl`), and so they do under `platform="mac"`: a cell using
+one computes to `#NAME?` where Excel for Mac computes it. Excel for Windows, the default, knows `ENCODEURL` and
+`FILTERXML` written with `_xlfn.` only (without it, `#NAME?`, and so under `platform="windows"`): there `ENCODEURL`
+is computed (capture `windows/encodeurl`; a result of 32,767 characters or more is `#VALUE!`, whatever the
+argument's length), and so is `FILTERXML` (capture `windows/filterxml_family`, every row; an XPath construct its
+evaluator does not cover, such as a variable, the `namespace` axis or `processing-instruction()`, is reported).
+`EUROCONVERT` is `#NAME?` on Windows too in either form (captures `windows/function_names`, `windows/bonds_more`):
+Excel for Windows computes it only with its Euro Currency Tools add-in loaded, and a file then holds the call as one
+to the add-in's workbook (`[1]!EUROCONVERT(...)`, through an external link), which the package computes as the
+add-in does (capture `windows/euroconvert_typed`, every row), on either platform. The link's target is not read: a
+call `[n]!EUROCONVERT` is taken as the add-in's whatever workbook it names. Any other name the package does not compute (an add-in's
+function, a name no Excel knows) keeps its cached value and is reported, since what Excel shows depends on add-ins
+the file does not record.
+
+### Declared tolerances: statistics_family
+
+Declared tolerances, `statistics_family`: the sums of powers and regressions (`AVEDEV`, `DEVSQ`, `GEOMEAN`, `HARMEAN`,
+`KURT`, `SKEW`, `SKEW.P`, `TRIMMEAN`, `FISHER`, `FISHERINV`, the regression family, `PHI`, `GAUSS`, `CONFIDENCE`) within
+4 units in the last place; `GEOMEAN` near 1E150 and `KURT` and `FORECAST` on a few rows are further, and listed.
+
+### Declared tolerances: finance_family
+
+Declared tolerances, `finance_family`: `CUMIPMT`, `CUMPRINC`, `DB`, `DDB`, `MIRR` within 8 units in the last place,
+`EFFECT`, `NOMINAL`, `ISPMT`, `PDURATION`, `RRI`, the discounted securities and Treasury bills within 4. 84 rows of `CUMIPMT`
+and `CUMPRINC` are further, at tiny rates and in tiny principals, where Excel's result carries noise that neither a sum
+of periods nor a difference of balances reproduces (with one more in `empty_args`, 85 rows in all); one row of `TBILLEQ` too.
+
+### Declared tolerances: distributions_family
+
+Declared tolerances, `distributions_family`: the discrete distributions (`BINOM.DIST`, `BINOMDIST`,
+`BINOM.DIST.RANGE`, `NEGBINOM.DIST`, `NEGBINOMDIST`, `POISSON.DIST`, `POISSON`, `HYPGEOM.DIST`, `HYPGEOMDIST`)
+within 8 units in the last place; `GAMMA`, `GAMMALN`, `ERF`, `ERFC` and their `.PRECISE` forms, `EXPON.DIST`,
+`WEIBULL.DIST`, `LOGNORM.DIST` and `LOGNORM.INV` within 4 (`EXPON.DIST` matches bit for bit on the reference
+platform, but about ten of its rows lie within 0.15 units of a rounding midpoint, where another platform's `exp` can
+round the other way). 121 rows of the discrete ones are further, most at 1,000 trials and more, where Excel's terms
+are none of the exact count of ways times the powers, `lgamma` or Catherine Loader's saddle-point algorithm (the
+largest group of known deviations), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
+groups rest on the platform's math library. `BINOM.INV` and `CRITBINOM` where alpha equals the
+probability of no success give 1 in Excel with 1, 2 or 4 trials and 0 with 3, where the documented rule gives 0; at
+a tie past 0 they follow the rule (capture `ties_tiny`, 15 rows, and one of `distributions_family`). No computation of
+the cumulative probability tried, as a sum of exact terms, of `lgamma` terms or of logarithms, with either
+comparison, fits every tie.
+
+### Declared tolerances: continuous_family
+
+Declared tolerances, `continuous_family` (5,059 rows): the beta, gamma, chi-squared, F and t distributions, their
+inverses and tests declare a relative tolerance ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md)
+§8.1), each its largest difference from Excel on the capture (in parentheses, on the reference platform,
+`REFERENCE_PLATFORM` in `tests/test_captures.py`) rounded up to a power of ten. 1E-12: `CHISQ.DIST` (3.1E-13), `F.DIST` (7.5E-13), `F.DIST.RT` (6.9E-13),
+`F.INV` (9.4E-13), `T.DIST` (1.4E-13), `T.INV` (7.8E-13), `Z.TEST` (1.6E-13), `ZTEST` (1.6E-13). 1E-13: `BETA.DIST`
+(4.7E-14), `BETA.INV` (2.8E-14), `CHISQ.DIST.RT` (6.2E-14), `CHISQ.INV` (3.3E-14), `CHISQ.INV.RT` (1.1E-14),
+`F.INV.RT` (2.8E-14), `GAMMA.DIST` (9.6E-14), `GAMMA.INV` (1.4E-14), `T.DIST.2T` (1.2E-14), `T.DIST.RT` (1.2E-14),
+`T.INV.2T` (3.7E-14), `TINV` (1.2E-14). 1E-14: `BETADIST` (1.5E-15), `BETAINV` (1.2E-15), `CHIDIST` (8.1E-15),
+`CHIINV` (1.0E-15), `CONFIDENCE.T` (5.4E-15), `F.TEST` (2.5E-15), `FDIST` (1.7E-15), `FINV` (4.0E-15), `FTEST`
+(2.5E-15), `GAMMADIST` (1.3E-15), `T.TEST` (2.7E-15), `TDIST` (6.0E-15), `TTEST` (2.7E-15). 1E-15: `CHISQ.TEST`
+(6.1E-16), `CHITEST` (6.1E-16), `GAMMAINV` (9.2E-16).
+110 rows are listed. In 97 of them Excel's result is the further from the true value (each group checked against
+40-digit arithmetic, a closed form or a limit): an inverse at a probability of 1E-300, where Excel's search stops
+short or gives `#NUM!` (19 rows); `T.INV`, `T.INV.2T`, `CHISQ.INV`, `CHISQ.INV.RT` and `CONFIDENCE.T` at 1E10 degrees
+of freedom, about 2E-7 from the root or `#NUM!` (22 rows); `T.INV`, `T.INV.2T` and `CONFIDENCE.T` at 1E6 degrees of
+freedom, 1E-12 to 3E-9 from it (19 rows); `T.INV.2T` near 1 at one degree of freedom, 6E-12 to 3E-5 from
+tan(π(1 − p)/2) (4 rows); the t distribution at 1E-10, exactly 0.5 in Excel, 1 for two tails, where it is 0.5 and
+the density times 1E-10 (21 rows); at an extreme shape or value, `#NUM!` where the result exists, 0, a quantile that
+underflows to 0 or a tail of 2.5E-154 (8 rows), or a search that stops short, 0.999999 or 0.5 for 1 (4 rows).
+`CHISQ.INV.RT` and `CHIINV` at one degree of freedom invert the left tail at 1 − p, as Excel does, so that a p of
+at most 2^-54 (about 5.55E-17) is `#NUM!`; Excel's p is a unit of 1.1E-16 from 1 − (1 − p) on some rows, which
+shows where p is small (12 rows). One row is ours: `BETA.DIST` with both shapes 1E300 is `#NUM!` here, where the
+continued fraction does not converge within its terms, and 0.5 in Excel (1 row).
+Seven formulas at a shape of 1.7E308 (`BETA.DIST` and `GAMMA.DIST` cumulative, `BETA.INV`) keep Excel calculating
+past 90 seconds, alone in a workbook, where the other 55 timed, densities at 1.7E308 among them, take at most 5
+seconds with the open (`tests/captures/slow_cases.tsv`);
+they are not captured, and here they give their limits, 0 or 1, or `#NUM!`. Every function here does bounded work on
+any input: each series and continued fraction stops at 20,000 terms, `#NUM!` past them, and each inverse is a
+bisection over the doubles' bit patterns, at most 64 evaluations.
+
+### The platform's math library
+
+The platform's math library: three rows match Excel on the reference platform (`REFERENCE_PLATFORM` in `tests/test_captures.py`) (bit for bit, or within the
+function's declared tolerance) and differ on another, where a last-bit difference in `erfc`, `exp`, `log1p` or `expm1` survives a cancellation: `GAUSS(1E-5)`, which
+subtracts 0.5 from the normal distribution (as Excel's own result shows), and two rows of `IPMT` with payments due in
+advance (`empty_args`). They are listed on every platform, so the published counts do not depend on it.
+
+### The platform's math library, in text
+
+The platform's math library, in text: 67 rows of `complex_family` match Excel here and may differ elsewhere. A complex
+result is text, each part rounded to 15 significant digits, so a declared tolerance in units in the last place cannot
+apply; where a part computed through `sin`, `cos`, `exp`, `log`, `sinh`, `cosh` or `atan2` lies within one unit in the
+last place of a midpoint between two 15-digit decimals (63 rows), or an imaginary part is exactly 1, written `i`
+where the double below it is written `1i` (9 rows, 5 of them among the 63), another platform's last bit can round
+the text the other way: on Linux, `IMSEC("-2.5-1.5j")` gives `-0.364130793588459+...` where Excel gives
+`-0.36413079358846+...`. `tests/test_complex_boundary.py` derives the rows. They are listed on every platform.
+
+### Excel for Windows' math library
+
+Excel for Windows' math library: under `platform="windows"` every suite of `capture/suites.py` is compared with
+Excel for Windows' capture (`windows/<suite>`) as with the Mac's. Its last digits differ from Excel for Mac's in 113
+rows (`ATAN`, `ATAN2`, `TAN`, `COT`, `ACOT`, `LOG`, `LOG10`, the t distribution, `GAMMA.DIST`, `CONFIDENCE.T`,
+`BESSELJ`, `BESSELY`, and `BETA.INV` and `F.INV` near 1E-150), all within the functions' declared tolerances or
+among the rows the Mac lists already, but one: `IMCOSH("3+4i")`, whose imaginary part Excel for Windows writes
+`-7.58155274274654` and Excel for Mac `-7.58155274274655`, which the package gives on both platforms. It is listed
+for Windows.
+
+### VDB from a fractional start
+
+`VDB` from a fractional start, or late in a schedule, differs in its last bits on 75 of the 317 rows of `finance` that
+sweep fractional periods (5 to 1,131 units in the last place, Excel's rule otherwise reproduced): the book value carried
+period by period rounds differently from Excel's, and a straight-line amount computed once or a closed-form book value
+fit no more rows. Listed in `tests/test_captures.py`.
+
+### VDB with an empty factor
+
+An empty argument: `VDB` with an empty `factor` is `#DIV/0!` in Excel and 0 here (two rows of `empty_args`). Two others there carry the known noise of `MULTINOMIAL` and `CUMIPMT`.
+
+### Text order on the Mac
+
+How text orders under `platform="mac"` is captured for printable ASCII, 28 Latin-1 letters and
+signs, and `œ`, `Œ` (every pair of 125 characters, capture `collate_chars`), 40 words
+(`collate_words`) and the pairs of `modern`, on Excel 16.115 for Mac: one consistent order,
+followed exactly. Other characters (another script, a symbol outside this set) sort after the
+letters by code point and controls first, our choice, so they may not sort as Excel sorts them. Sorting, ordered criteria
+and approximate lookups follow the same order; a criterion's equality (`COUNTIF(r,"ß")` counts
+`ss`) and `XMATCH`'s binary search follow `=`, while an exact `MATCH`, `VLOOKUP` or `XLOOKUP`
+scan ignores case only (`MATCH("ß",r,0)` passes over `ss`; capture `collate_functions`). Under
+`platform="windows"`, the default, text orders as Excel for Windows orders it, with the same uses of `<` and
+`=` (captures `windows/collate_chars`, `collate_words`, `collate_functions`, `modern`, Excel
+16.0.20527.20196, locale and sort locale en-US): case is ignored; `'` and `-` count only between
+texts otherwise equal; other marks follow code order, then `+ < = >`, `« » § µ ¶`, digits and
+letters; `æ`, `œ`, `þ` equal two letters (`"ae"="æ"` is TRUE, and `UNIQUE` takes them as one);
+`ª`, `º`, `ð`, `ø` sort right after their base letter and are not equal to it. Characters outside
+the captured set follow the same rule as on the Mac.
+
+### A row off the grid
+
+A row off Excel's grid in a file (`r="99999999999"`): Excel opens the file and drops the cell
+(capture `value_forms`), though it refuses rows 0 and 1048577; the reader refuses every row
+off the grid with a `PackageError`.
+
+### VDB's last period
+
+`VDB` (`finance`) within 4 units in the last place but five rows: the last period of a
+long schedule (7 to 48 units), and two edge cases Excel answers oddly (`#DIV/0!` for start
+= end = life at a rate of 1 per period; cost - salvage when salvage exceeds cost).
+
+### Database functions
+
+Database functions (`misc`, `database_family`): a computed criterion (a formula under a name the database lacks) is
+evaluated for each record in the criteria cell's place, a reference with a relative row moved to the record's row
+(`ROW()` is the criteria cell's); a reference whose rows are absolute, or to another sheet, is read where it is. On
+the database's sheet a moved reference reaches only the records: a range keeps its cells among them
+(`COUNTA(A$1:A2)` is 1 for the first record), and a reference with none makes the record fail, beside the database,
+in its header row or below it. A record matches where the result is TRUE, a number other than 0 or the text "TRUE"
+in any case; an error does not match, and is not the call's result. A criterion calling a defined name, in a
+criteria range on a sheet other than the database's, with a relative reference, or testing which error a reference
+outside the records gives, is not computed, and the cell is reported and keeps the file's value (no captured row
+does any). `DVAR`, `DVARP`, `DSTDEV` and `DSTDEVP` declare 4 units in the last place for Excel's sum of squares; two
+rows are 6 and 10 units away. Blank records are counted up to the sheet's last row holding a value, where Excel's
+used range also counts formatted rows.
+
+### GETPIVOTDATA
+
+`GETPIVOTDATA` (xlio's capture `pivot_read`, both platforms): read from the pivot table's cells, which a file holds as
+Excel last refreshed them, never computed from the records; an edit of the table's source changes nothing until the
+pivot is refreshed, as in Excel. A page field showing one item or named in the call, data fields down the rows or
+beside other column fields, a source field two data fields summarize, hidden items, a field given below one not
+given, and a blank cell are reported.
+
+### Random numbers
+
+Random numbers: two rows of `misc` draw them (`RANDBETWEEN(1.5,2.5)`, and two draws compared), and four of
+`empty_args` (`RANDARRAY` with bounds that leave a range), so no result can be expected to repeat Excel's; those six
+rows are listed whatever the draw. So are the drawn cells of `RANDARRAY`'s six dynamic-array cases (capture
+`dyn_randarray`), which plain formulas check instead: they count the elements within the bounds, and the whole ones
+with the integer flag.
+
+### Declared tolerances: statistics
+
+Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), statistics: the variances and standard
+deviations (five formulas tried), `CORREL`, `LINEST` and the normal distribution within 4
+units in the last place on every captured row of `statistics` but 16: five `LINEST`
+statistics within 5E-14 relative (26 to 41 units), the tolerance its fit over several
+columns declares; `LINEST` near cancellation (an intercept of -0.02 from means of 7.05 and
+3.5, 512 units away; R squared of values near 1E9, 25,087 units away), listed; and the normal
+distribution's lower tail (z of -2.3 and below), 5 to 80 units away, where Excel is closer to
+the true value than `math.erfc` and does not use Cody's algorithm either.
+
+### Declared tolerances: regression over several x columns
+
+Declared tolerances, regression over several x columns (captures `linest_multi`, `linest_ill`
+and `linest_shift`): `LINEST`, `LOGEST`, `TREND` and `GROWTH` within 5E-14 relative. The QR
+steps are Excel's in their order (pivots, layout, centering), not in their last bits: the
+coefficients within 65 units in the last place, the statistics within 203, and up to 312 beside
+a zero or constant column or with as many rows as unknowns; the ill-conditioned fit within 226.
+Listed: a column exactly the sum of two others, with the constant, where the remaining norms
+tie and rounding in Excel's steps drops another column than the package's (6 rows; r2, F and
+the sums of squares agree), and `TREND` of that fit at new x values (2 rows); F and `ssresid`
+of a five-column fit, 5.5E-14 from Excel's (2 rows); `LOGEST` of a nearly exact fit, whose
+residuals are rounding noise (7 rows; no centering variant and not the column of ones first
+brings them closer); and one coefficient of an ill-conditioned fit (capture
+`linest_ill`: 14 columns, a date serial beside the constant), 9.9E-14 from Excel's, the same
+with the date moved to 1E6 or 1E8 and with the columns permuted (4 rows), where Excel's
+coefficients are within 6.2E-14 of the exact least-squares solution and the package's within
+3.7E-14 (solved in rational arithmetic by `tools/exact_regression.py`).
+
+### LINEST and LOGEST with a constant x column
+
+`LINEST` and `LOGEST` with an all-zero x column, or with a column holding one value beside the
+constant: the column's coefficient and standard error are 0, as for a collinear column, but
+the residual degrees of freedom do not grow, and `ssresid` is too small and `ssreg` too large by
+the same amount, as Excel gives them (capture `linest_multi`: `ssresid` 2.28 where the residual
+of the fit is 7.51, with the zero column and the constant). The package gives Excel's values.
+
+### Declared tolerances: bonds
+
+Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), bonds: `PRICE` within 8 units in the last
+place (7 at quarterly coupons; two summation orders tried), `DURATION` and `MDURATION`
+within 4, on every captured row of `bonds` but those listed below; `ODDFPRICE` within 5 (no
+tried order of its discounted coupons fits every row) and `ODDFYIELD`, Excel's iteration on
+it, within 1E-9 relative, on every row of `bonds_more`.
+
+### AGGREGATE
+
+`AGGREGATE` (capture `aggregate_family`): its sample variance and deviation (functions 7 and
+10) are `(sum of squares - square of sum / n) / (n - 1)`, whose last bits differ from
+`VAR.S`'s and `STDEV.S`'s (6.333333333333336 for 3, 5 and 8, where `VAR.S` gives
+6.333333333333333); the package computes them that way. COUNT and COUNTA count past errors
+the option keeps, COUNTA counting them.
+
+### Odd periods and accrued interest
+
+Odd periods and accrued interest as Excel computes them (capture `bonds_more`; every row of
+`ACCRINT`, `ODDLPRICE` and `ODDLYIELD` matches bit for bit). `ODDFPRICE` discounts a long
+first period's coupons over one quasi-coupon period more than lies between settlement and
+the first coupon when the first coupon is the last day of its month; a first period exactly
+as long as settlement's coupon period, and a first coupon off maturity's coupon dates, are
+`#NUM!`. `ACCRINT` with `calc_method` FALSE accrues from the quasi-coupon date before the
+first interest date, even when settlement precedes it (a negative interest), and still adds
+the part of the period issue falls in. `ODDLPRICE` and `ODDLYIELD` step their quasi-coupon
+periods from the last interest date without the end-of-month rule, and count basis 0 as the
+securities industry's 30/360 (the end of February is 30 at both ends).
+
+### YIELD with one coupon period left
+
+`YIELD` (`bonds`): with one coupon period left Excel's closed form takes A as `COUPDAYBS`,
+E as the actual period in bases 1 to 3 (360/frequency in 0 and 4) and the days to
+redemption in the basis's own count; every such row matches. With more periods its
+iteration on `PRICE` is within the relative tolerance (1E-9); one zero-coupon row is 1.3E-9
+away. A bond maturing on February 29 gets a 366-day basis-1 `COUPDAYS` from
+Excel (four rows), and `PRICE` at a 1000% yield is 64 units away (one row).
+
+### Declared tolerances: payments and NPV
+
+Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1): `PMT`, `IPMT` and `PPMT` work with `exp`,
+`log1p` and `expm1`, whose last bits differ between Excel and the platform's math library,
+and `NPV`'s summation of discounted flows could not be reproduced in the last bits by any
+tried order, power or compensated sum; each is within 4 units in the last place of Excel on
+every captured row of `finance`, except six `IPMT` rows at a fractional
+period or late in a long term, 13 to 109 units away, listed in `tests/test_captures.py`.
+
+### Declared tolerances: math_trig and math_info
+
+Declared tolerances ([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1), `math_trig` and `math_integers`: trigonometry, hyperbolics,
+logarithms and `SERIESSUM` within 4 units in the last place, for Excel's own math library; `FACT` and `FACTDOUBLE`
+within 8 and `COMBIN`, `COMBINA` and `PERMUT` within 4, for the order Excel multiplies in, which a few tried orders
+did not reproduce. `MULTINOMIAL` is exact, where Excel's result carries noise from its logarithm of the gamma
+function (279.99999999999966 for 280); 12 rows of `math_integers` listed in `tests/test_captures.py`, with one of
+`statistics_family` and one of `empty_args`, 14 in all.
+
+### IRR, RATE and YIELD
+
+`IRR`, `RATE`, `YIELD`
+([ARCHITECTURE.md](https://github.com/sheetmill/xlrecalc/blob/main/ARCHITECTURE.md) §8.1, §8.2):
+a relative tolerance of 1E-9, declared per function, since Excel's Newton iterates rest on its
+own NPV, whose last bits are not reproduced, and Excel guarantees its result only to its
+documented stopping tolerance. Of the 402 rows of `iterative`, 371 match, exactly or within a
+tolerance, and 31 are listed, all among its 352 rows of `IRR`, `XIRR` and `RATE` (the other 50
+are `NPV` and `MIRR`), none of them `RATE`'s: from some guesses Excel's `IRR` reaches another
+root, a rate where the package gives `#NUM!`, or the reverse; three `IRR` results at a rate of 0
+differ by less than 1E-14, where a relative tolerance cannot apply; and one is `XIRR`'s (below). Capture
+`iteration_steps` settles `IRR`'s limit of 29 steps (`IRR` of -1 and X is X - 1 up to 9E6 and
+`#NUM!` from 1E7, where this method needs 29 and 30 steps); its 22 `RATE` rows match, `RATE`
+being Newton's method on the equation's future-value form with its own limits (its docstring).
+Capture `rate_method` (88 rows) settles `RATE`'s limit of 140 steps and the stop at a rate of
+-100%; its bound on how much one step may multiply the equation's value (45,000) is a declared
+fit: it gives every outcome of `RATE(4,0,-1000,1100)`, which Excel solves up to a growth of
+36,869 and refuses from 57,488, but `RATE(12,0,-1000,2000)` from -0.19 is `#NUM!` in Excel at a
+growth of 22,620, which no single bound explains, and is listed. Excel's actual safeguard is not
+known. Two more rows are listed for their last digits, about 1.07E-9 relative from Excel's, just
+past the tolerance; `RATE`'s other rows agree within it. Iteration methods compared with the
+capture for `IRR`, each in at most five variants of its parameters: Newton on the rate, on 1 +
+rate and on 1 / (1 + rate), analytic and numerical derivatives, stops on the step or on the NPV,
+20 to 100 iterations, damping. Excel's iteration is on the Roadmap (ARCHITECTURE.md §13). Each
+row is listed in `tests/test_captures.py`.
+
+### XIRR
+
+`XIRR` (captures `iterative`, `iteration`, `xirr_method`, `xirr_nan`, `xirr_sign_rules`, `empty_args`): no
+tolerance. Excel brackets a root on points built from the guess and bisects it, and the package does the same: with
+h the guess's size (1E-5 for a guess of 0), the points are -1 and -h (when -h > -1), 0, then h, 2h, 4h, ... to
+h × 2^70, and a negative guess stops at 0, so a positive root is `#NUM!` from it, as a negative root is from a guess
+of 1 or more. A zero counts as negative. At -1, where later flows of both signs make the sum -inf + inf, the point
+takes the sign of the latest flows' sum, the limit there (capture `xirr_nan`: Excel finds these roots from every
+guess); other points where the sum is not a number are skipped. Going up from -1, the first sign change that runs
+toward the first flow's sign is bisected; one that runs the other way is passed over when it ends at or below 0,
+and is `#NUM!` above 0, as no change is (capture `xirr_sign_rules`: of its 22 rows, written to separate these rules
+before Excel computed them, 21 match bit for bit). Bisection returns the midpoint once the bracket is narrower than
+1E-8 × (1 + |a| + |b|), so a result stops up to about 1E-8 short of the root. Dates are truncated to whole days. A
+guess of -1 or below is `#NUM!`; an empty guess argument is the default 0.1 and a blank cell 0.
+- The top of the scan is a declared choice: capture `xirr_method` finds roots up to 1.7E15 from the guess 0, 1.1E20
+  from 0.1, 4.5E23 from 1000 and 7.6E30 from 1E10, and `#NUM!` from 2.7E16, 1.8E21, 7.3E24 and 1.2E32. A last
+  point of h × 2^70 or h × 2^71 gives every one of its 182 rows, and no fixed top rate gives all four guesses;
+  h × 2^70 is the one taken.
+- Listed, 40 rows. Flows with roots 0 and 0.5: Excel bisects 0.5 where the change met at the scan point 0 gives
+  `#NUM!` or another bracket (14 rows of `iteration`, 4 of `xirr_method`). For some negative roots the bracket Excel
+  bisects is not known (17 rows): one of `iterative` (a root near -0.9993 from the guess 0.1), four of `xirr_method`
+  (the root -0.9 from negative guesses; from -0.5 it matches), 11 of `xirr_nan` (from the guess 0.5, the root -0.9,
+  and a root on the scan point -0.5, where a sign read rests on powers at a rounding midpoint and may differ by
+  platform), each a rate within about 1E-8 of Excel's, and one of `xirr_sign_rules` (two negative roots between the
+  scan points -1 and -0.1, where Excel gives -0.3 and the package `#NUM!`). For flows with roots 0.13 and 23, Excel
+  returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), not a root, where the package gives
+  `#NUM!` (two rows of `xirr_method`). Three rows match here but are listed for other platforms (one of `iteration`,
+  two of `xirr_method`): a sign the bisection reads rests on a power within 0.05 units in the last place of a
+  rounding midpoint, which another platform's `pow` may round the other way.

@@ -213,8 +213,9 @@ def test_views_are_excels(platform, tmp_path):
         assert items(views_probe.view_items(out)) == items(rows[edit.id]), edit.id
 
 
-# Known deviation (QUIRKS.md): rows inserted below a row fitted to its text; Excel moves some
-# boxes below them as if each new row had the fitted row's height. Strict: each must still differ.
+# known deviation: Note boxes under rows inserted below a fitted row
+# Excel moves some boxes below them as if each new row had the fitted row's height. Strict: each
+# must still differ.
 NOTE_FIT_DEVIATIONS = {"3,2", "6,2", "9,4"}
 
 

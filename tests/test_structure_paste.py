@@ -164,15 +164,16 @@ def _copy_sheet(base: Path, out: Path, sheet: str, new: str, order: list[str]) -
 
 # Items not reproduced, (edit, item): strict, each must still differ, on both platforms.
 NOT_REPRODUCED: set[tuple[str, tuple[str, ...]]] = {
-    # a known deviation (QUIRKS.md): Excel writes a categories reference to a deleted sheet as a
-    # multi-level reference
+    # known deviation: A chart series that loses its references
+    # Excel writes a categories reference to a deleted sheet as a multi-level reference
     ("del_sheet_u", ("series", "T", "1.1", "tx:strRef=#REF! cat:strRef=#REF! val:numRef=#REF!")),
     (
         "del_sheet_u",
         ("series", "T", "1.1", "tx:strRef=#REF! cat:multiLvlStrRef=#REF! val:numRef=#REF!"),
     ),
-    # A known deviation, not seen here: Excel's copy may write a run of formulas alike in R1C1
-    # form, written one by one on the sheet, as one shared formula; ours keeps the sheet's form.
+    # known deviation: A sheet's copy keeps its formulas' form
+    # Not seen here: Excel's copy may write a run of formulas alike in R1C1 form, written one by
+    # one on the sheet, as one shared formula; ours keeps the sheet's form.
     # Excel's own save of this base already shares such runs (the unedited save's B21:B26,
     # C30:H30, J21:K23), so the copy's form equals the sheet's.
 }
