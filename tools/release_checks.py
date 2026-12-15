@@ -338,9 +338,14 @@ def consumer(path: str) -> Callable[[Context, Check], int]:
 
 
 def _use_wheel(pyproject: Path, wheel: Path) -> None:
-    """Point a consumer's ``xlrecalc`` at the wheel, replacing a source it already names."""
+    """Point a consumer's ``xlrecalc`` at the wheel, replacing a source it already names.
+
+    The path is relative to the consumer's copy, so that no file of the copy names a folder of
+    this machine (a consumer's tests may look for one).
+    """
     lines = pyproject.read_text(encoding="utf-8").splitlines()
-    entry = f'xlrecalc = {{ path = "{wheel}" }}'
+    relative = Path(os.path.relpath(wheel, pyproject.parent)).as_posix()
+    entry = f'xlrecalc = {{ path = "{relative}" }}'
     lines = [line for line in lines if not line.startswith("xlrecalc = ")]
     if "[tool.uv.sources]" in lines:
         lines.insert(lines.index("[tool.uv.sources]") + 1, entry)
