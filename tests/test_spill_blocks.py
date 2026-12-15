@@ -104,3 +104,78 @@ def test_a_merge_made_over_a_saved_spill_blocks_it_in_every_opening_mode(
     spill = xlrecalc.ErrorValue.SPILL
     assert engine.values("Data!L2:L4") == [[spill], [None], [None]]
     assert engine.value("Data!N3") == spill
+
+
+def _plain_with_merge(path: Path) -> None:
+    """A workbook with no dynamic array, values in D2:D4 and a merge over L3:L4 (as openpyxl
+    writes it, a full calculation on opening)."""
+    import openpyxl
+
+    book = openpyxl.Workbook()
+    sheet = book.active
+    assert sheet is not None
+    sheet.title = "Data"
+    for row, value in enumerate([1, 2, 3], 2):
+        sheet[f"D{row}"] = value
+    sheet.merge_cells("L3:L4")
+    book.save(path)
+
+
+@pytest.mark.parametrize("from_path", [True, False])
+def test_a_spill_set_after_loading_is_blocked_by_a_merge_the_load_did_not_read(
+    from_path: bool, tmp_path: Path
+) -> None:
+    """The sheet held no dynamic array, so loading read no merge there: the first spill on it
+    reads them from the file the workbook keeps (a path or the bytes read), as spill_blocks
+    shows Excel blocking it."""
+    import io
+
+    path = tmp_path / "merged.xlsx"
+    _plain_with_merge(path)
+    engine = xlrecalc.load(path if from_path else io.BytesIO(path.read_bytes()))
+    engine.set_formula("Data!L2", "=D2:D4*10")
+    assert engine.values("Data!L2:L4") == [[xlrecalc.ErrorValue.SPILL], [None], [None]]
+    engine.set_formula("Data!B2", "=D2:D4*10")  # no merge in its way
+    assert engine.values("Data!B2:B4") == [[10.0], [20.0], [30.0]]
+    assert not engine.report.uncomputed
+
+
+def test_a_spill_whose_merges_are_in_a_changed_file_is_reported(tmp_path: Path) -> None:
+    """The file changed since loading: its merges may not be the loaded workbook's, so the
+    spill is reported uncomputed, not judged against them."""
+    import openpyxl
+
+    path = tmp_path / "merged.xlsx"
+    _plain_with_merge(path)
+    engine = xlrecalc.load(path)
+    other = openpyxl.Workbook()
+    assert other.active is not None
+    other.active["A1"] = "another workbook"
+    other.save(path)
+    engine.set_formula("Data!L2", "=D2:D4*10")
+    assert engine.values("Data!L3:L4") == [[None], [None]]  # evaluated: nothing spilled
+    where = xlrecalc.CellRef("Data", 2, 12)
+    assert where in engine.report.uncomputed
+    [label] = [k for k in engine.report.unsupported if "changed since loading" in k]
+    assert engine.report.reasons[label] == "partial"
+
+
+def test_a_loaders_spill_on_a_sheet_whose_merges_were_not_read_is_reported(
+    tmp_path: Path,
+) -> None:
+    """A Loader's workbook keeps no file: once it is closed, a sheet's merges not read then are
+    unknown, and a spill there is reported uncomputed."""
+    import xlio
+
+    path = tmp_path / "merged.xlsx"
+    _plain_with_merge(path)
+    with xlio.open(path) as book:
+        loader = xlrecalc.Loader(book)
+        for sheet in book.sheets:
+            for _ in loader.cells(sheet):
+                pass
+        engine = loader.finish()
+    engine.set_formula("Data!L2", "=D2:D4*10")
+    assert engine.values("Data!L3:L4") == [[None], [None]]  # evaluated: nothing spilled
+    assert xlrecalc.CellRef("Data", 2, 12) in engine.report.uncomputed
+    assert any("a Loader's closed file" in k for k in engine.report.unsupported)

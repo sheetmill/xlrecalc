@@ -116,6 +116,13 @@ def unpack(n: int) -> tuple[int, int, int]:
     return sheet, row, col
 
 
+SPILL_MERGES_LOADER = "a spill on a sheet whose merged cells a Loader's closed file no longer gives"
+"""The label of a dynamic array that spills, once the file is closed, on a sheet of a ``Loader``'s
+workbook whose merges were never read: a merge may block it, so it is reported, not spilled."""
+SPILL_MERGES_CHANGED = "a spill on a sheet whose merged cells are in a file changed since loading"
+"""Likewise where the source ``Workbook`` keeps is a path whose file has changed since loading."""
+
+
 @dataclass(slots=True)
 class Template:
     """A compiled formula shared by every cell whose formula has the same relative shape."""
@@ -354,8 +361,11 @@ class Engine:
         self.tables: dict[str, TableInfo] = {}  # folded display name -> its place (§5.5)
         # a sheet's merged ranges as written (``A1:B2``), read when a dynamic array there first
         # spills over more than one cell; none where the workbook does not say
-        self.merges_of: Callable[[int], Sequence[str]] | None = None
+        self.merges_of: Callable[[int], Sequence[str] | None] | None = None
         self._merge_boxes: dict[int, list[tuple[int, int, int, int]]] = {}
+        # why a sheet's merges are unknown, by sheet: the reader returned None (SPILL_MERGES_*)
+        self._merges_unread: dict[int, str] = {}
+        self.merges_unknown = SPILL_MERGES_LOADER  # the reason a reader's None stands for
         # (folded table name, column index) -> the column's calculated formula, in file form
         self.calculated: dict[tuple[str, int], str] = {}
         self._name_templates: dict[tuple[int | None, str], Template | None] = {}
@@ -1066,10 +1076,16 @@ class Engine:
                 del entries[bisect.bisect_left(entries, (r1, r2, n))]
 
     def merges(self, sheet: int) -> list[tuple[int, int, int, int]]:
+        """A sheet's merged ranges as boxes; none known, and the sheet noted, once unreadable."""
         boxes = self._merge_boxes.get(sheet)
         if boxes is None:
             boxes = []
-            for area in self.merges_of(sheet) if self.merges_of is not None else ():
+            areas = self.merges_of(sheet) if self.merges_of is not None else ()
+            if areas is None:  # the file is closed and they were never read
+                self._merges_unread[sheet] = self.merges_unknown
+                self._merge_boxes[sheet] = boxes
+                return boxes
+            for area in areas:
                 ends = [_cell_pos(x) for x in area.split(":")]
                 (a, b), (c, d) = ends[0], ends[-1]
                 boxes.append((min(a, c), min(b, d), max(a, c), max(b, d)))
@@ -1090,6 +1106,9 @@ class Engine:
         for a, b, c, d in self.merges(sheet):
             if a <= r2 and r1 <= c and b <= c2 and c1 <= d:
                 return True
+        unread = self._merges_unread.get(sheet)
+        if unread is not None:  # a merge may block it: no answer rather than a wrong one
+            raise NotImplementedFormError(unread)
         if self.tables:
             name = self.sheets[sheet].name.casefold()
             for t in self.tables.values():

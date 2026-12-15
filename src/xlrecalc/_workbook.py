@@ -8,7 +8,7 @@ import io
 import math
 import os
 import re
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import BinaryIO, TypeAlias
 
@@ -18,7 +18,7 @@ from xlio import CellEdit
 
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._custom import Functions
-from xlrecalc._engine import Engine, node
+from xlrecalc._engine import SPILL_MERGES_CHANGED, Engine, node
 from xlrecalc._formula import FormulaSyntaxError, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import kind_at
 from xlrecalc._formula._forms import display_form, file_form
@@ -152,6 +152,9 @@ class Workbook:
         self._engine = engine
         self._source = source
         self._limits = limits
+        self._stamp = _stamp(source)
+        if source is not None:
+            engine.merges_of = self._merges_reader(engine.merges_of)
         self._edits: dict[int, dict[tuple[int, int], bool]] = {}  # sheet -> cell -> formula?
         self._formula_removed = False
         # formulas set: (legacy reading intersects, legacy file form)
@@ -589,6 +592,36 @@ class Workbook:
             limits=io_limits(self._limits),
             calculated_formulas=self._calculated_columns(source, updates.cells) or None,
         )
+        if isinstance(source, (str, os.PathLike)) and _same_file(path, source):
+            self._stamp = _stamp(source)  # its own save: the merges it keeps are the same
+
+    def _merges_reader(
+        self, first: Callable[[int], Sequence[str] | None] | None
+    ) -> Callable[[int], Sequence[str] | None]:
+        """A sheet's merged ranges: from the open file, else from the source kept.
+
+        Read when a spill on the sheet first needs them, which the load did not read (a sheet
+        holding no dynamic array then). A path whose file has changed since loading gives none
+        (``None``): its merges may not be the loaded workbook's, and the spill is reported.
+        """
+        engine, source = self._engine, self._source
+
+        def merges(k: int) -> Sequence[str] | None:
+            got = first(k) if first is not None else None
+            if got is not None or source is None:
+                return got
+            if isinstance(source, (str, os.PathLike)):
+                if _stamp(source) != self._stamp:
+                    engine.merges_unknown = SPILL_MERGES_CHANGED
+                    return None
+                opened: str | os.PathLike[str] | BinaryIO = source
+            else:
+                source.seek(0)
+                opened = source
+            with xlio.open(opened, limits=io_limits(self._limits)) as book:
+                return tuple(book.sheets[k].merges)
+
+        return merges
 
     def _calculated_columns(
         self,
@@ -951,6 +984,24 @@ def load(
     return Workbook(engine, source, limits)
 
 
+def _same_file(a: str | os.PathLike[str], b: str | os.PathLike[str]) -> bool:
+    try:
+        return os.path.samefile(a, b)
+    except OSError:
+        return False
+
+
+def _stamp(source: object) -> tuple[int, int] | None:
+    """A path's size and modification time, to tell whether its file has changed; else None."""
+    if not isinstance(source, (str, os.PathLike)):
+        return None
+    try:
+        info = os.stat(source)
+    except OSError:
+        return (-1, -1)
+    return info.st_size, info.st_mtime_ns
+
+
 class Loader:
     """Read a workbook whose cells the caller already streams through ``xlio``, reading them once.
 
@@ -989,7 +1040,12 @@ class Loader:
             which reads every sheet not read yet, it may be closed. After :meth:`workbook`
             alone, a sheet not read yet is read from it when a value needs it, and that read
             raises ``ValueError`` once it is closed. Its archive limits are the ones it was
-            opened with.
+            opened with. A sheet's merged ranges, which can block a dynamic array's spill, are
+            read while it is open only for the sheets holding a dynamic array; a dynamic array
+            that spills later, once it is closed, on another sheet (one set with
+            :meth:`Workbook.set_formula`) is reported as uncomputed (``Report.uncomputed``, its
+            label naming the merged cells) rather than spilled over a merge that cannot be seen.
+            :func:`load`'s workbook reads them again from the file it keeps.
         recalc_on_load: As for :func:`load`: ``"excel"``, Excel's rule on opening; ``"full"``;
             ``"off"`` (``"always"`` and ``"never"``, deprecated).
         limits: The computing limits (``max_array_cells``, ``max_iteration_evaluations``,

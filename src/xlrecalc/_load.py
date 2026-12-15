@@ -1077,16 +1077,17 @@ class _SheetLoad:
         return state
 
 
-def _merges_reader(book: Any) -> Callable[[int], Sequence[str]]:
+def _merges_reader(book: Any) -> Callable[[int], Sequence[str] | None]:
     """A sheet's merged ranges by its place, read from the file when first asked.
 
     A sheet's are asked for when its cells are recorded with a dynamic array among them, and by
-    ``finish`` for every sheet with one; none are read once the file is closed.
+    ``finish`` for every sheet with one; ``None`` once the file is closed, for a sheet whose merges
+    were never read (``Workbook`` then reads them from the source it keeps).
     """
 
-    def merges(k: int) -> Sequence[str]:
+    def merges(k: int) -> Sequence[str] | None:
         if book.closed:
-            return ()
+            return None
         return tuple(book.sheets[k].merges)
 
     return merges
