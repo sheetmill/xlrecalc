@@ -1080,7 +1080,8 @@ class _SheetLoad:
 def _merges_reader(book: Any) -> Callable[[int], Sequence[str]]:
     """A sheet's merged ranges by its place, read from the file when first asked.
 
-    ``finish`` asks for every sheet with a dynamic array; none are read once the file is closed.
+    A sheet's are asked for when its cells are recorded with a dynamic array among them, and by
+    ``finish`` for every sheet with one; none are read once the file is closed.
     """
 
     def merges(k: int) -> Sequence[str]:
@@ -1171,6 +1172,10 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
     s.filter_mode = bool(s.hidden_rows) and state.sheet.properties.filter_mode
     if styles is not None and s.styles is None:
         s.styles, s.widths = styles, ColumnWidths.of(state.sheet)
+    # a dynamic array may be blocked by a merge (capture spill_blocks): its sheet's merges are read
+    # now, while the file is open, as its formulas may be compiled only once it is closed
+    if any(not isinstance(e, str) and e is not None and len(e) == 4 and e[2] for e in entries):
+        engine.merges(state.index)
     state.recorded = True
 
 

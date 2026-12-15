@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A dynamic array blocked by a merged range in the file is `#SPILL!` when computed again after a load
+  that kept the cached values (`recalc_on_load="off"`, or `"excel"` where the file asks for no full
+  calculation), as in Excel (capture `spill_blocks`; xlcraft's capture `overwrites`: a merge made
+  inside a spill). Such a load read a sheet's merged ranges only once the file was closed, which
+  found none, so the array went on spilling over the merge.
+
 ## [0.17.0] - 2026-12-12
 
 ### Added
