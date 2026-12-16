@@ -255,6 +255,8 @@ class _Cells:
 _PAD_ROWS = 4096
 """A range taller than this whose data fills less than half of it is padded, not made dense."""
 _LARGE_BOX = 256  # cells: smaller boxes are listed again rather than remembered
+_GRID_COLS = 64  # columns: an anchor's box or a query wider than this skips the column buckets
+_GRID_AFTER = 8  # scans of a sheet's anchors, unchanged, before their column buckets are built
 _WIDE = 64  # columns: a dynamic array's range wider than this is listed once, not per column
 _TALL = 64  # rows: a range this tall or taller is kept per block of rows, not looked back to
 _COMPUTED = CellStatus("computed")  # frozen: one instance serves every such cell
@@ -506,6 +508,13 @@ class Engine:
         self._anchor_boxes: dict[int, dict[int, tuple[tuple[int, int, int, int, int], ...]]] = {}
         self._member_spans: dict[int, dict[int, tuple[list[int], list[tuple[int, int, int]]]]] = {}
         self._member_entered: dict[int, tuple[int, int, int, int]] = {}
+        # Per sheet, built from those ranges once they have been scanned _GRID_AFTER times
+        # unchanged (_anchors_meeting): the ranges in order, by column the positions of those in
+        # it, and the positions of those too wide for buckets. Gone when an anchor changes.
+        self._anchor_grid: dict[
+            int, tuple[list[tuple[int, int, int, int, int]], dict[int, list[int]], list[int]]
+        ] = {}
+        self._anchor_scans: dict[int, int] = {}
         self._moved: list[tuple[int, int, int, int, int]] = []
         self.evaluated_anchors: set[int] = set()
         """Anchors evaluated since loading: the writer rewrites their ranges."""
@@ -994,6 +1003,8 @@ class Engine:
                 i = bisect.bisect_left(found, (r1, r2, n))
                 del starts[i], found[i]
         a = self.anchors.get(n)
+        self._anchor_grid.pop(sheet, None)
+        self._anchor_scans.pop(sheet, None)
         boxes = self._anchor_boxes.setdefault(sheet, {})
         if a is None:
             boxes.pop(n, None)
@@ -1011,6 +1022,41 @@ class Engine:
     def _anchor_list(self, sheet: int) -> Iterator[tuple[int, int, int, int, int]]:
         """The ranges the sheet's anchors fill or want, as (r1, c1, r2, c2, anchor)."""
         return chain.from_iterable(self._anchor_boxes.get(sheet, {}).values())
+
+    def _anchors_meeting(
+        self, sheet: int, r1: int, c1: int, r2: int, c2: int
+    ) -> Iterable[tuple[int, int, int, int, int]]:
+        """Those of ``_anchor_list`` that may meet the box, in its order: every one that does.
+
+        Callers test each for the box themselves. A sheet's ranges are put in column buckets
+        once they have been scanned in full ``_GRID_AFTER`` times without a change, so that a
+        sheet of thousands of array formulas is not scanned in full for every box a formula
+        reads; a change drops the buckets (``_index_anchor``), so a run of changes between
+        reads costs no more than the scans did.
+        """
+        grid = self._anchor_grid.get(sheet)
+        if grid is None:
+            scans = self._anchor_scans.get(sheet, 0) + 1
+            self._anchor_scans[sheet] = scans
+            if scans < _GRID_AFTER:
+                return self._anchor_list(sheet)
+            flat = list(self._anchor_list(sheet))
+            by_col: dict[int, list[int]] = defaultdict(list)
+            wide: list[int] = []
+            for i, (_, b1, _, b2, _) in enumerate(flat):
+                if b2 - b1 >= _GRID_COLS:
+                    wide.append(i)
+                else:
+                    for c in range(b1, b2 + 1):
+                        by_col[c].append(i)
+            grid = self._anchor_grid[sheet] = (flat, dict(by_col), wide)
+        flat, by_col, wide = grid
+        if c2 - c1 >= _GRID_COLS:
+            return flat
+        picks = set(wide)
+        for c in range(c1, c2 + 1):
+            picks.update(by_col.get(c, ()))
+        return [flat[i] for i in sorted(picks)]
 
     def member_of(self, n: int) -> int | None:
         """The anchor whose range holds this cell (the anchor itself excluded), or ``None``."""
@@ -1799,7 +1845,7 @@ class Engine:
 
     def _check_anchors(self, sheet: int, r1: int, c1: int, r2: int, c2: int) -> None:
         stale = self.stale
-        for a1, b1, a2, b2, anchor in self._anchor_list(sheet):
+        for a1, b1, a2, b2, anchor in self._anchors_meeting(sheet, r1, c1, r2, c2):
             if anchor in stale and a1 <= r2 and r1 <= a2 and b1 <= c2 and c1 <= b2:
                 raise _NotEvaluatedError(anchor)
 
@@ -2250,7 +2296,8 @@ class Engine:
             else:
                 for r, c in s.formulas_in(r1, c1, r2, c2):
                     yield node(sheet, r, c)
-            for a1, b1, a2, b2, anchor in self._anchor_list(sheet) if self.anchors else ():
+            meeting = self._anchors_meeting(sheet, r1, c1, r2, c2) if self.anchors else ()
+            for a1, b1, a2, b2, anchor in meeting:
                 if anchor != n and a1 <= r2 and r1 <= a2 and b1 <= c2 and c1 <= b2:
                     yield anchor
 
@@ -2319,7 +2366,8 @@ class Engine:
                     if m in stale:
                         found = True
                         yield m
-            for a1, b1, a2, b2, anchor in self._anchor_list(sheet) if self.anchors else ():
+            meeting = self._anchors_meeting(sheet, r1, c1, r2, c2) if self.anchors else ()
+            for a1, b1, a2, b2, anchor in meeting:
                 if anchor in stale and a1 <= r2 and r1 <= a2 and b1 <= c2 and c1 <= b2:
                     if anchor != n:
                         found = True

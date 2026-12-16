@@ -663,7 +663,10 @@ if a reference of `T2` can land on a cell of `T1`); if it is acyclic, whole temp
 evaluate in order, and a self-referencing template (a running total) in row order. This enables
 block and later vectorized evaluation. **Cell-level order** as the fallback: an iterative
 depth-first post-order over the dirty set with an explicit stack, as in `bench/proto_compact.py`;
-correct for any graph, and what `_engine.py` does.
+correct for any graph, and what `_engine.py` does. A cell's precedents are the formula cells its
+references' boxes hold and the array formulas whose ranges meet those boxes; a sheet's array
+ranges are put in column buckets once they have been scanned a few times unchanged, so a sheet
+of thousands of array formulas is not scanned in full for every box a formula reads.
 
 ### 7.2 Circular references
 

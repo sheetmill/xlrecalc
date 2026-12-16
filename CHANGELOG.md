@@ -22,6 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Faster: an exact `MATCH`, `VLOOKUP` or `HLOOKUP` over cells that need no check before they
   are read compares them in one loop over the cell store, in the order the search reads them,
   every result unchanged (ARCHITECTURE.md §7.7).
+- Faster: finding the array formulas whose ranges meet a box a formula reads (the scheduler's
+  precedents and its checks) looks in column buckets of a sheet's array ranges, made once the
+  sheet's ranges have been scanned a few times unchanged, every result and its order unchanged
+  (ARCHITECTURE.md §7.1).
 
 ## [0.18.0] - 2026-12-15
 
