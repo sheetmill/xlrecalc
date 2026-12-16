@@ -90,7 +90,12 @@ def test_every_adversarial_pattern_is_reported_where_it_would_run_long() -> None
 
 
 def _searches_passed() -> list[tuple[str, int, float]]:
-    """Every adversarial search the screen lets through, run, with its time (in a child)."""
+    """Every adversarial search the screen lets through, run, with its time (in a child).
+
+    The time is the thread's CPU time, not the wall clock: under parallel load (``-n auto``) a
+    search waits for a core, and the wall clock counts the wait, which says nothing about the
+    search. Load moves CPU time far less, so the bound can stay tight.
+    """
     out = []
     for pattern, unit, end in ADVERSARIAL + REFINED:
         compiled = compile_pattern(pattern, False)
@@ -98,9 +103,9 @@ def _searches_passed() -> list[tuple[str, int, float]]:
         for n in [*range(1, 41), 100, 1000, 32767 // len(unit)]:
             text = _text(unit, end, n)
             if s.passes(len(text)):
-                start = time.perf_counter()
+                start = time.thread_time()
                 compiled.search(text)
-                out.append((pattern, n, time.perf_counter() - start))
+                out.append((pattern, n, time.thread_time() - start))
     return out
 
 
