@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   every value unchanged.
 - Faster: structural edits (`xlrecalc.structure`) compile each attribute's pattern once, not
   once per cell.
+- Faster: an exact `MATCH`, `VLOOKUP` or `HLOOKUP` over cells that need no check before they
+  are read compares them in one loop over the cell store, in the order the search reads them,
+  every result unchanged (ARCHITECTURE.md §7.7).
 
 ## [0.18.0] - 2026-12-15
 

@@ -38,7 +38,7 @@ from xlrecalc._arrays import (
 )
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
-from xlrecalc._compare import compare
+from xlrecalc._compare import compare, lookup_equal
 from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
@@ -193,6 +193,50 @@ class _Cells:
             map(get, range(r1 * COLS + c, end + c, COLS), repeat(BLANK)) for c in range(c1, c2 + 1)
         ]
         return tuple(zip(*columns, strict=False))
+
+    def first_equal(
+        self, sheet: int, r1: int, c1: int, r2: int, c2: int, lookup: Value
+    ) -> tuple[int, int] | bool | None:
+        """The first cell of the box, row-major, that ``lookup_equal(lookup, cell)`` matches.
+
+        Its (row, col), ``None`` when none does, or ``False`` from a subclass, whose reads
+        check cells as a search reaches them (``walk``), or for a lookup value not a number,
+        a text or a logical. A plain read has no effect, so the cells are compared in one loop
+        over the store, without a call per cell: an exact ``MATCH`` or ``VLOOKUP`` down a long
+        column is otherwise a few calls a cell, and a workbook may make many.
+        """
+        if type(self) is not _Cells:
+            return False
+        kind = type(lookup)
+        if kind is float:
+            want = lookup
+        elif kind is str:
+            want = lookup.lower()  # type: ignore[union-attr]
+        elif kind is bool:
+            want = lookup
+        else:
+            return False
+        s = self.sheets[sheet]
+        values = s.values
+        if c1 == c2:  # a column: its occupied rows, as ``positions`` gives them, without pairs
+            rows = s.columns.get(c1)
+            if not rows:
+                return None
+            lo, hi = bisect.bisect_left(rows, r1), bisect.bisect_right(rows, r2)
+            places: Iterable[tuple[int, int]] = zip(rows[lo:hi], repeat(c1), strict=False)
+        else:
+            places = s.positions(r1, c1, r2, c2)
+        for r, c in places:
+            v = values.get(r * COLS + c)
+            t = type(v)
+            if t is kind:
+                if (v.lower() if t is str else v) == want:  # type: ignore[union-attr]
+                    return r, c
+            elif t is float or t is str or t is bool or v is None or v is BLANK:
+                continue  # another kind: never equal (a None is a position emptied)
+            elif lookup_equal(lookup, v):
+                return r, c
+        return None
 
     def box(
         self, sheet: int, r1: int, c1: int, r2: int, c2: int

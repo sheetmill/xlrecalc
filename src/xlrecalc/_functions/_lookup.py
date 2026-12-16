@@ -155,6 +155,26 @@ def _walked(ref: Ref | _Grid, horizontal: bool) -> Any:
     return ((c if horizontal else r, v) for r, c, v in line.walk())
 
 
+def _exact_walked(lookup: Any, ref: Ref | _Grid, horizontal: bool) -> int | None:
+    """``_exact`` over ``_walked``: the first position holding the value.
+
+    A source that compares its cells itself (``first_equal``: the store, read without
+    evaluating) gives the first match in the order ``walk`` reaches the cells; any other is
+    walked cell by cell.
+    """
+    if isinstance(ref, Ref) and not (isinstance(lookup, str) and _WILD.search(lookup)):
+        first_equal = getattr(ref.source, "first_equal", None)
+        if first_equal is not None:
+            last_row, last_col = (ref.r1, ref.c2) if horizontal else (ref.r2, ref.c1)
+            found = first_equal(ref.sheet, ref.r1, ref.c1, last_row, last_col, lookup)
+            if found is None:
+                return None
+            if found is not False:
+                r, c = found
+                return int(c - ref.c1 if horizontal else r - ref.r1)
+    return _exact(lookup, _walked(ref, horizontal))
+
+
 def _lookup_value(lookup: Any, ctx: Context) -> Any:
     v = scalar(lookup, ctx)
     return 0.0 if v is BLANK else v
@@ -178,7 +198,10 @@ def MATCH(ctx: Context, lookup: Any, ref: Any, kind: Any = 1.0) -> float | Error
     elif isinstance(ref, tuple):
         cells = list(enumerate(x for row in ref for x in row))
     elif isinstance(ref, Ref) and (ref.rows == 1 or ref.columns == 1):
-        cells = _walked(ref, ref.rows == 1) if kind == 0 else _line(ref, ref.rows == 1)
+        if kind == 0:
+            i = _exact_walked(v, ref, ref.rows == 1)
+            return NA if i is None else float(i + 1)
+        cells = _line(ref, ref.rows == 1)
     elif isinstance(ref, Ref):
         return NA
     else:  # one value: Excel converts it to a number, then finds nothing (capture whole_columns)
@@ -218,7 +241,7 @@ def _table_lookup(
     i = (
         _approximate(v, _line(table, horizontal), False, ctx)
         if approx
-        else _exact(v, _walked(table, horizontal))
+        else _exact_walked(v, table, horizontal)
     )
     if i is None:
         return NA
