@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-15
+
 ### Added
 - The structural edits page lists every code `structure.refusal` returns, with what it refuses:
   `rows.legacy_array`, `rows.off_grid`, `rows.pivot_table`, `rows.table_header`,
@@ -16,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `copy.threaded_comments`, `copy.hyperlink`, `copy.drawing`, `copy.conditional_format`,
   `sort.merged`, `sort.array`, `table.name_invalid`, `table.name_taken`, `table.column_taken`,
   `table.column_empty`.
+
+### Changed
+- **Requires `xlio==0.10.*`.**
 
 ### Fixed
 - `xlrecalc.structure` makes a row, column or cell edit through a dynamic array's spill, as Excel
@@ -1614,7 +1619,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/sheetmill/xlrecalc/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/sheetmill/xlrecalc/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/sheetmill/xlrecalc/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/sheetmill/xlrecalc/compare/v0.14.0...v0.15.0
