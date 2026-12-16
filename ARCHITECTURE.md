@@ -558,9 +558,12 @@ A changed run `[r1, r2]` in one column works the same way with interval ends. Th
 the template's formula cells inside the rectangle; each template's cells are kept as row runs per
 column, so a rectangle yields runs, found by bisection, not cells. Single-cell references with
 both axes relative, the common case, are grouped by offset, and each offset's templates by the
-columns their cells are in, so a change is probed once per distinct offset in the workbook and
-reaches only the templates with cells in the column the offset points to, not every template.
-References to another sheet apply on the sheets that use the template; a defined name
+columns their cells are in. What a changed run can reach depends on its column alone, apart from
+its rows: the offsets with templates in the column they point to, and the range references whose
+template has cells in the columns they reach. That list is made once per column looked up, in
+the order the offsets and references are kept, with the rows of each template's cells there, so
+a lookup walks only it and skips at once what its rows cannot reach. References to another
+sheet apply on the sheets that use the template; a defined name
 contributes its own references and those of the names it refers to or calls, each name once, so
 a recursive `LAMBDA` name ends. The index is built from the templates and the cells' runs (0.4 s
 for the 3M formulas of the 1M-row benchmark) and rebuilt when formulas change, not when values

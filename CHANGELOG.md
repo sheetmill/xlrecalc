@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Faster: finding the formulas that read changed cells (a recalculation after an edit, the
-  report of what an iterative calculation kept) looks, for each single-cell offset, only at the
-  templates with cells in the column the offset points to, and skips a range reference whose
-  template has no cell in the columns it reaches, every result and its order unchanged
-  (ARCHITECTURE.md §6.1).
+  report of what an iterative calculation kept) lists once per column what a lookup there can
+  reach: for each single-cell offset only the templates with cells in the column it points to,
+  and only the range references whose template has cells in the columns they reach, each with
+  the rows of those cells, so a lookup skips what its rows cannot reach. Every result and its
+  order are unchanged (ARCHITECTURE.md §6.1).
 - Faster: a range made into an array (an array formula over whole columns, `SUMPRODUCT` and the
   other functions reading arrays) reads the cell store a column at a time, not a cell at a time,
   every value unchanged.

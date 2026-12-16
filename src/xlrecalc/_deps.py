@@ -82,6 +82,13 @@ def _axis(
     return (first, last) if first <= last else None
 
 
+_Reach = tuple[
+    list[tuple[int, int, int, int, list[int]]],  # (row offset, col, first row, last row, templates)
+    list[tuple["_Edge", tuple[int, int], list[tuple[int, int, int]]]],  # (edge, cols, sheets' rows)
+]
+"""What a lookup in one (sheet, column) can reach: offsets' templates, range references."""
+
+
 class DependencyIndex:
     """Templates' references and cells, for reverse lookups; built from an engine's state."""
 
@@ -111,6 +118,7 @@ class DependencyIndex:
                 lo, hi = spans.get(s, (c, c))
                 spans[s] = (min(lo, c), max(hi, c))
             self.edge_columns.append(spans)
+        self._reached: dict[tuple[int, int], _Reach] = {}  # (sheet, col) -> what it reaches
 
     def _build(self) -> None:
         engine = self.engine
@@ -200,7 +208,48 @@ class DependencyIndex:
     def direct(
         self, sheet: int, col: int, first: int, last: int
     ) -> Iterator[tuple[int, int, int, int]]:
-        """Runs of formula cells reading any cell of the run (sheet, col, first..last)."""
+        """Runs of formula cells reading any cell of the run (sheet, col, first..last).
+
+        What a lookup can reach depends on its column alone, apart from the rows: the offsets
+        whose templates have cells in the column they point to, and the range references whose
+        columns cover ``col`` and whose template has cells in the columns they reach. Those are
+        listed once per (sheet, column) (``_reach``), in the order the offsets and references
+        are kept, and each lookup in the column walks only them, with the rows of each
+        template's cells there to skip one the run's rows cannot reach.
+        """
+        key = (sheet, col)
+        reach = self._reached.get(key)
+        if reach is None:
+            reach = self._reached[key] = self._reach(sheet, col)
+        singles, ranges = reach
+        for dr, c, top, bottom, tids in singles:
+            rows = (max(first - dr, 0), min(last - dr, MAX_ROW))
+            if rows[0] > rows[1] or rows[1] < top or rows[0] > bottom:
+                continue
+            for tid in tids:
+                yield from self._template_runs(tid, sheet, rows, (c, c))
+        for e, col_span, on_sheets in ranges:
+            row_span = _axis(first, last, e.r1, e.r1_abs, e.r2, e.r2_abs, MAX_ROW)
+            if row_span is None:
+                continue
+            dormant = self.engine.dormant if e.volatile_name else None
+            for s, top, bottom in on_sheets:
+                if row_span[1] < top or row_span[0] > bottom:
+                    continue  # none of the template's cells there is in the rows reached
+                runs = self._template_runs(e.template, s, row_span, col_span)
+                if dormant:
+                    for run in runs:
+                        yield from _without(run, dormant)
+                else:
+                    yield from runs
+
+    def _reach(self, sheet: int, col: int) -> _Reach:
+        """What a lookup in (sheet, col) can reach, whatever its rows: see :meth:`direct`.
+
+        Each entry keeps the first and last row of the template's cells it can reach, so that
+        a lookup skips it when its rows lie outside them: ``_template_runs`` would find none.
+        """
+        singles: list[tuple[int, int, int, int, list[int]]] = []
         for (dr, dc), at in self.offset_columns.items():
             c = col - dc
             if not 0 <= c <= MAX_COL:
@@ -208,11 +257,12 @@ class DependencyIndex:
             tids = at.get((sheet, c))
             if tids is None:  # no template of this offset has a cell in column c
                 continue
-            rows = (max(first - dr, 0), min(last - dr, MAX_ROW))
-            if rows[0] > rows[1]:
-                continue
-            for tid in tids:
-                yield from self._template_runs(tid, sheet, rows, (c, c))
+            tops, bottoms = zip(
+                *((self.runs[t][(sheet, c)][0][0], self.runs[t][(sheet, c)][-1][1]) for t in tids),
+                strict=True,
+            )
+            singles.append((dr, c, min(tops), max(bottoms), tids))
+        ranges: list[tuple[_Edge, tuple[int, int], list[tuple[int, int, int]]]] = []
         for e, spans in zip(self.edges, self.edge_columns, strict=True):
             if e.target is not None and e.target != sheet:
                 continue
@@ -223,18 +273,27 @@ class DependencyIndex:
                 held = spans.get(sheet)
                 if held is None or held[1] < col_span[0] or held[0] > col_span[1]:
                     continue
-            row_span = _axis(first, last, e.r1, e.r1_abs, e.r2, e.r2_abs, MAX_ROW)
-            if row_span is None:
-                continue
             formula_sheets = [sheet] if e.target is None else sorted(self.sheets_of[e.template])
-            dormant = self.engine.dormant if e.volatile_name else None
+            by_column = self.runs[e.template]
+            c1, c2 = col_span
+            on_sheets = []
             for s in formula_sheets:
-                runs = self._template_runs(e.template, s, row_span, col_span)
-                if dormant:
-                    for run in runs:
-                        yield from _without(run, dormant)
-                else:
-                    yield from runs
+                found = (
+                    [by_column[(s, c)] for c in range(c1, c2 + 1) if (s, c) in by_column]
+                    if c2 - c1 < len(by_column)
+                    else [
+                        runs
+                        for (at_sheet, c), runs in by_column.items()
+                        if at_sheet == s and c1 <= c <= c2
+                    ]
+                )
+                if found:
+                    top = min(runs[0][0] for runs in found)
+                    bottom = max(runs[-1][1] for runs in found)
+                    on_sheets.append((s, top, bottom))
+            if on_sheets:
+                ranges.append((e, col_span, on_sheets))
+        return singles, ranges
 
     def dirty(self, cells: Iterable[int], ranges: Iterable[tuple[int, int, int, int]] = ()) -> Runs:
         """Every formula cell depending, directly or not, on the cells, as runs.
