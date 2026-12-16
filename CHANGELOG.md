@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Faster: finding the formulas that read changed cells (a recalculation after an edit, the
+  report of what an iterative calculation kept) looks, for each single-cell offset, only at the
+  templates with cells in the column the offset points to, and skips a range reference whose
+  template has no cell in the columns it reaches, every result and its order unchanged
+  (ARCHITECTURE.md §6.1).
+
 ## [0.18.0] - 2026-12-15
 
 ### Added

@@ -93,6 +93,24 @@ class DependencyIndex:
         self.sheets_of: dict[int, set[int]] = defaultdict(set)
         self.climbs: set[int] = set()  # templates referring to their own column above
         self._build()
+        # offsets' templates by the (sheet, col) their cells are in: a lookup reaches only the
+        # templates with a cell in the column it reads, in the order ``offsets`` lists them
+        self.offset_columns: dict[tuple[int, int], dict[tuple[int, int], list[int]]] = {}
+        for offset, tids in self.offsets.items():
+            at: dict[tuple[int, int], list[int]] = defaultdict(list)
+            for tid in tids:
+                for key in self.runs[tid]:
+                    at[key].append(tid)
+            self.offset_columns[offset] = dict(at)
+        # each edge's template's first and last formula column on each sheet: a lookup skips an
+        # edge on the formula's own sheet whose columns there miss the columns it reaches
+        self.edge_columns: list[dict[int, tuple[int, int]]] = []
+        for e in self.edges:
+            spans: dict[int, tuple[int, int]] = {}
+            for s, c in self.runs[e.template]:
+                lo, hi = spans.get(s, (c, c))
+                spans[s] = (min(lo, c), max(hi, c))
+            self.edge_columns.append(spans)
 
     def _build(self) -> None:
         engine = self.engine
@@ -183,23 +201,30 @@ class DependencyIndex:
         self, sheet: int, col: int, first: int, last: int
     ) -> Iterator[tuple[int, int, int, int]]:
         """Runs of formula cells reading any cell of the run (sheet, col, first..last)."""
-        for (dr, dc), tids in self.offsets.items():
+        for (dr, dc), at in self.offset_columns.items():
             c = col - dc
             if not 0 <= c <= MAX_COL:
+                continue
+            tids = at.get((sheet, c))
+            if tids is None:  # no template of this offset has a cell in column c
                 continue
             rows = (max(first - dr, 0), min(last - dr, MAX_ROW))
             if rows[0] > rows[1]:
                 continue
             for tid in tids:
                 yield from self._template_runs(tid, sheet, rows, (c, c))
-        for e in self.edges:
+        for e, spans in zip(self.edges, self.edge_columns, strict=True):
             if e.target is not None and e.target != sheet:
-                continue
-            row_span = _axis(first, last, e.r1, e.r1_abs, e.r2, e.r2_abs, MAX_ROW)
-            if row_span is None:
                 continue
             col_span = _axis(col, col, e.c1, e.c1_abs, e.c2, e.c2_abs, MAX_COL)
             if col_span is None:
+                continue
+            if e.target is None:  # the formulas are on this sheet: are any in these columns?
+                held = spans.get(sheet)
+                if held is None or held[1] < col_span[0] or held[0] > col_span[1]:
+                    continue
+            row_span = _axis(first, last, e.r1, e.r1_abs, e.r2, e.r2_abs, MAX_ROW)
+            if row_span is None:
                 continue
             formula_sheets = [sheet] if e.target is None else sorted(self.sheets_of[e.template])
             dormant = self.engine.dormant if e.volatile_name else None
