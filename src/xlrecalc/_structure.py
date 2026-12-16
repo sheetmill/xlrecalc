@@ -37,6 +37,7 @@ caches' records, which Excel refreshes.
 
 from __future__ import annotations
 
+import functools
 import re
 from collections.abc import Callable, Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -116,8 +117,14 @@ CODES: dict[str, str] = {
 }
 
 
+@functools.lru_cache(maxsize=256)
+def _attr_pattern(name: str) -> re.Pattern[str]:
+    """``_ATTR`` for ``name``, compiled once: a sheet's edit reads attributes millions of times."""
+    return re.compile(_ATTR.format(name))
+
+
 def _attr(attrs: str, name: str) -> str | None:
-    m = re.search(_ATTR.format(name), attrs)
+    m = _attr_pattern(name).search(attrs)
     return m.group(1) if m else None
 
 
@@ -126,7 +133,7 @@ def _set_attr(attrs: str, name: str, value: str | None) -> str:
         return re.sub(r"\s+" + name + r'="[^"]*"', "", attrs)
     if _attr(attrs, name) is None:
         return f'{attrs} {name}="{value}"'
-    return re.sub(_ATTR.format(name), lambda _: f'{name}="{value}"', attrs, count=1)
+    return _attr_pattern(name).sub(lambda _: f'{name}="{value}"', attrs, count=1)
 
 
 def _unescape(text: str) -> str:

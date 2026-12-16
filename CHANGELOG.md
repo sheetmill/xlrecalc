@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Faster: a range made into an array (an array formula over whole columns, `SUMPRODUCT` and the
   other functions reading arrays) reads the cell store a column at a time, not a cell at a time,
   every value unchanged.
+- Faster: structural edits (`xlrecalc.structure`) compile each attribute's pattern once, not
+  once per cell.
 
 ## [0.18.0] - 2026-12-15
 
