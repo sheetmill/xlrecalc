@@ -2,7 +2,7 @@
 
     uv run python tools/release_checks.py --out OUT [--rev HEAD] [--previous VERSION]
         [--bench-rounds 3] [--bench-only | --skip-bench]
-        [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/amd64] [--linux-cap 1200]
+        [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/arm64] [--linux-cap 1200]
         [--linux-lock DIR] [--docker docker]
         [--corpus DIR ...] [--corpus-jobs 6] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
         [--consumer DIR[@REF] ...] [--scan COMMAND ...] [--cap 5400]
@@ -37,7 +37,10 @@ command waits for all of them:
 - ``xlformat-newest``: the default tier with the lock upgraded to the newest xlformat released;
 - ``linux-<version>``: the default tier in a ``python:<version>-slim`` container per ``--linux``
   version, side by side (the source is unpacked under ``--linux-root``, a folder the container
-  runtime can mount; the log prints the interpreter), each capped at ``--linux-cap`` seconds; with
+  runtime can mount; the log prints the interpreter and the machine), each capped at
+  ``--linux-cap`` seconds. ``--linux-platform`` defaults to ``linux/arm64``, the machine's own on
+  an arm64 Mac: an emulated ``linux/amd64`` takes more than twice as long, and CI's test jobs
+  run on x86_64, so only a release whose rows depend on x86_64's last bits needs it here; with
   ``--linux-lock DIR``, the versions run while holding a lock, the directory made by the first to
   start and removed by the last to end, so that two runs of this command on one machine take
   their turns at the container runtime (it waits while the directory exists);
@@ -429,7 +432,7 @@ def main() -> int:
     parser.add_argument("--skip-bench", action="store_true", help="start after the benchmark")
     parser.add_argument("--linux", nargs="*", default=["3.11", "3.14"])
     parser.add_argument("--linux-root", help="a folder the container runtime can mount")
-    parser.add_argument("--linux-platform", default="linux/amd64")
+    parser.add_argument("--linux-platform", default="linux/arm64")
     parser.add_argument("--linux-cap", type=int, default=1200, help="seconds per Linux run")
     parser.add_argument("--linux-lock", help="a directory to hold as a lock while Linux runs")
     parser.add_argument("--docker", default="docker")
