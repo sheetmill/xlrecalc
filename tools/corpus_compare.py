@@ -200,27 +200,37 @@ def _members(engine: Engine, n: int) -> list[tuple[int, int]]:
     return [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1) if (r, c) != (row, col)]
 
 
-def _cached_values(engine: Engine, path: str) -> dict[int, Any]:
-    """Excel's cached value of every formula cell and every cell an array formula fills."""
+def _cached_values(engine: Engine, path: str) -> tuple[dict[int, Any], int, Any]:
+    """Excel's cached value of every formula cell and every cell an array formula fills.
+
+    With them, from the same pass over the cells, the count of data-table formulas, and the
+    workbook's calculation properties: a sheet's cells are read once here, not once more for
+    the count.
+    """
     out: dict[int, Any] = {}
+    tables = 0
     with xlio.open(path) as book:
+        calc = book.calc
         for index, sheet in enumerate(book.sheets):
             if sheet.kind != "worksheet":
                 continue
             for cell in sheet.cells():
+                formula = cell.formula
+                if formula is not None and formula.kind == "dataTable":
+                    tables += 1
                 n = node(index, cell.row - 1, cell.column - 1)
-                if cell.formula is None and engine.member_of(n) is None:
+                if formula is None and engine.member_of(n) is None:
                     continue
                 value = _value(cell, engine.date1904, engine.quirks)
                 if value is not None:
                     out[n] = value
-    return out
+    return out, tables, calc
 
 
 def compare_workbook(path: str) -> dict[str, Any]:
     """One workbook's counts, labels and distinct mismatches."""
     engine = load(path, recalc_on_load="full", platform="mac")  # see the module docstring
-    cached = _cached_values(engine, path)
+    cached, tables, calc = _cached_values(engine, path)
     formulas = [(index << 34) | key for index, s in enumerate(engine.sheets) for key in s.templates]
     chains: list[int] = []
     keep_cycle = engine._keep_cycle
@@ -369,14 +379,6 @@ def compare_workbook(path: str) -> dict[str, Any]:
 
     downstream = {label: len(set(engine.dependents(seeds))) for label, seeds in label_seeds.items()}
     after_own = len(set(engine.dependents(alone_differs))) if alone_differs else 0
-    with xlio.open(path) as book:
-        calc = book.calc
-        tables = 0
-        for sheet in book.sheets:
-            if sheet.kind == "worksheet":
-                tables += sum(
-                    1 for c in sheet.cells() if c.formula and c.formula.kind == "dataTable"
-                )
     return {
         "counts": dict(counts),
         "labels": dict(labels),
