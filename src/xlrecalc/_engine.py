@@ -19,13 +19,14 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, replace
 from functools import cmp_to_key
-from itertools import chain
+from itertools import chain, repeat
 from typing import Any
 
 import xlformat
 
 from xlrecalc._arith import flush
 from xlrecalc._arrays import (
+    Array,
     ArrayLimitError,
     NotImplementedFormError,
     Padded,
@@ -175,6 +176,23 @@ class _Cells:
 
     def get(self, sheet: int, row: int, col: int) -> Value:
         return self.sheets[sheet].values.get(row * COLS + col, BLANK)
+
+    def dense(self, sheet: int, r1: int, c1: int, r2: int, c2: int) -> Array | None:
+        """The box's values as an array, each as ``get`` reads it, or None from a subclass.
+
+        A plain read has no effect, so the cells are read a column at a time, in C (``map`` over
+        the store's dict), not one call each: a range of whole columns is a million cells a
+        column. A subclass's reads check or resolve cells first, in an order that matters, and
+        ``to_array`` reads those one by one.
+        """
+        if type(self) is not _Cells:
+            return None
+        get = self.sheets[sheet].values.get
+        end = (r2 + 1) * COLS
+        columns = [
+            map(get, range(r1 * COLS + c, end + c, COLS), repeat(BLANK)) for c in range(c1, c2 + 1)
+        ]
+        return tuple(zip(*columns, strict=False))
 
     def box(
         self, sheet: int, r1: int, c1: int, r2: int, c2: int
@@ -1199,10 +1217,17 @@ class Engine:
         if 2 * height > v.rows:
             return to_array(v)
         check_area(height, v.columns, self.max_array_cells)
-        head = tuple(
-            tuple(cells.get((r, c), BLANK) for c in range(v.columns)) for r in range(height)
-        )
-        return Padded(head, v.rows, v.columns, BLANK)
+        blank_row = (BLANK,) * v.columns
+        rows: list[tuple[Value, ...]] = [blank_row] * height
+        filled: dict[int, list[Value]] = {}
+        for (r, c), x in cells.items():
+            row = filled.get(r)
+            if row is None:
+                row = filled[r] = list(blank_row)
+            row[c] = x
+        for r, row in filled.items():
+            rows[r] = tuple(row)
+        return Padded(tuple(rows), v.rows, v.columns, BLANK)
 
     def spill_range(self, ref: Any) -> Any:
         """``A1#`` (``_xlfn.ANCHORARRAY(A1)``): the range the dynamic array at A1 spills into."""

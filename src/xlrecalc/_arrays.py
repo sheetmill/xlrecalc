@@ -70,8 +70,18 @@ def is_array(v: object) -> bool:
 
 
 def to_array(ref: Ref) -> Array:
-    """A reference's values as an array (blanks stay blank), within the engine's array limit."""
-    check_area(ref.rows, ref.columns, getattr(ref.source, "limit", None))
+    """A reference's values as an array (blanks stay blank), within the engine's array limit.
+
+    A source with a ``dense`` method that answers (the store, read without evaluating) gives the
+    array in one pass; any other is read cell by cell, in row-major order, through ``value``.
+    """
+    source = ref.source
+    check_area(ref.rows, ref.columns, getattr(source, "limit", None))
+    dense = getattr(source, "dense", None)
+    if dense is not None:
+        array = dense(ref.sheet, ref.r1, ref.c1, ref.r2, ref.c2)
+        if array is not None:
+            return array  # type: ignore[no-any-return]
     return tuple(tuple(ref.value(r, c) for c in range(ref.columns)) for r in range(ref.rows))
 
 

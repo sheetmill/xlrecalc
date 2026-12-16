@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   templates with cells in the column the offset points to, and skips a range reference whose
   template has no cell in the columns it reaches, every result and its order unchanged
   (ARCHITECTURE.md §6.1).
+- Faster: a range made into an array (an array formula over whole columns, `SUMPRODUCT` and the
+  other functions reading arrays) reads the cell store a column at a time, not a cell at a time,
+  every value unchanged.
 
 ## [0.18.0] - 2026-12-15
 
