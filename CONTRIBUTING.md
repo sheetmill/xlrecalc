@@ -55,10 +55,10 @@ python tools/doc_check.py                # the docs and changelog name what the 
 
 `tools/doc_check.py` checks that the documentation and the changelog name every public exception
 and every code `structure.refusal` returns, and that the documentation names every known deviation
-of `QUIRKS.md` (each a `###` heading under "Known deviations"), the changelog those added since the
-last release. A test
-that allows a known deviation says so with the comment `# known deviation: <title>`, the title
-exactly as its heading; a marker naming no heading fails the check.
+of `QUIRKS.md` (each a `###` heading under "Known deviations"), and that the changelog names those
+added since the last release. A test that allows a known deviation says so with the comment
+`# known deviation: <title>`, the title exactly as its heading; a marker naming no heading fails the
+check.
 
 The examples in `README.md` and `docs/*.md` run as doctests, so a change of behavior shows up
 there too.

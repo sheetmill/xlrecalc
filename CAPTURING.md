@@ -183,7 +183,9 @@ files, its capture is cited here rather than repeated: [`errors`](https://github
 `tests/test_error_types.py`, and `#GETTING_DATA` written back as `#N/A`. So are the captures of
 [xlcraft](https://github.com/sheetmill/xlcraft), which makes the edits: [`overwrites`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/overwrites.tsv)
 (a range a dynamic array loses) and its part [`overwrites_4`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/overwrites_4.tsv) (deletions over a pivot table), [`sort_moves`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/sort_moves.tsv) and
-[`sort_more`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/sort_more.tsv) (what a sort takes along), each with its Excel for Mac twin.
+[`sort_more`](https://github.com/sheetmill/xlcraft/blob/d8bd550a27792d6d75e6c5110a981a2417c47075/tests/captures/windows/sort_more.tsv) (what a sort takes along) and
+[`enter_validation_areas`](https://github.com/sheetmill/xlcraft/blob/1eb276f31037616afe1af642220c4205916cfd40/tests/captures/windows/enter_validation_areas.tsv) (where a data validation's custom rule measures its relative
+references from), each with its Excel for Mac twin.
 xlio's [`pivot_read`](https://github.com/sheetmill/xlio/blob/7a827e495155d6d057fde3d5b962439086aaddd7/tests/captures/pivot_read.tsv) (Excel for Mac 16.115, and
 [Excel for Windows](https://github.com/sheetmill/xlio/blob/7a827e495155d6d057fde3d5b962439086aaddd7/tests/captures/windows/pivot_read.tsv), the same values) is `GETPIVOTDATA`'s:
 ten calls over four pivot tables, the workbook `tests/captures/pivot_read.xlsx`, byte for byte xlio's

@@ -26,8 +26,9 @@ if structure.refusal(edit, sheet_xml, tables, pivots) is None:
 
 `refusal` returns `None` for an edit this module makes as Excel does, or a `Refusal` whose `code`
 says why it does not. Codes starting `rows.` or `columns.` (rows or columns inserted or deleted),
-`cells.` (cells shifted across part of the sheet), `range.` (a copy or move), `sort.` and `table.`
-(a table or a column renamed) name an edit Excel would not make. A `copy.` code names an edit
+`cells.` (cells shifted across part of the sheet), `range.` (a copy or move), `sort.` (a sort of a
+range holding part of a merge or an array formula) and `table.` (a table or a column renamed to a
+name Excel refuses or another already has) name an edit Excel would not make. A `copy.` code names an edit
 Excel makes whose new parts this module does not write: the caller makes them, naming the code in
 `refusal`'s `handled`, or refuses the edit.
 

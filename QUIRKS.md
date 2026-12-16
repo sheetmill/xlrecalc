@@ -487,7 +487,7 @@ fit no more rows. Listed in `tests/test_captures.py`.
 
 ### Empty arguments
 
-An empty argument: `VDB` with an empty `factor` is `#DIV/0!` in Excel and 0 here (two rows of `empty_args`). Two others there carry the known noise of `MULTINOMIAL` and `CUMIPMT`.
+`VDB` with an empty `factor` is `#DIV/0!` in Excel and 0 here (two rows of `empty_args`). Two others there carry the known noise of `MULTINOMIAL` and `CUMIPMT`.
 
 ### Text order
 

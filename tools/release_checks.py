@@ -48,8 +48,7 @@ command waits for all of them:
 - ``consumer-<name>``: each ``--consumer`` checkout's own tests (its committed ``HEAD``, or the
   commit or branch after ``@``; all extras), with this package from a wheel of ``--rev``;
 - ``scan-<n>``: each ``--scan``, a command of the caller's, run by ``bash`` from this checkout,
-  given nothing else; it passes when it exits 0 (a public-content scan kept outside the
-  repository, say).
+  given nothing else; it passes when it exits 0.
 
 The peaks add up: the corpus workers, the test runs and the containers all run at once, so keep
 their sum well under the machine's memory. ``OUT/summary.txt`` gets the benchmark's figures, one
