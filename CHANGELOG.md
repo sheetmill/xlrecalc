@@ -8,24 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- Faster: finding the formulas that read changed cells (a recalculation after an edit, the
-  report of what an iterative calculation kept) lists once per column what a lookup there can
-  reach: for each single-cell offset only the templates with cells in the column it points to,
-  and only the range references whose template has cells in the columns they reach, each with
-  the rows of those cells, so a lookup skips what its rows cannot reach. Every result and its
-  order are unchanged (ARCHITECTURE.md §6.1).
-- Faster: a range made into an array (an array formula over whole columns, `SUMPRODUCT` and the
-  other functions reading arrays) reads the cell store a column at a time, not a cell at a time,
-  every value unchanged.
-- Faster: structural edits (`xlrecalc.structure`) compile each attribute's pattern once, not
-  once per cell.
-- Faster: an exact `MATCH`, `VLOOKUP` or `HLOOKUP` over cells that need no check before they
-  are read compares them in one loop over the cell store, in the order the search reads them,
-  every result unchanged (ARCHITECTURE.md §7.7).
-- Faster: finding the array formulas whose ranges meet a box a formula reads (the scheduler's
-  precedents and its checks) looks in column buckets of a sheet's array ranges, made once the
-  sheet's ranges have been scanned a few times unchanged, every result and its order unchanged
+- Finding the formulas that depend on changed cells is faster in workbooks with many different
+  formulas. Each changed column of cells was tested against every distinct reference shape in
+  the workbook; the formulas a change in a column can reach are now listed once for that column
+  (ARCHITECTURE.md §6.1). This speeds up a recalculation after an edit, a recalculation that
+  starts from part of the workbook (volatile formulas, a spill that moved), and the report of
+  what depends on values kept from the file or on cells that could not be computed. A full
+  recalculation, which evaluates every formula, does not look dependents up, and a workbook of
+  a few formula shapes down long columns gains little.
+- Workbooks with many array formulas recalculate faster: the array formulas whose ranges a
+  formula reads are found by column, not by testing every array formula on the sheet
   (ARCHITECTURE.md §7.1).
+- Exact lookups are faster: `MATCH` with match type 0, and `VLOOKUP` and `HLOOKUP` with an exact
+  match, compare a range's cells in a single pass (ARCHITECTURE.md §7.7).
+- Array formulas over whole columns, and `SUMPRODUCT` and the other functions that read a range
+  as an array, read the range a column at a time, which is faster.
+- Structural edits (`xlrecalc.structure`) are faster.
+- Every result is unchanged: these changes only make the same work faster.
 
 ## [0.18.0] - 2026-12-15
 
