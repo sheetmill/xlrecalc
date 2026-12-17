@@ -88,15 +88,15 @@ _REF = re.compile(r"([A-Z]{1,3})(\d+)")
 CODES: dict[str, str] = {
     "rows.legacy_array": "through part of a legacy array formula",
     "rows.off_grid": "pushing cells with content past the last row or column",
-    "rows.pivot_table": "through a pivot table, or taking a whole one",
+    "rows.pivot_table": "through a pivot table, not all of it",
     "rows.table_header": "rows deleted through a table's header but not the whole table",
     "columns.legacy_array": "through part of a legacy array formula",
     "columns.off_grid": "pushing cells with content past the last row or column",
-    "columns.pivot_table": "through a pivot table, or taking a whole one",
+    "columns.pivot_table": "through a pivot table, not all of it",
     "cells.legacy_array": "through part of a legacy array formula",
     "cells.off_grid": "pushing cells with content past the last row or column",
     "cells.auto_filter": "cells shifted through the sheet's auto filter",
-    "cells.pivot_table": "through a pivot table, or taking a whole one",
+    "cells.pivot_table": "through a pivot table, not all of it",
     "cells.table": "cells shifted partly outside a table",
     "range.merged": "a copy onto, or a move of, part of a merge",
     "range.legacy_array": "a copy onto, or a move of, part of a legacy array",
@@ -287,14 +287,10 @@ def refusal(
         side = (c1, c2) if rows else (r1, r2)  # cells shifted across a span: that span's lines
         if edit.span is not None and (edit.span[1] < side[0] or side[1] < edit.span[0]):
             continue
-        across = edit.span is None or (edit.span[0] <= side[0] and side[1] <= edit.span[1])
         end = edit.at - edit.count - 1 if edit.count < 0 else edit.at
         through = lo < edit.at <= hi or (edit.count < 0 and edit.at <= hi and lo <= end)
-        if through and not (edit.count < 0 and edit.at <= lo and hi <= end and across):
+        if through and not _pivot_taken(found, edit):  # a whole one: Excel deletes it
             return f"{lines}.pivot_table", f"an edit through the pivot table at {place}"
-        if edit.count < 0 and lo <= end and edit.at <= hi:
-            # Excel deletes the whole table with it, whose parts this module does not remove
-            return f"{lines}.pivot_table", f"a deletion of the whole pivot table at {place}"
     sheet_text = sheet_xml.decode("utf-8")
     sheet_filter = re.search(r'<autoFilter\b[^>]*?\bref="([^"]*)"', sheet_text)
     if edit.span is not None and sheet_filter is not None and ":" in sheet_filter.group(1):
@@ -2235,12 +2231,35 @@ def _pivot_box(xml: bytes) -> tuple[int, int, int, int] | None:
     return r1, c1, r2, c2
 
 
-def edit_pivot_table(xml_bytes: bytes, edit: Edit) -> bytes:
+def _pivot_taken(box: tuple[int, int, int, int], edit: Edit) -> bool:
+    """Whether a deletion of rows, columns or cells takes all of a pivot table's cells (``box``).
+
+    Excel then deletes the table (xlcraft's capture ``overwrites``, both platforms).
+    """
+    if edit.kind not in ("rows", "columns") or edit.count >= 0:
+        return False
+    r1, c1, r2, c2 = box
+    rows = edit.kind == "rows"
+    lo, hi = (r1, r2) if rows else (c1, c2)
+    side = (c1, c2) if rows else (r1, r2)
+    across = edit.span is None or (edit.span[0] <= side[0] and side[1] <= edit.span[1])
+    return across and edit.at <= lo and hi <= edit.at - edit.count - 1
+
+
+def edit_pivot_table(xml_bytes: bytes, edit: Edit) -> bytes | None:
     """A pivot table on the edited sheet after ``edit``: its place moved as a reference.
+
+    ``None`` when the edit deletes the table: a deletion of the sheet, or of rows, columns or
+    cells taking all of its cells (:func:`_pivot_box`).
 
     Captured: rows or columns inserted or deleted above or before it move it; edits beside and
     below it leave it. An edit through it is not made (:func:`refusal`).
     """
+    if edit.kind == "delete_sheet":
+        return None
+    box = _pivot_box(xml_bytes)
+    if box is not None and _pivot_taken(box, edit):
+        return None
     if edit.kind not in ("rows", "columns") or edit.span is not None:
         return xml_bytes
     xml = xml_bytes.decode("utf-8")

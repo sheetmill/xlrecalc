@@ -138,7 +138,11 @@ def apply(source: Path, target: Path, edit: Edit, platform: str = "windows") -> 
             elif p.endswith(".vml"):
                 parts[p] = edit_vml(parts[p], made)
             elif "/pivotTables/" in p:
-                parts[p] = edit_pivot_table(parts[p], made)
+                pivot = edit_pivot_table(parts[p], made)
+                if pivot is None:  # the edit deletes the table: its part and relationship go
+                    _drop_table(parts, edited, p)
+                else:
+                    parts[p] = pivot
             elif "/threadedComments/" in p:
                 parts[p] = edit_threaded_comments(parts[p], made)
     for p in list(parts):

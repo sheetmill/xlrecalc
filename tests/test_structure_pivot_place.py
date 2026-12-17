@@ -3,7 +3,7 @@
 A pivot table's cells are its location and its report filters' cells above it: Excel deletes the
 table with an edit that takes all of them and makes none that takes part of them (xlcraft's capture
 ``overwrites``, both platforms: its cases by name below, on its base's table). ``refusal`` refuses
-both: the first because this module does not remove a table's parts.
+the second; for the first, and for a deleted sheet, ``edit_pivot_table`` gives ``None``.
 """
 
 from __future__ import annotations
@@ -35,13 +35,37 @@ TABLE = (
         ("gone_cells_body", Edit.delete_columns("Pivot", 2, 4, span=(4, 9)), False),
     ],
 )
-def test_a_deletion_of_a_whole_table_or_of_part_of_one_is_refused(
+def test_a_deletion_of_a_whole_table_deletes_it_and_one_of_part_is_refused(
     case: str, edit: Edit, whole: bool
 ) -> None:
     reason = structure.refusal(edit, b"<worksheet/>", [], [TABLE])
-    assert reason is not None, case
-    assert reason.code.endswith(".pivot_table")
-    assert reason.message.startswith("a deletion of the whole" if whole else "an edit through")
+    if whole:  # with its report filters' rows or columns, or cells across all of it
+        assert reason is None, case
+        assert structure.edit_pivot_table(TABLE, edit) is None, case
+    else:
+        assert reason is not None, case
+        assert reason.code.endswith(".pivot_table")
+        assert reason.message.startswith("an edit through")
+
+
+def test_a_deleted_sheet_deletes_its_tables() -> None:
+    edit = Edit.delete_sheet("Pivot", ["Pivot", "Data"])
+    assert structure.refusal(edit, b"<worksheet/>", [], [TABLE]) is None
+    assert structure.edit_pivot_table(TABLE, edit) is None
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        Edit.delete_rows("Pivot", 1),  # above its filters: it moves up
+        Edit.delete_columns("Pivot", 1),  # before it: it moves left
+        Edit.delete_rows("Pivot", 11, 3),  # below it
+        Edit.rename_sheet("Pivot", "Other"),
+    ],
+)
+def test_an_edit_that_leaves_the_table_gives_its_part(edit: Edit) -> None:
+    assert structure.refusal(edit, b"<worksheet/>", [], [TABLE]) is None
+    assert isinstance(structure.edit_pivot_table(TABLE, edit), bytes)
 
 
 @pytest.mark.parametrize(

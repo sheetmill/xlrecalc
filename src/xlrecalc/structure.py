@@ -43,9 +43,10 @@ by part, in this order:
    sheet_sizes(sheet_xml, styles_xml, platform=...)`` from the sheet's XML before step 3 (pass it to
    the edited sheet's ``edit_sheet`` too, for its OLE objects and controls), then
    ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables, ``edit_pivot_table(xml,
-   made)``. For every chart part of the workbook, ``edit_chart(xml, made)``, and for every pivot
-   cache definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name
-   the edited sheet from anywhere).
+   made)``, whose ``None`` means the edit deletes the table: drop the part and the sheet's
+   relationship to it. For every chart part of the workbook, ``edit_chart(xml, made)``, and for
+   every pivot cache definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a
+   cache may name the edited sheet from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
    for its comments part, ``edit_note_shapes(xml, made, sizes=sizes, sheet=name)`` for its legacy
@@ -629,7 +630,7 @@ def refusal(
     xlcraft's capture ``overwrites``), or of rows through a table's header row but not the whole
     table is not made (Excel for Windows refuses it; Excel for Mac makes no change for some, without
     a message). A deletion that takes a whole pivot table, which Excel makes, deleting the table, is
-    refused too: this module does not remove a table's parts. Cells shifted inside a table follow
+    not refused: :func:`edit_pivot_table` gives ``None`` for it. Cells shifted inside a table follow
     Excel's table commands, the range giving the count (captures ``structure_tables``,
     ``structure_table_commands``): down, Insert Table Rows Above; right, Insert Table Columns to the
     Left; up, Delete Table Rows; left, Delete Table Columns (:func:`effective_edit` gives the edit
@@ -1043,16 +1044,23 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     return _kept(xml, own, _structure.edit_chart(own, edit._edit))
 
 
-def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes:
-    """A pivot table part of the edited sheet after ``edit``: its place moved.
+def edit_pivot_table(xml: bytes, edit: Edit, /) -> bytes | None:
+    """A pivot table part of the edited sheet after ``edit``, or ``None`` when the edit deletes it.
 
-    Rows or columns inserted or deleted above or before it move it; an edit through it is
-    refused (:func:`refusal`). Its location may be one cell.
+    Returns:
+        The table's new XML: its place moved by rows or columns inserted or deleted above or
+        before it (its location may be one cell). ``None``: the edit deletes the table, as Excel
+        does, by deleting its sheet, or rows, columns or cells that take all of its cells (its
+        location and its report filters' cells above it; xlcraft's capture ``overwrites``). The
+        caller drops the part and the sheet's relationship to it, as for :func:`edit_table`. The
+        function leaves the pivot cache the table read to the caller, since other tables may share
+        it. An edit through part of it is refused (:func:`refusal`).
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
     own = plain(xml)
-    return _kept(xml, own, _structure.edit_pivot_table(own, edit._edit))
+    made = _structure.edit_pivot_table(own, edit._edit)
+    return None if made is None else _kept(xml, own, made)
 
 
 def edit_pivot_cache(xml: bytes, edit: Edit, /) -> bytes:

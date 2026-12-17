@@ -36,15 +36,15 @@ Excel makes whose new parts this module does not write: the caller makes them, n
 |---|---|
 | `rows.legacy_array` | through part of a legacy array formula |
 | `rows.off_grid` | pushing cells with content past the last row or column |
-| `rows.pivot_table` | through a pivot table, or taking a whole one |
+| `rows.pivot_table` | through a pivot table, not all of it |
 | `rows.table_header` | rows deleted through a table's header but not the whole table |
 | `columns.legacy_array` | through part of a legacy array formula |
 | `columns.off_grid` | pushing cells with content past the last row or column |
-| `columns.pivot_table` | through a pivot table, or taking a whole one |
+| `columns.pivot_table` | through a pivot table, not all of it |
 | `cells.legacy_array` | through part of a legacy array formula |
 | `cells.off_grid` | pushing cells with content past the last row or column |
 | `cells.auto_filter` | cells shifted through the sheet's auto filter |
-| `cells.pivot_table` | through a pivot table, or taking a whole one |
+| `cells.pivot_table` | through a pivot table, not all of it |
 | `cells.table` | cells shifted partly outside a table |
 | `range.merged` | a copy onto, or a move of, part of a merge |
 | `range.legacy_array` | a copy onto, or a move of, part of a legacy array |
