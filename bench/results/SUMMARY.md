@@ -238,6 +238,21 @@ in 12.85 s, and peaks at 889 MB (`ru_maxrss`; the other two rounds 856 and 867 M
 `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in 5.22 s. 0.17.0 in the same rounds:
 49.54 s, 863 MB (857 and 888), 5.28 s.
 
+At 1,000,000 rows, xlrecalc 0.18.1 on xlio 0.10.1 and xlformat 0.17.1 (Python 3.11.18), three
+rounds alternating with 0.18.0 in one session, before the other release checks (raw output in
+`release_0_18_1.jsonl`, every run, each labeled with its side and its commit: `v0.18.1` for the
+release commit, measured before its figures were added, the only change): best of three, it loads in
+16.19 s, evaluates in 13.19 s, writes in 21.30 s, 50.68 s in all, writes again with nothing changed
+in 13.23 s, and peaks at 857 MB (`ru_maxrss`; the other two rounds 956 and 871 MB);
+`engine_bench.py 1000000 --xlsx` changes A1 and recomputes in 5.58 s. 0.18.0 in the same rounds:
+50.58 s, 950 MB (807 and 822), 5.49 s. Round by round, the two sides' ranges overlap for the whole
+`recalculate` (50.68-51.02 s against 50.58-51.13 s), for each of its steps, and for its peak
+(857-956 MB against 807-950 MB). In `engine_bench.py`, 0.18.1 is slower in every round to change
+A1 and recompute (5.58-5.72 s against 5.49-5.52 s, 1.5% best against best) and to evaluate every
+formula (13.89-14.00 s against 13.67-13.87 s, 1.7%), and faster in every round to find what a
+change dirties: 0.10-0.12 ms against 0.14-0.15 ms from A1, 0.05-0.06 ms against 0.11-0.12 ms from
+the last cell.
+
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first

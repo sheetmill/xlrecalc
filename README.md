@@ -320,9 +320,9 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
 
 On a workbook of 1,000,000 rows and 3,000,003 formulas written by openpyxl (so no formula has a
 cached value), `recalculate` reads the file, computes every formula and writes the values back in
-49.6 s, with a peak resident set (`ru_maxrss`) of 889 MB. Changing the first cell of a dependency
-chain a million cells long and computing again takes 5.2 s. Measured with xlrecalc 0.18.0 and xlio
-0.10.0 on an Apple M4 Pro with 24 GB, CPython 3.11.18, best of three. Formulas of the same relative
+50.7 s, with a peak resident set (`ru_maxrss`) of 857 MB. Changing the first cell of a dependency
+chain a million cells long and computing again takes 5.6 s. Measured with xlrecalc 0.18.1 and xlio
+0.10.1 on an Apple M4 Pro with 24 GB, CPython 3.11.18, best of three. Formulas of the same relative
 shape share one compiled function, and dependents come from their geometry rather than per-cell
 links, so most of the memory holds the cells' values.
 
