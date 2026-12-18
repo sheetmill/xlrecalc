@@ -24,6 +24,10 @@ from xlrecalc._grammar._mover import Edit as Made
 from xlrecalc._prefixes import DRAWING, PART, VML, plain
 from xlrecalc.structure import Edit
 
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:structure.edit_chart is deprecated:DeprecationWarning"
+)  # its results are still tested here
+
 CAPTURES = Path(__file__).with_name("captures")
 _MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 _ECMA = "http://schemas.openxmlformats.org/"

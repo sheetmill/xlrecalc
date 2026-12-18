@@ -2082,8 +2082,9 @@ edit = Edit.insert_rows("Data", 8, count=2)     # also delete_rows, insert_colum
 reason = structure.refusal(edit, sheet_xml, tables)   # a Refusal (code, message) or None
 made, cells = structure.effective_edit(edit, tables)  # the edit as Excel makes it
 new_sheet = structure.edit_sheet(sheet_xml, made, sheet="Data", edited=True, cells=cells)
-# edit_table, edit_workbook, edit_drawing, edit_chart, edit_notes, ... : each part's new XML
-structure.move("SUM(Data!A1:A9)", made, host="Other", cell="B2")   # one formula's references
+# edit_table, edit_workbook, edit_drawing, edit_notes, ... : each part's new XML
+structure.move("SUM(Data!A1:A9)", made, host="Other", cell="B2")   # one formula's references,
+                                                # as each of a chart's references
 text = structure.qualify("[[#This Row],[Amount]]*3", tables_by_sheet, sheet="Data", cell="F4")
 structure.fill_table_column(sheet_xml, table_xml, "F4", text, sheet="Data")  # or None
 ```

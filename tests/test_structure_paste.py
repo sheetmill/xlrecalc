@@ -26,6 +26,10 @@ from xlrecalc import structure
 from xlrecalc._grammar._mover import Edit
 from xlrecalc._structure import refusal
 
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:structure.edit_chart is deprecated:DeprecationWarning"
+)  # its results are still tested here
+
 CAPTURES = Path(__file__).parent / "captures"
 PLATFORMS = ("mac", "windows")
 

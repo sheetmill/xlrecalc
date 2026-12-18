@@ -35,6 +35,10 @@ from xlrecalc._structure import (
     refusal,
 )
 
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:structure.edit_chart is deprecated:DeprecationWarning"
+)  # its results are still tested here
+
 pytest.importorskip("openpyxl")  # the probe builds its base with it
 
 

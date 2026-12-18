@@ -44,9 +44,11 @@ by part, in this order:
    the edited sheet's ``edit_sheet`` too, for its OLE objects and controls), then
    ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables, ``edit_pivot_table(xml,
    made)``, whose ``None`` means the edit deletes the table: drop the part and the sheet's
-   relationship to it. For every chart part of the workbook, ``edit_chart(xml, made)``, and for
-   every pivot cache definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a
-   cache may name the edited sheet from anywhere).
+   relationship to it. For every chart of the workbook, each of its references moved with ``move``
+   (a chart model read from the file gives them as formulas' text; ``edit_chart``, which moved a
+   chart part's references, is deprecated), and for every pivot cache definition,
+   ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name the edited sheet
+   from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
    for its comments part, ``edit_note_shapes(xml, made, sizes=sizes, sheet=name)`` for its legacy
@@ -71,6 +73,7 @@ new box Excel lays out for a copied note is not reproduced yet.
 from __future__ import annotations
 
 import re
+import warnings
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
@@ -342,15 +345,14 @@ class Edit:
         with its formulas naming the sheet reading the copy (hyperlinks' locations are kept), no
         ignored errors and its merges listed row by row, as Excel's copy writes it (capture
         ``structure_paste``). Its own charts are the sheet's with ``Edit.rename_sheet(sheet, new)``
-        applied by :func:`edit_chart`; :func:`edit_workbook` enters the copy and gives it the
-        sheet's names and the workbook's names that read the sheet, each reading the copy.
-        ``tables`` maps each of the sheet's tables to the name its copy takes (the caller writes
-        the copies' table parts and chooses their names): the copy's formulas naming a table name
-        its copy, as a copied range's do (:meth:`copy_range`); without it the sheet's tables are
-        :func:`refusal`'s ``copy.table``. A known deviation
-        (``QUIRKS.md``): Excel's copy may write runs of formulas alike in R1C1 form as one shared
-        formula where the sheet writes them one by one; the copy keeps the sheet's form, which reads
-        the same.
+        applied to each of their references (:func:`move`); :func:`edit_workbook` enters the copy
+        and gives it the sheet's names and the workbook's names that read the sheet, each reading
+        the copy. ``tables`` maps each of the sheet's tables to the name its copy takes (the caller
+        writes the copies' table parts and chooses their names): the copy's formulas naming a table
+        name its copy, as a copied range's do (:meth:`copy_range`); without it the sheet's tables
+        are :func:`refusal`'s ``copy.table``. A known deviation (``QUIRKS.md``): Excel's copy may
+        write runs of formulas alike in R1C1 form as one shared formula where the sheet writes them
+        one by one; the copy keeps the sheet's form, which reads the same.
 
         Raises:
             ValueError: ``sheet`` is not in ``order``, or ``new`` not once in it.
@@ -1032,12 +1034,24 @@ def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> by
 def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
 
+    Deprecated, to be removed in 1.0: it warns (``DeprecationWarning``). Move a chart's
+    references instead through a chart model read from the file, which gives each of its
+    references as a formula's text: pass each one to :func:`move` and write the results back
+    through the same model, so that a chart's references and their caches are handled in one
+    place.
+
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
     references become ``#REF!``. A known deviation (``QUIRKS.md``): Excel also rewrites the
     cached values of a series whose references are lost, writes its categories reading a deleted
     sheet as a multi-level reference (capture ``structure_paste``), and, in a chart left with no
     series that reads cells, moves the series' title and categories into its extensions.
     """
+    warnings.warn(
+        "structure.edit_chart is deprecated and will be removed in 1.0: move each of a chart's "
+        "references with structure.move, through a chart model read from the file",
+        DeprecationWarning,
+        stacklevel=2,
+    )
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
     own = plain(xml, DRAWING)

@@ -21,6 +21,10 @@ from xlrecalc import _structure, structure
 from xlrecalc._prefixes import VML, plain
 from xlrecalc.structure import Edit
 
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:structure.edit_chart is deprecated:DeprecationWarning"
+)  # its results are still tested here
+
 CAPTURES = Path(__file__).with_name("captures")
 
 

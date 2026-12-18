@@ -209,8 +209,8 @@ note's box shows only while the note is displayed.
 
 ### A chart series that loses its references
 
-A chart series whose references an edit loses: `structure.edit_chart` writes `#REF!` in each
-reference, its form and caches kept. Excel rewrites the caches, writes categories that read a
+A chart series whose references an edit loses: `structure.edit_chart` (deprecated) writes `#REF!` in
+each reference, its form and caches kept. Excel rewrites the caches, writes categories that read a
 deleted sheet as a multi-level reference (capture `structure_paste`, both platforms, pinned in
 `tests/test_structure_paste.py`), and in a chart left with no series that reads cells moves the
 series' title and categories into the chart's extensions. The series reads `#REF!` either way.

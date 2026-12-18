@@ -21,6 +21,10 @@ from tests.test_structure import _as_excel_writes, _keyed, apply
 from xlrecalc._grammar._mover import Edit
 from xlrecalc._structure import refusal
 
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:structure.edit_chart is deprecated:DeprecationWarning"
+)  # its results are still tested here
+
 pytest.importorskip("openpyxl")  # the probe builds its base with it
 
 CAPTURES = Path(__file__).parent / "captures"

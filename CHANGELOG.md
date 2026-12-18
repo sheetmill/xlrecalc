@@ -18,6 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   makes, deleting the table; it still refuses one through part of a table
   (`rows.pivot_table`, `columns.pivot_table`, `cells.pivot_table`), as Excel makes none.
 
+### Deprecated
+- `structure.edit_chart`, to be removed in 1.0: it warns (`DeprecationWarning`) and gives what
+  it gave. A chart's references move instead through a chart model read from the file, which
+  gives each reference as a formula's text, each one passed to `structure.move` and written back
+  through the same model, so that a chart's references and their caches are handled in one place.
+
 ## [0.18.1] - 2026-12-16
 
 ### Changed
