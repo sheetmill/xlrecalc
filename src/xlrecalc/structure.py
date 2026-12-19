@@ -46,9 +46,9 @@ by part, in this order:
    made)``, whose ``None`` means the edit deletes the table: drop the part and the sheet's
    relationship to it. For every chart of the workbook, each of its references moved with ``move``
    (a chart model read from the file gives them as formulas' text; ``edit_chart``, which moved a
-   chart part's references, is deprecated), and for every pivot cache definition,
-   ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name the edited sheet
-   from anywhere).
+   chart part's references, is deprecated; xlcraft's edits move them), and for every pivot cache
+   definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name the
+   edited sheet from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
    for its comments part, ``edit_note_shapes(xml, made, sizes=sizes, sheet=name)`` for its legacy
@@ -1038,7 +1038,8 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     references instead through a chart model read from the file, which gives each of its
     references as a formula's text: pass each one to :func:`move` and write the results back
     through the same model, so that a chart's references and their caches are handled in one
-    place.
+    place. `xlcraft <https://github.com/sheetmill/xlcraft>`_, which edits whole workbooks, moves
+    its charts' references with each edit.
 
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
     references become ``#REF!``. A known deviation (``QUIRKS.md``): Excel also rewrites the
