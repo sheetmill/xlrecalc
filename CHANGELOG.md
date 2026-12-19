@@ -12,8 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the edit deletes the table, by deleting its sheet or rows, columns or cells that take all of
   its cells (its location and its report filters' cells above it; xlcraft's capture
   `overwrites`). The caller drops the part and the sheet's relationship to it; the function
-  leaves the pivot cache the table read to the caller, since other tables may share it. A caller
-  type-checked strictly now handles `None`.
+  leaves the pivot cache the table read to the caller, since other tables may share it. Every
+  caller now has to handle `None`: `structure.refusal` used to refuse such a deletion of rows,
+  columns or cells, and no longer does (next entry).
 - `structure.refusal` no longer refuses a deletion that takes a whole pivot table, which Excel
   makes, deleting the table; it still refuses one through part of a table
   (`rows.pivot_table`, `columns.pivot_table`, `cells.pivot_table`), as Excel makes none.
