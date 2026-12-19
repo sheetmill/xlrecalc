@@ -560,14 +560,15 @@ column, so a rectangle yields runs, found by bisection, not cells. Single-cell r
 both axes relative, the common case, are grouped by offset, and each offset's templates by the
 columns their cells are in. What a changed run can reach depends on its column alone, apart from
 its rows: the offsets with templates in the column they point to, and the range references whose
-template has cells in the columns they reach. That list is made once per column looked up, in
-the order the offsets and references are kept, with the rows of each template's cells there, so
-a lookup walks only it and skips at once what its rows cannot reach. References to another
-sheet apply on the sheets that use the template; a defined name
-contributes its own references and those of the names it refers to or calls, each name once, so
-a recursive `LAMBDA` name ends. The index is built from the templates and the cells' runs (0.4 s
-for the 3M formulas of the 1M-row benchmark) and rebuilt when formulas change, not when values
-do.
+template has cells in the columns they reach. That list is made once per column looked up, in the
+order the offsets and references are kept, with the rows of each template's cells there, so a
+lookup walks only it and skips at once what its rows cannot reach. The lists stay with the index,
+an entry for each offset or range reference a column reaches: 113.4 MB where 4,000 different
+formulas read the same 100 columns and each column has changed (`bench/index_memory.py`).
+References to another sheet apply on the sheets that use the template; a defined name contributes
+its own references and those of the names it refers to or calls, each name once, so a recursive
+`LAMBDA` name ends. The index is built from the templates and the cells' runs (0.5 s for the 3M
+formulas of the 1M-row benchmark) and rebuilt when formulas change, not when values do.
 
 ### 6.2 Ranges
 
