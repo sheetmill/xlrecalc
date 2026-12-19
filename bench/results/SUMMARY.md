@@ -253,6 +253,19 @@ formula (13.89-14.00 s against 13.67-13.87 s, 1.7%), and faster in every round t
 change dirties: 0.10-0.12 ms against 0.14-0.15 ms from A1, 0.05-0.06 ms against 0.11-0.12 ms from
 the last cell.
 
+At 1,000,000 rows, xlrecalc 0.19.0 on xlio 0.11.0 and xlformat 0.17.1 (Python 3.11.18), three rounds
+alternating with 0.18.1 on xlio 0.10.1 in one session, before the other release checks (raw output
+in `release_0_19_0.jsonl`, every run, each labeled with its side and its commit: 0.19.0's is the
+last before the release commit, which changes no code but the version): best of three, it loads in
+16.27 s, evaluates in 13.36 s, writes in 21.21 s, 50.84 s in all, writes again with nothing changed
+in 13.07 s, and peaks at 790 MB (`ru_maxrss`; the other two rounds 868 and 818 MB); `engine_bench.py
+1000000 --xlsx` changes A1 and recomputes in 5.63 s. 0.18.1 in the same rounds: 50.61 s, 851 MB (816
+and 968), 5.58 s. Round by round, the two sides' ranges overlap for the whole `recalculate`
+(50.84-50.92 s against 50.61-50.91 s), its peak, and changing A1 (5.63-5.68 s against 5.58-5.69 s).
+0.19.0 is slower in every round to evaluate (13.30-13.36 s against 13.17-13.25 s in `recalculate`,
+1.0% best against best; 13.99-14.11 s against 13.88-13.97 s in `engine_bench.py`, 0.8%) and, in
+`engine_bench.py` alone, to load (16.40-16.49 s against 16.10-16.32 s, 1.9%).
+
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first

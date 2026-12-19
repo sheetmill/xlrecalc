@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-19
+
 ### Changed
 - **Requires `xlio==0.11.*`.**
 - `structure.edit_pivot_table` returns `bytes | None`, as `structure.edit_table` does: `None` when
@@ -1672,7 +1674,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.18.1...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/sheetmill/xlrecalc/compare/v0.18.1...v0.19.0
 [0.18.1]: https://github.com/sheetmill/xlrecalc/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/sheetmill/xlrecalc/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/sheetmill/xlrecalc/compare/v0.16.0...v0.17.0
