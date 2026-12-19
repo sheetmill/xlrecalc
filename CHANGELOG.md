@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Requires `xlio==0.11.*`.**
 - `structure.edit_pivot_table` returns `bytes | None`, as `structure.edit_table` does: `None` when
   the edit deletes the table, by deleting its sheet or rows, columns or cells that take all of
   its cells (its location and its report filters' cells above it; xlcraft's capture
