@@ -253,12 +253,6 @@ formula (13.89-14.00 s against 13.67-13.87 s, 1.7%), and faster in every round t
 change dirties: 0.10-0.12 ms against 0.14-0.15 ms from A1, 0.05-0.06 ms against 0.11-0.12 ms from
 the last cell.
 
-`bench/index_memory.py` measures what the reverse lookups keep (raw output in
-`index_memory.jsonl`, xlrecalc 0.18.1, Python 3.11.18). N formulas of N shapes reading the same 100
-columns, after an edit in each column: the lists take 28.42 MB for 1,000 formulas and 113.39 MB for
-4,000, of 32.86 MB and 130.68 MB Python then holds (3.49 MB and 13.54 MB before the edits). 12,000
-one-cell array formulas and their readers: 2.51 MB of column buckets, of 15.52 MB.
-
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first
 measured (18.9 s at 1M rows in alternating runs on the same machine; the writer's first
@@ -337,3 +331,18 @@ the sixth sheet, `Rates`, which holds one constant.
 Python's own allocations at their peak (`tracemalloc`) are 72.1 MB against 71.3 MB. In the same
 slot, `engine_bench.py`, `recalc_bench.py` and `memory_breakdown.py` at 100,000 rows are within 2%
 of 0.10.0 in time and peak.
+
+## What the reverse lookups keep in memory: 0.18.1
+
+`uv run python bench/index_memory.py shapes 1000`, `shapes 4000` and `arrays 12000`, from the
+repository root in the package's environment (Python 3.11.18; raw output in `index_memory.jsonl`).
+`shapes N`: N formulas of N shapes reading the same 100 columns, measured after an edit in each
+column. `arrays N`: N one-cell array formulas and N formulas reading a range over each. "Held" is
+what Python holds in all for the workbook (`tracemalloc`); the lists and the buckets are counted
+object by object (`sys.getsizeof`).
+
+| workbook | held before the edits | held after | lists, by column changed | column buckets of array ranges |
+|---|---|---|---|---|
+| `shapes 1000` | 3.49 MB | 32.86 MB | 28.42 MB | 0.00 MB |
+| `shapes 4000` | 13.54 MB | 130.68 MB | 113.39 MB | 0.00 MB |
+| `arrays 12000` | 15.51 MB | 15.52 MB | 0.00 MB | 2.51 MB |

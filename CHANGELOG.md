@@ -18,14 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `structure.refusal` no longer refuses a deletion that takes a whole pivot table, which Excel
   makes, deleting the table; it still refuses one through part of a table
   (`rows.pivot_table`, `columns.pivot_table`, `cells.pivot_table`), as Excel makes none.
-- The faster lookups of 0.18.1 keep memory, which its entry did not say. The formulas a change in
-  a column can reach stay listed for each column changed, until a formula or a name changes or
-  the workbook is let go: little where formulas repeat down columns or read a few columns, much
-  where many different formulas read the same many columns. After an edit in each of 100 columns
-  that 4,000 different formulas read, a workbook of 13.5 MB holds 130.7 MB, 113.4 MB of it the
-  lists; with 1,000 such formulas, 3.5 MB becomes 32.9 MB. The ranges of 12,000 array formulas,
-  listed by column, take 2.5 MB of 15.5 MB (`bench/index_memory.py`,
-  `bench/results/index_memory.jsonl`).
+- Since 0.18.1, the faster lookups keep memory: the formulas a change in a column can reach stay
+  listed for each column changed, until a formula or a name changes or the workbook is let go.
+  That is little where formulas repeat down columns or read a few columns, much where many
+  different formulas read the same many columns. After an edit in each of 100 columns that 4,000
+  different formulas read, Python holds 130.7 MB for the workbook, 113.4 MB of it the lists,
+  against 13.5 MB before the edits; with 1,000 such formulas, 32.9 MB against 3.5 MB. The ranges
+  of 12,000 one-cell array formulas, listed by column, take 2.5 MB of the 15.5 MB Python holds
+  (`bench/index_memory.py`, `bench/results/index_memory.jsonl`).
 
 ### Deprecated
 - `structure.edit_chart`, to be removed in 1.0: it warns (`DeprecationWarning`) and gives what

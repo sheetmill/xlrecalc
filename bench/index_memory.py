@@ -1,4 +1,4 @@
-"""Memory the engine's reverse lookups keep, on workbooks made to need the most of it.
+"""Memory the engine's reverse lookups keep, on generated workbooks that need much of it.
 
     uv run python bench/index_memory.py shapes N
     uv run python bench/index_memory.py arrays N
