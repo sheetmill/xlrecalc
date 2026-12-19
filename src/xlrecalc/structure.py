@@ -45,10 +45,10 @@ by part, in this order:
    ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables, ``edit_pivot_table(xml,
    made)``, whose ``None`` means the edit deletes the table: drop the part and the sheet's
    relationship to it. For every chart of the workbook, each of its references moved with ``move``
-   (a chart model read from the file gives them as formulas' text; ``edit_chart``, which moved a
-   chart part's references, is deprecated; xlcraft's edits move them), and for every pivot cache
-   definition, ``edit_pivot_cache(xml, made)``, whatever the edit (a chart or a cache may name the
-   edited sheet from anywhere).
+   (xlio's editing layer, from xlio 0.11, reads and writes them, as :func:`edit_chart` describes
+   with its caveat; ``edit_chart`` itself, which moved a chart part's references, is deprecated;
+   xlcraft's edits move them), and for every pivot cache definition, ``edit_pivot_cache(xml,
+   made)``, whatever the edit (a chart or a cache may name the edited sheet from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
    for its comments part, ``edit_note_shapes(xml, made, sizes=sizes, sheet=name)`` for its legacy
@@ -1034,12 +1034,14 @@ def edit_drawing(xml: bytes, edit: Edit, /, *, sizes: Sizes | None = None) -> by
 def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
 
-    Deprecated, to be removed in 1.0: it warns (``DeprecationWarning``). Move a chart's
-    references instead through a chart model read from the file, which gives each of its
-    references as a formula's text: pass each one to :func:`move` and write the results back
-    through the same model, so that a chart's references and their caches are handled in one
-    place. `xlcraft <https://github.com/sheetmill/xlcraft>`_, which edits whole workbooks, moves
-    its charts' references with each edit.
+    Deprecated, to be removed in 1.0: it warns (``DeprecationWarning``). To edit whole workbooks,
+    use `xlcraft <https://github.com/sheetmill/xlcraft>`_, which moves their charts' references
+    with each edit. To move a chart part's references yourself, use xlio's editing layer, from
+    xlio 0.11: with ``package = xlio.edit.open(path)``,
+    ``package.workbook().chart(part).references`` gives each reference's place (``where``) and
+    ``text``, :func:`move` moves the text, and ``package.chart(part).set_reference(where, text)``
+    writes it back. xlio is the project's internal package: it is not intended for direct use, and
+    its API may change in any minor release.
 
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
     references become ``#REF!``. A known deviation (``QUIRKS.md``): Excel also rewrites the
@@ -1048,8 +1050,8 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     series that reads cells, moves the series' title and categories into its extensions.
     """
     warnings.warn(
-        "structure.edit_chart is deprecated and will be removed in 1.0: move each of a chart's "
-        "references with structure.move, through a chart model read from the file",
+        "structure.edit_chart is deprecated and will be removed in 1.0: edit the workbook with "
+        "xlcraft, or move each reference with structure.move through xlio.edit (from xlio 0.11)",
         DeprecationWarning,
         stacklevel=2,
     )

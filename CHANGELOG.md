@@ -29,11 +29,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Deprecated
 - `structure.edit_chart`, to be removed in 1.0: it warns (`DeprecationWarning`) and gives what
-  it gave. A chart's references move instead through a chart model read from the file, which
-  gives each reference as a formula's text, each one passed to `structure.move` and written back
-  through the same model, so that a chart's references and their caches are handled in one place;
-  [xlcraft](https://github.com/sheetmill/xlcraft), which edits whole workbooks, moves its charts'
-  references with each edit.
+  it gave. To edit whole workbooks, use [xlcraft](https://github.com/sheetmill/xlcraft), which
+  moves their charts' references with each edit. To move a chart part's references yourself, use
+  xlio's editing layer, from xlio 0.11: with `package = xlio.edit.open(path)`,
+  `package.workbook().chart(part).references` gives each reference's place (`where`) and `text`,
+  `structure.move` moves the text, and `package.chart(part).set_reference(where, text)` writes it
+  back. xlio is the project's internal package: it is not intended for direct use, and its API may
+  change in any minor release.
 
 ## [0.18.1] - 2026-12-16
 
