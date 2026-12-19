@@ -24,8 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   different formulas read the same many columns. After an edit in each of 100 columns that 4,000
   different formulas read, Python holds 130.7 MB for the workbook, 113.4 MB of it the lists,
   against 13.5 MB before the edits; with 1,000 such formulas, 32.9 MB against 3.5 MB. The ranges
-  of 12,000 one-cell array formulas, listed by column, take 2.5 MB of the 15.5 MB Python holds
-  (`bench/index_memory.py`, `bench/results/index_memory.jsonl`).
+  of a sheet's array formulas, listed by column, stay until an array formula on the sheet is
+  added, removed or changes its range: for 12,000 one-cell array formulas, 2.5 MB of the 15.5 MB
+  Python holds (`bench/index_memory.py`, `bench/results/index_memory.jsonl`).
 
 ### Deprecated
 - `structure.edit_chart`, to be removed in 1.0: it warns (`DeprecationWarning`) and gives what
