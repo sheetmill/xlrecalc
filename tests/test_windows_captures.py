@@ -61,6 +61,7 @@ def test_there_is_a_windows_capture() -> None:
         "convert_family.tsv",
         "convert_odd.tsv",
         "convert_pairs.tsv",
+        "crafted_files.tsv",
         "criteria.tsv",
         "cum_large.tsv",
         "database_family.tsv",
@@ -236,6 +237,8 @@ TWO_PHASE = {
     "reference_args": "its four jobs are written by capture/refusal_probe.py's own windows-jobs, "
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's formulas, and every job's manifest is beside it",
+    "crafted_files": "its job is written by capture/crafted_probe.py's own job(), from files "
+    "openpyxl builds with the time of building; the rows are checked against the probe's cases",
     "argument_counts": "its job is written by capture/formula_bar_probe.py's own job() (counts), "
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
@@ -571,6 +574,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         for job_id, sent in manifests.items():
             assert len(json.loads(sent)["workbooks"]) == sum(r[2] == job_id for r in rows)
         return
+    if path.stem == "crafted_files":  # a probe's: each case
+        from capture.crafted_probe import CASES
+
+        assert [r[0] for r in rows] == list(CASES)
+        return
     if path.stem == "unknown_names":  # a probe's: each formula, in the probe's order
         from capture.unknown_names_probe import FORMULAS
 
@@ -730,6 +738,7 @@ COMPARED_ELSEWHERE = {
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "relative_names": "tests/test_relative_names.py, on both platforms",
     "reference_args": "tests/test_engine.py (refused_in_file), on both platforms",
+    "crafted_files": "tests/test_crafted_files.py, on both platforms",
     "unknown_names": "tests/test_unknown_names.py, on both platforms",
     "iso_dates": "tests/test_iso_dates.py, on both platforms",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",

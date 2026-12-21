@@ -1738,7 +1738,9 @@ fetches anything a file names:
 - *Content Excel refuses*: a number in `<v>` that Excel does not read (`nan`, `INF`, `1_000`,
   `+5`, `0x10`; a value too large for a double is `#NULL!`, as Excel reads it), a row off the
   grid, more cells in a row than columns, a shared string or shared-formula index that is not
-  one, are refused (capture `value_forms`); a column reference off the grid places the cell by
+  one, are refused (capture `value_forms`), and so are a shared formula's `si` from 2^32-1 up
+  and a workbook with no sheet, which Excel refuses too (capture `crafted_files`: it opens an
+  `si` of 2^31-1); a column reference off the grid places the cell by
   position, as Excel does. Calculation settings, styles and metadata indexes that lead nowhere
   are ignored.
 - *Array sizes*: no formula makes an array past `ReadLimits.max_array_cells`, and the functions

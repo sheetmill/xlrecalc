@@ -1,0 +1,14 @@
+# suite: crafted_files
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/crafted_probe.py (CASES, each file alone)
+# method: Excel opens each file and saves a copy; a file it would repair fails with -50
+# columns: case, opened, sheets, B1 formula, B1 value, B2 formula, B2 value (Python repr)
+si_zero	True	1	'<f t="shared" ref="B1:B2" si="0">D1*2</f>'	2.0	'<f t="shared" si="0"/>'	4.0
+si_65535	True	1	'<f t="shared" ref="B1:B2" si="0">D1*2</f>'	2.0	'<f t="shared" si="0"/>'	4.0
+si_2_31	True	1	'<f t="shared" ref="B1:B2" si="0">D1*2</f>'	2.0	'<f t="shared" si="0"/>'	4.0
+si_max	False					
+si_past	False					
+si_2_64	False					
+no_sheets	False					

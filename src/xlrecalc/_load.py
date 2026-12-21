@@ -724,6 +724,11 @@ def saved_by_excel(book: xlio.Workbook) -> bool:
     )
 
 
+_SI_REFUSED = 2**32 - 1
+"""A shared formula's ``si`` from which Excel refuses the file (capture ``crafted_files``: it
+opens 2^31-1, renumbering it, and refuses 2^32-1, 10^10 and 2^64-1; between, not captured)."""
+
+
 def _iterate_count(count: int | None) -> int:
     """The file's ``iterateCount`` in Excel's range, 1 to 32,767; 100 when absent or unreadable."""
     return 100 if count is None or count < 1 else min(count, 32_767)
@@ -836,6 +841,8 @@ class _Loader:
             if any(r.type.endswith("/table") for r in sheet.relationships):
                 for table in sheet.tables:
                     engine.add_table(sheet.name, table)
+        if not book.sheets:  # capture crafted_files: Excel refuses it
+            raise xlio.PackageError("the workbook has no sheet, which Excel refuses")
         active = book.views[0].active_tab if book.views else 0
         if not 0 <= active < len(book.sheets):
             active = 0
@@ -1235,6 +1242,11 @@ def _load_sheet(state: _SheetLoad, cells: Iterable[xlio.Cell]) -> Generator[xlio
             f = cell.formula
             if cached is not None:
                 s.set(row, col, cached)
+            if f is not None and f.si is not None and f.si >= _SI_REFUSED:
+                raise xlio.PackageError(
+                    f"row {row + 1}, column {col + 1}: a shared formula index of {f.si}, past "
+                    "Excel's, which Excel refuses"
+                )
             if f is None:
                 if cached is None and ranges and _filled_by(ranges, row, col) is not None:
                     queued.append(row * COLS + col)

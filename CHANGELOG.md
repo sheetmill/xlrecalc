@@ -48,6 +48,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reported uncomputed with every cell after it; it is reported under a label naming the function
   (capture `unknown_names`, both platforms). In a file Excel saved such a name keeps its cached
   value, as before.
+- A workbook with no sheet, and a shared formula whose `si` is 2^32-1 or more, are refused with a
+  `PackageError`, as Excel refuses them, where loading them failed with an internal error
+  (capture `crafted_files`, both platforms; an `si` of 2^31-1 opens).
 
 ## [0.19.0] - 2026-12-19
 
