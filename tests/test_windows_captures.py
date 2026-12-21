@@ -140,6 +140,7 @@ def test_there_is_a_windows_capture() -> None:
         "rate_method.tsv",
         "regex_family.tsv",
         "regex_limit.tsv",
+        "relative_names.tsv",
         "rounding.tsv",
         "row_heights.tsv",
         "sort_errors.tsv",
@@ -552,6 +553,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
             k = int(key[1:])
             assert json.loads(sent)["workbooks"][0]["steps"] == steps(None if k == 0 else k)
         return
+    if path.stem == "relative_names":  # a probe's: each formula, in the probe's order
+        from capture.relative_names_probe import FORMULAS
+
+        assert [(r[1], ast.literal_eval(r[2])) for r in rows] == list(FORMULAS.items())
+        return
     if path.stem == "argument_counts":  # a probe's: each file
         from capture.formula_bar_probe import COUNT_FILES
 
@@ -692,6 +698,7 @@ COMPARED_ELSEWHERE = {
     "pivot_blank": "tests/test_pivot.py, the refresh on both platforms (Excel for Mac builds no "
     "pivot table through AppleScript)",
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
+    "relative_names": "tests/test_relative_names.py, on both platforms",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "cell_width": "tests/test_cell_width.py, on both platforms",

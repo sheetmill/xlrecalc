@@ -1,0 +1,22 @@
+# suite: relative_names
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/relative_names_probe.py
+# method: Excel opens the workbook (fullCalcOnLoad), computes it and saves a copy; each
+#   formula's type and value from the copy's XML
+# columns: kind, cell, formula, type, value (Python repr)
+cell	A1	'RowRel'	n	102.0
+cell	A5	'RowRel'	n	502.0
+cell	C5	'BothRel'	n	504.0
+cell	D7	'ColRel'	n	104.0
+cell	E3	'SUM(RangeRel)'	n	1206.0
+cell	E4	'SumRel'	n	904.0
+cell	A3	'Twice'	n	604.0
+cell	B2	'ROW(RowRel)'	n	2.0
+cell	B3	'ISREF(RowRel)'	b	True
+cell	C1	'Tenth'	n	1002.0
+cell	A6	'OFFSET(RowRel,0,1)'	n	603.0
+cell	G9	'BothRel+ColRel'	n	1015.0
+cell	A1048576	'Below'	n	102.0
+cell	B1048576	'ROW(Below)'	n	1.0

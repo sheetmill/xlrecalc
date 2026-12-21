@@ -784,7 +784,9 @@ cell's value, `cref` and `box` a `Ref` (a single cell passed as a function argum
 reference, so `ROW(A1)` and `SUMIF(A1,...)` see one, in parentheses too, capture
 `argument_forms`; in operators it is the value), `columns` and `rows` whole-column and whole-row
 references, `name` a defined name (compiled once, with its sheet scope first; a name for one cell
-is a reference, as a name for a range is, capture `names`),
+is a reference, as a name for a range is, capture `names`; its relative parts, stored as from A1,
+count from the cell using it and go round past the grid's edge, so `$B1048576` is the row above,
+capture `relative_names`),
 and `unsupported` the `#NAME?` of a function or feature not implemented,
 recorded in the report. It also holds the quirks, the date system, the date that texts without a
 year take, and the cell being evaluated, for implicit intersection, `ROW()` and `COLUMN()`. The

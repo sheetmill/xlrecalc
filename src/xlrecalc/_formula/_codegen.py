@@ -222,6 +222,7 @@ def compile_formula(
     gen.host_table = host_table
     gen.arrays = 1 if array_mode else 0
     gen.array_formula = array_mode
+    gen.wrap = as_reference
     if as_reference:
         root = formula.root
         while isinstance(root, Group):
@@ -281,6 +282,7 @@ class _Generator:
         # (``padded`` on the function): a range made into an array here may be padded (§7.7).
         self.padded = False
         self.array_formula = False  # the formula itself is an array formula
+        self.wrap = False  # a defined name's relative parts wrap at the grid's edges
         self.branches: list[str] = []  # functions for the branches of IF and friends
         self.intersects = False
         self.branch_yields = False  # the last branch compiled calls a function value
@@ -371,6 +373,8 @@ class _Generator:
             return f"{axis.value:d}"
         if axis.value == 0:
             return var
+        if self.wrap:  # compiled at A1: an offset of 0 or more, past the edge round to the start
+            return f"(({var} + {axis.value:d}) % {(MAX_ROW if var == 'r' else MAX_COL) + 1:d})"
         sign = "+" if axis.value > 0 else "-"
         return f"({var} {sign} {abs(axis.value):d})"
 

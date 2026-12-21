@@ -25,7 +25,7 @@ from __future__ import annotations
 import bisect
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW
@@ -33,6 +33,7 @@ from xlrecalc._store import COLS, MAX_COL, MAX_ROW
 if TYPE_CHECKING:
     from xlrecalc._engine import Engine
     from xlrecalc._formula._codegen import RefSpec
+    from xlrecalc._formula._template import Axis
 
 __all__ = ["DependencyIndex"]
 
@@ -171,7 +172,10 @@ class DependencyIndex:
                 for inner in engine.name_boxes(spec.name or "", s):
                     target = s if inner.sheet is None else engine.sheet_index(inner.sheet)
                     if target is not None:
-                        yield _make(tid, target, inner, absolute=True, volatile_name=volatile)
+                        for wrapped in _wrapped(inner):
+                            yield _make(
+                                tid, target, wrapped, absolute=False, volatile_name=volatile
+                            )
             return
         if spec.sheet is None:
             yield _make(tid, None, spec, absolute=False)
@@ -360,6 +364,35 @@ def _without(
         start = row + 1
     if start <= last:
         yield sheet, col, start, last
+
+
+def _wrapped(spec: RefSpec) -> Iterator[RefSpec]:
+    """A defined name's box from a formula cell, for its edges.
+
+    Compiled at A1, its relative parts count from the cell and go round past the grid's edge, so
+    each also stands one grid back (``$B1048576`` from row 5 is row 4).
+    """
+    rows = [0] + [-(MAX_ROW + 1)] * any(
+        a is not None and not a.absolute and a.value for a in (spec.r1, spec.r2)
+    )
+    cols = [0] + [-(MAX_COL + 1)] * any(
+        a is not None and not a.absolute and a.value for a in (spec.c1, spec.c2)
+    )
+    for dr in rows:
+        for dc in cols:
+            yield replace(
+                spec,
+                r1=_shifted(spec.r1, dr),
+                r2=_shifted(spec.r2, dr),
+                c1=_shifted(spec.c1, dc),
+                c2=_shifted(spec.c2, dc),
+            )
+
+
+def _shifted(axis: Axis | None, by: int) -> Axis | None:
+    if axis is None or axis.absolute or not by:
+        return axis
+    return replace(axis, value=axis.value + by)
 
 
 def _make(

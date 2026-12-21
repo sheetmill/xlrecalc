@@ -2270,17 +2270,17 @@ class Engine:
             yield from self._spec_boxes(spec, sheet, row, col)
 
     def _spec_boxes(
-        self, spec: RefSpec, sheet: int, row: int, col: int
+        self, spec: RefSpec, sheet: int, row: int, col: int, wrap: bool = False
     ) -> Iterator[tuple[int, int, int, int, int]]:
-        if spec.kind == "name":
+        if spec.kind == "name":  # its relative parts count from the cell, wrapping at the edges
             for inner in self.name_boxes(spec.name or "", sheet):
-                yield from self._spec_boxes(inner, sheet, 0, 0)
+                yield from self._spec_boxes(inner, sheet, row, col, wrap=True)
             return
         targets = [sheet] if spec.sheet is None else self.span(spec.sheet)
         if not targets:
             return
-        r1, c1 = _at(spec.r1, row), _at(spec.c1, col)
-        r2, c2 = _at(spec.r2, row), _at(spec.c2, col)
+        r1, c1 = _at(spec.r1, row, wrap, MAX_ROW), _at(spec.c1, col, wrap, MAX_COL)
+        r2, c2 = _at(spec.r2, row, wrap, MAX_ROW), _at(spec.c2, col, wrap, MAX_COL)
         r1, r2 = max(0, min(r1, r2)), min(MAX_ROW, max(r1, r2))
         c1, c2 = max(0, min(c1, c2)), min(MAX_COL, max(c1, c2))
         for target in targets:  # a 3-D reference: the same box on each sheet of its span
@@ -2550,8 +2550,8 @@ class Engine:
             return self.unsupported(sorted(template.unsupported)[0])
         saved = self.sheet, self.row, self.col
         self.sheet = scope
-        try:
-            return template.fn(self, 0, 0)
+        try:  # a relative part counts from the cell using the name (capture relative_names)
+            return template.fn(self, saved[1], saved[2])
         finally:
             self.sheet, self.row, self.col = saved
 
@@ -2645,9 +2645,12 @@ def bare_label(name: str, saved_by_excel: bool = False) -> str:
 _BARE_REFUSED_NAMES = frozenset({"SORT", "FILTER"})  # capture dyn_*: the file does not open
 
 
-def _at(axis: Axis | None, base: int) -> int:
+def _at(axis: Axis | None, base: int, wrap: bool = False, last: int = 0) -> int:
+    """An axis's place from ``base``; ``wrap``: a defined name's, round past the edge."""
     assert axis is not None
-    return axis.value if axis.absolute else base + axis.value
+    if axis.absolute:
+        return axis.value
+    return (base + axis.value) % (last + 1) if wrap else base + axis.value
 
 
 def _display(name: str) -> str:

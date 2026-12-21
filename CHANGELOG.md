@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   equal to the key and gives the end of that run of equal cells, its start when descending, as
   Excel does: `MATCH(30,{50;40;30;30;20},-1)` is 3, not 4, and the captured searches through
   unsorted text find Excel's cells (capture `argument_forms`, both platforms).
+- A defined name with relative references (stored, as Excel stores it, as from A1:
+  `Sheet1!$B1`) reads them moved to the cell using it, as Excel does, where every cell read them as
+  from A1; a part moved past the grid's edge goes round (`$B1048576` is the row above), and the
+  dependency index follows each cell's own cells (capture `relative_names`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 
