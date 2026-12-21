@@ -1,0 +1,143 @@
+# suite: argument_forms
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-20
+# generator: capture/suites.py:argument_forms
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'AA1': 'a', 'AA2': 2.0, 'AA3': 4.0, 'AB1': '4', 'AC1': 1.0, 'AC2': 2.0, 'AC3': 3.0, 'AD1': 4.0, 'AE1': 5.0, 'AF1': 6.0, 'AD2': 1.0, 'AE2': 2.0, 'AD3': 3.0, 'AE3': 4.0, 'AG1': 50.0, 'AG2': 40.0, 'AG3': 30.0, 'AG4': 30.0, 'AG5': 20.0, 'AH1': 60.0, 'AH2': 50.0, 'AH3': 30.0, 'AH4': 30.0, 'AH5': 30.0, 'AH6': 10.0, 'AI1': 'DOUBLE', 'AI2': 'BLANK', 'AI3': 'STRING', 'AI4': 'REF', 'AI5': 'AREA', 'AJ1': 1.0, 'AJ2': 2.0, 'AJ3': 3.0, 'AJ4': 4.0, 'AJ5': 5.0, 'AK1': 10.0, 'AK2': 20.0, 'AK3': 30.0, 'AK4': 30.0, 'AK5': 40.0, 'AL1': 1.0, 'AM1': 'x', 'AL2': 2.0, 'AM2': 'y', 'AL3': 3.0, 'AM3': 'z', 'AO1': 1.0, 'AP1': 90.0, 'AP2': 80.0, 'AP3': 70.0, 'AP4': 60.0, 'AP5': 50.0, 'AP6': 50.0, 'AP7': 50.0, 'AP8': 40.0, 'AP9': 30.0, 'AQ1': 8.0, 'AQ2': 7.0, 'AQ3': 7.0, 'AQ4': 7.0, 'AQ5': 7.0, 'AQ6': 7.0, 'AQ7': 7.0, 'AQ8': 1.0, 'AR1': 1.0, 'AR2': 7.0, 'AR3': 7.0, 'AR4': 7.0, 'AR5': 7.0, 'AR6': 7.0, 'AR7': 7.0, 'AR8': 8.0}
+# columns: suite tag case formula inputs expected_type expected_repr
+argument_forms	paren	1	SUM((AA1))	()	n	0.0
+argument_forms	paren	2	SUM((AA2))	()	n	2.0
+argument_forms	paren	3	SUM((AA1),AA2)	()	n	2.0
+argument_forms	paren	4	COUNT((AA1:AA3))	()	n	2.0
+argument_forms	paren	5	SUM(((AA2)))	()	n	2.0
+argument_forms	paren	6	AVERAGE((AA1),(AA2))	()	n	2.0
+argument_forms	paren	7	SUM((AB1))	()	n	0.0
+argument_forms	paren	8	COUNTA((AN1))	()	n	0.0
+argument_forms	paren	9	ISREF((AA1))	()	b	True
+argument_forms	paren	10	ROWS((AA1:AA3))	()	n	3.0
+argument_forms	paren	11	MAX((AA1:AA3))	()	n	4.0
+argument_forms	paren	12	SUMPRODUCT((AA2:AA3))	()	n	6.0
+argument_forms	error_range	13	SUMIF(#REF!,1)	()	e	#REF!
+argument_forms	error_range	14	COUNTIF(#REF!,1)	()	e	#REF!
+argument_forms	error_range	15	SUBTOTAL(109,#REF!)	()	e	#REF!
+argument_forms	error_range	16	SUMIFS(AA2:AA3,#REF!,1)	()	e	#REF!
+argument_forms	error_range	17	_xlfn.COUNTIFS(#REF!,1)	()	e	#REF!
+argument_forms	error_range	18	AVERAGEIF(#REF!,1)	()	e	#REF!
+argument_forms	error_range	19	SUMIF(AA1:AA3,1,#REF!)	()	e	#REF!
+argument_forms	error_range	20	COUNTBLANK(#REF!)	()	e	#REF!
+argument_forms	error_range	21	ROWS(#REF!)	()	e	#REF!
+argument_forms	error_range	22	AGGREGATE(9,0,#REF!)	()	e	#NAME?
+argument_forms	error_range	23	SUMIF(AA1:AA3,#REF!)	()	n	0.0
+argument_forms	mode	24	MODE(AA2,"1",2,3)	()	n	2.0
+argument_forms	mode	25	MODE("1",1,2,2)	()	n	2.0
+argument_forms	mode	26	MODE(2,2,AN1)	()	e	#VALUE!
+argument_forms	mode	27	MODE(2,2,AA1)	()	n	2.0
+argument_forms	mode	28	MODE(2,2,AB1)	()	n	2.0
+argument_forms	mode	29	MODE(2,2,TRUE)	()	n	2.0
+argument_forms	mode	30	MODE("1",1,#DIV/0!,2,2)	()	e	#DIV/0!
+argument_forms	mode	31	MODE(2,2,"a")	()	n	2.0
+argument_forms	mode	32	MODE(2,2,"2")	()	n	2.0
+argument_forms	mode	33	MODE(AN1,2,2)	()	e	#VALUE!
+argument_forms	mode	34	MODE(2,2,(AN1))	()	e	#VALUE!
+argument_forms	mode	35	MODE(2,2,"")	()	n	2.0
+argument_forms	mode	36	_xlfn.MODE.SNGL(2,2,"1")	()	n	2.0
+argument_forms	mode	37	_xlfn.MODE.SNGL(2,2,AN1)	()	e	#VALUE!
+argument_forms	mode	38	_xlfn.MODE.MULT(2,2,"1")	()	n	2.0
+argument_forms	mode	39	_xlfn.MODE.MULT(2,2,AN1)	()	e	#VALUE!
+argument_forms	mode	40	MEDIAN(2,2,"1")	()	n	2.0
+argument_forms	mode	41	MEDIAN(2,2,AN1)	()	n	2.0
+argument_forms	sumx2py2	42	SUMX2PY2(AC1:AC3,AD1:AF1)	()	n	91.0
+argument_forms	sumx2my2	43	SUMX2MY2(AC1:AC3,AD1:AF1)	()	n	-63.0
+argument_forms	sumxmy2	44	SUMXMY2(AC1:AC3,AD1:AF1)	()	n	27.0
+argument_forms	sumproduct	45	SUMPRODUCT(AC1:AC3,AD1:AF1)	()	e	#VALUE!
+argument_forms	correl	46	CORREL(AC1:AC3,AD1:AF1)	()	n	1.0
+argument_forms	covar	47	COVAR(AC1:AC3,AD1:AF1)	()	n	0.6666666666666666
+argument_forms	pearson	48	PEARSON(AC1:AC3,AD1:AF1)	()	n	1.0
+argument_forms	slope	49	SLOPE(AC1:AC3,AD1:AF1)	()	n	1.0
+argument_forms	intercept	50	INTERCEPT(AC1:AC3,AD1:AF1)	()	n	-3.0
+argument_forms	rsq	51	RSQ(AC1:AC3,AD1:AF1)	()	n	1.0
+argument_forms	steyx	52	STEYX(AC1:AC3,AD1:AF1)	()	n	0.0
+argument_forms	_xlfn.covariance.s	53	_xlfn.COVARIANCE.S(AC1:AC3,AD1:AF1)	()	n	1.0
+argument_forms	sumx2py2	54	SUMX2PY2(AD2:AE3,AC1:AC3)	()	e	#N/A
+argument_forms	sumx2py2	55	SUMX2PY2(AD2:AE3,AC1:AF1)	()	n	108.0
+argument_forms	sumxmy2	56	SUMXMY2({1,2,3},AC1:AC3)	()	n	0.0
+argument_forms	sumxmy2	57	SUMXMY2({1;2;3},AD1:AF1)	()	n	27.0
+argument_forms	sumx2py2	58	SUMX2PY2(AC1:AC3,{4,5,6})	()	n	91.0
+argument_forms	forecast	59	FORECAST(1,AC1:AC3,AD1:AF1)	()	n	-2.0
+argument_forms	sumproduct	60	SUMPRODUCT(AB1:AB1,AA2:AA2)	()	n	0.0
+argument_forms	sumproduct	61	SUMPRODUCT(AB1,AA2)	()	n	0.0
+argument_forms	sumproduct	62	SUMPRODUCT(AA1:AA2,AA2:AA3)	()	n	8.0
+argument_forms	vlookup	63	VLOOKUP(AN1,AL1:AM3,3)	()	e	#N/A
+argument_forms	vlookup	64	VLOOKUP(AN1,AL1:AM3,0)	()	e	#N/A
+argument_forms	vlookup	65	VLOOKUP(AN1,AL1:AM3,3,FALSE)	()	e	#N/A
+argument_forms	vlookup	66	VLOOKUP(AN1,AL1:AM3,2)	()	e	#N/A
+argument_forms	vlookup	67	VLOOKUP(99,AL1:AM3,3,FALSE)	()	e	#N/A
+argument_forms	vlookup	68	VLOOKUP(99,AL1:AM3,0,FALSE)	()	e	#N/A
+argument_forms	vlookup	69	VLOOKUP(0,AL1:AM3,3)	()	e	#N/A
+argument_forms	vlookup	70	VLOOKUP(0,AL1:AM3,0)	()	e	#N/A
+argument_forms	vlookup	71	VLOOKUP(2,AL1:AM3,3)	()	e	#REF!
+argument_forms	vlookup	72	VLOOKUP(2,AL1:AM3,0)	()	e	#VALUE!
+argument_forms	vlookup	73	VLOOKUP("",AL1:AM3,3)	()	e	#N/A
+argument_forms	vlookup	74	VLOOKUP(AN1,AL1:AM3,-1)	()	e	#N/A
+argument_forms	hlookup	75	HLOOKUP(AN1,AL1:AM3,4)	()	e	#N/A
+argument_forms	hlookup	76	HLOOKUP(99,AL1:AM3,9,FALSE)	()	e	#N/A
+argument_forms	hlookup	77	HLOOKUP(1,AL1:AM3,9)	()	e	#REF!
+argument_forms	vlookup	78	VLOOKUP(AO1,AO1,AO1,3)	()	n	1.0
+argument_forms	vlookup	79	VLOOKUP(AO1,AO1,1,TRUE)	()	n	1.0
+argument_forms	vlookup	80	VLOOKUP(AN1,AN1,AN1,3)	()	e	#N/A
+argument_forms	vlookup	81	VLOOKUP(AO1,AO1,1,2)	()	n	1.0
+argument_forms	vlookup	82	VLOOKUP(AO1,AO1,1,-1)	()	n	1.0
+argument_forms	vlookup	83	VLOOKUP(AO1,AO1,1,0.5)	()	n	1.0
+argument_forms	match	84	MATCH(AN1,AL1:AM3)	()	e	#N/A
+argument_forms	match	85	MATCH(AN1,AL1:AL3,0)	()	e	#N/A
+argument_forms	hyperlink	86	HYPERLINK(REPT("a",254))	()	str	'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+argument_forms	hyperlink	87	HYPERLINK(REPT("a",255))	()	str	'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+argument_forms	hyperlink	88	HYPERLINK(REPT("a",256))	()	e	#VALUE!
+argument_forms	hyperlink	89	HYPERLINK(REPT("a",257))	()	e	#VALUE!
+argument_forms	hyperlink	90	HYPERLINK(REPT("a",255),"x")	()	str	'x'
+argument_forms	hyperlink	91	HYPERLINK(REPT("a",256),"x")	()	e	#VALUE!
+argument_forms	hyperlink	92	HYPERLINK("u",REPT("b",300))	()	str	'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+argument_forms	hyperlink	93	HYPERLINK(REPT("a",2000),"x")	()	e	#VALUE!
+argument_forms	hyperlink	94	LEN(HYPERLINK(REPT("a",255)))	()	n	255.0
+argument_forms	hyperlink	95	ISERROR(HYPERLINK(REPT("a",256),"x"))	()	b	True
+argument_forms	match	96	MATCH(30,AG1:AG5,-1)	()	n	3.0
+argument_forms	match	97	MATCH(30,AH1:AH6,-1)	()	n	3.0
+argument_forms	match	98	MATCH(35,AG1:AG5,-1)	()	n	2.0
+argument_forms	match	99	MATCH(30,AK1:AK5,1)	()	n	4.0
+argument_forms	match	100	MATCH(30,AK1:AK5)	()	n	4.0
+argument_forms	match	101	MATCH(50,AP1:AP9,-1)	()	n	5.0
+argument_forms	match	102	MATCH(60,AP1:AP9,-1)	()	n	4.0
+argument_forms	match	103	MATCH(55,AP1:AP9,-1)	()	n	4.0
+argument_forms	match	104	MATCH(7,AQ1:AQ8,-1)	()	n	2.0
+argument_forms	match	105	MATCH(7,AR1:AR8,1)	()	n	7.0
+argument_forms	match	106	MATCH(7.5,AR1:AR8,1)	()	n	7.0
+argument_forms	match	107	MATCH(6,AQ1:AQ8,-1)	()	n	7.0
+argument_forms	lookup	108	LOOKUP("DOUBLE",AI1:AI5,AJ1:AJ5)	()	n	1.0
+argument_forms	match	109	MATCH("DOUBLE",AI1:AI5)	()	n	1.0
+argument_forms	vlookup	110	VLOOKUP("DOUBLE",AI1:AJ5,2)	()	n	1.0
+argument_forms	lookup	111	LOOKUP("BLANK",AI1:AI5,AJ1:AJ5)	()	e	#N/A
+argument_forms	match	112	MATCH("BLANK",AI1:AI5)	()	e	#N/A
+argument_forms	vlookup	113	VLOOKUP("BLANK",AI1:AJ5,2)	()	e	#N/A
+argument_forms	lookup	114	LOOKUP("STRING",AI1:AI5,AJ1:AJ5)	()	n	3.0
+argument_forms	match	115	MATCH("STRING",AI1:AI5)	()	n	3.0
+argument_forms	vlookup	116	VLOOKUP("STRING",AI1:AJ5,2)	()	n	3.0
+argument_forms	lookup	117	LOOKUP("REF",AI1:AI5,AJ1:AJ5)	()	n	2.0
+argument_forms	match	118	MATCH("REF",AI1:AI5)	()	n	2.0
+argument_forms	vlookup	119	VLOOKUP("REF",AI1:AJ5,2)	()	n	2.0
+argument_forms	lookup	120	LOOKUP("AREA",AI1:AI5,AJ1:AJ5)	()	e	#N/A
+argument_forms	match	121	MATCH("AREA",AI1:AI5)	()	e	#N/A
+argument_forms	vlookup	122	VLOOKUP("AREA",AI1:AJ5,2)	()	e	#N/A
+argument_forms	lookup	123	LOOKUP("C",AI1:AI5,AJ1:AJ5)	()	e	#N/A
+argument_forms	match	124	MATCH("C",AI1:AI5)	()	e	#N/A
+argument_forms	vlookup	125	VLOOKUP("C",AI1:AJ5,2)	()	e	#N/A
+argument_forms	lookup	126	LOOKUP("Z",AI1:AI5,AJ1:AJ5)	()	n	5.0
+argument_forms	match	127	MATCH("Z",AI1:AI5)	()	n	5.0
+argument_forms	vlookup	128	VLOOKUP("Z",AI1:AJ5,2)	()	n	5.0

@@ -6986,6 +6986,201 @@ def union_spills() -> list[Case]:
     return cases
 
 
+_FORMS_TABLE: dict[str, Input] = {
+    "AA1": "a",
+    "AA2": 2.0,
+    "AA3": 4.0,
+    "AB1": "4",
+    **{f"AC{i + 1}": v for i, v in enumerate((1.0, 2.0, 3.0))},
+    "AD1": 4.0,
+    "AE1": 5.0,
+    "AF1": 6.0,
+    "AD2": 1.0,
+    "AE2": 2.0,
+    "AD3": 3.0,
+    "AE3": 4.0,
+    **{f"AG{i + 1}": v for i, v in enumerate((50.0, 40.0, 30.0, 30.0, 20.0))},
+    **{f"AH{i + 1}": v for i, v in enumerate((60.0, 50.0, 30.0, 30.0, 30.0, 10.0))},
+    **{f"AI{i + 1}": v for i, v in enumerate(("DOUBLE", "BLANK", "STRING", "REF", "AREA"))},
+    **{f"AJ{i + 1}": v for i, v in enumerate((1.0, 2.0, 3.0, 4.0, 5.0))},
+    **{f"AK{i + 1}": v for i, v in enumerate((10.0, 20.0, 30.0, 30.0, 40.0))},
+    "AL1": 1.0,
+    "AM1": "x",
+    "AL2": 2.0,
+    "AM2": "y",
+    "AL3": 3.0,
+    "AM3": "z",
+    "AO1": 1.0,
+    **{
+        f"AP{i + 1}": v
+        for i, v in enumerate((90.0, 80.0, 70.0, 60.0, 50.0, 50.0, 50.0, 40.0, 30.0))
+    },
+    **{f"AQ{i + 1}": v for i, v in enumerate((8.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 1.0))},
+    **{f"AR{i + 1}": v for i, v in enumerate((1.0, 7.0, 7.0, 7.0, 7.0, 7.0, 7.0, 8.0))},
+}  # AN1 stays empty
+
+
+def argument_forms() -> list[Case]:
+    """Arguments in forms a function may not expect: a reference in parentheses, an error
+    constant where a range goes, text and an empty cell given to ``MODE`` directly, a row paired
+    with a column of as many cells, a lookup's checks in their order (an empty key, a column
+    past the table), a long ``HYPERLINK`` target, and sorted searches through equal values and
+    unsorted text."""
+    cases = [
+        Case("paren", f)
+        for f in (
+            "SUM((AA1))",
+            "SUM((AA2))",
+            "SUM((AA1),AA2)",
+            "COUNT((AA1:AA3))",
+            "SUM(((AA2)))",
+            "AVERAGE((AA1),(AA2))",
+            "SUM((AB1))",
+            "COUNTA((AN1))",
+            "ISREF((AA1))",
+            "ROWS((AA1:AA3))",
+            "MAX((AA1:AA3))",
+            "SUMPRODUCT((AA2:AA3))",
+        )
+    ]
+    cases += [
+        Case("error_range", f)
+        for f in (
+            "SUMIF(#REF!,1)",
+            "COUNTIF(#REF!,1)",
+            "SUBTOTAL(109,#REF!)",
+            "SUMIFS(AA2:AA3,#REF!,1)",
+            "_xlfn.COUNTIFS(#REF!,1)",
+            "AVERAGEIF(#REF!,1)",
+            "SUMIF(AA1:AA3,1,#REF!)",
+            "COUNTBLANK(#REF!)",
+            "ROWS(#REF!)",
+            "AGGREGATE(9,0,#REF!)",
+            "SUMIF(AA1:AA3,#REF!)",
+        )
+    ]
+    cases += [
+        Case("mode", f)
+        for f in (
+            'MODE(AA2,"1",2,3)',
+            'MODE("1",1,2,2)',
+            "MODE(2,2,AN1)",
+            "MODE(2,2,AA1)",
+            "MODE(2,2,AB1)",
+            "MODE(2,2,TRUE)",
+            'MODE("1",1,#DIV/0!,2,2)',
+            'MODE(2,2,"a")',
+            'MODE(2,2,"2")',
+            "MODE(AN1,2,2)",
+            "MODE(2,2,(AN1))",
+            'MODE(2,2,"")',
+            '_xlfn.MODE.SNGL(2,2,"1")',
+            "_xlfn.MODE.SNGL(2,2,AN1)",
+            '_xlfn.MODE.MULT(2,2,"1")',
+            "_xlfn.MODE.MULT(2,2,AN1)",
+            'MEDIAN(2,2,"1")',
+            "MEDIAN(2,2,AN1)",
+        )
+    ]
+    pairs = ("AC1:AC3", "AD1:AF1")
+    cases += [
+        Case(f.split("(")[0].lower(), f"{f}({pairs[0]},{pairs[1]})")
+        for f in (
+            "SUMX2PY2",
+            "SUMX2MY2",
+            "SUMXMY2",
+            "SUMPRODUCT",
+            "CORREL",
+            "COVAR",
+            "PEARSON",
+            "SLOPE",
+            "INTERCEPT",
+            "RSQ",
+            "STEYX",
+            "_xlfn.COVARIANCE.S",
+        )
+    ]
+    cases += [
+        Case("sumx2py2", "SUMX2PY2(AD2:AE3,AC1:AC3)"),
+        Case("sumx2py2", "SUMX2PY2(AD2:AE3,AC1:AF1)"),
+        Case("sumxmy2", "SUMXMY2({1,2,3},AC1:AC3)"),
+        Case("sumxmy2", "SUMXMY2({1;2;3},AD1:AF1)"),
+        Case("sumx2py2", "SUMX2PY2(AC1:AC3,{4,5,6})"),
+        Case("forecast", "FORECAST(1,AC1:AC3,AD1:AF1)"),
+        Case("sumproduct", "SUMPRODUCT(AB1:AB1,AA2:AA2)"),
+        Case("sumproduct", "SUMPRODUCT(AB1,AA2)"),
+        Case("sumproduct", "SUMPRODUCT(AA1:AA2,AA2:AA3)"),
+    ]
+    table = "AL1:AM3"
+    cases += [
+        Case(f.split("(")[0].lower(), f)
+        for f in (
+            f"VLOOKUP(AN1,{table},3)",
+            f"VLOOKUP(AN1,{table},0)",
+            f"VLOOKUP(AN1,{table},3,FALSE)",
+            f"VLOOKUP(AN1,{table},2)",
+            f"VLOOKUP(99,{table},3,FALSE)",
+            f"VLOOKUP(99,{table},0,FALSE)",
+            f"VLOOKUP(0,{table},3)",
+            f"VLOOKUP(0,{table},0)",
+            f"VLOOKUP(2,{table},3)",
+            f"VLOOKUP(2,{table},0)",
+            f'VLOOKUP("",{table},3)',
+            f"VLOOKUP(AN1,{table},-1)",
+            f"HLOOKUP(AN1,{table},4)",
+            f"HLOOKUP(99,{table},9,FALSE)",
+            f"HLOOKUP(1,{table},9)",
+            "VLOOKUP(AO1,AO1,AO1,3)",
+            "VLOOKUP(AO1,AO1,1,TRUE)",
+            "VLOOKUP(AN1,AN1,AN1,3)",
+            "VLOOKUP(AO1,AO1,1,2)",
+            "VLOOKUP(AO1,AO1,1,-1)",
+            "VLOOKUP(AO1,AO1,1,0.5)",
+            f"MATCH(AN1,{table})",
+            "MATCH(AN1,AL1:AL3,0)",
+        )
+    ]
+    cases += [
+        Case("hyperlink", f)
+        for f in (
+            'HYPERLINK(REPT("a",254))',
+            'HYPERLINK(REPT("a",255))',
+            'HYPERLINK(REPT("a",256))',
+            'HYPERLINK(REPT("a",257))',
+            'HYPERLINK(REPT("a",255),"x")',
+            'HYPERLINK(REPT("a",256),"x")',
+            'HYPERLINK("u",REPT("b",300))',
+            'HYPERLINK(REPT("a",2000),"x")',
+            'LEN(HYPERLINK(REPT("a",255)))',
+            'ISERROR(HYPERLINK(REPT("a",256),"x"))',
+        )
+    ]
+    cases += [
+        Case("match", f)
+        for f in (
+            "MATCH(30,AG1:AG5,-1)",
+            "MATCH(30,AH1:AH6,-1)",
+            "MATCH(35,AG1:AG5,-1)",
+            "MATCH(30,AK1:AK5,1)",
+            "MATCH(30,AK1:AK5)",
+            "MATCH(50,AP1:AP9,-1)",
+            "MATCH(60,AP1:AP9,-1)",
+            "MATCH(55,AP1:AP9,-1)",
+            "MATCH(7,AQ1:AQ8,-1)",
+            "MATCH(7,AR1:AR8,1)",
+            "MATCH(7.5,AR1:AR8,1)",
+            "MATCH(6,AQ1:AQ8,-1)",
+        )
+    ]
+    for key in ("DOUBLE", "BLANK", "STRING", "REF", "AREA", "C", "Z"):
+        cases += [
+            Case("lookup", f'LOOKUP("{key}",AI1:AI5,AJ1:AJ5)'),
+            Case("match", f'MATCH("{key}",AI1:AI5)'),
+            Case("vlookup", f'VLOOKUP("{key}",AI1:AJ5,2)'),
+        ]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -7064,4 +7259,5 @@ SUITES = {
     "euroconvert_family": Suite(euroconvert_family),
     "union_args": Suite(union_args, fixed=_EMPTY_TABLE),
     "union_spills": Suite(union_spills, fixed=_EMPTY_TABLE),
+    "argument_forms": Suite(argument_forms, fixed=_FORMS_TABLE),
 }

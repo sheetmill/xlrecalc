@@ -35,6 +35,7 @@ def test_there_is_a_windows_capture() -> None:
     assert [p.name for p in CAPTURES] == [
         "aggregate_family.tsv",
         "argument_counts.tsv",
+        "argument_forms.tsv",
         "array_refs.tsv",
         "bahttext_family.tsv",
         "bare_names.tsv",

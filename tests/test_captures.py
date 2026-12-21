@@ -76,6 +76,15 @@ _XIRR_HALVING = (
     "XIRR: Excel returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), "
     "not a root, for flows with roots 0.13 and 23; #NUM! here"
 )
+_FORMS_PAREN = "a reference in parentheses is taken as its value, not as the reference Excel keeps"
+_FORMS_REF_RANGE = "#REF! where a range goes gives #VALUE! here; Excel passes the #REF! on"
+_FORMS_MODE_EMPTY = "MODE ignores an empty cell given directly; Excel gives #VALUE!"
+_FORMS_PAIRS = "the pairwise sums of squares want the same shape; Excel wants the same count"
+_FORMS_LOOKUP_ORDER = "VLOOKUP and HLOOKUP check the column before searching; Excel searches first"
+_FORMS_HYPERLINK = "HYPERLINK takes a target longer than 255 characters; Excel gives #VALUE!"
+_FORMS_BISECTION = (
+    "a sorted search bisects on past an equal value; Excel stops there and walks the equal run"
+)
 _ITER_NEAR_ZERO_CASES = (77, 82, 84)
 _ITER_OUTCOME_CASES = (
     5,
@@ -869,6 +878,19 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
     ("iterative", 184): _XIRR_NEGATIVE,
     **{("union_spills", case): _CELL_STYLES for case in range(118, 124)},
+    **{("argument_forms", case): _FORMS_PAREN for case in (1, 3, 6, 7, 8, 9)},
+    **{("argument_forms", case): _FORMS_REF_RANGE for case in (13, 14, 15, 16, 18, 19, 20)},
+    **{("argument_forms", case): _FORMS_MODE_EMPTY for case in (26, 33, 34, 37, 39)},
+    **{("argument_forms", case): _FORMS_PAIRS for case in (42, 43, 44, 55, 56, 57, 58)},
+    **{
+        ("argument_forms", case): _FORMS_LOOKUP_ORDER
+        for case in (63, 64, 65, 67, 68, 69, 70, 73, 74, 75, 76, 80)
+    },
+    **{("argument_forms", case): _FORMS_HYPERLINK for case in (88, 89, 91, 93, 95)},
+    **{
+        ("argument_forms", case): _FORMS_BISECTION
+        for case in (96, 97, 101, 104, 108, 109, 110, 114, 115, 116)
+    },
     **{("iteration", case): _XIRR_ROOTS for case in range(647, 661)},
     **{("xirr_method", case): _XIRR_NEGATIVE for case in (198, 199, 201, 202)},
     **{("xirr_method", case): _XIRR_ROOTS for case in range(269, 273)},
@@ -1013,6 +1035,7 @@ SUITES = [
     "info_types",
     "union_args",
     "union_spills",
+    "argument_forms",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.
