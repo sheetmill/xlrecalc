@@ -422,9 +422,15 @@ def _worst_alone(engine: Engine, n: int, result: Any, cached: dict[int, Any]) ->
     if n not in engine.anchors:
         got = engine._result(result)
         return compare(cached.get(n, BLANK), got), got
-    r1, c1, r2, c2 = engine.anchors[n].box
+    anchor = engine.anchors[n]
+    r1, c1, r2, c2 = anchor.box
     grid = result if is_array(result) else ((result,),)
     rows, cols = shape(grid)
+    if anchor.dynamic:  # it spills over its own result's range, unless the cache blocks it
+        _, row, col = unpack(n)
+        r1, c1, r2, c2 = row, col, row + rows - 1, col + cols - 1
+        if (rows, cols) != (1, 1) and _blocked(engine, sheet, (r1, c1, r2, c2), n):
+            grid, rows, cols, r2, c2 = ((ErrorValue.SPILL,),), 1, 1, row, col
     worst, shown = "exact", None
     for r in range(r1, r2 + 1):
         for c in range(c1, c2 + 1):
@@ -437,6 +443,14 @@ def _worst_alone(engine: Engine, n: int, result: Any, cached: dict[int, Any]) ->
                 shown = got
             worst = _worse(worst, how)
     return worst, shown
+
+
+def _blocked(engine: Engine, sheet: int, box: tuple[int, int, int, int], n: int) -> bool:
+    """Whether the cached values block a dynamic array's spill, as the engine decides it."""
+    try:
+        return engine._blocked(sheet, box, n)
+    except NotImplementedFormError:  # a sheet's merges unread: compared as if it spills
+        return False
 
 
 def _note(

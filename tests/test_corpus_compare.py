@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import io
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -17,6 +19,7 @@ from tools.corpus_compare import (
     write_snapshot,
 )
 
+from tests.test_arrays import DOC, _metadata
 from tests.xlsx_files import package
 from xlrecalc._values import ErrorValue
 
@@ -141,6 +144,44 @@ def test_an_array_formula_compares_its_whole_range(tmp_path: Path) -> None:
     other = '<c r="A1"><f t="array" ref="A1:C1">{1,2,3}*2</f><v>2</v></c>'
     other += cell("B1", None, "4") + cell("C1", None, "99")
     assert counts(tmp_path, other)["counts"] == {"differ_own": 1}
+
+
+def test_a_dynamic_array_the_cache_blocks_is_compared_as_spill(tmp_path: Path) -> None:
+    """Alone, a dynamic array spills only where the cached cells leave it room, as in full:
+    B1 blocks it, so a cache holding its first value differs for the cell itself."""
+    blocked = '<c r="A1" cm="1"><f t="array" ref="A1">{1,2,3}*2</f><v>2</v></c>'
+    blocked += cell("B1", None, "5")
+    path = tmp_path / "book.xlsx"
+    path.write_bytes(_dynamic(f'<row r="1">{blocked}</row>'))
+    row = compare_workbook(str(path))
+    assert row["counts"] == {"differ_own": 1}
+    assert (row["mismatches"][0]["cached"], row["mismatches"][0]["got"]) == ("2.0", "#SPILL!")
+    room = '<c r="A1" cm="1"><f t="array" ref="A1:C1">{1,2,3}*2</f><v>2</v></c>'
+    room += cell("B1", None, "4") + cell("C1", None, "6")
+    path.write_bytes(_dynamic(f'<row r="1">{room}</row>'))
+    assert compare_workbook(str(path))["counts"] == {"match_exact": 1}
+
+
+def _dynamic(sheet_data: str) -> bytes:
+    """A package whose ``cm="1"`` cells are dynamic arrays."""
+    data = package(sheet_data, extra_parts={"xl/metadata.xml": _metadata()})
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        parts = {name: z.read(name) for name in z.namelist()}
+    rels = (
+        parts["xl/_rels/workbook.xml.rels"]
+        .decode()
+        .replace(
+            "</Relationships>",
+            f'<Relationship Id="rId8" Type="{DOC}/sheetMetadata" Target="metadata.xml"/>'
+            "</Relationships>",
+        )
+    )
+    parts["xl/_rels/workbook.xml.rels"] = rels.encode()
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, part in parts.items():
+            z.writestr(name, part)
+    return out.getvalue()
 
 
 def test_kinds() -> None:
