@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and one below 1 `#VALUE!` (capture `argument_forms`, both platforms).
 - `HYPERLINK` with a target of more than 255 characters is `#VALUE!`, as in Excel (capture
   `argument_forms`, both platforms).
+- A sorted search (`MATCH` 1 and -1, `VLOOKUP` and `HLOOKUP` sorted, `LOOKUP`) stops at a cell
+  equal to the key and gives the end of that run of equal cells, its start when descending, as
+  Excel does: `MATCH(30,{50;40;30;30;20},-1)` is 3, not 4, and the captured searches through
+  unsorted text find Excel's cells (capture `argument_forms`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 

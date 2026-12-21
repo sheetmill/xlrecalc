@@ -76,9 +76,6 @@ _XIRR_HALVING = (
     "XIRR: Excel returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), "
     "not a root, for flows with roots 0.13 and 23; #NUM! here"
 )
-_FORMS_BISECTION = (
-    "a sorted search bisects on past an equal value; Excel stops there and walks the equal run"
-)
 _ITER_NEAR_ZERO_CASES = (77, 82, 84)
 _ITER_OUTCOME_CASES = (
     5,
@@ -872,10 +869,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
     ("iterative", 184): _XIRR_NEGATIVE,
     **{("union_spills", case): _CELL_STYLES for case in range(118, 124)},
-    **{
-        ("argument_forms", case): _FORMS_BISECTION
-        for case in (96, 97, 101, 104, 108, 109, 110, 114, 115, 116)
-    },
     **{("iteration", case): _XIRR_ROOTS for case in range(647, 661)},
     **{("xirr_method", case): _XIRR_NEGATIVE for case in (198, 199, 201, 202)},
     **{("xirr_method", case): _XIRR_ROOTS for case in range(269, 273)},

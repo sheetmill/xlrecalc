@@ -194,7 +194,11 @@ never the error. A `COUNTIF`-family criterion applies `comparison_rounding`, and
 text spelled like an error code (`"#N/A"`, `"#n/a"`) matches that error and never the text;
 `"="` matches blank cells only, `""` blank cells and empty texts, `"<>"` everything not blank,
 errors included. Lookup caches key values by kind first (`lookup_key`), so the text and the
-error can never share a key.
+error can never share a key. A sorted search (`MATCH` 1 and -1, `VLOOKUP` and `HLOOKUP` TRUE,
+`LOOKUP`) bisects the cells of the key's kind and stops at one equal to the key, then moves through
+that run of equal cells to its end, to its start when descending; equal is the comparison's own
+(`ss` and `ß` on Windows). Among equal values and in unsorted data that is not the last cell `<=`
+the key (capture `argument_forms`).
 
 **Arithmetic** (`_arith.py`): any result smaller in magnitude than the smallest normal double
 is 0; Excel has no subnormal numbers, and reads a subnormal constant from a file as 0. Sums are

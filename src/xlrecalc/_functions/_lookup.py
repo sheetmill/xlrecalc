@@ -82,7 +82,10 @@ def _kind(v: Any) -> int:
 def _approximate(lookup: Any, cells: Any, descending: bool, ctx: Context) -> int | None:
     """Last position whose value is <= lookup (>= when descending), by bisection.
 
-    It bisects the cells of the lookup value's type: a blank is never one.
+    It bisects the cells of the lookup value's type: a blank is never one. A cell equal to the
+    lookup value ends it, and the result is the last of the run of equal cells it starts,
+    the first when descending (capture ``argument_forms``: in unsorted data, and among equal
+    values sorted descending, this finds other cells than a search for the last ``<=``).
     """
     kind = _kind(lookup)
     candidates: Any
@@ -96,6 +99,8 @@ def _approximate(lookup: Any, cells: Any, descending: bool, ctx: Context) -> int
     while lo <= hi:
         mid = (lo + hi) // 2
         i, v = candidates[mid]
+        if compare(v, lookup, "=", ctx.quirks, ctx.platform) is True:  # Excel stops here
+            return int(candidates[_run_end(candidates, mid, -1 if descending else 1, v, ctx)][0])
         order = compare(v, lookup, ">=" if descending else "<=", ctx.quirks, ctx.platform)
         if order is True:
             found = i
@@ -103,6 +108,23 @@ def _approximate(lookup: Any, cells: Any, descending: bool, ctx: Context) -> int
         else:
             hi = mid - 1
     return found
+
+
+def _run_end(candidates: Any, k: int, step: int, lookup: Any, ctx: Context) -> int:
+    """The last candidate equal to ``lookup`` going from ``k`` by ``step``, a fill crossed whole.
+
+    Equal as the comparison orders them, on the platform (``ss`` and ``ß`` on Windows: capture
+    ``collate_functions``).
+    """
+    n = len(candidates)
+    while 0 <= k + step < n:
+        if type(candidates) is _Run and min(k, k + step) >= len(candidates.first):
+            k = n - 1 if step > 0 else len(candidates.first)  # every entry of a fill is equal
+            continue
+        if compare(candidates[k + step][1], lookup, "=", ctx.quirks, ctx.platform) is not True:
+            break
+        k += step
+    return k
 
 
 class _Grid:

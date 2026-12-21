@@ -45,6 +45,13 @@ def _full_approximate(key, line, descending=False):
     while lo <= hi:
         mid = (lo + hi) // 2
         v = line[candidates[mid]]
+        if compare(v, key, "=", Quirks.EXCEL, "mac") is True:  # it stops, and walks the run
+            step = -1 if descending else 1
+            while 0 <= mid + step < len(candidates) and (
+                compare(line[candidates[mid + step]], key, "=", Quirks.EXCEL, "mac") is True
+            ):
+                mid += step
+            return candidates[mid]
         if compare(v, key, ">=" if descending else "<=", Quirks.EXCEL, "mac") is True:
             found, lo = candidates[mid], mid + 1
         else:

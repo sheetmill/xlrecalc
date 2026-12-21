@@ -332,16 +332,6 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 `"address"` is that cell's address, then each other area's (`$AA$1,$AA$4` for
 `($AA$1:$AA$2,$AA$4)`, `$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`).
 
-### Arguments in unexpected forms
-
-Capture `argument_forms` (both platforms) gives arguments in forms a function may not expect.
-These rows differ:
-
-- A sorted search (`MATCH`, `LOOKUP`, `VLOOKUP` and `HLOOKUP` sorted) bisects on past a value
-  equal to the key; Excel stops there and moves through the run of equal values, to its end
-  ascending and to its start descending, so in unsorted data or among equal values the two find
-  different cells.
-
 ### FORMULATEXT's @
 
 `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and
