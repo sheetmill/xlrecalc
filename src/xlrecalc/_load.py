@@ -30,7 +30,16 @@ from xlrecalc._engine import Engine, _unqualified, node, unpack
 from xlrecalc._formula import FormulaSyntaxError, Kind, Token, TokenizeError, parse, tokenize
 from xlrecalc._formula._codegen import CELL_FORMATTING
 from xlrecalc._formula._fastkey import raw_key
-from xlrecalc._grammar._nodes import Call, Reference
+from xlrecalc._grammar._nodes import (
+    ArrayConstant,
+    Binary,
+    Call,
+    Group,
+    Leaf,
+    Postfix,
+    Prefix,
+    Reference,
+)
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._limits import ReadLimits, io_limits
 from xlrecalc._opening import Opening, Rule, Volatility
@@ -55,6 +64,31 @@ _FILE_ERRORS = frozenset(
 _REFERENCE_ONLY = frozenset({
     "AREAS", "ISFORMULA", "FORMULATEXT", "DAVERAGE", "DCOUNT", "DCOUNTA", "DGET", "DMAX", "DMIN",
     "DPRODUCT", "DSTDEV", "DSTDEVP", "DSUM", "DVAR", "DVARP",
+})  # fmt: skip
+
+# Where these functions take a reference, a constant, an array, an error other than #REF!, an
+# operator's result or a call of a function that gives no reference makes Excel refuse the file
+# (capture reference_args, every argument of them that takes a range).
+_REFERENCE_ARGS: dict[str, Callable[[int], bool]] = {
+    "SUMIF": lambda i: i in (0, 2),
+    "AVERAGEIF": lambda i: i in (0, 2),
+    "COUNTIF": lambda i: i == 0,
+    "COUNTBLANK": lambda i: i == 0,
+    "COUNTIFS": lambda i: i % 2 == 0,
+    "SUMIFS": lambda i: i == 0 or i % 2 == 1,
+    "AVERAGEIFS": lambda i: i == 0 or i % 2 == 1,
+    "_XLFN.MAXIFS": lambda i: i == 0 or i % 2 == 1,
+    "_XLFN.MINIFS": lambda i: i == 0 or i % 2 == 1,
+    "SUBTOTAL": lambda i: i >= 1,
+}
+_REFERENCE_CALLS = re.compile(r"SUMIF|AVERAGEIF|COUNTIF|COUNTBLANK|MAXIFS|MINIFS|SUBTOTAL", re.I)
+# Calls Excel takes there: those captured (reference_args), then, not captured, the functions that
+# can give a reference too (a refusal Excel does not make is the worse mistake).
+_GIVES_REFERENCES = frozenset({
+    "INDEX", "OFFSET", "INDIRECT", "IF", "CHOOSE", "_XLFN.IFS", "_XLFN.SWITCH", "_XLFN.XLOOKUP",
+    "_XLFN.LET", "_XLFN.SINGLE", "_XLFN.ANCHORARRAY",
+    "_XLFN.TAKE", "_XLFN.DROP", "_XLFN.TRIMRANGE", "_XLFN.CHOOSECOLS", "_XLFN.CHOOSEROWS",
+    "_XLFN.IFNA", "LOOKUP", "_XLFN.LAMBDA",
 })  # fmt: skip
 
 
@@ -387,7 +421,58 @@ def refused_in_file(text: str) -> str | None:
         ):
             return "an argument list of spaces"
         before, previous = previous, tok
-    return _refused_empty(toks) or _refused_count(toks) or _refused_let(text)
+    return (
+        _refused_empty(toks)
+        or _refused_count(toks)
+        or _refused_let(text)
+        or _refused_reference_arg(text)
+    )
+
+
+def _refused_reference_arg(text: str) -> str | None:
+    """An argument that is no reference where a criteria function or ``SUBTOTAL`` takes one."""
+    if not _REFERENCE_CALLS.search(text):
+        return None
+    from xlrecalc._functions._registry import REGISTRY
+
+    try:
+        todo: list[Any] = [parse(text)]
+    except (FormulaSyntaxError, TokenizeError):
+        return None
+    while todo:
+        n = todo.pop()
+        if isinstance(n, Call):
+            name = n.name.text.upper()
+            takes = _REFERENCE_ARGS.get(name) or _REFERENCE_ARGS.get(name.removeprefix("_XLFN."))
+            if takes is not None:
+                for i, arg in enumerate(n.args):
+                    if takes(i) and not _may_be_reference(arg, REGISTRY):
+                        return f"an argument of {n.name.text} that is no reference"
+        for field in getattr(n, "__slots__", ()):
+            child = getattr(n, field)
+            if isinstance(child, list):
+                todo += [c for c in child if not isinstance(c, Token)]
+            elif child is not None and not isinstance(child, Token):
+                todo.append(child)
+    return None
+
+
+def _may_be_reference(arg: Any, registry: dict[str, Any]) -> bool:
+    """Whether Excel takes the argument where a reference goes (capture ``reference_args``)."""
+    while isinstance(arg, Group):
+        arg = arg.inner
+    if isinstance(arg, Leaf):
+        return arg.token.kind is Kind.ERROR and arg.token.text == "#REF!"
+    if isinstance(arg, ArrayConstant | Postfix):
+        return False
+    if isinstance(arg, Prefix):
+        return arg.op.text != "-"
+    if isinstance(arg, Binary):  # a range, an intersection, or an operator's value
+        return arg.op is None or arg.op.text == ":"
+    if isinstance(arg, Call):
+        name = arg.name.text.upper()
+        return name not in registry or name in _GIVES_REFERENCES
+    return True  # a reference, a union, an omitted argument, a function value's call
 
 
 def _refused_let(text: str) -> str | None:

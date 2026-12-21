@@ -92,12 +92,13 @@ def test_the_windows_text_is_excels_for_the_mark_excel_gives(row):
 
 # The formula bar's refusals that file_formula takes, by kind: a reference that needs a table, a
 # typed CR LF, a function the registry lacks, a value where a reference is needed (the kind of an
-# argument, not its count), a LAMBDA parameter that is not a name
+# argument, not its count: those of the criteria functions, COUNTBLANK and SUBTOTAL are refused as
+# a file refuses them, capture reference_args), a LAMBDA parameter that is not a name
 _TAKEN = {
     "structured reference": 3,
     "CR LF": 1,
     "not in the registry": 43,
-    "a value for a reference": 102,
+    "a value for a reference": 16,
     "LAMBDA parameter": 5,
 }
 _REFERENCE_ARGUMENTS = frozenset({

@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A single cell in parentheses given to a function is the reference it names, not its value, as
   Excel takes it: `SUM((A1))` skips text in A1, `COUNTA((A1))` counts an empty A1 as nothing, and
   `ISREF((A1))` is `TRUE` (capture `argument_forms`, both platforms).
+- A formula holding, where a criteria function (`SUMIF`, `COUNTIFS`, `MAXIFS`...), `COUNTBLANK`
+  or `SUBTOTAL` takes a range, a constant, an array, an error other than `#REF!`, an operator's
+  value or a call of a function that gives no reference (`COUNTIF(1,1)`, `SUMIF(NA(),1)`,
+  `SUBTOTAL(9,SUM(A1))`) is one Excel refuses in a file: reading one keeps the cell's cached value
+  and lists it in the report, and `set_formula` refuses it, where both computed it (capture
+  `reference_args`).
 
 ## [0.19.0] - 2026-12-19
 

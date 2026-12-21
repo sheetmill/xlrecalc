@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 from pathlib import Path
 
@@ -321,6 +322,32 @@ def test_refused_in_file_agrees_with_excel_on_database_arguments():
     ]
     assert len(computed) > 1600
     assert [f for f in computed if refused_in_file(f) is not None] == []
+
+
+def test_refused_in_file_agrees_with_excel_on_reference_arguments():
+    """Where a criteria function, COUNTBLANK or SUBTOTAL takes a range, Excel takes a reference,
+    #REF! or a call that can give one, and refuses the file for anything else; every formula of
+    every captured suite opened, so none of them is refused."""
+    captures = Path(__file__).parent / "captures"
+    text = (captures / "reference_args.tsv").read_text(encoding="utf-8")
+    rows = [line.rsplit("\t", 1) for line in text.split("\n") if line and not line.startswith("#")]
+    assert len(rows) == 595
+    assert [f for f, opened in rows if (refused_in_file(f) is None) != (opened == "opens")] == []
+    opened = []
+    for path in sorted(captures.glob("*.tsv")):
+        for line in path.read_text(encoding="utf-8").split("\n"):
+            fields = line.split("\t")
+            if (
+                len(fields) > 4
+                and fields[0] == path.stem
+                and _REFERENCE_FUNCTIONS.search(fields[3])
+            ):
+                opened.append(re.sub(r"\{\d+\}", "B1", fields[3]))  # an input cell
+    assert len(opened) > 1000
+    assert [f for f in opened if refused_in_file(f) is not None] == []
+
+
+_REFERENCE_FUNCTIONS = re.compile(r"SUMIF|AVERAGEIF|COUNTIF|COUNTBLANK|MAXIFS|MINIFS|SUBTOTAL")
 
 
 def test_a_lone_surrogate_is_written_as_excel_stores_it(tmp_path):

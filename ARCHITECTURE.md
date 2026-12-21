@@ -303,8 +303,12 @@ and logicals, drops quotes a sheet name does not need (`'Résumé'!A1` as `Résu
 drops `@` and `_xlfn.SINGLE` in a formula that is not a dynamic array (implicit intersection is
 already the rule there). It refuses a file holding the spill operator (its file form is
 `_xlfn.ANCHORARRAY(A1)`), the error literals `#SPILL!` and `#CALC!`, a tab, `SUM( )`,
-`OFFSET` with a constant as its reference (`OFFSET(5,0,0)`, capture `dynrefs`), and `IF` with one
-argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and for Windows alike).
+`OFFSET` with a constant as its reference (`OFFSET(5,0,0)`, capture `dynrefs`), `IF` with one
+argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and for Windows alike),
+and, where a criteria function (`SUMIF`, `COUNTIFS`, `MAXIFS`...), `COUNTBLANK` or `SUBTOTAL` takes a
+range, anything but a reference, `#REF!` or a call of a function that can give a reference (`INDEX`,
+`IF`, `OFFSET`, `XLOOKUP`...): a constant, an array, another error, an operator's value, or a call
+such as `SUM(A1)` or `IFERROR(A1,A1)` (capture `reference_args`).
 **Strictness follows the input path, as in Excel.**
 - *Reading a file*: a formula Excel refuses in a file is treated the way Excel's repair treats
   it (§9.5): the formula is dropped and the cell keeps its cached value as a constant. Each one
@@ -323,9 +327,10 @@ argument or `ACCRINTM` with three (capture `argument_counts`, Excel for Mac and 
   caller would not see a correction unless reading the formula back, and Excel's rules for them
   would have to be reproduced. The counts are the registry's, but for four functions whose formula
   bar takes other counts than a file's formula is evaluated with (`IF` and `ACCRINTM` need one
-  more, `BYCOL` and `BYROW` take one fewer). Arguments the formula bar refuses for their kind (a
-  number where `COUNTIF` wants a range), and calls of functions the registry lacks, are not
-  refused here.
+  more, `BYCOL` and `BYROW` take one fewer). An argument where a criteria function, `COUNTBLANK`
+  or `SUBTOTAL` takes a range is refused as a file refuses it (a number where `COUNTIF` wants a
+  range); other arguments the formula bar refuses for their kind, and calls of functions the
+  registry lacks, are not refused here.
   (AppleScript sets the legacy formula and at most 255 characters of it, and that path does not
   know `LAMBDA` calls; a file holding `_xlfn.LAMBDA(_xlpm.x,...)` opens and is kept.) Excel for
   Windows, given the same formulas through `Formula2` (the Windows twins of `formula_bar` and
