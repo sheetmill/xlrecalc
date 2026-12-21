@@ -1437,18 +1437,23 @@ def _cells_of(value: Any) -> list[list[Any]]:
 
 
 def _paired(a: Any, b: Any) -> list[tuple[float, float]] | ErrorValue:
-    left, right = _cells_of(a), _cells_of(b)
-    if len(left) != len(right) or len(left[0]) != len(right[0]):
+    """The two arrays' values paired by position, row by row, else ``#N/A``.
+
+    Of any shapes, as many in each: a column of three pairs with a row of three (capture
+    ``argument_forms``).
+    """
+    left = [v for row in _cells_of(a) for v in row]
+    right = [v for row in _cells_of(b) for v in row]
+    if len(left) != len(right):
         return ErrorValue.NA
     pairs = []
-    for row_a, row_b in zip(left, right, strict=True):
-        for u, v in zip(row_a, row_b, strict=True):
-            if isinstance(u, ErrorValue):
-                return u
-            if isinstance(v, ErrorValue):
-                return v
-            if type(u) is float and type(v) is float:
-                pairs.append((u, v))
+    for u, v in zip(left, right, strict=True):
+        if isinstance(u, ErrorValue):
+            return u
+        if isinstance(v, ErrorValue):
+            return v
+        if type(u) is float and type(v) is float:
+            pairs.append((u, v))
     return pairs or DIV0
 
 

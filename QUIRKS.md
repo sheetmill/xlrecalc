@@ -337,8 +337,6 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 Capture `argument_forms` (both platforms) gives arguments in forms a function may not expect.
 These rows differ:
 
-- `SUMX2PY2`, `SUMX2MY2` and `SUMXMY2` want their two arrays of one shape; Excel pairs them by
-  position and wants only as many values in each (a column of three with a row of three).
 - `VLOOKUP` and `HLOOKUP` check the column or row number before they search; Excel searches
   first, so a key it does not find is `#N/A` whatever the number.
 - `HYPERLINK` takes a target of more than 255 characters; Excel gives `#VALUE!`.

@@ -475,9 +475,9 @@ Each function's fidelity class:
 | `SUMIFS` | math | implemented | exact | 61 | 61 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | exact | 28 | 28 | 0 |  |  |
 | `SUMSQ` | statistical | implemented | exact | 41 | 41 | 0 |  |  |
-| `SUMX2MY2` | math | implemented | exact | 12 | 11 | 1 |  |  |
-| `SUMX2PY2` | math | implemented | exact | 15 | 12 | 3 |  |  |
-| `SUMXMY2` | math | implemented | exact | 14 | 11 | 3 |  |  |
+| `SUMX2MY2` | math | implemented | exact | 12 | 12 | 0 |  |  |
+| `SUMX2PY2` | math | implemented | exact | 15 | 15 | 0 |  |  |
+| `SUMXMY2` | math | implemented | exact | 14 | 14 | 0 |  |  |
 | `SWITCH` | logical | implemented | exact | 41 | 41 | 0 |  |  |
 | `SYD` | financial | implemented | exact | 261 | 261 | 0 |  |  |
 | `T` | text | implemented | exact | 36 | 36 | 0 |  |  |

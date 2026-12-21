@@ -275,11 +275,11 @@ values rule follows, and `criterion` is the test `COUNTIF` makes of each cell:
   new, from its source and its fields
   ([Pivot tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html)). `recalculate` and `load`
   leave a workbook's pivot tables as they are.
-- **Evidence**: 127,147 formulas computed by Excel and compared with xlrecalc's results: 126,252
+- **Evidence**: 127,147 formulas computed by Excel and compared with xlrecalc's results: 126,259
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
   `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 885 known deviations, each listed with its reason in
+  distributions), 878 known deviations, each listed with its reason in
   [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 10 not evaluated
   (calls of functions xlrecalc does not compute). Each listed deviation is still computed and
   compared with Excel on every test run, and one that starts to match fails the run, except a few

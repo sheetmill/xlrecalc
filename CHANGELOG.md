@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `MODE`, `MODE.SNGL` and `MODE.MULT` give `#VALUE!` for one empty cell given directly
   (`MODE(2,2,A1)`, A1 empty), as Excel does, where they skipped it (capture `argument_forms`, both
   platforms).
+- `SUMX2PY2`, `SUMX2MY2` and `SUMXMY2` pair their arrays by position, row by row, and want only
+  as many values in each, as Excel does: a column of three with a row of three is computed, not
+  `#N/A` (capture `argument_forms`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 
