@@ -337,8 +337,6 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 Capture `argument_forms` (both platforms) gives arguments in forms a function may not expect.
 These rows differ:
 
-- A reference in parentheses (`SUM((AA1))`, `ISREF((AA1))`) is taken as its value; Excel keeps
-  it a reference, so text in it is skipped and `ISREF` is `TRUE`.
 - `#REF!` where a criteria function, `COUNTBLANK` or `SUBTOTAL` takes a range gives `#VALUE!`;
   Excel gives `#REF!`.
 - `MODE`, `MODE.SNGL` and `MODE.MULT` skip an empty cell given directly; Excel gives `#VALUE!`.

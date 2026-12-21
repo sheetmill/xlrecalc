@@ -52,7 +52,7 @@ Each function's fidelity class:
 | `ATAN2` | math | implemented | last bits | 200 | 200 | 0 | 4 ulps |  |
 | `ATANH` | math | implemented | last bits | 31 | 31 | 0 | 4 ulps |  |
 | `AVEDEV` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
-| `AVERAGE` | statistical | implemented | exact | 29 | 28 | 1 |  |  |
+| `AVERAGE` | statistical | implemented | exact | 29 | 29 | 0 |  |  |
 | `AVERAGEA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `AVERAGEIF` | math | implemented | exact | 92 | 91 | 1 |  |  |
 | `AVERAGEIFS` | math | implemented | exact | 102 | 102 | 0 |  |  |
@@ -116,7 +116,7 @@ Each function's fidelity class:
 | `COT` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `COTH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `COUNT` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
-| `COUNTA` | statistical | implemented | exact | 32 | 31 | 1 |  |  |
+| `COUNTA` | statistical | implemented | exact | 32 | 32 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | exact | 11 | 10 | 1 |  |  |
 | `COUNTIF` | math | implemented | exact | 533 | 532 | 1 |  |  |
 | `COUNTIFS` | math | implemented | exact | 110 | 109 | 0 |  |  |
@@ -298,7 +298,7 @@ Each function's fidelity class:
 | `ISOMITTED` | information | implemented | exact | 7 | 7 | 0 |  |  |
 | `ISOWEEKNUM` | date and time | implemented | exact | 43 | 43 | 0 |  |  |
 | `ISPMT` | financial | implemented | last bits | 1326 | 1326 | 0 | 4 ulps |  |
-| `ISREF` | information | implemented | exact | 47 | 46 | 1 |  |  |
+| `ISREF` | information | implemented | exact | 47 | 47 | 0 |  |  |
 | `ISTEXT` | information | implemented | exact | 29 | 28 | 1 |  |  |
 | `JIS` | | absent | not implemented | | | | |  |
 | `KURT` | statistical | implemented | last bits | 36 | 33 | 3 | 4 ulps |  |
@@ -470,7 +470,7 @@ Each function's fidelity class:
 | `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | exact | 31 | 30 | 1 |  |  |
-| `SUM` | math | implemented | exact | 196 | 193 | 3 |  |  |
+| `SUM` | math | implemented | exact | 196 | 196 | 0 |  |  |
 | `SUMIF` | math | implemented | exact | 110 | 108 | 2 |  |  |
 | `SUMIFS` | math | implemented | exact | 61 | 60 | 1 |  |  |
 | `SUMPRODUCT` | math | implemented | exact | 28 | 28 | 0 |  |  |

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A single cell in parentheses given to a function is the reference it names, not its value, as
+  Excel takes it: `SUM((A1))` skips text in A1, `COUNTA((A1))` counts an empty A1 as nothing, and
+  `ISREF((A1))` is `TRUE` (capture `argument_forms`, both platforms).
+
 ## [0.19.0] - 2026-12-19
 
 ### Changed

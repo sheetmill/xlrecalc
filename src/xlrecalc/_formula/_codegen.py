@@ -842,7 +842,13 @@ class _Generator:
         return self.emit(f"ops.omitted({self.env}, {found[0]:d}, {found[1]:d})")
 
     def argument(self, node: Node) -> str:
-        """A function argument: a single cell is passed as a reference, not its value."""
+        """A function argument: a single cell is passed as a reference, not its value.
+
+        So is one in parentheses: ``SUM((A1))`` skips text in A1 and ``ISREF((A1))`` is TRUE
+        (capture ``argument_forms``).
+        """
+        while isinstance(node, Group) and _is_cell(node.inner):
+            node = node.inner
         if isinstance(node, Reference) and node.token.kind is Kind.CELL:
             sheet = self.sheet(node.prefix)
             r, c = cell_axes(node.token.text, self.row, self.col)
@@ -901,6 +907,13 @@ def _text_literal(node: Node) -> str | None:
     if isinstance(node, Leaf) and node.token.kind is Kind.STRING:
         return node.token.text[1:-1].replace('""', '"')
     return None
+
+
+def _is_cell(node: Node) -> bool:
+    """A single cell's reference, in any number of parentheses."""
+    while isinstance(node, Group):
+        node = node.inner
+    return isinstance(node, Reference) and node.token.kind is Kind.CELL
 
 
 def _is_union(node: Node) -> bool:
