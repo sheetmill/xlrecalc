@@ -347,7 +347,9 @@ def compare_workbook(path: str) -> dict[str, Any]:
         else:
             stopped, exception, result = _alone(engine, n, template)
             if n in circular:
-                same = not stopped and not exception and _same_alone(engine, n, result, cached)
+                same = (
+                    not stopped and not exception and _same_alone(engine, n, result, cached, False)
+                )
                 counts["circular_alone_matches" if same else "circular_alone_differs"] += 1
                 continue
             if stopped:
@@ -412,12 +414,20 @@ def _index(engine: Engine, cell: CellRef) -> int:
     return index
 
 
-def _same_alone(engine: Engine, n: int, result: Any, cached: dict[int, Any]) -> bool:
-    return _worst_alone(engine, n, result, cached)[0] != "differ"
+def _same_alone(
+    engine: Engine, n: int, result: Any, cached: dict[int, Any], spill: bool = True
+) -> bool:
+    return _worst_alone(engine, n, result, cached, spill)[0] != "differ"
 
 
-def _worst_alone(engine: Engine, n: int, result: Any, cached: dict[int, Any]) -> tuple[str, Any]:
-    """How a result compares with the cache, an array over its range, with the value differing."""
+def _worst_alone(
+    engine: Engine, n: int, result: Any, cached: dict[int, Any], spill: bool = True
+) -> tuple[str, Any]:
+    """How a result compares with the cache, an array over its range, with the value differing.
+
+    ``spill``: a dynamic array spills over its own result's range; off for a cell on a cycle,
+    which Excel stops at the cycle (it saves 0), the range it would spill into never reached.
+    """
     sheet = unpack(n)[0]
     if n not in engine.anchors:
         got = engine._result(result)
@@ -426,7 +436,7 @@ def _worst_alone(engine: Engine, n: int, result: Any, cached: dict[int, Any]) ->
     r1, c1, r2, c2 = anchor.box
     grid = result if is_array(result) else ((result,),)
     rows, cols = shape(grid)
-    if anchor.dynamic:  # it spills over its own result's range, unless the cache blocks it
+    if anchor.dynamic and spill:  # over its own result's range, unless the cache blocks it
         _, row, col = unpack(n)
         r1, c1, r2, c2 = row, col, row + rows - 1, col + cols - 1
         if (rows, cols) != (1, 1) and _blocked(engine, sheet, (r1, c1, r2, c2), n):

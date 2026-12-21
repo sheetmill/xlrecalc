@@ -162,6 +162,15 @@ def test_a_dynamic_array_the_cache_blocks_is_compared_as_spill(tmp_path: Path) -
     assert compare_workbook(str(path))["counts"] == {"match_exact": 1}
 
 
+def test_a_dynamic_array_on_a_cycle_is_compared_without_its_spill(tmp_path: Path) -> None:
+    """A1 spills over A1:C1, which holds itself: Excel saves 0 for the cycle, not #SPILL!."""
+    cycle = '<c r="A1" cm="1"><f t="array" ref="A1">A1:C1</f><v>0</v></c>'
+    cycle += cell("B1", None, "7") + cell("C1", None, "8")
+    path = tmp_path / "book.xlsx"
+    path.write_bytes(_dynamic(f'<row r="1">{cycle}</row>'))
+    assert compare_workbook(str(path))["counts"] == {"circular_alone_matches": 1}
+
+
 def _dynamic(sheet_data: str) -> bytes:
     """A package whose ``cm="1"`` cells are dynamic arrays."""
     data = package(sheet_data, extra_parts={"xl/metadata.xml": _metadata()})
