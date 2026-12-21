@@ -228,10 +228,6 @@ def _table_lookup(
         return NA  # a value, not a range (capture arrays)
     n = math.trunc(index)
     width = table.rows if horizontal else table.columns
-    if n < 1:
-        return VALUE
-    if n > width:
-        return REF
     approx = True if approximate is MISSING or approximate is None else approximate
     if approx is not True and approx is not False:
         approx = scalar(approx, ctx)
@@ -243,8 +239,12 @@ def _table_lookup(
         if approx
         else _exact_walked(v, table, horizontal)
     )
-    if i is None:
-        return NA
+    if i is None:  # the search comes first: a key not found is #N/A whatever the number
+        return NA  # (capture argument_forms)
+    if n < 1:
+        return VALUE
+    if n > width:
+        return REF
     result = table.value(n - 1, i) if horizontal else table.value(i, n - 1)
     return result  # blank when it finds a blank cell: ISBLANK sees it (capture criteria)
 

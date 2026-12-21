@@ -240,7 +240,7 @@ Each function's fidelity class:
 | `HEX2BIN` | engineering | implemented | exact | 311 | 311 | 0 |  |  |
 | `HEX2DEC` | engineering | implemented | exact | 28 | 28 | 0 |  |  |
 | `HEX2OCT` | engineering | implemented | exact | 212 | 212 | 0 |  |  |
-| `HLOOKUP` | lookup and reference | implemented | exact | 32 | 30 | 2 |  |  |
+| `HLOOKUP` | lookup and reference | implemented | exact | 32 | 32 | 0 |  |  |
 | `HOUR` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
 | `HSTACK` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
 | `HYPERLINK` | lookup and reference | implemented | exact | 74 | 69 | 5 |  |  |
@@ -529,7 +529,7 @@ Each function's fidelity class:
 | `VARP` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VARPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
-| `VLOOKUP` | lookup and reference | implemented | exact | 122 | 110 | 12 |  |  |
+| `VLOOKUP` | lookup and reference | implemented | exact | 122 | 120 | 2 |  |  |
 | `VSTACK` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |

@@ -337,8 +337,6 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 Capture `argument_forms` (both platforms) gives arguments in forms a function may not expect.
 These rows differ:
 
-- `VLOOKUP` and `HLOOKUP` check the column or row number before they search; Excel searches
-  first, so a key it does not find is `#N/A` whatever the number.
 - `HYPERLINK` takes a target of more than 255 characters; Excel gives `#VALUE!`.
 - A sorted search (`MATCH`, `LOOKUP`, `VLOOKUP` and `HLOOKUP` sorted) bisects on past a value
   equal to the key; Excel stops there and moves through the run of equal values, to its end

@@ -25,6 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SUMX2PY2`, `SUMX2MY2` and `SUMXMY2` pair their arrays by position, row by row, and want only
   as many values in each, as Excel does: a column of three with a row of three is computed, not
   `#N/A` (capture `argument_forms`, both platforms).
+- `VLOOKUP` and `HLOOKUP` search before they check the column or row number, so a key they do
+  not find is `#N/A` whatever the number, as in Excel, where a number past the table gave `#REF!`
+  and one below 1 `#VALUE!` (capture `argument_forms`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 
