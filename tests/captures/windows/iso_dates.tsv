@@ -1,0 +1,402 @@
+# suite: iso_dates
+# generator: capture/iso_dates_probe.py, capture/job.py
+# method: the job beside this file (iso_dates.job.json) opens the workbook the
+#   generator writes and saves a copy; the probe reads each value and type from the copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "iso_dates.xlsx": {
+#      "bytes": 5371,
+#      "sha256": "ddba38e0bc59eb4c5ed1c9c8906f8a5e4e326bb082bc44025ef440572cdc738c"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261220-172412-iso-dates",
+#    "manifest_sha256": "b841e0845178ea6696205651bdcaeb48a1a64b06a7ab8455eaa6c9f858218e29",
+#    "runner_version": "0.1.117"
+#   }
+# columns: kind, cell, the text written or the formula, type, value (Python repr)
+refused	'2024-01-15T12:00:00+02:00'
+cell	A1	'2024-01-15'	n	45306.0
+cell	B1	'A1*1'	n	45306.0
+cell	C1	'ISNUMBER(A1)'	b	True
+cell	D1	'ISTEXT(A1)'	b	False
+cell	A2	'2024-01-15T12:00:00'	n	45306.5
+cell	B2	'A2*1'	n	45306.5
+cell	C2	'ISNUMBER(A2)'	b	True
+cell	D2	'ISTEXT(A2)'	b	False
+cell	A3	'2024-01-15T06:30:15.5'	n	45306.27101273148
+cell	B3	'A3*1'	n	45306.27101273148
+cell	C3	'ISNUMBER(A3)'	b	True
+cell	D3	'ISTEXT(A3)'	b	False
+cell	A4	'2024-02-29'	n	45351.0
+cell	B4	'A4*1'	n	45351.0
+cell	C4	'ISNUMBER(A4)'	b	True
+cell	D4	'ISTEXT(A4)'	b	False
+cell	A5	'1900-01-01'	n	1.0
+cell	B5	'A5*1'	n	1.0
+cell	C5	'ISNUMBER(A5)'	b	True
+cell	D5	'ISTEXT(A5)'	b	False
+cell	A6	'1900-02-28'	n	59.0
+cell	B6	'A6*1'	n	59.0
+cell	C6	'ISNUMBER(A6)'	b	True
+cell	D6	'ISTEXT(A6)'	b	False
+cell	A7	'1900-02-29'	n	60.0
+cell	B7	'A7*1'	n	60.0
+cell	C7	'ISNUMBER(A7)'	b	True
+cell	D7	'ISTEXT(A7)'	b	False
+cell	A8	'1900-03-01'	n	61.0
+cell	B8	'A8*1'	n	61.0
+cell	C8	'ISNUMBER(A8)'	b	True
+cell	D8	'ISTEXT(A8)'	b	False
+cell	A9	'1899-12-31'	e	'#VALUE!'
+cell	B9	'A9*1'	e	'#VALUE!'
+cell	C9	'ISNUMBER(A9)'	b	False
+cell	D9	'ISTEXT(A9)'	b	False
+cell	A10	'1899-12-30'	e	'#VALUE!'
+cell	B10	'A10*1'	e	'#VALUE!'
+cell	C10	'ISNUMBER(A10)'	b	False
+cell	D10	'ISTEXT(A10)'	b	False
+cell	A11	'1899-12-30T12:00:00'	e	'#VALUE!'
+cell	B11	'A11*1'	e	'#VALUE!'
+cell	C11	'ISNUMBER(A11)'	b	False
+cell	D11	'ISTEXT(A11)'	b	False
+cell	A12	'1800-06-15'	e	'#VALUE!'
+cell	B12	'A12*1'	e	'#VALUE!'
+cell	C12	'ISNUMBER(A12)'	b	False
+cell	D12	'ISTEXT(A12)'	b	False
+cell	A13	'0001-01-01'	e	'#VALUE!'
+cell	B13	'A13*1'	e	'#VALUE!'
+cell	C13	'ISNUMBER(A13)'	b	False
+cell	D13	'ISTEXT(A13)'	b	False
+cell	A14	'9999-12-31'	n	2958465.0
+cell	B14	'A14*1'	n	2958465.0
+cell	C14	'ISNUMBER(A14)'	b	True
+cell	D14	'ISTEXT(A14)'	b	False
+cell	A15	'9999-12-31T23:59:59'	n	2958465.999988426
+cell	B15	'A15*1'	n	2958465.999988426
+cell	C15	'ISNUMBER(A15)'	b	True
+cell	D15	'ISTEXT(A15)'	b	False
+cell	A16	'1904-01-01'	n	1462.0
+cell	B16	'A16*1'	n	1462.0
+cell	C16	'ISNUMBER(A16)'	b	True
+cell	D16	'ISTEXT(A16)'	b	False
+cell	A17	'12:00:00'	n	0.5
+cell	B17	'A17*1'	n	0.5
+cell	C17	'ISNUMBER(A17)'	b	True
+cell	D17	'ISTEXT(A17)'	b	False
+cell	A18	'00:00:00'	n	0.0
+cell	B18	'A18*1'	n	0.0
+cell	C18	'ISNUMBER(A18)'	b	True
+cell	D18	'ISTEXT(A18)'	b	False
+cell	A19	'2024-01-15T12:00:00Z'	n	45306.5
+cell	B19	'A19*1'	n	45306.5
+cell	C19	'ISNUMBER(A19)'	b	True
+cell	D19	'ISTEXT(A19)'	b	False

@@ -552,21 +552,37 @@ def _value(cell: xlio.Cell, date1904: bool, quirks: Quirks) -> Value | None:
 
 
 def _iso_serial(text: str, date1904: bool, quirks: Quirks) -> Value:
-    try:
-        when = dt.datetime.fromisoformat(text)
-    except ValueError:
+    """The serial of a cell a file stores as an ISO 8601 date (``t="d"``), as Excel reads it.
+
+    A date before 1900 is ``#VALUE!``, as is text that is no date; Excel's February 29, 1900 is
+    its day 60; a time alone is its fraction of a day, and a ``Z`` is taken (capture
+    ``iso_dates``, both platforms; not captured in the 1904 date system).
+    """
+    found = _ISO.fullmatch(text)
+    if found is None:
         try:
             t = dt.time.fromisoformat(text)
         except ValueError:
             return ErrorValue.VALUE
         return (t.hour * 3600 + t.minute * 60 + t.second + t.microsecond / 1e6) / 86400
-    days = date_serial(
-        when.year, when.month, when.day, date1904=date1904, leap=quirks.leap_year_1900
-    )
+    year, month, day = int(found[1]), int(found[2]), int(found[3])
+    leap_day = (year, month, day) == (1900, 2, 29) and quirks.leap_year_1900 and not date1904
+    try:
+        if not leap_day:
+            dt.date(year, month, day)
+        t = dt.time.fromisoformat(found[4]) if found[4] else dt.time()
+    except ValueError:
+        return ErrorValue.VALUE
+    if year < 1900:  # DATE would take 1899 for 3799
+        return ErrorValue.VALUE
+    days = date_serial(year, month, day, date1904=date1904, leap=quirks.leap_year_1900)
     if days is None:
-        return ErrorValue.NUM
-    seconds = when.hour * 3600 + when.minute * 60 + when.second + when.microsecond / 1e6
+        return ErrorValue.VALUE
+    seconds = t.hour * 3600 + t.minute * 60 + t.second + t.microsecond / 1e6
     return days + seconds / 86400
+
+
+_ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})(?:T(.+))?")
 
 
 RecalcOnLoad = Literal["excel", "full", "off"]

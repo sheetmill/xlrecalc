@@ -52,6 +52,7 @@ PROBES = {
     "euroconvert_typed": "capture.euroconvert_probe",
     "pivot_blank": "capture.pivot_blank_probe",
     "relative_names": "capture.relative_names_probe",
+    "iso_dates": "capture.iso_dates_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have

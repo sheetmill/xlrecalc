@@ -91,6 +91,7 @@ def test_there_is_a_windows_capture() -> None:
         "functions.tsv",
         "info_family.tsv",
         "info_types.tsv",
+        "iso_dates.tsv",
         "iteration.tsv",
         "iteration_steps.tsv",
         "iterative.tsv",
@@ -558,6 +559,13 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [(r[1], ast.literal_eval(r[2])) for r in rows] == list(FORMULAS.items())
         return
+    if path.stem == "iso_dates":  # a probe's: the refused texts, then each accepted one's row
+        from capture.iso_dates_probe import ACCEPTED, REFUSED
+
+        assert [ast.literal_eval(r[1]) for r in rows if r[0] == "refused"] == list(REFUSED)
+        written = [ast.literal_eval(r[2]) for r in rows if r[0] == "cell" and r[1][0] == "A"]
+        assert written == list(ACCEPTED)
+        return
     if path.stem == "argument_counts":  # a probe's: each file
         from capture.formula_bar_probe import COUNT_FILES
 
@@ -699,6 +707,7 @@ COMPARED_ELSEWHERE = {
     "pivot table through AppleScript)",
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "relative_names": "tests/test_relative_names.py, on both platforms",
+    "iso_dates": "tests/test_iso_dates.py, on both platforms",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
     "cell_width": "tests/test_cell_width.py, on both platforms",

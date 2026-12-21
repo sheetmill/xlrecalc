@@ -1,0 +1,85 @@
+# suite: iso_dates
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/iso_dates_probe.py
+# method: Excel opens the workbook (fullCalcOnLoad), computes it and saves a copy; each
+#   cell's type and value from the copy's XML (a shared string as its text)
+# columns: kind, cell, the text written or the formula, type, value (Python repr)
+refused	'2024-01-15T12:00:00+02:00'
+cell	A1	'2024-01-15'	n	45306.0
+cell	B1	'A1*1'	n	45306.0
+cell	C1	'ISNUMBER(A1)'	b	True
+cell	D1	'ISTEXT(A1)'	b	False
+cell	A2	'2024-01-15T12:00:00'	n	45306.5
+cell	B2	'A2*1'	n	45306.5
+cell	C2	'ISNUMBER(A2)'	b	True
+cell	D2	'ISTEXT(A2)'	b	False
+cell	A3	'2024-01-15T06:30:15.5'	n	45306.27101273148
+cell	B3	'A3*1'	n	45306.27101273148
+cell	C3	'ISNUMBER(A3)'	b	True
+cell	D3	'ISTEXT(A3)'	b	False
+cell	A4	'2024-02-29'	n	45351.0
+cell	B4	'A4*1'	n	45351.0
+cell	C4	'ISNUMBER(A4)'	b	True
+cell	D4	'ISTEXT(A4)'	b	False
+cell	A5	'1900-01-01'	n	1.0
+cell	B5	'A5*1'	n	1.0
+cell	C5	'ISNUMBER(A5)'	b	True
+cell	D5	'ISTEXT(A5)'	b	False
+cell	A6	'1900-02-28'	n	59.0
+cell	B6	'A6*1'	n	59.0
+cell	C6	'ISNUMBER(A6)'	b	True
+cell	D6	'ISTEXT(A6)'	b	False
+cell	A7	'1900-02-29'	n	60.0
+cell	B7	'A7*1'	n	60.0
+cell	C7	'ISNUMBER(A7)'	b	True
+cell	D7	'ISTEXT(A7)'	b	False
+cell	A8	'1900-03-01'	n	61.0
+cell	B8	'A8*1'	n	61.0
+cell	C8	'ISNUMBER(A8)'	b	True
+cell	D8	'ISTEXT(A8)'	b	False
+cell	A9	'1899-12-31'	e	'#VALUE!'
+cell	B9	'A9*1'	e	'#VALUE!'
+cell	C9	'ISNUMBER(A9)'	b	False
+cell	D9	'ISTEXT(A9)'	b	False
+cell	A10	'1899-12-30'	e	'#VALUE!'
+cell	B10	'A10*1'	e	'#VALUE!'
+cell	C10	'ISNUMBER(A10)'	b	False
+cell	D10	'ISTEXT(A10)'	b	False
+cell	A11	'1899-12-30T12:00:00'	e	'#VALUE!'
+cell	B11	'A11*1'	e	'#VALUE!'
+cell	C11	'ISNUMBER(A11)'	b	False
+cell	D11	'ISTEXT(A11)'	b	False
+cell	A12	'1800-06-15'	e	'#VALUE!'
+cell	B12	'A12*1'	e	'#VALUE!'
+cell	C12	'ISNUMBER(A12)'	b	False
+cell	D12	'ISTEXT(A12)'	b	False
+cell	A13	'0001-01-01'	e	'#VALUE!'
+cell	B13	'A13*1'	e	'#VALUE!'
+cell	C13	'ISNUMBER(A13)'	b	False
+cell	D13	'ISTEXT(A13)'	b	False
+cell	A14	'9999-12-31'	n	2958465.0
+cell	B14	'A14*1'	n	2958465.0
+cell	C14	'ISNUMBER(A14)'	b	True
+cell	D14	'ISTEXT(A14)'	b	False
+cell	A15	'9999-12-31T23:59:59'	n	2958465.999988426
+cell	B15	'A15*1'	n	2958465.999988426
+cell	C15	'ISNUMBER(A15)'	b	True
+cell	D15	'ISTEXT(A15)'	b	False
+cell	A16	'1904-01-01'	n	1462.0
+cell	B16	'A16*1'	n	1462.0
+cell	C16	'ISNUMBER(A16)'	b	True
+cell	D16	'ISTEXT(A16)'	b	False
+cell	A17	'12:00:00'	n	0.5
+cell	B17	'A17*1'	n	0.5
+cell	C17	'ISNUMBER(A17)'	b	True
+cell	D17	'ISTEXT(A17)'	b	False
+cell	A18	'00:00:00'	n	0.0
+cell	B18	'A18*1'	n	0.0
+cell	C18	'ISNUMBER(A18)'	b	True
+cell	D18	'ISTEXT(A18)'	b	False
+cell	A19	'2024-01-15T12:00:00Z'	n	45306.5
+cell	B19	'A19*1'	n	45306.5
+cell	C19	'ISNUMBER(A19)'	b	True
+cell	D19	'ISTEXT(A19)'	b	False

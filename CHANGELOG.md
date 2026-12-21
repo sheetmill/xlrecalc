@@ -38,6 +38,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Sheet1!$B1`) reads them moved to the cell using it, as Excel does, where every cell read them as
   from A1; a part moved past the grid's edge goes round (`$B1048576` is the row above), and the
   dependency index follows each cell's own cells (capture `relative_names`, both platforms).
+- A cell a file stores as an ISO 8601 date (`t="d"`) reads as Excel reads it: a date before 1900
+  is `#VALUE!`, where 1899-12-30 read as December 30, 3799, `1900-02-29` is Excel's day 60, and a
+  `Z` is taken (capture `iso_dates`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 

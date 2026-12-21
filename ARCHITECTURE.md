@@ -1662,7 +1662,10 @@ xlrecalc reads xlsx files with xlio, the sheetmill package that reads and surgic
   array metadata (`t`, `ref`, `si`, all attributes as written), and its `cm` and `vm` (the
   dynamic-array and value-metadata markers), with the workbook's metadata part read so that a
   `cm` marking a dynamic array is known (§7.7) and a cell whose `vm` holds a rich-value error
-  reads as that error (`#SPILL!`), and a subnormal number as 0, as Excel reads them;
+  reads as that error (`#SPILL!`), and a subnormal number as 0, as Excel reads them; a value
+  stored as an ISO 8601 date (`d`) is its serial from 1900-01-01 on (Excel's February 29, 1900
+  its day 60, a time alone its fraction of a day) and `#VALUE!` before 1900 (capture
+  `iso_dates`);
 - hidden rows, with the cells, and from what precedes the cells in the part, read apart from
   them: the filter mode (for `SUBTOTAL`, read only on a sheet with hidden rows, where alone it
   matters) and the active sheet's views, for the active cell (for `CELL` without a reference);
