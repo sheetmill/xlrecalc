@@ -537,11 +537,13 @@ def MODE(ctx: Context, *args: Any) -> float | ErrorValue:
     """The number occurring most often, the first of those tied; ``#N/A`` if none repeats.
 
     Text given directly is skipped, as in a range, and an omitted argument is ``#VALUE!``
-    (capture ``modern``).
+    (capture ``modern``), as is one empty cell given directly (capture ``argument_forms``).
     """
     counts: dict[float, int] = {}
     for arg in args:
-        if arg is MISSING:
+        if arg is MISSING or arg is BLANK:
+            return VALUE
+        if isinstance(arg, Ref) and arg.rows == arg.columns == 1 and arg.value(0, 0) is BLANK:
             return VALUE
         if isinstance(arg, Ref):
             elements: Any = arg.values()

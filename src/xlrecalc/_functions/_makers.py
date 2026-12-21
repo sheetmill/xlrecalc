@@ -17,7 +17,7 @@ from xlrecalc._formula import MISSING
 from xlrecalc._functions._dynamic import CALC, MAX_COLS, MAX_ROWS, VALUE, _count, _flag, _limit
 from xlrecalc._functions._registry import function
 from xlrecalc._functions._reshape import _register, _spread
-from xlrecalc._values import ErrorValue, Ref
+from xlrecalc._values import BLANK, ErrorValue, Ref
 
 S = "statistical"
 T = "text"
@@ -81,11 +81,14 @@ def MODE_MULT(ctx: Any, *args: Any) -> Any:
     """Every number that occurs most often, at least twice, in the order each first appears.
 
     Logicals and text are left out, given directly too (capture ``dyn_frequency``); none
-    repeating is ``#N/A``.
+    repeating is ``#N/A``. One empty cell given directly is ``#VALUE!``, as in ``MODE`` (capture
+    ``argument_forms``).
     """
     counts: dict[float, int] = {}
     for a in args:
-        if a is MISSING:
+        if a is MISSING or a is BLANK:
+            return VALUE
+        if isinstance(a, Ref) and a.rows == a.columns == 1 and a.value(0, 0) is BLANK:
             return VALUE
         values = _numbers(a)
         if isinstance(values, ErrorValue):

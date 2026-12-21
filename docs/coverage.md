@@ -340,9 +340,9 @@ Each function's fidelity class:
 | `MIRR` | financial | implemented | last bits | 598 | 598 | 0 | 8 ulps |  |
 | `MMULT` | math | implemented | exact | 37 | 37 | 0 |  |  |
 | `MOD` | math | implemented | exact | 15 | 15 | 0 |  |  |
-| `MODE` | statistical | implemented | exact | 51 | 48 | 3 |  |  |
-| `MODE.MULT` | statistical | implemented | exact | 23 | 22 | 1 |  |  |
-| `MODE.SNGL` | statistical | implemented | exact | 40 | 39 | 1 |  |  |
+| `MODE` | statistical | implemented | exact | 51 | 51 | 0 |  |  |
+| `MODE.MULT` | statistical | implemented | exact | 23 | 23 | 0 |  |  |
+| `MODE.SNGL` | statistical | implemented | exact | 40 | 40 | 0 |  |  |
 | `MONTH` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `MROUND` | math | implemented | exact | 276 | 276 | 0 |  |  |
 | `MULTINOMIAL` | math | implemented | exact | 47 | 33 | 14 |  |  |

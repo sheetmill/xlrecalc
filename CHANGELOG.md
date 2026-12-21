@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `reference_args`).
 - `#REF!` where a criteria function, `COUNTBLANK` or `SUBTOTAL` takes a range is the result, as
   in Excel, not `#VALUE!` (capture `argument_forms`, both platforms).
+- `MODE`, `MODE.SNGL` and `MODE.MULT` give `#VALUE!` for one empty cell given directly
+  (`MODE(2,2,A1)`, A1 empty), as Excel does, where they skipped it (capture `argument_forms`, both
+  platforms).
 
 ## [0.19.0] - 2026-12-19
 
