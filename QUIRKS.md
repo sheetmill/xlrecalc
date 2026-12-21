@@ -337,8 +337,6 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 Capture `argument_forms` (both platforms) gives arguments in forms a function may not expect.
 These rows differ:
 
-- `#REF!` where a criteria function, `COUNTBLANK` or `SUBTOTAL` takes a range gives `#VALUE!`;
-  Excel gives `#REF!`.
 - `MODE`, `MODE.SNGL` and `MODE.MULT` skip an empty cell given directly; Excel gives `#VALUE!`.
 - `SUMX2PY2`, `SUMX2MY2` and `SUMXMY2` want their two arrays of one shape; Excel pairs them by
   position and wants only as many values in each (a column of three with a row of three).

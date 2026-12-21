@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `SUBTOTAL(9,SUM(A1))`) is one Excel refuses in a file: reading one keeps the cell's cached value
   and lists it in the report, and `set_formula` refuses it, where both computed it (capture
   `reference_args`).
+- `#REF!` where a criteria function, `COUNTBLANK` or `SUBTOTAL` takes a range is the result, as
+  in Excel, not `#VALUE!` (capture `argument_forms`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 

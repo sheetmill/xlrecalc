@@ -216,8 +216,12 @@ def SUMIF(ctx: Context, ref: Any, crit: Any, sums: Any = MISSING) -> float | Err
 
     ``sums`` takes the shape of ``ref`` from its top-left cell, as Excel does, cut off at the
     sheet's edge. Only non-blank cells are visited, so the cost follows the cells a sheet holds,
-    not a range's size (§7.7).
+    not a range's size (§7.7). An error where a range goes is the result: ``#REF!``, as no other
+    error constant may stand there (captures ``argument_forms``, ``reference_args``).
     """
+    error = _range_error(ref, sums)
+    if error is not None:
+        return error
     if not isinstance(ref, Ref):
         return VALUE
     target = ref
@@ -236,14 +240,22 @@ def SUMIF(ctx: Context, ref: Any, crit: Any, sums: Any = MISSING) -> float | Err
     return _total((v for v in picked if _numeric(v)), ctx)
 
 
+def _range_error(*ranges: Any) -> ErrorValue | None:
+    """The first error given where a range goes (``#REF!``: capture ``reference_args``)."""
+    return next((r for r in ranges if isinstance(r, ErrorValue)), None)
+
+
 def _conditions(
     ctx: Context, pairs: tuple[Any, ...]
 ) -> list[tuple[Ref, Callable[[Any], bool]]] | ErrorValue:
     """The (range, test) of every (range, criterion) pair, all of one shape, or ``#VALUE!``.
 
     The ranges are checked as a read of all their cells would check them (§6.3), though the walks
-    below read only some of those cells.
+    below read only some of those cells. An error given as a range is the result.
     """
+    error = _range_error(*pairs[0::2])
+    if error is not None:
+        return error
     if not pairs or len(pairs) % 2 or not isinstance(pairs[0], Ref):
         return VALUE
     rows, cols = pairs[0].rows, pairs[0].columns
@@ -265,6 +277,8 @@ def SUMIFS(ctx: Context, sums: Any, *pairs: Any) -> float | ErrorValue:
 
     Only the non-blank cells of ``sums`` are visited: a blank one adds nothing (§7.7).
     """
+    if isinstance(sums, ErrorValue):
+        return sums
     if not isinstance(sums, Ref):
         return VALUE
     conditions = _conditions(ctx, pairs)
@@ -305,6 +319,8 @@ def _mean(values: list[Any], ctx: Context) -> float | ErrorValue:
 
 def _ifs_values(ctx: Context, sums: Any, pairs: tuple[Any, ...]) -> list[Any] | ErrorValue:
     """What ``SUMIFS``'s relatives read: ``sums`` where every range meets its criterion."""
+    if isinstance(sums, ErrorValue):
+        return sums
     if not isinstance(sums, Ref):
         return VALUE
     conditions = _conditions(ctx, pairs)
@@ -318,6 +334,9 @@ def _ifs_values(ctx: Context, sums: Any, pairs: tuple[Any, ...]) -> list[Any] | 
 @function("AVERAGEIF", "raw", "value", "raw", min_args=2, errors=True, category=C)
 def AVERAGEIF(ctx: Context, ref: Any, crit: Any, cells: Any = MISSING) -> float | ErrorValue:
     """Mean of the cells of ``cells`` (or ``ref``) whose cell in ``ref`` meets the criterion."""
+    error = _range_error(ref, cells)
+    if error is not None:
+        return error
     if not isinstance(ref, Ref):
         return VALUE
     target = ref
@@ -384,6 +403,8 @@ def MINIFS(ctx: Context, cells: Any, *pairs: Any) -> float | ErrorValue:
 @function("COUNTIF", "raw", "value", errors=True, category=C)
 def COUNTIF(ctx: Context, ref: Any, crit: Any) -> float | ErrorValue:
     """Cells meeting the criterion."""
+    if isinstance(ref, ErrorValue):
+        return ref
     if not isinstance(ref, Ref):
         return VALUE
     test = _criterion(scalar(crit, ctx), ctx)
@@ -716,6 +737,9 @@ def SUBTOTAL(ctx: Context, kind: float, *refs: Any) -> float | ErrorValue:
     name = _SUBTOTAL.get(code)
     if name is None or int(kind) not in (code, code + 100):
         return VALUE
+    error = _range_error(*refs)
+    if error is not None:
+        return error
     if not all(isinstance(r, Ref) for r in refs):
         return VALUE
     skip = getattr(ctx, "is_subtotal", lambda sheet, row, col: False)

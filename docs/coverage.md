@@ -54,7 +54,7 @@ Each function's fidelity class:
 | `AVEDEV` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
 | `AVERAGE` | statistical | implemented | exact | 29 | 29 | 0 |  |  |
 | `AVERAGEA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
-| `AVERAGEIF` | math | implemented | exact | 92 | 91 | 1 |  |  |
+| `AVERAGEIF` | math | implemented | exact | 92 | 92 | 0 |  |  |
 | `AVERAGEIFS` | math | implemented | exact | 102 | 102 | 0 |  |  |
 | `BAHTTEXT` | text | implemented | exact | 77 | 77 | 0 |  |  |
 | `BASE` | math | implemented | exact | 306 | 306 | 0 |  |  |
@@ -117,8 +117,8 @@ Each function's fidelity class:
 | `COTH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `COUNT` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
 | `COUNTA` | statistical | implemented | exact | 32 | 32 | 0 |  |  |
-| `COUNTBLANK` | statistical | implemented | exact | 11 | 10 | 1 |  |  |
-| `COUNTIF` | math | implemented | exact | 533 | 532 | 1 |  |  |
+| `COUNTBLANK` | statistical | implemented | exact | 11 | 11 | 0 |  |  |
+| `COUNTIF` | math | implemented | exact | 533 | 533 | 0 |  |  |
 | `COUNTIFS` | math | implemented | exact | 110 | 109 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | exact | 110 | 109 | 1 |  |  |
@@ -469,10 +469,10 @@ Each function's fidelity class:
 | `STEYX` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
 | `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
-| `SUBTOTAL` | math | implemented | exact | 31 | 30 | 1 |  |  |
+| `SUBTOTAL` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `SUM` | math | implemented | exact | 196 | 196 | 0 |  |  |
-| `SUMIF` | math | implemented | exact | 110 | 108 | 2 |  |  |
-| `SUMIFS` | math | implemented | exact | 61 | 60 | 1 |  |  |
+| `SUMIF` | math | implemented | exact | 110 | 110 | 0 |  |  |
+| `SUMIFS` | math | implemented | exact | 61 | 61 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | exact | 28 | 28 | 0 |  |  |
 | `SUMSQ` | statistical | implemented | exact | 41 | 41 | 0 |  |  |
 | `SUMX2MY2` | math | implemented | exact | 12 | 11 | 1 |  |  |

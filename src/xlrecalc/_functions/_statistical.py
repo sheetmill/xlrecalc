@@ -90,7 +90,9 @@ def COUNTA(ctx: Context, *args: Any) -> float:
 
 @function("COUNTBLANK", "raw", category=S)
 def COUNTBLANK(ctx: Context, ref: Any) -> float | ErrorValue:
-    """Blank cells and empty texts."""
+    """Blank cells and empty texts; ``#REF!`` given as the range (capture ``argument_forms``)."""
+    if isinstance(ref, ErrorValue):
+        return ref
     if not isinstance(ref, Ref):
         return ErrorValue.VALUE
     filled = sum(1 for _, _, v in ref.cells() if v is not BLANK and v != "")

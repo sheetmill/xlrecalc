@@ -76,7 +76,6 @@ _XIRR_HALVING = (
     "XIRR: Excel returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), "
     "not a root, for flows with roots 0.13 and 23; #NUM! here"
 )
-_FORMS_REF_RANGE = "#REF! where a range goes gives #VALUE! here; Excel passes the #REF! on"
 _FORMS_MODE_EMPTY = "MODE ignores an empty cell given directly; Excel gives #VALUE!"
 _FORMS_PAIRS = "the pairwise sums of squares want the same shape; Excel wants the same count"
 _FORMS_LOOKUP_ORDER = "VLOOKUP and HLOOKUP check the column before searching; Excel searches first"
@@ -877,7 +876,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
     ("iterative", 184): _XIRR_NEGATIVE,
     **{("union_spills", case): _CELL_STYLES for case in range(118, 124)},
-    **{("argument_forms", case): _FORMS_REF_RANGE for case in (13, 14, 15, 16, 18, 19, 20)},
     **{("argument_forms", case): _FORMS_MODE_EMPTY for case in (26, 33, 34, 37, 39)},
     **{("argument_forms", case): _FORMS_PAIRS for case in (42, 43, 44, 55, 56, 57, 58)},
     **{
