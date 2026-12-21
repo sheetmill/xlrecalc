@@ -170,6 +170,82 @@ def _duplicates() -> list[Case]:
     return cases
 
 
+# cf_duplicate_ranges ---------------------------------------------------------------------------
+
+RANGES: tuple[tuple[str, tuple[Any, ...], str | None], ...] = (
+    # Numbers: one 15-digit decimal each, neighbors either side of a rounding midpoint.
+    ("15 digits, across a midpoint",
+     (2.0000000000000044, 2.000000000000005, 2.0000000000000053, 2.000000000000006), None),
+    ("15 digits, one alone", (2.000000000000004, 2.0000000000000053, 2.000000000000014), None),
+    ("15 digits, neighbors apart", (2.0000000000000044, 2.0000000000000053, 3.0), None),
+    ("0.3 four ways", (0.29999999999999993, 0.3, 0.30000000000000004, "=0.1+0.2"), None),
+    # Patterns: a text holding *, ? or ~ counts what it matches.
+    ("a* beside ab and a~*", ("a*", "ab", "a~*", "ac"), None),
+    ("a? and a* beside ab", ("ab", "a?", "a*", "b"), None),
+    ("a~*, a* and a~~*", ("a~*", "a*", "a~~*"), None),
+    ("* beside text, empty text and a blank", ("*", "x", EMPTY, None, 1.0), None),
+    # Kinds: number text, error text, empty text and blanks.
+    ("1 five ways", ("1", 1.0, " 1", "1.0", "01", 2.0), None),
+    ("error texts beside errors", ("#N/A", NA, "#n/a", DIV, "#DIV/0!"), None),
+    ("empty text beside blanks", (EMPTY, None, None, 5.0), None),
+    ("blanks beside numbers", (None, None, 5.0, 6.0), None),
+    ("two empty texts and a blank", (EMPTY, EMPTY, None), None),
+    ("ss, sharp s and case", ("ss", "ß", "SS", "s"), None),
+    # Two areas: cells outside the rule's range are not counted.
+    ("areas B:C and F:G", ("x", "y", "x", "y", "x", "z"), "B{r}:C{r} F{r}:G{r}"),
+)  # fmt: skip
+"""Whole ranges for ``duplicateValues`` and ``uniqueValues``: name, values, the rule's ranges
+(``None``: the values' cells)."""
+
+
+def _duplicate_ranges() -> list[Case]:
+    return [
+        Case(group, name, values, {"type": group}, ranges=ranges)
+        for group in ("duplicateValues", "uniqueValues")
+        for name, values, ranges in RANGES
+    ]
+
+
+def predicted(case: Case, values: list[Any], row: int, platform: str) -> list[bool]:
+    """The cells a ``duplicateValues`` or ``uniqueValues`` case marks, by the count rule.
+
+    ``values`` are the case's values as Excel holds them once open (a formula's result). A cell of
+    the rule's range is a duplicate when ``xlrecalc.equal(..., rule="duplicates")`` counts more
+    than one cell of the range, itself included, unique when it counts at most one; a blank, or a
+    cell outside the range, is neither.
+    """
+    import xlrecalc
+
+    refs = value_cells(case, row)
+    inside = set(refs)
+    if case.ranges:
+        inside = set()
+        for area in _fill(case.ranges, row).split():
+            first, last = area.split(":")
+            inside |= {r for r in refs if _between(r, first, last)}
+    counted = [v for r, v in zip(refs, values, strict=True) if r in inside]
+    out: list[bool] = []
+    for ref, x in zip(refs, values, strict=True):
+        if x is None or ref not in inside:
+            out.append(False)
+            continue
+        count = sum(xlrecalc.equal(x, y, rule="duplicates", platform=platform) for y in counted)
+        out.append(count > 1 if case.group == "duplicateValues" else count <= 1)
+    return out
+
+
+def _between(ref: str, first: str, last: str) -> bool:
+    """Whether a one-row cell lies in a one-row area (same row): by its column letters."""
+
+    def col(r: str) -> int:
+        n = 0
+        for ch in r.rstrip("0123456789"):
+            n = n * 26 + ord(ch) - 64
+        return n
+
+    return col(first) <= col(ref) <= col(last)
+
+
 # cf_rule_types ---------------------------------------------------------------------------------
 
 KINDS: tuple[Any, ...] = (
