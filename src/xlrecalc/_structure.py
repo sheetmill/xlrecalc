@@ -70,6 +70,7 @@ __all__ = [
     "edit_vml",
     "edit_workbook",
     "effective_edit",
+    "names_read",
     "refusal",
 ]
 
@@ -1143,8 +1144,18 @@ def _formats(xml: str, edit: Edit, sheet: str, moves: bool) -> str:
     return xml
 
 
-def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None) -> bytes:
-    """``workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied."""
+def edit_workbook(
+    xml_bytes: bytes,
+    edit: Edit,
+    relationship: str | None = None,
+    names_in_use: Collection[str] | None = None,
+) -> bytes:
+    """``workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied.
+
+    A deleted sheet's local names (not its print names) become the workbook's: every one with
+    ``names_in_use`` ``None``, otherwise those in it or read by a name that stays (capture
+    ``structure_names``).
+    """
     if edit.kind == "copy_sheet":
         if relationship is None:
             raise ValueError("a sheet's copy needs the relationship id of its part")
@@ -1157,13 +1168,20 @@ def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None)
         else None
     )
 
+    kept = (
+        None
+        if gone is None or names_in_use is None
+        else _names_kept(xml, gone, sheets[gone], names_in_use)
+    )
+
     def name(m: re.Match[str]) -> str:
         attrs, text = m.group(1), _unescape(m.group(2))
         local = _attr(attrs, "localSheetId")
         if gone is not None and local is not None:
             k = int(local)
             if k == gone:
-                if (_attr(attrs, "name") or "").startswith("_xlnm."):
+                own = _attr(attrs, "name") or ""
+                if own.startswith("_xlnm.") or (kept is not None and own.casefold() not in kept):
                     return ""
                 attrs = _set_attr(attrs, "localSheetId", None)
             elif k > gone:
@@ -1186,6 +1204,81 @@ def edit_workbook(xml_bytes: bytes, edit: Edit, relationship: str | None = None)
         k = iter(range(len(sheets)))
         xml = re.sub(r"<sheet\b[^>]*/>", lambda m: "" if next(k) == gone else m.group(0), xml)
     return xml.encode("utf-8")
+
+
+_SHEET_FORMULAS = re.compile(
+    r"<((?:\w+:)?(?:f|formula[12]?))\b[^>]*?(?<!/)>([^<]*)</\1>"
+)  # a cell's, a rule's, a validation's, an extension's (x14's xm:f)
+
+
+def _prefix_sheet(prefix: str) -> str | None:
+    """The one sheet a prefix (``X!``, ``'My X'!``) names, casefolded; ``None`` for any other."""
+    text = prefix[:-1]
+    if text.startswith("'") and text.endswith("'") and len(text) > 1:
+        text = text[1:-1].replace("''", "'")
+    elif text.startswith("["):
+        return None
+    return None if ":" in text or text.startswith("[") else text.casefold()
+
+
+def _names_through(text: str, sheet: str, *, bare: bool = False) -> Iterator[str]:
+    """The names ``text`` reads as ``sheet!name``, as written; ``bare``: unqualified ones too."""
+    from xlrecalc._grammar._tokens import Kind, tokenize
+
+    want = sheet.casefold()
+    before = None
+    for t in tokenize(text):
+        if t.kind is Kind.NAME:
+            if before is not None and before.kind is Kind.PREFIX:
+                if _prefix_sheet(before.text) == want:
+                    yield t.text
+            elif bare:
+                yield t.text
+        before = t
+
+
+def names_read(xml_bytes: bytes, sheet: str) -> set[str]:
+    """The defined names a worksheet's formulas read as ``sheet!name``, as written.
+
+    Read: every cell's formula (a shared formula's first cell holds its text), conditional format
+    rules and data validations, the extensions' as well. ``sheet`` is another sheet's name; the
+    names are those local to it that the formulas read.
+    """
+    want = sheet.casefold()
+    out: set[str] = set()
+    for m in _SHEET_FORMULAS.finditer(xml_bytes.decode("utf-8")):
+        text = _unescape(m.group(2))
+        if want in text.casefold():
+            out.update(_names_through(text, sheet))
+    return out
+
+
+def _names_kept(xml: str, gone: int, sheet: str, names_in_use: Collection[str]) -> set[str]:
+    """The deleted sheet's local names that stay as the workbook's, casefolded.
+
+    Those in ``names_in_use`` (read by formulas left in the workbook), and those another name that
+    stays reads: a name of another scope reading ``sheet!name``, or a kept local name of the sheet
+    reading ``name`` or ``sheet!name``.
+    """
+    own: dict[str, str] = {}
+    reading: set[str] = {n.casefold() for n in names_in_use}
+    for m in re.finditer(r"<definedName\b([^>]*)>(.*?)</definedName>", xml, re.S):
+        attrs, text = m.group(1), _unescape(m.group(2))
+        name = _attr(attrs, "name") or ""
+        if _attr(attrs, "localSheetId") == str(gone):
+            if not name.startswith("_xlnm."):
+                own[name.casefold()] = text
+        elif sheet.casefold() in text.casefold():
+            reading.update(n.casefold() for n in _names_through(text, sheet))
+    kept: set[str] = set()
+    todo = list(reading)
+    while todo:
+        n = todo.pop()
+        if n in kept or n not in own:
+            continue
+        kept.add(n)
+        todo.extend(r.casefold() for r in _names_through(own[n], sheet, bare=True))
+    return kept
 
 
 @dataclass(frozen=True)

@@ -88,6 +88,8 @@ Excel makes whose new parts this module does not write: the caller makes them, n
 
 .. autofunction:: xlrecalc.structure.edit_workbook
 
+.. autofunction:: xlrecalc.structure.names_read
+
 .. autofunction:: xlrecalc.structure.edit_notes
 
 .. autofunction:: xlrecalc.structure.edit_note_shapes

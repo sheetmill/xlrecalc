@@ -189,6 +189,7 @@ def test_it_is_public():
         "edit_note_shapes", "edit_notes",
         "edit_pivot_cache", "edit_pivot_table", "edit_sheet", "edit_table",
         "edit_threaded_comments", "edit_workbook", "effective_edit", "fill_table_column", "move",
+        "names_read",
         "qualify", "refusal", "sheet_sizes",
     }  # fmt: skip
 

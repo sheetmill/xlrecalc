@@ -59,7 +59,8 @@ by part, in this order:
    each control's properties part its ``<controls>`` name.
 7. ``edit_workbook(workbook_xml, made)``: defined names moved, a sheet renamed or removed; for a
    sheet's copy, ``relationship=`` the id of the workbook's relationship to the copy's part (step
-   3, :meth:`Edit.copy_sheet`).
+   3, :meth:`Edit.copy_sheet`); for a deleted sheet, ``names_in_use=`` the names local to it that
+   the other sheets read (:func:`names_read` on each before step 3), so its unread names go.
 8. Drop ``xl/calcChain.xml``: the cells it lists have moved.
 
 :func:`move` moves one formula's references, for a formula the caller holds outside these parts.
@@ -100,6 +101,7 @@ __all__ = [
     "effective_edit",
     "fill_table_column",
     "move",
+    "names_read",
     "qualify",
     "refusal",
     "sheet_sizes",
@@ -850,22 +852,46 @@ def edit_sheet(
     return _kept(xml, own, made)
 
 
-def edit_workbook(xml: bytes, edit: Edit, /, *, relationship: str | None = None) -> bytes:
+def edit_workbook(
+    xml: bytes,
+    edit: Edit,
+    /,
+    *,
+    relationship: str | None = None,
+    names_in_use: Collection[str] | None = None,
+) -> bytes:
     """``xl/workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied.
 
-    A deleted sheet's entry goes, with its print titles and print area; its other defined names
-    become the workbook's. A sheet's copy (:meth:`Edit.copy_sheet`) is entered where the edit's
-    order puts it, with the next free ``sheetId`` and ``relationship``, the id of the workbook's
-    relationship to the copy's part (required then); names local to a later sheet, and the active
-    and first tabs, keep their sheets. The sheet's own names are copied to the copy, and the
-    workbook's names that read the sheet become the copy's, each reading the copy; a 3-D
-    reference with the sheet at an end becomes ``#REF!`` there, one with the sheet inside its
-    span is kept (capture ``structure_copy``).
+    A deleted sheet's entry goes, with its print titles and print area. Its other local names: with
+    ``names_in_use`` ``None``, every one becomes the workbook's; given ``names_in_use``, the names
+    that the formulas left in the workbook read as ``sheet!name`` (:func:`names_read` finds them in
+    a worksheet, for each sheet but the deleted one), a local name stays as the workbook's, its
+    references to the sheet ``#REF!``, only when it is in ``names_in_use`` or another name that
+    stays reads it, and is deleted otherwise, as Excel does (capture ``structure_names``; a chain of
+    the sheet's own names, one kept reading another, is followed, not captured). A sheet's copy
+    (:meth:`Edit.copy_sheet`) is entered where the edit's order puts it, with the next free
+    ``sheetId`` and ``relationship``, the id of the workbook's relationship to the copy's part
+    (required then); names local to a later sheet, and the active and first tabs, keep their sheets.
+    The sheet's own names are copied to the copy, and the workbook's names that read the sheet
+    become the copy's, each reading the copy; a 3-D reference with the sheet at an end becomes
+    ``#REF!`` there, one with the sheet inside its span is kept (capture ``structure_copy``).
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
         return xml
     own = plain(xml)
-    return _kept(xml, own, _structure.edit_workbook(own, edit._edit, relationship))
+    made = _structure.edit_workbook(own, edit._edit, relationship, names_in_use)
+    return _kept(xml, own, made)
+
+
+def names_read(xml: bytes, sheet: str, /) -> set[str]:
+    """The names local to ``sheet`` that a worksheet's formulas read (``sheet!name``), as written.
+
+    For :func:`edit_workbook`'s ``names_in_use`` when ``sheet`` is deleted: read in every other
+    worksheet's XML, before the edit. Read: each cell's formula, conditional format rules and data
+    validations, those of the extensions too. Formulas in other parts (charts, tables, pivot caches)
+    are the caller's to add.
+    """
+    return _structure.names_read(plain(xml), sheet)
 
 
 def edit_table(xml: bytes, edit: Edit, /) -> bytes | None:

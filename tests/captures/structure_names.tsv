@@ -1,0 +1,32 @@
+# suite: structure_names
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/structure_names_probe.py (base: build; edits: EDITS; each made by
+#   capture/structure_edit.applescript on a fresh open of the base, then saved as a copy)
+# edit: none	none	A	-	the base as Excel saves it, unedited
+# edit: del_x	delete_sheet	X	-	the sheet holding the local names deleted
+# columns: edit, kind (name, formula), scope or sheet, name or cell, text
+none	result	-	-	saved
+none	name	book	wbRef	X!xByName
+none	name	book	wbX	X!$B$5
+none	name	X	xByName	X!$B$4
+none	name	X	xFree	X!$B$2
+none	name	X	xOther	Y!$B$1
+none	name	X	xSelf	X!$B$3
+none	name	X	xUsed	X!$B$1
+none	name	Y	yKeep	Y!$B$2
+none	formula	A	A1	X!xUsed = 201
+none	formula	A	A2	wbRef = 204
+none	formula	A	A3	wbX = 205
+none	formula	A	A4	Y!yKeep = 302
+del_x	result	-	-	saved
+del_x	name	book	wbRef	[0]!xByName
+del_x	name	book	wbX	#REF!
+del_x	name	book	xByName	#REF!
+del_x	name	book	xUsed	#REF!
+del_x	name	Y	yKeep	Y!$B$2
+del_x	formula	A	A1	[0]!xUsed = #REF!
+del_x	formula	A	A2	wbRef = #REF!
+del_x	formula	A	A3	wbX = #REF!
+del_x	formula	A	A4	Y!yKeep = 302

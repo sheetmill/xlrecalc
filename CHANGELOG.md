@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `structure.edit_workbook(..., names_in_use=)` deletes a deleted sheet's unread local names, as
+  Excel does: given the names that the formulas left in the workbook read as `sheet!name`, a local
+  name of the sheet stays as the workbook's, its references to the sheet `#REF!`, only when one of
+  them or another name that stays reads it; left out, every one stays, as before.
+  `structure.names_read(sheet_xml, sheet)` finds those names in a worksheet's cells, conditional
+  formats and data validations (capture `structure_names`, both platforms).
+
 ### Fixed
 - A single cell in parentheses given to a function is the reference it names, not its value, as
   Excel takes it: `SUM((A1))` skips text in A1, `COUNTA((A1))` counts an empty A1 as nothing, and
