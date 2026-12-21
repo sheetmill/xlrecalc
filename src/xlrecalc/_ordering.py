@@ -20,18 +20,27 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from collections.abc import Callable, Sequence
+from collections import Counter
+from collections.abc import Callable, Iterable, Sequence
 from typing import Any, Literal
 
 import xlformat
+from xlio import LimitError
 
-from xlrecalc._compare import COLLATIONS, compare, numbers_equal, utf16_units, wildcard
+from xlrecalc._compare import (
+    COLLATIONS,
+    compare,
+    fifteen_digits,
+    numbers_equal,
+    utf16_units,
+    wildcard,
+)
 from xlrecalc._compare import criterion as _criterion
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import resolve
 from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, from_xlformat
 
-__all__ = ["equal", "sort_key"]
+__all__ = ["duplicate_counts", "equal", "sort_key"]
 
 _WILD = re.compile(r"[*?~]")
 
@@ -180,6 +189,104 @@ def equal(
     if _WILD.search(x):
         return wildcard(utf16_units(x)).fullmatch(utf16_units(y)) is not None
     return compare(x, y, "=", platform=name) is True
+
+
+def duplicate_counts(
+    values: Iterable[Any],
+    *,
+    platform: str | xlformat.Platform | None = None,
+    date1904: bool = False,
+    now: dt.datetime | dt.date | None = None,
+    limit: int | None = None,
+) -> list[int]:
+    """For each value of a range, how many of its values it counts as its own kind.
+
+    The count :func:`equal` with ``rule="duplicates"`` gives for each value against every value,
+    itself included, without comparing every pair: what the ``duplicateValues`` and
+    ``uniqueValues`` conditional formats mark by. Excel marks a cell of the rule's range a
+    duplicate when its count is more than 1 and unique when it is at most 1; a blank (count 0) is
+    neither (captures ``cf_duplicates`` and ``cf_duplicate_ranges``, Mac and Windows: whole ranges,
+    one of two areas, each cell by its own count). A rule over several areas counts the values of
+    all of them: pass them all, in any order.
+
+    Numbers are counted by their 15-digit decimal, text by its folding on the platform, errors by
+    their text and logicals by value, in time linear in the values; a text holding ``*``, ``?`` or
+    ``~`` is matched as a pattern against each distinct text of the range.
+
+    Args:
+        values: The range's values: numbers, ``str``, ``bool``, :class:`ErrorValue` (or
+            xlformat's ``ExcelError``) or ``None`` (a blank).
+        platform: As :func:`equal` takes it.
+        date1904: As :func:`equal` takes it.
+        now: As :func:`equal` takes it.
+        limit: The most pattern matches to make: distinct patterns times distinct texts. ``None``
+            is no limit.
+
+    Returns:
+        One count for each value, in order.
+
+    Raises:
+        LimitError: The pattern matches would pass ``limit`` (a range of many distinct patterns
+            and texts); nothing is matched.
+        ValueError: ``platform`` is not one.
+        TypeError: A value is not one of those types.
+    """
+    name, _ = resolve(platform, None)
+    today = now.date() if isinstance(now, dt.datetime) else now
+    key_of = COLLATIONS[name]
+    seen = [_as_duplicate(_value(v), date1904, today) for v in values]
+    keys: list[object] = []
+    texts: Counter[str] = Counter()
+    blanks = 0
+    for x in seen:
+        if x is BLANK:
+            blanks += 1
+            keys.append(None)
+        elif isinstance(x, ErrorValue):
+            keys.append(("e", x.text))
+        elif isinstance(x, bool):
+            keys.append(("b", x))
+        elif isinstance(x, float):
+            keys.append(("n", fifteen_digits(x)))
+        else:
+            texts[x] += 1
+            keys.append(("t", _text_key(x, key_of)))
+    by_key = Counter(k for k in keys if k is not None)
+    patterns = {x for x in texts if _WILD.search(x)}
+    if limit is not None and len(patterns) * len(texts) > limit:
+        raise LimitError(
+            f"{len(patterns):,} patterns over {len(texts):,} texts: past the limit of {limit:,}"
+        )
+    matched: dict[str, int] = {}
+    for pattern in patterns:
+        test = wildcard(utf16_units(pattern)).fullmatch
+        matched[pattern] = sum(n for y, n in texts.items() if test(utf16_units(y)))
+    out: list[int] = []
+    for x, k in zip(seen, keys, strict=True):
+        if k is None:
+            out.append(0)
+        elif isinstance(x, str) and x in matched:
+            out.append(matched[x])
+        else:
+            out.append(by_key[k] + (blanks if x == "" else 0))
+    return out
+
+
+def _text_key(text: str, key_of: Callable[[str], object]) -> object:
+    """A key two texts share exactly when ``=`` takes them as equal on the platform.
+
+    ``compare`` takes two ASCII letters-and-digits texts as equal by their case folding alone;
+    the platform's key of a folded text tells them apart as well (``tests/test_duplicate_counts.py``
+    checks it over every short one).
+    """
+    return _frozen(key_of(text.casefold()))
+
+
+def _frozen(key: object) -> object:
+    """A key with its lists as tuples, to be hashed (the Mac's key holds lists)."""
+    if isinstance(key, list | tuple):
+        return tuple(_frozen(k) for k in key)
+    return key
 
 
 def criterion(

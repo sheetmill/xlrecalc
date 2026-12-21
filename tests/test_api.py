@@ -82,6 +82,7 @@ def test_public_names():
             "Workbook",
             "__version__",
             "criterion",
+            "duplicate_counts",
             "equal",
             "evaluate",
             "file_formula",

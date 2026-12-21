@@ -22,6 +22,7 @@ COUNTS = {
     ("_engine.py", "sum(len(s.templates) for s in self.sheets)"),
     ("_cellinfo.py", 'sum(c in "0#?" for c in decimals)'),
     ("_compare.py", 'sum(1 for ch in text if ch > "\\uffff")'),
+    ("_ordering.py", "sum(n for y, n in texts.items() if test(utf16_units(y)))"),
     ("_functions/_statistical.py", 'sum(1 for v in numbers(args, ctx, direct_text="skip") if not isinstance(v, ErrorValue))'),  # noqa: E501
     ("_functions/_statistical.py", "sum(1 for _ in arg.cells())"),
     ("_functions/_statistical.py", "sum(len(row) for row in arg)"),

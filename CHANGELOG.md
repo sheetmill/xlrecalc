@@ -14,6 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   them or another name that stays reads it; left out, every one stays, as before.
   `structure.names_read(sheet_xml, sheet)` finds those names in a worksheet's cells, conditional
   formats and data validations (capture `structure_names`, both platforms).
+- `xlrecalc.duplicate_counts(values, *, platform=None, date1904=False, now=None, limit=None)`: for
+  each value of a range, how many of its values the duplicate rule counts as its own kind, itself
+  included, as `equal(..., rule="duplicates")` counts them over every pair, in time linear in the
+  values but for each distinct text holding a wildcard, matched against the distinct texts
+  (`LimitError` past `limit` such matches). Excel's `duplicateValues` and `uniqueValues` mark each
+  cell of a rule's range by that count: a duplicate above 1, unique at 1 or below, a blank neither
+  (capture `cf_duplicate_ranges`, both platforms: numbers either side of a 15-digit midpoint,
+  patterns beside what they match, number and error texts, empty text beside blanks, two areas).
 
 ### Fixed
 - A single cell in parentheses given to a function is the reference it names, not its value, as

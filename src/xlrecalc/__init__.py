@@ -9,7 +9,7 @@ from xlrecalc._conditional import ConditionalFormula
 from xlrecalc._custom import BUILTIN, OMITTED, CompiledPattern, Functions, Match, RegexEngine
 from xlrecalc._evaluate import Formula, Reference, UnsupportedError, evaluate
 from xlrecalc._limits import ReadLimits
-from xlrecalc._ordering import criterion, equal, sort_key
+from xlrecalc._ordering import criterion, duplicate_counts, equal, sort_key
 from xlrecalc._quirks import Quirks
 from xlrecalc._recalc import recalculate
 from xlrecalc._report import CellRef, CellState, CellStatus, Report
@@ -54,6 +54,7 @@ __all__ = [
     "Workbook",
     "__version__",
     "criterion",
+    "duplicate_counts",
     "equal",
     "evaluate",
     "file_formula",

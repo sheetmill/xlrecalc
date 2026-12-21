@@ -221,12 +221,7 @@ def predicted(case: Case, values: list[Any], row: int, platform: str) -> list[bo
     import xlrecalc
 
     refs = value_cells(case, row)
-    inside = set(refs)
-    if case.ranges:
-        inside = set()
-        for area in _fill(case.ranges, row).split():
-            first, last = area.split(":")
-            inside |= {r for r in refs if _between(r, first, last)}
+    inside = set(in_range(case, row))
     counted = [v for r, v in zip(refs, values, strict=True) if r in inside]
     out: list[bool] = []
     for ref, x in zip(refs, values, strict=True):
@@ -236,6 +231,15 @@ def predicted(case: Case, values: list[Any], row: int, platform: str) -> list[bo
         count = sum(xlrecalc.equal(x, y, rule="duplicates", platform=platform) for y in counted)
         out.append(count > 1 if case.group == "duplicateValues" else count <= 1)
     return out
+
+
+def in_range(case: Case, row: int) -> list[str]:
+    """The case's value cells its rule's range covers, in order."""
+    refs = value_cells(case, row)
+    if not case.ranges:
+        return refs
+    areas = [area.split(":") for area in _fill(case.ranges, row).split()]
+    return [r for r in refs if any(_between(r, first, last) for first, last in areas)]
 
 
 def _between(ref: str, first: str, last: str) -> bool:

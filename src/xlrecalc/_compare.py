@@ -28,6 +28,7 @@ dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 import unicodedata
 from collections.abc import Callable
@@ -68,6 +69,13 @@ def numbers_equal(a: float, b: float, quirks: Quirks = Quirks.EXCEL) -> bool:
     if abs(a - b) > _APART * max(abs(a), abs(b)):  # too far apart to share 15 digits
         return False
     return _fifteen(a) == _fifteen(b)
+
+
+def fifteen_digits(x: float) -> object:
+    """A key two numbers share exactly when ``numbers_equal`` takes them as equal."""
+    if x == 0 or not math.isfinite(x):
+        return x + 0.0  # -0.0 is 0.0
+    return _fifteen(x)
 
 
 _APART: Final = 2e-14

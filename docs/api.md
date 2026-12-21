@@ -42,6 +42,8 @@
 
 .. autofunction:: xlrecalc.equal
 
+.. autofunction:: xlrecalc.duplicate_counts
+
 .. autofunction:: xlrecalc.criterion
 
 .. autoclass:: xlrecalc.Workbook

@@ -2087,6 +2087,7 @@ xlrecalc.ConditionalFormula.cfvo("$A$1", sqref="B2:K2").value(values)  # a scale
 sorted(values, key=lambda v: xlrecalc.sort_key(v, platform="mac"))       # SORT's order
 xlrecalc.equal("1", 1.0)                                  # False: = keeps text and numbers apart
 xlrecalc.equal("1", 1.0, rule="duplicates")               # True: the duplicate rule does not
+xlrecalc.duplicate_counts(["a*", "ab", 1.0, "1", None])   # [2, 1, 2, 2, 0]: > 1 a duplicate
 xlrecalc.criterion("<>5")("5")                            # True: COUNTIF's test, made once
 ```
 
@@ -2190,14 +2191,22 @@ wrap=True)`): over `B5:K5`, `B5` reads A1 and `C5` B1; over `D5:K5`, `B5` reads 
 error draws no scale; a blank reads 0. A `percentile` stop whose value is a formula with an operator
 (`25+25`) is drawn as the lowest value, while a reference alone (`$A$5`) gives its value.
 `sort_key` is `SORT`'s order as one key: the order of text is a key per platform (`COLLATIONS`),
-numbers compare exactly, errors by their text's usual `ERROR.TYPE`, one text's pairs tying
-(capture `sort_errors`). `equal` is `=`, or with
-`rule="duplicates"` the duplicate rule, which differs: a text `VALUE` reads as a number is that
-number, a text spelling a legacy error code in its own case is that error, a text holding a wildcard
-counts what its pattern matches (so the rule is not symmetric: `"a*"` counts `"ab"`, not the other
-way), errors are one by their text, and a blank is never a duplicate. `criterion` is the internal
-`_compare.criterion` `COUNTIF` uses, its criterion and each cell taken in public form. Tests:
-`tests/test_cf_display.py` replays every cell of the three captures on both platforms.
+numbers compare exactly, errors by their text's usual `ERROR.TYPE`, one text's pairs tying (capture
+`sort_errors`). `equal` is `=`, or with `rule="duplicates"` the duplicate rule, which differs: a
+text `VALUE` reads as a number is that number, a text spelling a legacy error code in its own case
+is that error, a text holding a wildcard counts what its pattern matches (so the rule is not
+symmetric: `"a*"` counts `"ab"`, not the other way), errors are one by their text, and a blank is
+never a duplicate. Excel marks each cell of a rule's range by its own count over the whole range,
+itself included: a duplicate above 1, unique at 1 or below (capture `cf_duplicate_ranges`).
+`duplicate_counts` gives those counts without comparing every pair: numbers by their 15-digit
+decimal (`_compare.fifteen_digits`, the key `numbers_equal` agrees with), text by the platform's key
+of its folding, errors by text, logicals by value, each a bucket, so the cost is linear; each
+distinct text holding a wildcard is matched against each distinct text, the one quadratic case,
+bounded by `limit` (`LimitError`). `criterion` is the internal `_compare.criterion` `COUNTIF` uses,
+its criterion and each cell taken in public form. Tests: `tests/test_cf_display.py` replays every
+cell of the four captures on both platforms; `tests/test_duplicate_counts.py` checks
+`duplicate_counts` against both duplicate captures and against `equal` over every pair of random
+ranges.
 
 ## 12. Open decisions
 
