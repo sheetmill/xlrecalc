@@ -76,10 +76,6 @@ _XIRR_HALVING = (
     "XIRR: Excel returns the guess halved down to the width tolerance (0.02/2^22, 0.1/2^25), "
     "not a root, for flows with roots 0.13 and 23; #NUM! here"
 )
-_KINDS_INDIRECT = (
-    "INDIRECT's text with a sheet's name unquoted: one beginning with a digit is #REF! here, "
-    "TRUE taken; Excel takes the first and gives #REF! for TRUE"
-)
 _KINDS_SEARCH = (
     "a sorted search bisects only the cells of the key's kind; Excel bisects every position, "
     "blank cells included, and gives #N/A for a descending search through ascending cells"
@@ -877,10 +873,6 @@ KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     **{("iterative", case): _ITER_OUTCOME for case in _ITER_OUTCOME_CASES},
     ("iterative", 184): _XIRR_NEGATIVE,
     **{("union_spills", case): _CELL_STYLES for case in range(118, 124)},
-    **{
-        ("lookup_kinds", case): _KINDS_INDIRECT
-        for case in (113, 114, 115, 119, 120, 121, 125, 126, 127, 155, 156, 157)
-    },
     **{
         ("lookup_kinds", case): _KINDS_SEARCH
         for case in (15, 16, 17, 32, 33, 83, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 104)

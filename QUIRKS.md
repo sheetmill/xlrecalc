@@ -341,12 +341,6 @@ column of text ending in two blank cells finds the cell Excel finds only for som
 descending search through ascending cells of mixed kinds, or with blank cells between, is `#N/A`
 in Excel. Where the kinds alternate, ascending, the captured searches agree.
 
-### INDIRECT and a sheet's name unquoted
-
-`INDIRECT`'s text takes a sheet's name unquoted the way a formula does, so one beginning with a
-digit (`1月!A1`) is `#REF!` and `TRUE!A1` is read; Excel takes the first and gives `#REF!` for
-the second, and both refuse a name holding a space (capture `lookup_kinds`, both platforms).
-
 ### FORMULATEXT's @
 
 `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and

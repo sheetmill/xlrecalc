@@ -277,7 +277,7 @@ Each function's fidelity class:
 | `IMSUM` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
 | `INDEX` | lookup and reference | implemented | exact | 2042 | 2016 | 26 |  |  |
-| `INDIRECT` | lookup and reference | implemented | exact | 63 | 51 | 12 |  |  |
+| `INDIRECT` | lookup and reference | implemented | exact | 63 | 63 | 0 |  |  |
 | `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
 | `INTERCEPT` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
@@ -470,7 +470,7 @@ Each function's fidelity class:
 | `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | exact | 31 | 31 | 0 |  |  |
-| `SUM` | math | implemented | exact | 228 | 220 | 8 |  |  |
+| `SUM` | math | implemented | exact | 228 | 228 | 0 |  |  |
 | `SUMIF` | math | implemented | exact | 110 | 110 | 0 |  |  |
 | `SUMIFS` | math | implemented | exact | 61 | 61 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | exact | 28 | 28 | 0 |  |  |

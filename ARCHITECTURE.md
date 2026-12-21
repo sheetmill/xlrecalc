@@ -595,8 +595,10 @@ precedents are not in the template's reference list. Capture `dynrefs`
 truncates its offsets, takes an omitted size from the reference, extends up or left for a
 negative size, and is `#REF!` for a size of 0 or off the sheet (Excel refuses a file holding
 `OFFSET(5,0,0)`, a constant where the reference goes); `INDIRECT` reads A1 text in any case, with
-a sheet prefix (quoted where the sheet needs it), a name, or R1C1 text with relative parts taken
-from the formula's cell, and is `#REF!` for a leading space, another workbook or anything else;
+a sheet prefix (quoted where the sheet needs it, though a name beginning with a digit is taken
+unquoted, and `TRUE!` unquoted is `#REF!`, capture `lookup_kinds`), a name, or R1C1 text with
+relative parts taken from the formula's cell, and is `#REF!` for a leading space, another
+workbook or anything else;
 `CELL("address")` of another sheet names the book (`[book.xlsx]Sheet2!$A$1`), and
 `CELL("filename")` is the file's directory, `/[`, its name, `]` and the sheet. Without a
 reference `CELL` reads the active cell of the sheet the workbook opens on (`workbookView

@@ -103,6 +103,11 @@ def _r1c1_axis(part: str | None, base: int) -> int:
     return int(part) - 1
 
 
+_DIGIT_SHEET = re.compile(r"([0-9][^\s'!\[\]:*?/\\]*)!(.+)")
+"""A sheet's name beginning with a digit, unquoted, which INDIRECT's text takes (a formula does
+not); one holding a space is not taken (capture ``lookup_kinds``)."""
+
+
 def _parse(text: str, a1: bool, row: int, col: int) -> tuple[str | None, tuple[int, ...]] | str:
     """A reference's text as (sheet name or None, (r1, c1, r2, c2)), or a name to look up."""
     if not a1:
@@ -115,12 +120,17 @@ def _parse(text: str, a1: bool, row: int, col: int) -> tuple[str | None, tuple[i
         r1, c1 = _r1c1_axis(m[2], row), _r1c1_axis(m[3], col)
         r2, c2 = (_r1c1_axis(m[4], row), _r1c1_axis(m[5], col)) if m[0].count(":") else (r1, c1)
         return sheet, (r1, c1, r2, c2)
+    sheet = None
+    digit = _DIGIT_SHEET.fullmatch(text)  # 1月!A1: taken unquoted (capture lookup_kinds)
+    if digit is not None:
+        sheet, text = digit[1], digit[2]
     try:
         tokens = [t for t in tokenize(text) if t.kind is not Kind.END]
     except TokenizeError:
         return ""
-    sheet = None
-    if tokens and tokens[0].kind is Kind.PREFIX:
+    if tokens and tokens[0].kind is Kind.PREFIX and sheet is None:
+        if tokens[0].text[:-1].upper() in ("TRUE", "FALSE"):  # TRUE!A1 is #REF! unquoted
+            return ""
         if "[" in tokens[0].text or ":" in tokens[0].text[:-1].strip("'"):
             return ""  # another workbook, or several sheets
         sheet = sheet_text(tokens[0])

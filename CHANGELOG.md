@@ -51,6 +51,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A workbook with no sheet, and a shared formula whose `si` is 2^32-1 or more, are refused with a
   `PackageError`, as Excel refuses them, where loading them failed with an internal error
   (capture `crafted_files`, both platforms; an `si` of 2^31-1 opens).
+- `INDIRECT`'s text takes a sheet's name beginning with a digit unquoted (`INDIRECT("1月!A1")`), as
+  Excel does, where it was `#REF!`, and gives `#REF!` for `TRUE!A1`, as Excel does, where it read
+  a sheet named TRUE (capture `lookup_kinds`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 
