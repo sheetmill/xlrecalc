@@ -5,6 +5,7 @@
         [--linux 3.11 3.14] [--linux-root DIR] [--linux-platform linux/arm64] [--linux-cap 1200]
         [--linux-lock DIR] [--docker docker]
         [--corpus DIR ...] [--corpus-jobs 6] [--corpus-rev REV] [--baseline FILE] [--snapshot FILE]
+        [--modern DIR ...] [--modern-jobs 4] [--modern-baseline FILE] [--modern-snapshot FILE]
         [--consumer DIR[@REF] ...] [--scan COMMAND ...] [--cap 5400]
 
 Run from the repository root. Every check runs on a fresh ``git archive`` of ``--rev`` in a folder
@@ -48,6 +49,10 @@ command waits for all of them:
   batch under the memory watchdog, compared with ``--baseline`` (and ordered by its times, slowest
   first) and kept as ``--snapshot``. The sweep runs the engine of ``--corpus-rev`` (default
   ``--rev``) with ``--rev``'s tool, so a released commit's baseline can be made by a later tool;
+- ``corpus-modern``: the same over a second set, ``--modern`` with ``--modern-jobs`` workers,
+  against ``--modern-baseline`` and kept as ``--modern-snapshot``: a baseline each, so that each
+  set is compared with its own last sweep (workbooks from about 2001 in the first, newer ones
+  with the newer functions in the second);
 - ``consumer-<name>``: each ``--consumer`` checkout's own tests (its committed ``HEAD``, or the
   commit or branch after ``@``; all extras), with this package from a wheel of ``--rev``;
 - ``scan-<n>``: each ``--scan``, a command of the caller's, run by ``bash`` from this checkout,
@@ -295,22 +300,28 @@ class _linux_lock:  # noqa: N801 (a context manager named for what it holds)
                 shutil.rmtree(self.path, ignore_errors=True)
 
 
-def corpus(ctx: Context, check: Check) -> int:
-    """The sweep of ``--corpus-rev``'s engine, by ``--rev``'s ``tools/corpus_compare.py``."""
-    t = ctx.tree(check.name, archive=_archive(ctx.corpus_rev))
-    tool = ctx.tree("corpus-tool") / "tools" / "corpus_compare.py"
-    shutil.copy(tool, t / "tools" / "corpus_compare.py")
-    dirs = " ".join(_quote(str(Path(d).resolve())) for d in ctx.args.corpus)
-    extra = ""
-    if ctx.args.baseline:
-        extra += f" --baseline {_quote(str(Path(ctx.args.baseline).resolve()))}"
-    if ctx.args.snapshot:
-        extra += f" --snapshot {_quote(str(Path(ctx.args.snapshot).resolve()))}"
-    script = (
-        f"{SYNC} && uv run --no-sync python tools/corpus_compare.py {dirs} --out ../corpus-out "
-        f"--jobs {ctx.args.corpus_jobs} --limit 600{extra} | tail -3"
-    )
-    return ctx.sh(check, script, t, _env(t))
+def corpus(
+    directories: list[str], jobs: int, baseline: str | None, snapshot: str | None
+) -> Callable[[Context, Check], int]:
+    """A sweep of ``--corpus-rev``'s engine over a set, by ``--rev``'s corpus_compare.py."""
+
+    def run(ctx: Context, check: Check) -> int:
+        t = ctx.tree(check.name, archive=_archive(ctx.corpus_rev))
+        tool = ctx.tree("corpus-tool") / "tools" / "corpus_compare.py"
+        shutil.copy(tool, t / "tools" / "corpus_compare.py")
+        dirs = " ".join(_quote(str(Path(d).resolve())) for d in directories)
+        extra = ""
+        if baseline:
+            extra += f" --baseline {_quote(str(Path(baseline).resolve()))}"
+        if snapshot:
+            extra += f" --snapshot {_quote(str(Path(snapshot).resolve()))}"
+        script = (
+            f"{SYNC} && uv run --no-sync python tools/corpus_compare.py {dirs} "
+            f"--out ../{check.name}-out --jobs {jobs} --limit 600{extra} | tail -3"
+        )
+        return ctx.sh(check, script, t, _env(t))
+
+    return run
 
 
 def scan(command: str) -> Callable[[Context, Check], int]:
@@ -439,6 +450,10 @@ def main() -> int:
     parser.add_argument("--corpus", nargs="*", default=[])
     parser.add_argument("--corpus-jobs", type=int, default=6)
     parser.add_argument("--corpus-rev", help="the engine the sweep runs (default: --rev)")
+    parser.add_argument("--modern", nargs="*", default=[], help="a second set, its own baseline")
+    parser.add_argument("--modern-jobs", type=int, default=4)
+    parser.add_argument("--modern-baseline")
+    parser.add_argument("--modern-snapshot")
     parser.add_argument("--baseline")
     parser.add_argument("--snapshot")
     parser.add_argument("--consumer", nargs="*", default=[], help="DIR or DIR@REF")
@@ -479,7 +494,20 @@ def main() -> int:
         "golden": golden,
         "xlformat-newest": xlformat_newest,
         **{f"linux-{v}": linux(v) for v in args.linux},
-        **({"corpus": corpus} if args.corpus else {}),
+        **(
+            {"corpus": corpus(args.corpus, args.corpus_jobs, args.baseline, args.snapshot)}
+            if args.corpus
+            else {}
+        ),
+        **(
+            {
+                "corpus-modern": corpus(
+                    args.modern, args.modern_jobs, args.modern_baseline, args.modern_snapshot
+                )
+            }
+            if args.modern
+            else {}
+        ),
         **{
             f"consumer-{Path(p.partition('@')[0]).resolve().name}": consumer(p)
             for p in args.consumer
