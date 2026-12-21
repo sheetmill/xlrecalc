@@ -426,7 +426,8 @@ def _worst_alone(
     """How a result compares with the cache, an array over its range, with the value differing.
 
     ``spill``: a dynamic array spills over its own result's range; off for a cell on a cycle,
-    which Excel stops at the cycle (it saves 0), the range it would spill into never reached.
+    which the engine stops at the cycle, the range it would spill into never reached: such a cell
+    is compared over its own cell, as the other cells on a cycle are (``circular_*``).
     """
     sheet = unpack(n)[0]
     if n not in engine.anchors:

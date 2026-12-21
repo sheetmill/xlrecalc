@@ -77,8 +77,8 @@ _XIRR_HALVING = (
     "not a root, for flows with roots 0.13 and 23; #NUM! here"
 )
 _KINDS_SEARCH = (
-    "a sorted search bisects only the cells of the key's kind; Excel bisects every position, "
-    "blank cells included, and gives #N/A for a descending search through ascending cells"
+    "a sorted search bisects only the cells of the key's kind; Excel's search is moved by every "
+    "position, blank cells included, and gives #N/A for a descending search through ascending cells"
 )
 _ITER_NEAR_ZERO_CASES = (77, 82, 84)
 _ITER_OUTCOME_CASES = (

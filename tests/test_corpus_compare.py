@@ -163,7 +163,8 @@ def test_a_dynamic_array_the_cache_blocks_is_compared_as_spill(tmp_path: Path) -
 
 
 def test_a_dynamic_array_on_a_cycle_is_compared_without_its_spill(tmp_path: Path) -> None:
-    """A1 spills over A1:C1, which holds itself: Excel saves 0 for the cycle, not #SPILL!."""
+    """A1 spills over A1:C1, which holds itself: on a cycle, compared over its own cell, not as
+    #SPILL!."""
     cycle = '<c r="A1" cm="1"><f t="array" ref="A1">A1:C1</f><v>0</v></c>'
     cycle += cell("B1", None, "7") + cell("C1", None, "8")
     path = tmp_path / "book.xlsx"

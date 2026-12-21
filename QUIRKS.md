@@ -334,12 +334,13 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 
 ### Sorted searches through cells of mixed kinds
 
-A sorted search (`MATCH` 1 and -1, `LOOKUP`, `VLOOKUP` and `HLOOKUP` sorted) bisects only the
-cells of the key's kind. Excel bisects every position, blank cells included: over text followed
-by blank cells the two stop at different cells (capture `lookup_kinds`, both platforms, where a
-column of text ending in two blank cells finds the cell Excel finds only for some keys), and a
-descending search through ascending cells of mixed kinds, or with blank cells between, is `#N/A`
-in Excel. Where the kinds alternate, ascending, the captured searches agree.
+A sorted search (`MATCH` 1 and -1, `LOOKUP`, `VLOOKUP` and `HLOOKUP` sorted) bisects only the cells
+of the key's kind. Excel's search is moved by every position, blank cells included, by a rule the
+capture does not settle: over text followed by blank cells the two stop at different cells (capture
+`lookup_kinds`, both platforms, where a column of text ending in two blank cells finds the cell
+Excel finds only for some keys), and a descending search through ascending cells of mixed kinds, or
+with blank cells between, is `#N/A` in Excel. Where the kinds alternate, ascending, the captured
+searches agree.
 
 ### FORMULATEXT's @
 
