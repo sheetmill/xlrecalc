@@ -243,7 +243,7 @@ Each function's fidelity class:
 | `HLOOKUP` | lookup and reference | implemented | exact | 32 | 32 | 0 |  |  |
 | `HOUR` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
 | `HSTACK` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
-| `HYPERLINK` | lookup and reference | implemented | exact | 74 | 69 | 5 |  |  |
+| `HYPERLINK` | lookup and reference | implemented | exact | 74 | 74 | 0 |  |  |
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | exact | 69 | 69 | 0 |  |  |
@@ -286,7 +286,7 @@ Each function's fidelity class:
 | `IRR` | financial | implemented | relative tolerance | 198 | 171 | 27 | 1e-09 relative (iterative: Excel's own stopping tolerance) |  |
 | `ISBLANK` | information | implemented | exact | 38 | 38 | 0 |  |  |
 | `ISERR` | information | implemented | exact | 25 | 25 | 0 |  |  |
-| `ISERROR` | information | implemented | exact | 35 | 33 | 2 |  |  |
+| `ISERROR` | information | implemented | exact | 35 | 34 | 1 |  |  |
 | `ISEVEN` | information | implemented | exact | 59 | 59 | 0 |  |  |
 | `ISFORMULA` | information | implemented | exact | 27 | 27 | 0 |  |  |
 | `ISLOGICAL` | information | implemented | exact | 20 | 20 | 0 |  |  |
@@ -424,7 +424,7 @@ Each function's fidelity class:
 | `REGISTER.ID` | | absent | needs an override | | | | |  |
 | `REPLACE` | text | implemented | exact | 128 | 128 | 0 |  |  |
 | `REPLACEB` | text | implemented | exact | 1350 | 1350 | 0 |  |  |
-| `REPT` | text | implemented | exact | 205 | 150 | 55 |  |  |
+| `REPT` | text | implemented | exact | 205 | 155 | 50 |  |  |
 | `RIGHT` | text | implemented | exact | 65 | 64 | 1 |  |  |
 | `RIGHTB` | text | implemented | exact | 92 | 92 | 0 |  |  |
 | `ROMAN` | math | implemented | exact | 168 | 168 | 0 |  |  |

@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `VLOOKUP` and `HLOOKUP` search before they check the column or row number, so a key they do
   not find is `#N/A` whatever the number, as in Excel, where a number past the table gave `#REF!`
   and one below 1 `#VALUE!` (capture `argument_forms`, both platforms).
+- `HYPERLINK` with a target of more than 255 characters is `#VALUE!`, as in Excel (capture
+  `argument_forms`, both platforms).
 
 ## [0.19.0] - 2026-12-19
 

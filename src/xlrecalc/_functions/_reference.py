@@ -504,9 +504,21 @@ def AREAS(ctx: Any, ref: Any) -> Any:
 
 @function("HYPERLINK", "value", "value", min_args=1, errors=True, category=L)
 def HYPERLINK(ctx: Any, link: Any, name: Any = MISSING) -> Any:
-    """The text a link shows: its name, or the link itself. Nothing is followed."""
+    """The text a link shows: its name, or the link itself. Nothing is followed.
+
+    A link of more than 255 characters is ``#VALUE!``, with or without a name (capture
+    ``argument_forms``; counted in characters, not captured past the first plane).
+    """
     if isinstance(link, ErrorValue):
         return link
+    target = to_text(link, ctx)
+    if isinstance(target, ErrorValue):
+        return target
+    if len(target) > _LINK_LIMIT:
+        return ErrorValue.VALUE
     if name is MISSING:
-        return to_text(link, ctx)
+        return target
     return 0.0 if name is BLANK else name
+
+
+_LINK_LIMIT = 255
