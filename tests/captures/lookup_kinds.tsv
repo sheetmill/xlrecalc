@@ -1,0 +1,175 @@
+# suite: lookup_kinds
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-20
+# generator: capture/suites.py:lookup_kinds
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'BA1': 1.0, 'BA2': 'a', 'BA3': 3.0, 'BA4': 'c', 'BA5': 5.0, 'BA6': 'e', 'BA7': 7.0, 'BA8': True, 'BA9': 9.0, 'BB1': 'a', 'BB2': 2.0, 'BB3': 'b', 'BB4': 4.0, 'BB5': 'c', 'BB6': 6.0, 'BB7': 'd', 'BB8': 8.0, 'BB9': 'e', 'BC1': 1.0, 'BC2': 2.0, 'BC3': 3.0, 'BC4': 'x', 'BC5': 'y', 'BC6': 'z', 'BD1': 'x', 'BD2': 'y', 'BD3': 'z', 'BD4': 1.0, 'BD5': 2.0, 'BD6': 3.0, 'BE1': 1.0, 'BE2': None, 'BE3': 3.0, 'BE4': None, 'BE5': 5.0, 'BE6': None, 'BE7': 7.0, 'BF1': 'INTEGRAL', 'BF2': 'DOUBLE', 'BF3': 'BLANK', 'BF4': 'STRING', 'BF5': 'REF', 'BF6': 'AREA (rows)', 'BG1': 10.0, 'BG2': 20.0, 'BG3': 30.0, 'BG4': 40.0, 'BG5': 50.0, 'BG6': 60.0, 'BG7': 70.0, 'BG8': 80.0, 'BG9': 90.0, '1月!A1': 101.0, '1月!A2': 102.0, '1月!A3': 103.0, '2024!A1': 201.0, '2024!A2': 202.0, '2024!A3': 203.0, '1abc!A1': 301.0, '1abc!A2': 302.0, '1abc!A3': 303.0, 'abc1!A1': 401.0, 'abc1!A2': 402.0, 'abc1!A3': 403.0, 'A1!A1': 501.0, 'A1!A2': 502.0, 'A1!A3': 503.0, 'R1C1!A1': 601.0, 'R1C1!A2': 602.0, 'R1C1!A3': 603.0, 'Sheet 1!A1': 701.0, 'Sheet 1!A2': 702.0, 'Sheet 1!A3': 703.0, 'TRUE!A1': 801.0, 'TRUE!A2': 802.0, 'TRUE!A3': 803.0}
+# columns: suite tag case formula inputs expected_type expected_repr
+lookup_kinds	match	1	MATCH(0.0,BA1:BA9,1)	()	e	#N/A
+lookup_kinds	match	2	MATCH(1.0,BA1:BA9,1)	()	n	1.0
+lookup_kinds	match	3	MATCH(3.0,BA1:BA9,1)	()	n	3.0
+lookup_kinds	match	4	MATCH(4.0,BA1:BA9,1)	()	n	3.0
+lookup_kinds	match	5	MATCH(5.0,BA1:BA9,1)	()	n	5.0
+lookup_kinds	match	6	MATCH(7.0,BA1:BA9,1)	()	n	7.0
+lookup_kinds	match	7	MATCH(9.0,BA1:BA9,1)	()	n	9.0
+lookup_kinds	match	8	MATCH(10.0,BA1:BA9,1)	()	n	9.0
+lookup_kinds	match	9	MATCH("a",BA1:BA9,1)	()	n	2.0
+lookup_kinds	match	10	MATCH("b",BA1:BA9,1)	()	n	2.0
+lookup_kinds	match	11	MATCH("c",BA1:BA9,1)	()	n	4.0
+lookup_kinds	match	12	MATCH("e",BA1:BA9,1)	()	n	6.0
+lookup_kinds	match	13	MATCH("z",BA1:BA9,1)	()	n	6.0
+lookup_kinds	match	14	MATCH(TRUE,BA1:BA9,1)	()	n	8.0
+lookup_kinds	match	15	MATCH(3.0,BA1:BA9,-1)	()	e	#N/A
+lookup_kinds	match	16	MATCH("c",BA1:BA9,-1)	()	e	#N/A
+lookup_kinds	match	17	MATCH(5.0,BA1:BA9,-1)	()	e	#N/A
+lookup_kinds	match	18	MATCH(0.0,BB1:BB9,1)	()	e	#N/A
+lookup_kinds	match	19	MATCH(1.0,BB1:BB9,1)	()	e	#N/A
+lookup_kinds	match	20	MATCH(3.0,BB1:BB9,1)	()	n	2.0
+lookup_kinds	match	21	MATCH(4.0,BB1:BB9,1)	()	n	4.0
+lookup_kinds	match	22	MATCH(5.0,BB1:BB9,1)	()	n	4.0
+lookup_kinds	match	23	MATCH(7.0,BB1:BB9,1)	()	n	6.0
+lookup_kinds	match	24	MATCH(9.0,BB1:BB9,1)	()	n	8.0
+lookup_kinds	match	25	MATCH(10.0,BB1:BB9,1)	()	n	8.0
+lookup_kinds	match	26	MATCH("a",BB1:BB9,1)	()	n	1.0
+lookup_kinds	match	27	MATCH("b",BB1:BB9,1)	()	n	3.0
+lookup_kinds	match	28	MATCH("c",BB1:BB9,1)	()	n	5.0
+lookup_kinds	match	29	MATCH("e",BB1:BB9,1)	()	n	9.0
+lookup_kinds	match	30	MATCH("z",BB1:BB9,1)	()	n	9.0
+lookup_kinds	match	31	MATCH(TRUE,BB1:BB9,1)	()	e	#N/A
+lookup_kinds	match	32	MATCH(3.0,BB1:BB9,-1)	()	e	#N/A
+lookup_kinds	match	33	MATCH("c",BB1:BB9,-1)	()	e	#N/A
+lookup_kinds	match	34	MATCH(5.0,BB1:BB9,-1)	()	e	#N/A
+lookup_kinds	match	35	MATCH(0.0,BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	36	MATCH(1.0,BC1:BC6,1)	()	n	1.0
+lookup_kinds	match	37	MATCH(3.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	38	MATCH(4.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	39	MATCH(5.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	40	MATCH(7.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	41	MATCH(9.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	42	MATCH(10.0,BC1:BC6,1)	()	n	3.0
+lookup_kinds	match	43	MATCH("a",BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	44	MATCH("b",BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	45	MATCH("c",BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	46	MATCH("e",BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	47	MATCH("z",BC1:BC6,1)	()	n	6.0
+lookup_kinds	match	48	MATCH(TRUE,BC1:BC6,1)	()	e	#N/A
+lookup_kinds	match	49	MATCH(3.0,BC1:BC6,-1)	()	e	#N/A
+lookup_kinds	match	50	MATCH("c",BC1:BC6,-1)	()	n	6.0
+lookup_kinds	match	51	MATCH(5.0,BC1:BC6,-1)	()	e	#N/A
+lookup_kinds	match	52	MATCH(0.0,BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	53	MATCH(1.0,BD1:BD6,1)	()	n	4.0
+lookup_kinds	match	54	MATCH(3.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	55	MATCH(4.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	56	MATCH(5.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	57	MATCH(7.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	58	MATCH(9.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	59	MATCH(10.0,BD1:BD6,1)	()	n	6.0
+lookup_kinds	match	60	MATCH("a",BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	61	MATCH("b",BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	62	MATCH("c",BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	63	MATCH("e",BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	64	MATCH("z",BD1:BD6,1)	()	n	3.0
+lookup_kinds	match	65	MATCH(TRUE,BD1:BD6,1)	()	e	#N/A
+lookup_kinds	match	66	MATCH(3.0,BD1:BD6,-1)	()	e	#N/A
+lookup_kinds	match	67	MATCH("c",BD1:BD6,-1)	()	n	3.0
+lookup_kinds	match	68	MATCH(5.0,BD1:BD6,-1)	()	e	#N/A
+lookup_kinds	match	69	MATCH(0.0,BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	70	MATCH(1.0,BE1:BE7,1)	()	n	1.0
+lookup_kinds	match	71	MATCH(3.0,BE1:BE7,1)	()	n	3.0
+lookup_kinds	match	72	MATCH(4.0,BE1:BE7,1)	()	n	3.0
+lookup_kinds	match	73	MATCH(5.0,BE1:BE7,1)	()	n	5.0
+lookup_kinds	match	74	MATCH(7.0,BE1:BE7,1)	()	n	7.0
+lookup_kinds	match	75	MATCH(9.0,BE1:BE7,1)	()	n	7.0
+lookup_kinds	match	76	MATCH(10.0,BE1:BE7,1)	()	n	7.0
+lookup_kinds	match	77	MATCH("a",BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	78	MATCH("b",BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	79	MATCH("c",BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	80	MATCH("e",BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	81	MATCH("z",BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	82	MATCH(TRUE,BE1:BE7,1)	()	e	#N/A
+lookup_kinds	match	83	MATCH(3.0,BE1:BE7,-1)	()	e	#N/A
+lookup_kinds	match	84	MATCH("c",BE1:BE7,-1)	()	e	#N/A
+lookup_kinds	match	85	MATCH(5.0,BE1:BE7,-1)	()	e	#N/A
+lookup_kinds	match	86	MATCH("INTEGRAL",BF1:BF8,1)	()	n	3.0
+lookup_kinds	lookup	87	LOOKUP("INTEGRAL",BF1:BF8,BG1:BG8)	()	n	30.0
+lookup_kinds	vlookup	88	VLOOKUP("INTEGRAL",BF1:BG8,2,TRUE)	()	n	30.0
+lookup_kinds	match	89	MATCH("DOUBLE",BF1:BF8,1)	()	n	2.0
+lookup_kinds	lookup	90	LOOKUP("DOUBLE",BF1:BF8,BG1:BG8)	()	n	20.0
+lookup_kinds	vlookup	91	VLOOKUP("DOUBLE",BF1:BG8,2,TRUE)	()	n	20.0
+lookup_kinds	match	92	MATCH("BLANK",BF1:BF8,1)	()	e	#N/A
+lookup_kinds	lookup	93	LOOKUP("BLANK",BF1:BF8,BG1:BG8)	()	e	#N/A
+lookup_kinds	vlookup	94	VLOOKUP("BLANK",BF1:BG8,2,TRUE)	()	e	#N/A
+lookup_kinds	match	95	MATCH("STRING",BF1:BF8,1)	()	n	4.0
+lookup_kinds	lookup	96	LOOKUP("STRING",BF1:BF8,BG1:BG8)	()	n	40.0
+lookup_kinds	vlookup	97	VLOOKUP("STRING",BF1:BG8,2,TRUE)	()	n	40.0
+lookup_kinds	match	98	MATCH("REF",BF1:BF8,1)	()	n	3.0
+lookup_kinds	lookup	99	LOOKUP("REF",BF1:BF8,BG1:BG8)	()	n	30.0
+lookup_kinds	vlookup	100	VLOOKUP("REF",BF1:BG8,2,TRUE)	()	n	30.0
+lookup_kinds	match	101	MATCH("AREA (rows)",BF1:BF8,1)	()	e	#N/A
+lookup_kinds	lookup	102	LOOKUP("AREA (rows)",BF1:BF8,BG1:BG8)	()	e	#N/A
+lookup_kinds	vlookup	103	VLOOKUP("AREA (rows)",BF1:BG8,2,TRUE)	()	e	#N/A
+lookup_kinds	match	104	MATCH("C",BF1:BF8,1)	()	e	#N/A
+lookup_kinds	lookup	105	LOOKUP("C",BF1:BF8,BG1:BG8)	()	e	#N/A
+lookup_kinds	vlookup	106	VLOOKUP("C",BF1:BG8,2,TRUE)	()	e	#N/A
+lookup_kinds	match	107	MATCH("Z",BF1:BF8,1)	()	n	6.0
+lookup_kinds	lookup	108	LOOKUP("Z",BF1:BF8,BG1:BG8)	()	n	60.0
+lookup_kinds	vlookup	109	VLOOKUP("Z",BF1:BG8,2,TRUE)	()	n	60.0
+lookup_kinds	hlookup	110	HLOOKUP("STRING",_xlfn.TRANSPOSE(BF1:BG8),2,TRUE)	()	e	#VALUE!
+lookup_kinds	lookup	111	LOOKUP(4,BA1:BA9,BG1:BG9)	()	n	30.0
+lookup_kinds	vlookup	112	VLOOKUP(4,BA1:BG9,7,TRUE)	()	n	30.0
+lookup_kinds	indirect	113	INDIRECT("1月!A1")	()	n	101.0
+lookup_kinds	indirect	114	SUM(INDIRECT("1月!A1:A3"))	()	n	306.0
+lookup_kinds	indirect	115	SUM(INDIRECT("1月!A:A"))	()	n	306.0
+lookup_kinds	indirect	116	INDIRECT("'1月'!A1")	()	n	101.0
+lookup_kinds	indirect	117	SUM(INDIRECT("'1月'!A1:A3"))	()	n	306.0
+lookup_kinds	indirect	118	SUM(INDIRECT("'1月'!A:A"))	()	n	306.0
+lookup_kinds	indirect	119	INDIRECT("2024!A1")	()	n	201.0
+lookup_kinds	indirect	120	SUM(INDIRECT("2024!A1:A3"))	()	n	606.0
+lookup_kinds	indirect	121	SUM(INDIRECT("2024!A:A"))	()	n	606.0
+lookup_kinds	indirect	122	INDIRECT("'2024'!A1")	()	n	201.0
+lookup_kinds	indirect	123	SUM(INDIRECT("'2024'!A1:A3"))	()	n	606.0
+lookup_kinds	indirect	124	SUM(INDIRECT("'2024'!A:A"))	()	n	606.0
+lookup_kinds	indirect	125	INDIRECT("1abc!A1")	()	n	301.0
+lookup_kinds	indirect	126	SUM(INDIRECT("1abc!A1:A3"))	()	n	906.0
+lookup_kinds	indirect	127	SUM(INDIRECT("1abc!A:A"))	()	n	906.0
+lookup_kinds	indirect	128	INDIRECT("'1abc'!A1")	()	n	301.0
+lookup_kinds	indirect	129	SUM(INDIRECT("'1abc'!A1:A3"))	()	n	906.0
+lookup_kinds	indirect	130	SUM(INDIRECT("'1abc'!A:A"))	()	n	906.0
+lookup_kinds	indirect	131	INDIRECT("abc1!A1")	()	n	401.0
+lookup_kinds	indirect	132	SUM(INDIRECT("abc1!A1:A3"))	()	n	1206.0
+lookup_kinds	indirect	133	SUM(INDIRECT("abc1!A:A"))	()	n	1206.0
+lookup_kinds	indirect	134	INDIRECT("'abc1'!A1")	()	n	401.0
+lookup_kinds	indirect	135	SUM(INDIRECT("'abc1'!A1:A3"))	()	n	1206.0
+lookup_kinds	indirect	136	SUM(INDIRECT("'abc1'!A:A"))	()	n	1206.0
+lookup_kinds	indirect	137	INDIRECT("A1!A1")	()	n	501.0
+lookup_kinds	indirect	138	SUM(INDIRECT("A1!A1:A3"))	()	n	1506.0
+lookup_kinds	indirect	139	SUM(INDIRECT("A1!A:A"))	()	n	1506.0
+lookup_kinds	indirect	140	INDIRECT("'A1'!A1")	()	n	501.0
+lookup_kinds	indirect	141	SUM(INDIRECT("'A1'!A1:A3"))	()	n	1506.0
+lookup_kinds	indirect	142	SUM(INDIRECT("'A1'!A:A"))	()	n	1506.0
+lookup_kinds	indirect	143	INDIRECT("R1C1!A1")	()	n	601.0
+lookup_kinds	indirect	144	SUM(INDIRECT("R1C1!A1:A3"))	()	n	1806.0
+lookup_kinds	indirect	145	SUM(INDIRECT("R1C1!A:A"))	()	n	1806.0
+lookup_kinds	indirect	146	INDIRECT("'R1C1'!A1")	()	n	601.0
+lookup_kinds	indirect	147	SUM(INDIRECT("'R1C1'!A1:A3"))	()	n	1806.0
+lookup_kinds	indirect	148	SUM(INDIRECT("'R1C1'!A:A"))	()	n	1806.0
+lookup_kinds	indirect	149	INDIRECT("Sheet 1!A1")	()	e	#REF!
+lookup_kinds	indirect	150	SUM(INDIRECT("Sheet 1!A1:A3"))	()	e	#REF!
+lookup_kinds	indirect	151	SUM(INDIRECT("Sheet 1!A:A"))	()	e	#REF!
+lookup_kinds	indirect	152	INDIRECT("'Sheet 1'!A1")	()	n	701.0
+lookup_kinds	indirect	153	SUM(INDIRECT("'Sheet 1'!A1:A3"))	()	n	2106.0
+lookup_kinds	indirect	154	SUM(INDIRECT("'Sheet 1'!A:A"))	()	n	2106.0
+lookup_kinds	indirect	155	INDIRECT("TRUE!A1")	()	e	#REF!
+lookup_kinds	indirect	156	SUM(INDIRECT("TRUE!A1:A3"))	()	e	#REF!
+lookup_kinds	indirect	157	SUM(INDIRECT("TRUE!A:A"))	()	e	#REF!
+lookup_kinds	indirect	158	INDIRECT("'TRUE'!A1")	()	n	801.0
+lookup_kinds	indirect	159	SUM(INDIRECT("'TRUE'!A1:A3"))	()	n	2406.0
+lookup_kinds	indirect	160	SUM(INDIRECT("'TRUE'!A:A"))	()	n	2406.0

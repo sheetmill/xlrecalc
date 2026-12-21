@@ -100,6 +100,7 @@ def test_there_is_a_windows_capture() -> None:
         "linest_multi.tsv",
         "linest_shift.tsv",
         "literals.tsv",
+        "lookup_kinds.tsv",
         "mac_gaps.tsv",
         "math_integers.tsv",
         "math_trig.tsv",

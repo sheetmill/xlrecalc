@@ -332,6 +332,21 @@ AVERAGEIFS`). `CELL` given a union reads its first area's first cell, but its
 `"address"` is that cell's address, then each other area's (`$AA$1,$AA$4` for
 `($AA$1:$AA$2,$AA$4)`, `$X$1,$Z$1:$Z$3` for `(X1:X3,Z1:Z3)`).
 
+### Sorted searches through cells of mixed kinds
+
+A sorted search (`MATCH` 1 and -1, `LOOKUP`, `VLOOKUP` and `HLOOKUP` sorted) bisects only the
+cells of the key's kind. Excel bisects every position, blank cells included: over text followed
+by blank cells the two stop at different cells (capture `lookup_kinds`, both platforms, where a
+column of text ending in two blank cells finds the cell Excel finds only for some keys), and a
+descending search through ascending cells of mixed kinds, or with blank cells between, is `#N/A`
+in Excel. Where the kinds alternate, ascending, the captured searches agree.
+
+### INDIRECT and a sheet's name unquoted
+
+`INDIRECT`'s text takes a sheet's name unquoted the way a formula does, so one beginning with a
+digit (`1月!A1`) is `#REF!` and `TRUE!A1` is read; Excel takes the first and gives `#REF!` for
+the second, and both refuse a name holding a space (capture `lookup_kinds`, both platforms).
+
 ### FORMULATEXT's @
 
 `FORMULATEXT` of a legacy formula shows the `@` Excel shows (captures `formulatext_at`, `formulatext_names` and

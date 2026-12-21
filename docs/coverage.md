@@ -240,7 +240,7 @@ Each function's fidelity class:
 | `HEX2BIN` | engineering | implemented | exact | 311 | 311 | 0 |  |  |
 | `HEX2DEC` | engineering | implemented | exact | 28 | 28 | 0 |  |  |
 | `HEX2OCT` | engineering | implemented | exact | 212 | 212 | 0 |  |  |
-| `HLOOKUP` | lookup and reference | implemented | exact | 32 | 32 | 0 |  |  |
+| `HLOOKUP` | lookup and reference | implemented | exact | 33 | 32 | 0 |  |  |
 | `HOUR` | date and time | implemented | exact | 27 | 27 | 0 |  |  |
 | `HSTACK` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
 | `HYPERLINK` | lookup and reference | implemented | exact | 74 | 74 | 0 |  |  |
@@ -277,7 +277,7 @@ Each function's fidelity class:
 | `IMSUM` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
 | `INDEX` | lookup and reference | implemented | exact | 2042 | 2016 | 26 |  |  |
-| `INDIRECT` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
+| `INDIRECT` | lookup and reference | implemented | exact | 63 | 51 | 12 |  |  |
 | `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
 | `INTERCEPT` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
@@ -319,11 +319,11 @@ Each function's fidelity class:
 | `LOGNORM.DIST` | statistical | implemented | last bits | 263 | 247 | 16 | 4 ulps |  |
 | `LOGNORM.INV` | statistical | implemented | last bits | 168 | 168 | 0 | 4 ulps |  |
 | `LOGNORMDIST` | statistical | implemented | last bits | 51 | 50 | 1 | 4 ulps |  |
-| `LOOKUP` | lookup and reference | implemented | exact | 57 | 57 | 0 |  |  |
+| `LOOKUP` | lookup and reference | implemented | exact | 66 | 61 | 5 |  |  |
 | `LOWER` | text | implemented | exact | 23 | 23 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | exact | 14 | 14 | 0 |  |  |
 | `MAP` | logical | implemented | exact | 22 | 22 | 0 |  |  |
-| `MATCH` | lookup and reference | implemented | exact | 185 | 185 | 0 |  |  |
+| `MATCH` | lookup and reference | implemented | exact | 278 | 267 | 11 |  |  |
 | `MAX` | statistical | implemented | exact | 28 | 28 | 0 |  |  |
 | `MAXA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `MAXIFS` | math | implemented | exact | 105 | 105 | 0 |  |  |
@@ -470,7 +470,7 @@ Each function's fidelity class:
 | `STOCKHISTORY` | | absent | needs an override | | | | |  |
 | `SUBSTITUTE` | text | implemented | exact | 521 | 521 | 0 |  |  |
 | `SUBTOTAL` | math | implemented | exact | 31 | 31 | 0 |  |  |
-| `SUM` | math | implemented | exact | 196 | 196 | 0 |  |  |
+| `SUM` | math | implemented | exact | 228 | 220 | 8 |  |  |
 | `SUMIF` | math | implemented | exact | 110 | 110 | 0 |  |  |
 | `SUMIFS` | math | implemented | exact | 61 | 61 | 0 |  |  |
 | `SUMPRODUCT` | math | implemented | exact | 28 | 28 | 0 |  |  |
@@ -506,7 +506,7 @@ Each function's fidelity class:
 | `TODAY` | date and time | implemented | exact | 1 | 1 | 0 |  |  |
 | `TOROW` | lookup and reference | implemented | exact | 48 | 48 | 0 |  |  |
 | `TRANSLATE` | | absent | needs an override | | | | |  |
-| `TRANSPOSE` | lookup and reference | implemented | exact | 17 | 17 | 0 |  |  |
+| `TRANSPOSE` | lookup and reference | implemented | exact | 18 | 17 | 0 |  |  |
 | `TREND` | statistical | implemented | relative tolerance | 29 | 27 | 2 | 5e-14 relative |  |
 | `TRIM` | text | implemented | exact | 24 | 24 | 0 |  |  |
 | `TRIMMEAN` | statistical | implemented | last bits | 247 | 247 | 0 | 4 ulps |  |
@@ -529,7 +529,7 @@ Each function's fidelity class:
 | `VARP` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VARPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
-| `VLOOKUP` | lookup and reference | implemented | exact | 122 | 122 | 0 |  |  |
+| `VLOOKUP` | lookup and reference | implemented | exact | 131 | 126 | 5 |  |  |
 | `VSTACK` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |

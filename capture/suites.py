@@ -7181,6 +7181,56 @@ def argument_forms() -> list[Case]:
     return cases
 
 
+_KIND_SHEETS = ("1月", "2024", "1abc", "abc1", "A1", "R1C1", "Sheet 1", "TRUE")
+_KINDS_TABLE: dict[str, Input] = {
+    **{f"BA{i + 1}": v for i, v in enumerate((1.0, "a", 3.0, "c", 5.0, "e", 7.0, True, 9.0))},
+    **{f"BB{i + 1}": v for i, v in enumerate(("a", 2.0, "b", 4.0, "c", 6.0, "d", 8.0, "e"))},
+    **{f"BC{i + 1}": v for i, v in enumerate((1.0, 2.0, 3.0, "x", "y", "z"))},
+    **{f"BD{i + 1}": v for i, v in enumerate(("x", "y", "z", 1.0, 2.0, 3.0))},
+    **{f"BE{i + 1}": v for i, v in enumerate((1.0, None, 3.0, None, 5.0, None, 7.0))},
+    **{f"BF{i + 1}": v for i, v in enumerate(("INTEGRAL", "DOUBLE", "BLANK", "STRING", "REF"))},
+    "BF6": "AREA (rows)",
+    **{f"BG{i + 1}": float(10 * (i + 1)) for i in range(9)},
+    **{
+        f"{sheet}!A{r}": float(100 * k + r)
+        for k, sheet in enumerate(_KIND_SHEETS, 1)
+        for r in (1, 2, 3)
+    },
+}  # BF7 and BF8 stay empty
+
+
+def lookup_kinds() -> list[Case]:
+    """Sorted searches over cells of mixed kinds (numbers and text alternating, in runs, with blank
+    cells between and after), and ``INDIRECT`` of a sheet's name unquoted where it begins with a
+    digit, looks like a cell or a number, holds a space or is a logical's."""
+    cases = []
+    keys = (0.0, 1.0, 3.0, 4.0, 5.0, 7.0, 9.0, 10.0, '"a"', '"b"', '"c"', '"e"', '"z"', "TRUE")
+    for col, last in (("BA", 9), ("BB", 9), ("BC", 6), ("BD", 6), ("BE", 7)):
+        for key in keys:
+            cases.append(Case("match", f"MATCH({key},{col}1:{col}{last},1)"))
+        for key in (3.0, '"c"', 5.0):
+            cases.append(Case("match", f"MATCH({key},{col}1:{col}{last},-1)"))
+    for key in ("INTEGRAL", "DOUBLE", "BLANK", "STRING", "REF", "AREA (rows)", "C", "Z"):
+        cases.append(Case("match", f'MATCH("{key}",BF1:BF8,1)'))
+        cases.append(Case("lookup", f'LOOKUP("{key}",BF1:BF8,BG1:BG8)'))
+        cases.append(Case("vlookup", f'VLOOKUP("{key}",BF1:BG8,2,TRUE)'))
+    cases += [
+        Case("hlookup", 'HLOOKUP("STRING",_xlfn.TRANSPOSE(BF1:BG8),2,TRUE)'),
+        Case("lookup", "LOOKUP(4,BA1:BA9,BG1:BG9)"),
+        Case("vlookup", "VLOOKUP(4,BA1:BG9,7,TRUE)"),
+    ]
+    for sheet in _KIND_SHEETS:
+        quoted = "'" + sheet + "'"
+        for written in (sheet, quoted):
+            text = written.replace('"', '""')
+            cases += [
+                Case("indirect", f'INDIRECT("{text}!A1")'),
+                Case("indirect", f'SUM(INDIRECT("{text}!A1:A3"))'),
+                Case("indirect", f'SUM(INDIRECT("{text}!A:A"))'),
+            ]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -7260,4 +7310,5 @@ SUITES = {
     "union_args": Suite(union_args, fixed=_EMPTY_TABLE),
     "union_spills": Suite(union_spills, fixed=_EMPTY_TABLE),
     "argument_forms": Suite(argument_forms, fixed=_FORMS_TABLE),
+    "lookup_kinds": Suite(lookup_kinds, fixed=_KINDS_TABLE),
 }
