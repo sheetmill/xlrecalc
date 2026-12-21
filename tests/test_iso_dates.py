@@ -10,8 +10,8 @@ import ast
 from pathlib import Path
 
 import pytest
-
 from capture.iso_dates_probe import ACCEPTED, REFUSED, TEXTS
+
 from tests.xlsx_files import package
 from xlrecalc._load import load
 from xlrecalc._values import ErrorValue

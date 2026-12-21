@@ -11,9 +11,9 @@ import ast
 from pathlib import Path
 
 import pytest
-
-from capture.unknown_names_probe import FORMULAS
 from capture._file import text_escape
+from capture.unknown_names_probe import FORMULAS
+
 from tests.xlsx_files import package
 from xlrecalc._load import load
 from xlrecalc._values import ErrorValue

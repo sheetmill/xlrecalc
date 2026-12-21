@@ -11,8 +11,8 @@ import ast
 from pathlib import Path
 
 import pytest
-
 from capture.relative_names_probe import FORMULAS, NAMES
+
 from xlrecalc._engine import Engine
 
 CAPTURES = Path(__file__).with_name("captures")
