@@ -32,6 +32,7 @@ from xlrecalc._functions import (
     _statistical,
     _text,
 )
+from xlrecalc._functions._excel_names import EXCEL_NAMES
 from xlrecalc._functions._registry import REGISTRY, SPECS, Spec, function
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._values import ErrorValue
@@ -109,8 +110,46 @@ def registry_for(platform: str, bare: bool = True) -> Mapping[str, Callable[...,
     if found is None:
         names = (*_UNKNOWN[platform], *sorted(BARE_NAMES)) if bare else _UNKNOWN[platform]
         unknown = dict.fromkeys(names, _unknown_name)
-        found = _REGISTRIES[platform, bare] = ChainMap(unknown, REGISTRY)  # REGISTRY as it grows
+        maps: list[Mapping[str, Callable[..., Any]]] = [unknown, REGISTRY]  # REGISTRY as it grows
+        if bare:  # and a name no Excel function has (capture unknown_names)
+            maps.append(_NOT_EXCELS)
+        found = _REGISTRIES[platform, bare] = ChainMap(*maps)  # type: ignore[arg-type]
     return found
+
+
+def unknown_to_excel(name: str) -> bool:
+    """A dotted function name no Excel has, and not this registry's.
+
+    A user-defined one (``_xludf.``, another program's ``__xludf.``), or one Excel's list lacks
+    (``NONEXISTENT.FUNCTION``).
+    """
+    if "." not in name or "!" in name or name in REGISTRY:
+        return False
+    if name.startswith(("_XLUDF.", "__XLUDF.")):
+        return True
+    return name.removeprefix("_XLFN.").removeprefix("_XLWS.") not in EXCEL_NAMES
+
+
+class _NotExcels(Mapping[str, Callable[..., Any]]):
+    """``#NAME?`` for each name ``unknown_to_excel`` gives.
+
+    As Excel computes it in a file it did not save (capture ``unknown_names``:
+    ``IFERROR(__xludf.DUMMYFUNCTION("..."),x)`` is x).
+    """
+
+    def __getitem__(self, name: str) -> Callable[..., Any]:
+        if unknown_to_excel(name):
+            return _unknown_name
+        raise KeyError(name)
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(())
+
+    def __len__(self) -> int:
+        return 0
+
+
+_NOT_EXCELS = _NotExcels()
 
 
 _BOOK_CALL = re.compile(r"\[\d+\]!(.+)")

@@ -41,6 +41,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A cell a file stores as an ISO 8601 date (`t="d"`) reads as Excel reads it: a date before 1900
   is `#VALUE!`, where 1899-12-30 read as December 30, 3799, `1900-02-29` is Excel's day 60, and a
   `Z` is taken (capture `iso_dates`, both platforms).
+- In a file Excel did not save, a call of a function no Excel has (a dotted name: written with
+  `_xludf.` or another program's `__xludf.`, or absent from Excel's list) is `#NAME?`, as Excel
+  computes it, so the form another program writes for a function it cannot export,
+  `IFERROR(__xludf.DUMMYFUNCTION("..."),x)`, gives x, where the cell kept its cached value and was
+  reported uncomputed with every cell after it; it is reported under a label naming the function
+  (capture `unknown_names`, both platforms). In a file Excel saved such a name keeps its cached
+  value, as before.
 
 ## [0.19.0] - 2026-12-19
 

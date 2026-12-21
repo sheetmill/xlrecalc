@@ -183,7 +183,7 @@ Each function's fidelity class:
 | `ERF.PRECISE` | engineering | implemented | last bits | 57 | 57 | 0 | 4 ulps |  |
 | `ERFC` | engineering | implemented | last bits | 56 | 54 | 2 | 4 ulps |  |
 | `ERFC.PRECISE` | engineering | implemented | last bits | 57 | 55 | 2 | 4 ulps |  |
-| `ERROR.TYPE` | information | implemented | exact | 743 | 731 | 3 |  |  |
+| `ERROR.TYPE` | information | implemented | exact | 743 | 732 | 3 |  |  |
 | `EUROCONVERT` | financial | implemented | exact | 5 | 5 | 0 |  |  |
 | `EVEN` | math | implemented | exact | 31 | 31 | 0 |  |  |
 | `EXACT` | text | implemented | exact | 97 | 97 | 0 |  |  |
@@ -247,7 +247,7 @@ Each function's fidelity class:
 | `HYPGEOM.DIST` | statistical | implemented | last bits | 634 | 634 | 0 | 8 ulps |  |
 | `HYPGEOMDIST` | statistical | implemented | last bits | 70 | 70 | 0 | 8 ulps |  |
 | `IF` | logical | implemented | exact | 69 | 69 | 0 |  |  |
-| `IFERROR` | logical | implemented | exact | 680 | 670 | 1 |  |  |
+| `IFERROR` | logical | implemented | exact | 680 | 671 | 1 |  |  |
 | `IFNA` | logical | implemented | exact | 16 | 16 | 0 |  |  |
 | `IFS` | logical | implemented | exact | 34 | 34 | 0 |  |  |
 | `IMABS` | engineering | implemented | exact | 25 | 25 | 0 |  |  |

@@ -928,7 +928,12 @@ prefix but `LET`, called bare), and the report counts the cell under a label tha
 without the _xlfn. prefix Excel requires; Excel shows #NAME?`). Excel never writes its own names bare, so in a file it
 saved (`<fileVersion appName="xl">`), or one holding a VBA project, such a name is a macro's or an add-in's function
 that Excel computed: the cell keeps its cached value and is reported, as an unsupported function is. `SORT` and `FILTER` written so make Excel refuse the file (captures `dyn_*`); a bare
-`LET`, not captured, keeps its cached value and is reported.
+`LET`, not captured, keeps its cached value and is reported. A dotted name no Excel has (a
+user-defined one, written with Excel's `_xludf.` prefix or another program's, or one Excel's list
+lacks, `NONEXISTENT.FUNCTION`) is `#NAME?` in a file Excel did not save, as Excel computes it, so
+the form another program writes for a function it cannot export,
+`IFERROR(__xludf.DUMMYFUNCTION("..."),x)`, is x (capture `unknown_names`, both platforms); the cell
+is reported under a label naming it, and in a file Excel saved the name keeps its cached value.
 
 Cells without a computable value (an unsupported function and no cached value, a caught exception),
 and every cell depending on them, are **uncomputed**: the report lists them, and the writer

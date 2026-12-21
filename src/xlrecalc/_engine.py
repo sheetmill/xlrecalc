@@ -48,7 +48,7 @@ from xlrecalc._formula._codegen import EXTERNAL, RefSpec
 from xlrecalc._formula._fastkey import raw_key
 from xlrecalc._formula._tables import TableInfo, parse_structured, resolve
 from xlrecalc._formula._template import Axis
-from xlrecalc._functions import BARE_NAMES, BookCalls, registry_for
+from xlrecalc._functions import BARE_NAMES, BookCalls, registry_for, unknown_to_excel
 from xlrecalc._grammar._prefixes import PREFIXES
 from xlrecalc._grammar._tokens import column_number
 from xlrecalc._grammar._translate import translate
@@ -788,6 +788,10 @@ class Engine:
             missing_prefix_label(c)
             for c in compiled.calls
             if c in BARE_NAMES and not self.saved_by_excel
+        ) | frozenset(
+            unknown_label(c)
+            for c in compiled.calls
+            if not self.saved_by_excel and c not in BARE_NAMES and unknown_to_excel(c)
         )
         template = Template(
             key,
@@ -2620,6 +2624,11 @@ class Engine:
 def missing_prefix_label(name: str) -> str:
     """The report's label for a name Excel writes with a prefix, called without it."""
     return f"{name} written without the {PREFIXES[name]} prefix Excel requires; Excel shows #NAME?"
+
+
+def unknown_label(name: str) -> str:
+    """The report's label for a function no Excel has, in a file Excel did not save."""
+    return f"{_display(name)}: a function Excel does not know, in a file Excel did not save; #NAME?"
 
 
 def bare_label(name: str, saved_by_excel: bool = False) -> str:

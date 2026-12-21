@@ -1,0 +1,21 @@
+# suite: unknown_names
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/unknown_names_probe.py
+# method: Excel opens the workbook (fullCalcOnLoad), computes it and saves a copy; each
+#   formula's saved text, type and value from the copy's XML
+# columns: kind, cell, formula written, formula saved, type, value (Python repr)
+cell	A1	'IFERROR(__xludf.DUMMYFUNCTION("TEXTJOIN("", "",TRUE,B1:B3)"),"a, b")'	'IFERROR(__xludf.DUMMYFUNCTION("TEXTJOIN("", "",TRUE,B1:B3)"),"a, b")'	str	'a, b'
+cell	A2	'IFERROR(__xludf.DUMMYFUNCTION("SUM(1,2)"),3)'	'IFERROR(__xludf.DUMMYFUNCTION("SUM(1,2)"),3)'	n	3.0
+cell	A3	'IFERROR(__xludf.DUMMYFUNCTION("SUM(1,2)"),1/0)'	'IFERROR(__xludf.DUMMYFUNCTION("SUM(1,2)"),1/0)'	e	'#DIV/0!'
+cell	A4	'IFERROR(__xludf.DUMMYFUNCTION("x"),B1)'	'IFERROR(__xludf.DUMMYFUNCTION("x"),B1)'	str	'a'
+cell	A5	'__xludf.DUMMYFUNCTION("x")'	'__xludf.DUMMYFUNCTION("x")'	e	'#NAME?'
+cell	A6	'ISERROR(__xludf.DUMMYFUNCTION("x"))'	'ISERROR(__xludf.DUMMYFUNCTION("x"))'	b	True
+cell	A7	'ERROR.TYPE(__xludf.DUMMYFUNCTION("x"))'	'ERROR.TYPE(__xludf.DUMMYFUNCTION("x"))'	n	5.0
+cell	A8	'ISNA(__xludf.DUMMYFUNCTION("x"))'	'ISNA(__xludf.DUMMYFUNCTION("x"))'	b	False
+cell	A9	'_xludf.UNKNOWNFN(1)'	'UNKNOWNFN(1)'	e	'#NAME?'
+cell	A10	'IFERROR(_xludf.STDEV.S(1,2),"f")'	'IFERROR(_xludf.STDEV.S(1,2),"f")'	str	'f'
+cell	A11	'ERROR.TYPE(NONEXISTENT.FUNCTION(1))'	'ERROR.TYPE(NONEXISTENT.FUNCTION(1))'	n	5.0
+cell	A12	'IFERROR(NONEXISTENT.FUNCTION(1),7)'	'IFERROR(NONEXISTENT.FUNCTION(1),7)'	n	7.0
+cell	A13	'A1&"!"'	'A1&"!"'	str	'a, b!'

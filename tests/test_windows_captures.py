@@ -183,6 +183,7 @@ def test_there_is_a_windows_capture() -> None:
         "union_args.tsv",
         "union_spills.tsv",
         "unions.tsv",
+        "unknown_names.tsv",
         "unqualified.tsv",
         "whole_columns.tsv",
         "workdays.tsv",
@@ -570,6 +571,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
         for job_id, sent in manifests.items():
             assert len(json.loads(sent)["workbooks"]) == sum(r[2] == job_id for r in rows)
         return
+    if path.stem == "unknown_names":  # a probe's: each formula, in the probe's order
+        from capture.unknown_names_probe import FORMULAS
+
+        assert [ast.literal_eval(r[2]) for r in rows] == list(FORMULAS)
+        return
     if path.stem == "relative_names":  # a probe's: each formula, in the probe's order
         from capture.relative_names_probe import FORMULAS
 
@@ -724,6 +730,7 @@ COMPARED_ELSEWHERE = {
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "relative_names": "tests/test_relative_names.py, on both platforms",
     "reference_args": "tests/test_engine.py (refused_in_file), on both platforms",
+    "unknown_names": "tests/test_unknown_names.py, on both platforms",
     "iso_dates": "tests/test_iso_dates.py, on both platforms",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
