@@ -333,6 +333,9 @@ def test_refused_in_file_agrees_with_excel_on_reference_arguments():
     rows = [line.rsplit("\t", 1) for line in text.split("\n") if line and not line.startswith("#")]
     assert len(rows) == 595
     assert [f for f, opened in rows if (refused_in_file(f) is None) != (opened == "opens")] == []
+    windows = (captures / "windows" / "reference_args.tsv").read_text(encoding="utf-8")
+    on_windows = [line.split("\t")[:2] for line in windows.split("\n") if line[:1] not in "#"]
+    assert [tuple(r) for r in on_windows] == [tuple(r) for r in rows]  # the same on both
     opened = []
     for path in sorted(captures.glob("*.tsv")):
         for line in path.read_text(encoding="utf-8").split("\n"):

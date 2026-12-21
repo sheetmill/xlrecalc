@@ -3,6 +3,8 @@
     uv run python -m capture.refusal_probe opens FORMULA [FORMULA ...]
     uv run python -m capture.refusal_probe suite NAME
     uv run python -m capture.refusal_probe reference_args
+    uv run python -m capture.refusal_probe windows-jobs OUT       # reference_args, for Windows
+    uv run python -m capture.refusal_probe windows-read JOBS RESULTS
 
 Non-interactive. Each formula (file form, no ``=``) is written as a dynamic-array formula at B1
 of a workbook holding the data of ``capture/dynamic_suites.py``; Excel opens it and saves a copy
@@ -13,12 +15,21 @@ formula, ``opens`` or ``refused``, and writes nothing else; both files are remov
 
 ``reference_args`` opens each of ``REFERENCE_FORMS`` at each argument of ``REFERENCE_ARGS`` that
 takes a reference (a criteria function's ranges, ``COUNTBLANK``'s, ``SUBTOTAL``'s), and writes
-``tests/captures/reference_args.tsv``: each formula with ``opens`` or ``refused``.
+``tests/captures/reference_args.tsv``: each formula with ``opens`` or ``refused``. Its Windows
+twin: ``windows-jobs`` writes ``JOB_GROUPS`` jobs, each opening a workbook per formula built as
+here and closing it unsaved (a file Excel would repair is refused at open, its workbook's
+status); ``windows-read`` writes ``tests/captures/windows/reference_args.tsv`` from their results,
+under the first job's header, with that job's manifest as ``reference_args.job.json`` and the
+others' in ``reference_args.jobs.json``.
 """
 
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
+import json
 import sys
+import tempfile
 from pathlib import Path
 
 import openpyxl
@@ -92,6 +103,83 @@ def opens(formula: str) -> bool:
     return result.returncode == 0
 
 
+JOB_GROUPS = (5, 4, 4, 4)
+"""How many of ``REFERENCE_ARGS`` each Windows job opens, in order: a job's time in bounds."""
+
+
+def _formulas_of(group: int) -> list[str]:
+    start = sum(JOB_GROUPS[:group])
+    templates = REFERENCE_ARGS[start : start + JOB_GROUPS[group]]
+    return [t.replace("{}", form) for t in templates for form in REFERENCE_FORMS]
+
+
+def windows_jobs(out: Path) -> list[Path]:
+    """A job folder under ``out`` for each group of ``JOB_GROUPS``."""
+    from capture.errors_trusted_probe import _manifest, _write_job
+
+    folders = []
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    for group in range(len(JOB_GROUPS)):
+        job_id = f"xlrecalc-{stamp}-reference-args-{group + 1}"
+        with tempfile.TemporaryDirectory() as tmp:
+            files, workbooks = {}, []
+            for k, formula in enumerate(_formulas_of(group)):
+                path = Path(tmp) / f"ra{group + 1}_{k:03d}.xlsx"
+                build(path, formula)
+                files[path.name] = path
+                steps = [{"op": "open"}, {"op": "close", "save": False}]
+                workbooks.append({"file": path.name, "steps": steps})
+            purpose = f"probe reference_args, part {group + 1}: does each file open"
+            folders.append(_write_job(out / job_id, _manifest(job_id, purpose, workbooks), files))
+    return folders
+
+
+def windows_read(jobs: Path, results: Path) -> Path:
+    """``tests/captures/windows/reference_args.tsv`` and the jobs' manifests."""
+    rows, manifests, header = [], {}, None
+    for group in range(len(JOB_GROUPS)):
+        found = sorted(results.glob(f"*-reference-args-{group + 1}"))
+        if not found:
+            sys.exit(f"no result for part {group + 1}")
+        result = json.loads((found[-1] / "result.json").read_text(encoding="utf-8"))
+        sent = (jobs / found[-1].name / "job.json").read_text(encoding="utf-8")
+        digest = hashlib.sha256(sent.encode("utf-8")).hexdigest()
+        if result.get("status") != "ok" or result["header"]["manifest_sha256"] != digest:
+            sys.exit(f"{found[-1].name}: not ok, or the result is not this manifest's")
+        manifests[result["job_id"]] = sent
+        header = header or result["header"]
+        books = result["workbooks"]
+        formulas = _formulas_of(group)
+        if len(books) != len(formulas):
+            sys.exit(f"{found[-1].name}: {len(books)} workbooks for {len(formulas)} formulas")
+        for formula, book in zip(formulas, books, strict=True):
+            if book["status"] not in ("ok", "refused"):
+                sys.exit(f"{formula}: the workbook ended {book['status']!r}")
+            outcome = "opens" if book["status"] == "ok" else "refused"
+            rows.append("\t".join([formula, outcome, result["job_id"]]))
+    assert header is not None
+    text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
+    out = [
+        "# suite: reference_args",
+        "# generator: capture/refusal_probe.py (REFERENCE_ARGS, REFERENCE_FORMS, JOB_GROUPS)",
+        "# method: each formula alone in a workbook, opened and closed unsaved; a file Excel would",
+        "#   repair is refused at open (its workbook's status); in jobs of JOB_GROUPS' sizes, the",
+        "#   first's header and manifest these, the others' manifests in reference_args.jobs.json",
+        "# header (the job's result, copied whole):",
+        *("#   " + line for line in text.splitlines()),
+        "# columns: formula, opens or refused, job_id",
+    ]
+    windows = CAPTURES / "windows"
+    path = windows / "reference_args.tsv"
+    path.write_text("\n".join([*out, *rows]) + "\n", encoding="utf-8")
+    first = manifests.pop(str(header["job_id"]))
+    (windows / "reference_args.job.json").write_text(first, encoding="utf-8")
+    (windows / "reference_args.jobs.json").write_text(
+        json.dumps(manifests, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return path
+
+
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named."""
     parser, actions = _cli.command("capture.refusal_probe", __doc__)
@@ -100,7 +188,19 @@ def main(argv: list[str] | None = None) -> None:
     one = _cli.action(actions, "suite", "open each case of a suite alone")
     one.add_argument("name", choices=sorted(SUITES), metavar="NAME")
     _cli.action(actions, "reference_args", "write tests/captures/reference_args.tsv")
+    jobs = _cli.action(actions, "windows-jobs", "write reference_args' Windows jobs under OUT")
+    jobs.add_argument("out", type=Path)
+    reading = _cli.action(actions, "windows-read", "write reference_args' Windows capture")
+    reading.add_argument("jobs", type=Path)
+    reading.add_argument("results", type=Path)
     args = parser.parse_args(argv)
+    if args.action == "windows-jobs":
+        for folder in windows_jobs(args.out):
+            print(folder)
+        return
+    if args.action == "windows-read":
+        print(windows_read(args.jobs, args.results))
+        return
     if args.action == "reference_args":
         version = excel_version()
         rows = []

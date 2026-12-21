@@ -1,0 +1,1617 @@
+# suite: reference_args
+# generator: capture/refusal_probe.py (REFERENCE_ARGS, REFERENCE_FORMS, JOB_GROUPS)
+# method: each formula alone in a workbook, opened and closed unsaved; a file Excel would
+#   repair is refused at open (its workbook's status); in jobs of JOB_GROUPS' sizes, the
+#   first's header and manifest these, the others' manifests in reference_args.jobs.json
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "ra1_000.xlsx": {
+#      "bytes": 6736,
+#      "sha256": "9a54df7e46a99045b36c145a0fd22043351482518af84c9a2310cada6a7a6785"
+#     },
+#     "ra1_001.xlsx": {
+#      "bytes": 6737,
+#      "sha256": "88476837fcd8eba33ccfc425c0fa0b076be40f0924a2ae1cd14ee5f763cc8fb6"
+#     },
+#     "ra1_002.xlsx": {
+#      "bytes": 6738,
+#      "sha256": "b403a7c861ccaa6a950f47ed0108c7738a0c34b883b439a632854643730e81cc"
+#     },
+#     "ra1_003.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "7cdabb64ecfd14baccbd78cda175f76c0ad344b161c5b462f1b5bc204539c87a"
+#     },
+#     "ra1_004.xlsx": {
+#      "bytes": 6737,
+#      "sha256": "cebb7bbd35ef757acb07c5b4fc731539c929a33d39b8f67db86dac6a12ec35e4"
+#     },
+#     "ra1_005.xlsx": {
+#      "bytes": 6739,
+#      "sha256": "9e227540350051ecc7c02e25f3d3dd528ff20fe4b6f2c8710282b84b0033e2a5"
+#     },
+#     "ra1_006.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "fc8eeb25bf40e3b78494e5a0632f20cb22b688c3d6d3eca58b1e8c514a495bef"
+#     },
+#     "ra1_007.xlsx": {
+#      "bytes": 6737,
+#      "sha256": "28361937e195717a8f97812ee4dbb0cced371558903eb020162189cc90b7bf7e"
+#     },
+#     "ra1_008.xlsx": {
+#      "bytes": 6739,
+#      "sha256": "5d6b971b466c4a413db9e85d639b7c665b543df8035dc4e9f2c7ad33881f458d"
+#     },
+#     "ra1_009.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "294e684977201d13459afadcb0184a3d4d5ae076059c91edcd6ccffe9620d703"
+#     },
+#     "ra1_010.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "26d2eb4505e9853ece08693b3e7db56becb513d5eed18b41aa5519a8afd23389"
+#     },
+#     "ra1_011.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "76df987bc8c5f98f1026d0f1b4b82d8f4c21f012dfd523bdcc456eb637569320"
+#     },
+#     "ra1_012.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "ca307ce3bd7cf94805527f0599e7ee1f9a6ae62a68432a5d44dbddf6cba8114d"
+#     },
+#     "ra1_013.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "f441d4bdeb99cd92dd992c33a5db2caaffe185433deea5fe40283cdd11eaf82e"
+#     },
+#     "ra1_014.xlsx": {
+#      "bytes": 6738,
+#      "sha256": "48f60a15e082cd14ccf8aaf57968672efef310ba7722033bdf08b8f095714804"
+#     },
+#     "ra1_015.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "663665df1316da758c48db1f134b59ca918c294065e2d1d221eae14e993f023f"
+#     },
+#     "ra1_016.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "e3c69d641ca936b661059c72f920ff4dd6b40f5873bc7675e037015c1bfd2478"
+#     },
+#     "ra1_017.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "de6aa356aee89cfdc68f848c599c250a9a94f55dd2e76c842902bfe612fda20f"
+#     },
+#     "ra1_018.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "e3c90bf6cb44c41545282f04caf940b332ff43b33a35f8d095497e7af9fe71c9"
+#     },
+#     "ra1_019.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "7b50cd400066f66327cd667d247de7c454492cd057d677c97b60af36040463fb"
+#     },
+#     "ra1_020.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "167062caa6a3f6d31b6358cc1d30a30be8ed2e5b45dc5b07d4c36d7c6f26d7ac"
+#     },
+#     "ra1_021.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "e5b54c2bb1ccefbbe05cbedc6c924fc75b347ac738d44cf7f9de877e614a4a8a"
+#     },
+#     "ra1_022.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "18e874c4b81ca2ebcd3b91f47f3ffcfa78edf1e91a2c5ebfe793401ec9807d0b"
+#     },
+#     "ra1_023.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "112ba8ce78aca29eff166386cd42a7163a7c30b60f10d103823726d6c5ed1305"
+#     },
+#     "ra1_024.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "0fea92b73cd6eccd0840d992aca549b42cf35ae6c826a6d180c59d134dbb4731"
+#     },
+#     "ra1_025.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "3a43db1e3a650c329b7dd41370fc3c6db27d9906d7c43e553096828663ca7b4e"
+#     },
+#     "ra1_026.xlsx": {
+#      "bytes": 6755,
+#      "sha256": "b5f6effdcf90cda85d29e3856c2b3ad89d1d66891adef034e797ffb9d63b4329"
+#     },
+#     "ra1_027.xlsx": {
+#      "bytes": 6760,
+#      "sha256": "803b3cf00a9d2d95cd90ff48b4dcac879447a0bd4db71af10aeda2fde8105762"
+#     },
+#     "ra1_028.xlsx": {
+#      "bytes": 6757,
+#      "sha256": "4a6a5a82af7c85365125e2b14725e58c38e459dca9a7ba703abbc0c8fa5eafd7"
+#     },
+#     "ra1_029.xlsx": {
+#      "bytes": 6752,
+#      "sha256": "da159ced5ac5e07e0a9064762d4c2930974747c24c70d8223efc22cffcaefc73"
+#     },
+#     "ra1_030.xlsx": {
+#      "bytes": 6756,
+#      "sha256": "f3c400d056e22319fa389dfeea996dae7302536c720b04faffc136cbcd6bdedb"
+#     },
+#     "ra1_031.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "d434c118c301bfe1f7da0e5731801cc4369cf8e2a57fa8c052b300cd51259a94"
+#     },
+#     "ra1_032.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "897955408221e564a580b77c82af5970280d9f390cace88cd7965b25256baa8b"
+#     },
+#     "ra1_033.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "d392cf83dc3e31bbeaca53c360e1bd6fa798290710dd96213cc56e5f45b50cb0"
+#     },
+#     "ra1_034.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "180509fe60d535aedcd4f45bfafe07938e1644ebebda3d47f6d067b3754bffd0"
+#     },
+#     "ra1_035.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "aa3845a5e13ac996d3219028923b41f21c18c680675acbf0a24f805639d70ed3"
+#     },
+#     "ra1_036.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "63b17fb0999b8906eb951d6690655f2cd271a79104ebcdc2989313e16f188156"
+#     },
+#     "ra1_037.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "819d2b6d788e16da2f0d7ec7670f4688475f7b022b3da7731e682990db18bd72"
+#     },
+#     "ra1_038.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "5169cad4c4e58c03ea5dc74c7ad698de984048d2a692ec00a014c94fe32122fb"
+#     },
+#     "ra1_039.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "c88b8d5b98feacff98bd38a59fcbe450ea025441f2f122f27e86ced8d47e5cea"
+#     },
+#     "ra1_040.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "9c4a5507487fe0d33bc96c1af98cbcf3c76b3ce607144df9b1cb068566f933a2"
+#     },
+#     "ra1_041.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "9da774ca1d9f54ec0336d22d1f4235f9f45ce030394a177fc92ab777d4331c49"
+#     },
+#     "ra1_042.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "756eeb416bb8ba3fba0b95f0ee23538b0d9f98c6ac5315a9771bc6a755efcbfa"
+#     },
+#     "ra1_043.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "4966cdb22da146d09f20f66635e5b6df0ce80948f2c5b844278001eedd6a898b"
+#     },
+#     "ra1_044.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "2ebb50cf226ea9bd98604f8b532a350bea89c95d57d5975af9677e127d51be02"
+#     },
+#     "ra1_045.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "2e3813bd8ca2cf32bc618c03602c22985dd3c7cb0d8e2a28c1b41cbfad00a704"
+#     },
+#     "ra1_046.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "4ba03ee168dc134e2a85dfffcd1279caa382daefefc208eb5ce9fd0e68291137"
+#     },
+#     "ra1_047.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "76bece3932f4ad737d95152fdc568872ee81ae42fadb9ab8f8dd0afeacfd957c"
+#     },
+#     "ra1_048.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "c797ee08dc7d7098b7ca4431c46ee904de67495fd790b170cdad6851426e17a9"
+#     },
+#     "ra1_049.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "5a72c3c53e0b867f75bb1bf4a6f775f0621b1e5c4678b18fa648419c1086e881"
+#     },
+#     "ra1_050.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "d5b6f95a09b0b9866ac20b1e0d7ea4573147d12daf884ef3ddae6aadf969b5fb"
+#     },
+#     "ra1_051.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "9155f2049002fec98960e14c667f103aeb898cbaa78d9deddf1a2439f2f2379d"
+#     },
+#     "ra1_052.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "26f62f85f31e7c30b5642c8edd626c8a378ccda2badae0f7351a622c065702be"
+#     },
+#     "ra1_053.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "c0af9e6fcd7f9c3380bbf258d9b8fbe11a42d52d573510013292895a387e925b"
+#     },
+#     "ra1_054.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "f5bca664a045749c1679aa78ce35f143ac85075708b343c8803f346627a7000b"
+#     },
+#     "ra1_055.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "c3321e6cdcbc1a24042bb6d5aff7038424ecf32c778a19ac51f6b2b793c399a4"
+#     },
+#     "ra1_056.xlsx": {
+#      "bytes": 6752,
+#      "sha256": "284d5f6beb384d946c21fb25269d582c543edfc561294d10b5beb6cde2b0755f"
+#     },
+#     "ra1_057.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "f2a8a498735101a2b97bdf1d63a2dab5dd165d718cab90882d3c5fe7e418e12e"
+#     },
+#     "ra1_058.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "a1aa17616a7728cedcf64168e4a6f22b2354b75e3304e7d11947a994763267bb"
+#     },
+#     "ra1_059.xlsx": {
+#      "bytes": 6755,
+#      "sha256": "88c9c60dbe9bb06f18b128b1013cdd755d02d81c2c2c69ac3d6a204107edda50"
+#     },
+#     "ra1_060.xlsx": {
+#      "bytes": 6759,
+#      "sha256": "dfcca5a51d1f2300d8836e29cd90e415983b642214791294beab555f6d4192dc"
+#     },
+#     "ra1_061.xlsx": {
+#      "bytes": 6761,
+#      "sha256": "d176e4a541845fb2cf81dd3312068c6ec3bc236f43bad1fb9af823f577f12be7"
+#     },
+#     "ra1_062.xlsx": {
+#      "bytes": 6763,
+#      "sha256": "0d91f97f7cdf2103892d1fcc6e4ccdbf3b1329592a964d3359ce28a6b63dddb3"
+#     },
+#     "ra1_063.xlsx": {
+#      "bytes": 6764,
+#      "sha256": "c27f7411f964213779c92e4ec0aa4e5ba55b69d35f73d7b0aedf0e98a9e850b5"
+#     },
+#     "ra1_064.xlsx": {
+#      "bytes": 6757,
+#      "sha256": "6d3d6c5bb81177f8085538c6c8028ead32bdd22923fb26e37956fe9fb89276f0"
+#     },
+#     "ra1_065.xlsx": {
+#      "bytes": 6761,
+#      "sha256": "2763061264779b316cbce32f1ab3733492d3ee1f6ce73524240161133196ba79"
+#     },
+#     "ra1_066.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "4ecf4232213307e8ebf4aae36d5edb18282d8e3ce883075645fd05246fe4e33e"
+#     },
+#     "ra1_067.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "b21ff38a44c9e06db5c9442c1fd299d4211b6f131dda0eb0c72964ecc345afd9"
+#     },
+#     "ra1_068.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "0c87725853e983c6b6c15bba5d1973fdb148989ea174e2aa27ee96e39c7dbb0d"
+#     },
+#     "ra1_069.xlsx": {
+#      "bytes": 6752,
+#      "sha256": "6ec585d32178ce26cf0d2cf7087094ffac90f9ffb8659c936f7ea80069ab158d"
+#     },
+#     "ra1_070.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "9e9c6f81eab2562eb020e1851bdb58b5dcec62ad22979609690aeef5f2f8804c"
+#     },
+#     "ra1_071.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "8aec074bd27249ce7d24a1c672b0d572b0755e2d18f302cccb903441db883a0e"
+#     },
+#     "ra1_072.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "ea1ea8f0f157eab7c8b2c5c719fb4ec9de1c0da8de84a9d293a8b8e1514f29a9"
+#     },
+#     "ra1_073.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "ca9adb6db22d81f035c7aac34b06b62e193f3a11583c4666508de4004d0861c2"
+#     },
+#     "ra1_074.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "291f56a89c986edda02b11dc19596355efa3f0086daa644aa70cab706cbfc37a"
+#     },
+#     "ra1_075.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "e9781ba674999dcdca8afd65e7e0515f3b013c9d01f6fa52dbfccf9066224b57"
+#     },
+#     "ra1_076.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "2c60141ee3f2da80833fca0aa597a74d0b17870f222d184bccb8bf5e0711a6d2"
+#     },
+#     "ra1_077.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "28338d1f15cc9c127ce38a77f6886ddf97cb188a1ac0d6f6abf7614dc847ed18"
+#     },
+#     "ra1_078.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "9c6f2e2e03acf52bd98d9ff5658e9b8ef69d4da7ef1ab5a1d27af1bcf32544d4"
+#     },
+#     "ra1_079.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "9d67d53c08943702dfcd7cd458c9b8e1ba6aa9d75cd2a1ba4e7fcae665a7470e"
+#     },
+#     "ra1_080.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "e3bf3168d7d06adbb980bec0ca174f0b3074a43227b70143af0a99b418f00b9f"
+#     },
+#     "ra1_081.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "132ef51635a5d36eba5032f9754f3a9ef3b3b1e45dea43a98189e0e2d1947080"
+#     },
+#     "ra1_082.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "b4ee95a636838336bb473a56c9bb8128b5be909409cce87190fd40e1fffd918b"
+#     },
+#     "ra1_083.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "13b7c9348f5589838f99cc61664b667f07eaca7262515be859abcc18fb762106"
+#     },
+#     "ra1_084.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "be78a4ed954294f6f22b07e803d75615323360239ee7b21e7c859e7705061ae6"
+#     },
+#     "ra1_085.xlsx": {
+#      "bytes": 6751,
+#      "sha256": "4eff66b2d21b8ec51e0fae106d05a38fc6188ea2f43e53a55431daf2f16c627e"
+#     },
+#     "ra1_086.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "8ac07fda2884b53c672929a708448b776bae10ab0140947de312687464655b66"
+#     },
+#     "ra1_087.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "e0da2f067fba6737095ed5a3bc484effa4364cefde94f557e9d73cbdd8e3e42f"
+#     },
+#     "ra1_088.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "483a7ac34b2d5cc5715a226c8fbc2e5e24a70b6818b535d5aa8761e9c101705a"
+#     },
+#     "ra1_089.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "fb2e655717351391e0cee194982032bb2db83b0c8c294c900cf031ba86d2b0fe"
+#     },
+#     "ra1_090.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "9d051e44b1b391bfb87a637a8d7d6e0fc9c26f6e06b623b1dbd70044e781df58"
+#     },
+#     "ra1_091.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "6903f83247e47d03ff8a2e4fb1f777412ba3d25eef266da55164c0d8de8819a2"
+#     },
+#     "ra1_092.xlsx": {
+#      "bytes": 6755,
+#      "sha256": "c11510c25ee32fc4115e676f8230cefcbd328612c9f28cea1366af9355739d50"
+#     },
+#     "ra1_093.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "1dcf9231d03c56df6f6e489c3feca02afb96626a81de3f66f390ef6d3a109abc"
+#     },
+#     "ra1_094.xlsx": {
+#      "bytes": 6755,
+#      "sha256": "17ff44503845aca63fa4c205245ed92b4af0e567001a6ab04f5567bfc3abbff6"
+#     },
+#     "ra1_095.xlsx": {
+#      "bytes": 6758,
+#      "sha256": "1e26b42cfbae30487ca723059512527da0a1230737216453c8c1dd657fe9e4ad"
+#     },
+#     "ra1_096.xlsx": {
+#      "bytes": 6762,
+#      "sha256": "b94f2ee8b8ebac1999a3c31dd6cdd9eabd689f33ad93db60d2998e7e17eba56c"
+#     },
+#     "ra1_097.xlsx": {
+#      "bytes": 6763,
+#      "sha256": "90c2c49e72bfda52940b69937cc020b6b3778c968c84f3518d0d5cb68aacbf39"
+#     },
+#     "ra1_098.xlsx": {
+#      "bytes": 6763,
+#      "sha256": "552a298de618cb425d032ec4c61d28e06112f4ef9c073b20619b3441ec681109"
+#     },
+#     "ra1_099.xlsx": {
+#      "bytes": 6760,
+#      "sha256": "790c025959f61d1b15656501ba1c5cdb173d337c02812802e95122fd99ada8a1"
+#     },
+#     "ra1_100.xlsx": {
+#      "bytes": 6763,
+#      "sha256": "f5785bc574a9bdae942060a0a75018b880aac4f9e3c66c384af7c8dcb44520dd"
+#     },
+#     "ra1_101.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "9dde8fa0dfb163178f1331dfe0681f21ef264c279446be57bfcca5de804e441b"
+#     },
+#     "ra1_102.xlsx": {
+#      "bytes": 6751,
+#      "sha256": "1ff5cb34fbb3f2980259f8bdec845001179735cf72168921bb28dc2efba55c51"
+#     },
+#     "ra1_103.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "8152254311f00c93dddf74d69c6545eb39e47b6f7e16354758ec9d38a617ed24"
+#     },
+#     "ra1_104.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "d5ae034f00e777e2af1a8000f261828c4969f2953d435830219bc6f2db0eb3c1"
+#     },
+#     "ra1_105.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "73813c8fe180bc910b5384011161c78d0b152fe9ea8620270cec2b42b2ba1e3d"
+#     },
+#     "ra1_106.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "e3fa659e0a18465fab0d1dc913a0255454a0034ed035d23f8d75d091f4209400"
+#     },
+#     "ra1_107.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "dd8d2b9427ea9064a615969495c17413d7513929f2bb47bcf3afa5ef6787bcdd"
+#     },
+#     "ra1_108.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "118fbcfbff96e72977e601236d6d415032ccebf190c5c86c57a10b7f6c910f96"
+#     },
+#     "ra1_109.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "7283fadd9a845e1aa2d6b34269e593bf8a48f85c53d0b06744a52b4d54e6dbfd"
+#     },
+#     "ra1_110.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "fe2910de1dbbf300559c19a7bb16231b4608b634b89501966a75b760ac09dcde"
+#     },
+#     "ra1_111.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "2d7106119156758df30ad0f19e3dc18d10fed4d5637311bc50224c3ab303d16f"
+#     },
+#     "ra1_112.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "624c830394d974a2afd2b53cf372cee6cc11ccda8a7c476be66f6986b0fcbcce"
+#     },
+#     "ra1_113.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "e43d93bc2eb9fe2fce2f059bfb628bb78a8c4cdc3b1b3b4d19929688bd00ffc2"
+#     },
+#     "ra1_114.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "c10ca6176f4bff185980094647f203e54ce9f936706b7c06990247593a941c53"
+#     },
+#     "ra1_115.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "8d3511e756a6bcf68fa00a881ca7bda0e382774aeb5f2e8d5fe5ece1be164c13"
+#     },
+#     "ra1_116.xlsx": {
+#      "bytes": 6751,
+#      "sha256": "582ae20e05c0256bb49943e3f0f4ac5ecc09278ee07710eb1fd3568674bb724a"
+#     },
+#     "ra1_117.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "5ce6783311a5b71db95637cb229ba8bb3669483d781aeef2701eeda7ad1602b2"
+#     },
+#     "ra1_118.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "84ee4c81bfe71f61d9d34df6ef583f049c500a2bc33c88204db5ee0467ca925e"
+#     },
+#     "ra1_119.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "1944e1dd4d17ade32175666bb53e02b6aecc84f459dd91a882d94dead20f2421"
+#     },
+#     "ra1_120.xlsx": {
+#      "bytes": 6751,
+#      "sha256": "d0a1f149d1819759b9cf3bf153a72af091057ede8326b87d34f6ceb2bbc18c14"
+#     },
+#     "ra1_121.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "0a7b071e5645480a1a119be512d016a2eb0103e97b192a6762082ccfd8aa34a0"
+#     },
+#     "ra1_122.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "ff88d17d02225d740f64bd7c797dc729143e1afa1a980744d6591ae05263cbd4"
+#     },
+#     "ra1_123.xlsx": {
+#      "bytes": 6747,
+#      "sha256": "122e9e1c3043dffe25f9e0893347be30c1beb3a7c8dc76d5ee69dbddd8adfffb"
+#     },
+#     "ra1_124.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "42fc5414dd80e45b761b9c30bf84dd4b73f19e68b88629b200ef9d0bd5f7f975"
+#     },
+#     "ra1_125.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "50740acd2ed6caf824d81dad1e767cbd556d29ba818f0d905098bb938bab5e93"
+#     },
+#     "ra1_126.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "885464fe9a741da794bb3a8c9c98f435c045bf40500c3e6c927c473141f28015"
+#     },
+#     "ra1_127.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "b81656bf6e3c90928938c5ff6ee72ec14c37777abebde29b97016e744f57088b"
+#     },
+#     "ra1_128.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "f79d2cbabb7ebc0d1e7dae2cd295d03bbb8ba91aaa46bffde369646d63e4a86e"
+#     },
+#     "ra1_129.xlsx": {
+#      "bytes": 6755,
+#      "sha256": "9ee076ac934259647c21c87e2692c4aa7e4074cfec580b00520806c18d3fd3e1"
+#     },
+#     "ra1_130.xlsx": {
+#      "bytes": 6758,
+#      "sha256": "aae718856b108bec9669057c43bc744c42c98bf02298e949f77b36032f0dbeb7"
+#     },
+#     "ra1_131.xlsx": {
+#      "bytes": 6762,
+#      "sha256": "7ffb52e1f0234d7a5bcab582f712cce38e8db57fc341d003a9f10e22ebb8bcb7"
+#     },
+#     "ra1_132.xlsx": {
+#      "bytes": 6764,
+#      "sha256": "0ff450896ad6edad4b585ca8b0b9f90967ee65139f91207d5b742d6e142ae82d"
+#     },
+#     "ra1_133.xlsx": {
+#      "bytes": 6765,
+#      "sha256": "ee0f1e0fad8e5a7884e6df00c6a659ee34ff8f5cb0bb5916e494cb21c723391d"
+#     },
+#     "ra1_134.xlsx": {
+#      "bytes": 6758,
+#      "sha256": "d19010156ca5f2e51e9276146208ec4bc4a11f250a99cfff7ec38321aa8bd480"
+#     },
+#     "ra1_135.xlsx": {
+#      "bytes": 6761,
+#      "sha256": "9fe9007e41a5efebad02a21f6eed8383138c8957bd7ffa04b0b9933ce8be3a33"
+#     },
+#     "ra1_136.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "62ed28bea005eb0dd205e8d253241b42dc0ffa933a49895cc3b1cb39642ec419"
+#     },
+#     "ra1_137.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "9225279a2c9ce1e41ceb8c2ac7849e67f3a9a3388e15c388302f4f53dea1ef59"
+#     },
+#     "ra1_138.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "df0f20427237430b8583967e933d836422b29d5b3c89a8a5143a511ec03059c3"
+#     },
+#     "ra1_139.xlsx": {
+#      "bytes": 6753,
+#      "sha256": "5d3a5cb8ba020ae29d243301a31cf4cb03f89213ad592380c933d279d9fbcd33"
+#     },
+#     "ra1_140.xlsx": {
+#      "bytes": 6738,
+#      "sha256": "a1535a357ae061e5a8f3a5e2f81de9b9eed1c6e0fe48aa0241724ac1ba85f915"
+#     },
+#     "ra1_141.xlsx": {
+#      "bytes": 6739,
+#      "sha256": "0c38d064aeb1489ac21df53d58d15d962beb201fad676472aaf794554b1ae4a7"
+#     },
+#     "ra1_142.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "8b31aee3f50377e88afa279a379b1dbc799459b61038134c3c02a49baecdbdb9"
+#     },
+#     "ra1_143.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "debc77e93c94205fb4b75781f4d5fd47c4bf4af5e7a01ad14d9edceb412b92a3"
+#     },
+#     "ra1_144.xlsx": {
+#      "bytes": 6739,
+#      "sha256": "432171402a132c37ac68edc294f270287d491c53dd6bd4d199d310a1f4762614"
+#     },
+#     "ra1_145.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "6d16b2cd3733514c42bde6e052d69b71fd2ba8ed81a4c98b12f2392cc1105a66"
+#     },
+#     "ra1_146.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "96a5c2850deae46e67c58e430f0b8ba69758a027f834861a5eac6b2feae74808"
+#     },
+#     "ra1_147.xlsx": {
+#      "bytes": 6739,
+#      "sha256": "08161e704ed4412790d976644e361c62d15d193bc7973957861f0a8a4f792486"
+#     },
+#     "ra1_148.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "486fea365c486dce59d4760d3c76cec771eed84950d81a104bb9153f945e397a"
+#     },
+#     "ra1_149.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "3bbed3a2553adadff9bcb0d0eb1f0e1d5e035f2d91f535b730cc42aae0a63783"
+#     },
+#     "ra1_150.xlsx": {
+#      "bytes": 6741,
+#      "sha256": "3d70888d8b067cfaa568cb4ece529d4390ccdd5e2e04778543cd04c173681f8b"
+#     },
+#     "ra1_151.xlsx": {
+#      "bytes": 6751,
+#      "sha256": "bcca589f5547560e31e5f13596f9ed7376388d5c6da8dde6dff69a2bab10b7c0"
+#     },
+#     "ra1_152.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "45a6c79324a6de55999c1726b203bfbacb709b8e6dfb025cb096f9b4f32b4466"
+#     },
+#     "ra1_153.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "cb37e0ac6af560f9bdb0676483e04a7a42a6e9be893d622fd447fa48eabfee8a"
+#     },
+#     "ra1_154.xlsx": {
+#      "bytes": 6740,
+#      "sha256": "258d9258480caa836120e19ec7b58e8e8862e16505d3733b0737570535fc4962"
+#     },
+#     "ra1_155.xlsx": {
+#      "bytes": 6746,
+#      "sha256": "28dd14c9ed53a76ebdbb49f68d2b2f7396d5e8d0cc34907e816937b6c325c214"
+#     },
+#     "ra1_156.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "7c6c46b9099ac33bd77f7aa8c1b77c21f10482f0a3e8c220a97aaad3f0e35c5e"
+#     },
+#     "ra1_157.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "26221b154726f0aa8e8952f31281b5fdb0a564648d0f1f1e2c0b4bc9bb271c36"
+#     },
+#     "ra1_158.xlsx": {
+#      "bytes": 6744,
+#      "sha256": "c89e1a99b2bf420c40b74092a5efeeb73eb047e2525020a96e6714d7224cfd68"
+#     },
+#     "ra1_159.xlsx": {
+#      "bytes": 6742,
+#      "sha256": "7c020a4c39fd744d75aa99c2624332f148b762ea4f31c96e7d19dc65693cfbfb"
+#     },
+#     "ra1_160.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "56de0c28bb974eb1cfff19259e9b6db4a8695ca22a89361899fce09002cddc08"
+#     },
+#     "ra1_161.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "1b8d67e3b407847012b48237b76d567728430c52b8fbb9c6478e8025f2b4c99e"
+#     },
+#     "ra1_162.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "ea282903f3f3734b3e5cf47d75b6498afa81974550af68774bb5d00349724856"
+#     },
+#     "ra1_163.xlsx": {
+#      "bytes": 6749,
+#      "sha256": "899d04bdd052087e854b72c5a6575f431ad25d5f6e06de014283daffe5c7f795"
+#     },
+#     "ra1_164.xlsx": {
+#      "bytes": 6750,
+#      "sha256": "fa2804094cdc6b7114cedc39c725b552446361328960141cb03acc6979003873"
+#     },
+#     "ra1_165.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "a88d79cfb078f70361638c92ef79f0e450f054e0559ebdda2666bdc9f8884c85"
+#     },
+#     "ra1_166.xlsx": {
+#      "bytes": 6757,
+#      "sha256": "a3dc9f33a778517d65d0cd59dddf3ab49dcda23b5c5e94f10082c1457e38c79e"
+#     },
+#     "ra1_167.xlsx": {
+#      "bytes": 6762,
+#      "sha256": "ce87b908f8c684f872e61dfad8c9008e06547f198db0a7aac16aa8ebcfc33fa3"
+#     },
+#     "ra1_168.xlsx": {
+#      "bytes": 6759,
+#      "sha256": "8514d910a80a7b1646fd5ca82fac7ef5ddc6c0747d55b9cc46f2de14aeae7321"
+#     },
+#     "ra1_169.xlsx": {
+#      "bytes": 6754,
+#      "sha256": "78b0ffc7db051ed13bcb5c08897887d6512d00f6723059c979f4e021bdbadb50"
+#     },
+#     "ra1_170.xlsx": {
+#      "bytes": 6757,
+#      "sha256": "a87f757a14db564992f1883f9048364f89e6f68fba3adf165d250f7453965c59"
+#     },
+#     "ra1_171.xlsx": {
+#      "bytes": 6743,
+#      "sha256": "dbe06e82db78661436ef7bbc3dc7d34aafd452f526397bb04d335d6c16156023"
+#     },
+#     "ra1_172.xlsx": {
+#      "bytes": 6745,
+#      "sha256": "4945622994ed9a6e2fd74b3449ab70845a5a8f73ab2d921aad5fa986dc09029f"
+#     },
+#     "ra1_173.xlsx": {
+#      "bytes": 6748,
+#      "sha256": "8b8008dffc97bb90033e516fedccbbf833e9017a2750025424fc68ed3ae23470"
+#     },
+#     "ra1_174.xlsx": {
+#      "bytes": 6752,
+#      "sha256": "26c6cfd1789447d219b9f9b438fe5491745fd46a7543a7ef3905c887384adc4b"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261220-183350-reference-args-1",
+#    "manifest_sha256": "7cfa9633b46edcf450e8493d375667b27b4fbc865e326ed5790a06c795bba4f6",
+#    "runner_version": "0.1.119"
+#   }
+# columns: formula, opens or refused, job_id
+SUMIF(1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF("a",1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF({1},1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(1/0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(NA(),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF((AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF((AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,"a")	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,TRUE)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,{1})	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,#N/A)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,#DIV/0!)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,#NULL!)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,1/0)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,NA())	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1+0)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,(AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,INDEX(AA1:AA3,1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,IF(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,#REF!)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,-AA1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1&"")	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1%)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,SUM(AA1))	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,ABS(AA1))	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,N(AA1))	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,T(AA1))	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,CHOOSE(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,OFFSET(AA1,0,0))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,INDIRECT("AA1"))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,IFERROR(AA1,AA1))	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.IFS(TRUE,AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.SWITCH(1,1,AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.LET(_xlpm.x,AA1,_xlpm.x))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.SINGLE(AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,_xlfn.ANCHORARRAY(AA1))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1:AA2)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,(AA1,AA2))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1:AA3 AA2:AA3)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIF(AA1:AA3,1,AA1:INDEX(AA1:AA3,2))	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS("a",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(TRUE,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS({1},AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(#N/A,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(#DIV/0!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(#NULL!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(1/0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(NA(),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1+0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS((AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(INDEX(AA1:AA3,1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(IF(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(#REF!,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(-AA1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1&"",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1%,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(SUM(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(ABS(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(N(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(T(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(CHOOSE(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(OFFSET(AA1,0,0),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(INDIRECT("AA1"),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(IFERROR(AA1,AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.IFS(TRUE,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.SWITCH(1,1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.SINGLE(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(_xlfn.ANCHORARRAY(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA2,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS((AA1,AA2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3 AA2:AA3,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:INDEX(AA1:AA3,2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,"a",1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,{1},1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,1/0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,NA(),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,(AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+SUMIFS(AA1:AA3,AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF("a",1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF({1},1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(1/0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(NA(),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF((AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF((AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-1
+COUNTIF(AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-1
+_xlfn.COUNTIFS(1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS("a",1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS({1},1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(1/0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(NA(),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS((AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS((AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,"a",1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,{1},1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,1/0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,NA(),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,(AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-2
+_xlfn.COUNTIFS(AA1:AA3,1,AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF("a",1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF({1},1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(1/0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(NA(),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF((AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF((AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,"a")	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,TRUE)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,{1})	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,#N/A)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,#DIV/0!)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,#NULL!)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,1/0)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,NA())	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1+0)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,(AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,INDEX(AA1:AA3,1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,IF(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,#REF!)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,-AA1)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1&"")	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1%)	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,SUM(AA1))	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,ABS(AA1))	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,N(AA1))	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,T(AA1))	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,CHOOSE(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,OFFSET(AA1,0,0))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,INDIRECT("AA1"))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,IFERROR(AA1,AA1))	refused	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.IFS(TRUE,AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.SWITCH(1,1,AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.LET(_xlpm.x,AA1,_xlpm.x))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.SINGLE(AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,_xlfn.ANCHORARRAY(AA1))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1:AA2)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,(AA1,AA2))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1:AA3 AA2:AA3)	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIF(AA1:AA3,1,AA1:INDEX(AA1:AA3,2))	opens	xlrecalc-20261220-183350-reference-args-2
+AVERAGEIFS(1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS("a",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(TRUE,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS({1},AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(#N/A,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(#DIV/0!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(#NULL!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(1/0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(NA(),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1+0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS((AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(INDEX(AA1:AA3,1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(IF(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(#REF!,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(-AA1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1&"",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1%,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(SUM(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(ABS(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(N(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(T(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(CHOOSE(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(OFFSET(AA1,0,0),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(INDIRECT("AA1"),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(IFERROR(AA1,AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.IFS(TRUE,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.SWITCH(1,1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.SINGLE(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(_xlfn.ANCHORARRAY(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA2,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS((AA1,AA2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3 AA2:AA3,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:INDEX(AA1:AA3,2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,"a",1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,{1},1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,1/0,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,NA(),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,(AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+AVERAGEIFS(AA1:AA3,AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS("a",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(TRUE,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS({1},AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(#N/A,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(#DIV/0!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(#NULL!,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(1/0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(NA(),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1+0,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS((AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(INDEX(AA1:AA3,1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(IF(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(#REF!,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(-AA1,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1&"",AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1%,AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(SUM(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(ABS(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(N(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(T(AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(CHOOSE(1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(OFFSET(AA1,0,0),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(INDIRECT("AA1"),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(IFERROR(AA1,AA1),AA1:AA3,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.IFS(TRUE,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.SWITCH(1,1,AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.LET(_xlpm.x,AA1,_xlpm.x),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.SINGLE(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(_xlfn.ANCHORARRAY(AA1),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA2,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS((AA1,AA2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3 AA2:AA3,AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:INDEX(AA1:AA3,2),AA1:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,"a",1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,{1},1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,1/0,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,NA(),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,(AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MAXIFS(AA1:AA3,AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-3
+_xlfn.MINIFS(AA1:AA3,1,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,"a",1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,TRUE,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,{1},1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,#N/A,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,#DIV/0!,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,#NULL!,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,1/0,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,NA(),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1+0,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,INDEX(AA1:AA3,1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,IF(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,#REF!,1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,-AA1,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1&"",1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1%,1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,SUM(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,ABS(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,N(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,T(AA1),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,CHOOSE(1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,OFFSET(AA1,0,0),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,INDIRECT("AA1"),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,IFERROR(AA1,AA1),1)	refused	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.IFS(TRUE,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.SWITCH(1,1,AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.LET(_xlpm.x,AA1,_xlpm.x),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.SINGLE(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,_xlfn.ANCHORARRAY(AA1),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1:AA2,1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,(AA1,AA2),1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1:AA3 AA2:AA3,1)	opens	xlrecalc-20261220-183350-reference-args-4
+_xlfn.MINIFS(AA1:AA3,AA1:INDEX(AA1:AA3,2),1)	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(1)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK("a")	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(TRUE)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK({1})	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(#N/A)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(#DIV/0!)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(#NULL!)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(1/0)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(NA())	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1+0)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK((AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(INDEX(AA1:AA3,1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(IF(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(#REF!)	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(-AA1)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1&"")	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1%)	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(SUM(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(ABS(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(N(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(T(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(CHOOSE(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(OFFSET(AA1,0,0))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(INDIRECT("AA1"))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(IFERROR(AA1,AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.IFS(TRUE,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.SWITCH(1,1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.LET(_xlpm.x,AA1,_xlpm.x))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.SINGLE(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(_xlfn.ANCHORARRAY(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1:AA2)	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK((AA1,AA2))	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1:AA3 AA2:AA3)	opens	xlrecalc-20261220-183350-reference-args-4
+COUNTBLANK(AA1:INDEX(AA1:AA3,2))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,1)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,"a")	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,TRUE)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,{1})	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,#N/A)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,#DIV/0!)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,#NULL!)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,1/0)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,NA())	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1+0)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,INDEX(AA1:AA3,1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,IF(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,#REF!)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,-AA1)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1&"")	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1%)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,SUM(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,ABS(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,N(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,T(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,CHOOSE(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,OFFSET(AA1,0,0))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,INDIRECT("AA1"))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,IFERROR(AA1,AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.IFS(TRUE,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.SWITCH(1,1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.LET(_xlpm.x,AA1,_xlpm.x))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.SINGLE(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,_xlfn.ANCHORARRAY(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1:AA2)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,(AA1,AA2))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1:AA3 AA2:AA3)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1:INDEX(AA1:AA3,2))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,1)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,"a")	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,TRUE)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,{1})	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,#N/A)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,#DIV/0!)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,#NULL!)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,1/0)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,NA())	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1+0)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,INDEX(AA1:AA3,1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,IF(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,#REF!)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,-AA1)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1&"")	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1%)	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,SUM(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,ABS(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,N(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,T(AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,CHOOSE(1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,OFFSET(AA1,0,0))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,INDIRECT("AA1"))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,IFERROR(AA1,AA1))	refused	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.IFS(TRUE,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.SWITCH(1,1,AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.XLOOKUP(1,AA1:AA3,AA1:AA3))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.LET(_xlpm.x,AA1,_xlpm.x))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.SINGLE(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,_xlfn.ANCHORARRAY(AA1))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1:AA2)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,(AA1,AA2))	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1:AA3 AA2:AA3)	opens	xlrecalc-20261220-183350-reference-args-4
+SUBTOTAL(9,AA1,AA1:INDEX(AA1:AA3,2))	opens	xlrecalc-20261220-183350-reference-args-4

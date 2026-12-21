@@ -139,6 +139,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_whole_day.tsv",
         "precision.tsv",
         "rate_method.tsv",
+        "reference_args.tsv",
         "regex_family.tsv",
         "regex_limit.tsv",
         "relative_names.tsv",
@@ -231,6 +232,9 @@ TWO_PHASE = {
     "typed_completion": "it has a job for each input, written by "
     "capture/typed_completion_probe.py's own job() with the time in each job's id; the rows are "
     "checked against the probe's steps and every job's manifest as sent",
+    "reference_args": "its four jobs are written by capture/refusal_probe.py's own windows-jobs, "
+    "from files openpyxl builds with the time of building; the rows are checked against the "
+    "probe's formulas, and every job's manifest is beside it",
     "argument_counts": "its job is written by capture/formula_bar_probe.py's own job() (counts), "
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
@@ -554,6 +558,18 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
             k = int(key[1:])
             assert json.loads(sent)["workbooks"][0]["steps"] == steps(None if k == 0 else k)
         return
+    if path.stem == "reference_args":  # a probe's: each formula, in its job, every job beside
+        from capture.refusal_probe import JOB_GROUPS, _formulas_of
+
+        manifests = json.loads(path.with_name("reference_args.jobs.json").read_text("utf-8"))
+        manifests[_header(path)["job_id"]] = path.with_suffix(".job.json").read_text("utf-8")
+        assert len(manifests) == len(JOB_GROUPS)
+        expected = [f for group in range(len(JOB_GROUPS)) for f in _formulas_of(group)]
+        assert [r[0] for r in rows] == expected
+        assert {r[1] for r in rows} <= {"opens", "refused"}
+        for job_id, sent in manifests.items():
+            assert len(json.loads(sent)["workbooks"]) == sum(r[2] == job_id for r in rows)
+        return
     if path.stem == "relative_names":  # a probe's: each formula, in the probe's order
         from capture.relative_names_probe import FORMULAS
 
@@ -707,6 +723,7 @@ COMPARED_ELSEWHERE = {
     "pivot table through AppleScript)",
     "euroconvert_typed": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "relative_names": "tests/test_relative_names.py, on both platforms",
+    "reference_args": "tests/test_engine.py (refused_in_file), on both platforms",
     "iso_dates": "tests/test_iso_dates.py, on both platforms",
     "euroconvert_family": "tests/test_euroconvert.py: Excel for Mac has no Euro Currency Tools",
     "precision": "tests/test_precision.py: a record of what Excel stores, on both platforms",
