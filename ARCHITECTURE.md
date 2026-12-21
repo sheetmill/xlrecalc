@@ -2174,8 +2174,9 @@ once. Tests: `tests/test_cf_rules.py` replays every case through the class,
 
 **The rule types, a scale's stops, and Excel's order and equality** (`ConditionalFormula.from_rule`,
 `ConditionalFormula.cfvo`, `_ordering.py`; captures `cf_rule_types`, `cf_cfvo`, `cf_duplicates`,
-`capture/cf_display_probe.py`, on the Mac and on Windows, which agree but for Windows' own text
-folding: one sheet, a case a row, each cell's displayed fill read against a control row). The text
+`cf_duplicate_ranges`, `capture/cf_display_probe.py`, on the Mac and on Windows, which agree but
+for Windows' own text folding: one sheet, a case a row, each cell's displayed fill read against a
+control row). The text
 types (`containsText`, `notContainsText`, `beginsWith`, `endsWith`) and the blank and error types
 follow the formula the file stores, not their `text` attribute: a stored `TRUE` marks every cell.
 An error result shows no format, except under `notContainsBlanks`, where it shows it (the formula

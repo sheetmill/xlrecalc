@@ -12,6 +12,10 @@ Suites (:data:`SUITES`):
   or an accent, numbers equal to 15 digits or not, logicals and their text, ``""`` and a blank,
   errors of one text and two pairs (rich values, as ``capture/error_pairs_probe.py`` makes them),
   long texts.
+- ``cf_duplicate_ranges``: the same two rules over whole ranges (:data:`RANGES`), each cell's mark
+  against its own count over the rule's range (:func:`predicted`): numbers either side of a
+  15-digit rounding midpoint, patterns beside what they match, number and error texts, empty text
+  beside blanks, one rule over two areas.
 - ``cf_rule_types``: the text, blank, error and date rule types (``containsText``,
   ``notContainsText``, ``beginsWith``, ``endsWith``, ``containsBlanks``, ``notContainsBlanks``,
   ``containsErrors``, ``notContainsErrors``, ``timePeriod``) over cells of each kind, each once
@@ -207,7 +211,7 @@ def _duplicate_ranges() -> list[Case]:
 
 
 def predicted(case: Case, values: list[Any], row: int, platform: str) -> list[bool]:
-    """The cells a ``duplicateValues`` or ``uniqueValues`` case marks, by the count rule.
+    """The cells a ``duplicateValues`` or ``uniqueValues`` case marks, by each cell's own count.
 
     ``values`` are the case's values as Excel holds them once open (a formula's result). A cell of
     the rule's range is a duplicate when ``xlrecalc.equal(..., rule="duplicates")`` counts more
@@ -392,6 +396,7 @@ def _cfvo() -> list[Case]:
 
 SUITES: dict[str, Callable[[], list[Case]]] = {
     "cf_duplicates": _duplicates,
+    "cf_duplicate_ranges": _duplicate_ranges,
     "cf_rule_types": _rule_types,
     "cf_cfvo": _cfvo,
 }

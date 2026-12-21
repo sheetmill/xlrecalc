@@ -1,0 +1,451 @@
+# suite: cf_duplicate_ranges
+# method: the job beside this file (cf_duplicate_ranges.job.json) opens the workbook the
+#   generator writes and reads the format Excel displays (read_format, display) and
+#   each cell's text (read, text)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "cf_duplicate_ranges.xlsx": {
+#      "bytes": 6032,
+#      "sha256": "8d611e6388b834566a1647b904ebe5d3052d465536937533f4fb07c9d748f5b3"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261220-220611-cf-duplicate-ranges",
+#    "manifest_sha256": "adfc92f4998bd6cd08269b35a8e1315a5e7f22c7624b28d9f145f5eaf3925d9d",
+#    "runner_version": "0.1.119"
+#   }
+# generator: capture/cf_display_probe.py (cases in SUITES; a rule's format is a red
+#   fill and bold; read from the format Excel displays, against the control row 1)
+# columns: case, group, rule, cell, value (repr), text shown, fill (r,g,b), bold, marked
+15 digits, across a midpoint	duplicateValues	type=duplicateValues	B2	2.0000000000000044	2	255,0,0	true	1
+15 digits, across a midpoint	duplicateValues	type=duplicateValues	C2	2.000000000000005	2	255,0,0	true	1
+15 digits, across a midpoint	duplicateValues	type=duplicateValues	D2	2.0000000000000053	2	255,0,0	true	1
+15 digits, across a midpoint	duplicateValues	type=duplicateValues	E2	2.000000000000006	2	255,0,0	true	1
+15 digits, one alone	duplicateValues	type=duplicateValues	B3	2.000000000000004	2	255,255,255	false	0
+15 digits, one alone	duplicateValues	type=duplicateValues	C3	2.0000000000000053	2	255,0,0	true	1
+15 digits, one alone	duplicateValues	type=duplicateValues	D3	2.000000000000014	2	255,0,0	true	1
+15 digits, neighbors apart	duplicateValues	type=duplicateValues	B4	2.0000000000000044	2	255,255,255	false	0
+15 digits, neighbors apart	duplicateValues	type=duplicateValues	C4	2.0000000000000053	2	255,255,255	false	0
+15 digits, neighbors apart	duplicateValues	type=duplicateValues	D4	3.0	3	255,255,255	false	0
+0.3 four ways	duplicateValues	type=duplicateValues	B5	0.29999999999999993	0.3	255,0,0	true	1
+0.3 four ways	duplicateValues	type=duplicateValues	C5	0.3	0.3	255,0,0	true	1
+0.3 four ways	duplicateValues	type=duplicateValues	D5	0.30000000000000004	0.3	255,0,0	true	1
+0.3 four ways	duplicateValues	type=duplicateValues	E5	'=0.1+0.2'	0.3	255,0,0	true	1
+a* beside ab and a~*	duplicateValues	type=duplicateValues	B6	'a*'	a*	255,0,0	true	1
+a* beside ab and a~*	duplicateValues	type=duplicateValues	C6	'ab'	ab	255,255,255	false	0
+a* beside ab and a~*	duplicateValues	type=duplicateValues	D6	'a~*'	a~*	255,255,255	false	0
+a* beside ab and a~*	duplicateValues	type=duplicateValues	E6	'ac'	ac	255,255,255	false	0
+a? and a* beside ab	duplicateValues	type=duplicateValues	B7	'ab'	ab	255,255,255	false	0
+a? and a* beside ab	duplicateValues	type=duplicateValues	C7	'a?'	a?	255,0,0	true	1
+a? and a* beside ab	duplicateValues	type=duplicateValues	D7	'a*'	a*	255,0,0	true	1
+a? and a* beside ab	duplicateValues	type=duplicateValues	E7	'b'	b	255,255,255	false	0
+a~*, a* and a~~*	duplicateValues	type=duplicateValues	B8	'a~*'	a~*	255,255,255	false	0
+a~*, a* and a~~*	duplicateValues	type=duplicateValues	C8	'a*'	a*	255,0,0	true	1
+a~*, a* and a~~*	duplicateValues	type=duplicateValues	D8	'a~~*'	a~~*	255,0,0	true	1
+* beside text, empty text and a blank	duplicateValues	type=duplicateValues	B9	'*'	*	255,0,0	true	1
+* beside text, empty text and a blank	duplicateValues	type=duplicateValues	C9	'x'	x	255,255,255	false	0
+* beside text, empty text and a blank	duplicateValues	type=duplicateValues	D9	'=""'		255,0,0	true	1
+* beside text, empty text and a blank	duplicateValues	type=duplicateValues	E9	None		255,255,255	false	0
+* beside text, empty text and a blank	duplicateValues	type=duplicateValues	F9	1.0	1	255,255,255	false	0
+1 five ways	duplicateValues	type=duplicateValues	B10	'1'	1	255,0,0	true	1
+1 five ways	duplicateValues	type=duplicateValues	C10	1.0	1	255,0,0	true	1
+1 five ways	duplicateValues	type=duplicateValues	D10	' 1'	 1	255,0,0	true	1
+1 five ways	duplicateValues	type=duplicateValues	E10	'1.0'	1.0	255,0,0	true	1
+1 five ways	duplicateValues	type=duplicateValues	F10	'01'	01	255,0,0	true	1
+1 five ways	duplicateValues	type=duplicateValues	G10	2.0	2	255,255,255	false	0
+error texts beside errors	duplicateValues	type=duplicateValues	B11	'#N/A'	#N/A	255,0,0	true	1
+error texts beside errors	duplicateValues	type=duplicateValues	C11	'=NA()'	#N/A	255,0,0	true	1
+error texts beside errors	duplicateValues	type=duplicateValues	D11	'#n/a'	#n/a	255,255,255	false	0
+error texts beside errors	duplicateValues	type=duplicateValues	E11	'=1/0'	#DIV/0!	255,0,0	true	1
+error texts beside errors	duplicateValues	type=duplicateValues	F11	'#DIV/0!'	#DIV/0!	255,0,0	true	1
+empty text beside blanks	duplicateValues	type=duplicateValues	B12	'=""'		255,0,0	true	1
+empty text beside blanks	duplicateValues	type=duplicateValues	C12	None		255,255,255	false	0
+empty text beside blanks	duplicateValues	type=duplicateValues	D12	None		255,255,255	false	0
+empty text beside blanks	duplicateValues	type=duplicateValues	E12	5.0	5	255,255,255	false	0
+blanks beside numbers	duplicateValues	type=duplicateValues	B13	None		255,255,255	false	0
+blanks beside numbers	duplicateValues	type=duplicateValues	C13	None		255,255,255	false	0
+blanks beside numbers	duplicateValues	type=duplicateValues	D13	5.0	5	255,255,255	false	0
+blanks beside numbers	duplicateValues	type=duplicateValues	E13	6.0	6	255,255,255	false	0
+two empty texts and a blank	duplicateValues	type=duplicateValues	B14	'=""'		255,0,0	true	1
+two empty texts and a blank	duplicateValues	type=duplicateValues	C14	'=""'		255,0,0	true	1
+two empty texts and a blank	duplicateValues	type=duplicateValues	D14	None		255,255,255	false	0
+ss, sharp s and case	duplicateValues	type=duplicateValues	B15	'ss'	ss	255,0,0	true	1
+ss, sharp s and case	duplicateValues	type=duplicateValues	C15	'ß'	ß	255,0,0	true	1
+ss, sharp s and case	duplicateValues	type=duplicateValues	D15	'SS'	SS	255,0,0	true	1
+ss, sharp s and case	duplicateValues	type=duplicateValues	E15	's'	s	255,255,255	false	0
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	B16	'x'	x	255,0,0	true	1
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	C16	'y'	y	255,255,255	false	0
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	D16	'x'	x	255,255,255	false	0
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	E16	'y'	y	255,255,255	false	0
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	F16	'x'	x	255,0,0	true	1
+areas B:C and F:G	duplicateValues	type=duplicateValues; ranges B{r}:C{r} F{r}:G{r}	G16	'z'	z	255,255,255	false	0
+15 digits, across a midpoint	uniqueValues	type=uniqueValues	B17	2.0000000000000044	2	255,255,255	false	0
+15 digits, across a midpoint	uniqueValues	type=uniqueValues	C17	2.000000000000005	2	255,255,255	false	0
+15 digits, across a midpoint	uniqueValues	type=uniqueValues	D17	2.0000000000000053	2	255,255,255	false	0
+15 digits, across a midpoint	uniqueValues	type=uniqueValues	E17	2.000000000000006	2	255,255,255	false	0
+15 digits, one alone	uniqueValues	type=uniqueValues	B18	2.000000000000004	2	255,0,0	true	1
+15 digits, one alone	uniqueValues	type=uniqueValues	C18	2.0000000000000053	2	255,255,255	false	0
+15 digits, one alone	uniqueValues	type=uniqueValues	D18	2.000000000000014	2	255,255,255	false	0
+15 digits, neighbors apart	uniqueValues	type=uniqueValues	B19	2.0000000000000044	2	255,0,0	true	1
+15 digits, neighbors apart	uniqueValues	type=uniqueValues	C19	2.0000000000000053	2	255,0,0	true	1
+15 digits, neighbors apart	uniqueValues	type=uniqueValues	D19	3.0	3	255,0,0	true	1
+0.3 four ways	uniqueValues	type=uniqueValues	B20	0.29999999999999993	0.3	255,255,255	false	0
+0.3 four ways	uniqueValues	type=uniqueValues	C20	0.3	0.3	255,255,255	false	0
+0.3 four ways	uniqueValues	type=uniqueValues	D20	0.30000000000000004	0.3	255,255,255	false	0
+0.3 four ways	uniqueValues	type=uniqueValues	E20	'=0.1+0.2'	0.3	255,255,255	false	0
+a* beside ab and a~*	uniqueValues	type=uniqueValues	B21	'a*'	a*	255,255,255	false	0
+a* beside ab and a~*	uniqueValues	type=uniqueValues	C21	'ab'	ab	255,0,0	true	1
+a* beside ab and a~*	uniqueValues	type=uniqueValues	D21	'a~*'	a~*	255,0,0	true	1
+a* beside ab and a~*	uniqueValues	type=uniqueValues	E21	'ac'	ac	255,0,0	true	1
+a? and a* beside ab	uniqueValues	type=uniqueValues	B22	'ab'	ab	255,0,0	true	1
+a? and a* beside ab	uniqueValues	type=uniqueValues	C22	'a?'	a?	255,255,255	false	0
+a? and a* beside ab	uniqueValues	type=uniqueValues	D22	'a*'	a*	255,255,255	false	0
+a? and a* beside ab	uniqueValues	type=uniqueValues	E22	'b'	b	255,0,0	true	1
+a~*, a* and a~~*	uniqueValues	type=uniqueValues	B23	'a~*'	a~*	255,0,0	true	1
+a~*, a* and a~~*	uniqueValues	type=uniqueValues	C23	'a*'	a*	255,255,255	false	0
+a~*, a* and a~~*	uniqueValues	type=uniqueValues	D23	'a~~*'	a~~*	255,255,255	false	0
+* beside text, empty text and a blank	uniqueValues	type=uniqueValues	B24	'*'	*	255,255,255	false	0
+* beside text, empty text and a blank	uniqueValues	type=uniqueValues	C24	'x'	x	255,0,0	true	1
+* beside text, empty text and a blank	uniqueValues	type=uniqueValues	D24	'=""'		255,255,255	false	0
+* beside text, empty text and a blank	uniqueValues	type=uniqueValues	E24	None		255,255,255	false	0
+* beside text, empty text and a blank	uniqueValues	type=uniqueValues	F24	1.0	1	255,0,0	true	1
+1 five ways	uniqueValues	type=uniqueValues	B25	'1'	1	255,255,255	false	0
+1 five ways	uniqueValues	type=uniqueValues	C25	1.0	1	255,255,255	false	0
+1 five ways	uniqueValues	type=uniqueValues	D25	' 1'	 1	255,255,255	false	0
+1 five ways	uniqueValues	type=uniqueValues	E25	'1.0'	1.0	255,255,255	false	0
+1 five ways	uniqueValues	type=uniqueValues	F25	'01'	01	255,255,255	false	0
+1 five ways	uniqueValues	type=uniqueValues	G25	2.0	2	255,0,0	true	1
+error texts beside errors	uniqueValues	type=uniqueValues	B26	'#N/A'	#N/A	255,255,255	false	0
+error texts beside errors	uniqueValues	type=uniqueValues	C26	'=NA()'	#N/A	255,255,255	false	0
+error texts beside errors	uniqueValues	type=uniqueValues	D26	'#n/a'	#n/a	255,0,0	true	1
+error texts beside errors	uniqueValues	type=uniqueValues	E26	'=1/0'	#DIV/0!	255,255,255	false	0
+error texts beside errors	uniqueValues	type=uniqueValues	F26	'#DIV/0!'	#DIV/0!	255,255,255	false	0
+empty text beside blanks	uniqueValues	type=uniqueValues	B27	'=""'		255,255,255	false	0
+empty text beside blanks	uniqueValues	type=uniqueValues	C27	None		255,255,255	false	0
+empty text beside blanks	uniqueValues	type=uniqueValues	D27	None		255,255,255	false	0
+empty text beside blanks	uniqueValues	type=uniqueValues	E27	5.0	5	255,0,0	true	1
+blanks beside numbers	uniqueValues	type=uniqueValues	B28	None		255,255,255	false	0
+blanks beside numbers	uniqueValues	type=uniqueValues	C28	None		255,255,255	false	0
+blanks beside numbers	uniqueValues	type=uniqueValues	D28	5.0	5	255,0,0	true	1
+blanks beside numbers	uniqueValues	type=uniqueValues	E28	6.0	6	255,0,0	true	1
+two empty texts and a blank	uniqueValues	type=uniqueValues	B29	'=""'		255,255,255	false	0
+two empty texts and a blank	uniqueValues	type=uniqueValues	C29	'=""'		255,255,255	false	0
+two empty texts and a blank	uniqueValues	type=uniqueValues	D29	None		255,255,255	false	0
+ss, sharp s and case	uniqueValues	type=uniqueValues	B30	'ss'	ss	255,255,255	false	0
+ss, sharp s and case	uniqueValues	type=uniqueValues	C30	'ß'	ß	255,255,255	false	0
+ss, sharp s and case	uniqueValues	type=uniqueValues	D30	'SS'	SS	255,255,255	false	0
+ss, sharp s and case	uniqueValues	type=uniqueValues	E30	's'	s	255,0,0	true	1
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	B31	'x'	x	255,255,255	false	0
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	C31	'y'	y	255,0,0	true	1
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	D31	'x'	x	255,255,255	false	0
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	E31	'y'	y	255,255,255	false	0
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	F31	'x'	x	255,255,255	false	0
+areas B:C and F:G	uniqueValues	type=uniqueValues; ranges B{r}:C{r} F{r}:G{r}	G31	'z'	z	255,0,0	true	1

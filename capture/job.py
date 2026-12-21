@@ -59,7 +59,7 @@ PROBES = {
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have
 ``job_steps()``, its job's steps when they are more than opening and saving a copy."""
 
-DISPLAY = frozenset({"cf_duplicates", "cf_rule_types", "cf_cfvo"})
+DISPLAY = frozenset({"cf_duplicates", "cf_duplicate_ranges", "cf_rule_types", "cf_cfvo"})
 """Captures of ``capture/cf_display_probe.py``: what Excel displays, read in the job itself."""
 
 REQUIRES: dict[str, object] = {

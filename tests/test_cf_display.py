@@ -5,6 +5,7 @@ Windows one, and compared with each cell Excel showed:
 
 - ``cf_duplicates``: ``xlrecalc.equal(..., rule="duplicates")``; a cell is marked a duplicate
   when it counts more than one cell of its row, itself included, unique otherwise, a blank never;
+- ``cf_duplicate_ranges``: the same over whole ranges, one of two areas (``predicted``);
 - ``cf_rule_types``: ``ConditionalFormula.from_rule`` for the text, blank, error and date types,
   on the capture's day;
 - ``cf_cfvo``: ``ConditionalFormula.cfvo(...).value``, through the color each cell shows under a
@@ -33,6 +34,7 @@ from capture.cf_display_probe import (
     Rich,
     _fill,
     _ranges,
+    predicted,
     value_cells,
 )
 
@@ -85,6 +87,16 @@ def test_duplicates(platform: str) -> None:
                     xlrecalc.equal(x, y, rule="duplicates", platform=platform) for y in values
                 )
                 marked = count > 1 if case.group == "duplicateValues" else count <= 1
+            assert shown[ref][8] == str(int(marked)), (case.name, ref)
+
+
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_duplicate_ranges(platform: str) -> None:
+    shown = _shown(platform, "cf_duplicate_ranges")
+    for row, case in _cases("cf_duplicate_ranges"):
+        values = [_value(v) for v in case.values]
+        marks = predicted(case, values, row, platform)
+        for ref, marked in zip(value_cells(case, row), marks, strict=True):
             assert shown[ref][8] == str(int(marked)), (case.name, ref)
 
 
