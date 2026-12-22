@@ -113,3 +113,29 @@ def test_the_windows_modern_row_counts_the_macs_deviations():
     else:
         assert stated is not None
         assert stated[1] == words[listed]
+
+
+def test_the_windows_row_for_the_other_suites_counts_them():
+    """§5's row for the suites of ``capture/suites.py`` without a row of their own: how many, their
+    rows, how many give every value the Mac capture holds, and which differ (each named in it)."""
+    from capture.suites import SUITES
+
+    windows = CAPTURES / "windows"
+    text = (ROOT / "CAPTURING.md").read_text(encoding="utf-8")
+    own = set(re.findall(r"`tests/captures/windows/(\w+)\.tsv`", text))
+    row = next(line for line in text.splitlines() if "`tests/captures/windows/<suite>.tsv`" in line)
+    pattern = r"for the other (\d+) suites .*?\| ([\d,]+) \| .*? (\d+) suites give every"
+    stated = re.search(pattern, row)
+    assert stated is not None
+
+    def rows(path: Path) -> list[str]:
+        lines = path.read_text(encoding="utf-8").splitlines()
+        return [line for line in lines if line and not line.startswith("#")]
+
+    rest = [s for s in SUITES if (windows / f"{s}.tsv").exists() and s not in own]
+    same = [s for s in rest if rows(windows / f"{s}.tsv") == rows(CAPTURES / f"{s}.tsv")]
+    assert int(stated[1]) == len(rest)
+    assert int(stated[2].replace(",", "")) == sum(len(rows(windows / f"{s}.tsv")) for s in rest)
+    assert int(stated[3]) == len(same)
+    named = set(re.findall(r"`(\w+)`", row.split("|")[3])) & set(SUITES)
+    assert named == set(rest) - set(same)

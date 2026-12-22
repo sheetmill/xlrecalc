@@ -268,17 +268,19 @@ and 968), 5.58 s. Round by round, the two sides' ranges overlap for the whole `r
 
 At 1,000,000 rows, xlrecalc 0.20.0 on xlio 0.12.0 and xlformat 0.17.1 (Python 3.11.18), three rounds
 alternating with 0.19.0 on xlio 0.11.0 in one session, alone (raw output in `release_0_20_0.jsonl`,
-every run, each labeled with its side and its commit: 0.20.0's is the last before the release
-commit, which changes no code but the version): best of three, it loads in 16.01 s, evaluates in
-12.85 s, writes in 20.85 s, 49.72 s in all, writes again with nothing changed in 13.00 s, and peaks
-at 941 MB (`ru_maxrss`; the other two rounds 871 and 889 MB); `engine_bench.py 1000000 --xlsx`
-changes A1 and recomputes in 5.32 s. 0.19.0 in the same rounds: 48.67 s, 900 MB (888 and 894), 5.21
-s. Round by round, the two sides' ranges overlap in every measure: the whole `recalculate`
-(49.72-50.58 s against 48.67-50.09 s), its load (16.01-16.30 s against 15.70-16.04 s), evaluation
-(12.85-13.06 s against 12.46-12.97 s), write (20.85-21.24 s against 20.50-21.09 s) and unchanged
-rewrite (12.83-13.03 s against 12.63-12.91 s), its peak (871-941 MB against 888-900 MB), and
-changing A1 (5.32-5.42 s against 5.21-5.56 s). Best against best, the whole `recalculate` takes 2.2%
-longer, within the spread of either side's rounds (2.9% for 0.19.0, 1.7% for 0.20.0).
+every run, each labeled with its side and its commit: 0.20.0's is 0c311a4, and the commits after it
+up to the release change documentation, docstrings, tests, capture tooling and the version, not the
+engine's code). In its fastest round it loads in 16.01 s, evaluates in 12.85 s, writes in 20.85 s,
+49.72 s in all, writes again with nothing changed in 13.00 s, and peaks at 941 MB (`ru_maxrss`; 871
+and 889 MB in the other two rounds); `engine_bench.py 1000000 --xlsx` changes A1 and recomputes in
+5.32 s at its fastest. 0.19.0 in the same session, at its fastest: 48.67 s, peaking at 900 MB in
+that round (888 and 894 MB in the others), and 5.21 s. Round by round, the two sides' ranges overlap
+in every measure: the whole `recalculate` (49.72-50.58 s against 48.67-50.09 s), its load
+(16.01-16.30 s against 15.70-16.04 s), evaluation (12.85-13.06 s against 12.46-12.97 s), write
+(20.85-21.24 s against 20.50-21.09 s) and unchanged rewrite (12.83-13.03 s against 12.63-12.91 s),
+its peak (871-941 MB against 888-900 MB), and changing A1 (5.32-5.42 s against 5.21-5.56 s). Best
+against best, the whole `recalculate` takes 2.2% longer, within the spread of either side's rounds
+(2.9% for 0.19.0, 1.7% for 0.20.0).
 
 The same runs with xlrecalc 0.2.0, whose reader and writer were then its own (raw output in
 `current_py311.jsonl`), below. Its write took about 7% longer than when the writer was first

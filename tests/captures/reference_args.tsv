@@ -1,6 +1,11 @@
-# formulas at an argument taking a reference (capture/refusal_probe.py)
+# suite: reference_args
 # excel: 16.115 for Mac, locale en_US
 # edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-20
+# generator: capture/refusal_probe.py (REFERENCE_ARGS, REFERENCE_FORMS)
+# method: each formula alone in a workbook, at B1 as a dynamic-array formula; Excel
+#   opens it and saves a copy (save_copy.applescript), alerts off: a file Excel would
+#   repair fails to open, and is refused
 # columns: formula, opens or refused
 SUMIF(1,1)	refused
 SUMIF("a",1)	refused

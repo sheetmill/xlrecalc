@@ -10,8 +10,9 @@ Non-interactive. Each formula (file form, no ``=``) is written as a dynamic-arra
 of a workbook holding the data of ``capture/dynamic_suites.py``; Excel opens it and saves a copy
 (``save_copy.applescript``). With alerts off, a file Excel would offer to repair fails to open
 with error -50, so a formula that does is one Excel refuses. ``suite`` tries every case of a
-suite one by one, to find the case that makes a suite's workbook fail. Prints one line per
-formula, ``opens`` or ``refused``, and writes nothing else; both files are removed after each.
+suite one by one, to find the case that makes a suite's workbook fail. ``opens`` and ``suite`` print
+one line per formula, ``opens`` or ``refused``, and write nothing else; both files are removed
+after each.
 
 ``reference_args`` opens each of ``REFERENCE_FORMS`` at each argument of ``REFERENCE_ARGS`` that
 takes a reference (a criteria function's ranges, ``COUNTBLANK``'s, ``SUBTOTAL``'s), and writes
@@ -210,9 +211,14 @@ def main(argv: list[str] | None = None) -> None:
                 rows.append(f"{formula}\t{'opens' if opens(formula) else 'refused'}")
                 print(rows[-1], flush=True)
         header = [
-            "# formulas at an argument taking a reference (capture/refusal_probe.py)",
+            "# suite: reference_args",
             f"# excel: {version} for Mac, locale en_US",
             edition_line(),
+            f"# captured: {dt.date.today().isoformat()}",
+            "# generator: capture/refusal_probe.py (REFERENCE_ARGS, REFERENCE_FORMS)",
+            "# method: each formula alone in a workbook, at B1 as a dynamic-array formula; Excel",
+            "#   opens it and saves a copy (save_copy.applescript), alerts off: a file Excel would",
+            "#   repair fails to open, and is refused",
             "# columns: formula, opens or refused",
         ]
         (CAPTURES / "reference_args.tsv").write_text("\n".join([*header, *rows]) + "\n")

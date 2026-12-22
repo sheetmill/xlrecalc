@@ -228,7 +228,7 @@ def duplicate_counts(
     Raises:
         LimitError: The pattern matches would pass ``limit`` (a range of many distinct patterns
             and texts); nothing is matched.
-        ValueError: ``platform`` is not one.
+        ValueError: ``platform`` is not one :func:`equal` takes.
         TypeError: A value is not one of those types.
     """
     name, _ = resolve(platform, None)
@@ -320,7 +320,7 @@ def criterion(
         ``TypeError`` for anything else.
 
     Raises:
-        ValueError: ``platform`` is not one.
+        ValueError: ``platform`` is not one :func:`sort_key` takes.
         TypeError: ``criteria`` is not one of those types.
     """
     name, _ = resolve(platform, None)

@@ -44,10 +44,16 @@ by part, in this order:
    the edited sheet's ``edit_sheet`` too, for its OLE objects and controls), then
    ``edit_drawing(xml, made, sizes=sizes)``; for each of its pivot tables, ``edit_pivot_table(xml,
    made)``, whose ``None`` means the edit deletes the table: drop the part and the sheet's
-   relationship to it. For every chart of the workbook, each of its references moved with ``move``
-   (xlio's editing layer, from xlio 0.11, reads and writes them, as :func:`edit_chart` describes
-   with its caveat; ``edit_chart`` itself, which moved a chart part's references, is deprecated;
-   xlcraft's edits move them), and for every pivot cache definition, ``edit_pivot_cache(xml,
+   relationship to it. For every chart of the workbook, each of its references moved with ``move``:
+   with xlio's editing layer (from xlio 0.11, ``package = xlio.edit.open(path)``),
+   ``package.workbook().chart(part).references`` gives each reference's place (``where``) and
+   ``text``, and ``package.chart(part).set_reference(where, text)`` writes the moved text back (xlio
+   is the sheetmill project's internal package, whose API may change in any minor release); only the
+   references move, where Excel also rewrites a lost series' cached values, writes categories
+   reading a deleted sheet as a multi-level reference and, in a chart left with no series reading
+   cells, moves the series' title and categories into its extensions (a known deviation,
+   ``QUIRKS.md``). xlcraft's edits move them for a whole workbook, and ``edit_chart``, which moved a
+   chart part's references, is deprecated. For every pivot cache definition, ``edit_pivot_cache(xml,
    made)``, whatever the edit (a chart or a cache may name the edited sheet from anywhere).
 6. For the edited sheet's notes, when its rows or columns change or cells are copied or moved (for a
    copy or move to another sheet, the destination's too, with ``source``): ``edit_notes(xml, made)``
@@ -862,18 +868,20 @@ def edit_workbook(
 ) -> bytes:
     """``xl/workbook.xml`` after ``edit``: defined names moved, a sheet renamed, removed or copied.
 
-    A deleted sheet's entry goes, with its print titles and print area. Its other local names: with
-    ``names_in_use`` ``None``, every one becomes the workbook's; given ``names_in_use``, the names
-    that the formulas left in the workbook read as ``sheet!name`` (:func:`names_read` finds them in
-    a worksheet, for each sheet but the deleted one), a local name stays as the workbook's, its
-    references to the sheet ``#REF!``, only when it is in ``names_in_use`` or another name that
-    stays reads it, and is deleted otherwise, as Excel does (capture ``structure_names``; a chain of
-    the sheet's own names, one kept reading another, is followed, not captured). A sheet's copy
-    (:meth:`Edit.copy_sheet`) is entered where the edit's order puts it, with the next free
-    ``sheetId`` and ``relationship``, the id of the workbook's relationship to the copy's part
-    (required then); names local to a later sheet, and the active and first tabs, keep their sheets.
-    The sheet's own names are copied to the copy, and the workbook's names that read the sheet
-    become the copy's, each reading the copy; a 3-D reference with the sheet at an end becomes
+    A deleted sheet's entry goes, with its print titles and print area. ``names_in_use`` holds the
+    names local to the deleted sheet that the formulas left in the workbook read as ``sheet!name``:
+    :func:`names_read` finds them in a worksheet, called on each sheet but the deleted one. Left
+    ``None``, every other local name of the sheet becomes the workbook's. Given, such a name stays
+    as the workbook's, its references to the sheet ``#REF!``, when it is in ``names_in_use`` or
+    another name that stays reads it (a chain of the sheet's own names, one kept reading another, is
+    followed, not captured). The sheet's other local names are deleted, as Excel deletes them
+    (capture ``structure_names``).
+
+    A sheet's copy (:meth:`Edit.copy_sheet`) is entered where the edit's order puts it, with the
+    next free ``sheetId`` and ``relationship``, the id of the workbook's relationship to the copy's
+    part (required then); names local to a later sheet, and the active and first tabs, keep their
+    sheets. The sheet's own names are copied to the copy, and the workbook's names that read the
+    sheet become the copy's, each reading the copy; a 3-D reference with the sheet at an end becomes
     ``#REF!`` there, one with the sheet inside its span is kept (capture ``structure_copy``).
     """
     if edit._edit.kind == "sort":  # only the sorted cells move
@@ -1061,13 +1069,13 @@ def edit_chart(xml: bytes, edit: Edit, /) -> bytes:
     """A chart part after ``edit``, whichever sheet it is on: its series' references moved.
 
     Deprecated, to be removed in 1.0: it warns (``DeprecationWarning``). To edit whole workbooks,
-    use `xlcraft <https://github.com/sheetmill/xlcraft>`_, which moves their charts' references
-    with each edit. To move a chart part's references yourself, use xlio's editing layer, from
-    xlio 0.11: with ``package = xlio.edit.open(path)``,
-    ``package.workbook().chart(part).references`` gives each reference's place (``where``) and
-    ``text``, :func:`move` moves the text, and ``package.chart(part).set_reference(where, text)``
-    writes it back. xlio is the project's internal package: it is not intended for direct use, and
-    its API may change in any minor release.
+    use `xlcraft <https://github.com/sheetmill/xlcraft>`_, which moves their charts' references with
+    each edit. To move a chart part's references yourself, use xlio's editing layer, from xlio 0.11:
+    with ``package = xlio.edit.open(path)``, ``package.workbook().chart(part).references`` gives
+    each reference's place (``where``) and ``text``, :func:`move` moves the text, and
+    ``package.chart(part).set_reference(where, text)`` writes it back. xlio is the sheetmill
+    project's internal package: it is not intended for direct use, and its API may change in any
+    minor release.
 
     A renamed sheet is renamed in them (quoted as the name needs) and a deleted sheet's
     references become ``#REF!``. A known deviation (``QUIRKS.md``): Excel also rewrites the

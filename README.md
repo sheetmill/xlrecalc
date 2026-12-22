@@ -323,11 +323,12 @@ values rule follows, `duplicate_counts` counts it over a whole range without com
 
 On a workbook of 1,000,000 rows and 3,000,003 formulas written by openpyxl (so no formula has a
 cached value), `recalculate` reads the file, computes every formula and writes the values back in
-49.7 s, with a peak resident set (`ru_maxrss`) of 941 MB. Changing the first cell of a dependency
-chain a million cells long and computing again takes 5.3 s. Measured with xlrecalc 0.20.0 and xlio
-0.12.0 on an Apple M4 Pro with 24 GB, CPython 3.11.18, best of three. Formulas of the same relative
-shape share one compiled function, and dependents come from their geometry rather than per-cell
-links, so most of the memory holds the cells' values.
+49.7 s in the fastest of three rounds; its peak resident set (`ru_maxrss`) was 871 to 941 MB over
+the three, against 888 to 900 MB for xlrecalc 0.19.0 in the same session. Changing the first cell of
+a dependency chain a million cells long and computing again takes 5.3 s, the fastest of three.
+Measured with xlrecalc 0.20.0 and xlio 0.12.0 on an Apple M4 Pro with 24 GB, CPython 3.11.18.
+Formulas of the same relative shape share one compiled function, and dependents come from their
+geometry rather than per-cell links, so most of the memory holds the cells' values.
 
 To reproduce, in a clone of the repository:
 
