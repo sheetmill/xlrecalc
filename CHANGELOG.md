@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-22
+
 ### Changed
 - **Requires `xlio==0.12.*`.**
 
@@ -29,7 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - A single cell in parentheses given to a function is the reference it names, not its value, as
   Excel takes it: `SUM((A1))` skips text in A1, `COUNTA((A1))` counts an empty A1 as nothing, and
-  `ISREF((A1))` is `TRUE` (capture `argument_forms`, both platforms).
+  `ISREF((A1))` is `TRUE`, where the first gave `#VALUE!`, the second counted the empty cell and the
+  third was `FALSE` (capture `argument_forms`, both platforms).
 - A formula holding, where a criteria function (`SUMIF`, `COUNTIFS`, `MAXIFS`...), `COUNTBLANK`
   or `SUBTOTAL` takes a range, a constant, an array, an error other than `#REF!`, an operator's
   value or a call of a function that gives no reference (`COUNTIF(1,1)`, `SUMIF(NA(),1)`,
@@ -47,8 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `VLOOKUP` and `HLOOKUP` search before they check the column or row number, so a key they do
   not find is `#N/A` whatever the number, as in Excel, where a number past the table gave `#REF!`
   and one below 1 `#VALUE!` (capture `argument_forms`, both platforms).
-- `HYPERLINK` with a target of more than 255 characters is `#VALUE!`, as in Excel (capture
-  `argument_forms`, both platforms).
+- `HYPERLINK` with a target of more than 255 characters is `#VALUE!`, as in Excel, where it showed
+  its friendly name or the target (capture `argument_forms`, both platforms).
 - A sorted search (`MATCH` 1 and -1, `VLOOKUP` and `HLOOKUP` sorted, `LOOKUP`) stops at a cell equal
   to the key and gives the end of that run of equal cells, its start when descending, as Excel does:
   `MATCH(30,{50;40;30;30;20},-1)` is 3, not 4, and the captured searches through unsorted text find
@@ -1744,7 +1747,8 @@ First release.
   calculation settings; archive limits (`ReadLimits`, `LimitError`) and a refusal of DTDs
   protect against hostile files; `PackageError` for a file that is not a readable package.
 
-[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/sheetmill/xlrecalc/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/sheetmill/xlrecalc/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/sheetmill/xlrecalc/compare/v0.18.1...v0.19.0
 [0.18.1]: https://github.com/sheetmill/xlrecalc/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/sheetmill/xlrecalc/compare/v0.17.0...v0.18.0
