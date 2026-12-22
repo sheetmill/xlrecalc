@@ -49,10 +49,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and one below 1 `#VALUE!` (capture `argument_forms`, both platforms).
 - `HYPERLINK` with a target of more than 255 characters is `#VALUE!`, as in Excel (capture
   `argument_forms`, both platforms).
-- A sorted search (`MATCH` 1 and -1, `VLOOKUP` and `HLOOKUP` sorted, `LOOKUP`) stops at a cell
-  equal to the key and gives the end of that run of equal cells, its start when descending, as
-  Excel does: `MATCH(30,{50;40;30;30;20},-1)` is 3, not 4, and the captured searches through
-  unsorted text find Excel's cells (capture `argument_forms`, both platforms).
+- A sorted search (`MATCH` 1 and -1, `VLOOKUP` and `HLOOKUP` sorted, `LOOKUP`) stops at a cell equal
+  to the key and gives the end of that run of equal cells, its start when descending, as Excel does:
+  `MATCH(30,{50;40;30;30;20},-1)` is 3, not 4, and the captured searches through unsorted text find
+  Excel's cells (capture `argument_forms`, both platforms). A known deviation (`QUIRKS.md`,
+  "Sorted searches through cells of mixed kinds"): over cells of mixed kinds, Excel's search stops
+  at other cells than the package's, which bisects only the cells of the key's kind, and gives
+  `#N/A` for a descending search through ascending cells (capture `lookup_kinds`, both platforms).
 - A defined name with relative references (stored, as Excel stores it, as from A1:
   `Sheet1!$B1`) reads them moved to the cell using it, as Excel does, where every cell read them as
   from A1; a part moved past the grid's edge goes round (`$B1048576` is the row above), and the
