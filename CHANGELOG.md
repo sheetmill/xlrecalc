@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Requires `xlio==0.12.*`.**
+
 ### Added
 - `structure.edit_workbook(..., names_in_use=)` deletes a deleted sheet's unread local names, as
   Excel does: given the names that the formulas left in the workbook read as `sheet!name`, a local
