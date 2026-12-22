@@ -307,7 +307,7 @@ def corpus(
 
     def run(ctx: Context, check: Check) -> int:
         t = ctx.tree(check.name, archive=_archive(ctx.corpus_rev))
-        tool = ctx.tree("corpus-tool") / "tools" / "corpus_compare.py"
+        tool = ctx.tree(f"{check.name}-tool") / "tools" / "corpus_compare.py"  # one a sweep
         shutil.copy(tool, t / "tools" / "corpus_compare.py")
         dirs = " ".join(_quote(str(Path(d).resolve())) for d in directories)
         extra = ""
