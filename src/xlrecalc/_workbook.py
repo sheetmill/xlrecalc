@@ -41,7 +41,14 @@ from xlrecalc._grammar._nodes import (
 from xlrecalc._grammar._tokens import Kind, column_number
 from xlrecalc._grammar._translate import translate
 from xlrecalc._limits import ReadLimits, io_limits
-from xlrecalc._load import RecalcOnLoadArg, _Loader, recalc_mode, recalc_value, refused_in_file
+from xlrecalc._load import (
+    RecalcOnLoadArg,
+    _Loader,
+    recalc_mode,
+    recalc_value,
+    refuse_binary,
+    refused_in_file,
+)
 from xlrecalc._load import load as _load_engine
 from xlrecalc._opening import Opening
 from xlrecalc._platform import PlatformName, resolve
@@ -130,7 +137,7 @@ def _constant(value: object) -> Value:
 
 
 class Workbook:
-    """A workbook loaded from an xlsx file. Use :func:`load` to get one.
+    """A workbook loaded from a file. Use :func:`load` to get one.
 
     Values are evaluated when asked for: a formula whose cached value the file holds and
     trusts is not evaluated until something it depends on changes. Cells are named as Excel
@@ -564,6 +571,9 @@ class Workbook:
         Raises:
             ValueError: No ``path`` for a workbook loaded from a file object, or a workbook read
                 through a :class:`Loader`, which has no file to copy.
+            PackageError: The workbook was loaded from a binary file (``.xlsb``), which is read
+                and not written, under another name or format either. Excel can save it as
+                ``.xlsx``.
         """
         self._engine.load_all()
         if self._source is None:
@@ -575,8 +585,10 @@ class Workbook:
             if not isinstance(self._source, (str, os.PathLike)):
                 raise ValueError("a workbook loaded from a file object needs a path to save to")
             path = self._source
-        updates = self.cached_updates()
         source = self._source
+        with xlio.open(source, limits=io_limits(self._limits)) as book:
+            refuse_binary(source, book)
+        updates = self.cached_updates()
         if not isinstance(source, (str, os.PathLike)):
             source.seek(0)
         xlio.patch(
@@ -926,7 +938,10 @@ def load(
     functions: Functions | None = None,
     now: dt.datetime | None = None,
 ) -> Workbook:
-    """Read an xlsx workbook.
+    """Read a workbook: ``.xlsx``, ``.xlsm``, ``.xltx``, ``.xltm`` or binary (``.xlsb``).
+
+    A binary workbook is read and computed as the xlsx file of the same workbook; it cannot be
+    saved (:meth:`Workbook.save` refuses it).
 
     Nothing is evaluated yet: a value is evaluated when it is read. Cached values the file
     holds are trusted (ARCHITECTURE.md §7.4) where Excel trusts them on opening the file, by
@@ -966,7 +981,7 @@ def load(
             default the system's local time, read once a calculation.
 
     Raises:
-        PackageError: The file is not a readable xlsx package.
+        PackageError: The file is not a workbook this package reads.
         LimitError: The file exceeds ``limits``.
     """
     name, regional = resolve(platform, regional_settings)  # checked before the file is read

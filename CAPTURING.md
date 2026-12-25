@@ -229,6 +229,11 @@ xlio's [`pivot_read`](https://github.com/sheetmill/xlio/blob/7a827e495155d6d057f
 [Excel for Windows](https://github.com/sheetmill/xlio/blob/7a827e495155d6d057fde3d5b962439086aaddd7/tests/captures/windows/pivot_read.tsv), the same values) is `GETPIVOTDATA`'s:
 ten calls over four pivot tables, the workbook `tests/captures/pivot_read.xlsx`, byte for byte xlio's
 `tests/files/excel/pivot_read.xlsx`, compared by `tests/test_getpivotdata.py`.
+xlio's captures `binary_twins` and `binary_pivots` are 180 workbooks Excel for Mac 16.115 saved twice in
+one session, as `.xlsx` and as `.xlsb`: 42 of cells, formulas, names, tables and layout, 138 of pivot
+tables and slicers. `tests/captures/binary_twins.tar.xz` and `binary_pivots.tar.xz` are byte for byte
+xlio's `tests/files/binary.tar.xz` and `binary_pivots.tar.xz`; `tests/test_binary_workbooks.py` compares
+what xlrecalc gives of the two files of each. No `.xlsb` saved by Excel for Windows is among them.
 
 ## 2. The pipeline
 

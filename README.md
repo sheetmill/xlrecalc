@@ -24,8 +24,10 @@ which reads and writes the xlsx files. The examples below make their workbooks w
 installed separately (`pip install openpyxl`); xlrecalc itself does not need it.
 
 It reads `.xlsx`, `.xlsm`, `.xltx` and `.xltm` files and writes each back as its own type, macros
-kept as they are and never run; a binary (`.xlsb`) or legacy (`.xls`) workbook is refused with
-`xlrecalc.PackageError`.
+kept as they are and never run. A binary workbook (`.xlsb`) is read and not written: `load` gives
+its values and computes them, while `recalculate` and `Workbook.save` refuse it with
+`xlrecalc.PackageError`; Excel can save it as `.xlsx`. A legacy workbook (`.xls`) is refused with the
+same error.
 
 <!-- usage-start -->
 ## Recalculating a file

@@ -121,3 +121,4 @@ markers = [
 
 [tool.uv.sources]
 xlformat = { path = "../xlformat" }
+xlio = { path = "../xlio" }

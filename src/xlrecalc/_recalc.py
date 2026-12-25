@@ -47,7 +47,7 @@ def recalculate(
     copied byte for byte.
 
     Args:
-        source: The xlsx file.
+        source: The file: ``.xlsx``, ``.xlsm``, ``.xltx`` or ``.xltm``.
         destination: Where to write the result; by default ``source`` itself. Either way the
             file is written to a temporary file next to it and moved into place, so a failure
             never leaves a partial file.
@@ -90,7 +90,9 @@ def recalculate(
         (left as written; Excel's repair turns each into its cached value on open).
 
     Raises:
-        PackageError: The file is not a readable xlsx package.
+        PackageError: The file is not a readable xlsx package, or is a binary workbook
+            (``.xlsb``), which :func:`load` reads and nothing here writes; Excel can save it as
+            ``.xlsx``. It is refused before anything is computed.
         LimitError: The file exceeds ``limits``.
         OSError: The file cannot be read, or the result cannot be written.
     """

@@ -27,7 +27,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `regional_settings=` on `sort_key`, `criterion`, `equal` and `duplicate_counts`: the order of text by the
   region's language, and how a text is read as a number or a date. By default en-US's, as before.
 
+- `load`, `Loader` and `RecalcCheck` read binary workbooks (`.xlsb`), as the `.xlsx` of the same workbook:
+  values, formulas, names, tables, pivot tables and Excel's rule on opening are the same for 180
+  workbooks Excel saved in both formats (xlio's captures `binary_twins` and `binary_pivots`). They were
+  refused. They are not written: `recalculate` and `Workbook.save` refuse one with a
+  `PackageError` that says so, before computing anything; Excel can save it as `.xlsx`.
+
 ### Changed
+- **Requires the `xlio` that reads binary workbooks.**
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
