@@ -118,7 +118,7 @@ Each function's fidelity class:
 | `COUNT` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
 | `COUNTA` | statistical | implemented | exact | 32 | 32 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | exact | 11 | 11 | 0 |  |  |
-| `COUNTIF` | math | implemented | exact | 533 | 533 | 0 |  |  |
+| `COUNTIF` | math | implemented | exact | 992 | 992 | 0 |  |  |
 | `COUNTIFS` | math | implemented | exact | 110 | 109 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | exact | 110 | 109 | 1 |  |  |
@@ -520,7 +520,7 @@ Each function's fidelity class:
 | `UNIQUE` | lookup and reference | implemented | exact | 60 | 60 | 0 |  |  |
 | `UPPER` | text | implemented | exact | 24 | 24 | 0 |  |  |
 | `USDOLLAR` | text | implemented | exact | 198 | 198 | 0 |  |  |
-| `VALUE` | text | implemented | exact | 150 | 150 | 0 |  |  |
+| `VALUE` | text | implemented | exact | 609 | 609 | 0 |  |  |
 | `VALUETOTEXT` | text | implemented | exact | 194 | 194 | 0 |  |  |
 | `VAR` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VAR.P` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |

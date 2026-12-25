@@ -1,0 +1,1704 @@
+# suite: currency_text
+# generator: capture/suites.py:currency_text, capture/job.py
+# method: the job beside this file (currency_text.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "currency_text.xlsx": {
+#      "bytes": 25627,
+#      "sha256": "5c29e3a75d1f1fbed98f51bf22917f629f5d062ccf51e8e2aa977f7f87ac3a54"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261224-185038-currency-text",
+#    "manifest_sha256": "5f3762dc0346df8955cd507275525de612cfe033239a636599209f7a10486d28",
+#    "runner_version": "0.1.133"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+currency_text	value	1	VALUE({1})	('5$',)	e	#VALUE!
+currency_text	value	2	VALUE({1})	('5 $',)	e	#VALUE!
+currency_text	value	3	VALUE({1})	('$5',)	n	5.0
+currency_text	value	4	VALUE({1})	('$ 5',)	n	5.0
+currency_text	value	5	VALUE({1})	('-5$',)	e	#VALUE!
+currency_text	value	6	VALUE({1})	('-5 $',)	e	#VALUE!
+currency_text	value	7	VALUE({1})	('$-5',)	n	-5.0
+currency_text	value	8	VALUE({1})	('-$5',)	n	-5.0
+currency_text	value	9	VALUE({1})	('5$-',)	e	#VALUE!
+currency_text	value	10	VALUE({1})	('(5$)',)	e	#VALUE!
+currency_text	value	11	VALUE({1})	('($5)',)	n	-5.0
+currency_text	value	12	VALUE({1})	('(5 $)',)	e	#VALUE!
+currency_text	value	13	VALUE({1})	('+5 $',)	e	#VALUE!
+currency_text	value	14	VALUE({1})	('1,234.5 $',)	e	#VALUE!
+currency_text	value	15	VALUE({1})	('$1,234.5',)	n	1234.5
+currency_text	value	16	VALUE({1})	('5 $ ',)	e	#VALUE!
+currency_text	value	17	VALUE({1})	('5.5$',)	e	#VALUE!
+currency_text	value	18	VALUE({1})	('5€',)	n	5.0
+currency_text	value	19	VALUE({1})	('5 €',)	n	5.0
+currency_text	value	20	VALUE({1})	('€5',)	n	5.0
+currency_text	value	21	VALUE({1})	('€ 5',)	n	5.0
+currency_text	value	22	VALUE({1})	('-5€',)	n	-5.0
+currency_text	value	23	VALUE({1})	('-5 €',)	n	-5.0
+currency_text	value	24	VALUE({1})	('€-5',)	n	-5.0
+currency_text	value	25	VALUE({1})	('-€5',)	n	-5.0
+currency_text	value	26	VALUE({1})	('5€-',)	e	#VALUE!
+currency_text	value	27	VALUE({1})	('(5€)',)	n	-5.0
+currency_text	value	28	VALUE({1})	('(€5)',)	n	-5.0
+currency_text	value	29	VALUE({1})	('(5 €)',)	n	-5.0
+currency_text	value	30	VALUE({1})	('+5 €',)	n	5.0
+currency_text	value	31	VALUE({1})	('1,234.5 €',)	n	1234.5
+currency_text	value	32	VALUE({1})	('€1,234.5',)	n	1234.5
+currency_text	value	33	VALUE({1})	('5 € ',)	n	5.0
+currency_text	value	34	VALUE({1})	('5.5€',)	n	5.5
+currency_text	value	35	VALUE({1})	('5£',)	e	#VALUE!
+currency_text	value	36	VALUE({1})	('5 £',)	e	#VALUE!
+currency_text	value	37	VALUE({1})	('£5',)	e	#VALUE!
+currency_text	value	38	VALUE({1})	('£ 5',)	e	#VALUE!
+currency_text	value	39	VALUE({1})	('-5£',)	e	#VALUE!
+currency_text	value	40	VALUE({1})	('-5 £',)	e	#VALUE!
+currency_text	value	41	VALUE({1})	('£-5',)	e	#VALUE!
+currency_text	value	42	VALUE({1})	('-£5',)	e	#VALUE!
+currency_text	value	43	VALUE({1})	('5£-',)	e	#VALUE!
+currency_text	value	44	VALUE({1})	('(5£)',)	e	#VALUE!
+currency_text	value	45	VALUE({1})	('(£5)',)	e	#VALUE!
+currency_text	value	46	VALUE({1})	('(5 £)',)	e	#VALUE!
+currency_text	value	47	VALUE({1})	('+5 £',)	e	#VALUE!
+currency_text	value	48	VALUE({1})	('1,234.5 £',)	e	#VALUE!
+currency_text	value	49	VALUE({1})	('£1,234.5',)	e	#VALUE!
+currency_text	value	50	VALUE({1})	('5 £ ',)	e	#VALUE!
+currency_text	value	51	VALUE({1})	('5.5£',)	e	#VALUE!
+currency_text	value	52	VALUE({1})	('5¥',)	e	#VALUE!
+currency_text	value	53	VALUE({1})	('5 ¥',)	e	#VALUE!
+currency_text	value	54	VALUE({1})	('¥5',)	e	#VALUE!
+currency_text	value	55	VALUE({1})	('¥ 5',)	e	#VALUE!
+currency_text	value	56	VALUE({1})	('-5¥',)	e	#VALUE!
+currency_text	value	57	VALUE({1})	('-5 ¥',)	e	#VALUE!
+currency_text	value	58	VALUE({1})	('¥-5',)	e	#VALUE!
+currency_text	value	59	VALUE({1})	('-¥5',)	e	#VALUE!
+currency_text	value	60	VALUE({1})	('5¥-',)	e	#VALUE!
+currency_text	value	61	VALUE({1})	('(5¥)',)	e	#VALUE!
+currency_text	value	62	VALUE({1})	('(¥5)',)	e	#VALUE!
+currency_text	value	63	VALUE({1})	('(5 ¥)',)	e	#VALUE!
+currency_text	value	64	VALUE({1})	('+5 ¥',)	e	#VALUE!
+currency_text	value	65	VALUE({1})	('1,234.5 ¥',)	e	#VALUE!
+currency_text	value	66	VALUE({1})	('¥1,234.5',)	e	#VALUE!
+currency_text	value	67	VALUE({1})	('5 ¥ ',)	e	#VALUE!
+currency_text	value	68	VALUE({1})	('5.5¥',)	e	#VALUE!
+currency_text	value	69	VALUE({1})	('5¢',)	e	#VALUE!
+currency_text	value	70	VALUE({1})	('5 ¢',)	e	#VALUE!
+currency_text	value	71	VALUE({1})	('¢5',)	e	#VALUE!
+currency_text	value	72	VALUE({1})	('¢ 5',)	e	#VALUE!
+currency_text	value	73	VALUE({1})	('-5¢',)	e	#VALUE!
+currency_text	value	74	VALUE({1})	('-5 ¢',)	e	#VALUE!
+currency_text	value	75	VALUE({1})	('¢-5',)	e	#VALUE!
+currency_text	value	76	VALUE({1})	('-¢5',)	e	#VALUE!
+currency_text	value	77	VALUE({1})	('5¢-',)	e	#VALUE!
+currency_text	value	78	VALUE({1})	('(5¢)',)	e	#VALUE!
+currency_text	value	79	VALUE({1})	('(¢5)',)	e	#VALUE!
+currency_text	value	80	VALUE({1})	('(5 ¢)',)	e	#VALUE!
+currency_text	value	81	VALUE({1})	('+5 ¢',)	e	#VALUE!
+currency_text	value	82	VALUE({1})	('1,234.5 ¢',)	e	#VALUE!
+currency_text	value	83	VALUE({1})	('¢1,234.5',)	e	#VALUE!
+currency_text	value	84	VALUE({1})	('5 ¢ ',)	e	#VALUE!
+currency_text	value	85	VALUE({1})	('5.5¢',)	e	#VALUE!
+currency_text	value	86	VALUE({1})	('5₩',)	e	#VALUE!
+currency_text	value	87	VALUE({1})	('5 ₩',)	e	#VALUE!
+currency_text	value	88	VALUE({1})	('₩5',)	e	#VALUE!
+currency_text	value	89	VALUE({1})	('₩ 5',)	e	#VALUE!
+currency_text	value	90	VALUE({1})	('-5₩',)	e	#VALUE!
+currency_text	value	91	VALUE({1})	('-5 ₩',)	e	#VALUE!
+currency_text	value	92	VALUE({1})	('₩-5',)	e	#VALUE!
+currency_text	value	93	VALUE({1})	('-₩5',)	e	#VALUE!
+currency_text	value	94	VALUE({1})	('5₩-',)	e	#VALUE!
+currency_text	value	95	VALUE({1})	('(5₩)',)	e	#VALUE!
+currency_text	value	96	VALUE({1})	('(₩5)',)	e	#VALUE!
+currency_text	value	97	VALUE({1})	('(5 ₩)',)	e	#VALUE!
+currency_text	value	98	VALUE({1})	('+5 ₩',)	e	#VALUE!
+currency_text	value	99	VALUE({1})	('1,234.5 ₩',)	e	#VALUE!
+currency_text	value	100	VALUE({1})	('₩1,234.5',)	e	#VALUE!
+currency_text	value	101	VALUE({1})	('5 ₩ ',)	e	#VALUE!
+currency_text	value	102	VALUE({1})	('5.5₩',)	e	#VALUE!
+currency_text	value	103	VALUE({1})	('5₹',)	e	#VALUE!
+currency_text	value	104	VALUE({1})	('5 ₹',)	e	#VALUE!
+currency_text	value	105	VALUE({1})	('₹5',)	e	#VALUE!
+currency_text	value	106	VALUE({1})	('₹ 5',)	e	#VALUE!
+currency_text	value	107	VALUE({1})	('-5₹',)	e	#VALUE!
+currency_text	value	108	VALUE({1})	('-5 ₹',)	e	#VALUE!
+currency_text	value	109	VALUE({1})	('₹-5',)	e	#VALUE!
+currency_text	value	110	VALUE({1})	('-₹5',)	e	#VALUE!
+currency_text	value	111	VALUE({1})	('5₹-',)	e	#VALUE!
+currency_text	value	112	VALUE({1})	('(5₹)',)	e	#VALUE!
+currency_text	value	113	VALUE({1})	('(₹5)',)	e	#VALUE!
+currency_text	value	114	VALUE({1})	('(5 ₹)',)	e	#VALUE!
+currency_text	value	115	VALUE({1})	('+5 ₹',)	e	#VALUE!
+currency_text	value	116	VALUE({1})	('1,234.5 ₹',)	e	#VALUE!
+currency_text	value	117	VALUE({1})	('₹1,234.5',)	e	#VALUE!
+currency_text	value	118	VALUE({1})	('5 ₹ ',)	e	#VALUE!
+currency_text	value	119	VALUE({1})	('5.5₹',)	e	#VALUE!
+currency_text	value	120	VALUE({1})	('5₽',)	e	#VALUE!
+currency_text	value	121	VALUE({1})	('5 ₽',)	e	#VALUE!
+currency_text	value	122	VALUE({1})	('₽5',)	e	#VALUE!
+currency_text	value	123	VALUE({1})	('₽ 5',)	e	#VALUE!
+currency_text	value	124	VALUE({1})	('-5₽',)	e	#VALUE!
+currency_text	value	125	VALUE({1})	('-5 ₽',)	e	#VALUE!
+currency_text	value	126	VALUE({1})	('₽-5',)	e	#VALUE!
+currency_text	value	127	VALUE({1})	('-₽5',)	e	#VALUE!
+currency_text	value	128	VALUE({1})	('5₽-',)	e	#VALUE!
+currency_text	value	129	VALUE({1})	('(5₽)',)	e	#VALUE!
+currency_text	value	130	VALUE({1})	('(₽5)',)	e	#VALUE!
+currency_text	value	131	VALUE({1})	('(5 ₽)',)	e	#VALUE!
+currency_text	value	132	VALUE({1})	('+5 ₽',)	e	#VALUE!
+currency_text	value	133	VALUE({1})	('1,234.5 ₽',)	e	#VALUE!
+currency_text	value	134	VALUE({1})	('₽1,234.5',)	e	#VALUE!
+currency_text	value	135	VALUE({1})	('5 ₽ ',)	e	#VALUE!
+currency_text	value	136	VALUE({1})	('5.5₽',)	e	#VALUE!
+currency_text	value	137	VALUE({1})	('5₺',)	e	#VALUE!
+currency_text	value	138	VALUE({1})	('5 ₺',)	e	#VALUE!
+currency_text	value	139	VALUE({1})	('₺5',)	e	#VALUE!
+currency_text	value	140	VALUE({1})	('₺ 5',)	e	#VALUE!
+currency_text	value	141	VALUE({1})	('-5₺',)	e	#VALUE!
+currency_text	value	142	VALUE({1})	('-5 ₺',)	e	#VALUE!
+currency_text	value	143	VALUE({1})	('₺-5',)	e	#VALUE!
+currency_text	value	144	VALUE({1})	('-₺5',)	e	#VALUE!
+currency_text	value	145	VALUE({1})	('5₺-',)	e	#VALUE!
+currency_text	value	146	VALUE({1})	('(5₺)',)	e	#VALUE!
+currency_text	value	147	VALUE({1})	('(₺5)',)	e	#VALUE!
+currency_text	value	148	VALUE({1})	('(5 ₺)',)	e	#VALUE!
+currency_text	value	149	VALUE({1})	('+5 ₺',)	e	#VALUE!
+currency_text	value	150	VALUE({1})	('1,234.5 ₺',)	e	#VALUE!
+currency_text	value	151	VALUE({1})	('₺1,234.5',)	e	#VALUE!
+currency_text	value	152	VALUE({1})	('5 ₺ ',)	e	#VALUE!
+currency_text	value	153	VALUE({1})	('5.5₺',)	e	#VALUE!
+currency_text	value	154	VALUE({1})	('5₪',)	e	#VALUE!
+currency_text	value	155	VALUE({1})	('5 ₪',)	e	#VALUE!
+currency_text	value	156	VALUE({1})	('₪5',)	e	#VALUE!
+currency_text	value	157	VALUE({1})	('₪ 5',)	e	#VALUE!
+currency_text	value	158	VALUE({1})	('-5₪',)	e	#VALUE!
+currency_text	value	159	VALUE({1})	('-5 ₪',)	e	#VALUE!
+currency_text	value	160	VALUE({1})	('₪-5',)	e	#VALUE!
+currency_text	value	161	VALUE({1})	('-₪5',)	e	#VALUE!
+currency_text	value	162	VALUE({1})	('5₪-',)	e	#VALUE!
+currency_text	value	163	VALUE({1})	('(5₪)',)	e	#VALUE!
+currency_text	value	164	VALUE({1})	('(₪5)',)	e	#VALUE!
+currency_text	value	165	VALUE({1})	('(5 ₪)',)	e	#VALUE!
+currency_text	value	166	VALUE({1})	('+5 ₪',)	e	#VALUE!
+currency_text	value	167	VALUE({1})	('1,234.5 ₪',)	e	#VALUE!
+currency_text	value	168	VALUE({1})	('₪1,234.5',)	e	#VALUE!
+currency_text	value	169	VALUE({1})	('5 ₪ ',)	e	#VALUE!
+currency_text	value	170	VALUE({1})	('5.5₪',)	e	#VALUE!
+currency_text	value	171	VALUE({1})	('5฿',)	e	#VALUE!
+currency_text	value	172	VALUE({1})	('5 ฿',)	e	#VALUE!
+currency_text	value	173	VALUE({1})	('฿5',)	e	#VALUE!
+currency_text	value	174	VALUE({1})	('฿ 5',)	e	#VALUE!
+currency_text	value	175	VALUE({1})	('-5฿',)	e	#VALUE!
+currency_text	value	176	VALUE({1})	('-5 ฿',)	e	#VALUE!
+currency_text	value	177	VALUE({1})	('฿-5',)	e	#VALUE!
+currency_text	value	178	VALUE({1})	('-฿5',)	e	#VALUE!
+currency_text	value	179	VALUE({1})	('5฿-',)	e	#VALUE!
+currency_text	value	180	VALUE({1})	('(5฿)',)	e	#VALUE!
+currency_text	value	181	VALUE({1})	('(฿5)',)	e	#VALUE!
+currency_text	value	182	VALUE({1})	('(5 ฿)',)	e	#VALUE!
+currency_text	value	183	VALUE({1})	('+5 ฿',)	e	#VALUE!
+currency_text	value	184	VALUE({1})	('1,234.5 ฿',)	e	#VALUE!
+currency_text	value	185	VALUE({1})	('฿1,234.5',)	e	#VALUE!
+currency_text	value	186	VALUE({1})	('5 ฿ ',)	e	#VALUE!
+currency_text	value	187	VALUE({1})	('5.5฿',)	e	#VALUE!
+currency_text	value	188	VALUE({1})	('5₫',)	e	#VALUE!
+currency_text	value	189	VALUE({1})	('5 ₫',)	e	#VALUE!
+currency_text	value	190	VALUE({1})	('₫5',)	e	#VALUE!
+currency_text	value	191	VALUE({1})	('₫ 5',)	e	#VALUE!
+currency_text	value	192	VALUE({1})	('-5₫',)	e	#VALUE!
+currency_text	value	193	VALUE({1})	('-5 ₫',)	e	#VALUE!
+currency_text	value	194	VALUE({1})	('₫-5',)	e	#VALUE!
+currency_text	value	195	VALUE({1})	('-₫5',)	e	#VALUE!
+currency_text	value	196	VALUE({1})	('5₫-',)	e	#VALUE!
+currency_text	value	197	VALUE({1})	('(5₫)',)	e	#VALUE!
+currency_text	value	198	VALUE({1})	('(₫5)',)	e	#VALUE!
+currency_text	value	199	VALUE({1})	('(5 ₫)',)	e	#VALUE!
+currency_text	value	200	VALUE({1})	('+5 ₫',)	e	#VALUE!
+currency_text	value	201	VALUE({1})	('1,234.5 ₫',)	e	#VALUE!
+currency_text	value	202	VALUE({1})	('₫1,234.5',)	e	#VALUE!
+currency_text	value	203	VALUE({1})	('5 ₫ ',)	e	#VALUE!
+currency_text	value	204	VALUE({1})	('5.5₫',)	e	#VALUE!
+currency_text	value	205	VALUE({1})	('5₱',)	e	#VALUE!
+currency_text	value	206	VALUE({1})	('5 ₱',)	e	#VALUE!
+currency_text	value	207	VALUE({1})	('₱5',)	e	#VALUE!
+currency_text	value	208	VALUE({1})	('₱ 5',)	e	#VALUE!
+currency_text	value	209	VALUE({1})	('-5₱',)	e	#VALUE!
+currency_text	value	210	VALUE({1})	('-5 ₱',)	e	#VALUE!
+currency_text	value	211	VALUE({1})	('₱-5',)	e	#VALUE!
+currency_text	value	212	VALUE({1})	('-₱5',)	e	#VALUE!
+currency_text	value	213	VALUE({1})	('5₱-',)	e	#VALUE!
+currency_text	value	214	VALUE({1})	('(5₱)',)	e	#VALUE!
+currency_text	value	215	VALUE({1})	('(₱5)',)	e	#VALUE!
+currency_text	value	216	VALUE({1})	('(5 ₱)',)	e	#VALUE!
+currency_text	value	217	VALUE({1})	('+5 ₱',)	e	#VALUE!
+currency_text	value	218	VALUE({1})	('1,234.5 ₱',)	e	#VALUE!
+currency_text	value	219	VALUE({1})	('₱1,234.5',)	e	#VALUE!
+currency_text	value	220	VALUE({1})	('5 ₱ ',)	e	#VALUE!
+currency_text	value	221	VALUE({1})	('5.5₱',)	e	#VALUE!
+currency_text	value	222	VALUE({1})	('5₴',)	e	#VALUE!
+currency_text	value	223	VALUE({1})	('5 ₴',)	e	#VALUE!
+currency_text	value	224	VALUE({1})	('₴5',)	e	#VALUE!
+currency_text	value	225	VALUE({1})	('₴ 5',)	e	#VALUE!
+currency_text	value	226	VALUE({1})	('-5₴',)	e	#VALUE!
+currency_text	value	227	VALUE({1})	('-5 ₴',)	e	#VALUE!
+currency_text	value	228	VALUE({1})	('₴-5',)	e	#VALUE!
+currency_text	value	229	VALUE({1})	('-₴5',)	e	#VALUE!
+currency_text	value	230	VALUE({1})	('5₴-',)	e	#VALUE!
+currency_text	value	231	VALUE({1})	('(5₴)',)	e	#VALUE!
+currency_text	value	232	VALUE({1})	('(₴5)',)	e	#VALUE!
+currency_text	value	233	VALUE({1})	('(5 ₴)',)	e	#VALUE!
+currency_text	value	234	VALUE({1})	('+5 ₴',)	e	#VALUE!
+currency_text	value	235	VALUE({1})	('1,234.5 ₴',)	e	#VALUE!
+currency_text	value	236	VALUE({1})	('₴1,234.5',)	e	#VALUE!
+currency_text	value	237	VALUE({1})	('5 ₴ ',)	e	#VALUE!
+currency_text	value	238	VALUE({1})	('5.5₴',)	e	#VALUE!
+currency_text	value	239	VALUE({1})	('5₦',)	e	#VALUE!
+currency_text	value	240	VALUE({1})	('5 ₦',)	e	#VALUE!
+currency_text	value	241	VALUE({1})	('₦5',)	e	#VALUE!
+currency_text	value	242	VALUE({1})	('₦ 5',)	e	#VALUE!
+currency_text	value	243	VALUE({1})	('-5₦',)	e	#VALUE!
+currency_text	value	244	VALUE({1})	('-5 ₦',)	e	#VALUE!
+currency_text	value	245	VALUE({1})	('₦-5',)	e	#VALUE!
+currency_text	value	246	VALUE({1})	('-₦5',)	e	#VALUE!
+currency_text	value	247	VALUE({1})	('5₦-',)	e	#VALUE!
+currency_text	value	248	VALUE({1})	('(5₦)',)	e	#VALUE!
+currency_text	value	249	VALUE({1})	('(₦5)',)	e	#VALUE!
+currency_text	value	250	VALUE({1})	('(5 ₦)',)	e	#VALUE!
+currency_text	value	251	VALUE({1})	('+5 ₦',)	e	#VALUE!
+currency_text	value	252	VALUE({1})	('1,234.5 ₦',)	e	#VALUE!
+currency_text	value	253	VALUE({1})	('₦1,234.5',)	e	#VALUE!
+currency_text	value	254	VALUE({1})	('5 ₦ ',)	e	#VALUE!
+currency_text	value	255	VALUE({1})	('5.5₦',)	e	#VALUE!
+currency_text	value	256	VALUE({1})	('5₡',)	e	#VALUE!
+currency_text	value	257	VALUE({1})	('5 ₡',)	e	#VALUE!
+currency_text	value	258	VALUE({1})	('₡5',)	e	#VALUE!
+currency_text	value	259	VALUE({1})	('₡ 5',)	e	#VALUE!
+currency_text	value	260	VALUE({1})	('-5₡',)	e	#VALUE!
+currency_text	value	261	VALUE({1})	('-5 ₡',)	e	#VALUE!
+currency_text	value	262	VALUE({1})	('₡-5',)	e	#VALUE!
+currency_text	value	263	VALUE({1})	('-₡5',)	e	#VALUE!
+currency_text	value	264	VALUE({1})	('5₡-',)	e	#VALUE!
+currency_text	value	265	VALUE({1})	('(5₡)',)	e	#VALUE!
+currency_text	value	266	VALUE({1})	('(₡5)',)	e	#VALUE!
+currency_text	value	267	VALUE({1})	('(5 ₡)',)	e	#VALUE!
+currency_text	value	268	VALUE({1})	('+5 ₡',)	e	#VALUE!
+currency_text	value	269	VALUE({1})	('1,234.5 ₡',)	e	#VALUE!
+currency_text	value	270	VALUE({1})	('₡1,234.5',)	e	#VALUE!
+currency_text	value	271	VALUE({1})	('5 ₡ ',)	e	#VALUE!
+currency_text	value	272	VALUE({1})	('5.5₡',)	e	#VALUE!
+currency_text	value	273	VALUE({1})	('5₲',)	e	#VALUE!
+currency_text	value	274	VALUE({1})	('5 ₲',)	e	#VALUE!
+currency_text	value	275	VALUE({1})	('₲5',)	e	#VALUE!
+currency_text	value	276	VALUE({1})	('₲ 5',)	e	#VALUE!
+currency_text	value	277	VALUE({1})	('-5₲',)	e	#VALUE!
+currency_text	value	278	VALUE({1})	('-5 ₲',)	e	#VALUE!
+currency_text	value	279	VALUE({1})	('₲-5',)	e	#VALUE!
+currency_text	value	280	VALUE({1})	('-₲5',)	e	#VALUE!
+currency_text	value	281	VALUE({1})	('5₲-',)	e	#VALUE!
+currency_text	value	282	VALUE({1})	('(5₲)',)	e	#VALUE!
+currency_text	value	283	VALUE({1})	('(₲5)',)	e	#VALUE!
+currency_text	value	284	VALUE({1})	('(5 ₲)',)	e	#VALUE!
+currency_text	value	285	VALUE({1})	('+5 ₲',)	e	#VALUE!
+currency_text	value	286	VALUE({1})	('1,234.5 ₲',)	e	#VALUE!
+currency_text	value	287	VALUE({1})	('₲1,234.5',)	e	#VALUE!
+currency_text	value	288	VALUE({1})	('5 ₲ ',)	e	#VALUE!
+currency_text	value	289	VALUE({1})	('5.5₲',)	e	#VALUE!
+currency_text	value	290	VALUE({1})	('5₵',)	e	#VALUE!
+currency_text	value	291	VALUE({1})	('5 ₵',)	e	#VALUE!
+currency_text	value	292	VALUE({1})	('₵5',)	e	#VALUE!
+currency_text	value	293	VALUE({1})	('₵ 5',)	e	#VALUE!
+currency_text	value	294	VALUE({1})	('-5₵',)	e	#VALUE!
+currency_text	value	295	VALUE({1})	('-5 ₵',)	e	#VALUE!
+currency_text	value	296	VALUE({1})	('₵-5',)	e	#VALUE!
+currency_text	value	297	VALUE({1})	('-₵5',)	e	#VALUE!
+currency_text	value	298	VALUE({1})	('5₵-',)	e	#VALUE!
+currency_text	value	299	VALUE({1})	('(5₵)',)	e	#VALUE!
+currency_text	value	300	VALUE({1})	('(₵5)',)	e	#VALUE!
+currency_text	value	301	VALUE({1})	('(5 ₵)',)	e	#VALUE!
+currency_text	value	302	VALUE({1})	('+5 ₵',)	e	#VALUE!
+currency_text	value	303	VALUE({1})	('1,234.5 ₵',)	e	#VALUE!
+currency_text	value	304	VALUE({1})	('₵1,234.5',)	e	#VALUE!
+currency_text	value	305	VALUE({1})	('5 ₵ ',)	e	#VALUE!
+currency_text	value	306	VALUE({1})	('5.5₵',)	e	#VALUE!
+currency_text	value	307	VALUE({1})	('5₸',)	e	#VALUE!
+currency_text	value	308	VALUE({1})	('5 ₸',)	e	#VALUE!
+currency_text	value	309	VALUE({1})	('₸5',)	e	#VALUE!
+currency_text	value	310	VALUE({1})	('₸ 5',)	e	#VALUE!
+currency_text	value	311	VALUE({1})	('-5₸',)	e	#VALUE!
+currency_text	value	312	VALUE({1})	('-5 ₸',)	e	#VALUE!
+currency_text	value	313	VALUE({1})	('₸-5',)	e	#VALUE!
+currency_text	value	314	VALUE({1})	('-₸5',)	e	#VALUE!
+currency_text	value	315	VALUE({1})	('5₸-',)	e	#VALUE!
+currency_text	value	316	VALUE({1})	('(5₸)',)	e	#VALUE!
+currency_text	value	317	VALUE({1})	('(₸5)',)	e	#VALUE!
+currency_text	value	318	VALUE({1})	('(5 ₸)',)	e	#VALUE!
+currency_text	value	319	VALUE({1})	('+5 ₸',)	e	#VALUE!
+currency_text	value	320	VALUE({1})	('1,234.5 ₸',)	e	#VALUE!
+currency_text	value	321	VALUE({1})	('₸1,234.5',)	e	#VALUE!
+currency_text	value	322	VALUE({1})	('5 ₸ ',)	e	#VALUE!
+currency_text	value	323	VALUE({1})	('5.5₸',)	e	#VALUE!
+currency_text	value	324	VALUE({1})	('5₼',)	e	#VALUE!
+currency_text	value	325	VALUE({1})	('5 ₼',)	e	#VALUE!
+currency_text	value	326	VALUE({1})	('₼5',)	e	#VALUE!
+currency_text	value	327	VALUE({1})	('₼ 5',)	e	#VALUE!
+currency_text	value	328	VALUE({1})	('-5₼',)	e	#VALUE!
+currency_text	value	329	VALUE({1})	('-5 ₼',)	e	#VALUE!
+currency_text	value	330	VALUE({1})	('₼-5',)	e	#VALUE!
+currency_text	value	331	VALUE({1})	('-₼5',)	e	#VALUE!
+currency_text	value	332	VALUE({1})	('5₼-',)	e	#VALUE!
+currency_text	value	333	VALUE({1})	('(5₼)',)	e	#VALUE!
+currency_text	value	334	VALUE({1})	('(₼5)',)	e	#VALUE!
+currency_text	value	335	VALUE({1})	('(5 ₼)',)	e	#VALUE!
+currency_text	value	336	VALUE({1})	('+5 ₼',)	e	#VALUE!
+currency_text	value	337	VALUE({1})	('1,234.5 ₼',)	e	#VALUE!
+currency_text	value	338	VALUE({1})	('₼1,234.5',)	e	#VALUE!
+currency_text	value	339	VALUE({1})	('5 ₼ ',)	e	#VALUE!
+currency_text	value	340	VALUE({1})	('5.5₼',)	e	#VALUE!
+currency_text	value	341	VALUE({1})	('5₾',)	e	#VALUE!
+currency_text	value	342	VALUE({1})	('5 ₾',)	e	#VALUE!
+currency_text	value	343	VALUE({1})	('₾5',)	e	#VALUE!
+currency_text	value	344	VALUE({1})	('₾ 5',)	e	#VALUE!
+currency_text	value	345	VALUE({1})	('-5₾',)	e	#VALUE!
+currency_text	value	346	VALUE({1})	('-5 ₾',)	e	#VALUE!
+currency_text	value	347	VALUE({1})	('₾-5',)	e	#VALUE!
+currency_text	value	348	VALUE({1})	('-₾5',)	e	#VALUE!
+currency_text	value	349	VALUE({1})	('5₾-',)	e	#VALUE!
+currency_text	value	350	VALUE({1})	('(5₾)',)	e	#VALUE!
+currency_text	value	351	VALUE({1})	('(₾5)',)	e	#VALUE!
+currency_text	value	352	VALUE({1})	('(5 ₾)',)	e	#VALUE!
+currency_text	value	353	VALUE({1})	('+5 ₾',)	e	#VALUE!
+currency_text	value	354	VALUE({1})	('1,234.5 ₾',)	e	#VALUE!
+currency_text	value	355	VALUE({1})	('₾1,234.5',)	e	#VALUE!
+currency_text	value	356	VALUE({1})	('5 ₾ ',)	e	#VALUE!
+currency_text	value	357	VALUE({1})	('5.5₾',)	e	#VALUE!
+currency_text	value	358	VALUE({1})	('5¤',)	e	#VALUE!
+currency_text	value	359	VALUE({1})	('5 ¤',)	e	#VALUE!
+currency_text	value	360	VALUE({1})	('¤5',)	e	#VALUE!
+currency_text	value	361	VALUE({1})	('¤ 5',)	e	#VALUE!
+currency_text	value	362	VALUE({1})	('-5¤',)	e	#VALUE!
+currency_text	value	363	VALUE({1})	('-5 ¤',)	e	#VALUE!
+currency_text	value	364	VALUE({1})	('¤-5',)	e	#VALUE!
+currency_text	value	365	VALUE({1})	('-¤5',)	e	#VALUE!
+currency_text	value	366	VALUE({1})	('5¤-',)	e	#VALUE!
+currency_text	value	367	VALUE({1})	('(5¤)',)	e	#VALUE!
+currency_text	value	368	VALUE({1})	('(¤5)',)	e	#VALUE!
+currency_text	value	369	VALUE({1})	('(5 ¤)',)	e	#VALUE!
+currency_text	value	370	VALUE({1})	('+5 ¤',)	e	#VALUE!
+currency_text	value	371	VALUE({1})	('1,234.5 ¤',)	e	#VALUE!
+currency_text	value	372	VALUE({1})	('¤1,234.5',)	e	#VALUE!
+currency_text	value	373	VALUE({1})	('5 ¤ ',)	e	#VALUE!
+currency_text	value	374	VALUE({1})	('5.5¤',)	e	#VALUE!
+currency_text	value	375	VALUE({1})	('5kr',)	e	#VALUE!
+currency_text	value	376	VALUE({1})	('5 kr',)	e	#VALUE!
+currency_text	value	377	VALUE({1})	('kr5',)	e	#VALUE!
+currency_text	value	378	VALUE({1})	('kr 5',)	e	#VALUE!
+currency_text	value	379	VALUE({1})	('-5kr',)	e	#VALUE!
+currency_text	value	380	VALUE({1})	('-5 kr',)	e	#VALUE!
+currency_text	value	381	VALUE({1})	('kr-5',)	e	#VALUE!
+currency_text	value	382	VALUE({1})	('-kr5',)	e	#VALUE!
+currency_text	value	383	VALUE({1})	('5kr-',)	e	#VALUE!
+currency_text	value	384	VALUE({1})	('(5kr)',)	e	#VALUE!
+currency_text	value	385	VALUE({1})	('(kr5)',)	e	#VALUE!
+currency_text	value	386	VALUE({1})	('(5 kr)',)	e	#VALUE!
+currency_text	value	387	VALUE({1})	('+5 kr',)	e	#VALUE!
+currency_text	value	388	VALUE({1})	('1,234.5 kr',)	e	#VALUE!
+currency_text	value	389	VALUE({1})	('kr1,234.5',)	e	#VALUE!
+currency_text	value	390	VALUE({1})	('5 kr ',)	e	#VALUE!
+currency_text	value	391	VALUE({1})	('5.5kr',)	e	#VALUE!
+currency_text	value	392	VALUE({1})	('5zł',)	e	#VALUE!
+currency_text	value	393	VALUE({1})	('5 zł',)	e	#VALUE!
+currency_text	value	394	VALUE({1})	('zł5',)	e	#VALUE!
+currency_text	value	395	VALUE({1})	('zł 5',)	e	#VALUE!
+currency_text	value	396	VALUE({1})	('-5zł',)	e	#VALUE!
+currency_text	value	397	VALUE({1})	('-5 zł',)	e	#VALUE!
+currency_text	value	398	VALUE({1})	('zł-5',)	e	#VALUE!
+currency_text	value	399	VALUE({1})	('-zł5',)	e	#VALUE!
+currency_text	value	400	VALUE({1})	('5zł-',)	e	#VALUE!
+currency_text	value	401	VALUE({1})	('(5zł)',)	e	#VALUE!
+currency_text	value	402	VALUE({1})	('(zł5)',)	e	#VALUE!
+currency_text	value	403	VALUE({1})	('(5 zł)',)	e	#VALUE!
+currency_text	value	404	VALUE({1})	('+5 zł',)	e	#VALUE!
+currency_text	value	405	VALUE({1})	('1,234.5 zł',)	e	#VALUE!
+currency_text	value	406	VALUE({1})	('zł1,234.5',)	e	#VALUE!
+currency_text	value	407	VALUE({1})	('5 zł ',)	e	#VALUE!
+currency_text	value	408	VALUE({1})	('5.5zł',)	e	#VALUE!
+currency_text	value	409	VALUE({1})	('5CHF',)	e	#VALUE!
+currency_text	value	410	VALUE({1})	('5 CHF',)	e	#VALUE!
+currency_text	value	411	VALUE({1})	('CHF5',)	e	#VALUE!
+currency_text	value	412	VALUE({1})	('CHF 5',)	e	#VALUE!
+currency_text	value	413	VALUE({1})	('-5CHF',)	e	#VALUE!
+currency_text	value	414	VALUE({1})	('-5 CHF',)	e	#VALUE!
+currency_text	value	415	VALUE({1})	('CHF-5',)	e	#VALUE!
+currency_text	value	416	VALUE({1})	('-CHF5',)	e	#VALUE!
+currency_text	value	417	VALUE({1})	('5CHF-',)	e	#VALUE!
+currency_text	value	418	VALUE({1})	('(5CHF)',)	e	#VALUE!
+currency_text	value	419	VALUE({1})	('(CHF5)',)	e	#VALUE!
+currency_text	value	420	VALUE({1})	('(5 CHF)',)	e	#VALUE!
+currency_text	value	421	VALUE({1})	('+5 CHF',)	e	#VALUE!
+currency_text	value	422	VALUE({1})	('1,234.5 CHF',)	e	#VALUE!
+currency_text	value	423	VALUE({1})	('CHF1,234.5',)	e	#VALUE!
+currency_text	value	424	VALUE({1})	('5 CHF ',)	e	#VALUE!
+currency_text	value	425	VALUE({1})	('5.5CHF',)	e	#VALUE!
+currency_text	value	426	VALUE({1})	('5R$',)	e	#VALUE!
+currency_text	value	427	VALUE({1})	('5 R$',)	e	#VALUE!
+currency_text	value	428	VALUE({1})	('R$5',)	e	#VALUE!
+currency_text	value	429	VALUE({1})	('R$ 5',)	e	#VALUE!
+currency_text	value	430	VALUE({1})	('-5R$',)	e	#VALUE!
+currency_text	value	431	VALUE({1})	('-5 R$',)	e	#VALUE!
+currency_text	value	432	VALUE({1})	('R$-5',)	e	#VALUE!
+currency_text	value	433	VALUE({1})	('-R$5',)	e	#VALUE!
+currency_text	value	434	VALUE({1})	('5R$-',)	e	#VALUE!
+currency_text	value	435	VALUE({1})	('(5R$)',)	e	#VALUE!
+currency_text	value	436	VALUE({1})	('(R$5)',)	e	#VALUE!
+currency_text	value	437	VALUE({1})	('(5 R$)',)	e	#VALUE!
+currency_text	value	438	VALUE({1})	('+5 R$',)	e	#VALUE!
+currency_text	value	439	VALUE({1})	('1,234.5 R$',)	e	#VALUE!
+currency_text	value	440	VALUE({1})	('R$1,234.5',)	e	#VALUE!
+currency_text	value	441	VALUE({1})	('5 R$ ',)	e	#VALUE!
+currency_text	value	442	VALUE({1})	('5.5R$',)	e	#VALUE!
+currency_text	value	443	VALUE({1})	('5US$',)	e	#VALUE!
+currency_text	value	444	VALUE({1})	('5 US$',)	e	#VALUE!
+currency_text	value	445	VALUE({1})	('US$5',)	e	#VALUE!
+currency_text	value	446	VALUE({1})	('US$ 5',)	e	#VALUE!
+currency_text	value	447	VALUE({1})	('-5US$',)	e	#VALUE!
+currency_text	value	448	VALUE({1})	('-5 US$',)	e	#VALUE!
+currency_text	value	449	VALUE({1})	('US$-5',)	e	#VALUE!
+currency_text	value	450	VALUE({1})	('-US$5',)	e	#VALUE!
+currency_text	value	451	VALUE({1})	('5US$-',)	e	#VALUE!
+currency_text	value	452	VALUE({1})	('(5US$)',)	e	#VALUE!
+currency_text	value	453	VALUE({1})	('(US$5)',)	e	#VALUE!
+currency_text	value	454	VALUE({1})	('(5 US$)',)	e	#VALUE!
+currency_text	value	455	VALUE({1})	('+5 US$',)	e	#VALUE!
+currency_text	value	456	VALUE({1})	('1,234.5 US$',)	e	#VALUE!
+currency_text	value	457	VALUE({1})	('US$1,234.5',)	e	#VALUE!
+currency_text	value	458	VALUE({1})	('5 US$ ',)	e	#VALUE!
+currency_text	value	459	VALUE({1})	('5.5US$',)	e	#VALUE!
+currency_text	times	460	{1}*1	('5$',)	e	#VALUE!
+currency_text	times	461	{1}*1	('5 $',)	e	#VALUE!
+currency_text	times	462	{1}*1	('$5',)	n	5.0
+currency_text	times	463	{1}*1	('$ 5',)	n	5.0
+currency_text	times	464	{1}*1	('-5$',)	e	#VALUE!
+currency_text	times	465	{1}*1	('-5 $',)	e	#VALUE!
+currency_text	times	466	{1}*1	('$-5',)	n	-5.0
+currency_text	times	467	{1}*1	('-$5',)	n	-5.0
+currency_text	times	468	{1}*1	('5$-',)	e	#VALUE!
+currency_text	times	469	{1}*1	('(5$)',)	e	#VALUE!
+currency_text	times	470	{1}*1	('($5)',)	n	-5.0
+currency_text	times	471	{1}*1	('(5 $)',)	e	#VALUE!
+currency_text	times	472	{1}*1	('+5 $',)	e	#VALUE!
+currency_text	times	473	{1}*1	('1,234.5 $',)	e	#VALUE!
+currency_text	times	474	{1}*1	('$1,234.5',)	n	1234.5
+currency_text	times	475	{1}*1	('5 $ ',)	e	#VALUE!
+currency_text	times	476	{1}*1	('5.5$',)	e	#VALUE!
+currency_text	times	477	{1}*1	('5€',)	n	5.0
+currency_text	times	478	{1}*1	('5 €',)	n	5.0
+currency_text	times	479	{1}*1	('€5',)	n	5.0
+currency_text	times	480	{1}*1	('€ 5',)	n	5.0
+currency_text	times	481	{1}*1	('-5€',)	n	-5.0
+currency_text	times	482	{1}*1	('-5 €',)	n	-5.0
+currency_text	times	483	{1}*1	('€-5',)	n	-5.0
+currency_text	times	484	{1}*1	('-€5',)	n	-5.0
+currency_text	times	485	{1}*1	('5€-',)	e	#VALUE!
+currency_text	times	486	{1}*1	('(5€)',)	n	-5.0
+currency_text	times	487	{1}*1	('(€5)',)	n	-5.0
+currency_text	times	488	{1}*1	('(5 €)',)	n	-5.0
+currency_text	times	489	{1}*1	('+5 €',)	n	5.0
+currency_text	times	490	{1}*1	('1,234.5 €',)	n	1234.5
+currency_text	times	491	{1}*1	('€1,234.5',)	n	1234.5
+currency_text	times	492	{1}*1	('5 € ',)	n	5.0
+currency_text	times	493	{1}*1	('5.5€',)	n	5.5
+currency_text	times	494	{1}*1	('5£',)	e	#VALUE!
+currency_text	times	495	{1}*1	('5 £',)	e	#VALUE!
+currency_text	times	496	{1}*1	('£5',)	e	#VALUE!
+currency_text	times	497	{1}*1	('£ 5',)	e	#VALUE!
+currency_text	times	498	{1}*1	('-5£',)	e	#VALUE!
+currency_text	times	499	{1}*1	('-5 £',)	e	#VALUE!
+currency_text	times	500	{1}*1	('£-5',)	e	#VALUE!
+currency_text	times	501	{1}*1	('-£5',)	e	#VALUE!
+currency_text	times	502	{1}*1	('5£-',)	e	#VALUE!
+currency_text	times	503	{1}*1	('(5£)',)	e	#VALUE!
+currency_text	times	504	{1}*1	('(£5)',)	e	#VALUE!
+currency_text	times	505	{1}*1	('(5 £)',)	e	#VALUE!
+currency_text	times	506	{1}*1	('+5 £',)	e	#VALUE!
+currency_text	times	507	{1}*1	('1,234.5 £',)	e	#VALUE!
+currency_text	times	508	{1}*1	('£1,234.5',)	e	#VALUE!
+currency_text	times	509	{1}*1	('5 £ ',)	e	#VALUE!
+currency_text	times	510	{1}*1	('5.5£',)	e	#VALUE!
+currency_text	times	511	{1}*1	('5¥',)	e	#VALUE!
+currency_text	times	512	{1}*1	('5 ¥',)	e	#VALUE!
+currency_text	times	513	{1}*1	('¥5',)	e	#VALUE!
+currency_text	times	514	{1}*1	('¥ 5',)	e	#VALUE!
+currency_text	times	515	{1}*1	('-5¥',)	e	#VALUE!
+currency_text	times	516	{1}*1	('-5 ¥',)	e	#VALUE!
+currency_text	times	517	{1}*1	('¥-5',)	e	#VALUE!
+currency_text	times	518	{1}*1	('-¥5',)	e	#VALUE!
+currency_text	times	519	{1}*1	('5¥-',)	e	#VALUE!
+currency_text	times	520	{1}*1	('(5¥)',)	e	#VALUE!
+currency_text	times	521	{1}*1	('(¥5)',)	e	#VALUE!
+currency_text	times	522	{1}*1	('(5 ¥)',)	e	#VALUE!
+currency_text	times	523	{1}*1	('+5 ¥',)	e	#VALUE!
+currency_text	times	524	{1}*1	('1,234.5 ¥',)	e	#VALUE!
+currency_text	times	525	{1}*1	('¥1,234.5',)	e	#VALUE!
+currency_text	times	526	{1}*1	('5 ¥ ',)	e	#VALUE!
+currency_text	times	527	{1}*1	('5.5¥',)	e	#VALUE!
+currency_text	times	528	{1}*1	('5¢',)	e	#VALUE!
+currency_text	times	529	{1}*1	('5 ¢',)	e	#VALUE!
+currency_text	times	530	{1}*1	('¢5',)	e	#VALUE!
+currency_text	times	531	{1}*1	('¢ 5',)	e	#VALUE!
+currency_text	times	532	{1}*1	('-5¢',)	e	#VALUE!
+currency_text	times	533	{1}*1	('-5 ¢',)	e	#VALUE!
+currency_text	times	534	{1}*1	('¢-5',)	e	#VALUE!
+currency_text	times	535	{1}*1	('-¢5',)	e	#VALUE!
+currency_text	times	536	{1}*1	('5¢-',)	e	#VALUE!
+currency_text	times	537	{1}*1	('(5¢)',)	e	#VALUE!
+currency_text	times	538	{1}*1	('(¢5)',)	e	#VALUE!
+currency_text	times	539	{1}*1	('(5 ¢)',)	e	#VALUE!
+currency_text	times	540	{1}*1	('+5 ¢',)	e	#VALUE!
+currency_text	times	541	{1}*1	('1,234.5 ¢',)	e	#VALUE!
+currency_text	times	542	{1}*1	('¢1,234.5',)	e	#VALUE!
+currency_text	times	543	{1}*1	('5 ¢ ',)	e	#VALUE!
+currency_text	times	544	{1}*1	('5.5¢',)	e	#VALUE!
+currency_text	times	545	{1}*1	('5₩',)	e	#VALUE!
+currency_text	times	546	{1}*1	('5 ₩',)	e	#VALUE!
+currency_text	times	547	{1}*1	('₩5',)	e	#VALUE!
+currency_text	times	548	{1}*1	('₩ 5',)	e	#VALUE!
+currency_text	times	549	{1}*1	('-5₩',)	e	#VALUE!
+currency_text	times	550	{1}*1	('-5 ₩',)	e	#VALUE!
+currency_text	times	551	{1}*1	('₩-5',)	e	#VALUE!
+currency_text	times	552	{1}*1	('-₩5',)	e	#VALUE!
+currency_text	times	553	{1}*1	('5₩-',)	e	#VALUE!
+currency_text	times	554	{1}*1	('(5₩)',)	e	#VALUE!
+currency_text	times	555	{1}*1	('(₩5)',)	e	#VALUE!
+currency_text	times	556	{1}*1	('(5 ₩)',)	e	#VALUE!
+currency_text	times	557	{1}*1	('+5 ₩',)	e	#VALUE!
+currency_text	times	558	{1}*1	('1,234.5 ₩',)	e	#VALUE!
+currency_text	times	559	{1}*1	('₩1,234.5',)	e	#VALUE!
+currency_text	times	560	{1}*1	('5 ₩ ',)	e	#VALUE!
+currency_text	times	561	{1}*1	('5.5₩',)	e	#VALUE!
+currency_text	times	562	{1}*1	('5₹',)	e	#VALUE!
+currency_text	times	563	{1}*1	('5 ₹',)	e	#VALUE!
+currency_text	times	564	{1}*1	('₹5',)	e	#VALUE!
+currency_text	times	565	{1}*1	('₹ 5',)	e	#VALUE!
+currency_text	times	566	{1}*1	('-5₹',)	e	#VALUE!
+currency_text	times	567	{1}*1	('-5 ₹',)	e	#VALUE!
+currency_text	times	568	{1}*1	('₹-5',)	e	#VALUE!
+currency_text	times	569	{1}*1	('-₹5',)	e	#VALUE!
+currency_text	times	570	{1}*1	('5₹-',)	e	#VALUE!
+currency_text	times	571	{1}*1	('(5₹)',)	e	#VALUE!
+currency_text	times	572	{1}*1	('(₹5)',)	e	#VALUE!
+currency_text	times	573	{1}*1	('(5 ₹)',)	e	#VALUE!
+currency_text	times	574	{1}*1	('+5 ₹',)	e	#VALUE!
+currency_text	times	575	{1}*1	('1,234.5 ₹',)	e	#VALUE!
+currency_text	times	576	{1}*1	('₹1,234.5',)	e	#VALUE!
+currency_text	times	577	{1}*1	('5 ₹ ',)	e	#VALUE!
+currency_text	times	578	{1}*1	('5.5₹',)	e	#VALUE!
+currency_text	times	579	{1}*1	('5₽',)	e	#VALUE!
+currency_text	times	580	{1}*1	('5 ₽',)	e	#VALUE!
+currency_text	times	581	{1}*1	('₽5',)	e	#VALUE!
+currency_text	times	582	{1}*1	('₽ 5',)	e	#VALUE!
+currency_text	times	583	{1}*1	('-5₽',)	e	#VALUE!
+currency_text	times	584	{1}*1	('-5 ₽',)	e	#VALUE!
+currency_text	times	585	{1}*1	('₽-5',)	e	#VALUE!
+currency_text	times	586	{1}*1	('-₽5',)	e	#VALUE!
+currency_text	times	587	{1}*1	('5₽-',)	e	#VALUE!
+currency_text	times	588	{1}*1	('(5₽)',)	e	#VALUE!
+currency_text	times	589	{1}*1	('(₽5)',)	e	#VALUE!
+currency_text	times	590	{1}*1	('(5 ₽)',)	e	#VALUE!
+currency_text	times	591	{1}*1	('+5 ₽',)	e	#VALUE!
+currency_text	times	592	{1}*1	('1,234.5 ₽',)	e	#VALUE!
+currency_text	times	593	{1}*1	('₽1,234.5',)	e	#VALUE!
+currency_text	times	594	{1}*1	('5 ₽ ',)	e	#VALUE!
+currency_text	times	595	{1}*1	('5.5₽',)	e	#VALUE!
+currency_text	times	596	{1}*1	('5₺',)	e	#VALUE!
+currency_text	times	597	{1}*1	('5 ₺',)	e	#VALUE!
+currency_text	times	598	{1}*1	('₺5',)	e	#VALUE!
+currency_text	times	599	{1}*1	('₺ 5',)	e	#VALUE!
+currency_text	times	600	{1}*1	('-5₺',)	e	#VALUE!
+currency_text	times	601	{1}*1	('-5 ₺',)	e	#VALUE!
+currency_text	times	602	{1}*1	('₺-5',)	e	#VALUE!
+currency_text	times	603	{1}*1	('-₺5',)	e	#VALUE!
+currency_text	times	604	{1}*1	('5₺-',)	e	#VALUE!
+currency_text	times	605	{1}*1	('(5₺)',)	e	#VALUE!
+currency_text	times	606	{1}*1	('(₺5)',)	e	#VALUE!
+currency_text	times	607	{1}*1	('(5 ₺)',)	e	#VALUE!
+currency_text	times	608	{1}*1	('+5 ₺',)	e	#VALUE!
+currency_text	times	609	{1}*1	('1,234.5 ₺',)	e	#VALUE!
+currency_text	times	610	{1}*1	('₺1,234.5',)	e	#VALUE!
+currency_text	times	611	{1}*1	('5 ₺ ',)	e	#VALUE!
+currency_text	times	612	{1}*1	('5.5₺',)	e	#VALUE!
+currency_text	times	613	{1}*1	('5₪',)	e	#VALUE!
+currency_text	times	614	{1}*1	('5 ₪',)	e	#VALUE!
+currency_text	times	615	{1}*1	('₪5',)	e	#VALUE!
+currency_text	times	616	{1}*1	('₪ 5',)	e	#VALUE!
+currency_text	times	617	{1}*1	('-5₪',)	e	#VALUE!
+currency_text	times	618	{1}*1	('-5 ₪',)	e	#VALUE!
+currency_text	times	619	{1}*1	('₪-5',)	e	#VALUE!
+currency_text	times	620	{1}*1	('-₪5',)	e	#VALUE!
+currency_text	times	621	{1}*1	('5₪-',)	e	#VALUE!
+currency_text	times	622	{1}*1	('(5₪)',)	e	#VALUE!
+currency_text	times	623	{1}*1	('(₪5)',)	e	#VALUE!
+currency_text	times	624	{1}*1	('(5 ₪)',)	e	#VALUE!
+currency_text	times	625	{1}*1	('+5 ₪',)	e	#VALUE!
+currency_text	times	626	{1}*1	('1,234.5 ₪',)	e	#VALUE!
+currency_text	times	627	{1}*1	('₪1,234.5',)	e	#VALUE!
+currency_text	times	628	{1}*1	('5 ₪ ',)	e	#VALUE!
+currency_text	times	629	{1}*1	('5.5₪',)	e	#VALUE!
+currency_text	times	630	{1}*1	('5฿',)	e	#VALUE!
+currency_text	times	631	{1}*1	('5 ฿',)	e	#VALUE!
+currency_text	times	632	{1}*1	('฿5',)	e	#VALUE!
+currency_text	times	633	{1}*1	('฿ 5',)	e	#VALUE!
+currency_text	times	634	{1}*1	('-5฿',)	e	#VALUE!
+currency_text	times	635	{1}*1	('-5 ฿',)	e	#VALUE!
+currency_text	times	636	{1}*1	('฿-5',)	e	#VALUE!
+currency_text	times	637	{1}*1	('-฿5',)	e	#VALUE!
+currency_text	times	638	{1}*1	('5฿-',)	e	#VALUE!
+currency_text	times	639	{1}*1	('(5฿)',)	e	#VALUE!
+currency_text	times	640	{1}*1	('(฿5)',)	e	#VALUE!
+currency_text	times	641	{1}*1	('(5 ฿)',)	e	#VALUE!
+currency_text	times	642	{1}*1	('+5 ฿',)	e	#VALUE!
+currency_text	times	643	{1}*1	('1,234.5 ฿',)	e	#VALUE!
+currency_text	times	644	{1}*1	('฿1,234.5',)	e	#VALUE!
+currency_text	times	645	{1}*1	('5 ฿ ',)	e	#VALUE!
+currency_text	times	646	{1}*1	('5.5฿',)	e	#VALUE!
+currency_text	times	647	{1}*1	('5₫',)	e	#VALUE!
+currency_text	times	648	{1}*1	('5 ₫',)	e	#VALUE!
+currency_text	times	649	{1}*1	('₫5',)	e	#VALUE!
+currency_text	times	650	{1}*1	('₫ 5',)	e	#VALUE!
+currency_text	times	651	{1}*1	('-5₫',)	e	#VALUE!
+currency_text	times	652	{1}*1	('-5 ₫',)	e	#VALUE!
+currency_text	times	653	{1}*1	('₫-5',)	e	#VALUE!
+currency_text	times	654	{1}*1	('-₫5',)	e	#VALUE!
+currency_text	times	655	{1}*1	('5₫-',)	e	#VALUE!
+currency_text	times	656	{1}*1	('(5₫)',)	e	#VALUE!
+currency_text	times	657	{1}*1	('(₫5)',)	e	#VALUE!
+currency_text	times	658	{1}*1	('(5 ₫)',)	e	#VALUE!
+currency_text	times	659	{1}*1	('+5 ₫',)	e	#VALUE!
+currency_text	times	660	{1}*1	('1,234.5 ₫',)	e	#VALUE!
+currency_text	times	661	{1}*1	('₫1,234.5',)	e	#VALUE!
+currency_text	times	662	{1}*1	('5 ₫ ',)	e	#VALUE!
+currency_text	times	663	{1}*1	('5.5₫',)	e	#VALUE!
+currency_text	times	664	{1}*1	('5₱',)	e	#VALUE!
+currency_text	times	665	{1}*1	('5 ₱',)	e	#VALUE!
+currency_text	times	666	{1}*1	('₱5',)	e	#VALUE!
+currency_text	times	667	{1}*1	('₱ 5',)	e	#VALUE!
+currency_text	times	668	{1}*1	('-5₱',)	e	#VALUE!
+currency_text	times	669	{1}*1	('-5 ₱',)	e	#VALUE!
+currency_text	times	670	{1}*1	('₱-5',)	e	#VALUE!
+currency_text	times	671	{1}*1	('-₱5',)	e	#VALUE!
+currency_text	times	672	{1}*1	('5₱-',)	e	#VALUE!
+currency_text	times	673	{1}*1	('(5₱)',)	e	#VALUE!
+currency_text	times	674	{1}*1	('(₱5)',)	e	#VALUE!
+currency_text	times	675	{1}*1	('(5 ₱)',)	e	#VALUE!
+currency_text	times	676	{1}*1	('+5 ₱',)	e	#VALUE!
+currency_text	times	677	{1}*1	('1,234.5 ₱',)	e	#VALUE!
+currency_text	times	678	{1}*1	('₱1,234.5',)	e	#VALUE!
+currency_text	times	679	{1}*1	('5 ₱ ',)	e	#VALUE!
+currency_text	times	680	{1}*1	('5.5₱',)	e	#VALUE!
+currency_text	times	681	{1}*1	('5₴',)	e	#VALUE!
+currency_text	times	682	{1}*1	('5 ₴',)	e	#VALUE!
+currency_text	times	683	{1}*1	('₴5',)	e	#VALUE!
+currency_text	times	684	{1}*1	('₴ 5',)	e	#VALUE!
+currency_text	times	685	{1}*1	('-5₴',)	e	#VALUE!
+currency_text	times	686	{1}*1	('-5 ₴',)	e	#VALUE!
+currency_text	times	687	{1}*1	('₴-5',)	e	#VALUE!
+currency_text	times	688	{1}*1	('-₴5',)	e	#VALUE!
+currency_text	times	689	{1}*1	('5₴-',)	e	#VALUE!
+currency_text	times	690	{1}*1	('(5₴)',)	e	#VALUE!
+currency_text	times	691	{1}*1	('(₴5)',)	e	#VALUE!
+currency_text	times	692	{1}*1	('(5 ₴)',)	e	#VALUE!
+currency_text	times	693	{1}*1	('+5 ₴',)	e	#VALUE!
+currency_text	times	694	{1}*1	('1,234.5 ₴',)	e	#VALUE!
+currency_text	times	695	{1}*1	('₴1,234.5',)	e	#VALUE!
+currency_text	times	696	{1}*1	('5 ₴ ',)	e	#VALUE!
+currency_text	times	697	{1}*1	('5.5₴',)	e	#VALUE!
+currency_text	times	698	{1}*1	('5₦',)	e	#VALUE!
+currency_text	times	699	{1}*1	('5 ₦',)	e	#VALUE!
+currency_text	times	700	{1}*1	('₦5',)	e	#VALUE!
+currency_text	times	701	{1}*1	('₦ 5',)	e	#VALUE!
+currency_text	times	702	{1}*1	('-5₦',)	e	#VALUE!
+currency_text	times	703	{1}*1	('-5 ₦',)	e	#VALUE!
+currency_text	times	704	{1}*1	('₦-5',)	e	#VALUE!
+currency_text	times	705	{1}*1	('-₦5',)	e	#VALUE!
+currency_text	times	706	{1}*1	('5₦-',)	e	#VALUE!
+currency_text	times	707	{1}*1	('(5₦)',)	e	#VALUE!
+currency_text	times	708	{1}*1	('(₦5)',)	e	#VALUE!
+currency_text	times	709	{1}*1	('(5 ₦)',)	e	#VALUE!
+currency_text	times	710	{1}*1	('+5 ₦',)	e	#VALUE!
+currency_text	times	711	{1}*1	('1,234.5 ₦',)	e	#VALUE!
+currency_text	times	712	{1}*1	('₦1,234.5',)	e	#VALUE!
+currency_text	times	713	{1}*1	('5 ₦ ',)	e	#VALUE!
+currency_text	times	714	{1}*1	('5.5₦',)	e	#VALUE!
+currency_text	times	715	{1}*1	('5₡',)	e	#VALUE!
+currency_text	times	716	{1}*1	('5 ₡',)	e	#VALUE!
+currency_text	times	717	{1}*1	('₡5',)	e	#VALUE!
+currency_text	times	718	{1}*1	('₡ 5',)	e	#VALUE!
+currency_text	times	719	{1}*1	('-5₡',)	e	#VALUE!
+currency_text	times	720	{1}*1	('-5 ₡',)	e	#VALUE!
+currency_text	times	721	{1}*1	('₡-5',)	e	#VALUE!
+currency_text	times	722	{1}*1	('-₡5',)	e	#VALUE!
+currency_text	times	723	{1}*1	('5₡-',)	e	#VALUE!
+currency_text	times	724	{1}*1	('(5₡)',)	e	#VALUE!
+currency_text	times	725	{1}*1	('(₡5)',)	e	#VALUE!
+currency_text	times	726	{1}*1	('(5 ₡)',)	e	#VALUE!
+currency_text	times	727	{1}*1	('+5 ₡',)	e	#VALUE!
+currency_text	times	728	{1}*1	('1,234.5 ₡',)	e	#VALUE!
+currency_text	times	729	{1}*1	('₡1,234.5',)	e	#VALUE!
+currency_text	times	730	{1}*1	('5 ₡ ',)	e	#VALUE!
+currency_text	times	731	{1}*1	('5.5₡',)	e	#VALUE!
+currency_text	times	732	{1}*1	('5₲',)	e	#VALUE!
+currency_text	times	733	{1}*1	('5 ₲',)	e	#VALUE!
+currency_text	times	734	{1}*1	('₲5',)	e	#VALUE!
+currency_text	times	735	{1}*1	('₲ 5',)	e	#VALUE!
+currency_text	times	736	{1}*1	('-5₲',)	e	#VALUE!
+currency_text	times	737	{1}*1	('-5 ₲',)	e	#VALUE!
+currency_text	times	738	{1}*1	('₲-5',)	e	#VALUE!
+currency_text	times	739	{1}*1	('-₲5',)	e	#VALUE!
+currency_text	times	740	{1}*1	('5₲-',)	e	#VALUE!
+currency_text	times	741	{1}*1	('(5₲)',)	e	#VALUE!
+currency_text	times	742	{1}*1	('(₲5)',)	e	#VALUE!
+currency_text	times	743	{1}*1	('(5 ₲)',)	e	#VALUE!
+currency_text	times	744	{1}*1	('+5 ₲',)	e	#VALUE!
+currency_text	times	745	{1}*1	('1,234.5 ₲',)	e	#VALUE!
+currency_text	times	746	{1}*1	('₲1,234.5',)	e	#VALUE!
+currency_text	times	747	{1}*1	('5 ₲ ',)	e	#VALUE!
+currency_text	times	748	{1}*1	('5.5₲',)	e	#VALUE!
+currency_text	times	749	{1}*1	('5₵',)	e	#VALUE!
+currency_text	times	750	{1}*1	('5 ₵',)	e	#VALUE!
+currency_text	times	751	{1}*1	('₵5',)	e	#VALUE!
+currency_text	times	752	{1}*1	('₵ 5',)	e	#VALUE!
+currency_text	times	753	{1}*1	('-5₵',)	e	#VALUE!
+currency_text	times	754	{1}*1	('-5 ₵',)	e	#VALUE!
+currency_text	times	755	{1}*1	('₵-5',)	e	#VALUE!
+currency_text	times	756	{1}*1	('-₵5',)	e	#VALUE!
+currency_text	times	757	{1}*1	('5₵-',)	e	#VALUE!
+currency_text	times	758	{1}*1	('(5₵)',)	e	#VALUE!
+currency_text	times	759	{1}*1	('(₵5)',)	e	#VALUE!
+currency_text	times	760	{1}*1	('(5 ₵)',)	e	#VALUE!
+currency_text	times	761	{1}*1	('+5 ₵',)	e	#VALUE!
+currency_text	times	762	{1}*1	('1,234.5 ₵',)	e	#VALUE!
+currency_text	times	763	{1}*1	('₵1,234.5',)	e	#VALUE!
+currency_text	times	764	{1}*1	('5 ₵ ',)	e	#VALUE!
+currency_text	times	765	{1}*1	('5.5₵',)	e	#VALUE!
+currency_text	times	766	{1}*1	('5₸',)	e	#VALUE!
+currency_text	times	767	{1}*1	('5 ₸',)	e	#VALUE!
+currency_text	times	768	{1}*1	('₸5',)	e	#VALUE!
+currency_text	times	769	{1}*1	('₸ 5',)	e	#VALUE!
+currency_text	times	770	{1}*1	('-5₸',)	e	#VALUE!
+currency_text	times	771	{1}*1	('-5 ₸',)	e	#VALUE!
+currency_text	times	772	{1}*1	('₸-5',)	e	#VALUE!
+currency_text	times	773	{1}*1	('-₸5',)	e	#VALUE!
+currency_text	times	774	{1}*1	('5₸-',)	e	#VALUE!
+currency_text	times	775	{1}*1	('(5₸)',)	e	#VALUE!
+currency_text	times	776	{1}*1	('(₸5)',)	e	#VALUE!
+currency_text	times	777	{1}*1	('(5 ₸)',)	e	#VALUE!
+currency_text	times	778	{1}*1	('+5 ₸',)	e	#VALUE!
+currency_text	times	779	{1}*1	('1,234.5 ₸',)	e	#VALUE!
+currency_text	times	780	{1}*1	('₸1,234.5',)	e	#VALUE!
+currency_text	times	781	{1}*1	('5 ₸ ',)	e	#VALUE!
+currency_text	times	782	{1}*1	('5.5₸',)	e	#VALUE!
+currency_text	times	783	{1}*1	('5₼',)	e	#VALUE!
+currency_text	times	784	{1}*1	('5 ₼',)	e	#VALUE!
+currency_text	times	785	{1}*1	('₼5',)	e	#VALUE!
+currency_text	times	786	{1}*1	('₼ 5',)	e	#VALUE!
+currency_text	times	787	{1}*1	('-5₼',)	e	#VALUE!
+currency_text	times	788	{1}*1	('-5 ₼',)	e	#VALUE!
+currency_text	times	789	{1}*1	('₼-5',)	e	#VALUE!
+currency_text	times	790	{1}*1	('-₼5',)	e	#VALUE!
+currency_text	times	791	{1}*1	('5₼-',)	e	#VALUE!
+currency_text	times	792	{1}*1	('(5₼)',)	e	#VALUE!
+currency_text	times	793	{1}*1	('(₼5)',)	e	#VALUE!
+currency_text	times	794	{1}*1	('(5 ₼)',)	e	#VALUE!
+currency_text	times	795	{1}*1	('+5 ₼',)	e	#VALUE!
+currency_text	times	796	{1}*1	('1,234.5 ₼',)	e	#VALUE!
+currency_text	times	797	{1}*1	('₼1,234.5',)	e	#VALUE!
+currency_text	times	798	{1}*1	('5 ₼ ',)	e	#VALUE!
+currency_text	times	799	{1}*1	('5.5₼',)	e	#VALUE!
+currency_text	times	800	{1}*1	('5₾',)	e	#VALUE!
+currency_text	times	801	{1}*1	('5 ₾',)	e	#VALUE!
+currency_text	times	802	{1}*1	('₾5',)	e	#VALUE!
+currency_text	times	803	{1}*1	('₾ 5',)	e	#VALUE!
+currency_text	times	804	{1}*1	('-5₾',)	e	#VALUE!
+currency_text	times	805	{1}*1	('-5 ₾',)	e	#VALUE!
+currency_text	times	806	{1}*1	('₾-5',)	e	#VALUE!
+currency_text	times	807	{1}*1	('-₾5',)	e	#VALUE!
+currency_text	times	808	{1}*1	('5₾-',)	e	#VALUE!
+currency_text	times	809	{1}*1	('(5₾)',)	e	#VALUE!
+currency_text	times	810	{1}*1	('(₾5)',)	e	#VALUE!
+currency_text	times	811	{1}*1	('(5 ₾)',)	e	#VALUE!
+currency_text	times	812	{1}*1	('+5 ₾',)	e	#VALUE!
+currency_text	times	813	{1}*1	('1,234.5 ₾',)	e	#VALUE!
+currency_text	times	814	{1}*1	('₾1,234.5',)	e	#VALUE!
+currency_text	times	815	{1}*1	('5 ₾ ',)	e	#VALUE!
+currency_text	times	816	{1}*1	('5.5₾',)	e	#VALUE!
+currency_text	times	817	{1}*1	('5¤',)	e	#VALUE!
+currency_text	times	818	{1}*1	('5 ¤',)	e	#VALUE!
+currency_text	times	819	{1}*1	('¤5',)	e	#VALUE!
+currency_text	times	820	{1}*1	('¤ 5',)	e	#VALUE!
+currency_text	times	821	{1}*1	('-5¤',)	e	#VALUE!
+currency_text	times	822	{1}*1	('-5 ¤',)	e	#VALUE!
+currency_text	times	823	{1}*1	('¤-5',)	e	#VALUE!
+currency_text	times	824	{1}*1	('-¤5',)	e	#VALUE!
+currency_text	times	825	{1}*1	('5¤-',)	e	#VALUE!
+currency_text	times	826	{1}*1	('(5¤)',)	e	#VALUE!
+currency_text	times	827	{1}*1	('(¤5)',)	e	#VALUE!
+currency_text	times	828	{1}*1	('(5 ¤)',)	e	#VALUE!
+currency_text	times	829	{1}*1	('+5 ¤',)	e	#VALUE!
+currency_text	times	830	{1}*1	('1,234.5 ¤',)	e	#VALUE!
+currency_text	times	831	{1}*1	('¤1,234.5',)	e	#VALUE!
+currency_text	times	832	{1}*1	('5 ¤ ',)	e	#VALUE!
+currency_text	times	833	{1}*1	('5.5¤',)	e	#VALUE!
+currency_text	times	834	{1}*1	('5kr',)	e	#VALUE!
+currency_text	times	835	{1}*1	('5 kr',)	e	#VALUE!
+currency_text	times	836	{1}*1	('kr5',)	e	#VALUE!
+currency_text	times	837	{1}*1	('kr 5',)	e	#VALUE!
+currency_text	times	838	{1}*1	('-5kr',)	e	#VALUE!
+currency_text	times	839	{1}*1	('-5 kr',)	e	#VALUE!
+currency_text	times	840	{1}*1	('kr-5',)	e	#VALUE!
+currency_text	times	841	{1}*1	('-kr5',)	e	#VALUE!
+currency_text	times	842	{1}*1	('5kr-',)	e	#VALUE!
+currency_text	times	843	{1}*1	('(5kr)',)	e	#VALUE!
+currency_text	times	844	{1}*1	('(kr5)',)	e	#VALUE!
+currency_text	times	845	{1}*1	('(5 kr)',)	e	#VALUE!
+currency_text	times	846	{1}*1	('+5 kr',)	e	#VALUE!
+currency_text	times	847	{1}*1	('1,234.5 kr',)	e	#VALUE!
+currency_text	times	848	{1}*1	('kr1,234.5',)	e	#VALUE!
+currency_text	times	849	{1}*1	('5 kr ',)	e	#VALUE!
+currency_text	times	850	{1}*1	('5.5kr',)	e	#VALUE!
+currency_text	times	851	{1}*1	('5zł',)	e	#VALUE!
+currency_text	times	852	{1}*1	('5 zł',)	e	#VALUE!
+currency_text	times	853	{1}*1	('zł5',)	e	#VALUE!
+currency_text	times	854	{1}*1	('zł 5',)	e	#VALUE!
+currency_text	times	855	{1}*1	('-5zł',)	e	#VALUE!
+currency_text	times	856	{1}*1	('-5 zł',)	e	#VALUE!
+currency_text	times	857	{1}*1	('zł-5',)	e	#VALUE!
+currency_text	times	858	{1}*1	('-zł5',)	e	#VALUE!
+currency_text	times	859	{1}*1	('5zł-',)	e	#VALUE!
+currency_text	times	860	{1}*1	('(5zł)',)	e	#VALUE!
+currency_text	times	861	{1}*1	('(zł5)',)	e	#VALUE!
+currency_text	times	862	{1}*1	('(5 zł)',)	e	#VALUE!
+currency_text	times	863	{1}*1	('+5 zł',)	e	#VALUE!
+currency_text	times	864	{1}*1	('1,234.5 zł',)	e	#VALUE!
+currency_text	times	865	{1}*1	('zł1,234.5',)	e	#VALUE!
+currency_text	times	866	{1}*1	('5 zł ',)	e	#VALUE!
+currency_text	times	867	{1}*1	('5.5zł',)	e	#VALUE!
+currency_text	times	868	{1}*1	('5CHF',)	e	#VALUE!
+currency_text	times	869	{1}*1	('5 CHF',)	e	#VALUE!
+currency_text	times	870	{1}*1	('CHF5',)	e	#VALUE!
+currency_text	times	871	{1}*1	('CHF 5',)	e	#VALUE!
+currency_text	times	872	{1}*1	('-5CHF',)	e	#VALUE!
+currency_text	times	873	{1}*1	('-5 CHF',)	e	#VALUE!
+currency_text	times	874	{1}*1	('CHF-5',)	e	#VALUE!
+currency_text	times	875	{1}*1	('-CHF5',)	e	#VALUE!
+currency_text	times	876	{1}*1	('5CHF-',)	e	#VALUE!
+currency_text	times	877	{1}*1	('(5CHF)',)	e	#VALUE!
+currency_text	times	878	{1}*1	('(CHF5)',)	e	#VALUE!
+currency_text	times	879	{1}*1	('(5 CHF)',)	e	#VALUE!
+currency_text	times	880	{1}*1	('+5 CHF',)	e	#VALUE!
+currency_text	times	881	{1}*1	('1,234.5 CHF',)	e	#VALUE!
+currency_text	times	882	{1}*1	('CHF1,234.5',)	e	#VALUE!
+currency_text	times	883	{1}*1	('5 CHF ',)	e	#VALUE!
+currency_text	times	884	{1}*1	('5.5CHF',)	e	#VALUE!
+currency_text	times	885	{1}*1	('5R$',)	e	#VALUE!
+currency_text	times	886	{1}*1	('5 R$',)	e	#VALUE!
+currency_text	times	887	{1}*1	('R$5',)	e	#VALUE!
+currency_text	times	888	{1}*1	('R$ 5',)	e	#VALUE!
+currency_text	times	889	{1}*1	('-5R$',)	e	#VALUE!
+currency_text	times	890	{1}*1	('-5 R$',)	e	#VALUE!
+currency_text	times	891	{1}*1	('R$-5',)	e	#VALUE!
+currency_text	times	892	{1}*1	('-R$5',)	e	#VALUE!
+currency_text	times	893	{1}*1	('5R$-',)	e	#VALUE!
+currency_text	times	894	{1}*1	('(5R$)',)	e	#VALUE!
+currency_text	times	895	{1}*1	('(R$5)',)	e	#VALUE!
+currency_text	times	896	{1}*1	('(5 R$)',)	e	#VALUE!
+currency_text	times	897	{1}*1	('+5 R$',)	e	#VALUE!
+currency_text	times	898	{1}*1	('1,234.5 R$',)	e	#VALUE!
+currency_text	times	899	{1}*1	('R$1,234.5',)	e	#VALUE!
+currency_text	times	900	{1}*1	('5 R$ ',)	e	#VALUE!
+currency_text	times	901	{1}*1	('5.5R$',)	e	#VALUE!
+currency_text	times	902	{1}*1	('5US$',)	e	#VALUE!
+currency_text	times	903	{1}*1	('5 US$',)	e	#VALUE!
+currency_text	times	904	{1}*1	('US$5',)	e	#VALUE!
+currency_text	times	905	{1}*1	('US$ 5',)	e	#VALUE!
+currency_text	times	906	{1}*1	('-5US$',)	e	#VALUE!
+currency_text	times	907	{1}*1	('-5 US$',)	e	#VALUE!
+currency_text	times	908	{1}*1	('US$-5',)	e	#VALUE!
+currency_text	times	909	{1}*1	('-US$5',)	e	#VALUE!
+currency_text	times	910	{1}*1	('5US$-',)	e	#VALUE!
+currency_text	times	911	{1}*1	('(5US$)',)	e	#VALUE!
+currency_text	times	912	{1}*1	('(US$5)',)	e	#VALUE!
+currency_text	times	913	{1}*1	('(5 US$)',)	e	#VALUE!
+currency_text	times	914	{1}*1	('+5 US$',)	e	#VALUE!
+currency_text	times	915	{1}*1	('1,234.5 US$',)	e	#VALUE!
+currency_text	times	916	{1}*1	('US$1,234.5',)	e	#VALUE!
+currency_text	times	917	{1}*1	('5 US$ ',)	e	#VALUE!
+currency_text	times	918	{1}*1	('5.5US$',)	e	#VALUE!
+currency_text	countif	919	COUNTIF(BB1:BB4,{1})	('5$',)	n	0.0
+currency_text	countif	920	COUNTIF(BB1:BB4,{1})	('5 $',)	n	0.0
+currency_text	countif	921	COUNTIF(BB1:BB4,{1})	('$5',)	n	1.0
+currency_text	countif	922	COUNTIF(BB1:BB4,{1})	('$ 5',)	n	1.0
+currency_text	countif	923	COUNTIF(BB1:BB4,{1})	('-5$',)	n	0.0
+currency_text	countif	924	COUNTIF(BB1:BB4,{1})	('-5 $',)	n	0.0
+currency_text	countif	925	COUNTIF(BB1:BB4,{1})	('$-5',)	n	1.0
+currency_text	countif	926	COUNTIF(BB1:BB4,{1})	('-$5',)	n	1.0
+currency_text	countif	927	COUNTIF(BB1:BB4,{1})	('5$-',)	n	0.0
+currency_text	countif	928	COUNTIF(BB1:BB4,{1})	('(5$)',)	n	0.0
+currency_text	countif	929	COUNTIF(BB1:BB4,{1})	('($5)',)	n	1.0
+currency_text	countif	930	COUNTIF(BB1:BB4,{1})	('(5 $)',)	n	0.0
+currency_text	countif	931	COUNTIF(BB1:BB4,{1})	('+5 $',)	n	0.0
+currency_text	countif	932	COUNTIF(BB1:BB4,{1})	('1,234.5 $',)	n	0.0
+currency_text	countif	933	COUNTIF(BB1:BB4,{1})	('$1,234.5',)	n	1.0
+currency_text	countif	934	COUNTIF(BB1:BB4,{1})	('5 $ ',)	n	0.0
+currency_text	countif	935	COUNTIF(BB1:BB4,{1})	('5.5$',)	n	0.0
+currency_text	countif	936	COUNTIF(BB1:BB4,{1})	('5€',)	n	0.0
+currency_text	countif	937	COUNTIF(BB1:BB4,{1})	('5 €',)	n	0.0
+currency_text	countif	938	COUNTIF(BB1:BB4,{1})	('€5',)	n	0.0
+currency_text	countif	939	COUNTIF(BB1:BB4,{1})	('€ 5',)	n	0.0
+currency_text	countif	940	COUNTIF(BB1:BB4,{1})	('-5€',)	n	0.0
+currency_text	countif	941	COUNTIF(BB1:BB4,{1})	('-5 €',)	n	0.0
+currency_text	countif	942	COUNTIF(BB1:BB4,{1})	('€-5',)	n	0.0
+currency_text	countif	943	COUNTIF(BB1:BB4,{1})	('-€5',)	n	0.0
+currency_text	countif	944	COUNTIF(BB1:BB4,{1})	('5€-',)	n	0.0
+currency_text	countif	945	COUNTIF(BB1:BB4,{1})	('(5€)',)	n	0.0
+currency_text	countif	946	COUNTIF(BB1:BB4,{1})	('(€5)',)	n	0.0
+currency_text	countif	947	COUNTIF(BB1:BB4,{1})	('(5 €)',)	n	0.0
+currency_text	countif	948	COUNTIF(BB1:BB4,{1})	('+5 €',)	n	0.0
+currency_text	countif	949	COUNTIF(BB1:BB4,{1})	('1,234.5 €',)	n	0.0
+currency_text	countif	950	COUNTIF(BB1:BB4,{1})	('€1,234.5',)	n	0.0
+currency_text	countif	951	COUNTIF(BB1:BB4,{1})	('5 € ',)	n	0.0
+currency_text	countif	952	COUNTIF(BB1:BB4,{1})	('5.5€',)	n	0.0
+currency_text	countif	953	COUNTIF(BB1:BB4,{1})	('5£',)	n	0.0
+currency_text	countif	954	COUNTIF(BB1:BB4,{1})	('5 £',)	n	0.0
+currency_text	countif	955	COUNTIF(BB1:BB4,{1})	('£5',)	n	0.0
+currency_text	countif	956	COUNTIF(BB1:BB4,{1})	('£ 5',)	n	0.0
+currency_text	countif	957	COUNTIF(BB1:BB4,{1})	('-5£',)	n	0.0
+currency_text	countif	958	COUNTIF(BB1:BB4,{1})	('-5 £',)	n	0.0
+currency_text	countif	959	COUNTIF(BB1:BB4,{1})	('£-5',)	n	0.0
+currency_text	countif	960	COUNTIF(BB1:BB4,{1})	('-£5',)	n	0.0
+currency_text	countif	961	COUNTIF(BB1:BB4,{1})	('5£-',)	n	0.0
+currency_text	countif	962	COUNTIF(BB1:BB4,{1})	('(5£)',)	n	0.0
+currency_text	countif	963	COUNTIF(BB1:BB4,{1})	('(£5)',)	n	0.0
+currency_text	countif	964	COUNTIF(BB1:BB4,{1})	('(5 £)',)	n	0.0
+currency_text	countif	965	COUNTIF(BB1:BB4,{1})	('+5 £',)	n	0.0
+currency_text	countif	966	COUNTIF(BB1:BB4,{1})	('1,234.5 £',)	n	0.0
+currency_text	countif	967	COUNTIF(BB1:BB4,{1})	('£1,234.5',)	n	0.0
+currency_text	countif	968	COUNTIF(BB1:BB4,{1})	('5 £ ',)	n	0.0
+currency_text	countif	969	COUNTIF(BB1:BB4,{1})	('5.5£',)	n	0.0
+currency_text	countif	970	COUNTIF(BB1:BB4,{1})	('5¥',)	n	0.0
+currency_text	countif	971	COUNTIF(BB1:BB4,{1})	('5 ¥',)	n	0.0
+currency_text	countif	972	COUNTIF(BB1:BB4,{1})	('¥5',)	n	0.0
+currency_text	countif	973	COUNTIF(BB1:BB4,{1})	('¥ 5',)	n	0.0
+currency_text	countif	974	COUNTIF(BB1:BB4,{1})	('-5¥',)	n	0.0
+currency_text	countif	975	COUNTIF(BB1:BB4,{1})	('-5 ¥',)	n	0.0
+currency_text	countif	976	COUNTIF(BB1:BB4,{1})	('¥-5',)	n	0.0
+currency_text	countif	977	COUNTIF(BB1:BB4,{1})	('-¥5',)	n	0.0
+currency_text	countif	978	COUNTIF(BB1:BB4,{1})	('5¥-',)	n	0.0
+currency_text	countif	979	COUNTIF(BB1:BB4,{1})	('(5¥)',)	n	0.0
+currency_text	countif	980	COUNTIF(BB1:BB4,{1})	('(¥5)',)	n	0.0
+currency_text	countif	981	COUNTIF(BB1:BB4,{1})	('(5 ¥)',)	n	0.0
+currency_text	countif	982	COUNTIF(BB1:BB4,{1})	('+5 ¥',)	n	0.0
+currency_text	countif	983	COUNTIF(BB1:BB4,{1})	('1,234.5 ¥',)	n	0.0
+currency_text	countif	984	COUNTIF(BB1:BB4,{1})	('¥1,234.5',)	n	0.0
+currency_text	countif	985	COUNTIF(BB1:BB4,{1})	('5 ¥ ',)	n	0.0
+currency_text	countif	986	COUNTIF(BB1:BB4,{1})	('5.5¥',)	n	0.0
+currency_text	countif	987	COUNTIF(BB1:BB4,{1})	('5¢',)	n	0.0
+currency_text	countif	988	COUNTIF(BB1:BB4,{1})	('5 ¢',)	n	0.0
+currency_text	countif	989	COUNTIF(BB1:BB4,{1})	('¢5',)	n	0.0
+currency_text	countif	990	COUNTIF(BB1:BB4,{1})	('¢ 5',)	n	0.0
+currency_text	countif	991	COUNTIF(BB1:BB4,{1})	('-5¢',)	n	0.0
+currency_text	countif	992	COUNTIF(BB1:BB4,{1})	('-5 ¢',)	n	0.0
+currency_text	countif	993	COUNTIF(BB1:BB4,{1})	('¢-5',)	n	0.0
+currency_text	countif	994	COUNTIF(BB1:BB4,{1})	('-¢5',)	n	0.0
+currency_text	countif	995	COUNTIF(BB1:BB4,{1})	('5¢-',)	n	0.0
+currency_text	countif	996	COUNTIF(BB1:BB4,{1})	('(5¢)',)	n	0.0
+currency_text	countif	997	COUNTIF(BB1:BB4,{1})	('(¢5)',)	n	0.0
+currency_text	countif	998	COUNTIF(BB1:BB4,{1})	('(5 ¢)',)	n	0.0
+currency_text	countif	999	COUNTIF(BB1:BB4,{1})	('+5 ¢',)	n	0.0
+currency_text	countif	1000	COUNTIF(BB1:BB4,{1})	('1,234.5 ¢',)	n	0.0
+currency_text	countif	1001	COUNTIF(BB1:BB4,{1})	('¢1,234.5',)	n	0.0
+currency_text	countif	1002	COUNTIF(BB1:BB4,{1})	('5 ¢ ',)	n	0.0
+currency_text	countif	1003	COUNTIF(BB1:BB4,{1})	('5.5¢',)	n	0.0
+currency_text	countif	1004	COUNTIF(BB1:BB4,{1})	('5₩',)	n	0.0
+currency_text	countif	1005	COUNTIF(BB1:BB4,{1})	('5 ₩',)	n	0.0
+currency_text	countif	1006	COUNTIF(BB1:BB4,{1})	('₩5',)	n	0.0
+currency_text	countif	1007	COUNTIF(BB1:BB4,{1})	('₩ 5',)	n	0.0
+currency_text	countif	1008	COUNTIF(BB1:BB4,{1})	('-5₩',)	n	0.0
+currency_text	countif	1009	COUNTIF(BB1:BB4,{1})	('-5 ₩',)	n	0.0
+currency_text	countif	1010	COUNTIF(BB1:BB4,{1})	('₩-5',)	n	0.0
+currency_text	countif	1011	COUNTIF(BB1:BB4,{1})	('-₩5',)	n	0.0
+currency_text	countif	1012	COUNTIF(BB1:BB4,{1})	('5₩-',)	n	0.0
+currency_text	countif	1013	COUNTIF(BB1:BB4,{1})	('(5₩)',)	n	0.0
+currency_text	countif	1014	COUNTIF(BB1:BB4,{1})	('(₩5)',)	n	0.0
+currency_text	countif	1015	COUNTIF(BB1:BB4,{1})	('(5 ₩)',)	n	0.0
+currency_text	countif	1016	COUNTIF(BB1:BB4,{1})	('+5 ₩',)	n	0.0
+currency_text	countif	1017	COUNTIF(BB1:BB4,{1})	('1,234.5 ₩',)	n	0.0
+currency_text	countif	1018	COUNTIF(BB1:BB4,{1})	('₩1,234.5',)	n	0.0
+currency_text	countif	1019	COUNTIF(BB1:BB4,{1})	('5 ₩ ',)	n	0.0
+currency_text	countif	1020	COUNTIF(BB1:BB4,{1})	('5.5₩',)	n	0.0
+currency_text	countif	1021	COUNTIF(BB1:BB4,{1})	('5₹',)	n	0.0
+currency_text	countif	1022	COUNTIF(BB1:BB4,{1})	('5 ₹',)	n	0.0
+currency_text	countif	1023	COUNTIF(BB1:BB4,{1})	('₹5',)	n	0.0
+currency_text	countif	1024	COUNTIF(BB1:BB4,{1})	('₹ 5',)	n	0.0
+currency_text	countif	1025	COUNTIF(BB1:BB4,{1})	('-5₹',)	n	0.0
+currency_text	countif	1026	COUNTIF(BB1:BB4,{1})	('-5 ₹',)	n	0.0
+currency_text	countif	1027	COUNTIF(BB1:BB4,{1})	('₹-5',)	n	0.0
+currency_text	countif	1028	COUNTIF(BB1:BB4,{1})	('-₹5',)	n	0.0
+currency_text	countif	1029	COUNTIF(BB1:BB4,{1})	('5₹-',)	n	0.0
+currency_text	countif	1030	COUNTIF(BB1:BB4,{1})	('(5₹)',)	n	0.0
+currency_text	countif	1031	COUNTIF(BB1:BB4,{1})	('(₹5)',)	n	0.0
+currency_text	countif	1032	COUNTIF(BB1:BB4,{1})	('(5 ₹)',)	n	0.0
+currency_text	countif	1033	COUNTIF(BB1:BB4,{1})	('+5 ₹',)	n	0.0
+currency_text	countif	1034	COUNTIF(BB1:BB4,{1})	('1,234.5 ₹',)	n	0.0
+currency_text	countif	1035	COUNTIF(BB1:BB4,{1})	('₹1,234.5',)	n	0.0
+currency_text	countif	1036	COUNTIF(BB1:BB4,{1})	('5 ₹ ',)	n	0.0
+currency_text	countif	1037	COUNTIF(BB1:BB4,{1})	('5.5₹',)	n	0.0
+currency_text	countif	1038	COUNTIF(BB1:BB4,{1})	('5₽',)	n	0.0
+currency_text	countif	1039	COUNTIF(BB1:BB4,{1})	('5 ₽',)	n	0.0
+currency_text	countif	1040	COUNTIF(BB1:BB4,{1})	('₽5',)	n	0.0
+currency_text	countif	1041	COUNTIF(BB1:BB4,{1})	('₽ 5',)	n	0.0
+currency_text	countif	1042	COUNTIF(BB1:BB4,{1})	('-5₽',)	n	0.0
+currency_text	countif	1043	COUNTIF(BB1:BB4,{1})	('-5 ₽',)	n	0.0
+currency_text	countif	1044	COUNTIF(BB1:BB4,{1})	('₽-5',)	n	0.0
+currency_text	countif	1045	COUNTIF(BB1:BB4,{1})	('-₽5',)	n	0.0
+currency_text	countif	1046	COUNTIF(BB1:BB4,{1})	('5₽-',)	n	0.0
+currency_text	countif	1047	COUNTIF(BB1:BB4,{1})	('(5₽)',)	n	0.0
+currency_text	countif	1048	COUNTIF(BB1:BB4,{1})	('(₽5)',)	n	0.0
+currency_text	countif	1049	COUNTIF(BB1:BB4,{1})	('(5 ₽)',)	n	0.0
+currency_text	countif	1050	COUNTIF(BB1:BB4,{1})	('+5 ₽',)	n	0.0
+currency_text	countif	1051	COUNTIF(BB1:BB4,{1})	('1,234.5 ₽',)	n	0.0
+currency_text	countif	1052	COUNTIF(BB1:BB4,{1})	('₽1,234.5',)	n	0.0
+currency_text	countif	1053	COUNTIF(BB1:BB4,{1})	('5 ₽ ',)	n	0.0
+currency_text	countif	1054	COUNTIF(BB1:BB4,{1})	('5.5₽',)	n	0.0
+currency_text	countif	1055	COUNTIF(BB1:BB4,{1})	('5₺',)	n	0.0
+currency_text	countif	1056	COUNTIF(BB1:BB4,{1})	('5 ₺',)	n	0.0
+currency_text	countif	1057	COUNTIF(BB1:BB4,{1})	('₺5',)	n	0.0
+currency_text	countif	1058	COUNTIF(BB1:BB4,{1})	('₺ 5',)	n	0.0
+currency_text	countif	1059	COUNTIF(BB1:BB4,{1})	('-5₺',)	n	0.0
+currency_text	countif	1060	COUNTIF(BB1:BB4,{1})	('-5 ₺',)	n	0.0
+currency_text	countif	1061	COUNTIF(BB1:BB4,{1})	('₺-5',)	n	0.0
+currency_text	countif	1062	COUNTIF(BB1:BB4,{1})	('-₺5',)	n	0.0
+currency_text	countif	1063	COUNTIF(BB1:BB4,{1})	('5₺-',)	n	0.0
+currency_text	countif	1064	COUNTIF(BB1:BB4,{1})	('(5₺)',)	n	0.0
+currency_text	countif	1065	COUNTIF(BB1:BB4,{1})	('(₺5)',)	n	0.0
+currency_text	countif	1066	COUNTIF(BB1:BB4,{1})	('(5 ₺)',)	n	0.0
+currency_text	countif	1067	COUNTIF(BB1:BB4,{1})	('+5 ₺',)	n	0.0
+currency_text	countif	1068	COUNTIF(BB1:BB4,{1})	('1,234.5 ₺',)	n	0.0
+currency_text	countif	1069	COUNTIF(BB1:BB4,{1})	('₺1,234.5',)	n	0.0
+currency_text	countif	1070	COUNTIF(BB1:BB4,{1})	('5 ₺ ',)	n	0.0
+currency_text	countif	1071	COUNTIF(BB1:BB4,{1})	('5.5₺',)	n	0.0
+currency_text	countif	1072	COUNTIF(BB1:BB4,{1})	('5₪',)	n	0.0
+currency_text	countif	1073	COUNTIF(BB1:BB4,{1})	('5 ₪',)	n	0.0
+currency_text	countif	1074	COUNTIF(BB1:BB4,{1})	('₪5',)	n	0.0
+currency_text	countif	1075	COUNTIF(BB1:BB4,{1})	('₪ 5',)	n	0.0
+currency_text	countif	1076	COUNTIF(BB1:BB4,{1})	('-5₪',)	n	0.0
+currency_text	countif	1077	COUNTIF(BB1:BB4,{1})	('-5 ₪',)	n	0.0
+currency_text	countif	1078	COUNTIF(BB1:BB4,{1})	('₪-5',)	n	0.0
+currency_text	countif	1079	COUNTIF(BB1:BB4,{1})	('-₪5',)	n	0.0
+currency_text	countif	1080	COUNTIF(BB1:BB4,{1})	('5₪-',)	n	0.0
+currency_text	countif	1081	COUNTIF(BB1:BB4,{1})	('(5₪)',)	n	0.0
+currency_text	countif	1082	COUNTIF(BB1:BB4,{1})	('(₪5)',)	n	0.0
+currency_text	countif	1083	COUNTIF(BB1:BB4,{1})	('(5 ₪)',)	n	0.0
+currency_text	countif	1084	COUNTIF(BB1:BB4,{1})	('+5 ₪',)	n	0.0
+currency_text	countif	1085	COUNTIF(BB1:BB4,{1})	('1,234.5 ₪',)	n	0.0
+currency_text	countif	1086	COUNTIF(BB1:BB4,{1})	('₪1,234.5',)	n	0.0
+currency_text	countif	1087	COUNTIF(BB1:BB4,{1})	('5 ₪ ',)	n	0.0
+currency_text	countif	1088	COUNTIF(BB1:BB4,{1})	('5.5₪',)	n	0.0
+currency_text	countif	1089	COUNTIF(BB1:BB4,{1})	('5฿',)	n	0.0
+currency_text	countif	1090	COUNTIF(BB1:BB4,{1})	('5 ฿',)	n	0.0
+currency_text	countif	1091	COUNTIF(BB1:BB4,{1})	('฿5',)	n	0.0
+currency_text	countif	1092	COUNTIF(BB1:BB4,{1})	('฿ 5',)	n	0.0
+currency_text	countif	1093	COUNTIF(BB1:BB4,{1})	('-5฿',)	n	0.0
+currency_text	countif	1094	COUNTIF(BB1:BB4,{1})	('-5 ฿',)	n	0.0
+currency_text	countif	1095	COUNTIF(BB1:BB4,{1})	('฿-5',)	n	0.0
+currency_text	countif	1096	COUNTIF(BB1:BB4,{1})	('-฿5',)	n	0.0
+currency_text	countif	1097	COUNTIF(BB1:BB4,{1})	('5฿-',)	n	0.0
+currency_text	countif	1098	COUNTIF(BB1:BB4,{1})	('(5฿)',)	n	0.0
+currency_text	countif	1099	COUNTIF(BB1:BB4,{1})	('(฿5)',)	n	0.0
+currency_text	countif	1100	COUNTIF(BB1:BB4,{1})	('(5 ฿)',)	n	0.0
+currency_text	countif	1101	COUNTIF(BB1:BB4,{1})	('+5 ฿',)	n	0.0
+currency_text	countif	1102	COUNTIF(BB1:BB4,{1})	('1,234.5 ฿',)	n	0.0
+currency_text	countif	1103	COUNTIF(BB1:BB4,{1})	('฿1,234.5',)	n	0.0
+currency_text	countif	1104	COUNTIF(BB1:BB4,{1})	('5 ฿ ',)	n	0.0
+currency_text	countif	1105	COUNTIF(BB1:BB4,{1})	('5.5฿',)	n	0.0
+currency_text	countif	1106	COUNTIF(BB1:BB4,{1})	('5₫',)	n	0.0
+currency_text	countif	1107	COUNTIF(BB1:BB4,{1})	('5 ₫',)	n	0.0
+currency_text	countif	1108	COUNTIF(BB1:BB4,{1})	('₫5',)	n	0.0
+currency_text	countif	1109	COUNTIF(BB1:BB4,{1})	('₫ 5',)	n	0.0
+currency_text	countif	1110	COUNTIF(BB1:BB4,{1})	('-5₫',)	n	0.0
+currency_text	countif	1111	COUNTIF(BB1:BB4,{1})	('-5 ₫',)	n	0.0
+currency_text	countif	1112	COUNTIF(BB1:BB4,{1})	('₫-5',)	n	0.0
+currency_text	countif	1113	COUNTIF(BB1:BB4,{1})	('-₫5',)	n	0.0
+currency_text	countif	1114	COUNTIF(BB1:BB4,{1})	('5₫-',)	n	0.0
+currency_text	countif	1115	COUNTIF(BB1:BB4,{1})	('(5₫)',)	n	0.0
+currency_text	countif	1116	COUNTIF(BB1:BB4,{1})	('(₫5)',)	n	0.0
+currency_text	countif	1117	COUNTIF(BB1:BB4,{1})	('(5 ₫)',)	n	0.0
+currency_text	countif	1118	COUNTIF(BB1:BB4,{1})	('+5 ₫',)	n	0.0
+currency_text	countif	1119	COUNTIF(BB1:BB4,{1})	('1,234.5 ₫',)	n	0.0
+currency_text	countif	1120	COUNTIF(BB1:BB4,{1})	('₫1,234.5',)	n	0.0
+currency_text	countif	1121	COUNTIF(BB1:BB4,{1})	('5 ₫ ',)	n	0.0
+currency_text	countif	1122	COUNTIF(BB1:BB4,{1})	('5.5₫',)	n	0.0
+currency_text	countif	1123	COUNTIF(BB1:BB4,{1})	('5₱',)	n	0.0
+currency_text	countif	1124	COUNTIF(BB1:BB4,{1})	('5 ₱',)	n	0.0
+currency_text	countif	1125	COUNTIF(BB1:BB4,{1})	('₱5',)	n	0.0
+currency_text	countif	1126	COUNTIF(BB1:BB4,{1})	('₱ 5',)	n	0.0
+currency_text	countif	1127	COUNTIF(BB1:BB4,{1})	('-5₱',)	n	0.0
+currency_text	countif	1128	COUNTIF(BB1:BB4,{1})	('-5 ₱',)	n	0.0
+currency_text	countif	1129	COUNTIF(BB1:BB4,{1})	('₱-5',)	n	0.0
+currency_text	countif	1130	COUNTIF(BB1:BB4,{1})	('-₱5',)	n	0.0
+currency_text	countif	1131	COUNTIF(BB1:BB4,{1})	('5₱-',)	n	0.0
+currency_text	countif	1132	COUNTIF(BB1:BB4,{1})	('(5₱)',)	n	0.0
+currency_text	countif	1133	COUNTIF(BB1:BB4,{1})	('(₱5)',)	n	0.0
+currency_text	countif	1134	COUNTIF(BB1:BB4,{1})	('(5 ₱)',)	n	0.0
+currency_text	countif	1135	COUNTIF(BB1:BB4,{1})	('+5 ₱',)	n	0.0
+currency_text	countif	1136	COUNTIF(BB1:BB4,{1})	('1,234.5 ₱',)	n	0.0
+currency_text	countif	1137	COUNTIF(BB1:BB4,{1})	('₱1,234.5',)	n	0.0
+currency_text	countif	1138	COUNTIF(BB1:BB4,{1})	('5 ₱ ',)	n	0.0
+currency_text	countif	1139	COUNTIF(BB1:BB4,{1})	('5.5₱',)	n	0.0
+currency_text	countif	1140	COUNTIF(BB1:BB4,{1})	('5₴',)	n	0.0
+currency_text	countif	1141	COUNTIF(BB1:BB4,{1})	('5 ₴',)	n	0.0
+currency_text	countif	1142	COUNTIF(BB1:BB4,{1})	('₴5',)	n	0.0
+currency_text	countif	1143	COUNTIF(BB1:BB4,{1})	('₴ 5',)	n	0.0
+currency_text	countif	1144	COUNTIF(BB1:BB4,{1})	('-5₴',)	n	0.0
+currency_text	countif	1145	COUNTIF(BB1:BB4,{1})	('-5 ₴',)	n	0.0
+currency_text	countif	1146	COUNTIF(BB1:BB4,{1})	('₴-5',)	n	0.0
+currency_text	countif	1147	COUNTIF(BB1:BB4,{1})	('-₴5',)	n	0.0
+currency_text	countif	1148	COUNTIF(BB1:BB4,{1})	('5₴-',)	n	0.0
+currency_text	countif	1149	COUNTIF(BB1:BB4,{1})	('(5₴)',)	n	0.0
+currency_text	countif	1150	COUNTIF(BB1:BB4,{1})	('(₴5)',)	n	0.0
+currency_text	countif	1151	COUNTIF(BB1:BB4,{1})	('(5 ₴)',)	n	0.0
+currency_text	countif	1152	COUNTIF(BB1:BB4,{1})	('+5 ₴',)	n	0.0
+currency_text	countif	1153	COUNTIF(BB1:BB4,{1})	('1,234.5 ₴',)	n	0.0
+currency_text	countif	1154	COUNTIF(BB1:BB4,{1})	('₴1,234.5',)	n	0.0
+currency_text	countif	1155	COUNTIF(BB1:BB4,{1})	('5 ₴ ',)	n	0.0
+currency_text	countif	1156	COUNTIF(BB1:BB4,{1})	('5.5₴',)	n	0.0
+currency_text	countif	1157	COUNTIF(BB1:BB4,{1})	('5₦',)	n	0.0
+currency_text	countif	1158	COUNTIF(BB1:BB4,{1})	('5 ₦',)	n	0.0
+currency_text	countif	1159	COUNTIF(BB1:BB4,{1})	('₦5',)	n	0.0
+currency_text	countif	1160	COUNTIF(BB1:BB4,{1})	('₦ 5',)	n	0.0
+currency_text	countif	1161	COUNTIF(BB1:BB4,{1})	('-5₦',)	n	0.0
+currency_text	countif	1162	COUNTIF(BB1:BB4,{1})	('-5 ₦',)	n	0.0
+currency_text	countif	1163	COUNTIF(BB1:BB4,{1})	('₦-5',)	n	0.0
+currency_text	countif	1164	COUNTIF(BB1:BB4,{1})	('-₦5',)	n	0.0
+currency_text	countif	1165	COUNTIF(BB1:BB4,{1})	('5₦-',)	n	0.0
+currency_text	countif	1166	COUNTIF(BB1:BB4,{1})	('(5₦)',)	n	0.0
+currency_text	countif	1167	COUNTIF(BB1:BB4,{1})	('(₦5)',)	n	0.0
+currency_text	countif	1168	COUNTIF(BB1:BB4,{1})	('(5 ₦)',)	n	0.0
+currency_text	countif	1169	COUNTIF(BB1:BB4,{1})	('+5 ₦',)	n	0.0
+currency_text	countif	1170	COUNTIF(BB1:BB4,{1})	('1,234.5 ₦',)	n	0.0
+currency_text	countif	1171	COUNTIF(BB1:BB4,{1})	('₦1,234.5',)	n	0.0
+currency_text	countif	1172	COUNTIF(BB1:BB4,{1})	('5 ₦ ',)	n	0.0
+currency_text	countif	1173	COUNTIF(BB1:BB4,{1})	('5.5₦',)	n	0.0
+currency_text	countif	1174	COUNTIF(BB1:BB4,{1})	('5₡',)	n	0.0
+currency_text	countif	1175	COUNTIF(BB1:BB4,{1})	('5 ₡',)	n	0.0
+currency_text	countif	1176	COUNTIF(BB1:BB4,{1})	('₡5',)	n	0.0
+currency_text	countif	1177	COUNTIF(BB1:BB4,{1})	('₡ 5',)	n	0.0
+currency_text	countif	1178	COUNTIF(BB1:BB4,{1})	('-5₡',)	n	0.0
+currency_text	countif	1179	COUNTIF(BB1:BB4,{1})	('-5 ₡',)	n	0.0
+currency_text	countif	1180	COUNTIF(BB1:BB4,{1})	('₡-5',)	n	0.0
+currency_text	countif	1181	COUNTIF(BB1:BB4,{1})	('-₡5',)	n	0.0
+currency_text	countif	1182	COUNTIF(BB1:BB4,{1})	('5₡-',)	n	0.0
+currency_text	countif	1183	COUNTIF(BB1:BB4,{1})	('(5₡)',)	n	0.0
+currency_text	countif	1184	COUNTIF(BB1:BB4,{1})	('(₡5)',)	n	0.0
+currency_text	countif	1185	COUNTIF(BB1:BB4,{1})	('(5 ₡)',)	n	0.0
+currency_text	countif	1186	COUNTIF(BB1:BB4,{1})	('+5 ₡',)	n	0.0
+currency_text	countif	1187	COUNTIF(BB1:BB4,{1})	('1,234.5 ₡',)	n	0.0
+currency_text	countif	1188	COUNTIF(BB1:BB4,{1})	('₡1,234.5',)	n	0.0
+currency_text	countif	1189	COUNTIF(BB1:BB4,{1})	('5 ₡ ',)	n	0.0
+currency_text	countif	1190	COUNTIF(BB1:BB4,{1})	('5.5₡',)	n	0.0
+currency_text	countif	1191	COUNTIF(BB1:BB4,{1})	('5₲',)	n	0.0
+currency_text	countif	1192	COUNTIF(BB1:BB4,{1})	('5 ₲',)	n	0.0
+currency_text	countif	1193	COUNTIF(BB1:BB4,{1})	('₲5',)	n	0.0
+currency_text	countif	1194	COUNTIF(BB1:BB4,{1})	('₲ 5',)	n	0.0
+currency_text	countif	1195	COUNTIF(BB1:BB4,{1})	('-5₲',)	n	0.0
+currency_text	countif	1196	COUNTIF(BB1:BB4,{1})	('-5 ₲',)	n	0.0
+currency_text	countif	1197	COUNTIF(BB1:BB4,{1})	('₲-5',)	n	0.0
+currency_text	countif	1198	COUNTIF(BB1:BB4,{1})	('-₲5',)	n	0.0
+currency_text	countif	1199	COUNTIF(BB1:BB4,{1})	('5₲-',)	n	0.0
+currency_text	countif	1200	COUNTIF(BB1:BB4,{1})	('(5₲)',)	n	0.0
+currency_text	countif	1201	COUNTIF(BB1:BB4,{1})	('(₲5)',)	n	0.0
+currency_text	countif	1202	COUNTIF(BB1:BB4,{1})	('(5 ₲)',)	n	0.0
+currency_text	countif	1203	COUNTIF(BB1:BB4,{1})	('+5 ₲',)	n	0.0
+currency_text	countif	1204	COUNTIF(BB1:BB4,{1})	('1,234.5 ₲',)	n	0.0
+currency_text	countif	1205	COUNTIF(BB1:BB4,{1})	('₲1,234.5',)	n	0.0
+currency_text	countif	1206	COUNTIF(BB1:BB4,{1})	('5 ₲ ',)	n	0.0
+currency_text	countif	1207	COUNTIF(BB1:BB4,{1})	('5.5₲',)	n	0.0
+currency_text	countif	1208	COUNTIF(BB1:BB4,{1})	('5₵',)	n	0.0
+currency_text	countif	1209	COUNTIF(BB1:BB4,{1})	('5 ₵',)	n	0.0
+currency_text	countif	1210	COUNTIF(BB1:BB4,{1})	('₵5',)	n	0.0
+currency_text	countif	1211	COUNTIF(BB1:BB4,{1})	('₵ 5',)	n	0.0
+currency_text	countif	1212	COUNTIF(BB1:BB4,{1})	('-5₵',)	n	0.0
+currency_text	countif	1213	COUNTIF(BB1:BB4,{1})	('-5 ₵',)	n	0.0
+currency_text	countif	1214	COUNTIF(BB1:BB4,{1})	('₵-5',)	n	0.0
+currency_text	countif	1215	COUNTIF(BB1:BB4,{1})	('-₵5',)	n	0.0
+currency_text	countif	1216	COUNTIF(BB1:BB4,{1})	('5₵-',)	n	0.0
+currency_text	countif	1217	COUNTIF(BB1:BB4,{1})	('(5₵)',)	n	0.0
+currency_text	countif	1218	COUNTIF(BB1:BB4,{1})	('(₵5)',)	n	0.0
+currency_text	countif	1219	COUNTIF(BB1:BB4,{1})	('(5 ₵)',)	n	0.0
+currency_text	countif	1220	COUNTIF(BB1:BB4,{1})	('+5 ₵',)	n	0.0
+currency_text	countif	1221	COUNTIF(BB1:BB4,{1})	('1,234.5 ₵',)	n	0.0
+currency_text	countif	1222	COUNTIF(BB1:BB4,{1})	('₵1,234.5',)	n	0.0
+currency_text	countif	1223	COUNTIF(BB1:BB4,{1})	('5 ₵ ',)	n	0.0
+currency_text	countif	1224	COUNTIF(BB1:BB4,{1})	('5.5₵',)	n	0.0
+currency_text	countif	1225	COUNTIF(BB1:BB4,{1})	('5₸',)	n	0.0
+currency_text	countif	1226	COUNTIF(BB1:BB4,{1})	('5 ₸',)	n	0.0
+currency_text	countif	1227	COUNTIF(BB1:BB4,{1})	('₸5',)	n	0.0
+currency_text	countif	1228	COUNTIF(BB1:BB4,{1})	('₸ 5',)	n	0.0
+currency_text	countif	1229	COUNTIF(BB1:BB4,{1})	('-5₸',)	n	0.0
+currency_text	countif	1230	COUNTIF(BB1:BB4,{1})	('-5 ₸',)	n	0.0
+currency_text	countif	1231	COUNTIF(BB1:BB4,{1})	('₸-5',)	n	0.0
+currency_text	countif	1232	COUNTIF(BB1:BB4,{1})	('-₸5',)	n	0.0
+currency_text	countif	1233	COUNTIF(BB1:BB4,{1})	('5₸-',)	n	0.0
+currency_text	countif	1234	COUNTIF(BB1:BB4,{1})	('(5₸)',)	n	0.0
+currency_text	countif	1235	COUNTIF(BB1:BB4,{1})	('(₸5)',)	n	0.0
+currency_text	countif	1236	COUNTIF(BB1:BB4,{1})	('(5 ₸)',)	n	0.0
+currency_text	countif	1237	COUNTIF(BB1:BB4,{1})	('+5 ₸',)	n	0.0
+currency_text	countif	1238	COUNTIF(BB1:BB4,{1})	('1,234.5 ₸',)	n	0.0
+currency_text	countif	1239	COUNTIF(BB1:BB4,{1})	('₸1,234.5',)	n	0.0
+currency_text	countif	1240	COUNTIF(BB1:BB4,{1})	('5 ₸ ',)	n	0.0
+currency_text	countif	1241	COUNTIF(BB1:BB4,{1})	('5.5₸',)	n	0.0
+currency_text	countif	1242	COUNTIF(BB1:BB4,{1})	('5₼',)	n	0.0
+currency_text	countif	1243	COUNTIF(BB1:BB4,{1})	('5 ₼',)	n	0.0
+currency_text	countif	1244	COUNTIF(BB1:BB4,{1})	('₼5',)	n	0.0
+currency_text	countif	1245	COUNTIF(BB1:BB4,{1})	('₼ 5',)	n	0.0
+currency_text	countif	1246	COUNTIF(BB1:BB4,{1})	('-5₼',)	n	0.0
+currency_text	countif	1247	COUNTIF(BB1:BB4,{1})	('-5 ₼',)	n	0.0
+currency_text	countif	1248	COUNTIF(BB1:BB4,{1})	('₼-5',)	n	0.0
+currency_text	countif	1249	COUNTIF(BB1:BB4,{1})	('-₼5',)	n	0.0
+currency_text	countif	1250	COUNTIF(BB1:BB4,{1})	('5₼-',)	n	0.0
+currency_text	countif	1251	COUNTIF(BB1:BB4,{1})	('(5₼)',)	n	0.0
+currency_text	countif	1252	COUNTIF(BB1:BB4,{1})	('(₼5)',)	n	0.0
+currency_text	countif	1253	COUNTIF(BB1:BB4,{1})	('(5 ₼)',)	n	0.0
+currency_text	countif	1254	COUNTIF(BB1:BB4,{1})	('+5 ₼',)	n	0.0
+currency_text	countif	1255	COUNTIF(BB1:BB4,{1})	('1,234.5 ₼',)	n	0.0
+currency_text	countif	1256	COUNTIF(BB1:BB4,{1})	('₼1,234.5',)	n	0.0
+currency_text	countif	1257	COUNTIF(BB1:BB4,{1})	('5 ₼ ',)	n	0.0
+currency_text	countif	1258	COUNTIF(BB1:BB4,{1})	('5.5₼',)	n	0.0
+currency_text	countif	1259	COUNTIF(BB1:BB4,{1})	('5₾',)	n	0.0
+currency_text	countif	1260	COUNTIF(BB1:BB4,{1})	('5 ₾',)	n	0.0
+currency_text	countif	1261	COUNTIF(BB1:BB4,{1})	('₾5',)	n	0.0
+currency_text	countif	1262	COUNTIF(BB1:BB4,{1})	('₾ 5',)	n	0.0
+currency_text	countif	1263	COUNTIF(BB1:BB4,{1})	('-5₾',)	n	0.0
+currency_text	countif	1264	COUNTIF(BB1:BB4,{1})	('-5 ₾',)	n	0.0
+currency_text	countif	1265	COUNTIF(BB1:BB4,{1})	('₾-5',)	n	0.0
+currency_text	countif	1266	COUNTIF(BB1:BB4,{1})	('-₾5',)	n	0.0
+currency_text	countif	1267	COUNTIF(BB1:BB4,{1})	('5₾-',)	n	0.0
+currency_text	countif	1268	COUNTIF(BB1:BB4,{1})	('(5₾)',)	n	0.0
+currency_text	countif	1269	COUNTIF(BB1:BB4,{1})	('(₾5)',)	n	0.0
+currency_text	countif	1270	COUNTIF(BB1:BB4,{1})	('(5 ₾)',)	n	0.0
+currency_text	countif	1271	COUNTIF(BB1:BB4,{1})	('+5 ₾',)	n	0.0
+currency_text	countif	1272	COUNTIF(BB1:BB4,{1})	('1,234.5 ₾',)	n	0.0
+currency_text	countif	1273	COUNTIF(BB1:BB4,{1})	('₾1,234.5',)	n	0.0
+currency_text	countif	1274	COUNTIF(BB1:BB4,{1})	('5 ₾ ',)	n	0.0
+currency_text	countif	1275	COUNTIF(BB1:BB4,{1})	('5.5₾',)	n	0.0
+currency_text	countif	1276	COUNTIF(BB1:BB4,{1})	('5¤',)	n	0.0
+currency_text	countif	1277	COUNTIF(BB1:BB4,{1})	('5 ¤',)	n	0.0
+currency_text	countif	1278	COUNTIF(BB1:BB4,{1})	('¤5',)	n	0.0
+currency_text	countif	1279	COUNTIF(BB1:BB4,{1})	('¤ 5',)	n	0.0
+currency_text	countif	1280	COUNTIF(BB1:BB4,{1})	('-5¤',)	n	0.0
+currency_text	countif	1281	COUNTIF(BB1:BB4,{1})	('-5 ¤',)	n	0.0
+currency_text	countif	1282	COUNTIF(BB1:BB4,{1})	('¤-5',)	n	0.0
+currency_text	countif	1283	COUNTIF(BB1:BB4,{1})	('-¤5',)	n	0.0
+currency_text	countif	1284	COUNTIF(BB1:BB4,{1})	('5¤-',)	n	0.0
+currency_text	countif	1285	COUNTIF(BB1:BB4,{1})	('(5¤)',)	n	0.0
+currency_text	countif	1286	COUNTIF(BB1:BB4,{1})	('(¤5)',)	n	0.0
+currency_text	countif	1287	COUNTIF(BB1:BB4,{1})	('(5 ¤)',)	n	0.0
+currency_text	countif	1288	COUNTIF(BB1:BB4,{1})	('+5 ¤',)	n	0.0
+currency_text	countif	1289	COUNTIF(BB1:BB4,{1})	('1,234.5 ¤',)	n	0.0
+currency_text	countif	1290	COUNTIF(BB1:BB4,{1})	('¤1,234.5',)	n	0.0
+currency_text	countif	1291	COUNTIF(BB1:BB4,{1})	('5 ¤ ',)	n	0.0
+currency_text	countif	1292	COUNTIF(BB1:BB4,{1})	('5.5¤',)	n	0.0
+currency_text	countif	1293	COUNTIF(BB1:BB4,{1})	('5kr',)	n	0.0
+currency_text	countif	1294	COUNTIF(BB1:BB4,{1})	('5 kr',)	n	0.0
+currency_text	countif	1295	COUNTIF(BB1:BB4,{1})	('kr5',)	n	0.0
+currency_text	countif	1296	COUNTIF(BB1:BB4,{1})	('kr 5',)	n	0.0
+currency_text	countif	1297	COUNTIF(BB1:BB4,{1})	('-5kr',)	n	0.0
+currency_text	countif	1298	COUNTIF(BB1:BB4,{1})	('-5 kr',)	n	0.0
+currency_text	countif	1299	COUNTIF(BB1:BB4,{1})	('kr-5',)	n	0.0
+currency_text	countif	1300	COUNTIF(BB1:BB4,{1})	('-kr5',)	n	0.0
+currency_text	countif	1301	COUNTIF(BB1:BB4,{1})	('5kr-',)	n	0.0
+currency_text	countif	1302	COUNTIF(BB1:BB4,{1})	('(5kr)',)	n	0.0
+currency_text	countif	1303	COUNTIF(BB1:BB4,{1})	('(kr5)',)	n	0.0
+currency_text	countif	1304	COUNTIF(BB1:BB4,{1})	('(5 kr)',)	n	0.0
+currency_text	countif	1305	COUNTIF(BB1:BB4,{1})	('+5 kr',)	n	0.0
+currency_text	countif	1306	COUNTIF(BB1:BB4,{1})	('1,234.5 kr',)	n	0.0
+currency_text	countif	1307	COUNTIF(BB1:BB4,{1})	('kr1,234.5',)	n	0.0
+currency_text	countif	1308	COUNTIF(BB1:BB4,{1})	('5 kr ',)	n	0.0
+currency_text	countif	1309	COUNTIF(BB1:BB4,{1})	('5.5kr',)	n	0.0
+currency_text	countif	1310	COUNTIF(BB1:BB4,{1})	('5zł',)	n	0.0
+currency_text	countif	1311	COUNTIF(BB1:BB4,{1})	('5 zł',)	n	0.0
+currency_text	countif	1312	COUNTIF(BB1:BB4,{1})	('zł5',)	n	0.0
+currency_text	countif	1313	COUNTIF(BB1:BB4,{1})	('zł 5',)	n	0.0
+currency_text	countif	1314	COUNTIF(BB1:BB4,{1})	('-5zł',)	n	0.0
+currency_text	countif	1315	COUNTIF(BB1:BB4,{1})	('-5 zł',)	n	0.0
+currency_text	countif	1316	COUNTIF(BB1:BB4,{1})	('zł-5',)	n	0.0
+currency_text	countif	1317	COUNTIF(BB1:BB4,{1})	('-zł5',)	n	0.0
+currency_text	countif	1318	COUNTIF(BB1:BB4,{1})	('5zł-',)	n	0.0
+currency_text	countif	1319	COUNTIF(BB1:BB4,{1})	('(5zł)',)	n	0.0
+currency_text	countif	1320	COUNTIF(BB1:BB4,{1})	('(zł5)',)	n	0.0
+currency_text	countif	1321	COUNTIF(BB1:BB4,{1})	('(5 zł)',)	n	0.0
+currency_text	countif	1322	COUNTIF(BB1:BB4,{1})	('+5 zł',)	n	0.0
+currency_text	countif	1323	COUNTIF(BB1:BB4,{1})	('1,234.5 zł',)	n	0.0
+currency_text	countif	1324	COUNTIF(BB1:BB4,{1})	('zł1,234.5',)	n	0.0
+currency_text	countif	1325	COUNTIF(BB1:BB4,{1})	('5 zł ',)	n	0.0
+currency_text	countif	1326	COUNTIF(BB1:BB4,{1})	('5.5zł',)	n	0.0
+currency_text	countif	1327	COUNTIF(BB1:BB4,{1})	('5CHF',)	n	0.0
+currency_text	countif	1328	COUNTIF(BB1:BB4,{1})	('5 CHF',)	n	0.0
+currency_text	countif	1329	COUNTIF(BB1:BB4,{1})	('CHF5',)	n	0.0
+currency_text	countif	1330	COUNTIF(BB1:BB4,{1})	('CHF 5',)	n	0.0
+currency_text	countif	1331	COUNTIF(BB1:BB4,{1})	('-5CHF',)	n	0.0
+currency_text	countif	1332	COUNTIF(BB1:BB4,{1})	('-5 CHF',)	n	0.0
+currency_text	countif	1333	COUNTIF(BB1:BB4,{1})	('CHF-5',)	n	0.0
+currency_text	countif	1334	COUNTIF(BB1:BB4,{1})	('-CHF5',)	n	0.0
+currency_text	countif	1335	COUNTIF(BB1:BB4,{1})	('5CHF-',)	n	0.0
+currency_text	countif	1336	COUNTIF(BB1:BB4,{1})	('(5CHF)',)	n	0.0
+currency_text	countif	1337	COUNTIF(BB1:BB4,{1})	('(CHF5)',)	n	0.0
+currency_text	countif	1338	COUNTIF(BB1:BB4,{1})	('(5 CHF)',)	n	0.0
+currency_text	countif	1339	COUNTIF(BB1:BB4,{1})	('+5 CHF',)	n	0.0
+currency_text	countif	1340	COUNTIF(BB1:BB4,{1})	('1,234.5 CHF',)	n	0.0
+currency_text	countif	1341	COUNTIF(BB1:BB4,{1})	('CHF1,234.5',)	n	0.0
+currency_text	countif	1342	COUNTIF(BB1:BB4,{1})	('5 CHF ',)	n	0.0
+currency_text	countif	1343	COUNTIF(BB1:BB4,{1})	('5.5CHF',)	n	0.0
+currency_text	countif	1344	COUNTIF(BB1:BB4,{1})	('5R$',)	n	0.0
+currency_text	countif	1345	COUNTIF(BB1:BB4,{1})	('5 R$',)	n	0.0
+currency_text	countif	1346	COUNTIF(BB1:BB4,{1})	('R$5',)	n	0.0
+currency_text	countif	1347	COUNTIF(BB1:BB4,{1})	('R$ 5',)	n	0.0
+currency_text	countif	1348	COUNTIF(BB1:BB4,{1})	('-5R$',)	n	0.0
+currency_text	countif	1349	COUNTIF(BB1:BB4,{1})	('-5 R$',)	n	0.0
+currency_text	countif	1350	COUNTIF(BB1:BB4,{1})	('R$-5',)	n	0.0
+currency_text	countif	1351	COUNTIF(BB1:BB4,{1})	('-R$5',)	n	0.0
+currency_text	countif	1352	COUNTIF(BB1:BB4,{1})	('5R$-',)	n	0.0
+currency_text	countif	1353	COUNTIF(BB1:BB4,{1})	('(5R$)',)	n	0.0
+currency_text	countif	1354	COUNTIF(BB1:BB4,{1})	('(R$5)',)	n	0.0
+currency_text	countif	1355	COUNTIF(BB1:BB4,{1})	('(5 R$)',)	n	0.0
+currency_text	countif	1356	COUNTIF(BB1:BB4,{1})	('+5 R$',)	n	0.0
+currency_text	countif	1357	COUNTIF(BB1:BB4,{1})	('1,234.5 R$',)	n	0.0
+currency_text	countif	1358	COUNTIF(BB1:BB4,{1})	('R$1,234.5',)	n	0.0
+currency_text	countif	1359	COUNTIF(BB1:BB4,{1})	('5 R$ ',)	n	0.0
+currency_text	countif	1360	COUNTIF(BB1:BB4,{1})	('5.5R$',)	n	0.0
+currency_text	countif	1361	COUNTIF(BB1:BB4,{1})	('5US$',)	n	0.0
+currency_text	countif	1362	COUNTIF(BB1:BB4,{1})	('5 US$',)	n	0.0
+currency_text	countif	1363	COUNTIF(BB1:BB4,{1})	('US$5',)	n	0.0
+currency_text	countif	1364	COUNTIF(BB1:BB4,{1})	('US$ 5',)	n	0.0
+currency_text	countif	1365	COUNTIF(BB1:BB4,{1})	('-5US$',)	n	0.0
+currency_text	countif	1366	COUNTIF(BB1:BB4,{1})	('-5 US$',)	n	0.0
+currency_text	countif	1367	COUNTIF(BB1:BB4,{1})	('US$-5',)	n	0.0
+currency_text	countif	1368	COUNTIF(BB1:BB4,{1})	('-US$5',)	n	0.0
+currency_text	countif	1369	COUNTIF(BB1:BB4,{1})	('5US$-',)	n	0.0
+currency_text	countif	1370	COUNTIF(BB1:BB4,{1})	('(5US$)',)	n	0.0
+currency_text	countif	1371	COUNTIF(BB1:BB4,{1})	('(US$5)',)	n	0.0
+currency_text	countif	1372	COUNTIF(BB1:BB4,{1})	('(5 US$)',)	n	0.0
+currency_text	countif	1373	COUNTIF(BB1:BB4,{1})	('+5 US$',)	n	0.0
+currency_text	countif	1374	COUNTIF(BB1:BB4,{1})	('1,234.5 US$',)	n	0.0
+currency_text	countif	1375	COUNTIF(BB1:BB4,{1})	('US$1,234.5',)	n	0.0
+currency_text	countif	1376	COUNTIF(BB1:BB4,{1})	('5 US$ ',)	n	0.0
+currency_text	countif	1377	COUNTIF(BB1:BB4,{1})	('5.5US$',)	n	0.0

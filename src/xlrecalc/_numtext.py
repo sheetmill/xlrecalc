@@ -5,10 +5,10 @@ Number to text is Excel's text form of a number, as ``&`` and the text functions
 when that takes at most 20 characters without the sign, in scientific notation otherwise. It is
 not a cell's ``General`` format, which shows fewer digits (``TEXT(x,"General")`` is that).
 
-Text to number is what ``VALUE`` and implicit conversion accept (en-US): numbers with
-grouping commas, a currency sign, a percent sign, parentheses for negatives and mixed
-fractions; dates and times in the forms captured in ``tests/captures/text_number.tsv``. The
-result is ``None`` where Excel gives ``#VALUE!``.
+Text to number is what ``VALUE`` and implicit conversion accept (en-US): numbers with grouping
+commas, a ``$`` before or a ``€`` before or after (capture ``currency_text``), a percent sign,
+parentheses for negatives and mixed fractions; dates and times in the forms captured in
+``tests/captures/text_number.tsv``. The result is ``None`` where Excel gives ``#VALUE!``.
 """
 
 from __future__ import annotations
@@ -96,6 +96,7 @@ def text_to_number(
     *,
     date1904: bool = False,
     today: dt.date | None = None,
+    euro: bool = True,
 ) -> float | None:
     """``VALUE(text)``: the number, or ``None`` for ``#VALUE!``.
 
@@ -104,8 +105,10 @@ def text_to_number(
         quirks: The quirks in force.
         date1904: The workbook's date system, for dates in the text.
         today: The date that fills in a missing year (``"3/4"``); by default today.
+        euro: Whether a ``€`` may stand before or after the number, as ``VALUE`` and arithmetic
+            take it; a criterion's number takes only ``$`` (capture ``currency_text``).
     """
-    parsed = text_to_parts(text, quirks, date1904=date1904, today=today)
+    parsed = text_to_parts(text, quirks, date1904=date1904, today=today, euro=euro)
     return None if parsed is None else parsed.value
 
 
@@ -141,6 +144,7 @@ def text_to_parts(
     *,
     date1904: bool = False,
     today: dt.date | None = None,
+    euro: bool = True,
 ) -> Parsed | None:
     """What a text holds, or ``None`` when it is not a number, date or time.
 
@@ -150,13 +154,13 @@ def text_to_parts(
     s = text.translate(_ARABIC_INDIC).strip(" ")
     if not s:
         return None
-    number = _number(s, quirks)
+    number = _number(s, quirks, euro)
     if number is not None:
         return Parsed(number=number)
     return _date_time(s, quirks, date1904, today or dt.date.today())
 
 
-def _number(s: str, quirks: Quirks) -> float | None:
+def _number(s: str, quirks: Quirks, euro: bool = True) -> float | None:
     negative = parenthesized = False
     if s.startswith("(") and s.endswith(")"):
         s = s[1:-1].strip(" ")
@@ -172,7 +176,7 @@ def _number(s: str, quirks: Quirks) -> float | None:
             return None  # "(-5)"
         negative ^= s[0] == "-"
         s, sign_seen = s[1:], True
-    if s[:1] in ("$", "€"):
+    if s[:1] == "$" or (euro and s[:1] == "€"):
         if percent:
             return None
         s = s[1:].lstrip(" ")
@@ -181,6 +185,10 @@ def _number(s: str, quirks: Quirks) -> float | None:
                 return None
             negative ^= s[0] == "-"
             s = s[1:]
+    elif euro and s.endswith("€"):  # "5 €", "-5€", "(5 €)": the euro after (capture currency_text)
+        if percent:
+            return None
+        s = s[:-1].rstrip(" ")
     if negative and s.startswith(("-", "+")):
         return None
     if m := _MIXED.fullmatch(s):

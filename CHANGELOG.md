@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- `VALUE`, arithmetic and every conversion of text to a number take a `€` after the number, with or
+  without a space, as Excel does: `VALUE("5 €")`, `"-5€"*1` and `VALUE("(5 €)")` are 5, -5 and -5,
+  where they were `#VALUE!`. A criterion's number takes only `$`, as in Excel: `COUNTIF(r,"€5")`
+  counts no 5, where it counted them (capture `currency_text`, both platforms: 27 currency signs and
+  names in 17 forms, of which only `$` before the number and `€` before or after it are numbers).
 - `CELL("format")` of a format whose first section holds the quoted text `"$"`
   (`"$"#,##0.00_);("$"#,##0.00)`), or of the built-in currency formats 5 to 8, is `C` and the
   decimals (`C2`), as Excel gives it, where it was `,2` or `F2`; a `$` written as itself, a quoted

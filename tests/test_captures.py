@@ -1024,6 +1024,7 @@ SUITES = [
     "union_spills",
     "argument_forms",
     "lookup_kinds",
+    "currency_text",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
 # IRR, RATE and YIELD rows are evidence for their methods, not matched.

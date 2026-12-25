@@ -168,16 +168,17 @@ gives `1.7976931348623E+308` (rounding up would leave the doubles). `TEXT(x,"Gen
 different: it is the `General` cell format (`0.333333333`, `1E-18`), which xlformat computes
 (§8.3); suite `number_text` holds both.
 
-**Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516
-rows) accepts surrounding spaces (not tabs or line breaks); a sign; `$` or `€` before the number
-(not `£` or `¥`); `%` after or before it; parentheses for a negative (but not `(-5)`); grouping
-commas when every group after the first has at least three digits (`1,2345` is 12345, `12,34`
-is refused); an exponent; mixed fractions (`1 1/2`); Arabic-Indic digits (not fullwidth ones);
-dates (`3/4/2025`, `3/4/25`, `2025-03-04`, `4-Mar-2025`, `Mar 4, 2025`, `4 March 2025`,
-`Mar 2025`, and `3/4` or `1-2` in the current year, `1/0` as January 2000), times (`10:30`,
-`10:30 PM`, `10:30:15.5`, hours past 24 and minutes past 59), and a date with a time in either
-order. Two-digit years below 30 are 20xx. It keeps the first 15 significant digits and drops the
-rest, refuses magnitudes from 1E308 up, and gives 0 below the smallest normal double. `VALUE`
+**Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516 rows)
+accepts surrounding spaces (not tabs or line breaks); a sign; `$` before the number, `€` before or
+after it (`5 €`, `-5€`, `(5 €)`; not `5€-`), no other currency sign or name (suite `currency_text`:
+27 of them, in 17 forms; a criterion's number takes only `$`); `%` after or before it; parentheses
+for a negative (but not `(-5)`); grouping commas when every group after the first has at least three
+digits (`1,2345` is 12345, `12,34` is refused); an exponent; mixed fractions (`1 1/2`); Arabic-Indic
+digits (not fullwidth ones); dates (`3/4/2025`, `3/4/25`, `2025-03-04`, `4-Mar-2025`, `Mar 4, 2025`,
+`4 March 2025`, `Mar 2025`, and `3/4` or `1-2` in the current year, `1/0` as January 2000), times
+(`10:30`, `10:30 PM`, `10:30:15.5`, hours past 24 and minutes past 59), and a date with a time in
+either order. Two-digit years below 30 are 20xx. It keeps the first 15 significant digits and drops
+the rest, refuses magnitudes from 1E308 up, and gives 0 below the smallest normal double. `VALUE`
 and `+0` agree on every text and differ on logicals: `VALUE(TRUE)` is `#VALUE!`, `TRUE+0` is 1.
 `DATEVALUE` and `TIMEVALUE` accept only dates and times, taking the whole and the fractional day.
 Texts without a year depend on the date of evaluation; the capture header records the date.

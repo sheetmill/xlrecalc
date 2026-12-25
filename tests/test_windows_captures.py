@@ -66,6 +66,7 @@ def test_there_is_a_windows_capture() -> None:
         "crafted_files.tsv",
         "criteria.tsv",
         "cum_large.tsv",
+        "currency_text.tsv",
         "database_family.tsv",
         "dates.tsv",
         "dates_1904.tsv",

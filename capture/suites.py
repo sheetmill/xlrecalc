@@ -7231,6 +7231,33 @@ def lookup_kinds() -> list[Case]:
     return cases
 
 
+# Currency signs in a number's text -----------------------------------------------------------
+
+_CURRENCY_SYMBOLS = (
+    "$", "\u20ac", "\xa3", "\xa5", "\xa2", "\u20a9", "\u20b9", "\u20bd", "\u20ba", "\u20aa",
+    "\u0e3f", "\u20ab", "\u20b1", "\u20b4", "\u20a6", "\u20a1", "\u20b2", "\u20b5", "\u20b8",
+    "\u20bc", "\u20be", "\xa4", "kr", "z\u0142", "CHF", "R$", "US$",
+)  # fmt: skip
+"""Currency signs and names: dollar, euro, pound, yen, cent, won, rupee, ruble, lira, shekel,
+baht, dong, peso, hryvnia, naira, colon, guarani, cedi, tenge, manat, lari, the generic sign,
+and the names kr, z\u0142, CHF, R$, US$."""
+_CURRENCY_FORMS = (
+    "5{s}", "5 {s}", "{s}5", "{s} 5", "-5{s}", "-5 {s}", "{s}-5", "-{s}5", "5{s}-", "(5{s})",
+    "({s}5)", "(5 {s})", "+5 {s}", "1,234.5 {s}", "{s}1,234.5", "5 {s} ", "5.5{s}",
+)  # fmt: skip
+_CURRENCY_TABLE: dict[str, Input] = {"BB1": 5.0, "BB2": -5.0, "BB3": 1234.5, "BB4": 5.5}
+
+
+def currency_text() -> list[Case]:
+    """Which currency signs a number's text may hold, and where: each form read by ``VALUE``, by
+    arithmetic and as a ``COUNTIF`` criterion over the numbers 5, -5, 1234.5 and 5.5."""
+    texts = [form.format(s=s) for s in _CURRENCY_SYMBOLS for form in _CURRENCY_FORMS]
+    cases = [Case("value", "VALUE({1})", (t,)) for t in texts]
+    cases += [Case("times", "{1}*1", (t,)) for t in texts]
+    cases += [Case("countif", "COUNTIF(BB1:BB4,{1})", (t,)) for t in texts]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -7311,4 +7338,5 @@ SUITES = {
     "union_spills": Suite(union_spills, fixed=_EMPTY_TABLE),
     "argument_forms": Suite(argument_forms, fixed=_FORMS_TABLE),
     "lookup_kinds": Suite(lookup_kinds, fixed=_KINDS_TABLE),
+    "currency_text": Suite(currency_text, fixed=_CURRENCY_TABLE),
 }

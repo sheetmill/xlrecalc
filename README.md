@@ -278,7 +278,7 @@ values rule follows, `duplicate_counts` counts it over a whole range without com
   new, from its source and its fields
   ([Pivot tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html)). `recalculate` and `load`
   leave a workbook's pivot tables as they are.
-- **Evidence**: 127,307 formulas computed by Excel and compared with xlrecalc's results: 126,425
+- **Evidence**: 128,684 formulas computed by Excel and compared with xlrecalc's results: 127,802
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
   `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t

@@ -377,7 +377,7 @@ def criterion_value(
         return NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
-    number = text_to_number(operand, quirks, date1904=date1904, today=today)
+    number = text_to_number(operand, quirks, date1904=date1904, today=today, euro=False)
     return operand if number is None else number
 
 
