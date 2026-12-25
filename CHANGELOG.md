@@ -29,7 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `load`, `Loader` and `RecalcCheck` read binary workbooks (`.xlsb`), as the `.xlsx` of the same workbook:
   values, formulas, names, tables, pivot tables and Excel's rule on opening are the same for 180
-  workbooks Excel saved in both formats (xlio's captures `binary_twins` and `binary_pivots`). They were
+  workbooks Excel for Mac saved in both formats and 179 Excel for Windows did (xlio's captures
+  `binary_twins`, `binary_pivots` and `windows_twins`). They were
   refused. They are not written: `recalculate` and `Workbook.save` refuse one with a
   `PackageError` that says so, before computing anything; Excel can save it as `.xlsx`.
 

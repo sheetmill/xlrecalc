@@ -1810,10 +1810,11 @@ fetches anything a file names:
 - *Binary workbooks.* `xlio.open` gives the parts of an `.xlsb` as those of the xlsx file of the same
   workbook, converted as they are read, so everything above and the engine see no difference: values,
   formulas, names, tables, pivot tables, the opening rule and the report are the same for 180
-  workbooks Excel saved in both formats (`tests/test_binary_workbooks.py`). What a part becomes
+  workbooks Excel for Mac saved in both formats and 179 Excel for Windows did (`tests/test_binary_workbooks.py`). What a part becomes
   counts against `ReadLimits`, not only what the file holds: a formula's 5 bytes can stand for a name
   of 255 letters. Such a file is not written: `recalculate` and `Workbook.save` raise
-  `PackageError` before they compute (`refuse_binary` in `_load.py`), whatever the file is called.
+  `PackageError` before they compute (`refuse_unwritable` in `_load.py`), whatever the file is called, and so for any
+  format but `.xlsx`'s that xlio may come to read.
 
 ### 9.2 Surgical writer
 

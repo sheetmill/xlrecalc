@@ -15,7 +15,6 @@ import itertools
 import os
 import re
 import warnings
-import zipfile
 from array import array
 from collections.abc import Callable, Generator, Iterable, Iterator, Sequence
 from typing import Any, BinaryIO, Literal
@@ -730,24 +729,20 @@ _SI_REFUSED = 2**32 - 1
 opens 2^31-1, renumbering it, and refuses 2^32-1, 10^10 and 2^64-1; between, not captured)."""
 
 
-def refuse_binary(source: str | os.PathLike[str] | BinaryIO, book: xlio.Workbook) -> None:
-    """Refuse a binary workbook (``.xlsb``), open as ``book``, where a file is to be written.
-
-    ``xlio`` gives such a file's parts under an xlsx file's names, none of which the file holds, so
-    its workbook part is one the archive does not have: ``xl/workbook.xml`` of ``workbook.bin``.
+def refuse_unwritable(book: xlio.Workbook) -> None:
+    """Refuse a workbook of another format than ``.xlsx``'s, where its file is to be written.
 
     Raises:
-        PackageError: ``source`` is a binary workbook.
+        PackageError: ``book`` was read from a binary workbook (``.xlsb``), or from a file of a
+            format this package does not know, which it does not take for either.
     """
-    if not isinstance(source, (str, os.PathLike)):
-        source.seek(0)
-    with zipfile.ZipFile(source) as archive:
-        stored = book.workbook_part in archive.namelist()
-    if not stored:
-        raise xlio.PackageError(
-            "a binary workbook (.xlsb) is read, not written: load() gives its values, and "
-            "Excel can save it as .xlsx, which recalculate() and Workbook.save() write"
-        )
+    if book.format == "xlsx":
+        return
+    what = "a binary workbook (.xlsb)" if book.format == "xlsb" else f"a workbook (.{book.format})"
+    raise xlio.PackageError(
+        f"{what} is read, not written: load() gives its values, and "
+        "Excel can save it as .xlsx, which recalculate() and Workbook.save() write"
+    )
 
 
 def _iterate_count(count: int | None) -> int:
@@ -781,7 +776,7 @@ def load(
         raise ValueError(f"recalc_on_load must be one of {RECALC_ON_LOAD}: {recalc_on_load!r}")
     with xlio.open(source, limits=io_limits(limits)) as book:
         if saving:
-            refuse_binary(source, book)
+            refuse_unwritable(book)
         path = (
             os.path.abspath(os.fspath(source)) if isinstance(source, (str, os.PathLike)) else None
         )

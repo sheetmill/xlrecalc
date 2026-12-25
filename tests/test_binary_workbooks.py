@@ -2,7 +2,8 @@
 
 ``tests/captures/binary_twins.tar.xz`` (cells, formulas, names, tables, arrays) and
 ``binary_pivots.tar.xz`` (pivot tables, slicers) hold 180 workbooks, each saved by Excel for Mac in
-both formats in one session: xlio's captures of those names.
+both formats in one session; ``windows_twins.tar.xz`` holds 179 of the same, saved by Excel for
+Windows. They are xlio's captures of those names.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from xlrecalc import CellRef, LimitError, PackageError, ReadLimits
 
 CAPTURES = Path(__file__).with_name("captures")
 NOW = dt.datetime(2026, 12, 25, 12)
-SUITES = {"binary_twins": 42, "binary_pivots": 138}
+SUITES = {"binary_twins": 42, "binary_pivots": 138, "windows_twins": 179}
 
 
 def _names(suite: str) -> list[str]:
@@ -32,7 +33,7 @@ def _names(suite: str) -> list[str]:
         return sorted(Path(n).stem for n in archive.getnames() if n.endswith(".xlsb"))
 
 
-CASES = [name for suite in SUITES for name in _names(suite)]
+CASES = [f"{suite}/{name}" for suite in SUITES for name in _names(suite)]
 
 
 @pytest.fixture(scope="module")
@@ -40,13 +41,17 @@ def files(tmp_path_factory: pytest.TempPathFactory) -> Path:
     folder = tmp_path_factory.mktemp("binary")
     for suite in SUITES:
         with tarfile.open(CAPTURES / f"{suite}.tar.xz") as archive:
-            archive.extractall(folder, filter="data")
+            members = [m for m in archive.getmembers() if m.isfile()]
+            for member in members:
+                member.name = f"{suite}/{Path(member.name).name}"
+            archive.extractall(folder, members, filter="data")
     return folder
 
 
 def _pair(files: Path, case: str, **options: object) -> tuple[xlrecalc.Workbook, ...]:
+    platform = "windows" if case.startswith("windows") else "mac"
     return tuple(
-        xlrecalc.load(files / f"{case}.{kind}", platform="mac", now=NOW, **options)  # type: ignore[arg-type]
+        xlrecalc.load(files / f"{case}.{kind}", platform=platform, now=NOW, **options)  # type: ignore[arg-type]
         for kind in ("xlsx", "xlsb")
     )
 
@@ -153,13 +158,14 @@ def test_names_tables_and_pivot_tables_answer_the_same(files: Path) -> None:
     assert answered == ANSWERED
 
 
-ANSWERED = {"COUNTA": 68, "SUM": 9, "ROWS": 9, "GETPIVOTDATA": 60}
+ANSWERED = {"COUNTA": 136, "SUM": 18, "ROWS": 18, "GETPIVOTDATA": 120}
 """How many of the formulas give a value, not an error, in both files."""
 
 
-def test_array_formulas_spill_the_same(files: Path) -> None:
-    one, other = _pair(files, "arrays", recalc_on_load="full")
-    with xlio.open(files / "arrays.xlsb") as book:
+@pytest.mark.parametrize("suite", ["binary_twins", "windows_twins"])
+def test_array_formulas_spill_the_same(files: Path, suite: str) -> None:
+    one, other = _pair(files, f"{suite}/arrays", recalc_on_load="full")
+    with xlio.open(files / suite / "arrays.xlsb") as book:
         anchors = [
             (ref, cell.formula.ref)
             for ref, cell in _cells(book)
@@ -179,7 +185,7 @@ REFUSED = r"a binary workbook \(\.xlsb\) is read, not written: load\(\) gives it
 
 def test_what_writes_refuses_a_binary_workbook(files: Path, tmp_path: Path) -> None:
     path = tmp_path / "book.xlsb"
-    path.write_bytes((files / "cells.xlsb").read_bytes())
+    path.write_bytes((files / "binary_twins" / "cells.xlsb").read_bytes())
     before = path.read_bytes()
     out = tmp_path / "out.xlsx"
     for target in (None, out):
@@ -201,16 +207,38 @@ def test_it_is_refused_before_anything_is_computed(
 
     monkeypatch.setattr("xlrecalc._engine.Engine.recalculate", ran)
     with pytest.raises(PackageError, match=REFUSED):
-        xlrecalc.recalculate(files / "cells.xlsb")
+        xlrecalc.recalculate(files / "binary_twins" / "cells.xlsb")
+
+
+@pytest.mark.parametrize("kind", ["xls", "ods"])
+def test_a_format_not_known_is_read_and_not_written(
+    files: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str
+) -> None:
+    path = tmp_path / "book"
+    path.write_bytes((files / "binary_twins" / "cells.xlsx").read_bytes())
+    opened = xlio.open
+
+    def of_another_format(*args: object, **kwargs: object) -> xlio.Workbook:
+        book = opened(*args, **kwargs)  # type: ignore[arg-type]
+        book.format = kind  # type: ignore[assignment]
+        return book
+
+    monkeypatch.setattr(xlio, "open", of_another_format)
+    book = xlrecalc.load(path)
+    said = rf"a workbook \(\.{kind}\) is read, not written"
+    with pytest.raises(PackageError, match=said):
+        book.save(tmp_path / "out.xlsx")
+    with pytest.raises(PackageError, match=said):
+        xlrecalc.recalculate(path)
 
 
 def test_the_file_decides_not_its_name(files: Path, tmp_path: Path) -> None:
     named = tmp_path / "named.xlsx"
-    named.write_bytes((files / "cells.xlsb").read_bytes())
+    named.write_bytes((files / "binary_twins" / "cells.xlsb").read_bytes())
     with pytest.raises(PackageError, match=REFUSED):
         xlrecalc.recalculate(named)
     plain = tmp_path / "plain.xlsb"
-    plain.write_bytes((files / "cells.xlsx").read_bytes())
+    plain.write_bytes((files / "binary_twins" / "cells.xlsx").read_bytes())
     xlrecalc.recalculate(plain)
     xlrecalc.load(plain).save()
 
@@ -267,7 +295,7 @@ def _growing(source: Path, target: Path, cells: int) -> tuple[int, int]:
 @bounded
 def test_what_a_part_becomes_counts_against_the_limits(files: Path, tmp_path: Path) -> None:
     path = tmp_path / "growing.xlsb"
-    stored, said = _growing(files / "cells.xlsb", path, 400)
+    stored, said = _growing(files / "binary_twins" / "cells.xlsb", path, 400)
     assert stored < 500_000 < 20_000_000 < said
     assert path.stat().st_size < 50_000
     book = xlrecalc.load(path, recalc_on_load="full")
@@ -280,7 +308,7 @@ def test_what_a_part_becomes_counts_against_the_limits(files: Path, tmp_path: Pa
 @bounded(limit=1 << 30)
 def test_an_untrusted_file_stops_at_its_limit(files: Path, tmp_path: Path) -> None:
     path = tmp_path / "growing.xlsb"
-    stored, said = _growing(files / "cells.xlsb", path, 5300)
+    stored, said = _growing(files / "binary_twins" / "cells.xlsb", path, 5300)
     limit = ReadLimits.UNTRUSTED.max_part_bytes
     assert stored < limit / 30 < limit < said
     with pytest.raises(LimitError, match=str(limit)):

@@ -46,7 +46,7 @@ from xlrecalc._load import (
     _Loader,
     recalc_mode,
     recalc_value,
-    refuse_binary,
+    refuse_unwritable,
     refused_in_file,
 )
 from xlrecalc._load import load as _load_engine
@@ -587,7 +587,7 @@ class Workbook:
             path = self._source
         source = self._source
         with xlio.open(source, limits=io_limits(self._limits)) as book:
-            refuse_binary(source, book)
+            refuse_unwritable(book)
         updates = self.cached_updates()
         if not isinstance(source, (str, os.PathLike)):
             source.seek(0)

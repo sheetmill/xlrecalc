@@ -233,7 +233,9 @@ xlio's captures `binary_twins` and `binary_pivots` are 180 workbooks Excel for M
 one session, as `.xlsx` and as `.xlsb`: 42 of cells, formulas, names, tables and layout, 138 of pivot
 tables and slicers. `tests/captures/binary_twins.tar.xz` and `binary_pivots.tar.xz` are byte for byte
 xlio's `tests/files/binary.tar.xz` and `binary_pivots.tar.xz`; `tests/test_binary_workbooks.py` compares
-what xlrecalc gives of the two files of each. No `.xlsb` saved by Excel for Windows is among them.
+what xlrecalc gives of the two files of each. xlio's capture `windows_twins` is 179 of the same
+workbooks saved twice by Excel for Windows 16.0.20527 (all but the one of links to another workbook),
+`tests/captures/windows_twins.tar.xz`, byte for byte xlio's, compared likewise.
 
 ## 2. The pipeline
 
