@@ -10,6 +10,7 @@ from typing import Any, cast
 
 import xlformat
 
+from xlrecalc import _casemaps
 from xlrecalc._arrays import to_array
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
 from xlrecalc._compare import utf16_length, utf16_units, wildcard
@@ -90,14 +91,14 @@ def TRIM(ctx: Context, text: str) -> str:
 
 @function("UPPER", "text", category=T)
 def UPPER(ctx: Context, text: str) -> str:
-    """Upper case."""
-    return text.upper()
+    """Upper case, one character for one as Excel maps it (``ß`` stays; capture ``case_maps``)."""
+    return text.upper() if text.isascii() else text.translate(_casemaps.UPPER)
 
 
 @function("LOWER", "text", category=T)
 def LOWER(ctx: Context, text: str) -> str:
-    """Lower case."""
-    return text.lower()
+    """Lower case, one character for one as Excel maps it (capture ``case_maps``)."""
+    return text.lower() if text.isascii() else text.translate(_casemaps.LOWER)
 
 
 @function("VALUE", "value", category=T)
@@ -367,11 +368,17 @@ def _limited(text: str) -> str | ErrorValue:
 
 @function("PROPER", "text", category=T)
 def PROPER(ctx: Context, text: str) -> str:
-    """A capital for each letter after anything not a letter; the other letters small."""
+    """A capital for each letter after anything not a letter; the other letters small.
+
+    The capital is Excel's own (``ǆ`` is ``ǅ``), the small letter ``LOWER``'s (capture
+    ``case_maps``).
+    """
+    if text.isascii():
+        return text.title()
     out, inside = [], False
     for ch in text:
-        changed = ch.lower() if inside else ch.upper()
-        out.append(changed if len(changed) == 1 else ch)
+        mapped = (_casemaps.LOWER if inside else _casemaps.PROPER).get(ord(ch))
+        out.append(ch if mapped is None else chr(mapped))
         inside = ch.isalpha()
     return "".join(out)
 

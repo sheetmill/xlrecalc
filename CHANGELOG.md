@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- `UPPER`, `LOWER` and `PROPER` map each character to one character, as Excel's own tables do on
+  both platforms: `UPPER("straße ä")` is `STRAßE Ä`, where it was `STRASSE Ä`, `LOWER("İ")` is `i`,
+  `UPPER("ά")` is `Α`, and the characters Excel leaves as they are where Python's own mapping
+  changes them (892 under `UPPER`, 771 under `LOWER`: `ŉ`, `ǰ`, `µ`) stay so; `PROPER` gives a
+  word's first letter Excel's own capital (`PROPER("ά")` is `Ά`). The maps no longer follow Python's
+  Unicode version (capture `case_maps`, both platforms: every code point Unicode 14 or 16 gives a
+  case).
 - `VALUE`, arithmetic and every conversion of text to a number take a `€` after the number, with or
   without a space, as Excel does: `VALUE("5 €")`, `"-5€"*1` and `VALUE("(5 €)")` are 5, -5 and -5,
   where they were `#VALUE!`. A criterion's number takes only `$`, as in Excel: `COUNTIF(r,"€5")`

@@ -43,6 +43,7 @@ def test_there_is_a_windows_capture() -> None:
         "bonds.tsv",
         "bonds_more.tsv",
         "cancellation.tsv",
+        "case_maps.tsv",
         "cell_currency.tsv",
         "cell_format.tsv",
         "cell_width.tsv",

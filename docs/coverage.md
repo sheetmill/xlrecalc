@@ -320,7 +320,7 @@ Each function's fidelity class:
 | `LOGNORM.INV` | statistical | implemented | last bits | 168 | 168 | 0 | 4 ulps |  |
 | `LOGNORMDIST` | statistical | implemented | last bits | 51 | 50 | 1 | 4 ulps |  |
 | `LOOKUP` | lookup and reference | implemented | exact | 66 | 61 | 5 |  |  |
-| `LOWER` | text | implemented | exact | 23 | 23 | 0 |  |  |
+| `LOWER` | text | implemented | exact | 4255 | 4255 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | exact | 14 | 14 | 0 |  |  |
 | `MAP` | logical | implemented | exact | 22 | 22 | 0 |  |  |
 | `MATCH` | lookup and reference | implemented | exact | 278 | 267 | 11 |  |  |
@@ -402,7 +402,7 @@ Each function's fidelity class:
 | `PRICEMAT` | financial | implemented | exact | 55 | 55 | 0 |  |  |
 | `PROB` | statistical | implemented | exact | 104 | 104 | 0 |  |  |
 | `PRODUCT` | math | implemented | exact | 21 | 21 | 0 |  |  |
-| `PROPER` | text | implemented | exact | 29 | 29 | 0 |  |  |
+| `PROPER` | text | implemented | exact | 8493 | 8493 | 0 |  |  |
 | `PV` | financial | implemented | exact | 131 | 131 | 0 |  |  |
 | `QUARTILE` | statistical | implemented | exact | 28 | 28 | 0 |  |  |
 | `QUARTILE.EXC` | statistical | implemented | exact | 94 | 94 | 0 |  |  |
@@ -518,7 +518,7 @@ Each function's fidelity class:
 | `UNICHAR` | text | implemented | exact | 706 | 706 | 0 |  |  |
 | `UNICODE` | text | implemented | exact | 287 | 287 | 0 |  |  |
 | `UNIQUE` | lookup and reference | implemented | exact | 60 | 60 | 0 |  |  |
-| `UPPER` | text | implemented | exact | 24 | 24 | 0 |  |  |
+| `UPPER` | text | implemented | exact | 4256 | 4256 | 0 |  |  |
 | `USDOLLAR` | text | implemented | exact | 198 | 198 | 0 |  |  |
 | `VALUE` | text | implemented | exact | 609 | 609 | 0 |  |  |
 | `VALUETOTEXT` | text | implemented | exact | 194 | 194 | 0 |  |  |
