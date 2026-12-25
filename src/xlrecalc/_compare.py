@@ -124,15 +124,23 @@ _UNKNOWN_MARK: Final = 1000
 """The rank of a combining mark no captured form holds: after them all, by code point."""
 
 
-def _folds(characters: Mapping[int, str], longer: Mapping[str, str]) -> dict[int, str]:
-    """What the order folds each character to: its equals' one, or their longer text."""
-    out = {ord(ch): text for ch, text in longer.items()}
+_IGNORED: Final = "\u00ad"
+"""What a text of ignored characters alone folds to: after the empty text, before any other."""
+
+
+def _folds(
+    characters: Mapping[int, str], longer: Mapping[str, str], ignored: str
+) -> dict[int, str]:
+    """What the order folds each character to: its equals' one, their longer text, or nothing."""
+    out = {ord(ch): text for ch, text in longer.items()} | {ord(ch): "" for ch in ignored}
     out.update((n, longer.get(ch, ch)) for n, ch in characters.items())
     return {n: text for n, text in out.items() if chr(n) not in _letters.APART}
 
 
-_MAC_FOLD: Final = _folds(_letters.MAC_CHARACTERS, _letters.MAC_LONGER)
-_WINDOWS_FOLD: Final = _folds(_letters.WINDOWS_CHARACTERS, _letters.WINDOWS_LONGER)
+_MAC_FOLD: Final = _folds(_letters.MAC_CHARACTERS, _letters.MAC_LONGER, _letters.MAC_IGNORED)
+_WINDOWS_FOLD: Final = _folds(
+    _letters.WINDOWS_CHARACTERS, _letters.WINDOWS_LONGER, _letters.WINDOWS_IGNORED
+)
 
 
 def folding(table: Mapping[int, str]) -> Callable[[str], str]:
@@ -141,7 +149,7 @@ def folding(table: Mapping[int, str]) -> Callable[[str], str]:
     def fold(text: str) -> str:
         if text.isascii():
             return text.lower()
-        folded = normalize("NFC", normalize("NFC", text).translate(table))
+        folded = normalize("NFC", normalize("NFC", text).translate(table)) or _IGNORED
         return folded.replace("i\u0307", "\u0130") if "\u0307" in folded else folded
 
     return fold
@@ -217,9 +225,32 @@ def characters(text: str, platform: str) -> str:
     return text.lower() if text.isascii() else text.translate(_CHARACTERS[platform])
 
 
+def upper(text: str) -> str:
+    """``UPPER``, which tells a pivot table's items apart on Windows (``pivot_same_items``)."""
+    return text.upper() if text.isascii() else text.translate(_casemaps.UPPER)
+
+
+_INNER_SIGMA: Final = re.compile("\u03a3(?![ !\"#$%&'+,\\-./:;<=>?@[\\\\\\]_{|}\\t\\r\\n]|\\Z)")
+"""A capital sigma that ends no word: Excel takes a word to end with the text or before one of these
+characters, and no other sign or space (capture ``final_sigma``)."""
+
+
 def lower(text: str) -> str:
-    """``LOWER``: what ``TEXTBEFORE`` compares without case (capture ``fold_functions``)."""
-    return text.lower() if text.isascii() else text.translate(_casemaps.LOWER)
+    """``LOWER``, which ``TEXTBEFORE``, ``TEXTAFTER`` and ``TEXTSPLIT`` compare by without case.
+
+    One character for one, but for a sigma: ``\u03c2`` where it ends a word, else ``\u03c3``
+    (captures ``case_maps``, ``fold_more``, ``final_sigma``).
+    """
+    if text.isascii():
+        return text.lower()
+    if "\u03a3" in text:
+        text = inner_sigmas(text)
+    return text.translate(_casemaps.LOWER)
+
+
+def inner_sigmas(text: str) -> str:
+    """The text with each capital sigma that ends no word in lower case."""
+    return _INNER_SIGMA.sub("\u03c3", text)
 
 
 _CHARACTERS: dict[str, dict[int, str]] = {
@@ -234,8 +265,15 @@ FOLDINGS: dict[str, Callable[[str], str]] = {
 """The one place text is folded for ``=`` and the order of text, by platform."""
 
 COLLATIONS: dict[str, Callable[[str], Key]] = {
-    "mac": collation(_letters.MAC_ORDER, _letters.MAC_SPELLED, _MAC_FOLD),
-    "windows": collation(_letters.WINDOWS_ORDER, _letters.WINDOWS_SPELLED, _WINDOWS_FOLD, "'-"),
+    "mac": collation(
+        _letters.MAC_ORDER, _letters.MAC_SPELLED, _MAC_FOLD, _IGNORED + _letters.MAC_PASSED
+    ),
+    "windows": collation(
+        _letters.WINDOWS_ORDER,
+        _letters.WINDOWS_SPELLED,
+        _WINDOWS_FOLD,
+        _IGNORED + _letters.WINDOWS_PASSED,
+    ),
 }
 """The one place the order of text is chosen, by platform; every comparison of text reads it."""
 

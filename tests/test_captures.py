@@ -667,7 +667,18 @@ _UNCOMPOSED_MARKS = (
     "an accent Unicode does not compose with its letter (x and an acute) or a second one typed out "
     "of order: its place among the letter's other accents, or the pair Windows takes as equal"
 )
+_SPELLED_SIGNS = (
+    "the Mac's order of a sign it takes as others in a row (three quarters as 3, a slash and 4), "
+    "beside the first of them"
+)
+_RETURN_IN_A_FILE = (
+    "a carriage return in the input, which a file's XML gives Excel as a line feed: the row "
+    "computed here keeps it"
+)
+_LONG_SECONDS = "seconds past 99, which NUMBERVALUE reads once it has dropped the comma"
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
+    ("final_sigma", 95): _RETURN_IN_A_FILE,
+    ("text_forms", 205): _LONG_SECONDS,
     **{("collate_texts", case): _UNCOMPOSED_MARKS for case in (1758, 3977, 3978)},
     **{
         ("math_integers", case): _MULTINOMIAL
@@ -938,6 +949,7 @@ WINDOWS_DEVIATIONS: dict[tuple[str, int], str] = {
     },
 }
 MAC_DEVIATIONS: dict[tuple[str, int], str] = {
+    **{("collate_signs", case): _SPELLED_SIGNS for case in (1156, 3019, 3060, 6770, 6888)},
     **{("collate_latin", case): _EQUAL_AND_APART for case in range(496, 505)},
     ("collate_pairs", 2618): _SHARP_S_FIRST,
     ("collate_texts", 1406): _GREEK_ACCENT_PAIR,
@@ -1027,8 +1039,10 @@ SUITES = [
     "collate_latin",
     "collate_pairs",
     "collate_texts",
+    "collate_signs",
     "case_equal",
     "fold_functions",
+    "fold_more",
     "collate_functions",
     "bessel_family",
     "convert_family",
@@ -1064,6 +1078,8 @@ SUITES = [
     "argument_forms",
     "lookup_kinds",
     "currency_text",
+    "text_forms",
+    "final_sigma",
     "case_maps",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its

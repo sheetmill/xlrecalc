@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261224-205436-pivot-same-items",
+  "package": "xlrecalc",
+  "purpose": "capture suite pivot_same_items: open the workbook, build its pivot tables, save a copy",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "pivot_same_items.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!A1:B55",
+          "destination": "Pivot!A3",
+          "name": "PT1",
+          "rows": [
+            "Stra\u00dfe"
+          ],
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "pivot_table",
+          "source": "Data!D1:E55",
+          "destination": "Pivot!D3",
+          "name": "PT2",
+          "rows": [
+            "Stra\u00dfe"
+          ],
+          "values": [
+            {
+              "field": "Qty",
+              "function": "sum"
+            }
+          ]
+        },
+        {
+          "op": "write",
+          "range": "Gets!C2:F55",
+          "formulas": [
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A2)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B2)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B2)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A2)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A3)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A4)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B4)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B4)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A4)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A5)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B5)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B5)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A5)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A6)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B6)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B6)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A6)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A7)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B7)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B7)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A7)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A8)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B8)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B8)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A8)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A9)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B9)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B9)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A9)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A10)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B10)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B10)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A10)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A11)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B11)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B11)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A11)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A12)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B12)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B12)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A12)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A13)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B13)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B13)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A13)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A14)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B14)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B14)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A14)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A15)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B15)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B15)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A15)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A16)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B16)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B16)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A16)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A17)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B17)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B17)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A17)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A18)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B18)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B18)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A18)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A19)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B19)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B19)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A19)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A20)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B20)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B20)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A20)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A21)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B21)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B21)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A21)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A22)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B22)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B22)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A22)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A23)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B23)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B23)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A23)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A24)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B24)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B24)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A24)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A25)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B25)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B25)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A25)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A26)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B26)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B26)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A26)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A27)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B27)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B27)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A27)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A28)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B28)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B28)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A28)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A29)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B29)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B29)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A29)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A30)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B30)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B30)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A30)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A31)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B31)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B31)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A31)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A32)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B32)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B32)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A32)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A33)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B33)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B33)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A33)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A34)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B34)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B34)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A34)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A35)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B35)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B35)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A35)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A36)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B36)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B36)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A36)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A37)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B37)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B37)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A37)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A38)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B38)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B38)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A38)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A39)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B39)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B39)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A39)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A40)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B40)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B40)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A40)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A41)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B41)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B41)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A41)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A42)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B42)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B42)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A42)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A43)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B43)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B43)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A43)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A44)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B44)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B44)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A44)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A45)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B45)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B45)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A45)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A46)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B46)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B46)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A46)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A47)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B47)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B47)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A47)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A48)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B48)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B48)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A48)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A49)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B49)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B49)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A49)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A50)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B50)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B50)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A50)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A51)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B51)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B51)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A51)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A52)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B52)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B52)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A52)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A53)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B53)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B53)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A53)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A54)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B54)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B54)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A54)"
+            ],
+            [
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",A55)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,\"Stra\u00dfe\",B55)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",B55)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$D$3,\"Stra\u00dfe\",A55)"
+            ]
+          ]
+        },
+        {
+          "op": "write",
+          "range": "Gets!I2:J9",
+          "formulas": [
+            [
+              "=GETPIVOTDATA(H2,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H2,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H3,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H3,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H4,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H4,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H5,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H5,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H6,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H6,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H7,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H7,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H8,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H8,$A$2)"
+            ],
+            [
+              "=GETPIVOTDATA(H9,Pivot!$A$3)",
+              "=GETPIVOTDATA(\"Qty\",Pivot!$A$3,H9,$A$2)"
+            ]
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "pivot_same_items.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

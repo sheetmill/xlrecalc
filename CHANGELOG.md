@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- `GETPIVOTDATA` reads an item or a data field given as a cell (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`),
+  which gave `#REF!`. An item is found on Windows by its capitals as `UPPER` gives them, on the Mac
+  character for character as `MATCH` does, not by `=`: `"ss"` does not find `"ß"`; a field's name is found as `=` has it (capture `pivot_same_items`, both platforms).
+- `VALUE`, `DATEVALUE`, arithmetic and every conversion of text read dates and numbers as Excel
+  writes them loosely: a month by its first three letters or more (`5 Janu 2026`), no mark beside its
+  name (`5Mar2026`, `Mar 5`), spaces around a date's marks (`3 / 5 / 2026`), a space after a sign
+  (`- 1.5`), a grouped number with a fraction (`1,000 1/2`). They were `#VALUE!`. And
+  `VALUE("0,123")`, `VALUE("003/5/2026")` and `VALUE("10000:00")` are `#VALUE!`, as in Excel, where they
+  were numbers. `NUMBERVALUE` reads dates with names, and keeps a no-break space, which no number
+  holds. `IMSUM` and its family read a part as `VALUE` does (`"1/2+2i"`, `"1,234.5+2i"`), where they gave
+  `#NUM!` (capture `text_forms`, both platforms).
+- `FORMULATEXT` writes a number as the formula bar shows it (`1E-3` in a file is `0.001`; capture
+  `text_forms`).
+- Signs beyond ASCII sort where Excel puts them, where they came after every letter: dashes, curly
+  quotes, currency and other signs, spaces of other widths. On Windows every dash counts as `-` does,
+  only between texts otherwise equal, and a soft hyphen or a zero-width joiner not at all; on
+  the Mac a no-break space equals a space and `²` equals `2` (capture `collate_signs`, both platforms).
 - Text beyond Latin-1 sorts where Excel puts it: `SORT` of `z`, `łódź`, `lodz` gives `lodz`, `łódź`,
   `z`, where `łódź` came after `z`, and Greek and Cyrillic accents stay with their letters (`ё` with
   `е`). The operators, sorting, ordered criteria, approximate lookups, `UNIQUE` and the public
@@ -16,11 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   some twenty languages). An accent's place in the text now counts (`"éa"` is not `"eá"` on the Mac).
 - What is the same text without case follows Excel's own equalities, not Python's `casefold`: on
   Windows `"µ"="μ"` and `"ſ"="s"` are FALSE, `"ĳ"="ij"` and `"ǆ"="dž"` TRUE. `XMATCH` and `XLOOKUP`
-  take text as `=` does (`XMATCH("ß",{"ss"})` is 1, where it was `#N/A`); `MATCH`, `VLOOKUP`, `SEARCH`
-  and patterns character for character; `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case as
-  `LOWER` does (captures `case_equal`, `fold_functions`, both platforms).
+  take text as `=` does (`XMATCH("ß",{"ss"})` is 1, where it was `#N/A`), and so do the database
+  functions' headers; `MATCH`, `VLOOKUP`, `HLOOKUP`, `SEARCH` and patterns character for character; `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case as
+  `LOWER` does (captures `case_equal`, `fold_functions`, `fold_more`, both platforms).
 - `UPPER`, `LOWER` and `PROPER` map each character to one character, as Excel's own tables do on
   both platforms: `UPPER("straße ä")` is `STRAßE Ä`, where it was `STRASSE Ä`, `LOWER("İ")` is `i`,
+  a Greek `Σ` is `ς` where it ends a word and `σ` elsewhere (capture `final_sigma`, both platforms),
   `UPPER("ά")` is `Α`, and the characters Excel leaves as they are where Python's own mapping
   changes them (892 under `UPPER`, 771 under `LOWER`: `ŉ`, `ǰ`, `µ`) stay so; `PROPER` gives a
   word's first letter Excel's own capital (`PROPER("ά")` is `Ά`). The maps no longer follow Python's

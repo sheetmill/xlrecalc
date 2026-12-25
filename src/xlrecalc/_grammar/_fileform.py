@@ -90,6 +90,22 @@ def _primary(tokens: list[Token]) -> bool:
     return False
 
 
+def shown_form(text: str, number: Callable[[str], str]) -> str:
+    """``display_form`` with each number written as ``number`` gives it.
+
+    The formula bar shows ``1E-3`` as ``0.001`` (capture ``text_forms``).
+    """
+    shown = display_form(text)
+    try:
+        tokens = tokenize(shown)
+    except ValueError:
+        return shown
+    for tok in tokens:
+        if tok.kind is Kind.NUMBER:
+            tok.text = number(tok.text)
+    return _text(tokens)
+
+
 def display_form(text: str) -> str:
     """A formula as a file holds it, in the formula bar's form, without the leading ``=``.
 

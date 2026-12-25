@@ -13,7 +13,15 @@ import xlformat
 from xlrecalc import _casemaps
 from xlrecalc._arrays import to_array
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
-from xlrecalc._compare import characters, lower, pattern, utf16_length, utf16_units
+from xlrecalc._compare import (
+    characters,
+    inner_sigmas,
+    lower,
+    pattern,
+    upper,
+    utf16_length,
+    utf16_units,
+)
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._math import _decimal
 from xlrecalc._functions._registry import function
@@ -92,7 +100,7 @@ def TRIM(ctx: Context, text: str) -> str:
 @function("UPPER", "text", category=T)
 def UPPER(ctx: Context, text: str) -> str:
     """Upper case, one character for one as Excel maps it (``ß`` stays; capture ``case_maps``)."""
-    return text.upper() if text.isascii() else text.translate(_casemaps.UPPER)
+    return upper(text)
 
 
 @function("LOWER", "text", category=T)
@@ -370,11 +378,13 @@ def _limited(text: str) -> str | ErrorValue:
 def PROPER(ctx: Context, text: str) -> str:
     """A capital for each letter after anything not a letter; the other letters small.
 
-    The capital is Excel's own (``ǆ`` is ``ǅ``), the small letter ``LOWER``'s (capture
-    ``case_maps``).
+    The capital is Excel's own (``ǆ`` is ``ǅ``), the small letter ``LOWER``'s (captures
+    ``case_maps``, ``final_sigma``).
     """
     if text.isascii():
         return text.title()
+    if "\u03a3" in text:
+        text = inner_sigmas(text)
     out, inside = [], False
     for ch in text:
         mapped = (_casemaps.LOWER if inside else _casemaps.PROPER).get(ord(ch))
@@ -544,7 +554,7 @@ def SUBSTITUTE(ctx: Context, text: str, old: str, new: str, instance: Any = None
     return _limited(text[:at] + new + text[at + len(old) :])
 
 
-_ANY_SPACE = re.compile(r"\s+")
+_ANY_SPACE = re.compile(r"[ \t\r\n]+")
 
 
 @function("_xlfn.NUMBERVALUE", "text", "text", "text", min_args=1, category=T)

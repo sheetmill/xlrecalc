@@ -22,7 +22,7 @@ from typing import NamedTuple
 from xlrecalc._dates import date_serial
 from xlrecalc._quirks import Quirks
 
-__all__ = ["DBL_MIN", "Parsed", "number_to_text", "text_to_number", "text_to_parts"]
+__all__ = ["DBL_MIN", "Parsed", "number_to_text", "text_to_number", "text_to_parts", "wide_text"]
 
 DBL_MIN = 2.2250738585072014e-308  # smallest normal double; Excel has no subnormal numbers
 _MAX_TEXT_NUMBER = Decimal("1e308")  # VALUE("1e308") is #VALUE!
@@ -74,6 +74,34 @@ def number_to_text(x: float, quirks: Quirks = Quirks.EXCEL) -> str:
     return ("-" if sign else "") + body
 
 
+def wide_text(x: float) -> str:
+    """A number with 15 significant digits, as a formula shows one and a complex number's part.
+
+    In digits below 1E21 and while they take at most 19 places after the point, else in the
+    exponent form (``&`` switches sooner both ways): 999999999999999000000 and 1E+21,
+    0.0000123456789012345 and 1.23456789012345E-06, 0.0000000000000000001 and 1E-20 (captures
+    ``complex_family``, ``text_forms``).
+    """
+    text = number_to_text(x)
+    if "E" in text:  # 15 significant digits in the exponent form, where ``&`` keeps fewer
+        mantissa, exponent = f"{x:.14E}".split("E")
+        mantissa = mantissa.rstrip("0").rstrip(".")
+        text = f"{mantissa}E{exponent[0]}{int(exponent[1:]):02d}"  # E-08: two digits at least
+    if "E+" in text and abs(x) < 1e21:
+        mantissa, exponent = text.split("E+")
+        sign = "-" if mantissa.startswith("-") else ""
+        digits = mantissa.lstrip("-").replace(".", "")
+        whole = len(mantissa.lstrip("-").split(".")[0])
+        return sign + digits + "0" * (int(exponent) + whole - len(digits))
+    if "E-" in text:
+        mantissa, exponent = text.split("E-")
+        sign = "-" if mantissa.startswith("-") else ""
+        digits = mantissa.lstrip("-").replace(".", "")
+        if int(exponent) - 1 + len(digits) <= 19:
+            return f"{sign}0.{'0' * (int(exponent) - 1)}{digits}"
+    return text
+
+
 def _significant(value: Decimal, digits: int, rounding: str) -> Decimal:
     quantum = Decimal(1).scaleb(value.adjusted() - digits + 1)
     return value.quantize(quantum, rounding=rounding)
@@ -85,9 +113,9 @@ def _significant(value: Decimal, digits: int, rounding: str) -> Decimal:
 # are not, so every pattern below matches ASCII digits only.
 _ARABIC_INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 _NUMBER = re.compile(
-    r"(?P<int>\d+(?:,\d{3,})*)?(?:\.(?P<frac>\d*))?(?:[eE](?P<exp>[+-]?\d+))?", re.ASCII
+    r"(?P<int>[1-9]\d*(?:,\d{3,})+|\d+)?(?:\.(?P<frac>\d*))?(?:[eE](?P<exp>[+-]?\d+))?", re.ASCII
 )
-_MIXED = re.compile(r"(?P<whole>\d+) (?P<num>\d+)/(?P<den>\d+)", re.ASCII)
+_MIXED = re.compile(r"(?P<whole>\S+) (?P<num>\d+)/(?P<den>\d+)", re.ASCII)
 
 
 def text_to_number(
@@ -145,16 +173,16 @@ def text_to_parts(
     date1904: bool = False,
     today: dt.date | None = None,
     euro: bool = True,
+    dates_only: bool = False,
 ) -> Parsed | None:
     """What a text holds, or ``None`` when it is not a number, date or time.
 
-    ``DATEVALUE`` and ``TIMEVALUE`` accept only dates and times, so a plain number is kept
-    apart from them.
+    ``DATEVALUE`` and ``TIMEVALUE`` accept only dates and times (``dates_only``).
     """
     s = text.translate(_ARABIC_INDIC).strip(" ")
     if not s:
         return None
-    number = _number(s, quirks, euro)
+    number = None if dates_only else _number(s, quirks, euro)
     if number is not None:
         return Parsed(number=number)
     return _date_time(s, quirks, date1904, today or dt.date.today())
@@ -175,7 +203,7 @@ def _number(s: str, quirks: Quirks, euro: bool = True) -> float | None:
         if parenthesized:
             return None  # "(-5)"
         negative ^= s[0] == "-"
-        s, sign_seen = s[1:], True
+        s, sign_seen = s[1:].lstrip(" "), True
     if s[:1] == "$" or (euro and s[:1] == "€"):
         if percent:
             return None
@@ -195,7 +223,10 @@ def _number(s: str, quirks: Quirks, euro: bool = True) -> float | None:
         den = int(m["den"])
         if den == 0:
             return None
-        value = int(m["whole"]) + int(m["num"]) / den
+        whole = _NUMBER.fullmatch(m["whole"])  # "1,000 1/2"
+        if whole is None or whole["int"] is None or whole[0] != whole["int"]:
+            return None
+        value = int(whole["int"].replace(",", "")) + int(m["num"]) / den
         return _finish(-value if negative else value, percent)
     m = _NUMBER.fullmatch(s)
     if m is None or (m["int"] is None and not m["frac"]):
@@ -222,27 +253,29 @@ def _finish(value: float, percent: bool) -> float:
 
 # Dates and times ---------------------------------------------------------------------------
 
-_MONTHS = {
-    name: k
-    for k, names in enumerate(
-        [
-            ("jan", "january"), ("feb", "february"), ("mar", "march"), ("apr", "april"),
-            ("may",), ("jun", "june"), ("jul", "july"), ("aug", "august"),
-            ("sep", "sept", "september"), ("oct", "october"), ("nov", "november"),
-            ("dec", "december"),
-        ],
-        1,
-    )
-    for name in names
-}  # fmt: skip
+_MONTHS = (
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december",
+)  # fmt: skip
 _TIME = re.compile(
-    r"(?P<h>\d+):(?P<m>\d+)(?::(?P<s>\d+(?:\.\d*)?))?(?: (?P<ampm>[AaPp][Mm]))?", re.ASCII
+    r"(?P<h>\d{1,4}):(?P<m>\d{1,4})(?::(?P<s>\d{1,4}(?:\.\d*)?))?(?: (?P<ampm>[AaPp][Mm]))?",
+    re.ASCII,
 )
-_MDY = re.compile(r"(?P<a>\d+)[/-](?P<b>\d+)(?:[/-](?P<c>\d+))?", re.ASCII)
-_YMD = re.compile(r"(?P<y>\d{4})[/-](?P<m>\d+)[/-](?P<d>\d+)", re.ASCII)
-_D_MON_Y = re.compile(r"(?P<d>\d+)[- ](?P<mon>[A-Za-z]+)(?:[- ](?P<y>\d+))?", re.ASCII)
-_MON_D_Y = re.compile(r"(?P<mon>[A-Za-z]+) (?P<d>\d+), (?P<y>\d+)", re.ASCII)
-_MON_Y = re.compile(r"(?P<mon>[A-Za-z]+)[- ](?P<y>\d{4})", re.ASCII)
+# The parts of a date, with spaces around the marks or, beside a month's name, no mark at all
+# (capture text_forms).
+_MDY = re.compile(r"(?P<a>\d\d?) *[/-] *(?P<b>\d{1,4})(?: *[/-] *(?P<c>\d{1,4}))?", re.ASCII)
+_YMD = re.compile(r"(?P<y>\d{4}) *[/-] *(?P<m>\d\d?) *[/-] *(?P<d>\d\d?)", re.ASCII)
+_D_MON_Y = re.compile(r"(?P<d>\d\d?) *-? *(?P<mon>[A-Za-z]+)(?: *-? *(?P<y>\d{1,4}))?", re.ASCII)
+_MON_D_Y = re.compile(r"(?P<mon>[A-Za-z]+) *(?P<d>\d\d?), *(?P<y>\d{1,4})", re.ASCII)
+_MON_Y = re.compile(r"(?P<mon>[A-Za-z]+) *-? *(?P<y>\d{1,4})", re.ASCII)
+
+
+def _month(name: str) -> int:
+    """The month a name or its first letters, three at least, stand for; 0 for none."""
+    low = name.lower()
+    if len(low) < 3:
+        return 0
+    return next((k for k, month in enumerate(_MONTHS, 1) if month.startswith(low)), 0)
 
 
 def _date_time(s: str, quirks: Quirks, date1904: bool, today: dt.date) -> Parsed | None:
@@ -292,18 +325,22 @@ def _date(s: str, quirks: Quirks, date1904: bool, today: dt.date) -> int | None:
     elif m := _MDY.fullmatch(s):
         a, b = int(m["a"]), int(m["b"])
         if m["c"] is not None:
+            if len(m["b"]) > 2:
+                return None
             mo, d, y = a, b, _year(m["c"])
-        elif 1 <= b <= 31 and _valid(today.year, a, b):
+        elif _valid(today.year, a, b):
             mo, d, y = a, b, today.year
         else:
             mo, d, y = a, 1, _year(m["b"])  # "1/0": January 2000
     elif m := _MON_D_Y.fullmatch(s):
-        mo, d, y = _MONTHS.get(m["mon"].lower(), 0), int(m["d"]), _year(m["y"])
+        mo, d, y = _month(m["mon"]), int(m["d"]), _year(m["y"])
     elif m := _D_MON_Y.fullmatch(s):
-        mo, d = _MONTHS.get(m["mon"].lower(), 0), int(m["d"])
+        mo, d = _month(m["mon"]), int(m["d"])
         y = _year(m["y"]) if m["y"] else today.year
     elif m := _MON_Y.fullmatch(s):
-        mo, d, y = _MONTHS.get(m["mon"].lower(), 0), 1, int(m["y"])
+        mo, d, y = _month(m["mon"]), 1, _year(m["y"])
+        if len(m["y"]) <= 2 and _valid(today.year, mo, int(m["y"])):
+            d, y = int(m["y"]), today.year  # "Mar 26": March 26 of this year
     else:
         return None
     if not (1 <= mo <= 12 and 1900 <= y <= 9999):

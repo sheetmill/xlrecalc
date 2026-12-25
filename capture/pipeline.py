@@ -21,9 +21,11 @@ the copy's XML, which gives the exact double and the real error code. Writes
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
@@ -209,6 +211,17 @@ def excel_version() -> str:
     return result.stdout.strip()
 
 
+def check_region(name: str, region: str | None) -> str:
+    """Excel's locale (``en_US``), or stop unless it runs in the region ``name`` is captured in.
+
+    A run in another region than en-US has it in ``CAPTURE_LOCALE`` (JSON, ``region``: the tag).
+    """
+    given = json.loads(os.environ.get("CAPTURE_LOCALE") or "{}")
+    if (given.get("region") or None) != region or given.get("regional_settings"):
+        sys.exit(f"{name} is captured in {region or 'en-US'}; Excel runs in {given}")
+    return (region or "en-US").replace("-", "_")
+
+
 def result_repr(result: Result | None) -> tuple[str, str]:
     if result is None:
         return "none", ""
@@ -226,11 +239,12 @@ def write_suite(
     date1904: bool,
     version: str,
     fixed: dict[str, Input] | None = None,
+    region: str | None = None,
 ) -> Path:
     path = CAPTURES / f"{name}.tsv"
     header = [
         f"# suite: {name}",
-        f"# excel: {version} for Mac, locale en_US",
+        f"# excel: {version} for Mac, locale {(region or 'en-US').replace('-', '_')}",
         edition_line(),
         f"# date_system: {'1904' if date1904 else '1900'}",
         f"# captured: {dt.date.today().isoformat()}",
@@ -262,10 +276,12 @@ def main(argv: list[str] | None = None) -> None:
     parser = _cli.plain("capture.pipeline", __doc__)
     parser.add_argument("suites", nargs="+", choices=[*suites.SUITES, "all"], metavar="SUITE")
     chosen = parser.parse_args(argv).suites
-    names = list(suites.SUITES) if "all" in chosen else chosen
+    every = [n for n, s in suites.SUITES.items() if s.region is None]
+    names = every if "all" in chosen else chosen
     version = excel_version()
     for name in names:
         suite = suites.SUITES[name]
+        check_region(name, suite.region)
         cases = suite.cases()
         results = run_excel(cases, name, suite.date1904, suite.fixed)
         path = write_suite(
@@ -276,6 +292,7 @@ def main(argv: list[str] | None = None) -> None:
             suite.date1904,
             version,
             suite.fixed,
+            suite.region,
         )
         missing = sum(r is None for r in results)
         print(

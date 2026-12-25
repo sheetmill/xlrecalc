@@ -516,19 +516,28 @@ sorts after Latin, Cyrillic after Greek, each in its alphabet's order.
   `th`; `ª` and `º` sort right after their letter without equalling it.
 - On both, `ß` equals `ss`, and `ǆ`, `ǉ`, `ǌ`, `ĳ` and the ligatures (`ﬁ`) their letters.
 
-A character outside these captures (another script, a typographic sign such as `–` or `’`, a letter
-of another block) sorts after all of these by code point, and a control character before them: our
+- Signs beyond ASCII (dashes, curly quotes, currency, spaces of other widths, common mathematical
+  ones; capture `collate_signs`) sort among the marks. On Windows every dash counts as `-` does, and a
+  soft hyphen, the zero-width joiners and `₽` not at all. No curly quote
+  or dash equals its plain twin on either platform: `don’t` is not `don't`, `2020–21` not `2020-21`. On
+  the Mac alone a no-break space, and every space of another width, is a space, `²` is `2`, `…` is
+  `...` and `™` is `tm`.
+
+A character outside these captures (another script, a letter of another block) sorts after all of these by code point, and a control character before them: our
 choice, so it may not sort as Excel sorts it. The case of a letter outside the first plane (Deseret,
 Osage) is not ignored, uncaptured too.
 
-What a function takes as the same text (capture `fold_functions`):
+What a function takes as the same text (captures `fold_functions`, `fold_more`,
+`pivot_same_items`):
 
-- `=`, criteria (`COUNTIF(r,"ß")` counts `ss`), `SWITCH`, `UNIQUE`, `GROUPBY`, `XMATCH` and `XLOOKUP`:
+- `=`, criteria (`COUNTIF(r,"ß")` counts `ss`), `SWITCH`, `UNIQUE`, `GROUPBY`, `XMATCH`, `XLOOKUP`, the
+  database functions' headers and the names of a pivot table's fields in `GETPIVOTDATA`:
   what the platform's order holds equal, an `é` typed as a letter and an accent included.
 - `MATCH`, `VLOOKUP`, `HLOOKUP`, `SEARCH` and every pattern with `*` or `?`: character for character,
   so `MATCH("ß",r,0)` finds `ẞ` and passes over `ss`.
-- `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case: as `LOWER` gives them (`TEXTBEFORE` is the
-  one captured).
+- `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case: as `LOWER` gives them.
+- A pivot table's item, in `GETPIVOTDATA`: on Windows as `UPPER` gives it, on the Mac character for
+  character. There the Roman numeral `Ⅰ` is also `i` (2 of 232 cells, not followed).
 
 These rows differ from Excel, and are listed in `tests/test_captures.py`:
 
@@ -537,6 +546,7 @@ These rows differ from Excel, and are listed in `tests/test_captures.py`:
   inside a word (`ßa` sorts after `ssb`, while `maßen` sorts before `masses`).
 - On the Mac, 9 rows of `ẛ`: `=` takes it as `ṡ`, and `SORT` places it apart, after `ș`; and the iota
   below, alone, which equals `ι` (one row).
+- On the Mac, `¼`, `¾` and `″` beside `1`, `3` and `′` (5 rows): it takes them as `1⁄4`, `3⁄4` and `′′`.
 - On the Mac, `άνθρωπος` sorts before `ΑΝΘΟΣ`, against the order of their letters (5 rows).
 - An accent Unicode does not compose with its letter (`x` and an acute) sorts after the letter's
   other forms (3 rows on both platforms); on Windows a letter with two accents typed out of order

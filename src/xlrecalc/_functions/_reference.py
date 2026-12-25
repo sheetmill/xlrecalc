@@ -23,8 +23,9 @@ from xlrecalc._formula._codegen import CELL_FORMATTING, sheet_text
 from xlrecalc._formula._tables import display as table_display
 from xlrecalc._formula._template import cell_axes, line_axes
 from xlrecalc._functions._registry import function
-from xlrecalc._grammar._fileform import display_form
+from xlrecalc._grammar._fileform import shown_form
 from xlrecalc._grammar._sheets import sheet_prefix
+from xlrecalc._numtext import literal_number, wide_text
 from xlrecalc._report import column_letters
 from xlrecalc._store import MAX_COL, MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Ref
@@ -415,7 +416,9 @@ def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
         return ErrorValue.NA
     template = ctx.templates[ctx.sheets[sheet].templates.at(row, col)]
     if template.array_mode or "_XLFN.SINGLE" in template.calls:  # its own marks, if any
-        return "=" + display_form(_tables_shown(ctx, text, sheet, row, col))
+        return "=" + shown_form(
+            _tables_shown(ctx, text, sheet, row, col), lambda n: wide_text(literal_number(n))
+        )
 
     def names(name: str) -> Any:
         definition = ctx._name_text(name, sheet)
@@ -432,7 +435,9 @@ def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
         return ctx.unsupported("FORMULATEXT of a legacy formula Excel may show with @")
     for start, end, new in reversed(edits):
         text = text[:start] + new + text[end:]
-    return "=" + display_form(_tables_shown(ctx, text, sheet, row, col))
+    return "=" + shown_form(
+        _tables_shown(ctx, text, sheet, row, col), lambda n: wide_text(literal_number(n))
+    )
 
 
 def _tables_shown(ctx: Any, text: str, sheet: int, row: int, col: int) -> str:

@@ -237,7 +237,9 @@ def _run() -> None:
 # Excel for Windows ---------------------------------------------------------------------------
 
 
-def _manifest(job_id: str, purpose: str, workbooks: list[dict[str, object]]) -> dict[str, object]:
+def _manifest(
+    job_id: str, purpose: str, workbooks: list[dict[str, object]], region: str | None = None
+) -> dict[str, object]:
     from capture.job import REQUIRES
 
     return {
@@ -246,6 +248,7 @@ def _manifest(job_id: str, purpose: str, workbooks: list[dict[str, object]]) -> 
         "package": "xlrecalc",
         "purpose": purpose,
         "requires": REQUIRES,
+        **({"region": region} if region else {}),
         "limits": {"job_seconds": 3600, "step_seconds": 600},
         "audit": False,
         "workbooks": workbooks,

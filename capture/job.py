@@ -54,6 +54,7 @@ PROBES = {
     "relative_names": "capture.relative_names_probe",
     "iso_dates": "capture.iso_dates_probe",
     "unknown_names": "capture.unknown_names_probe",
+    "pivot_same_items": "capture.pivot_same_items_probe",
 }
 """Captures made by a probe of their own rather than from ``capture/suites.py``: name -> module,
 which has ``build(path)``, ``rows(copy)`` and ``HEADER`` (its columns line), and may have
@@ -78,6 +79,13 @@ ADDINS = {
 cited above (``EUROCONVERT`` is the Euro Currency Tools add-in's)."""
 
 
+def _region(suite: str) -> str | None:
+    """The region a suite of ``capture/suites.py`` is captured in, ``None`` for en-US."""
+    from capture.suites import SUITES
+
+    return SUITES[suite].region if suite in SUITES else None
+
+
 def manifest(
     suite: str, job_id: str, requires: dict[str, object] | None = REQUIRES
 ) -> dict[str, object]:
@@ -91,6 +99,9 @@ def manifest(
     }
     if requires is not None:
         head["requires"] = requires
+    region = _region(suite)
+    if region is not None:
+        head["region"] = region
     if suite in ADDINS:
         head["addins"] = list(ADDINS[suite])
     if suite in DISPLAY:

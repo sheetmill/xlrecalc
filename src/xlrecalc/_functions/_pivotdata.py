@@ -4,8 +4,8 @@ The pivot table is the one whose range holds the reference's top-left cell; its 
 (xlio's ``Sheet.pivot_tables``) gives each row and column of its body as a path of items, and the
 value is the cell where the requested row and column meet, as the file holds it. The pivot is
 not computed. A data field is named as the table names it (``"Sum of Amount"``) or by its source
-field (``"Amount"``); fields by their names, case ignored; an item by its value: a text equal
-without case, a number equal to the number or a text that reads as it (``"2"`` for 2). A row or
+field (``"Amount"``); fields by their names, case ignored; an item by its value: a text of the
+same capitals, a number equal to the number or a text that reads as it (``"2"`` for 2). A row or
 column field not given takes the total over it. A pair naming no field of the table, an item it
 lacks, or a data field it lacks, is ``#REF!`` (capture ``pivot_read``, xlio's, both platforms).
 What the capture does not decide (a page field showing one item or named in the call, data fields
@@ -18,8 +18,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from xlrecalc._coerce import Context
-from xlrecalc._compare import same_text
+from xlrecalc._coerce import Context, scalar
+from xlrecalc._compare import characters, same_text, upper
 from xlrecalc._functions._registry import function
 from xlrecalc._numtext import text_to_number
 from xlrecalc._values import BLANK, ErrorValue, Ref
@@ -46,9 +46,18 @@ def _box(ref: str) -> tuple[int, int, int, int] | None:
 
 
 def _same_item(item: Any, wanted: Any, ctx: Context) -> bool:
-    """Whether a field's item is the one asked for: text without case, a number or its text."""
+    """Whether a field's item is the one asked for.
+
+    A number is equal to the number or a text that reads as it, a text on Windows to one of the
+    same capitals, as ``UPPER`` gives them, on the Mac to one of the same characters, as ``MATCH``
+    takes them (capture ``pivot_same_items``).
+    """
     if isinstance(item, str):
-        return isinstance(wanted, str) and same_text(item, wanted, ctx.platform)
+        if not isinstance(wanted, str):
+            return False
+        if ctx.platform == "windows":
+            return upper(item) == upper(wanted)
+        return characters(item, "mac") == characters(wanted, "mac")
     if isinstance(item, bool) or isinstance(wanted, bool):
         return item is wanted
     if isinstance(item, float):
@@ -73,10 +82,14 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
     """The body cell (row, col) the request names, ``#REF!``, or ``None`` where undecided."""
     if pivot.data_on_rows or any(f.item is not None for f in pivot.page_fields):
         return None  # data fields down the rows, a page field showing one item: not captured
-    names = [f.name.casefold() for f in pivot.cache.fields]
-    named = [k for k, d in enumerate(pivot.data_fields) if d.name.casefold() == data.casefold()]
+
+    def same(a: str, b: str) -> bool:
+        return same_text(a, b, ctx.platform)
+
+    names = [f.name for f in pivot.cache.fields]
+    named = [k for k, d in enumerate(pivot.data_fields) if same(d.name, data)]
     if not named:
-        named = [k for k, d in enumerate(pivot.data_fields) if names[d.field] == data.casefold()]
+        named = [k for k, d in enumerate(pivot.data_fields) if same(names[d.field], data)]
     if not named:
         return REF
     if len(named) > 1:  # a source field two data fields summarize: not captured
@@ -86,9 +99,11 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
         return None
     wanted: dict[int, int] = {}
     for field, item in pairs:
-        if not isinstance(field, str) or field.casefold() not in names:
+        if not isinstance(field, str):
             return REF
-        index = names.index(field.casefold())
+        index = next((k for k, name in enumerate(names) if same(name, field)), -1)
+        if index < 0:
+            return REF
         if index in {f.field for f in pivot.page_fields}:
             return None  # a page field named: not captured
         if index not in pivot.row_fields and index not in pivot.column_fields:
@@ -138,7 +153,7 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
 
 @function(
     "GETPIVOTDATA",
-    "value",
+    "raw",
     "raw",
     "value",
     min_args=2,
@@ -149,7 +164,8 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
     note="read from the pivot table's cells, not computed; what the capture does not decide (a "
     "page field showing one item or named, data fields down the rows or beside other fields, a "
     "source field two data fields summarize, hidden items, a field given below one not given, a "
-    "blank cell) is reported; evidence: xlio's capture pivot_read, ten calls (CAPTURING.md §1)",
+    "blank cell) is reported; evidence: xlio's capture pivot_read, ten calls, and "
+    "pivot_same_items (CAPTURING.md §1)",
 )
 def GETPIVOTDATA(ctx: Context, data: Any, table: Any, *pairs: Any) -> Any:
     """A value of a pivot table's body, read from its cells."""
@@ -157,6 +173,12 @@ def GETPIVOTDATA(ctx: Context, data: Any, table: Any, *pairs: Any) -> Any:
         return table if isinstance(table, ErrorValue) else REF
     if len(pairs) % 2:
         return REF
+    if isinstance(data, Ref) and not pairs:  # the old form's pivot table, where it is none
+        return REF
+    data, *given = (scalar(v, ctx) for v in (data, *pairs))
+    for v in (data, *given):
+        if isinstance(v, ErrorValue):
+            return v
     engine: Any = ctx
     hosts = []
     for sheet, pivot in engine.pivot_tables():
@@ -172,7 +194,7 @@ def GETPIVOTDATA(ctx: Context, data: Any, table: Any, *pairs: Any) -> Any:
         return REF
     if not isinstance(data, str):
         return REF
-    found = _find(hosts[0], data, list(zip(pairs[0::2], pairs[1::2], strict=True)), ctx)
+    found = _find(hosts[0], data, list(zip(given[0::2], given[1::2], strict=True)), ctx)
     if found is None:
         return engine.unsupported(_LABEL)
     if isinstance(found, ErrorValue):

@@ -194,12 +194,14 @@ def _run(
     table: tuple[Row, ...] = ROWS,
     widths: tuple[float | None, ...] = WIDTHS,
     generator: str = "capture/cell_format_probe.py",
+    region: str | None = None,
 ) -> None:
     from capture.edition import edition_line
     from capture.excel_watch import preflight
-    from capture.pipeline import CAPTURES, CONTAINER, excel_version
+    from capture.pipeline import CAPTURES, CONTAINER, check_region, excel_version
     from capture.writeback_probe import osascript
 
+    locale = check_region(name, region)
     preflight()
     CONTAINER.mkdir(parents=True, exist_ok=True)
     src = CONTAINER / f"xlrecalc_{name}.xlsx"
@@ -213,7 +215,7 @@ def _run(
         opened.unlink(missing_ok=True)
     header = [
         f"# suite: {name}",
-        f"# excel: {excel_version()} for Mac, locale en_US",
+        f"# excel: {excel_version()} for Mac, locale {locale}",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
         f"# generator: {generator}",
@@ -232,6 +234,7 @@ def job(
     name: str = "cell_format",
     table: tuple[Row, ...] = ROWS,
     widths: tuple[float | None, ...] = WIDTHS,
+    region: str | None = None,
 ) -> Path:
     """The workbook opened and saved as a copy."""
     from capture.errors_trusted_probe import _manifest, _write_job
@@ -246,7 +249,7 @@ def job(
             {"op": "close", "save": False},
         ]
         manifest = _manifest(job_id, f"probe {name}: opened and saved",
-                             [{"file": file, "steps": steps}])  # fmt: skip
+                             [{"file": file, "steps": steps}], region)  # fmt: skip
         return _write_job(out / job_id, manifest, {file: path})
 
 

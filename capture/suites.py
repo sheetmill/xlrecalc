@@ -26,6 +26,7 @@ class Suite:
     cases: Callable[[], list[Case]]
     date1904: bool = False
     fixed: dict[str, Input] | None = None  # cells written once (lookup tables)
+    region: str | None = None  # the region Excel runs in (``de-DE``); None is en-US
 
 
 def _ulps(x: float, k: int) -> float:
@@ -1423,7 +1424,8 @@ def statistics() -> list[Case]:
         Case("correl", "CORREL(DH1,DH1)"),
         Case("correl", "CORREL(DD1:DD2,DE1:DE2)"),
     ]
-    for args in ("DE1:DE6,DD1:DD6", "DE1:DE6", "DE1:DE6,DD1:DD6,FALSE", "DE1:DE6,DD1:DD6,TRUE,TRUE",
+    for args in ("DE1:DE6,DD1:DD6", "DE1:DE6", "DE1:DE6,DD1:DD6,FALSE",
+    "DE1:DE6,DD1:DD6,TRUE,TRUE",
                  "DF1:DF6,DD1:DD6", "DE1:DE6,DD1:DD6,TRUE,FALSE"):  # fmt: skip
         add(Case("linest", f"LINEST({args})"))
         for r, c in ((1, 2), (2, 1), (2, 2), (3, 1), (3, 2), (4, 1), (4, 2), (5, 1), (5, 2)):
@@ -2819,7 +2821,8 @@ _DATE_VALUES: tuple[Input, ...] = (
 )  # fmt: skip
 _DATEDIF_DATES: tuple[Input, ...] = (
     1.0, 59.0, 60.0, 61.0, 366.0, 36526.0, 36585.0, 36586.0, 36616.0, 36617.0, 36950.0, 36981.0,
-    37011.0, 45350.0, 45351.0, 45382.0, 2958465.0, 0.0, -1.0, 36526.75, "1/31/2001", True, None, NA,
+    37011.0, 45350.0, 45351.0, 45382.0, 2958465.0, 0.0, -1.0, 36526.75, "1/31/2001",
+    True, None, NA,
 )  # fmt: skip
 
 
@@ -3832,7 +3835,8 @@ _EMPTY_VALID: dict[str, tuple[str, ...]] = {
     "BIN2DEC": ('"101"',), "BIN2HEX": ('"101"', "8"), "BIN2OCT": ('"101"', "8"),
     "ERROR.TYPE": ("1/0",), "_XLFN.ARABIC": ('"XI"',), "_XLFN.DECIMAL": ('"11"', "2"),
     "_XLFN.NUMBERVALUE": ('"1.5"', '"."', '","'), "_XLFN.ARRAYTOTEXT": (_R, "0"),
-    "_XLFN.VALUETOTEXT": ("2", "0"), "_XLFN.FORMULATEXT": ("$AG$1",), "_XLFN.ISFORMULA": ("$AG$1",),
+    "_XLFN.VALUETOTEXT": ("2", "0"), "_XLFN.FORMULATEXT": ("$AG$1",),
+    "_XLFN.ISFORMULA": ("$AG$1",),
     **dict.fromkeys(("DSUM", "DAVERAGE", "DCOUNT", "DMAX", "DMIN", "DCOUNTA", "DPRODUCT",
     "DSTDEV", "DSTDEVP", "DVAR", "DVARP"), ("$BA$1:$BB$4", '"N"', "$BD$1:$BD$2")),
     "DGET": ("$BA$1:$BB$4", '"N"', "$BE$1:$BE$2"),
@@ -3844,7 +3848,8 @@ _EMPTY_VALID: dict[str, tuple[str, ...]] = {
     "_XLFN.TEXTJOIN": ('","', "TRUE", _R),
     "_XLFN.XLOOKUP": ("2", _R, _S, '"x"', "0", "1"),
     "_XLFN.XMATCH": ("2", _R, "0", "1"),
-    "_XLFN.BETA.DIST": ("0.4", "2", "3", "TRUE", "0", "1"), "BETADIST": ("0.4", "2", "3", "0", "1"),
+    "_XLFN.BETA.DIST": ("0.4", "2", "3", "TRUE", "0", "1"), "BETADIST": ("0.4", "2", "3", "0",
+    "1"),
     "_XLFN.BETA.INV": ("0.4", "2", "3", "0", "1"), "BETAINV": ("0.4", "2", "3", "0", "1"),
     "_XLFN.GAMMA.INV": ("0.4", "3", "2"), "GAMMAINV": ("0.4", "3", "2"),
     "_XLFN.CHISQ.INV": ("0.4", "3"), "_XLFN.CHISQ.INV.RT": ("0.4", "3"), "CHIINV": ("0.4", "3"),
@@ -5462,7 +5467,8 @@ def continuous_family() -> list[Case]:
     for name, valid in (
         ("BETA.DIST", (0.5, 2.0, 3.0, t)), ("BETA.INV", (0.5, 2.0, 3.0)),
         ("GAMMA.DIST", (2.0, 3.0, 1.0, t)), ("GAMMA.INV", (0.5, 3.0, 1.0)),
-        ("CHISQ.DIST", (2.0, 5.0, t)), ("CHISQ.INV.RT", (0.5, 5.0)), ("F.DIST", (2.0, 5.0, 3.0, t)),
+        ("CHISQ.DIST", (2.0, 5.0, t)), ("CHISQ.INV.RT", (0.5, 5.0)), ("F.DIST",
+        (2.0, 5.0, 3.0, t)),
         ("F.INV", (0.5, 5.0, 3.0)), ("T.DIST", (1.0, 5.0, t)), ("T.INV.2T", (0.5, 5.0)),
         ("TDIST", (1.0, 5.0, 2.0)), ("CONFIDENCE.T", (0.05, 1.0, 10.0)),
     ):  # fmt: skip
@@ -6245,7 +6251,8 @@ def whole_columns() -> list[Case]:
     scalar = [
         "MATCH(0,0,0)", "MATCH(1,1,0)", 'MATCH("a","a",0)', 'MATCH("","",0)', 'MATCH("",{""},0)',
         'MATCH("",AC1,0)', 'MATCH("",AC1&"",0)', "MATCH(0,AC1*1,0)", "MATCH(1,AA1*1,0)",
-        'MATCH("a",Z1&"",0)', "MATCH(1,AA1,0)", "MATCH(TRUE,TRUE,0)", "MATCH(1,1)", "MATCH(1,1,-1)",
+        'MATCH("a",Z1&"",0)', "MATCH(1,AA1,0)", "MATCH(TRUE,TRUE,0)", "MATCH(1,1)",
+        "MATCH(1,1,-1)",
         'MATCH("a",Z:Z&"",0)', "MATCH(2,AA:AA*1,0)", 'MATCH("",Z1:Z1&"",0)', 'MATCH("x","",0)',
         'MATCH("","a",0)', 'MATCH("a","a",1)', 'MATCH("a","a",-1)', 'MATCH("a","b")',
         'MATCH(1,"1",0)', 'MATCH(1,"a")', 'MATCH(TRUE,"TRUE",0)', 'MATCH("a",AA1:AB2,0)',
@@ -8744,6 +8751,241 @@ def collate_texts() -> list[Case]:
     return [*cases, *(Case("sort", sort, (float(k),)) for k in range(1, n + 1))]
 
 
+# Signs beyond ASCII, and what the lookups and database headers take as the same --------------
+
+_SIGNS = (
+    "\u2013\u2014\u2010\u2011\u2012\u2015\u2212\u2019\u2018\u201a\u201b\u201c\u201d\u201e\u2032\u2033"
+    "\u00ab\u00bb\u2039\u203a\u2026\u2022\u00b7\u00b0\u20ac\u00a3\u00a5\u00a2\u00a4\u20b9\u20bd\u00a9"
+    "\u00ae\u2122\u2120\u00d7\u00f7\u00b1\u00ac\u00a6\u00a8\u00af\u00b4\u00b8\u00b2\u00b3\u00b9\u00bc"
+    "\u00bd\u00be\u2020\u2021\u2030\u2264\u2265\u2260\u2248\u221e\u221a\u2192\u2190\u2191\u2193\u25a0"
+    "\u25a1\u25cf\u25cb\u2605\u2606\u2713\u2714\u2716\u2116\u2044"
+    "\u00a0\u2002\u2003\u2007\u2009\u202f\u3000\t\n\u00ad\u200b\u200c\u200d\u200e\u200f\ufeff"
+)
+"""Dashes, quotation marks, currency and other signs of Latin-1 and code page 1252, common
+mathematical and geometric ones, spaces, a tab and a line feed, and characters with no width."""
+_BESIDE = (
+    " !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+    "\u00a1\u00bf\u00a7\u00b60123456789abmortz\u00e9\u00b5\u03b1\u044f"
+)
+"""What the signs are compared with beside each other: ASCII's marks and digits, some letters."""
+_SIGN_WORDS = (
+    ("don\u2019t", "don't", "dont", "don\u2018t", "don t", "donut", "don-t", "do", "dona", "donz"),
+    ("2020\u201321", "2020-21", "202021", "2020\u201421", "2020 21", "2020\u201122", "2020/21",
+     "2020-20", "2020"),
+    ("a\u00a0b", "a b", "ab", "a\u2009b", "a\u202fb", "a\u00adb", "a\u200bb", "a\nb", "a\tb",
+     "a-b", "aa", "ac", "a  b"),
+    ("\u201chi\u201d", "\"hi\"", "hi", "\u201ehi\u201c", "\u00abhi\u00bb", "'hi'",
+     "\u2018hi\u2019", "ha", "hz"),
+    ("\u20ac5", "$5", "5 \u20ac", "\u00a35", "5", "\u00a55", "5\u00b0", "5\u00b2", "5%", "52",
+     "5.2", "6"),
+    ("Acme\u2122", "Acme", "Acme\u00ae", "Acmetm", "Acme \u00a9", "Acme Inc", "Acme\u2026",
+     "Acme...", "Acmes", "Acmed"),
+    ("4\u00d76", "4x6", "4 x 6", "4\u00b76", "4.6", "46", "4*6", "\u2022 one", "\u00b7 one", "one",
+     "- one", "\u2013 one"),
+    ("caf\u00e9\u2013bar", "caf\u00e9-bar", "cafe bar", "cafebar", "caf\u00e9\u2019s",
+     "caf\u00e9's", "cafes", "caf\u00e9"),
+)  # fmt: skip
+"""Texts apart by a sign inside, before or after, a group each."""
+_ALL_SIGN_WORDS = [w for group in _SIGN_WORDS for w in group]
+_SIGN_TABLE: dict[str, Input] = {f"BC{i}": w for i, w in enumerate(_ALL_SIGN_WORDS, 1)}
+
+
+def collate_signs() -> list[Case]:
+    """How signs beyond ASCII compare, two at a time, alone and inside texts. ``facts`` adds 1 when
+    the two are equal, 2 when the first is less, 4 when it is less whatever follows (``z`` after it,
+    ``a`` after the other) and 8 when the other is; ``inside`` is the first two with ``a`` before
+    each and ``b`` after; ``sort`` is ``SORT`` of the texts of ``words``."""
+    facts = '({1}={2})+2*({1}<{2})+4*({1}&"z"<{2}&"a")+8*({2}&"z"<{1}&"a")'
+    signs = list(_SIGNS)
+    pairs = [(x, y) for i, x in enumerate(signs) for y in signs[i + 1 :]]
+    pairs += [(x, y) for x in signs for y in _BESIDE]
+    cases = [Case("facts", facts, p) for p in pairs]
+    inside = '("a"&{1}&"b"={2})+2*("a"&{1}&"b"<{2})'
+    cases += [
+        Case("inside", inside, (x, w))
+        for x in signs
+        for w in ("ab", "aab", "acb", "a b", "a-b", "a'b", "a.b", "a0b", "a")
+    ]
+    cases += [Case("empty", '({1}="")+2*(""<{1})', (x,)) for x in signs]
+    cases += [
+        Case("words", facts, (g[i], g[j]))
+        for g in _SIGN_WORDS
+        for i in range(len(g))
+        for j in range(i + 1, len(g))
+    ]
+    n = len(_ALL_SIGN_WORDS)
+    sort = f"INDEX(_xlfn._xlws.SORT(BC1:BC{n}),{{1}})"
+    return [*cases, *(Case("sort", sort, (float(k),)) for k in range(1, n + 1))]
+
+
+_SAME_SIGNS = (
+    ("\u2019", "'"), ("\u2018", "'"), ("\u2018", "\u2019"), ("\u201c", '"'), ("\u201d", '"'),
+     ("\u201c", "\u201d"),
+    ("\u2013", "-"), ("\u2014", "-"), ("\u2013", "\u2014"), ("\u2011", "-"), ("\u2010", "-"),
+     ("\u2212", "-"),
+    ("\u00a0", " "), ("\u202f", " "), ("\u2009", " "), ("\u3000", " "), ("\u2026", "..."),
+     ("\u2122", "tm"),
+    ("\u2122", "TM"), ("\u00b2", "2"), ("\u00bd", "1/2"), ("\u00bd", "1\u20442"), ("\u20ac",
+     "EUR"), ("\u00d7", "x"),
+    ("\u00b7", "."), ("\u2022", "\u00b7"), ("\u2116", "No"), ("a\u00adb", "ab"), ("a\u200bb",
+     "ab"), ("a\u00a0b", "a b"),
+    ("don\u2019t", "don't"), ("don\u2019t", "DON\u2019T"), ("2020\u201321", "2020-21"),
+     ("\u201chi\u201d", '"hi"'),
+    ("caf\u00e9\u2019s", "CAFE\u0301\u2019S"), ("\u20ac5", "\u20ac 5"),
+)  # fmt: skip
+"""Two texts apart by a sign some reader could take as the other."""
+_MORE_PAIRS = (*_SAME_TEXTS, *_SAME_SIGNS)
+_MORE_TABLE: dict[str, Input] = {}
+for _k, (_a, _b) in enumerate(_MORE_PAIRS):
+    _r = 2 * _k + 1  # BF, BG: the pair, a number each; BI, BJ: a database headed by each text
+    _MORE_TABLE |= {f"BF{_r}": _a, f"BF{_r + 1}": _b, f"BG{_r}": 1.0, f"BG{_r + 1}": 1.0}
+    _MORE_TABLE |= {f"BI{_r}": _a, f"BI{_r + 1}": 5.0, f"BJ{_r}": _b, f"BJ{_r + 1}": 5.0}
+    _MORE_TABLE |= {f"BN{_r}": _a, f"BN{_r + 1}": ">1", f"BO{_r}": _b, f"BO{_r + 1}": ">1"}
+    _MORE_TABLE |= {f"BK{_r}": _a, f"BK{_r + 1}": ">9", f"BL{_r}": _b, f"BL{_r + 1}": ">9"}
+
+
+def fold_more() -> list[Case]:
+    """Which of two texts more functions take as the same: ``XLOOKUP`` exact, ``XMATCH`` by
+    pattern, ``HLOOKUP``, ``SEARCHB``, ``TEXTAFTER`` and ``TEXTSPLIT`` without case, and the
+    database functions' field and criteria headers (a criterion under another header leaves the
+    record in); then, for texts apart by a sign, the functions of ``fold_functions`` too."""
+    cases = []
+    for k, pair in enumerate(_MORE_PAIRS):
+        r, s = 2 * k + 1, 2 * k + 2
+        both = (pair, pair[::-1])
+        cases += [Case("xlookup", '_xlfn.XLOOKUP({1},{2},{2},"none")', p) for p in both]
+        cases += [Case("xmatch_wild", "_xlfn.XMATCH({1},{2},2)", p) for p in both]
+        cases += [Case("xmatch_wild", '_xlfn.XMATCH({1}&"*",{2},2)', p) for p in both]
+        cases += [Case("hlookup", "HLOOKUP({1},{2},1,FALSE)", p) for p in both]
+        cases += [Case("searchb", "SEARCHB({1},{2})", p) for p in both]
+        cases += [Case("textafter", '_xlfn.TEXTAFTER({2}&"x",{1},1,1)', p) for p in both]
+        cases += [
+            Case("textsplit", 'COLUMNS(_xlfn.TEXTSPLIT("x"&{2}&"x",{1},,,1))', p) for p in both
+        ]
+        for head, other in (("BI", "BL"), ("BJ", "BK")):
+            asked = pair[1] if head == "BI" else pair[0]
+            own = "BK" if head == "BI" else "BL"
+            cases += [
+                Case("field", f"DCOUNT({head}{r}:{head}{s},{{1}},BM1:BM2)", (asked,)),
+                Case("criteria", f"DCOUNT({head}{r}:{head}{s},1,{other}{r}:{other}{s})"),
+                Case("criteria_own", f"DCOUNT({head}{r}:{head}{s},1,{own}{r}:{own}{s})"),
+            ]
+        if k < len(_SAME_TEXTS):
+            continue
+        cases += [Case("eq", "{1}={2}", pair)]
+        cases += [Case("match", "MATCH({1},{2},0)", p) for p in both]
+        cases += [Case("vlookup", "VLOOKUP({1},{2},1,FALSE)", p) for p in both]
+        cases += [Case("xmatch", "_xlfn.XMATCH({1},{2})", p) for p in both]
+        cases += [Case("match_wild", 'MATCH({1}&"*",{2},0)', p) for p in both]
+        cases += [Case("countif", "COUNTIF({2},{1})", p) for p in both]
+        cases += [Case("countif_wild", 'COUNTIF({2},{1}&"*")', p) for p in both]
+        cases += [Case("switch", "_xlfn.SWITCH({1},{2},1,0)", p) for p in both]
+        cases += [Case("search", "SEARCH({1},{2})", p) for p in both]
+        cases += [Case("textbefore", '_xlfn.TEXTBEFORE("x"&{2},{1},1,1)', p) for p in both]
+        cases += [Case("unique", f"ROWS(_xlfn.UNIQUE(BF{r}:BF{s}))")]
+        cases += [
+            Case("groupby", f"ROWS(_xlfn.GROUPBY(BF{r}:BF{s},BG{r}:BG{s},_xleta.SUM,0,0))"),
+        ]
+    for k, _ in enumerate(_MORE_PAIRS):  # a criterion the record meets: 1 only where it applies
+        r, s = 2 * k + 1, 2 * k + 2
+        cases += [
+            Case("criteria_met", f"DCOUNT(BI{r}:BI{s},1,BO{r}:BO{s})"),
+            Case("criteria_met", f"DCOUNT(BJ{r}:BJ{s},1,BN{r}:BN{s})"),
+        ]
+    return cases
+
+
+_TEXT_FORMS = (
+    "5 Mar 2026", "5Mar2026", "5-Mar2026", "5Mar 2026", "5. Mar 2026", "5.Mar.2026",
+    "5 Mar. 2026", "5-Mar-26", "5Mar26", "5Mar",
+    "Mar2026", "Mar 2026", "Mar. 2026", "Mar 26", "Mar-26", "Mar 5", "Mar 5, 2026",
+    "Mar 5 2026", "Mar5, 2026", "Mar. 5, 2026",
+    "Janu 5, 2026", "5 Janu 2026", "5 Ja 2026", "5 Septe 2026", "5 Sept 2026", "5 Febr 2026",
+    "Marc 2026", "5 Marcha 2026",
+    "3 / 5 / 2026", "3 /5/2026", "3/ 5/2026", "3 - 5 - 2026", "003/5/2026", "3/005/2026",
+    "3/5/026", "3/5/02026", "3.5.2026", "2026.3.5",
+    "1/0", "1/00", "2/30", "2/13", "13/2", "3/2027", "3-2027", "1/2345", "- 1.5", "+ 1.5",
+    "-  1.5", "( 1.5 )", "1,000 1/2", "1,000.5 1/2",
+    "0,123", "00,123", "0,1234", "1,2345", "1,234567", "0,123456789012345678", "9999:59:59",
+    "10000:00", "10000:00:00", "99999:30",
+    "3/5/2026 14:30:15.5", "14:30:15.5", "14:30:15,5", "1\u00a0234.5", "5\u00a0", "\t5", "5\n",
+    "\u00a05 Mar 2026",
+)  # fmt: skip
+"""Texts apart in the spelling of a month, the marks between a date's parts, a sign, a group."""
+_FORM_NUMBERS: dict[str, Input] = {
+    f"BC{k}": FormulaInput(f"=ABS({n})")
+    for k, n in enumerate(
+        (
+            "1E-3",
+            "1.5E+20",
+            ".5",
+            "5.",
+            "1E+21",
+            "1.50",
+            "0012",
+            "1E3",
+            "1.2345678901234567",
+            "1e-7",
+        ),
+        1,
+    )
+}
+
+
+def text_forms() -> list[Case]:
+    """``VALUE``, ``DATEVALUE`` and ``NUMBERVALUE`` of texts written unusually; ``IMSUM`` of parts
+    that are no plain numbers; ``FORMULATEXT`` of numbers a file spells its own way."""
+    cases = [Case("value", "VALUE({1})", (t,)) for t in _TEXT_FORMS]
+    cases += [Case("datevalue", "DATEVALUE({1})", (t,)) for t in _TEXT_FORMS]
+    cases += [Case("numbervalue", "_xlfn.NUMBERVALUE({1})", (t,)) for t in _TEXT_FORMS]
+    parts = (
+        "1/2+2i",
+        "1,234.5+2i",
+        "2+1,234i",
+        "$5+2i",
+        "1/2/2026+2i",
+        "50%+2i",
+        "2+3/5i",
+        "5 Mar 2026+2i",
+        "1 1/2+2i",
+        "14:30+2i",
+    )
+    cases += [Case("imsum", 'IMSUM({1},"1")', (p,)) for p in parts]
+    cases += [
+        Case("formulatext", f"_xlfn.FORMULATEXT(BC{k})") for k in range(1, len(_FORM_NUMBERS) + 1)
+    ]
+    return cases
+
+
+_SIGMAS = (
+    "\u0391\u039d\u0398\u039f\u03a3", "\u03a3\u039f\u03a6\u0399\u0391", "\u03a3\u0391\u03a3",
+    "\u0391\u03a3 \u0392\u03a3", "\u03a3\u03a3", "\u03a3\u03a3\u03a3", "\u03a3", "\u03a3 ",
+    " \u03a3", "\u0391\u03a31", "\u0391\u03a3.", "\u0391\u03a3,\u0391",
+    "\u0391\u03a3'\u0391", "\u0391\u03a3\u2019\u0391", "\u0391\u03a3-\u0391",
+    "\u0391\u03a3_\u0391", "\u03a31", "1\u03a3", "1\u03a3\u0391", "\u0391\u03a3\u0301\u0391",
+    "\u0391\u03a3\u0301", "\u0391\u03a3x", "x\u03a3", "\u0391\u03a3\u00a0\u0391",
+    "\u0391\u03a3\u0391", "\u03b1\u03c3\u03a3",
+    "\u03a3\u03b1", "\u0391\u03a3\u6f22", "\u0391\u03a3(\u0391)", "\u0391\u03a3\n\u0391",
+)  # fmt: skip
+
+
+def final_sigma() -> list[Case]:
+    """``LOWER`` and ``PROPER`` of a capital sigma before and after letters, signs and digits; then
+    ``LOWER`` of one before each ASCII sign, a tab and the signs of Latin-1."""
+    cases = [Case(f, f"{f.upper()}({{1}})", (t,)) for f in ("lower", "proper") for t in _SIGMAS]
+    after = [
+        *map(chr, range(0x20, 0x7F)),
+        "\t",
+        "\r",
+        *map(chr, range(0xA0, 0xC0)),
+        "\u2013",
+        "\u2026",
+    ]
+    return cases + [
+        Case("before", "LOWER({1})", (f"\u0391\u03a3{c}",)) for c in after if not c.isalnum()
+    ]
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -8831,4 +9073,8 @@ SUITES = {
     "collate_pairs": Suite(collate_pairs),
     "collate_texts": Suite(collate_texts, fixed=_TEXTS_TABLE),
     "fold_functions": Suite(fold_functions, fixed=_SAME_TABLE),
+    "collate_signs": Suite(collate_signs, fixed=_SIGN_TABLE),
+    "fold_more": Suite(fold_more, fixed=_MORE_TABLE),
+    "text_forms": Suite(text_forms, fixed=_FORM_NUMBERS),
+    "final_sigma": Suite(final_sigma),
 }

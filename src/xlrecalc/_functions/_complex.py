@@ -34,7 +34,7 @@ from xlrecalc._arith import flush, plain_sum
 from xlrecalc._coerce import Context, to_number
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
-from xlrecalc._numtext import number_to_text
+from xlrecalc._numtext import text_to_number, wide_text
 from xlrecalc._values import BLANK, ErrorValue, Ref
 
 NUM, VALUE, DIV0 = ErrorValue.NUM, ErrorValue.VALUE, ErrorValue.DIV0
@@ -57,45 +57,46 @@ def _too_small(number: str) -> bool:
     return bool(value) and value.adjusted() < -309
 
 
-def _parse(text: str) -> Complex | ErrorValue:
+def _parse(text: str, ctx: Context) -> Complex | ErrorValue:
     """A complex number from its text, or #NUM!: spaces at either end are dropped.
 
     The imaginary part starts at the last sign that follows neither an exponent's ``e`` nor
-    another sign, so ``1+-2i`` is 1 and -2; a part of signs alone is 1 with their sign.
+    another sign, so ``1+-2i`` is 1 and -2; a part of signs alone is 1 with their sign. A part is
+    any text ``VALUE`` reads: ``1/2+2i`` is January 2 and 2i (capture ``text_forms``).
     """
     text = text.strip(" ")
     if text == "":
         return NUM
     if text[-1] not in "ij":
-        if not _NUMBER_TEXT.fullmatch(text) or not math.isfinite(float(text)):
-            return NUM
-        if _too_small(text):
-            return NUM
-        return flush(float(text)), 0.0, None
+        x = _component(text, ctx)
+        return NUM if x is None else (x, 0.0, None)
     body, suffix = text[:-1], text[-1]
     cut = 0
     for k in range(1, len(body)):
         if body[k] in "+-" and body[k - 1] not in "eE+-":
             cut = k
     real_text, imag_text = body[:cut], body[cut:]
-    if real_text and not _NUMBER_TEXT.fullmatch(real_text):
-        return NUM
+    real = _component(real_text, ctx) if real_text else 0.0
     signs = len(imag_text) - len(imag_text.lstrip("+-"))
     digits = imag_text[signs:]
-    if (
-        signs > 2
-        or (signs == 2 and not real_text)
-        or (digits and not re.fullmatch(_NUMBER, digits))
-    ):
-        return NUM
-    imaginary = float(digits) if digits else 1.0
-    if not math.isfinite(imaginary) or (real_text and not math.isfinite(float(real_text))):
-        return NUM
-    if (digits and _too_small(digits)) or (real_text and _too_small(real_text)):
+    imaginary = _component(digits, ctx) if digits else 1.0
+    if real is None or imaginary is None or signs > 2 or (signs == 2 and not real_text):
         return NUM
     if imag_text[:signs].count("-") % 2:
         imaginary = -imaginary
-    return flush(float(real_text)) if real_text else 0.0, flush(imaginary), suffix
+    return real, imaginary, suffix
+
+
+def _component(text: str, ctx: Context) -> float | None:
+    """A part's number: written plainly, or any text ``VALUE`` reads; ``None`` for neither."""
+    plain = text
+    if _NUMBER_TEXT.fullmatch(plain):
+        n = float(plain)
+        return None if not math.isfinite(n) or _too_small(plain) else flush(n)
+    if text[:1] in ("+", "-"):  # a sign before a date, which ``VALUE`` does not read
+        x = _component(text[1:], ctx) if text[1:2] not in ("+", "-") else None
+        return -x if x is not None and text[0] == "-" else x
+    return text_to_number(text, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
 
 
 def _arg(v: Any, ctx: Context) -> Complex | ErrorValue:
@@ -107,7 +108,7 @@ def _arg(v: Any, ctx: Context) -> Complex | ErrorValue:
     if v is BLANK or v is None:
         return 0.0, 0.0, None
     if isinstance(v, str):
-        return _parse(v)
+        return _parse(v, ctx)
     x = to_number(v, ctx)
     return x if isinstance(x, ErrorValue) else (x, 0.0, None)
 
@@ -124,7 +125,7 @@ def _text(real: float, imaginary: float, suffix: str) -> str | ErrorValue:
     """A complex number as Excel writes it."""
     if not (math.isfinite(real) and math.isfinite(imaginary)):
         return NUM
-    re_text, im_text = _number(real), _number(imaginary)
+    re_text, im_text = wide_text(real), wide_text(imaginary)
     if math.isinf(float(re_text)) or math.isinf(float(im_text)):  # 15 digits past the largest
         return NUM
     if im_text == "0":
@@ -133,34 +134,6 @@ def _text(real: float, imaginary: float, suffix: str) -> str | ErrorValue:
     if re_text == "0":
         return im_part
     return re_text + ("" if im_part.startswith("-") else "+") + im_part
-
-
-def _number(x: float) -> str:
-    """A part as Excel writes it here, with 15 significant digits.
-
-    In digits below 1E21 and while they take at most 19 places after the point, else in the
-    exponent form (``&`` switches sooner both ways): 999999999999999000000 and 1E+21,
-    0.0000123456789012345 and 1.23456789012345E-06, 0.0000000000000000001 and 1E-20 (capture
-    complex_family).
-    """
-    text = number_to_text(x)
-    if "E" in text:  # 15 significant digits in the exponent form, where ``&`` keeps fewer
-        mantissa, exponent = f"{x:.14E}".split("E")
-        mantissa = mantissa.rstrip("0").rstrip(".")
-        text = f"{mantissa}E{exponent[0]}{int(exponent[1:]):02d}"  # E-08: two digits at least
-    if "E+" in text and abs(x) < 1e21:
-        mantissa, exponent = text.split("E+")
-        sign = "-" if mantissa.startswith("-") else ""
-        digits = mantissa.lstrip("-").replace(".", "")
-        whole = len(mantissa.lstrip("-").split(".")[0])
-        return sign + digits + "0" * (int(exponent) + whole - len(digits))
-    if "E-" in text:
-        mantissa, exponent = text.split("E-")
-        sign = "-" if mantissa.startswith("-") else ""
-        digits = mantissa.lstrip("-").replace(".", "")
-        if int(exponent) - 1 + len(digits) <= 19:
-            return f"{sign}0.{'0' * (int(exponent) - 1)}{digits}"
-    return text
 
 
 def _unary(core: Any) -> Any:
