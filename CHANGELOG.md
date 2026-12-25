@@ -16,7 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   region's letters (`TT.MM.JJJJ`); a pivot table's date groups are labelled in the region's names, and
   a sorted field orders the region's names of months and days, and the English ones, by the calendar,
   the week from the region's first day (captures `german_text`, `german_text_number`,
-  `german_currency`, `german_cells`, `german_pivot`, both platforms).
+  `german_currency`, `german_cells`, `german_pivot`, both platforms). A region without
+  a preset is computed by its fields when each is stated, as
+  `xlformat.RegionalSettings.from_system()` gives this computer's.
 
 ### Changed
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**

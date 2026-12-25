@@ -565,7 +565,9 @@ differ from Excel, or are not captured:
 - In Excel for Windows, a sorted pivot field of German months holding `Mär`, whose own March there is
   `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
   that name sorts with the other texts, after the listed ones.
-- Regions other than en-US and de-DE take the same rules by their fields, uncaptured.
+- Regions other than en-US and de-DE take the same rules by their fields, uncaptured: settings with
+  every field stated, such as `xlformat.RegionalSettings.from_system()` gives for this computer. A
+  month's short name written with a point, as in France (`5 févr. 2026`), is not read as a date.
 
 ### A row off the grid
 

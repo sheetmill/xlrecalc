@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import dataclasses
 import datetime as dt
 from pathlib import Path
 
@@ -168,6 +169,33 @@ def test_single_settings_read_and_write_numbers() -> None:
     assert told('VALUE("Jan 5, 2026")', long_date="dddd, d. mmmm yyyy") == ErrorValue.VALUE
     assert told("DOLLAR(-1.5)", currency="CHF", negative_currency_pattern="$-n") == "CHF-1.50"
     assert told("_xlfn.ARRAYTOTEXT({1,2})", list_separator=";") == "1; 2"
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_a_region_without_a_preset_is_computed_by_its_fields(platform: str) -> None:
+    fields = {f.name: getattr(GERMAN.resolve(platform), f.name) for f in dataclasses.fields(GERMAN)}
+    months = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"
+    short = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc."
+    french = xlformat.RegionalSettings(
+        **fields
+        | {
+            "region": "fr-FR",
+            "thousands_separator": "\u202f",
+            "short_date": "dd/mm/yyyy",
+            "long_date": "dddd d mmmm yyyy",
+            "month_names": tuple(months.split()),
+            "short_month_names": tuple(short.split()),
+        }
+    )
+    for formula, want in (
+        ('VALUE("1\u202f234,5")', 1234.5),
+        ('VALUE("5/3/2026")', 46086.0),
+        ('VALUE("5 février 2026")', 46058.0),
+        ("FIXED(1234567.891,2)", "1\u202f234\u202f567,89"),
+        ("DOLLAR(1234.5)", "1\u202f234,50 €"),
+    ):
+        found = xlrecalc.evaluate(formula, platform=platform, regional_settings=french)
+        assert found == want, formula
 
 
 def test_one_region_is_kept_for_equal_settings() -> None:
