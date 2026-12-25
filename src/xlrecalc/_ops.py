@@ -295,7 +295,7 @@ class Ops:
             value = scalar(candidate, ctx)
             if isinstance(value, ErrorValue):
                 return value
-            if switch_equal(v, value):
+            if switch_equal(v, value, ctx.platform):
                 return rest[k + 1](ctx, r, c)  # type: ignore[no-any-return]
         return rest[-1](ctx, r, c) if len(rest) % 2 else NA
 
@@ -559,7 +559,7 @@ class Ops:
             value = scalar(candidate, ctx)
             if isinstance(value, ErrorValue):
                 return value
-            if switch_equal(v, value):
+            if switch_equal(v, value, ctx.platform):
                 (chosen,) = yield from _taken(rest[k + 1 : k + 2], ctx, r, c)
                 return chosen
         if len(rest) % 2:

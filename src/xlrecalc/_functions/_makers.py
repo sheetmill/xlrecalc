@@ -13,6 +13,7 @@ from typing import Any
 
 from xlrecalc._arrays import to_array
 from xlrecalc._coerce import scalar, to_text
+from xlrecalc._compare import lower
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._dynamic import CALC, MAX_COLS, MAX_ROWS, VALUE, _count, _flag, _limit
 from xlrecalc._functions._registry import function
@@ -136,12 +137,14 @@ def _lines(
     ``TEXTSPLIT("a;;b",";",";;")`` is one row, ``a``, empty, ``b``. With ``ignore`` empty
     pieces are dropped, and lines left with none.
     """
+    if fold:
+        cols, rows = ([lower(d) for d in x or ()] for x in (cols, rows))
     parts = [f"(?P<c>{_alternatives(cols)})"] if cols else []
     parts += [f"(?P<r>{_alternatives(rows)})"] if rows else []
     lines: list[list[str]] = [[]]
     start = 0
     if parts:
-        for found in re.finditer("|".join(parts), text, flags=re.IGNORECASE if fold else 0):
+        for found in re.finditer("|".join(parts), lower(text) if fold else text):
             lines[-1].append(text[start : found.start()])
             if found.lastgroup == "r":
                 lines.append([])

@@ -38,7 +38,7 @@ from xlrecalc._arrays import (
 )
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
-from xlrecalc._compare import compare, lookup_equal
+from xlrecalc._compare import characters, compare, lookup_equal
 from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
@@ -195,7 +195,7 @@ class _Cells:
         return tuple(zip(*columns, strict=False))
 
     def first_equal(
-        self, sheet: int, r1: int, c1: int, r2: int, c2: int, lookup: Value
+        self, sheet: int, r1: int, c1: int, r2: int, c2: int, lookup: Value, platform: str
     ) -> tuple[int, int] | bool | None:
         """The first cell of the box, row-major, that ``lookup_equal(lookup, cell)`` matches.
 
@@ -211,7 +211,7 @@ class _Cells:
         if kind is float:
             want = lookup
         elif kind is str:
-            want = lookup.lower()  # type: ignore[union-attr]
+            want = characters(lookup, platform)  # type: ignore[arg-type]
         elif kind is bool:
             want = lookup
         else:
@@ -230,11 +230,13 @@ class _Cells:
             v = values.get(r * COLS + c)
             t = type(v)
             if t is kind:
-                if (v.lower() if t is str else v) == want:  # type: ignore[union-attr]
+                if t is str:
+                    v = v.lower() if v.isascii() else characters(v, platform)  # type: ignore[union-attr,arg-type]
+                if v == want:
                     return r, c
             elif t is float or t is str or t is bool or v is None or v is BLANK:
                 continue  # another kind: never equal (a None is a position emptied)
-            elif lookup_equal(lookup, v):
+            elif lookup_equal(lookup, v, platform):
                 return r, c
         return None
 

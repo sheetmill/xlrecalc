@@ -1,0 +1,1701 @@
+# suite: fold_functions
+# generator: capture/suites.py:fold_functions, capture/job.py
+# method: the job beside this file (fold_functions.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "fold_functions.xlsx": {
+#      "bytes": 34404,
+#      "sha256": "ef40151ff864f64379504ed12c169e77438814aa70810e53e71291b500f1a463"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261224-201041-fold-functions",
+#    "manifest_sha256": "a766c1bc72be9fc0280f47ad2438d4ee33b7e8648e56e8d8515f6f9e0bc50787",
+#    "runner_version": "0.1.133"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+fold_functions	eq	1	{1}={2}	('a', 'A')	b	True
+fold_functions	match	2	MATCH({1},{2},0)	('a', 'A')	n	1.0
+fold_functions	match	3	MATCH({1},{2},0)	('A', 'a')	n	1.0
+fold_functions	vlookup	4	VLOOKUP({1},{2},1,FALSE)	('a', 'A')	str	'A'
+fold_functions	vlookup	5	VLOOKUP({1},{2},1,FALSE)	('A', 'a')	str	'a'
+fold_functions	xmatch	6	_xlfn.XMATCH({1},{2})	('a', 'A')	n	1.0
+fold_functions	xmatch	7	_xlfn.XMATCH({1},{2})	('A', 'a')	n	1.0
+fold_functions	match_wild	8	MATCH({1}&"*",{2},0)	('a', 'A')	n	1.0
+fold_functions	match_wild	9	MATCH({1}&"*",{2},0)	('A', 'a')	n	1.0
+fold_functions	countif	10	COUNTIF({2},{1})	('a', 'A')	n	1.0
+fold_functions	countif	11	COUNTIF({2},{1})	('A', 'a')	n	1.0
+fold_functions	countif_wild	12	COUNTIF({2},{1}&"*")	('a', 'A')	n	1.0
+fold_functions	countif_wild	13	COUNTIF({2},{1}&"*")	('A', 'a')	n	1.0
+fold_functions	switch	14	_xlfn.SWITCH({1},{2},1,0)	('a', 'A')	n	1.0
+fold_functions	switch	15	_xlfn.SWITCH({1},{2},1,0)	('A', 'a')	n	1.0
+fold_functions	search	16	SEARCH({1},{2})	('a', 'A')	n	1.0
+fold_functions	search	17	SEARCH({1},{2})	('A', 'a')	n	1.0
+fold_functions	textbefore	18	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('a', 'A')	str	'x'
+fold_functions	textbefore	19	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('A', 'a')	str	'x'
+fold_functions	unique	20	ROWS(_xlfn.UNIQUE(BF1:BF2))	()	n	1.0
+fold_functions	groupby	21	ROWS(_xlfn.GROUPBY(BF1:BF2,BG1:BG2,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	22	{1}={2}	('é', 'É')	b	True
+fold_functions	match	23	MATCH({1},{2},0)	('é', 'É')	n	1.0
+fold_functions	match	24	MATCH({1},{2},0)	('É', 'é')	n	1.0
+fold_functions	vlookup	25	VLOOKUP({1},{2},1,FALSE)	('é', 'É')	str	'É'
+fold_functions	vlookup	26	VLOOKUP({1},{2},1,FALSE)	('É', 'é')	str	'é'
+fold_functions	xmatch	27	_xlfn.XMATCH({1},{2})	('é', 'É')	n	1.0
+fold_functions	xmatch	28	_xlfn.XMATCH({1},{2})	('É', 'é')	n	1.0
+fold_functions	match_wild	29	MATCH({1}&"*",{2},0)	('é', 'É')	n	1.0
+fold_functions	match_wild	30	MATCH({1}&"*",{2},0)	('É', 'é')	n	1.0
+fold_functions	countif	31	COUNTIF({2},{1})	('é', 'É')	n	1.0
+fold_functions	countif	32	COUNTIF({2},{1})	('É', 'é')	n	1.0
+fold_functions	countif_wild	33	COUNTIF({2},{1}&"*")	('é', 'É')	n	1.0
+fold_functions	countif_wild	34	COUNTIF({2},{1}&"*")	('É', 'é')	n	1.0
+fold_functions	switch	35	_xlfn.SWITCH({1},{2},1,0)	('é', 'É')	n	1.0
+fold_functions	switch	36	_xlfn.SWITCH({1},{2},1,0)	('É', 'é')	n	1.0
+fold_functions	search	37	SEARCH({1},{2})	('é', 'É')	n	1.0
+fold_functions	search	38	SEARCH({1},{2})	('É', 'é')	n	1.0
+fold_functions	textbefore	39	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('é', 'É')	str	'x'
+fold_functions	textbefore	40	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('É', 'é')	str	'x'
+fold_functions	unique	41	ROWS(_xlfn.UNIQUE(BF3:BF4))	()	n	1.0
+fold_functions	groupby	42	ROWS(_xlfn.GROUPBY(BF3:BF4,BG3:BG4,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	43	{1}={2}	('é', 'é')	b	True
+fold_functions	match	44	MATCH({1},{2},0)	('é', 'é')	e	#N/A
+fold_functions	match	45	MATCH({1},{2},0)	('é', 'é')	e	#N/A
+fold_functions	vlookup	46	VLOOKUP({1},{2},1,FALSE)	('é', 'é')	e	#N/A
+fold_functions	vlookup	47	VLOOKUP({1},{2},1,FALSE)	('é', 'é')	e	#N/A
+fold_functions	xmatch	48	_xlfn.XMATCH({1},{2})	('é', 'é')	n	1.0
+fold_functions	xmatch	49	_xlfn.XMATCH({1},{2})	('é', 'é')	n	1.0
+fold_functions	match_wild	50	MATCH({1}&"*",{2},0)	('é', 'é')	e	#N/A
+fold_functions	match_wild	51	MATCH({1}&"*",{2},0)	('é', 'é')	e	#N/A
+fold_functions	countif	52	COUNTIF({2},{1})	('é', 'é')	n	1.0
+fold_functions	countif	53	COUNTIF({2},{1})	('é', 'é')	n	1.0
+fold_functions	countif_wild	54	COUNTIF({2},{1}&"*")	('é', 'é')	n	0.0
+fold_functions	countif_wild	55	COUNTIF({2},{1}&"*")	('é', 'é')	n	0.0
+fold_functions	switch	56	_xlfn.SWITCH({1},{2},1,0)	('é', 'é')	n	1.0
+fold_functions	switch	57	_xlfn.SWITCH({1},{2},1,0)	('é', 'é')	n	1.0
+fold_functions	search	58	SEARCH({1},{2})	('é', 'é')	e	#VALUE!
+fold_functions	search	59	SEARCH({1},{2})	('é', 'é')	e	#VALUE!
+fold_functions	textbefore	60	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('é', 'é')	e	#N/A
+fold_functions	textbefore	61	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('é', 'é')	e	#N/A
+fold_functions	unique	62	ROWS(_xlfn.UNIQUE(BF5:BF6))	()	n	1.0
+fold_functions	groupby	63	ROWS(_xlfn.GROUPBY(BF5:BF6,BG5:BG6,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	64	{1}={2}	('É', 'é')	b	True
+fold_functions	match	65	MATCH({1},{2},0)	('É', 'é')	e	#N/A
+fold_functions	match	66	MATCH({1},{2},0)	('é', 'É')	e	#N/A
+fold_functions	vlookup	67	VLOOKUP({1},{2},1,FALSE)	('É', 'é')	e	#N/A
+fold_functions	vlookup	68	VLOOKUP({1},{2},1,FALSE)	('é', 'É')	e	#N/A
+fold_functions	xmatch	69	_xlfn.XMATCH({1},{2})	('É', 'é')	n	1.0
+fold_functions	xmatch	70	_xlfn.XMATCH({1},{2})	('é', 'É')	n	1.0
+fold_functions	match_wild	71	MATCH({1}&"*",{2},0)	('É', 'é')	e	#N/A
+fold_functions	match_wild	72	MATCH({1}&"*",{2},0)	('é', 'É')	e	#N/A
+fold_functions	countif	73	COUNTIF({2},{1})	('É', 'é')	n	1.0
+fold_functions	countif	74	COUNTIF({2},{1})	('é', 'É')	n	1.0
+fold_functions	countif_wild	75	COUNTIF({2},{1}&"*")	('É', 'é')	n	0.0
+fold_functions	countif_wild	76	COUNTIF({2},{1}&"*")	('é', 'É')	n	0.0
+fold_functions	switch	77	_xlfn.SWITCH({1},{2},1,0)	('É', 'é')	n	1.0
+fold_functions	switch	78	_xlfn.SWITCH({1},{2},1,0)	('é', 'É')	n	1.0
+fold_functions	search	79	SEARCH({1},{2})	('É', 'é')	e	#VALUE!
+fold_functions	search	80	SEARCH({1},{2})	('é', 'É')	e	#VALUE!
+fold_functions	textbefore	81	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('É', 'é')	e	#N/A
+fold_functions	textbefore	82	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('é', 'É')	e	#N/A
+fold_functions	unique	83	ROWS(_xlfn.UNIQUE(BF7:BF8))	()	n	1.0
+fold_functions	groupby	84	ROWS(_xlfn.GROUPBY(BF7:BF8,BG7:BG8,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	85	{1}={2}	('µ', 'μ')	b	False
+fold_functions	match	86	MATCH({1},{2},0)	('µ', 'μ')	e	#N/A
+fold_functions	match	87	MATCH({1},{2},0)	('μ', 'µ')	e	#N/A
+fold_functions	vlookup	88	VLOOKUP({1},{2},1,FALSE)	('µ', 'μ')	e	#N/A
+fold_functions	vlookup	89	VLOOKUP({1},{2},1,FALSE)	('μ', 'µ')	e	#N/A
+fold_functions	xmatch	90	_xlfn.XMATCH({1},{2})	('µ', 'μ')	e	#N/A
+fold_functions	xmatch	91	_xlfn.XMATCH({1},{2})	('μ', 'µ')	e	#N/A
+fold_functions	match_wild	92	MATCH({1}&"*",{2},0)	('µ', 'μ')	e	#N/A
+fold_functions	match_wild	93	MATCH({1}&"*",{2},0)	('μ', 'µ')	e	#N/A
+fold_functions	countif	94	COUNTIF({2},{1})	('µ', 'μ')	n	0.0
+fold_functions	countif	95	COUNTIF({2},{1})	('μ', 'µ')	n	0.0
+fold_functions	countif_wild	96	COUNTIF({2},{1}&"*")	('µ', 'μ')	n	0.0
+fold_functions	countif_wild	97	COUNTIF({2},{1}&"*")	('μ', 'µ')	n	0.0
+fold_functions	switch	98	_xlfn.SWITCH({1},{2},1,0)	('µ', 'μ')	n	0.0
+fold_functions	switch	99	_xlfn.SWITCH({1},{2},1,0)	('μ', 'µ')	n	0.0
+fold_functions	search	100	SEARCH({1},{2})	('µ', 'μ')	e	#VALUE!
+fold_functions	search	101	SEARCH({1},{2})	('μ', 'µ')	e	#VALUE!
+fold_functions	textbefore	102	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('µ', 'μ')	e	#N/A
+fold_functions	textbefore	103	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('μ', 'µ')	e	#N/A
+fold_functions	unique	104	ROWS(_xlfn.UNIQUE(BF9:BF10))	()	n	2.0
+fold_functions	groupby	105	ROWS(_xlfn.GROUPBY(BF9:BF10,BG9:BG10,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	106	{1}={2}	('µ', 'Μ')	b	False
+fold_functions	match	107	MATCH({1},{2},0)	('µ', 'Μ')	e	#N/A
+fold_functions	match	108	MATCH({1},{2},0)	('Μ', 'µ')	e	#N/A
+fold_functions	vlookup	109	VLOOKUP({1},{2},1,FALSE)	('µ', 'Μ')	e	#N/A
+fold_functions	vlookup	110	VLOOKUP({1},{2},1,FALSE)	('Μ', 'µ')	e	#N/A
+fold_functions	xmatch	111	_xlfn.XMATCH({1},{2})	('µ', 'Μ')	e	#N/A
+fold_functions	xmatch	112	_xlfn.XMATCH({1},{2})	('Μ', 'µ')	e	#N/A
+fold_functions	match_wild	113	MATCH({1}&"*",{2},0)	('µ', 'Μ')	e	#N/A
+fold_functions	match_wild	114	MATCH({1}&"*",{2},0)	('Μ', 'µ')	e	#N/A
+fold_functions	countif	115	COUNTIF({2},{1})	('µ', 'Μ')	n	0.0
+fold_functions	countif	116	COUNTIF({2},{1})	('Μ', 'µ')	n	0.0
+fold_functions	countif_wild	117	COUNTIF({2},{1}&"*")	('µ', 'Μ')	n	0.0
+fold_functions	countif_wild	118	COUNTIF({2},{1}&"*")	('Μ', 'µ')	n	0.0
+fold_functions	switch	119	_xlfn.SWITCH({1},{2},1,0)	('µ', 'Μ')	n	0.0
+fold_functions	switch	120	_xlfn.SWITCH({1},{2},1,0)	('Μ', 'µ')	n	0.0
+fold_functions	search	121	SEARCH({1},{2})	('µ', 'Μ')	e	#VALUE!
+fold_functions	search	122	SEARCH({1},{2})	('Μ', 'µ')	e	#VALUE!
+fold_functions	textbefore	123	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('µ', 'Μ')	e	#N/A
+fold_functions	textbefore	124	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Μ', 'µ')	e	#N/A
+fold_functions	unique	125	ROWS(_xlfn.UNIQUE(BF11:BF12))	()	n	2.0
+fold_functions	groupby	126	ROWS(_xlfn.GROUPBY(BF11:BF12,BG11:BG12,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	127	{1}={2}	('ß', 'ss')	b	True
+fold_functions	match	128	MATCH({1},{2},0)	('ß', 'ss')	e	#N/A
+fold_functions	match	129	MATCH({1},{2},0)	('ss', 'ß')	e	#N/A
+fold_functions	vlookup	130	VLOOKUP({1},{2},1,FALSE)	('ß', 'ss')	e	#N/A
+fold_functions	vlookup	131	VLOOKUP({1},{2},1,FALSE)	('ss', 'ß')	e	#N/A
+fold_functions	xmatch	132	_xlfn.XMATCH({1},{2})	('ß', 'ss')	n	1.0
+fold_functions	xmatch	133	_xlfn.XMATCH({1},{2})	('ss', 'ß')	n	1.0
+fold_functions	match_wild	134	MATCH({1}&"*",{2},0)	('ß', 'ss')	e	#N/A
+fold_functions	match_wild	135	MATCH({1}&"*",{2},0)	('ss', 'ß')	e	#N/A
+fold_functions	countif	136	COUNTIF({2},{1})	('ß', 'ss')	n	1.0
+fold_functions	countif	137	COUNTIF({2},{1})	('ss', 'ß')	n	1.0
+fold_functions	countif_wild	138	COUNTIF({2},{1}&"*")	('ß', 'ss')	n	0.0
+fold_functions	countif_wild	139	COUNTIF({2},{1}&"*")	('ss', 'ß')	n	0.0
+fold_functions	switch	140	_xlfn.SWITCH({1},{2},1,0)	('ß', 'ss')	n	1.0
+fold_functions	switch	141	_xlfn.SWITCH({1},{2},1,0)	('ss', 'ß')	n	1.0
+fold_functions	search	142	SEARCH({1},{2})	('ß', 'ss')	e	#VALUE!
+fold_functions	search	143	SEARCH({1},{2})	('ss', 'ß')	e	#VALUE!
+fold_functions	textbefore	144	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ß', 'ss')	e	#N/A
+fold_functions	textbefore	145	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ss', 'ß')	e	#N/A
+fold_functions	unique	146	ROWS(_xlfn.UNIQUE(BF13:BF14))	()	n	1.0
+fold_functions	groupby	147	ROWS(_xlfn.GROUPBY(BF13:BF14,BG13:BG14,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	148	{1}={2}	('ß', 'SS')	b	True
+fold_functions	match	149	MATCH({1},{2},0)	('ß', 'SS')	e	#N/A
+fold_functions	match	150	MATCH({1},{2},0)	('SS', 'ß')	e	#N/A
+fold_functions	vlookup	151	VLOOKUP({1},{2},1,FALSE)	('ß', 'SS')	e	#N/A
+fold_functions	vlookup	152	VLOOKUP({1},{2},1,FALSE)	('SS', 'ß')	e	#N/A
+fold_functions	xmatch	153	_xlfn.XMATCH({1},{2})	('ß', 'SS')	n	1.0
+fold_functions	xmatch	154	_xlfn.XMATCH({1},{2})	('SS', 'ß')	n	1.0
+fold_functions	match_wild	155	MATCH({1}&"*",{2},0)	('ß', 'SS')	e	#N/A
+fold_functions	match_wild	156	MATCH({1}&"*",{2},0)	('SS', 'ß')	e	#N/A
+fold_functions	countif	157	COUNTIF({2},{1})	('ß', 'SS')	n	1.0
+fold_functions	countif	158	COUNTIF({2},{1})	('SS', 'ß')	n	1.0
+fold_functions	countif_wild	159	COUNTIF({2},{1}&"*")	('ß', 'SS')	n	0.0
+fold_functions	countif_wild	160	COUNTIF({2},{1}&"*")	('SS', 'ß')	n	0.0
+fold_functions	switch	161	_xlfn.SWITCH({1},{2},1,0)	('ß', 'SS')	n	1.0
+fold_functions	switch	162	_xlfn.SWITCH({1},{2},1,0)	('SS', 'ß')	n	1.0
+fold_functions	search	163	SEARCH({1},{2})	('ß', 'SS')	e	#VALUE!
+fold_functions	search	164	SEARCH({1},{2})	('SS', 'ß')	e	#VALUE!
+fold_functions	textbefore	165	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ß', 'SS')	e	#N/A
+fold_functions	textbefore	166	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('SS', 'ß')	e	#N/A
+fold_functions	unique	167	ROWS(_xlfn.UNIQUE(BF15:BF16))	()	n	1.0
+fold_functions	groupby	168	ROWS(_xlfn.GROUPBY(BF15:BF16,BG15:BG16,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	169	{1}={2}	('ß', 'ẞ')	b	True
+fold_functions	match	170	MATCH({1},{2},0)	('ß', 'ẞ')	n	1.0
+fold_functions	match	171	MATCH({1},{2},0)	('ẞ', 'ß')	n	1.0
+fold_functions	vlookup	172	VLOOKUP({1},{2},1,FALSE)	('ß', 'ẞ')	str	'ẞ'
+fold_functions	vlookup	173	VLOOKUP({1},{2},1,FALSE)	('ẞ', 'ß')	str	'ß'
+fold_functions	xmatch	174	_xlfn.XMATCH({1},{2})	('ß', 'ẞ')	n	1.0
+fold_functions	xmatch	175	_xlfn.XMATCH({1},{2})	('ẞ', 'ß')	n	1.0
+fold_functions	match_wild	176	MATCH({1}&"*",{2},0)	('ß', 'ẞ')	n	1.0
+fold_functions	match_wild	177	MATCH({1}&"*",{2},0)	('ẞ', 'ß')	n	1.0
+fold_functions	countif	178	COUNTIF({2},{1})	('ß', 'ẞ')	n	1.0
+fold_functions	countif	179	COUNTIF({2},{1})	('ẞ', 'ß')	n	1.0
+fold_functions	countif_wild	180	COUNTIF({2},{1}&"*")	('ß', 'ẞ')	n	1.0
+fold_functions	countif_wild	181	COUNTIF({2},{1}&"*")	('ẞ', 'ß')	n	1.0
+fold_functions	switch	182	_xlfn.SWITCH({1},{2},1,0)	('ß', 'ẞ')	n	1.0
+fold_functions	switch	183	_xlfn.SWITCH({1},{2},1,0)	('ẞ', 'ß')	n	1.0
+fold_functions	search	184	SEARCH({1},{2})	('ß', 'ẞ')	n	1.0
+fold_functions	search	185	SEARCH({1},{2})	('ẞ', 'ß')	n	1.0
+fold_functions	textbefore	186	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ß', 'ẞ')	e	#N/A
+fold_functions	textbefore	187	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ẞ', 'ß')	e	#N/A
+fold_functions	unique	188	ROWS(_xlfn.UNIQUE(BF17:BF18))	()	n	1.0
+fold_functions	groupby	189	ROWS(_xlfn.GROUPBY(BF17:BF18,BG17:BG18,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	190	{1}={2}	('ſ', 's')	b	False
+fold_functions	match	191	MATCH({1},{2},0)	('ſ', 's')	e	#N/A
+fold_functions	match	192	MATCH({1},{2},0)	('s', 'ſ')	e	#N/A
+fold_functions	vlookup	193	VLOOKUP({1},{2},1,FALSE)	('ſ', 's')	e	#N/A
+fold_functions	vlookup	194	VLOOKUP({1},{2},1,FALSE)	('s', 'ſ')	e	#N/A
+fold_functions	xmatch	195	_xlfn.XMATCH({1},{2})	('ſ', 's')	e	#N/A
+fold_functions	xmatch	196	_xlfn.XMATCH({1},{2})	('s', 'ſ')	e	#N/A
+fold_functions	match_wild	197	MATCH({1}&"*",{2},0)	('ſ', 's')	e	#N/A
+fold_functions	match_wild	198	MATCH({1}&"*",{2},0)	('s', 'ſ')	e	#N/A
+fold_functions	countif	199	COUNTIF({2},{1})	('ſ', 's')	n	0.0
+fold_functions	countif	200	COUNTIF({2},{1})	('s', 'ſ')	n	0.0
+fold_functions	countif_wild	201	COUNTIF({2},{1}&"*")	('ſ', 's')	n	0.0
+fold_functions	countif_wild	202	COUNTIF({2},{1}&"*")	('s', 'ſ')	n	0.0
+fold_functions	switch	203	_xlfn.SWITCH({1},{2},1,0)	('ſ', 's')	n	0.0
+fold_functions	switch	204	_xlfn.SWITCH({1},{2},1,0)	('s', 'ſ')	n	0.0
+fold_functions	search	205	SEARCH({1},{2})	('ſ', 's')	e	#VALUE!
+fold_functions	search	206	SEARCH({1},{2})	('s', 'ſ')	e	#VALUE!
+fold_functions	textbefore	207	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ſ', 's')	e	#N/A
+fold_functions	textbefore	208	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('s', 'ſ')	e	#N/A
+fold_functions	unique	209	ROWS(_xlfn.UNIQUE(BF19:BF20))	()	n	2.0
+fold_functions	groupby	210	ROWS(_xlfn.GROUPBY(BF19:BF20,BG19:BG20,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	211	{1}={2}	('ſ', 'S')	b	False
+fold_functions	match	212	MATCH({1},{2},0)	('ſ', 'S')	e	#N/A
+fold_functions	match	213	MATCH({1},{2},0)	('S', 'ſ')	e	#N/A
+fold_functions	vlookup	214	VLOOKUP({1},{2},1,FALSE)	('ſ', 'S')	e	#N/A
+fold_functions	vlookup	215	VLOOKUP({1},{2},1,FALSE)	('S', 'ſ')	e	#N/A
+fold_functions	xmatch	216	_xlfn.XMATCH({1},{2})	('ſ', 'S')	e	#N/A
+fold_functions	xmatch	217	_xlfn.XMATCH({1},{2})	('S', 'ſ')	e	#N/A
+fold_functions	match_wild	218	MATCH({1}&"*",{2},0)	('ſ', 'S')	e	#N/A
+fold_functions	match_wild	219	MATCH({1}&"*",{2},0)	('S', 'ſ')	e	#N/A
+fold_functions	countif	220	COUNTIF({2},{1})	('ſ', 'S')	n	0.0
+fold_functions	countif	221	COUNTIF({2},{1})	('S', 'ſ')	n	0.0
+fold_functions	countif_wild	222	COUNTIF({2},{1}&"*")	('ſ', 'S')	n	0.0
+fold_functions	countif_wild	223	COUNTIF({2},{1}&"*")	('S', 'ſ')	n	0.0
+fold_functions	switch	224	_xlfn.SWITCH({1},{2},1,0)	('ſ', 'S')	n	0.0
+fold_functions	switch	225	_xlfn.SWITCH({1},{2},1,0)	('S', 'ſ')	n	0.0
+fold_functions	search	226	SEARCH({1},{2})	('ſ', 'S')	e	#VALUE!
+fold_functions	search	227	SEARCH({1},{2})	('S', 'ſ')	e	#VALUE!
+fold_functions	textbefore	228	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ſ', 'S')	e	#N/A
+fold_functions	textbefore	229	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('S', 'ſ')	e	#N/A
+fold_functions	unique	230	ROWS(_xlfn.UNIQUE(BF21:BF22))	()	n	2.0
+fold_functions	groupby	231	ROWS(_xlfn.GROUPBY(BF21:BF22,BG21:BG22,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	232	{1}={2}	('ς', 'σ')	b	True
+fold_functions	match	233	MATCH({1},{2},0)	('ς', 'σ')	n	1.0
+fold_functions	match	234	MATCH({1},{2},0)	('σ', 'ς')	n	1.0
+fold_functions	vlookup	235	VLOOKUP({1},{2},1,FALSE)	('ς', 'σ')	str	'σ'
+fold_functions	vlookup	236	VLOOKUP({1},{2},1,FALSE)	('σ', 'ς')	str	'ς'
+fold_functions	xmatch	237	_xlfn.XMATCH({1},{2})	('ς', 'σ')	n	1.0
+fold_functions	xmatch	238	_xlfn.XMATCH({1},{2})	('σ', 'ς')	n	1.0
+fold_functions	match_wild	239	MATCH({1}&"*",{2},0)	('ς', 'σ')	n	1.0
+fold_functions	match_wild	240	MATCH({1}&"*",{2},0)	('σ', 'ς')	n	1.0
+fold_functions	countif	241	COUNTIF({2},{1})	('ς', 'σ')	n	1.0
+fold_functions	countif	242	COUNTIF({2},{1})	('σ', 'ς')	n	1.0
+fold_functions	countif_wild	243	COUNTIF({2},{1}&"*")	('ς', 'σ')	n	1.0
+fold_functions	countif_wild	244	COUNTIF({2},{1}&"*")	('σ', 'ς')	n	1.0
+fold_functions	switch	245	_xlfn.SWITCH({1},{2},1,0)	('ς', 'σ')	n	1.0
+fold_functions	switch	246	_xlfn.SWITCH({1},{2},1,0)	('σ', 'ς')	n	1.0
+fold_functions	search	247	SEARCH({1},{2})	('ς', 'σ')	n	1.0
+fold_functions	search	248	SEARCH({1},{2})	('σ', 'ς')	n	1.0
+fold_functions	textbefore	249	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ς', 'σ')	e	#N/A
+fold_functions	textbefore	250	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('σ', 'ς')	e	#N/A
+fold_functions	unique	251	ROWS(_xlfn.UNIQUE(BF23:BF24))	()	n	1.0
+fold_functions	groupby	252	ROWS(_xlfn.GROUPBY(BF23:BF24,BG23:BG24,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	253	{1}={2}	('ς', 'Σ')	b	True
+fold_functions	match	254	MATCH({1},{2},0)	('ς', 'Σ')	n	1.0
+fold_functions	match	255	MATCH({1},{2},0)	('Σ', 'ς')	n	1.0
+fold_functions	vlookup	256	VLOOKUP({1},{2},1,FALSE)	('ς', 'Σ')	str	'Σ'
+fold_functions	vlookup	257	VLOOKUP({1},{2},1,FALSE)	('Σ', 'ς')	str	'ς'
+fold_functions	xmatch	258	_xlfn.XMATCH({1},{2})	('ς', 'Σ')	n	1.0
+fold_functions	xmatch	259	_xlfn.XMATCH({1},{2})	('Σ', 'ς')	n	1.0
+fold_functions	match_wild	260	MATCH({1}&"*",{2},0)	('ς', 'Σ')	n	1.0
+fold_functions	match_wild	261	MATCH({1}&"*",{2},0)	('Σ', 'ς')	n	1.0
+fold_functions	countif	262	COUNTIF({2},{1})	('ς', 'Σ')	n	1.0
+fold_functions	countif	263	COUNTIF({2},{1})	('Σ', 'ς')	n	1.0
+fold_functions	countif_wild	264	COUNTIF({2},{1}&"*")	('ς', 'Σ')	n	1.0
+fold_functions	countif_wild	265	COUNTIF({2},{1}&"*")	('Σ', 'ς')	n	1.0
+fold_functions	switch	266	_xlfn.SWITCH({1},{2},1,0)	('ς', 'Σ')	n	1.0
+fold_functions	switch	267	_xlfn.SWITCH({1},{2},1,0)	('Σ', 'ς')	n	1.0
+fold_functions	search	268	SEARCH({1},{2})	('ς', 'Σ')	n	1.0
+fold_functions	search	269	SEARCH({1},{2})	('Σ', 'ς')	n	1.0
+fold_functions	textbefore	270	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ς', 'Σ')	str	'x'
+fold_functions	textbefore	271	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Σ', 'ς')	str	'x'
+fold_functions	unique	272	ROWS(_xlfn.UNIQUE(BF25:BF26))	()	n	1.0
+fold_functions	groupby	273	ROWS(_xlfn.GROUPBY(BF25:BF26,BG25:BG26,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	274	{1}={2}	('σ', 'Σ')	b	True
+fold_functions	match	275	MATCH({1},{2},0)	('σ', 'Σ')	n	1.0
+fold_functions	match	276	MATCH({1},{2},0)	('Σ', 'σ')	n	1.0
+fold_functions	vlookup	277	VLOOKUP({1},{2},1,FALSE)	('σ', 'Σ')	str	'Σ'
+fold_functions	vlookup	278	VLOOKUP({1},{2},1,FALSE)	('Σ', 'σ')	str	'σ'
+fold_functions	xmatch	279	_xlfn.XMATCH({1},{2})	('σ', 'Σ')	n	1.0
+fold_functions	xmatch	280	_xlfn.XMATCH({1},{2})	('Σ', 'σ')	n	1.0
+fold_functions	match_wild	281	MATCH({1}&"*",{2},0)	('σ', 'Σ')	n	1.0
+fold_functions	match_wild	282	MATCH({1}&"*",{2},0)	('Σ', 'σ')	n	1.0
+fold_functions	countif	283	COUNTIF({2},{1})	('σ', 'Σ')	n	1.0
+fold_functions	countif	284	COUNTIF({2},{1})	('Σ', 'σ')	n	1.0
+fold_functions	countif_wild	285	COUNTIF({2},{1}&"*")	('σ', 'Σ')	n	1.0
+fold_functions	countif_wild	286	COUNTIF({2},{1}&"*")	('Σ', 'σ')	n	1.0
+fold_functions	switch	287	_xlfn.SWITCH({1},{2},1,0)	('σ', 'Σ')	n	1.0
+fold_functions	switch	288	_xlfn.SWITCH({1},{2},1,0)	('Σ', 'σ')	n	1.0
+fold_functions	search	289	SEARCH({1},{2})	('σ', 'Σ')	n	1.0
+fold_functions	search	290	SEARCH({1},{2})	('Σ', 'σ')	n	1.0
+fold_functions	textbefore	291	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('σ', 'Σ')	e	#N/A
+fold_functions	textbefore	292	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Σ', 'σ')	e	#N/A
+fold_functions	unique	293	ROWS(_xlfn.UNIQUE(BF27:BF28))	()	n	1.0
+fold_functions	groupby	294	ROWS(_xlfn.GROUPBY(BF27:BF28,BG27:BG28,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	295	{1}={2}	('İ', 'i')	b	False
+fold_functions	match	296	MATCH({1},{2},0)	('İ', 'i')	e	#N/A
+fold_functions	match	297	MATCH({1},{2},0)	('i', 'İ')	e	#N/A
+fold_functions	vlookup	298	VLOOKUP({1},{2},1,FALSE)	('İ', 'i')	e	#N/A
+fold_functions	vlookup	299	VLOOKUP({1},{2},1,FALSE)	('i', 'İ')	e	#N/A
+fold_functions	xmatch	300	_xlfn.XMATCH({1},{2})	('İ', 'i')	e	#N/A
+fold_functions	xmatch	301	_xlfn.XMATCH({1},{2})	('i', 'İ')	e	#N/A
+fold_functions	match_wild	302	MATCH({1}&"*",{2},0)	('İ', 'i')	e	#N/A
+fold_functions	match_wild	303	MATCH({1}&"*",{2},0)	('i', 'İ')	e	#N/A
+fold_functions	countif	304	COUNTIF({2},{1})	('İ', 'i')	n	0.0
+fold_functions	countif	305	COUNTIF({2},{1})	('i', 'İ')	n	0.0
+fold_functions	countif_wild	306	COUNTIF({2},{1}&"*")	('İ', 'i')	n	0.0
+fold_functions	countif_wild	307	COUNTIF({2},{1}&"*")	('i', 'İ')	n	0.0
+fold_functions	switch	308	_xlfn.SWITCH({1},{2},1,0)	('İ', 'i')	n	0.0
+fold_functions	switch	309	_xlfn.SWITCH({1},{2},1,0)	('i', 'İ')	n	0.0
+fold_functions	search	310	SEARCH({1},{2})	('İ', 'i')	e	#VALUE!
+fold_functions	search	311	SEARCH({1},{2})	('i', 'İ')	e	#VALUE!
+fold_functions	textbefore	312	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('İ', 'i')	str	'x'
+fold_functions	textbefore	313	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('i', 'İ')	str	'x'
+fold_functions	unique	314	ROWS(_xlfn.UNIQUE(BF29:BF30))	()	n	2.0
+fold_functions	groupby	315	ROWS(_xlfn.GROUPBY(BF29:BF30,BG29:BG30,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	316	{1}={2}	('İ', 'I')	b	False
+fold_functions	match	317	MATCH({1},{2},0)	('İ', 'I')	e	#N/A
+fold_functions	match	318	MATCH({1},{2},0)	('I', 'İ')	e	#N/A
+fold_functions	vlookup	319	VLOOKUP({1},{2},1,FALSE)	('İ', 'I')	e	#N/A
+fold_functions	vlookup	320	VLOOKUP({1},{2},1,FALSE)	('I', 'İ')	e	#N/A
+fold_functions	xmatch	321	_xlfn.XMATCH({1},{2})	('İ', 'I')	e	#N/A
+fold_functions	xmatch	322	_xlfn.XMATCH({1},{2})	('I', 'İ')	e	#N/A
+fold_functions	match_wild	323	MATCH({1}&"*",{2},0)	('İ', 'I')	e	#N/A
+fold_functions	match_wild	324	MATCH({1}&"*",{2},0)	('I', 'İ')	e	#N/A
+fold_functions	countif	325	COUNTIF({2},{1})	('İ', 'I')	n	0.0
+fold_functions	countif	326	COUNTIF({2},{1})	('I', 'İ')	n	0.0
+fold_functions	countif_wild	327	COUNTIF({2},{1}&"*")	('İ', 'I')	n	0.0
+fold_functions	countif_wild	328	COUNTIF({2},{1}&"*")	('I', 'İ')	n	0.0
+fold_functions	switch	329	_xlfn.SWITCH({1},{2},1,0)	('İ', 'I')	n	0.0
+fold_functions	switch	330	_xlfn.SWITCH({1},{2},1,0)	('I', 'İ')	n	0.0
+fold_functions	search	331	SEARCH({1},{2})	('İ', 'I')	e	#VALUE!
+fold_functions	search	332	SEARCH({1},{2})	('I', 'İ')	e	#VALUE!
+fold_functions	textbefore	333	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('İ', 'I')	str	'x'
+fold_functions	textbefore	334	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('I', 'İ')	str	'x'
+fold_functions	unique	335	ROWS(_xlfn.UNIQUE(BF31:BF32))	()	n	2.0
+fold_functions	groupby	336	ROWS(_xlfn.GROUPBY(BF31:BF32,BG31:BG32,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	337	{1}={2}	('İ', 'i̇')	b	True
+fold_functions	match	338	MATCH({1},{2},0)	('İ', 'i̇')	e	#N/A
+fold_functions	match	339	MATCH({1},{2},0)	('i̇', 'İ')	e	#N/A
+fold_functions	vlookup	340	VLOOKUP({1},{2},1,FALSE)	('İ', 'i̇')	e	#N/A
+fold_functions	vlookup	341	VLOOKUP({1},{2},1,FALSE)	('i̇', 'İ')	e	#N/A
+fold_functions	xmatch	342	_xlfn.XMATCH({1},{2})	('İ', 'i̇')	n	1.0
+fold_functions	xmatch	343	_xlfn.XMATCH({1},{2})	('i̇', 'İ')	n	1.0
+fold_functions	match_wild	344	MATCH({1}&"*",{2},0)	('İ', 'i̇')	e	#N/A
+fold_functions	match_wild	345	MATCH({1}&"*",{2},0)	('i̇', 'İ')	e	#N/A
+fold_functions	countif	346	COUNTIF({2},{1})	('İ', 'i̇')	n	1.0
+fold_functions	countif	347	COUNTIF({2},{1})	('i̇', 'İ')	n	1.0
+fold_functions	countif_wild	348	COUNTIF({2},{1}&"*")	('İ', 'i̇')	n	0.0
+fold_functions	countif_wild	349	COUNTIF({2},{1}&"*")	('i̇', 'İ')	n	0.0
+fold_functions	switch	350	_xlfn.SWITCH({1},{2},1,0)	('İ', 'i̇')	n	1.0
+fold_functions	switch	351	_xlfn.SWITCH({1},{2},1,0)	('i̇', 'İ')	n	1.0
+fold_functions	search	352	SEARCH({1},{2})	('İ', 'i̇')	e	#VALUE!
+fold_functions	search	353	SEARCH({1},{2})	('i̇', 'İ')	e	#VALUE!
+fold_functions	textbefore	354	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('İ', 'i̇')	str	'x'
+fold_functions	textbefore	355	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('i̇', 'İ')	e	#N/A
+fold_functions	unique	356	ROWS(_xlfn.UNIQUE(BF33:BF34))	()	n	1.0
+fold_functions	groupby	357	ROWS(_xlfn.GROUPBY(BF33:BF34,BG33:BG34,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	358	{1}={2}	('ı', 'i')	b	False
+fold_functions	match	359	MATCH({1},{2},0)	('ı', 'i')	e	#N/A
+fold_functions	match	360	MATCH({1},{2},0)	('i', 'ı')	e	#N/A
+fold_functions	vlookup	361	VLOOKUP({1},{2},1,FALSE)	('ı', 'i')	e	#N/A
+fold_functions	vlookup	362	VLOOKUP({1},{2},1,FALSE)	('i', 'ı')	e	#N/A
+fold_functions	xmatch	363	_xlfn.XMATCH({1},{2})	('ı', 'i')	e	#N/A
+fold_functions	xmatch	364	_xlfn.XMATCH({1},{2})	('i', 'ı')	e	#N/A
+fold_functions	match_wild	365	MATCH({1}&"*",{2},0)	('ı', 'i')	e	#N/A
+fold_functions	match_wild	366	MATCH({1}&"*",{2},0)	('i', 'ı')	e	#N/A
+fold_functions	countif	367	COUNTIF({2},{1})	('ı', 'i')	n	0.0
+fold_functions	countif	368	COUNTIF({2},{1})	('i', 'ı')	n	0.0
+fold_functions	countif_wild	369	COUNTIF({2},{1}&"*")	('ı', 'i')	n	0.0
+fold_functions	countif_wild	370	COUNTIF({2},{1}&"*")	('i', 'ı')	n	0.0
+fold_functions	switch	371	_xlfn.SWITCH({1},{2},1,0)	('ı', 'i')	n	0.0
+fold_functions	switch	372	_xlfn.SWITCH({1},{2},1,0)	('i', 'ı')	n	0.0
+fold_functions	search	373	SEARCH({1},{2})	('ı', 'i')	e	#VALUE!
+fold_functions	search	374	SEARCH({1},{2})	('i', 'ı')	e	#VALUE!
+fold_functions	textbefore	375	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ı', 'i')	e	#N/A
+fold_functions	textbefore	376	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('i', 'ı')	e	#N/A
+fold_functions	unique	377	ROWS(_xlfn.UNIQUE(BF35:BF36))	()	n	2.0
+fold_functions	groupby	378	ROWS(_xlfn.GROUPBY(BF35:BF36,BG35:BG36,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	379	{1}={2}	('ı', 'I')	b	False
+fold_functions	match	380	MATCH({1},{2},0)	('ı', 'I')	e	#N/A
+fold_functions	match	381	MATCH({1},{2},0)	('I', 'ı')	e	#N/A
+fold_functions	vlookup	382	VLOOKUP({1},{2},1,FALSE)	('ı', 'I')	e	#N/A
+fold_functions	vlookup	383	VLOOKUP({1},{2},1,FALSE)	('I', 'ı')	e	#N/A
+fold_functions	xmatch	384	_xlfn.XMATCH({1},{2})	('ı', 'I')	e	#N/A
+fold_functions	xmatch	385	_xlfn.XMATCH({1},{2})	('I', 'ı')	e	#N/A
+fold_functions	match_wild	386	MATCH({1}&"*",{2},0)	('ı', 'I')	e	#N/A
+fold_functions	match_wild	387	MATCH({1}&"*",{2},0)	('I', 'ı')	e	#N/A
+fold_functions	countif	388	COUNTIF({2},{1})	('ı', 'I')	n	0.0
+fold_functions	countif	389	COUNTIF({2},{1})	('I', 'ı')	n	0.0
+fold_functions	countif_wild	390	COUNTIF({2},{1}&"*")	('ı', 'I')	n	0.0
+fold_functions	countif_wild	391	COUNTIF({2},{1}&"*")	('I', 'ı')	n	0.0
+fold_functions	switch	392	_xlfn.SWITCH({1},{2},1,0)	('ı', 'I')	n	0.0
+fold_functions	switch	393	_xlfn.SWITCH({1},{2},1,0)	('I', 'ı')	n	0.0
+fold_functions	search	394	SEARCH({1},{2})	('ı', 'I')	e	#VALUE!
+fold_functions	search	395	SEARCH({1},{2})	('I', 'ı')	e	#VALUE!
+fold_functions	textbefore	396	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ı', 'I')	e	#N/A
+fold_functions	textbefore	397	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('I', 'ı')	e	#N/A
+fold_functions	unique	398	ROWS(_xlfn.UNIQUE(BF37:BF38))	()	n	2.0
+fold_functions	groupby	399	ROWS(_xlfn.GROUPBY(BF37:BF38,BG37:BG38,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	400	{1}={2}	('K', 'k')	b	True
+fold_functions	match	401	MATCH({1},{2},0)	('K', 'k')	n	1.0
+fold_functions	match	402	MATCH({1},{2},0)	('k', 'K')	n	1.0
+fold_functions	vlookup	403	VLOOKUP({1},{2},1,FALSE)	('K', 'k')	str	'k'
+fold_functions	vlookup	404	VLOOKUP({1},{2},1,FALSE)	('k', 'K')	str	'K'
+fold_functions	xmatch	405	_xlfn.XMATCH({1},{2})	('K', 'k')	n	1.0
+fold_functions	xmatch	406	_xlfn.XMATCH({1},{2})	('k', 'K')	n	1.0
+fold_functions	match_wild	407	MATCH({1}&"*",{2},0)	('K', 'k')	n	1.0
+fold_functions	match_wild	408	MATCH({1}&"*",{2},0)	('k', 'K')	n	1.0
+fold_functions	countif	409	COUNTIF({2},{1})	('K', 'k')	n	1.0
+fold_functions	countif	410	COUNTIF({2},{1})	('k', 'K')	n	1.0
+fold_functions	countif_wild	411	COUNTIF({2},{1}&"*")	('K', 'k')	n	1.0
+fold_functions	countif_wild	412	COUNTIF({2},{1}&"*")	('k', 'K')	n	1.0
+fold_functions	switch	413	_xlfn.SWITCH({1},{2},1,0)	('K', 'k')	n	1.0
+fold_functions	switch	414	_xlfn.SWITCH({1},{2},1,0)	('k', 'K')	n	1.0
+fold_functions	search	415	SEARCH({1},{2})	('K', 'k')	n	1.0
+fold_functions	search	416	SEARCH({1},{2})	('k', 'K')	n	1.0
+fold_functions	textbefore	417	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('K', 'k')	e	#N/A
+fold_functions	textbefore	418	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('k', 'K')	e	#N/A
+fold_functions	unique	419	ROWS(_xlfn.UNIQUE(BF39:BF40))	()	n	1.0
+fold_functions	groupby	420	ROWS(_xlfn.GROUPBY(BF39:BF40,BG39:BG40,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	421	{1}={2}	('K', 'K')	b	True
+fold_functions	match	422	MATCH({1},{2},0)	('K', 'K')	n	1.0
+fold_functions	match	423	MATCH({1},{2},0)	('K', 'K')	n	1.0
+fold_functions	vlookup	424	VLOOKUP({1},{2},1,FALSE)	('K', 'K')	str	'K'
+fold_functions	vlookup	425	VLOOKUP({1},{2},1,FALSE)	('K', 'K')	str	'K'
+fold_functions	xmatch	426	_xlfn.XMATCH({1},{2})	('K', 'K')	n	1.0
+fold_functions	xmatch	427	_xlfn.XMATCH({1},{2})	('K', 'K')	n	1.0
+fold_functions	match_wild	428	MATCH({1}&"*",{2},0)	('K', 'K')	n	1.0
+fold_functions	match_wild	429	MATCH({1}&"*",{2},0)	('K', 'K')	n	1.0
+fold_functions	countif	430	COUNTIF({2},{1})	('K', 'K')	n	1.0
+fold_functions	countif	431	COUNTIF({2},{1})	('K', 'K')	n	1.0
+fold_functions	countif_wild	432	COUNTIF({2},{1}&"*")	('K', 'K')	n	1.0
+fold_functions	countif_wild	433	COUNTIF({2},{1}&"*")	('K', 'K')	n	1.0
+fold_functions	switch	434	_xlfn.SWITCH({1},{2},1,0)	('K', 'K')	n	1.0
+fold_functions	switch	435	_xlfn.SWITCH({1},{2},1,0)	('K', 'K')	n	1.0
+fold_functions	search	436	SEARCH({1},{2})	('K', 'K')	n	1.0
+fold_functions	search	437	SEARCH({1},{2})	('K', 'K')	n	1.0
+fold_functions	textbefore	438	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('K', 'K')	e	#N/A
+fold_functions	textbefore	439	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('K', 'K')	e	#N/A
+fold_functions	unique	440	ROWS(_xlfn.UNIQUE(BF41:BF42))	()	n	1.0
+fold_functions	groupby	441	ROWS(_xlfn.GROUPBY(BF41:BF42,BG41:BG42,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	442	{1}={2}	('Å', 'å')	b	True
+fold_functions	match	443	MATCH({1},{2},0)	('Å', 'å')	n	1.0
+fold_functions	match	444	MATCH({1},{2},0)	('å', 'Å')	n	1.0
+fold_functions	vlookup	445	VLOOKUP({1},{2},1,FALSE)	('Å', 'å')	str	'å'
+fold_functions	vlookup	446	VLOOKUP({1},{2},1,FALSE)	('å', 'Å')	str	'Å'
+fold_functions	xmatch	447	_xlfn.XMATCH({1},{2})	('Å', 'å')	n	1.0
+fold_functions	xmatch	448	_xlfn.XMATCH({1},{2})	('å', 'Å')	n	1.0
+fold_functions	match_wild	449	MATCH({1}&"*",{2},0)	('Å', 'å')	n	1.0
+fold_functions	match_wild	450	MATCH({1}&"*",{2},0)	('å', 'Å')	n	1.0
+fold_functions	countif	451	COUNTIF({2},{1})	('Å', 'å')	n	1.0
+fold_functions	countif	452	COUNTIF({2},{1})	('å', 'Å')	n	1.0
+fold_functions	countif_wild	453	COUNTIF({2},{1}&"*")	('Å', 'å')	n	1.0
+fold_functions	countif_wild	454	COUNTIF({2},{1}&"*")	('å', 'Å')	n	1.0
+fold_functions	switch	455	_xlfn.SWITCH({1},{2},1,0)	('Å', 'å')	n	1.0
+fold_functions	switch	456	_xlfn.SWITCH({1},{2},1,0)	('å', 'Å')	n	1.0
+fold_functions	search	457	SEARCH({1},{2})	('Å', 'å')	n	1.0
+fold_functions	search	458	SEARCH({1},{2})	('å', 'Å')	n	1.0
+fold_functions	textbefore	459	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Å', 'å')	e	#N/A
+fold_functions	textbefore	460	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('å', 'Å')	e	#N/A
+fold_functions	unique	461	ROWS(_xlfn.UNIQUE(BF43:BF44))	()	n	1.0
+fold_functions	groupby	462	ROWS(_xlfn.GROUPBY(BF43:BF44,BG43:BG44,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	463	{1}={2}	('Ω', 'ω')	b	True
+fold_functions	match	464	MATCH({1},{2},0)	('Ω', 'ω')	n	1.0
+fold_functions	match	465	MATCH({1},{2},0)	('ω', 'Ω')	n	1.0
+fold_functions	vlookup	466	VLOOKUP({1},{2},1,FALSE)	('Ω', 'ω')	str	'ω'
+fold_functions	vlookup	467	VLOOKUP({1},{2},1,FALSE)	('ω', 'Ω')	str	'Ω'
+fold_functions	xmatch	468	_xlfn.XMATCH({1},{2})	('Ω', 'ω')	n	1.0
+fold_functions	xmatch	469	_xlfn.XMATCH({1},{2})	('ω', 'Ω')	n	1.0
+fold_functions	match_wild	470	MATCH({1}&"*",{2},0)	('Ω', 'ω')	n	1.0
+fold_functions	match_wild	471	MATCH({1}&"*",{2},0)	('ω', 'Ω')	n	1.0
+fold_functions	countif	472	COUNTIF({2},{1})	('Ω', 'ω')	n	1.0
+fold_functions	countif	473	COUNTIF({2},{1})	('ω', 'Ω')	n	1.0
+fold_functions	countif_wild	474	COUNTIF({2},{1}&"*")	('Ω', 'ω')	n	1.0
+fold_functions	countif_wild	475	COUNTIF({2},{1}&"*")	('ω', 'Ω')	n	1.0
+fold_functions	switch	476	_xlfn.SWITCH({1},{2},1,0)	('Ω', 'ω')	n	1.0
+fold_functions	switch	477	_xlfn.SWITCH({1},{2},1,0)	('ω', 'Ω')	n	1.0
+fold_functions	search	478	SEARCH({1},{2})	('Ω', 'ω')	n	1.0
+fold_functions	search	479	SEARCH({1},{2})	('ω', 'Ω')	n	1.0
+fold_functions	textbefore	480	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ω', 'ω')	e	#N/A
+fold_functions	textbefore	481	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ω', 'Ω')	e	#N/A
+fold_functions	unique	482	ROWS(_xlfn.UNIQUE(BF45:BF46))	()	n	1.0
+fold_functions	groupby	483	ROWS(_xlfn.GROUPBY(BF45:BF46,BG45:BG46,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	484	{1}={2}	('æ', 'ae')	b	True
+fold_functions	match	485	MATCH({1},{2},0)	('æ', 'ae')	e	#N/A
+fold_functions	match	486	MATCH({1},{2},0)	('ae', 'æ')	e	#N/A
+fold_functions	vlookup	487	VLOOKUP({1},{2},1,FALSE)	('æ', 'ae')	e	#N/A
+fold_functions	vlookup	488	VLOOKUP({1},{2},1,FALSE)	('ae', 'æ')	e	#N/A
+fold_functions	xmatch	489	_xlfn.XMATCH({1},{2})	('æ', 'ae')	n	1.0
+fold_functions	xmatch	490	_xlfn.XMATCH({1},{2})	('ae', 'æ')	n	1.0
+fold_functions	match_wild	491	MATCH({1}&"*",{2},0)	('æ', 'ae')	e	#N/A
+fold_functions	match_wild	492	MATCH({1}&"*",{2},0)	('ae', 'æ')	e	#N/A
+fold_functions	countif	493	COUNTIF({2},{1})	('æ', 'ae')	n	1.0
+fold_functions	countif	494	COUNTIF({2},{1})	('ae', 'æ')	n	1.0
+fold_functions	countif_wild	495	COUNTIF({2},{1}&"*")	('æ', 'ae')	n	0.0
+fold_functions	countif_wild	496	COUNTIF({2},{1}&"*")	('ae', 'æ')	n	0.0
+fold_functions	switch	497	_xlfn.SWITCH({1},{2},1,0)	('æ', 'ae')	n	1.0
+fold_functions	switch	498	_xlfn.SWITCH({1},{2},1,0)	('ae', 'æ')	n	1.0
+fold_functions	search	499	SEARCH({1},{2})	('æ', 'ae')	e	#VALUE!
+fold_functions	search	500	SEARCH({1},{2})	('ae', 'æ')	e	#VALUE!
+fold_functions	textbefore	501	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('æ', 'ae')	e	#N/A
+fold_functions	textbefore	502	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ae', 'æ')	e	#N/A
+fold_functions	unique	503	ROWS(_xlfn.UNIQUE(BF47:BF48))	()	n	1.0
+fold_functions	groupby	504	ROWS(_xlfn.GROUPBY(BF47:BF48,BG47:BG48,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	505	{1}={2}	('æ', 'Æ')	b	True
+fold_functions	match	506	MATCH({1},{2},0)	('æ', 'Æ')	n	1.0
+fold_functions	match	507	MATCH({1},{2},0)	('Æ', 'æ')	n	1.0
+fold_functions	vlookup	508	VLOOKUP({1},{2},1,FALSE)	('æ', 'Æ')	str	'Æ'
+fold_functions	vlookup	509	VLOOKUP({1},{2},1,FALSE)	('Æ', 'æ')	str	'æ'
+fold_functions	xmatch	510	_xlfn.XMATCH({1},{2})	('æ', 'Æ')	n	1.0
+fold_functions	xmatch	511	_xlfn.XMATCH({1},{2})	('Æ', 'æ')	n	1.0
+fold_functions	match_wild	512	MATCH({1}&"*",{2},0)	('æ', 'Æ')	n	1.0
+fold_functions	match_wild	513	MATCH({1}&"*",{2},0)	('Æ', 'æ')	n	1.0
+fold_functions	countif	514	COUNTIF({2},{1})	('æ', 'Æ')	n	1.0
+fold_functions	countif	515	COUNTIF({2},{1})	('Æ', 'æ')	n	1.0
+fold_functions	countif_wild	516	COUNTIF({2},{1}&"*")	('æ', 'Æ')	n	1.0
+fold_functions	countif_wild	517	COUNTIF({2},{1}&"*")	('Æ', 'æ')	n	1.0
+fold_functions	switch	518	_xlfn.SWITCH({1},{2},1,0)	('æ', 'Æ')	n	1.0
+fold_functions	switch	519	_xlfn.SWITCH({1},{2},1,0)	('Æ', 'æ')	n	1.0
+fold_functions	search	520	SEARCH({1},{2})	('æ', 'Æ')	n	1.0
+fold_functions	search	521	SEARCH({1},{2})	('Æ', 'æ')	n	1.0
+fold_functions	textbefore	522	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('æ', 'Æ')	str	'x'
+fold_functions	textbefore	523	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Æ', 'æ')	str	'x'
+fold_functions	unique	524	ROWS(_xlfn.UNIQUE(BF49:BF50))	()	n	1.0
+fold_functions	groupby	525	ROWS(_xlfn.GROUPBY(BF49:BF50,BG49:BG50,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	526	{1}={2}	('œ', 'oe')	b	True
+fold_functions	match	527	MATCH({1},{2},0)	('œ', 'oe')	e	#N/A
+fold_functions	match	528	MATCH({1},{2},0)	('oe', 'œ')	e	#N/A
+fold_functions	vlookup	529	VLOOKUP({1},{2},1,FALSE)	('œ', 'oe')	e	#N/A
+fold_functions	vlookup	530	VLOOKUP({1},{2},1,FALSE)	('oe', 'œ')	e	#N/A
+fold_functions	xmatch	531	_xlfn.XMATCH({1},{2})	('œ', 'oe')	n	1.0
+fold_functions	xmatch	532	_xlfn.XMATCH({1},{2})	('oe', 'œ')	n	1.0
+fold_functions	match_wild	533	MATCH({1}&"*",{2},0)	('œ', 'oe')	e	#N/A
+fold_functions	match_wild	534	MATCH({1}&"*",{2},0)	('oe', 'œ')	e	#N/A
+fold_functions	countif	535	COUNTIF({2},{1})	('œ', 'oe')	n	1.0
+fold_functions	countif	536	COUNTIF({2},{1})	('oe', 'œ')	n	1.0
+fold_functions	countif_wild	537	COUNTIF({2},{1}&"*")	('œ', 'oe')	n	0.0
+fold_functions	countif_wild	538	COUNTIF({2},{1}&"*")	('oe', 'œ')	n	0.0
+fold_functions	switch	539	_xlfn.SWITCH({1},{2},1,0)	('œ', 'oe')	n	1.0
+fold_functions	switch	540	_xlfn.SWITCH({1},{2},1,0)	('oe', 'œ')	n	1.0
+fold_functions	search	541	SEARCH({1},{2})	('œ', 'oe')	e	#VALUE!
+fold_functions	search	542	SEARCH({1},{2})	('oe', 'œ')	e	#VALUE!
+fold_functions	textbefore	543	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('œ', 'oe')	e	#N/A
+fold_functions	textbefore	544	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('oe', 'œ')	e	#N/A
+fold_functions	unique	545	ROWS(_xlfn.UNIQUE(BF51:BF52))	()	n	1.0
+fold_functions	groupby	546	ROWS(_xlfn.GROUPBY(BF51:BF52,BG51:BG52,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	547	{1}={2}	('þ', 'th')	b	True
+fold_functions	match	548	MATCH({1},{2},0)	('þ', 'th')	e	#N/A
+fold_functions	match	549	MATCH({1},{2},0)	('th', 'þ')	e	#N/A
+fold_functions	vlookup	550	VLOOKUP({1},{2},1,FALSE)	('þ', 'th')	e	#N/A
+fold_functions	vlookup	551	VLOOKUP({1},{2},1,FALSE)	('th', 'þ')	e	#N/A
+fold_functions	xmatch	552	_xlfn.XMATCH({1},{2})	('þ', 'th')	n	1.0
+fold_functions	xmatch	553	_xlfn.XMATCH({1},{2})	('th', 'þ')	n	1.0
+fold_functions	match_wild	554	MATCH({1}&"*",{2},0)	('þ', 'th')	e	#N/A
+fold_functions	match_wild	555	MATCH({1}&"*",{2},0)	('th', 'þ')	e	#N/A
+fold_functions	countif	556	COUNTIF({2},{1})	('þ', 'th')	n	1.0
+fold_functions	countif	557	COUNTIF({2},{1})	('th', 'þ')	n	1.0
+fold_functions	countif_wild	558	COUNTIF({2},{1}&"*")	('þ', 'th')	n	0.0
+fold_functions	countif_wild	559	COUNTIF({2},{1}&"*")	('th', 'þ')	n	0.0
+fold_functions	switch	560	_xlfn.SWITCH({1},{2},1,0)	('þ', 'th')	n	1.0
+fold_functions	switch	561	_xlfn.SWITCH({1},{2},1,0)	('th', 'þ')	n	1.0
+fold_functions	search	562	SEARCH({1},{2})	('þ', 'th')	e	#VALUE!
+fold_functions	search	563	SEARCH({1},{2})	('th', 'þ')	e	#VALUE!
+fold_functions	textbefore	564	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('þ', 'th')	e	#N/A
+fold_functions	textbefore	565	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('th', 'þ')	e	#N/A
+fold_functions	unique	566	ROWS(_xlfn.UNIQUE(BF53:BF54))	()	n	1.0
+fold_functions	groupby	567	ROWS(_xlfn.GROUPBY(BF53:BF54,BG53:BG54,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	568	{1}={2}	('ĳ', 'ij')	b	True
+fold_functions	match	569	MATCH({1},{2},0)	('ĳ', 'ij')	e	#N/A
+fold_functions	match	570	MATCH({1},{2},0)	('ij', 'ĳ')	e	#N/A
+fold_functions	vlookup	571	VLOOKUP({1},{2},1,FALSE)	('ĳ', 'ij')	e	#N/A
+fold_functions	vlookup	572	VLOOKUP({1},{2},1,FALSE)	('ij', 'ĳ')	e	#N/A
+fold_functions	xmatch	573	_xlfn.XMATCH({1},{2})	('ĳ', 'ij')	n	1.0
+fold_functions	xmatch	574	_xlfn.XMATCH({1},{2})	('ij', 'ĳ')	n	1.0
+fold_functions	match_wild	575	MATCH({1}&"*",{2},0)	('ĳ', 'ij')	e	#N/A
+fold_functions	match_wild	576	MATCH({1}&"*",{2},0)	('ij', 'ĳ')	e	#N/A
+fold_functions	countif	577	COUNTIF({2},{1})	('ĳ', 'ij')	n	1.0
+fold_functions	countif	578	COUNTIF({2},{1})	('ij', 'ĳ')	n	1.0
+fold_functions	countif_wild	579	COUNTIF({2},{1}&"*")	('ĳ', 'ij')	n	0.0
+fold_functions	countif_wild	580	COUNTIF({2},{1}&"*")	('ij', 'ĳ')	n	0.0
+fold_functions	switch	581	_xlfn.SWITCH({1},{2},1,0)	('ĳ', 'ij')	n	1.0
+fold_functions	switch	582	_xlfn.SWITCH({1},{2},1,0)	('ij', 'ĳ')	n	1.0
+fold_functions	search	583	SEARCH({1},{2})	('ĳ', 'ij')	e	#VALUE!
+fold_functions	search	584	SEARCH({1},{2})	('ij', 'ĳ')	e	#VALUE!
+fold_functions	textbefore	585	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ĳ', 'ij')	e	#N/A
+fold_functions	textbefore	586	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ij', 'ĳ')	e	#N/A
+fold_functions	unique	587	ROWS(_xlfn.UNIQUE(BF55:BF56))	()	n	1.0
+fold_functions	groupby	588	ROWS(_xlfn.GROUPBY(BF55:BF56,BG55:BG56,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	589	{1}={2}	('ǆ', 'dž')	b	True
+fold_functions	match	590	MATCH({1},{2},0)	('ǆ', 'dž')	e	#N/A
+fold_functions	match	591	MATCH({1},{2},0)	('dž', 'ǆ')	e	#N/A
+fold_functions	vlookup	592	VLOOKUP({1},{2},1,FALSE)	('ǆ', 'dž')	e	#N/A
+fold_functions	vlookup	593	VLOOKUP({1},{2},1,FALSE)	('dž', 'ǆ')	e	#N/A
+fold_functions	xmatch	594	_xlfn.XMATCH({1},{2})	('ǆ', 'dž')	n	1.0
+fold_functions	xmatch	595	_xlfn.XMATCH({1},{2})	('dž', 'ǆ')	n	1.0
+fold_functions	match_wild	596	MATCH({1}&"*",{2},0)	('ǆ', 'dž')	e	#N/A
+fold_functions	match_wild	597	MATCH({1}&"*",{2},0)	('dž', 'ǆ')	e	#N/A
+fold_functions	countif	598	COUNTIF({2},{1})	('ǆ', 'dž')	n	1.0
+fold_functions	countif	599	COUNTIF({2},{1})	('dž', 'ǆ')	n	1.0
+fold_functions	countif_wild	600	COUNTIF({2},{1}&"*")	('ǆ', 'dž')	n	0.0
+fold_functions	countif_wild	601	COUNTIF({2},{1}&"*")	('dž', 'ǆ')	n	0.0
+fold_functions	switch	602	_xlfn.SWITCH({1},{2},1,0)	('ǆ', 'dž')	n	1.0
+fold_functions	switch	603	_xlfn.SWITCH({1},{2},1,0)	('dž', 'ǆ')	n	1.0
+fold_functions	search	604	SEARCH({1},{2})	('ǆ', 'dž')	e	#VALUE!
+fold_functions	search	605	SEARCH({1},{2})	('dž', 'ǆ')	e	#VALUE!
+fold_functions	textbefore	606	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ǆ', 'dž')	e	#N/A
+fold_functions	textbefore	607	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('dž', 'ǆ')	e	#N/A
+fold_functions	unique	608	ROWS(_xlfn.UNIQUE(BF57:BF58))	()	n	1.0
+fold_functions	groupby	609	ROWS(_xlfn.GROUPBY(BF57:BF58,BG57:BG58,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	610	{1}={2}	('ǆ', 'ǅ')	b	True
+fold_functions	match	611	MATCH({1},{2},0)	('ǆ', 'ǅ')	n	1.0
+fold_functions	match	612	MATCH({1},{2},0)	('ǅ', 'ǆ')	n	1.0
+fold_functions	vlookup	613	VLOOKUP({1},{2},1,FALSE)	('ǆ', 'ǅ')	str	'ǅ'
+fold_functions	vlookup	614	VLOOKUP({1},{2},1,FALSE)	('ǅ', 'ǆ')	str	'ǆ'
+fold_functions	xmatch	615	_xlfn.XMATCH({1},{2})	('ǆ', 'ǅ')	n	1.0
+fold_functions	xmatch	616	_xlfn.XMATCH({1},{2})	('ǅ', 'ǆ')	n	1.0
+fold_functions	match_wild	617	MATCH({1}&"*",{2},0)	('ǆ', 'ǅ')	n	1.0
+fold_functions	match_wild	618	MATCH({1}&"*",{2},0)	('ǅ', 'ǆ')	n	1.0
+fold_functions	countif	619	COUNTIF({2},{1})	('ǆ', 'ǅ')	n	1.0
+fold_functions	countif	620	COUNTIF({2},{1})	('ǅ', 'ǆ')	n	1.0
+fold_functions	countif_wild	621	COUNTIF({2},{1}&"*")	('ǆ', 'ǅ')	n	1.0
+fold_functions	countif_wild	622	COUNTIF({2},{1}&"*")	('ǅ', 'ǆ')	n	1.0
+fold_functions	switch	623	_xlfn.SWITCH({1},{2},1,0)	('ǆ', 'ǅ')	n	1.0
+fold_functions	switch	624	_xlfn.SWITCH({1},{2},1,0)	('ǅ', 'ǆ')	n	1.0
+fold_functions	search	625	SEARCH({1},{2})	('ǆ', 'ǅ')	n	1.0
+fold_functions	search	626	SEARCH({1},{2})	('ǅ', 'ǆ')	n	1.0
+fold_functions	textbefore	627	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ǆ', 'ǅ')	str	'x'
+fold_functions	textbefore	628	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ǅ', 'ǆ')	str	'x'
+fold_functions	unique	629	ROWS(_xlfn.UNIQUE(BF59:BF60))	()	n	1.0
+fold_functions	groupby	630	ROWS(_xlfn.GROUPBY(BF59:BF60,BG59:BG60,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	631	{1}={2}	('ŉ', 'ʼn')	b	False
+fold_functions	match	632	MATCH({1},{2},0)	('ŉ', 'ʼn')	e	#N/A
+fold_functions	match	633	MATCH({1},{2},0)	('ʼn', 'ŉ')	e	#N/A
+fold_functions	vlookup	634	VLOOKUP({1},{2},1,FALSE)	('ŉ', 'ʼn')	e	#N/A
+fold_functions	vlookup	635	VLOOKUP({1},{2},1,FALSE)	('ʼn', 'ŉ')	e	#N/A
+fold_functions	xmatch	636	_xlfn.XMATCH({1},{2})	('ŉ', 'ʼn')	e	#N/A
+fold_functions	xmatch	637	_xlfn.XMATCH({1},{2})	('ʼn', 'ŉ')	e	#N/A
+fold_functions	match_wild	638	MATCH({1}&"*",{2},0)	('ŉ', 'ʼn')	e	#N/A
+fold_functions	match_wild	639	MATCH({1}&"*",{2},0)	('ʼn', 'ŉ')	e	#N/A
+fold_functions	countif	640	COUNTIF({2},{1})	('ŉ', 'ʼn')	n	0.0
+fold_functions	countif	641	COUNTIF({2},{1})	('ʼn', 'ŉ')	n	0.0
+fold_functions	countif_wild	642	COUNTIF({2},{1}&"*")	('ŉ', 'ʼn')	n	0.0
+fold_functions	countif_wild	643	COUNTIF({2},{1}&"*")	('ʼn', 'ŉ')	n	0.0
+fold_functions	switch	644	_xlfn.SWITCH({1},{2},1,0)	('ŉ', 'ʼn')	n	0.0
+fold_functions	switch	645	_xlfn.SWITCH({1},{2},1,0)	('ʼn', 'ŉ')	n	0.0
+fold_functions	search	646	SEARCH({1},{2})	('ŉ', 'ʼn')	e	#VALUE!
+fold_functions	search	647	SEARCH({1},{2})	('ʼn', 'ŉ')	e	#VALUE!
+fold_functions	textbefore	648	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ŉ', 'ʼn')	e	#N/A
+fold_functions	textbefore	649	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ʼn', 'ŉ')	e	#N/A
+fold_functions	unique	650	ROWS(_xlfn.UNIQUE(BF61:BF62))	()	n	2.0
+fold_functions	groupby	651	ROWS(_xlfn.GROUPBY(BF61:BF62,BG61:BG62,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	652	{1}={2}	('ﬁ', 'fi')	b	True
+fold_functions	match	653	MATCH({1},{2},0)	('ﬁ', 'fi')	e	#N/A
+fold_functions	match	654	MATCH({1},{2},0)	('fi', 'ﬁ')	e	#N/A
+fold_functions	vlookup	655	VLOOKUP({1},{2},1,FALSE)	('ﬁ', 'fi')	e	#N/A
+fold_functions	vlookup	656	VLOOKUP({1},{2},1,FALSE)	('fi', 'ﬁ')	e	#N/A
+fold_functions	xmatch	657	_xlfn.XMATCH({1},{2})	('ﬁ', 'fi')	n	1.0
+fold_functions	xmatch	658	_xlfn.XMATCH({1},{2})	('fi', 'ﬁ')	n	1.0
+fold_functions	match_wild	659	MATCH({1}&"*",{2},0)	('ﬁ', 'fi')	e	#N/A
+fold_functions	match_wild	660	MATCH({1}&"*",{2},0)	('fi', 'ﬁ')	e	#N/A
+fold_functions	countif	661	COUNTIF({2},{1})	('ﬁ', 'fi')	n	1.0
+fold_functions	countif	662	COUNTIF({2},{1})	('fi', 'ﬁ')	n	1.0
+fold_functions	countif_wild	663	COUNTIF({2},{1}&"*")	('ﬁ', 'fi')	n	0.0
+fold_functions	countif_wild	664	COUNTIF({2},{1}&"*")	('fi', 'ﬁ')	n	0.0
+fold_functions	switch	665	_xlfn.SWITCH({1},{2},1,0)	('ﬁ', 'fi')	n	1.0
+fold_functions	switch	666	_xlfn.SWITCH({1},{2},1,0)	('fi', 'ﬁ')	n	1.0
+fold_functions	search	667	SEARCH({1},{2})	('ﬁ', 'fi')	e	#VALUE!
+fold_functions	search	668	SEARCH({1},{2})	('fi', 'ﬁ')	e	#VALUE!
+fold_functions	textbefore	669	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ﬁ', 'fi')	e	#N/A
+fold_functions	textbefore	670	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('fi', 'ﬁ')	e	#N/A
+fold_functions	unique	671	ROWS(_xlfn.UNIQUE(BF63:BF64))	()	n	1.0
+fold_functions	groupby	672	ROWS(_xlfn.GROUPBY(BF63:BF64,BG63:BG64,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	673	{1}={2}	('ᾳ', 'ᾼ')	b	True
+fold_functions	match	674	MATCH({1},{2},0)	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	match	675	MATCH({1},{2},0)	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	vlookup	676	VLOOKUP({1},{2},1,FALSE)	('ᾳ', 'ᾼ')	str	'ᾼ'
+fold_functions	vlookup	677	VLOOKUP({1},{2},1,FALSE)	('ᾼ', 'ᾳ')	str	'ᾳ'
+fold_functions	xmatch	678	_xlfn.XMATCH({1},{2})	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	xmatch	679	_xlfn.XMATCH({1},{2})	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	match_wild	680	MATCH({1}&"*",{2},0)	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	match_wild	681	MATCH({1}&"*",{2},0)	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	countif	682	COUNTIF({2},{1})	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	countif	683	COUNTIF({2},{1})	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	countif_wild	684	COUNTIF({2},{1}&"*")	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	countif_wild	685	COUNTIF({2},{1}&"*")	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	switch	686	_xlfn.SWITCH({1},{2},1,0)	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	switch	687	_xlfn.SWITCH({1},{2},1,0)	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	search	688	SEARCH({1},{2})	('ᾳ', 'ᾼ')	n	1.0
+fold_functions	search	689	SEARCH({1},{2})	('ᾼ', 'ᾳ')	n	1.0
+fold_functions	textbefore	690	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ᾳ', 'ᾼ')	e	#N/A
+fold_functions	textbefore	691	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ᾼ', 'ᾳ')	e	#N/A
+fold_functions	unique	692	ROWS(_xlfn.UNIQUE(BF65:BF66))	()	n	1.0
+fold_functions	groupby	693	ROWS(_xlfn.GROUPBY(BF65:BF66,BG65:BG66,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	694	{1}={2}	('ϐ', 'β')	b	False
+fold_functions	match	695	MATCH({1},{2},0)	('ϐ', 'β')	e	#N/A
+fold_functions	match	696	MATCH({1},{2},0)	('β', 'ϐ')	e	#N/A
+fold_functions	vlookup	697	VLOOKUP({1},{2},1,FALSE)	('ϐ', 'β')	e	#N/A
+fold_functions	vlookup	698	VLOOKUP({1},{2},1,FALSE)	('β', 'ϐ')	e	#N/A
+fold_functions	xmatch	699	_xlfn.XMATCH({1},{2})	('ϐ', 'β')	e	#N/A
+fold_functions	xmatch	700	_xlfn.XMATCH({1},{2})	('β', 'ϐ')	e	#N/A
+fold_functions	match_wild	701	MATCH({1}&"*",{2},0)	('ϐ', 'β')	e	#N/A
+fold_functions	match_wild	702	MATCH({1}&"*",{2},0)	('β', 'ϐ')	e	#N/A
+fold_functions	countif	703	COUNTIF({2},{1})	('ϐ', 'β')	n	0.0
+fold_functions	countif	704	COUNTIF({2},{1})	('β', 'ϐ')	n	0.0
+fold_functions	countif_wild	705	COUNTIF({2},{1}&"*")	('ϐ', 'β')	n	0.0
+fold_functions	countif_wild	706	COUNTIF({2},{1}&"*")	('β', 'ϐ')	n	0.0
+fold_functions	switch	707	_xlfn.SWITCH({1},{2},1,0)	('ϐ', 'β')	n	0.0
+fold_functions	switch	708	_xlfn.SWITCH({1},{2},1,0)	('β', 'ϐ')	n	0.0
+fold_functions	search	709	SEARCH({1},{2})	('ϐ', 'β')	e	#VALUE!
+fold_functions	search	710	SEARCH({1},{2})	('β', 'ϐ')	e	#VALUE!
+fold_functions	textbefore	711	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ϐ', 'β')	e	#N/A
+fold_functions	textbefore	712	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('β', 'ϐ')	e	#N/A
+fold_functions	unique	713	ROWS(_xlfn.UNIQUE(BF67:BF68))	()	n	2.0
+fold_functions	groupby	714	ROWS(_xlfn.GROUPBY(BF67:BF68,BG67:BG68,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	715	{1}={2}	('ϴ', 'θ')	b	False
+fold_functions	match	716	MATCH({1},{2},0)	('ϴ', 'θ')	e	#N/A
+fold_functions	match	717	MATCH({1},{2},0)	('θ', 'ϴ')	e	#N/A
+fold_functions	vlookup	718	VLOOKUP({1},{2},1,FALSE)	('ϴ', 'θ')	e	#N/A
+fold_functions	vlookup	719	VLOOKUP({1},{2},1,FALSE)	('θ', 'ϴ')	e	#N/A
+fold_functions	xmatch	720	_xlfn.XMATCH({1},{2})	('ϴ', 'θ')	e	#N/A
+fold_functions	xmatch	721	_xlfn.XMATCH({1},{2})	('θ', 'ϴ')	e	#N/A
+fold_functions	match_wild	722	MATCH({1}&"*",{2},0)	('ϴ', 'θ')	e	#N/A
+fold_functions	match_wild	723	MATCH({1}&"*",{2},0)	('θ', 'ϴ')	e	#N/A
+fold_functions	countif	724	COUNTIF({2},{1})	('ϴ', 'θ')	n	0.0
+fold_functions	countif	725	COUNTIF({2},{1})	('θ', 'ϴ')	n	0.0
+fold_functions	countif_wild	726	COUNTIF({2},{1}&"*")	('ϴ', 'θ')	n	0.0
+fold_functions	countif_wild	727	COUNTIF({2},{1}&"*")	('θ', 'ϴ')	n	0.0
+fold_functions	switch	728	_xlfn.SWITCH({1},{2},1,0)	('ϴ', 'θ')	n	0.0
+fold_functions	switch	729	_xlfn.SWITCH({1},{2},1,0)	('θ', 'ϴ')	n	0.0
+fold_functions	search	730	SEARCH({1},{2})	('ϴ', 'θ')	e	#VALUE!
+fold_functions	search	731	SEARCH({1},{2})	('θ', 'ϴ')	e	#VALUE!
+fold_functions	textbefore	732	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ϴ', 'θ')	e	#N/A
+fold_functions	textbefore	733	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('θ', 'ϴ')	e	#N/A
+fold_functions	unique	734	ROWS(_xlfn.UNIQUE(BF69:BF70))	()	n	2.0
+fold_functions	groupby	735	ROWS(_xlfn.GROUPBY(BF69:BF70,BG69:BG70,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	736	{1}={2}	('Ⴀ', 'ა')	b	False
+fold_functions	match	737	MATCH({1},{2},0)	('Ⴀ', 'ა')	e	#N/A
+fold_functions	match	738	MATCH({1},{2},0)	('ა', 'Ⴀ')	e	#N/A
+fold_functions	vlookup	739	VLOOKUP({1},{2},1,FALSE)	('Ⴀ', 'ა')	e	#N/A
+fold_functions	vlookup	740	VLOOKUP({1},{2},1,FALSE)	('ა', 'Ⴀ')	e	#N/A
+fold_functions	xmatch	741	_xlfn.XMATCH({1},{2})	('Ⴀ', 'ა')	e	#N/A
+fold_functions	xmatch	742	_xlfn.XMATCH({1},{2})	('ა', 'Ⴀ')	e	#N/A
+fold_functions	match_wild	743	MATCH({1}&"*",{2},0)	('Ⴀ', 'ა')	e	#N/A
+fold_functions	match_wild	744	MATCH({1}&"*",{2},0)	('ა', 'Ⴀ')	e	#N/A
+fold_functions	countif	745	COUNTIF({2},{1})	('Ⴀ', 'ა')	n	0.0
+fold_functions	countif	746	COUNTIF({2},{1})	('ა', 'Ⴀ')	n	0.0
+fold_functions	countif_wild	747	COUNTIF({2},{1}&"*")	('Ⴀ', 'ა')	n	0.0
+fold_functions	countif_wild	748	COUNTIF({2},{1}&"*")	('ა', 'Ⴀ')	n	0.0
+fold_functions	switch	749	_xlfn.SWITCH({1},{2},1,0)	('Ⴀ', 'ა')	n	0.0
+fold_functions	switch	750	_xlfn.SWITCH({1},{2},1,0)	('ა', 'Ⴀ')	n	0.0
+fold_functions	search	751	SEARCH({1},{2})	('Ⴀ', 'ა')	e	#VALUE!
+fold_functions	search	752	SEARCH({1},{2})	('ა', 'Ⴀ')	e	#VALUE!
+fold_functions	textbefore	753	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ⴀ', 'ა')	str	'x'
+fold_functions	textbefore	754	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ა', 'Ⴀ')	str	'x'
+fold_functions	unique	755	ROWS(_xlfn.UNIQUE(BF71:BF72))	()	n	2.0
+fold_functions	groupby	756	ROWS(_xlfn.GROUPBY(BF71:BF72,BG71:BG72,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	757	{1}={2}	('Ⴀ', 'ⴀ')	b	True
+fold_functions	match	758	MATCH({1},{2},0)	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	match	759	MATCH({1},{2},0)	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	vlookup	760	VLOOKUP({1},{2},1,FALSE)	('Ⴀ', 'ⴀ')	str	'ⴀ'
+fold_functions	vlookup	761	VLOOKUP({1},{2},1,FALSE)	('ⴀ', 'Ⴀ')	str	'Ⴀ'
+fold_functions	xmatch	762	_xlfn.XMATCH({1},{2})	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	xmatch	763	_xlfn.XMATCH({1},{2})	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	match_wild	764	MATCH({1}&"*",{2},0)	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	match_wild	765	MATCH({1}&"*",{2},0)	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	countif	766	COUNTIF({2},{1})	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	countif	767	COUNTIF({2},{1})	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	countif_wild	768	COUNTIF({2},{1}&"*")	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	countif_wild	769	COUNTIF({2},{1}&"*")	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	switch	770	_xlfn.SWITCH({1},{2},1,0)	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	switch	771	_xlfn.SWITCH({1},{2},1,0)	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	search	772	SEARCH({1},{2})	('Ⴀ', 'ⴀ')	n	1.0
+fold_functions	search	773	SEARCH({1},{2})	('ⴀ', 'Ⴀ')	n	1.0
+fold_functions	textbefore	774	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ⴀ', 'ⴀ')	e	#N/A
+fold_functions	textbefore	775	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ⴀ', 'Ⴀ')	e	#N/A
+fold_functions	unique	776	ROWS(_xlfn.UNIQUE(BF73:BF74))	()	n	1.0
+fold_functions	groupby	777	ROWS(_xlfn.GROUPBY(BF73:BF74,BG73:BG74,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	778	{1}={2}	('Ა', 'ა')	b	False
+fold_functions	match	779	MATCH({1},{2},0)	('Ა', 'ა')	e	#N/A
+fold_functions	match	780	MATCH({1},{2},0)	('ა', 'Ა')	e	#N/A
+fold_functions	vlookup	781	VLOOKUP({1},{2},1,FALSE)	('Ა', 'ა')	e	#N/A
+fold_functions	vlookup	782	VLOOKUP({1},{2},1,FALSE)	('ა', 'Ა')	e	#N/A
+fold_functions	xmatch	783	_xlfn.XMATCH({1},{2})	('Ა', 'ა')	e	#N/A
+fold_functions	xmatch	784	_xlfn.XMATCH({1},{2})	('ა', 'Ა')	e	#N/A
+fold_functions	match_wild	785	MATCH({1}&"*",{2},0)	('Ა', 'ა')	e	#N/A
+fold_functions	match_wild	786	MATCH({1}&"*",{2},0)	('ა', 'Ა')	e	#N/A
+fold_functions	countif	787	COUNTIF({2},{1})	('Ა', 'ა')	n	0.0
+fold_functions	countif	788	COUNTIF({2},{1})	('ა', 'Ა')	n	0.0
+fold_functions	countif_wild	789	COUNTIF({2},{1}&"*")	('Ა', 'ა')	n	0.0
+fold_functions	countif_wild	790	COUNTIF({2},{1}&"*")	('ა', 'Ა')	n	0.0
+fold_functions	switch	791	_xlfn.SWITCH({1},{2},1,0)	('Ა', 'ა')	n	0.0
+fold_functions	switch	792	_xlfn.SWITCH({1},{2},1,0)	('ა', 'Ა')	n	0.0
+fold_functions	search	793	SEARCH({1},{2})	('Ა', 'ა')	e	#VALUE!
+fold_functions	search	794	SEARCH({1},{2})	('ა', 'Ა')	e	#VALUE!
+fold_functions	textbefore	795	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ა', 'ა')	e	#N/A
+fold_functions	textbefore	796	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ა', 'Ა')	e	#N/A
+fold_functions	unique	797	ROWS(_xlfn.UNIQUE(BF75:BF76))	()	n	2.0
+fold_functions	groupby	798	ROWS(_xlfn.GROUPBY(BF75:BF76,BG75:BG76,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	799	{1}={2}	('Ἀ', 'ἀ')	b	True
+fold_functions	match	800	MATCH({1},{2},0)	('Ἀ', 'ἀ')	n	1.0
+fold_functions	match	801	MATCH({1},{2},0)	('ἀ', 'Ἀ')	n	1.0
+fold_functions	vlookup	802	VLOOKUP({1},{2},1,FALSE)	('Ἀ', 'ἀ')	str	'ἀ'
+fold_functions	vlookup	803	VLOOKUP({1},{2},1,FALSE)	('ἀ', 'Ἀ')	str	'Ἀ'
+fold_functions	xmatch	804	_xlfn.XMATCH({1},{2})	('Ἀ', 'ἀ')	n	1.0
+fold_functions	xmatch	805	_xlfn.XMATCH({1},{2})	('ἀ', 'Ἀ')	n	1.0
+fold_functions	match_wild	806	MATCH({1}&"*",{2},0)	('Ἀ', 'ἀ')	n	1.0
+fold_functions	match_wild	807	MATCH({1}&"*",{2},0)	('ἀ', 'Ἀ')	n	1.0
+fold_functions	countif	808	COUNTIF({2},{1})	('Ἀ', 'ἀ')	n	1.0
+fold_functions	countif	809	COUNTIF({2},{1})	('ἀ', 'Ἀ')	n	1.0
+fold_functions	countif_wild	810	COUNTIF({2},{1}&"*")	('Ἀ', 'ἀ')	n	1.0
+fold_functions	countif_wild	811	COUNTIF({2},{1}&"*")	('ἀ', 'Ἀ')	n	1.0
+fold_functions	switch	812	_xlfn.SWITCH({1},{2},1,0)	('Ἀ', 'ἀ')	n	1.0
+fold_functions	switch	813	_xlfn.SWITCH({1},{2},1,0)	('ἀ', 'Ἀ')	n	1.0
+fold_functions	search	814	SEARCH({1},{2})	('Ἀ', 'ἀ')	n	1.0
+fold_functions	search	815	SEARCH({1},{2})	('ἀ', 'Ἀ')	n	1.0
+fold_functions	textbefore	816	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ἀ', 'ἀ')	e	#N/A
+fold_functions	textbefore	817	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ἀ', 'Ἀ')	e	#N/A
+fold_functions	unique	818	ROWS(_xlfn.UNIQUE(BF77:BF78))	()	n	1.0
+fold_functions	groupby	819	ROWS(_xlfn.GROUPBY(BF77:BF78,BG77:BG78,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	820	{1}={2}	('ł', 'Ł')	b	True
+fold_functions	match	821	MATCH({1},{2},0)	('ł', 'Ł')	n	1.0
+fold_functions	match	822	MATCH({1},{2},0)	('Ł', 'ł')	n	1.0
+fold_functions	vlookup	823	VLOOKUP({1},{2},1,FALSE)	('ł', 'Ł')	str	'Ł'
+fold_functions	vlookup	824	VLOOKUP({1},{2},1,FALSE)	('Ł', 'ł')	str	'ł'
+fold_functions	xmatch	825	_xlfn.XMATCH({1},{2})	('ł', 'Ł')	n	1.0
+fold_functions	xmatch	826	_xlfn.XMATCH({1},{2})	('Ł', 'ł')	n	1.0
+fold_functions	match_wild	827	MATCH({1}&"*",{2},0)	('ł', 'Ł')	n	1.0
+fold_functions	match_wild	828	MATCH({1}&"*",{2},0)	('Ł', 'ł')	n	1.0
+fold_functions	countif	829	COUNTIF({2},{1})	('ł', 'Ł')	n	1.0
+fold_functions	countif	830	COUNTIF({2},{1})	('Ł', 'ł')	n	1.0
+fold_functions	countif_wild	831	COUNTIF({2},{1}&"*")	('ł', 'Ł')	n	1.0
+fold_functions	countif_wild	832	COUNTIF({2},{1}&"*")	('Ł', 'ł')	n	1.0
+fold_functions	switch	833	_xlfn.SWITCH({1},{2},1,0)	('ł', 'Ł')	n	1.0
+fold_functions	switch	834	_xlfn.SWITCH({1},{2},1,0)	('Ł', 'ł')	n	1.0
+fold_functions	search	835	SEARCH({1},{2})	('ł', 'Ł')	n	1.0
+fold_functions	search	836	SEARCH({1},{2})	('Ł', 'ł')	n	1.0
+fold_functions	textbefore	837	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ł', 'Ł')	str	'x'
+fold_functions	textbefore	838	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ł', 'ł')	str	'x'
+fold_functions	unique	839	ROWS(_xlfn.UNIQUE(BF79:BF80))	()	n	1.0
+fold_functions	groupby	840	ROWS(_xlfn.GROUPBY(BF79:BF80,BG79:BG80,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	841	{1}={2}	('ж', 'Ж')	b	True
+fold_functions	match	842	MATCH({1},{2},0)	('ж', 'Ж')	n	1.0
+fold_functions	match	843	MATCH({1},{2},0)	('Ж', 'ж')	n	1.0
+fold_functions	vlookup	844	VLOOKUP({1},{2},1,FALSE)	('ж', 'Ж')	str	'Ж'
+fold_functions	vlookup	845	VLOOKUP({1},{2},1,FALSE)	('Ж', 'ж')	str	'ж'
+fold_functions	xmatch	846	_xlfn.XMATCH({1},{2})	('ж', 'Ж')	n	1.0
+fold_functions	xmatch	847	_xlfn.XMATCH({1},{2})	('Ж', 'ж')	n	1.0
+fold_functions	match_wild	848	MATCH({1}&"*",{2},0)	('ж', 'Ж')	n	1.0
+fold_functions	match_wild	849	MATCH({1}&"*",{2},0)	('Ж', 'ж')	n	1.0
+fold_functions	countif	850	COUNTIF({2},{1})	('ж', 'Ж')	n	1.0
+fold_functions	countif	851	COUNTIF({2},{1})	('Ж', 'ж')	n	1.0
+fold_functions	countif_wild	852	COUNTIF({2},{1}&"*")	('ж', 'Ж')	n	1.0
+fold_functions	countif_wild	853	COUNTIF({2},{1}&"*")	('Ж', 'ж')	n	1.0
+fold_functions	switch	854	_xlfn.SWITCH({1},{2},1,0)	('ж', 'Ж')	n	1.0
+fold_functions	switch	855	_xlfn.SWITCH({1},{2},1,0)	('Ж', 'ж')	n	1.0
+fold_functions	search	856	SEARCH({1},{2})	('ж', 'Ж')	n	1.0
+fold_functions	search	857	SEARCH({1},{2})	('Ж', 'ж')	n	1.0
+fold_functions	textbefore	858	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ж', 'Ж')	str	'x'
+fold_functions	textbefore	859	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ж', 'ж')	str	'x'
+fold_functions	unique	860	ROWS(_xlfn.UNIQUE(BF81:BF82))	()	n	1.0
+fold_functions	groupby	861	ROWS(_xlfn.GROUPBY(BF81:BF82,BG81:BG82,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	862	{1}={2}	('ª', 'a')	b	False
+fold_functions	match	863	MATCH({1},{2},0)	('ª', 'a')	e	#N/A
+fold_functions	match	864	MATCH({1},{2},0)	('a', 'ª')	e	#N/A
+fold_functions	vlookup	865	VLOOKUP({1},{2},1,FALSE)	('ª', 'a')	e	#N/A
+fold_functions	vlookup	866	VLOOKUP({1},{2},1,FALSE)	('a', 'ª')	e	#N/A
+fold_functions	xmatch	867	_xlfn.XMATCH({1},{2})	('ª', 'a')	e	#N/A
+fold_functions	xmatch	868	_xlfn.XMATCH({1},{2})	('a', 'ª')	e	#N/A
+fold_functions	match_wild	869	MATCH({1}&"*",{2},0)	('ª', 'a')	e	#N/A
+fold_functions	match_wild	870	MATCH({1}&"*",{2},0)	('a', 'ª')	e	#N/A
+fold_functions	countif	871	COUNTIF({2},{1})	('ª', 'a')	n	0.0
+fold_functions	countif	872	COUNTIF({2},{1})	('a', 'ª')	n	0.0
+fold_functions	countif_wild	873	COUNTIF({2},{1}&"*")	('ª', 'a')	n	0.0
+fold_functions	countif_wild	874	COUNTIF({2},{1}&"*")	('a', 'ª')	n	0.0
+fold_functions	switch	875	_xlfn.SWITCH({1},{2},1,0)	('ª', 'a')	n	0.0
+fold_functions	switch	876	_xlfn.SWITCH({1},{2},1,0)	('a', 'ª')	n	0.0
+fold_functions	search	877	SEARCH({1},{2})	('ª', 'a')	e	#VALUE!
+fold_functions	search	878	SEARCH({1},{2})	('a', 'ª')	e	#VALUE!
+fold_functions	textbefore	879	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ª', 'a')	e	#N/A
+fold_functions	textbefore	880	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('a', 'ª')	e	#N/A
+fold_functions	unique	881	ROWS(_xlfn.UNIQUE(BF83:BF84))	()	n	2.0
+fold_functions	groupby	882	ROWS(_xlfn.GROUPBY(BF83:BF84,BG83:BG84,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	883	{1}={2}	('º', 'o')	b	False
+fold_functions	match	884	MATCH({1},{2},0)	('º', 'o')	e	#N/A
+fold_functions	match	885	MATCH({1},{2},0)	('o', 'º')	e	#N/A
+fold_functions	vlookup	886	VLOOKUP({1},{2},1,FALSE)	('º', 'o')	e	#N/A
+fold_functions	vlookup	887	VLOOKUP({1},{2},1,FALSE)	('o', 'º')	e	#N/A
+fold_functions	xmatch	888	_xlfn.XMATCH({1},{2})	('º', 'o')	e	#N/A
+fold_functions	xmatch	889	_xlfn.XMATCH({1},{2})	('o', 'º')	e	#N/A
+fold_functions	match_wild	890	MATCH({1}&"*",{2},0)	('º', 'o')	e	#N/A
+fold_functions	match_wild	891	MATCH({1}&"*",{2},0)	('o', 'º')	e	#N/A
+fold_functions	countif	892	COUNTIF({2},{1})	('º', 'o')	n	0.0
+fold_functions	countif	893	COUNTIF({2},{1})	('o', 'º')	n	0.0
+fold_functions	countif_wild	894	COUNTIF({2},{1}&"*")	('º', 'o')	n	0.0
+fold_functions	countif_wild	895	COUNTIF({2},{1}&"*")	('o', 'º')	n	0.0
+fold_functions	switch	896	_xlfn.SWITCH({1},{2},1,0)	('º', 'o')	n	0.0
+fold_functions	switch	897	_xlfn.SWITCH({1},{2},1,0)	('o', 'º')	n	0.0
+fold_functions	search	898	SEARCH({1},{2})	('º', 'o')	e	#VALUE!
+fold_functions	search	899	SEARCH({1},{2})	('o', 'º')	e	#VALUE!
+fold_functions	textbefore	900	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('º', 'o')	e	#N/A
+fold_functions	textbefore	901	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('o', 'º')	e	#N/A
+fold_functions	unique	902	ROWS(_xlfn.UNIQUE(BF85:BF86))	()	n	2.0
+fold_functions	groupby	903	ROWS(_xlfn.GROUPBY(BF85:BF86,BG85:BG86,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	904	{1}={2}	('ø', 'o')	b	False
+fold_functions	match	905	MATCH({1},{2},0)	('ø', 'o')	e	#N/A
+fold_functions	match	906	MATCH({1},{2},0)	('o', 'ø')	e	#N/A
+fold_functions	vlookup	907	VLOOKUP({1},{2},1,FALSE)	('ø', 'o')	e	#N/A
+fold_functions	vlookup	908	VLOOKUP({1},{2},1,FALSE)	('o', 'ø')	e	#N/A
+fold_functions	xmatch	909	_xlfn.XMATCH({1},{2})	('ø', 'o')	e	#N/A
+fold_functions	xmatch	910	_xlfn.XMATCH({1},{2})	('o', 'ø')	e	#N/A
+fold_functions	match_wild	911	MATCH({1}&"*",{2},0)	('ø', 'o')	e	#N/A
+fold_functions	match_wild	912	MATCH({1}&"*",{2},0)	('o', 'ø')	e	#N/A
+fold_functions	countif	913	COUNTIF({2},{1})	('ø', 'o')	n	0.0
+fold_functions	countif	914	COUNTIF({2},{1})	('o', 'ø')	n	0.0
+fold_functions	countif_wild	915	COUNTIF({2},{1}&"*")	('ø', 'o')	n	0.0
+fold_functions	countif_wild	916	COUNTIF({2},{1}&"*")	('o', 'ø')	n	0.0
+fold_functions	switch	917	_xlfn.SWITCH({1},{2},1,0)	('ø', 'o')	n	0.0
+fold_functions	switch	918	_xlfn.SWITCH({1},{2},1,0)	('o', 'ø')	n	0.0
+fold_functions	search	919	SEARCH({1},{2})	('ø', 'o')	e	#VALUE!
+fold_functions	search	920	SEARCH({1},{2})	('o', 'ø')	e	#VALUE!
+fold_functions	textbefore	921	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ø', 'o')	e	#N/A
+fold_functions	textbefore	922	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('o', 'ø')	e	#N/A
+fold_functions	unique	923	ROWS(_xlfn.UNIQUE(BF87:BF88))	()	n	2.0
+fold_functions	groupby	924	ROWS(_xlfn.GROUPBY(BF87:BF88,BG87:BG88,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	925	{1}={2}	('co-op', 'coop')	b	False
+fold_functions	match	926	MATCH({1},{2},0)	('co-op', 'coop')	e	#N/A
+fold_functions	match	927	MATCH({1},{2},0)	('coop', 'co-op')	e	#N/A
+fold_functions	vlookup	928	VLOOKUP({1},{2},1,FALSE)	('co-op', 'coop')	e	#N/A
+fold_functions	vlookup	929	VLOOKUP({1},{2},1,FALSE)	('coop', 'co-op')	e	#N/A
+fold_functions	xmatch	930	_xlfn.XMATCH({1},{2})	('co-op', 'coop')	e	#N/A
+fold_functions	xmatch	931	_xlfn.XMATCH({1},{2})	('coop', 'co-op')	e	#N/A
+fold_functions	match_wild	932	MATCH({1}&"*",{2},0)	('co-op', 'coop')	e	#N/A
+fold_functions	match_wild	933	MATCH({1}&"*",{2},0)	('coop', 'co-op')	e	#N/A
+fold_functions	countif	934	COUNTIF({2},{1})	('co-op', 'coop')	n	0.0
+fold_functions	countif	935	COUNTIF({2},{1})	('coop', 'co-op')	n	0.0
+fold_functions	countif_wild	936	COUNTIF({2},{1}&"*")	('co-op', 'coop')	n	0.0
+fold_functions	countif_wild	937	COUNTIF({2},{1}&"*")	('coop', 'co-op')	n	0.0
+fold_functions	switch	938	_xlfn.SWITCH({1},{2},1,0)	('co-op', 'coop')	n	0.0
+fold_functions	switch	939	_xlfn.SWITCH({1},{2},1,0)	('coop', 'co-op')	n	0.0
+fold_functions	search	940	SEARCH({1},{2})	('co-op', 'coop')	e	#VALUE!
+fold_functions	search	941	SEARCH({1},{2})	('coop', 'co-op')	e	#VALUE!
+fold_functions	textbefore	942	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('co-op', 'coop')	e	#N/A
+fold_functions	textbefore	943	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('coop', 'co-op')	e	#N/A
+fold_functions	unique	944	ROWS(_xlfn.UNIQUE(BF89:BF90))	()	n	2.0
+fold_functions	groupby	945	ROWS(_xlfn.GROUPBY(BF89:BF90,BG89:BG90,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	946	{1}={2}	("co'op", 'coop')	b	False
+fold_functions	match	947	MATCH({1},{2},0)	("co'op", 'coop')	e	#N/A
+fold_functions	match	948	MATCH({1},{2},0)	('coop', "co'op")	e	#N/A
+fold_functions	vlookup	949	VLOOKUP({1},{2},1,FALSE)	("co'op", 'coop')	e	#N/A
+fold_functions	vlookup	950	VLOOKUP({1},{2},1,FALSE)	('coop', "co'op")	e	#N/A
+fold_functions	xmatch	951	_xlfn.XMATCH({1},{2})	("co'op", 'coop')	e	#N/A
+fold_functions	xmatch	952	_xlfn.XMATCH({1},{2})	('coop', "co'op")	e	#N/A
+fold_functions	match_wild	953	MATCH({1}&"*",{2},0)	("co'op", 'coop')	e	#N/A
+fold_functions	match_wild	954	MATCH({1}&"*",{2},0)	('coop', "co'op")	e	#N/A
+fold_functions	countif	955	COUNTIF({2},{1})	("co'op", 'coop')	n	0.0
+fold_functions	countif	956	COUNTIF({2},{1})	('coop', "co'op")	n	0.0
+fold_functions	countif_wild	957	COUNTIF({2},{1}&"*")	("co'op", 'coop')	n	0.0
+fold_functions	countif_wild	958	COUNTIF({2},{1}&"*")	('coop', "co'op")	n	0.0
+fold_functions	switch	959	_xlfn.SWITCH({1},{2},1,0)	("co'op", 'coop')	n	0.0
+fold_functions	switch	960	_xlfn.SWITCH({1},{2},1,0)	('coop', "co'op")	n	0.0
+fold_functions	search	961	SEARCH({1},{2})	("co'op", 'coop')	e	#VALUE!
+fold_functions	search	962	SEARCH({1},{2})	('coop', "co'op")	e	#VALUE!
+fold_functions	textbefore	963	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	("co'op", 'coop')	e	#N/A
+fold_functions	textbefore	964	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('coop', "co'op")	e	#N/A
+fold_functions	unique	965	ROWS(_xlfn.UNIQUE(BF91:BF92))	()	n	2.0
+fold_functions	groupby	966	ROWS(_xlfn.GROUPBY(BF91:BF92,BG91:BG92,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	967	{1}={2}	('ẛ', 'ṡ')	b	False
+fold_functions	match	968	MATCH({1},{2},0)	('ẛ', 'ṡ')	e	#N/A
+fold_functions	match	969	MATCH({1},{2},0)	('ṡ', 'ẛ')	e	#N/A
+fold_functions	vlookup	970	VLOOKUP({1},{2},1,FALSE)	('ẛ', 'ṡ')	e	#N/A
+fold_functions	vlookup	971	VLOOKUP({1},{2},1,FALSE)	('ṡ', 'ẛ')	e	#N/A
+fold_functions	xmatch	972	_xlfn.XMATCH({1},{2})	('ẛ', 'ṡ')	e	#N/A
+fold_functions	xmatch	973	_xlfn.XMATCH({1},{2})	('ṡ', 'ẛ')	e	#N/A
+fold_functions	match_wild	974	MATCH({1}&"*",{2},0)	('ẛ', 'ṡ')	e	#N/A
+fold_functions	match_wild	975	MATCH({1}&"*",{2},0)	('ṡ', 'ẛ')	e	#N/A
+fold_functions	countif	976	COUNTIF({2},{1})	('ẛ', 'ṡ')	n	0.0
+fold_functions	countif	977	COUNTIF({2},{1})	('ṡ', 'ẛ')	n	0.0
+fold_functions	countif_wild	978	COUNTIF({2},{1}&"*")	('ẛ', 'ṡ')	n	0.0
+fold_functions	countif_wild	979	COUNTIF({2},{1}&"*")	('ṡ', 'ẛ')	n	0.0
+fold_functions	switch	980	_xlfn.SWITCH({1},{2},1,0)	('ẛ', 'ṡ')	n	0.0
+fold_functions	switch	981	_xlfn.SWITCH({1},{2},1,0)	('ṡ', 'ẛ')	n	0.0
+fold_functions	search	982	SEARCH({1},{2})	('ẛ', 'ṡ')	e	#VALUE!
+fold_functions	search	983	SEARCH({1},{2})	('ṡ', 'ẛ')	e	#VALUE!
+fold_functions	textbefore	984	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ẛ', 'ṡ')	e	#N/A
+fold_functions	textbefore	985	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ṡ', 'ẛ')	e	#N/A
+fold_functions	unique	986	ROWS(_xlfn.UNIQUE(BF93:BF94))	()	n	2.0
+fold_functions	groupby	987	ROWS(_xlfn.GROUPBY(BF93:BF94,BG93:BG94,_xleta.SUM,0,0))	()	n	2.0
+fold_functions	eq	988	{1}={2}	('Ⅰ', 'ⅰ')	b	True
+fold_functions	match	989	MATCH({1},{2},0)	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	match	990	MATCH({1},{2},0)	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	vlookup	991	VLOOKUP({1},{2},1,FALSE)	('Ⅰ', 'ⅰ')	str	'ⅰ'
+fold_functions	vlookup	992	VLOOKUP({1},{2},1,FALSE)	('ⅰ', 'Ⅰ')	str	'Ⅰ'
+fold_functions	xmatch	993	_xlfn.XMATCH({1},{2})	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	xmatch	994	_xlfn.XMATCH({1},{2})	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	match_wild	995	MATCH({1}&"*",{2},0)	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	match_wild	996	MATCH({1}&"*",{2},0)	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	countif	997	COUNTIF({2},{1})	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	countif	998	COUNTIF({2},{1})	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	countif_wild	999	COUNTIF({2},{1}&"*")	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	countif_wild	1000	COUNTIF({2},{1}&"*")	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	switch	1001	_xlfn.SWITCH({1},{2},1,0)	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	switch	1002	_xlfn.SWITCH({1},{2},1,0)	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	search	1003	SEARCH({1},{2})	('Ⅰ', 'ⅰ')	n	1.0
+fold_functions	search	1004	SEARCH({1},{2})	('ⅰ', 'Ⅰ')	n	1.0
+fold_functions	textbefore	1005	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ⅰ', 'ⅰ')	e	#N/A
+fold_functions	textbefore	1006	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ⅰ', 'Ⅰ')	e	#N/A
+fold_functions	unique	1007	ROWS(_xlfn.UNIQUE(BF95:BF96))	()	n	1.0
+fold_functions	groupby	1008	ROWS(_xlfn.GROUPBY(BF95:BF96,BG95:BG96,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1009	{1}={2}	('Ⓐ', 'ⓐ')	b	True
+fold_functions	match	1010	MATCH({1},{2},0)	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	match	1011	MATCH({1},{2},0)	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	vlookup	1012	VLOOKUP({1},{2},1,FALSE)	('Ⓐ', 'ⓐ')	str	'ⓐ'
+fold_functions	vlookup	1013	VLOOKUP({1},{2},1,FALSE)	('ⓐ', 'Ⓐ')	str	'Ⓐ'
+fold_functions	xmatch	1014	_xlfn.XMATCH({1},{2})	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	xmatch	1015	_xlfn.XMATCH({1},{2})	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	match_wild	1016	MATCH({1}&"*",{2},0)	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	match_wild	1017	MATCH({1}&"*",{2},0)	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	countif	1018	COUNTIF({2},{1})	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	countif	1019	COUNTIF({2},{1})	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	countif_wild	1020	COUNTIF({2},{1}&"*")	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	countif_wild	1021	COUNTIF({2},{1}&"*")	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	switch	1022	_xlfn.SWITCH({1},{2},1,0)	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	switch	1023	_xlfn.SWITCH({1},{2},1,0)	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	search	1024	SEARCH({1},{2})	('Ⓐ', 'ⓐ')	n	1.0
+fold_functions	search	1025	SEARCH({1},{2})	('ⓐ', 'Ⓐ')	n	1.0
+fold_functions	textbefore	1026	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ⓐ', 'ⓐ')	str	'x'
+fold_functions	textbefore	1027	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ⓐ', 'Ⓐ')	str	'x'
+fold_functions	unique	1028	ROWS(_xlfn.UNIQUE(BF97:BF98))	()	n	1.0
+fold_functions	groupby	1029	ROWS(_xlfn.GROUPBY(BF97:BF98,BG97:BG98,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1030	{1}={2}	('Ａ', 'ａ')	b	True
+fold_functions	match	1031	MATCH({1},{2},0)	('Ａ', 'ａ')	n	1.0
+fold_functions	match	1032	MATCH({1},{2},0)	('ａ', 'Ａ')	n	1.0
+fold_functions	vlookup	1033	VLOOKUP({1},{2},1,FALSE)	('Ａ', 'ａ')	str	'ａ'
+fold_functions	vlookup	1034	VLOOKUP({1},{2},1,FALSE)	('ａ', 'Ａ')	str	'Ａ'
+fold_functions	xmatch	1035	_xlfn.XMATCH({1},{2})	('Ａ', 'ａ')	n	1.0
+fold_functions	xmatch	1036	_xlfn.XMATCH({1},{2})	('ａ', 'Ａ')	n	1.0
+fold_functions	match_wild	1037	MATCH({1}&"*",{2},0)	('Ａ', 'ａ')	n	1.0
+fold_functions	match_wild	1038	MATCH({1}&"*",{2},0)	('ａ', 'Ａ')	n	1.0
+fold_functions	countif	1039	COUNTIF({2},{1})	('Ａ', 'ａ')	n	1.0
+fold_functions	countif	1040	COUNTIF({2},{1})	('ａ', 'Ａ')	n	1.0
+fold_functions	countif_wild	1041	COUNTIF({2},{1}&"*")	('Ａ', 'ａ')	n	1.0
+fold_functions	countif_wild	1042	COUNTIF({2},{1}&"*")	('ａ', 'Ａ')	n	1.0
+fold_functions	switch	1043	_xlfn.SWITCH({1},{2},1,0)	('Ａ', 'ａ')	n	1.0
+fold_functions	switch	1044	_xlfn.SWITCH({1},{2},1,0)	('ａ', 'Ａ')	n	1.0
+fold_functions	search	1045	SEARCH({1},{2})	('Ａ', 'ａ')	n	1.0
+fold_functions	search	1046	SEARCH({1},{2})	('ａ', 'Ａ')	n	1.0
+fold_functions	textbefore	1047	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ａ', 'ａ')	str	'x'
+fold_functions	textbefore	1048	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ａ', 'Ａ')	str	'x'
+fold_functions	unique	1049	ROWS(_xlfn.UNIQUE(BF99:BF100))	()	n	1.0
+fold_functions	groupby	1050	ROWS(_xlfn.GROUPBY(BF99:BF100,BG99:BG100,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1051	{1}={2}	('և', 'եւ')	b	True
+fold_functions	match	1052	MATCH({1},{2},0)	('և', 'եւ')	e	#N/A
+fold_functions	match	1053	MATCH({1},{2},0)	('եւ', 'և')	e	#N/A
+fold_functions	vlookup	1054	VLOOKUP({1},{2},1,FALSE)	('և', 'եւ')	e	#N/A
+fold_functions	vlookup	1055	VLOOKUP({1},{2},1,FALSE)	('եւ', 'և')	e	#N/A
+fold_functions	xmatch	1056	_xlfn.XMATCH({1},{2})	('և', 'եւ')	n	1.0
+fold_functions	xmatch	1057	_xlfn.XMATCH({1},{2})	('եւ', 'և')	n	1.0
+fold_functions	match_wild	1058	MATCH({1}&"*",{2},0)	('և', 'եւ')	e	#N/A
+fold_functions	match_wild	1059	MATCH({1}&"*",{2},0)	('եւ', 'և')	e	#N/A
+fold_functions	countif	1060	COUNTIF({2},{1})	('և', 'եւ')	n	1.0
+fold_functions	countif	1061	COUNTIF({2},{1})	('եւ', 'և')	n	1.0
+fold_functions	countif_wild	1062	COUNTIF({2},{1}&"*")	('և', 'եւ')	n	0.0
+fold_functions	countif_wild	1063	COUNTIF({2},{1}&"*")	('եւ', 'և')	n	0.0
+fold_functions	switch	1064	_xlfn.SWITCH({1},{2},1,0)	('և', 'եւ')	n	1.0
+fold_functions	switch	1065	_xlfn.SWITCH({1},{2},1,0)	('եւ', 'և')	n	1.0
+fold_functions	search	1066	SEARCH({1},{2})	('և', 'եւ')	e	#VALUE!
+fold_functions	search	1067	SEARCH({1},{2})	('եւ', 'և')	e	#VALUE!
+fold_functions	textbefore	1068	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('և', 'եւ')	e	#N/A
+fold_functions	textbefore	1069	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('եւ', 'և')	e	#N/A
+fold_functions	unique	1070	ROWS(_xlfn.UNIQUE(BF101:BF102))	()	n	1.0
+fold_functions	groupby	1071	ROWS(_xlfn.GROUPBY(BF101:BF102,BG101:BG102,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1072	{1}={2}	('ȱ', 'ṍ')	b	True
+fold_functions	match	1073	MATCH({1},{2},0)	('ȱ', 'ṍ')	n	1.0
+fold_functions	match	1074	MATCH({1},{2},0)	('ṍ', 'ȱ')	n	1.0
+fold_functions	vlookup	1075	VLOOKUP({1},{2},1,FALSE)	('ȱ', 'ṍ')	str	'ṍ'
+fold_functions	vlookup	1076	VLOOKUP({1},{2},1,FALSE)	('ṍ', 'ȱ')	str	'ȱ'
+fold_functions	xmatch	1077	_xlfn.XMATCH({1},{2})	('ȱ', 'ṍ')	n	1.0
+fold_functions	xmatch	1078	_xlfn.XMATCH({1},{2})	('ṍ', 'ȱ')	n	1.0
+fold_functions	match_wild	1079	MATCH({1}&"*",{2},0)	('ȱ', 'ṍ')	n	1.0
+fold_functions	match_wild	1080	MATCH({1}&"*",{2},0)	('ṍ', 'ȱ')	n	1.0
+fold_functions	countif	1081	COUNTIF({2},{1})	('ȱ', 'ṍ')	n	1.0
+fold_functions	countif	1082	COUNTIF({2},{1})	('ṍ', 'ȱ')	n	1.0
+fold_functions	countif_wild	1083	COUNTIF({2},{1}&"*")	('ȱ', 'ṍ')	n	1.0
+fold_functions	countif_wild	1084	COUNTIF({2},{1}&"*")	('ṍ', 'ȱ')	n	1.0
+fold_functions	switch	1085	_xlfn.SWITCH({1},{2},1,0)	('ȱ', 'ṍ')	n	1.0
+fold_functions	switch	1086	_xlfn.SWITCH({1},{2},1,0)	('ṍ', 'ȱ')	n	1.0
+fold_functions	search	1087	SEARCH({1},{2})	('ȱ', 'ṍ')	n	1.0
+fold_functions	search	1088	SEARCH({1},{2})	('ṍ', 'ȱ')	n	1.0
+fold_functions	textbefore	1089	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ȱ', 'ṍ')	e	#N/A
+fold_functions	textbefore	1090	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ṍ', 'ȱ')	e	#N/A
+fold_functions	unique	1091	ROWS(_xlfn.UNIQUE(BF103:BF104))	()	n	1.0
+fold_functions	groupby	1092	ROWS(_xlfn.GROUPBY(BF103:BF104,BG103:BG104,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1093	{1}={2}	('ş', 'ṥ')	b	True
+fold_functions	match	1094	MATCH({1},{2},0)	('ş', 'ṥ')	n	1.0
+fold_functions	match	1095	MATCH({1},{2},0)	('ṥ', 'ş')	n	1.0
+fold_functions	vlookup	1096	VLOOKUP({1},{2},1,FALSE)	('ş', 'ṥ')	str	'ṥ'
+fold_functions	vlookup	1097	VLOOKUP({1},{2},1,FALSE)	('ṥ', 'ş')	str	'ş'
+fold_functions	xmatch	1098	_xlfn.XMATCH({1},{2})	('ş', 'ṥ')	n	1.0
+fold_functions	xmatch	1099	_xlfn.XMATCH({1},{2})	('ṥ', 'ş')	n	1.0
+fold_functions	match_wild	1100	MATCH({1}&"*",{2},0)	('ş', 'ṥ')	n	1.0
+fold_functions	match_wild	1101	MATCH({1}&"*",{2},0)	('ṥ', 'ş')	n	1.0
+fold_functions	countif	1102	COUNTIF({2},{1})	('ş', 'ṥ')	n	1.0
+fold_functions	countif	1103	COUNTIF({2},{1})	('ṥ', 'ş')	n	1.0
+fold_functions	countif_wild	1104	COUNTIF({2},{1}&"*")	('ş', 'ṥ')	n	1.0
+fold_functions	countif_wild	1105	COUNTIF({2},{1}&"*")	('ṥ', 'ş')	n	1.0
+fold_functions	switch	1106	_xlfn.SWITCH({1},{2},1,0)	('ş', 'ṥ')	n	1.0
+fold_functions	switch	1107	_xlfn.SWITCH({1},{2},1,0)	('ṥ', 'ş')	n	1.0
+fold_functions	search	1108	SEARCH({1},{2})	('ş', 'ṥ')	n	1.0
+fold_functions	search	1109	SEARCH({1},{2})	('ṥ', 'ş')	n	1.0
+fold_functions	textbefore	1110	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ş', 'ṥ')	e	#N/A
+fold_functions	textbefore	1111	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ṥ', 'ş')	e	#N/A
+fold_functions	unique	1112	ROWS(_xlfn.UNIQUE(BF105:BF106))	()	n	1.0
+fold_functions	groupby	1113	ROWS(_xlfn.GROUPBY(BF105:BF106,BG105:BG106,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1114	{1}={2}	('straße', 'STRASSE')	b	True
+fold_functions	match	1115	MATCH({1},{2},0)	('straße', 'STRASSE')	e	#N/A
+fold_functions	match	1116	MATCH({1},{2},0)	('STRASSE', 'straße')	e	#N/A
+fold_functions	vlookup	1117	VLOOKUP({1},{2},1,FALSE)	('straße', 'STRASSE')	e	#N/A
+fold_functions	vlookup	1118	VLOOKUP({1},{2},1,FALSE)	('STRASSE', 'straße')	e	#N/A
+fold_functions	xmatch	1119	_xlfn.XMATCH({1},{2})	('straße', 'STRASSE')	n	1.0
+fold_functions	xmatch	1120	_xlfn.XMATCH({1},{2})	('STRASSE', 'straße')	n	1.0
+fold_functions	match_wild	1121	MATCH({1}&"*",{2},0)	('straße', 'STRASSE')	e	#N/A
+fold_functions	match_wild	1122	MATCH({1}&"*",{2},0)	('STRASSE', 'straße')	e	#N/A
+fold_functions	countif	1123	COUNTIF({2},{1})	('straße', 'STRASSE')	n	1.0
+fold_functions	countif	1124	COUNTIF({2},{1})	('STRASSE', 'straße')	n	1.0
+fold_functions	countif_wild	1125	COUNTIF({2},{1}&"*")	('straße', 'STRASSE')	n	0.0
+fold_functions	countif_wild	1126	COUNTIF({2},{1}&"*")	('STRASSE', 'straße')	n	0.0
+fold_functions	switch	1127	_xlfn.SWITCH({1},{2},1,0)	('straße', 'STRASSE')	n	1.0
+fold_functions	switch	1128	_xlfn.SWITCH({1},{2},1,0)	('STRASSE', 'straße')	n	1.0
+fold_functions	search	1129	SEARCH({1},{2})	('straße', 'STRASSE')	e	#VALUE!
+fold_functions	search	1130	SEARCH({1},{2})	('STRASSE', 'straße')	e	#VALUE!
+fold_functions	textbefore	1131	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('straße', 'STRASSE')	e	#N/A
+fold_functions	textbefore	1132	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('STRASSE', 'straße')	e	#N/A
+fold_functions	unique	1133	ROWS(_xlfn.UNIQUE(BF107:BF108))	()	n	1.0
+fold_functions	groupby	1134	ROWS(_xlfn.GROUPBY(BF107:BF108,BG107:BG108,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	eq	1135	{1}={2}	('Ångström', 'ångström')	b	True
+fold_functions	match	1136	MATCH({1},{2},0)	('Ångström', 'ångström')	e	#N/A
+fold_functions	match	1137	MATCH({1},{2},0)	('ångström', 'Ångström')	e	#N/A
+fold_functions	vlookup	1138	VLOOKUP({1},{2},1,FALSE)	('Ångström', 'ångström')	e	#N/A
+fold_functions	vlookup	1139	VLOOKUP({1},{2},1,FALSE)	('ångström', 'Ångström')	e	#N/A
+fold_functions	xmatch	1140	_xlfn.XMATCH({1},{2})	('Ångström', 'ångström')	n	1.0
+fold_functions	xmatch	1141	_xlfn.XMATCH({1},{2})	('ångström', 'Ångström')	n	1.0
+fold_functions	match_wild	1142	MATCH({1}&"*",{2},0)	('Ångström', 'ångström')	e	#N/A
+fold_functions	match_wild	1143	MATCH({1}&"*",{2},0)	('ångström', 'Ångström')	e	#N/A
+fold_functions	countif	1144	COUNTIF({2},{1})	('Ångström', 'ångström')	n	1.0
+fold_functions	countif	1145	COUNTIF({2},{1})	('ångström', 'Ångström')	n	1.0
+fold_functions	countif_wild	1146	COUNTIF({2},{1}&"*")	('Ångström', 'ångström')	n	0.0
+fold_functions	countif_wild	1147	COUNTIF({2},{1}&"*")	('ångström', 'Ångström')	n	0.0
+fold_functions	switch	1148	_xlfn.SWITCH({1},{2},1,0)	('Ångström', 'ångström')	n	1.0
+fold_functions	switch	1149	_xlfn.SWITCH({1},{2},1,0)	('ångström', 'Ångström')	n	1.0
+fold_functions	search	1150	SEARCH({1},{2})	('Ångström', 'ångström')	e	#VALUE!
+fold_functions	search	1151	SEARCH({1},{2})	('ångström', 'Ångström')	e	#VALUE!
+fold_functions	textbefore	1152	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('Ångström', 'ångström')	e	#N/A
+fold_functions	textbefore	1153	_xlfn.TEXTBEFORE("x"&{2},{1},1,1)	('ångström', 'Ångström')	e	#N/A
+fold_functions	unique	1154	ROWS(_xlfn.UNIQUE(BF109:BF110))	()	n	1.0
+fold_functions	groupby	1155	ROWS(_xlfn.GROUPBY(BF109:BF110,BG109:BG110,_xleta.SUM,0,0))	()	n	1.0
+fold_functions	iota	1156	{1}={2}	('ᾀ', 'ᾈ')	b	True
+fold_functions	iota	1157	{1}={2}	('ᾁ', 'ᾉ')	b	True
+fold_functions	iota	1158	{1}={2}	('ᾂ', 'ᾊ')	b	True
+fold_functions	iota	1159	{1}={2}	('ᾃ', 'ᾋ')	b	True
+fold_functions	iota	1160	{1}={2}	('ᾄ', 'ᾌ')	b	True
+fold_functions	iota	1161	{1}={2}	('ᾅ', 'ᾍ')	b	True
+fold_functions	iota	1162	{1}={2}	('ᾆ', 'ᾎ')	b	True
+fold_functions	iota	1163	{1}={2}	('ᾇ', 'ᾏ')	b	True
+fold_functions	iota	1164	{1}={2}	('ᾐ', 'ᾘ')	b	True
+fold_functions	iota	1165	{1}={2}	('ᾑ', 'ᾙ')	b	True
+fold_functions	iota	1166	{1}={2}	('ᾒ', 'ᾚ')	b	True
+fold_functions	iota	1167	{1}={2}	('ᾓ', 'ᾛ')	b	True
+fold_functions	iota	1168	{1}={2}	('ᾔ', 'ᾜ')	b	True
+fold_functions	iota	1169	{1}={2}	('ᾕ', 'ᾝ')	b	True
+fold_functions	iota	1170	{1}={2}	('ᾖ', 'ᾞ')	b	True
+fold_functions	iota	1171	{1}={2}	('ᾗ', 'ᾟ')	b	True
+fold_functions	iota	1172	{1}={2}	('ᾠ', 'ᾨ')	b	True
+fold_functions	iota	1173	{1}={2}	('ᾡ', 'ᾩ')	b	True
+fold_functions	iota	1174	{1}={2}	('ᾢ', 'ᾪ')	b	True
+fold_functions	iota	1175	{1}={2}	('ᾣ', 'ᾫ')	b	True
+fold_functions	iota	1176	{1}={2}	('ᾤ', 'ᾬ')	b	True
+fold_functions	iota	1177	{1}={2}	('ᾥ', 'ᾭ')	b	True
+fold_functions	iota	1178	{1}={2}	('ᾦ', 'ᾮ')	b	True
+fold_functions	iota	1179	{1}={2}	('ᾧ', 'ᾯ')	b	True
+fold_functions	iota	1180	{1}={2}	('ῃ', 'ῌ')	b	True
+fold_functions	iota	1181	{1}={2}	('ῳ', 'ῼ')	b	True
+fold_functions	sharp_s	1182	{1}<{2}	('ß', 'ss')	b	False
+fold_functions	sharp_s	1183	{1}<{2}	('ss', 'ß')	b	False
+fold_functions	sharp_s	1184	{1}<{2}	('ß', 'ssa')	b	True
+fold_functions	sharp_s	1185	{1}<{2}	('ss', 'ßa')	b	True
+fold_functions	sharp_s	1186	{1}<{2}	('ß', 'ssb')	b	True
+fold_functions	sharp_s	1187	{1}<{2}	('ss', 'ßb')	b	True
+fold_functions	sharp_s	1188	{1}<{2}	('ß', 'sss')	b	True
+fold_functions	sharp_s	1189	{1}<{2}	('ss', 'ßs')	b	True
+fold_functions	sharp_s	1190	{1}<{2}	('ß', 'sst')	b	True
+fold_functions	sharp_s	1191	{1}<{2}	('ss', 'ßt')	b	True
+fold_functions	sharp_s	1192	{1}<{2}	('ß', 'ssz')	b	True
+fold_functions	sharp_s	1193	{1}<{2}	('ss', 'ßz')	b	True
+fold_functions	sharp_s	1194	{1}<{2}	('ß', 'ssen')	b	True
+fold_functions	sharp_s	1195	{1}<{2}	('ss', 'ßen')	b	True
+fold_functions	sharp_s	1196	{1}<{2}	('ßa', 'ss')	b	False
+fold_functions	sharp_s	1197	{1}<{2}	('ssa', 'ß')	b	False
+fold_functions	sharp_s	1198	{1}<{2}	('ßa', 'ssa')	b	False
+fold_functions	sharp_s	1199	{1}<{2}	('ssa', 'ßa')	b	False
+fold_functions	sharp_s	1200	{1}<{2}	('ßa', 'ssb')	b	True
+fold_functions	sharp_s	1201	{1}<{2}	('ssa', 'ßb')	b	True
+fold_functions	sharp_s	1202	{1}<{2}	('ßa', 'sss')	b	True
+fold_functions	sharp_s	1203	{1}<{2}	('ssa', 'ßs')	b	True
+fold_functions	sharp_s	1204	{1}<{2}	('ßa', 'sst')	b	True
+fold_functions	sharp_s	1205	{1}<{2}	('ssa', 'ßt')	b	True
+fold_functions	sharp_s	1206	{1}<{2}	('ßa', 'ssz')	b	True
+fold_functions	sharp_s	1207	{1}<{2}	('ssa', 'ßz')	b	True
+fold_functions	sharp_s	1208	{1}<{2}	('ßa', 'ssen')	b	True
+fold_functions	sharp_s	1209	{1}<{2}	('ssa', 'ßen')	b	True
+fold_functions	sharp_s	1210	{1}<{2}	('ßb', 'ss')	b	False
+fold_functions	sharp_s	1211	{1}<{2}	('ssb', 'ß')	b	False
+fold_functions	sharp_s	1212	{1}<{2}	('ßb', 'ssa')	b	False
+fold_functions	sharp_s	1213	{1}<{2}	('ssb', 'ßa')	b	False
+fold_functions	sharp_s	1214	{1}<{2}	('ßb', 'ssb')	b	False
+fold_functions	sharp_s	1215	{1}<{2}	('ssb', 'ßb')	b	False
+fold_functions	sharp_s	1216	{1}<{2}	('ßb', 'sss')	b	True
+fold_functions	sharp_s	1217	{1}<{2}	('ssb', 'ßs')	b	True
+fold_functions	sharp_s	1218	{1}<{2}	('ßb', 'sst')	b	True
+fold_functions	sharp_s	1219	{1}<{2}	('ssb', 'ßt')	b	True
+fold_functions	sharp_s	1220	{1}<{2}	('ßb', 'ssz')	b	True
+fold_functions	sharp_s	1221	{1}<{2}	('ssb', 'ßz')	b	True
+fold_functions	sharp_s	1222	{1}<{2}	('ßb', 'ssen')	b	True
+fold_functions	sharp_s	1223	{1}<{2}	('ssb', 'ßen')	b	True
+fold_functions	sharp_s	1224	{1}<{2}	('ßs', 'ss')	b	False
+fold_functions	sharp_s	1225	{1}<{2}	('sss', 'ß')	b	False
+fold_functions	sharp_s	1226	{1}<{2}	('ßs', 'ssa')	b	False
+fold_functions	sharp_s	1227	{1}<{2}	('sss', 'ßa')	b	False
+fold_functions	sharp_s	1228	{1}<{2}	('ßs', 'ssb')	b	False
+fold_functions	sharp_s	1229	{1}<{2}	('sss', 'ßb')	b	False
+fold_functions	sharp_s	1230	{1}<{2}	('ßs', 'sss')	b	False
+fold_functions	sharp_s	1231	{1}<{2}	('sss', 'ßs')	b	False
+fold_functions	sharp_s	1232	{1}<{2}	('ßs', 'sst')	b	True
+fold_functions	sharp_s	1233	{1}<{2}	('sss', 'ßt')	b	True
+fold_functions	sharp_s	1234	{1}<{2}	('ßs', 'ssz')	b	True
+fold_functions	sharp_s	1235	{1}<{2}	('sss', 'ßz')	b	True
+fold_functions	sharp_s	1236	{1}<{2}	('ßs', 'ssen')	b	False
+fold_functions	sharp_s	1237	{1}<{2}	('sss', 'ßen')	b	False
+fold_functions	sharp_s	1238	{1}<{2}	('ßt', 'ss')	b	False
+fold_functions	sharp_s	1239	{1}<{2}	('sst', 'ß')	b	False
+fold_functions	sharp_s	1240	{1}<{2}	('ßt', 'ssa')	b	False
+fold_functions	sharp_s	1241	{1}<{2}	('sst', 'ßa')	b	False
+fold_functions	sharp_s	1242	{1}<{2}	('ßt', 'ssb')	b	False
+fold_functions	sharp_s	1243	{1}<{2}	('sst', 'ßb')	b	False
+fold_functions	sharp_s	1244	{1}<{2}	('ßt', 'sss')	b	False
+fold_functions	sharp_s	1245	{1}<{2}	('sst', 'ßs')	b	False
+fold_functions	sharp_s	1246	{1}<{2}	('ßt', 'sst')	b	False
+fold_functions	sharp_s	1247	{1}<{2}	('sst', 'ßt')	b	False
+fold_functions	sharp_s	1248	{1}<{2}	('ßt', 'ssz')	b	True
+fold_functions	sharp_s	1249	{1}<{2}	('sst', 'ßz')	b	True
+fold_functions	sharp_s	1250	{1}<{2}	('ßt', 'ssen')	b	False
+fold_functions	sharp_s	1251	{1}<{2}	('sst', 'ßen')	b	False
+fold_functions	sharp_s	1252	{1}<{2}	('ßz', 'ss')	b	False
+fold_functions	sharp_s	1253	{1}<{2}	('ssz', 'ß')	b	False
+fold_functions	sharp_s	1254	{1}<{2}	('ßz', 'ssa')	b	False
+fold_functions	sharp_s	1255	{1}<{2}	('ssz', 'ßa')	b	False
+fold_functions	sharp_s	1256	{1}<{2}	('ßz', 'ssb')	b	False
+fold_functions	sharp_s	1257	{1}<{2}	('ssz', 'ßb')	b	False
+fold_functions	sharp_s	1258	{1}<{2}	('ßz', 'sss')	b	False
+fold_functions	sharp_s	1259	{1}<{2}	('ssz', 'ßs')	b	False
+fold_functions	sharp_s	1260	{1}<{2}	('ßz', 'sst')	b	False
+fold_functions	sharp_s	1261	{1}<{2}	('ssz', 'ßt')	b	False
+fold_functions	sharp_s	1262	{1}<{2}	('ßz', 'ssz')	b	False
+fold_functions	sharp_s	1263	{1}<{2}	('ssz', 'ßz')	b	False
+fold_functions	sharp_s	1264	{1}<{2}	('ßz', 'ssen')	b	False
+fold_functions	sharp_s	1265	{1}<{2}	('ssz', 'ßen')	b	False
+fold_functions	sharp_s	1266	{1}<{2}	('ßen', 'ss')	b	False
+fold_functions	sharp_s	1267	{1}<{2}	('ssen', 'ß')	b	False
+fold_functions	sharp_s	1268	{1}<{2}	('ßen', 'ssa')	b	False
+fold_functions	sharp_s	1269	{1}<{2}	('ssen', 'ßa')	b	False
+fold_functions	sharp_s	1270	{1}<{2}	('ßen', 'ssb')	b	False
+fold_functions	sharp_s	1271	{1}<{2}	('ssen', 'ßb')	b	False
+fold_functions	sharp_s	1272	{1}<{2}	('ßen', 'sss')	b	True
+fold_functions	sharp_s	1273	{1}<{2}	('ssen', 'ßs')	b	True
+fold_functions	sharp_s	1274	{1}<{2}	('ßen', 'sst')	b	True
+fold_functions	sharp_s	1275	{1}<{2}	('ssen', 'ßt')	b	True
+fold_functions	sharp_s	1276	{1}<{2}	('ßen', 'ssz')	b	True
+fold_functions	sharp_s	1277	{1}<{2}	('ssen', 'ßz')	b	True
+fold_functions	sharp_s	1278	{1}<{2}	('ßen', 'ssen')	b	False
+fold_functions	sharp_s	1279	{1}<{2}	('ssen', 'ßen')	b	False
+fold_functions	sharp_s	1280	{1}<{2}	('maße', 'masse')	b	False
+fold_functions	sharp_s	1281	{1}<{2}	('maße', 'massen')	b	True
+fold_functions	sharp_s	1282	{1}<{2}	('maße', 'maßen')	b	True
+fold_functions	sharp_s	1283	{1}<{2}	('maße', 'masses')	b	True
+fold_functions	sharp_s	1284	{1}<{2}	('maße', 'maß')	b	False
+fold_functions	sharp_s	1285	{1}<{2}	('maße', 'mast')	b	True
+fold_functions	sharp_s	1286	{1}<{2}	('maße', 'straßen')	b	True
+fold_functions	sharp_s	1287	{1}<{2}	('maße', 'strassen')	b	True
+fold_functions	sharp_s	1288	{1}<{2}	('maße', 'strasser')	b	True
+fold_functions	sharp_s	1289	{1}<{2}	('masse', 'maße')	b	False
+fold_functions	sharp_s	1290	{1}<{2}	('masse', 'massen')	b	True
+fold_functions	sharp_s	1291	{1}<{2}	('masse', 'maßen')	b	True
+fold_functions	sharp_s	1292	{1}<{2}	('masse', 'masses')	b	True
+fold_functions	sharp_s	1293	{1}<{2}	('masse', 'maß')	b	False
+fold_functions	sharp_s	1294	{1}<{2}	('masse', 'mast')	b	True
+fold_functions	sharp_s	1295	{1}<{2}	('masse', 'straßen')	b	True
+fold_functions	sharp_s	1296	{1}<{2}	('masse', 'strassen')	b	True
+fold_functions	sharp_s	1297	{1}<{2}	('masse', 'strasser')	b	True
+fold_functions	sharp_s	1298	{1}<{2}	('massen', 'maße')	b	False
+fold_functions	sharp_s	1299	{1}<{2}	('massen', 'masse')	b	False
+fold_functions	sharp_s	1300	{1}<{2}	('massen', 'maßen')	b	False
+fold_functions	sharp_s	1301	{1}<{2}	('massen', 'masses')	b	True
+fold_functions	sharp_s	1302	{1}<{2}	('massen', 'maß')	b	False
+fold_functions	sharp_s	1303	{1}<{2}	('massen', 'mast')	b	True
+fold_functions	sharp_s	1304	{1}<{2}	('massen', 'straßen')	b	True
+fold_functions	sharp_s	1305	{1}<{2}	('massen', 'strassen')	b	True
+fold_functions	sharp_s	1306	{1}<{2}	('massen', 'strasser')	b	True
+fold_functions	sharp_s	1307	{1}<{2}	('maßen', 'maße')	b	False
+fold_functions	sharp_s	1308	{1}<{2}	('maßen', 'masse')	b	False
+fold_functions	sharp_s	1309	{1}<{2}	('maßen', 'massen')	b	False
+fold_functions	sharp_s	1310	{1}<{2}	('maßen', 'masses')	b	True
+fold_functions	sharp_s	1311	{1}<{2}	('maßen', 'maß')	b	False
+fold_functions	sharp_s	1312	{1}<{2}	('maßen', 'mast')	b	True
+fold_functions	sharp_s	1313	{1}<{2}	('maßen', 'straßen')	b	True
+fold_functions	sharp_s	1314	{1}<{2}	('maßen', 'strassen')	b	True
+fold_functions	sharp_s	1315	{1}<{2}	('maßen', 'strasser')	b	True
+fold_functions	sharp_s	1316	{1}<{2}	('masses', 'maße')	b	False
+fold_functions	sharp_s	1317	{1}<{2}	('masses', 'masse')	b	False
+fold_functions	sharp_s	1318	{1}<{2}	('masses', 'massen')	b	False
+fold_functions	sharp_s	1319	{1}<{2}	('masses', 'maßen')	b	False
+fold_functions	sharp_s	1320	{1}<{2}	('masses', 'maß')	b	False
+fold_functions	sharp_s	1321	{1}<{2}	('masses', 'mast')	b	True
+fold_functions	sharp_s	1322	{1}<{2}	('masses', 'straßen')	b	True
+fold_functions	sharp_s	1323	{1}<{2}	('masses', 'strassen')	b	True
+fold_functions	sharp_s	1324	{1}<{2}	('masses', 'strasser')	b	True
+fold_functions	sharp_s	1325	{1}<{2}	('maß', 'maße')	b	True
+fold_functions	sharp_s	1326	{1}<{2}	('maß', 'masse')	b	True
+fold_functions	sharp_s	1327	{1}<{2}	('maß', 'massen')	b	True
+fold_functions	sharp_s	1328	{1}<{2}	('maß', 'maßen')	b	True
+fold_functions	sharp_s	1329	{1}<{2}	('maß', 'masses')	b	True
+fold_functions	sharp_s	1330	{1}<{2}	('maß', 'mast')	b	True
+fold_functions	sharp_s	1331	{1}<{2}	('maß', 'straßen')	b	True
+fold_functions	sharp_s	1332	{1}<{2}	('maß', 'strassen')	b	True
+fold_functions	sharp_s	1333	{1}<{2}	('maß', 'strasser')	b	True
+fold_functions	sharp_s	1334	{1}<{2}	('mast', 'maße')	b	False
+fold_functions	sharp_s	1335	{1}<{2}	('mast', 'masse')	b	False
+fold_functions	sharp_s	1336	{1}<{2}	('mast', 'massen')	b	False
+fold_functions	sharp_s	1337	{1}<{2}	('mast', 'maßen')	b	False
+fold_functions	sharp_s	1338	{1}<{2}	('mast', 'masses')	b	False
+fold_functions	sharp_s	1339	{1}<{2}	('mast', 'maß')	b	False
+fold_functions	sharp_s	1340	{1}<{2}	('mast', 'straßen')	b	True
+fold_functions	sharp_s	1341	{1}<{2}	('mast', 'strassen')	b	True
+fold_functions	sharp_s	1342	{1}<{2}	('mast', 'strasser')	b	True
+fold_functions	sharp_s	1343	{1}<{2}	('straßen', 'maße')	b	False
+fold_functions	sharp_s	1344	{1}<{2}	('straßen', 'masse')	b	False
+fold_functions	sharp_s	1345	{1}<{2}	('straßen', 'massen')	b	False
+fold_functions	sharp_s	1346	{1}<{2}	('straßen', 'maßen')	b	False
+fold_functions	sharp_s	1347	{1}<{2}	('straßen', 'masses')	b	False
+fold_functions	sharp_s	1348	{1}<{2}	('straßen', 'maß')	b	False
+fold_functions	sharp_s	1349	{1}<{2}	('straßen', 'mast')	b	False
+fold_functions	sharp_s	1350	{1}<{2}	('straßen', 'strassen')	b	False
+fold_functions	sharp_s	1351	{1}<{2}	('straßen', 'strasser')	b	True
+fold_functions	sharp_s	1352	{1}<{2}	('strassen', 'maße')	b	False
+fold_functions	sharp_s	1353	{1}<{2}	('strassen', 'masse')	b	False
+fold_functions	sharp_s	1354	{1}<{2}	('strassen', 'massen')	b	False
+fold_functions	sharp_s	1355	{1}<{2}	('strassen', 'maßen')	b	False
+fold_functions	sharp_s	1356	{1}<{2}	('strassen', 'masses')	b	False
+fold_functions	sharp_s	1357	{1}<{2}	('strassen', 'maß')	b	False
+fold_functions	sharp_s	1358	{1}<{2}	('strassen', 'mast')	b	False
+fold_functions	sharp_s	1359	{1}<{2}	('strassen', 'straßen')	b	False
+fold_functions	sharp_s	1360	{1}<{2}	('strassen', 'strasser')	b	True
+fold_functions	sharp_s	1361	{1}<{2}	('strasser', 'maße')	b	False
+fold_functions	sharp_s	1362	{1}<{2}	('strasser', 'masse')	b	False
+fold_functions	sharp_s	1363	{1}<{2}	('strasser', 'massen')	b	False
+fold_functions	sharp_s	1364	{1}<{2}	('strasser', 'maßen')	b	False
+fold_functions	sharp_s	1365	{1}<{2}	('strasser', 'masses')	b	False
+fold_functions	sharp_s	1366	{1}<{2}	('strasser', 'maß')	b	False
+fold_functions	sharp_s	1367	{1}<{2}	('strasser', 'mast')	b	False
+fold_functions	sharp_s	1368	{1}<{2}	('strasser', 'straßen')	b	False
+fold_functions	sharp_s	1369	{1}<{2}	('strasser', 'strassen')	b	False
+fold_functions	ligature	1370	{1}<{2}	('ﬁb', 'fic')	b	True
+fold_functions	ligature	1371	{1}<{2}	('ﬁc', 'fib')	b	False
+fold_functions	ligature	1372	{1}<{2}	('fib', 'ﬁc')	b	True
+fold_functions	ligature	1373	{1}<{2}	('ﬀb', 'ffc')	b	True
+fold_functions	ligature	1374	{1}<{2}	('ffb', 'ﬀc')	b	True

@@ -19,7 +19,6 @@ import pytest
 import xlrecalc
 from xlrecalc import ErrorValue, LimitError
 from xlrecalc._compare import COLLATIONS
-from xlrecalc._ordering import _frozen
 
 pytest.importorskip("openpyxl")  # capture.cf_display_probe builds its workbook with it
 from capture.cf_display_probe import SUITES, TOP, in_range, value_cells
@@ -86,7 +85,7 @@ def test_a_text_key_tells_apart_what_equal_does(platform: str) -> None:
         for n in (1, 2, 3)
         for t in itertools.product(string.ascii_lowercase + string.digits, repeat=n)
     ]
-    assert len({_frozen(key(t)) for t in texts}) == len(texts)
+    assert len({key(t) for t in texts}) == len(texts)
 
 
 def test_a_blank_counts_zero_and_empty_text_counts_blanks() -> None:

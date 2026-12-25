@@ -184,9 +184,20 @@ and `+0` agree on every text and differ on logicals: `VALUE(TRUE)` is `#VALUE!`,
 Texts without a year depend on the date of evaluation; the capture header records the date.
 
 **Comparison** (`_compare.py`; suite `compare`, 1,045 rows): numbers < text < logicals; text
-without case, through `casefold` (`"straße"="STRASSE"` is TRUE); a blank is 0, `""` or FALSE by
-what it meets, while an empty text is only `""`; an error operand gives that error. Values of
-different kinds are never compared with Python's `==` (§4.2).
+without case (`"straße"="STRASSE"` is TRUE); a blank is 0, `""` or FALSE by what it meets, while an
+empty text is only `""`; an error operand gives that error. Values of different kinds are never
+compared with Python's `==` (§4.2).
+
+**Text** is folded and ordered by tables a platform has (`_letters.py`, made from the captures by
+`tools/letter_tables.py`; Python's `casefold` agrees with neither platform, nor does Excel's own
+`LOWER`), all read in `_compare.py`. `FOLDINGS` gives a text its equals' one form: each character by
+the table, some a longer spelling (`ß` is `ss`), composed (NFC). `COLLATIONS` gives a folded text's
+key: its letters' primaries; then their marks, each with its letter's place; then, on Windows, `'`
+and `-`. `text_key` is the two together: equal keys are `=`, and every order of text reads it.
+`characters` folds character for character, for `MATCH`, `VLOOKUP`, `SEARCH` and patterns, and
+`lower` is `LOWER`, for `TEXTBEFORE` (capture `fold_functions`). A text that is all ASCII needs none
+of the tables: its fold is `str.lower`, and letters and digits compare as Python's strings do. The
+names of sheets, tables, columns and fields are not cell texts, and stay with `casefold`.
 
 **Lookups and criteria** differ from the operators. An exact lookup (`MATCH` type 0,
 `VLOOKUP` FALSE, `HLOOKUP`, `XLOOKUP`) compares numbers exactly, without `comparison_rounding`
@@ -2202,7 +2213,7 @@ never a duplicate. Excel marks each cell of a rule's range by its own count over
 itself included: a duplicate above 1, unique at 1 or below (capture `cf_duplicate_ranges`).
 `duplicate_counts` gives those counts without comparing every pair: numbers by their 15-digit
 decimal (`_compare.fifteen_digits`, the key `numbers_equal` agrees with), text by the platform's key
-of its folding, errors by text, logicals by value, each a bucket, so the cost is linear; each
+(`text_key`), errors by text, logicals by value, each a bucket, so the cost is linear; each
 distinct text holding a wildcard is matched against each distinct text, the one quadratic case,
 bounded by `limit` (`LimitError`). `criterion` is the internal `_compare.criterion` `COUNTIF` uses,
 its criterion and each cell taken in public form. Tests: `tests/test_cf_display.py` replays every

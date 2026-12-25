@@ -118,7 +118,7 @@ Each function's fidelity class:
 | `COUNT` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
 | `COUNTA` | statistical | implemented | exact | 32 | 32 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | exact | 11 | 11 | 0 |  |  |
-| `COUNTIF` | math | implemented | exact | 992 | 992 | 0 |  |  |
+| `COUNTIF` | math | implemented | exact | 1212 | 1212 | 0 |  |  |
 | `COUNTIFS` | math | implemented | exact | 110 | 109 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | exact | 110 | 109 | 1 |  |  |
@@ -234,7 +234,7 @@ Each function's fidelity class:
 | `GEOMEAN` | statistical | implemented | last bits | 36 | 34 | 2 | 4 ulps |  |
 | `GESTEP` | engineering | implemented | exact | 136 | 136 | 0 |  |  |
 | `GETPIVOTDATA` | lookup and reference | partial | partial | 1 | 1 | 0 |  | read from the pivot table's cells, not computed; what the capture does not decide (a page field showing one item or named, data fields down the rows or beside other fields, a source field two data fields summarize, hidden items, a field given below one not given, a blank cell) is reported; evidence: xlio's capture pivot_read, ten calls (CAPTURING.md §1) |
-| `GROUPBY` | lookup and reference | implemented | exact | 107 | 103 | 4 |  |  |
+| `GROUPBY` | lookup and reference | implemented | exact | 162 | 158 | 4 |  |  |
 | `GROWTH` | statistical | implemented | relative tolerance | 27 | 27 | 0 | 5e-14 relative |  |
 | `HARMEAN` | statistical | implemented | last bits | 36 | 36 | 0 | 4 ulps |  |
 | `HEX2BIN` | engineering | implemented | exact | 311 | 311 | 0 |  |  |
@@ -276,7 +276,7 @@ Each function's fidelity class:
 | `IMSUB` | engineering | implemented | exact | 70 | 70 | 0 |  |  |
 | `IMSUM` | engineering | implemented | exact | 73 | 73 | 0 |  |  |
 | `IMTAN` | engineering | implemented | exact | 36 | 34 | 2 |  |  |
-| `INDEX` | lookup and reference | implemented | exact | 2042 | 2016 | 26 |  |  |
+| `INDEX` | lookup and reference | implemented | exact | 3197 | 3156 | 28 |  |  |
 | `INDIRECT` | lookup and reference | implemented | exact | 63 | 63 | 0 |  |  |
 | `INFO` | information | implemented | exact | 24 | 22 | 2 |  |  |
 | `INT` | math | implemented | exact | 19 | 18 | 1 |  |  |
@@ -323,7 +323,7 @@ Each function's fidelity class:
 | `LOWER` | text | implemented | exact | 4255 | 4255 | 0 |  |  |
 | `MAKEARRAY` | logical | implemented | exact | 14 | 14 | 0 |  |  |
 | `MAP` | logical | implemented | exact | 22 | 22 | 0 |  |  |
-| `MATCH` | lookup and reference | implemented | exact | 278 | 267 | 11 |  |  |
+| `MATCH` | lookup and reference | implemented | exact | 498 | 487 | 11 |  |  |
 | `MAX` | statistical | implemented | exact | 28 | 28 | 0 |  |  |
 | `MAXA` | statistical | implemented | exact | 43 | 43 | 0 |  |  |
 | `MAXIFS` | math | implemented | exact | 105 | 105 | 0 |  |  |
@@ -432,12 +432,12 @@ Each function's fidelity class:
 | `ROUNDDOWN` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROUNDUP` | math | implemented | exact | 678 | 678 | 0 |  |  |
 | `ROW` | lookup and reference | implemented | exact | 15 | 15 | 0 |  |  |
-| `ROWS` | lookup and reference | implemented | exact | 205 | 205 | 0 |  |  |
+| `ROWS` | lookup and reference | implemented | exact | 315 | 315 | 0 |  |  |
 | `RRI` | financial | implemented | last bits | 646 | 646 | 0 | 4 ulps |  |
 | `RSQ` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
 | `RTD` | | absent | needs an override | | | | |  |
 | `SCAN` | logical | implemented | exact | 13 | 13 | 0 |  |  |
-| `SEARCH` | text | implemented | exact | 403 | 403 | 0 |  |  |
+| `SEARCH` | text | implemented | exact | 513 | 513 | 0 |  |  |
 | `SEARCHB` | text | implemented | exact | 353 | 353 | 0 |  |  |
 | `SEC` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
 | `SECH` | math | implemented | last bits | 32 | 32 | 0 | 4 ulps |  |
@@ -455,7 +455,7 @@ Each function's fidelity class:
 | `SLN` | financial | implemented | exact | 41 | 41 | 0 |  |  |
 | `SLOPE` | statistical | implemented | last bits | 28 | 28 | 0 | 4 ulps |  |
 | `SMALL` | statistical | implemented | exact | 36 | 36 | 0 |  |  |
-| `SORT` | lookup and reference | implemented | exact | 171 | 171 | 0 |  |  |
+| `SORT` | lookup and reference | implemented | exact | 1326 | 1311 | 2 |  |  |
 | `SORTBY` | lookup and reference | implemented | exact | 45 | 45 | 0 |  |  |
 | `SQRT` | math | implemented | exact | 18 | 18 | 0 |  |  |
 | `SQRTPI` | math | implemented | exact | 31 | 31 | 0 |  |  |
@@ -478,7 +478,7 @@ Each function's fidelity class:
 | `SUMX2MY2` | math | implemented | exact | 12 | 12 | 0 |  |  |
 | `SUMX2PY2` | math | implemented | exact | 15 | 15 | 0 |  |  |
 | `SUMXMY2` | math | implemented | exact | 14 | 14 | 0 |  |  |
-| `SWITCH` | logical | implemented | exact | 41 | 41 | 0 |  |  |
+| `SWITCH` | logical | implemented | exact | 151 | 151 | 0 |  |  |
 | `SYD` | financial | implemented | exact | 261 | 261 | 0 |  |  |
 | `T` | text | implemented | exact | 36 | 36 | 0 |  |  |
 | `T.DIST` | statistical | implemented | relative tolerance | 234 | 227 | 7 | 1e-12 relative |  |
@@ -496,7 +496,7 @@ Each function's fidelity class:
 | `TDIST` | statistical | implemented | relative tolerance | 115 | 115 | 0 | 1e-14 relative |  |
 | `TEXT` | text | implemented | exact | 1189 | 1189 | 0 |  |  |
 | `TEXTAFTER` | text | implemented | exact | 2449 | 2449 | 0 |  |  |
-| `TEXTBEFORE` | text | implemented | exact | 2449 | 2449 | 0 |  |  |
+| `TEXTBEFORE` | text | implemented | exact | 2559 | 2559 | 0 |  |  |
 | `TEXTJOIN` | text | implemented | exact | 182 | 182 | 0 |  |  |
 | `TEXTSPLIT` | text | implemented | exact | 84 | 84 | 0 |  |  |
 | `TIME` | date and time | implemented | exact | 551 | 551 | 0 |  |  |
@@ -517,7 +517,7 @@ Each function's fidelity class:
 | `TYPE` | information | implemented | exact | 69 | 69 | 0 |  |  |
 | `UNICHAR` | text | implemented | exact | 706 | 706 | 0 |  |  |
 | `UNICODE` | text | implemented | exact | 287 | 287 | 0 |  |  |
-| `UNIQUE` | lookup and reference | implemented | exact | 60 | 60 | 0 |  |  |
+| `UNIQUE` | lookup and reference | implemented | exact | 115 | 115 | 0 |  |  |
 | `UPPER` | text | implemented | exact | 4256 | 4256 | 0 |  |  |
 | `USDOLLAR` | text | implemented | exact | 198 | 198 | 0 |  |  |
 | `VALUE` | text | implemented | exact | 609 | 609 | 0 |  |  |
@@ -529,7 +529,7 @@ Each function's fidelity class:
 | `VARP` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VARPA` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VDB` | financial | implemented | last bits | 505 | 423 | 82 | 4 ulps |  |
-| `VLOOKUP` | lookup and reference | implemented | exact | 131 | 126 | 5 |  |  |
+| `VLOOKUP` | lookup and reference | implemented | exact | 241 | 236 | 5 |  |  |
 | `VSTACK` | lookup and reference | implemented | exact | 41 | 41 | 0 |  |  |
 | `WEBSERVICE` | | absent | needs an override | | | | |  |
 | `WEEKDAY` | date and time | implemented | exact | 76 | 76 | 0 |  |  |
@@ -542,7 +542,7 @@ Each function's fidelity class:
 | `WRAPROWS` | lookup and reference | implemented | exact | 38 | 38 | 0 |  |  |
 | `XIRR` | financial | implemented | exact | 709 | 669 | 40 |  |  |
 | `XLOOKUP` | lookup and reference | implemented | exact | 372 | 371 | 1 |  |  |
-| `XMATCH` | lookup and reference | implemented | exact | 504 | 503 | 1 |  |  |
+| `XMATCH` | lookup and reference | implemented | exact | 614 | 613 | 1 |  |  |
 | `XNPV` | financial | implemented | exact | 34 | 34 | 0 |  |  |
 | `XOR` | logical | implemented | exact | 131 | 131 | 0 |  |  |
 | `YEAR` | date and time | implemented | exact | 38 | 38 | 0 |  |  |

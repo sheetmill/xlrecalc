@@ -4,16 +4,15 @@ Values of different kinds are never compared with Python's ``==``: every functio
 dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay apart, as an
 ``ErrorValue`` never equals text either (§4.2). Captured in ``tests/captures/compare.tsv``:
 
-- operators order numbers < text < logicals; text compares without case (``casefold``, so
-  ``"straße"="STRASSE"``), marks before digits before letters, in the platform's order of text
-  (captures ``modern``, ``collate_chars``, ``collate_words``, on the Mac and on Windows); a blank
-  is 0, ``""`` or FALSE by what it meets; an error operand
-  gives that error;
+- operators order numbers < text < logicals; text compares without case (``"straße"="STRASSE"``),
+  marks before digits before letters, in the platform's order of text (captures ``collate_latin``,
+  ``collate_pairs``, ``collate_texts`` and those before them, on the Mac and on Windows); a blank is
+  0, ``""`` or FALSE by what it meets; an error operand gives that error;
 - with ``comparison_rounding``, numbers that agree to 15 significant digits are equal, for the
   operators and for criteria; exact lookups (``MATCH``, ``VLOOKUP``) compare exactly;
-- an exact lookup's scan ignores case only (``lower``: ``"ß"`` does not find ``"ss"``), while
-  a criterion's equality is ``=``'s (``COUNTIF(r,"ß")`` counts ``"ss"``; capture
-  ``collate_functions``);
+- ``MATCH``'s and ``VLOOKUP``'s scan and every pattern take text character for character (``"ß"``
+  does not find ``"ss"``), while a criterion, ``SWITCH``, ``UNIQUE`` and ``XMATCH`` take it as ``=``
+  does (``COUNTIF(r,"ß")`` counts ``"ss"``; captures ``collate_functions``, ``fold_functions``);
 - a lookup never matches a blank cell; ``""`` matches an empty text;
 - a criterion's text that is one of the seven legacy codes (``"#NULL!"`` to ``"#N/A"``, in any
   case: ``"#n/a"``) matches that error, never the text; the text of a newer code (``"#CALC!"``,
@@ -30,11 +29,12 @@ from __future__ import annotations
 import datetime as dt
 import math
 import re
-import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from decimal import ROUND_HALF_DOWN, Decimal
 from typing import Any, Final, Literal
+from unicodedata import combining, normalize
 
+from xlrecalc import _casemaps, _letters
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import DEFAULT_PLATFORM
 from xlrecalc._quirks import Quirks
@@ -108,91 +108,148 @@ def _resolve_blank(v: Value, other: Value) -> Value:
     return 0.0
 
 
-# Excel for Mac's order of text (captures ``modern``, ``collate_chars``, ``collate_words``): after
-# folding case, marks and symbols in this order, none ignored, then digits, then letters, with
-# ``æ``, ``ð``, ``ø``, ``œ``, ``þ``, ``µ`` letters of their own; ``ª``, ``º`` are ``a``, ``o``;
-# an accent counts only between texts otherwise equal (``e`` < ``é`` < ``f``); ``ß`` folds to
-# ``ss``. A character the captures leave out sorts after all of these, by code point (our choice,
-# CAPTURING.md), and a control character before them.
-MAC_ORDER = " _-,;:!¡?¿.'\"«»()[]{}§¶@*/\\&#%`^+<=>|~$0123456789aæbcdðefghijklmnoøœpqrstuvwxyzþμ"
-"""Excel for Mac's primary order of the characters captured, as they are after ``casefold``."""
+# The order of text, one shape for both platforms (tables: ``_letters``, from the captures
+# ``collate_chars``, ``collate_latin``, ``collate_pairs`` and ``case_equal``). A text is folded to
+# what ``=`` takes it as; then its letters' primaries decide, and their marks only between texts
+# otherwise equal (``e`` < ``é`` < ``f``), the first letter whose marks differ. On Windows ``'`` and
+# ``-`` count after both, the later position first and ``'`` before ``-``. A character the captures
+# leave out sorts after all of these, by code point (our choice, CAPTURING.md), and a control
+# character before them.
 
-MAC_ALIASES = {"ª": "a", "º": "o"}
-"""Characters Excel for Mac orders as another (``ª`` equals ``a``)."""
+Key = tuple[tuple[int, ...], tuple[tuple[int, int], ...], tuple[tuple[int, int], ...]]
+"""Primaries; marks, each its letter's place (negative: an earlier one decides) and rank; ``'`` and
+``-``, the same way."""
+
+_UNKNOWN_MARK: Final = 1000
+"""The rank of a combining mark no captured form holds: after them all, by code point."""
 
 
-def collation(order: str, aliases: dict[str, str]) -> Callable[[str], tuple[list[int], list[int]]]:
-    """A sort key for folded text: primary weights from ``order``, accents for ties."""
-    weights = {ch: i for i, ch in enumerate(order, 1)}
-    weights.update({ch: weights[to] for ch, to in aliases.items()})
+def _folds(characters: Mapping[int, str], longer: Mapping[str, str]) -> dict[int, str]:
+    """What the order folds each character to: its equals' one, or their longer text."""
+    out = {ord(ch): text for ch, text in longer.items()}
+    out.update((n, longer.get(ch, ch)) for n, ch in characters.items())
+    return {n: text for n, text in out.items() if chr(n) not in _letters.APART}
+
+
+_MAC_FOLD: Final = _folds(_letters.MAC_CHARACTERS, _letters.MAC_LONGER)
+_WINDOWS_FOLD: Final = _folds(_letters.WINDOWS_CHARACTERS, _letters.WINDOWS_LONGER)
+
+
+def folding(table: Mapping[int, str]) -> Callable[[str], str]:
+    """The text ``=`` takes a text as: one for all its equals, composed where Unicode composes."""
+
+    def fold(text: str) -> str:
+        if text.isascii():
+            return text.lower()
+        folded = normalize("NFC", normalize("NFC", text).translate(table))
+        return folded.replace("i\u0307", "\u0130") if "\u0307" in folded else folded
+
+    return fold
+
+
+def collation(
+    order: Sequence[str],
+    spelled: Mapping[str, str],
+    folds: Mapping[int, str],
+    passed_over: str = "",
+) -> Callable[[str], Key]:
+    """The sort key of folded text, from a platform's primaries, each a string of its forms.
+
+    ``spelled``: letters that sort as two, with a mark of their own. ``folds``: the platform's
+    folding, for the letters a character is composed of. ``passed_over``: the characters that count
+    only between texts otherwise equal, in their order.
+    """
+    letters: dict[str, tuple[int, int]] = {}
+    for weight, forms in enumerate(order, 1):
+        letters.update((ch, (weight, rank)) for rank, ch in enumerate(forms))
     beyond = len(order) + 1
+    plain = {chr(n): n - 0x20 for n in range(0x20)}
+    plain.update((ch, weight) for ch, (weight, _) in letters.items() if ch.isascii())
+    plain.setdefault("\x7f", beyond + 0x7F)
+    later = {ch: i for i, ch in enumerate(passed_over)}
 
-    def key(text: str) -> tuple[list[int], list[int]]:
+    def key(text: str) -> Key:
+        special: list[tuple[int, int]] = []
+        if later:
+            special = [(-i, later[ch]) for i, ch in enumerate(text) if ch in later]
+            if special:
+                text = "".join([ch for ch in text if ch not in later])
+        if text.isascii():
+            return tuple([plain[ch] for ch in text]), (), tuple(special)
         bases: list[int] = []
-        accents: list[int] = []
-        for ch in unicodedata.normalize("NFD", text):
-            if unicodedata.combining(ch):
-                accents.append(ord(ch))
-                continue
-            weight = weights.get(ch)
-            if weight is None:
-                code = ord(ch)
-                weight = code - 0x20 if code < 0x20 else beyond + code
-            bases.append(weight)
-        return bases, accents
+        marks: list[tuple[int, int]] = []
+
+        def put(ch: str) -> None:
+            known = letters.get(ch)
+            if known is not None:
+                bases.append(known[0])
+                if known[1]:
+                    marks.append((1 - len(bases), known[1]))
+            elif ch in spelled:
+                put(spelled[ch][0])
+                marks.append((1 - len(bases), _UNKNOWN_MARK))
+                put(spelled[ch][1])
+            elif combining(ch):
+                marks.append((1 - len(bases), _UNKNOWN_MARK + ord(ch)))
+            else:
+                parts = normalize("NFD", ch)
+                if parts != ch:
+                    for part in parts.translate(folds):  # ``ǽ``, where ``æ`` folds to ``ae``
+                        put(part)
+                else:
+                    code = ord(ch)
+                    bases.append(code - 0x20 if code < 0x20 else beyond + code)
+
+        for ch in text:
+            put(ch)
+        return tuple(bases), tuple(marks), tuple(special)
 
     return key
 
 
-COLLATION = collation(MAC_ORDER, MAC_ALIASES)
-"""Excel for Mac's order of text."""
+def characters(text: str, platform: str) -> str:
+    """The text with each character as the one ``=`` takes it as, and no longer spelling.
 
-# Excel for Windows' order (captures windows/collate_chars, collate_words, modern): its word sort.
-# Case is ignored; ``'`` and ``-`` count only between texts otherwise equal, the later position
-# first and ``'`` before ``-``; then marks in code order, ``+ < = >``, ``« » § µ ¶``, digits,
-# letters. ``æ``, ``œ``, ``þ`` expand to two letters and equal them (``"ae"="æ"``); ``ª``, ``º``,
-# ``ð``, ``ø`` are their base letter with a mark of their own, and an accent counts only between
-# texts otherwise equal. A character the captures leave out sorts after all of these, by code
-# point, and a control character before them, as on the Mac.
-WINDOWS_ORDER = ' !"#$%&()*,./:;?@[\\]^_`{|}~¡¿+<=>«»§μ¶0123456789abcdefghijklmnopqrstuvwxyz'
-"""Excel for Windows' primary order of the characters captured, after ``casefold``."""
-
-_WINDOWS_WEIGHTS = {ch: i for i, ch in enumerate(WINDOWS_ORDER, 1)}
-_WINDOWS_BEYOND = len(WINDOWS_ORDER) + 1
-_WINDOWS_SPECIAL = {"'": 0, "-": 1}
-_WINDOWS_EXPAND = {"æ": "ae", "œ": "oe", "þ": "th"}
-_WINDOWS_MARKED = {"ª": ("a", 1), "º": ("o", 1), "ð": ("d", 9), "ø": ("o", 9)}
-
-WindowsKey = tuple[tuple[int, ...], tuple[tuple[int, ...], ...], tuple[tuple[int, int], ...]]
+    What ``MATCH`` and ``VLOOKUP``, a pattern and ``SEARCH`` compare: ``"ß"`` is ``"ẞ"`` and not
+    ``"ss"``, ``"é"`` typed as two characters is not ``"é"`` (capture ``fold_functions``). As many
+    characters as the text has.
+    """
+    return text.lower() if text.isascii() else text.translate(_CHARACTERS[platform])
 
 
-def windows_key(text: str) -> WindowsKey:
-    """Excel for Windows' sort key of folded text: letters, then marks, then ``'`` and ``-``."""
-    bases: list[int] = []
-    marks: list[tuple[int, ...]] = []
-    special: list[tuple[int, int]] = []
-    for i, ch in enumerate(text):
-        if ch in _WINDOWS_SPECIAL:
-            special.append((-i, _WINDOWS_SPECIAL[ch]))
-            continue
-        for c in _WINDOWS_EXPAND.get(ch, ch):
-            marked = _WINDOWS_MARKED.get(c)
-            if marked is not None:
-                bases.append(_WINDOWS_WEIGHTS[marked[0]])
-                marks.append((marked[1],))
-                continue
-            d = unicodedata.normalize("NFD", c)
-            weight = _WINDOWS_WEIGHTS.get(d[0])
-            if weight is None:
-                code = ord(d[0])
-                weight = code - 0x20 if code < 0x20 else _WINDOWS_BEYOND + code
-            bases.append(weight)
-            marks.append(tuple(2 + ord(m) for m in d[1:]))
-    return tuple(bases), tuple(marks), tuple(special)
+def lower(text: str) -> str:
+    """``LOWER``: what ``TEXTBEFORE`` compares without case (capture ``fold_functions``)."""
+    return text.lower() if text.isascii() else text.translate(_casemaps.LOWER)
 
 
-COLLATIONS: dict[str, Callable[[str], object]] = {"mac": COLLATION, "windows": windows_key}
+_CHARACTERS: dict[str, dict[int, str]] = {
+    "mac": _letters.MAC_CHARACTERS,
+    "windows": _letters.WINDOWS_CHARACTERS,
+}
+
+FOLDINGS: dict[str, Callable[[str], str]] = {
+    "mac": folding(_MAC_FOLD),
+    "windows": folding(_WINDOWS_FOLD),
+}
+"""The one place text is folded for ``=`` and the order of text, by platform."""
+
+COLLATIONS: dict[str, Callable[[str], Key]] = {
+    "mac": collation(_letters.MAC_ORDER, _letters.MAC_SPELLED, _MAC_FOLD),
+    "windows": collation(_letters.WINDOWS_ORDER, _letters.WINDOWS_SPELLED, _WINDOWS_FOLD, "'-"),
+}
 """The one place the order of text is chosen, by platform; every comparison of text reads it."""
+
+
+def text_key(text: str, platform: str) -> Key:
+    """A text's place in the platform's order; two texts have one key exactly when ``=``."""
+    return COLLATIONS[platform](FOLDINGS[platform](text))
+
+
+def same_text(a: str, b: str, platform: str) -> bool:
+    """Whether ``=`` takes two texts as equal."""
+    if a.isascii() and b.isascii():
+        return a.lower() == b.lower()
+    return a == b or text_key(a, platform) == text_key(b, platform)
 
 
 def compare(
@@ -210,15 +267,21 @@ def compare(
     if ra != rb:
         order = -1 if ra < rb else 1
     elif ra == 1:
-        x, y = str(a).casefold(), str(b).casefold()
+        x, y = str(a), str(b)
+        plain = x.isascii() and y.isascii()
+        if plain:  # the common case, without the platform's folding
+            x, y = x.lower(), y.lower()
+        else:
+            fold = FOLDINGS[platform]
+            x, y = fold(x), fold(y)
         if x == y:
             order = 0
-        elif x.isalnum() and y.isalnum() and x.isascii() and y.isascii():
+        elif plain and x.isalnum() and y.isalnum():
             order = 1 if x > y else -1  # digits before letters, as the code points are
         else:
             key = COLLATIONS[platform]
             kx, ky = key(x), key(y)
-            order = 0 if kx == ky else (1 if kx > ky else -1)  # type: ignore[operator]
+            order = 0 if kx == ky else (1 if kx > ky else -1)
     elif ra == 2:
         order = int(bool(a)) - int(bool(b))
     else:
@@ -234,12 +297,13 @@ def compare(
     }[op]
 
 
-def lookup_equal(lookup: Value, cell: Value) -> bool:
+def lookup_equal(lookup: Value, cell: Value, platform: str = DEFAULT_PLATFORM) -> bool:
     """Whether an exact lookup (``MATCH`` type 0, ``VLOOKUP`` FALSE) matches a cell.
 
-    Text ignores case only, without ``=``'s folding: ``MATCH("ß",r,0)`` passes over ``"ss"``
-    (capture ``collate_functions``). The caller has already returned an error lookup value as the
-    result.
+    Text is compared character for character (``characters``), without ``=``'s spellings:
+    ``MATCH("ß",r,0)`` passes over ``"ss"`` (captures ``collate_functions``, ``fold_functions``);
+    ``XMATCH`` and ``XLOOKUP`` take text as ``=`` does. The caller has already returned an error
+    lookup value as the result.
     """
     if cell is BLANK or isinstance(cell, ErrorValue):
         return False
@@ -247,23 +311,25 @@ def lookup_equal(lookup: Value, cell: Value) -> bool:
         return isinstance(lookup, bool) and isinstance(cell, bool) and lookup == cell
     if isinstance(lookup, str) or isinstance(cell, str):
         return (
-            isinstance(lookup, str) and isinstance(cell, str) and (lookup.lower() == cell.lower())
+            isinstance(lookup, str)
+            and isinstance(cell, str)
+            and characters(lookup, platform) == characters(cell, platform)
         )
     return float(lookup) == float(cell)  # type: ignore[arg-type]
 
 
-def switch_equal(a: Value, b: Value) -> bool:
-    """``SWITCH``'s test: a blank is 0, no text meets a number, and text ignores case."""
+def switch_equal(a: Value, b: Value, platform: str = DEFAULT_PLATFORM) -> bool:
+    """``SWITCH``'s test: a blank is 0, no text meets a number, and text is as ``=`` has it."""
     a = 0.0 if a is BLANK else a
     b = 0.0 if b is BLANK else b
     if isinstance(a, bool) or isinstance(b, bool):
         return isinstance(a, bool) and isinstance(b, bool) and a == b
     if isinstance(a, str) or isinstance(b, str):
-        return isinstance(a, str) and isinstance(b, str) and a.casefold() == b.casefold()
+        return isinstance(a, str) and isinstance(b, str) and same_text(a, b, platform)
     return a == b
 
 
-def lookup_key(value: Value) -> tuple[str, object]:
+def lookup_key(value: Value, platform: str = DEFAULT_PLATFORM) -> tuple[str, object]:
     """A dictionary key for exact-lookup caches, equal exactly when ``lookup_equal`` matches.
 
     The kind comes first, so the text ``"#N/A"`` and the error ``#N/A`` are different keys, as are
@@ -276,7 +342,7 @@ def lookup_key(value: Value) -> tuple[str, object]:
     if isinstance(value, bool):
         return ("logical", value)
     if isinstance(value, str):
-        return ("text", value.lower())
+        return ("text", characters(value, platform))
     if isinstance(value, float):
         return ("number", value)
     return ("blank", None)
@@ -389,10 +455,8 @@ def _equal_to(target: Value, quirks: Quirks, platform: str) -> Callable[[Value],
     if isinstance(target, str):
         if not _WILD.search(target):  # equality as ``=`` has it: ``"ß"`` counts ``"ss"``
             return _text_equal_to(target, platform)
-        pattern = wildcard(utf16_units(target))
-        return lambda cell: (
-            isinstance(cell, str) and pattern.fullmatch(utf16_units(cell)) is not None
-        )
+        matches = wildcard(target, platform)
+        return lambda cell: isinstance(cell, str) and matches(cell)
     number = float(target)  # type: ignore[arg-type]
     return lambda cell: (
         isinstance(cell, float)
@@ -403,20 +467,20 @@ def _equal_to(target: Value, quirks: Quirks, platform: str) -> Callable[[Value],
 
 def _text_equal_to(target: str, platform: str) -> Callable[[Value], bool]:
     """``cell = target`` for text, as ``compare`` has it, with the target folded once."""
-    folded = target.casefold()
+    fold, collate = FOLDINGS[platform], COLLATIONS[platform]
+    folded = fold(target)
     ascii_target = folded.isascii()
-    collate = COLLATIONS[platform]
     key = collate(folded)
 
     def test(cell: Value) -> bool:
         if not isinstance(cell, str):
             return False
-        text = cell.casefold()
-        if text == folded:
-            return True
-        if ascii_target and text.isascii():  # ASCII keys are equal only when the texts are
-            return False
-        return collate(text) == key
+        if cell.isascii():
+            if ascii_target:  # ASCII keys are equal only when the texts are
+                return cell.lower() == folded
+            return collate(cell.lower()) == key
+        text = fold(cell)
+        return text == folded or collate(text) == key
 
     return test
 
@@ -453,11 +517,26 @@ def utf16_length(text: str) -> int:
     return len(text) + sum(1 for ch in text if ch > "\uffff")
 
 
-def wildcard(text: str) -> re.Pattern[str]:
-    """``*`` any run, ``?`` one UTF-16 unit, ``~`` escapes; without case.
+def wildcard(text: str, platform: str = DEFAULT_PLATFORM) -> Callable[[str], bool]:
+    """Whether a whole text matches a pattern, without case (capture ``fold_functions``)."""
+    regex = pattern(text, platform)
+    match = regex.fullmatch
+    plain = re.compile(regex.pattern, re.IGNORECASE | re.S | re.ASCII).fullmatch
 
-    Give it the pattern as ``utf16_units`` gives it, and match texts in that form too.
+    def matches(cell: str) -> bool:
+        if cell.isascii():  # the common case, without a copy of the text
+            return plain(cell) is not None
+        return match(characters(utf16_units(cell), platform)) is not None
+
+    return matches
+
+
+def pattern(text: str, platform: str) -> re.Pattern[str]:
+    """``*`` any run, ``?`` one UTF-16 unit, ``~`` escapes.
+
+    Match it to a text as ``utf16_units`` and then ``characters`` give it.
     """
+    text = characters(utf16_units(text), platform)
     out, i = [], 0
     while i < len(text):
         ch = text[i]
@@ -467,4 +546,4 @@ def wildcard(text: str) -> re.Pattern[str]:
             continue
         out.append(".*" if ch == "*" else "." if ch == "?" else re.escape(ch))
         i += 1
-    return re.compile("".join(out), re.IGNORECASE | re.S)
+    return re.compile("".join(out), re.S)

@@ -19,6 +19,7 @@ import re
 from typing import Any
 
 from xlrecalc._coerce import Context
+from xlrecalc._compare import same_text
 from xlrecalc._functions._registry import function
 from xlrecalc._numtext import text_to_number
 from xlrecalc._values import BLANK, ErrorValue, Ref
@@ -47,7 +48,7 @@ def _box(ref: str) -> tuple[int, int, int, int] | None:
 def _same_item(item: Any, wanted: Any, ctx: Context) -> bool:
     """Whether a field's item is the one asked for: text without case, a number or its text."""
     if isinstance(item, str):
-        return isinstance(wanted, str) and item.casefold() == wanted.casefold()
+        return isinstance(wanted, str) and same_text(item, wanted, ctx.platform)
     if isinstance(item, bool) or isinstance(wanted, bool):
         return item is wanted
     if isinstance(item, float):

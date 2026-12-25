@@ -33,7 +33,7 @@ from collections.abc import Callable
 from typing import Any
 
 from xlrecalc._coerce import Context, scalar
-from xlrecalc._compare import criterion
+from xlrecalc._compare import criterion, text_key
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._functions._statistical import _VARIANCE, _variance
@@ -49,8 +49,9 @@ _COMPUTED = (
 )
 
 
-def _key(v: Any) -> str | None:
-    return v.casefold() if isinstance(v, str) else None
+def _key(v: Any, platform: str) -> object:
+    """A header as ``=`` takes it."""
+    return text_key(v, platform) if isinstance(v, str) else None
 
 
 def _condition(value: Any, ctx: Context) -> Callable[[Any], bool]:
@@ -195,9 +196,9 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
         return VALUE
     table, conditions = _by_row(db), _by_row(crit)
     header = table.pop(0, {})
-    names: dict[str | None, int] = {}
+    names: dict[object, int] = {}
     for c in sorted(header):
-        names.setdefault(_key(header[c]), c)
+        names.setdefault(_key(header[c], ctx.platform), c)
     if len(header) < db.columns:  # a blank name, as a condition under a blank name finds it
         names.setdefault(None, min(set(range(len(header) + 1)) - set(header)))
     if field is MISSING:
@@ -209,9 +210,10 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
         if isinstance(f, bool):  # a logical is a column number (captured: TRUE is column 1)
             f = float(f)
         if isinstance(f, str):
-            if f.casefold() not in names:
+            named = names.get(_key(f, ctx.platform))
+            if named is None:
                 return VALUE
-            column = names[f.casefold()]
+            column = named
         elif isinstance(f, float):
             k = math.trunc(f)
             if not 1 <= k <= db.columns:
@@ -231,7 +233,7 @@ def _matching(db: Any, field: Any, crit: Any, ctx: Context) -> tuple[list[Any], 
     for r, crow in conditions.items():
         tests: list[Any] = []
         for c, value in crow.items():
-            key = _key(wanted.get(c, BLANK))
+            key = _key(wanted.get(c, BLANK), ctx.platform)
             at = crit.r1 + r, crit.c1 + c
             if key not in names and templates.at(*at) is not None:
                 computed = _computed(db, crit, *at, records, ctx)

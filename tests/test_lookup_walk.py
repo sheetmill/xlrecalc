@@ -24,10 +24,8 @@ KEYS = [0.0, 1.0, 2.0, 2.2, 9.0, -1.0, "", "a", "b", "a*", "?b", "~*", True, Fal
 
 def _full_exact(key, line):
     if isinstance(key, str) and any(ch in key for ch in "*?~"):
-        pattern = wildcard(key)
-        return next(
-            (i for i, v in enumerate(line) if isinstance(v, str) and pattern.fullmatch(v)), None
-        )
+        pattern = wildcard(key, "mac")
+        return next((i for i, v in enumerate(line) if isinstance(v, str) and pattern(v)), None)
     return next((i for i, v in enumerate(line) if lookup_equal(key, v)), None)
 
 
@@ -165,8 +163,8 @@ def _x_full(key, line, match, search):
         if gap is not None:
             return gap
     if match == 2 and isinstance(key, str):
-        pattern = wildcard(key)
-        return next((i for i, v in order if isinstance(v, str) and pattern.fullmatch(v)), None)
+        pattern = wildcard(key, "mac")
+        return next((i for i, v in order if isinstance(v, str) and pattern(v)), None)
     best, best_value = None, None
     for i, v in order:
         c = _x_compare(key, v, CTX)

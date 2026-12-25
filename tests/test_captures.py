@@ -655,7 +655,20 @@ _CONTINUOUS = {
     _EXTREME_SEARCH: (4978, 4979, 4981, 4997),
     _BOTH_HUGE: (4966,),
 }  # fmt: skip
+_SHARP_S_FIRST = (
+    "the Mac's order of a text beginning with ß or a ligature against one with its letters "
+    "spelled out: equal letters, but a difference after them is decided another way than "
+    "inside a word"
+)
+_EQUAL_AND_APART = "the Mac's = takes ẛ as ṡ, and its SORT places it apart, after ș"
+_IOTA_BELOW = "the Mac's = takes the iota below, alone, as an iota"
+_GREEK_ACCENT_PAIR = "one pair of Greek words the Mac orders against its own order of their letters"
+_UNCOMPOSED_MARKS = (
+    "an accent Unicode does not compose with its letter (x and an acute) or a second one typed out "
+    "of order: its place among the letter's other accents, or the pair Windows takes as equal"
+)
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
+    **{("collate_texts", case): _UNCOMPOSED_MARKS for case in (1758, 3977, 3978)},
     **{
         ("math_integers", case): _MULTINOMIAL
         for case in (3783, 3785, 3787, 3789, 3791, 3793, 3795, 3797, 3803, 3805, 3807, 3809)
@@ -917,7 +930,28 @@ _WINDOWS_MATH_LIBRARY = (
 )
 # Rows where Excel for Windows' own last bits put its value past the package's (capture
 # windows/<suite>), listed under "windows" only, in place of the Mac's reason for them.
-WINDOWS_DEVIATIONS: dict[tuple[str, int], str] = {("complex_family", 582): _WINDOWS_MATH_LIBRARY}
+WINDOWS_DEVIATIONS: dict[tuple[str, int], str] = {
+    ("complex_family", 582): _WINDOWS_MATH_LIBRARY,
+    **{
+        ("collate_texts", case): _UNCOMPOSED_MARKS
+        for case in (3656, 3658, 3659, 3752, 3753, 3754, 3755)
+    },
+}
+MAC_DEVIATIONS: dict[tuple[str, int], str] = {
+    **{("collate_latin", case): _EQUAL_AND_APART for case in range(496, 505)},
+    ("collate_pairs", 2618): _SHARP_S_FIRST,
+    ("collate_texts", 1406): _GREEK_ACCENT_PAIR,
+    **{("collate_texts", case): _GREEK_ACCENT_PAIR for case in range(3990, 3994)},
+    ("case_equal", 11): _IOTA_BELOW,
+    **{
+        ("fold_functions", case): _SHARP_S_FIRST
+        for case in (
+            *(1200, 1202, 1208, 1213, 1216, 1222, 1227, 1229, 1237, 1249, 1260, 1269, 1271, 1272),
+            *(1371, 1372, 1373),
+        )
+    },
+}
+"""Rows that differ on the Mac only: Windows' must match."""
 
 EXEMPT = frozenset({_RANDOM, _WEEKNUM_ODD_TYPE})
 MATH_LIBRARY = frozenset(
@@ -990,6 +1024,11 @@ SUITES = [
     "clean_controls",
     "collate_chars",
     "collate_words",
+    "collate_latin",
+    "collate_pairs",
+    "collate_texts",
+    "case_equal",
+    "fold_functions",
     "collate_functions",
     "bessel_family",
     "convert_family",
@@ -1186,10 +1225,12 @@ def deviation(name: str, row: Row, on_mac: Row, platform: PlatformName) -> str |
 
     Under Windows a row keeps the Mac's reason (the package's deviation, a random draw, an
     undocumented WEEKNUM type), and it must still differ where the Mac's must;
-    ``WINDOWS_DEVIATIONS`` replaces it for the rows Windows' own last bits decide.
+    ``WINDOWS_DEVIATIONS`` replaces it for the rows Windows alone decides, and
+    ``MAC_DEVIATIONS`` lists the Mac's own.
     """
-    if platform == "windows" and (name, row.case) in WINDOWS_DEVIATIONS:
-        return WINDOWS_DEVIATIONS[(name, row.case)]
+    own = WINDOWS_DEVIATIONS if platform == "windows" else MAC_DEVIATIONS
+    if (name, row.case) in own:
+        return own[(name, row.case)]
     return KNOWN_DEVIATIONS.get((name, row.case))
 
 
@@ -1397,7 +1438,11 @@ def test_every_listed_deviation_is_a_captured_row():
 
 
 def test_exemptions_are_listed_reasons():
-    listed = {*KNOWN_DEVIATIONS.values(), *WINDOWS_DEVIATIONS.values()}
+    listed = {
+        *KNOWN_DEVIATIONS.values(),
+        *WINDOWS_DEVIATIONS.values(),
+        *MAC_DEVIATIONS.values(),
+    }
     assert (EXEMPT | MATH_LIBRARY | OTHER_PLATFORMS).issubset(listed)
 
 

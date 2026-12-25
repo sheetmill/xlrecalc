@@ -501,21 +501,46 @@ fit no more rows. Listed in `tests/test_captures.py`.
 
 ### Text order
 
-How text orders under `platform="mac"` is captured for printable ASCII, 28 Latin-1 letters and
-signs, and `œ`, `Œ` (every pair of 125 characters, capture `collate_chars`), 40 words
-(`collate_words`) and the pairs of `modern`, on Excel 16.115 for Mac: one consistent order,
-followed exactly. Other characters (another script, a symbol outside this set) sort after the
-letters by code point and controls first, our choice, so they may not sort as Excel sorts them. Sorting, ordered criteria
-and approximate lookups follow the same order; a criterion's equality (`COUNTIF(r,"ß")` counts
-`ss`) and `XMATCH`'s binary search follow `=`, while an exact `MATCH`, `VLOOKUP` or `XLOOKUP`
-scan ignores case only (`MATCH("ß",r,0)` passes over `ss`; capture `collate_functions`). Under
-`platform="windows"`, the default, text orders as Excel for Windows orders it, with the same uses of `<` and
-`=` (captures `windows/collate_chars`, `collate_words`, `collate_functions`, `modern`, Excel
-16.0.20527.20196, locale and sort locale en-US): case is ignored; `'` and `-` count only between
-texts otherwise equal; other marks follow code order, then `+ < = >`, `« » § µ ¶`, digits and
-letters; `æ`, `œ`, `þ` equal two letters (`"ae"="æ"` is TRUE, and `UNIQUE` takes them as one);
-`ª`, `º`, `ð`, `ø` sort right after their base letter and are not equal to it. Characters outside
-the captured set follow the same rule as on the Mac.
+Each platform has its own order of text, captured for printable ASCII, the signs and letters of
+Latin-1 that Excel's own captures hold, every letter of Latin Extended-A, -B and Additional, Greek
+and basic Cyrillic (captures `collate_chars`, `collate_latin`, `collate_pairs`, on Excel 16.115 for
+Mac and Excel 16.0.20527 for Windows, locale and sort locale en-US), and checked on words of some
+twenty languages (`collate_words`, `collate_texts`). Case is ignored; an accented letter sorts with
+its base and an accent counts only between texts otherwise equal (`lodz` < `łódź` < `z`); Greek
+sorts after Latin, Cyrillic after Greek, each in its alphabet's order.
+
+- On the Mac: marks before digits before letters, none ignored; `æ` and `œ` sort as `ae` and `oe`
+  with a mark, without equalling them; `ª`, `º`, `µ` and `ſ` equal `a`, `o`, `μ` and `s`.
+- On Windows, the default: `'` and `-` count only between texts otherwise equal; other marks follow
+  code order, then `+ < = >`, `« » § µ ¶`, digits and letters; `æ`, `œ` and `þ` equal `ae`, `oe` and
+  `th`; `ª` and `º` sort right after their letter without equalling it.
+- On both, `ß` equals `ss`, and `ǆ`, `ǉ`, `ǌ`, `ĳ` and the ligatures (`ﬁ`) their letters.
+
+A character outside these captures (another script, a typographic sign such as `–` or `’`, a letter
+of another block) sorts after all of these by code point, and a control character before them: our
+choice, so it may not sort as Excel sorts it. The case of a letter outside the first plane (Deseret,
+Osage) is not ignored, uncaptured too.
+
+What a function takes as the same text (capture `fold_functions`):
+
+- `=`, criteria (`COUNTIF(r,"ß")` counts `ss`), `SWITCH`, `UNIQUE`, `GROUPBY`, `XMATCH` and `XLOOKUP`:
+  what the platform's order holds equal, an `é` typed as a letter and an accent included.
+- `MATCH`, `VLOOKUP`, `HLOOKUP`, `SEARCH` and every pattern with `*` or `?`: character for character,
+  so `MATCH("ß",r,0)` finds `ẞ` and passes over `ss`.
+- `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case: as `LOWER` gives them (`TEXTBEFORE` is the
+  one captured).
+
+These rows differ from Excel, and are listed in `tests/test_captures.py`:
+
+- On the Mac, a text that begins with `ß` or a ligature against one with its letters spelled out
+  (18 rows): the letters are equal, and Excel decides a later difference another way there than
+  inside a word (`ßa` sorts after `ssb`, while `maßen` sorts before `masses`).
+- On the Mac, 9 rows of `ẛ`: `=` takes it as `ṡ`, and `SORT` places it apart, after `ș`; and the iota
+  below, alone, which equals `ι` (one row).
+- On the Mac, `άνθρωπος` sorts before `ΑΝΘΟΣ`, against the order of their letters (5 rows).
+- An accent Unicode does not compose with its letter (`x` and an acute) sorts after the letter's
+  other forms (3 rows on both platforms); on Windows a letter with two accents typed out of order
+  equals the usual one (7 rows).
 
 ### A row off the grid
 

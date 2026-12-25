@@ -1,0 +1,2021 @@
+# suite: collate_latin
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-24
+# generator: capture/suites.py:collate_latin
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'BC1': 'a', 'BC2': 'b', 'BC3': 'c', 'BC4': 'd', 'BC5': 'e', 'BC6': 'f', 'BC7': 'g', 'BC8': 'h', 'BC9': 'i', 'BC10': 'j', 'BC11': 'k', 'BC12': 'l', 'BC13': 'm', 'BC14': 'n', 'BC15': 'o', 'BC16': 'p', 'BC17': 'q', 'BC18': 'r', 'BC19': 's', 'BC20': 't', 'BC21': 'u', 'BC22': 'v', 'BC23': 'w', 'BC24': 'x', 'BC25': 'y', 'BC26': 'z', 'BC27': 'A', 'BC28': 'B', 'BC29': 'C', 'BC30': 'D', 'BC31': 'E', 'BC32': 'F', 'BC33': 'G', 'BC34': 'H', 'BC35': 'I', 'BC36': 'J', 'BC37': 'K', 'BC38': 'L', 'BC39': 'M', 'BC40': 'N', 'BC41': 'O', 'BC42': 'P', 'BC43': 'Q', 'BC44': 'R', 'BC45': 'S', 'BC46': 'T', 'BC47': 'U', 'BC48': 'V', 'BC49': 'W', 'BC50': 'X', 'BC51': 'Y', 'BC52': 'Z', 'BC53': 'À', 'BC54': 'Á', 'BC55': 'Â', 'BC56': 'Ã', 'BC57': 'Ä', 'BC58': 'Å', 'BC59': 'Æ', 'BC60': 'Ç', 'BC61': 'È', 'BC62': 'É', 'BC63': 'Ê', 'BC64': 'Ë', 'BC65': 'Ì', 'BC66': 'Í', 'BC67': 'Î', 'BC68': 'Ï', 'BC69': 'Ð', 'BC70': 'Ñ', 'BC71': 'Ò', 'BC72': 'Ó', 'BC73': 'Ô', 'BC74': 'Õ', 'BC75': 'Ö', 'BC76': 'Ø', 'BC77': 'Ù', 'BC78': 'Ú', 'BC79': 'Û', 'BC80': 'Ü', 'BC81': 'Ý', 'BC82': 'Þ', 'BC83': 'ß', 'BC84': 'à', 'BC85': 'á', 'BC86': 'â', 'BC87': 'ã', 'BC88': 'ä', 'BC89': 'å', 'BC90': 'æ', 'BC91': 'ç', 'BC92': 'è', 'BC93': 'é', 'BC94': 'ê', 'BC95': 'ë', 'BC96': 'ì', 'BC97': 'í', 'BC98': 'î', 'BC99': 'ï', 'BC100': 'ð', 'BC101': 'ñ', 'BC102': 'ò', 'BC103': 'ó', 'BC104': 'ô', 'BC105': 'õ', 'BC106': 'ö', 'BC107': 'ø', 'BC108': 'ù', 'BC109': 'ú', 'BC110': 'û', 'BC111': 'ü', 'BC112': 'ý', 'BC113': 'þ', 'BC114': 'ÿ', 'BC115': 'Ā', 'BC116': 'ā', 'BC117': 'Ă', 'BC118': 'ă', 'BC119': 'Ą', 'BC120': 'ą', 'BC121': 'Ć', 'BC122': 'ć', 'BC123': 'Ĉ', 'BC124': 'ĉ', 'BC125': 'Ċ', 'BC126': 'ċ', 'BC127': 'Č', 'BC128': 'č', 'BC129': 'Ď', 'BC130': 'ď', 'BC131': 'Đ', 'BC132': 'đ', 'BC133': 'Ē', 'BC134': 'ē', 'BC135': 'Ĕ', 'BC136': 'ĕ', 'BC137': 'Ė', 'BC138': 'ė', 'BC139': 'Ę', 'BC140': 'ę', 'BC141': 'Ě', 'BC142': 'ě', 'BC143': 'Ĝ', 'BC144': 'ĝ', 'BC145': 'Ğ', 'BC146': 'ğ', 'BC147': 'Ġ', 'BC148': 'ġ', 'BC149': 'Ģ', 'BC150': 'ģ', 'BC151': 'Ĥ', 'BC152': 'ĥ', 'BC153': 'Ħ', 'BC154': 'ħ', 'BC155': 'Ĩ', 'BC156': 'ĩ', 'BC157': 'Ī', 'BC158': 'ī', 'BC159': 'Ĭ', 'BC160': 'ĭ', 'BC161': 'Į', 'BC162': 'į', 'BC163': 'İ', 'BC164': 'ı', 'BC165': 'Ĳ', 'BC166': 'ĳ', 'BC167': 'Ĵ', 'BC168': 'ĵ', 'BC169': 'Ķ', 'BC170': 'ķ', 'BC171': 'ĸ', 'BC172': 'Ĺ', 'BC173': 'ĺ', 'BC174': 'Ļ', 'BC175': 'ļ', 'BC176': 'Ľ', 'BC177': 'ľ', 'BC178': 'Ŀ', 'BC179': 'ŀ', 'BC180': 'Ł', 'BC181': 'ł', 'BC182': 'Ń', 'BC183': 'ń', 'BC184': 'Ņ', 'BC185': 'ņ', 'BC186': 'Ň', 'BC187': 'ň', 'BC188': 'ŉ', 'BC189': 'Ŋ', 'BC190': 'ŋ', 'BC191': 'Ō', 'BC192': 'ō', 'BC193': 'Ŏ', 'BC194': 'ŏ', 'BC195': 'Ő', 'BC196': 'ő', 'BC197': 'Œ', 'BC198': 'œ', 'BC199': 'Ŕ', 'BC200': 'ŕ', 'BC201': 'Ŗ', 'BC202': 'ŗ', 'BC203': 'Ř', 'BC204': 'ř', 'BC205': 'Ś', 'BC206': 'ś', 'BC207': 'Ŝ', 'BC208': 'ŝ', 'BC209': 'Ş', 'BC210': 'ş', 'BC211': 'Š', 'BC212': 'š', 'BC213': 'Ţ', 'BC214': 'ţ', 'BC215': 'Ť', 'BC216': 'ť', 'BC217': 'Ŧ', 'BC218': 'ŧ', 'BC219': 'Ũ', 'BC220': 'ũ', 'BC221': 'Ū', 'BC222': 'ū', 'BC223': 'Ŭ', 'BC224': 'ŭ', 'BC225': 'Ů', 'BC226': 'ů', 'BC227': 'Ű', 'BC228': 'ű', 'BC229': 'Ų', 'BC230': 'ų', 'BC231': 'Ŵ', 'BC232': 'ŵ', 'BC233': 'Ŷ', 'BC234': 'ŷ', 'BC235': 'Ÿ', 'BC236': 'Ź', 'BC237': 'ź', 'BC238': 'Ż', 'BC239': 'ż', 'BC240': 'Ž', 'BC241': 'ž', 'BC242': 'ſ', 'BC243': 'ƀ', 'BC244': 'Ɓ', 'BC245': 'Ƃ', 'BC246': 'ƃ', 'BC247': 'Ƅ', 'BC248': 'ƅ', 'BC249': 'Ɔ', 'BC250': 'Ƈ', 'BC251': 'ƈ', 'BC252': 'Ɖ', 'BC253': 'Ɗ', 'BC254': 'Ƌ', 'BC255': 'ƌ', 'BC256': 'ƍ', 'BC257': 'Ǝ', 'BC258': 'Ə', 'BC259': 'Ɛ', 'BC260': 'Ƒ', 'BC261': 'ƒ', 'BC262': 'Ɠ', 'BC263': 'Ɣ', 'BC264': 'ƕ', 'BC265': 'Ɩ', 'BC266': 'Ɨ', 'BC267': 'Ƙ', 'BC268': 'ƙ', 'BC269': 'ƚ', 'BC270': 'ƛ', 'BC271': 'Ɯ', 'BC272': 'Ɲ', 'BC273': 'ƞ', 'BC274': 'Ɵ', 'BC275': 'Ơ', 'BC276': 'ơ', 'BC277': 'Ƣ', 'BC278': 'ƣ', 'BC279': 'Ƥ', 'BC280': 'ƥ', 'BC281': 'Ʀ', 'BC282': 'Ƨ', 'BC283': 'ƨ', 'BC284': 'Ʃ', 'BC285': 'ƪ', 'BC286': 'ƫ', 'BC287': 'Ƭ', 'BC288': 'ƭ', 'BC289': 'Ʈ', 'BC290': 'Ư', 'BC291': 'ư', 'BC292': 'Ʊ', 'BC293': 'Ʋ', 'BC294': 'Ƴ', 'BC295': 'ƴ', 'BC296': 'Ƶ', 'BC297': 'ƶ', 'BC298': 'Ʒ', 'BC299': 'Ƹ', 'BC300': 'ƹ', 'BC301': 'ƺ', 'BC302': 'ƻ', 'BC303': 'Ƽ', 'BC304': 'ƽ', 'BC305': 'ƾ', 'BC306': 'ƿ', 'BC307': 'ǀ', 'BC308': 'ǁ', 'BC309': 'ǂ', 'BC310': 'ǃ', 'BC311': 'Ǆ', 'BC312': 'ǅ', 'BC313': 'ǆ', 'BC314': 'Ǉ', 'BC315': 'ǈ', 'BC316': 'ǉ', 'BC317': 'Ǌ', 'BC318': 'ǋ', 'BC319': 'ǌ', 'BC320': 'Ǎ', 'BC321': 'ǎ', 'BC322': 'Ǐ', 'BC323': 'ǐ', 'BC324': 'Ǒ', 'BC325': 'ǒ', 'BC326': 'Ǔ', 'BC327': 'ǔ', 'BC328': 'Ǖ', 'BC329': 'ǖ', 'BC330': 'Ǘ', 'BC331': 'ǘ', 'BC332': 'Ǚ', 'BC333': 'ǚ', 'BC334': 'Ǜ', 'BC335': 'ǜ', 'BC336': 'ǝ', 'BC337': 'Ǟ', 'BC338': 'ǟ', 'BC339': 'Ǡ', 'BC340': 'ǡ', 'BC341': 'Ǣ', 'BC342': 'ǣ', 'BC343': 'Ǥ', 'BC344': 'ǥ', 'BC345': 'Ǧ', 'BC346': 'ǧ', 'BC347': 'Ǩ', 'BC348': 'ǩ', 'BC349': 'Ǫ', 'BC350': 'ǫ', 'BC351': 'Ǭ', 'BC352': 'ǭ', 'BC353': 'Ǯ', 'BC354': 'ǯ', 'BC355': 'ǰ', 'BC356': 'Ǳ', 'BC357': 'ǲ', 'BC358': 'ǳ', 'BC359': 'Ǵ', 'BC360': 'ǵ', 'BC361': 'Ƕ', 'BC362': 'Ƿ', 'BC363': 'Ǹ', 'BC364': 'ǹ', 'BC365': 'Ǻ', 'BC366': 'ǻ', 'BC367': 'Ǽ', 'BC368': 'ǽ', 'BC369': 'Ǿ', 'BC370': 'ǿ', 'BC371': 'Ȁ', 'BC372': 'ȁ', 'BC373': 'Ȃ', 'BC374': 'ȃ', 'BC375': 'Ȅ', 'BC376': 'ȅ', 'BC377': 'Ȇ', 'BC378': 'ȇ', 'BC379': 'Ȉ', 'BC380': 'ȉ', 'BC381': 'Ȋ', 'BC382': 'ȋ', 'BC383': 'Ȍ', 'BC384': 'ȍ', 'BC385': 'Ȏ', 'BC386': 'ȏ', 'BC387': 'Ȑ', 'BC388': 'ȑ', 'BC389': 'Ȓ', 'BC390': 'ȓ', 'BC391': 'Ȕ', 'BC392': 'ȕ', 'BC393': 'Ȗ', 'BC394': 'ȗ', 'BC395': 'Ș', 'BC396': 'ș', 'BC397': 'Ț', 'BC398': 'ț', 'BC399': 'Ȝ', 'BC400': 'ȝ', 'BC401': 'Ȟ', 'BC402': 'ȟ', 'BC403': 'Ƞ', 'BC404': 'ȡ', 'BC405': 'Ȣ', 'BC406': 'ȣ', 'BC407': 'Ȥ', 'BC408': 'ȥ', 'BC409': 'Ȧ', 'BC410': 'ȧ', 'BC411': 'Ȩ', 'BC412': 'ȩ', 'BC413': 'Ȫ', 'BC414': 'ȫ', 'BC415': 'Ȭ', 'BC416': 'ȭ', 'BC417': 'Ȯ', 'BC418': 'ȯ', 'BC419': 'Ȱ', 'BC420': 'ȱ', 'BC421': 'Ȳ', 'BC422': 'ȳ', 'BC423': 'ȴ', 'BC424': 'ȵ', 'BC425': 'ȶ', 'BC426': 'ȷ', 'BC427': 'ȸ', 'BC428': 'ȹ', 'BC429': 'Ⱥ', 'BC430': 'Ȼ', 'BC431': 'ȼ', 'BC432': 'Ƚ', 'BC433': 'Ⱦ', 'BC434': 'ȿ', 'BC435': 'ɀ', 'BC436': 'Ɂ', 'BC437': 'ɂ', 'BC438': 'Ƀ', 'BC439': 'Ʉ', 'BC440': 'Ʌ', 'BC441': 'Ɇ', 'BC442': 'ɇ', 'BC443': 'Ɉ', 'BC444': 'ɉ', 'BC445': 'Ɋ', 'BC446': 'ɋ', 'BC447': 'Ɍ', 'BC448': 'ɍ', 'BC449': 'Ɏ', 'BC450': 'ɏ', 'BC451': 'Ḁ', 'BC452': 'ḁ', 'BC453': 'Ḃ', 'BC454': 'ḃ', 'BC455': 'Ḅ', 'BC456': 'ḅ', 'BC457': 'Ḇ', 'BC458': 'ḇ', 'BC459': 'Ḉ', 'BC460': 'ḉ', 'BC461': 'Ḋ', 'BC462': 'ḋ', 'BC463': 'Ḍ', 'BC464': 'ḍ', 'BC465': 'Ḏ', 'BC466': 'ḏ', 'BC467': 'Ḑ', 'BC468': 'ḑ', 'BC469': 'Ḓ', 'BC470': 'ḓ', 'BC471': 'Ḕ', 'BC472': 'ḕ', 'BC473': 'Ḗ', 'BC474': 'ḗ', 'BC475': 'Ḙ', 'BC476': 'ḙ', 'BC477': 'Ḛ', 'BC478': 'ḛ', 'BC479': 'Ḝ', 'BC480': 'ḝ', 'BC481': 'Ḟ', 'BC482': 'ḟ', 'BC483': 'Ḡ', 'BC484': 'ḡ', 'BC485': 'Ḣ', 'BC486': 'ḣ', 'BC487': 'Ḥ', 'BC488': 'ḥ', 'BC489': 'Ḧ', 'BC490': 'ḧ', 'BC491': 'Ḩ', 'BC492': 'ḩ', 'BC493': 'Ḫ', 'BC494': 'ḫ', 'BC495': 'Ḭ', 'BC496': 'ḭ', 'BC497': 'Ḯ', 'BC498': 'ḯ', 'BC499': 'Ḱ', 'BC500': 'ḱ', 'BC501': 'Ḳ', 'BC502': 'ḳ', 'BC503': 'Ḵ', 'BC504': 'ḵ', 'BC505': 'Ḷ', 'BC506': 'ḷ', 'BC507': 'Ḹ', 'BC508': 'ḹ', 'BC509': 'Ḻ', 'BC510': 'ḻ', 'BC511': 'Ḽ', 'BC512': 'ḽ', 'BC513': 'Ḿ', 'BC514': 'ḿ', 'BC515': 'Ṁ', 'BC516': 'ṁ', 'BC517': 'Ṃ', 'BC518': 'ṃ', 'BC519': 'Ṅ', 'BC520': 'ṅ', 'BC521': 'Ṇ', 'BC522': 'ṇ', 'BC523': 'Ṉ', 'BC524': 'ṉ', 'BC525': 'Ṋ', 'BC526': 'ṋ', 'BC527': 'Ṍ', 'BC528': 'ṍ', 'BC529': 'Ṏ', 'BC530': 'ṏ', 'BC531': 'Ṑ', 'BC532': 'ṑ', 'BC533': 'Ṓ', 'BC534': 'ṓ', 'BC535': 'Ṕ', 'BC536': 'ṕ', 'BC537': 'Ṗ', 'BC538': 'ṗ', 'BC539': 'Ṙ', 'BC540': 'ṙ', 'BC541': 'Ṛ', 'BC542': 'ṛ', 'BC543': 'Ṝ', 'BC544': 'ṝ', 'BC545': 'Ṟ', 'BC546': 'ṟ', 'BC547': 'Ṡ', 'BC548': 'ṡ', 'BC549': 'Ṣ', 'BC550': 'ṣ', 'BC551': 'Ṥ', 'BC552': 'ṥ', 'BC553': 'Ṧ', 'BC554': 'ṧ', 'BC555': 'Ṩ', 'BC556': 'ṩ', 'BC557': 'Ṫ', 'BC558': 'ṫ', 'BC559': 'Ṭ', 'BC560': 'ṭ', 'BC561': 'Ṯ', 'BC562': 'ṯ', 'BC563': 'Ṱ', 'BC564': 'ṱ', 'BC565': 'Ṳ', 'BC566': 'ṳ', 'BC567': 'Ṵ', 'BC568': 'ṵ', 'BC569': 'Ṷ', 'BC570': 'ṷ', 'BC571': 'Ṹ', 'BC572': 'ṹ', 'BC573': 'Ṻ', 'BC574': 'ṻ', 'BC575': 'Ṽ', 'BC576': 'ṽ', 'BC577': 'Ṿ', 'BC578': 'ṿ', 'BC579': 'Ẁ', 'BC580': 'ẁ', 'BC581': 'Ẃ', 'BC582': 'ẃ', 'BC583': 'Ẅ', 'BC584': 'ẅ', 'BC585': 'Ẇ', 'BC586': 'ẇ', 'BC587': 'Ẉ', 'BC588': 'ẉ', 'BC589': 'Ẋ', 'BC590': 'ẋ', 'BC591': 'Ẍ', 'BC592': 'ẍ', 'BC593': 'Ẏ', 'BC594': 'ẏ', 'BC595': 'Ẑ', 'BC596': 'ẑ', 'BC597': 'Ẓ', 'BC598': 'ẓ', 'BC599': 'Ẕ', 'BC600': 'ẕ', 'BC601': 'ẖ', 'BC602': 'ẗ', 'BC603': 'ẘ', 'BC604': 'ẙ', 'BC605': 'ẚ', 'BC606': 'ẛ', 'BC607': 'ẜ', 'BC608': 'ẝ', 'BC609': 'ẞ', 'BC610': 'ẟ', 'BC611': 'Ạ', 'BC612': 'ạ', 'BC613': 'Ả', 'BC614': 'ả', 'BC615': 'Ấ', 'BC616': 'ấ', 'BC617': 'Ầ', 'BC618': 'ầ', 'BC619': 'Ẩ', 'BC620': 'ẩ', 'BC621': 'Ẫ', 'BC622': 'ẫ', 'BC623': 'Ậ', 'BC624': 'ậ', 'BC625': 'Ắ', 'BC626': 'ắ', 'BC627': 'Ằ', 'BC628': 'ằ', 'BC629': 'Ẳ', 'BC630': 'ẳ', 'BC631': 'Ẵ', 'BC632': 'ẵ', 'BC633': 'Ặ', 'BC634': 'ặ', 'BC635': 'Ẹ', 'BC636': 'ẹ', 'BC637': 'Ẻ', 'BC638': 'ẻ', 'BC639': 'Ẽ', 'BC640': 'ẽ', 'BC641': 'Ế', 'BC642': 'ế', 'BC643': 'Ề', 'BC644': 'ề', 'BC645': 'Ể', 'BC646': 'ể', 'BC647': 'Ễ', 'BC648': 'ễ', 'BC649': 'Ệ', 'BC650': 'ệ', 'BC651': 'Ỉ', 'BC652': 'ỉ', 'BC653': 'Ị', 'BC654': 'ị', 'BC655': 'Ọ', 'BC656': 'ọ', 'BC657': 'Ỏ', 'BC658': 'ỏ', 'BC659': 'Ố', 'BC660': 'ố', 'BC661': 'Ồ', 'BC662': 'ồ', 'BC663': 'Ổ', 'BC664': 'ổ', 'BC665': 'Ỗ', 'BC666': 'ỗ', 'BC667': 'Ộ', 'BC668': 'ộ', 'BC669': 'Ớ', 'BC670': 'ớ', 'BC671': 'Ờ', 'BC672': 'ờ', 'BC673': 'Ở', 'BC674': 'ở', 'BC675': 'Ỡ', 'BC676': 'ỡ', 'BC677': 'Ợ', 'BC678': 'ợ', 'BC679': 'Ụ', 'BC680': 'ụ', 'BC681': 'Ủ', 'BC682': 'ủ', 'BC683': 'Ứ', 'BC684': 'ứ', 'BC685': 'Ừ', 'BC686': 'ừ', 'BC687': 'Ử', 'BC688': 'ử', 'BC689': 'Ữ', 'BC690': 'ữ', 'BC691': 'Ự', 'BC692': 'ự', 'BC693': 'Ỳ', 'BC694': 'ỳ', 'BC695': 'Ỵ', 'BC696': 'ỵ', 'BC697': 'Ỷ', 'BC698': 'ỷ', 'BC699': 'Ỹ', 'BC700': 'ỹ', 'BC701': 'Ỻ', 'BC702': 'ỻ', 'BC703': 'Ỽ', 'BC704': 'ỽ', 'BC705': 'Ỿ', 'BC706': 'ỿ', 'BC707': 'Ά', 'BC708': 'Έ', 'BC709': 'Ή', 'BC710': 'Ί', 'BC711': 'Ό', 'BC712': 'Ύ', 'BC713': 'Ώ', 'BC714': 'ΐ', 'BC715': 'Α', 'BC716': 'Β', 'BC717': 'Γ', 'BC718': 'Δ', 'BC719': 'Ε', 'BC720': 'Ζ', 'BC721': 'Η', 'BC722': 'Θ', 'BC723': 'Ι', 'BC724': 'Κ', 'BC725': 'Λ', 'BC726': 'Μ', 'BC727': 'Ν', 'BC728': 'Ξ', 'BC729': 'Ο', 'BC730': 'Π', 'BC731': 'Ρ', 'BC732': 'Σ', 'BC733': 'Τ', 'BC734': 'Υ', 'BC735': 'Φ', 'BC736': 'Χ', 'BC737': 'Ψ', 'BC738': 'Ω', 'BC739': 'Ϊ', 'BC740': 'Ϋ', 'BC741': 'ά', 'BC742': 'έ', 'BC743': 'ή', 'BC744': 'ί', 'BC745': 'ΰ', 'BC746': 'α', 'BC747': 'β', 'BC748': 'γ', 'BC749': 'δ', 'BC750': 'ε', 'BC751': 'ζ', 'BC752': 'η', 'BC753': 'θ', 'BC754': 'ι', 'BC755': 'κ', 'BC756': 'λ', 'BC757': 'μ', 'BC758': 'ν', 'BC759': 'ξ', 'BC760': 'ο', 'BC761': 'π', 'BC762': 'ρ', 'BC763': 'ς', 'BC764': 'σ', 'BC765': 'τ', 'BC766': 'υ', 'BC767': 'φ', 'BC768': 'χ', 'BC769': 'ψ', 'BC770': 'ω', 'BC771': 'ϊ', 'BC772': 'ϋ', 'BC773': 'ό', 'BC774': 'ύ', 'BC775': 'ώ', 'BC776': 'Ϗ', 'BC777': 'Ѐ', 'BC778': 'Ё', 'BC779': 'Ђ', 'BC780': 'Ѓ', 'BC781': 'Є', 'BC782': 'Ѕ', 'BC783': 'І', 'BC784': 'Ї', 'BC785': 'Ј', 'BC786': 'Љ', 'BC787': 'Њ', 'BC788': 'Ћ', 'BC789': 'Ќ', 'BC790': 'Ѝ', 'BC791': 'Ў', 'BC792': 'Џ', 'BC793': 'А', 'BC794': 'Б', 'BC795': 'В', 'BC796': 'Г', 'BC797': 'Д', 'BC798': 'Е', 'BC799': 'Ж', 'BC800': 'З', 'BC801': 'И', 'BC802': 'Й', 'BC803': 'К', 'BC804': 'Л', 'BC805': 'М', 'BC806': 'Н', 'BC807': 'О', 'BC808': 'П', 'BC809': 'Р', 'BC810': 'С', 'BC811': 'Т', 'BC812': 'У', 'BC813': 'Ф', 'BC814': 'Х', 'BC815': 'Ц', 'BC816': 'Ч', 'BC817': 'Ш', 'BC818': 'Щ', 'BC819': 'Ъ', 'BC820': 'Ы', 'BC821': 'Ь', 'BC822': 'Э', 'BC823': 'Ю', 'BC824': 'Я', 'BC825': 'а', 'BC826': 'б', 'BC827': 'в', 'BC828': 'г', 'BC829': 'д', 'BC830': 'е', 'BC831': 'ж', 'BC832': 'з', 'BC833': 'и', 'BC834': 'й', 'BC835': 'к', 'BC836': 'л', 'BC837': 'м', 'BC838': 'н', 'BC839': 'о', 'BC840': 'п', 'BC841': 'р', 'BC842': 'с', 'BC843': 'т', 'BC844': 'у', 'BC845': 'ф', 'BC846': 'х', 'BC847': 'ц', 'BC848': 'ч', 'BC849': 'ш', 'BC850': 'щ', 'BC851': 'ъ', 'BC852': 'ы', 'BC853': 'ь', 'BC854': 'э', 'BC855': 'ю', 'BC856': 'я', 'BC857': 'ѐ', 'BC858': 'ё', 'BC859': 'ђ', 'BC860': 'ѓ', 'BC861': 'є', 'BC862': 'ѕ', 'BC863': 'і', 'BC864': 'ї', 'BC865': 'ј', 'BC866': 'љ', 'BC867': 'њ', 'BC868': 'ћ', 'BC869': 'ќ', 'BC870': 'ѝ', 'BC871': 'ў', 'BC872': 'џ'}
+# columns: suite tag case formula inputs expected_type expected_repr
+collate_latin	sort	1	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(1.0,)	str	'a'
+collate_latin	sort	2	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(2.0,)	str	'A'
+collate_latin	sort	3	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(3.0,)	str	'Á'
+collate_latin	sort	4	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(4.0,)	str	'á'
+collate_latin	sort	5	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(5.0,)	str	'À'
+collate_latin	sort	6	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(6.0,)	str	'à'
+collate_latin	sort	7	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(7.0,)	str	'Ă'
+collate_latin	sort	8	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(8.0,)	str	'ă'
+collate_latin	sort	9	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(9.0,)	str	'Ắ'
+collate_latin	sort	10	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(10.0,)	str	'ắ'
+collate_latin	sort	11	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(11.0,)	str	'Ằ'
+collate_latin	sort	12	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(12.0,)	str	'ằ'
+collate_latin	sort	13	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(13.0,)	str	'Ẵ'
+collate_latin	sort	14	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(14.0,)	str	'ẵ'
+collate_latin	sort	15	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(15.0,)	str	'Ẳ'
+collate_latin	sort	16	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(16.0,)	str	'ẳ'
+collate_latin	sort	17	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(17.0,)	str	'Â'
+collate_latin	sort	18	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(18.0,)	str	'â'
+collate_latin	sort	19	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(19.0,)	str	'Ấ'
+collate_latin	sort	20	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(20.0,)	str	'ấ'
+collate_latin	sort	21	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(21.0,)	str	'Ầ'
+collate_latin	sort	22	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(22.0,)	str	'ầ'
+collate_latin	sort	23	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(23.0,)	str	'Ẫ'
+collate_latin	sort	24	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(24.0,)	str	'ẫ'
+collate_latin	sort	25	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(25.0,)	str	'Ẩ'
+collate_latin	sort	26	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(26.0,)	str	'ẩ'
+collate_latin	sort	27	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(27.0,)	str	'Ǎ'
+collate_latin	sort	28	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(28.0,)	str	'ǎ'
+collate_latin	sort	29	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(29.0,)	str	'Å'
+collate_latin	sort	30	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(30.0,)	str	'å'
+collate_latin	sort	31	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(31.0,)	str	'Ǻ'
+collate_latin	sort	32	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(32.0,)	str	'ǻ'
+collate_latin	sort	33	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(33.0,)	str	'Ä'
+collate_latin	sort	34	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(34.0,)	str	'ä'
+collate_latin	sort	35	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(35.0,)	str	'Ǟ'
+collate_latin	sort	36	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(36.0,)	str	'ǟ'
+collate_latin	sort	37	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(37.0,)	str	'Ã'
+collate_latin	sort	38	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(38.0,)	str	'ã'
+collate_latin	sort	39	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(39.0,)	str	'Ȧ'
+collate_latin	sort	40	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(40.0,)	str	'ȧ'
+collate_latin	sort	41	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(41.0,)	str	'Ǡ'
+collate_latin	sort	42	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(42.0,)	str	'ǡ'
+collate_latin	sort	43	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(43.0,)	str	'Ą'
+collate_latin	sort	44	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(44.0,)	str	'ą'
+collate_latin	sort	45	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(45.0,)	str	'Ā'
+collate_latin	sort	46	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(46.0,)	str	'ā'
+collate_latin	sort	47	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(47.0,)	str	'Ả'
+collate_latin	sort	48	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(48.0,)	str	'ả'
+collate_latin	sort	49	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(49.0,)	str	'Ȁ'
+collate_latin	sort	50	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(50.0,)	str	'ȁ'
+collate_latin	sort	51	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(51.0,)	str	'Ȃ'
+collate_latin	sort	52	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(52.0,)	str	'ȃ'
+collate_latin	sort	53	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(53.0,)	str	'Ạ'
+collate_latin	sort	54	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(54.0,)	str	'ạ'
+collate_latin	sort	55	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(55.0,)	str	'Ặ'
+collate_latin	sort	56	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(56.0,)	str	'ặ'
+collate_latin	sort	57	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(57.0,)	str	'Ậ'
+collate_latin	sort	58	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(58.0,)	str	'ậ'
+collate_latin	sort	59	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(59.0,)	str	'Ḁ'
+collate_latin	sort	60	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(60.0,)	str	'ḁ'
+collate_latin	sort	61	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(61.0,)	str	'Æ'
+collate_latin	sort	62	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(62.0,)	str	'æ'
+collate_latin	sort	63	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(63.0,)	str	'Ǽ'
+collate_latin	sort	64	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(64.0,)	str	'ǽ'
+collate_latin	sort	65	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(65.0,)	str	'Ǣ'
+collate_latin	sort	66	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(66.0,)	str	'ǣ'
+collate_latin	sort	67	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(67.0,)	str	'ẚ'
+collate_latin	sort	68	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(68.0,)	str	'Ⱥ'
+collate_latin	sort	69	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(69.0,)	str	'b'
+collate_latin	sort	70	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(70.0,)	str	'B'
+collate_latin	sort	71	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(71.0,)	str	'Ḃ'
+collate_latin	sort	72	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(72.0,)	str	'ḃ'
+collate_latin	sort	73	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(73.0,)	str	'Ḅ'
+collate_latin	sort	74	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(74.0,)	str	'ḅ'
+collate_latin	sort	75	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(75.0,)	str	'Ḇ'
+collate_latin	sort	76	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(76.0,)	str	'ḇ'
+collate_latin	sort	77	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(77.0,)	str	'ƀ'
+collate_latin	sort	78	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(78.0,)	str	'Ƀ'
+collate_latin	sort	79	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(79.0,)	str	'Ɓ'
+collate_latin	sort	80	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(80.0,)	str	'Ƃ'
+collate_latin	sort	81	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(81.0,)	str	'ƃ'
+collate_latin	sort	82	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(82.0,)	str	'c'
+collate_latin	sort	83	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(83.0,)	str	'C'
+collate_latin	sort	84	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(84.0,)	str	'Ć'
+collate_latin	sort	85	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(85.0,)	str	'ć'
+collate_latin	sort	86	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(86.0,)	str	'Ĉ'
+collate_latin	sort	87	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(87.0,)	str	'ĉ'
+collate_latin	sort	88	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(88.0,)	str	'Č'
+collate_latin	sort	89	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(89.0,)	str	'č'
+collate_latin	sort	90	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(90.0,)	str	'Ċ'
+collate_latin	sort	91	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(91.0,)	str	'ċ'
+collate_latin	sort	92	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(92.0,)	str	'Ç'
+collate_latin	sort	93	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(93.0,)	str	'ç'
+collate_latin	sort	94	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(94.0,)	str	'Ḉ'
+collate_latin	sort	95	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(95.0,)	str	'ḉ'
+collate_latin	sort	96	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(96.0,)	str	'Ȼ'
+collate_latin	sort	97	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(97.0,)	str	'ȼ'
+collate_latin	sort	98	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(98.0,)	str	'Ƈ'
+collate_latin	sort	99	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(99.0,)	str	'ƈ'
+collate_latin	sort	100	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(100.0,)	str	'd'
+collate_latin	sort	101	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(101.0,)	str	'D'
+collate_latin	sort	102	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(102.0,)	str	'Ď'
+collate_latin	sort	103	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(103.0,)	str	'ď'
+collate_latin	sort	104	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(104.0,)	str	'Ḋ'
+collate_latin	sort	105	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(105.0,)	str	'ḋ'
+collate_latin	sort	106	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(106.0,)	str	'Ḑ'
+collate_latin	sort	107	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(107.0,)	str	'ḑ'
+collate_latin	sort	108	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(108.0,)	str	'Đ'
+collate_latin	sort	109	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(109.0,)	str	'đ'
+collate_latin	sort	110	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(110.0,)	str	'Ḍ'
+collate_latin	sort	111	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(111.0,)	str	'ḍ'
+collate_latin	sort	112	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(112.0,)	str	'Ḓ'
+collate_latin	sort	113	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(113.0,)	str	'ḓ'
+collate_latin	sort	114	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(114.0,)	str	'Ḏ'
+collate_latin	sort	115	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(115.0,)	str	'ḏ'
+collate_latin	sort	116	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(116.0,)	str	'Ð'
+collate_latin	sort	117	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(117.0,)	str	'ð'
+collate_latin	sort	118	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(118.0,)	str	'ȸ'
+collate_latin	sort	119	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(119.0,)	str	'Ǳ'
+collate_latin	sort	120	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(120.0,)	str	'ǲ'
+collate_latin	sort	121	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(121.0,)	str	'ǳ'
+collate_latin	sort	122	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(122.0,)	str	'Ǆ'
+collate_latin	sort	123	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(123.0,)	str	'ǅ'
+collate_latin	sort	124	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(124.0,)	str	'ǆ'
+collate_latin	sort	125	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(125.0,)	str	'Ɖ'
+collate_latin	sort	126	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(126.0,)	str	'Ɗ'
+collate_latin	sort	127	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(127.0,)	str	'Ƌ'
+collate_latin	sort	128	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(128.0,)	str	'ƌ'
+collate_latin	sort	129	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(129.0,)	str	'ȡ'
+collate_latin	sort	130	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(130.0,)	str	'ẟ'
+collate_latin	sort	131	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(131.0,)	str	'e'
+collate_latin	sort	132	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(132.0,)	str	'E'
+collate_latin	sort	133	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(133.0,)	str	'É'
+collate_latin	sort	134	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(134.0,)	str	'é'
+collate_latin	sort	135	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(135.0,)	str	'È'
+collate_latin	sort	136	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(136.0,)	str	'è'
+collate_latin	sort	137	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(137.0,)	str	'Ĕ'
+collate_latin	sort	138	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(138.0,)	str	'ĕ'
+collate_latin	sort	139	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(139.0,)	str	'Ê'
+collate_latin	sort	140	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(140.0,)	str	'ê'
+collate_latin	sort	141	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(141.0,)	str	'Ế'
+collate_latin	sort	142	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(142.0,)	str	'ế'
+collate_latin	sort	143	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(143.0,)	str	'Ề'
+collate_latin	sort	144	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(144.0,)	str	'ề'
+collate_latin	sort	145	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(145.0,)	str	'Ễ'
+collate_latin	sort	146	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(146.0,)	str	'ễ'
+collate_latin	sort	147	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(147.0,)	str	'Ể'
+collate_latin	sort	148	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(148.0,)	str	'ể'
+collate_latin	sort	149	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(149.0,)	str	'Ě'
+collate_latin	sort	150	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(150.0,)	str	'ě'
+collate_latin	sort	151	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(151.0,)	str	'Ë'
+collate_latin	sort	152	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(152.0,)	str	'ë'
+collate_latin	sort	153	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(153.0,)	str	'Ẽ'
+collate_latin	sort	154	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(154.0,)	str	'ẽ'
+collate_latin	sort	155	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(155.0,)	str	'Ė'
+collate_latin	sort	156	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(156.0,)	str	'ė'
+collate_latin	sort	157	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(157.0,)	str	'Ȩ'
+collate_latin	sort	158	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(158.0,)	str	'ȩ'
+collate_latin	sort	159	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(159.0,)	str	'Ḝ'
+collate_latin	sort	160	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(160.0,)	str	'ḝ'
+collate_latin	sort	161	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(161.0,)	str	'Ę'
+collate_latin	sort	162	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(162.0,)	str	'ę'
+collate_latin	sort	163	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(163.0,)	str	'Ē'
+collate_latin	sort	164	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(164.0,)	str	'ē'
+collate_latin	sort	165	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(165.0,)	str	'Ḗ'
+collate_latin	sort	166	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(166.0,)	str	'ḗ'
+collate_latin	sort	167	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(167.0,)	str	'Ḕ'
+collate_latin	sort	168	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(168.0,)	str	'ḕ'
+collate_latin	sort	169	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(169.0,)	str	'Ẻ'
+collate_latin	sort	170	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(170.0,)	str	'ẻ'
+collate_latin	sort	171	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(171.0,)	str	'Ȅ'
+collate_latin	sort	172	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(172.0,)	str	'ȅ'
+collate_latin	sort	173	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(173.0,)	str	'Ȇ'
+collate_latin	sort	174	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(174.0,)	str	'ȇ'
+collate_latin	sort	175	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(175.0,)	str	'Ẹ'
+collate_latin	sort	176	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(176.0,)	str	'ẹ'
+collate_latin	sort	177	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(177.0,)	str	'Ệ'
+collate_latin	sort	178	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(178.0,)	str	'ệ'
+collate_latin	sort	179	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(179.0,)	str	'Ḙ'
+collate_latin	sort	180	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(180.0,)	str	'ḙ'
+collate_latin	sort	181	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(181.0,)	str	'Ḛ'
+collate_latin	sort	182	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(182.0,)	str	'ḛ'
+collate_latin	sort	183	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(183.0,)	str	'Ɇ'
+collate_latin	sort	184	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(184.0,)	str	'ɇ'
+collate_latin	sort	185	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(185.0,)	str	'Ǝ'
+collate_latin	sort	186	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(186.0,)	str	'ǝ'
+collate_latin	sort	187	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(187.0,)	str	'Ə'
+collate_latin	sort	188	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(188.0,)	str	'Ɛ'
+collate_latin	sort	189	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(189.0,)	str	'f'
+collate_latin	sort	190	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(190.0,)	str	'F'
+collate_latin	sort	191	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(191.0,)	str	'Ḟ'
+collate_latin	sort	192	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(192.0,)	str	'ḟ'
+collate_latin	sort	193	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(193.0,)	str	'Ƒ'
+collate_latin	sort	194	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(194.0,)	str	'ƒ'
+collate_latin	sort	195	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(195.0,)	str	'g'
+collate_latin	sort	196	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(196.0,)	str	'G'
+collate_latin	sort	197	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(197.0,)	str	'Ǵ'
+collate_latin	sort	198	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(198.0,)	str	'ǵ'
+collate_latin	sort	199	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(199.0,)	str	'Ğ'
+collate_latin	sort	200	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(200.0,)	str	'ğ'
+collate_latin	sort	201	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(201.0,)	str	'Ĝ'
+collate_latin	sort	202	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(202.0,)	str	'ĝ'
+collate_latin	sort	203	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(203.0,)	str	'Ǧ'
+collate_latin	sort	204	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(204.0,)	str	'ǧ'
+collate_latin	sort	205	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(205.0,)	str	'Ġ'
+collate_latin	sort	206	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(206.0,)	str	'ġ'
+collate_latin	sort	207	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(207.0,)	str	'Ģ'
+collate_latin	sort	208	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(208.0,)	str	'ģ'
+collate_latin	sort	209	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(209.0,)	str	'Ḡ'
+collate_latin	sort	210	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(210.0,)	str	'ḡ'
+collate_latin	sort	211	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(211.0,)	str	'Ǥ'
+collate_latin	sort	212	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(212.0,)	str	'ǥ'
+collate_latin	sort	213	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(213.0,)	str	'Ɠ'
+collate_latin	sort	214	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(214.0,)	str	'Ɣ'
+collate_latin	sort	215	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(215.0,)	str	'Ƣ'
+collate_latin	sort	216	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(216.0,)	str	'ƣ'
+collate_latin	sort	217	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(217.0,)	str	'h'
+collate_latin	sort	218	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(218.0,)	str	'H'
+collate_latin	sort	219	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(219.0,)	str	'Ĥ'
+collate_latin	sort	220	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(220.0,)	str	'ĥ'
+collate_latin	sort	221	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(221.0,)	str	'Ȟ'
+collate_latin	sort	222	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(222.0,)	str	'ȟ'
+collate_latin	sort	223	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(223.0,)	str	'Ḧ'
+collate_latin	sort	224	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(224.0,)	str	'ḧ'
+collate_latin	sort	225	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(225.0,)	str	'Ḣ'
+collate_latin	sort	226	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(226.0,)	str	'ḣ'
+collate_latin	sort	227	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(227.0,)	str	'Ḩ'
+collate_latin	sort	228	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(228.0,)	str	'ḩ'
+collate_latin	sort	229	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(229.0,)	str	'Ħ'
+collate_latin	sort	230	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(230.0,)	str	'ħ'
+collate_latin	sort	231	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(231.0,)	str	'Ḥ'
+collate_latin	sort	232	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(232.0,)	str	'ḥ'
+collate_latin	sort	233	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(233.0,)	str	'Ḫ'
+collate_latin	sort	234	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(234.0,)	str	'ḫ'
+collate_latin	sort	235	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(235.0,)	str	'ẖ'
+collate_latin	sort	236	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(236.0,)	str	'ƕ'
+collate_latin	sort	237	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(237.0,)	str	'Ƕ'
+collate_latin	sort	238	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(238.0,)	str	'i'
+collate_latin	sort	239	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(239.0,)	str	'I'
+collate_latin	sort	240	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(240.0,)	str	'Í'
+collate_latin	sort	241	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(241.0,)	str	'í'
+collate_latin	sort	242	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(242.0,)	str	'Ì'
+collate_latin	sort	243	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(243.0,)	str	'ì'
+collate_latin	sort	244	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(244.0,)	str	'Ĭ'
+collate_latin	sort	245	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(245.0,)	str	'ĭ'
+collate_latin	sort	246	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(246.0,)	str	'Î'
+collate_latin	sort	247	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(247.0,)	str	'î'
+collate_latin	sort	248	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(248.0,)	str	'Ǐ'
+collate_latin	sort	249	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(249.0,)	str	'ǐ'
+collate_latin	sort	250	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(250.0,)	str	'Ï'
+collate_latin	sort	251	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(251.0,)	str	'ï'
+collate_latin	sort	252	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(252.0,)	str	'Ḯ'
+collate_latin	sort	253	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(253.0,)	str	'ḯ'
+collate_latin	sort	254	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(254.0,)	str	'Ĩ'
+collate_latin	sort	255	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(255.0,)	str	'ĩ'
+collate_latin	sort	256	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(256.0,)	str	'İ'
+collate_latin	sort	257	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(257.0,)	str	'Į'
+collate_latin	sort	258	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(258.0,)	str	'į'
+collate_latin	sort	259	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(259.0,)	str	'Ī'
+collate_latin	sort	260	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(260.0,)	str	'ī'
+collate_latin	sort	261	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(261.0,)	str	'Ỉ'
+collate_latin	sort	262	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(262.0,)	str	'ỉ'
+collate_latin	sort	263	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(263.0,)	str	'Ȉ'
+collate_latin	sort	264	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(264.0,)	str	'ȉ'
+collate_latin	sort	265	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(265.0,)	str	'Ȋ'
+collate_latin	sort	266	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(266.0,)	str	'ȋ'
+collate_latin	sort	267	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(267.0,)	str	'Ị'
+collate_latin	sort	268	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(268.0,)	str	'ị'
+collate_latin	sort	269	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(269.0,)	str	'Ḭ'
+collate_latin	sort	270	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(270.0,)	str	'ḭ'
+collate_latin	sort	271	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(271.0,)	str	'Ĳ'
+collate_latin	sort	272	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(272.0,)	str	'ĳ'
+collate_latin	sort	273	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(273.0,)	str	'ı'
+collate_latin	sort	274	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(274.0,)	str	'Ɨ'
+collate_latin	sort	275	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(275.0,)	str	'Ɩ'
+collate_latin	sort	276	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(276.0,)	str	'j'
+collate_latin	sort	277	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(277.0,)	str	'J'
+collate_latin	sort	278	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(278.0,)	str	'Ĵ'
+collate_latin	sort	279	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(279.0,)	str	'ĵ'
+collate_latin	sort	280	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(280.0,)	str	'ǰ'
+collate_latin	sort	281	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(281.0,)	str	'ȷ'
+collate_latin	sort	282	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(282.0,)	str	'Ɉ'
+collate_latin	sort	283	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(283.0,)	str	'ɉ'
+collate_latin	sort	284	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(284.0,)	str	'k'
+collate_latin	sort	285	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(285.0,)	str	'K'
+collate_latin	sort	286	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(286.0,)	str	'Ḱ'
+collate_latin	sort	287	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(287.0,)	str	'ḱ'
+collate_latin	sort	288	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(288.0,)	str	'Ǩ'
+collate_latin	sort	289	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(289.0,)	str	'ǩ'
+collate_latin	sort	290	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(290.0,)	str	'Ķ'
+collate_latin	sort	291	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(291.0,)	str	'ķ'
+collate_latin	sort	292	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(292.0,)	str	'Ḳ'
+collate_latin	sort	293	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(293.0,)	str	'ḳ'
+collate_latin	sort	294	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(294.0,)	str	'Ḵ'
+collate_latin	sort	295	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(295.0,)	str	'ḵ'
+collate_latin	sort	296	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(296.0,)	str	'Ƙ'
+collate_latin	sort	297	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(297.0,)	str	'ƙ'
+collate_latin	sort	298	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(298.0,)	str	'l'
+collate_latin	sort	299	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(299.0,)	str	'L'
+collate_latin	sort	300	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(300.0,)	str	'Ĺ'
+collate_latin	sort	301	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(301.0,)	str	'ĺ'
+collate_latin	sort	302	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(302.0,)	str	'Ľ'
+collate_latin	sort	303	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(303.0,)	str	'ľ'
+collate_latin	sort	304	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(304.0,)	str	'Ļ'
+collate_latin	sort	305	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(305.0,)	str	'ļ'
+collate_latin	sort	306	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(306.0,)	str	'Ł'
+collate_latin	sort	307	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(307.0,)	str	'ł'
+collate_latin	sort	308	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(308.0,)	str	'Ḷ'
+collate_latin	sort	309	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(309.0,)	str	'ḷ'
+collate_latin	sort	310	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(310.0,)	str	'Ḹ'
+collate_latin	sort	311	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(311.0,)	str	'ḹ'
+collate_latin	sort	312	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(312.0,)	str	'Ḽ'
+collate_latin	sort	313	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(313.0,)	str	'ḽ'
+collate_latin	sort	314	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(314.0,)	str	'Ḻ'
+collate_latin	sort	315	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(315.0,)	str	'ḻ'
+collate_latin	sort	316	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(316.0,)	str	'Ŀ'
+collate_latin	sort	317	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(317.0,)	str	'ŀ'
+collate_latin	sort	318	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(318.0,)	str	'Ǉ'
+collate_latin	sort	319	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(319.0,)	str	'ǈ'
+collate_latin	sort	320	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(320.0,)	str	'ǉ'
+collate_latin	sort	321	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(321.0,)	str	'Ỻ'
+collate_latin	sort	322	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(322.0,)	str	'ỻ'
+collate_latin	sort	323	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(323.0,)	str	'ƚ'
+collate_latin	sort	324	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(324.0,)	str	'Ƚ'
+collate_latin	sort	325	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(325.0,)	str	'ȴ'
+collate_latin	sort	326	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(326.0,)	str	'ƛ'
+collate_latin	sort	327	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(327.0,)	str	'm'
+collate_latin	sort	328	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(328.0,)	str	'M'
+collate_latin	sort	329	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(329.0,)	str	'Ḿ'
+collate_latin	sort	330	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(330.0,)	str	'ḿ'
+collate_latin	sort	331	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(331.0,)	str	'Ṁ'
+collate_latin	sort	332	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(332.0,)	str	'ṁ'
+collate_latin	sort	333	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(333.0,)	str	'Ṃ'
+collate_latin	sort	334	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(334.0,)	str	'ṃ'
+collate_latin	sort	335	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(335.0,)	str	'n'
+collate_latin	sort	336	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(336.0,)	str	'N'
+collate_latin	sort	337	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(337.0,)	str	'Ń'
+collate_latin	sort	338	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(338.0,)	str	'ń'
+collate_latin	sort	339	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(339.0,)	str	'Ǹ'
+collate_latin	sort	340	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(340.0,)	str	'ǹ'
+collate_latin	sort	341	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(341.0,)	str	'Ň'
+collate_latin	sort	342	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(342.0,)	str	'ň'
+collate_latin	sort	343	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(343.0,)	str	'Ñ'
+collate_latin	sort	344	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(344.0,)	str	'ñ'
+collate_latin	sort	345	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(345.0,)	str	'Ṅ'
+collate_latin	sort	346	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(346.0,)	str	'ṅ'
+collate_latin	sort	347	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(347.0,)	str	'Ņ'
+collate_latin	sort	348	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(348.0,)	str	'ņ'
+collate_latin	sort	349	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(349.0,)	str	'Ṇ'
+collate_latin	sort	350	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(350.0,)	str	'ṇ'
+collate_latin	sort	351	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(351.0,)	str	'Ṋ'
+collate_latin	sort	352	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(352.0,)	str	'ṋ'
+collate_latin	sort	353	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(353.0,)	str	'Ṉ'
+collate_latin	sort	354	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(354.0,)	str	'ṉ'
+collate_latin	sort	355	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(355.0,)	str	'Ǌ'
+collate_latin	sort	356	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(356.0,)	str	'ǋ'
+collate_latin	sort	357	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(357.0,)	str	'ǌ'
+collate_latin	sort	358	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(358.0,)	str	'Ɲ'
+collate_latin	sort	359	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(359.0,)	str	'ƞ'
+collate_latin	sort	360	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(360.0,)	str	'Ƞ'
+collate_latin	sort	361	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(361.0,)	str	'ȵ'
+collate_latin	sort	362	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(362.0,)	str	'Ŋ'
+collate_latin	sort	363	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(363.0,)	str	'ŋ'
+collate_latin	sort	364	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(364.0,)	str	'o'
+collate_latin	sort	365	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(365.0,)	str	'O'
+collate_latin	sort	366	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(366.0,)	str	'Ó'
+collate_latin	sort	367	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(367.0,)	str	'ó'
+collate_latin	sort	368	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(368.0,)	str	'Ò'
+collate_latin	sort	369	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(369.0,)	str	'ò'
+collate_latin	sort	370	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(370.0,)	str	'Ŏ'
+collate_latin	sort	371	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(371.0,)	str	'ŏ'
+collate_latin	sort	372	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(372.0,)	str	'Ô'
+collate_latin	sort	373	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(373.0,)	str	'ô'
+collate_latin	sort	374	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(374.0,)	str	'Ố'
+collate_latin	sort	375	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(375.0,)	str	'ố'
+collate_latin	sort	376	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(376.0,)	str	'Ồ'
+collate_latin	sort	377	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(377.0,)	str	'ồ'
+collate_latin	sort	378	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(378.0,)	str	'Ỗ'
+collate_latin	sort	379	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(379.0,)	str	'ỗ'
+collate_latin	sort	380	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(380.0,)	str	'Ổ'
+collate_latin	sort	381	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(381.0,)	str	'ổ'
+collate_latin	sort	382	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(382.0,)	str	'Ǒ'
+collate_latin	sort	383	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(383.0,)	str	'ǒ'
+collate_latin	sort	384	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(384.0,)	str	'Ö'
+collate_latin	sort	385	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(385.0,)	str	'ö'
+collate_latin	sort	386	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(386.0,)	str	'Ȫ'
+collate_latin	sort	387	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(387.0,)	str	'ȫ'
+collate_latin	sort	388	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(388.0,)	str	'Ő'
+collate_latin	sort	389	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(389.0,)	str	'ő'
+collate_latin	sort	390	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(390.0,)	str	'Õ'
+collate_latin	sort	391	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(391.0,)	str	'õ'
+collate_latin	sort	392	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(392.0,)	str	'Ṍ'
+collate_latin	sort	393	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(393.0,)	str	'ṍ'
+collate_latin	sort	394	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(394.0,)	str	'Ṏ'
+collate_latin	sort	395	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(395.0,)	str	'ṏ'
+collate_latin	sort	396	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(396.0,)	str	'Ȭ'
+collate_latin	sort	397	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(397.0,)	str	'ȭ'
+collate_latin	sort	398	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(398.0,)	str	'Ȯ'
+collate_latin	sort	399	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(399.0,)	str	'ȯ'
+collate_latin	sort	400	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(400.0,)	str	'Ȱ'
+collate_latin	sort	401	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(401.0,)	str	'ȱ'
+collate_latin	sort	402	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(402.0,)	str	'Ø'
+collate_latin	sort	403	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(403.0,)	str	'ø'
+collate_latin	sort	404	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(404.0,)	str	'Ǿ'
+collate_latin	sort	405	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(405.0,)	str	'ǿ'
+collate_latin	sort	406	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(406.0,)	str	'Ǫ'
+collate_latin	sort	407	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(407.0,)	str	'ǫ'
+collate_latin	sort	408	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(408.0,)	str	'Ǭ'
+collate_latin	sort	409	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(409.0,)	str	'ǭ'
+collate_latin	sort	410	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(410.0,)	str	'Ō'
+collate_latin	sort	411	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(411.0,)	str	'ō'
+collate_latin	sort	412	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(412.0,)	str	'Ṓ'
+collate_latin	sort	413	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(413.0,)	str	'ṓ'
+collate_latin	sort	414	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(414.0,)	str	'Ṑ'
+collate_latin	sort	415	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(415.0,)	str	'ṑ'
+collate_latin	sort	416	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(416.0,)	str	'Ỏ'
+collate_latin	sort	417	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(417.0,)	str	'ỏ'
+collate_latin	sort	418	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(418.0,)	str	'Ȍ'
+collate_latin	sort	419	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(419.0,)	str	'ȍ'
+collate_latin	sort	420	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(420.0,)	str	'Ȏ'
+collate_latin	sort	421	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(421.0,)	str	'ȏ'
+collate_latin	sort	422	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(422.0,)	str	'Ơ'
+collate_latin	sort	423	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(423.0,)	str	'ơ'
+collate_latin	sort	424	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(424.0,)	str	'Ớ'
+collate_latin	sort	425	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(425.0,)	str	'ớ'
+collate_latin	sort	426	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(426.0,)	str	'Ờ'
+collate_latin	sort	427	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(427.0,)	str	'ờ'
+collate_latin	sort	428	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(428.0,)	str	'Ỡ'
+collate_latin	sort	429	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(429.0,)	str	'ỡ'
+collate_latin	sort	430	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(430.0,)	str	'Ở'
+collate_latin	sort	431	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(431.0,)	str	'ở'
+collate_latin	sort	432	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(432.0,)	str	'Ợ'
+collate_latin	sort	433	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(433.0,)	str	'ợ'
+collate_latin	sort	434	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(434.0,)	str	'Ọ'
+collate_latin	sort	435	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(435.0,)	str	'ọ'
+collate_latin	sort	436	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(436.0,)	str	'Ộ'
+collate_latin	sort	437	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(437.0,)	str	'ộ'
+collate_latin	sort	438	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(438.0,)	str	'Œ'
+collate_latin	sort	439	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(439.0,)	str	'œ'
+collate_latin	sort	440	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(440.0,)	str	'Ɔ'
+collate_latin	sort	441	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(441.0,)	str	'Ɵ'
+collate_latin	sort	442	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(442.0,)	str	'Ȣ'
+collate_latin	sort	443	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(443.0,)	str	'ȣ'
+collate_latin	sort	444	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(444.0,)	str	'p'
+collate_latin	sort	445	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(445.0,)	str	'P'
+collate_latin	sort	446	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(446.0,)	str	'Ṕ'
+collate_latin	sort	447	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(447.0,)	str	'ṕ'
+collate_latin	sort	448	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(448.0,)	str	'Ṗ'
+collate_latin	sort	449	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(449.0,)	str	'ṗ'
+collate_latin	sort	450	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(450.0,)	str	'Ƥ'
+collate_latin	sort	451	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(451.0,)	str	'ƥ'
+collate_latin	sort	452	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(452.0,)	str	'q'
+collate_latin	sort	453	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(453.0,)	str	'Q'
+collate_latin	sort	454	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(454.0,)	str	'ȹ'
+collate_latin	sort	455	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(455.0,)	str	'Ɋ'
+collate_latin	sort	456	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(456.0,)	str	'ɋ'
+collate_latin	sort	457	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(457.0,)	str	'ĸ'
+collate_latin	sort	458	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(458.0,)	str	'r'
+collate_latin	sort	459	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(459.0,)	str	'R'
+collate_latin	sort	460	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(460.0,)	str	'Ŕ'
+collate_latin	sort	461	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(461.0,)	str	'ŕ'
+collate_latin	sort	462	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(462.0,)	str	'Ř'
+collate_latin	sort	463	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(463.0,)	str	'ř'
+collate_latin	sort	464	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(464.0,)	str	'Ṙ'
+collate_latin	sort	465	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(465.0,)	str	'ṙ'
+collate_latin	sort	466	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(466.0,)	str	'Ŗ'
+collate_latin	sort	467	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(467.0,)	str	'ŗ'
+collate_latin	sort	468	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(468.0,)	str	'Ȑ'
+collate_latin	sort	469	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(469.0,)	str	'ȑ'
+collate_latin	sort	470	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(470.0,)	str	'Ȓ'
+collate_latin	sort	471	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(471.0,)	str	'ȓ'
+collate_latin	sort	472	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(472.0,)	str	'Ṛ'
+collate_latin	sort	473	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(473.0,)	str	'ṛ'
+collate_latin	sort	474	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(474.0,)	str	'Ṝ'
+collate_latin	sort	475	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(475.0,)	str	'ṝ'
+collate_latin	sort	476	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(476.0,)	str	'Ṟ'
+collate_latin	sort	477	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(477.0,)	str	'ṟ'
+collate_latin	sort	478	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(478.0,)	str	'Ʀ'
+collate_latin	sort	479	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(479.0,)	str	'Ɍ'
+collate_latin	sort	480	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(480.0,)	str	'ɍ'
+collate_latin	sort	481	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(481.0,)	str	's'
+collate_latin	sort	482	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(482.0,)	str	'S'
+collate_latin	sort	483	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(483.0,)	str	'ſ'
+collate_latin	sort	484	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(484.0,)	str	'Ś'
+collate_latin	sort	485	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(485.0,)	str	'ś'
+collate_latin	sort	486	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(486.0,)	str	'Ṥ'
+collate_latin	sort	487	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(487.0,)	str	'ṥ'
+collate_latin	sort	488	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(488.0,)	str	'Ŝ'
+collate_latin	sort	489	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(489.0,)	str	'ŝ'
+collate_latin	sort	490	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(490.0,)	str	'Š'
+collate_latin	sort	491	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(491.0,)	str	'š'
+collate_latin	sort	492	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(492.0,)	str	'Ṧ'
+collate_latin	sort	493	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(493.0,)	str	'ṧ'
+collate_latin	sort	494	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(494.0,)	str	'Ṡ'
+collate_latin	sort	495	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(495.0,)	str	'ṡ'
+collate_latin	sort	496	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(496.0,)	str	'Ş'
+collate_latin	sort	497	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(497.0,)	str	'ş'
+collate_latin	sort	498	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(498.0,)	str	'Ṣ'
+collate_latin	sort	499	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(499.0,)	str	'ṣ'
+collate_latin	sort	500	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(500.0,)	str	'Ṩ'
+collate_latin	sort	501	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(501.0,)	str	'ṩ'
+collate_latin	sort	502	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(502.0,)	str	'Ș'
+collate_latin	sort	503	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(503.0,)	str	'ș'
+collate_latin	sort	504	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(504.0,)	str	'ẛ'
+collate_latin	sort	505	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(505.0,)	str	'ß'
+collate_latin	sort	506	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(506.0,)	str	'ẞ'
+collate_latin	sort	507	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(507.0,)	str	'ȿ'
+collate_latin	sort	508	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(508.0,)	str	'ẜ'
+collate_latin	sort	509	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(509.0,)	str	'ẝ'
+collate_latin	sort	510	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(510.0,)	str	'Ʃ'
+collate_latin	sort	511	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(511.0,)	str	'ƪ'
+collate_latin	sort	512	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(512.0,)	str	't'
+collate_latin	sort	513	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(513.0,)	str	'T'
+collate_latin	sort	514	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(514.0,)	str	'Ť'
+collate_latin	sort	515	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(515.0,)	str	'ť'
+collate_latin	sort	516	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(516.0,)	str	'ẗ'
+collate_latin	sort	517	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(517.0,)	str	'Ṫ'
+collate_latin	sort	518	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(518.0,)	str	'ṫ'
+collate_latin	sort	519	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(519.0,)	str	'Ţ'
+collate_latin	sort	520	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(520.0,)	str	'ţ'
+collate_latin	sort	521	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(521.0,)	str	'Ṭ'
+collate_latin	sort	522	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(522.0,)	str	'ṭ'
+collate_latin	sort	523	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(523.0,)	str	'Ț'
+collate_latin	sort	524	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(524.0,)	str	'ț'
+collate_latin	sort	525	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(525.0,)	str	'Ṱ'
+collate_latin	sort	526	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(526.0,)	str	'ṱ'
+collate_latin	sort	527	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(527.0,)	str	'Ṯ'
+collate_latin	sort	528	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(528.0,)	str	'ṯ'
+collate_latin	sort	529	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(529.0,)	str	'ƾ'
+collate_latin	sort	530	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(530.0,)	str	'Ŧ'
+collate_latin	sort	531	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(531.0,)	str	'ŧ'
+collate_latin	sort	532	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(532.0,)	str	'Ⱦ'
+collate_latin	sort	533	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(533.0,)	str	'ƫ'
+collate_latin	sort	534	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(534.0,)	str	'Ƭ'
+collate_latin	sort	535	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(535.0,)	str	'ƭ'
+collate_latin	sort	536	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(536.0,)	str	'Ʈ'
+collate_latin	sort	537	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(537.0,)	str	'ȶ'
+collate_latin	sort	538	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(538.0,)	str	'u'
+collate_latin	sort	539	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(539.0,)	str	'U'
+collate_latin	sort	540	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(540.0,)	str	'Ú'
+collate_latin	sort	541	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(541.0,)	str	'ú'
+collate_latin	sort	542	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(542.0,)	str	'Ù'
+collate_latin	sort	543	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(543.0,)	str	'ù'
+collate_latin	sort	544	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(544.0,)	str	'Ŭ'
+collate_latin	sort	545	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(545.0,)	str	'ŭ'
+collate_latin	sort	546	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(546.0,)	str	'Û'
+collate_latin	sort	547	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(547.0,)	str	'û'
+collate_latin	sort	548	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(548.0,)	str	'Ǔ'
+collate_latin	sort	549	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(549.0,)	str	'ǔ'
+collate_latin	sort	550	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(550.0,)	str	'Ů'
+collate_latin	sort	551	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(551.0,)	str	'ů'
+collate_latin	sort	552	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(552.0,)	str	'Ü'
+collate_latin	sort	553	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(553.0,)	str	'ü'
+collate_latin	sort	554	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(554.0,)	str	'Ǘ'
+collate_latin	sort	555	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(555.0,)	str	'ǘ'
+collate_latin	sort	556	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(556.0,)	str	'Ǜ'
+collate_latin	sort	557	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(557.0,)	str	'ǜ'
+collate_latin	sort	558	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(558.0,)	str	'Ǚ'
+collate_latin	sort	559	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(559.0,)	str	'ǚ'
+collate_latin	sort	560	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(560.0,)	str	'Ǖ'
+collate_latin	sort	561	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(561.0,)	str	'ǖ'
+collate_latin	sort	562	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(562.0,)	str	'Ű'
+collate_latin	sort	563	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(563.0,)	str	'ű'
+collate_latin	sort	564	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(564.0,)	str	'Ũ'
+collate_latin	sort	565	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(565.0,)	str	'ũ'
+collate_latin	sort	566	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(566.0,)	str	'Ṹ'
+collate_latin	sort	567	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(567.0,)	str	'ṹ'
+collate_latin	sort	568	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(568.0,)	str	'Ų'
+collate_latin	sort	569	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(569.0,)	str	'ų'
+collate_latin	sort	570	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(570.0,)	str	'Ū'
+collate_latin	sort	571	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(571.0,)	str	'ū'
+collate_latin	sort	572	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(572.0,)	str	'Ṻ'
+collate_latin	sort	573	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(573.0,)	str	'ṻ'
+collate_latin	sort	574	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(574.0,)	str	'Ủ'
+collate_latin	sort	575	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(575.0,)	str	'ủ'
+collate_latin	sort	576	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(576.0,)	str	'Ȕ'
+collate_latin	sort	577	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(577.0,)	str	'ȕ'
+collate_latin	sort	578	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(578.0,)	str	'Ȗ'
+collate_latin	sort	579	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(579.0,)	str	'ȗ'
+collate_latin	sort	580	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(580.0,)	str	'Ư'
+collate_latin	sort	581	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(581.0,)	str	'ư'
+collate_latin	sort	582	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(582.0,)	str	'Ứ'
+collate_latin	sort	583	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(583.0,)	str	'ứ'
+collate_latin	sort	584	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(584.0,)	str	'Ừ'
+collate_latin	sort	585	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(585.0,)	str	'ừ'
+collate_latin	sort	586	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(586.0,)	str	'Ữ'
+collate_latin	sort	587	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(587.0,)	str	'ữ'
+collate_latin	sort	588	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(588.0,)	str	'Ử'
+collate_latin	sort	589	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(589.0,)	str	'ử'
+collate_latin	sort	590	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(590.0,)	str	'Ự'
+collate_latin	sort	591	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(591.0,)	str	'ự'
+collate_latin	sort	592	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(592.0,)	str	'Ụ'
+collate_latin	sort	593	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(593.0,)	str	'ụ'
+collate_latin	sort	594	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(594.0,)	str	'Ṳ'
+collate_latin	sort	595	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(595.0,)	str	'ṳ'
+collate_latin	sort	596	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(596.0,)	str	'Ṷ'
+collate_latin	sort	597	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(597.0,)	str	'ṷ'
+collate_latin	sort	598	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(598.0,)	str	'Ṵ'
+collate_latin	sort	599	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(599.0,)	str	'ṵ'
+collate_latin	sort	600	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(600.0,)	str	'Ʉ'
+collate_latin	sort	601	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(601.0,)	str	'Ɯ'
+collate_latin	sort	602	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(602.0,)	str	'Ʊ'
+collate_latin	sort	603	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(603.0,)	str	'v'
+collate_latin	sort	604	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(604.0,)	str	'V'
+collate_latin	sort	605	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(605.0,)	str	'Ṽ'
+collate_latin	sort	606	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(606.0,)	str	'ṽ'
+collate_latin	sort	607	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(607.0,)	str	'Ṿ'
+collate_latin	sort	608	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(608.0,)	str	'ṿ'
+collate_latin	sort	609	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(609.0,)	str	'Ʋ'
+collate_latin	sort	610	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(610.0,)	str	'Ỽ'
+collate_latin	sort	611	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(611.0,)	str	'ỽ'
+collate_latin	sort	612	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(612.0,)	str	'Ʌ'
+collate_latin	sort	613	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(613.0,)	str	'w'
+collate_latin	sort	614	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(614.0,)	str	'W'
+collate_latin	sort	615	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(615.0,)	str	'Ẃ'
+collate_latin	sort	616	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(616.0,)	str	'ẃ'
+collate_latin	sort	617	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(617.0,)	str	'Ẁ'
+collate_latin	sort	618	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(618.0,)	str	'ẁ'
+collate_latin	sort	619	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(619.0,)	str	'Ŵ'
+collate_latin	sort	620	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(620.0,)	str	'ŵ'
+collate_latin	sort	621	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(621.0,)	str	'ẘ'
+collate_latin	sort	622	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(622.0,)	str	'Ẅ'
+collate_latin	sort	623	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(623.0,)	str	'ẅ'
+collate_latin	sort	624	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(624.0,)	str	'Ẇ'
+collate_latin	sort	625	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(625.0,)	str	'ẇ'
+collate_latin	sort	626	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(626.0,)	str	'Ẉ'
+collate_latin	sort	627	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(627.0,)	str	'ẉ'
+collate_latin	sort	628	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(628.0,)	str	'x'
+collate_latin	sort	629	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(629.0,)	str	'X'
+collate_latin	sort	630	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(630.0,)	str	'Ẍ'
+collate_latin	sort	631	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(631.0,)	str	'ẍ'
+collate_latin	sort	632	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(632.0,)	str	'Ẋ'
+collate_latin	sort	633	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(633.0,)	str	'ẋ'
+collate_latin	sort	634	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(634.0,)	str	'y'
+collate_latin	sort	635	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(635.0,)	str	'Y'
+collate_latin	sort	636	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(636.0,)	str	'Ý'
+collate_latin	sort	637	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(637.0,)	str	'ý'
+collate_latin	sort	638	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(638.0,)	str	'Ỳ'
+collate_latin	sort	639	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(639.0,)	str	'ỳ'
+collate_latin	sort	640	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(640.0,)	str	'Ŷ'
+collate_latin	sort	641	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(641.0,)	str	'ŷ'
+collate_latin	sort	642	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(642.0,)	str	'ẙ'
+collate_latin	sort	643	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(643.0,)	str	'ÿ'
+collate_latin	sort	644	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(644.0,)	str	'Ÿ'
+collate_latin	sort	645	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(645.0,)	str	'Ỹ'
+collate_latin	sort	646	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(646.0,)	str	'ỹ'
+collate_latin	sort	647	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(647.0,)	str	'Ẏ'
+collate_latin	sort	648	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(648.0,)	str	'ẏ'
+collate_latin	sort	649	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(649.0,)	str	'Ȳ'
+collate_latin	sort	650	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(650.0,)	str	'ȳ'
+collate_latin	sort	651	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(651.0,)	str	'Ỷ'
+collate_latin	sort	652	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(652.0,)	str	'ỷ'
+collate_latin	sort	653	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(653.0,)	str	'Ỵ'
+collate_latin	sort	654	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(654.0,)	str	'ỵ'
+collate_latin	sort	655	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(655.0,)	str	'Ɏ'
+collate_latin	sort	656	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(656.0,)	str	'ɏ'
+collate_latin	sort	657	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(657.0,)	str	'Ƴ'
+collate_latin	sort	658	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(658.0,)	str	'ƴ'
+collate_latin	sort	659	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(659.0,)	str	'Ỿ'
+collate_latin	sort	660	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(660.0,)	str	'ỿ'
+collate_latin	sort	661	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(661.0,)	str	'Ȝ'
+collate_latin	sort	662	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(662.0,)	str	'ȝ'
+collate_latin	sort	663	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(663.0,)	str	'z'
+collate_latin	sort	664	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(664.0,)	str	'Z'
+collate_latin	sort	665	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(665.0,)	str	'Ź'
+collate_latin	sort	666	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(666.0,)	str	'ź'
+collate_latin	sort	667	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(667.0,)	str	'Ẑ'
+collate_latin	sort	668	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(668.0,)	str	'ẑ'
+collate_latin	sort	669	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(669.0,)	str	'Ž'
+collate_latin	sort	670	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(670.0,)	str	'ž'
+collate_latin	sort	671	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(671.0,)	str	'Ż'
+collate_latin	sort	672	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(672.0,)	str	'ż'
+collate_latin	sort	673	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(673.0,)	str	'Ẓ'
+collate_latin	sort	674	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(674.0,)	str	'ẓ'
+collate_latin	sort	675	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(675.0,)	str	'Ẕ'
+collate_latin	sort	676	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(676.0,)	str	'ẕ'
+collate_latin	sort	677	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(677.0,)	str	'ƍ'
+collate_latin	sort	678	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(678.0,)	str	'Ƶ'
+collate_latin	sort	679	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(679.0,)	str	'ƶ'
+collate_latin	sort	680	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(680.0,)	str	'Ȥ'
+collate_latin	sort	681	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(681.0,)	str	'ȥ'
+collate_latin	sort	682	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(682.0,)	str	'ɀ'
+collate_latin	sort	683	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(683.0,)	str	'Ʒ'
+collate_latin	sort	684	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(684.0,)	str	'Ǯ'
+collate_latin	sort	685	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(685.0,)	str	'ǯ'
+collate_latin	sort	686	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(686.0,)	str	'Ƹ'
+collate_latin	sort	687	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(687.0,)	str	'ƹ'
+collate_latin	sort	688	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(688.0,)	str	'ƺ'
+collate_latin	sort	689	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(689.0,)	str	'Þ'
+collate_latin	sort	690	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(690.0,)	str	'þ'
+collate_latin	sort	691	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(691.0,)	str	'ƿ'
+collate_latin	sort	692	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(692.0,)	str	'Ƿ'
+collate_latin	sort	693	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(693.0,)	str	'ƻ'
+collate_latin	sort	694	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(694.0,)	str	'Ƨ'
+collate_latin	sort	695	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(695.0,)	str	'ƨ'
+collate_latin	sort	696	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(696.0,)	str	'Ƽ'
+collate_latin	sort	697	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(697.0,)	str	'ƽ'
+collate_latin	sort	698	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(698.0,)	str	'Ƅ'
+collate_latin	sort	699	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(699.0,)	str	'ƅ'
+collate_latin	sort	700	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(700.0,)	str	'Ɂ'
+collate_latin	sort	701	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(701.0,)	str	'ɂ'
+collate_latin	sort	702	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(702.0,)	str	'ŉ'
+collate_latin	sort	703	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(703.0,)	str	'ǀ'
+collate_latin	sort	704	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(704.0,)	str	'ǁ'
+collate_latin	sort	705	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(705.0,)	str	'ǂ'
+collate_latin	sort	706	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(706.0,)	str	'ǃ'
+collate_latin	sort	707	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(707.0,)	str	'Α'
+collate_latin	sort	708	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(708.0,)	str	'α'
+collate_latin	sort	709	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(709.0,)	str	'Ά'
+collate_latin	sort	710	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(710.0,)	str	'ά'
+collate_latin	sort	711	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(711.0,)	str	'Β'
+collate_latin	sort	712	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(712.0,)	str	'β'
+collate_latin	sort	713	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(713.0,)	str	'Γ'
+collate_latin	sort	714	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(714.0,)	str	'γ'
+collate_latin	sort	715	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(715.0,)	str	'Δ'
+collate_latin	sort	716	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(716.0,)	str	'δ'
+collate_latin	sort	717	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(717.0,)	str	'Ε'
+collate_latin	sort	718	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(718.0,)	str	'ε'
+collate_latin	sort	719	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(719.0,)	str	'Έ'
+collate_latin	sort	720	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(720.0,)	str	'έ'
+collate_latin	sort	721	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(721.0,)	str	'Ζ'
+collate_latin	sort	722	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(722.0,)	str	'ζ'
+collate_latin	sort	723	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(723.0,)	str	'Η'
+collate_latin	sort	724	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(724.0,)	str	'η'
+collate_latin	sort	725	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(725.0,)	str	'Ή'
+collate_latin	sort	726	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(726.0,)	str	'ή'
+collate_latin	sort	727	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(727.0,)	str	'Θ'
+collate_latin	sort	728	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(728.0,)	str	'θ'
+collate_latin	sort	729	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(729.0,)	str	'Ι'
+collate_latin	sort	730	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(730.0,)	str	'ι'
+collate_latin	sort	731	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(731.0,)	str	'Ί'
+collate_latin	sort	732	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(732.0,)	str	'ί'
+collate_latin	sort	733	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(733.0,)	str	'Ϊ'
+collate_latin	sort	734	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(734.0,)	str	'ϊ'
+collate_latin	sort	735	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(735.0,)	str	'ΐ'
+collate_latin	sort	736	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(736.0,)	str	'Κ'
+collate_latin	sort	737	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(737.0,)	str	'κ'
+collate_latin	sort	738	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(738.0,)	str	'Ϗ'
+collate_latin	sort	739	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(739.0,)	str	'Λ'
+collate_latin	sort	740	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(740.0,)	str	'λ'
+collate_latin	sort	741	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(741.0,)	str	'Μ'
+collate_latin	sort	742	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(742.0,)	str	'μ'
+collate_latin	sort	743	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(743.0,)	str	'Ν'
+collate_latin	sort	744	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(744.0,)	str	'ν'
+collate_latin	sort	745	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(745.0,)	str	'Ξ'
+collate_latin	sort	746	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(746.0,)	str	'ξ'
+collate_latin	sort	747	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(747.0,)	str	'Ο'
+collate_latin	sort	748	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(748.0,)	str	'ο'
+collate_latin	sort	749	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(749.0,)	str	'Ό'
+collate_latin	sort	750	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(750.0,)	str	'ό'
+collate_latin	sort	751	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(751.0,)	str	'Π'
+collate_latin	sort	752	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(752.0,)	str	'π'
+collate_latin	sort	753	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(753.0,)	str	'Ρ'
+collate_latin	sort	754	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(754.0,)	str	'ρ'
+collate_latin	sort	755	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(755.0,)	str	'Σ'
+collate_latin	sort	756	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(756.0,)	str	'ς'
+collate_latin	sort	757	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(757.0,)	str	'σ'
+collate_latin	sort	758	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(758.0,)	str	'Τ'
+collate_latin	sort	759	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(759.0,)	str	'τ'
+collate_latin	sort	760	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(760.0,)	str	'Υ'
+collate_latin	sort	761	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(761.0,)	str	'υ'
+collate_latin	sort	762	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(762.0,)	str	'Ύ'
+collate_latin	sort	763	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(763.0,)	str	'ύ'
+collate_latin	sort	764	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(764.0,)	str	'Ϋ'
+collate_latin	sort	765	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(765.0,)	str	'ϋ'
+collate_latin	sort	766	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(766.0,)	str	'ΰ'
+collate_latin	sort	767	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(767.0,)	str	'Φ'
+collate_latin	sort	768	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(768.0,)	str	'φ'
+collate_latin	sort	769	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(769.0,)	str	'Χ'
+collate_latin	sort	770	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(770.0,)	str	'χ'
+collate_latin	sort	771	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(771.0,)	str	'Ψ'
+collate_latin	sort	772	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(772.0,)	str	'ψ'
+collate_latin	sort	773	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(773.0,)	str	'Ω'
+collate_latin	sort	774	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(774.0,)	str	'ω'
+collate_latin	sort	775	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(775.0,)	str	'Ώ'
+collate_latin	sort	776	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(776.0,)	str	'ώ'
+collate_latin	sort	777	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(777.0,)	str	'А'
+collate_latin	sort	778	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(778.0,)	str	'а'
+collate_latin	sort	779	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(779.0,)	str	'Б'
+collate_latin	sort	780	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(780.0,)	str	'б'
+collate_latin	sort	781	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(781.0,)	str	'В'
+collate_latin	sort	782	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(782.0,)	str	'в'
+collate_latin	sort	783	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(783.0,)	str	'Г'
+collate_latin	sort	784	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(784.0,)	str	'г'
+collate_latin	sort	785	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(785.0,)	str	'Ѓ'
+collate_latin	sort	786	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(786.0,)	str	'ѓ'
+collate_latin	sort	787	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(787.0,)	str	'Д'
+collate_latin	sort	788	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(788.0,)	str	'д'
+collate_latin	sort	789	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(789.0,)	str	'Ђ'
+collate_latin	sort	790	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(790.0,)	str	'ђ'
+collate_latin	sort	791	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(791.0,)	str	'Е'
+collate_latin	sort	792	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(792.0,)	str	'е'
+collate_latin	sort	793	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(793.0,)	str	'Ѐ'
+collate_latin	sort	794	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(794.0,)	str	'ѐ'
+collate_latin	sort	795	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(795.0,)	str	'Ё'
+collate_latin	sort	796	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(796.0,)	str	'ё'
+collate_latin	sort	797	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(797.0,)	str	'Є'
+collate_latin	sort	798	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(798.0,)	str	'є'
+collate_latin	sort	799	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(799.0,)	str	'Ж'
+collate_latin	sort	800	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(800.0,)	str	'ж'
+collate_latin	sort	801	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(801.0,)	str	'З'
+collate_latin	sort	802	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(802.0,)	str	'з'
+collate_latin	sort	803	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(803.0,)	str	'Ѕ'
+collate_latin	sort	804	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(804.0,)	str	'ѕ'
+collate_latin	sort	805	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(805.0,)	str	'И'
+collate_latin	sort	806	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(806.0,)	str	'и'
+collate_latin	sort	807	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(807.0,)	str	'Ѝ'
+collate_latin	sort	808	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(808.0,)	str	'ѝ'
+collate_latin	sort	809	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(809.0,)	str	'І'
+collate_latin	sort	810	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(810.0,)	str	'і'
+collate_latin	sort	811	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(811.0,)	str	'Ї'
+collate_latin	sort	812	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(812.0,)	str	'ї'
+collate_latin	sort	813	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(813.0,)	str	'Й'
+collate_latin	sort	814	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(814.0,)	str	'й'
+collate_latin	sort	815	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(815.0,)	str	'Ј'
+collate_latin	sort	816	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(816.0,)	str	'ј'
+collate_latin	sort	817	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(817.0,)	str	'К'
+collate_latin	sort	818	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(818.0,)	str	'к'
+collate_latin	sort	819	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(819.0,)	str	'Ќ'
+collate_latin	sort	820	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(820.0,)	str	'ќ'
+collate_latin	sort	821	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(821.0,)	str	'Л'
+collate_latin	sort	822	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(822.0,)	str	'л'
+collate_latin	sort	823	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(823.0,)	str	'Љ'
+collate_latin	sort	824	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(824.0,)	str	'љ'
+collate_latin	sort	825	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(825.0,)	str	'М'
+collate_latin	sort	826	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(826.0,)	str	'м'
+collate_latin	sort	827	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(827.0,)	str	'Н'
+collate_latin	sort	828	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(828.0,)	str	'н'
+collate_latin	sort	829	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(829.0,)	str	'Њ'
+collate_latin	sort	830	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(830.0,)	str	'њ'
+collate_latin	sort	831	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(831.0,)	str	'О'
+collate_latin	sort	832	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(832.0,)	str	'о'
+collate_latin	sort	833	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(833.0,)	str	'П'
+collate_latin	sort	834	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(834.0,)	str	'п'
+collate_latin	sort	835	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(835.0,)	str	'Р'
+collate_latin	sort	836	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(836.0,)	str	'р'
+collate_latin	sort	837	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(837.0,)	str	'С'
+collate_latin	sort	838	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(838.0,)	str	'с'
+collate_latin	sort	839	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(839.0,)	str	'Т'
+collate_latin	sort	840	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(840.0,)	str	'т'
+collate_latin	sort	841	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(841.0,)	str	'Ћ'
+collate_latin	sort	842	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(842.0,)	str	'ћ'
+collate_latin	sort	843	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(843.0,)	str	'У'
+collate_latin	sort	844	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(844.0,)	str	'у'
+collate_latin	sort	845	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(845.0,)	str	'Ў'
+collate_latin	sort	846	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(846.0,)	str	'ў'
+collate_latin	sort	847	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(847.0,)	str	'Ф'
+collate_latin	sort	848	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(848.0,)	str	'ф'
+collate_latin	sort	849	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(849.0,)	str	'Х'
+collate_latin	sort	850	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(850.0,)	str	'х'
+collate_latin	sort	851	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(851.0,)	str	'Ц'
+collate_latin	sort	852	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(852.0,)	str	'ц'
+collate_latin	sort	853	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(853.0,)	str	'Ч'
+collate_latin	sort	854	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(854.0,)	str	'ч'
+collate_latin	sort	855	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(855.0,)	str	'Џ'
+collate_latin	sort	856	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(856.0,)	str	'џ'
+collate_latin	sort	857	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(857.0,)	str	'Ш'
+collate_latin	sort	858	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(858.0,)	str	'ш'
+collate_latin	sort	859	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(859.0,)	str	'Щ'
+collate_latin	sort	860	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(860.0,)	str	'щ'
+collate_latin	sort	861	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(861.0,)	str	'Ъ'
+collate_latin	sort	862	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(862.0,)	str	'ъ'
+collate_latin	sort	863	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(863.0,)	str	'Ы'
+collate_latin	sort	864	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(864.0,)	str	'ы'
+collate_latin	sort	865	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(865.0,)	str	'Ь'
+collate_latin	sort	866	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(866.0,)	str	'ь'
+collate_latin	sort	867	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(867.0,)	str	'Э'
+collate_latin	sort	868	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(868.0,)	str	'э'
+collate_latin	sort	869	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(869.0,)	str	'Ю'
+collate_latin	sort	870	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(870.0,)	str	'ю'
+collate_latin	sort	871	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(871.0,)	str	'Я'
+collate_latin	sort	872	INDEX(_xlfn._xlws.SORT(BC1:BC872),{1})	(872.0,)	str	'я'
+collate_latin	eq	873	{1}={2}	('À', 'A')	b	False
+collate_latin	eq	874	{1}={2}	('Á', 'A')	b	False
+collate_latin	eq	875	{1}={2}	('Â', 'A')	b	False
+collate_latin	eq	876	{1}={2}	('Ã', 'A')	b	False
+collate_latin	eq	877	{1}={2}	('Ä', 'A')	b	False
+collate_latin	eq	878	{1}={2}	('Å', 'A')	b	False
+collate_latin	eq	879	{1}={2}	('Ç', 'C')	b	False
+collate_latin	eq	880	{1}={2}	('È', 'E')	b	False
+collate_latin	eq	881	{1}={2}	('É', 'E')	b	False
+collate_latin	eq	882	{1}={2}	('Ê', 'E')	b	False
+collate_latin	eq	883	{1}={2}	('Ë', 'E')	b	False
+collate_latin	eq	884	{1}={2}	('Ì', 'I')	b	False
+collate_latin	eq	885	{1}={2}	('Í', 'I')	b	False
+collate_latin	eq	886	{1}={2}	('Î', 'I')	b	False
+collate_latin	eq	887	{1}={2}	('Ï', 'I')	b	False
+collate_latin	eq	888	{1}={2}	('Ñ', 'N')	b	False
+collate_latin	eq	889	{1}={2}	('Ò', 'O')	b	False
+collate_latin	eq	890	{1}={2}	('Ó', 'O')	b	False
+collate_latin	eq	891	{1}={2}	('Ô', 'O')	b	False
+collate_latin	eq	892	{1}={2}	('Õ', 'O')	b	False
+collate_latin	eq	893	{1}={2}	('Ö', 'O')	b	False
+collate_latin	eq	894	{1}={2}	('Ø', 'O')	b	False
+collate_latin	eq	895	{1}={2}	('Ù', 'U')	b	False
+collate_latin	eq	896	{1}={2}	('Ú', 'U')	b	False
+collate_latin	eq	897	{1}={2}	('Û', 'U')	b	False
+collate_latin	eq	898	{1}={2}	('Ü', 'U')	b	False
+collate_latin	eq	899	{1}={2}	('Ý', 'Y')	b	False
+collate_latin	eq	900	{1}={2}	('à', 'a')	b	False
+collate_latin	eq	901	{1}={2}	('á', 'a')	b	False
+collate_latin	eq	902	{1}={2}	('â', 'a')	b	False
+collate_latin	eq	903	{1}={2}	('ã', 'a')	b	False
+collate_latin	eq	904	{1}={2}	('ä', 'a')	b	False
+collate_latin	eq	905	{1}={2}	('å', 'a')	b	False
+collate_latin	eq	906	{1}={2}	('ç', 'c')	b	False
+collate_latin	eq	907	{1}={2}	('è', 'e')	b	False
+collate_latin	eq	908	{1}={2}	('é', 'e')	b	False
+collate_latin	eq	909	{1}={2}	('ê', 'e')	b	False
+collate_latin	eq	910	{1}={2}	('ë', 'e')	b	False
+collate_latin	eq	911	{1}={2}	('ì', 'i')	b	False
+collate_latin	eq	912	{1}={2}	('í', 'i')	b	False
+collate_latin	eq	913	{1}={2}	('î', 'i')	b	False
+collate_latin	eq	914	{1}={2}	('ï', 'i')	b	False
+collate_latin	eq	915	{1}={2}	('ñ', 'n')	b	False
+collate_latin	eq	916	{1}={2}	('ò', 'o')	b	False
+collate_latin	eq	917	{1}={2}	('ó', 'o')	b	False
+collate_latin	eq	918	{1}={2}	('ô', 'o')	b	False
+collate_latin	eq	919	{1}={2}	('õ', 'o')	b	False
+collate_latin	eq	920	{1}={2}	('ö', 'o')	b	False
+collate_latin	eq	921	{1}={2}	('ø', 'o')	b	False
+collate_latin	eq	922	{1}={2}	('ù', 'u')	b	False
+collate_latin	eq	923	{1}={2}	('ú', 'u')	b	False
+collate_latin	eq	924	{1}={2}	('û', 'u')	b	False
+collate_latin	eq	925	{1}={2}	('ü', 'u')	b	False
+collate_latin	eq	926	{1}={2}	('ý', 'y')	b	False
+collate_latin	eq	927	{1}={2}	('ÿ', 'y')	b	False
+collate_latin	eq	928	{1}={2}	('Ā', 'A')	b	False
+collate_latin	eq	929	{1}={2}	('ā', 'a')	b	False
+collate_latin	eq	930	{1}={2}	('Ă', 'A')	b	False
+collate_latin	eq	931	{1}={2}	('ă', 'a')	b	False
+collate_latin	eq	932	{1}={2}	('Ą', 'A')	b	False
+collate_latin	eq	933	{1}={2}	('ą', 'a')	b	False
+collate_latin	eq	934	{1}={2}	('Ć', 'C')	b	False
+collate_latin	eq	935	{1}={2}	('ć', 'c')	b	False
+collate_latin	eq	936	{1}={2}	('Ĉ', 'C')	b	False
+collate_latin	eq	937	{1}={2}	('ĉ', 'c')	b	False
+collate_latin	eq	938	{1}={2}	('Ċ', 'C')	b	False
+collate_latin	eq	939	{1}={2}	('ċ', 'c')	b	False
+collate_latin	eq	940	{1}={2}	('Č', 'C')	b	False
+collate_latin	eq	941	{1}={2}	('č', 'c')	b	False
+collate_latin	eq	942	{1}={2}	('Ď', 'D')	b	False
+collate_latin	eq	943	{1}={2}	('ď', 'd')	b	False
+collate_latin	eq	944	{1}={2}	('Đ', 'D')	b	False
+collate_latin	eq	945	{1}={2}	('đ', 'd')	b	False
+collate_latin	eq	946	{1}={2}	('Ē', 'E')	b	False
+collate_latin	eq	947	{1}={2}	('ē', 'e')	b	False
+collate_latin	eq	948	{1}={2}	('Ĕ', 'E')	b	False
+collate_latin	eq	949	{1}={2}	('ĕ', 'e')	b	False
+collate_latin	eq	950	{1}={2}	('Ė', 'E')	b	False
+collate_latin	eq	951	{1}={2}	('ė', 'e')	b	False
+collate_latin	eq	952	{1}={2}	('Ę', 'E')	b	False
+collate_latin	eq	953	{1}={2}	('ę', 'e')	b	False
+collate_latin	eq	954	{1}={2}	('Ě', 'E')	b	False
+collate_latin	eq	955	{1}={2}	('ě', 'e')	b	False
+collate_latin	eq	956	{1}={2}	('Ĝ', 'G')	b	False
+collate_latin	eq	957	{1}={2}	('ĝ', 'g')	b	False
+collate_latin	eq	958	{1}={2}	('Ğ', 'G')	b	False
+collate_latin	eq	959	{1}={2}	('ğ', 'g')	b	False
+collate_latin	eq	960	{1}={2}	('Ġ', 'G')	b	False
+collate_latin	eq	961	{1}={2}	('ġ', 'g')	b	False
+collate_latin	eq	962	{1}={2}	('Ģ', 'G')	b	False
+collate_latin	eq	963	{1}={2}	('ģ', 'g')	b	False
+collate_latin	eq	964	{1}={2}	('Ĥ', 'H')	b	False
+collate_latin	eq	965	{1}={2}	('ĥ', 'h')	b	False
+collate_latin	eq	966	{1}={2}	('Ħ', 'H')	b	False
+collate_latin	eq	967	{1}={2}	('ħ', 'h')	b	False
+collate_latin	eq	968	{1}={2}	('Ĩ', 'I')	b	False
+collate_latin	eq	969	{1}={2}	('ĩ', 'i')	b	False
+collate_latin	eq	970	{1}={2}	('Ī', 'I')	b	False
+collate_latin	eq	971	{1}={2}	('ī', 'i')	b	False
+collate_latin	eq	972	{1}={2}	('Ĭ', 'I')	b	False
+collate_latin	eq	973	{1}={2}	('ĭ', 'i')	b	False
+collate_latin	eq	974	{1}={2}	('Į', 'I')	b	False
+collate_latin	eq	975	{1}={2}	('į', 'i')	b	False
+collate_latin	eq	976	{1}={2}	('İ', 'I')	b	False
+collate_latin	eq	977	{1}={2}	('Ĵ', 'J')	b	False
+collate_latin	eq	978	{1}={2}	('ĵ', 'j')	b	False
+collate_latin	eq	979	{1}={2}	('Ķ', 'K')	b	False
+collate_latin	eq	980	{1}={2}	('ķ', 'k')	b	False
+collate_latin	eq	981	{1}={2}	('Ĺ', 'L')	b	False
+collate_latin	eq	982	{1}={2}	('ĺ', 'l')	b	False
+collate_latin	eq	983	{1}={2}	('Ļ', 'L')	b	False
+collate_latin	eq	984	{1}={2}	('ļ', 'l')	b	False
+collate_latin	eq	985	{1}={2}	('Ľ', 'L')	b	False
+collate_latin	eq	986	{1}={2}	('ľ', 'l')	b	False
+collate_latin	eq	987	{1}={2}	('Ŀ', 'L')	b	False
+collate_latin	eq	988	{1}={2}	('ŀ', 'l')	b	False
+collate_latin	eq	989	{1}={2}	('Ł', 'L')	b	False
+collate_latin	eq	990	{1}={2}	('ł', 'l')	b	False
+collate_latin	eq	991	{1}={2}	('Ń', 'N')	b	False
+collate_latin	eq	992	{1}={2}	('ń', 'n')	b	False
+collate_latin	eq	993	{1}={2}	('Ņ', 'N')	b	False
+collate_latin	eq	994	{1}={2}	('ņ', 'n')	b	False
+collate_latin	eq	995	{1}={2}	('Ň', 'N')	b	False
+collate_latin	eq	996	{1}={2}	('ň', 'n')	b	False
+collate_latin	eq	997	{1}={2}	('ŉ', 'n')	b	False
+collate_latin	eq	998	{1}={2}	('Ō', 'O')	b	False
+collate_latin	eq	999	{1}={2}	('ō', 'o')	b	False
+collate_latin	eq	1000	{1}={2}	('Ŏ', 'O')	b	False
+collate_latin	eq	1001	{1}={2}	('ŏ', 'o')	b	False
+collate_latin	eq	1002	{1}={2}	('Ő', 'O')	b	False
+collate_latin	eq	1003	{1}={2}	('ő', 'o')	b	False
+collate_latin	eq	1004	{1}={2}	('Ŕ', 'R')	b	False
+collate_latin	eq	1005	{1}={2}	('ŕ', 'r')	b	False
+collate_latin	eq	1006	{1}={2}	('Ŗ', 'R')	b	False
+collate_latin	eq	1007	{1}={2}	('ŗ', 'r')	b	False
+collate_latin	eq	1008	{1}={2}	('Ř', 'R')	b	False
+collate_latin	eq	1009	{1}={2}	('ř', 'r')	b	False
+collate_latin	eq	1010	{1}={2}	('Ś', 'S')	b	False
+collate_latin	eq	1011	{1}={2}	('ś', 's')	b	False
+collate_latin	eq	1012	{1}={2}	('Ŝ', 'S')	b	False
+collate_latin	eq	1013	{1}={2}	('ŝ', 's')	b	False
+collate_latin	eq	1014	{1}={2}	('Ş', 'S')	b	False
+collate_latin	eq	1015	{1}={2}	('ş', 's')	b	False
+collate_latin	eq	1016	{1}={2}	('Š', 'S')	b	False
+collate_latin	eq	1017	{1}={2}	('š', 's')	b	False
+collate_latin	eq	1018	{1}={2}	('Ţ', 'T')	b	False
+collate_latin	eq	1019	{1}={2}	('ţ', 't')	b	False
+collate_latin	eq	1020	{1}={2}	('Ť', 'T')	b	False
+collate_latin	eq	1021	{1}={2}	('ť', 't')	b	False
+collate_latin	eq	1022	{1}={2}	('Ŧ', 'T')	b	False
+collate_latin	eq	1023	{1}={2}	('ŧ', 't')	b	False
+collate_latin	eq	1024	{1}={2}	('Ũ', 'U')	b	False
+collate_latin	eq	1025	{1}={2}	('ũ', 'u')	b	False
+collate_latin	eq	1026	{1}={2}	('Ū', 'U')	b	False
+collate_latin	eq	1027	{1}={2}	('ū', 'u')	b	False
+collate_latin	eq	1028	{1}={2}	('Ŭ', 'U')	b	False
+collate_latin	eq	1029	{1}={2}	('ŭ', 'u')	b	False
+collate_latin	eq	1030	{1}={2}	('Ů', 'U')	b	False
+collate_latin	eq	1031	{1}={2}	('ů', 'u')	b	False
+collate_latin	eq	1032	{1}={2}	('Ű', 'U')	b	False
+collate_latin	eq	1033	{1}={2}	('ű', 'u')	b	False
+collate_latin	eq	1034	{1}={2}	('Ų', 'U')	b	False
+collate_latin	eq	1035	{1}={2}	('ų', 'u')	b	False
+collate_latin	eq	1036	{1}={2}	('Ŵ', 'W')	b	False
+collate_latin	eq	1037	{1}={2}	('ŵ', 'w')	b	False
+collate_latin	eq	1038	{1}={2}	('Ŷ', 'Y')	b	False
+collate_latin	eq	1039	{1}={2}	('ŷ', 'y')	b	False
+collate_latin	eq	1040	{1}={2}	('Ÿ', 'Y')	b	False
+collate_latin	eq	1041	{1}={2}	('Ź', 'Z')	b	False
+collate_latin	eq	1042	{1}={2}	('ź', 'z')	b	False
+collate_latin	eq	1043	{1}={2}	('Ż', 'Z')	b	False
+collate_latin	eq	1044	{1}={2}	('ż', 'z')	b	False
+collate_latin	eq	1045	{1}={2}	('Ž', 'Z')	b	False
+collate_latin	eq	1046	{1}={2}	('ž', 'z')	b	False
+collate_latin	eq	1047	{1}={2}	('ƀ', 'b')	b	False
+collate_latin	eq	1048	{1}={2}	('Ɓ', 'B')	b	False
+collate_latin	eq	1049	{1}={2}	('Ƃ', 'B')	b	False
+collate_latin	eq	1050	{1}={2}	('ƃ', 'b')	b	False
+collate_latin	eq	1051	{1}={2}	('Ƈ', 'C')	b	False
+collate_latin	eq	1052	{1}={2}	('ƈ', 'c')	b	False
+collate_latin	eq	1053	{1}={2}	('Ɗ', 'D')	b	False
+collate_latin	eq	1054	{1}={2}	('Ƌ', 'D')	b	False
+collate_latin	eq	1055	{1}={2}	('ƌ', 'd')	b	False
+collate_latin	eq	1056	{1}={2}	('Ƒ', 'F')	b	False
+collate_latin	eq	1057	{1}={2}	('ƒ', 'f')	b	False
+collate_latin	eq	1058	{1}={2}	('Ɠ', 'G')	b	False
+collate_latin	eq	1059	{1}={2}	('Ɨ', 'I')	b	False
+collate_latin	eq	1060	{1}={2}	('Ƙ', 'K')	b	False
+collate_latin	eq	1061	{1}={2}	('ƙ', 'k')	b	False
+collate_latin	eq	1062	{1}={2}	('ƚ', 'l')	b	False
+collate_latin	eq	1063	{1}={2}	('Ɲ', 'N')	b	False
+collate_latin	eq	1064	{1}={2}	('ƞ', 'n')	b	False
+collate_latin	eq	1065	{1}={2}	('Ɵ', 'O')	b	False
+collate_latin	eq	1066	{1}={2}	('Ơ', 'O')	b	False
+collate_latin	eq	1067	{1}={2}	('ơ', 'o')	b	False
+collate_latin	eq	1068	{1}={2}	('Ƥ', 'P')	b	False
+collate_latin	eq	1069	{1}={2}	('ƥ', 'p')	b	False
+collate_latin	eq	1070	{1}={2}	('ƫ', 't')	b	False
+collate_latin	eq	1071	{1}={2}	('Ƭ', 'T')	b	False
+collate_latin	eq	1072	{1}={2}	('ƭ', 't')	b	False
+collate_latin	eq	1073	{1}={2}	('Ʈ', 'T')	b	False
+collate_latin	eq	1074	{1}={2}	('Ư', 'U')	b	False
+collate_latin	eq	1075	{1}={2}	('ư', 'u')	b	False
+collate_latin	eq	1076	{1}={2}	('Ʋ', 'V')	b	False
+collate_latin	eq	1077	{1}={2}	('Ƴ', 'Y')	b	False
+collate_latin	eq	1078	{1}={2}	('ƴ', 'y')	b	False
+collate_latin	eq	1079	{1}={2}	('Ƶ', 'Z')	b	False
+collate_latin	eq	1080	{1}={2}	('ƶ', 'z')	b	False
+collate_latin	eq	1081	{1}={2}	('ǅ', 'D')	b	False
+collate_latin	eq	1082	{1}={2}	('ǈ', 'L')	b	False
+collate_latin	eq	1083	{1}={2}	('ǋ', 'N')	b	False
+collate_latin	eq	1084	{1}={2}	('Ǎ', 'A')	b	False
+collate_latin	eq	1085	{1}={2}	('ǎ', 'a')	b	False
+collate_latin	eq	1086	{1}={2}	('Ǐ', 'I')	b	False
+collate_latin	eq	1087	{1}={2}	('ǐ', 'i')	b	False
+collate_latin	eq	1088	{1}={2}	('Ǒ', 'O')	b	False
+collate_latin	eq	1089	{1}={2}	('ǒ', 'o')	b	False
+collate_latin	eq	1090	{1}={2}	('Ǔ', 'U')	b	False
+collate_latin	eq	1091	{1}={2}	('ǔ', 'u')	b	False
+collate_latin	eq	1092	{1}={2}	('Ǖ', 'U')	b	False
+collate_latin	eq	1093	{1}={2}	('ǖ', 'u')	b	False
+collate_latin	eq	1094	{1}={2}	('Ǘ', 'U')	b	False
+collate_latin	eq	1095	{1}={2}	('ǘ', 'u')	b	False
+collate_latin	eq	1096	{1}={2}	('Ǚ', 'U')	b	False
+collate_latin	eq	1097	{1}={2}	('ǚ', 'u')	b	False
+collate_latin	eq	1098	{1}={2}	('Ǜ', 'U')	b	False
+collate_latin	eq	1099	{1}={2}	('ǜ', 'u')	b	False
+collate_latin	eq	1100	{1}={2}	('Ǟ', 'A')	b	False
+collate_latin	eq	1101	{1}={2}	('ǟ', 'a')	b	False
+collate_latin	eq	1102	{1}={2}	('Ǡ', 'A')	b	False
+collate_latin	eq	1103	{1}={2}	('ǡ', 'a')	b	False
+collate_latin	eq	1104	{1}={2}	('Ǥ', 'G')	b	False
+collate_latin	eq	1105	{1}={2}	('ǥ', 'g')	b	False
+collate_latin	eq	1106	{1}={2}	('Ǧ', 'G')	b	False
+collate_latin	eq	1107	{1}={2}	('ǧ', 'g')	b	False
+collate_latin	eq	1108	{1}={2}	('Ǩ', 'K')	b	False
+collate_latin	eq	1109	{1}={2}	('ǩ', 'k')	b	False
+collate_latin	eq	1110	{1}={2}	('Ǫ', 'O')	b	False
+collate_latin	eq	1111	{1}={2}	('ǫ', 'o')	b	False
+collate_latin	eq	1112	{1}={2}	('Ǭ', 'O')	b	False
+collate_latin	eq	1113	{1}={2}	('ǭ', 'o')	b	False
+collate_latin	eq	1114	{1}={2}	('ǰ', 'j')	b	False
+collate_latin	eq	1115	{1}={2}	('ǲ', 'D')	b	False
+collate_latin	eq	1116	{1}={2}	('Ǵ', 'G')	b	False
+collate_latin	eq	1117	{1}={2}	('ǵ', 'g')	b	False
+collate_latin	eq	1118	{1}={2}	('Ǹ', 'N')	b	False
+collate_latin	eq	1119	{1}={2}	('ǹ', 'n')	b	False
+collate_latin	eq	1120	{1}={2}	('Ǻ', 'A')	b	False
+collate_latin	eq	1121	{1}={2}	('ǻ', 'a')	b	False
+collate_latin	eq	1122	{1}={2}	('Ǿ', 'O')	b	False
+collate_latin	eq	1123	{1}={2}	('ǿ', 'o')	b	False
+collate_latin	eq	1124	{1}={2}	('Ȁ', 'A')	b	False
+collate_latin	eq	1125	{1}={2}	('ȁ', 'a')	b	False
+collate_latin	eq	1126	{1}={2}	('Ȃ', 'A')	b	False
+collate_latin	eq	1127	{1}={2}	('ȃ', 'a')	b	False
+collate_latin	eq	1128	{1}={2}	('Ȅ', 'E')	b	False
+collate_latin	eq	1129	{1}={2}	('ȅ', 'e')	b	False
+collate_latin	eq	1130	{1}={2}	('Ȇ', 'E')	b	False
+collate_latin	eq	1131	{1}={2}	('ȇ', 'e')	b	False
+collate_latin	eq	1132	{1}={2}	('Ȉ', 'I')	b	False
+collate_latin	eq	1133	{1}={2}	('ȉ', 'i')	b	False
+collate_latin	eq	1134	{1}={2}	('Ȋ', 'I')	b	False
+collate_latin	eq	1135	{1}={2}	('ȋ', 'i')	b	False
+collate_latin	eq	1136	{1}={2}	('Ȍ', 'O')	b	False
+collate_latin	eq	1137	{1}={2}	('ȍ', 'o')	b	False
+collate_latin	eq	1138	{1}={2}	('Ȏ', 'O')	b	False
+collate_latin	eq	1139	{1}={2}	('ȏ', 'o')	b	False
+collate_latin	eq	1140	{1}={2}	('Ȑ', 'R')	b	False
+collate_latin	eq	1141	{1}={2}	('ȑ', 'r')	b	False
+collate_latin	eq	1142	{1}={2}	('Ȓ', 'R')	b	False
+collate_latin	eq	1143	{1}={2}	('ȓ', 'r')	b	False
+collate_latin	eq	1144	{1}={2}	('Ȕ', 'U')	b	False
+collate_latin	eq	1145	{1}={2}	('ȕ', 'u')	b	False
+collate_latin	eq	1146	{1}={2}	('Ȗ', 'U')	b	False
+collate_latin	eq	1147	{1}={2}	('ȗ', 'u')	b	False
+collate_latin	eq	1148	{1}={2}	('Ș', 'S')	b	False
+collate_latin	eq	1149	{1}={2}	('ș', 's')	b	False
+collate_latin	eq	1150	{1}={2}	('Ț', 'T')	b	False
+collate_latin	eq	1151	{1}={2}	('ț', 't')	b	False
+collate_latin	eq	1152	{1}={2}	('Ȟ', 'H')	b	False
+collate_latin	eq	1153	{1}={2}	('ȟ', 'h')	b	False
+collate_latin	eq	1154	{1}={2}	('Ƞ', 'N')	b	False
+collate_latin	eq	1155	{1}={2}	('ȡ', 'd')	b	False
+collate_latin	eq	1156	{1}={2}	('Ȥ', 'Z')	b	False
+collate_latin	eq	1157	{1}={2}	('ȥ', 'z')	b	False
+collate_latin	eq	1158	{1}={2}	('Ȧ', 'A')	b	False
+collate_latin	eq	1159	{1}={2}	('ȧ', 'a')	b	False
+collate_latin	eq	1160	{1}={2}	('Ȩ', 'E')	b	False
+collate_latin	eq	1161	{1}={2}	('ȩ', 'e')	b	False
+collate_latin	eq	1162	{1}={2}	('Ȫ', 'O')	b	False
+collate_latin	eq	1163	{1}={2}	('ȫ', 'o')	b	False
+collate_latin	eq	1164	{1}={2}	('Ȭ', 'O')	b	False
+collate_latin	eq	1165	{1}={2}	('ȭ', 'o')	b	False
+collate_latin	eq	1166	{1}={2}	('Ȯ', 'O')	b	False
+collate_latin	eq	1167	{1}={2}	('ȯ', 'o')	b	False
+collate_latin	eq	1168	{1}={2}	('Ȱ', 'O')	b	False
+collate_latin	eq	1169	{1}={2}	('ȱ', 'o')	b	False
+collate_latin	eq	1170	{1}={2}	('Ȳ', 'Y')	b	False
+collate_latin	eq	1171	{1}={2}	('ȳ', 'y')	b	False
+collate_latin	eq	1172	{1}={2}	('ȴ', 'l')	b	False
+collate_latin	eq	1173	{1}={2}	('ȵ', 'n')	b	False
+collate_latin	eq	1174	{1}={2}	('ȶ', 't')	b	False
+collate_latin	eq	1175	{1}={2}	('Ⱥ', 'A')	b	False
+collate_latin	eq	1176	{1}={2}	('Ȼ', 'C')	b	False
+collate_latin	eq	1177	{1}={2}	('ȼ', 'c')	b	False
+collate_latin	eq	1178	{1}={2}	('Ƚ', 'L')	b	False
+collate_latin	eq	1179	{1}={2}	('Ⱦ', 'T')	b	False
+collate_latin	eq	1180	{1}={2}	('ȿ', 's')	b	False
+collate_latin	eq	1181	{1}={2}	('ɀ', 'z')	b	False
+collate_latin	eq	1182	{1}={2}	('Ƀ', 'B')	b	False
+collate_latin	eq	1183	{1}={2}	('Ʉ', 'U')	b	False
+collate_latin	eq	1184	{1}={2}	('Ɇ', 'E')	b	False
+collate_latin	eq	1185	{1}={2}	('ɇ', 'e')	b	False
+collate_latin	eq	1186	{1}={2}	('Ɉ', 'J')	b	False
+collate_latin	eq	1187	{1}={2}	('ɉ', 'j')	b	False
+collate_latin	eq	1188	{1}={2}	('ɋ', 'q')	b	False
+collate_latin	eq	1189	{1}={2}	('Ɍ', 'R')	b	False
+collate_latin	eq	1190	{1}={2}	('ɍ', 'r')	b	False
+collate_latin	eq	1191	{1}={2}	('Ɏ', 'Y')	b	False
+collate_latin	eq	1192	{1}={2}	('ɏ', 'y')	b	False
+collate_latin	eq	1193	{1}={2}	('Ḁ', 'A')	b	False
+collate_latin	eq	1194	{1}={2}	('ḁ', 'a')	b	False
+collate_latin	eq	1195	{1}={2}	('Ḃ', 'B')	b	False
+collate_latin	eq	1196	{1}={2}	('ḃ', 'b')	b	False
+collate_latin	eq	1197	{1}={2}	('Ḅ', 'B')	b	False
+collate_latin	eq	1198	{1}={2}	('ḅ', 'b')	b	False
+collate_latin	eq	1199	{1}={2}	('Ḇ', 'B')	b	False
+collate_latin	eq	1200	{1}={2}	('ḇ', 'b')	b	False
+collate_latin	eq	1201	{1}={2}	('Ḉ', 'C')	b	False
+collate_latin	eq	1202	{1}={2}	('ḉ', 'c')	b	False
+collate_latin	eq	1203	{1}={2}	('Ḋ', 'D')	b	False
+collate_latin	eq	1204	{1}={2}	('ḋ', 'd')	b	False
+collate_latin	eq	1205	{1}={2}	('Ḍ', 'D')	b	False
+collate_latin	eq	1206	{1}={2}	('ḍ', 'd')	b	False
+collate_latin	eq	1207	{1}={2}	('Ḏ', 'D')	b	False
+collate_latin	eq	1208	{1}={2}	('ḏ', 'd')	b	False
+collate_latin	eq	1209	{1}={2}	('Ḑ', 'D')	b	False
+collate_latin	eq	1210	{1}={2}	('ḑ', 'd')	b	False
+collate_latin	eq	1211	{1}={2}	('Ḓ', 'D')	b	False
+collate_latin	eq	1212	{1}={2}	('ḓ', 'd')	b	False
+collate_latin	eq	1213	{1}={2}	('Ḕ', 'E')	b	False
+collate_latin	eq	1214	{1}={2}	('ḕ', 'e')	b	False
+collate_latin	eq	1215	{1}={2}	('Ḗ', 'E')	b	False
+collate_latin	eq	1216	{1}={2}	('ḗ', 'e')	b	False
+collate_latin	eq	1217	{1}={2}	('Ḙ', 'E')	b	False
+collate_latin	eq	1218	{1}={2}	('ḙ', 'e')	b	False
+collate_latin	eq	1219	{1}={2}	('Ḛ', 'E')	b	False
+collate_latin	eq	1220	{1}={2}	('ḛ', 'e')	b	False
+collate_latin	eq	1221	{1}={2}	('Ḝ', 'E')	b	False
+collate_latin	eq	1222	{1}={2}	('ḝ', 'e')	b	False
+collate_latin	eq	1223	{1}={2}	('Ḟ', 'F')	b	False
+collate_latin	eq	1224	{1}={2}	('ḟ', 'f')	b	False
+collate_latin	eq	1225	{1}={2}	('Ḡ', 'G')	b	False
+collate_latin	eq	1226	{1}={2}	('ḡ', 'g')	b	False
+collate_latin	eq	1227	{1}={2}	('Ḣ', 'H')	b	False
+collate_latin	eq	1228	{1}={2}	('ḣ', 'h')	b	False
+collate_latin	eq	1229	{1}={2}	('Ḥ', 'H')	b	False
+collate_latin	eq	1230	{1}={2}	('ḥ', 'h')	b	False
+collate_latin	eq	1231	{1}={2}	('Ḧ', 'H')	b	False
+collate_latin	eq	1232	{1}={2}	('ḧ', 'h')	b	False
+collate_latin	eq	1233	{1}={2}	('Ḩ', 'H')	b	False
+collate_latin	eq	1234	{1}={2}	('ḩ', 'h')	b	False
+collate_latin	eq	1235	{1}={2}	('Ḫ', 'H')	b	False
+collate_latin	eq	1236	{1}={2}	('ḫ', 'h')	b	False
+collate_latin	eq	1237	{1}={2}	('Ḭ', 'I')	b	False
+collate_latin	eq	1238	{1}={2}	('ḭ', 'i')	b	False
+collate_latin	eq	1239	{1}={2}	('Ḯ', 'I')	b	False
+collate_latin	eq	1240	{1}={2}	('ḯ', 'i')	b	False
+collate_latin	eq	1241	{1}={2}	('Ḱ', 'K')	b	False
+collate_latin	eq	1242	{1}={2}	('ḱ', 'k')	b	False
+collate_latin	eq	1243	{1}={2}	('Ḳ', 'K')	b	False
+collate_latin	eq	1244	{1}={2}	('ḳ', 'k')	b	False
+collate_latin	eq	1245	{1}={2}	('Ḵ', 'K')	b	False
+collate_latin	eq	1246	{1}={2}	('ḵ', 'k')	b	False
+collate_latin	eq	1247	{1}={2}	('Ḷ', 'L')	b	False
+collate_latin	eq	1248	{1}={2}	('ḷ', 'l')	b	False
+collate_latin	eq	1249	{1}={2}	('Ḹ', 'L')	b	False
+collate_latin	eq	1250	{1}={2}	('ḹ', 'l')	b	False
+collate_latin	eq	1251	{1}={2}	('Ḻ', 'L')	b	False
+collate_latin	eq	1252	{1}={2}	('ḻ', 'l')	b	False
+collate_latin	eq	1253	{1}={2}	('Ḽ', 'L')	b	False
+collate_latin	eq	1254	{1}={2}	('ḽ', 'l')	b	False
+collate_latin	eq	1255	{1}={2}	('Ḿ', 'M')	b	False
+collate_latin	eq	1256	{1}={2}	('ḿ', 'm')	b	False
+collate_latin	eq	1257	{1}={2}	('Ṁ', 'M')	b	False
+collate_latin	eq	1258	{1}={2}	('ṁ', 'm')	b	False
+collate_latin	eq	1259	{1}={2}	('Ṃ', 'M')	b	False
+collate_latin	eq	1260	{1}={2}	('ṃ', 'm')	b	False
+collate_latin	eq	1261	{1}={2}	('Ṅ', 'N')	b	False
+collate_latin	eq	1262	{1}={2}	('ṅ', 'n')	b	False
+collate_latin	eq	1263	{1}={2}	('Ṇ', 'N')	b	False
+collate_latin	eq	1264	{1}={2}	('ṇ', 'n')	b	False
+collate_latin	eq	1265	{1}={2}	('Ṉ', 'N')	b	False
+collate_latin	eq	1266	{1}={2}	('ṉ', 'n')	b	False
+collate_latin	eq	1267	{1}={2}	('Ṋ', 'N')	b	False
+collate_latin	eq	1268	{1}={2}	('ṋ', 'n')	b	False
+collate_latin	eq	1269	{1}={2}	('Ṍ', 'O')	b	False
+collate_latin	eq	1270	{1}={2}	('ṍ', 'o')	b	False
+collate_latin	eq	1271	{1}={2}	('Ṏ', 'O')	b	False
+collate_latin	eq	1272	{1}={2}	('ṏ', 'o')	b	False
+collate_latin	eq	1273	{1}={2}	('Ṑ', 'O')	b	False
+collate_latin	eq	1274	{1}={2}	('ṑ', 'o')	b	False
+collate_latin	eq	1275	{1}={2}	('Ṓ', 'O')	b	False
+collate_latin	eq	1276	{1}={2}	('ṓ', 'o')	b	False
+collate_latin	eq	1277	{1}={2}	('Ṕ', 'P')	b	False
+collate_latin	eq	1278	{1}={2}	('ṕ', 'p')	b	False
+collate_latin	eq	1279	{1}={2}	('Ṗ', 'P')	b	False
+collate_latin	eq	1280	{1}={2}	('ṗ', 'p')	b	False
+collate_latin	eq	1281	{1}={2}	('Ṙ', 'R')	b	False
+collate_latin	eq	1282	{1}={2}	('ṙ', 'r')	b	False
+collate_latin	eq	1283	{1}={2}	('Ṛ', 'R')	b	False
+collate_latin	eq	1284	{1}={2}	('ṛ', 'r')	b	False
+collate_latin	eq	1285	{1}={2}	('Ṝ', 'R')	b	False
+collate_latin	eq	1286	{1}={2}	('ṝ', 'r')	b	False
+collate_latin	eq	1287	{1}={2}	('Ṟ', 'R')	b	False
+collate_latin	eq	1288	{1}={2}	('ṟ', 'r')	b	False
+collate_latin	eq	1289	{1}={2}	('Ṡ', 'S')	b	False
+collate_latin	eq	1290	{1}={2}	('ṡ', 's')	b	False
+collate_latin	eq	1291	{1}={2}	('Ṣ', 'S')	b	False
+collate_latin	eq	1292	{1}={2}	('ṣ', 's')	b	False
+collate_latin	eq	1293	{1}={2}	('Ṥ', 'S')	b	False
+collate_latin	eq	1294	{1}={2}	('ṥ', 's')	b	False
+collate_latin	eq	1295	{1}={2}	('Ṧ', 'S')	b	False
+collate_latin	eq	1296	{1}={2}	('ṧ', 's')	b	False
+collate_latin	eq	1297	{1}={2}	('Ṩ', 'S')	b	False
+collate_latin	eq	1298	{1}={2}	('ṩ', 's')	b	False
+collate_latin	eq	1299	{1}={2}	('Ṫ', 'T')	b	False
+collate_latin	eq	1300	{1}={2}	('ṫ', 't')	b	False
+collate_latin	eq	1301	{1}={2}	('Ṭ', 'T')	b	False
+collate_latin	eq	1302	{1}={2}	('ṭ', 't')	b	False
+collate_latin	eq	1303	{1}={2}	('Ṯ', 'T')	b	False
+collate_latin	eq	1304	{1}={2}	('ṯ', 't')	b	False
+collate_latin	eq	1305	{1}={2}	('Ṱ', 'T')	b	False
+collate_latin	eq	1306	{1}={2}	('ṱ', 't')	b	False
+collate_latin	eq	1307	{1}={2}	('Ṳ', 'U')	b	False
+collate_latin	eq	1308	{1}={2}	('ṳ', 'u')	b	False
+collate_latin	eq	1309	{1}={2}	('Ṵ', 'U')	b	False
+collate_latin	eq	1310	{1}={2}	('ṵ', 'u')	b	False
+collate_latin	eq	1311	{1}={2}	('Ṷ', 'U')	b	False
+collate_latin	eq	1312	{1}={2}	('ṷ', 'u')	b	False
+collate_latin	eq	1313	{1}={2}	('Ṹ', 'U')	b	False
+collate_latin	eq	1314	{1}={2}	('ṹ', 'u')	b	False
+collate_latin	eq	1315	{1}={2}	('Ṻ', 'U')	b	False
+collate_latin	eq	1316	{1}={2}	('ṻ', 'u')	b	False
+collate_latin	eq	1317	{1}={2}	('Ṽ', 'V')	b	False
+collate_latin	eq	1318	{1}={2}	('ṽ', 'v')	b	False
+collate_latin	eq	1319	{1}={2}	('Ṿ', 'V')	b	False
+collate_latin	eq	1320	{1}={2}	('ṿ', 'v')	b	False
+collate_latin	eq	1321	{1}={2}	('Ẁ', 'W')	b	False
+collate_latin	eq	1322	{1}={2}	('ẁ', 'w')	b	False
+collate_latin	eq	1323	{1}={2}	('Ẃ', 'W')	b	False
+collate_latin	eq	1324	{1}={2}	('ẃ', 'w')	b	False
+collate_latin	eq	1325	{1}={2}	('Ẅ', 'W')	b	False
+collate_latin	eq	1326	{1}={2}	('ẅ', 'w')	b	False
+collate_latin	eq	1327	{1}={2}	('Ẇ', 'W')	b	False
+collate_latin	eq	1328	{1}={2}	('ẇ', 'w')	b	False
+collate_latin	eq	1329	{1}={2}	('Ẉ', 'W')	b	False
+collate_latin	eq	1330	{1}={2}	('ẉ', 'w')	b	False
+collate_latin	eq	1331	{1}={2}	('Ẋ', 'X')	b	False
+collate_latin	eq	1332	{1}={2}	('ẋ', 'x')	b	False
+collate_latin	eq	1333	{1}={2}	('Ẍ', 'X')	b	False
+collate_latin	eq	1334	{1}={2}	('ẍ', 'x')	b	False
+collate_latin	eq	1335	{1}={2}	('Ẏ', 'Y')	b	False
+collate_latin	eq	1336	{1}={2}	('ẏ', 'y')	b	False
+collate_latin	eq	1337	{1}={2}	('Ẑ', 'Z')	b	False
+collate_latin	eq	1338	{1}={2}	('ẑ', 'z')	b	False
+collate_latin	eq	1339	{1}={2}	('Ẓ', 'Z')	b	False
+collate_latin	eq	1340	{1}={2}	('ẓ', 'z')	b	False
+collate_latin	eq	1341	{1}={2}	('Ẕ', 'Z')	b	False
+collate_latin	eq	1342	{1}={2}	('ẕ', 'z')	b	False
+collate_latin	eq	1343	{1}={2}	('ẖ', 'h')	b	False
+collate_latin	eq	1344	{1}={2}	('ẗ', 't')	b	False
+collate_latin	eq	1345	{1}={2}	('ẘ', 'w')	b	False
+collate_latin	eq	1346	{1}={2}	('ẙ', 'y')	b	False
+collate_latin	eq	1347	{1}={2}	('ẚ', 'a')	b	False
+collate_latin	eq	1348	{1}={2}	('Ạ', 'A')	b	False
+collate_latin	eq	1349	{1}={2}	('ạ', 'a')	b	False
+collate_latin	eq	1350	{1}={2}	('Ả', 'A')	b	False
+collate_latin	eq	1351	{1}={2}	('ả', 'a')	b	False
+collate_latin	eq	1352	{1}={2}	('Ấ', 'A')	b	False
+collate_latin	eq	1353	{1}={2}	('ấ', 'a')	b	False
+collate_latin	eq	1354	{1}={2}	('Ầ', 'A')	b	False
+collate_latin	eq	1355	{1}={2}	('ầ', 'a')	b	False
+collate_latin	eq	1356	{1}={2}	('Ẩ', 'A')	b	False
+collate_latin	eq	1357	{1}={2}	('ẩ', 'a')	b	False
+collate_latin	eq	1358	{1}={2}	('Ẫ', 'A')	b	False
+collate_latin	eq	1359	{1}={2}	('ẫ', 'a')	b	False
+collate_latin	eq	1360	{1}={2}	('Ậ', 'A')	b	False
+collate_latin	eq	1361	{1}={2}	('ậ', 'a')	b	False
+collate_latin	eq	1362	{1}={2}	('Ắ', 'A')	b	False
+collate_latin	eq	1363	{1}={2}	('ắ', 'a')	b	False
+collate_latin	eq	1364	{1}={2}	('Ằ', 'A')	b	False
+collate_latin	eq	1365	{1}={2}	('ằ', 'a')	b	False
+collate_latin	eq	1366	{1}={2}	('Ẳ', 'A')	b	False
+collate_latin	eq	1367	{1}={2}	('ẳ', 'a')	b	False
+collate_latin	eq	1368	{1}={2}	('Ẵ', 'A')	b	False
+collate_latin	eq	1369	{1}={2}	('ẵ', 'a')	b	False
+collate_latin	eq	1370	{1}={2}	('Ặ', 'A')	b	False
+collate_latin	eq	1371	{1}={2}	('ặ', 'a')	b	False
+collate_latin	eq	1372	{1}={2}	('Ẹ', 'E')	b	False
+collate_latin	eq	1373	{1}={2}	('ẹ', 'e')	b	False
+collate_latin	eq	1374	{1}={2}	('Ẻ', 'E')	b	False
+collate_latin	eq	1375	{1}={2}	('ẻ', 'e')	b	False
+collate_latin	eq	1376	{1}={2}	('Ẽ', 'E')	b	False
+collate_latin	eq	1377	{1}={2}	('ẽ', 'e')	b	False
+collate_latin	eq	1378	{1}={2}	('Ế', 'E')	b	False
+collate_latin	eq	1379	{1}={2}	('ế', 'e')	b	False
+collate_latin	eq	1380	{1}={2}	('Ề', 'E')	b	False
+collate_latin	eq	1381	{1}={2}	('ề', 'e')	b	False
+collate_latin	eq	1382	{1}={2}	('Ể', 'E')	b	False
+collate_latin	eq	1383	{1}={2}	('ể', 'e')	b	False
+collate_latin	eq	1384	{1}={2}	('Ễ', 'E')	b	False
+collate_latin	eq	1385	{1}={2}	('ễ', 'e')	b	False
+collate_latin	eq	1386	{1}={2}	('Ệ', 'E')	b	False
+collate_latin	eq	1387	{1}={2}	('ệ', 'e')	b	False
+collate_latin	eq	1388	{1}={2}	('Ỉ', 'I')	b	False
+collate_latin	eq	1389	{1}={2}	('ỉ', 'i')	b	False
+collate_latin	eq	1390	{1}={2}	('Ị', 'I')	b	False
+collate_latin	eq	1391	{1}={2}	('ị', 'i')	b	False
+collate_latin	eq	1392	{1}={2}	('Ọ', 'O')	b	False
+collate_latin	eq	1393	{1}={2}	('ọ', 'o')	b	False
+collate_latin	eq	1394	{1}={2}	('Ỏ', 'O')	b	False
+collate_latin	eq	1395	{1}={2}	('ỏ', 'o')	b	False
+collate_latin	eq	1396	{1}={2}	('Ố', 'O')	b	False
+collate_latin	eq	1397	{1}={2}	('ố', 'o')	b	False
+collate_latin	eq	1398	{1}={2}	('Ồ', 'O')	b	False
+collate_latin	eq	1399	{1}={2}	('ồ', 'o')	b	False
+collate_latin	eq	1400	{1}={2}	('Ổ', 'O')	b	False
+collate_latin	eq	1401	{1}={2}	('ổ', 'o')	b	False
+collate_latin	eq	1402	{1}={2}	('Ỗ', 'O')	b	False
+collate_latin	eq	1403	{1}={2}	('ỗ', 'o')	b	False
+collate_latin	eq	1404	{1}={2}	('Ộ', 'O')	b	False
+collate_latin	eq	1405	{1}={2}	('ộ', 'o')	b	False
+collate_latin	eq	1406	{1}={2}	('Ớ', 'O')	b	False
+collate_latin	eq	1407	{1}={2}	('ớ', 'o')	b	False
+collate_latin	eq	1408	{1}={2}	('Ờ', 'O')	b	False
+collate_latin	eq	1409	{1}={2}	('ờ', 'o')	b	False
+collate_latin	eq	1410	{1}={2}	('Ở', 'O')	b	False
+collate_latin	eq	1411	{1}={2}	('ở', 'o')	b	False
+collate_latin	eq	1412	{1}={2}	('Ỡ', 'O')	b	False
+collate_latin	eq	1413	{1}={2}	('ỡ', 'o')	b	False
+collate_latin	eq	1414	{1}={2}	('Ợ', 'O')	b	False
+collate_latin	eq	1415	{1}={2}	('ợ', 'o')	b	False
+collate_latin	eq	1416	{1}={2}	('Ụ', 'U')	b	False
+collate_latin	eq	1417	{1}={2}	('ụ', 'u')	b	False
+collate_latin	eq	1418	{1}={2}	('Ủ', 'U')	b	False
+collate_latin	eq	1419	{1}={2}	('ủ', 'u')	b	False
+collate_latin	eq	1420	{1}={2}	('Ứ', 'U')	b	False
+collate_latin	eq	1421	{1}={2}	('ứ', 'u')	b	False
+collate_latin	eq	1422	{1}={2}	('Ừ', 'U')	b	False
+collate_latin	eq	1423	{1}={2}	('ừ', 'u')	b	False
+collate_latin	eq	1424	{1}={2}	('Ử', 'U')	b	False
+collate_latin	eq	1425	{1}={2}	('ử', 'u')	b	False
+collate_latin	eq	1426	{1}={2}	('Ữ', 'U')	b	False
+collate_latin	eq	1427	{1}={2}	('ữ', 'u')	b	False
+collate_latin	eq	1428	{1}={2}	('Ự', 'U')	b	False
+collate_latin	eq	1429	{1}={2}	('ự', 'u')	b	False
+collate_latin	eq	1430	{1}={2}	('Ỳ', 'Y')	b	False
+collate_latin	eq	1431	{1}={2}	('ỳ', 'y')	b	False
+collate_latin	eq	1432	{1}={2}	('Ỵ', 'Y')	b	False
+collate_latin	eq	1433	{1}={2}	('ỵ', 'y')	b	False
+collate_latin	eq	1434	{1}={2}	('Ỷ', 'Y')	b	False
+collate_latin	eq	1435	{1}={2}	('ỷ', 'y')	b	False
+collate_latin	eq	1436	{1}={2}	('Ỹ', 'Y')	b	False
+collate_latin	eq	1437	{1}={2}	('ỹ', 'y')	b	False
+collate_latin	eq	1438	{1}={2}	('Ỿ', 'Y')	b	False
+collate_latin	eq	1439	{1}={2}	('ỿ', 'y')	b	False
+collate_latin	primary	1440	{1}&"b"<{2}&"c"	('À', 'A')	b	True
+collate_latin	primary	1441	{1}&"b"<{2}&"c"	('Á', 'A')	b	True
+collate_latin	primary	1442	{1}&"b"<{2}&"c"	('Â', 'A')	b	True
+collate_latin	primary	1443	{1}&"b"<{2}&"c"	('Ã', 'A')	b	True
+collate_latin	primary	1444	{1}&"b"<{2}&"c"	('Ä', 'A')	b	True
+collate_latin	primary	1445	{1}&"b"<{2}&"c"	('Å', 'A')	b	True
+collate_latin	primary	1446	{1}&"b"<{2}&"c"	('Ç', 'C')	b	True
+collate_latin	primary	1447	{1}&"b"<{2}&"c"	('È', 'E')	b	True
+collate_latin	primary	1448	{1}&"b"<{2}&"c"	('É', 'E')	b	True
+collate_latin	primary	1449	{1}&"b"<{2}&"c"	('Ê', 'E')	b	True
+collate_latin	primary	1450	{1}&"b"<{2}&"c"	('Ë', 'E')	b	True
+collate_latin	primary	1451	{1}&"b"<{2}&"c"	('Ì', 'I')	b	True
+collate_latin	primary	1452	{1}&"b"<{2}&"c"	('Í', 'I')	b	True
+collate_latin	primary	1453	{1}&"b"<{2}&"c"	('Î', 'I')	b	True
+collate_latin	primary	1454	{1}&"b"<{2}&"c"	('Ï', 'I')	b	True
+collate_latin	primary	1455	{1}&"b"<{2}&"c"	('Ñ', 'N')	b	True
+collate_latin	primary	1456	{1}&"b"<{2}&"c"	('Ò', 'O')	b	True
+collate_latin	primary	1457	{1}&"b"<{2}&"c"	('Ó', 'O')	b	True
+collate_latin	primary	1458	{1}&"b"<{2}&"c"	('Ô', 'O')	b	True
+collate_latin	primary	1459	{1}&"b"<{2}&"c"	('Õ', 'O')	b	True
+collate_latin	primary	1460	{1}&"b"<{2}&"c"	('Ö', 'O')	b	True
+collate_latin	primary	1461	{1}&"b"<{2}&"c"	('Ø', 'O')	b	True
+collate_latin	primary	1462	{1}&"b"<{2}&"c"	('Ù', 'U')	b	True
+collate_latin	primary	1463	{1}&"b"<{2}&"c"	('Ú', 'U')	b	True
+collate_latin	primary	1464	{1}&"b"<{2}&"c"	('Û', 'U')	b	True
+collate_latin	primary	1465	{1}&"b"<{2}&"c"	('Ü', 'U')	b	True
+collate_latin	primary	1466	{1}&"b"<{2}&"c"	('Ý', 'Y')	b	True
+collate_latin	primary	1467	{1}&"b"<{2}&"c"	('à', 'a')	b	True
+collate_latin	primary	1468	{1}&"b"<{2}&"c"	('á', 'a')	b	True
+collate_latin	primary	1469	{1}&"b"<{2}&"c"	('â', 'a')	b	True
+collate_latin	primary	1470	{1}&"b"<{2}&"c"	('ã', 'a')	b	True
+collate_latin	primary	1471	{1}&"b"<{2}&"c"	('ä', 'a')	b	True
+collate_latin	primary	1472	{1}&"b"<{2}&"c"	('å', 'a')	b	True
+collate_latin	primary	1473	{1}&"b"<{2}&"c"	('ç', 'c')	b	True
+collate_latin	primary	1474	{1}&"b"<{2}&"c"	('è', 'e')	b	True
+collate_latin	primary	1475	{1}&"b"<{2}&"c"	('é', 'e')	b	True
+collate_latin	primary	1476	{1}&"b"<{2}&"c"	('ê', 'e')	b	True
+collate_latin	primary	1477	{1}&"b"<{2}&"c"	('ë', 'e')	b	True
+collate_latin	primary	1478	{1}&"b"<{2}&"c"	('ì', 'i')	b	True
+collate_latin	primary	1479	{1}&"b"<{2}&"c"	('í', 'i')	b	True
+collate_latin	primary	1480	{1}&"b"<{2}&"c"	('î', 'i')	b	True
+collate_latin	primary	1481	{1}&"b"<{2}&"c"	('ï', 'i')	b	True
+collate_latin	primary	1482	{1}&"b"<{2}&"c"	('ñ', 'n')	b	True
+collate_latin	primary	1483	{1}&"b"<{2}&"c"	('ò', 'o')	b	True
+collate_latin	primary	1484	{1}&"b"<{2}&"c"	('ó', 'o')	b	True
+collate_latin	primary	1485	{1}&"b"<{2}&"c"	('ô', 'o')	b	True
+collate_latin	primary	1486	{1}&"b"<{2}&"c"	('õ', 'o')	b	True
+collate_latin	primary	1487	{1}&"b"<{2}&"c"	('ö', 'o')	b	True
+collate_latin	primary	1488	{1}&"b"<{2}&"c"	('ø', 'o')	b	True
+collate_latin	primary	1489	{1}&"b"<{2}&"c"	('ù', 'u')	b	True
+collate_latin	primary	1490	{1}&"b"<{2}&"c"	('ú', 'u')	b	True
+collate_latin	primary	1491	{1}&"b"<{2}&"c"	('û', 'u')	b	True
+collate_latin	primary	1492	{1}&"b"<{2}&"c"	('ü', 'u')	b	True
+collate_latin	primary	1493	{1}&"b"<{2}&"c"	('ý', 'y')	b	True
+collate_latin	primary	1494	{1}&"b"<{2}&"c"	('ÿ', 'y')	b	True
+collate_latin	primary	1495	{1}&"b"<{2}&"c"	('Ā', 'A')	b	True
+collate_latin	primary	1496	{1}&"b"<{2}&"c"	('ā', 'a')	b	True
+collate_latin	primary	1497	{1}&"b"<{2}&"c"	('Ă', 'A')	b	True
+collate_latin	primary	1498	{1}&"b"<{2}&"c"	('ă', 'a')	b	True
+collate_latin	primary	1499	{1}&"b"<{2}&"c"	('Ą', 'A')	b	True
+collate_latin	primary	1500	{1}&"b"<{2}&"c"	('ą', 'a')	b	True
+collate_latin	primary	1501	{1}&"b"<{2}&"c"	('Ć', 'C')	b	True
+collate_latin	primary	1502	{1}&"b"<{2}&"c"	('ć', 'c')	b	True
+collate_latin	primary	1503	{1}&"b"<{2}&"c"	('Ĉ', 'C')	b	True
+collate_latin	primary	1504	{1}&"b"<{2}&"c"	('ĉ', 'c')	b	True
+collate_latin	primary	1505	{1}&"b"<{2}&"c"	('Ċ', 'C')	b	True
+collate_latin	primary	1506	{1}&"b"<{2}&"c"	('ċ', 'c')	b	True
+collate_latin	primary	1507	{1}&"b"<{2}&"c"	('Č', 'C')	b	True
+collate_latin	primary	1508	{1}&"b"<{2}&"c"	('č', 'c')	b	True
+collate_latin	primary	1509	{1}&"b"<{2}&"c"	('Ď', 'D')	b	True
+collate_latin	primary	1510	{1}&"b"<{2}&"c"	('ď', 'd')	b	True
+collate_latin	primary	1511	{1}&"b"<{2}&"c"	('Đ', 'D')	b	True
+collate_latin	primary	1512	{1}&"b"<{2}&"c"	('đ', 'd')	b	True
+collate_latin	primary	1513	{1}&"b"<{2}&"c"	('Ē', 'E')	b	True
+collate_latin	primary	1514	{1}&"b"<{2}&"c"	('ē', 'e')	b	True
+collate_latin	primary	1515	{1}&"b"<{2}&"c"	('Ĕ', 'E')	b	True
+collate_latin	primary	1516	{1}&"b"<{2}&"c"	('ĕ', 'e')	b	True
+collate_latin	primary	1517	{1}&"b"<{2}&"c"	('Ė', 'E')	b	True
+collate_latin	primary	1518	{1}&"b"<{2}&"c"	('ė', 'e')	b	True
+collate_latin	primary	1519	{1}&"b"<{2}&"c"	('Ę', 'E')	b	True
+collate_latin	primary	1520	{1}&"b"<{2}&"c"	('ę', 'e')	b	True
+collate_latin	primary	1521	{1}&"b"<{2}&"c"	('Ě', 'E')	b	True
+collate_latin	primary	1522	{1}&"b"<{2}&"c"	('ě', 'e')	b	True
+collate_latin	primary	1523	{1}&"b"<{2}&"c"	('Ĝ', 'G')	b	True
+collate_latin	primary	1524	{1}&"b"<{2}&"c"	('ĝ', 'g')	b	True
+collate_latin	primary	1525	{1}&"b"<{2}&"c"	('Ğ', 'G')	b	True
+collate_latin	primary	1526	{1}&"b"<{2}&"c"	('ğ', 'g')	b	True
+collate_latin	primary	1527	{1}&"b"<{2}&"c"	('Ġ', 'G')	b	True
+collate_latin	primary	1528	{1}&"b"<{2}&"c"	('ġ', 'g')	b	True
+collate_latin	primary	1529	{1}&"b"<{2}&"c"	('Ģ', 'G')	b	True
+collate_latin	primary	1530	{1}&"b"<{2}&"c"	('ģ', 'g')	b	True
+collate_latin	primary	1531	{1}&"b"<{2}&"c"	('Ĥ', 'H')	b	True
+collate_latin	primary	1532	{1}&"b"<{2}&"c"	('ĥ', 'h')	b	True
+collate_latin	primary	1533	{1}&"b"<{2}&"c"	('Ħ', 'H')	b	True
+collate_latin	primary	1534	{1}&"b"<{2}&"c"	('ħ', 'h')	b	True
+collate_latin	primary	1535	{1}&"b"<{2}&"c"	('Ĩ', 'I')	b	True
+collate_latin	primary	1536	{1}&"b"<{2}&"c"	('ĩ', 'i')	b	True
+collate_latin	primary	1537	{1}&"b"<{2}&"c"	('Ī', 'I')	b	True
+collate_latin	primary	1538	{1}&"b"<{2}&"c"	('ī', 'i')	b	True
+collate_latin	primary	1539	{1}&"b"<{2}&"c"	('Ĭ', 'I')	b	True
+collate_latin	primary	1540	{1}&"b"<{2}&"c"	('ĭ', 'i')	b	True
+collate_latin	primary	1541	{1}&"b"<{2}&"c"	('Į', 'I')	b	True
+collate_latin	primary	1542	{1}&"b"<{2}&"c"	('į', 'i')	b	True
+collate_latin	primary	1543	{1}&"b"<{2}&"c"	('İ', 'I')	b	True
+collate_latin	primary	1544	{1}&"b"<{2}&"c"	('Ĵ', 'J')	b	True
+collate_latin	primary	1545	{1}&"b"<{2}&"c"	('ĵ', 'j')	b	True
+collate_latin	primary	1546	{1}&"b"<{2}&"c"	('Ķ', 'K')	b	True
+collate_latin	primary	1547	{1}&"b"<{2}&"c"	('ķ', 'k')	b	True
+collate_latin	primary	1548	{1}&"b"<{2}&"c"	('Ĺ', 'L')	b	True
+collate_latin	primary	1549	{1}&"b"<{2}&"c"	('ĺ', 'l')	b	True
+collate_latin	primary	1550	{1}&"b"<{2}&"c"	('Ļ', 'L')	b	True
+collate_latin	primary	1551	{1}&"b"<{2}&"c"	('ļ', 'l')	b	True
+collate_latin	primary	1552	{1}&"b"<{2}&"c"	('Ľ', 'L')	b	True
+collate_latin	primary	1553	{1}&"b"<{2}&"c"	('ľ', 'l')	b	True
+collate_latin	primary	1554	{1}&"b"<{2}&"c"	('Ŀ', 'L')	b	True
+collate_latin	primary	1555	{1}&"b"<{2}&"c"	('ŀ', 'l')	b	True
+collate_latin	primary	1556	{1}&"b"<{2}&"c"	('Ł', 'L')	b	True
+collate_latin	primary	1557	{1}&"b"<{2}&"c"	('ł', 'l')	b	True
+collate_latin	primary	1558	{1}&"b"<{2}&"c"	('Ń', 'N')	b	True
+collate_latin	primary	1559	{1}&"b"<{2}&"c"	('ń', 'n')	b	True
+collate_latin	primary	1560	{1}&"b"<{2}&"c"	('Ņ', 'N')	b	True
+collate_latin	primary	1561	{1}&"b"<{2}&"c"	('ņ', 'n')	b	True
+collate_latin	primary	1562	{1}&"b"<{2}&"c"	('Ň', 'N')	b	True
+collate_latin	primary	1563	{1}&"b"<{2}&"c"	('ň', 'n')	b	True
+collate_latin	primary	1564	{1}&"b"<{2}&"c"	('ŉ', 'n')	b	False
+collate_latin	primary	1565	{1}&"b"<{2}&"c"	('Ō', 'O')	b	True
+collate_latin	primary	1566	{1}&"b"<{2}&"c"	('ō', 'o')	b	True
+collate_latin	primary	1567	{1}&"b"<{2}&"c"	('Ŏ', 'O')	b	True
+collate_latin	primary	1568	{1}&"b"<{2}&"c"	('ŏ', 'o')	b	True
+collate_latin	primary	1569	{1}&"b"<{2}&"c"	('Ő', 'O')	b	True
+collate_latin	primary	1570	{1}&"b"<{2}&"c"	('ő', 'o')	b	True
+collate_latin	primary	1571	{1}&"b"<{2}&"c"	('Ŕ', 'R')	b	True
+collate_latin	primary	1572	{1}&"b"<{2}&"c"	('ŕ', 'r')	b	True
+collate_latin	primary	1573	{1}&"b"<{2}&"c"	('Ŗ', 'R')	b	True
+collate_latin	primary	1574	{1}&"b"<{2}&"c"	('ŗ', 'r')	b	True
+collate_latin	primary	1575	{1}&"b"<{2}&"c"	('Ř', 'R')	b	True
+collate_latin	primary	1576	{1}&"b"<{2}&"c"	('ř', 'r')	b	True
+collate_latin	primary	1577	{1}&"b"<{2}&"c"	('Ś', 'S')	b	True
+collate_latin	primary	1578	{1}&"b"<{2}&"c"	('ś', 's')	b	True
+collate_latin	primary	1579	{1}&"b"<{2}&"c"	('Ŝ', 'S')	b	True
+collate_latin	primary	1580	{1}&"b"<{2}&"c"	('ŝ', 's')	b	True
+collate_latin	primary	1581	{1}&"b"<{2}&"c"	('Ş', 'S')	b	True
+collate_latin	primary	1582	{1}&"b"<{2}&"c"	('ş', 's')	b	True
+collate_latin	primary	1583	{1}&"b"<{2}&"c"	('Š', 'S')	b	True
+collate_latin	primary	1584	{1}&"b"<{2}&"c"	('š', 's')	b	True
+collate_latin	primary	1585	{1}&"b"<{2}&"c"	('Ţ', 'T')	b	True
+collate_latin	primary	1586	{1}&"b"<{2}&"c"	('ţ', 't')	b	True
+collate_latin	primary	1587	{1}&"b"<{2}&"c"	('Ť', 'T')	b	True
+collate_latin	primary	1588	{1}&"b"<{2}&"c"	('ť', 't')	b	True
+collate_latin	primary	1589	{1}&"b"<{2}&"c"	('Ŧ', 'T')	b	False
+collate_latin	primary	1590	{1}&"b"<{2}&"c"	('ŧ', 't')	b	False
+collate_latin	primary	1591	{1}&"b"<{2}&"c"	('Ũ', 'U')	b	True
+collate_latin	primary	1592	{1}&"b"<{2}&"c"	('ũ', 'u')	b	True
+collate_latin	primary	1593	{1}&"b"<{2}&"c"	('Ū', 'U')	b	True
+collate_latin	primary	1594	{1}&"b"<{2}&"c"	('ū', 'u')	b	True
+collate_latin	primary	1595	{1}&"b"<{2}&"c"	('Ŭ', 'U')	b	True
+collate_latin	primary	1596	{1}&"b"<{2}&"c"	('ŭ', 'u')	b	True
+collate_latin	primary	1597	{1}&"b"<{2}&"c"	('Ů', 'U')	b	True
+collate_latin	primary	1598	{1}&"b"<{2}&"c"	('ů', 'u')	b	True
+collate_latin	primary	1599	{1}&"b"<{2}&"c"	('Ű', 'U')	b	True
+collate_latin	primary	1600	{1}&"b"<{2}&"c"	('ű', 'u')	b	True
+collate_latin	primary	1601	{1}&"b"<{2}&"c"	('Ų', 'U')	b	True
+collate_latin	primary	1602	{1}&"b"<{2}&"c"	('ų', 'u')	b	True
+collate_latin	primary	1603	{1}&"b"<{2}&"c"	('Ŵ', 'W')	b	True
+collate_latin	primary	1604	{1}&"b"<{2}&"c"	('ŵ', 'w')	b	True
+collate_latin	primary	1605	{1}&"b"<{2}&"c"	('Ŷ', 'Y')	b	True
+collate_latin	primary	1606	{1}&"b"<{2}&"c"	('ŷ', 'y')	b	True
+collate_latin	primary	1607	{1}&"b"<{2}&"c"	('Ÿ', 'Y')	b	True
+collate_latin	primary	1608	{1}&"b"<{2}&"c"	('Ź', 'Z')	b	True
+collate_latin	primary	1609	{1}&"b"<{2}&"c"	('ź', 'z')	b	True
+collate_latin	primary	1610	{1}&"b"<{2}&"c"	('Ż', 'Z')	b	True
+collate_latin	primary	1611	{1}&"b"<{2}&"c"	('ż', 'z')	b	True
+collate_latin	primary	1612	{1}&"b"<{2}&"c"	('Ž', 'Z')	b	True
+collate_latin	primary	1613	{1}&"b"<{2}&"c"	('ž', 'z')	b	True
+collate_latin	primary	1614	{1}&"b"<{2}&"c"	('ƀ', 'b')	b	False
+collate_latin	primary	1615	{1}&"b"<{2}&"c"	('Ɓ', 'B')	b	False
+collate_latin	primary	1616	{1}&"b"<{2}&"c"	('Ƃ', 'B')	b	False
+collate_latin	primary	1617	{1}&"b"<{2}&"c"	('ƃ', 'b')	b	False
+collate_latin	primary	1618	{1}&"b"<{2}&"c"	('Ƈ', 'C')	b	False
+collate_latin	primary	1619	{1}&"b"<{2}&"c"	('ƈ', 'c')	b	False
+collate_latin	primary	1620	{1}&"b"<{2}&"c"	('Ɗ', 'D')	b	False
+collate_latin	primary	1621	{1}&"b"<{2}&"c"	('Ƌ', 'D')	b	False
+collate_latin	primary	1622	{1}&"b"<{2}&"c"	('ƌ', 'd')	b	False
+collate_latin	primary	1623	{1}&"b"<{2}&"c"	('Ƒ', 'F')	b	False
+collate_latin	primary	1624	{1}&"b"<{2}&"c"	('ƒ', 'f')	b	False
+collate_latin	primary	1625	{1}&"b"<{2}&"c"	('Ɠ', 'G')	b	False
+collate_latin	primary	1626	{1}&"b"<{2}&"c"	('Ɨ', 'I')	b	False
+collate_latin	primary	1627	{1}&"b"<{2}&"c"	('Ƙ', 'K')	b	False
+collate_latin	primary	1628	{1}&"b"<{2}&"c"	('ƙ', 'k')	b	False
+collate_latin	primary	1629	{1}&"b"<{2}&"c"	('ƚ', 'l')	b	False
+collate_latin	primary	1630	{1}&"b"<{2}&"c"	('Ɲ', 'N')	b	False
+collate_latin	primary	1631	{1}&"b"<{2}&"c"	('ƞ', 'n')	b	False
+collate_latin	primary	1632	{1}&"b"<{2}&"c"	('Ɵ', 'O')	b	False
+collate_latin	primary	1633	{1}&"b"<{2}&"c"	('Ơ', 'O')	b	True
+collate_latin	primary	1634	{1}&"b"<{2}&"c"	('ơ', 'o')	b	True
+collate_latin	primary	1635	{1}&"b"<{2}&"c"	('Ƥ', 'P')	b	False
+collate_latin	primary	1636	{1}&"b"<{2}&"c"	('ƥ', 'p')	b	False
+collate_latin	primary	1637	{1}&"b"<{2}&"c"	('ƫ', 't')	b	False
+collate_latin	primary	1638	{1}&"b"<{2}&"c"	('Ƭ', 'T')	b	False
+collate_latin	primary	1639	{1}&"b"<{2}&"c"	('ƭ', 't')	b	False
+collate_latin	primary	1640	{1}&"b"<{2}&"c"	('Ʈ', 'T')	b	False
+collate_latin	primary	1641	{1}&"b"<{2}&"c"	('Ư', 'U')	b	True
+collate_latin	primary	1642	{1}&"b"<{2}&"c"	('ư', 'u')	b	True
+collate_latin	primary	1643	{1}&"b"<{2}&"c"	('Ʋ', 'V')	b	False
+collate_latin	primary	1644	{1}&"b"<{2}&"c"	('Ƴ', 'Y')	b	False
+collate_latin	primary	1645	{1}&"b"<{2}&"c"	('ƴ', 'y')	b	False
+collate_latin	primary	1646	{1}&"b"<{2}&"c"	('Ƶ', 'Z')	b	False
+collate_latin	primary	1647	{1}&"b"<{2}&"c"	('ƶ', 'z')	b	False
+collate_latin	primary	1648	{1}&"b"<{2}&"c"	('ǅ', 'D')	b	False
+collate_latin	primary	1649	{1}&"b"<{2}&"c"	('ǈ', 'L')	b	False
+collate_latin	primary	1650	{1}&"b"<{2}&"c"	('ǋ', 'N')	b	False
+collate_latin	primary	1651	{1}&"b"<{2}&"c"	('Ǎ', 'A')	b	True
+collate_latin	primary	1652	{1}&"b"<{2}&"c"	('ǎ', 'a')	b	True
+collate_latin	primary	1653	{1}&"b"<{2}&"c"	('Ǐ', 'I')	b	True
+collate_latin	primary	1654	{1}&"b"<{2}&"c"	('ǐ', 'i')	b	True
+collate_latin	primary	1655	{1}&"b"<{2}&"c"	('Ǒ', 'O')	b	True
+collate_latin	primary	1656	{1}&"b"<{2}&"c"	('ǒ', 'o')	b	True
+collate_latin	primary	1657	{1}&"b"<{2}&"c"	('Ǔ', 'U')	b	True
+collate_latin	primary	1658	{1}&"b"<{2}&"c"	('ǔ', 'u')	b	True
+collate_latin	primary	1659	{1}&"b"<{2}&"c"	('Ǖ', 'U')	b	True
+collate_latin	primary	1660	{1}&"b"<{2}&"c"	('ǖ', 'u')	b	True
+collate_latin	primary	1661	{1}&"b"<{2}&"c"	('Ǘ', 'U')	b	True
+collate_latin	primary	1662	{1}&"b"<{2}&"c"	('ǘ', 'u')	b	True
+collate_latin	primary	1663	{1}&"b"<{2}&"c"	('Ǚ', 'U')	b	True
+collate_latin	primary	1664	{1}&"b"<{2}&"c"	('ǚ', 'u')	b	True
+collate_latin	primary	1665	{1}&"b"<{2}&"c"	('Ǜ', 'U')	b	True
+collate_latin	primary	1666	{1}&"b"<{2}&"c"	('ǜ', 'u')	b	True
+collate_latin	primary	1667	{1}&"b"<{2}&"c"	('Ǟ', 'A')	b	True
+collate_latin	primary	1668	{1}&"b"<{2}&"c"	('ǟ', 'a')	b	True
+collate_latin	primary	1669	{1}&"b"<{2}&"c"	('Ǡ', 'A')	b	True
+collate_latin	primary	1670	{1}&"b"<{2}&"c"	('ǡ', 'a')	b	True
+collate_latin	primary	1671	{1}&"b"<{2}&"c"	('Ǥ', 'G')	b	False
+collate_latin	primary	1672	{1}&"b"<{2}&"c"	('ǥ', 'g')	b	False
+collate_latin	primary	1673	{1}&"b"<{2}&"c"	('Ǧ', 'G')	b	True
+collate_latin	primary	1674	{1}&"b"<{2}&"c"	('ǧ', 'g')	b	True
+collate_latin	primary	1675	{1}&"b"<{2}&"c"	('Ǩ', 'K')	b	True
+collate_latin	primary	1676	{1}&"b"<{2}&"c"	('ǩ', 'k')	b	True
+collate_latin	primary	1677	{1}&"b"<{2}&"c"	('Ǫ', 'O')	b	True
+collate_latin	primary	1678	{1}&"b"<{2}&"c"	('ǫ', 'o')	b	True
+collate_latin	primary	1679	{1}&"b"<{2}&"c"	('Ǭ', 'O')	b	True
+collate_latin	primary	1680	{1}&"b"<{2}&"c"	('ǭ', 'o')	b	True
+collate_latin	primary	1681	{1}&"b"<{2}&"c"	('ǰ', 'j')	b	True
+collate_latin	primary	1682	{1}&"b"<{2}&"c"	('ǲ', 'D')	b	False
+collate_latin	primary	1683	{1}&"b"<{2}&"c"	('Ǵ', 'G')	b	True
+collate_latin	primary	1684	{1}&"b"<{2}&"c"	('ǵ', 'g')	b	True
+collate_latin	primary	1685	{1}&"b"<{2}&"c"	('Ǹ', 'N')	b	True
+collate_latin	primary	1686	{1}&"b"<{2}&"c"	('ǹ', 'n')	b	True
+collate_latin	primary	1687	{1}&"b"<{2}&"c"	('Ǻ', 'A')	b	True
+collate_latin	primary	1688	{1}&"b"<{2}&"c"	('ǻ', 'a')	b	True
+collate_latin	primary	1689	{1}&"b"<{2}&"c"	('Ǿ', 'O')	b	True
+collate_latin	primary	1690	{1}&"b"<{2}&"c"	('ǿ', 'o')	b	True
+collate_latin	primary	1691	{1}&"b"<{2}&"c"	('Ȁ', 'A')	b	True
+collate_latin	primary	1692	{1}&"b"<{2}&"c"	('ȁ', 'a')	b	True
+collate_latin	primary	1693	{1}&"b"<{2}&"c"	('Ȃ', 'A')	b	True
+collate_latin	primary	1694	{1}&"b"<{2}&"c"	('ȃ', 'a')	b	True
+collate_latin	primary	1695	{1}&"b"<{2}&"c"	('Ȅ', 'E')	b	True
+collate_latin	primary	1696	{1}&"b"<{2}&"c"	('ȅ', 'e')	b	True
+collate_latin	primary	1697	{1}&"b"<{2}&"c"	('Ȇ', 'E')	b	True
+collate_latin	primary	1698	{1}&"b"<{2}&"c"	('ȇ', 'e')	b	True
+collate_latin	primary	1699	{1}&"b"<{2}&"c"	('Ȉ', 'I')	b	True
+collate_latin	primary	1700	{1}&"b"<{2}&"c"	('ȉ', 'i')	b	True
+collate_latin	primary	1701	{1}&"b"<{2}&"c"	('Ȋ', 'I')	b	True
+collate_latin	primary	1702	{1}&"b"<{2}&"c"	('ȋ', 'i')	b	True
+collate_latin	primary	1703	{1}&"b"<{2}&"c"	('Ȍ', 'O')	b	True
+collate_latin	primary	1704	{1}&"b"<{2}&"c"	('ȍ', 'o')	b	True
+collate_latin	primary	1705	{1}&"b"<{2}&"c"	('Ȏ', 'O')	b	True
+collate_latin	primary	1706	{1}&"b"<{2}&"c"	('ȏ', 'o')	b	True
+collate_latin	primary	1707	{1}&"b"<{2}&"c"	('Ȑ', 'R')	b	True
+collate_latin	primary	1708	{1}&"b"<{2}&"c"	('ȑ', 'r')	b	True
+collate_latin	primary	1709	{1}&"b"<{2}&"c"	('Ȓ', 'R')	b	True
+collate_latin	primary	1710	{1}&"b"<{2}&"c"	('ȓ', 'r')	b	True
+collate_latin	primary	1711	{1}&"b"<{2}&"c"	('Ȕ', 'U')	b	True
+collate_latin	primary	1712	{1}&"b"<{2}&"c"	('ȕ', 'u')	b	True
+collate_latin	primary	1713	{1}&"b"<{2}&"c"	('Ȗ', 'U')	b	True
+collate_latin	primary	1714	{1}&"b"<{2}&"c"	('ȗ', 'u')	b	True
+collate_latin	primary	1715	{1}&"b"<{2}&"c"	('Ș', 'S')	b	True
+collate_latin	primary	1716	{1}&"b"<{2}&"c"	('ș', 's')	b	True
+collate_latin	primary	1717	{1}&"b"<{2}&"c"	('Ț', 'T')	b	True
+collate_latin	primary	1718	{1}&"b"<{2}&"c"	('ț', 't')	b	True
+collate_latin	primary	1719	{1}&"b"<{2}&"c"	('Ȟ', 'H')	b	True
+collate_latin	primary	1720	{1}&"b"<{2}&"c"	('ȟ', 'h')	b	True
+collate_latin	primary	1721	{1}&"b"<{2}&"c"	('Ƞ', 'N')	b	False
+collate_latin	primary	1722	{1}&"b"<{2}&"c"	('ȡ', 'd')	b	False
+collate_latin	primary	1723	{1}&"b"<{2}&"c"	('Ȥ', 'Z')	b	False
+collate_latin	primary	1724	{1}&"b"<{2}&"c"	('ȥ', 'z')	b	False
+collate_latin	primary	1725	{1}&"b"<{2}&"c"	('Ȧ', 'A')	b	True
+collate_latin	primary	1726	{1}&"b"<{2}&"c"	('ȧ', 'a')	b	True
+collate_latin	primary	1727	{1}&"b"<{2}&"c"	('Ȩ', 'E')	b	True
+collate_latin	primary	1728	{1}&"b"<{2}&"c"	('ȩ', 'e')	b	True
+collate_latin	primary	1729	{1}&"b"<{2}&"c"	('Ȫ', 'O')	b	True
+collate_latin	primary	1730	{1}&"b"<{2}&"c"	('ȫ', 'o')	b	True
+collate_latin	primary	1731	{1}&"b"<{2}&"c"	('Ȭ', 'O')	b	True
+collate_latin	primary	1732	{1}&"b"<{2}&"c"	('ȭ', 'o')	b	True
+collate_latin	primary	1733	{1}&"b"<{2}&"c"	('Ȯ', 'O')	b	True
+collate_latin	primary	1734	{1}&"b"<{2}&"c"	('ȯ', 'o')	b	True
+collate_latin	primary	1735	{1}&"b"<{2}&"c"	('Ȱ', 'O')	b	True
+collate_latin	primary	1736	{1}&"b"<{2}&"c"	('ȱ', 'o')	b	True
+collate_latin	primary	1737	{1}&"b"<{2}&"c"	('Ȳ', 'Y')	b	True
+collate_latin	primary	1738	{1}&"b"<{2}&"c"	('ȳ', 'y')	b	True
+collate_latin	primary	1739	{1}&"b"<{2}&"c"	('ȴ', 'l')	b	False
+collate_latin	primary	1740	{1}&"b"<{2}&"c"	('ȵ', 'n')	b	False
+collate_latin	primary	1741	{1}&"b"<{2}&"c"	('ȶ', 't')	b	False
+collate_latin	primary	1742	{1}&"b"<{2}&"c"	('Ⱥ', 'A')	b	False
+collate_latin	primary	1743	{1}&"b"<{2}&"c"	('Ȼ', 'C')	b	False
+collate_latin	primary	1744	{1}&"b"<{2}&"c"	('ȼ', 'c')	b	False
+collate_latin	primary	1745	{1}&"b"<{2}&"c"	('Ƚ', 'L')	b	False
+collate_latin	primary	1746	{1}&"b"<{2}&"c"	('Ⱦ', 'T')	b	False
+collate_latin	primary	1747	{1}&"b"<{2}&"c"	('ȿ', 's')	b	False
+collate_latin	primary	1748	{1}&"b"<{2}&"c"	('ɀ', 'z')	b	False
+collate_latin	primary	1749	{1}&"b"<{2}&"c"	('Ƀ', 'B')	b	False
+collate_latin	primary	1750	{1}&"b"<{2}&"c"	('Ʉ', 'U')	b	False
+collate_latin	primary	1751	{1}&"b"<{2}&"c"	('Ɇ', 'E')	b	False
+collate_latin	primary	1752	{1}&"b"<{2}&"c"	('ɇ', 'e')	b	False
+collate_latin	primary	1753	{1}&"b"<{2}&"c"	('Ɉ', 'J')	b	False
+collate_latin	primary	1754	{1}&"b"<{2}&"c"	('ɉ', 'j')	b	False
+collate_latin	primary	1755	{1}&"b"<{2}&"c"	('ɋ', 'q')	b	False
+collate_latin	primary	1756	{1}&"b"<{2}&"c"	('Ɍ', 'R')	b	False
+collate_latin	primary	1757	{1}&"b"<{2}&"c"	('ɍ', 'r')	b	False
+collate_latin	primary	1758	{1}&"b"<{2}&"c"	('Ɏ', 'Y')	b	False
+collate_latin	primary	1759	{1}&"b"<{2}&"c"	('ɏ', 'y')	b	False
+collate_latin	primary	1760	{1}&"b"<{2}&"c"	('Ḁ', 'A')	b	True
+collate_latin	primary	1761	{1}&"b"<{2}&"c"	('ḁ', 'a')	b	True
+collate_latin	primary	1762	{1}&"b"<{2}&"c"	('Ḃ', 'B')	b	True
+collate_latin	primary	1763	{1}&"b"<{2}&"c"	('ḃ', 'b')	b	True
+collate_latin	primary	1764	{1}&"b"<{2}&"c"	('Ḅ', 'B')	b	True
+collate_latin	primary	1765	{1}&"b"<{2}&"c"	('ḅ', 'b')	b	True
+collate_latin	primary	1766	{1}&"b"<{2}&"c"	('Ḇ', 'B')	b	True
+collate_latin	primary	1767	{1}&"b"<{2}&"c"	('ḇ', 'b')	b	True
+collate_latin	primary	1768	{1}&"b"<{2}&"c"	('Ḉ', 'C')	b	True
+collate_latin	primary	1769	{1}&"b"<{2}&"c"	('ḉ', 'c')	b	True
+collate_latin	primary	1770	{1}&"b"<{2}&"c"	('Ḋ', 'D')	b	True
+collate_latin	primary	1771	{1}&"b"<{2}&"c"	('ḋ', 'd')	b	True
+collate_latin	primary	1772	{1}&"b"<{2}&"c"	('Ḍ', 'D')	b	True
+collate_latin	primary	1773	{1}&"b"<{2}&"c"	('ḍ', 'd')	b	True
+collate_latin	primary	1774	{1}&"b"<{2}&"c"	('Ḏ', 'D')	b	True
+collate_latin	primary	1775	{1}&"b"<{2}&"c"	('ḏ', 'd')	b	True
+collate_latin	primary	1776	{1}&"b"<{2}&"c"	('Ḑ', 'D')	b	True
+collate_latin	primary	1777	{1}&"b"<{2}&"c"	('ḑ', 'd')	b	True
+collate_latin	primary	1778	{1}&"b"<{2}&"c"	('Ḓ', 'D')	b	True
+collate_latin	primary	1779	{1}&"b"<{2}&"c"	('ḓ', 'd')	b	True
+collate_latin	primary	1780	{1}&"b"<{2}&"c"	('Ḕ', 'E')	b	True
+collate_latin	primary	1781	{1}&"b"<{2}&"c"	('ḕ', 'e')	b	True
+collate_latin	primary	1782	{1}&"b"<{2}&"c"	('Ḗ', 'E')	b	True
+collate_latin	primary	1783	{1}&"b"<{2}&"c"	('ḗ', 'e')	b	True
+collate_latin	primary	1784	{1}&"b"<{2}&"c"	('Ḙ', 'E')	b	True
+collate_latin	primary	1785	{1}&"b"<{2}&"c"	('ḙ', 'e')	b	True
+collate_latin	primary	1786	{1}&"b"<{2}&"c"	('Ḛ', 'E')	b	True
+collate_latin	primary	1787	{1}&"b"<{2}&"c"	('ḛ', 'e')	b	True
+collate_latin	primary	1788	{1}&"b"<{2}&"c"	('Ḝ', 'E')	b	True
+collate_latin	primary	1789	{1}&"b"<{2}&"c"	('ḝ', 'e')	b	True
+collate_latin	primary	1790	{1}&"b"<{2}&"c"	('Ḟ', 'F')	b	True
+collate_latin	primary	1791	{1}&"b"<{2}&"c"	('ḟ', 'f')	b	True
+collate_latin	primary	1792	{1}&"b"<{2}&"c"	('Ḡ', 'G')	b	True
+collate_latin	primary	1793	{1}&"b"<{2}&"c"	('ḡ', 'g')	b	True
+collate_latin	primary	1794	{1}&"b"<{2}&"c"	('Ḣ', 'H')	b	True
+collate_latin	primary	1795	{1}&"b"<{2}&"c"	('ḣ', 'h')	b	True
+collate_latin	primary	1796	{1}&"b"<{2}&"c"	('Ḥ', 'H')	b	True
+collate_latin	primary	1797	{1}&"b"<{2}&"c"	('ḥ', 'h')	b	True
+collate_latin	primary	1798	{1}&"b"<{2}&"c"	('Ḧ', 'H')	b	True
+collate_latin	primary	1799	{1}&"b"<{2}&"c"	('ḧ', 'h')	b	True
+collate_latin	primary	1800	{1}&"b"<{2}&"c"	('Ḩ', 'H')	b	True
+collate_latin	primary	1801	{1}&"b"<{2}&"c"	('ḩ', 'h')	b	True
+collate_latin	primary	1802	{1}&"b"<{2}&"c"	('Ḫ', 'H')	b	True
+collate_latin	primary	1803	{1}&"b"<{2}&"c"	('ḫ', 'h')	b	True
+collate_latin	primary	1804	{1}&"b"<{2}&"c"	('Ḭ', 'I')	b	True
+collate_latin	primary	1805	{1}&"b"<{2}&"c"	('ḭ', 'i')	b	True
+collate_latin	primary	1806	{1}&"b"<{2}&"c"	('Ḯ', 'I')	b	True
+collate_latin	primary	1807	{1}&"b"<{2}&"c"	('ḯ', 'i')	b	True
+collate_latin	primary	1808	{1}&"b"<{2}&"c"	('Ḱ', 'K')	b	True
+collate_latin	primary	1809	{1}&"b"<{2}&"c"	('ḱ', 'k')	b	True
+collate_latin	primary	1810	{1}&"b"<{2}&"c"	('Ḳ', 'K')	b	True
+collate_latin	primary	1811	{1}&"b"<{2}&"c"	('ḳ', 'k')	b	True
+collate_latin	primary	1812	{1}&"b"<{2}&"c"	('Ḵ', 'K')	b	True
+collate_latin	primary	1813	{1}&"b"<{2}&"c"	('ḵ', 'k')	b	True
+collate_latin	primary	1814	{1}&"b"<{2}&"c"	('Ḷ', 'L')	b	True
+collate_latin	primary	1815	{1}&"b"<{2}&"c"	('ḷ', 'l')	b	True
+collate_latin	primary	1816	{1}&"b"<{2}&"c"	('Ḹ', 'L')	b	True
+collate_latin	primary	1817	{1}&"b"<{2}&"c"	('ḹ', 'l')	b	True
+collate_latin	primary	1818	{1}&"b"<{2}&"c"	('Ḻ', 'L')	b	True
+collate_latin	primary	1819	{1}&"b"<{2}&"c"	('ḻ', 'l')	b	True
+collate_latin	primary	1820	{1}&"b"<{2}&"c"	('Ḽ', 'L')	b	True
+collate_latin	primary	1821	{1}&"b"<{2}&"c"	('ḽ', 'l')	b	True
+collate_latin	primary	1822	{1}&"b"<{2}&"c"	('Ḿ', 'M')	b	True
+collate_latin	primary	1823	{1}&"b"<{2}&"c"	('ḿ', 'm')	b	True
+collate_latin	primary	1824	{1}&"b"<{2}&"c"	('Ṁ', 'M')	b	True
+collate_latin	primary	1825	{1}&"b"<{2}&"c"	('ṁ', 'm')	b	True
+collate_latin	primary	1826	{1}&"b"<{2}&"c"	('Ṃ', 'M')	b	True
+collate_latin	primary	1827	{1}&"b"<{2}&"c"	('ṃ', 'm')	b	True
+collate_latin	primary	1828	{1}&"b"<{2}&"c"	('Ṅ', 'N')	b	True
+collate_latin	primary	1829	{1}&"b"<{2}&"c"	('ṅ', 'n')	b	True
+collate_latin	primary	1830	{1}&"b"<{2}&"c"	('Ṇ', 'N')	b	True
+collate_latin	primary	1831	{1}&"b"<{2}&"c"	('ṇ', 'n')	b	True
+collate_latin	primary	1832	{1}&"b"<{2}&"c"	('Ṉ', 'N')	b	True
+collate_latin	primary	1833	{1}&"b"<{2}&"c"	('ṉ', 'n')	b	True
+collate_latin	primary	1834	{1}&"b"<{2}&"c"	('Ṋ', 'N')	b	True
+collate_latin	primary	1835	{1}&"b"<{2}&"c"	('ṋ', 'n')	b	True
+collate_latin	primary	1836	{1}&"b"<{2}&"c"	('Ṍ', 'O')	b	True
+collate_latin	primary	1837	{1}&"b"<{2}&"c"	('ṍ', 'o')	b	True
+collate_latin	primary	1838	{1}&"b"<{2}&"c"	('Ṏ', 'O')	b	True
+collate_latin	primary	1839	{1}&"b"<{2}&"c"	('ṏ', 'o')	b	True
+collate_latin	primary	1840	{1}&"b"<{2}&"c"	('Ṑ', 'O')	b	True
+collate_latin	primary	1841	{1}&"b"<{2}&"c"	('ṑ', 'o')	b	True
+collate_latin	primary	1842	{1}&"b"<{2}&"c"	('Ṓ', 'O')	b	True
+collate_latin	primary	1843	{1}&"b"<{2}&"c"	('ṓ', 'o')	b	True
+collate_latin	primary	1844	{1}&"b"<{2}&"c"	('Ṕ', 'P')	b	True
+collate_latin	primary	1845	{1}&"b"<{2}&"c"	('ṕ', 'p')	b	True
+collate_latin	primary	1846	{1}&"b"<{2}&"c"	('Ṗ', 'P')	b	True
+collate_latin	primary	1847	{1}&"b"<{2}&"c"	('ṗ', 'p')	b	True
+collate_latin	primary	1848	{1}&"b"<{2}&"c"	('Ṙ', 'R')	b	True
+collate_latin	primary	1849	{1}&"b"<{2}&"c"	('ṙ', 'r')	b	True
+collate_latin	primary	1850	{1}&"b"<{2}&"c"	('Ṛ', 'R')	b	True
+collate_latin	primary	1851	{1}&"b"<{2}&"c"	('ṛ', 'r')	b	True
+collate_latin	primary	1852	{1}&"b"<{2}&"c"	('Ṝ', 'R')	b	True
+collate_latin	primary	1853	{1}&"b"<{2}&"c"	('ṝ', 'r')	b	True
+collate_latin	primary	1854	{1}&"b"<{2}&"c"	('Ṟ', 'R')	b	True
+collate_latin	primary	1855	{1}&"b"<{2}&"c"	('ṟ', 'r')	b	True
+collate_latin	primary	1856	{1}&"b"<{2}&"c"	('Ṡ', 'S')	b	True
+collate_latin	primary	1857	{1}&"b"<{2}&"c"	('ṡ', 's')	b	True
+collate_latin	primary	1858	{1}&"b"<{2}&"c"	('Ṣ', 'S')	b	True
+collate_latin	primary	1859	{1}&"b"<{2}&"c"	('ṣ', 's')	b	True
+collate_latin	primary	1860	{1}&"b"<{2}&"c"	('Ṥ', 'S')	b	True
+collate_latin	primary	1861	{1}&"b"<{2}&"c"	('ṥ', 's')	b	True
+collate_latin	primary	1862	{1}&"b"<{2}&"c"	('Ṧ', 'S')	b	True
+collate_latin	primary	1863	{1}&"b"<{2}&"c"	('ṧ', 's')	b	True
+collate_latin	primary	1864	{1}&"b"<{2}&"c"	('Ṩ', 'S')	b	True
+collate_latin	primary	1865	{1}&"b"<{2}&"c"	('ṩ', 's')	b	True
+collate_latin	primary	1866	{1}&"b"<{2}&"c"	('Ṫ', 'T')	b	True
+collate_latin	primary	1867	{1}&"b"<{2}&"c"	('ṫ', 't')	b	True
+collate_latin	primary	1868	{1}&"b"<{2}&"c"	('Ṭ', 'T')	b	True
+collate_latin	primary	1869	{1}&"b"<{2}&"c"	('ṭ', 't')	b	True
+collate_latin	primary	1870	{1}&"b"<{2}&"c"	('Ṯ', 'T')	b	True
+collate_latin	primary	1871	{1}&"b"<{2}&"c"	('ṯ', 't')	b	True
+collate_latin	primary	1872	{1}&"b"<{2}&"c"	('Ṱ', 'T')	b	True
+collate_latin	primary	1873	{1}&"b"<{2}&"c"	('ṱ', 't')	b	True
+collate_latin	primary	1874	{1}&"b"<{2}&"c"	('Ṳ', 'U')	b	True
+collate_latin	primary	1875	{1}&"b"<{2}&"c"	('ṳ', 'u')	b	True
+collate_latin	primary	1876	{1}&"b"<{2}&"c"	('Ṵ', 'U')	b	True
+collate_latin	primary	1877	{1}&"b"<{2}&"c"	('ṵ', 'u')	b	True
+collate_latin	primary	1878	{1}&"b"<{2}&"c"	('Ṷ', 'U')	b	True
+collate_latin	primary	1879	{1}&"b"<{2}&"c"	('ṷ', 'u')	b	True
+collate_latin	primary	1880	{1}&"b"<{2}&"c"	('Ṹ', 'U')	b	True
+collate_latin	primary	1881	{1}&"b"<{2}&"c"	('ṹ', 'u')	b	True
+collate_latin	primary	1882	{1}&"b"<{2}&"c"	('Ṻ', 'U')	b	True
+collate_latin	primary	1883	{1}&"b"<{2}&"c"	('ṻ', 'u')	b	True
+collate_latin	primary	1884	{1}&"b"<{2}&"c"	('Ṽ', 'V')	b	True
+collate_latin	primary	1885	{1}&"b"<{2}&"c"	('ṽ', 'v')	b	True
+collate_latin	primary	1886	{1}&"b"<{2}&"c"	('Ṿ', 'V')	b	True
+collate_latin	primary	1887	{1}&"b"<{2}&"c"	('ṿ', 'v')	b	True
+collate_latin	primary	1888	{1}&"b"<{2}&"c"	('Ẁ', 'W')	b	True
+collate_latin	primary	1889	{1}&"b"<{2}&"c"	('ẁ', 'w')	b	True
+collate_latin	primary	1890	{1}&"b"<{2}&"c"	('Ẃ', 'W')	b	True
+collate_latin	primary	1891	{1}&"b"<{2}&"c"	('ẃ', 'w')	b	True
+collate_latin	primary	1892	{1}&"b"<{2}&"c"	('Ẅ', 'W')	b	True
+collate_latin	primary	1893	{1}&"b"<{2}&"c"	('ẅ', 'w')	b	True
+collate_latin	primary	1894	{1}&"b"<{2}&"c"	('Ẇ', 'W')	b	True
+collate_latin	primary	1895	{1}&"b"<{2}&"c"	('ẇ', 'w')	b	True
+collate_latin	primary	1896	{1}&"b"<{2}&"c"	('Ẉ', 'W')	b	True
+collate_latin	primary	1897	{1}&"b"<{2}&"c"	('ẉ', 'w')	b	True
+collate_latin	primary	1898	{1}&"b"<{2}&"c"	('Ẋ', 'X')	b	True
+collate_latin	primary	1899	{1}&"b"<{2}&"c"	('ẋ', 'x')	b	True
+collate_latin	primary	1900	{1}&"b"<{2}&"c"	('Ẍ', 'X')	b	True
+collate_latin	primary	1901	{1}&"b"<{2}&"c"	('ẍ', 'x')	b	True
+collate_latin	primary	1902	{1}&"b"<{2}&"c"	('Ẏ', 'Y')	b	True
+collate_latin	primary	1903	{1}&"b"<{2}&"c"	('ẏ', 'y')	b	True
+collate_latin	primary	1904	{1}&"b"<{2}&"c"	('Ẑ', 'Z')	b	True
+collate_latin	primary	1905	{1}&"b"<{2}&"c"	('ẑ', 'z')	b	True
+collate_latin	primary	1906	{1}&"b"<{2}&"c"	('Ẓ', 'Z')	b	True
+collate_latin	primary	1907	{1}&"b"<{2}&"c"	('ẓ', 'z')	b	True
+collate_latin	primary	1908	{1}&"b"<{2}&"c"	('Ẕ', 'Z')	b	True
+collate_latin	primary	1909	{1}&"b"<{2}&"c"	('ẕ', 'z')	b	True
+collate_latin	primary	1910	{1}&"b"<{2}&"c"	('ẖ', 'h')	b	True
+collate_latin	primary	1911	{1}&"b"<{2}&"c"	('ẗ', 't')	b	True
+collate_latin	primary	1912	{1}&"b"<{2}&"c"	('ẘ', 'w')	b	True
+collate_latin	primary	1913	{1}&"b"<{2}&"c"	('ẙ', 'y')	b	True
+collate_latin	primary	1914	{1}&"b"<{2}&"c"	('ẚ', 'a')	b	False
+collate_latin	primary	1915	{1}&"b"<{2}&"c"	('Ạ', 'A')	b	True
+collate_latin	primary	1916	{1}&"b"<{2}&"c"	('ạ', 'a')	b	True
+collate_latin	primary	1917	{1}&"b"<{2}&"c"	('Ả', 'A')	b	True
+collate_latin	primary	1918	{1}&"b"<{2}&"c"	('ả', 'a')	b	True
+collate_latin	primary	1919	{1}&"b"<{2}&"c"	('Ấ', 'A')	b	True
+collate_latin	primary	1920	{1}&"b"<{2}&"c"	('ấ', 'a')	b	True
+collate_latin	primary	1921	{1}&"b"<{2}&"c"	('Ầ', 'A')	b	True
+collate_latin	primary	1922	{1}&"b"<{2}&"c"	('ầ', 'a')	b	True
+collate_latin	primary	1923	{1}&"b"<{2}&"c"	('Ẩ', 'A')	b	True
+collate_latin	primary	1924	{1}&"b"<{2}&"c"	('ẩ', 'a')	b	True
+collate_latin	primary	1925	{1}&"b"<{2}&"c"	('Ẫ', 'A')	b	True
+collate_latin	primary	1926	{1}&"b"<{2}&"c"	('ẫ', 'a')	b	True
+collate_latin	primary	1927	{1}&"b"<{2}&"c"	('Ậ', 'A')	b	True
+collate_latin	primary	1928	{1}&"b"<{2}&"c"	('ậ', 'a')	b	True
+collate_latin	primary	1929	{1}&"b"<{2}&"c"	('Ắ', 'A')	b	True
+collate_latin	primary	1930	{1}&"b"<{2}&"c"	('ắ', 'a')	b	True
+collate_latin	primary	1931	{1}&"b"<{2}&"c"	('Ằ', 'A')	b	True
+collate_latin	primary	1932	{1}&"b"<{2}&"c"	('ằ', 'a')	b	True
+collate_latin	primary	1933	{1}&"b"<{2}&"c"	('Ẳ', 'A')	b	True
+collate_latin	primary	1934	{1}&"b"<{2}&"c"	('ẳ', 'a')	b	True
+collate_latin	primary	1935	{1}&"b"<{2}&"c"	('Ẵ', 'A')	b	True
+collate_latin	primary	1936	{1}&"b"<{2}&"c"	('ẵ', 'a')	b	True
+collate_latin	primary	1937	{1}&"b"<{2}&"c"	('Ặ', 'A')	b	True
+collate_latin	primary	1938	{1}&"b"<{2}&"c"	('ặ', 'a')	b	True
+collate_latin	primary	1939	{1}&"b"<{2}&"c"	('Ẹ', 'E')	b	True
+collate_latin	primary	1940	{1}&"b"<{2}&"c"	('ẹ', 'e')	b	True
+collate_latin	primary	1941	{1}&"b"<{2}&"c"	('Ẻ', 'E')	b	True
+collate_latin	primary	1942	{1}&"b"<{2}&"c"	('ẻ', 'e')	b	True
+collate_latin	primary	1943	{1}&"b"<{2}&"c"	('Ẽ', 'E')	b	True
+collate_latin	primary	1944	{1}&"b"<{2}&"c"	('ẽ', 'e')	b	True
+collate_latin	primary	1945	{1}&"b"<{2}&"c"	('Ế', 'E')	b	True
+collate_latin	primary	1946	{1}&"b"<{2}&"c"	('ế', 'e')	b	True
+collate_latin	primary	1947	{1}&"b"<{2}&"c"	('Ề', 'E')	b	True
+collate_latin	primary	1948	{1}&"b"<{2}&"c"	('ề', 'e')	b	True
+collate_latin	primary	1949	{1}&"b"<{2}&"c"	('Ể', 'E')	b	True
+collate_latin	primary	1950	{1}&"b"<{2}&"c"	('ể', 'e')	b	True
+collate_latin	primary	1951	{1}&"b"<{2}&"c"	('Ễ', 'E')	b	True
+collate_latin	primary	1952	{1}&"b"<{2}&"c"	('ễ', 'e')	b	True
+collate_latin	primary	1953	{1}&"b"<{2}&"c"	('Ệ', 'E')	b	True
+collate_latin	primary	1954	{1}&"b"<{2}&"c"	('ệ', 'e')	b	True
+collate_latin	primary	1955	{1}&"b"<{2}&"c"	('Ỉ', 'I')	b	True
+collate_latin	primary	1956	{1}&"b"<{2}&"c"	('ỉ', 'i')	b	True
+collate_latin	primary	1957	{1}&"b"<{2}&"c"	('Ị', 'I')	b	True
+collate_latin	primary	1958	{1}&"b"<{2}&"c"	('ị', 'i')	b	True
+collate_latin	primary	1959	{1}&"b"<{2}&"c"	('Ọ', 'O')	b	True
+collate_latin	primary	1960	{1}&"b"<{2}&"c"	('ọ', 'o')	b	True
+collate_latin	primary	1961	{1}&"b"<{2}&"c"	('Ỏ', 'O')	b	True
+collate_latin	primary	1962	{1}&"b"<{2}&"c"	('ỏ', 'o')	b	True
+collate_latin	primary	1963	{1}&"b"<{2}&"c"	('Ố', 'O')	b	True
+collate_latin	primary	1964	{1}&"b"<{2}&"c"	('ố', 'o')	b	True
+collate_latin	primary	1965	{1}&"b"<{2}&"c"	('Ồ', 'O')	b	True
+collate_latin	primary	1966	{1}&"b"<{2}&"c"	('ồ', 'o')	b	True
+collate_latin	primary	1967	{1}&"b"<{2}&"c"	('Ổ', 'O')	b	True
+collate_latin	primary	1968	{1}&"b"<{2}&"c"	('ổ', 'o')	b	True
+collate_latin	primary	1969	{1}&"b"<{2}&"c"	('Ỗ', 'O')	b	True
+collate_latin	primary	1970	{1}&"b"<{2}&"c"	('ỗ', 'o')	b	True
+collate_latin	primary	1971	{1}&"b"<{2}&"c"	('Ộ', 'O')	b	True
+collate_latin	primary	1972	{1}&"b"<{2}&"c"	('ộ', 'o')	b	True
+collate_latin	primary	1973	{1}&"b"<{2}&"c"	('Ớ', 'O')	b	True
+collate_latin	primary	1974	{1}&"b"<{2}&"c"	('ớ', 'o')	b	True
+collate_latin	primary	1975	{1}&"b"<{2}&"c"	('Ờ', 'O')	b	True
+collate_latin	primary	1976	{1}&"b"<{2}&"c"	('ờ', 'o')	b	True
+collate_latin	primary	1977	{1}&"b"<{2}&"c"	('Ở', 'O')	b	True
+collate_latin	primary	1978	{1}&"b"<{2}&"c"	('ở', 'o')	b	True
+collate_latin	primary	1979	{1}&"b"<{2}&"c"	('Ỡ', 'O')	b	True
+collate_latin	primary	1980	{1}&"b"<{2}&"c"	('ỡ', 'o')	b	True
+collate_latin	primary	1981	{1}&"b"<{2}&"c"	('Ợ', 'O')	b	True
+collate_latin	primary	1982	{1}&"b"<{2}&"c"	('ợ', 'o')	b	True
+collate_latin	primary	1983	{1}&"b"<{2}&"c"	('Ụ', 'U')	b	True
+collate_latin	primary	1984	{1}&"b"<{2}&"c"	('ụ', 'u')	b	True
+collate_latin	primary	1985	{1}&"b"<{2}&"c"	('Ủ', 'U')	b	True
+collate_latin	primary	1986	{1}&"b"<{2}&"c"	('ủ', 'u')	b	True
+collate_latin	primary	1987	{1}&"b"<{2}&"c"	('Ứ', 'U')	b	True
+collate_latin	primary	1988	{1}&"b"<{2}&"c"	('ứ', 'u')	b	True
+collate_latin	primary	1989	{1}&"b"<{2}&"c"	('Ừ', 'U')	b	True
+collate_latin	primary	1990	{1}&"b"<{2}&"c"	('ừ', 'u')	b	True
+collate_latin	primary	1991	{1}&"b"<{2}&"c"	('Ử', 'U')	b	True
+collate_latin	primary	1992	{1}&"b"<{2}&"c"	('ử', 'u')	b	True
+collate_latin	primary	1993	{1}&"b"<{2}&"c"	('Ữ', 'U')	b	True
+collate_latin	primary	1994	{1}&"b"<{2}&"c"	('ữ', 'u')	b	True
+collate_latin	primary	1995	{1}&"b"<{2}&"c"	('Ự', 'U')	b	True
+collate_latin	primary	1996	{1}&"b"<{2}&"c"	('ự', 'u')	b	True
+collate_latin	primary	1997	{1}&"b"<{2}&"c"	('Ỳ', 'Y')	b	True
+collate_latin	primary	1998	{1}&"b"<{2}&"c"	('ỳ', 'y')	b	True
+collate_latin	primary	1999	{1}&"b"<{2}&"c"	('Ỵ', 'Y')	b	True
+collate_latin	primary	2000	{1}&"b"<{2}&"c"	('ỵ', 'y')	b	True
+collate_latin	primary	2001	{1}&"b"<{2}&"c"	('Ỷ', 'Y')	b	True
+collate_latin	primary	2002	{1}&"b"<{2}&"c"	('ỷ', 'y')	b	True
+collate_latin	primary	2003	{1}&"b"<{2}&"c"	('Ỹ', 'Y')	b	True
+collate_latin	primary	2004	{1}&"b"<{2}&"c"	('ỹ', 'y')	b	True
+collate_latin	primary	2005	{1}&"b"<{2}&"c"	('Ỿ', 'Y')	b	False
+collate_latin	primary	2006	{1}&"b"<{2}&"c"	('ỿ', 'y')	b	False

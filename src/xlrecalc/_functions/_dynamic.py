@@ -12,7 +12,7 @@ from typing import Any
 
 from xlrecalc._arrays import ArrayLimitError, Padded, broadcast, to_array
 from xlrecalc._coerce import scalar, to_bool, to_number
-from xlrecalc._compare import compare, windows_key
+from xlrecalc._compare import compare, text_key
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._numtext import DBL_MIN
@@ -417,8 +417,7 @@ def _same_key(v: Any, platform: str) -> tuple[Any, ...]:
     """
     rank = _rank(v)
     if rank == 1:
-        text = v.casefold()
-        return (1, windows_key(text) if platform == "windows" else text)
+        return (1, text_key(v, platform))
     if rank == 3:  # an error by its text: UNIQUE keeps one of each (capture error_pairs)
         return (3, v.text)
     if rank == 4:

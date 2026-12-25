@@ -16,11 +16,10 @@ import xlformat
 
 from xlrecalc._arith import plain_sum
 from xlrecalc._compare import (
-    COLLATIONS,
     NOTHING,
     criterion_value,
     numbers_equal,
-    utf16_units,
+    text_key,
     wildcard,
 )
 from xlrecalc._numtext import number_to_text, text_to_number
@@ -78,7 +77,6 @@ _LOCALE = re.compile(r"\[\$[^\]-]*-([^\],]+)[^\]]*\]")
 _HEX = re.compile(r"[0-9A-Fa-f]+")
 _QUOTED = re.compile(r'"[^"]*"|\\.|\[[^\]]*\]')
 _NAMED = re.compile(r"mmm|ddd|aaa", re.I)
-_WINDOWS_KEY = COLLATIONS["windows"]
 _SETTLED_ON_MAC = frozenset("*?~")  # the symbols whose place the Mac's comparisons agree on
 
 
@@ -184,7 +182,7 @@ def label_keeps(
     """
     if match_shown_text and kind == "label_equals":
         literal = re.sub(r"([*?~])", r"~\1", caption(value1, None))
-        return wildcard(utf16_units(literal)).fullmatch(utf16_units(shown())) is not None
+        return wildcard(literal, platform)(shown())
     target = operand(value1, date1904, today, quirks)
     if kind in ("label_equals", "label_does_not_equal") and not isinstance(target, str):
         equal = _compared(value, target, quirks) == 0
@@ -197,8 +195,8 @@ def label_keeps(
     if kind in LABEL_MATCHES:
         pattern, keeps = LABEL_MATCHES[kind]
         text = value1 if isinstance(value1, str) else caption(value1, None)
-        found = wildcard(utf16_units(pattern.format(text))).fullmatch(utf16_units(shown()))
-        return (found is not None) == keeps
+        found = wildcard(pattern.format(text), platform)(shown())
+        return found == keeps
     targets = [target]
     if kind in ("label_between", "label_not_between"):
         targets.append(operand(value2, date1904, today, quirks))
@@ -229,9 +227,8 @@ def label_keeps(
 def _text_sign(item: str, criterion: str, platform: str, refuse: Callable[[str], Exception]) -> int:
     if platform == "mac":
         return _mac_sign(item, criterion, refuse)
-    a, b = _WINDOWS_KEY(item.casefold()), _WINDOWS_KEY(criterion.casefold())
-    sign: int = (a > b) - (a < b)  # type: ignore[operator]
-    return sign
+    a, b = text_key(item, "windows"), text_key(criterion, "windows")
+    return (a > b) - (a < b)
 
 
 def _compared(value: Any, target: Any, quirks: Quirks) -> int | None:
@@ -265,8 +262,7 @@ def _mac_sign(item: str, criterion: str, refuse: Callable[[str], Exception]) -> 
             return 1 if x.isalnum() else -1
         if not x.isalnum() and not ("~" in (x, y) and {x, y} <= _SETTLED_ON_MAC):
             raise refuse("on the Mac, a label comparison between two symbols")
-        left, right = _WINDOWS_KEY(x), _WINDOWS_KEY(y)
-        return 1 if left > right else -1  # type: ignore[operator]
+        return 1 if text_key(x, "windows") > text_key(y, "windows") else -1
     return (len(a) > len(b)) - (len(a) < len(b))
 
 

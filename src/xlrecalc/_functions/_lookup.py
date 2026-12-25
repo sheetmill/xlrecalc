@@ -13,7 +13,7 @@ from typing import Any
 
 from xlrecalc._arrays import NotImplementedFormError, Padded, check_area
 from xlrecalc._coerce import Context, scalar, to_number, to_text
-from xlrecalc._compare import compare, lookup_equal, utf16_units, wildcard
+from xlrecalc._compare import compare, lookup_equal, same_text, wildcard
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._registry import function
 from xlrecalc._store import MAX_COL, MAX_ROW
@@ -50,21 +50,21 @@ class _Run:
         return self.first[k] if k < n else (self.start + k - n, self.value)
 
 
-def _exact(lookup: Any, cells: Any) -> int | None:
+def _exact(lookup: Any, cells: Any, platform: str) -> int | None:
     """The first position holding the value. A blank never matches, so only cells are visited."""
     if type(cells) is _PaddedLine:  # the fill's first position is the only one that can be first
-        found = _exact(lookup, cells.head)
+        found = _exact(lookup, cells.head, platform)
         if found is None and cells.rows > len(cells.head):
-            found = _exact(lookup, [(len(cells.head), cells.fill)])
+            found = _exact(lookup, [(len(cells.head), cells.fill)], platform)
         return found
     if isinstance(lookup, str) and _WILD.search(lookup):
-        pattern = wildcard(utf16_units(lookup))
+        matches = wildcard(lookup, platform)
         for i, v in cells:
-            if isinstance(v, str) and pattern.fullmatch(utf16_units(v)):
+            if isinstance(v, str) and matches(v):
                 return int(i)
         return None
     for i, v in cells:
-        if lookup_equal(lookup, v):
+        if lookup_equal(lookup, v, platform):
             return int(i)
     return None
 
@@ -177,7 +177,7 @@ def _walked(ref: Ref | _Grid, horizontal: bool) -> Any:
     return ((c if horizontal else r, v) for r, c, v in line.walk())
 
 
-def _exact_walked(lookup: Any, ref: Ref | _Grid, horizontal: bool) -> int | None:
+def _exact_walked(lookup: Any, ref: Ref | _Grid, horizontal: bool, platform: str) -> int | None:
     """``_exact`` over ``_walked``: the first position holding the value.
 
     A source that compares its cells itself (``first_equal``: the store, read without
@@ -188,13 +188,13 @@ def _exact_walked(lookup: Any, ref: Ref | _Grid, horizontal: bool) -> int | None
         first_equal = getattr(ref.source, "first_equal", None)
         if first_equal is not None:
             last_row, last_col = (ref.r1, ref.c2) if horizontal else (ref.r2, ref.c1)
-            found = first_equal(ref.sheet, ref.r1, ref.c1, last_row, last_col, lookup)
+            found = first_equal(ref.sheet, ref.r1, ref.c1, last_row, last_col, lookup, platform)
             if found is None:
                 return None
             if found is not False:
                 r, c = found
                 return int(c - ref.c1 if horizontal else r - ref.r1)
-    return _exact(lookup, _walked(ref, horizontal))
+    return _exact(lookup, _walked(ref, horizontal), platform)
 
 
 def _lookup_value(lookup: Any, ctx: Context) -> Any:
@@ -221,7 +221,7 @@ def MATCH(ctx: Context, lookup: Any, ref: Any, kind: Any = 1.0) -> float | Error
         cells = list(enumerate(x for row in ref for x in row))
     elif isinstance(ref, Ref) and (ref.rows == 1 or ref.columns == 1):
         if kind == 0:
-            i = _exact_walked(v, ref, ref.rows == 1)
+            i = _exact_walked(v, ref, ref.rows == 1, ctx.platform)
             return NA if i is None else float(i + 1)
         cells = _line(ref, ref.rows == 1)
     elif isinstance(ref, Ref):
@@ -230,7 +230,7 @@ def MATCH(ctx: Context, lookup: Any, ref: Any, kind: Any = 1.0) -> float | Error
         n = to_number(ref, ctx)
         return n if isinstance(n, ErrorValue) else NA
     k = 0 if kind == 0 else (1 if kind > 0 else -1)
-    i = _exact(v, cells) if k == 0 else _approximate(v, cells, k < 0, ctx)
+    i = _exact(v, cells, ctx.platform) if k == 0 else _approximate(v, cells, k < 0, ctx)
     return NA if i is None else float(i + 1)
 
 
@@ -259,7 +259,7 @@ def _table_lookup(
     i = (
         _approximate(v, _line(table, horizontal), False, ctx)
         if approx
-        else _exact_walked(v, table, horizontal)
+        else _exact_walked(v, table, horizontal, ctx.platform)
     )
     if i is None:  # the search comes first: a key not found is #N/A whatever the number
         return NA  # (capture argument_forms)
@@ -587,8 +587,8 @@ def _x_rank(v: Any) -> int:
 def _x_compare(key: Any, v: Any, ctx: Context, ordered: bool = False) -> int | None:
     """-1, 0 or 1 for a cell against the key; ``None`` for an error, which no search takes.
 
-    A scan finds text equal as ``lookup_equal`` has it (``"ß"`` is not ``"ss"``); a bisection
-    (``ordered``) as ``=`` has it, where they are equal (capture ``collate_functions``).
+    Text is equal as ``=`` has it (``"ß"`` finds ``"ss"``; capture ``fold_functions``), unlike
+    ``MATCH``'s scan. A scan compares numbers exactly, a bisection (``ordered``) as ``=`` does.
     """
     if isinstance(v, ErrorValue) or v is BLANK:
         return None
@@ -601,7 +601,9 @@ def _x_compare(key: Any, v: Any, ctx: Context, ordered: bool = False) -> int | N
         return (
             0 if compare(v, key, "=", ctx.quirks, ctx.platform) is True else _x_below(key, v, ctx)
         )
-    if lookup_equal(key, v):
+    if a == 1:
+        return 0 if same_text(v, key, ctx.platform) else _x_below(key, v, ctx)
+    if lookup_equal(key, v, ctx.platform):
         return 0
     return _x_below(key, v, ctx)
 
@@ -636,11 +638,8 @@ def _x_search(
     if match == 3:  # a compiled pattern, searched in each cell's text (capture regex_family)
         return next((i for i, v in order if _regex_finds(key, v, ctx)), None)
     if match == 2 and isinstance(key, str):
-        pattern = wildcard(utf16_units(key))
-        return next(
-            (i for i, v in order if isinstance(v, str) and pattern.fullmatch(utf16_units(v))),
-            None,
-        )
+        matches = wildcard(key, ctx.platform)
+        return next((i for i, v in order if isinstance(v, str) and matches(v)), None)
     best = None
     best_value: Any = None
     for i, v in order:

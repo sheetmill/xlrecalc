@@ -16,13 +16,13 @@ from typing import Any
 import pytest
 
 import xlrecalc
-from xlrecalc import ErrorValue
-from xlrecalc._compare import MAC_ORDER, WINDOWS_ORDER, compare
+from xlrecalc import ErrorValue, _letters
+from xlrecalc._compare import compare
 from xlrecalc._functions._dynamic import _order, _rank
 from xlrecalc._quirks import Quirks
 
 PLATFORMS = ("mac", "windows")
-ALPHABET = sorted(set(MAC_ORDER + WINDOWS_ORDER + "ABCÉéàÆŒßªº'-ǅ́\x01"))
+ALPHABET = sorted(set("".join(_letters.MAC_ORDER[:120]) + "ABCÉéàÆŒßªº'-ǅǽİẛŉ́̇\x01漢"))
 
 
 def _texts(seed: int, n: int) -> list[str]:

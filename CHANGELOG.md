@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Text beyond Latin-1 sorts where Excel puts it: `SORT` of `z`, `łódź`, `lodz` gives `lodz`, `łódź`,
+  `z`, where `łódź` came after `z`, and Greek and Cyrillic accents stay with their letters (`ё` with
+  `е`). The operators, sorting, ordered criteria, approximate lookups, `UNIQUE` and the public
+  `sort_key`, `equal` and `criterion` read one order a platform, made from Excel's own (captures
+  `collate_latin`, `collate_pairs`, `collate_texts`, both platforms: 872 letters, and 283 words of
+  some twenty languages). An accent's place in the text now counts (`"éa"` is not `"eá"` on the Mac).
+- What is the same text without case follows Excel's own equalities, not Python's `casefold`: on
+  Windows `"µ"="μ"` and `"ſ"="s"` are FALSE, `"ĳ"="ij"` and `"ǆ"="dž"` TRUE. `XMATCH` and `XLOOKUP`
+  take text as `=` does (`XMATCH("ß",{"ss"})` is 1, where it was `#N/A`); `MATCH`, `VLOOKUP`, `SEARCH`
+  and patterns character for character; `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case as
+  `LOWER` does (captures `case_equal`, `fold_functions`, both platforms).
 - `UPPER`, `LOWER` and `PROPER` map each character to one character, as Excel's own tables do on
   both platforms: `UPPER("straße ä")` is `STRAßE Ä`, where it was `STRASSE Ä`, `LOWER("İ")` is `i`,
   `UPPER("ά")` is `Α`, and the characters Excel leaves as they are where Python's own mapping

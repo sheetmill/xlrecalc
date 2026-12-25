@@ -230,7 +230,7 @@ def SWITCH(ctx: Context, expression: Any, *pairs: Any) -> Any:
         candidate = scalar(pairs[k], ctx)
         if isinstance(candidate, ErrorValue):
             return candidate
-        if switch_equal(v, candidate):
+        if switch_equal(v, candidate, ctx.platform):
             return pairs[k + 1]
     return pairs[-1] if len(pairs) % 2 else NA
 

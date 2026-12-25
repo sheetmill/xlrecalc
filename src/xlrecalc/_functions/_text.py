@@ -13,7 +13,7 @@ import xlformat
 from xlrecalc import _casemaps
 from xlrecalc._arrays import to_array
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
-from xlrecalc._compare import utf16_length, utf16_units, wildcard
+from xlrecalc._compare import characters, lower, pattern, utf16_length, utf16_units
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._math import _decimal
 from xlrecalc._functions._registry import function
@@ -98,7 +98,7 @@ def UPPER(ctx: Context, text: str) -> str:
 @function("LOWER", "text", category=T)
 def LOWER(ctx: Context, text: str) -> str:
     """Lower case, one character for one as Excel maps it (capture ``case_maps``)."""
-    return text.lower() if text.isascii() else text.translate(_casemaps.LOWER)
+    return lower(text)
 
 
 @function("VALUE", "value", category=T)
@@ -447,14 +447,14 @@ def UNICODE(ctx: Context, text: str) -> float | ErrorValue:
     return float(ord(text[0])) if text else VALUE
 
 
-def _search(needle: str, within: str, start: float) -> float | ErrorValue:
+def _search(needle: str, within: str, start: float, platform: str) -> float | ErrorValue:
     """The pattern matched over UTF-16 units from a character's start; a position in characters."""
     s = math.trunc(start)
     if s < 1 or s > len(within):
         return VALUE
     tildes = len(needle) - len(needle.rstrip("~"))
-    pattern = needle[:-1] if tildes % 2 else needle  # a last ~ with nothing to escape is dropped
-    units, regex = utf16_units(within), wildcard(utf16_units(pattern))
+    sought = needle[:-1] if tildes % 2 else needle  # a last ~ with nothing to escape is dropped
+    units, regex = characters(utf16_units(within), platform), pattern(sought, platform)
     at = len(utf16_units(within[: s - 1]))
     while (found := regex.search(units, at)) is not None:
         i = found.start()
@@ -467,13 +467,13 @@ def _search(needle: str, within: str, start: float) -> float | ErrorValue:
 @function("SEARCH", "text", "text", "number", min_args=2, category=T)
 def SEARCH(ctx: Context, needle: str, within: str, start: float = 1.0) -> float | ErrorValue:
     """Position of ``needle`` from ``start``, without case and with ``?``, ``*`` and ``~``."""
-    return _search(needle, within, start)
+    return _search(needle, within, start, ctx.platform)
 
 
 @function("SEARCHB", "text", "text", "number", min_args=2, category=T)
 def SEARCHB(ctx: Context, needle: str, within: str, start: float = 1.0) -> float | ErrorValue:
     """``SEARCH``, in this language setting: no text counts double."""
-    return _search(needle, within, start)
+    return _search(needle, within, start, ctx.platform)
 
 
 @function("FINDB", "text", "text", "number", min_args=2, category=T)
@@ -636,8 +636,8 @@ def _delimiter_at(
     text: str, delimiters: list[str], instance: int, fold: bool, match_end: bool
 ) -> tuple[int, int] | None:
     """Where the ``instance``-th delimiter sits (start, end), from the end when negative."""
-    haystack = text.casefold() if fold else text
-    needles = [d.casefold() if fold else d for d in delimiters]
+    haystack = lower(text) if fold else text
+    needles = [lower(d) if fold else d for d in delimiters]
     spots = sorted(
         (at, at + len(d))
         for d in needles

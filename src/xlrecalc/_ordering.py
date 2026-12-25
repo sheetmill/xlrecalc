@@ -28,11 +28,12 @@ import xlformat
 from xlio import LimitError
 
 from xlrecalc._compare import (
-    COLLATIONS,
+    FOLDINGS,
     compare,
     fifteen_digits,
     numbers_equal,
-    utf16_units,
+    same_text,
+    text_key,
     wildcard,
 )
 from xlrecalc._compare import criterion as _criterion
@@ -98,9 +99,8 @@ def sort_key(
     v = _value(value)
     if custom_list is not None:
         if isinstance(v, str):
-            folded = v.casefold()
             for k, item in enumerate(custom_list):
-                if item.casefold() == folded:
+                if same_text(item, v, name):
                     return (0, k)
         return (1, sort_key(value, platform=platform, case_sensitive=case_sensitive))
     if v is BLANK:
@@ -114,9 +114,9 @@ def sort_key(
             flags = [ch.isupper() for ch in v]
             while flags and not flags[-1]:
                 flags.pop()
-            expands = name == "mac" and v.lower() != v.casefold()  # ß after ss and SS on the Mac
-            return (1, COLLATIONS[name](v.casefold()), expands, tuple(flags))
-        return (1, COLLATIONS[name](v.casefold()))
+            expands = name == "mac" and len(FOLDINGS[name](v)) > len(v)  # ß after ss and SS
+            return (1, text_key(v, name), expands, tuple(flags))
+        return (1, text_key(v, name))
     return (3, USUAL.get(v.text, 99))
 
 
@@ -187,7 +187,7 @@ def equal(
     if not isinstance(y, str):
         return False
     if _WILD.search(x):
-        return wildcard(utf16_units(x)).fullmatch(utf16_units(y)) is not None
+        return wildcard(x, name)(y)
     return compare(x, y, "=", platform=name) is True
 
 
@@ -233,7 +233,6 @@ def duplicate_counts(
     """
     name, _ = resolve(platform, None)
     today = now.date() if isinstance(now, dt.datetime) else now
-    key_of = COLLATIONS[name]
     seen = [_as_duplicate(_value(v), date1904, today) for v in values]
     keys: list[object] = []
     texts: Counter[str] = Counter()
@@ -250,7 +249,7 @@ def duplicate_counts(
             keys.append(("n", fifteen_digits(x)))
         else:
             texts[x] += 1
-            keys.append(("t", _text_key(x, key_of)))
+            keys.append(("t", text_key(x, name)))
     by_key = Counter(k for k in keys if k is not None)
     patterns = {x for x in texts if _WILD.search(x)}
     if limit is not None and len(patterns) * len(texts) > limit:
@@ -259,8 +258,8 @@ def duplicate_counts(
         )
     matched: dict[str, int] = {}
     for pattern in patterns:
-        test = wildcard(utf16_units(pattern)).fullmatch
-        matched[pattern] = sum(n for y, n in texts.items() if test(utf16_units(y)))
+        test = wildcard(pattern, name)
+        matched[pattern] = sum(n for y, n in texts.items() if test(y))
     out: list[int] = []
     for x, k in zip(seen, keys, strict=True):
         if k is None:
@@ -270,23 +269,6 @@ def duplicate_counts(
         else:
             out.append(by_key[k] + (blanks if x == "" else 0))
     return out
-
-
-def _text_key(text: str, key_of: Callable[[str], object]) -> object:
-    """A key two texts share exactly when ``=`` takes them as equal on the platform.
-
-    ``compare`` takes two ASCII letters-and-digits texts as equal by their case folding alone;
-    the platform's key of a folded text tells them apart as well (``tests/test_duplicate_counts.py``
-    checks it over every short one).
-    """
-    return _frozen(key_of(text.casefold()))
-
-
-def _frozen(key: object) -> object:
-    """A key with its lists as tuples, to be hashed (the Mac's key holds lists)."""
-    if isinstance(key, list | tuple):
-        return tuple(_frozen(k) for k in key)
-    return key
 
 
 def criterion(
