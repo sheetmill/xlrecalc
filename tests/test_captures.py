@@ -681,7 +681,34 @@ _POINTED_SECONDS = (
     "a fraction of a second after a point where the point is the region's date separator, which "
     "Excel reads after a date; or seconds past 99, which NUMBERVALUE reads once the point is gone"
 )
+_TILDE = (
+    "the order of texts in Spain and Mexico, where a letter n with a tilde is one of its own "
+    "between n and o: every region's texts are ordered as en-US's (QUIRKS.md)"
+)
+_TILDE_ROWS = (
+    5, 8, 36, 38, 70, 72, 75, 103, 135, 138, 169, 308, 334, 336, 338, 340, 355, 379, 381, 383, 385,
+    425, *range(427, 433), 462, *range(464, 470), 495, *range(497, 503), *range(526, 532), 541, 555,
+    565, 566, 586, 604, 606, 621, 628, 629, 1614, 1618, 1619, *range(3787, 3795),
+    *range(3852, 3872), *range(3885, 3889), *range(3896, 3899), *range(3910, 3914),
+    *range(3922, 3926), *range(3934, 3938), *range(3946, 3950), *range(4014, 4018),
+    *range(4026, 4030), *range(4055, 4058), 4059, 4060, *range(4070, 4073), 4074, 4075,
+    *range(4085, 4088), 4089, 4090, *range(4100, 4103), 4104, 4105,
+)  # fmt: skip
+_HALF_CHARACTER = (
+    "a character outside the first plane cut in two at the longest text: LEN does not count its "
+    "half, and the file writes it as an escape"
+)
+_NUMBER_TIME = (
+    "a time NUMBERVALUE reads once the spaces are gone, 14:30 and 5/3/2026 run together, or once "
+    "the point or comma is, seconds past 99"
+)
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
+    **{(s, case): _TILDE for s in ("spanish_order", "mexican_order") for case in _TILDE_ROWS},
+    **{("long_texts", case): _HALF_CHARACTER for case in (12, 30, 108, 112, 198, 202)},
+    ("spanish_text", 584): _NUMBER_TIME,
+    ("spanish_text", 597): _NUMBER_TIME,
+    ("mexican_text", 584): _NUMBER_TIME,
+    ("mexican_text", 596): _NUMBER_TIME,
     ("final_sigma", 95): _RETURN_IN_A_FILE,
     ("text_forms", 205): _LONG_SECONDS,
     **{("german_text", case): _POINTED_SECONDS for case in (66, 207, 348, 489, 632)},
@@ -1089,6 +1116,13 @@ SUITES = [
     "german_text",
     "german_text_number",
     "german_currency",
+    "long_texts",
+    "date_marks",
+    "german_marks",
+    "spanish_order",
+    "mexican_order",
+    "spanish_text",
+    "mexican_text",
     "case_maps",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
@@ -1194,7 +1228,12 @@ def _input(value: Value) -> Value:
     return value
 
 
-REGIONS = dict.fromkeys(("german_text", "german_text_number", "german_currency"), "de-DE")
+REGIONS = {
+    **dict.fromkeys(("german_text", "german_text_number", "german_currency"), "de-DE"),
+    "german_marks": "de-DE",
+    **dict.fromkeys(("spanish_order", "spanish_text"), "es-ES"),
+    **dict.fromkeys(("mexican_order", "mexican_text"), "es-MX"),
+}
 """The suites captured in an Excel of another region than en-US."""
 
 

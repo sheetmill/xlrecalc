@@ -300,5 +300,10 @@ def TYPE(ctx: Context, v: Any) -> float:
 
 @function("ERROR.TYPE", "value", errors=True, category=INFO)
 def ERROR_TYPE(ctx: Context, v: Any) -> float | ErrorValue:
-    """The number the error carries (capture ``error_pairs``); ``#N/A`` for anything else."""
-    return float(v.error_type) if isinstance(v, ErrorValue) else NA
+    """The number the error carries (capture ``error_pairs``); ``#N/A`` for anything else.
+
+    But for a text of more than 255 characters, which gives 3, ``#VALUE!``'s (``long_texts``).
+    """
+    if isinstance(v, ErrorValue):
+        return float(v.error_type)
+    return 3.0 if isinstance(v, str) and len(v) > 255 else NA

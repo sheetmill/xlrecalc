@@ -21,6 +21,8 @@ import json
 import shutil
 import sys
 import tempfile
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 from capture import _cli
@@ -30,11 +32,8 @@ from capture.edition import edition_line
 from capture.iterate_probe import osascript
 from capture.pipeline import CAPTURES, CONTAINER, check_region, excel_version
 
-REGION = "de-DE"
 PIVOT = "german_pivot"
 CELLS = "german_cells"
-TEMPLATES = CAPTURES / f"{PIVOT}_templates"
-GENERATOR = "capture/german_probe.py"
 NAMES = {
     "months": "May zebra January March apple December",
     "monate": "Mai Zebra Januar März Apfel Dezember",
@@ -60,7 +59,35 @@ FORMATS = (
 ROWS: tuple[cells.Row, ...] = tuple((46086.0, f, None, True) for f in FORMATS)
 
 
-def _source(name: str, path: Path) -> int:
+@dataclass(frozen=True)
+class Region:
+    """A region's pivot tables: their capture's name, the lists of names, the script that ran."""
+
+    tag: str
+    language: str
+    pivot: str
+    names: dict[str, str]
+    generator: str
+    templates: Path
+    file: Callable[[str, Path], None] | None = None  # writes a grouped case's workbook
+    extra: Callable[[str, Path], list[str]] | None = None  # rows besides the probe's own
+
+    @property
+    def cases(self) -> list[str]:
+        return [*groups.CASES, *self.names]
+
+
+GERMAN = Region(
+    "de-DE",
+    "German",
+    PIVOT,
+    NAMES,
+    "capture/german_probe.py",
+    CAPTURES / f"{PIVOT}_templates",
+)
+
+
+def _source(texts: list[str], path: Path) -> int:
     """The workbook ``Name``, ``Amount`` on ``Data`` and an empty ``Pivot``; its records."""
     import openpyxl
 
@@ -68,7 +95,6 @@ def _source(name: str, path: Path) -> int:
     data = wb.active
     data.title = "Data"
     data.append(["Name", "Amount"])
-    texts = NAMES[name].split()
     for k, text in enumerate(texts):
         data.append([text, 2**k])
     wb.create_sheet("Pivot")
@@ -76,16 +102,16 @@ def _source(name: str, path: Path) -> int:
     return len(texts)
 
 
-def bases(job_id: str, out: Path) -> Path:
+def bases(job_id: str, out: Path, region: Region = GERMAN) -> Path:
     """The job that builds a table of each list, in en-US."""
     from capture.errors_trusted_probe import _manifest, _write_job
 
     with tempfile.TemporaryDirectory() as tmp:
         files, workbooks = {}, []
-        for name in NAMES:
+        for name, texts in region.names.items():
             file = f"{name}.xlsx"
             files[file] = Path(tmp) / file
-            n = _source(name, files[file])
+            n = _source(texts.split(), files[file])
             steps: list[dict[str, object]] = [
                 {"op": "open"},
                 {
@@ -100,19 +126,19 @@ def bases(job_id: str, out: Path) -> Path:
                 {"op": "close", "save": False},
             ]
             workbooks.append({"file": file, "steps": steps})
-        manifest = _manifest(job_id, f"probe {PIVOT}: a pivot table of each list", workbooks)
+        manifest = _manifest(job_id, f"probe {region.pivot}: a pivot table of each list", workbooks)
         return _write_job(out / job_id, manifest, files)
 
 
-def templates(result: Path) -> None:
+def templates(result: Path, region: Region = GERMAN) -> None:
     """The bases job's copies, stripped, each table's field sorted ascending as a file states it."""
     from capture.pivot_keys_probe import _key_field
     from capture.pivot_slicer_probe import _Book
     from capture.strip import strip
 
-    TEMPLATES.mkdir(parents=True, exist_ok=True)
-    for name in NAMES:
-        path = TEMPLATES / f"{name}.xlsx"
+    region.templates.mkdir(parents=True, exist_ok=True)
+    for name in region.names:
+        path = region.templates / f"{name}.xlsx"
         strip(result / "artifacts" / f"{name}.built.xlsx", path)
         book = _Book(path)
         _key_field(
@@ -121,27 +147,30 @@ def templates(result: Path) -> None:
         book.save(path)
 
 
-def _cases() -> list[str]:
-    return [*groups.CASES, *NAMES]
-
-
-def _file(case: str, path: Path) -> None:
-    if case in NAMES:
-        shutil.copyfile(TEMPLATES / f"{case}.xlsx", path)
+def _file(case: str, path: Path, region: Region) -> None:
+    if case in region.names:
+        shutil.copyfile(region.templates / f"{case}.xlsx", path)
     else:
         groups.build(case, path)
+    if region.file is not None:
+        region.file(case, path)
 
 
-def pivots(job_id: str, out: Path) -> Path:
-    """The German job: each workbook opened, its table refreshed, a copy saved."""
+def _rows(case: str, copy: Path, region: Region) -> list[str]:
+    held = groups.rows(case, copy)
+    return held if region.extra is None else held + region.extra(case, copy)
+
+
+def pivots(job_id: str, out: Path, region: Region = GERMAN) -> Path:
+    """The region's job: each workbook opened, its table refreshed, a copy saved."""
     from capture.errors_trusted_probe import _manifest, _write_job
 
     with tempfile.TemporaryDirectory() as tmp:
         files, workbooks = {}, []
-        for case in _cases():
+        for case in region.cases:
             file = f"{case}.xlsx"
             files[file] = Path(tmp) / file
-            _file(case, files[file])
+            _file(case, files[file], region)
             steps: list[dict[str, object]] = [
                 {"op": "open"},
                 {"op": "refresh_pivot", "pivot": "PT", "how": "table"},
@@ -149,17 +178,17 @@ def pivots(job_id: str, out: Path) -> Path:
                 {"op": "close", "save": False},
             ]
             workbooks.append({"file": file, "steps": steps})
-        purpose = f"probe {PIVOT}: pivot tables refreshed under German settings"
-        return _write_job(out / job_id, _manifest(job_id, purpose, workbooks, REGION), files)
+        purpose = f"probe {region.pivot}: pivot tables refreshed under {region.language} settings"
+        return _write_job(out / job_id, _manifest(job_id, purpose, workbooks, region.tag), files)
 
 
-def read(job_dir: Path, result: Path) -> Path:
-    """The capture of a German job, named by its manifest's purpose."""
+def read(job_dir: Path, result: Path, region: Region = GERMAN) -> Path:
+    """The capture of a region's job, named by its manifest's purpose."""
     import hashlib
 
     raw = (job_dir / "job.json").read_bytes()
     if CELLS in json.loads(raw)["purpose"]:
-        return cells.read(job_dir, result, CELLS, ROWS, (), GENERATOR)
+        return cells.read(job_dir, result, CELLS, ROWS, (), region.generator)
     outcome = json.loads((result / "result.json").read_text(encoding="utf-8"))
     header = outcome["header"]
     if (
@@ -168,49 +197,62 @@ def read(job_dir: Path, result: Path) -> Path:
     ):
         sys.exit("the job did not end ok, or the result is not this job's")
     text = json.dumps(header, indent=1, sort_keys=True, ensure_ascii=False)
-    body = [r for c in _cases() for r in groups.rows(c, result / "artifacts" / f"{c}.saved.xlsx")]
+    body = [
+        row
+        for case in region.cases
+        for row in _rows(case, result / "artifacts" / f"{case}.saved.xlsx", region)
+    ]
     lines = [
-        f"# suite: {PIVOT}",
-        f"# generator: {GENERATOR}",
-        f"# method: the job beside this file ({PIVOT}.job.json) opens each workbook in a German",
+        f"# suite: {region.pivot}",
+        f"# generator: {region.generator}",
+        f"# method: the job beside this file ({region.pivot}.job.json) opens each workbook in a "
+        f"{region.language}",
         "#   Excel, refreshes its pivot table and saves a copy",
         "# header (the job's result, copied whole):",
         *("#   " + line for line in text.splitlines()),
         groups.HEADER,
     ]
-    path = CAPTURES / "windows" / f"{PIVOT}.tsv"
+    path = CAPTURES / "windows" / f"{region.pivot}.tsv"
     path.write_text("\n".join([*lines, *body]) + "\n", encoding="utf-8")
-    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{PIVOT}.job.json")
+    shutil.copyfile(job_dir / "job.json", CAPTURES / "windows" / f"{region.pivot}.job.json")
     return path
 
 
 def _mac() -> None:
-    locale = check_region(PIVOT, REGION)
-    cells._run(CELLS, ROWS, (), GENERATOR, REGION)
+    check_region(PIVOT, GERMAN.tag)
+    cells._run(CELLS, ROWS, (), GERMAN.generator, GERMAN.tag)
+    mac_pivots(GERMAN)
+
+
+def mac_pivots(region: Region) -> None:
+    """Drive Excel for Mac, running in the region: each table refreshed, then its capture."""
+    locale = check_region(region.pivot, region.tag)
     script = Path(__file__).resolve().parent / "pivot_refresh_only.applescript"
     body = []
-    for case in _cases():
-        src = CONTAINER / f"xlrecalc_de_{case}.xlsx"
-        copy = CONTAINER / f"xlrecalc_de_{case}_saved.xlsx"
+    prefix = f"xlrecalc_{region.tag[-2:].lower()}"
+    for case in region.cases:
+        src = CONTAINER / f"{prefix}_{case}.xlsx"
+        copy = CONTAINER / f"{prefix}_{case}_saved.xlsx"
         for p in (src, copy):
             p.unlink(missing_ok=True)
-        _file(case, src)
+        _file(case, src, region)
         got = osascript(str(script), str(src), str(copy))
         if not got.startswith("ok"):
             raise SystemExit(f"Excel for Mac, {case}: {got}")
-        body += groups.rows(case, copy)
+        body += _rows(case, copy, region)
         for p in (src, copy):
             p.unlink(missing_ok=True)
     header = [
-        f"# suite: {PIVOT}",
+        f"# suite: {region.pivot}",
         f"# excel: {excel_version()} for Mac, locale {locale}",
         edition_line(),
         f"# captured: {dt.date.today().isoformat()}",
-        f"# generator: {GENERATOR} (mac), capture/pivot_refresh_only.applescript",
-        "# method: each workbook opened in a German Excel, its pivot table refreshed, a copy saved",
+        f"# generator: {region.generator} (mac), capture/pivot_refresh_only.applescript",
+        f"# method: each workbook opened in a {region.language} Excel, its pivot table refreshed, "
+        "a copy saved",
         groups.HEADER,
     ]
-    (CAPTURES / f"{PIVOT}_mac.tsv").write_text("\n".join([*header, *body]) + "\n", "utf-8")
+    (CAPTURES / f"{region.pivot}_mac.tsv").write_text("\n".join([*header, *body]) + "\n", "utf-8")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -238,7 +280,7 @@ def main(argv: list[str] | None = None) -> None:
     elif args.action == "read":
         print(read(args.job, args.result))
     elif args.action == "cells":
-        print(cells.job(args.job, args.out, CELLS, ROWS, (), REGION))
+        print(cells.job(args.job, args.out, CELLS, ROWS, (), GERMAN.tag))
     else:
         print((bases if args.action == "bases" else pivots)(args.job, args.out))
 

@@ -573,6 +573,21 @@ def utf16_length(text: str) -> int:
     return len(text) + sum(1 for ch in text if ch > "\uffff")
 
 
+MAX_TEXT: Final = 32767
+"""The longest text, in UTF-16 units."""
+
+
+def cut(text: str) -> str:
+    """A text joined by ``&`` or ``CONCATENATE``, which keep what a text holds (``long_texts``).
+
+    A character outside the first plane may lose its second half, as in Excel.
+    """
+    if len(text) <= MAX_TEXT // 2 or utf16_length(text) <= MAX_TEXT:
+        return text
+    raw = text[:MAX_TEXT].encode("utf-16-le", "surrogatepass")[: 2 * MAX_TEXT]
+    return raw.decode("utf-16-le", "surrogatepass")
+
+
 def wildcard(text: str, platform: str = DEFAULT_PLATFORM) -> Callable[[str], bool]:
     """Whether a whole text matches a pattern, without case (capture ``fold_functions``)."""
     regex = pattern(text, platform)

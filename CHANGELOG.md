@@ -18,12 +18,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the week from the region's first day (captures `german_text`, `german_text_number`,
   `german_currency`, `german_cells`, `german_pivot`, both platforms). A region without
   a preset is computed by its fields when each is stated, as
-  `xlformat.RegionalSettings.from_system()` gives this computer's.
+  `xlformat.RegionalSettings.from_system()` gives this computer's. `es-ES` and `es-MX` are captured
+  likewise (`spanish_text`, `mexican_text`, `spanish_order`, `mexican_order`, `spanish_pivot`,
+  `mexican_pivot`, both platforms); the order of texts there, where `ñ` is a letter after `n`, is
+  en-US's here. Known deviations (`QUIRKS.md`): Regional settings;
+  A number for a group of dates in GETPIVOTDATA (`"Months (Date)",1`), which Excel takes and is
+  `#REF!` here.
 
 ### Changed
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
+- `&` and `CONCATENATE` cut a text longer than 32,767 characters there, as Excel does; they gave `#VALUE!`.
+  `CONCAT`, `TEXTJOIN`, `VALUETOTEXT` and `ARRAYTOTEXT` give `#CALC!` for one, not `#VALUE!`. `ERROR.TYPE`
+  of a text of more than 255 characters is 3 (capture `long_texts`, both platforms).
+- Text read as a date or a time takes a slash beside a month's name (`5/Mar/2026`, `Mar/2026`), an hour
+  alone (`2 PM`) and one letter for the half of the day (`2:30 p`, `2 a.`), in every region (captures
+  `date_marks`, `german_marks`, both platforms). They were `#VALUE!`.
 - `RegionalSettings()` and any settings that state only some fields take the rest from the call's
   platform. Grouped dates raised on them, and a workbook made without settings took the Mac's.
 - `GETPIVOTDATA` reads an item or a data field given as a cell (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`),

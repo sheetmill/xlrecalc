@@ -287,12 +287,13 @@ def _date_time(
 
 
 def _time(m: re.Match[str], region: Region) -> float | None:
-    h, minutes = int(m["h"]), int(m["m"])
+    h, minutes = int(m["h"] or m["hour"]), int(m["m"] or 0)
     seconds = float(m["s"].replace(region.decimal, ".")) if m["s"] else 0.0
-    if m["ampm"]:
+    half = m["ampm"] or m["half"]
+    if half:
         if not 1 <= h <= 12:
             return None
-        h = h % 12 + region.meridiems[m["ampm"].lower()]
+        h = h % 12 + region.meridiems[half.lower()]
     if seconds >= 60:
         return None
     return (h * 3600 + minutes * 60 + seconds) / 86400

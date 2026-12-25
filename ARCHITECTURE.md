@@ -101,7 +101,7 @@ three `SUM` cells over whole columns. Full tables in `bench/results/SUMMARY.md`.
 | Excel type | Python representation | notes |
 |---|---|---|
 | number | `float` | IEEE doubles. Dates and times are serials (1900 system, or 1904 from the workbook). The public API returns `float` for every number: an integral constant read from a file comes back as `2.0`, where openpyxl returns `2` |
-| text | `str` | at most 32,767 characters, as in Excel |
+| text | `str` | at most 32,767 characters, as in Excel: `&` and `CONCATENATE` cut a longer one there, `CONCAT`, `TEXTJOIN`, `VALUETOTEXT` and `ARRAYTOTEXT` give `#CALC!`, other functions `#VALUE!` (capture `long_texts`) |
 | logical | `bool` | distinct from numbers in comparison and coercion |
 | error | `ErrorValue` (§4.2) | not a `str` |
 | blank | `BLANK` internally, `None` in the public API | distinct from `""` and `0`; coerces by context |
@@ -180,7 +180,7 @@ its list separator (between an array's columns `\` where the decimal separator i
 criterion's text and a complex number's parts are read as `VALUE` reads them, `CELL("format")` is `D1`
 for a short date that begins with the day, and `TEXT` reads its code by the region in xlformat.
 `DATEVALUE` and `VALUE` turn two-digit years at 2029 whatever `two_digit_year_max` says. The order of
-text, `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
+text (but Spain's and Mexico's, below), `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
 computes them again.
 
 **Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516 rows)
@@ -191,7 +191,8 @@ for a negative (but not `(-5)`); grouping commas when every group after the firs
 digits (`1,2345` is 12345, `12,34` is refused); an exponent; mixed fractions (`1 1/2`); Arabic-Indic
 digits (not fullwidth ones); dates (`3/4/2025`, `3/4/25`, `2025-03-04`, `4-Mar-2025`, `Mar 4, 2025`,
 `4 March 2025`, `Mar 2025`, and `3/4` or `1-2` in the current year, `1/0` as January 2000), times
-(`10:30`, `10:30 PM`, `10:30:15.5`, hours past 24 and minutes past 59), and a date with a time in
+(`10:30`, `10:30 PM`, `2 PM`, `2:30 p`, `10:30:15.5`, hours past 24 and minutes past 59; suite
+`date_marks`), `/`, `-` or spaces beside a month's name (`5/Mar/2026`), and a date with a time in
 either order. Two-digit years below 30 are 20xx. It keeps the first 15 significant digits and drops
 the rest, refuses magnitudes from 1E308 up, and gives 0 below the smallest normal double. `VALUE`
 and `+0` agree on every text and differ on logicals: `VALUE(TRUE)` is `#VALUE!`, `TRUE+0` is 1.

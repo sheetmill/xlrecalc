@@ -381,7 +381,14 @@ A character outside the first plane (an emoji, written as two UTF-16 units) coun
 `FIND`, `SEARCH`, `LEFT` and `RIGHT`, and as two in `LENB`, `MIDB` and `REPLACEB`, which can cut it in two; a
 wildcard's `?` matches one unit, so it takes `??` in `SEARCH` and in criteria (`COUNTIF`, `MATCH`), and a match
 starts only where a character starts; the limit of a text, 32,767, counts units (capture `text_family`, Excel 16.115;
-16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too).
+16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too). Where `&` cuts a longer text in the
+middle of one, Excel's `LEN` leaves its half out of the count, and here it counts (6 rows of `long_texts`).
+
+### A number for a group of dates in GETPIVOTDATA
+
+For a field that groups dates, `GETPIVOTDATA` in Excel finds a group by a number too: `"Months (Date)",1`,
+`"Quarters (Date)",1` and `"Years (Date)",2023` give what `"Jan"`, `"Qtr1"` and `"2023"` do (captures
+`spanish_pivot`, `mexican_pivot`, both platforms). Here only the label finds it, and a number is `#REF!`.
 
 ### ENCODEURL, FILTERXML and EUROCONVERT by platform
 
@@ -422,7 +429,7 @@ within 8 units in the last place; `GAMMA`, `GAMMALN`, `ERF`, `ERFC` and their `.
 platform, but about ten of its rows lie within 0.15 units of a rounding midpoint, where another platform's `exp` can
 round the other way). 121 rows of the discrete ones are further, most at 1,000 trials and more, where Excel's terms
 are none of the exact count of ways times the powers, `lgamma` or Catherine Loader's saddle-point algorithm (the
-largest group of known deviations), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
+largest group of known deviations in en-US), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
 groups rest on the platform's math library. `BINOM.INV` and `CRITBINOM` where alpha equals the
 probability of no success give 1 in Excel with 1, 2 or 4 trials and 0 with 3, where the documented rule gives 0; at
 a tie past 0 they follow the rule (capture `ties_tiny`, 15 rows, and one of `distributions_family`). No computation of
@@ -565,7 +572,17 @@ differ from Excel, or are not captured:
 - In Excel for Windows, a sorted pivot field of German months holding `Mär`, whose own March there is
   `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
   that name sorts with the other texts, after the listed ones.
-- Regions other than en-US and de-DE take the same rules by their fields, uncaptured: settings with
+- `es-ES` and `es-MX` take the same rules by their fields (captures `spanish_text`, `mexican_text`,
+  `spanish_pivot`, `mexican_pivot`), but for the order of texts: in Excel there `ñ` is a letter of its
+  own between `n` and `o` (`"nz"<"ñu"`), in `<`, `SORT`, sorted lookups, ordering criteria and sorted
+  pivot fields; here every region's texts are ordered as en-US's, where it sorts among the `n`s (140 of
+  4,382 rows of `spanish_order` and of `mexican_order`, on both platforms). `NUMBERVALUE` differs in
+  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`).
+- In Spain (`es-ES`), a sorted pivot field takes Excel's own lists of names, which here are the ones of the
+  settings and the English ones: Excel there orders English names of months and days as other texts,
+  though in Mexico and Germany by the calendar, and Excel for Mac lists the short names Excel for Windows
+  writes (`sep`, `lu`) where it shows `sept` and `lun` (captures `spanish_pivot`, `mexican_pivot`).
+- Other regions take the same rules by their fields, uncaptured: settings with
   every field stated, such as `xlformat.RegionalSettings.from_system()` gives for this computer. A
   month's short name written with a point, as in France (`5 févr. 2026`), is not read as a date.
 

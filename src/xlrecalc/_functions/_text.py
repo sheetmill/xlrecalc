@@ -15,6 +15,7 @@ from xlrecalc._arrays import to_array
 from xlrecalc._coerce import Context, scalar, to_bool, to_number, to_text
 from xlrecalc._compare import (
     characters,
+    cut,
     inner_sigmas,
     lower,
     pattern,
@@ -28,15 +29,15 @@ from xlrecalc._functions._registry import function
 from xlrecalc._numtext import text_to_number
 from xlrecalc._values import BLANK, ErrorValue, Ref, from_xlformat
 
-VALUE = ErrorValue.VALUE
+VALUE, CALC = ErrorValue.VALUE, ErrorValue.CALC
 T = "text"
 _SPACES = re.compile(" +")
 
 
 @function("CONCATENATE", "text", min_args=1, variadic=True, category=T)
-def CONCATENATE(ctx: Context, *parts: str) -> str | ErrorValue:
-    """The texts joined."""
-    return _limited("".join(parts))
+def CONCATENATE(ctx: Context, *parts: str) -> str:
+    """The texts joined, cut at the longest text."""
+    return cut("".join(parts))
 
 
 def _count(n: float, default: int) -> int | ErrorValue:
@@ -310,7 +311,7 @@ def CONCAT(ctx: Context, *args: Any) -> str | ErrorValue:
                 return text
             parts.append(text)
             size += utf16_length(text)
-    return VALUE if size > _MAX_TEXT else "".join(parts)
+    return CALC if size > _MAX_TEXT else "".join(parts)
 
 
 def _joined(arg: Any, ignore: bool, delimiter_empty: bool) -> Any:
@@ -340,7 +341,7 @@ def TEXTJOIN(ctx: Context, delimiter: Any, ignore: Any, *args: Any) -> str | Err
     for arg in args:
         values = _joined(arg, keep, empty_delimiter)
         if values is None:
-            return VALUE
+            return CALC
         for v in values:
             if v is MISSING or v is BLANK:
                 text = ""
@@ -357,7 +358,7 @@ def TEXTJOIN(ctx: Context, delimiter: Any, ignore: Any, *args: Any) -> str | Err
         if delimiters:
             out.append(delimiters[i % len(delimiters)])
         out.append(part)
-    return _limited("".join(out))
+    return _limited("".join(out), CALC)
 
 
 # Units ---------------------------------------------------------------------------------------
@@ -372,9 +373,9 @@ def _characters(units: str) -> str:
     return units.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "surrogatepass")
 
 
-def _limited(text: str) -> str | ErrorValue:
-    """A result past the limit of a text is ``#VALUE!``."""
-    return VALUE if utf16_length(text) > _MAX_TEXT else text
+def _limited(text: str, error: ErrorValue = VALUE) -> str | ErrorValue:
+    """A result past the limit of a text is ``#VALUE!``, or ``#CALC!`` of the newer functions."""
+    return error if utf16_length(text) > _MAX_TEXT else text
 
 
 @function("PROPER", "text", category=T)
@@ -627,7 +628,7 @@ def VALUETOTEXT(ctx: Context, v: Any, fmt: Any = MISSING) -> str | ErrorValue:
     if isinstance(code, ErrorValue):
         return code
     shown = _shown(v, code == 1, ctx)
-    return shown if isinstance(shown, ErrorValue) else _limited(shown)
+    return shown if isinstance(shown, ErrorValue) else _limited(shown, CALC)
 
 
 @function("_xlfn.ARRAYTOTEXT", "array", "value", min_args=1, errors=True, category=T)
@@ -645,10 +646,10 @@ def ARRAYTOTEXT(ctx: Context, v: Any, fmt: Any = MISSING) -> str | ErrorValue:
     rows = to_array(v) if isinstance(v, Ref) else v if isinstance(v, tuple) else ((v,),)
     if code == 0:
         parts = [_shown(x, False, ctx) for row in rows for x in row]
-        return _limited(f"{ctx.region.list_separator} ".join(cast(list[str], parts)))
+        return _limited(f"{ctx.region.list_separator} ".join(cast(list[str], parts)), CALC)
     column = ctx.region.column_separator
     lines = [column.join(cast(list[str], [_shown(x, True, ctx) for x in row])) for row in rows]
-    return _limited("{" + ";".join(lines) + "}")
+    return _limited("{" + ";".join(lines) + "}", CALC)
 
 
 def _delimiter_at(

@@ -9129,6 +9129,219 @@ def german_text() -> list[Case]:
     return cases
 
 
+# A text past the length of a cell -------------------------------------------------------------
+
+_LONG_TEXTS = (
+    *(
+    f'REPT("{a}",{n})&{b}'
+    for a in ("x", "本")
+    for n in (32765, 32766, 32767)
+    for b in ('""', '"b"', '"é"', '"本"', '"bc"', '"😀"')
+    ),
+    '"本"&REPT("x",32767)', '"b"&REPT("x",32767)', 'REPT("x",32768)', 'REPT("本",32768)',
+    'REPT("xy",16384)', 'REPT("本x",16384)', '_xlfn.CONCAT(REPT("x",32767),"本")',
+    '_xlfn.CONCAT(REPT("x",32767),"b")', '_xlfn.TEXTJOIN("",TRUE,REPT("x",32767),"本")',
+    '_xlfn.TEXTJOIN("",TRUE,REPT("x",32767),"b")', 'CONCATENATE(REPT("x",32767),"本")',
+    'CONCATENATE(REPT("x",32767),"b")', 'REPLACE(REPT("x",32767),1,1,"本b")',
+    'REPLACE(REPT("x",32767),1,1,"bc")', 'SUBSTITUTE(REPT("x",32767)&"","x","本b",1)',
+    'SUBSTITUTE(REPT("x",32767)&"","x","bc",1)',
+)  # fmt: skip
+_LONG_TABLE: dict[str, Input] = {
+    f"BC{k}": FormulaInput("=" + text) for k, text in enumerate(_LONG_TEXTS, 1)
+}
+
+
+def long_texts() -> list[Case]:
+    """Texts about 32,767 characters long, made by ``&`` and by functions, plain letters and others:
+    their length within one formula, and what another cell reads of a cell that holds one;
+    ``ERROR.TYPE`` of texts of growing length."""
+    cases = [Case("within", f"LEN({text})") for text in _LONG_TEXTS]
+    for k in range(1, len(_LONG_TEXTS) + 1):
+        cases += [
+            Case("read", f.format(c=f"BC{k}"))
+            for f in ("LEN({c})", "ISTEXT({c})", "ERROR.TYPE({c})", "RIGHT({c},2)", 'LEN({c}&"")')
+        ]
+    for n in (1, 100, 255, 256, 257, 1000, 8192, 16384, 32767):
+        cases += [Case("error_type", f'ERROR.TYPE(REPT("{a}",{n}))') for a in ("x", "本")]
+    cases += [Case("more", f) for f in (
+        'LEN(REPT("x",32767)&"a"&"b")', 'LEN(REPT("x",20000)&REPT("y",20000))',
+        'RIGHT(REPT("x",20000)&REPT("y",20000),1)', 'SUM(LEN(REPT("x",32766)&{"a","bc"}))',
+        'LENB(REPT("x",32766)&"😀")', 'LEN(REPT("x",32765)&"😀"&"a")',
+        'REPT("x",32767)&"b"=REPT("x",32767)',
+        'IFERROR(REPT("x",32767)&"b","error")=REPT("x",32767)',
+        'LEN(REPT("x",32767)&1.5)', 'LEN("ab"&REPT("x",32767))', 'LEFT("ab"&REPT("x",32767),3)',
+    )]  # fmt: skip
+    return cases
+
+
+# Slashes beside a month's name, half a day's one letter ---------------------------------------
+
+_MARK_FORMS = (
+    "5/{m}/2026", "5/{m}/26", "{m}/5/2026", "{m}/2026", "5/{m}", "5 / {m} / 2026", "5/{m}-2026",
+    "5-{m}/2026", "5/{m} 2026", "5 {m}/2026", "2026/{m}/5", "2026-{m}-5", "5/{m}/2026 14:30",
+)  # fmt: skip
+_HALVES = (
+    "2:30 p", "2:30 a", "2:30 P", "2:30p", "2:30 pm", "2:30pm", "2:30 p.", "2:30 p.m.", "14:30 p",
+    "2:30:15 p", "2 p", "2 a", "2 PM", "2 pm", "12 a", "3/5/2026 2:30 p", "2:30 m", "2:30 x",
+)  # fmt: skip
+
+
+def date_marks() -> list[Case]:
+    """Texts with a slash beside a month's name, English and German, and times with one letter for
+    the half of the day, read by ``VALUE``, ``DATEVALUE``, ``TIMEVALUE`` and ``NUMBERVALUE``."""
+    months = ("Mar", "March", "Mrz", "März")
+    texts = [*(form.format(m=m) for m in months for form in _MARK_FORMS), *_HALVES]
+    names = ("VALUE", "DATEVALUE", "TIMEVALUE", "_xlfn.NUMBERVALUE")
+    tags = ("value", "datevalue", "timevalue", "numbervalue")
+    return [Case(t, f"{f}({{1}})", (x,)) for t, f in zip(tags, names, strict=True) for x in texts]
+
+
+# Under Spanish and Mexican regional settings -----------------------------------------------------
+
+_SPANISH_WORDS = tuple(
+    tuple(group.split("|"))
+    for group in (
+        "ano|año|anoche|añoa|anz|añ|an|ao|aña|ana|Ñu|nu|ñu|nz|o|ñ|n|Ñ|N|n\u0303|nandú|ñandú|niño|nino|"
+        "ninos|NIÑO|niñera|ninguno|peña|pena|penas|peñón|penoso|señal|senda|sentir",
+        "calle|calor|cama|callz|canto|chico|cielo|cosa|cura|czar|chz|dado|llama|lobo|luz|lima|lzz|"
+        "mano|perro|pero|perz|carro|caro",
+        "papa|papá|Papa|PAPÁ|papas|pápa|esta|está|ésta|éste|este|estás|mas|más|MÁS|solo|sólo|"
+        "pingüino|pinguino|vergüenza|verguenza|averigüe|averigue|averigué|tú|tu|él|el|sí|si|como|"
+        "cómo",
+        '¿qué?|qué|que|¡hola!|hola|Hola|co-op|coop|co op|e-mail|email|1º|1ª|1a|1o|«a»|"a"|a|'
+        "D'Or|Dor|O'Neil|Oneil",
+        "ñ|ń|ň|ǹ|ṇ|n|o|ñb|na|nb|ç|c|d|à|a|ö|ø|z|æ|ß|ss|ł|l|å",
+    )
+)
+"""Words apart by ``ñ`` or what stands beside it, by ``ch``, ``ll`` and ``rr``, by an accent or
+case, by punctuation; then ``ñ`` beside the letters of other languages."""
+_SPANISH_ALL = [w for group in _SPANISH_WORDS for w in group]
+_SPANISH_TABLE: dict[str, Input] = {f"BC{i}": w for i, w in enumerate(_SPANISH_ALL, 1)}
+_SPANISH_SAME = (
+    ("ñ", "n"), ("ñ", "Ñ"), ("ñ", "n\u0303"), ("año", "AÑO"), ("á", "a"), ("á", "Á"),
+    ("á", "a\u0301"), ("ü", "u"), ("ü", "Ü"), ("ch", "CH"), ("ll", "LL"), ("º", "o"), ("ª", "a"),
+    ("¿a", "?a"), ("co-op", "coop"), ("papá", "papa"),
+)  # fmt: skip
+
+
+def spanish_order() -> list[Case]:
+    """The order and the equality of texts under Spanish settings: ``<`` and ``=`` of each two words
+    of a group, ``SORT`` of all, sorted lookups between ``n`` and ``o``, criteria that order, and
+    which of two texts each function takes as the same."""
+    pairs = [
+        (g[i], g[j]) for g in _SPANISH_WORDS for i in range(len(g)) for j in range(i + 1, len(g))
+    ]
+    cases = [Case("lt", "{1}<{2}", p) for p in pairs]
+    cases += [Case("eq", "{1}={2}", p) for p in pairs]
+    n = len(_SPANISH_ALL)
+    sort = f"INDEX(_xlfn._xlws.SORT(BC1:BC{n}),{{1}})"
+    cases += [Case("sort", sort, (float(k),)) for k in range(1, n + 1)]
+    lines = ('{"n";"nz";"o"}', '{"cz";"d";"lz";"m"}', '{"an";"anz";"ao"}')
+    for x in ("ñ", "Ñ", "n\u0303", "ña", "ch", "chz", "ll", "llz", "año", "añ", "ń", "nu"):
+        for line in lines:
+            cases += [Case("match_sorted", f"MATCH({{1}},{line},1)", (x,))]
+            cases += [Case("lookup", f"LOOKUP({{1}},{line})", (x,))]
+            cases += [Case("xmatch_binary", f"_xlfn.XMATCH({{1}},{line},-1,2)", (x,))]
+            cases += [Case("xmatch_smaller", f"_xlfn.XMATCH({{1}},{line},-1)", (x,))]
+    limits = (
+        "n",
+        "ñ",
+        "Ñ",
+        "nz",
+        "o",
+        "año",
+        "anz",
+        "ch",
+        "cz",
+        "ll",
+        "lz",
+        "papá",
+        "papa",
+        "a",
+        "z",
+    )
+    for op in ("<", ">", "<=", ">=", "=", "<>"):
+        cases += [Case("countif", f"COUNTIF(BC1:BC{n},{{1}})", (op + x,)) for x in limits]
+    for pair in _SPANISH_SAME:
+        for p in (pair, pair[::-1]):
+            cases += [
+                Case("match", "MATCH({1},{2},0)", p),
+                Case("vlookup", "VLOOKUP({1},{2},1,FALSE)", p),
+                Case("xmatch", "_xlfn.XMATCH({1},{2})", p),
+                Case("countif_same", "COUNTIF({2},{1})", p),
+                Case("switch", "_xlfn.SWITCH({1},{2},1,0)", p),
+                Case("search", "SEARCH({1},{2})", p),
+                Case("textbefore", '_xlfn.TEXTBEFORE("x"&{2},{1},1,1)', p),
+            ]
+    cases += [Case("case", f"{f}({{1}})", (x,)) for f in ("UPPER", "LOWER", "PROPER")
+              for x in ("ñandú", "ÑANDÚ", "pingüino", "1ª", "él")]  # fmt: skip
+    return cases
+
+
+_SPANISH_DATES = (
+    "5/3/2026", "05/03/26", "3/5/2026", "13/2/2026", "2/13/2026", "5-3-2026", "5.3.2026", "5/3",
+    "13/2", "2/13", "3/2027", "2026/3/5", "2026-03-05", "26/3/5", "5 de marzo de 2026",
+    "5 de marzo", "5 marzo 2026", "5 mar 2026", "5-mar-2026", "5-mar-26", "5 mar. 2026",
+    "5/mar/2026", "marzo 2026", "mar 2026", "mar-26", "marzo de 2026", "marzo 5, 2026",
+    "mar 5, 2026", "5 ene 2026", "5 ENE 2026", "5 enero 2026", "5 ener 2026", "5 jan 2026",
+    "5 abr 2026", "5 apr 2026", "5 ago 2026", "5 aug 2026", "5 dic 2026", "5 dec 2026",
+    "5 sep 2026", "5 sept 2026", "5 sept. 2026", "5 septiembre 2026", "5 setiembre 2026",
+    "5 septi 2026", "5 may 2026", "5 mayo 2026", "5 junio 2026", "5 jun 2026", "5 juni 2026",
+    "jueves, 5 de marzo de 2026", "jueves, 5 marzo 2026", "jue, 5 mar 2026", "5mar2026",
+    "5/3/2026 14:30", "14:30 5/3/2026", "14:30", "2:30 PM", "2:30 p. m.", "2:30 p.m.",
+    "2:30 p.\u202fm.", "2:30 pm", "2:30 a. m.", "2:30 am", "2:30 a.m.", "2:30 p", "14.30",
+    "14:30:15,5", "14:30:15.5", "5/3/2026 2:30 p. m.", "29/2/2024", "29/2/2025", "31/4/2026",
+    "1/1/1900", "1/1/29", "1/1/30", "1/1/49", "1/1/50", "31/12/9999",
+)  # fmt: skip
+_SPANISH_NUMBERS = (
+    "1,5", "1.5", "1.234", "1,234", "1.234,5", "1,234.5", "1.234.567", "1,234,567", "1,23", "1.23",
+    "12,5%", "12.5%", "12,5 %", "-1,5", "1,5-", "(1,5)", "(1.5)", "1,5E3", "1.5E3", "1 1/2",
+    "1.000 1/2", "1,000 1/2", ",5", ".5", "5,", "5.", "1'234", "1 234", "1\u202f234,5",
+    "1\u00a0234", "5 €", "5€", "€5", "€ 5", "-5 €", "1.234,50 €", "$5", "$ 5", "5 $", "-$5", "$-5",
+    "($5)", "$1,234.50", "$1.234,50", "MXN 5", "5 MXN", "5 EUR", "VERDADERO", "TRUE", "0,1", "0.1",
+    "1,2,3", "1.2.3",
+)  # fmt: skip
+_SPANISH_CRITERIA = (
+    "1,5", "1.5", ">1,5", ">1.5", "<>1,5", "1.234", "1,234", "5 €", "€5", "$5", "5/3/2026",
+    ">=5/3/2026", "3/5/2026", "5 mar 2026", "5 de marzo de 2026", "2026-03-05", "14:30", ">14:29",
+)  # fmt: skip
+
+
+def spanish_text() -> list[Case]:
+    """Text and numbers under Spanish settings: what ``VALUE``, arithmetic, ``DATEVALUE``,
+    ``TIMEVALUE`` and ``NUMBERVALUE`` read, criteria, the functions that write a number,
+    ``FORMULATEXT`` and the parts of a complex number's text."""
+    texts = [*_SPANISH_DATES, *_SPANISH_NUMBERS]
+    cases = [Case("value", "VALUE({1})", (t,)) for t in texts]
+    cases += [Case("implicit", "{1}+0", (t,)) for t in texts]
+    cases += [Case("datevalue", "DATEVALUE({1})", (t,)) for t in texts]
+    cases += [Case("timevalue", "TIMEVALUE({1})", (t,)) for t in texts]
+    cases += [Case("numbervalue", "_xlfn.NUMBERVALUE({1})", (t,)) for t in texts]
+    cases += [Case("countif", "COUNTIF(BB1:BB13,{1})", (c,)) for c in _SPANISH_CRITERIA]
+    cases += [Case("match", "MATCH({1},BB1:BB13,0)", (c,)) for c in _SPANISH_CRITERIA]
+    for x in (1234567.891, -1234.5, 0.5, -0.004, 0.0, 1e21, 1.5e-10, 1 / 3):
+        cases += [
+            Case("written", f, (x,))
+            for f in (
+                '{1}&""', "FIXED({1})", "FIXED({1},3,TRUE)", "FIXED({1},-2)", "DOLLAR({1})",
+                "DOLLAR({1},0)", "USDOLLAR({1},3)", '_xlfn.TEXTJOIN(",",TRUE,{1},"a")',
+                "_xlfn.CONCAT({1},1.5)", "_xlfn.VALUETOTEXT({1},1)", "LEN({1})",
+                "COMPLEX({1},-1.5)",
+            )
+        ]  # fmt: skip
+    arrays = ("{1.5,2;3,4}", '{1.5,"a,b";TRUE,"x;y"}', "{1;2.5}")
+    cases += [Case("arraytotext", f"_xlfn.ARRAYTOTEXT({a},{k})") for a in arrays for k in (0, 1)]
+    cases += [Case("formulatext", f"_xlfn.FORMULATEXT(BC{k})") for k in range(1, 9)]
+    parts = ("1,5+2i", "1.5+2i", "1,234.5+2i", "1.234,5+2i", "2,5i", "2.5i", "1/2/2026+2i")
+    cases += [Case("imsum", 'IMSUM({1},"1")', (p,)) for p in parts]
+    cases += [Case("fixed", f) for f in (
+        "WEEKDAY(46086)", "WEEKNUM(46027)", "CHAR(128)", 'CODE("€")', 'CODE("ñ")', "CHAR(241)",
+        'ISNUMBER("1,5")', 'SUM("1,5",1)', 'YEAR("5/3/2026")', 'MONTH("5/3/2026")',
+        'MONTH("1 ene 2026")', 'TODAY()-"1/2/2026"=TODAY()-DATE(2026,2,1)',
+    )]  # fmt: skip
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -9223,4 +9436,11 @@ SUITES = {
     "german_text": Suite(german_text, fixed=_GERMAN_TABLE, region="de-DE"),
     "german_text_number": Suite(german_text_number, region="de-DE"),
     "german_currency": Suite(german_currency, fixed=_CURRENCY_TABLE, region="de-DE"),
+    "long_texts": Suite(long_texts, fixed=_LONG_TABLE),
+    "date_marks": Suite(date_marks),
+    "german_marks": Suite(date_marks, region="de-DE"),
+    "spanish_order": Suite(spanish_order, fixed=_SPANISH_TABLE, region="es-ES"),
+    "mexican_order": Suite(spanish_order, fixed=_SPANISH_TABLE, region="es-MX"),
+    "spanish_text": Suite(spanish_text, fixed=_GERMAN_TABLE, region="es-ES"),
+    "mexican_text": Suite(spanish_text, fixed=_GERMAN_TABLE, region="es-MX"),
 }

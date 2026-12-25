@@ -74,6 +74,7 @@ def test_there_is_a_windows_capture() -> None:
         "cum_large.tsv",
         "currency_text.tsv",
         "database_family.tsv",
+        "date_marks.tsv",
         "dates.tsv",
         "dates_1904.tsv",
         "dates_family.tsv",
@@ -104,6 +105,7 @@ def test_there_is_a_windows_capture() -> None:
         "functions.tsv",
         "german_cells.tsv",
         "german_currency.tsv",
+        "german_marks.tsv",
         "german_pivot.tsv",
         "german_text.tsv",
         "german_text_number.tsv",
@@ -117,11 +119,15 @@ def test_there_is_a_windows_capture() -> None:
         "linest_multi.tsv",
         "linest_shift.tsv",
         "literals.tsv",
+        "long_texts.tsv",
         "lookup_kinds.tsv",
         "mac_gaps.tsv",
         "math_integers.tsv",
         "math_trig.tsv",
         "matrix_family.tsv",
+        "mexican_order.tsv",
+        "mexican_pivot.tsv",
+        "mexican_text.tsv",
         "misc.tsv",
         "modern.tsv",
         "n_lookup.tsv",
@@ -167,6 +173,9 @@ def test_there_is_a_windows_capture() -> None:
         "row_heights.tsv",
         "sort_errors.tsv",
         "sort_order.tsv",
+        "spanish_order.tsv",
+        "spanish_pivot.tsv",
+        "spanish_text.tsv",
         "spill_blocks.tsv",
         "statistics.tsv",
         "statistics_family.tsv",
@@ -269,6 +278,10 @@ TWO_PHASE = {
     "german_cells": "its job is written by capture/german_probe.py's own cells; the rows are "
     "checked in tests/test_regional.py",
     "german_pivot": "its job is written by capture/german_probe.py's own pivots; the rows are "
+    "checked in tests/test_regional.py",
+    "mexican_pivot": "its job is written by capture/spanish_probe.py's own pivots; the rows are "
+    "checked in tests/test_regional.py",
+    "spanish_pivot": "its job is written by capture/spanish_probe.py's own pivots; the rows are "
     "checked in tests/test_regional.py",
     "cell_currency": "its job is written by capture/cell_currency_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
@@ -657,6 +670,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert list(dict.fromkeys(r[0] for r in rows)) == [*GROUPED, *NAMES]
         return
+    if path.stem in ("spanish_pivot", "mexican_pivot"):  # a probe's, as german_pivot
+        from capture.spanish_probe import REGIONS
+
+        tag = "es-ES" if path.stem == "spanish_pivot" else "es-MX"
+        assert list(dict.fromkeys(r[0] for r in rows)) == REGIONS[tag].cases
+        return
     if path.stem == "cell_width":  # a probe's: each book's formula cells
         from capture.cell_width_probe import BOOKS
         from capture.cell_width_probe import formulas as width_formulas
@@ -808,6 +827,8 @@ COMPARED_ELSEWHERE = {
     "pivot_same_items": "tests/test_pivot_same_items.py, on both platforms",
     "german_cells": "tests/test_regional.py, on both platforms",
     "german_pivot": "tests/test_regional.py, on both platforms",
+    "mexican_pivot": "tests/test_regional.py, on both platforms",
+    "spanish_pivot": "tests/test_regional.py, on both platforms",
     "structure_sort": "tests/test_structure_ranges.py, on both platforms",
     "structure_tables": "tests/test_structure_tables.py, on both platforms",
     "structure_table_commands": "tests/test_structure_tables.py, on both platforms",

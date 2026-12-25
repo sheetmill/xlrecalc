@@ -1,11 +1,14 @@
-"""Regional settings: resolved on entry, and a German Excel's results (captures ``german_*``)."""
+"""Regional settings: resolved on entry, and the results of an Excel in Germany, Spain and Mexico
+(captures ``german_*``, ``spanish_*`` and ``mexican_*``)."""
 
 from __future__ import annotations
 
 import ast
 import dataclasses
 import datetime as dt
+import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import xlformat
@@ -13,22 +16,27 @@ import xlformat
 import xlrecalc
 from tests import test_pivot as pivots
 from xlrecalc import ErrorValue
+from xlrecalc._functions._pivotdata import _same_item
 from xlrecalc._regional import region
 from xlrecalc.pivot import Field, Grouping, compute
 
 CAPTURES = Path(__file__).parent / "captures"
 GERMAN = xlformat.RegionalSettings("de-DE")
 PLATFORMS = ("windows", "mac")
-FILES = {
-    "windows": CAPTURES / "windows" / "german_pivot.tsv",
-    "mac": CAPTURES / "german_pivot_mac.tsv",
+PIVOTS = {
+    "de-DE": ("german_pivot", "german_pivot_mac"),
+    "es-ES": ("spanish_pivot", "spanish_pivot_mac"),
+    "es-MX": ("mexican_pivot", "mexican_pivot_mac"),
 }
+"""The captures of each region's pivot tables: Excel for Windows', Excel for Mac's."""
 
 
-def _held(platform: str) -> Path:
-    if not FILES[platform].exists():
-        pytest.skip("not captured")
-    return FILES[platform]
+def _held(platform: str, tag: str) -> list[list[str]]:
+    """The rows of a region's pivot tables."""
+    windows, mac = PIVOTS[tag]
+    path = CAPTURES / (f"windows/{windows}.tsv" if platform == "windows" else f"{mac}.tsv")
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [line.split("\t") for line in lines if not line.startswith("#")]
 
 
 @pytest.mark.parametrize("platform", PLATFORMS)
@@ -75,20 +83,19 @@ def test_every_entry_point_fills_the_settings_in(platform: str, tmp_path: Path) 
     assert short == xlrecalc.evaluate('TEXT(46086,"[$-F800]")&TEXT(46086,"@")', platform=platform)
 
 
-def _groups(platform: str, case: str) -> dict[str, list[str]]:
-    out = {}
-    for line in _held(platform).read_text(encoding="utf-8").splitlines():
-        if not line.startswith("#") and line.split("\t")[:2] == [case, "group"]:
-            _, _, name, _, value = line.split("\t")
-            out[name] = ast.literal_eval(value)[1]
-    return out
+def _groups(platform: str, tag: str, case: str) -> dict[str, list[str]]:
+    held = _held(platform, tag)
+    return {f[2]: ast.literal_eval(f[4])[1] for f in held if f[:2] == [case, "group"]}
 
 
+@pytest.mark.parametrize("tag", PIVOTS)
 @pytest.mark.parametrize("platform", PLATFORMS)
 @pytest.mark.parametrize(
     "case", ["g_d", "g_d7", "h_d7_fix", "g_m", "g_q", "g_y", "g_my_range", "n10", "n_range"]
 )
-def test_groups_are_labelled_as_a_german_excel_labels_them(platform: str, case: str) -> None:
+def test_groups_are_labelled_as_the_region_s_excel_labels_them(
+    platform: str, case: str, tag: str
+) -> None:
     from capture.pivot_groups_probe import RECORDS
 
     template = pivots._template(case)
@@ -102,39 +109,84 @@ def test_groups_are_labelled_as_a_german_excel_labels_them(platform: str, case: 
         shared_items={name: texts for name, _, _, texts in template},
         fields={name: Field(grouping=g) for name, g, _, _ in template},
         platform=platform,
-        regional_settings=GERMAN,
+        regional_settings=xlformat.RegionalSettings(tag),
     )
-    assert {n: list(g.items) for n, g in result.groups.items()} == _groups(platform, case)
+    assert {n: list(g.items) for n, g in result.groups.items()} == _groups(platform, tag, case)
 
 
-OWN_ORDER = {("windows", "mon_maer")}
-"""The list with one name Excel for Windows' own lacks (``Mär``): Excel puts it among the listed
-ones, in an order of no rule known (QUIRKS.md)."""
+OWN_ORDER = {
+    ("windows", "de-DE", "mon_maer"),
+    *((platform, tag, "enes") for platform in PLATFORMS for tag in ("es-ES", "es-MX")),
+    *((platform, "es-ES", case) for platform in PLATFORMS for case in ("months", "day_en")),
+    *(("mac", "es-ES", case) for case in ("mes_sep", "mes_sept", "dia_dos", "dia_tres")),
+}
+"""The lists Excel orders otherwise (QUIRKS.md). In German, the one with a name Excel for Windows'
+own lacks (``Mär``), which it puts among the listed ones in an order of no rule known. In Spain and
+Mexico, the one with ``ñ``, a letter after ``n`` there. In Spain, the English names, which Excel
+there sorts as other texts; and on the Mac the short names, which it lists as Excel for Windows
+writes them (``sep``, ``lu``), not as it shows them (``sept``, ``lun``)."""
 
 
+@pytest.mark.parametrize("tag", PIVOTS)
 @pytest.mark.parametrize("platform", PLATFORMS)
-def test_names_sort_by_the_german_and_the_english_lists(platform: str) -> None:
+def test_names_sort_by_the_region_s_and_the_english_lists(platform: str, tag: str) -> None:
     pytest.importorskip("openpyxl")
-    from capture.german_probe import NAMES
+    from capture import german_probe, spanish_probe
 
-    held = [ln.split("\t") for ln in _held(platform).read_text(encoding="utf-8").splitlines()]
-    for case, texts in NAMES.items():
+    held = _held(platform, tag)
+    names = german_probe.NAMES if tag == "de-DE" else spanish_probe.NAMES
+    for case, texts in names.items():
         want = [
             ast.literal_eval(f[4])
             for f in held
             if f[:2] == [case, "cell"] and f[2][0] == "A" and f[2] != "A3"
         ][:-1]
         column = list(texts.split())
-        result = compute(
-            {"Name": column, "Amount": [1.0] * len(column)},
-            rows=["Name"],
-            values=[("Amount", "sum")],
-            fields={"Name": Field(sort="ascending")},
-            platform=platform,
-            regional_settings=GERMAN,
-        )
-        got = [result.items["Name"][ln.members[0]].value for ln in result.row_lines if ln.members]
-        assert (got == want) != ((platform, case) in OWN_ORDER), (case, got, want)
+        got: list[object] = []
+        try:
+            result = compute(
+                {"Name": column, "Amount": [1.0] * len(column)},
+                rows=["Name"],
+                values=[("Amount", "sum")],
+                fields={"Name": Field(sort="ascending")},
+                platform=platform,
+                regional_settings=xlformat.RegionalSettings(tag),
+            )
+            items = result.items["Name"]
+            got = [items[line.members[0]].value for line in result.row_lines if line.members]
+        except xlrecalc.UnsupportedError:  # names of two lists, by the Mac's names of Spain
+            assert (platform, tag, case) == ("mac", "es-ES", "mes_sep")
+        assert (got == want) != ((platform, tag, case) in OWN_ORDER), (case, got, want)
+
+
+@pytest.mark.parametrize("tag", ["es-ES", "es-MX"])
+@pytest.mark.parametrize("platform", PLATFORMS)
+def test_getpivotdata_finds_an_item_by_the_region_s_label(platform: str, tag: str) -> None:
+    """A value where the field shows an item of that label, ``#REF!`` elsewhere.
+
+    Excel takes a number for a group of dates too (January's 1, the year 2023), which the package
+    does not (QUIRKS.md).
+    """
+    pytest.importorskip("openpyxl")
+    from capture import spanish_probe
+
+    context = SimpleNamespace(platform=platform)
+    found = 0
+    for case, kind, formula, _, value in _held(platform, tag):
+        if kind != "get":
+            continue
+        call = re.fullmatch(r'GETPIVOTDATA\("Amount",Pivot!\$A\$3,"([^"]+)",(.+)\)', formula)
+        assert call is not None
+        asked = ast.literal_eval(call[2])
+        if isinstance(asked, int):
+            assert ast.literal_eval(value) != "#REF!"
+            assert not _same_item("ene", float(asked), context)  # type: ignore[arg-type]
+            continue
+        labels = _groups(platform, tag, case).get(call[1]) or spanish_probe.NAMES[case].split()
+        shown = any(_same_item(label, asked, context) for label in labels)  # type: ignore[arg-type]
+        assert shown == (ast.literal_eval(value) != "#REF!"), (case, formula)
+        found += shown
+    assert found > 60
 
 
 @pytest.mark.parametrize("platform", PLATFORMS)

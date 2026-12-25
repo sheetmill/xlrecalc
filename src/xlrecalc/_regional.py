@@ -90,12 +90,14 @@ def region(settings: xlformat.RegionalSettings) -> Region:
         tuple(name.lower() for name in settings.month_names or ()),
         *(tuple(name.lower().rstrip(".") for name in names or ()) for names in shorts),
     )
-    meridiems = {"am": 0, "pm": 12}
-    meridiems.update((s.lower(), 12 * k) for k, s in enumerate(settings.am_pm or ()) if s)
+    meridiems = {"am": 0, "pm": 12, "a": 0, "p": 12, "a.": 0, "p.": 12}  # everywhere (date_marks)
+    for k, s in enumerate(settings.am_pm or ()):
+        if s:  # a space of another kind in it is read as a space too (``spanish_text``)
+            meridiems |= dict.fromkeys((s.lower(), " ".join(s.lower().split())), 12 * k)
     d, t = re.escape(decimal), re.escape(thousands)
     mark = separator if len(separator) == 1 and separator not in "/-" else ""
     seps = rf" *[/\-{re.escape(mark)}] *"
-    beside = rf"(?: *[\-{re.escape(mark)}])? *"  # beside a month's name, or no mark at all
+    beside = rf"(?: *[/\-{re.escape(mark)}])? *"  # beside a month's name, or no mark at all
     group = rf"[1-9]\d*(?:{t}\d{{3,}})+|" if thousands else ""
     fraction = "" if separator == decimal else rf"(?:{d}\d*)?"
     spoken = "|".join(re.escape(s) for s in sorted(meridiems, key=len, reverse=True))
@@ -118,7 +120,8 @@ def region(settings: xlformat.RegionalSettings) -> Region:
         ),
         time=re.compile(
             r"(?P<h>\d{1,4}):(?P<m>\d{1,4})"
-            rf"(?::(?P<s>\d{{1,4}}{fraction}))?(?: (?P<ampm>{spoken}))?",
+            rf"(?::(?P<s>\d{{1,4}}{fraction}))?(?: (?P<ampm>{spoken}))?"
+            rf"|(?P<hour>\d{{1,2}}) (?P<half>{spoken})",
             re.ASCII | re.IGNORECASE,
         ),
         parts=re.compile(
