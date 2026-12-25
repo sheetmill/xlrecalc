@@ -102,6 +102,11 @@ def test_there_is_a_windows_capture() -> None:
         "formulatext_names.tsv",
         "function_names.tsv",
         "functions.tsv",
+        "german_cells.tsv",
+        "german_currency.tsv",
+        "german_pivot.tsv",
+        "german_text.tsv",
+        "german_text_number.tsv",
         "info_family.tsv",
         "info_types.tsv",
         "iso_dates.tsv",
@@ -261,6 +266,10 @@ TWO_PHASE = {
     "probe's files",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
+    "german_cells": "its job is written by capture/german_probe.py's own cells; the rows are "
+    "checked in tests/test_regional.py",
+    "german_pivot": "its job is written by capture/german_probe.py's own pivots; the rows are "
+    "checked in tests/test_regional.py",
     "cell_currency": "its job is written by capture/cell_currency_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "cell_width": "its job is written by capture/cell_width_probe.py's own job(), not by "
@@ -636,6 +645,18 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [(r[0], r[1], r[2]) for r in rows] == formulas(ROWS, WIDTHS)
         return
+    if path.stem == "german_cells":  # a probe's: each formula cell, over its own rows
+        from capture import german_probe
+        from capture.cell_format_probe import formulas
+
+        assert [(r[0], r[1], r[2]) for r in rows] == formulas(german_probe.ROWS, ())
+        return
+    if path.stem == "german_pivot":  # a probe's: each case's rows, in the probe's order
+        from capture.german_probe import NAMES
+        from capture.pivot_groups_probe import CASES as GROUPED
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == [*GROUPED, *NAMES]
+        return
     if path.stem == "cell_width":  # a probe's: each book's formula cells
         from capture.cell_width_probe import BOOKS
         from capture.cell_width_probe import formulas as width_formulas
@@ -785,6 +806,8 @@ COMPARED_ELSEWHERE = {
     "structure_ranges": "tests/test_structure_ranges.py, on both platforms",
     "structure_extras": "tests/test_structure_ranges.py, on both platforms",
     "pivot_same_items": "tests/test_pivot_same_items.py, on both platforms",
+    "german_cells": "tests/test_regional.py, on both platforms",
+    "german_pivot": "tests/test_regional.py, on both platforms",
     "structure_sort": "tests/test_structure_ranges.py, on both platforms",
     "structure_tables": "tests/test_structure_tables.py, on both platforms",
     "structure_table_commands": "tests/test_structure_tables.py, on both platforms",

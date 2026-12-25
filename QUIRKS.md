@@ -552,6 +552,21 @@ These rows differ from Excel, and are listed in `tests/test_captures.py`:
   other forms (3 rows on both platforms); on Windows a letter with two accents typed out of order
   equals the usual one (7 rows).
 
+### Regional settings
+
+`regional_settings=xlformat.RegionalSettings("de-DE")` computes as Excel does for a viewer in Germany
+(captures `german_text`, `german_text_number`, `german_currency`, `german_cells`, `german_pivot`). These
+differ from Excel, or are not captured:
+
+- A date in numbers followed by a time with a fraction after a point (`5.3.2026 14:30:15.5`) is read
+  by Excel, where the fraction alone is not (4 rows of `german_text`); `NUMBERVALUE("14:30:15.5")`,
+  whose point goes as a group separator, is a time of 155 seconds in Excel (one row, and one of
+  `text_forms`: `14:30:15,5`).
+- In Excel for Windows, a sorted pivot field of German months holding `Mär`, whose own March there is
+  `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
+  that name sorts with the other texts, after the listed ones.
+- Regions other than en-US and de-DE take the same rules by their fields, uncaptured.
+
 ### A row off the grid
 
 A row off Excel's grid in a file (`r="99999999999"`): Excel opens the file and drops the cell

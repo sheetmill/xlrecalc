@@ -128,7 +128,7 @@ def TEXT(ctx: Context, v: Any, fmt: Any) -> str | ErrorValue:
     if v is BLANK or v is MISSING:
         v = 0.0
     elif isinstance(v, str):
-        n = text_to_number(v, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
+        n = text_to_number(v, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region)
         if n is not None:
             v = n
     if isinstance(fmt, bool):
@@ -259,15 +259,17 @@ def DOLLAR(ctx: Context, x: float, decimals: float = 2.0) -> str | ErrorValue:
     (``DOLLAR(-0.004)`` is ``($0.00)``); with fewer it is rounded first (captured).
     """
     text = _fixed_text(x, decimals, True)
+    symbol, settings = ctx.region.currency, ctx.region.settings
     if isinstance(text, ErrorValue):
         return text
     if len(text) > _MAX_DOLLAR:
         return VALUE
+    negative = x < 0 and math.trunc(decimals) >= 0
     if text.startswith("-"):
-        text = text[1:]
-    elif not (x < 0 and math.trunc(decimals) >= 0):
-        return f"${text}"
-    return f"(${text})"
+        text, negative = text[1:], True
+    pattern = settings.negative_currency_pattern if negative else settings.currency_pattern
+    parts = {"$": symbol, "n": ctx.region.grouped(text)}
+    return "".join(parts.get(ch, ch) for ch in str(pattern))
 
 
 @function("FIXED", "number", "raw", "logical", min_args=1, category=T)
@@ -281,7 +283,8 @@ def FIXED(ctx: Context, x: float, decimals: Any = 2.0, no_commas: bool = False) 
     d = to_number(scalar(decimals, ctx), ctx)
     if isinstance(d, ErrorValue):
         return d
-    return _fixed_text(x, d, not no_commas)
+    text = _fixed_text(x, d, not no_commas)
+    return text if isinstance(text, ErrorValue) else ctx.region.grouped(text)
 
 
 def _flat(arg: Any) -> Any:
@@ -559,11 +562,15 @@ _ANY_SPACE = re.compile(r"[ \t\r\n]+")
 
 @function("_xlfn.NUMBERVALUE", "text", "text", "text", min_args=1, category=T)
 def NUMBERVALUE(
-    ctx: Context, text: str, decimal: str = ".", group: str | None = None
+    ctx: Context, text: str, decimal: str | None = None, group: str | None = None
 ) -> float | ErrorValue:
-    """A number written with any separators, whatever the language setting."""
-    if group is None:  # the default gives way to a decimal separator that takes it
-        group = "." if decimal[:1] == "," else ","
+    """A number written with any separators, by default the region's."""
+    if decimal is None:
+        decimal = ctx.region.decimal
+    if group is None:
+        group = ctx.region.thousands
+        if decimal[:1] == group:  # the default gives way to a decimal separator that takes it
+            group = "." if decimal[:1] == "," else ","
     if not decimal or not group or decimal[0] == group[0]:
         return VALUE
     body = _ANY_SPACE.sub("", text)
@@ -577,10 +584,11 @@ def NUMBERVALUE(
     if group[0] in fraction and group[0] not in "0123456789":
         return VALUE
     number = text_to_number(
-        whole.replace(group[0], "") + (("." + fraction) if point else ""),
+        whole.replace(group[0], "") + ((ctx.region.decimal + fraction) if point else ""),
         ctx.quirks,
         date1904=ctx.date1904,
         today=ctx.today,
+        region=ctx.region,
     )
     if not isinstance(number, float):
         return VALUE
@@ -637,8 +645,9 @@ def ARRAYTOTEXT(ctx: Context, v: Any, fmt: Any = MISSING) -> str | ErrorValue:
     rows = to_array(v) if isinstance(v, Ref) else v if isinstance(v, tuple) else ((v,),)
     if code == 0:
         parts = [_shown(x, False, ctx) for row in rows for x in row]
-        return _limited(", ".join(cast(list[str], parts)))
-    lines = [",".join(cast(list[str], [_shown(x, True, ctx) for x in row])) for row in rows]
+        return _limited(f"{ctx.region.list_separator} ".join(cast(list[str], parts)))
+    column = ctx.region.column_separator
+    lines = [column.join(cast(list[str], [_shown(x, True, ctx) for x in row])) for row in rows]
     return _limited("{" + ";".join(lines) + "}")
 
 

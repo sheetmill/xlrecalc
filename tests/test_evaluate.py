@@ -214,7 +214,13 @@ def _agrees(name: str, every: int) -> list[str]:
             continue
         text = formula_text(row, k)
         try:
-            f = Formula.parse(text, origin=f"A{k}", legacy=True, platform="mac")
+            f = Formula.parse(
+                text,
+                origin=f"A{k}",
+                legacy=True,
+                platform="mac",
+                regional_settings=engine.regional_settings,
+            )
         except FormulaError as exc:
             differ.append(f"{name} {k} {text}: {exc}")
             continue

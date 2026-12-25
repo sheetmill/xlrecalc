@@ -8986,6 +8986,149 @@ def final_sigma() -> list[Case]:
     ]
 
 
+# Under German regional settings ----------------------------------------------------------------
+
+_SWAPPED = str.maketrans(".,", ",.")
+
+
+def _in_german(cases: list[Case]) -> list[Case]:
+    """The cases as they are, then again with ``.`` and ``,`` exchanged in the texts given."""
+    out = list(cases)
+    for case in cases:
+        given = tuple(x.translate(_SWAPPED) if isinstance(x, str) else x for x in case.inputs)
+        if given != case.inputs:
+            out.append(Case(case.tag, case.formula, given))
+    return out
+
+
+def german_text_number() -> list[Case]:
+    """``text_number`` under German settings, each text also with ``.`` and ``,`` exchanged."""
+    return _in_german(text_number())
+
+
+def german_currency() -> list[Case]:
+    """``currency_text`` under German settings, each text also with ``.`` and ``,`` exchanged."""
+    return _in_german(currency_text())
+
+
+_GERMAN_DATES = (
+    "5.3.2026", "05.03.26", "5.3.", "5.3", "5.13", "13.5", "31.12", "32.1", "1.2.3", "5/3/2026",
+    "5-3-2026",
+    "5/3", "13/2", "2/13", "3/2027", "2026.3.5", "2026-3-5", "2026/3/5", "26.3.5", "5. 3. 2026",
+    "5 .3.2026",
+    "5.März 2026", "5. März 2026", "5 März 2026", "5-März-2026", "5. März", "5 März", "5.März",
+    "5. März 26",
+    "5. Maerz 2026", "5. Mrz 2026", "5. Mär 2026", "5. Mrz. 2026", "5-Mrz-26", "5-Mär-26",
+    "Mrz 2026", "Mär 2026",
+    "März 2026", "März 26", "Mrz-2026", "März 5, 2026", "Mrz 5, 2026", "2026 März 5",
+    "5. MÄRZ 2026", "5. mai 2026",
+    "5. Sep 2026", "5. Sept 2026", "5. Septe 2026", "5. September 2026", "5. Febr 2026",
+    "5. Janu 2026", "5. Ja 2026",
+    "5. Okt 2026", "5. Oct 2026", "5. Oktober 2026", "5. October 2026", "5. Dez 2026",
+    "5. Dec 2026", "5. Jun 2026",
+    "Do, 5. März 2026", "Donnerstag, 5. März 2026", "Donnerstag, 5.3.2026", "5.3.2026 14:30",
+    "14:30 5.3.2026",
+    "5.3.2026 14:30:15,5", "5.3.2026 14:30:15.5", "14:30:15,5", "14:30:15.5", "14:30:15,",
+    "2:30 PM", "2:30 nachm.",
+    "14.30", "14.30 Uhr", "14:30 Uhr", "29.2.1900", "29.2.2024", "29.2.2025", "31.4.2026",
+    "1.1.1900", "31.12.9999",
+    "1.1.29", "1.1.30", "1.1.49", "1.1.50", "1.1.026", "001.1.2026", "+5.3.2026", "-5.3.2026",
+    "(5.3.2026)", "5.3.2026%",
+)  # fmt: skip
+_GERMAN_NUMBERS = (
+    "1,5", "1.5", "1.234", "1.234,5", "1,234.5", "1.234.567", "1.23", "12.345,6", "1.2345",
+    "1234,5", ",5", "5,",
+    ".5", "5.", "-1,5", "1,5-", "- 1,5", "+1,5", "(1,5)", "1,5E3", "1.5E3", "1,5e-3", "12,5%",
+    "12,5 %", "%12,5",
+    "1 1/2", "1.000 1/2", "1,5 1/2", "5 €", "5€", "€5", "€ 5", "-5 €", "€-5", "(5 €)", "5,- €",
+    "1.234,50 €", "$5", "5 $",
+    "EUR 5", "5 EUR", "1 234,5", "1\u00a0234,5", "1'234,5", "0,1", "1.234,", "1..5", "1,,5",
+    "1,5,5", "WAHR", "TRUE",
+)  # fmt: skip
+"""Texts a German reader could take as a date, a time or a number."""
+_GERMAN_CODES = (
+    "TT.MM.JJJJ", "TT.MM.JJ", "T.M.JJ", "TTT, TT. MMMM JJJJ", "TTTT", "MMM", "MMMMM",
+    "JJJJ-MM-TT", "TT/MM/JJJJ",
+    "dd.mm.yyyy", "yyyy-mm-dd", "hh:mm", "hh:mm:ss,0", "hh:mm:ss.0", "[h]:mm", "h:mm AM/PM",
+    "MM", "mm", "Standard",
+    "General", "0", "0,00", "0.00", "#.##0", "#,##0", "#.##0,00", "#,##0.00", "0,0%",
+    "0,00E+00", "#.##0,00 €",
+    "0,0;-0,0;\"null\"", "[>1000]0,0;0", "# ?/?", "@", "\"Tag \"T", "[$-407]TTTT",
+    "[$-409]TTTT", "[$-409]MMMM", "0..", "",
+)  # fmt: skip
+_GERMAN_CRITERIA = (
+    "1,5", "1.5", "=1,5", "=1.5", ">1,5", ">1.5", "<>1,5", "1.234", ">1.233", "1,50", "150%",
+    "1,5 €", "5 €", "€5", "$5",
+    "5.3.2026", "=5.3.2026", ">=5.3.2026", "3/5/2026", "5/3/2026", "5. März 2026", "2026-03-05",
+    "5.3", "14:30", ">14:29",
+)  # fmt: skip
+_GERMAN_TABLE: dict[str, Input] = {
+    **{f"BB{k}": v for k, v in enumerate(
+        (1.5, 15.0, 1.234, 1234.0, 5.0, 46086.0, 0.6041666666666666, "1,5", "1.5", "5.3.2026",
+        "3/5/2026", "5 €", "$5"), 1)},
+    "BC1": FormulaInput("=SUM(1,2.5,-0.25)"),
+    "BC2": FormulaInput("=SUM({1.5,2;3,4})"),
+    "BC3": FormulaInput('=IF(TRUE,"a,b;1.5",1E-3)'),
+    "BC4": FormulaInput("=SUM((BB1,BB2),1.5E+20)"),
+    "BC5": FormulaInput("=BB1*1.5%"),
+    "BC6": FormulaInput("=MATCH(1.5,{1.5,2.5},0)"),
+    "BC7": FormulaInput("=ROUND(.5,0)"),
+    "BC8": FormulaInput("=IF(BB1>1,,2)"),
+}  # fmt: skip
+
+
+def german_text() -> list[Case]:
+    """Text and numbers under German settings: what texts ``VALUE``, arithmetic, ``DATEVALUE`` and
+    ``TIMEVALUE`` read; ``TEXT``'s codes; criteria; ``NUMBERVALUE``'s defaults; the functions that
+    write a number (``&``, ``FIXED``, ``DOLLAR``, ``TEXTJOIN``, ``VALUETOTEXT``, ``ARRAYTOTEXT``,
+    ``COMPLEX``); ``FORMULATEXT``; the parts of a complex number's text; what does not move."""
+    texts = [*_GERMAN_DATES, *_GERMAN_NUMBERS]
+    cases = [Case("value", "VALUE({1})", (t,)) for t in texts]
+    cases += [Case("implicit", "{1}+0", (t,)) for t in texts]
+    cases += [Case("datevalue", "DATEVALUE({1})", (t,)) for t in texts]
+    cases += [Case("timevalue", "TIMEVALUE({1})", (t,)) for t in texts]
+    cases += [Case("numbervalue", "_xlfn.NUMBERVALUE({1})", (t,)) for t in texts]
+    cases += [
+        Case("numbervalue_decimal", '_xlfn.NUMBERVALUE({1},".")', (t,)) for t in _GERMAN_NUMBERS
+    ]
+    cases += [
+        Case("numbervalue_group", '_xlfn.NUMBERVALUE({1},",","\'")', (t,)) for t in _GERMAN_NUMBERS
+    ]
+    for value in (46086.6046, 1234567.891, -0.5, "x", "1.234,5"):
+        cases += [Case("text", "TEXT({1},{2})", (value, c)) for c in _GERMAN_CODES]
+    cases += [Case("countif", "COUNTIF(BB1:BB13,{1})", (c,)) for c in _GERMAN_CRITERIA]
+    cases += [Case("sumif", "SUMIF(BB1:BB13,{1})", (c,)) for c in _GERMAN_CRITERIA]
+    cases += [Case("match", "MATCH({1},BB1:BB13,0)", (c,)) for c in _GERMAN_CRITERIA]
+    for x in (1234567.891, -1234.5, 0.5, -0.004, 0.0, 1e21, 1.5e-10, 1 / 3):
+        cases += [
+            Case("written", f, (x,))
+            for f in (
+                '{1}&""', "FIXED({1})", "FIXED({1},3,TRUE)", "FIXED({1},-2)", "DOLLAR({1})",
+                "DOLLAR({1},0)", "USDOLLAR({1},3)",
+                '_xlfn.TEXTJOIN(",",TRUE,{1},"a")', "_xlfn.CONCAT({1},1.5)",
+                "_xlfn.VALUETOTEXT({1},1)", "LEN({1})", "COMPLEX({1},-1.5)",
+            )
+        ]  # fmt: skip
+    arrays = ("{1.5,2;3,4}", '{1.5,"a,b";TRUE,"x;y"}', "{1.5}", "{1;2.5}")
+    cases += [Case("arraytotext", f"_xlfn.ARRAYTOTEXT({a},{k})") for a in arrays for k in (0, 1)]
+    cases += [Case("formulatext", f"_xlfn.FORMULATEXT(BC{k})") for k in range(1, 9)]
+    parts = (
+        "1,5+2i", "1.5+2i", "1.5+2.5i", "1,5+2,5i", "2,5i", "2.5i", "1.234+2i", "1.234,5+2i",
+        "1.2.2026+2i", "1,5E3+i", "3.5", "3,5", "-1,5-i",
+        "-1.5+2i", "13.5+2i", "5.13+2i",
+    )  # fmt: skip
+    cases += [Case("imsum", 'IMSUM({1},"1")', (p,)) for p in parts]
+    cases += [Case("imaginary", "IMAGINARY({1})", (p,)) for p in parts]
+    cases += [Case("imreal", "IMREAL({1})", (p,)) for p in parts]
+    cases += [Case("fixed", f) for f in (
+        "WEEKDAY(46086)", "WEEKNUM(46027)", "CHAR(128)", 'CODE("€")', '"ä"<"az"', '"ß"="ss"',
+        '"1,5"<"1.4"', 'UPPER("straße")',
+        'ISNUMBER("1,5")', 'SUM("1,5",1)', 'N("1,5")', 'MAX("1,5","2,5")',
+        'TEXT("5.3.2026","TT")', 'YEAR("5.3.2026")', 'MONTH("5.3.2026")',
+    )]  # fmt: skip
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -9077,4 +9220,7 @@ SUITES = {
     "fold_more": Suite(fold_more, fixed=_MORE_TABLE),
     "text_forms": Suite(text_forms, fixed=_FORM_NUMBERS),
     "final_sigma": Suite(final_sigma),
+    "german_text": Suite(german_text, fixed=_GERMAN_TABLE, region="de-DE"),
+    "german_text_number": Suite(german_text_number, region="de-DE"),
+    "german_currency": Suite(german_currency, fixed=_CURRENCY_TABLE, region="de-DE"),
 }

@@ -21,6 +21,7 @@ from pathlib import Path
 
 import pytest
 import xlformat
+from xlformat import RegionalSettings
 
 from tests.capture_report import REPORT
 from tests.captures import Formula, Row, Suite, _expected, load
@@ -676,9 +677,14 @@ _RETURN_IN_A_FILE = (
     "computed here keeps it"
 )
 _LONG_SECONDS = "seconds past 99, which NUMBERVALUE reads once it has dropped the comma"
+_POINTED_SECONDS = (
+    "a fraction of a second after a point where the point is the region's date separator, which "
+    "Excel reads after a date; or seconds past 99, which NUMBERVALUE reads once the point is gone"
+)
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
     ("final_sigma", 95): _RETURN_IN_A_FILE,
     ("text_forms", 205): _LONG_SECONDS,
+    **{("german_text", case): _POINTED_SECONDS for case in (66, 207, 348, 489, 632)},
     **{("collate_texts", case): _UNCOMPOSED_MARKS for case in (1758, 3977, 3978)},
     **{
         ("math_integers", case): _MULTINOMIAL
@@ -1080,6 +1086,9 @@ SUITES = [
     "currency_text",
     "text_forms",
     "final_sigma",
+    "german_text",
+    "german_text_number",
+    "german_currency",
     "case_maps",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
@@ -1185,12 +1194,17 @@ def _input(value: Value) -> Value:
     return value
 
 
+REGIONS = dict.fromkeys(("german_text", "german_text_number", "german_currency"), "de-DE")
+"""The suites captured in an Excel of another region than en-US."""
+
+
 def run(suite: Suite, platform: PlatformName = "mac") -> tuple[Engine, int]:
     engine = Engine(
         Quirks.EXCEL,
         date1904=suite.date1904,
         now=dt.datetime.combine(suite.captured, dt.time(12)),
         platform=platform,
+        regional_settings=RegionalSettings(REGIONS.get(getattr(suite, "name", ""), "en-US")),
     )
     s = engine.add_sheet("cases")
     sheets = {"": s}

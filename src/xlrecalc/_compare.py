@@ -39,6 +39,7 @@ from xlrecalc import _casemaps, _letters
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import DEFAULT_PLATFORM
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import EN_US, Region
 from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, Value
 
 __all__ = [
@@ -406,6 +407,7 @@ def criterion(
     *,
     date1904: bool = False,
     today: dt.date | None = None,
+    region: Region = EN_US,
 ) -> Callable[[Value], bool]:
     """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order.
 
@@ -424,7 +426,7 @@ def criterion(
     if not isinstance(value, str):
         test = _equal_to(value, quirks, platform)
         if isinstance(value, float) and not isinstance(value, bool):
-            return _or_text_number(test, value, quirks, date1904, today)
+            return _or_text_number(test, value, quirks, date1904, today, region)
         return test
     m = _CRITERION.fullmatch(value)
     assert m is not None
@@ -435,7 +437,7 @@ def criterion(
         return lambda cell: cell is BLANK
     if op == "<>" and operand == "":
         return lambda cell: cell is not BLANK
-    target = criterion_value(operand, quirks, date1904, today)
+    target = criterion_value(operand, quirks, date1904, today, region)
     if target is NOTHING:
         if op in (None, "="):
             return lambda cell: False
@@ -446,7 +448,7 @@ def criterion(
     test = _equal_to(target, quirks, platform)
     number_test = test
     if isinstance(target, float):
-        test = _or_text_number(number_test, target, quirks, date1904, today)
+        test = _or_text_number(number_test, target, quirks, date1904, today, region)
 
     if op in (None, "="):
         return test
@@ -461,6 +463,7 @@ def _or_text_number(
     quirks: Quirks,
     date1904: bool,
     today: dt.date | None,
+    region: Region,
 ) -> Callable[[Value], bool]:
     """``number_test``, or a text cell whose ``VALUE`` equals ``target`` (capture ``criteria``)."""
     seen: dict[str, bool] = {}
@@ -470,7 +473,7 @@ def _or_text_number(
             return number_test(cell)
         found = seen.get(cell)
         if found is None:
-            number = text_to_number(cell, quirks, date1904=date1904, today=today)
+            number = text_to_number(cell, quirks, date1904=date1904, today=today, region=region)
             found = number is not None and numbers_equal(number, target, quirks)
             if len(seen) < 4096:
                 seen[cell] = found
@@ -480,7 +483,11 @@ def _or_text_number(
 
 
 def criterion_value(
-    operand: str, quirks: Quirks, date1904: bool = False, today: dt.date | None = None
+    operand: str,
+    quirks: Quirks,
+    date1904: bool = False,
+    today: dt.date | None = None,
+    region: Region = EN_US,
 ) -> Any:
     """The value a criterion's operand stands for; ``NOTHING`` for a newer error's text."""
     upper = operand.upper()
@@ -490,7 +497,9 @@ def criterion_value(
         return NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
-    number = text_to_number(operand, quirks, date1904=date1904, today=today, euro=False)
+    number = text_to_number(
+        operand, quirks, date1904=date1904, today=today, euro=False, region=region
+    )
     return operand if number is None else number
 
 

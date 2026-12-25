@@ -7,7 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `regional_settings=` honors every field of `xlformat.RegionalSettings`, and a region:
+  `RegionalSettings("de-DE")` computes a workbook as Excel does for a viewer in Germany. `VALUE`,
+  `DATEVALUE`, `TIMEVALUE`, `NUMBERVALUE`'s defaults, arithmetic on text and criteria read the region's
+  separators, order of dates, month names and currency; `&`, `FIXED`, `DOLLAR`, `TEXTJOIN`,
+  `VALUETOTEXT`, `ARRAYTOTEXT`, `FORMULATEXT` and `COMPLEX` write them; `TEXT` reads its codes in the
+  region's letters (`TT.MM.JJJJ`); a pivot table's date groups are labelled in the region's names, and
+  a sorted field orders the region's names of months and days, and the English ones, by the calendar,
+  the week from the region's first day (captures `german_text`, `german_text_number`,
+  `german_currency`, `german_cells`, `german_pivot`, both platforms).
+
+### Changed
+- **Requires the `xlformat` that gives `RegionalSettings` a region.**
+
 ### Fixed
+- `RegionalSettings()` and any settings that state only some fields take the rest from the call's
+  platform. Grouped dates raised on them, and a workbook made without settings took the Mac's.
 - `GETPIVOTDATA` reads an item or a data field given as a cell (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`),
   which gave `#REF!`. An item is found on Windows by its capitals as `UPPER` gives them, on the Mac
   character for character as `MATCH` does, not by `=`: `"ss"` does not find `"ß"`; a field's name is found as `=` has it (capture `pivot_same_items`, both platforms).

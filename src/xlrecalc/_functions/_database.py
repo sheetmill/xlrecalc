@@ -60,10 +60,20 @@ def _condition(value: Any, ctx: Context) -> Callable[[Any], bool]:
         isinstance(value, str)
         and value
         and value[0] not in "<>="
-        and text_to_number(value, ctx.quirks, date1904=ctx.date1904, today=ctx.today) is None
+        and text_to_number(
+            value, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region
+        )
+        is None
     ):
         value += "*"
-    return criterion(value, ctx.quirks, ctx.platform, date1904=ctx.date1904, today=ctx.today)
+    return criterion(
+        value,
+        ctx.quirks,
+        ctx.platform,
+        date1904=ctx.date1904,
+        today=ctx.today,
+        region=ctx.region,
+    )
 
 
 def _by_row(ref: Ref) -> dict[int, dict[int, Any]]:

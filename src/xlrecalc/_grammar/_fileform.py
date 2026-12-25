@@ -90,19 +90,24 @@ def _primary(tokens: list[Token]) -> bool:
     return False
 
 
-def shown_form(text: str, number: Callable[[str], str]) -> str:
-    """``display_form`` with each number written as ``number`` gives it.
+def regional_form(text: str, number: Callable[[str], str], listed: str, column: str) -> str:
+    """A formula in the formula bar's form with a region's separators.
 
-    The formula bar shows ``1E-3`` as ``0.001`` (capture ``text_forms``).
+    ``number`` writes a number, ``listed`` stands between arguments and ``column`` between an array
+    constant's columns (captures ``text_forms``, ``german_text``).
     """
-    shown = display_form(text)
     try:
-        tokens = tokenize(shown)
+        tokens = tokenize(text)
     except ValueError:
-        return shown
+        return text
+    in_array = False
     for tok in tokens:
         if tok.kind is Kind.NUMBER:
             tok.text = number(tok.text)
+        elif tok.kind is Kind.COMMA:
+            tok.text = column if in_array else listed
+        elif tok.kind in (Kind.ARRAY_OPEN, Kind.ARRAY_CLOSE):
+            in_array = tok.kind is Kind.ARRAY_OPEN
     return _text(tokens)
 
 

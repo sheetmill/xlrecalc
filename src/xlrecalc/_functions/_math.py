@@ -202,7 +202,14 @@ def PI(ctx: Context) -> float:
 
 def _criterion(value: Any, ctx: Context) -> Callable[[Any], bool]:
     """The ``*IF`` and ``*IFS`` functions' test of a criterion, dates read as the workbook's."""
-    return criterion(value, ctx.quirks, ctx.platform, date1904=ctx.date1904, today=ctx.today)
+    return criterion(
+        value,
+        ctx.quirks,
+        ctx.platform,
+        date1904=ctx.date1904,
+        today=ctx.today,
+        region=ctx.region,
+    )
 
 
 def _numeric(v: Any) -> bool:

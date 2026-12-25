@@ -921,6 +921,20 @@ def _upper(c: str) -> str:
     return u if len(u) == 1 else c  # simple case mapping only: ß stays ß, ﬁ stays ﬁ
 
 
+Lists = tuple[tuple[str, ...], ...]
+_LISTS = tuple(
+    tuple(names.split())
+    for names in (
+        "sun mon tue wed thu fri sat",
+        "sunday monday tuesday wednesday thursday friday saturday",
+        "jan feb mar apr may jun jul aug sep oct nov dec",
+        "january february march april may june july august september october november december",
+    )
+)
+"""Excel's own custom lists, in English."""
+_DAYS_OF_WEEK = ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
+
+
 def compute(
     source: Mapping[str, Sequence[Value]],
     *,
@@ -1055,7 +1069,7 @@ def compute(
 
     platform_name, regional = resolve(platform, regional_settings)
     quirks = Quirks.EXCEL if quirks is None else quirks
-    by_lists = sort_using_custom_lists
+    by_lists = _lists(regional) if sort_using_custom_lists else ()
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
@@ -1154,7 +1168,7 @@ def compute(
         elif field.grouping is not None:
             grouped = _grouping.groups(
                 field.grouping, source[field.grouping.base], date1904, regional,
-                in_place=field.grouping.base == name,
+                in_place=field.grouping.base == name, platform=platform_name,
             )  # fmt: skip
             groups[name] = grouped.result
             keys_of = grouped.column
@@ -2016,7 +2030,7 @@ def _with_calculated(
     placed: list[tuple[int, Item]],
     sort: str | None,
     platform: Any,
-    by_lists: bool,
+    by_lists: Lists,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's items with its calculated items in their places (capture ``pivot_citem``).
 
@@ -2034,7 +2048,7 @@ def _with_calculated(
         )  # fmt: skip
         out.insert(min(k, len(out)), made_item)
     if sort is not None:
-        names = _calendar(out) if by_lists else None
+        names = _calendar(out, by_lists) if by_lists else None
         out.sort(key=lambda item: _sort_key(item, platform, names))
         if sort == "descending":
             out.reverse()
@@ -2488,7 +2502,7 @@ def _field(
     grouped: Any = None,
     base: bool = False,
     by: str | None = None,
-    by_lists: bool = True,
+    by_lists: Lists = _LISTS,
     include_new: bool = False,
     sliced: bool = False,
     still: bool = False,
@@ -2529,7 +2543,7 @@ def _field(
         ]
         made = _refiltered(made, old, sliced, still)
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
-            if by_lists and _calendar(made) is not None:
+            if by_lists and _calendar(made, by_lists) is not None:
                 from xlrecalc._evaluate import UnsupportedError
 
                 raise UnsupportedError("a sorted field grouped by hand, a month's or day's name")
@@ -2537,7 +2551,7 @@ def _field(
             if sort == "descending":
                 made.reverse()
         elif sort is not None:  # periods and ranges: as texts (capture pivot_rest)
-            names = _calendar(made) if by_lists else None
+            names = _calendar(made, by_lists) if by_lists else None
             made.sort(key=lambda item: _sort_key(item, platform, names))
             if sort == "descending":
                 made.reverse()
@@ -2584,7 +2598,7 @@ def _field(
             out.append(Item(v, False, index[key], filtered))
     out = _refiltered(out, old, sliced, still)
     if sort is not None:
-        names = _calendar(out) if by_lists else None
+        names = _calendar(out, by_lists) if by_lists else None
         ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
         if sort == "descending":
             ranked.reverse()
@@ -2823,19 +2837,23 @@ def _dates_alone(column: Sequence[Value]) -> bool:
     return bool(present) and all(isinstance(v, dt.datetime) for v in present)
 
 
-_LISTS = tuple(
-    tuple(names.split())
-    for names in (
-        "sun mon tue wed thu fri sat",
-        "sunday monday tuesday wednesday thursday friday saturday",
-        "jan feb mar apr may jun jul aug sep oct nov dec",
-        "january february march april may june july august september october november december",
-    )
-)
-"""Excel's own custom lists."""
+def _lists(regional: xlformat.RegionalSettings) -> Lists:
+    """Excel's own custom lists under the settings.
+
+    The region's names of days and months and the English ones, each week from the region's first
+    day (capture ``german_pivot``).
+    """
+    start = _DAYS_OF_WEEK.index(str(regional.first_day_of_week))
+    own = (
+        regional.short_day_names, regional.day_names,
+        regional.short_month_names, regional.month_names,
+    )  # fmt: skip
+    lists = [*_LISTS, *(tuple(n.lower() for n in names or ()) for names in own)]
+    turned = [names[start:] + names[:start] if len(names) == 7 else names for names in lists]
+    return tuple(dict.fromkeys(turned))
 
 
-def _calendar(items: Sequence[Item]) -> tuple[str, ...] | None:
+def _calendar(items: Sequence[Item], lists: Lists) -> tuple[str, ...] | None:
     """The custom list the items' texts are on, or ``None`` (capture ``pivot_keys``).
 
     Raises:
@@ -2845,10 +2863,10 @@ def _calendar(items: Sequence[Item]) -> tuple[str, ...] | None:
 
     shown = [i.value if i.caption is None else i.caption for i in items]
     texts = {v.lower() for v in shown if isinstance(v, str)}
-    listed = {t for t in texts if any(t in names for names in _LISTS)}
+    listed = {t for t in texts if any(t in names for names in lists)}
     if not listed:
         return None
-    for names in _LISTS:
+    for names in lists:
         if listed <= set(names):
             return names
     raise UnsupportedError("sorted items naming months or days of two custom lists")

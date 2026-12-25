@@ -13,10 +13,11 @@ from xlrecalc._compare import compare, lookup_equal, wildcard
 from xlrecalc._formula import MISSING
 from xlrecalc._functions._lookup import HLOOKUP, LOOKUP, MATCH, VLOOKUP, XLOOKUP, XMATCH, _x_compare
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import EN_US
 from xlrecalc._store import MAX_ROW
 from xlrecalc._values import BLANK, ErrorValue, Ref
 
-CTX = SimpleNamespace(quirks=Quirks.EXCEL, platform="mac")
+CTX = SimpleNamespace(quirks=Quirks.EXCEL, platform="mac", region=EN_US)
 NA = ErrorValue.NA
 VALUES = [0.0, 1.0, 2.0, 2.5, 3.0, 7.0, "", "a", "ab", "B", "*", True, False, NA, ErrorValue.DIV0]
 KEYS = [0.0, 1.0, 2.0, 2.2, 9.0, -1.0, "", "a", "b", "a*", "?b", "~*", True, False]

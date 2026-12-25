@@ -2,9 +2,10 @@
 
 The platform is ``"mac"`` (Excel for Mac) or ``"windows"`` (Excel for Windows), given by name or
 as an ``xlformat.Platform``, whose name is what counts here. The regional settings are
-``xlformat``'s (``xlformat.RegionalSettings``, en-US only); by default the platform's en-US
-preset. What depends on them (the code page of ``CHAR`` and ``CODE``, the order of text, the
-names Excel knows, ``TEXT``'s output) is decided from the two together, inside the package.
+``xlformat``'s (``xlformat.RegionalSettings``); by default the platform's en-US preset. They are
+filled in for the platform here, before anything reads, compares or keeps by them. What depends on
+the two (the code page of ``CHAR`` and ``CODE``, the order of text, the names Excel knows,
+``TEXT``'s output) is decided from them together, inside the package.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ DEFAULT_PLATFORM: PlatformName = "windows"
 def resolve(
     platform: object, regional_settings: object
 ) -> tuple[PlatformName, xlformat.RegionalSettings]:
-    """The platform's name and the regional settings a call means.
+    """The platform's name and the regional settings a call means, every field filled in.
 
     Takes what the caller gave: ``str | xlformat.Platform | None`` and
     ``xlformat.RegionalSettings | None``.
@@ -52,4 +53,4 @@ def resolve(
     elif not isinstance(regional_settings, xlformat.RegionalSettings):
         msg = f"regional_settings must be an xlformat.RegionalSettings, not {regional_settings!r}"
         raise TypeError(msg)
-    return name, regional_settings  # type: ignore[return-value]  # checked above
+    return name, regional_settings.resolve(name)  # type: ignore[return-value]

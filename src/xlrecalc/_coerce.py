@@ -18,6 +18,7 @@ from xlrecalc._formula import MISSING
 from xlrecalc._numtext import number_to_text, text_to_number
 from xlrecalc._platform import PlatformName
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import Region
 from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref, Value
 
 __all__ = [
@@ -47,6 +48,7 @@ class Context(Protocol):
 
     platform: PlatformName
     regional_settings: xlformat.RegionalSettings
+    region: Region
     sheet: int
     row: int
     col: int
@@ -90,7 +92,7 @@ def to_number(v: Raw, ctx: Context) -> float | ErrorValue:
     if type(v) is Lambda:  # type: ignore[comparison-overlap]  # a function value (lambda_calls)
         return VALUE  # type: ignore[unreachable]
     assert isinstance(v, str)
-    n = text_to_number(v, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
+    n = text_to_number(v, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region)
     return VALUE if n is None else n
 
 
@@ -102,7 +104,7 @@ def to_text(v: Raw, ctx: Context) -> str | ErrorValue:
     if isinstance(v, bool):
         return "TRUE" if v else "FALSE"
     if isinstance(v, float):
-        return number_to_text(v, ctx.quirks)
+        return ctx.region.written(number_to_text(v, ctx.quirks))
     if isinstance(v, ErrorValue):
         return v
     return VALUE if type(v) is Lambda else ""  # type: ignore[comparison-overlap]
@@ -152,7 +154,9 @@ def numbers(
         elif arg is BLANK:
             yield 0.0
         elif isinstance(arg, str):
-            n = text_to_number(arg, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
+            n = text_to_number(
+                arg, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region
+            )
             if n is not None:
                 yield n
             elif direct_text == "convert":

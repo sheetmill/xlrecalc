@@ -9,6 +9,8 @@ Text to number is what ``VALUE`` and implicit conversion accept (en-US): numbers
 commas, a ``$`` before or a ``€`` before or after (capture ``currency_text``), a percent sign,
 parentheses for negatives and mixed fractions; dates and times in the forms captured in
 ``tests/captures/text_number.tsv``. The result is ``None`` where Excel gives ``#VALUE!``.
+The separators, the order of a date, the months' names and the currency are the region's
+(``Region``), en-US by default.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from typing import NamedTuple
 
 from xlrecalc._dates import date_serial
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import EN_US, Region
 
 __all__ = ["DBL_MIN", "Parsed", "number_to_text", "text_to_number", "text_to_parts", "wide_text"]
 
@@ -112,9 +115,6 @@ def _significant(value: Decimal, digits: int, rounding: str) -> Decimal:
 # Arabic-Indic digits are accepted (captured); other non-ASCII digits, fullwidth ones included,
 # are not, so every pattern below matches ASCII digits only.
 _ARABIC_INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-_NUMBER = re.compile(
-    r"(?P<int>[1-9]\d*(?:,\d{3,})+|\d+)?(?:\.(?P<frac>\d*))?(?:[eE](?P<exp>[+-]?\d+))?", re.ASCII
-)
 _MIXED = re.compile(r"(?P<whole>\S+) (?P<num>\d+)/(?P<den>\d+)", re.ASCII)
 
 
@@ -125,6 +125,7 @@ def text_to_number(
     date1904: bool = False,
     today: dt.date | None = None,
     euro: bool = True,
+    region: Region = EN_US,
 ) -> float | None:
     """``VALUE(text)``: the number, or ``None`` for ``#VALUE!``.
 
@@ -135,8 +136,9 @@ def text_to_number(
         today: The date that fills in a missing year (``"3/4"``); by default today.
         euro: Whether a ``€`` may stand before or after the number, as ``VALUE`` and arithmetic
             take it; a criterion's number takes only ``$`` (capture ``currency_text``).
+        region: The viewer's settings: separators, the order of dates, names, the currency.
     """
-    parsed = text_to_parts(text, quirks, date1904=date1904, today=today, euro=euro)
+    parsed = text_to_parts(text, quirks, date1904=date1904, today=today, euro=euro, region=region)
     return None if parsed is None else parsed.value
 
 
@@ -173,6 +175,7 @@ def text_to_parts(
     date1904: bool = False,
     today: dt.date | None = None,
     euro: bool = True,
+    region: Region = EN_US,
     dates_only: bool = False,
 ) -> Parsed | None:
     """What a text holds, or ``None`` when it is not a number, date or time.
@@ -182,13 +185,14 @@ def text_to_parts(
     s = text.translate(_ARABIC_INDIC).strip(" ")
     if not s:
         return None
-    number = None if dates_only else _number(s, quirks, euro)
+    number = None if dates_only else _number(s, quirks, euro, region)
     if number is not None:
         return Parsed(number=number)
-    return _date_time(s, quirks, date1904, today or dt.date.today())
+    return _date_time(s, quirks, date1904, today or dt.date.today(), region)
 
 
-def _number(s: str, quirks: Quirks, euro: bool = True) -> float | None:
+def _number(s: str, quirks: Quirks, euro: bool = True, region: Region = EN_US) -> float | None:
+    symbol = region.currency
     negative = parenthesized = False
     if s.startswith("(") and s.endswith(")"):
         s = s[1:-1].strip(" ")
@@ -204,34 +208,37 @@ def _number(s: str, quirks: Quirks, euro: bool = True) -> float | None:
             return None  # "(-5)"
         negative ^= s[0] == "-"
         s, sign_seen = s[1:].lstrip(" "), True
-    if s[:1] == "$" or (euro and s[:1] == "€"):
+    own = region.currency_first and symbol and s.startswith(symbol)
+    if own or (euro and s[:1] == "€"):
         if percent:
             return None
-        s = s[1:].lstrip(" ")
+        s = s[len(symbol) if own else 1 :].lstrip(" ")
         if s[:1] in ("+", "-") and not sign_seen:
             if parenthesized:
                 return None
             negative ^= s[0] == "-"
             s = s[1:]
-    elif euro and s.endswith("€"):  # "5 €", "-5€", "(5 €)": the euro after (capture currency_text)
+    elif (euro and s.endswith("€")) or (
+        not region.currency_first and symbol and s.endswith(symbol)
+    ):  # "5 €", "-5€", "(5 €)": the euro after (capture currency_text)
         if percent:
             return None
-        s = s[:-1].rstrip(" ")
+        s = s[: -1 if s.endswith("€") else -len(symbol)].rstrip(" ")
     if negative and s.startswith(("-", "+")):
         return None
     if m := _MIXED.fullmatch(s):
         den = int(m["den"])
         if den == 0:
             return None
-        whole = _NUMBER.fullmatch(m["whole"])  # "1,000 1/2"
+        whole = region.number.fullmatch(m["whole"])  # "1,000 1/2"
         if whole is None or whole["int"] is None or whole[0] != whole["int"]:
             return None
-        value = int(whole["int"].replace(",", "")) + int(m["num"]) / den
+        value = int(whole["int"].replace(region.thousands, "")) + int(m["num"]) / den
         return _finish(-value if negative else value, percent)
-    m = _NUMBER.fullmatch(s)
+    m = region.number.fullmatch(s)
     if m is None or (m["int"] is None and not m["frac"]):
         return None
-    digits = (m["int"] or "0").replace(",", "") + "." + (m["frac"] or "")
+    digits = (m["int"] or "0").replace(region.thousands, "") + "." + (m["frac"] or "")
     if m["exp"]:
         digits += "e" + m["exp"]
     amount = Decimal(digits.rstrip(".") if digits.endswith(".") else digits)
@@ -253,59 +260,39 @@ def _finish(value: float, percent: bool) -> float:
 
 # Dates and times ---------------------------------------------------------------------------
 
-_MONTHS = (
-    "january", "february", "march", "april", "may", "june", "july", "august", "september",
-    "october", "november", "december",
-)  # fmt: skip
-_TIME = re.compile(
-    r"(?P<h>\d{1,4}):(?P<m>\d{1,4})(?::(?P<s>\d{1,4}(?:\.\d*)?))?(?: (?P<ampm>[AaPp][Mm]))?",
-    re.ASCII,
-)
-# The parts of a date, with spaces around the marks or, beside a month's name, no mark at all
-# (capture text_forms).
-_MDY = re.compile(r"(?P<a>\d\d?) *[/-] *(?P<b>\d{1,4})(?: *[/-] *(?P<c>\d{1,4}))?", re.ASCII)
-_YMD = re.compile(r"(?P<y>\d{4}) *[/-] *(?P<m>\d\d?) *[/-] *(?P<d>\d\d?)", re.ASCII)
-_D_MON_Y = re.compile(r"(?P<d>\d\d?) *-? *(?P<mon>[A-Za-z]+)(?: *-? *(?P<y>\d{1,4}))?", re.ASCII)
-_MON_D_Y = re.compile(r"(?P<mon>[A-Za-z]+) *(?P<d>\d\d?), *(?P<y>\d{1,4})", re.ASCII)
-_MON_Y = re.compile(r"(?P<mon>[A-Za-z]+) *-? *(?P<y>\d{1,4})", re.ASCII)
+_MON_D_Y = re.compile(r"(?P<mon>[^\W\d_]+) *(?P<d>[0-9]{1,2}), *(?P<y>[0-9]{1,4})")
 
 
-def _month(name: str) -> int:
-    """The month a name or its first letters, three at least, stand for; 0 for none."""
-    low = name.lower()
-    if len(low) < 3:
-        return 0
-    return next((k for k, month in enumerate(_MONTHS, 1) if month.startswith(low)), 0)
-
-
-def _date_time(s: str, quirks: Quirks, date1904: bool, today: dt.date) -> Parsed | None:
+def _date_time(
+    s: str, quirks: Quirks, date1904: bool, today: dt.date, region: Region
+) -> Parsed | None:
     time: float | None = None
     date_text = s
-    for m in _TIME.finditer(s):
+    for m in region.time.finditer(s):
         if m.start() == 0 or s[m.start() - 1] == " ":
             end = m.end()
             if end != len(s) and s[end] != " ":
                 continue
-            time = _time(m)
+            time = _time(m, region)
             if time is None:
                 return None
             date_text = (s[: m.start()] + s[end:]).strip(" ")
             break
     if not date_text:
         return Parsed(time=time) if time is not None else None
-    serial = _date(date_text, quirks, date1904, today)
+    serial = _date(date_text, quirks, date1904, today, region)
     if serial is None:
         return None
     return Parsed(date=serial, time=time)
 
 
-def _time(m: re.Match[str]) -> float | None:
+def _time(m: re.Match[str], region: Region) -> float | None:
     h, minutes = int(m["h"]), int(m["m"])
-    seconds = float(m["s"]) if m["s"] else 0.0
+    seconds = float(m["s"].replace(region.decimal, ".")) if m["s"] else 0.0
     if m["ampm"]:
         if not 1 <= h <= 12:
             return None
-        h = h % 12 + (12 if m["ampm"].lower() == "pm" else 0)
+        h = h % 12 + region.meridiems[m["ampm"].lower()]
     if seconds >= 60:
         return None
     return (h * 3600 + minutes * 60 + seconds) / 86400
@@ -318,29 +305,37 @@ def _year(text: str) -> int:
     return y
 
 
-def _date(s: str, quirks: Quirks, date1904: bool, today: dt.date) -> int | None:
+def _date(s: str, quirks: Quirks, date1904: bool, today: dt.date, region: Region) -> int | None:
     y: int | None
-    if m := _YMD.fullmatch(s):
+    if m := region.iso.fullmatch(s):
         y, mo, d = int(m["y"]), int(m["m"]), int(m["d"])
-    elif m := _MDY.fullmatch(s):
+    elif m := region.parts.fullmatch(s):
         a, b = int(m["a"]), int(m["b"])
         if m["c"] is not None:
             if len(m["b"]) > 2:
                 return None
-            mo, d, y = a, b, _year(m["c"])
-        elif _valid(today.year, a, b):
-            mo, d, y = a, b, today.year
+            if region.order == "ymd":
+                y, mo, d = _year(m["a"]), b, int(m["c"])
+            else:
+                mo, d = (b, a) if region.order == "dmy" else (a, b)
+                y = _year(m["c"])
         else:
-            mo, d, y = a, 1, _year(m["b"])  # "1/0": January 2000
-    elif m := _MON_D_Y.fullmatch(s):
-        mo, d, y = _month(m["mon"]), int(m["d"]), _year(m["y"])
-    elif m := _D_MON_Y.fullmatch(s):
-        mo, d = _month(m["mon"]), int(m["d"])
+            mo, d, y = (b, a, today.year) if region.order == "dmy" else (a, b, today.year)
+            if region.order == "ymd" and not _valid(y, mo, d) and _valid(y, b, a):
+                mo, d = b, a
+            if not _valid(y, mo, d):
+                if region.order == "dmy" and len(m["b"]) < 2:
+                    return None  # "1/0", January 2000 where the month comes first
+                mo, d, y = a, 1, _year(m["b"])  # "2/30": February 1930
+    elif region.month_first and (m := _MON_D_Y.fullmatch(s)):
+        mo, d, y = region.month(m["mon"]), int(m["d"]), _year(m["y"])
+    elif m := region.day_month.fullmatch(s):
+        mo, d = region.month(m["mon"]), int(m["d"])
         y = _year(m["y"]) if m["y"] else today.year
-    elif m := _MON_Y.fullmatch(s):
-        mo, d, y = _month(m["mon"]), 1, _year(m["y"])
-        if len(m["y"]) <= 2 and _valid(today.year, mo, int(m["y"])):
-            d, y = int(m["y"]), today.year  # "Mar 26": March 26 of this year
+    elif m := region.month_year.fullmatch(s):
+        mo, d, y = region.month(m["mon"]), 1, _year(m["y"])
+        if region.month_first and len(m["y"]) <= 2 and _valid(today.year, mo, int(m["y"])):
+            d, y = int(m["y"]), today.year  # "Mar 26": March 26 where the month comes first
     else:
         return None
     if not (1 <= mo <= 12 and 1900 <= y <= 9999):

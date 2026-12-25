@@ -1,0 +1,590 @@
+# suite: german_cells
+# generator: capture/german_probe.py
+# method: the job beside this file (german_cells.job.json) opens the workbook and saves a
+#   copy; every formula's value read from the copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ",",
+#       "list": ";"
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ",",
+#      "list": ";",
+#      "long_date": "dddd, d. MMMM yyyy",
+#      "name": "de-DE",
+#      "oem_code_page": 437,
+#      "short_date": "dd.MM.yyyy",
+#      "sort_locale": "de-DE",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "HH:mm:ss",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "german_cells.xlsx": {
+#      "bytes": 6368,
+#      "sha256": "24c6049963bb3532d91d9f824459060dad2334ea3b8c516846d0569e9f2e9e70"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261224-210446-german-cells",
+#    "manifest_sha256": "a7a3d71d073a7ac6441a07523e30448ac53462f02b1739de6e0946c23383d39b",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "name": "de-DE",
+#     "regional_settings": {},
+#     "values": {
+#      "Locale": "00000407",
+#      "LocaleName": "de-DE",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "49",
+#      "iCurrDigits": "2",
+#      "iCurrency": "3",
+#      "iDate": "1",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "0",
+#      "iFirstWeekOfYear": "2",
+#      "iLZero": "1",
+#      "iMeasure": "0",
+#      "iNegCurr": "8",
+#      "iNegNumber": "1",
+#      "iPaperSize": "9",
+#      "iTLZero": "1",
+#      "iTime": "1",
+#      "iTimePrefix": "0",
+#      "s1159": "",
+#      "s2359": "",
+#      "sCurrency": "€",
+#      "sDate": ".",
+#      "sDecimal": ",",
+#      "sGrouping": "3;0",
+#      "sLanguage": "DEU",
+#      "sList": ";",
+#      "sLongDate": "dddd, d. MMMM yyyy",
+#      "sMonDecimalSep": ",",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ".",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "dd.MM.yyyy",
+#      "sShortTime": "HH:mm",
+#      "sThousand": ".",
+#      "sTime": ":",
+#      "sTimeFormat": "HH:mm:ss",
+#      "sYearMonth": "MMMM yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.133"
+#   }
+# columns: sheet, cell, formula, type, value (Python repr)
+c	B1	CELL("format",A1)	str	'D1'
+c	C1	CELL("color",A1)	n	0.0
+c	D1	CELL("parentheses",A1)	n	0.0
+c	E1	CELL("prefix",A1)	str	''
+c	F1	CELL("protect",A1)	n	1.0
+c	B2	CELL("format",A2)	str	'D1'
+c	C2	CELL("color",A2)	n	0.0
+c	D2	CELL("parentheses",A2)	n	0.0
+c	E2	CELL("prefix",A2)	str	''
+c	F2	CELL("protect",A2)	n	1.0
+c	B3	CELL("format",A3)	str	'D1'
+c	C3	CELL("color",A3)	n	0.0
+c	D3	CELL("parentheses",A3)	n	0.0
+c	E3	CELL("prefix",A3)	str	''
+c	F3	CELL("protect",A3)	n	1.0
+c	B4	CELL("format",A4)	str	'D2'
+c	C4	CELL("color",A4)	n	0.0
+c	D4	CELL("parentheses",A4)	n	0.0
+c	E4	CELL("prefix",A4)	str	''
+c	F4	CELL("protect",A4)	n	1.0
+c	B5	CELL("format",A5)	str	'D3'
+c	C5	CELL("color",A5)	n	0.0
+c	D5	CELL("parentheses",A5)	n	0.0
+c	E5	CELL("prefix",A5)	str	''
+c	F5	CELL("protect",A5)	n	1.0
+c	B6	CELL("format",A6)	str	'D9'
+c	C6	CELL("color",A6)	n	0.0
+c	D6	CELL("parentheses",A6)	n	0.0
+c	E6	CELL("prefix",A6)	str	''
+c	F6	CELL("protect",A6)	n	1.0
+c	B7	CELL("format",A7)	str	'D8'
+c	C7	CELL("color",A7)	n	0.0
+c	D7	CELL("parentheses",A7)	n	0.0
+c	E7	CELL("prefix",A7)	str	''
+c	F7	CELL("protect",A7)	n	1.0
+c	B8	CELL("format",A8)	str	'D7'
+c	C8	CELL("color",A8)	n	0.0
+c	D8	CELL("parentheses",A8)	n	0.0
+c	E8	CELL("prefix",A8)	str	''
+c	F8	CELL("protect",A8)	n	1.0
+c	B9	CELL("format",A9)	str	'D1'
+c	C9	CELL("color",A9)	n	0.0
+c	D9	CELL("parentheses",A9)	n	0.0
+c	E9	CELL("prefix",A9)	str	''
+c	F9	CELL("protect",A9)	n	1.0
+c	B10	CELL("format",A10)	str	'D4'
+c	C10	CELL("color",A10)	n	0.0
+c	D10	CELL("parentheses",A10)	n	0.0
+c	E10	CELL("prefix",A10)	str	''
+c	F10	CELL("protect",A10)	n	1.0
+c	B11	CELL("format",A11)	str	'G'
+c	C11	CELL("color",A11)	n	0.0
+c	D11	CELL("parentheses",A11)	n	0.0
+c	E11	CELL("prefix",A11)	str	''
+c	F11	CELL("protect",A11)	n	1.0
+c	B12	CELL("format",A12)	str	'G'
+c	C12	CELL("color",A12)	n	0.0
+c	D12	CELL("parentheses",A12)	n	0.0
+c	E12	CELL("prefix",A12)	str	''
+c	F12	CELL("protect",A12)	n	1.0
+c	B13	CELL("format",A13)	str	',0'
+c	C13	CELL("color",A13)	n	0.0
+c	D13	CELL("parentheses",A13)	n	0.0
+c	E13	CELL("prefix",A13)	str	''
+c	F13	CELL("protect",A13)	n	1.0
+c	B14	CELL("format",A14)	str	',2'
+c	C14	CELL("color",A14)	n	0.0
+c	D14	CELL("parentheses",A14)	n	0.0
+c	E14	CELL("prefix",A14)	str	''
+c	F14	CELL("protect",A14)	n	1.0
+c	B15	CELL("format",A15)	str	'F2'
+c	C15	CELL("color",A15)	n	0.0
+c	D15	CELL("parentheses",A15)	n	0.0
+c	E15	CELL("prefix",A15)	str	''
+c	F15	CELL("protect",A15)	n	1.0
+c	B16	CELL("format",A16)	str	'P0'
+c	C16	CELL("color",A16)	n	0.0
+c	D16	CELL("parentheses",A16)	n	0.0
+c	E16	CELL("prefix",A16)	str	''
+c	F16	CELL("protect",A16)	n	1.0
+c	B17	CELL("format",A17)	str	'S2'
+c	C17	CELL("color",A17)	n	0.0
+c	D17	CELL("parentheses",A17)	n	0.0
+c	E17	CELL("prefix",A17)	str	''
+c	F17	CELL("protect",A17)	n	1.0
+c	B18	CELL("format",A18)	str	'G'
+c	C18	CELL("color",A18)	n	0.0
+c	D18	CELL("parentheses",A18)	n	0.0
+c	E18	CELL("prefix",A18)	str	''
+c	F18	CELL("protect",A18)	n	1.0
+c	B19	CELL("format",A19)	str	',0'
+c	C19	CELL("color",A19)	n	0.0
+c	D19	CELL("parentheses",A19)	n	0.0
+c	E19	CELL("prefix",A19)	str	''
+c	F19	CELL("protect",A19)	n	1.0
+c	B20	CELL("format",A20)	str	',0'
+c	C20	CELL("color",A20)	n	0.0
+c	D20	CELL("parentheses",A20)	n	0.0
+c	E20	CELL("prefix",A20)	str	''
+c	F20	CELL("protect",A20)	n	1.0
+c	B21	CELL("format",A21)	str	',2'
+c	C21	CELL("color",A21)	n	0.0
+c	D21	CELL("parentheses",A21)	n	0.0
+c	E21	CELL("prefix",A21)	str	''
+c	F21	CELL("protect",A21)	n	1.0
+c	B22	CELL("format",A22)	str	'C2'
+c	C22	CELL("color",A22)	n	0.0
+c	D22	CELL("parentheses",A22)	n	0.0
+c	E22	CELL("prefix",A22)	str	''
+c	F22	CELL("protect",A22)	n	1.0
+c	B23	CELL("format",A23)	str	',2'
+c	C23	CELL("color",A23)	n	0.0
+c	D23	CELL("parentheses",A23)	n	0.0
+c	E23	CELL("prefix",A23)	str	''
+c	F23	CELL("protect",A23)	n	1.0
+c	B24	CELL("format",A24)	str	'C2'
+c	C24	CELL("color",A24)	n	0.0
+c	D24	CELL("parentheses",A24)	n	0.0
+c	E24	CELL("prefix",A24)	str	''
+c	F24	CELL("protect",A24)	n	1.0

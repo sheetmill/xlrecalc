@@ -71,7 +71,9 @@ def recalculate(
         platform: Which Excel computes the workbook: ``"windows"`` (the default) or ``"mac"``, or
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
-            (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+            (``RegionalSettings("de-DE")``): what text reads as a number or a date, how numbers
+            become text, ``TEXT``'s codes. A field it does not state is its region's for the
+            platform; by default the platform's en-US preset.
         functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
             it is taken; none by default. A formula calling an overridden function is evaluated on
             load, since its cached value came from Excel's own function, except with

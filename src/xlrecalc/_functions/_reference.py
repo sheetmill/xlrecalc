@@ -23,7 +23,7 @@ from xlrecalc._formula._codegen import CELL_FORMATTING, sheet_text
 from xlrecalc._formula._tables import display as table_display
 from xlrecalc._formula._template import cell_axes, line_axes
 from xlrecalc._functions._registry import function
-from xlrecalc._grammar._fileform import shown_form
+from xlrecalc._grammar._fileform import display_form, regional_form
 from xlrecalc._grammar._sheets import sheet_prefix
 from xlrecalc._numtext import literal_number, wide_text
 from xlrecalc._report import column_letters
@@ -324,7 +324,9 @@ def _formatting(ctx: Any, kind: str, ref: Ref) -> Any:
     if style is None or styles is None:
         return ctx.unsupported(label)
     if kind in ("format", "color", "parentheses"):
-        info = format_info(styles.number_format(style), styles.builtin_currency(style))
+        info = format_info(
+            styles.number_format(style), styles.builtin_currency(style), ctx.region.currency
+        )
         if info is None:
             return ctx.unsupported(label)
         code, color, parenthesis = info
@@ -416,9 +418,7 @@ def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
         return ErrorValue.NA
     template = ctx.templates[ctx.sheets[sheet].templates.at(row, col)]
     if template.array_mode or "_XLFN.SINGLE" in template.calls:  # its own marks, if any
-        return "=" + shown_form(
-            _tables_shown(ctx, text, sheet, row, col), lambda n: wide_text(literal_number(n))
-        )
+        return _in_region(ctx, display_form(_tables_shown(ctx, text, sheet, row, col)))
 
     def names(name: str) -> Any:
         definition = ctx._name_text(name, sheet)
@@ -435,8 +435,17 @@ def _formula_shown(ctx: Any, sheet: int, row: int, col: int) -> Any:
         return ctx.unsupported("FORMULATEXT of a legacy formula Excel may show with @")
     for start, end, new in reversed(edits):
         text = text[:start] + new + text[end:]
-    return "=" + shown_form(
-        _tables_shown(ctx, text, sheet, row, col), lambda n: wide_text(literal_number(n))
+    return _in_region(ctx, display_form(_tables_shown(ctx, text, sheet, row, col)))
+
+
+def _in_region(ctx: Any, shown: str) -> str:
+    """The formula bar's text, with its ``=`` and the region's separators."""
+    r = ctx.region
+    return "=" + regional_form(
+        shown,
+        lambda n: r.written(wide_text(literal_number(n))),
+        r.list_separator,
+        r.column_separator,
     )
 
 

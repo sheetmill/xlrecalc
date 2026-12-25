@@ -36,11 +36,11 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+import xlformat
+
 from xlrecalc._values import ErrorValue
 
 if TYPE_CHECKING:
-    import xlformat
-
     from xlrecalc.pivot import Grouping, GroupResult
 
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -71,6 +71,7 @@ def groups(
     date1904: bool,
     regional: xlformat.RegionalSettings,
     in_place: bool = False,
+    platform: Any = None,
 ) -> Grouped:
     """The groups of ``column``'s values (module docstring).
 
@@ -117,7 +118,7 @@ def groups(
         end_d = _max_date(values) if grouping.end is None else grouping.end
         if not isinstance(start_d, dt.datetime) or not isinstance(end_d, dt.datetime):
             raise UnsupportedError("a pivot's date group given a bound that is not a date")
-        periods = _Periods(start_d, end_d, by, int(interval), regional.short_date)
+        periods = _Periods(start_d, end_d, by, int(interval), regional, platform)
         texts, place = periods.items(), periods.index
         start, end = start_d, end_d  # type: ignore[assignment]
     if blanks and (by == "range" or in_place):  # named in the first group (pivot_group_kinds)
@@ -238,9 +239,17 @@ class _Ranges:
 
 class _Periods:
     def __init__(
-        self, start: dt.datetime, end: dt.datetime, by: str, interval: int, short: str
+        self,
+        start: dt.datetime,
+        end: dt.datetime,
+        by: str,
+        interval: int,
+        regional: xlformat.RegionalSettings,
+        platform: Any,
     ) -> None:
-        self.start, self.end, self.by, self.interval, self.short = start, end, by, interval, short
+        self.start, self.end, self.by, self.interval = start, end, by, interval
+        self.regional, self.platform = regional, platform
+        self.months = regional.short_month_names or MONTHS
         self.steps: list[dt.datetime] = []
         if by == "days" and interval > 1:
             first = dt.datetime(start.year, start.month, start.day)
@@ -251,12 +260,12 @@ class _Periods:
         self.middle = self._middle()
 
     def _date(self, d: dt.datetime) -> str:
-        return _short_date(d, self.short)
+        return _short_date(d, str(self.regional.short_date))
 
     def _middle(self) -> list[str]:
         by = self.by
         if by == "months":
-            return list(MONTHS)
+            return list(self.months)
         if by == "quarters":
             return [f"Qtr{i}" for i in range(1, 5)]
         if by == "years":
@@ -268,7 +277,17 @@ class _Periods:
         if self.interval == 1:
             d0 = dt.date(2000, 1, 1)
             days = [d0 + dt.timedelta(days=i) for i in range(366)]
-            return [f"{d.day}-{MONTHS[d.month - 1]}" for d in days]
+            code = xlformat.builtin_format(
+                16, platform=self.platform, regional_settings=self.regional
+            )
+            if code == "d-mmm":
+                return [f"{d.day}-{self.months[d.month - 1]}" for d in days]
+            return [
+                xlformat.format_value(
+                    d, code, platform=self.platform, regional_settings=self.regional
+                )
+                for d in days
+            ]
         last = dt.datetime(self.end.year, self.end.month, self.end.day)
         return [
             f"{self._date(a)} - {self._date(min(a + (self.interval - 1) * _DAY, last))}"

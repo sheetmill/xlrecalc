@@ -62,7 +62,9 @@ def _same_item(item: Any, wanted: Any, ctx: Context) -> bool:
         return item is wanted
     if isinstance(item, float):
         if isinstance(wanted, str):
-            n = text_to_number(wanted, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
+            n = text_to_number(
+                wanted, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region
+            )
             return n is not None and n == item
         return isinstance(wanted, float) and wanted == item
     return False

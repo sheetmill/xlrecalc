@@ -56,7 +56,9 @@ from xlrecalc._limits import StepLimitError
 from xlrecalc._opening import VOLATILE_FUNCTIONS, Volatility
 from xlrecalc._ops import Ops
 from xlrecalc._platform import DEFAULT_PLATFORM, PlatformName
+from xlrecalc._platform import resolve as settle
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import region
 from xlrecalc._report import CellRef, CellStatus, Report
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW, Sheet
 from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref, Value
@@ -381,8 +383,10 @@ class Engine:
         self.registry = BookCalls(
             self.registry, self.functions.custom_names if self.functions else frozenset()
         )
-        self.regional_settings = regional_settings or xlformat.RegionalSettings.EN_US_MAC
-        """The viewer's regional settings (``regional_settings=``), which ``TEXT`` follows."""
+        self.regional_settings = settle(platform, regional_settings)[1]
+        """The viewer's regional settings (``regional_settings=``), every field filled in."""
+        self.region = region(self.regional_settings)
+        """What the conversions between text and numbers read of them."""
         self.iterate = iterate
         """The workbook has iterative calculation on (``<calcPr iterate>``): §7.2."""
         self.iterate_count = max(1, iterate_count)
