@@ -1,6 +1,6 @@
-"""CELL's formatting kinds (capture ``cell_format``).
+"""CELL's formatting kinds (captures ``cell_format`` and ``cell_currency``).
 
-Excel for Mac and Excel for Windows give the same values. The probe's workbook is recalculated by
+Excel for Mac and Excel for Windows give the same values. Each probe's workbook is recalculated by
 the engine and every formula's value compared with the capture's.
 """
 
@@ -23,24 +23,37 @@ def _values(path: Path) -> dict[tuple[str, str], object]:
     return {(r[0], r[1]): ast.literal_eval(r[4]) for r in rows}
 
 
-def test_the_platforms_agree() -> None:
-    mac = _values(CAPTURES / "cell_format.tsv")
-    assert mac == _values(CAPTURES / "windows" / "cell_format.tsv")
+NAMES = ("cell_format", "cell_currency")
 
 
+def _probe(name: str) -> tuple[tuple, tuple]:  # type: ignore[type-arg]
+    """A probe's rows and widths."""
+    from importlib import import_module
+
+    probe = import_module(f"capture.{name}_probe")
+    return probe.ROWS, probe.WIDTHS
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_platforms_agree(name: str) -> None:
+    mac = _values(CAPTURES / f"{name}.tsv")
+    assert mac == _values(CAPTURES / "windows" / f"{name}.tsv")
+
+
+@pytest.mark.parametrize("name", NAMES)
 @pytest.mark.parametrize("platform", ["mac", "windows"])
-def test_the_engine_gives_what_excel_gives(tmp_path: Path, platform: str) -> None:
+def test_the_engine_gives_what_excel_gives(tmp_path: Path, platform: str, name: str) -> None:
     pytest.importorskip("openpyxl")  # the probe builds its workbook with openpyxl
     from capture.cell_format_probe import build, formulas
 
-    path = CAPTURES / ("cell_format.tsv" if platform == "mac" else "windows/cell_format.tsv")
-    want = _values(path)
-    src = tmp_path / "cell_format.xlsx"
-    build(src)
+    table, widths = _probe(name)
+    want = _values(CAPTURES / (f"{name}.tsv" if platform == "mac" else f"windows/{name}.tsv"))
+    src = tmp_path / f"{name}.xlsx"
+    build(src, table, widths)
     wb = xlrecalc.load(src, platform=platform)
     wb.recalculate()
-    assert [(s, c) for s, c, _ in formulas()] == list(want)
-    got = {(s, c): wb.value(f"{s}!{c}") for s, c, _ in formulas()}
+    assert [(s, c) for s, c, _ in formulas(table, widths)] == list(want)
+    got = {(s, c): wb.value(f"{s}!{c}") for s, c, _ in formulas(table, widths)}
     differ = sorted(k for k in want if got[k] != want[k])
     assert not differ, [(k, got[k], want[k]) for k in differ[:10]]
     assert not wb.report.unsupported

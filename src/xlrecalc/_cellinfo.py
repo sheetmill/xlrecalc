@@ -1,15 +1,17 @@
-"""What ``CELL`` reads of a cell's formatting (captures ``cell_format`` and ``cell_width``).
+"""What ``CELL`` reads of a cell's formatting (captures ``cell_format``, ``cell_currency``, others).
 
 Excel for Mac and Excel for Windows give the same values but for widths. ``CELL("format")``
-classifies the number format's first section: ``G`` for General, a fraction, text or a date or
-time it does not name; ``F`` and the decimals, ``,`` and the decimals where digits are grouped
-(a currency symbol changes nothing: ``$#,##0`` is ``,0``), ``P`` for a percent, ``S`` for
-scientific notation; ``D1`` to ``D9`` for dates and times by the order of their parts; ``H`` for
-``;;;``. A color in the negative section appends ``-`` (and ``CELL("color")`` is 1), a
-parenthesis in the first section ``()`` (and ``CELL("parentheses")`` is 1). ``CELL("prefix")``
-is a text's alignment mark, ``CELL("protect")`` whether the cell is locked, ``CELL("width")``
-the column's width in whole characters of the workbook's Normal font, and whether the column has
-no width of its own.
+classifies the number format's first section: ``G`` for General, a fraction, text or a date or time
+it does not name; ``F`` and the decimals, ``,`` and the decimals where digits are grouped (a
+currency symbol as itself changes nothing: ``$#,##0`` is ``,0``), ``C`` and the decimals where the
+first section holds the quoted text ``"$"`` or the format is a built-in currency (ids 5 to 8)
+(``"$"#,##0.00`` is ``C2``; a quoted ``€``, ``£`` or ``¥``, a ``$`` after a backslash, ``[$$-409]``
+or ``"$x"`` is not), ``P`` for a percent, ``S`` for scientific notation; ``D1`` to ``D9`` for dates
+and times by the order of their parts; ``H`` for ``;;;``. A color in the negative section appends
+``-`` (and ``CELL("color")`` is 1), a parenthesis in the first section ``()`` (and
+``CELL("parentheses")`` is 1). ``CELL("prefix")`` is a text's alignment mark, ``CELL("protect")``
+whether the cell is locked, ``CELL("width")`` the column's width in whole characters of the
+workbook's Normal font, and whether the column has no width of its own.
 
 The width is the Column Width dialog's, as xlformat's column model gives it for the Normal font on
 the platform (``xlformat.file_column_metrics``: the file's width snapped to whole pixels on
@@ -46,18 +48,20 @@ class _Section:
     plain: str  # the section without quoted text, escapes, padding, fills and brackets
     brackets: tuple[str, ...]  # the bracketed parts' contents: colors, conditions, locales
     parenthesis: bool  # a parenthesis shown as written: plain or escaped, not quoted or padding
+    dollar: bool = False  # a quoted "$": the one text that makes a currency (capture cell_currency)
 
 
 def _sections(fmt: str) -> list[_Section]:
     out: list[_Section] = []
     plain: list[str] = []
     brackets: list[str] = []
-    parenthesis = False
+    parenthesis = dollar = False
     i, n = 0, len(fmt)
     while i < n:
         ch = fmt[i]
         if ch == '"':
             end = fmt.find('"', i + 1)
+            dollar |= fmt[i + 1 : end] == "$"
             i = n if end < 0 else end + 1
             continue
         if ch == "\\":
@@ -74,19 +78,27 @@ def _sections(fmt: str) -> list[_Section]:
             i = end + 1
             continue
         if ch == ";":
-            out.append(_Section("".join(plain), tuple(brackets), parenthesis))
-            plain, brackets, parenthesis = [], [], False
+            out.append(_Section("".join(plain), tuple(brackets), parenthesis, dollar))
+            plain, brackets, parenthesis, dollar = [], [], False, False
             i += 1
             continue
         parenthesis |= ch in "()"
         plain.append(ch)
         i += 1
-    out.append(_Section("".join(plain), tuple(brackets), parenthesis))
+    out.append(_Section("".join(plain), tuple(brackets), parenthesis, dollar))
     return out
 
 
-def format_info(fmt: str) -> tuple[str, bool, bool] | None:
+_CURRENCY_IDS = frozenset(range(5, 9))
+"""The built-in currency formats, ``$#,##0_);($#,##0)`` to ``$#,##0.00_);[Red]($#,##0.00)`` in
+en-US: ``C`` as a quoted ``"$"`` is, where the same text written as a custom format is not
+(capture ``cell_currency``, which openpyxl writes with these ids)."""
+
+
+def format_info(fmt: str, builtin_currency: bool = False) -> tuple[str, bool, bool] | None:
     """``CELL("format")``'s code for a number format, its color and parentheses flags.
+
+    ``builtin_currency``: the format is one of the built-in ids 5 to 8, a currency (``C``).
 
     ``None`` where the capture does not decide: a date format with a locale tag other than the
     captured ones, a first section empty among others, a color and a parenthesis together.
@@ -104,6 +116,8 @@ def format_info(fmt: str) -> tuple[str, bool, bool] | None:
     code = _code(fmt, first)
     if code is None:
         return None
+    if builtin_currency and code[0] in ",F":
+        code = "C" + code[1:]
     return code + ("-" if color else "") + ("()" if parenthesis else ""), color, parenthesis
 
 
@@ -132,6 +146,8 @@ def _code(fmt: str, first: _Section) -> str | None:
         return f"S{places}"
     if "%" in text:
         return f"P{places}"
+    if first.dollar:
+        return f"C{places}"
     whole = mantissa.partition(".")[0]
     grouped = re.search(r"[0#?],+[0#?]", whole) is not None
     return f"{',' if grouped else 'F'}{places}"
@@ -179,7 +195,7 @@ def prefix(horizontal: str | None) -> str:
 class CellStyles:
     """A workbook's cell formats as ``CELL`` reads them, by style index."""
 
-    __slots__ = ("_formats", "_horizontal", "_locked", "normal_font", "platform")
+    __slots__ = ("_currency", "_formats", "_horizontal", "_locked", "normal_font", "platform")
 
     def __init__(
         self,
@@ -188,7 +204,9 @@ class CellStyles:
         locked: list[bool],
         normal_font: xlformat.Font | None,
         platform: PlatformName,
+        currency: frozenset[int] = frozenset(),
     ) -> None:
+        self._currency = currency
         self._formats = formats
         self._horizontal = horizontal
         self._locked = locked
@@ -206,9 +224,12 @@ class CellStyles:
         formats: list[str] = []
         horizontal: list[str | None] = []
         locked: list[bool] = []
-        for xf in book.styles.cell_formats:
+        currency: set[int] = set()
+        for k, xf in enumerate(book.styles.cell_formats):
             text = xf.number_format
             if text is None:
+                if xf.number_format_id in _CURRENCY_IDS:
+                    currency.add(k)
                 try:
                     text = xlformat.builtin_format(
                         xf.number_format_id, platform=platform, regional_settings=regional_settings
@@ -225,10 +246,14 @@ class CellStyles:
             if font is not None and font.name is not None and font.size is not None
             else None
         )
-        return cls(formats, horizontal, locked, normal_font, platform)
+        return cls(formats, horizontal, locked, normal_font, platform, frozenset(currency))
 
     def number_format(self, style: int) -> str:
         return self._formats[style] if 0 <= style < len(self._formats) else "General"
+
+    def builtin_currency(self, style: int) -> bool:
+        """Whether the style's number format is one of the built-in currency formats, 5 to 8."""
+        return style in self._currency
 
     def horizontal(self, style: int) -> str | None:
         return self._horizontal[style] if 0 <= style < len(self._horizontal) else None

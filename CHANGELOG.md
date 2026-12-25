@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `CELL("format")` of a format whose first section holds the quoted text `"$"`
+  (`"$"#,##0.00_);("$"#,##0.00)`), or of the built-in currency formats 5 to 8, is `C` and the
+  decimals (`C2`), as Excel gives it, where it was `,2` or `F2`; a `$` written as itself, a quoted
+  `€`, `£` or `¥`, a `$` after a backslash or `[$$-409]` stays `,` or `F` (capture `cell_currency`,
+  both platforms).
+
 ## [0.20.0] - 2026-12-22
 
 ### Changed

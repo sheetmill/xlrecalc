@@ -323,7 +323,7 @@ def _formatting(ctx: Any, kind: str, ref: Ref) -> Any:
     if style is None or styles is None:
         return ctx.unsupported(label)
     if kind in ("format", "color", "parentheses"):
-        info = format_info(styles.number_format(style))
+        info = format_info(styles.number_format(style), styles.builtin_currency(style))
         if info is None:
             return ctx.unsupported(label)
         code, color, parenthesis = info

@@ -1294,8 +1294,9 @@ Behavior that is not the obvious reading, each from its capture:
   `CELL`; a sheet read later gets them when first needed, while the file is open (`_cellinfo`).
   `format` classifies the number format's first section: `G` for General, a fraction, text, `@`,
   or a date or time it does not name; `F` and the decimals, `,` and the decimals where digits
-  are grouped (a currency symbol changes nothing: `$#,##0` is `,0`), `P` for a percent, `S` for
-  scientific notation; dates `D1` (day, month, year), `D2` (day, month), `D3` (month, year),
+  are grouped (a currency symbol as itself changes nothing: `$#,##0` is `,0`), `C` and the
+  decimals where the first section holds the quoted text `"$"` or the format is a built-in
+  currency, ids 5 to 8 (capture `cell_currency`), `P` for a percent, `S` for scientific notation; dates `D1` (day, month, year), `D2` (day, month), `D3` (month, year),
   `D4` (month, day, year), `D5` (month, day), times `D6` to `D9` (`h:mm:ss AM/PM`, `h:mm AM/PM`,
   `h:mm:ss`, `h:mm`), by the order of the parts from the first, a weekday counting as a day
   (`dddd, mmmm d, yyyy` is `D2`), elapsed time `G`; `H` for `;;;`. A color in the negative

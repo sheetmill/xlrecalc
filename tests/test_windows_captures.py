@@ -43,6 +43,7 @@ def test_there_is_a_windows_capture() -> None:
         "bonds.tsv",
         "bonds_more.tsv",
         "cancellation.tsv",
+        "cell_currency.tsv",
         "cell_format.tsv",
         "cell_width.tsv",
         "cf_cfvo.tsv",
@@ -247,6 +248,8 @@ TWO_PHASE = {
     "from files openpyxl builds with the time of building; the rows are checked against the "
     "probe's files",
     "cell_format": "its job is written by capture/cell_format_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked against the probe's formulas",
+    "cell_currency": "its job is written by capture/cell_currency_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's formulas",
     "cell_width": "its job is written by capture/cell_width_probe.py's own job(), not by "
     "capture/job.py; the rows are checked against the probe's books and formulas",
@@ -615,6 +618,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert [(r[0], r[1], r[2]) for r in rows] == formulas()
         return
+    if path.stem == "cell_currency":  # a probe's: each formula cell, over its own rows
+        from capture.cell_currency_probe import ROWS, WIDTHS
+        from capture.cell_format_probe import formulas
+
+        assert [(r[0], r[1], r[2]) for r in rows] == formulas(ROWS, WIDTHS)
+        return
     if path.stem == "cell_width":  # a probe's: each book's formula cells
         from capture.cell_width_probe import BOOKS
         from capture.cell_width_probe import formulas as width_formulas
@@ -778,6 +787,7 @@ COMPARED_ELSEWHERE = {
     "structured_refs": "tests/test_structured_refs.py, on both platforms",
     "note_fit": "tests/test_structure_ranges.py (a known deviation), Windows only",
     "cell_format": "tests/test_cell_format.py, on both platforms",
+    "cell_currency": "tests/test_cell_format.py, on both platforms",
     "cf_duplicate_ranges": "tests/test_cf_display.py, on both platforms",
     "cf_duplicates": "tests/test_cf_display.py, on both platforms",
     "cf_rule_types": "tests/test_cf_display.py, on both platforms",
