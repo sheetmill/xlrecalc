@@ -27,6 +27,7 @@ dispatches on the kind first, so the text ``"#N/A"`` and the error ``#N/A`` stay
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import math
 import re
 from collections.abc import Callable, Mapping, Sequence
@@ -223,6 +224,14 @@ def characters(text: str, platform: str) -> str:
     characters as the text has.
     """
     return text.lower() if text.isascii() else text.translate(_CHARACTERS[platform])
+
+
+@functools.lru_cache(maxsize=4096)
+def spellings(character: str, platform: str) -> frozenset[str]:
+    """The characters that ``characters`` gives as this one, which is one it gives."""
+    codes = [code for code, given in _CHARACTERS[platform].items() if given == character]
+    found = {character, character.upper(), *map(chr, codes)}
+    return frozenset(c for c in found if characters(c, platform) == character)
 
 
 def upper(text: str) -> str:

@@ -1130,7 +1130,9 @@ An exact search reads only as far as its match, so it is circular only if it rea
 (capture `index_range`); an approximate one reads the whole line. Where a read cannot stop at a
 cell not evaluated yet (the store read without checks), the exact `MATCH`, `VLOOKUP` and
 `HLOOKUP` compare the cells in one loop over the store, in the order the walk reaches them, and
-find the same first match; elsewhere they walk. `INDEX` reads nothing, so
+find the same first match; elsewhere they walk. The loop folds only a text of the key's length
+whose last character is one `characters` takes as the key's (`spellings`): `characters` gives one
+character for each, so no other text can match. `INDEX` reads nothing, so
 `INDEX(C:C,1):INDEX(C:C,3)` in column C is circular only if the range it makes holds the formula.
 `tests/test_function_sweep.py`, generated from the registry, runs every function over a whole
 sheet of two cells under the memory watchdog, so one that walks a range by position fails there.

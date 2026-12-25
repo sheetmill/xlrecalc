@@ -38,7 +38,7 @@ from xlrecalc._arrays import (
 )
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
-from xlrecalc._compare import characters, compare, lookup_equal
+from xlrecalc._compare import characters, compare, lookup_equal, spellings
 from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
@@ -200,10 +200,11 @@ class _Cells:
         """The first cell of the box, row-major, that ``lookup_equal(lookup, cell)`` matches.
 
         Its (row, col), ``None`` when none does, or ``False`` from a subclass, whose reads
-        check cells as a search reaches them (``walk``), or for a lookup value not a number,
-        a text or a logical. A plain read has no effect, so the cells are compared in one loop
-        over the store, without a call per cell: an exact ``MATCH`` or ``VLOOKUP`` down a long
-        column is otherwise a few calls a cell, and a workbook may make many.
+        check cells as a search reaches them (``walk``), or for a lookup value not a number, a
+        logical or a text of one character or more. A plain read has no effect, so the cells are
+        compared in one loop over the store, without a call per cell: an exact ``MATCH`` or
+        ``VLOOKUP`` down a long column is otherwise a few calls a cell, and a workbook may make
+        many.
         """
         if type(self) is not _Cells:
             return False
@@ -211,7 +212,10 @@ class _Cells:
         if kind is float:
             want = lookup
         elif kind is str:
+            if not lookup:
+                return False
             want = characters(lookup, platform)  # type: ignore[arg-type]
+            size, ends = len(want), spellings(want[-1], platform)
         elif kind is bool:
             want = lookup
         else:
@@ -231,6 +235,10 @@ class _Cells:
             t = type(v)
             if t is kind:
                 if t is str:
+                    # Most cells differ in length or in their last character, which
+                    # ``characters`` takes one by one: told for less than folding them costs.
+                    if len(v) != size or v[-1] not in ends:  # type: ignore[arg-type,index]
+                        continue
                     v = v.lower() if v.isascii() else characters(v, platform)  # type: ignore[union-attr,arg-type]
                 if v == want:
                     return r, c
