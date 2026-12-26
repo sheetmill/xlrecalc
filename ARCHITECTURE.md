@@ -185,8 +185,8 @@ none in Spain. Inside a half of the day such as `p. m.` Excel for Mac takes an o
 a narrow no-break space, Excel for Windows only the one its own has: ordinary in Mexico, U+202F in
 Argentina, U+00A0 in Colombia (captures `mexican_spaces`, `argentine_spaces`, `colombian_spaces`).
 `DATEVALUE` and `VALUE` turn two-digit years at 2029 whatever `two_digit_year_max` says. The order of
-text (but in Spanish, §4.3's order of text), `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
-computes them again.
+text moves in Spanish alone (**Text**, below); `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A
+file's cached texts stay until something computes them again.
 
 **Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516 rows)
 accepts surrounding spaces (not tabs or line breaks); a sign; `$` before the number, `€` before or

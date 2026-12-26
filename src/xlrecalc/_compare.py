@@ -229,7 +229,10 @@ def characters(text: str, platform: str) -> str:
 
 @functools.lru_cache(maxsize=4096)
 def spellings(character: str, platform: str) -> frozenset[str]:
-    """The characters that ``characters`` gives as this one, which is one it gives."""
+    """Every character that ``characters`` turns into ``character``, itself among them.
+
+    ``character`` is a result of ``characters``, not any character.
+    """
     codes = [code for code, given in _CHARACTERS[platform].items() if given == character]
     found = {character, character.upper(), *map(chr, codes)}
     return frozenset(c for c in found if characters(c, platform) == character)
@@ -318,9 +321,10 @@ for _language, (_letter, _base) in _BY_LANGUAGE.items():
 
 
 def text_order(platform: str, region: str | None) -> str:
-    """The name of a region's order of text on a platform, by the region's language.
+    """The order of text for a region on a platform, as a name: ``"windows"``, ``"windows es"``.
 
-    What compares texts takes it where it takes a platform.
+    The region's language decides it; a language with no order of its own here has the platform's
+    name alone. The functions of this module that take a ``platform`` take this name for it.
     """
     language = (region or "").partition("-")[0].lower()
     return f"{platform} {language}" if language in _BY_LANGUAGE else platform

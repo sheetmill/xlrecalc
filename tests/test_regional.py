@@ -163,8 +163,8 @@ def test_names_sort_by_the_region_s_and_the_english_lists(platform: str, tag: st
 def test_getpivotdata_finds_an_item_by_the_region_s_label(platform: str, tag: str) -> None:
     """A value where the field shows an item of that label, ``#REF!`` elsewhere.
 
-    Excel takes a number for a group of dates too (January's 1, the year 2023), which the package
-    does not (QUIRKS.md).
+    A number (January's 1, the year 2023) is no label: it finds its group as
+    ``tests/test_pivot_numbers.py`` has it.
     """
     pytest.importorskip("openpyxl")
     from capture import spanish_probe

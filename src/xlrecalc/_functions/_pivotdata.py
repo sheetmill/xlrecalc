@@ -1,16 +1,18 @@
 """``GETPIVOTDATA``: a value of a pivot table's body, from its definition and its cells.
 
-The pivot table is the one whose range holds the reference's top-left cell; its definition
-(xlio's ``Sheet.pivot_tables``) gives each row and column of its body as a path of items, and the
-value is the cell where the requested row and column meet, as the file holds it. The pivot is
-not computed. A data field is named as the table names it (``"Sum of Amount"``) or by its source
-field (``"Amount"``); fields by their names, case ignored; an item by its value: a text of the
-same capitals, a number equal to the number or a text that reads as it (``"2"`` for 2). A row or
-column field not given takes the total over it. A pair naming no field of the table, an item it
-lacks, or a data field it lacks, is ``#REF!`` (capture ``pivot_read``, xlio's, both platforms).
-What the capture does not decide (a page field showing one item or named in the call, data fields
-down the rows or beside other fields, a source field two data fields summarize, hidden items, a
-field given below one not given, a blank cell) is reported.
+The pivot table is the one whose range holds the reference's top-left cell; its definition (xlio's
+``Sheet.pivot_tables``) gives each row and column of its body as a path of items, and the value is
+the cell where the requested row and column meet, as the file holds it. The pivot is not computed. A
+data field is named as the table names it (``"Sum of Amount"``) or by its source field
+(``"Amount"``); fields by their names, case ignored; an item by its value: a text, on Windows one of
+the same capitals and on the Mac one the same character for character as ``MATCH`` has it (capture
+``pivot_same_items``), a number equal to the number or a text that reads as it (``"2"`` for 2); a
+group of dates by its text or by a number, a month's place in the year for one (capture
+``pivot_numbers``). A row or column field not given takes the total over it. A pair naming no field
+of the table, an item it lacks, or a data field it lacks, is ``#REF!`` (capture ``pivot_read``,
+xlio's, both platforms). What the capture does not decide (a page field showing one item or named in
+the call, data fields down the rows or beside other fields, a source field two data fields
+summarize, hidden items, a field given below one not given, a blank cell) is reported.
 """
 
 from __future__ import annotations
@@ -210,8 +212,8 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
     note="read from the pivot table's cells, not computed; what the capture does not decide (a "
     "page field showing one item or named, data fields down the rows or beside other fields, a "
     "source field two data fields summarize, hidden items, a field given below one not given, a "
-    "blank cell) is reported; evidence: xlio's capture pivot_read, ten calls, and "
-    "pivot_same_items (CAPTURING.md §1)",
+    "blank cell) is reported; a group of dates is found by its text or by a number; evidence: "
+    "xlio's capture pivot_read, ten calls, pivot_same_items and pivot_numbers (CAPTURING.md §1)",
 )
 def GETPIVOTDATA(ctx: Context, data: Any, table: Any, *pairs: Any) -> Any:
     """A value of a pivot table's body, read from its cells."""

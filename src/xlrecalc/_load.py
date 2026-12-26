@@ -1,4 +1,4 @@
-"""Build an engine from an xlsx file read by ``xlio`` (ARCHITECTURE.md §7.4, §9.1, §9.5).
+"""Build an engine from a file ``xlio`` reads, xlsx or binary (ARCHITECTURE.md §7.4, §9.1, §9.5).
 
 Cached values are kept and trusted per §7.4: a formula is stale when the file holds no cached
 value for it, or when Excel recalculates it on opening (``recalc_on_load``, ``_opening.Rule``);
@@ -730,11 +730,11 @@ opens 2^31-1, renumbering it, and refuses 2^32-1, 10^10 and 2^64-1; between, not
 
 
 def refuse_unwritable(book: xlio.Workbook) -> None:
-    """Refuse a workbook of another format than ``.xlsx``'s, where its file is to be written.
+    """Raise unless ``book`` was read from an xlsx file, the one format written here.
 
     Raises:
-        PackageError: ``book`` was read from a binary workbook (``.xlsb``), or from a file of a
-            format this package does not know, which it does not take for either.
+        PackageError: ``book`` was read from a binary workbook (``.xlsb``) or from a file of any
+            other format; the message names the format.
     """
     if book.format == "xlsx":
         return

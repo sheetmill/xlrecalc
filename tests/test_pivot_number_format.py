@@ -25,7 +25,7 @@ FILES = {
 }
 
 
-# refused: xlformat names months in English alone (dde_mai); on the Mac, two symbols' order
+# refused: a format naming months in German (dde_mai); on the Mac, two symbols' order
 MAC_SYMBOLS = {"t_gt_op", "t_gt_paren", "t_lt_paren"}
 
 

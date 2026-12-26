@@ -386,8 +386,9 @@ class Engine:
         self.regional_settings = settle(platform, regional_settings)[1]
         """The viewer's regional settings (``regional_settings=``), every field filled in."""
         self.region = region(self.regional_settings, self.platform)
-        self.text_order = text_order(self.platform, self.regional_settings.region)
         """What the conversions between text and numbers read of them."""
+        self.text_order = text_order(self.platform, self.regional_settings.region)
+        """The order of text on the platform by the region's language (``_compare.text_order``)."""
         self.iterate = iterate
         """The workbook has iterative calculation on (``<calcPr iterate>``): §7.2."""
         self.iterate_count = max(1, iterate_count)

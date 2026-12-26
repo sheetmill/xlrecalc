@@ -7,8 +7,8 @@
 ``REGION`` is ``en-US`` or ``de-DE``. The workbooks are those of ``capture/pivot_groups_probe.py``
 (dates by days, 7 days, months, quarters and years) and four that Excel for Mac saved for xlio's
 capture ``binary_pivots`` (hours, minutes, seconds, and a field of dates not grouped), in
-``tests/captures/pivot_number_templates``. ``build`` writes ``ASKED``'s formulas into ``Data!H``, on
-Windows a person's keys also point at cells of the table (``=``, then the arrows), and Excel
+``tests/captures/pivot_number_templates``. ``_file`` writes ``_asked``'s formulas into ``Data!H``,
+on Windows a person's keys also point at cells of the table (``=``, then the arrows), and Excel
 refreshes the table and saves a copy: the capture has every cell of ``Pivot``, the groups, each
 formula's value and the formulas Excel wrote for the cells pointed at.
 """

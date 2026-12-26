@@ -9,7 +9,7 @@
 ``REGION`` is ``es-ES`` or ``es-MX``. As ``capture/german_probe.py``: the workbooks of
 ``capture/pivot_groups_probe.py`` refreshed in an Excel of the region, and a table for each list of
 ``NAMES``, its field sorted ascending. Each workbook also holds ``GETPIVOTDATA`` formulas beside
-its data (``ASKED``: the grouped or listed field's item by a label, Spanish and English), which
+its data (``_asked``: the grouped or listed field's item by a label, Spanish and English), which
 Excel computes from the refreshed table; the capture's ``get`` rows are their values.
 """
 
