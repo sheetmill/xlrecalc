@@ -229,8 +229,11 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
-  platforms); the short date in ``<``, ``>`` and day steps' texts is the regional settings'. A
-  source column a grouping reads (its base field, or a column grouped by itself) has as shared items
+  platforms). The texts follow the regional settings: the names of the months (``Mär``) and the
+  form of a day in the year (``01. Jan``) are the region's, and the short date in ``<``, ``>`` and
+  day steps' texts is the settings' (captures ``german_pivot``, ``spanish_pivot`` and
+  ``mexican_pivot``, both platforms); quarters and hours stay ``Qtr1`` and ``12 AM``. A source
+  column a grouping reads (its base field, or a column grouped by itself) has as shared items
   the source's values anew, first seen first, as the cache holds them; a base field's own items
   (given in ``items``, or on an axis) keep their places while a record still has them, the others
   dropped, new ones after them (xlio's capture ``pivot_group``).
@@ -270,6 +273,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
   ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
   build too, unless ``sort_using_custom_lists`` is off (capture ``pivot_keys``, both platforms).
+  Under other regional settings the region's names of days and months are such lists beside the
+  English ones, each week from the settings' first day, and the region's language orders the other
+  texts: in Spanish ``ñ`` is a letter between ``n`` and ``o`` (captures ``german_pivot``,
+  ``spanish_pivot`` and ``mexican_pivot``; what differs is in ``QUIRKS.md``).
   Names no one list holds together (``Mon`` beside ``Jan``) Excel leaves in no order of their own:
   ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field grouped by
   hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption, as a text
@@ -1025,9 +1032,13 @@ def compute(
         grand_totals_for_columns: The Grand Total row at the bottom, which totals each column:
             the row lines end with a grand total (Excel's "On for Columns Only", "Show grand
             totals for columns", ``PivotTable.ColumnGrand``; the file's ``rowGrandTotals``).
-        regional_settings: The settings whose short date a date group's text shows (``<``,
-            ``>``, day steps) and in whose form a label filter tests an item's number or date;
-            ``None`` for the platform's en-US preset.
+        regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
+            (``RegionalSettings("de-DE")``). They decide the texts of date groups (the names of
+            months, a day's form, the short date in ``<``, ``>`` and day steps); the names of
+            days and months that sort by the calendar, beside the English ones, and the week's
+            first day among them; by the region's language, the order of the other texts; and the
+            form in which a label filter tests an item's number or date. A field they do not
+            state is its region's for the platform; ``None`` is the platform's en-US preset.
         values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
             ``"columns"`` (``dataOnRows``).
         values_position: Its position among that axis's fields (``dataPosition``); ``None``:

@@ -571,8 +571,8 @@ class Workbook:
         Raises:
             ValueError: No ``path`` for a workbook loaded from a file object, or a workbook read
                 through a :class:`Loader`, which has no file to copy.
-            PackageError: The workbook was loaded from a binary file (``.xlsb``), which is read
-                and not written, under another name or format either. Excel can save it as
+            PackageError: The workbook was loaded from a binary file (``.xlsb``). Such a file is
+                read and not written, whatever the name of ``path``; Excel can save it as
                 ``.xlsx``.
         """
         self._engine.load_all()
@@ -969,8 +969,9 @@ def load(
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (``RegionalSettings("de-DE")``): what text reads as a number or a date, how numbers
-            become text, ``TEXT``'s codes. A field it does not state is its region's for the
-            platform; by default the platform's en-US preset.
+            become text, ``TEXT``'s codes and, by the region's language, the order of text. A field
+            it does not state is its region's for the platform; by default the platform's en-US
+            preset.
         functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
             it is taken; none by default. A formula calling an overridden function is evaluated on
             load, since its cached value came from Excel's own function, except with

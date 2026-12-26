@@ -1,8 +1,8 @@
 """A pivot field's groups: which group a value falls in, the groups' texts and their order.
 
 Excel's grouping by ranges and by periods, the same on Excel for Mac and Excel for Windows but for
-the short date, which follows the regional settings (``xlrecalc.pivot`` module docstring), and
-by hand (``by_hand``; the rules there):
+what follows the regional settings, the names of months, a day's form and the short date
+(``xlrecalc.pivot`` module docstring; en-US's below), and by hand (``by_hand``; the rules there):
 
 - **Bounds.** Given ones are kept. Automatic: the smallest value, with its time; the largest
   number, or for dates the latest of the values with each whole-day date taken as the next

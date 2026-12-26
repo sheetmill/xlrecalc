@@ -134,8 +134,9 @@ def evaluate(
             ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (``RegionalSettings("de-DE")``): what text reads as a number or a date, how numbers
-            become text, ``TEXT``'s codes. A field it does not state is its region's for the
-            platform; by default the platform's en-US preset.
+            become text, ``TEXT``'s codes and, by the region's language, the order of text. A field
+            it does not state is its region's for the platform; by default the platform's en-US
+            preset.
         functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
             it is taken; none by default.
         now: The clock, a ``datetime`` in local time as Excel reads it: ``NOW`` is that moment,
