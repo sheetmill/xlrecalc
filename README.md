@@ -9,8 +9,10 @@ results (the suites of `capture/suites.py`) and error values (captures `error_te
 `error_pairs`) on Excel for Mac 16.115 and on Excel for Windows 16.0.20527 (both Microsoft 365).
 Captures of Excel's behavior (structural edits, structured references, dynamic arrays,
 iteration and more) are listed, with the platforms each covers, in
-[CAPTURING.md](https://github.com/sheetmill/xlrecalc/blob/main/CAPTURING.md). Excel in other
-languages and locales is not yet supported.
+[CAPTURING.md](https://github.com/sheetmill/xlrecalc/blob/main/CAPTURING.md). The viewer's
+regional settings are en-US's by default; `regional_settings=xlformat.RegionalSettings("de-DE")`
+computes as Excel does for a viewer in Germany (captured for Germany, Spain and Mexico). Excel with
+another display language is not supported.
 
 Documentation: <https://xlrecalc.readthedocs.io>.
 

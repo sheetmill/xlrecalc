@@ -134,7 +134,8 @@ def shown_text(
 def foreign_names(code: str) -> bool:
     """Whether a format names its months or days in a language other than English.
 
-    ``xlformat`` writes their names in English whatever the format's locale tag (``[$-407]``).
+    Its locale tag says so (``[$-407]``). A label filter that tests the text such a format shows is
+    refused.
     """
     for tag in _LOCALE.findall(code):
         if not _HEX.fullmatch(tag):

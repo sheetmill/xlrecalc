@@ -1645,7 +1645,7 @@ or a number or a date in the pivot field's own format (`Field.number_format`, th
 reads as one (capture `pivot_number_format`). The shown text, and an item's text read as a number,
 follow the regional settings; the criterion is read as in en-US under any, since a file holds it so
 (capture `german_labels`). The text is made only when a test needs it, which is
-where a format naming months in a language `xlformat` does not write is refused. Label comparisons
+where a format naming months or days in a language other than English is refused. Label comparisons
 use the Windows order of text (`COLLATIONS["windows"]`, which the captured symbol order matches) on
 both platforms, and refuse on the Mac what its own comparison of symbols would decide. Where a
 capture shows Excel's result but not its reason (a percent over a negative total), `compute` refuses
