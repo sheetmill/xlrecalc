@@ -113,6 +113,7 @@ def test_there_is_a_windows_capture() -> None:
         "german_cells.tsv",
         "german_currency.tsv",
         "german_hour_marks.tsv",
+        "german_labels.tsv",
         "german_marks.tsv",
         "german_pivot.tsv",
         "german_pivot_numbers.tsv",
@@ -294,6 +295,8 @@ TWO_PHASE = {
     "checked in tests/test_regional.py",
     "filter_codes": "its job is written by capture/filter_codes_probe.py's own job(), not by "
     "capture/job.py; the rows are checked in tests/test_filter_codes.py",
+    "german_labels": "its job is written by capture/german_labels_probe.py's own job; the rows are "
+    "checked in tests/test_pivot_labels_region.py",
     "german_pivot_numbers": "as pivot_numbers",
     "pivot_numbers": "its job is written by capture/pivot_numbers_probe.py's own job; the rows are "
     "checked in tests/test_pivot_numbers.py",
@@ -693,6 +696,11 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(FIELDS)
         return
+    if path.stem == "german_labels":  # a probe's: its cases, in order
+        from capture.german_labels_probe import WINDOWS
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == WINDOWS.cases
+        return
     if path.stem == "filter_codes":  # a probe's: its criteria, in order
         from capture.filter_codes_probe import CRITERIA
 
@@ -857,6 +865,7 @@ COMPARED_ELSEWHERE = {
     "german_pivot": "tests/test_regional.py, on both platforms",
     "mexican_pivot": "tests/test_regional.py, on both platforms",
     "pivot_numbers": "tests/test_pivot_numbers.py, on both platforms",
+    "german_labels": "tests/test_pivot_labels_region.py, on both platforms",
     "german_pivot_numbers": "tests/test_pivot_numbers.py, against the Mac's",
     "spanish_pivot": "tests/test_regional.py, on both platforms",
     "structure_sort": "tests/test_structure_ranges.py, on both platforms",

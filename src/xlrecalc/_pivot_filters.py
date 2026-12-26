@@ -24,6 +24,7 @@ from xlrecalc._compare import (
 )
 from xlrecalc._numtext import number_to_text, text_to_number
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import Region
 from xlrecalc._values import ErrorValue
 
 LABEL_MATCHES = {
@@ -99,7 +100,7 @@ def shown_text(
     number_format: str | None,
     serial: float | None,
     platform: Any,
-    regional_settings: xlformat.RegionalSettings,
+    region: Region,
     *,
     date1904: bool,
     quirks: Quirks,
@@ -108,23 +109,23 @@ def shown_text(
 
     ``serial`` is a number's value or a date's serial number, ``None`` for any other value, which
     no number format changes. In General a date shows the short date, with its time when it has
-    one, and a number all its 15 digits.
+    one, and a number all its 15 digits, with the region's decimal separator.
     """
     if renamed is not None or serial is None:
         return caption(value, renamed)
     code = number_format or "General"
     if code.casefold() == "general":
         if not isinstance(value, dt.datetime):
-            return number_to_text(serial, quirks)
+            return region.written(number_to_text(serial, quirks))
         timed = value.time() != dt.time()
         code = xlformat.builtin_format(
-            22 if timed else 14, platform=platform, regional_settings=regional_settings
+            22 if timed else 14, platform=platform, regional_settings=region.settings
         )
     return xlformat.format_value(
         serial,
         code,
         platform=platform,
-        regional_settings=regional_settings,
+        regional_settings=region.settings,
         date1904=date1904,
         quirks=quirks.to_xlformat(),
     )
@@ -150,7 +151,8 @@ def operand(value: Any, date1904: bool, today: dt.date, quirks: Quirks) -> Any:
     """What a criterion compares with: a number (a date's serial), a logical, an error or a text.
 
     A text is read as ``COUNTIF`` reads its criterion (``"30%"``, ``"1,000"``, ``"$5"``,
-    ``"1/1/2025"``), but two numbers and a slash, which are a fraction here.
+    ``"1/1/2025"``), but two numbers and a slash, which are a fraction here, and as en-US has it
+    in every region: a file holds ``0.5``, and ``0,5`` is a text (capture ``german_labels``).
     """
     if not isinstance(value, str):
         return float(value) if isinstance(value, int) and not isinstance(value, bool) else value
@@ -170,6 +172,7 @@ def label_keeps(
     date1904: bool,
     today: dt.date,
     quirks: Quirks,
+    region: Region,
     match_shown_text: bool = False,
 ) -> bool:
     """Whether a label filter keeps the item of ``value``, whose text ``shown`` gives.
@@ -189,7 +192,7 @@ def label_keeps(
         if kind == "label_does_not_equal":
             return not equal
         if isinstance(target, float) and isinstance(value, str):  # "7.0" is equal to 7
-            number = text_to_number(value, quirks, date1904=date1904, today=today)
+            number = text_to_number(value, quirks, date1904=date1904, today=today, region=region)
             equal = number is not None and numbers_equal(number, target, quirks)
         return equal
     if kind in LABEL_MATCHES:

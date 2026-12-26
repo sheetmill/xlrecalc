@@ -541,6 +541,11 @@ def case_file(case: str, path: Path) -> None:
     if isinstance(spec, str):
         shutil.copyfile(MADE_DIR / f"{spec.removeprefix('made:')}.xlsx", path)
         return
+    write(spec, path)
+
+
+def write(spec: Spec, path: Path) -> None:
+    """The workbook of one table changed as ``spec`` says."""
     base, formats, renamed, rule = spec
     citem = base == "citem"
     book = _Book(CITEM_TEMPLATES / "d.xlsx" if citem else TEMPLATES / f"{base}.xlsx")

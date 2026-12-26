@@ -107,18 +107,20 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   (``Item.caption``, a text like any other), a number or a date in the pivot field's own format
   (``Field.number_format``; the source cells', the cache field's and the cells' own count for
   nothing), ``TRUE`` or ``FALSE``, an error's text, ``(blank)``. In General a number has its 15
-  digits and a date the regional settings' short date, with its time when it has one; spaces a
-  format adds count, and its section for texts does not apply. The kinds that match take ``*``,
-  ``?`` and ``~`` as ``COUNTIF`` does, without case. The criterion is read as ``COUNTIF`` reads one,
-  whatever the format (the file keeps no type): ``30%``, ``1,000``, ``$5`` and ``1/1/2025`` are
-  numbers, ``TRUE`` a logical, ``#N/A`` an error, but ``1/2`` is a half, not a day. Equals and does
-  not equal compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both
-  keep a half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the
-  number equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list
-  of one text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered kinds
-  compare items of the criterion's type alone, dates as their serials; with a text criterion every
-  item by the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-``
-  count only to break ties). In a between, a text bound after one that is not compares texts alone.
+  digits, with the regional settings' decimal separator, and a date their short date, with its time
+  when it has one; spaces a format adds count, and its section for texts does not apply. The kinds
+  that match take ``*``, ``?`` and ``~`` as ``COUNTIF`` does, without case. The criterion is read as
+  ``COUNTIF`` reads one, whatever the format (the file keeps no type) and as in en-US whatever the
+  regional settings (capture ``german_labels``: ``0.5`` is a half in a German Excel too, and ``0,5``
+  a text, which matches a half shown so): ``30%``, ``1,000``, ``$5`` and ``1/1/2025`` are numbers,
+  ``TRUE`` a logical, ``#N/A`` an error, but ``1/2`` is a half, not a day. Equals and does not equal
+  compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both keep a
+  half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the number
+  equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list of one
+  text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered kinds compare
+  items of the criterion's type alone, dates as their serials; with a text criterion every item by
+  the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-`` count
+  only to break ties). In a between, a text bound after one that is not compares texts alone.
 - **Value and Top 10 filters** (capture ``pivot_filter``, both platforms). A value filter tests each
   item's total for its data field (``data_field``), a calculated field's value or, shown as another,
   the value before it is shown (capture ``pivot_rest``, both platforms): an inner field's inside
@@ -440,6 +442,7 @@ from xlrecalc import _pivot_calc as _calc
 from xlrecalc import _pivot_citems as _citems
 from xlrecalc import _pivot_filters as _flt
 from xlrecalc import _pivot_groups as _grouping
+from xlrecalc import _regional
 from xlrecalc._arith import plain_sum
 from xlrecalc._compare import text_order
 from xlrecalc._ordering import value_key
@@ -619,9 +622,10 @@ class Filter:
 
     Attributes:
         kind: The filter's kind, one of those above (:data:`FilterKind`).
-        value1: The first value it tests against: a text or number for a label kind, a number
-            for a value kind (the count, percent or sum of a Top 10 kind), a date (a
-            ``datetime``, its time counting) for a date kind that takes one.
+        value1: The first value it tests against: a text or number for a label kind (the text as
+            a file holds it, read as in en-US whatever the regional settings), a number for a
+            value kind (the count, percent or sum of a Top 10 kind), a date (a ``datetime``, its
+            time counting) for a date kind that takes one.
         value2: The second, for the between kinds.
         data_field: For a value kind, the data field whose totals it tests: its position in
             ``values`` (as ``Field.sort_by``; the file's ``iMeasureFld``).
@@ -1022,7 +1026,8 @@ def compute(
             the row lines end with a grand total (Excel's "On for Columns Only", "Show grand
             totals for columns", ``PivotTable.ColumnGrand``; the file's ``rowGrandTotals``).
         regional_settings: The settings whose short date a date group's text shows (``<``,
-            ``>``, day steps); ``None`` for the platform's en-US preset.
+            ``>``, day steps) and in whose form a label filter tests an item's number or date;
+            ``None`` for the platform's en-US preset.
         values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
             ``"columns"`` (``dataOnRows``).
         values_position: Its position among that axis's fields (``dataPosition``); ``None``:
@@ -2728,6 +2733,7 @@ def _filtered(
                 if dated and grouping is not None:
                     raise UnsupportedError(f"a {kind} filter on {name!r}, dates grouped by hand")
                 code = spec.number_format or "General"
+                region = _regional.region(regional_settings, platform)
                 foreign = _flt.foreign_names(code)
                 first, second = (
                     _number(v, date1904) if isinstance(v, dt.datetime) else v
@@ -2740,8 +2746,7 @@ def _filtered(
                     if isinstance(value, float | int | dt.datetime) and not isinstance(value, bool):
                         serial = _number(value, date1904)
                     shown = functools.partial(
-                        _flt.shown_text, item.value, item.caption, code, serial, platform,
-                        regional_settings,
+                        _flt.shown_text, item.value, item.caption, code, serial, platform, region,
                         date1904=date1904, quirks=quirks,
                     )  # fmt: skip
                     if foreign and serial is not None and item.caption is None:
@@ -2750,8 +2755,7 @@ def _filtered(
                         _flt.label_keeps(
                             kind, value if serial is None else serial, shown, first, second,
                             text_order(platform, regional_settings.region), UnsupportedError,
-                            date1904, today, quirks,
-                            rule.match_shown_text,
+                            date1904, today, quirks, region, rule.match_shown_text,
                         )
                     )  # fmt: skip
                 own = kept.setdefault(name, [True] * records)

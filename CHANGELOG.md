@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
+- `pivot.compute`: a label filter tests a number in General with the regional settings' decimal separator
+  (`0,5` in a German Excel), and reads an item's text as a number by them; both were as in en-US, so that
+  "contains `,`" kept nothing. The criterion, as a file holds it, stays read as in en-US, which Excel does
+  under any settings (capture `german_labels`, both platforms). A known deviation, as before: on the Mac
+  a comparison with a letter such as `ñ` is refused.
 - `GETPIVOTDATA` takes a number for a group of dates, as in the formulas Excel writes when a cell of a pivot
   table is pointed at: `"Months (Date)",1`, `"Years (Date)",2023`, a day's place in the year, an hour from
   0, a date for groups of several days, `"<"` and `">"` for the groups at the ends; and a date for a

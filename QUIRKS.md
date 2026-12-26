@@ -572,6 +572,9 @@ differ from Excel, or are not captured:
 - In Excel for Windows, a sorted pivot field of German months holding `Mär`, whose own March there is
   `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
   that name sorts with the other texts, after the listed ones.
+- On the Mac, a pivot table's label filter that compares by order (greater than, between) a text with a
+  character beyond ASCII, such as `ñ`, is refused (`UnsupportedError`), as are most pairs of symbols:
+  how Excel for Mac orders them there is not captured.
 - `es-ES` and `es-MX` take the same rules by their fields (captures `spanish_text`, `mexican_text`,
   `spanish_pivot`, `mexican_pivot`), and the order of texts by their language, as `es-AR` does (capture
   `argentine_order`). `NUMBERVALUE` differs in

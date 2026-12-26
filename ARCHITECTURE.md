@@ -1642,7 +1642,9 @@ reads one clock. A label filter tests what the table shows: `shown_text` gives a
 or a number or a date in the pivot field's own format (`Field.number_format`, through
 `xlformat.format_value`; a date in General by the short date), and `operand` reads the criterion as
 `COUNTIF` does (`_compare.criterion_value`), so equals and the ordered kinds compare values where it
-reads as one (capture `pivot_number_format`). The text is made only when a test needs it, which is
+reads as one (capture `pivot_number_format`). The shown text, and an item's text read as a number,
+follow the regional settings; the criterion is read as in en-US under any, since a file holds it so
+(capture `german_labels`). The text is made only when a test needs it, which is
 where a format naming months in a language `xlformat` does not write is refused. Label comparisons
 use the Windows order of text (`COLLATIONS["windows"]`, which the captured symbol order matches) on
 both platforms, and refuse on the Mac what its own comparison of symbols would decide. Where a
