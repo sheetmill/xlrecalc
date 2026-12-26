@@ -495,7 +495,10 @@ difference found there is settled by a capture, and its output stays local.
 A capture can also be made by an Excel capture job, in the format sheetmill describes
 ([docs/capture-jobs.md at 6fd4ff0](https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md), version 1,
 which defines every operation the committed manifests use): a manifest of operations beside the input files, run by a program that drives
-Excel and records the machine. `capture/job.py` writes the job for a suite of `capture/suites.py` (the
+Excel and records the machine. A job run in another region than en-US names it (`region`) or states single settings
+(`regional_settings`), fields the page defines
+[at ca22574](https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md): the jobs of
+the captures `german_*`, `spanish_*`, `mexican_*`, `argentine_*`, `colombian_spaces` and `english_spain_order`. `capture/job.py` writes the job for a suite of `capture/suites.py` (the
 manifest opens the suite's workbook and saves a copy; the workbook is built as the pipeline
 builds it, with fixed zip times and document properties, so that writing it again gives the same
 bytes) and turns the result into the capture: each formula's cached value and type, read from the

@@ -5,6 +5,8 @@
 
 The job format is sheetmill's, version 1:
 https://github.com/sheetmill/sheetmill/blob/6fd4ff02cfcef659d9aad7e5c33f8a6fc57f355a/docs/capture-jobs.md
+and, for a job's ``region`` and ``regional_settings``,
+https://github.com/sheetmill/sheetmill/blob/ca2257405f8ae08b75033d49800a7e548956a1d3/docs/capture-jobs.md
 ``write`` makes the job folder, the manifest (``job.json``: open the suite's workbook, save a copy)
 and the workbook in ``files/``, built as ``capture/pipeline.py`` builds it, with its zip entries'
 times and its document properties fixed, so that writing it again gives the same bytes and the
