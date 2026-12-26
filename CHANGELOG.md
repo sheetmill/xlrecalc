@@ -62,7 +62,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   were `#VALUE!`. The minutes may not be past 59: `2:60 PM` is `#VALUE!`, where it was 3 PM (captures
   `hour_marks`, `german_hour_marks`, both platforms). A known deviation: a date after such a point.
 - `RegionalSettings()` and any settings that state only some fields take the rest from the call's
-  platform. Grouped dates raised on them, and a workbook made without settings took the Mac's.
+  platform. From 0.17.0 to 0.20.0, `pivot.compute` grouped dates by days wrongly under a bare
+  `RegionalSettings()`. With `xlformat` up to 0.18.0 the groups of a table for Excel for Windows had the
+  Mac's short date in their texts (`<1/5/24` for `<1/5/2024`), with no error; with `xlformat` 0.19.0 it
+  raises `TypeError` on both platforms. Neither happens from this version on. Calls without
+  `regional_settings=` were not affected.
 - `GETPIVOTDATA` reads an item or a data field given as a cell
   (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`), which gave `#REF!`. An item is found on Windows by its
   capitals as `UPPER` gives them, on the Mac character for character as `MATCH` does, not by `=`: `"ss"`
