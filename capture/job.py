@@ -100,9 +100,11 @@ def manifest(
     if requires is not None:
         head["requires"] = requires
     region = _region(suite)
-    from capture.suites import BY_SETTINGS
+    from capture.suites import BY_SETTINGS, SUITES, WINDOWS_VALUES
 
-    if region in BY_SETTINGS:
+    if region is not None and SUITES[suite].whole:
+        head["regional_settings"] = WINDOWS_VALUES[region]
+    elif region in BY_SETTINGS:
         head["regional_settings"] = BY_SETTINGS[region][0]
     elif region is not None:
         head["region"] = region

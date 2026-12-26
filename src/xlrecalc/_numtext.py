@@ -291,7 +291,7 @@ def _time(m: re.Match[str], region: Region) -> float | None:
     seconds = float(m["s"].replace(region.decimal, ".")) if m["s"] else 0.0
     half = m["ampm"] or m["half"]
     if half:
-        if not 1 <= h <= 12:
+        if h > 12 or minutes > 59:  # "0 PM" is noon (capture hour_marks)
             return None
         h = h % 12 + region.meridiems[half.lower()]
     if seconds >= 60:

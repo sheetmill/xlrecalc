@@ -689,12 +689,12 @@ _NUMBER_TIME = (
     "a time NUMBERVALUE reads once the spaces are gone, 14:30 and 5/3/2026 run together, or once "
     "the point or comma is, seconds past 99"
 )
-_DOTTED_HALF = (
-    "one letter and a point for the half of the day (2:30 p.), which Excel refuses in Spain and "
-    "takes elsewhere"
+_POINT_THEN_DATE = (
+    "a point after the half of the day and a date after it (2 PM. 3/5/2026), of which Excel makes "
+    "a number of no rule known where the point is the decimal separator"
 )
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
-    **{("spanish_spaces", case): _DOTTED_HALF for case in (4, 34, 64)},
+    **{("hour_marks", 101 * k + case): _POINT_THEN_DATE for k in range(4) for case in (72, 73)},
     **{("long_texts", case): _HALF_CHARACTER for case in (12, 30, 108, 112, 198, 202)},
     ("spanish_text", 584): _NUMBER_TIME,
     ("spanish_text", 597): _NUMBER_TIME,
@@ -1120,6 +1120,10 @@ SUITES = [
     "english_spaces",
     "spanish_spaces",
     "mexican_spaces",
+    "argentine_spaces",
+    "colombian_spaces",
+    "hour_marks",
+    "german_hour_marks",
     "case_maps",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
@@ -1227,21 +1231,33 @@ def _input(value: Value) -> Value:
 
 REGIONS = {
     **dict.fromkeys(("german_text", "german_text_number", "german_currency"), "de-DE"),
-    "german_marks": "de-DE",
+    **dict.fromkeys(("german_marks", "german_hour_marks"), "de-DE"),
     **dict.fromkeys(("spanish_order", "spanish_text", "spanish_spaces"), "es-ES"),
     **dict.fromkeys(("mexican_order", "mexican_text", "mexican_spaces"), "es-MX"),
-    "argentine_order": "es-AR",
+    **dict.fromkeys(("argentine_order", "argentine_spaces"), "es-AR"),
+    "colombian_spaces": "es-CO",
     "english_spain_order": "en-ES",
 }
 """The suites captured in an Excel of another region than en-US."""
 
 
+HALF_DAYS = {
+    ("es-AR", "windows"): ("a.\u202fm.", "p.\u202fm."),
+    ("es-AR", "mac"): ("a.\u202fm.", "p.\u202fm."),
+    ("es-CO", "windows"): ("a.\u00a0m.", "p.\u00a0m."),
+    ("es-CO", "mac"): ("a.m.", "p.m."),
+}
+"""The halves of the day each platform's Excel has in a region without a preset."""
+
+
 def settings_of(tag: str, platform: PlatformName) -> RegionalSettings:
     """The settings of a region; one without a preset has its neighbor's, under its own tag."""
-    near = {"es-AR": "es-MX", "en-ES": "en-US"}.get(tag)
+    near = {"es-AR": "es-ES", "es-CO": "es-ES", "en-ES": "en-US"}.get(tag)
     if near is None:
         return RegionalSettings(tag)
-    return dataclasses.replace(RegionalSettings(near).resolve(platform), region=tag)
+    settings = dataclasses.replace(RegionalSettings(near).resolve(platform), region=tag)
+    half_days = HALF_DAYS.get((tag, platform))
+    return settings if half_days is None else dataclasses.replace(settings, am_pm=half_days)
 
 
 def run(suite: Suite, platform: PlatformName = "mac") -> tuple[Engine, int]:

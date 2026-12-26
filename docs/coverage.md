@@ -118,7 +118,7 @@ Each function's fidelity class:
 | `COUNT` | statistical | implemented | exact | 39 | 39 | 0 |  |  |
 | `COUNTA` | statistical | implemented | exact | 32 | 32 | 0 |  |  |
 | `COUNTBLANK` | statistical | implemented | exact | 11 | 11 | 0 |  |  |
-| `COUNTIF` | math | implemented | exact | 2276 | 2276 | 0 |  |  |
+| `COUNTIF` | math | implemented | exact | 2304 | 2304 | 0 |  |  |
 | `COUNTIFS` | math | implemented | exact | 127 | 126 | 0 |  |  |
 | `COUPDAYBS` | financial | implemented | exact | 96 | 96 | 0 |  |  |
 | `COUPDAYS` | financial | implemented | exact | 110 | 109 | 1 |  |  |
@@ -143,7 +143,7 @@ Each function's fidelity class:
 | `CUMPRINC` | financial | implemented | last bits | 2994 | 2969 | 25 | 8 ulps |  |
 | `DATE` | date and time | implemented | exact | 43 | 43 | 0 |  |  |
 | `DATEDIF` | date and time | implemented | exact | 3653 | 3652 | 1 |  |  |
-| `DATEVALUE` | date and time | implemented | exact | 901 | 900 | 1 |  |  |
+| `DATEVALUE` | date and time | implemented | exact | 1103 | 1100 | 3 |  |  |
 | `DAVERAGE` | database | partial | partial | 160 | 160 | 0 |  | a computed criterion the captures do not decide (calling a defined name, in a criteria range on a sheet other than the database's with a relative reference, testing which error a reference outside the records gives) is reported |
 | `DAY` | date and time | implemented | exact | 38 | 38 | 0 |  |  |
 | `DAYS` | date and time | implemented | exact | 395 | 395 | 0 |  |  |
@@ -500,7 +500,7 @@ Each function's fidelity class:
 | `TEXTJOIN` | text | implemented | exact | 208 | 208 | 0 |  |  |
 | `TEXTSPLIT` | text | implemented | exact | 266 | 266 | 0 |  |  |
 | `TIME` | date and time | implemented | exact | 551 | 551 | 0 |  |  |
-| `TIMEVALUE` | date and time | implemented | exact | 911 | 909 | 2 |  |  |
+| `TIMEVALUE` | date and time | implemented | exact | 1173 | 1170 | 3 |  |  |
 | `TINV` | statistical | implemented | relative tolerance | 24 | 24 | 0 | 1e-13 relative |  |
 | `TOCOL` | lookup and reference | implemented | exact | 66 | 66 | 0 |  |  |
 | `TODAY` | date and time | implemented | exact | 3 | 3 | 0 |  |  |
@@ -520,7 +520,7 @@ Each function's fidelity class:
 | `UNIQUE` | lookup and reference | implemented | exact | 151 | 151 | 0 |  |  |
 | `UPPER` | text | implemented | exact | 4267 | 4267 | 0 |  |  |
 | `USDOLLAR` | text | implemented | exact | 222 | 222 | 0 |  |  |
-| `VALUE` | text | implemented | exact | 2008 | 2006 | 2 |  |  |
+| `VALUE` | text | implemented | exact | 2270 | 2267 | 3 |  |  |
 | `VALUETOTEXT` | text | implemented | exact | 218 | 218 | 0 |  |  |
 | `VAR` | statistical | implemented | last bits | 41 | 41 | 0 | 4 ulps |  |
 | `VAR.P` | statistical | implemented | last bits | 42 | 42 | 0 | 4 ulps |  |

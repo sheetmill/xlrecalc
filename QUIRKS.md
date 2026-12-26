@@ -575,9 +575,9 @@ differ from Excel, or are not captured:
 - `es-ES` and `es-MX` take the same rules by their fields (captures `spanish_text`, `mexican_text`,
   `spanish_pivot`, `mexican_pivot`), and the order of texts by their language, as `es-AR` does (capture
   `argentine_order`). `NUMBERVALUE` differs in
-  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`). `2:30 p.` is a time in
-  Excel but in Spain, where it is refused, and here everywhere (3 rows of `spanish_spaces`). On Windows, a half
-  of the day whose setting holds a narrow no-break space (`es-AR`) is read with it or an ordinary one, uncaptured.
+  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`).
+- A point after the half of the day and a date after it, `2 PM. 3/5/2026`, is in en-US a number of no rule known
+  (95853.27), and here `#VALUE!` (8 rows of `hour_marks`); in German settings it is the date and the time, here too.
 - In Spain (`es-ES`), a sorted pivot field takes Excel's own lists of names, which here are the ones of the
   settings and the English ones: Excel there orders English names of months and days as other texts,
   though in Mexico and Germany by the calendar, and Excel for Mac lists the short names Excel for Windows

@@ -27,13 +27,32 @@ class Suite:
     date1904: bool = False
     fixed: dict[str, Input] | None = None  # cells written once (lookup tables)
     region: str | None = None  # the region Excel runs in (``de-DE``); None is en-US
+    whole: bool = False  # on Windows, every value it holds for the region (``WINDOWS_VALUES``)
 
 
 BY_SETTINGS: dict[str, tuple[dict[str, str], dict[str, str]]] = {
     "es-AR": ({"Locale": "00002C0A", "LocaleName": "es-AR"}, {"AppleLocale": "es_AR"}),
     "en-ES": ({"Locale": "00001000", "LocaleName": "en-ES"}, {"AppleLocale": "en_ES"}),
+    "es-CO": ({"Locale": "0000240A", "LocaleName": "es-CO"}, {"AppleLocale": "es_CO"}),
 }
 """Regions a run is not given whole but by single settings: Windows', then macOS'."""
+
+_SPANISH_AMERICA = {
+    "sList": ";", "sDecimal": ",", "sThousand": ".", "sCurrency": "$", "iCurrency": "2",
+    "iNegCurr": "9", "sLongDate": "dddd, d 'de' MMMM 'de' yyyy", "sDate": "/", "iDate": "1",
+    "s1159": "a.\u202fm.", "s2359": "p.\u202fm.",
+}  # fmt: skip
+WINDOWS_VALUES: dict[str, dict[str, str]] = {
+    "es-AR": {
+        "Locale": "00002C0A", "LocaleName": "es-AR", "iCountry": "54", **_SPANISH_AMERICA,
+        "sShortDate": "d/M/yyyy", "sTimeFormat": "HH:mm:ss", "iFirstDayOfWeek": "0",
+    },
+    "es-CO": {
+        "Locale": "0000240A", "LocaleName": "es-CO", "iCountry": "57", **_SPANISH_AMERICA,
+        "sShortDate": "d/MM/yyyy", "sTimeFormat": "h:mm:ss\u202ftt", "iFirstDayOfWeek": "6",
+    },
+}  # fmt: skip
+"""The values Windows holds for a region the job format has no name for, half days included."""
 
 
 def _ulps(x: float, k: int) -> float:
@@ -9414,6 +9433,49 @@ def half_day_spaces() -> list[Case]:
     return [Case(tag, formula, (t,)) for tag, formula in names.items() for t in texts]
 
 
+# The hour 0 with a half of the day, a point after it, and the years a month's name takes ---------
+
+_MARKED_HOURS = (
+    "0 AM", "0 PM", "0 a", "0 p", "0 am", "0 P", "0 a.", "0 p.", "0 AM.", "0 PM.", "00 AM", "00 PM",
+    "0AM", "0PM", "0:00 AM", "0:00 PM", "0:30 AM", "0:30 PM", "0:30 a", "0:30 p", "0:30 p.",
+    "0:30 PM.", "00:30 PM", "0:00:15 AM", "0:30:15 PM", "0:30:15 p", "0:30:15 PM.", "0:30:15.5 PM",
+    "0:30:15,5 PM", "12 AM", "12 PM", "12 AM.", "12 PM.", "12 p.", "12:00 AM", "12:30 PM",
+    "12:30 AM.", "12:30:15 PM.", "2 PM", "2 AM.", "2 PM.", "2 pm.", "2 p.", "02 PM.", "2PM.",
+    "2 PM .", "2 PM..", "2 p..", "2 PM,", "2 P.M.", "2:30 PM.", "2:30 am.", "2:30 PM..",
+    "2:30:15 PM.", "2:30:15 AM.", "2:30:15.5 PM.", "13 PM", "13 AM", "13:00 PM", "13:30 PM.",
+    "24 AM", "24:00 PM", "2:60 PM", "0:75 AM", "2:30:60 PM", "3/5/2026 0 AM", "3/5/2026 0 PM",
+    "3/5/2026 0:30 PM", "3/5/2026 2 PM.", "3/5/2026 2:30 PM.", "0 PM 3/5/2026", "2 PM. 3/5/2026",
+    "2:30 PM. 3/5/2026",
+)  # fmt: skip
+_MONTH_YEARS = (
+    "Mar-00", "Mar-28", "Mar-29", "Mar-30", "Mar-31", "Mar-32", "Mar-49", "Mar-50", "Mar-99",
+    "Mar 32", "March 32", "Mar/32", "Apr-30", "Apr-31", "Feb-29", "Feb-30", "5-Mar-29", "5-Mar-30",
+    "5-Mar-32", "5-Mar-49", "5-Mar-50", "3/5/29", "3/5/30", "3/5/32", "Mar 5, 32", "Mar-32 2 PM",
+    "Mar-1932", "Mar-2032",
+)  # fmt: skip
+_HOUR_TABLE: dict[str, Input] = {
+    f"BB{k}": v
+    for k, v in enumerate(
+        (0.0, 0.5, 0.520833333333333, 14 / 24, 14.5 / 24, 11749.0, 48274.0, "0 AM", "0 PM", "2 PM.",
+         "2:30 PM.", "Mar-32"), 1,
+    )
+}  # fmt: skip
+
+
+def hour_marks() -> list[Case]:
+    """Times at the hour 0 with a half of the day, a point after the mark, hours past 12 with one,
+    and months with two-digit years: ``VALUE``, ``+0``, ``DATEVALUE``, ``TIMEVALUE``, criteria."""
+    texts = (*_MARKED_HOURS, *_MONTH_YEARS)
+    names = {"value": "VALUE({1})", "implicit": "{1}+0", "datevalue": "DATEVALUE({1})",
+             "timevalue": "TIMEVALUE({1})"}  # fmt: skip
+    cases = [Case(tag, formula, (t,)) for tag, formula in names.items() for t in texts]
+    asked = ("0 AM", "0 PM", "0 p", "0:30 PM", "2 PM.", "2:30 PM.", "Mar-32")
+    cases += [
+        Case("countif", "COUNTIF(BB1:BB12,{1})", (op + t,)) for t in asked for op in ("", ">")
+    ]
+    return cases
+
+
 # Codes that read as times and dates, in criteria -------------------------------------------------
 
 _CODES: tuple[Input, ...] = (
@@ -9557,6 +9619,10 @@ SUITES = {
     "english_spaces": Suite(half_day_spaces),
     "spanish_spaces": Suite(half_day_spaces, region="es-ES"),
     "mexican_spaces": Suite(half_day_spaces, region="es-MX"),
+    "argentine_spaces": Suite(half_day_spaces, region="es-AR", whole=True),
+    "colombian_spaces": Suite(half_day_spaces, region="es-CO", whole=True),
+    "hour_marks": Suite(hour_marks, fixed=_HOUR_TABLE),
+    "german_hour_marks": Suite(hour_marks, fixed=_HOUR_TABLE, region="de-DE"),
     "code_criteria": Suite(code_criteria, fixed=_CODE_TABLE),
     "long_texts": Suite(long_texts, fixed=_LONG_TABLE),
     "date_marks": Suite(date_marks),

@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text read as a date or a time takes a slash beside a month's name (`5/Mar/2026`, `Mar/2026`), an hour
   alone (`2 PM`) and one letter for the half of the day (`2:30 p`, `2 a.`), in every region (captures
   `date_marks`, `german_marks`, both platforms). They were `#VALUE!`.
+- With a half of the day the hour may be 0 (`0 PM` is noon, `0:30 PM` half past) and the minutes not
+  past 59 (`2:60 PM` is `#VALUE!`), and one decimal separator may close the text (`2 PM.`), or in German
+  settings the point dates are written with (captures `hour_marks`, `german_hour_marks`, both
+  platforms). A known deviation: a date after such a point.
 - `RegionalSettings()` and any settings that state only some fields take the rest from the call's
   platform. Grouped dates raised on them, and a workbook made without settings took the Mac's.
 - `GETPIVOTDATA` reads an item or a data field given as a cell (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`),

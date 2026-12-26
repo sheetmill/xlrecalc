@@ -252,3 +252,18 @@ def test_a_region_without_a_preset_is_computed_by_its_fields(platform: str) -> N
 def test_one_region_is_kept_for_equal_settings() -> None:
     assert region(GERMAN.resolve("mac")) is region(GERMAN.resolve("mac"))
     assert region(GERMAN.resolve("mac")) is not region(GERMAN.resolve("windows"))
+
+
+@pytest.mark.parametrize(
+    ("region_tag", "space"), [("es-AR", "\u202f"), ("es-CO", "\u00a0"), ("es-MX", " ")]
+)
+def test_windows_reads_a_half_day_with_its_own_space_alone(region_tag: str, space: str) -> None:
+    """Captures ``argentine_spaces``, ``colombian_spaces``, ``mexican_spaces``."""
+    preset = xlformat.RegionalSettings("es-MX").resolve("windows")
+    settings = dataclasses.replace(
+        preset, region=region_tag, am_pm=(f"a.{space}m.", f"p.{space}m.")
+    )
+    for other in (" ", "\u00a0", "\u202f"):
+        formula = f'IFERROR(VALUE("2:30 p.{other}m."),"no")'
+        found = xlrecalc.evaluate(formula, platform="windows", regional_settings=settings)
+        assert found == (14.5 / 24 if other == space else "no"), ascii(other)

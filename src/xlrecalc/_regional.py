@@ -21,8 +21,9 @@ _BETWEEN = re.compile(r"[ymdYMD]([^ymdYMD]+)[ymdYMD]")
 
 
 _SPACES = " \u00a0\u202f"
-"""What Excel for Mac takes alike inside the half of a day (``p. m.``); Excel for Windows takes the
-ordinary one alone there (captures ``spanish_spaces``, ``mexican_spaces``)."""
+"""What Excel for Mac takes alike inside the half of a day (``p. m.``); Excel for Windows takes only
+the one the region's own holds: an ordinary one in Mexico, U+202F in Argentina, U+00A0 in Colombia
+(captures ``mexican_spaces``, ``argentine_spaces``, ``colombian_spaces``)."""
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -95,11 +96,11 @@ def region(settings: xlformat.RegionalSettings, platform: str = "windows") -> Re
         tuple(name.lower() for name in settings.month_names or ()),
         *(tuple(name.lower().rstrip(".") for name in names or ()) for names in shorts),
     )
-    meridiems = {"am": 0, "pm": 12, "a": 0, "p": 12, "a.": 0, "p.": 12}  # everywhere (date_marks)
+    meridiems = {"am": 0, "pm": 12, "a": 0, "p": 12}  # in every region (capture date_marks)
     for k, s in enumerate(settings.am_pm or ()):
         if s:
             words = s.lower().split()
-            spaces = _SPACES if platform == "mac" else " "  # beside the setting's own
+            spaces = _SPACES if platform == "mac" else ""  # beside the setting's own
             meridiems |= dict.fromkeys((s.lower(), *(b.join(words) for b in spaces)), 12 * k)
     d, t = re.escape(decimal), re.escape(thousands)
     mark = separator if len(separator) == 1 and separator not in "/-" else ""
@@ -109,6 +110,9 @@ def region(settings: xlformat.RegionalSettings, platform: str = "windows") -> Re
     fraction = "" if separator == decimal else rf"(?:{d}\d*)?"
     spoken = "|".join(re.escape(s) for s in sorted(meridiems, key=len, reverse=True))
     dotted = separator == "."
+    # One mark may close a half of the day: the decimal separator at the text's end, or the point a
+    # short date is written with (captures hour_marks, german_hour_marks, spanish_spaces).
+    closed = rf"(?: ?(?:{d}\Z{r'|[.]' if dotted else ''}))?"
     return Region(
         settings=settings,
         decimal=decimal,
@@ -127,8 +131,8 @@ def region(settings: xlformat.RegionalSettings, platform: str = "windows") -> Re
         ),
         time=re.compile(
             r"(?P<h>\d{1,4}):(?P<m>\d{1,4})"
-            rf"(?::(?P<s>\d{{1,4}}{fraction}))?(?: (?P<ampm>{spoken}))?"
-            rf"|(?P<hour>\d{{1,2}}) (?P<half>{spoken})",
+            rf"(?::(?P<s>\d{{1,4}}{fraction}))?(?: (?P<ampm>{spoken}){closed})?"
+            rf"|(?P<hour>\d{{1,2}}) (?P<half>{spoken}){closed}",
             re.ASCII | re.IGNORECASE,
         ),
         parts=re.compile(

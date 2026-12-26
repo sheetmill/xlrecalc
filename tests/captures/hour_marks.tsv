@@ -1,0 +1,433 @@
+# suite: hour_marks
+# excel: 16.115 for Mac, locale en_US
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-25
+# generator: capture/suites.py:hour_marks
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'BB1': 0.0, 'BB2': 0.5, 'BB3': 0.520833333333333, 'BB4': 0.5833333333333334, 'BB5': 0.6041666666666666, 'BB6': 11749.0, 'BB7': 48274.0, 'BB8': '0 AM', 'BB9': '0 PM', 'BB10': '2 PM.', 'BB11': '2:30 PM.', 'BB12': 'Mar-32'}
+# columns: suite tag case formula inputs expected_type expected_repr
+hour_marks	value	1	VALUE({1})	('0 AM',)	n	0.0
+hour_marks	value	2	VALUE({1})	('0 PM',)	n	0.5
+hour_marks	value	3	VALUE({1})	('0 a',)	n	0.0
+hour_marks	value	4	VALUE({1})	('0 p',)	n	0.5
+hour_marks	value	5	VALUE({1})	('0 am',)	n	0.0
+hour_marks	value	6	VALUE({1})	('0 P',)	n	0.5
+hour_marks	value	7	VALUE({1})	('0 a.',)	n	0.0
+hour_marks	value	8	VALUE({1})	('0 p.',)	n	0.5
+hour_marks	value	9	VALUE({1})	('0 AM.',)	n	0.0
+hour_marks	value	10	VALUE({1})	('0 PM.',)	n	0.5
+hour_marks	value	11	VALUE({1})	('00 AM',)	n	0.0
+hour_marks	value	12	VALUE({1})	('00 PM',)	n	0.5
+hour_marks	value	13	VALUE({1})	('0AM',)	e	#VALUE!
+hour_marks	value	14	VALUE({1})	('0PM',)	e	#VALUE!
+hour_marks	value	15	VALUE({1})	('0:00 AM',)	n	0.0
+hour_marks	value	16	VALUE({1})	('0:00 PM',)	n	0.5
+hour_marks	value	17	VALUE({1})	('0:30 AM',)	n	0.020833333333333332
+hour_marks	value	18	VALUE({1})	('0:30 PM',)	n	0.5208333333333334
+hour_marks	value	19	VALUE({1})	('0:30 a',)	n	0.020833333333333332
+hour_marks	value	20	VALUE({1})	('0:30 p',)	n	0.5208333333333334
+hour_marks	value	21	VALUE({1})	('0:30 p.',)	n	0.5208333333333334
+hour_marks	value	22	VALUE({1})	('0:30 PM.',)	n	0.5208333333333334
+hour_marks	value	23	VALUE({1})	('00:30 PM',)	n	0.5208333333333334
+hour_marks	value	24	VALUE({1})	('0:00:15 AM',)	n	0.00017361111111111112
+hour_marks	value	25	VALUE({1})	('0:30:15 PM',)	n	0.5210069444444444
+hour_marks	value	26	VALUE({1})	('0:30:15 p',)	n	0.5210069444444444
+hour_marks	value	27	VALUE({1})	('0:30:15 PM.',)	n	0.5210069444444444
+hour_marks	value	28	VALUE({1})	('0:30:15.5 PM',)	n	0.5210127314814815
+hour_marks	value	29	VALUE({1})	('0:30:15,5 PM',)	e	#VALUE!
+hour_marks	value	30	VALUE({1})	('12 AM',)	n	0.0
+hour_marks	value	31	VALUE({1})	('12 PM',)	n	0.5
+hour_marks	value	32	VALUE({1})	('12 AM.',)	n	0.0
+hour_marks	value	33	VALUE({1})	('12 PM.',)	n	0.5
+hour_marks	value	34	VALUE({1})	('12 p.',)	n	0.5
+hour_marks	value	35	VALUE({1})	('12:00 AM',)	n	0.0
+hour_marks	value	36	VALUE({1})	('12:30 PM',)	n	0.5208333333333334
+hour_marks	value	37	VALUE({1})	('12:30 AM.',)	n	0.020833333333333332
+hour_marks	value	38	VALUE({1})	('12:30:15 PM.',)	n	0.5210069444444444
+hour_marks	value	39	VALUE({1})	('2 PM',)	n	0.5833333333333334
+hour_marks	value	40	VALUE({1})	('2 AM.',)	n	0.08333333333333333
+hour_marks	value	41	VALUE({1})	('2 PM.',)	n	0.5833333333333334
+hour_marks	value	42	VALUE({1})	('2 pm.',)	n	0.5833333333333334
+hour_marks	value	43	VALUE({1})	('2 p.',)	n	0.5833333333333334
+hour_marks	value	44	VALUE({1})	('02 PM.',)	n	0.5833333333333334
+hour_marks	value	45	VALUE({1})	('2PM.',)	e	#VALUE!
+hour_marks	value	46	VALUE({1})	('2 PM .',)	n	0.5833333333333334
+hour_marks	value	47	VALUE({1})	('2 PM..',)	e	#VALUE!
+hour_marks	value	48	VALUE({1})	('2 p..',)	e	#VALUE!
+hour_marks	value	49	VALUE({1})	('2 PM,',)	e	#VALUE!
+hour_marks	value	50	VALUE({1})	('2 P.M.',)	e	#VALUE!
+hour_marks	value	51	VALUE({1})	('2:30 PM.',)	n	0.6041666666666666
+hour_marks	value	52	VALUE({1})	('2:30 am.',)	n	0.10416666666666667
+hour_marks	value	53	VALUE({1})	('2:30 PM..',)	e	#VALUE!
+hour_marks	value	54	VALUE({1})	('2:30:15 PM.',)	n	0.6043402777777778
+hour_marks	value	55	VALUE({1})	('2:30:15 AM.',)	n	0.10434027777777778
+hour_marks	value	56	VALUE({1})	('2:30:15.5 PM.',)	n	0.6043460648148148
+hour_marks	value	57	VALUE({1})	('13 PM',)	e	#VALUE!
+hour_marks	value	58	VALUE({1})	('13 AM',)	e	#VALUE!
+hour_marks	value	59	VALUE({1})	('13:00 PM',)	e	#VALUE!
+hour_marks	value	60	VALUE({1})	('13:30 PM.',)	e	#VALUE!
+hour_marks	value	61	VALUE({1})	('24 AM',)	e	#VALUE!
+hour_marks	value	62	VALUE({1})	('24:00 PM',)	e	#VALUE!
+hour_marks	value	63	VALUE({1})	('2:60 PM',)	e	#VALUE!
+hour_marks	value	64	VALUE({1})	('0:75 AM',)	e	#VALUE!
+hour_marks	value	65	VALUE({1})	('2:30:60 PM',)	e	#VALUE!
+hour_marks	value	66	VALUE({1})	('3/5/2026 0 AM',)	n	46086.0
+hour_marks	value	67	VALUE({1})	('3/5/2026 0 PM',)	n	46086.5
+hour_marks	value	68	VALUE({1})	('3/5/2026 0:30 PM',)	n	46086.520833333336
+hour_marks	value	69	VALUE({1})	('3/5/2026 2 PM.',)	n	46086.583333333336
+hour_marks	value	70	VALUE({1})	('3/5/2026 2:30 PM.',)	n	46086.604166666664
+hour_marks	value	71	VALUE({1})	('0 PM 3/5/2026',)	n	46086.5
+hour_marks	value	72	VALUE({1})	('2 PM. 3/5/2026',)	n	95853.27077893518
+hour_marks	value	73	VALUE({1})	('2:30 PM. 3/5/2026',)	n	95853.37355671296
+hour_marks	value	74	VALUE({1})	('Mar-00',)	n	36586.0
+hour_marks	value	75	VALUE({1})	('Mar-28',)	n	46109.0
+hour_marks	value	76	VALUE({1})	('Mar-29',)	n	46110.0
+hour_marks	value	77	VALUE({1})	('Mar-30',)	n	46111.0
+hour_marks	value	78	VALUE({1})	('Mar-31',)	n	46112.0
+hour_marks	value	79	VALUE({1})	('Mar-32',)	n	11749.0
+hour_marks	value	80	VALUE({1})	('Mar-49',)	n	17958.0
+hour_marks	value	81	VALUE({1})	('Mar-50',)	n	18323.0
+hour_marks	value	82	VALUE({1})	('Mar-99',)	n	36220.0
+hour_marks	value	83	VALUE({1})	('Mar 32',)	n	11749.0
+hour_marks	value	84	VALUE({1})	('March 32',)	n	11749.0
+hour_marks	value	85	VALUE({1})	('Mar/32',)	n	11749.0
+hour_marks	value	86	VALUE({1})	('Apr-30',)	n	46142.0
+hour_marks	value	87	VALUE({1})	('Apr-31',)	n	11414.0
+hour_marks	value	88	VALUE({1})	('Feb-29',)	n	47150.0
+hour_marks	value	89	VALUE({1})	('Feb-30',)	n	10990.0
+hour_marks	value	90	VALUE({1})	('5-Mar-29',)	n	47182.0
+hour_marks	value	91	VALUE({1})	('5-Mar-30',)	n	11022.0
+hour_marks	value	92	VALUE({1})	('5-Mar-32',)	n	11753.0
+hour_marks	value	93	VALUE({1})	('5-Mar-49',)	n	17962.0
+hour_marks	value	94	VALUE({1})	('5-Mar-50',)	n	18327.0
+hour_marks	value	95	VALUE({1})	('3/5/29',)	n	47182.0
+hour_marks	value	96	VALUE({1})	('3/5/30',)	n	11022.0
+hour_marks	value	97	VALUE({1})	('3/5/32',)	n	11753.0
+hour_marks	value	98	VALUE({1})	('Mar 5, 32',)	n	11753.0
+hour_marks	value	99	VALUE({1})	('Mar-32 2 PM',)	n	11749.583333333334
+hour_marks	value	100	VALUE({1})	('Mar-1932',)	n	11749.0
+hour_marks	value	101	VALUE({1})	('Mar-2032',)	n	48274.0
+hour_marks	implicit	102	{1}+0	('0 AM',)	n	0.0
+hour_marks	implicit	103	{1}+0	('0 PM',)	n	0.5
+hour_marks	implicit	104	{1}+0	('0 a',)	n	0.0
+hour_marks	implicit	105	{1}+0	('0 p',)	n	0.5
+hour_marks	implicit	106	{1}+0	('0 am',)	n	0.0
+hour_marks	implicit	107	{1}+0	('0 P',)	n	0.5
+hour_marks	implicit	108	{1}+0	('0 a.',)	n	0.0
+hour_marks	implicit	109	{1}+0	('0 p.',)	n	0.5
+hour_marks	implicit	110	{1}+0	('0 AM.',)	n	0.0
+hour_marks	implicit	111	{1}+0	('0 PM.',)	n	0.5
+hour_marks	implicit	112	{1}+0	('00 AM',)	n	0.0
+hour_marks	implicit	113	{1}+0	('00 PM',)	n	0.5
+hour_marks	implicit	114	{1}+0	('0AM',)	e	#VALUE!
+hour_marks	implicit	115	{1}+0	('0PM',)	e	#VALUE!
+hour_marks	implicit	116	{1}+0	('0:00 AM',)	n	0.0
+hour_marks	implicit	117	{1}+0	('0:00 PM',)	n	0.5
+hour_marks	implicit	118	{1}+0	('0:30 AM',)	n	0.020833333333333332
+hour_marks	implicit	119	{1}+0	('0:30 PM',)	n	0.5208333333333334
+hour_marks	implicit	120	{1}+0	('0:30 a',)	n	0.020833333333333332
+hour_marks	implicit	121	{1}+0	('0:30 p',)	n	0.5208333333333334
+hour_marks	implicit	122	{1}+0	('0:30 p.',)	n	0.5208333333333334
+hour_marks	implicit	123	{1}+0	('0:30 PM.',)	n	0.5208333333333334
+hour_marks	implicit	124	{1}+0	('00:30 PM',)	n	0.5208333333333334
+hour_marks	implicit	125	{1}+0	('0:00:15 AM',)	n	0.00017361111111111112
+hour_marks	implicit	126	{1}+0	('0:30:15 PM',)	n	0.5210069444444444
+hour_marks	implicit	127	{1}+0	('0:30:15 p',)	n	0.5210069444444444
+hour_marks	implicit	128	{1}+0	('0:30:15 PM.',)	n	0.5210069444444444
+hour_marks	implicit	129	{1}+0	('0:30:15.5 PM',)	n	0.5210127314814815
+hour_marks	implicit	130	{1}+0	('0:30:15,5 PM',)	e	#VALUE!
+hour_marks	implicit	131	{1}+0	('12 AM',)	n	0.0
+hour_marks	implicit	132	{1}+0	('12 PM',)	n	0.5
+hour_marks	implicit	133	{1}+0	('12 AM.',)	n	0.0
+hour_marks	implicit	134	{1}+0	('12 PM.',)	n	0.5
+hour_marks	implicit	135	{1}+0	('12 p.',)	n	0.5
+hour_marks	implicit	136	{1}+0	('12:00 AM',)	n	0.0
+hour_marks	implicit	137	{1}+0	('12:30 PM',)	n	0.5208333333333334
+hour_marks	implicit	138	{1}+0	('12:30 AM.',)	n	0.020833333333333332
+hour_marks	implicit	139	{1}+0	('12:30:15 PM.',)	n	0.5210069444444444
+hour_marks	implicit	140	{1}+0	('2 PM',)	n	0.5833333333333334
+hour_marks	implicit	141	{1}+0	('2 AM.',)	n	0.08333333333333333
+hour_marks	implicit	142	{1}+0	('2 PM.',)	n	0.5833333333333334
+hour_marks	implicit	143	{1}+0	('2 pm.',)	n	0.5833333333333334
+hour_marks	implicit	144	{1}+0	('2 p.',)	n	0.5833333333333334
+hour_marks	implicit	145	{1}+0	('02 PM.',)	n	0.5833333333333334
+hour_marks	implicit	146	{1}+0	('2PM.',)	e	#VALUE!
+hour_marks	implicit	147	{1}+0	('2 PM .',)	n	0.5833333333333334
+hour_marks	implicit	148	{1}+0	('2 PM..',)	e	#VALUE!
+hour_marks	implicit	149	{1}+0	('2 p..',)	e	#VALUE!
+hour_marks	implicit	150	{1}+0	('2 PM,',)	e	#VALUE!
+hour_marks	implicit	151	{1}+0	('2 P.M.',)	e	#VALUE!
+hour_marks	implicit	152	{1}+0	('2:30 PM.',)	n	0.6041666666666666
+hour_marks	implicit	153	{1}+0	('2:30 am.',)	n	0.10416666666666667
+hour_marks	implicit	154	{1}+0	('2:30 PM..',)	e	#VALUE!
+hour_marks	implicit	155	{1}+0	('2:30:15 PM.',)	n	0.6043402777777778
+hour_marks	implicit	156	{1}+0	('2:30:15 AM.',)	n	0.10434027777777778
+hour_marks	implicit	157	{1}+0	('2:30:15.5 PM.',)	n	0.6043460648148148
+hour_marks	implicit	158	{1}+0	('13 PM',)	e	#VALUE!
+hour_marks	implicit	159	{1}+0	('13 AM',)	e	#VALUE!
+hour_marks	implicit	160	{1}+0	('13:00 PM',)	e	#VALUE!
+hour_marks	implicit	161	{1}+0	('13:30 PM.',)	e	#VALUE!
+hour_marks	implicit	162	{1}+0	('24 AM',)	e	#VALUE!
+hour_marks	implicit	163	{1}+0	('24:00 PM',)	e	#VALUE!
+hour_marks	implicit	164	{1}+0	('2:60 PM',)	e	#VALUE!
+hour_marks	implicit	165	{1}+0	('0:75 AM',)	e	#VALUE!
+hour_marks	implicit	166	{1}+0	('2:30:60 PM',)	e	#VALUE!
+hour_marks	implicit	167	{1}+0	('3/5/2026 0 AM',)	n	46086.0
+hour_marks	implicit	168	{1}+0	('3/5/2026 0 PM',)	n	46086.5
+hour_marks	implicit	169	{1}+0	('3/5/2026 0:30 PM',)	n	46086.520833333336
+hour_marks	implicit	170	{1}+0	('3/5/2026 2 PM.',)	n	46086.583333333336
+hour_marks	implicit	171	{1}+0	('3/5/2026 2:30 PM.',)	n	46086.604166666664
+hour_marks	implicit	172	{1}+0	('0 PM 3/5/2026',)	n	46086.5
+hour_marks	implicit	173	{1}+0	('2 PM. 3/5/2026',)	n	95853.27077893518
+hour_marks	implicit	174	{1}+0	('2:30 PM. 3/5/2026',)	n	95853.37355671296
+hour_marks	implicit	175	{1}+0	('Mar-00',)	n	36586.0
+hour_marks	implicit	176	{1}+0	('Mar-28',)	n	46109.0
+hour_marks	implicit	177	{1}+0	('Mar-29',)	n	46110.0
+hour_marks	implicit	178	{1}+0	('Mar-30',)	n	46111.0
+hour_marks	implicit	179	{1}+0	('Mar-31',)	n	46112.0
+hour_marks	implicit	180	{1}+0	('Mar-32',)	n	11749.0
+hour_marks	implicit	181	{1}+0	('Mar-49',)	n	17958.0
+hour_marks	implicit	182	{1}+0	('Mar-50',)	n	18323.0
+hour_marks	implicit	183	{1}+0	('Mar-99',)	n	36220.0
+hour_marks	implicit	184	{1}+0	('Mar 32',)	n	11749.0
+hour_marks	implicit	185	{1}+0	('March 32',)	n	11749.0
+hour_marks	implicit	186	{1}+0	('Mar/32',)	n	11749.0
+hour_marks	implicit	187	{1}+0	('Apr-30',)	n	46142.0
+hour_marks	implicit	188	{1}+0	('Apr-31',)	n	11414.0
+hour_marks	implicit	189	{1}+0	('Feb-29',)	n	47150.0
+hour_marks	implicit	190	{1}+0	('Feb-30',)	n	10990.0
+hour_marks	implicit	191	{1}+0	('5-Mar-29',)	n	47182.0
+hour_marks	implicit	192	{1}+0	('5-Mar-30',)	n	11022.0
+hour_marks	implicit	193	{1}+0	('5-Mar-32',)	n	11753.0
+hour_marks	implicit	194	{1}+0	('5-Mar-49',)	n	17962.0
+hour_marks	implicit	195	{1}+0	('5-Mar-50',)	n	18327.0
+hour_marks	implicit	196	{1}+0	('3/5/29',)	n	47182.0
+hour_marks	implicit	197	{1}+0	('3/5/30',)	n	11022.0
+hour_marks	implicit	198	{1}+0	('3/5/32',)	n	11753.0
+hour_marks	implicit	199	{1}+0	('Mar 5, 32',)	n	11753.0
+hour_marks	implicit	200	{1}+0	('Mar-32 2 PM',)	n	11749.583333333334
+hour_marks	implicit	201	{1}+0	('Mar-1932',)	n	11749.0
+hour_marks	implicit	202	{1}+0	('Mar-2032',)	n	48274.0
+hour_marks	datevalue	203	DATEVALUE({1})	('0 AM',)	n	0.0
+hour_marks	datevalue	204	DATEVALUE({1})	('0 PM',)	n	0.0
+hour_marks	datevalue	205	DATEVALUE({1})	('0 a',)	n	0.0
+hour_marks	datevalue	206	DATEVALUE({1})	('0 p',)	n	0.0
+hour_marks	datevalue	207	DATEVALUE({1})	('0 am',)	n	0.0
+hour_marks	datevalue	208	DATEVALUE({1})	('0 P',)	n	0.0
+hour_marks	datevalue	209	DATEVALUE({1})	('0 a.',)	n	0.0
+hour_marks	datevalue	210	DATEVALUE({1})	('0 p.',)	n	0.0
+hour_marks	datevalue	211	DATEVALUE({1})	('0 AM.',)	n	0.0
+hour_marks	datevalue	212	DATEVALUE({1})	('0 PM.',)	n	0.0
+hour_marks	datevalue	213	DATEVALUE({1})	('00 AM',)	n	0.0
+hour_marks	datevalue	214	DATEVALUE({1})	('00 PM',)	n	0.0
+hour_marks	datevalue	215	DATEVALUE({1})	('0AM',)	e	#VALUE!
+hour_marks	datevalue	216	DATEVALUE({1})	('0PM',)	e	#VALUE!
+hour_marks	datevalue	217	DATEVALUE({1})	('0:00 AM',)	n	0.0
+hour_marks	datevalue	218	DATEVALUE({1})	('0:00 PM',)	n	0.0
+hour_marks	datevalue	219	DATEVALUE({1})	('0:30 AM',)	n	0.0
+hour_marks	datevalue	220	DATEVALUE({1})	('0:30 PM',)	n	0.0
+hour_marks	datevalue	221	DATEVALUE({1})	('0:30 a',)	n	0.0
+hour_marks	datevalue	222	DATEVALUE({1})	('0:30 p',)	n	0.0
+hour_marks	datevalue	223	DATEVALUE({1})	('0:30 p.',)	n	0.0
+hour_marks	datevalue	224	DATEVALUE({1})	('0:30 PM.',)	n	0.0
+hour_marks	datevalue	225	DATEVALUE({1})	('00:30 PM',)	n	0.0
+hour_marks	datevalue	226	DATEVALUE({1})	('0:00:15 AM',)	n	0.0
+hour_marks	datevalue	227	DATEVALUE({1})	('0:30:15 PM',)	n	0.0
+hour_marks	datevalue	228	DATEVALUE({1})	('0:30:15 p',)	n	0.0
+hour_marks	datevalue	229	DATEVALUE({1})	('0:30:15 PM.',)	n	0.0
+hour_marks	datevalue	230	DATEVALUE({1})	('0:30:15.5 PM',)	n	0.0
+hour_marks	datevalue	231	DATEVALUE({1})	('0:30:15,5 PM',)	e	#VALUE!
+hour_marks	datevalue	232	DATEVALUE({1})	('12 AM',)	n	0.0
+hour_marks	datevalue	233	DATEVALUE({1})	('12 PM',)	n	0.0
+hour_marks	datevalue	234	DATEVALUE({1})	('12 AM.',)	n	0.0
+hour_marks	datevalue	235	DATEVALUE({1})	('12 PM.',)	n	0.0
+hour_marks	datevalue	236	DATEVALUE({1})	('12 p.',)	n	0.0
+hour_marks	datevalue	237	DATEVALUE({1})	('12:00 AM',)	n	0.0
+hour_marks	datevalue	238	DATEVALUE({1})	('12:30 PM',)	n	0.0
+hour_marks	datevalue	239	DATEVALUE({1})	('12:30 AM.',)	n	0.0
+hour_marks	datevalue	240	DATEVALUE({1})	('12:30:15 PM.',)	n	0.0
+hour_marks	datevalue	241	DATEVALUE({1})	('2 PM',)	n	0.0
+hour_marks	datevalue	242	DATEVALUE({1})	('2 AM.',)	n	0.0
+hour_marks	datevalue	243	DATEVALUE({1})	('2 PM.',)	n	0.0
+hour_marks	datevalue	244	DATEVALUE({1})	('2 pm.',)	n	0.0
+hour_marks	datevalue	245	DATEVALUE({1})	('2 p.',)	n	0.0
+hour_marks	datevalue	246	DATEVALUE({1})	('02 PM.',)	n	0.0
+hour_marks	datevalue	247	DATEVALUE({1})	('2PM.',)	e	#VALUE!
+hour_marks	datevalue	248	DATEVALUE({1})	('2 PM .',)	n	0.0
+hour_marks	datevalue	249	DATEVALUE({1})	('2 PM..',)	e	#VALUE!
+hour_marks	datevalue	250	DATEVALUE({1})	('2 p..',)	e	#VALUE!
+hour_marks	datevalue	251	DATEVALUE({1})	('2 PM,',)	e	#VALUE!
+hour_marks	datevalue	252	DATEVALUE({1})	('2 P.M.',)	e	#VALUE!
+hour_marks	datevalue	253	DATEVALUE({1})	('2:30 PM.',)	n	0.0
+hour_marks	datevalue	254	DATEVALUE({1})	('2:30 am.',)	n	0.0
+hour_marks	datevalue	255	DATEVALUE({1})	('2:30 PM..',)	e	#VALUE!
+hour_marks	datevalue	256	DATEVALUE({1})	('2:30:15 PM.',)	n	0.0
+hour_marks	datevalue	257	DATEVALUE({1})	('2:30:15 AM.',)	n	0.0
+hour_marks	datevalue	258	DATEVALUE({1})	('2:30:15.5 PM.',)	n	0.0
+hour_marks	datevalue	259	DATEVALUE({1})	('13 PM',)	e	#VALUE!
+hour_marks	datevalue	260	DATEVALUE({1})	('13 AM',)	e	#VALUE!
+hour_marks	datevalue	261	DATEVALUE({1})	('13:00 PM',)	e	#VALUE!
+hour_marks	datevalue	262	DATEVALUE({1})	('13:30 PM.',)	e	#VALUE!
+hour_marks	datevalue	263	DATEVALUE({1})	('24 AM',)	e	#VALUE!
+hour_marks	datevalue	264	DATEVALUE({1})	('24:00 PM',)	e	#VALUE!
+hour_marks	datevalue	265	DATEVALUE({1})	('2:60 PM',)	e	#VALUE!
+hour_marks	datevalue	266	DATEVALUE({1})	('0:75 AM',)	e	#VALUE!
+hour_marks	datevalue	267	DATEVALUE({1})	('2:30:60 PM',)	e	#VALUE!
+hour_marks	datevalue	268	DATEVALUE({1})	('3/5/2026 0 AM',)	n	46086.0
+hour_marks	datevalue	269	DATEVALUE({1})	('3/5/2026 0 PM',)	n	46086.0
+hour_marks	datevalue	270	DATEVALUE({1})	('3/5/2026 0:30 PM',)	n	46086.0
+hour_marks	datevalue	271	DATEVALUE({1})	('3/5/2026 2 PM.',)	n	46086.0
+hour_marks	datevalue	272	DATEVALUE({1})	('3/5/2026 2:30 PM.',)	n	46086.0
+hour_marks	datevalue	273	DATEVALUE({1})	('0 PM 3/5/2026',)	n	46086.0
+hour_marks	datevalue	274	DATEVALUE({1})	('2 PM. 3/5/2026',)	n	95853.0
+hour_marks	datevalue	275	DATEVALUE({1})	('2:30 PM. 3/5/2026',)	n	95853.0
+hour_marks	datevalue	276	DATEVALUE({1})	('Mar-00',)	n	36586.0
+hour_marks	datevalue	277	DATEVALUE({1})	('Mar-28',)	n	46109.0
+hour_marks	datevalue	278	DATEVALUE({1})	('Mar-29',)	n	46110.0
+hour_marks	datevalue	279	DATEVALUE({1})	('Mar-30',)	n	46111.0
+hour_marks	datevalue	280	DATEVALUE({1})	('Mar-31',)	n	46112.0
+hour_marks	datevalue	281	DATEVALUE({1})	('Mar-32',)	n	11749.0
+hour_marks	datevalue	282	DATEVALUE({1})	('Mar-49',)	n	17958.0
+hour_marks	datevalue	283	DATEVALUE({1})	('Mar-50',)	n	18323.0
+hour_marks	datevalue	284	DATEVALUE({1})	('Mar-99',)	n	36220.0
+hour_marks	datevalue	285	DATEVALUE({1})	('Mar 32',)	n	11749.0
+hour_marks	datevalue	286	DATEVALUE({1})	('March 32',)	n	11749.0
+hour_marks	datevalue	287	DATEVALUE({1})	('Mar/32',)	n	11749.0
+hour_marks	datevalue	288	DATEVALUE({1})	('Apr-30',)	n	46142.0
+hour_marks	datevalue	289	DATEVALUE({1})	('Apr-31',)	n	11414.0
+hour_marks	datevalue	290	DATEVALUE({1})	('Feb-29',)	n	47150.0
+hour_marks	datevalue	291	DATEVALUE({1})	('Feb-30',)	n	10990.0
+hour_marks	datevalue	292	DATEVALUE({1})	('5-Mar-29',)	n	47182.0
+hour_marks	datevalue	293	DATEVALUE({1})	('5-Mar-30',)	n	11022.0
+hour_marks	datevalue	294	DATEVALUE({1})	('5-Mar-32',)	n	11753.0
+hour_marks	datevalue	295	DATEVALUE({1})	('5-Mar-49',)	n	17962.0
+hour_marks	datevalue	296	DATEVALUE({1})	('5-Mar-50',)	n	18327.0
+hour_marks	datevalue	297	DATEVALUE({1})	('3/5/29',)	n	47182.0
+hour_marks	datevalue	298	DATEVALUE({1})	('3/5/30',)	n	11022.0
+hour_marks	datevalue	299	DATEVALUE({1})	('3/5/32',)	n	11753.0
+hour_marks	datevalue	300	DATEVALUE({1})	('Mar 5, 32',)	n	11753.0
+hour_marks	datevalue	301	DATEVALUE({1})	('Mar-32 2 PM',)	n	11749.0
+hour_marks	datevalue	302	DATEVALUE({1})	('Mar-1932',)	n	11749.0
+hour_marks	datevalue	303	DATEVALUE({1})	('Mar-2032',)	n	48274.0
+hour_marks	timevalue	304	TIMEVALUE({1})	('0 AM',)	n	0.0
+hour_marks	timevalue	305	TIMEVALUE({1})	('0 PM',)	n	0.5
+hour_marks	timevalue	306	TIMEVALUE({1})	('0 a',)	n	0.0
+hour_marks	timevalue	307	TIMEVALUE({1})	('0 p',)	n	0.5
+hour_marks	timevalue	308	TIMEVALUE({1})	('0 am',)	n	0.0
+hour_marks	timevalue	309	TIMEVALUE({1})	('0 P',)	n	0.5
+hour_marks	timevalue	310	TIMEVALUE({1})	('0 a.',)	n	0.0
+hour_marks	timevalue	311	TIMEVALUE({1})	('0 p.',)	n	0.5
+hour_marks	timevalue	312	TIMEVALUE({1})	('0 AM.',)	n	0.0
+hour_marks	timevalue	313	TIMEVALUE({1})	('0 PM.',)	n	0.5
+hour_marks	timevalue	314	TIMEVALUE({1})	('00 AM',)	n	0.0
+hour_marks	timevalue	315	TIMEVALUE({1})	('00 PM',)	n	0.5
+hour_marks	timevalue	316	TIMEVALUE({1})	('0AM',)	e	#VALUE!
+hour_marks	timevalue	317	TIMEVALUE({1})	('0PM',)	e	#VALUE!
+hour_marks	timevalue	318	TIMEVALUE({1})	('0:00 AM',)	n	0.0
+hour_marks	timevalue	319	TIMEVALUE({1})	('0:00 PM',)	n	0.5
+hour_marks	timevalue	320	TIMEVALUE({1})	('0:30 AM',)	n	0.020833333333333332
+hour_marks	timevalue	321	TIMEVALUE({1})	('0:30 PM',)	n	0.5208333333333334
+hour_marks	timevalue	322	TIMEVALUE({1})	('0:30 a',)	n	0.020833333333333332
+hour_marks	timevalue	323	TIMEVALUE({1})	('0:30 p',)	n	0.5208333333333334
+hour_marks	timevalue	324	TIMEVALUE({1})	('0:30 p.',)	n	0.5208333333333334
+hour_marks	timevalue	325	TIMEVALUE({1})	('0:30 PM.',)	n	0.5208333333333334
+hour_marks	timevalue	326	TIMEVALUE({1})	('00:30 PM',)	n	0.5208333333333334
+hour_marks	timevalue	327	TIMEVALUE({1})	('0:00:15 AM',)	n	0.00017361111111111112
+hour_marks	timevalue	328	TIMEVALUE({1})	('0:30:15 PM',)	n	0.5210069444444444
+hour_marks	timevalue	329	TIMEVALUE({1})	('0:30:15 p',)	n	0.5210069444444444
+hour_marks	timevalue	330	TIMEVALUE({1})	('0:30:15 PM.',)	n	0.5210069444444444
+hour_marks	timevalue	331	TIMEVALUE({1})	('0:30:15.5 PM',)	n	0.5210127314814815
+hour_marks	timevalue	332	TIMEVALUE({1})	('0:30:15,5 PM',)	e	#VALUE!
+hour_marks	timevalue	333	TIMEVALUE({1})	('12 AM',)	n	0.0
+hour_marks	timevalue	334	TIMEVALUE({1})	('12 PM',)	n	0.5
+hour_marks	timevalue	335	TIMEVALUE({1})	('12 AM.',)	n	0.0
+hour_marks	timevalue	336	TIMEVALUE({1})	('12 PM.',)	n	0.5
+hour_marks	timevalue	337	TIMEVALUE({1})	('12 p.',)	n	0.5
+hour_marks	timevalue	338	TIMEVALUE({1})	('12:00 AM',)	n	0.0
+hour_marks	timevalue	339	TIMEVALUE({1})	('12:30 PM',)	n	0.5208333333333334
+hour_marks	timevalue	340	TIMEVALUE({1})	('12:30 AM.',)	n	0.020833333333333332
+hour_marks	timevalue	341	TIMEVALUE({1})	('12:30:15 PM.',)	n	0.5210069444444444
+hour_marks	timevalue	342	TIMEVALUE({1})	('2 PM',)	n	0.5833333333333334
+hour_marks	timevalue	343	TIMEVALUE({1})	('2 AM.',)	n	0.08333333333333333
+hour_marks	timevalue	344	TIMEVALUE({1})	('2 PM.',)	n	0.5833333333333334
+hour_marks	timevalue	345	TIMEVALUE({1})	('2 pm.',)	n	0.5833333333333334
+hour_marks	timevalue	346	TIMEVALUE({1})	('2 p.',)	n	0.5833333333333334
+hour_marks	timevalue	347	TIMEVALUE({1})	('02 PM.',)	n	0.5833333333333334
+hour_marks	timevalue	348	TIMEVALUE({1})	('2PM.',)	e	#VALUE!
+hour_marks	timevalue	349	TIMEVALUE({1})	('2 PM .',)	n	0.5833333333333334
+hour_marks	timevalue	350	TIMEVALUE({1})	('2 PM..',)	e	#VALUE!
+hour_marks	timevalue	351	TIMEVALUE({1})	('2 p..',)	e	#VALUE!
+hour_marks	timevalue	352	TIMEVALUE({1})	('2 PM,',)	e	#VALUE!
+hour_marks	timevalue	353	TIMEVALUE({1})	('2 P.M.',)	e	#VALUE!
+hour_marks	timevalue	354	TIMEVALUE({1})	('2:30 PM.',)	n	0.6041666666666666
+hour_marks	timevalue	355	TIMEVALUE({1})	('2:30 am.',)	n	0.10416666666666667
+hour_marks	timevalue	356	TIMEVALUE({1})	('2:30 PM..',)	e	#VALUE!
+hour_marks	timevalue	357	TIMEVALUE({1})	('2:30:15 PM.',)	n	0.6043402777777778
+hour_marks	timevalue	358	TIMEVALUE({1})	('2:30:15 AM.',)	n	0.10434027777777778
+hour_marks	timevalue	359	TIMEVALUE({1})	('2:30:15.5 PM.',)	n	0.6043460648148148
+hour_marks	timevalue	360	TIMEVALUE({1})	('13 PM',)	e	#VALUE!
+hour_marks	timevalue	361	TIMEVALUE({1})	('13 AM',)	e	#VALUE!
+hour_marks	timevalue	362	TIMEVALUE({1})	('13:00 PM',)	e	#VALUE!
+hour_marks	timevalue	363	TIMEVALUE({1})	('13:30 PM.',)	e	#VALUE!
+hour_marks	timevalue	364	TIMEVALUE({1})	('24 AM',)	e	#VALUE!
+hour_marks	timevalue	365	TIMEVALUE({1})	('24:00 PM',)	e	#VALUE!
+hour_marks	timevalue	366	TIMEVALUE({1})	('2:60 PM',)	e	#VALUE!
+hour_marks	timevalue	367	TIMEVALUE({1})	('0:75 AM',)	e	#VALUE!
+hour_marks	timevalue	368	TIMEVALUE({1})	('2:30:60 PM',)	e	#VALUE!
+hour_marks	timevalue	369	TIMEVALUE({1})	('3/5/2026 0 AM',)	n	0.0
+hour_marks	timevalue	370	TIMEVALUE({1})	('3/5/2026 0 PM',)	n	0.5
+hour_marks	timevalue	371	TIMEVALUE({1})	('3/5/2026 0:30 PM',)	n	0.5208333333357587
+hour_marks	timevalue	372	TIMEVALUE({1})	('3/5/2026 2 PM.',)	n	0.5833333333357587
+hour_marks	timevalue	373	TIMEVALUE({1})	('3/5/2026 2:30 PM.',)	n	0.6041666666642413
+hour_marks	timevalue	374	TIMEVALUE({1})	('0 PM 3/5/2026',)	n	0.5
+hour_marks	timevalue	375	TIMEVALUE({1})	('2 PM. 3/5/2026',)	n	0.27077893518435303
+hour_marks	timevalue	376	TIMEVALUE({1})	('2:30 PM. 3/5/2026',)	n	0.3735567129624542
+hour_marks	timevalue	377	TIMEVALUE({1})	('Mar-00',)	n	0.0
+hour_marks	timevalue	378	TIMEVALUE({1})	('Mar-28',)	n	0.0
+hour_marks	timevalue	379	TIMEVALUE({1})	('Mar-29',)	n	0.0
+hour_marks	timevalue	380	TIMEVALUE({1})	('Mar-30',)	n	0.0
+hour_marks	timevalue	381	TIMEVALUE({1})	('Mar-31',)	n	0.0
+hour_marks	timevalue	382	TIMEVALUE({1})	('Mar-32',)	n	0.0
+hour_marks	timevalue	383	TIMEVALUE({1})	('Mar-49',)	n	0.0
+hour_marks	timevalue	384	TIMEVALUE({1})	('Mar-50',)	n	0.0
+hour_marks	timevalue	385	TIMEVALUE({1})	('Mar-99',)	n	0.0
+hour_marks	timevalue	386	TIMEVALUE({1})	('Mar 32',)	n	0.0
+hour_marks	timevalue	387	TIMEVALUE({1})	('March 32',)	n	0.0
+hour_marks	timevalue	388	TIMEVALUE({1})	('Mar/32',)	n	0.0
+hour_marks	timevalue	389	TIMEVALUE({1})	('Apr-30',)	n	0.0
+hour_marks	timevalue	390	TIMEVALUE({1})	('Apr-31',)	n	0.0
+hour_marks	timevalue	391	TIMEVALUE({1})	('Feb-29',)	n	0.0
+hour_marks	timevalue	392	TIMEVALUE({1})	('Feb-30',)	n	0.0
+hour_marks	timevalue	393	TIMEVALUE({1})	('5-Mar-29',)	n	0.0
+hour_marks	timevalue	394	TIMEVALUE({1})	('5-Mar-30',)	n	0.0
+hour_marks	timevalue	395	TIMEVALUE({1})	('5-Mar-32',)	n	0.0
+hour_marks	timevalue	396	TIMEVALUE({1})	('5-Mar-49',)	n	0.0
+hour_marks	timevalue	397	TIMEVALUE({1})	('5-Mar-50',)	n	0.0
+hour_marks	timevalue	398	TIMEVALUE({1})	('3/5/29',)	n	0.0
+hour_marks	timevalue	399	TIMEVALUE({1})	('3/5/30',)	n	0.0
+hour_marks	timevalue	400	TIMEVALUE({1})	('3/5/32',)	n	0.0
+hour_marks	timevalue	401	TIMEVALUE({1})	('Mar 5, 32',)	n	0.0
+hour_marks	timevalue	402	TIMEVALUE({1})	('Mar-32 2 PM',)	n	0.5833333333339397
+hour_marks	timevalue	403	TIMEVALUE({1})	('Mar-1932',)	n	0.0
+hour_marks	timevalue	404	TIMEVALUE({1})	('Mar-2032',)	n	0.0
+hour_marks	countif	405	COUNTIF(BB1:BB12,{1})	('0 AM',)	n	2.0
+hour_marks	countif	406	COUNTIF(BB1:BB12,{1})	('>0 AM',)	n	6.0
+hour_marks	countif	407	COUNTIF(BB1:BB12,{1})	('0 PM',)	n	2.0
+hour_marks	countif	408	COUNTIF(BB1:BB12,{1})	('>0 PM',)	n	5.0
+hour_marks	countif	409	COUNTIF(BB1:BB12,{1})	('0 p',)	n	2.0
+hour_marks	countif	410	COUNTIF(BB1:BB12,{1})	('>0 p',)	n	5.0
+hour_marks	countif	411	COUNTIF(BB1:BB12,{1})	('0:30 PM',)	n	1.0
+hour_marks	countif	412	COUNTIF(BB1:BB12,{1})	('>0:30 PM',)	n	4.0
+hour_marks	countif	413	COUNTIF(BB1:BB12,{1})	('2 PM.',)	n	2.0
+hour_marks	countif	414	COUNTIF(BB1:BB12,{1})	('>2 PM.',)	n	3.0
+hour_marks	countif	415	COUNTIF(BB1:BB12,{1})	('2:30 PM.',)	n	2.0
+hour_marks	countif	416	COUNTIF(BB1:BB12,{1})	('>2:30 PM.',)	n	2.0
+hour_marks	countif	417	COUNTIF(BB1:BB12,{1})	('Mar-32',)	n	2.0
+hour_marks	countif	418	COUNTIF(BB1:BB12,{1})	('>Mar-32',)	n	1.0

@@ -179,6 +179,11 @@ patterns, `NUMBERVALUE`'s defaults are the region's separators, `FORMULATEXT` an
 its list separator (between an array's columns `\` where the decimal separator is a comma), a
 criterion's text and a complex number's parts are read as `VALUE` reads them, `CELL("format")` is `D1`
 for a short date that begins with the day, and `TEXT` reads its code by the region in xlformat.
+One mark may close a half of the day, the decimal separator at the text's end or the point a short
+date is written with: `2 PM.` is a time in en-US and German, `2 PM,` in German alone, and `2:30 p.` is
+none in Spain. Inside a half of the day such as `p. m.` Excel for Mac takes an ordinary, a no-break or
+a narrow no-break space, Excel for Windows only the one its own has: ordinary in Mexico, U+202F in
+Argentina, U+00A0 in Colombia (captures `mexican_spaces`, `argentine_spaces`, `colombian_spaces`).
 `DATEVALUE` and `VALUE` turn two-digit years at 2029 whatever `two_digit_year_max` says. The order of
 text (but in Spanish, §4.3's order of text), `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
 computes them again.
@@ -191,8 +196,8 @@ for a negative (but not `(-5)`); grouping commas when every group after the firs
 digits (`1,2345` is 12345, `12,34` is refused); an exponent; mixed fractions (`1 1/2`); Arabic-Indic
 digits (not fullwidth ones); dates (`3/4/2025`, `3/4/25`, `2025-03-04`, `4-Mar-2025`, `Mar 4, 2025`,
 `4 March 2025`, `Mar 2025`, and `3/4` or `1-2` in the current year, `1/0` as January 2000), times
-(`10:30`, `10:30 PM`, `2 PM`, `2:30 p`, `10:30:15.5`, hours past 24 and minutes past 59; suite
-`date_marks`), `/`, `-` or spaces beside a month's name (`5/Mar/2026`), and a date with a time in
+(`10:30`, `10:30 PM`, `2 PM`, `2:30 p`, `10:30:15.5`, hours past 24 and minutes past 59; with a half
+of the day hours 0 to 12, `0 PM` being noon, and minutes to 59; suites `date_marks`, `hour_marks`), `/`, `-` or spaces beside a month's name (`5/Mar/2026`), and a date with a time in
 either order. Two-digit years below 30 are 20xx. It keeps the first 15 significant digits and drops
 the rest, refuses magnitudes from 1E308 up, and gives 0 below the smallest normal double. `VALUE`
 and `+0` agree on every text and differ on logicals: `VALUE(TRUE)` is `#VALUE!`, `TRUE+0` is 1.
