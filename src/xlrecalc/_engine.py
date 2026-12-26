@@ -38,7 +38,7 @@ from xlrecalc._arrays import (
 )
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
-from xlrecalc._compare import characters, compare, lookup_equal, spellings
+from xlrecalc._compare import characters, compare, lookup_equal, spellings, text_order
 from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
@@ -385,7 +385,8 @@ class Engine:
         )
         self.regional_settings = settle(platform, regional_settings)[1]
         """The viewer's regional settings (``regional_settings=``), every field filled in."""
-        self.region = region(self.regional_settings)
+        self.region = region(self.regional_settings, self.platform)
+        self.text_order = text_order(self.platform, self.regional_settings.region)
         """What the conversions between text and numbers read of them."""
         self.iterate = iterate
         """The workbook has iterative calculation on (``<calcPr iterate>``): §7.2."""
@@ -1955,9 +1956,9 @@ class Engine:
         names = [s.name for s in self.sheets]
 
         def before(a: int, b: int) -> int:
-            if compare(names[a], names[b], "<", platform=self.platform) is True:
+            if compare(names[a], names[b], "<", platform=self.text_order) is True:
                 return -1
-            return 1 if compare(names[a], names[b], ">", platform=self.platform) is True else 0
+            return 1 if compare(names[a], names[b], ">", platform=self.text_order) is True else 0
 
         by_name = sorted(range(len(names)), key=cmp_to_key(before))
         rank = {sheet: i for i, sheet in enumerate(by_name)}

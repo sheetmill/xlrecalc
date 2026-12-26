@@ -1,0 +1,1398 @@
+# suite: english_spain_order
+# generator: capture/suites.py:tilde_order, capture/job.py
+# method: the job beside this file (english_spain_order.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-ES",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-ES",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "english_spain_order.xlsx": {
+#      "bytes": 23200,
+#      "sha256": "42e22f28ff4295f58284d769711aefdd0b2ed3476087a022fe4e0119dd61ea2d"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261225-160000-english-spain-order",
+#    "manifest_sha256": "5fe589334d359f3a8e1e25b5e1f631d9ec59818c6ca33a4bf57b319013c05ba2",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       1.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "y",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "General",
+#       2.0,
+#       0.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       0.0,
+#       false,
+#       false,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       false,
+#       true,
+#       true,
+#       false,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       1.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "y",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "General",
+#       2.0,
+#       0.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       0.0,
+#       false,
+#       false,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       false,
+#       true,
+#       true,
+#       false,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "regional_settings": {
+#      "Locale": "00001000",
+#      "LocaleName": "en-ES"
+#     },
+#     "values": {
+#      "Locale": "00001000",
+#      "LocaleName": "en-ES",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "1",
+#      "iCurrDigits": "2",
+#      "iCurrency": "0",
+#      "iDate": "0",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "6",
+#      "iFirstWeekOfYear": "0",
+#      "iLZero": "1",
+#      "iMeasure": "1",
+#      "iNegCurr": "0",
+#      "iNegNumber": "1",
+#      "iPaperSize": "1",
+#      "iTLZero": "0",
+#      "iTime": "0",
+#      "iTimePrefix": "0",
+#      "s1159": "AM",
+#      "s2359": "PM",
+#      "sCurrency": "$",
+#      "sDate": "/",
+#      "sDecimal": ".",
+#      "sGrouping": "3;0",
+#      "sLanguage": "ENU",
+#      "sList": ",",
+#      "sLongDate": "dddd, MMMM d, yyyy",
+#      "sMonDecimalSep": ".",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ",",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "M/d/yyyy",
+#      "sShortTime": "h:mm tt",
+#      "sThousand": ",",
+#      "sTime": ":",
+#      "sTimeFormat": "h:mm:ss tt",
+#      "sYearMonth": "MMMM yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.135"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+english_spain_order	lt	1	{1}<{2}	('n', 'N')	b	False
+english_spain_order	lt	2	{1}<{2}	('n', 'ñ')	b	True
+english_spain_order	lt	3	{1}<{2}	('n', 'Ñ')	b	True
+english_spain_order	lt	4	{1}<{2}	('n', 'ñ')	b	True
+english_spain_order	lt	5	{1}<{2}	('n', 'na')	b	True
+english_spain_order	lt	6	{1}<{2}	('n', 'nz')	b	True
+english_spain_order	lt	7	{1}<{2}	('n', 'ña')	b	True
+english_spain_order	lt	8	{1}<{2}	('n', 'ñu')	b	True
+english_spain_order	lt	9	{1}<{2}	('n', 'nandú')	b	True
+english_spain_order	lt	10	{1}<{2}	('n', 'ñandú')	b	True
+english_spain_order	lt	11	{1}<{2}	('n', 'o')	b	True
+english_spain_order	lt	12	{1}<{2}	('n', 'O')	b	True
+english_spain_order	lt	13	{1}<{2}	('n', 'ó')	b	True
+english_spain_order	lt	14	{1}<{2}	('n', 'ob')	b	True
+english_spain_order	lt	15	{1}<{2}	('n', 'an')	b	False
+english_spain_order	lt	16	{1}<{2}	('n', 'añ')	b	False
+english_spain_order	lt	17	{1}<{2}	('n', 'año')	b	False
+english_spain_order	lt	18	{1}<{2}	('n', 'ano')	b	False
+english_spain_order	lt	19	{1}<{2}	('n', 'anz')	b	False
+english_spain_order	lt	20	{1}<{2}	('n', 'ao')	b	False
+english_spain_order	lt	21	{1}<{2}	('n', 'niño')	b	True
+english_spain_order	lt	22	{1}<{2}	('n', 'ninos')	b	True
+english_spain_order	lt	23	{1}<{2}	('n', 'ch')	b	False
+english_spain_order	lt	24	{1}<{2}	('n', 'cz')	b	False
+english_spain_order	lt	25	{1}<{2}	('n', 'll')	b	False
+english_spain_order	lt	26	{1}<{2}	('n', 'lz')	b	False
+english_spain_order	lt	27	{1}<{2}	('n', "'ñ")	b	True
+english_spain_order	lt	28	{1}<{2}	('n', 'ñ-a')	b	True
+english_spain_order	lt	29	{1}<{2}	('n', 'ña-b')	b	True
+english_spain_order	lt	30	{1}<{2}	('N', 'ñ')	b	True
+english_spain_order	lt	31	{1}<{2}	('N', 'Ñ')	b	True
+english_spain_order	lt	32	{1}<{2}	('N', 'ñ')	b	True
+english_spain_order	lt	33	{1}<{2}	('N', 'na')	b	True
+english_spain_order	lt	34	{1}<{2}	('N', 'nz')	b	True
+english_spain_order	lt	35	{1}<{2}	('N', 'ña')	b	True
+english_spain_order	lt	36	{1}<{2}	('N', 'ñu')	b	True
+english_spain_order	lt	37	{1}<{2}	('N', 'nandú')	b	True
+english_spain_order	lt	38	{1}<{2}	('N', 'ñandú')	b	True
+english_spain_order	lt	39	{1}<{2}	('N', 'o')	b	True
+english_spain_order	lt	40	{1}<{2}	('N', 'O')	b	True
+english_spain_order	lt	41	{1}<{2}	('N', 'ó')	b	True
+english_spain_order	lt	42	{1}<{2}	('N', 'ob')	b	True
+english_spain_order	lt	43	{1}<{2}	('N', 'an')	b	False
+english_spain_order	lt	44	{1}<{2}	('N', 'añ')	b	False
+english_spain_order	lt	45	{1}<{2}	('N', 'año')	b	False
+english_spain_order	lt	46	{1}<{2}	('N', 'ano')	b	False
+english_spain_order	lt	47	{1}<{2}	('N', 'anz')	b	False
+english_spain_order	lt	48	{1}<{2}	('N', 'ao')	b	False
+english_spain_order	lt	49	{1}<{2}	('N', 'niño')	b	True
+english_spain_order	lt	50	{1}<{2}	('N', 'ninos')	b	True
+english_spain_order	lt	51	{1}<{2}	('N', 'ch')	b	False
+english_spain_order	lt	52	{1}<{2}	('N', 'cz')	b	False
+english_spain_order	lt	53	{1}<{2}	('N', 'll')	b	False
+english_spain_order	lt	54	{1}<{2}	('N', 'lz')	b	False
+english_spain_order	lt	55	{1}<{2}	('N', "'ñ")	b	True
+english_spain_order	lt	56	{1}<{2}	('N', 'ñ-a')	b	True
+english_spain_order	lt	57	{1}<{2}	('N', 'ña-b')	b	True
+english_spain_order	lt	58	{1}<{2}	('ñ', 'Ñ')	b	False
+english_spain_order	lt	59	{1}<{2}	('ñ', 'ñ')	b	False
+english_spain_order	lt	60	{1}<{2}	('ñ', 'na')	b	True
+english_spain_order	lt	61	{1}<{2}	('ñ', 'nz')	b	True
+english_spain_order	lt	62	{1}<{2}	('ñ', 'ña')	b	True
+english_spain_order	lt	63	{1}<{2}	('ñ', 'ñu')	b	True
+english_spain_order	lt	64	{1}<{2}	('ñ', 'nandú')	b	True
+english_spain_order	lt	65	{1}<{2}	('ñ', 'ñandú')	b	True
+english_spain_order	lt	66	{1}<{2}	('ñ', 'o')	b	True
+english_spain_order	lt	67	{1}<{2}	('ñ', 'O')	b	True
+english_spain_order	lt	68	{1}<{2}	('ñ', 'ó')	b	True
+english_spain_order	lt	69	{1}<{2}	('ñ', 'ob')	b	True
+english_spain_order	lt	70	{1}<{2}	('ñ', 'an')	b	False
+english_spain_order	lt	71	{1}<{2}	('ñ', 'añ')	b	False
+english_spain_order	lt	72	{1}<{2}	('ñ', 'año')	b	False
+english_spain_order	lt	73	{1}<{2}	('ñ', 'ano')	b	False
+english_spain_order	lt	74	{1}<{2}	('ñ', 'anz')	b	False
+english_spain_order	lt	75	{1}<{2}	('ñ', 'ao')	b	False
+english_spain_order	lt	76	{1}<{2}	('ñ', 'niño')	b	True
+english_spain_order	lt	77	{1}<{2}	('ñ', 'ninos')	b	True
+english_spain_order	lt	78	{1}<{2}	('ñ', 'ch')	b	False
+english_spain_order	lt	79	{1}<{2}	('ñ', 'cz')	b	False
+english_spain_order	lt	80	{1}<{2}	('ñ', 'll')	b	False
+english_spain_order	lt	81	{1}<{2}	('ñ', 'lz')	b	False
+english_spain_order	lt	82	{1}<{2}	('ñ', "'ñ")	b	True
+english_spain_order	lt	83	{1}<{2}	('ñ', 'ñ-a')	b	True
+english_spain_order	lt	84	{1}<{2}	('ñ', 'ña-b')	b	True
+english_spain_order	lt	85	{1}<{2}	('Ñ', 'ñ')	b	False
+english_spain_order	lt	86	{1}<{2}	('Ñ', 'na')	b	True
+english_spain_order	lt	87	{1}<{2}	('Ñ', 'nz')	b	True
+english_spain_order	lt	88	{1}<{2}	('Ñ', 'ña')	b	True
+english_spain_order	lt	89	{1}<{2}	('Ñ', 'ñu')	b	True
+english_spain_order	lt	90	{1}<{2}	('Ñ', 'nandú')	b	True
+english_spain_order	lt	91	{1}<{2}	('Ñ', 'ñandú')	b	True
+english_spain_order	lt	92	{1}<{2}	('Ñ', 'o')	b	True
+english_spain_order	lt	93	{1}<{2}	('Ñ', 'O')	b	True
+english_spain_order	lt	94	{1}<{2}	('Ñ', 'ó')	b	True
+english_spain_order	lt	95	{1}<{2}	('Ñ', 'ob')	b	True
+english_spain_order	lt	96	{1}<{2}	('Ñ', 'an')	b	False
+english_spain_order	lt	97	{1}<{2}	('Ñ', 'añ')	b	False
+english_spain_order	lt	98	{1}<{2}	('Ñ', 'año')	b	False
+english_spain_order	lt	99	{1}<{2}	('Ñ', 'ano')	b	False
+english_spain_order	lt	100	{1}<{2}	('Ñ', 'anz')	b	False
+english_spain_order	lt	101	{1}<{2}	('Ñ', 'ao')	b	False
+english_spain_order	lt	102	{1}<{2}	('Ñ', 'niño')	b	True
+english_spain_order	lt	103	{1}<{2}	('Ñ', 'ninos')	b	True
+english_spain_order	lt	104	{1}<{2}	('Ñ', 'ch')	b	False
+english_spain_order	lt	105	{1}<{2}	('Ñ', 'cz')	b	False
+english_spain_order	lt	106	{1}<{2}	('Ñ', 'll')	b	False
+english_spain_order	lt	107	{1}<{2}	('Ñ', 'lz')	b	False
+english_spain_order	lt	108	{1}<{2}	('Ñ', "'ñ")	b	True
+english_spain_order	lt	109	{1}<{2}	('Ñ', 'ñ-a')	b	True
+english_spain_order	lt	110	{1}<{2}	('Ñ', 'ña-b')	b	True
+english_spain_order	lt	111	{1}<{2}	('ñ', 'na')	b	True
+english_spain_order	lt	112	{1}<{2}	('ñ', 'nz')	b	True
+english_spain_order	lt	113	{1}<{2}	('ñ', 'ña')	b	True
+english_spain_order	lt	114	{1}<{2}	('ñ', 'ñu')	b	True
+english_spain_order	lt	115	{1}<{2}	('ñ', 'nandú')	b	True
+english_spain_order	lt	116	{1}<{2}	('ñ', 'ñandú')	b	True
+english_spain_order	lt	117	{1}<{2}	('ñ', 'o')	b	True
+english_spain_order	lt	118	{1}<{2}	('ñ', 'O')	b	True
+english_spain_order	lt	119	{1}<{2}	('ñ', 'ó')	b	True
+english_spain_order	lt	120	{1}<{2}	('ñ', 'ob')	b	True
+english_spain_order	lt	121	{1}<{2}	('ñ', 'an')	b	False
+english_spain_order	lt	122	{1}<{2}	('ñ', 'añ')	b	False
+english_spain_order	lt	123	{1}<{2}	('ñ', 'año')	b	False
+english_spain_order	lt	124	{1}<{2}	('ñ', 'ano')	b	False
+english_spain_order	lt	125	{1}<{2}	('ñ', 'anz')	b	False
+english_spain_order	lt	126	{1}<{2}	('ñ', 'ao')	b	False
+english_spain_order	lt	127	{1}<{2}	('ñ', 'niño')	b	True
+english_spain_order	lt	128	{1}<{2}	('ñ', 'ninos')	b	True
+english_spain_order	lt	129	{1}<{2}	('ñ', 'ch')	b	False
+english_spain_order	lt	130	{1}<{2}	('ñ', 'cz')	b	False
+english_spain_order	lt	131	{1}<{2}	('ñ', 'll')	b	False
+english_spain_order	lt	132	{1}<{2}	('ñ', 'lz')	b	False
+english_spain_order	lt	133	{1}<{2}	('ñ', "'ñ")	b	True
+english_spain_order	lt	134	{1}<{2}	('ñ', 'ñ-a')	b	True
+english_spain_order	lt	135	{1}<{2}	('ñ', 'ña-b')	b	True
+english_spain_order	lt	136	{1}<{2}	('na', 'nz')	b	True
+english_spain_order	lt	137	{1}<{2}	('na', 'ña')	b	True
+english_spain_order	lt	138	{1}<{2}	('na', 'ñu')	b	True
+english_spain_order	lt	139	{1}<{2}	('na', 'nandú')	b	True
+english_spain_order	lt	140	{1}<{2}	('na', 'ñandú')	b	True
+english_spain_order	lt	141	{1}<{2}	('na', 'o')	b	True
+english_spain_order	lt	142	{1}<{2}	('na', 'O')	b	True
+english_spain_order	lt	143	{1}<{2}	('na', 'ó')	b	True
+english_spain_order	lt	144	{1}<{2}	('na', 'ob')	b	True
+english_spain_order	lt	145	{1}<{2}	('na', 'an')	b	False
+english_spain_order	lt	146	{1}<{2}	('na', 'añ')	b	False
+english_spain_order	lt	147	{1}<{2}	('na', 'año')	b	False
+english_spain_order	lt	148	{1}<{2}	('na', 'ano')	b	False
+english_spain_order	lt	149	{1}<{2}	('na', 'anz')	b	False
+english_spain_order	lt	150	{1}<{2}	('na', 'ao')	b	False
+english_spain_order	lt	151	{1}<{2}	('na', 'niño')	b	True
+english_spain_order	lt	152	{1}<{2}	('na', 'ninos')	b	True
+english_spain_order	lt	153	{1}<{2}	('na', 'ch')	b	False
+english_spain_order	lt	154	{1}<{2}	('na', 'cz')	b	False
+english_spain_order	lt	155	{1}<{2}	('na', 'll')	b	False
+english_spain_order	lt	156	{1}<{2}	('na', 'lz')	b	False
+english_spain_order	lt	157	{1}<{2}	('na', "'ñ")	b	False
+english_spain_order	lt	158	{1}<{2}	('na', 'ñ-a')	b	True
+english_spain_order	lt	159	{1}<{2}	('na', 'ña-b')	b	True
+english_spain_order	lt	160	{1}<{2}	('nz', 'ña')	b	False
+english_spain_order	lt	161	{1}<{2}	('nz', 'ñu')	b	False
+english_spain_order	lt	162	{1}<{2}	('nz', 'nandú')	b	False
+english_spain_order	lt	163	{1}<{2}	('nz', 'ñandú')	b	False
+english_spain_order	lt	164	{1}<{2}	('nz', 'o')	b	True
+english_spain_order	lt	165	{1}<{2}	('nz', 'O')	b	True
+english_spain_order	lt	166	{1}<{2}	('nz', 'ó')	b	True
+english_spain_order	lt	167	{1}<{2}	('nz', 'ob')	b	True
+english_spain_order	lt	168	{1}<{2}	('nz', 'an')	b	False
+english_spain_order	lt	169	{1}<{2}	('nz', 'añ')	b	False
+english_spain_order	lt	170	{1}<{2}	('nz', 'año')	b	False
+english_spain_order	lt	171	{1}<{2}	('nz', 'ano')	b	False
+english_spain_order	lt	172	{1}<{2}	('nz', 'anz')	b	False
+english_spain_order	lt	173	{1}<{2}	('nz', 'ao')	b	False
+english_spain_order	lt	174	{1}<{2}	('nz', 'niño')	b	False
+english_spain_order	lt	175	{1}<{2}	('nz', 'ninos')	b	False
+english_spain_order	lt	176	{1}<{2}	('nz', 'ch')	b	False
+english_spain_order	lt	177	{1}<{2}	('nz', 'cz')	b	False
+english_spain_order	lt	178	{1}<{2}	('nz', 'll')	b	False
+english_spain_order	lt	179	{1}<{2}	('nz', 'lz')	b	False
+english_spain_order	lt	180	{1}<{2}	('nz', "'ñ")	b	False
+english_spain_order	lt	181	{1}<{2}	('nz', 'ñ-a')	b	False
+english_spain_order	lt	182	{1}<{2}	('nz', 'ña-b')	b	False
+english_spain_order	lt	183	{1}<{2}	('ña', 'ñu')	b	True
+english_spain_order	lt	184	{1}<{2}	('ña', 'nandú')	b	True
+english_spain_order	lt	185	{1}<{2}	('ña', 'ñandú')	b	True
+english_spain_order	lt	186	{1}<{2}	('ña', 'o')	b	True
+english_spain_order	lt	187	{1}<{2}	('ña', 'O')	b	True
+english_spain_order	lt	188	{1}<{2}	('ña', 'ó')	b	True
+english_spain_order	lt	189	{1}<{2}	('ña', 'ob')	b	True
+english_spain_order	lt	190	{1}<{2}	('ña', 'an')	b	False
+english_spain_order	lt	191	{1}<{2}	('ña', 'añ')	b	False
+english_spain_order	lt	192	{1}<{2}	('ña', 'año')	b	False
+english_spain_order	lt	193	{1}<{2}	('ña', 'ano')	b	False
+english_spain_order	lt	194	{1}<{2}	('ña', 'anz')	b	False
+english_spain_order	lt	195	{1}<{2}	('ña', 'ao')	b	False
+english_spain_order	lt	196	{1}<{2}	('ña', 'niño')	b	True
+english_spain_order	lt	197	{1}<{2}	('ña', 'ninos')	b	True
+english_spain_order	lt	198	{1}<{2}	('ña', 'ch')	b	False
+english_spain_order	lt	199	{1}<{2}	('ña', 'cz')	b	False
+english_spain_order	lt	200	{1}<{2}	('ña', 'll')	b	False
+english_spain_order	lt	201	{1}<{2}	('ña', 'lz')	b	False
+english_spain_order	lt	202	{1}<{2}	('ña', "'ñ")	b	False
+english_spain_order	lt	203	{1}<{2}	('ña', 'ñ-a')	b	True
+english_spain_order	lt	204	{1}<{2}	('ña', 'ña-b')	b	True
+english_spain_order	lt	205	{1}<{2}	('ñu', 'nandú')	b	False
+english_spain_order	lt	206	{1}<{2}	('ñu', 'ñandú')	b	False
+english_spain_order	lt	207	{1}<{2}	('ñu', 'o')	b	True
+english_spain_order	lt	208	{1}<{2}	('ñu', 'O')	b	True
+english_spain_order	lt	209	{1}<{2}	('ñu', 'ó')	b	True
+english_spain_order	lt	210	{1}<{2}	('ñu', 'ob')	b	True
+english_spain_order	lt	211	{1}<{2}	('ñu', 'an')	b	False
+english_spain_order	lt	212	{1}<{2}	('ñu', 'añ')	b	False
+english_spain_order	lt	213	{1}<{2}	('ñu', 'año')	b	False
+english_spain_order	lt	214	{1}<{2}	('ñu', 'ano')	b	False
+english_spain_order	lt	215	{1}<{2}	('ñu', 'anz')	b	False
+english_spain_order	lt	216	{1}<{2}	('ñu', 'ao')	b	False
+english_spain_order	lt	217	{1}<{2}	('ñu', 'niño')	b	False
+english_spain_order	lt	218	{1}<{2}	('ñu', 'ninos')	b	False
+english_spain_order	lt	219	{1}<{2}	('ñu', 'ch')	b	False
+english_spain_order	lt	220	{1}<{2}	('ñu', 'cz')	b	False
+english_spain_order	lt	221	{1}<{2}	('ñu', 'll')	b	False
+english_spain_order	lt	222	{1}<{2}	('ñu', 'lz')	b	False
+english_spain_order	lt	223	{1}<{2}	('ñu', "'ñ")	b	False
+english_spain_order	lt	224	{1}<{2}	('ñu', 'ñ-a')	b	False
+english_spain_order	lt	225	{1}<{2}	('ñu', 'ña-b')	b	False
+english_spain_order	lt	226	{1}<{2}	('nandú', 'ñandú')	b	True
+english_spain_order	lt	227	{1}<{2}	('nandú', 'o')	b	True
+english_spain_order	lt	228	{1}<{2}	('nandú', 'O')	b	True
+english_spain_order	lt	229	{1}<{2}	('nandú', 'ó')	b	True
+english_spain_order	lt	230	{1}<{2}	('nandú', 'ob')	b	True
+english_spain_order	lt	231	{1}<{2}	('nandú', 'an')	b	False
+english_spain_order	lt	232	{1}<{2}	('nandú', 'añ')	b	False
+english_spain_order	lt	233	{1}<{2}	('nandú', 'año')	b	False
+english_spain_order	lt	234	{1}<{2}	('nandú', 'ano')	b	False
+english_spain_order	lt	235	{1}<{2}	('nandú', 'anz')	b	False
+english_spain_order	lt	236	{1}<{2}	('nandú', 'ao')	b	False
+english_spain_order	lt	237	{1}<{2}	('nandú', 'niño')	b	True
+english_spain_order	lt	238	{1}<{2}	('nandú', 'ninos')	b	True
+english_spain_order	lt	239	{1}<{2}	('nandú', 'ch')	b	False
+english_spain_order	lt	240	{1}<{2}	('nandú', 'cz')	b	False
+english_spain_order	lt	241	{1}<{2}	('nandú', 'll')	b	False
+english_spain_order	lt	242	{1}<{2}	('nandú', 'lz')	b	False
+english_spain_order	lt	243	{1}<{2}	('nandú', "'ñ")	b	False
+english_spain_order	lt	244	{1}<{2}	('nandú', 'ñ-a')	b	False
+english_spain_order	lt	245	{1}<{2}	('nandú', 'ña-b')	b	False
+english_spain_order	lt	246	{1}<{2}	('ñandú', 'o')	b	True
+english_spain_order	lt	247	{1}<{2}	('ñandú', 'O')	b	True
+english_spain_order	lt	248	{1}<{2}	('ñandú', 'ó')	b	True
+english_spain_order	lt	249	{1}<{2}	('ñandú', 'ob')	b	True
+english_spain_order	lt	250	{1}<{2}	('ñandú', 'an')	b	False
+english_spain_order	lt	251	{1}<{2}	('ñandú', 'añ')	b	False
+english_spain_order	lt	252	{1}<{2}	('ñandú', 'año')	b	False
+english_spain_order	lt	253	{1}<{2}	('ñandú', 'ano')	b	False
+english_spain_order	lt	254	{1}<{2}	('ñandú', 'anz')	b	False
+english_spain_order	lt	255	{1}<{2}	('ñandú', 'ao')	b	False
+english_spain_order	lt	256	{1}<{2}	('ñandú', 'niño')	b	True
+english_spain_order	lt	257	{1}<{2}	('ñandú', 'ninos')	b	True
+english_spain_order	lt	258	{1}<{2}	('ñandú', 'ch')	b	False
+english_spain_order	lt	259	{1}<{2}	('ñandú', 'cz')	b	False
+english_spain_order	lt	260	{1}<{2}	('ñandú', 'll')	b	False
+english_spain_order	lt	261	{1}<{2}	('ñandú', 'lz')	b	False
+english_spain_order	lt	262	{1}<{2}	('ñandú', "'ñ")	b	False
+english_spain_order	lt	263	{1}<{2}	('ñandú', 'ñ-a')	b	False
+english_spain_order	lt	264	{1}<{2}	('ñandú', 'ña-b')	b	False
+english_spain_order	lt	265	{1}<{2}	('o', 'O')	b	False
+english_spain_order	lt	266	{1}<{2}	('o', 'ó')	b	True
+english_spain_order	lt	267	{1}<{2}	('o', 'ob')	b	True
+english_spain_order	lt	268	{1}<{2}	('o', 'an')	b	False
+english_spain_order	lt	269	{1}<{2}	('o', 'añ')	b	False
+english_spain_order	lt	270	{1}<{2}	('o', 'año')	b	False
+english_spain_order	lt	271	{1}<{2}	('o', 'ano')	b	False
+english_spain_order	lt	272	{1}<{2}	('o', 'anz')	b	False
+english_spain_order	lt	273	{1}<{2}	('o', 'ao')	b	False
+english_spain_order	lt	274	{1}<{2}	('o', 'niño')	b	False
+english_spain_order	lt	275	{1}<{2}	('o', 'ninos')	b	False
+english_spain_order	lt	276	{1}<{2}	('o', 'ch')	b	False
+english_spain_order	lt	277	{1}<{2}	('o', 'cz')	b	False
+english_spain_order	lt	278	{1}<{2}	('o', 'll')	b	False
+english_spain_order	lt	279	{1}<{2}	('o', 'lz')	b	False
+english_spain_order	lt	280	{1}<{2}	('o', "'ñ")	b	False
+english_spain_order	lt	281	{1}<{2}	('o', 'ñ-a')	b	False
+english_spain_order	lt	282	{1}<{2}	('o', 'ña-b')	b	False
+english_spain_order	lt	283	{1}<{2}	('O', 'ó')	b	True
+english_spain_order	lt	284	{1}<{2}	('O', 'ob')	b	True
+english_spain_order	lt	285	{1}<{2}	('O', 'an')	b	False
+english_spain_order	lt	286	{1}<{2}	('O', 'añ')	b	False
+english_spain_order	lt	287	{1}<{2}	('O', 'año')	b	False
+english_spain_order	lt	288	{1}<{2}	('O', 'ano')	b	False
+english_spain_order	lt	289	{1}<{2}	('O', 'anz')	b	False
+english_spain_order	lt	290	{1}<{2}	('O', 'ao')	b	False
+english_spain_order	lt	291	{1}<{2}	('O', 'niño')	b	False
+english_spain_order	lt	292	{1}<{2}	('O', 'ninos')	b	False
+english_spain_order	lt	293	{1}<{2}	('O', 'ch')	b	False
+english_spain_order	lt	294	{1}<{2}	('O', 'cz')	b	False
+english_spain_order	lt	295	{1}<{2}	('O', 'll')	b	False
+english_spain_order	lt	296	{1}<{2}	('O', 'lz')	b	False
+english_spain_order	lt	297	{1}<{2}	('O', "'ñ")	b	False
+english_spain_order	lt	298	{1}<{2}	('O', 'ñ-a')	b	False
+english_spain_order	lt	299	{1}<{2}	('O', 'ña-b')	b	False
+english_spain_order	lt	300	{1}<{2}	('ó', 'ob')	b	True
+english_spain_order	lt	301	{1}<{2}	('ó', 'an')	b	False
+english_spain_order	lt	302	{1}<{2}	('ó', 'añ')	b	False
+english_spain_order	lt	303	{1}<{2}	('ó', 'año')	b	False
+english_spain_order	lt	304	{1}<{2}	('ó', 'ano')	b	False
+english_spain_order	lt	305	{1}<{2}	('ó', 'anz')	b	False
+english_spain_order	lt	306	{1}<{2}	('ó', 'ao')	b	False
+english_spain_order	lt	307	{1}<{2}	('ó', 'niño')	b	False
+english_spain_order	lt	308	{1}<{2}	('ó', 'ninos')	b	False
+english_spain_order	lt	309	{1}<{2}	('ó', 'ch')	b	False
+english_spain_order	lt	310	{1}<{2}	('ó', 'cz')	b	False
+english_spain_order	lt	311	{1}<{2}	('ó', 'll')	b	False
+english_spain_order	lt	312	{1}<{2}	('ó', 'lz')	b	False
+english_spain_order	lt	313	{1}<{2}	('ó', "'ñ")	b	False
+english_spain_order	lt	314	{1}<{2}	('ó', 'ñ-a')	b	False
+english_spain_order	lt	315	{1}<{2}	('ó', 'ña-b')	b	False
+english_spain_order	lt	316	{1}<{2}	('ob', 'an')	b	False
+english_spain_order	lt	317	{1}<{2}	('ob', 'añ')	b	False
+english_spain_order	lt	318	{1}<{2}	('ob', 'año')	b	False
+english_spain_order	lt	319	{1}<{2}	('ob', 'ano')	b	False
+english_spain_order	lt	320	{1}<{2}	('ob', 'anz')	b	False
+english_spain_order	lt	321	{1}<{2}	('ob', 'ao')	b	False
+english_spain_order	lt	322	{1}<{2}	('ob', 'niño')	b	False
+english_spain_order	lt	323	{1}<{2}	('ob', 'ninos')	b	False
+english_spain_order	lt	324	{1}<{2}	('ob', 'ch')	b	False
+english_spain_order	lt	325	{1}<{2}	('ob', 'cz')	b	False
+english_spain_order	lt	326	{1}<{2}	('ob', 'll')	b	False
+english_spain_order	lt	327	{1}<{2}	('ob', 'lz')	b	False
+english_spain_order	lt	328	{1}<{2}	('ob', "'ñ")	b	False
+english_spain_order	lt	329	{1}<{2}	('ob', 'ñ-a')	b	False
+english_spain_order	lt	330	{1}<{2}	('ob', 'ña-b')	b	False
+english_spain_order	lt	331	{1}<{2}	('an', 'añ')	b	True
+english_spain_order	lt	332	{1}<{2}	('an', 'año')	b	True
+english_spain_order	lt	333	{1}<{2}	('an', 'ano')	b	True
+english_spain_order	lt	334	{1}<{2}	('an', 'anz')	b	True
+english_spain_order	lt	335	{1}<{2}	('an', 'ao')	b	True
+english_spain_order	lt	336	{1}<{2}	('an', 'niño')	b	True
+english_spain_order	lt	337	{1}<{2}	('an', 'ninos')	b	True
+english_spain_order	lt	338	{1}<{2}	('an', 'ch')	b	True
+english_spain_order	lt	339	{1}<{2}	('an', 'cz')	b	True
+english_spain_order	lt	340	{1}<{2}	('an', 'll')	b	True
+english_spain_order	lt	341	{1}<{2}	('an', 'lz')	b	True
+english_spain_order	lt	342	{1}<{2}	('an', "'ñ")	b	True
+english_spain_order	lt	343	{1}<{2}	('an', 'ñ-a')	b	True
+english_spain_order	lt	344	{1}<{2}	('an', 'ña-b')	b	True
+english_spain_order	lt	345	{1}<{2}	('añ', 'año')	b	True
+english_spain_order	lt	346	{1}<{2}	('añ', 'ano')	b	True
+english_spain_order	lt	347	{1}<{2}	('añ', 'anz')	b	True
+english_spain_order	lt	348	{1}<{2}	('añ', 'ao')	b	True
+english_spain_order	lt	349	{1}<{2}	('añ', 'niño')	b	True
+english_spain_order	lt	350	{1}<{2}	('añ', 'ninos')	b	True
+english_spain_order	lt	351	{1}<{2}	('añ', 'ch')	b	True
+english_spain_order	lt	352	{1}<{2}	('añ', 'cz')	b	True
+english_spain_order	lt	353	{1}<{2}	('añ', 'll')	b	True
+english_spain_order	lt	354	{1}<{2}	('añ', 'lz')	b	True
+english_spain_order	lt	355	{1}<{2}	('añ', "'ñ")	b	True
+english_spain_order	lt	356	{1}<{2}	('añ', 'ñ-a')	b	True
+english_spain_order	lt	357	{1}<{2}	('añ', 'ña-b')	b	True
+english_spain_order	lt	358	{1}<{2}	('año', 'ano')	b	False
+english_spain_order	lt	359	{1}<{2}	('año', 'anz')	b	True
+english_spain_order	lt	360	{1}<{2}	('año', 'ao')	b	True
+english_spain_order	lt	361	{1}<{2}	('año', 'niño')	b	True
+english_spain_order	lt	362	{1}<{2}	('año', 'ninos')	b	True
+english_spain_order	lt	363	{1}<{2}	('año', 'ch')	b	True
+english_spain_order	lt	364	{1}<{2}	('año', 'cz')	b	True
+english_spain_order	lt	365	{1}<{2}	('año', 'll')	b	True
+english_spain_order	lt	366	{1}<{2}	('año', 'lz')	b	True
+english_spain_order	lt	367	{1}<{2}	('año', "'ñ")	b	True
+english_spain_order	lt	368	{1}<{2}	('año', 'ñ-a')	b	True
+english_spain_order	lt	369	{1}<{2}	('año', 'ña-b')	b	True
+english_spain_order	lt	370	{1}<{2}	('ano', 'anz')	b	True
+english_spain_order	lt	371	{1}<{2}	('ano', 'ao')	b	True
+english_spain_order	lt	372	{1}<{2}	('ano', 'niño')	b	True
+english_spain_order	lt	373	{1}<{2}	('ano', 'ninos')	b	True
+english_spain_order	lt	374	{1}<{2}	('ano', 'ch')	b	True
+english_spain_order	lt	375	{1}<{2}	('ano', 'cz')	b	True
+english_spain_order	lt	376	{1}<{2}	('ano', 'll')	b	True
+english_spain_order	lt	377	{1}<{2}	('ano', 'lz')	b	True
+english_spain_order	lt	378	{1}<{2}	('ano', "'ñ")	b	True
+english_spain_order	lt	379	{1}<{2}	('ano', 'ñ-a')	b	True
+english_spain_order	lt	380	{1}<{2}	('ano', 'ña-b')	b	True
+english_spain_order	lt	381	{1}<{2}	('anz', 'ao')	b	True
+english_spain_order	lt	382	{1}<{2}	('anz', 'niño')	b	True
+english_spain_order	lt	383	{1}<{2}	('anz', 'ninos')	b	True
+english_spain_order	lt	384	{1}<{2}	('anz', 'ch')	b	True
+english_spain_order	lt	385	{1}<{2}	('anz', 'cz')	b	True
+english_spain_order	lt	386	{1}<{2}	('anz', 'll')	b	True
+english_spain_order	lt	387	{1}<{2}	('anz', 'lz')	b	True
+english_spain_order	lt	388	{1}<{2}	('anz', "'ñ")	b	True
+english_spain_order	lt	389	{1}<{2}	('anz', 'ñ-a')	b	True
+english_spain_order	lt	390	{1}<{2}	('anz', 'ña-b')	b	True
+english_spain_order	lt	391	{1}<{2}	('ao', 'niño')	b	True
+english_spain_order	lt	392	{1}<{2}	('ao', 'ninos')	b	True
+english_spain_order	lt	393	{1}<{2}	('ao', 'ch')	b	True
+english_spain_order	lt	394	{1}<{2}	('ao', 'cz')	b	True
+english_spain_order	lt	395	{1}<{2}	('ao', 'll')	b	True
+english_spain_order	lt	396	{1}<{2}	('ao', 'lz')	b	True
+english_spain_order	lt	397	{1}<{2}	('ao', "'ñ")	b	True
+english_spain_order	lt	398	{1}<{2}	('ao', 'ñ-a')	b	True
+english_spain_order	lt	399	{1}<{2}	('ao', 'ña-b')	b	True
+english_spain_order	lt	400	{1}<{2}	('niño', 'ninos')	b	True
+english_spain_order	lt	401	{1}<{2}	('niño', 'ch')	b	False
+english_spain_order	lt	402	{1}<{2}	('niño', 'cz')	b	False
+english_spain_order	lt	403	{1}<{2}	('niño', 'll')	b	False
+english_spain_order	lt	404	{1}<{2}	('niño', 'lz')	b	False
+english_spain_order	lt	405	{1}<{2}	('niño', "'ñ")	b	False
+english_spain_order	lt	406	{1}<{2}	('niño', 'ñ-a')	b	False
+english_spain_order	lt	407	{1}<{2}	('niño', 'ña-b')	b	False
+english_spain_order	lt	408	{1}<{2}	('ninos', 'ch')	b	False
+english_spain_order	lt	409	{1}<{2}	('ninos', 'cz')	b	False
+english_spain_order	lt	410	{1}<{2}	('ninos', 'll')	b	False
+english_spain_order	lt	411	{1}<{2}	('ninos', 'lz')	b	False
+english_spain_order	lt	412	{1}<{2}	('ninos', "'ñ")	b	False
+english_spain_order	lt	413	{1}<{2}	('ninos', 'ñ-a')	b	False
+english_spain_order	lt	414	{1}<{2}	('ninos', 'ña-b')	b	False
+english_spain_order	lt	415	{1}<{2}	('ch', 'cz')	b	True
+english_spain_order	lt	416	{1}<{2}	('ch', 'll')	b	True
+english_spain_order	lt	417	{1}<{2}	('ch', 'lz')	b	True
+english_spain_order	lt	418	{1}<{2}	('ch', "'ñ")	b	True
+english_spain_order	lt	419	{1}<{2}	('ch', 'ñ-a')	b	True
+english_spain_order	lt	420	{1}<{2}	('ch', 'ña-b')	b	True
+english_spain_order	lt	421	{1}<{2}	('cz', 'll')	b	True
+english_spain_order	lt	422	{1}<{2}	('cz', 'lz')	b	True
+english_spain_order	lt	423	{1}<{2}	('cz', "'ñ")	b	True
+english_spain_order	lt	424	{1}<{2}	('cz', 'ñ-a')	b	True
+english_spain_order	lt	425	{1}<{2}	('cz', 'ña-b')	b	True
+english_spain_order	lt	426	{1}<{2}	('ll', 'lz')	b	True
+english_spain_order	lt	427	{1}<{2}	('ll', "'ñ")	b	True
+english_spain_order	lt	428	{1}<{2}	('ll', 'ñ-a')	b	True
+english_spain_order	lt	429	{1}<{2}	('ll', 'ña-b')	b	True
+english_spain_order	lt	430	{1}<{2}	('lz', "'ñ")	b	True
+english_spain_order	lt	431	{1}<{2}	('lz', 'ñ-a')	b	True
+english_spain_order	lt	432	{1}<{2}	('lz', 'ña-b')	b	True
+english_spain_order	lt	433	{1}<{2}	("'ñ", 'ñ-a')	b	True
+english_spain_order	lt	434	{1}<{2}	("'ñ", 'ña-b')	b	True
+english_spain_order	lt	435	{1}<{2}	('ñ-a', 'ña-b')	b	True
+english_spain_order	eq	436	{1}={2}	('n', 'N')	b	True
+english_spain_order	eq	437	{1}={2}	('n', 'ñ')	b	False
+english_spain_order	eq	438	{1}={2}	('n', 'Ñ')	b	False
+english_spain_order	eq	439	{1}={2}	('n', 'ñ')	b	False
+english_spain_order	eq	440	{1}={2}	('n', 'na')	b	False
+english_spain_order	eq	441	{1}={2}	('n', 'nz')	b	False
+english_spain_order	eq	442	{1}={2}	('n', 'ña')	b	False
+english_spain_order	eq	443	{1}={2}	('n', 'ñu')	b	False
+english_spain_order	eq	444	{1}={2}	('n', 'nandú')	b	False
+english_spain_order	eq	445	{1}={2}	('n', 'ñandú')	b	False
+english_spain_order	eq	446	{1}={2}	('n', 'o')	b	False
+english_spain_order	eq	447	{1}={2}	('n', 'O')	b	False
+english_spain_order	eq	448	{1}={2}	('n', 'ó')	b	False
+english_spain_order	eq	449	{1}={2}	('n', 'ob')	b	False
+english_spain_order	eq	450	{1}={2}	('n', 'an')	b	False
+english_spain_order	eq	451	{1}={2}	('n', 'añ')	b	False
+english_spain_order	eq	452	{1}={2}	('n', 'año')	b	False
+english_spain_order	eq	453	{1}={2}	('n', 'ano')	b	False
+english_spain_order	eq	454	{1}={2}	('n', 'anz')	b	False
+english_spain_order	eq	455	{1}={2}	('n', 'ao')	b	False
+english_spain_order	eq	456	{1}={2}	('n', 'niño')	b	False
+english_spain_order	eq	457	{1}={2}	('n', 'ninos')	b	False
+english_spain_order	eq	458	{1}={2}	('n', 'ch')	b	False
+english_spain_order	eq	459	{1}={2}	('n', 'cz')	b	False
+english_spain_order	eq	460	{1}={2}	('n', 'll')	b	False
+english_spain_order	eq	461	{1}={2}	('n', 'lz')	b	False
+english_spain_order	eq	462	{1}={2}	('n', "'ñ")	b	False
+english_spain_order	eq	463	{1}={2}	('n', 'ñ-a')	b	False
+english_spain_order	eq	464	{1}={2}	('n', 'ña-b')	b	False
+english_spain_order	eq	465	{1}={2}	('N', 'ñ')	b	False
+english_spain_order	eq	466	{1}={2}	('N', 'Ñ')	b	False
+english_spain_order	eq	467	{1}={2}	('N', 'ñ')	b	False
+english_spain_order	eq	468	{1}={2}	('N', 'na')	b	False
+english_spain_order	eq	469	{1}={2}	('N', 'nz')	b	False
+english_spain_order	eq	470	{1}={2}	('N', 'ña')	b	False
+english_spain_order	eq	471	{1}={2}	('N', 'ñu')	b	False
+english_spain_order	eq	472	{1}={2}	('N', 'nandú')	b	False
+english_spain_order	eq	473	{1}={2}	('N', 'ñandú')	b	False
+english_spain_order	eq	474	{1}={2}	('N', 'o')	b	False
+english_spain_order	eq	475	{1}={2}	('N', 'O')	b	False
+english_spain_order	eq	476	{1}={2}	('N', 'ó')	b	False
+english_spain_order	eq	477	{1}={2}	('N', 'ob')	b	False
+english_spain_order	eq	478	{1}={2}	('N', 'an')	b	False
+english_spain_order	eq	479	{1}={2}	('N', 'añ')	b	False
+english_spain_order	eq	480	{1}={2}	('N', 'año')	b	False
+english_spain_order	eq	481	{1}={2}	('N', 'ano')	b	False
+english_spain_order	eq	482	{1}={2}	('N', 'anz')	b	False
+english_spain_order	eq	483	{1}={2}	('N', 'ao')	b	False
+english_spain_order	eq	484	{1}={2}	('N', 'niño')	b	False
+english_spain_order	eq	485	{1}={2}	('N', 'ninos')	b	False
+english_spain_order	eq	486	{1}={2}	('N', 'ch')	b	False
+english_spain_order	eq	487	{1}={2}	('N', 'cz')	b	False
+english_spain_order	eq	488	{1}={2}	('N', 'll')	b	False
+english_spain_order	eq	489	{1}={2}	('N', 'lz')	b	False
+english_spain_order	eq	490	{1}={2}	('N', "'ñ")	b	False
+english_spain_order	eq	491	{1}={2}	('N', 'ñ-a')	b	False
+english_spain_order	eq	492	{1}={2}	('N', 'ña-b')	b	False
+english_spain_order	eq	493	{1}={2}	('ñ', 'Ñ')	b	True
+english_spain_order	eq	494	{1}={2}	('ñ', 'ñ')	b	True
+english_spain_order	eq	495	{1}={2}	('ñ', 'na')	b	False
+english_spain_order	eq	496	{1}={2}	('ñ', 'nz')	b	False
+english_spain_order	eq	497	{1}={2}	('ñ', 'ña')	b	False
+english_spain_order	eq	498	{1}={2}	('ñ', 'ñu')	b	False
+english_spain_order	eq	499	{1}={2}	('ñ', 'nandú')	b	False
+english_spain_order	eq	500	{1}={2}	('ñ', 'ñandú')	b	False
+english_spain_order	eq	501	{1}={2}	('ñ', 'o')	b	False
+english_spain_order	eq	502	{1}={2}	('ñ', 'O')	b	False
+english_spain_order	eq	503	{1}={2}	('ñ', 'ó')	b	False
+english_spain_order	eq	504	{1}={2}	('ñ', 'ob')	b	False
+english_spain_order	eq	505	{1}={2}	('ñ', 'an')	b	False
+english_spain_order	eq	506	{1}={2}	('ñ', 'añ')	b	False
+english_spain_order	eq	507	{1}={2}	('ñ', 'año')	b	False
+english_spain_order	eq	508	{1}={2}	('ñ', 'ano')	b	False
+english_spain_order	eq	509	{1}={2}	('ñ', 'anz')	b	False
+english_spain_order	eq	510	{1}={2}	('ñ', 'ao')	b	False
+english_spain_order	eq	511	{1}={2}	('ñ', 'niño')	b	False
+english_spain_order	eq	512	{1}={2}	('ñ', 'ninos')	b	False
+english_spain_order	eq	513	{1}={2}	('ñ', 'ch')	b	False
+english_spain_order	eq	514	{1}={2}	('ñ', 'cz')	b	False
+english_spain_order	eq	515	{1}={2}	('ñ', 'll')	b	False
+english_spain_order	eq	516	{1}={2}	('ñ', 'lz')	b	False
+english_spain_order	eq	517	{1}={2}	('ñ', "'ñ")	b	False
+english_spain_order	eq	518	{1}={2}	('ñ', 'ñ-a')	b	False
+english_spain_order	eq	519	{1}={2}	('ñ', 'ña-b')	b	False
+english_spain_order	eq	520	{1}={2}	('Ñ', 'ñ')	b	True
+english_spain_order	eq	521	{1}={2}	('Ñ', 'na')	b	False
+english_spain_order	eq	522	{1}={2}	('Ñ', 'nz')	b	False
+english_spain_order	eq	523	{1}={2}	('Ñ', 'ña')	b	False
+english_spain_order	eq	524	{1}={2}	('Ñ', 'ñu')	b	False
+english_spain_order	eq	525	{1}={2}	('Ñ', 'nandú')	b	False
+english_spain_order	eq	526	{1}={2}	('Ñ', 'ñandú')	b	False
+english_spain_order	eq	527	{1}={2}	('Ñ', 'o')	b	False
+english_spain_order	eq	528	{1}={2}	('Ñ', 'O')	b	False
+english_spain_order	eq	529	{1}={2}	('Ñ', 'ó')	b	False
+english_spain_order	eq	530	{1}={2}	('Ñ', 'ob')	b	False
+english_spain_order	eq	531	{1}={2}	('Ñ', 'an')	b	False
+english_spain_order	eq	532	{1}={2}	('Ñ', 'añ')	b	False
+english_spain_order	eq	533	{1}={2}	('Ñ', 'año')	b	False
+english_spain_order	eq	534	{1}={2}	('Ñ', 'ano')	b	False
+english_spain_order	eq	535	{1}={2}	('Ñ', 'anz')	b	False
+english_spain_order	eq	536	{1}={2}	('Ñ', 'ao')	b	False
+english_spain_order	eq	537	{1}={2}	('Ñ', 'niño')	b	False
+english_spain_order	eq	538	{1}={2}	('Ñ', 'ninos')	b	False
+english_spain_order	eq	539	{1}={2}	('Ñ', 'ch')	b	False
+english_spain_order	eq	540	{1}={2}	('Ñ', 'cz')	b	False
+english_spain_order	eq	541	{1}={2}	('Ñ', 'll')	b	False
+english_spain_order	eq	542	{1}={2}	('Ñ', 'lz')	b	False
+english_spain_order	eq	543	{1}={2}	('Ñ', "'ñ")	b	False
+english_spain_order	eq	544	{1}={2}	('Ñ', 'ñ-a')	b	False
+english_spain_order	eq	545	{1}={2}	('Ñ', 'ña-b')	b	False
+english_spain_order	eq	546	{1}={2}	('ñ', 'na')	b	False
+english_spain_order	eq	547	{1}={2}	('ñ', 'nz')	b	False
+english_spain_order	eq	548	{1}={2}	('ñ', 'ña')	b	False
+english_spain_order	eq	549	{1}={2}	('ñ', 'ñu')	b	False
+english_spain_order	eq	550	{1}={2}	('ñ', 'nandú')	b	False
+english_spain_order	eq	551	{1}={2}	('ñ', 'ñandú')	b	False
+english_spain_order	eq	552	{1}={2}	('ñ', 'o')	b	False
+english_spain_order	eq	553	{1}={2}	('ñ', 'O')	b	False
+english_spain_order	eq	554	{1}={2}	('ñ', 'ó')	b	False
+english_spain_order	eq	555	{1}={2}	('ñ', 'ob')	b	False
+english_spain_order	eq	556	{1}={2}	('ñ', 'an')	b	False
+english_spain_order	eq	557	{1}={2}	('ñ', 'añ')	b	False
+english_spain_order	eq	558	{1}={2}	('ñ', 'año')	b	False
+english_spain_order	eq	559	{1}={2}	('ñ', 'ano')	b	False
+english_spain_order	eq	560	{1}={2}	('ñ', 'anz')	b	False
+english_spain_order	eq	561	{1}={2}	('ñ', 'ao')	b	False
+english_spain_order	eq	562	{1}={2}	('ñ', 'niño')	b	False
+english_spain_order	eq	563	{1}={2}	('ñ', 'ninos')	b	False
+english_spain_order	eq	564	{1}={2}	('ñ', 'ch')	b	False
+english_spain_order	eq	565	{1}={2}	('ñ', 'cz')	b	False
+english_spain_order	eq	566	{1}={2}	('ñ', 'll')	b	False
+english_spain_order	eq	567	{1}={2}	('ñ', 'lz')	b	False
+english_spain_order	eq	568	{1}={2}	('ñ', "'ñ")	b	False
+english_spain_order	eq	569	{1}={2}	('ñ', 'ñ-a')	b	False
+english_spain_order	eq	570	{1}={2}	('ñ', 'ña-b')	b	False
+english_spain_order	eq	571	{1}={2}	('na', 'nz')	b	False
+english_spain_order	eq	572	{1}={2}	('na', 'ña')	b	False
+english_spain_order	eq	573	{1}={2}	('na', 'ñu')	b	False
+english_spain_order	eq	574	{1}={2}	('na', 'nandú')	b	False
+english_spain_order	eq	575	{1}={2}	('na', 'ñandú')	b	False
+english_spain_order	eq	576	{1}={2}	('na', 'o')	b	False
+english_spain_order	eq	577	{1}={2}	('na', 'O')	b	False
+english_spain_order	eq	578	{1}={2}	('na', 'ó')	b	False
+english_spain_order	eq	579	{1}={2}	('na', 'ob')	b	False
+english_spain_order	eq	580	{1}={2}	('na', 'an')	b	False
+english_spain_order	eq	581	{1}={2}	('na', 'añ')	b	False
+english_spain_order	eq	582	{1}={2}	('na', 'año')	b	False
+english_spain_order	eq	583	{1}={2}	('na', 'ano')	b	False
+english_spain_order	eq	584	{1}={2}	('na', 'anz')	b	False
+english_spain_order	eq	585	{1}={2}	('na', 'ao')	b	False
+english_spain_order	eq	586	{1}={2}	('na', 'niño')	b	False
+english_spain_order	eq	587	{1}={2}	('na', 'ninos')	b	False
+english_spain_order	eq	588	{1}={2}	('na', 'ch')	b	False
+english_spain_order	eq	589	{1}={2}	('na', 'cz')	b	False
+english_spain_order	eq	590	{1}={2}	('na', 'll')	b	False
+english_spain_order	eq	591	{1}={2}	('na', 'lz')	b	False
+english_spain_order	eq	592	{1}={2}	('na', "'ñ")	b	False
+english_spain_order	eq	593	{1}={2}	('na', 'ñ-a')	b	False
+english_spain_order	eq	594	{1}={2}	('na', 'ña-b')	b	False
+english_spain_order	eq	595	{1}={2}	('nz', 'ña')	b	False
+english_spain_order	eq	596	{1}={2}	('nz', 'ñu')	b	False
+english_spain_order	eq	597	{1}={2}	('nz', 'nandú')	b	False
+english_spain_order	eq	598	{1}={2}	('nz', 'ñandú')	b	False
+english_spain_order	eq	599	{1}={2}	('nz', 'o')	b	False
+english_spain_order	eq	600	{1}={2}	('nz', 'O')	b	False
+english_spain_order	eq	601	{1}={2}	('nz', 'ó')	b	False
+english_spain_order	eq	602	{1}={2}	('nz', 'ob')	b	False
+english_spain_order	eq	603	{1}={2}	('nz', 'an')	b	False
+english_spain_order	eq	604	{1}={2}	('nz', 'añ')	b	False
+english_spain_order	eq	605	{1}={2}	('nz', 'año')	b	False
+english_spain_order	eq	606	{1}={2}	('nz', 'ano')	b	False
+english_spain_order	eq	607	{1}={2}	('nz', 'anz')	b	False
+english_spain_order	eq	608	{1}={2}	('nz', 'ao')	b	False
+english_spain_order	eq	609	{1}={2}	('nz', 'niño')	b	False
+english_spain_order	eq	610	{1}={2}	('nz', 'ninos')	b	False
+english_spain_order	eq	611	{1}={2}	('nz', 'ch')	b	False
+english_spain_order	eq	612	{1}={2}	('nz', 'cz')	b	False
+english_spain_order	eq	613	{1}={2}	('nz', 'll')	b	False
+english_spain_order	eq	614	{1}={2}	('nz', 'lz')	b	False
+english_spain_order	eq	615	{1}={2}	('nz', "'ñ")	b	False
+english_spain_order	eq	616	{1}={2}	('nz', 'ñ-a')	b	False
+english_spain_order	eq	617	{1}={2}	('nz', 'ña-b')	b	False
+english_spain_order	eq	618	{1}={2}	('ña', 'ñu')	b	False
+english_spain_order	eq	619	{1}={2}	('ña', 'nandú')	b	False
+english_spain_order	eq	620	{1}={2}	('ña', 'ñandú')	b	False
+english_spain_order	eq	621	{1}={2}	('ña', 'o')	b	False
+english_spain_order	eq	622	{1}={2}	('ña', 'O')	b	False
+english_spain_order	eq	623	{1}={2}	('ña', 'ó')	b	False
+english_spain_order	eq	624	{1}={2}	('ña', 'ob')	b	False
+english_spain_order	eq	625	{1}={2}	('ña', 'an')	b	False
+english_spain_order	eq	626	{1}={2}	('ña', 'añ')	b	False
+english_spain_order	eq	627	{1}={2}	('ña', 'año')	b	False
+english_spain_order	eq	628	{1}={2}	('ña', 'ano')	b	False
+english_spain_order	eq	629	{1}={2}	('ña', 'anz')	b	False
+english_spain_order	eq	630	{1}={2}	('ña', 'ao')	b	False
+english_spain_order	eq	631	{1}={2}	('ña', 'niño')	b	False
+english_spain_order	eq	632	{1}={2}	('ña', 'ninos')	b	False
+english_spain_order	eq	633	{1}={2}	('ña', 'ch')	b	False
+english_spain_order	eq	634	{1}={2}	('ña', 'cz')	b	False
+english_spain_order	eq	635	{1}={2}	('ña', 'll')	b	False
+english_spain_order	eq	636	{1}={2}	('ña', 'lz')	b	False
+english_spain_order	eq	637	{1}={2}	('ña', "'ñ")	b	False
+english_spain_order	eq	638	{1}={2}	('ña', 'ñ-a')	b	False
+english_spain_order	eq	639	{1}={2}	('ña', 'ña-b')	b	False
+english_spain_order	eq	640	{1}={2}	('ñu', 'nandú')	b	False
+english_spain_order	eq	641	{1}={2}	('ñu', 'ñandú')	b	False
+english_spain_order	eq	642	{1}={2}	('ñu', 'o')	b	False
+english_spain_order	eq	643	{1}={2}	('ñu', 'O')	b	False
+english_spain_order	eq	644	{1}={2}	('ñu', 'ó')	b	False
+english_spain_order	eq	645	{1}={2}	('ñu', 'ob')	b	False
+english_spain_order	eq	646	{1}={2}	('ñu', 'an')	b	False
+english_spain_order	eq	647	{1}={2}	('ñu', 'añ')	b	False
+english_spain_order	eq	648	{1}={2}	('ñu', 'año')	b	False
+english_spain_order	eq	649	{1}={2}	('ñu', 'ano')	b	False
+english_spain_order	eq	650	{1}={2}	('ñu', 'anz')	b	False
+english_spain_order	eq	651	{1}={2}	('ñu', 'ao')	b	False
+english_spain_order	eq	652	{1}={2}	('ñu', 'niño')	b	False
+english_spain_order	eq	653	{1}={2}	('ñu', 'ninos')	b	False
+english_spain_order	eq	654	{1}={2}	('ñu', 'ch')	b	False
+english_spain_order	eq	655	{1}={2}	('ñu', 'cz')	b	False
+english_spain_order	eq	656	{1}={2}	('ñu', 'll')	b	False
+english_spain_order	eq	657	{1}={2}	('ñu', 'lz')	b	False
+english_spain_order	eq	658	{1}={2}	('ñu', "'ñ")	b	False
+english_spain_order	eq	659	{1}={2}	('ñu', 'ñ-a')	b	False
+english_spain_order	eq	660	{1}={2}	('ñu', 'ña-b')	b	False
+english_spain_order	eq	661	{1}={2}	('nandú', 'ñandú')	b	False
+english_spain_order	eq	662	{1}={2}	('nandú', 'o')	b	False
+english_spain_order	eq	663	{1}={2}	('nandú', 'O')	b	False
+english_spain_order	eq	664	{1}={2}	('nandú', 'ó')	b	False
+english_spain_order	eq	665	{1}={2}	('nandú', 'ob')	b	False
+english_spain_order	eq	666	{1}={2}	('nandú', 'an')	b	False
+english_spain_order	eq	667	{1}={2}	('nandú', 'añ')	b	False
+english_spain_order	eq	668	{1}={2}	('nandú', 'año')	b	False
+english_spain_order	eq	669	{1}={2}	('nandú', 'ano')	b	False
+english_spain_order	eq	670	{1}={2}	('nandú', 'anz')	b	False
+english_spain_order	eq	671	{1}={2}	('nandú', 'ao')	b	False
+english_spain_order	eq	672	{1}={2}	('nandú', 'niño')	b	False
+english_spain_order	eq	673	{1}={2}	('nandú', 'ninos')	b	False
+english_spain_order	eq	674	{1}={2}	('nandú', 'ch')	b	False
+english_spain_order	eq	675	{1}={2}	('nandú', 'cz')	b	False
+english_spain_order	eq	676	{1}={2}	('nandú', 'll')	b	False
+english_spain_order	eq	677	{1}={2}	('nandú', 'lz')	b	False
+english_spain_order	eq	678	{1}={2}	('nandú', "'ñ")	b	False
+english_spain_order	eq	679	{1}={2}	('nandú', 'ñ-a')	b	False
+english_spain_order	eq	680	{1}={2}	('nandú', 'ña-b')	b	False
+english_spain_order	eq	681	{1}={2}	('ñandú', 'o')	b	False
+english_spain_order	eq	682	{1}={2}	('ñandú', 'O')	b	False
+english_spain_order	eq	683	{1}={2}	('ñandú', 'ó')	b	False
+english_spain_order	eq	684	{1}={2}	('ñandú', 'ob')	b	False
+english_spain_order	eq	685	{1}={2}	('ñandú', 'an')	b	False
+english_spain_order	eq	686	{1}={2}	('ñandú', 'añ')	b	False
+english_spain_order	eq	687	{1}={2}	('ñandú', 'año')	b	False
+english_spain_order	eq	688	{1}={2}	('ñandú', 'ano')	b	False
+english_spain_order	eq	689	{1}={2}	('ñandú', 'anz')	b	False
+english_spain_order	eq	690	{1}={2}	('ñandú', 'ao')	b	False
+english_spain_order	eq	691	{1}={2}	('ñandú', 'niño')	b	False
+english_spain_order	eq	692	{1}={2}	('ñandú', 'ninos')	b	False
+english_spain_order	eq	693	{1}={2}	('ñandú', 'ch')	b	False
+english_spain_order	eq	694	{1}={2}	('ñandú', 'cz')	b	False
+english_spain_order	eq	695	{1}={2}	('ñandú', 'll')	b	False
+english_spain_order	eq	696	{1}={2}	('ñandú', 'lz')	b	False
+english_spain_order	eq	697	{1}={2}	('ñandú', "'ñ")	b	False
+english_spain_order	eq	698	{1}={2}	('ñandú', 'ñ-a')	b	False
+english_spain_order	eq	699	{1}={2}	('ñandú', 'ña-b')	b	False
+english_spain_order	eq	700	{1}={2}	('o', 'O')	b	True
+english_spain_order	eq	701	{1}={2}	('o', 'ó')	b	False
+english_spain_order	eq	702	{1}={2}	('o', 'ob')	b	False
+english_spain_order	eq	703	{1}={2}	('o', 'an')	b	False
+english_spain_order	eq	704	{1}={2}	('o', 'añ')	b	False
+english_spain_order	eq	705	{1}={2}	('o', 'año')	b	False
+english_spain_order	eq	706	{1}={2}	('o', 'ano')	b	False
+english_spain_order	eq	707	{1}={2}	('o', 'anz')	b	False
+english_spain_order	eq	708	{1}={2}	('o', 'ao')	b	False
+english_spain_order	eq	709	{1}={2}	('o', 'niño')	b	False
+english_spain_order	eq	710	{1}={2}	('o', 'ninos')	b	False
+english_spain_order	eq	711	{1}={2}	('o', 'ch')	b	False
+english_spain_order	eq	712	{1}={2}	('o', 'cz')	b	False
+english_spain_order	eq	713	{1}={2}	('o', 'll')	b	False
+english_spain_order	eq	714	{1}={2}	('o', 'lz')	b	False
+english_spain_order	eq	715	{1}={2}	('o', "'ñ")	b	False
+english_spain_order	eq	716	{1}={2}	('o', 'ñ-a')	b	False
+english_spain_order	eq	717	{1}={2}	('o', 'ña-b')	b	False
+english_spain_order	eq	718	{1}={2}	('O', 'ó')	b	False
+english_spain_order	eq	719	{1}={2}	('O', 'ob')	b	False
+english_spain_order	eq	720	{1}={2}	('O', 'an')	b	False
+english_spain_order	eq	721	{1}={2}	('O', 'añ')	b	False
+english_spain_order	eq	722	{1}={2}	('O', 'año')	b	False
+english_spain_order	eq	723	{1}={2}	('O', 'ano')	b	False
+english_spain_order	eq	724	{1}={2}	('O', 'anz')	b	False
+english_spain_order	eq	725	{1}={2}	('O', 'ao')	b	False
+english_spain_order	eq	726	{1}={2}	('O', 'niño')	b	False
+english_spain_order	eq	727	{1}={2}	('O', 'ninos')	b	False
+english_spain_order	eq	728	{1}={2}	('O', 'ch')	b	False
+english_spain_order	eq	729	{1}={2}	('O', 'cz')	b	False
+english_spain_order	eq	730	{1}={2}	('O', 'll')	b	False
+english_spain_order	eq	731	{1}={2}	('O', 'lz')	b	False
+english_spain_order	eq	732	{1}={2}	('O', "'ñ")	b	False
+english_spain_order	eq	733	{1}={2}	('O', 'ñ-a')	b	False
+english_spain_order	eq	734	{1}={2}	('O', 'ña-b')	b	False
+english_spain_order	eq	735	{1}={2}	('ó', 'ob')	b	False
+english_spain_order	eq	736	{1}={2}	('ó', 'an')	b	False
+english_spain_order	eq	737	{1}={2}	('ó', 'añ')	b	False
+english_spain_order	eq	738	{1}={2}	('ó', 'año')	b	False
+english_spain_order	eq	739	{1}={2}	('ó', 'ano')	b	False
+english_spain_order	eq	740	{1}={2}	('ó', 'anz')	b	False
+english_spain_order	eq	741	{1}={2}	('ó', 'ao')	b	False
+english_spain_order	eq	742	{1}={2}	('ó', 'niño')	b	False
+english_spain_order	eq	743	{1}={2}	('ó', 'ninos')	b	False
+english_spain_order	eq	744	{1}={2}	('ó', 'ch')	b	False
+english_spain_order	eq	745	{1}={2}	('ó', 'cz')	b	False
+english_spain_order	eq	746	{1}={2}	('ó', 'll')	b	False
+english_spain_order	eq	747	{1}={2}	('ó', 'lz')	b	False
+english_spain_order	eq	748	{1}={2}	('ó', "'ñ")	b	False
+english_spain_order	eq	749	{1}={2}	('ó', 'ñ-a')	b	False
+english_spain_order	eq	750	{1}={2}	('ó', 'ña-b')	b	False
+english_spain_order	eq	751	{1}={2}	('ob', 'an')	b	False
+english_spain_order	eq	752	{1}={2}	('ob', 'añ')	b	False
+english_spain_order	eq	753	{1}={2}	('ob', 'año')	b	False
+english_spain_order	eq	754	{1}={2}	('ob', 'ano')	b	False
+english_spain_order	eq	755	{1}={2}	('ob', 'anz')	b	False
+english_spain_order	eq	756	{1}={2}	('ob', 'ao')	b	False
+english_spain_order	eq	757	{1}={2}	('ob', 'niño')	b	False
+english_spain_order	eq	758	{1}={2}	('ob', 'ninos')	b	False
+english_spain_order	eq	759	{1}={2}	('ob', 'ch')	b	False
+english_spain_order	eq	760	{1}={2}	('ob', 'cz')	b	False
+english_spain_order	eq	761	{1}={2}	('ob', 'll')	b	False
+english_spain_order	eq	762	{1}={2}	('ob', 'lz')	b	False
+english_spain_order	eq	763	{1}={2}	('ob', "'ñ")	b	False
+english_spain_order	eq	764	{1}={2}	('ob', 'ñ-a')	b	False
+english_spain_order	eq	765	{1}={2}	('ob', 'ña-b')	b	False
+english_spain_order	eq	766	{1}={2}	('an', 'añ')	b	False
+english_spain_order	eq	767	{1}={2}	('an', 'año')	b	False
+english_spain_order	eq	768	{1}={2}	('an', 'ano')	b	False
+english_spain_order	eq	769	{1}={2}	('an', 'anz')	b	False
+english_spain_order	eq	770	{1}={2}	('an', 'ao')	b	False
+english_spain_order	eq	771	{1}={2}	('an', 'niño')	b	False
+english_spain_order	eq	772	{1}={2}	('an', 'ninos')	b	False
+english_spain_order	eq	773	{1}={2}	('an', 'ch')	b	False
+english_spain_order	eq	774	{1}={2}	('an', 'cz')	b	False
+english_spain_order	eq	775	{1}={2}	('an', 'll')	b	False
+english_spain_order	eq	776	{1}={2}	('an', 'lz')	b	False
+english_spain_order	eq	777	{1}={2}	('an', "'ñ")	b	False
+english_spain_order	eq	778	{1}={2}	('an', 'ñ-a')	b	False
+english_spain_order	eq	779	{1}={2}	('an', 'ña-b')	b	False
+english_spain_order	eq	780	{1}={2}	('añ', 'año')	b	False
+english_spain_order	eq	781	{1}={2}	('añ', 'ano')	b	False
+english_spain_order	eq	782	{1}={2}	('añ', 'anz')	b	False
+english_spain_order	eq	783	{1}={2}	('añ', 'ao')	b	False
+english_spain_order	eq	784	{1}={2}	('añ', 'niño')	b	False
+english_spain_order	eq	785	{1}={2}	('añ', 'ninos')	b	False
+english_spain_order	eq	786	{1}={2}	('añ', 'ch')	b	False
+english_spain_order	eq	787	{1}={2}	('añ', 'cz')	b	False
+english_spain_order	eq	788	{1}={2}	('añ', 'll')	b	False
+english_spain_order	eq	789	{1}={2}	('añ', 'lz')	b	False
+english_spain_order	eq	790	{1}={2}	('añ', "'ñ")	b	False
+english_spain_order	eq	791	{1}={2}	('añ', 'ñ-a')	b	False
+english_spain_order	eq	792	{1}={2}	('añ', 'ña-b')	b	False
+english_spain_order	eq	793	{1}={2}	('año', 'ano')	b	False
+english_spain_order	eq	794	{1}={2}	('año', 'anz')	b	False
+english_spain_order	eq	795	{1}={2}	('año', 'ao')	b	False
+english_spain_order	eq	796	{1}={2}	('año', 'niño')	b	False
+english_spain_order	eq	797	{1}={2}	('año', 'ninos')	b	False
+english_spain_order	eq	798	{1}={2}	('año', 'ch')	b	False
+english_spain_order	eq	799	{1}={2}	('año', 'cz')	b	False
+english_spain_order	eq	800	{1}={2}	('año', 'll')	b	False
+english_spain_order	eq	801	{1}={2}	('año', 'lz')	b	False
+english_spain_order	eq	802	{1}={2}	('año', "'ñ")	b	False
+english_spain_order	eq	803	{1}={2}	('año', 'ñ-a')	b	False
+english_spain_order	eq	804	{1}={2}	('año', 'ña-b')	b	False
+english_spain_order	eq	805	{1}={2}	('ano', 'anz')	b	False
+english_spain_order	eq	806	{1}={2}	('ano', 'ao')	b	False
+english_spain_order	eq	807	{1}={2}	('ano', 'niño')	b	False
+english_spain_order	eq	808	{1}={2}	('ano', 'ninos')	b	False
+english_spain_order	eq	809	{1}={2}	('ano', 'ch')	b	False
+english_spain_order	eq	810	{1}={2}	('ano', 'cz')	b	False
+english_spain_order	eq	811	{1}={2}	('ano', 'll')	b	False
+english_spain_order	eq	812	{1}={2}	('ano', 'lz')	b	False
+english_spain_order	eq	813	{1}={2}	('ano', "'ñ")	b	False
+english_spain_order	eq	814	{1}={2}	('ano', 'ñ-a')	b	False
+english_spain_order	eq	815	{1}={2}	('ano', 'ña-b')	b	False
+english_spain_order	eq	816	{1}={2}	('anz', 'ao')	b	False
+english_spain_order	eq	817	{1}={2}	('anz', 'niño')	b	False
+english_spain_order	eq	818	{1}={2}	('anz', 'ninos')	b	False
+english_spain_order	eq	819	{1}={2}	('anz', 'ch')	b	False
+english_spain_order	eq	820	{1}={2}	('anz', 'cz')	b	False
+english_spain_order	eq	821	{1}={2}	('anz', 'll')	b	False
+english_spain_order	eq	822	{1}={2}	('anz', 'lz')	b	False
+english_spain_order	eq	823	{1}={2}	('anz', "'ñ")	b	False
+english_spain_order	eq	824	{1}={2}	('anz', 'ñ-a')	b	False
+english_spain_order	eq	825	{1}={2}	('anz', 'ña-b')	b	False
+english_spain_order	eq	826	{1}={2}	('ao', 'niño')	b	False
+english_spain_order	eq	827	{1}={2}	('ao', 'ninos')	b	False
+english_spain_order	eq	828	{1}={2}	('ao', 'ch')	b	False
+english_spain_order	eq	829	{1}={2}	('ao', 'cz')	b	False
+english_spain_order	eq	830	{1}={2}	('ao', 'll')	b	False
+english_spain_order	eq	831	{1}={2}	('ao', 'lz')	b	False
+english_spain_order	eq	832	{1}={2}	('ao', "'ñ")	b	False
+english_spain_order	eq	833	{1}={2}	('ao', 'ñ-a')	b	False
+english_spain_order	eq	834	{1}={2}	('ao', 'ña-b')	b	False
+english_spain_order	eq	835	{1}={2}	('niño', 'ninos')	b	False
+english_spain_order	eq	836	{1}={2}	('niño', 'ch')	b	False
+english_spain_order	eq	837	{1}={2}	('niño', 'cz')	b	False
+english_spain_order	eq	838	{1}={2}	('niño', 'll')	b	False
+english_spain_order	eq	839	{1}={2}	('niño', 'lz')	b	False
+english_spain_order	eq	840	{1}={2}	('niño', "'ñ")	b	False
+english_spain_order	eq	841	{1}={2}	('niño', 'ñ-a')	b	False
+english_spain_order	eq	842	{1}={2}	('niño', 'ña-b')	b	False
+english_spain_order	eq	843	{1}={2}	('ninos', 'ch')	b	False
+english_spain_order	eq	844	{1}={2}	('ninos', 'cz')	b	False
+english_spain_order	eq	845	{1}={2}	('ninos', 'll')	b	False
+english_spain_order	eq	846	{1}={2}	('ninos', 'lz')	b	False
+english_spain_order	eq	847	{1}={2}	('ninos', "'ñ")	b	False
+english_spain_order	eq	848	{1}={2}	('ninos', 'ñ-a')	b	False
+english_spain_order	eq	849	{1}={2}	('ninos', 'ña-b')	b	False
+english_spain_order	eq	850	{1}={2}	('ch', 'cz')	b	False
+english_spain_order	eq	851	{1}={2}	('ch', 'll')	b	False
+english_spain_order	eq	852	{1}={2}	('ch', 'lz')	b	False
+english_spain_order	eq	853	{1}={2}	('ch', "'ñ")	b	False
+english_spain_order	eq	854	{1}={2}	('ch', 'ñ-a')	b	False
+english_spain_order	eq	855	{1}={2}	('ch', 'ña-b')	b	False
+english_spain_order	eq	856	{1}={2}	('cz', 'll')	b	False
+english_spain_order	eq	857	{1}={2}	('cz', 'lz')	b	False
+english_spain_order	eq	858	{1}={2}	('cz', "'ñ")	b	False
+english_spain_order	eq	859	{1}={2}	('cz', 'ñ-a')	b	False
+english_spain_order	eq	860	{1}={2}	('cz', 'ña-b')	b	False
+english_spain_order	eq	861	{1}={2}	('ll', 'lz')	b	False
+english_spain_order	eq	862	{1}={2}	('ll', "'ñ")	b	False
+english_spain_order	eq	863	{1}={2}	('ll', 'ñ-a')	b	False
+english_spain_order	eq	864	{1}={2}	('ll', 'ña-b')	b	False
+english_spain_order	eq	865	{1}={2}	('lz', "'ñ")	b	False
+english_spain_order	eq	866	{1}={2}	('lz', 'ñ-a')	b	False
+english_spain_order	eq	867	{1}={2}	('lz', 'ña-b')	b	False
+english_spain_order	eq	868	{1}={2}	("'ñ", 'ñ-a')	b	False
+english_spain_order	eq	869	{1}={2}	("'ñ", 'ña-b')	b	False
+english_spain_order	eq	870	{1}={2}	('ñ-a', 'ña-b')	b	False
+english_spain_order	sort	871	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(1.0,)	str	'an'
+english_spain_order	sort	872	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(2.0,)	str	'añ'
+english_spain_order	sort	873	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(3.0,)	str	'ano'
+english_spain_order	sort	874	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(4.0,)	str	'año'
+english_spain_order	sort	875	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(5.0,)	str	'anz'
+english_spain_order	sort	876	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(6.0,)	str	'ao'
+english_spain_order	sort	877	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(7.0,)	str	'ch'
+english_spain_order	sort	878	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(8.0,)	str	'cz'
+english_spain_order	sort	879	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(9.0,)	str	'll'
+english_spain_order	sort	880	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(10.0,)	str	'lz'
+english_spain_order	sort	881	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(11.0,)	str	'n'
+english_spain_order	sort	882	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(12.0,)	str	'N'
+english_spain_order	sort	883	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(13.0,)	str	'ñ'
+english_spain_order	sort	884	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(14.0,)	str	'Ñ'
+english_spain_order	sort	885	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(15.0,)	str	'ñ'
+english_spain_order	sort	886	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(16.0,)	str	"'ñ"
+english_spain_order	sort	887	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(17.0,)	str	'na'
+english_spain_order	sort	888	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(18.0,)	str	'ña'
+english_spain_order	sort	889	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(19.0,)	str	'ñ-a'
+english_spain_order	sort	890	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(20.0,)	str	'ña-b'
+english_spain_order	sort	891	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(21.0,)	str	'nandú'
+english_spain_order	sort	892	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(22.0,)	str	'ñandú'
+english_spain_order	sort	893	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(23.0,)	str	'niño'
+english_spain_order	sort	894	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(24.0,)	str	'ninos'
+english_spain_order	sort	895	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(25.0,)	str	'ñu'
+english_spain_order	sort	896	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(26.0,)	str	'nz'
+english_spain_order	sort	897	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(27.0,)	str	'o'
+english_spain_order	sort	898	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(28.0,)	str	'O'
+english_spain_order	sort	899	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(29.0,)	str	'ó'
+english_spain_order	sort	900	INDEX(_xlfn._xlws.SORT(BC1:BC30),{1})	(30.0,)	str	'ob'
+english_spain_order	match_sorted	901	MATCH({1},{"n";"nz";"o"},1)	('ñ',)	n	1.0
+english_spain_order	xmatch_smaller	902	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('ñ',)	n	1.0
+english_spain_order	countif	903	COUNTIF(BC1:BC30,{1})	('<ñ',)	n	12.0
+english_spain_order	countif	904	COUNTIF(BC1:BC30,{1})	('>=ñ',)	n	18.0
+english_spain_order	match_sorted	905	MATCH({1},{"n";"nz";"o"},1)	('Ñ',)	n	1.0
+english_spain_order	xmatch_smaller	906	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('Ñ',)	n	1.0
+english_spain_order	countif	907	COUNTIF(BC1:BC30,{1})	('<Ñ',)	n	12.0
+english_spain_order	countif	908	COUNTIF(BC1:BC30,{1})	('>=Ñ',)	n	18.0
+english_spain_order	match_sorted	909	MATCH({1},{"n";"nz";"o"},1)	('ñ',)	n	1.0
+english_spain_order	xmatch_smaller	910	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('ñ',)	n	1.0
+english_spain_order	countif	911	COUNTIF(BC1:BC30,{1})	('<ñ',)	n	12.0
+english_spain_order	countif	912	COUNTIF(BC1:BC30,{1})	('>=ñ',)	n	18.0
+english_spain_order	match_sorted	913	MATCH({1},{"n";"nz";"o"},1)	('ña',)	n	1.0
+english_spain_order	xmatch_smaller	914	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('ña',)	n	1.0
+english_spain_order	countif	915	COUNTIF(BC1:BC30,{1})	('<ña',)	n	17.0
+english_spain_order	countif	916	COUNTIF(BC1:BC30,{1})	('>=ña',)	n	13.0
+english_spain_order	match_sorted	917	MATCH({1},{"n";"nz";"o"},1)	('nz',)	n	2.0
+english_spain_order	xmatch_smaller	918	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('nz',)	n	2.0
+english_spain_order	countif	919	COUNTIF(BC1:BC30,{1})	('<nz',)	n	25.0
+english_spain_order	countif	920	COUNTIF(BC1:BC30,{1})	('>=nz',)	n	5.0
+english_spain_order	match_sorted	921	MATCH({1},{"n";"nz";"o"},1)	('o',)	n	3.0
+english_spain_order	xmatch_smaller	922	_xlfn.XMATCH({1},{"n";"nz";"o"},-1)	('o',)	n	3.0
+english_spain_order	countif	923	COUNTIF(BC1:BC30,{1})	('<o',)	n	26.0
+english_spain_order	countif	924	COUNTIF(BC1:BC30,{1})	('>=o',)	n	4.0

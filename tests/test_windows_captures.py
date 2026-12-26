@@ -34,6 +34,7 @@ def _header(path: Path) -> dict[str, object]:
 def test_there_is_a_windows_capture() -> None:
     assert [p.name for p in CAPTURES] == [
         "aggregate_family.tsv",
+        "argentine_order.tsv",
         "argument_counts.tsv",
         "argument_forms.tsv",
         "array_refs.tsv",
@@ -54,6 +55,7 @@ def test_there_is_a_windows_capture() -> None:
         "cf_rule_types.tsv",
         "clean_controls.tsv",
         "clock_marks.tsv",
+        "code_criteria.tsv",
         "codepage.tsv",
         "collate_chars.tsv",
         "collate_functions.tsv",
@@ -85,12 +87,15 @@ def test_there_is_a_windows_capture() -> None:
         "empty_args.tsv",
         "encodeurl.tsv",
         "engineering_family.tsv",
+        "english_spaces.tsv",
+        "english_spain_order.tsv",
         "error_pairs.tsv",
         "error_text.tsv",
         "errors_trusted.tsv",
         "errors_written.tsv",
         "euroconvert_family.tsv",
         "euroconvert_typed.tsv",
+        "filter_codes.tsv",
         "filterxml_family.tsv",
         "final_sigma.tsv",
         "finance.tsv",
@@ -107,6 +112,7 @@ def test_there_is_a_windows_capture() -> None:
         "german_currency.tsv",
         "german_marks.tsv",
         "german_pivot.tsv",
+        "german_pivot_numbers.tsv",
         "german_text.tsv",
         "german_text_number.tsv",
         "info_family.tsv",
@@ -127,6 +133,7 @@ def test_there_is_a_windows_capture() -> None:
         "matrix_family.tsv",
         "mexican_order.tsv",
         "mexican_pivot.tsv",
+        "mexican_spaces.tsv",
         "mexican_text.tsv",
         "misc.tsv",
         "modern.tsv",
@@ -153,6 +160,7 @@ def test_there_is_a_windows_capture() -> None:
         "pivot_moved.tsv",
         "pivot_new_items.tsv",
         "pivot_number_format.tsv",
+        "pivot_numbers.tsv",
         "pivot_options.tsv",
         "pivot_rest.tsv",
         "pivot_same_items.tsv",
@@ -175,6 +183,7 @@ def test_there_is_a_windows_capture() -> None:
         "sort_order.tsv",
         "spanish_order.tsv",
         "spanish_pivot.tsv",
+        "spanish_spaces.tsv",
         "spanish_text.tsv",
         "spill_blocks.tsv",
         "statistics.tsv",
@@ -279,6 +288,11 @@ TWO_PHASE = {
     "checked in tests/test_regional.py",
     "german_pivot": "its job is written by capture/german_probe.py's own pivots; the rows are "
     "checked in tests/test_regional.py",
+    "filter_codes": "its job is written by capture/filter_codes_probe.py's own job(), not by "
+    "capture/job.py; the rows are checked in tests/test_filter_codes.py",
+    "german_pivot_numbers": "as pivot_numbers",
+    "pivot_numbers": "its job is written by capture/pivot_numbers_probe.py's own job; the rows are "
+    "checked in tests/test_pivot_numbers.py",
     "mexican_pivot": "its job is written by capture/spanish_probe.py's own pivots; the rows are "
     "checked in tests/test_regional.py",
     "spanish_pivot": "its job is written by capture/spanish_probe.py's own pivots; the rows are "
@@ -670,6 +684,16 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert list(dict.fromkeys(r[0] for r in rows)) == [*GROUPED, *NAMES]
         return
+    if path.stem in ("pivot_numbers", "german_pivot_numbers"):  # a probe's: its tables, in order
+        from capture.pivot_numbers_probe import FIELDS
+
+        assert list(dict.fromkeys(r[0] for r in rows)) == list(FIELDS)
+        return
+    if path.stem == "filter_codes":  # a probe's: its criteria, in order
+        from capture.filter_codes_probe import CRITERIA
+
+        assert [r[0] for r in rows] == list(CRITERIA)
+        return
     if path.stem in ("spanish_pivot", "mexican_pivot"):  # a probe's, as german_pivot
         from capture.spanish_probe import REGIONS
 
@@ -828,6 +852,8 @@ COMPARED_ELSEWHERE = {
     "german_cells": "tests/test_regional.py, on both platforms",
     "german_pivot": "tests/test_regional.py, on both platforms",
     "mexican_pivot": "tests/test_regional.py, on both platforms",
+    "pivot_numbers": "tests/test_pivot_numbers.py, on both platforms",
+    "german_pivot_numbers": "tests/test_pivot_numbers.py, against the Mac's",
     "spanish_pivot": "tests/test_regional.py, on both platforms",
     "structure_sort": "tests/test_structure_ranges.py, on both platforms",
     "structure_tables": "tests/test_structure_tables.py, on both platforms",
@@ -853,6 +879,7 @@ COMPARED_ELSEWHERE = {
     "argument_counts": "tests/test_argument_counts.py, on both platforms",
     "typed_completion": "tests/test_file_formula.py: what the package refuses, Windows only",
     "formula_bar_ranges": "tests/test_file_formula.py, on both platforms",
+    "filter_codes": "tests/test_filter_codes.py, on both platforms",
 }
 """The Windows captures this file does not compare with the package, and why."""
 

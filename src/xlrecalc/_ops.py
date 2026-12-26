@@ -202,7 +202,7 @@ class Ops:
             scalar(b, self.context),
             op,  # type: ignore[arg-type]
             self.context.quirks,
-            self.context.platform,
+            self.context.text_order,
         )
 
     def eq(self, a: Raw, b: Raw) -> Value:

@@ -15,6 +15,8 @@ field given below one not given, a blank cell) is reported.
 
 from __future__ import annotations
 
+import datetime as dt
+import math
 import re
 from typing import Any
 
@@ -60,6 +62,12 @@ def _same_item(item: Any, wanted: Any, ctx: Context) -> bool:
         return characters(item, "mac") == characters(wanted, "mac")
     if isinstance(item, bool) or isinstance(wanted, bool):
         return item is wanted
+    if isinstance(item, dt.datetime):  # a date by its serial, or as the file writes it
+        if isinstance(wanted, float):
+            return bool(wanted == _serial(item, ctx))
+        return isinstance(wanted, str) and wanted == item.isoformat(sep=" ").removesuffix(
+            " 00:00:00"
+        )
     if isinstance(item, float):
         if isinstance(wanted, str):
             n = text_to_number(
@@ -68,6 +76,39 @@ def _same_item(item: Any, wanted: Any, ctx: Context) -> bool:
             return n is not None and n == item
         return isinstance(wanted, float) and wanted == item
     return False
+
+
+def _serial(date: dt.datetime, ctx: Context) -> float:
+    """A date's serial number in the workbook's date system."""
+    base = dt.datetime(1904, 1, 1) if ctx.date1904 else dt.datetime(1899, 12, 30)
+    if not ctx.date1904 and date < dt.datetime(1900, 3, 1):
+        base += dt.timedelta(days=1)
+    return (date - base) / dt.timedelta(days=1)
+
+
+def _group_of(group: Any, wanted: float | str, ctx: Context) -> Any:
+    """The label of the group of dates a number stands for; what was given where it is none.
+
+    As Excel writes it when a cell of the table is pointed at (capture ``pivot_numbers``): a
+    month's, a quarter's or a day's place, 29 February counted in every year, its fraction dropped;
+    an hour, a minute or a second, from 0; a year as it is; a date in the group for groups of
+    several days; ``"<"`` and ``">"`` the groups before the first date and after the last.
+    """
+    held = None if group is None else group.range
+    if held is None or held.group_by == "range":
+        return wanted
+    if isinstance(wanted, str):
+        return group.items[0 if wanted == "<" else -1]
+    labels, number = group.items[1:-1], wanted
+    place = math.trunc(number)
+    if held.group_by == "years":
+        return str(place) if place == number else number
+    if held.group_by == "days" and held.interval > 1:
+        start = _serial(held.start, ctx)
+        place = math.floor((number - start) / held.interval)
+    elif held.group_by not in ("hours", "minutes", "seconds"):
+        place -= 1
+    return labels[place] if 0 <= place < len(labels) else number
 
 
 def _paths(lines: Any) -> list[tuple[str, tuple[int, ...]]]:
@@ -113,6 +154,8 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
         items = pivot.fields[index].items
         if any(i.hidden or not i.show_details for i in items):
             return None
+        if isinstance(item, float) or item in ("<", ">"):
+            item = _group_of(pivot.cache.fields[index].group, item, ctx)
         found = [
             k for k, i in enumerate(items) if i.type == "data" and _same_item(i.value, item, ctx)
         ]
@@ -143,8 +186,9 @@ def _find(pivot: Any, data: str, pairs: list[tuple[Any, Any]], ctx: Context) -> 
             return REF
         hits = [n for n, (kind, p) in enumerate(_paths(lines)) if p == path
                 and (kind == "grand") == (not path)]  # fmt: skip
-        if not hits:
-            return None
+        if not hits:  # a group with no record has no line (capture pivot_numbers)
+            alone = len(path) == 1 and pivot.cache.fields[fields[0]].group is not None
+            return REF if alone else None
         where.append(hits[-1])  # a subtotal line after its items, where there is one
     box = _box(pivot.location.ref)
     if box is None:

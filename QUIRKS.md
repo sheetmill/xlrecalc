@@ -384,11 +384,11 @@ starts only where a character starts; the limit of a text, 32,767, counts units 
 16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too). Where `&` cuts a longer text in the
 middle of one, Excel's `LEN` leaves its half out of the count, and here it counts (6 rows of `long_texts`).
 
-### A number for a group of dates in GETPIVOTDATA
+### The group before the first date in GETPIVOTDATA
 
-For a field that groups dates, `GETPIVOTDATA` in Excel finds a group by a number too: `"Months (Date)",1`,
-`"Quarters (Date)",1` and `"Years (Date)",2023` give what `"Jan"`, `"Qtr1"` and `"2023"` do (captures
-`spanish_pivot`, `mexican_pivot`, both platforms). Here only the label finds it, and a number is `#REF!`.
+Excel writes `"<"` for the group before the first date of a field that groups dates. Where no date lies before
+it, `"<"` is `#REF!` for months, hours, minutes, seconds and groups of several days, as here, but in Excel finds the first
+group of a field of single days, quarters or years (3 rows of `pivot_numbers`).
 
 ### ENCODEURL, FILTERXML and EUROCONVERT by platform
 
@@ -573,11 +573,11 @@ differ from Excel, or are not captured:
   `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
   that name sorts with the other texts, after the listed ones.
 - `es-ES` and `es-MX` take the same rules by their fields (captures `spanish_text`, `mexican_text`,
-  `spanish_pivot`, `mexican_pivot`), but for the order of texts: in Excel there `ñ` is a letter of its
-  own between `n` and `o` (`"nz"<"ñu"`), in `<`, `SORT`, sorted lookups, ordering criteria and sorted
-  pivot fields; here every region's texts are ordered as en-US's, where it sorts among the `n`s (140 of
-  4,382 rows of `spanish_order` and of `mexican_order`, on both platforms). `NUMBERVALUE` differs in
-  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`).
+  `spanish_pivot`, `mexican_pivot`), and the order of texts by their language, as `es-AR` does (capture
+  `argentine_order`). `NUMBERVALUE` differs in
+  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`). `2:30 p.` is a time in
+  Excel but in Spain, where it is refused, and here everywhere (3 rows of `spanish_spaces`). On Windows, a half
+  of the day whose setting holds a narrow no-break space (`es-AR`) is read with it or an ordinary one, uncaptured.
 - In Spain (`es-ES`), a sorted pivot field takes Excel's own lists of names, which here are the ones of the
   settings and the English ones: Excel there orders English names of months and days as other texts,
   though in Mexico and Germany by the calendar, and Excel for Mac lists the short names Excel for Windows

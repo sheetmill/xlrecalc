@@ -441,7 +441,8 @@ from xlrecalc import _pivot_citems as _citems
 from xlrecalc import _pivot_filters as _flt
 from xlrecalc import _pivot_groups as _grouping
 from xlrecalc._arith import plain_sum
-from xlrecalc._ordering import sort_key
+from xlrecalc._compare import text_order
+from xlrecalc._ordering import value_key
 from xlrecalc._quirks import Quirks
 from xlrecalc._values import ErrorValue
 
@@ -1068,6 +1069,7 @@ def compute(
     from xlrecalc._platform import resolve
 
     platform_name, regional = resolve(platform, regional_settings)
+    collated = text_order(platform_name, regional.region)
     quirks = Quirks.EXCEL if quirks is None else quirks
     by_lists = _lists(regional) if sort_using_custom_lists else ()
     settings = dict(fields or {})
@@ -1187,7 +1189,7 @@ def compute(
             sort = None  # a build leaves the groups in their own order
         places = off_axis if name in sliced else positions
         new_items[name], new_shared[name], places[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
+            keys_of, old, old_shared, collated, sort, grouped, name in bases or dates, by,
             by_lists, field.include_new_items, field.hidden_by_slicer,
             any(item.value in mine and not item.hidden for item in (items or {}).get(name, ())),
         )  # fmt: skip
@@ -1208,7 +1210,7 @@ def compute(
                 mine,
                 placed,
                 field.sort if field.sort != "manual" and field.sort_by is None else None,
-                platform_name,
+                collated,
                 by_lists,
             )
         if name not in sliced and (items or {}).get(name):
@@ -1227,7 +1229,7 @@ def compute(
         if name in new_items or name not in source:
             continue
         made, new_shared[name], at_items = _field(
-            source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True,
+            source[name], list((items or {}).get(name, ())), [], collated, None, None, True,
             include_new=settings.get(name, _DEFAULT).include_new_items,
             sliced=settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
@@ -1237,7 +1239,7 @@ def compute(
         if name not in new_items and (items or {}).get(name):
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], off_axis[name] = _field(
-                source[name], list((items or {})[name]), old_shared, platform_name, None, None,
+                source[name], list((items or {})[name]), old_shared, collated, None, None,
                 was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
                 settings.get(name, _DEFAULT).hidden_by_slicer,
             )  # fmt: skip
@@ -1246,7 +1248,7 @@ def compute(
             continue
         old_shared = list((shared_items or {}).get(name, ()))
         new_items[name], new_shared[name], off_axis[name] = _field(
-            source[name], list(given), old_shared, platform_name, "ascending", None,
+            source[name], list(given), old_shared, collated, "ascending", None,
             was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
                 settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
@@ -2029,7 +2031,7 @@ def _with_calculated(
     mine: list[str],
     placed: list[tuple[int, Item]],
     sort: str | None,
-    platform: Any,
+    order: str,
     by_lists: Lists,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's items with its calculated items in their places (capture ``pivot_citem``).
@@ -2049,7 +2051,7 @@ def _with_calculated(
         out.insert(min(k, len(out)), made_item)
     if sort is not None:
         names = _calendar(out, by_lists) if by_lists else None
-        out.sort(key=lambda item: _sort_key(item, platform, names))
+        out.sort(key=lambda item: _sort_key(item, order, names))
         if sort == "descending":
             out.reverse()
     where = {identity(item.value): k for k, item in enumerate(out)}
@@ -2483,21 +2485,21 @@ _MORE = frozenset({"product", "count_numbers", "stdev", "stdevp", "var", "varp"}
 _RANK = {"number": 0, "text": 1, "bool": 2, "error": 3, "date": 4, "blank": 5}
 
 
-def _build_key(value: Value, platform: Any) -> tuple[Any, ...]:
+def _build_key(value: Value, order: str) -> tuple[Any, ...]:
     """Where a build or an ascending sort puts an item (module docstring)."""
     kind = identity(value)[0]
     if kind == "blank":
         return (_RANK[kind],)
     if kind == "date":
         return (_RANK[kind], value)
-    return (_RANK[kind], sort_key(value, platform=platform)[1:])
+    return (_RANK[kind], value_key(value, order)[1:])
 
 
 def _field(
     column: Sequence[Value],
     old: list[Item],
     old_shared: list[Value],
-    platform: Any,
+    order: str,
     sort: str | None,
     grouped: Any = None,
     base: bool = False,
@@ -2547,12 +2549,12 @@ def _field(
                 from xlrecalc._evaluate import UnsupportedError
 
                 raise UnsupportedError("a sorted field grouped by hand, a month's or day's name")
-            made.sort(key=lambda item: _sort_key(item, platform))
+            made.sort(key=lambda item: _sort_key(item, order))
             if sort == "descending":
                 made.reverse()
         elif sort is not None:  # periods and ranges: as texts (capture pivot_rest)
             names = _calendar(made, by_lists) if by_lists else None
-            made.sort(key=lambda item: _sort_key(item, platform, names))
+            made.sort(key=lambda item: _sort_key(item, order, names))
             if sort == "descending":
                 made.reverse()
         at = {identity(item.value): k for k, item in enumerate(made)}
@@ -2599,7 +2601,7 @@ def _field(
     out = _refiltered(out, old, sliced, still)
     if sort is not None:
         names = _calendar(out, by_lists) if by_lists else None
-        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
+        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], order, names))
         if sort == "descending":
             ranked.reverse()
         out = [out[k] for k in ranked]
@@ -2747,7 +2749,8 @@ def _filtered(
                     ok.append(
                         _flt.label_keeps(
                             kind, value if serial is None else serial, shown, first, second,
-                            platform, UnsupportedError, date1904, today, quirks,
+                            text_order(platform, regional_settings.region), UnsupportedError,
+                            date1904, today, quirks,
                             rule.match_shown_text,
                         )
                     )  # fmt: skip
@@ -2872,17 +2875,17 @@ def _calendar(items: Sequence[Item], lists: Lists) -> tuple[str, ...] | None:
     raise UnsupportedError("sorted items naming months or days of two custom lists")
 
 
-def _sort_key(item: Item, platform: Any, names: tuple[str, ...] | None = None) -> tuple[Any, ...]:
+def _sort_key(item: Item, order: str, names: tuple[str, ...] | None = None) -> tuple[Any, ...]:
     """Where a sorted field puts an item: by its caption, as a text, when it has one.
 
     A text on the custom list ``names`` comes before the other texts, in the list's order.
     """
     value = item.value if item.caption is None else item.caption
     if names is None or not isinstance(value, str):
-        return _build_key(value, platform)
+        return _build_key(value, order)
     if value.lower() in names:
         return (_RANK["text"], 0, names.index(value.lower()))
-    return (_RANK["text"], 1, *_build_key(value, platform)[1:])
+    return (_RANK["text"], 1, *_build_key(value, order)[1:])
 
 
 def _caption(old: list[Item], value: Value) -> str | None:

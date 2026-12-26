@@ -1,0 +1,417 @@
+# suite: english_spaces
+# generator: capture/suites.py:half_day_spaces, capture/job.py
+# method: the job beside this file (english_spaces.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "english_spaces.xlsx": {
+#      "bytes": 6021,
+#      "sha256": "92e373597927dbfae825e292a14f92f123ff0466454f432d2401c0804d2e2a6b"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261225-160000-english-spaces",
+#    "manifest_sha256": "570847378326da4f47e8148d121ea876efa66631415269e416257b73e58845fe",
+#    "runner_version": "0.1.135"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+english_spaces	value	1	VALUE({1})	('2:30 PM',)	n	0.6041666666666666
+english_spaces	value	2	VALUE({1})	('2:30 p',)	n	0.6041666666666666
+english_spaces	value	3	VALUE({1})	('2:30 p.m.',)	e	#VALUE!
+english_spaces	value	4	VALUE({1})	('2:30 p.',)	n	0.6041666666666666
+english_spaces	value	5	VALUE({1})	('2:30\xa0PM',)	e	#VALUE!
+english_spaces	value	6	VALUE({1})	('2:30\xa0p',)	e	#VALUE!
+english_spaces	value	7	VALUE({1})	('2:30\xa0p.m.',)	e	#VALUE!
+english_spaces	value	8	VALUE({1})	('2:30\xa0p.',)	e	#VALUE!
+english_spaces	value	9	VALUE({1})	('2:30\u202fPM',)	e	#VALUE!
+english_spaces	value	10	VALUE({1})	('2:30\u202fp',)	e	#VALUE!
+english_spaces	value	11	VALUE({1})	('2:30\u202fp.m.',)	e	#VALUE!
+english_spaces	value	12	VALUE({1})	('2:30\u202fp.',)	e	#VALUE!
+english_spaces	value	13	VALUE({1})	('2:30 p. m.',)	e	#VALUE!
+english_spaces	value	14	VALUE({1})	('2:30 a. m.',)	e	#VALUE!
+english_spaces	value	15	VALUE({1})	('2:30 p.\xa0m.',)	e	#VALUE!
+english_spaces	value	16	VALUE({1})	('2:30 a.\xa0m.',)	e	#VALUE!
+english_spaces	value	17	VALUE({1})	('2:30 p.\u202fm.',)	e	#VALUE!
+english_spaces	value	18	VALUE({1})	('2:30 a.\u202fm.',)	e	#VALUE!
+english_spaces	value	19	VALUE({1})	('2:30\xa0p. m.',)	e	#VALUE!
+english_spaces	value	20	VALUE({1})	('2:30\xa0a. m.',)	e	#VALUE!
+english_spaces	value	21	VALUE({1})	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+english_spaces	value	22	VALUE({1})	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+english_spaces	value	23	VALUE({1})	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+english_spaces	value	24	VALUE({1})	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+english_spaces	value	25	VALUE({1})	('2:30\u202fp. m.',)	e	#VALUE!
+english_spaces	value	26	VALUE({1})	('2:30\u202fa. m.',)	e	#VALUE!
+english_spaces	value	27	VALUE({1})	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+english_spaces	value	28	VALUE({1})	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+english_spaces	value	29	VALUE({1})	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+english_spaces	value	30	VALUE({1})	('2:30\u202fa.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	31	{1}+0	('2:30 PM',)	n	0.6041666666666666
+english_spaces	implicit	32	{1}+0	('2:30 p',)	n	0.6041666666666666
+english_spaces	implicit	33	{1}+0	('2:30 p.m.',)	e	#VALUE!
+english_spaces	implicit	34	{1}+0	('2:30 p.',)	n	0.6041666666666666
+english_spaces	implicit	35	{1}+0	('2:30\xa0PM',)	e	#VALUE!
+english_spaces	implicit	36	{1}+0	('2:30\xa0p',)	e	#VALUE!
+english_spaces	implicit	37	{1}+0	('2:30\xa0p.m.',)	e	#VALUE!
+english_spaces	implicit	38	{1}+0	('2:30\xa0p.',)	e	#VALUE!
+english_spaces	implicit	39	{1}+0	('2:30\u202fPM',)	e	#VALUE!
+english_spaces	implicit	40	{1}+0	('2:30\u202fp',)	e	#VALUE!
+english_spaces	implicit	41	{1}+0	('2:30\u202fp.m.',)	e	#VALUE!
+english_spaces	implicit	42	{1}+0	('2:30\u202fp.',)	e	#VALUE!
+english_spaces	implicit	43	{1}+0	('2:30 p. m.',)	e	#VALUE!
+english_spaces	implicit	44	{1}+0	('2:30 a. m.',)	e	#VALUE!
+english_spaces	implicit	45	{1}+0	('2:30 p.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	46	{1}+0	('2:30 a.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	47	{1}+0	('2:30 p.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	48	{1}+0	('2:30 a.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	49	{1}+0	('2:30\xa0p. m.',)	e	#VALUE!
+english_spaces	implicit	50	{1}+0	('2:30\xa0a. m.',)	e	#VALUE!
+english_spaces	implicit	51	{1}+0	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	52	{1}+0	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	53	{1}+0	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	54	{1}+0	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	55	{1}+0	('2:30\u202fp. m.',)	e	#VALUE!
+english_spaces	implicit	56	{1}+0	('2:30\u202fa. m.',)	e	#VALUE!
+english_spaces	implicit	57	{1}+0	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	58	{1}+0	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+english_spaces	implicit	59	{1}+0	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+english_spaces	implicit	60	{1}+0	('2:30\u202fa.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	61	TIMEVALUE({1})	('2:30 PM',)	n	0.6041666666666666
+english_spaces	timevalue	62	TIMEVALUE({1})	('2:30 p',)	n	0.6041666666666666
+english_spaces	timevalue	63	TIMEVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+english_spaces	timevalue	64	TIMEVALUE({1})	('2:30 p.',)	n	0.6041666666666666
+english_spaces	timevalue	65	TIMEVALUE({1})	('2:30\xa0PM',)	e	#VALUE!
+english_spaces	timevalue	66	TIMEVALUE({1})	('2:30\xa0p',)	e	#VALUE!
+english_spaces	timevalue	67	TIMEVALUE({1})	('2:30\xa0p.m.',)	e	#VALUE!
+english_spaces	timevalue	68	TIMEVALUE({1})	('2:30\xa0p.',)	e	#VALUE!
+english_spaces	timevalue	69	TIMEVALUE({1})	('2:30\u202fPM',)	e	#VALUE!
+english_spaces	timevalue	70	TIMEVALUE({1})	('2:30\u202fp',)	e	#VALUE!
+english_spaces	timevalue	71	TIMEVALUE({1})	('2:30\u202fp.m.',)	e	#VALUE!
+english_spaces	timevalue	72	TIMEVALUE({1})	('2:30\u202fp.',)	e	#VALUE!
+english_spaces	timevalue	73	TIMEVALUE({1})	('2:30 p. m.',)	e	#VALUE!
+english_spaces	timevalue	74	TIMEVALUE({1})	('2:30 a. m.',)	e	#VALUE!
+english_spaces	timevalue	75	TIMEVALUE({1})	('2:30 p.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	76	TIMEVALUE({1})	('2:30 a.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	77	TIMEVALUE({1})	('2:30 p.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	78	TIMEVALUE({1})	('2:30 a.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	79	TIMEVALUE({1})	('2:30\xa0p. m.',)	e	#VALUE!
+english_spaces	timevalue	80	TIMEVALUE({1})	('2:30\xa0a. m.',)	e	#VALUE!
+english_spaces	timevalue	81	TIMEVALUE({1})	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	82	TIMEVALUE({1})	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	83	TIMEVALUE({1})	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	84	TIMEVALUE({1})	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	85	TIMEVALUE({1})	('2:30\u202fp. m.',)	e	#VALUE!
+english_spaces	timevalue	86	TIMEVALUE({1})	('2:30\u202fa. m.',)	e	#VALUE!
+english_spaces	timevalue	87	TIMEVALUE({1})	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	88	TIMEVALUE({1})	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+english_spaces	timevalue	89	TIMEVALUE({1})	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+english_spaces	timevalue	90	TIMEVALUE({1})	('2:30\u202fa.\u202fm.',)	e	#VALUE!

@@ -224,10 +224,10 @@ def label_keeps(
     return s < 0 if kind == "label_less_than" else s <= 0
 
 
-def _text_sign(item: str, criterion: str, platform: str, refuse: Callable[[str], Exception]) -> int:
-    if platform == "mac":
+def _text_sign(item: str, criterion: str, order: str, refuse: Callable[[str], Exception]) -> int:
+    if order.startswith("mac"):
         return _mac_sign(item, criterion, refuse)
-    a, b = text_key(item, "windows"), text_key(criterion, "windows")
+    a, b = text_key(item, order), text_key(criterion, order)
     return (a > b) - (a < b)
 
 

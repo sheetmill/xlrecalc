@@ -41,7 +41,7 @@ def test_the_key_orders_text_as_the_operators_do(platform: str) -> None:
 
 def _sort_order(values: list[Any], platform: str) -> list[Any]:
     """The values in ``SORT``'s ascending order, from the engine's own comparison."""
-    ctx = SimpleNamespace(quirks=Quirks.EXCEL, platform=platform)
+    ctx = SimpleNamespace(quirks=Quirks.EXCEL, platform=platform, text_order=platform)
 
     def cmp(a: Any, b: Any) -> int:
         ra, rb = _rank(a), _rank(b)

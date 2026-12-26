@@ -1,0 +1,667 @@
+# suite: code_criteria
+# generator: capture/suites.py:code_criteria, capture/job.py
+# method: the job beside this file (code_criteria.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, MMMM d, yyyy",
+#      "name": "en-US",
+#      "oem_code_page": 437,
+#      "short_date": "M/d/yyyy",
+#      "sort_locale": "en-US",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "h:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "code_criteria.xlsx": {
+#      "bytes": 10302,
+#      "sha256": "a7b099cd17e63c0d0bfd3012df13afde7c62f187729e88ac66b068aa349fa33a"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261225-160000-code-criteria",
+#    "manifest_sha256": "f1d0b27d5f5e5bc0ffa42de5a7b84156b90adf2235e71b06cfa3bd48b3a84ea2",
+#    "runner_version": "0.1.135"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+code_criteria	sumif	1	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 A',)	n	9743.0
+code_criteria	sumif	2	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 A',)	n	9743.0
+code_criteria	sumif	3	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 A',)	n	8380415.0
+code_criteria	sumif	4	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 A',)	n	5455872.0
+code_criteria	sumif	5	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 A',)	n	32768.0
+code_criteria	sumif	6	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 A',)	n	5464064.0
+code_criteria	sumif	7	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 A',)	n	40960.0
+code_criteria	countif	8	COUNTIF(BB2:BB24,{1})	('5 A',)	n	7.0
+code_criteria	countif	9	COUNTIF(BB2:BB24,{1})	('<>5 A',)	n	22.0
+code_criteria	countif	10	COUNTIF(BB2:BB24,{1})	('>5 A',)	n	5.0
+code_criteria	sumifs	11	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 A',)	n	9743.0
+code_criteria	sumifs	12	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 A',)	n	8380415.0
+code_criteria	sumifs	13	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 A',)	n	5455872.0
+code_criteria	countifs	14	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 A',)	n	6.0
+code_criteria	match	15	MATCH({1},BB2:BB24,0)	('5 A',)	n	1.0
+code_criteria	vlookup	16	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 A',)	n	1.0
+code_criteria	xmatch	17	_xlfn.XMATCH({1},BB2:BB24)	('5 A',)	n	1.0
+code_criteria	equal	18	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 A',)	n	5.0
+code_criteria	sumif	19	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 AM',)	n	9743.0
+code_criteria	sumif	20	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 AM',)	n	9743.0
+code_criteria	sumif	21	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 AM',)	n	8380415.0
+code_criteria	sumif	22	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 AM',)	n	5455872.0
+code_criteria	sumif	23	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 AM',)	n	32768.0
+code_criteria	sumif	24	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 AM',)	n	5464064.0
+code_criteria	sumif	25	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 AM',)	n	40960.0
+code_criteria	countif	26	COUNTIF(BB2:BB24,{1})	('5 AM',)	n	7.0
+code_criteria	countif	27	COUNTIF(BB2:BB24,{1})	('<>5 AM',)	n	22.0
+code_criteria	countif	28	COUNTIF(BB2:BB24,{1})	('>5 AM',)	n	5.0
+code_criteria	sumifs	29	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 AM',)	n	9743.0
+code_criteria	sumifs	30	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 AM',)	n	8380415.0
+code_criteria	sumifs	31	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 AM',)	n	5455872.0
+code_criteria	countifs	32	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 AM',)	n	6.0
+code_criteria	match	33	MATCH({1},BB2:BB24,0)	('5 AM',)	n	2.0
+code_criteria	vlookup	34	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 AM',)	n	2.0
+code_criteria	xmatch	35	_xlfn.XMATCH({1},BB2:BB24)	('5 AM',)	n	2.0
+code_criteria	equal	36	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 AM',)	n	2.0
+code_criteria	sumif	37	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 a',)	n	9743.0
+code_criteria	sumif	38	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 a',)	n	9743.0
+code_criteria	sumif	39	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 a',)	n	8380415.0
+code_criteria	sumif	40	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 a',)	n	5455872.0
+code_criteria	sumif	41	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 a',)	n	32768.0
+code_criteria	sumif	42	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 a',)	n	5464064.0
+code_criteria	sumif	43	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 a',)	n	40960.0
+code_criteria	countif	44	COUNTIF(BB2:BB24,{1})	('5 a',)	n	7.0
+code_criteria	countif	45	COUNTIF(BB2:BB24,{1})	('<>5 a',)	n	22.0
+code_criteria	countif	46	COUNTIF(BB2:BB24,{1})	('>5 a',)	n	5.0
+code_criteria	sumifs	47	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 a',)	n	9743.0
+code_criteria	sumifs	48	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 a',)	n	8380415.0
+code_criteria	sumifs	49	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 a',)	n	5455872.0
+code_criteria	countifs	50	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 a',)	n	6.0
+code_criteria	match	51	MATCH({1},BB2:BB24,0)	('5 a',)	n	1.0
+code_criteria	vlookup	52	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 a',)	n	1.0
+code_criteria	xmatch	53	_xlfn.XMATCH({1},BB2:BB24)	('5 a',)	n	1.0
+code_criteria	equal	54	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 a',)	n	5.0
+code_criteria	sumif	55	SUMIF(BB2:BB24,{1},BC2:BC24)	('5A',)	n	16.0
+code_criteria	sumif	56	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5A',)	n	16.0
+code_criteria	sumif	57	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5A',)	n	8388591.0
+code_criteria	sumif	58	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5A',)	n	2621440.0
+code_criteria	sumif	59	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5A',)	n	270319.0
+code_criteria	sumif	60	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5A',)	n	2621456.0
+code_criteria	sumif	61	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5A',)	n	270335.0
+code_criteria	countif	62	COUNTIF(BB2:BB24,{1})	('5A',)	n	1.0
+code_criteria	countif	63	COUNTIF(BB2:BB24,{1})	('<>5A',)	n	22.0
+code_criteria	countif	64	COUNTIF(BB2:BB24,{1})	('>5A',)	n	2.0
+code_criteria	sumifs	65	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5A',)	n	16.0
+code_criteria	sumifs	66	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5A',)	n	8388591.0
+code_criteria	sumifs	67	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5A',)	n	2621440.0
+code_criteria	countifs	68	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5A',)	n	1.0
+code_criteria	match	69	MATCH({1},BB2:BB24,0)	('5A',)	n	5.0
+code_criteria	vlookup	70	VLOOKUP({1},BB2:BC24,2,FALSE)	('5A',)	n	16.0
+code_criteria	xmatch	71	_xlfn.XMATCH({1},BB2:BB24)	('5A',)	n	5.0
+code_criteria	equal	72	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5A',)	n	16.0
+code_criteria	sumif	73	SUMIF(BB2:BB24,{1},BC2:BC24)	('12 P',)	n	16480.0
+code_criteria	sumif	74	SUMIF(BB2:BB24,{1},BC2:BC24)	('=12 P',)	n	16480.0
+code_criteria	sumif	75	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>12 P',)	n	8372223.0
+code_criteria	sumif	76	SUMIF(BB2:BB24,{1},BC2:BC24)	('>12 P',)	n	5439488.0
+code_criteria	sumif	77	SUMIF(BB2:BB24,{1},BC2:BC24)	('<12 P',)	n	40960.0
+code_criteria	sumif	78	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=12 P',)	n	5455872.0
+code_criteria	sumif	79	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=12 P',)	n	57344.0
+code_criteria	countif	80	COUNTIF(BB2:BB24,{1})	('12 P',)	n	3.0
+code_criteria	countif	81	COUNTIF(BB2:BB24,{1})	('<>12 P',)	n	22.0
+code_criteria	countif	82	COUNTIF(BB2:BB24,{1})	('>12 P',)	n	4.0
+code_criteria	sumifs	83	SUMIFS(BC2:BC24,BB2:BB24,{1})	('12 P',)	n	16480.0
+code_criteria	sumifs	84	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>12 P',)	n	8372223.0
+code_criteria	sumifs	85	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>12 P',)	n	5439488.0
+code_criteria	countifs	86	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('12 P',)	n	3.0
+code_criteria	match	87	MATCH({1},BB2:BB24,0)	('12 P',)	n	6.0
+code_criteria	vlookup	88	VLOOKUP({1},BB2:BC24,2,FALSE)	('12 P',)	n	32.0
+code_criteria	xmatch	89	_xlfn.XMATCH({1},BB2:BB24)	('12 P',)	n	6.0
+code_criteria	equal	90	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('12 P',)	n	32.0
+code_criteria	sumif	91	SUMIF(BB2:BB24,{1},BC2:BC24)	('12 PM',)	n	16480.0
+code_criteria	sumif	92	SUMIF(BB2:BB24,{1},BC2:BC24)	('=12 PM',)	n	16480.0
+code_criteria	sumif	93	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>12 PM',)	n	8372223.0
+code_criteria	sumif	94	SUMIF(BB2:BB24,{1},BC2:BC24)	('>12 PM',)	n	5439488.0
+code_criteria	sumif	95	SUMIF(BB2:BB24,{1},BC2:BC24)	('<12 PM',)	n	40960.0
+code_criteria	sumif	96	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=12 PM',)	n	5455872.0
+code_criteria	sumif	97	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=12 PM',)	n	57344.0
+code_criteria	countif	98	COUNTIF(BB2:BB24,{1})	('12 PM',)	n	3.0
+code_criteria	countif	99	COUNTIF(BB2:BB24,{1})	('<>12 PM',)	n	22.0
+code_criteria	countif	100	COUNTIF(BB2:BB24,{1})	('>12 PM',)	n	4.0
+code_criteria	sumifs	101	SUMIFS(BC2:BC24,BB2:BB24,{1})	('12 PM',)	n	16480.0
+code_criteria	sumifs	102	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>12 PM',)	n	8372223.0
+code_criteria	sumifs	103	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>12 PM',)	n	5439488.0
+code_criteria	countifs	104	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('12 PM',)	n	3.0
+code_criteria	match	105	MATCH({1},BB2:BB24,0)	('12 PM',)	n	7.0
+code_criteria	vlookup	106	VLOOKUP({1},BB2:BC24,2,FALSE)	('12 PM',)	n	64.0
+code_criteria	xmatch	107	_xlfn.XMATCH({1},BB2:BB24)	('12 PM',)	n	7.0
+code_criteria	equal	108	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('12 PM',)	n	64.0
+code_criteria	sumif	109	SUMIF(BB2:BB24,{1},BC2:BC24)	('12 A',)	n	32896.0
+code_criteria	sumif	110	SUMIF(BB2:BB24,{1},BC2:BC24)	('=12 A',)	n	32896.0
+code_criteria	sumif	111	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>12 A',)	n	8355839.0
+code_criteria	sumif	112	SUMIF(BB2:BB24,{1},BC2:BC24)	('>12 A',)	n	5464064.0
+code_criteria	sumif	113	SUMIF(BB2:BB24,{1},BC2:BC24)	('<12 A',)	n	0.0
+code_criteria	sumif	114	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=12 A',)	n	5496832.0
+code_criteria	sumif	115	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=12 A',)	n	32768.0
+code_criteria	countif	116	COUNTIF(BB2:BB24,{1})	('12 A',)	n	2.0
+code_criteria	countif	117	COUNTIF(BB2:BB24,{1})	('<>12 A',)	n	22.0
+code_criteria	countif	118	COUNTIF(BB2:BB24,{1})	('>12 A',)	n	6.0
+code_criteria	sumifs	119	SUMIFS(BC2:BC24,BB2:BB24,{1})	('12 A',)	n	32896.0
+code_criteria	sumifs	120	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>12 A',)	n	8355839.0
+code_criteria	sumifs	121	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>12 A',)	n	5464064.0
+code_criteria	countifs	122	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('12 A',)	n	2.0
+code_criteria	match	123	MATCH({1},BB2:BB24,0)	('12 A',)	n	8.0
+code_criteria	vlookup	124	VLOOKUP({1},BB2:BC24,2,FALSE)	('12 A',)	n	128.0
+code_criteria	xmatch	125	_xlfn.XMATCH({1},BB2:BB24)	('12 A',)	n	8.0
+code_criteria	equal	126	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('12 A',)	n	128.0
+code_criteria	sumif	127	SUMIF(BB2:BB24,{1},BC2:BC24)	('2 P',)	n	65792.0
+code_criteria	sumif	128	SUMIF(BB2:BB24,{1},BC2:BC24)	('=2 P',)	n	65792.0
+code_criteria	sumif	129	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>2 P',)	n	8323071.0
+code_criteria	sumif	130	SUMIF(BB2:BB24,{1},BC2:BC24)	('>2 P',)	n	5373952.0
+code_criteria	sumif	131	SUMIF(BB2:BB24,{1},BC2:BC24)	('<2 P',)	n	57344.0
+code_criteria	sumif	132	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=2 P',)	n	5439488.0
+code_criteria	sumif	133	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=2 P',)	n	122880.0
+code_criteria	countif	134	COUNTIF(BB2:BB24,{1})	('2 P',)	n	2.0
+code_criteria	countif	135	COUNTIF(BB2:BB24,{1})	('<>2 P',)	n	22.0
+code_criteria	countif	136	COUNTIF(BB2:BB24,{1})	('>2 P',)	n	3.0
+code_criteria	sumifs	137	SUMIFS(BC2:BC24,BB2:BB24,{1})	('2 P',)	n	65792.0
+code_criteria	sumifs	138	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>2 P',)	n	8323071.0
+code_criteria	sumifs	139	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>2 P',)	n	5373952.0
+code_criteria	countifs	140	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('2 P',)	n	2.0
+code_criteria	match	141	MATCH({1},BB2:BB24,0)	('2 P',)	n	9.0
+code_criteria	vlookup	142	VLOOKUP({1},BB2:BC24,2,FALSE)	('2 P',)	n	256.0
+code_criteria	xmatch	143	_xlfn.XMATCH({1},BB2:BB24)	('2 P',)	n	9.0
+code_criteria	equal	144	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('2 P',)	n	256.0
+code_criteria	sumif	145	SUMIF(BB2:BB24,{1},BC2:BC24)	('5:00 A',)	n	9743.0
+code_criteria	sumif	146	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5:00 A',)	n	9743.0
+code_criteria	sumif	147	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5:00 A',)	n	8380415.0
+code_criteria	sumif	148	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5:00 A',)	n	5455872.0
+code_criteria	sumif	149	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5:00 A',)	n	32768.0
+code_criteria	sumif	150	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5:00 A',)	n	5464064.0
+code_criteria	sumif	151	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5:00 A',)	n	40960.0
+code_criteria	countif	152	COUNTIF(BB2:BB24,{1})	('5:00 A',)	n	7.0
+code_criteria	countif	153	COUNTIF(BB2:BB24,{1})	('<>5:00 A',)	n	22.0
+code_criteria	countif	154	COUNTIF(BB2:BB24,{1})	('>5:00 A',)	n	5.0
+code_criteria	sumifs	155	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5:00 A',)	n	9743.0
+code_criteria	sumifs	156	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5:00 A',)	n	8380415.0
+code_criteria	sumifs	157	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5:00 A',)	n	5455872.0
+code_criteria	countifs	158	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5:00 A',)	n	6.0
+code_criteria	match	159	MATCH({1},BB2:BB24,0)	('5:00 A',)	n	10.0
+code_criteria	vlookup	160	VLOOKUP({1},BB2:BC24,2,FALSE)	('5:00 A',)	n	512.0
+code_criteria	xmatch	161	_xlfn.XMATCH({1},BB2:BB24)	('5:00 A',)	n	10.0
+code_criteria	equal	162	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5:00 A',)	n	512.0
+code_criteria	sumif	163	SUMIF(BB2:BB24,{1},BC2:BC24)	('5:00',)	n	9743.0
+code_criteria	sumif	164	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5:00',)	n	9743.0
+code_criteria	sumif	165	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5:00',)	n	8380415.0
+code_criteria	sumif	166	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5:00',)	n	5455872.0
+code_criteria	sumif	167	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5:00',)	n	32768.0
+code_criteria	sumif	168	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5:00',)	n	5464064.0
+code_criteria	sumif	169	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5:00',)	n	40960.0
+code_criteria	countif	170	COUNTIF(BB2:BB24,{1})	('5:00',)	n	7.0
+code_criteria	countif	171	COUNTIF(BB2:BB24,{1})	('<>5:00',)	n	22.0
+code_criteria	countif	172	COUNTIF(BB2:BB24,{1})	('>5:00',)	n	5.0
+code_criteria	sumifs	173	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5:00',)	n	9743.0
+code_criteria	sumifs	174	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5:00',)	n	8380415.0
+code_criteria	sumifs	175	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5:00',)	n	5455872.0
+code_criteria	countifs	176	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5:00',)	n	6.0
+code_criteria	match	177	MATCH({1},BB2:BB24,0)	('5:00',)	n	11.0
+code_criteria	vlookup	178	VLOOKUP({1},BB2:BC24,2,FALSE)	('5:00',)	n	1024.0
+code_criteria	xmatch	179	_xlfn.XMATCH({1},BB2:BB24)	('5:00',)	n	11.0
+code_criteria	equal	180	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5:00',)	n	1024.0
+code_criteria	sumif	181	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 B',)	n	2048.0
+code_criteria	sumif	182	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 B',)	n	2048.0
+code_criteria	sumif	183	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 B',)	n	8386559.0
+code_criteria	sumif	184	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 B',)	n	2889232.0
+code_criteria	sumif	185	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 B',)	n	495.0
+code_criteria	sumif	186	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 B',)	n	2891280.0
+code_criteria	sumif	187	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 B',)	n	2543.0
+code_criteria	countif	188	COUNTIF(BB2:BB24,{1})	('5 B',)	n	1.0
+code_criteria	countif	189	COUNTIF(BB2:BB24,{1})	('<>5 B',)	n	22.0
+code_criteria	countif	190	COUNTIF(BB2:BB24,{1})	('>5 B',)	n	7.0
+code_criteria	sumifs	191	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 B',)	n	2048.0
+code_criteria	sumifs	192	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 B',)	n	8386559.0
+code_criteria	sumifs	193	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 B',)	n	2889232.0
+code_criteria	countifs	194	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 B',)	n	1.0
+code_criteria	match	195	MATCH({1},BB2:BB24,0)	('5 B',)	n	12.0
+code_criteria	vlookup	196	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 B',)	n	2048.0
+code_criteria	xmatch	197	_xlfn.XMATCH({1},BB2:BB24)	('5 B',)	n	12.0
+code_criteria	equal	198	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 B',)	n	2048.0
+code_criteria	sumif	199	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 M',)	n	4096.0
+code_criteria	sumif	200	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 M',)	n	4096.0
+code_criteria	sumif	201	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 M',)	n	8384511.0
+code_criteria	sumif	202	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 M',)	n	2885136.0
+code_criteria	sumif	203	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 M',)	n	2543.0
+code_criteria	sumif	204	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 M',)	n	2889232.0
+code_criteria	sumif	205	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 M',)	n	6639.0
+code_criteria	countif	206	COUNTIF(BB2:BB24,{1})	('5 M',)	n	1.0
+code_criteria	countif	207	COUNTIF(BB2:BB24,{1})	('<>5 M',)	n	22.0
+code_criteria	countif	208	COUNTIF(BB2:BB24,{1})	('>5 M',)	n	6.0
+code_criteria	sumifs	209	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 M',)	n	4096.0
+code_criteria	sumifs	210	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 M',)	n	8384511.0
+code_criteria	sumifs	211	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 M',)	n	2885136.0
+code_criteria	countifs	212	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 M',)	n	1.0
+code_criteria	match	213	MATCH({1},BB2:BB24,0)	('5 M',)	n	13.0
+code_criteria	vlookup	214	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 M',)	n	4096.0
+code_criteria	xmatch	215	_xlfn.XMATCH({1},BB2:BB24)	('5 M',)	n	13.0
+code_criteria	equal	216	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 M',)	n	4096.0
+code_criteria	sumif	217	SUMIF(BB2:BB24,{1},BC2:BC24)	('5/Mar/2026',)	n	1835008.0
+code_criteria	sumif	218	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5/Mar/2026',)	n	1835008.0
+code_criteria	sumif	219	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5/Mar/2026',)	n	7340031.0
+code_criteria	sumif	220	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5/Mar/2026',)	n	0.0
+code_criteria	sumif	221	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5/Mar/2026',)	n	4448256.0
+code_criteria	sumif	222	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5/Mar/2026',)	n	1048576.0
+code_criteria	sumif	223	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5/Mar/2026',)	n	5496832.0
+code_criteria	countif	224	COUNTIF(BB2:BB24,{1})	('5/Mar/2026',)	n	3.0
+code_criteria	countif	225	COUNTIF(BB2:BB24,{1})	('<>5/Mar/2026',)	n	22.0
+code_criteria	countif	226	COUNTIF(BB2:BB24,{1})	('>5/Mar/2026',)	n	0.0
+code_criteria	sumifs	227	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5/Mar/2026',)	n	1835008.0
+code_criteria	sumifs	228	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5/Mar/2026',)	n	7340031.0
+code_criteria	sumifs	229	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5/Mar/2026',)	n	0.0
+code_criteria	countifs	230	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5/Mar/2026',)	n	3.0
+code_criteria	match	231	MATCH({1},BB2:BB24,0)	('5/Mar/2026',)	n	19.0
+code_criteria	vlookup	232	VLOOKUP({1},BB2:BC24,2,FALSE)	('5/Mar/2026',)	n	262144.0
+code_criteria	xmatch	233	_xlfn.XMATCH({1},BB2:BB24)	('5/Mar/2026',)	n	19.0
+code_criteria	equal	234	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5/Mar/2026',)	n	262144.0
+code_criteria	sumif	235	SUMIF(BB2:BB24,{1},BC2:BC24)	('5-Mar-2026',)	n	1835008.0
+code_criteria	sumif	236	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5-Mar-2026',)	n	1835008.0
+code_criteria	sumif	237	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5-Mar-2026',)	n	7340031.0
+code_criteria	sumif	238	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5-Mar-2026',)	n	0.0
+code_criteria	sumif	239	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5-Mar-2026',)	n	4448256.0
+code_criteria	sumif	240	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5-Mar-2026',)	n	1048576.0
+code_criteria	sumif	241	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5-Mar-2026',)	n	5496832.0
+code_criteria	countif	242	COUNTIF(BB2:BB24,{1})	('5-Mar-2026',)	n	3.0
+code_criteria	countif	243	COUNTIF(BB2:BB24,{1})	('<>5-Mar-2026',)	n	22.0
+code_criteria	countif	244	COUNTIF(BB2:BB24,{1})	('>5-Mar-2026',)	n	0.0
+code_criteria	sumifs	245	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5-Mar-2026',)	n	1835008.0
+code_criteria	sumifs	246	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5-Mar-2026',)	n	7340031.0
+code_criteria	sumifs	247	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5-Mar-2026',)	n	0.0
+code_criteria	countifs	248	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5-Mar-2026',)	n	3.0
+code_criteria	match	249	MATCH({1},BB2:BB24,0)	('5-Mar-2026',)	n	20.0
+code_criteria	vlookup	250	VLOOKUP({1},BB2:BC24,2,FALSE)	('5-Mar-2026',)	n	524288.0
+code_criteria	xmatch	251	_xlfn.XMATCH({1},BB2:BB24)	('5-Mar-2026',)	n	20.0
+code_criteria	equal	252	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5-Mar-2026',)	n	524288.0
+code_criteria	sumif	253	SUMIF(BB2:BB24,{1},BC2:BC24)	('Mar/2026',)	n	6291456.0
+code_criteria	sumif	254	SUMIF(BB2:BB24,{1},BC2:BC24)	('=Mar/2026',)	n	6291456.0
+code_criteria	sumif	255	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>Mar/2026',)	n	4194303.0
+code_criteria	sumif	256	SUMIF(BB2:BB24,{1},BC2:BC24)	('>Mar/2026',)	n	1048576.0
+code_criteria	sumif	257	SUMIF(BB2:BB24,{1},BC2:BC24)	('<Mar/2026',)	n	253952.0
+code_criteria	sumif	258	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=Mar/2026',)	n	5242880.0
+code_criteria	sumif	259	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=Mar/2026',)	n	4448256.0
+code_criteria	countif	260	COUNTIF(BB2:BB24,{1})	('Mar/2026',)	n	2.0
+code_criteria	countif	261	COUNTIF(BB2:BB24,{1})	('<>Mar/2026',)	n	22.0
+code_criteria	countif	262	COUNTIF(BB2:BB24,{1})	('>Mar/2026',)	n	1.0
+code_criteria	sumifs	263	SUMIFS(BC2:BC24,BB2:BB24,{1})	('Mar/2026',)	n	6291456.0
+code_criteria	sumifs	264	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>Mar/2026',)	n	4194303.0
+code_criteria	sumifs	265	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>Mar/2026',)	n	1048576.0
+code_criteria	countifs	266	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('Mar/2026',)	n	2.0
+code_criteria	match	267	MATCH({1},BB2:BB24,0)	('Mar/2026',)	n	22.0
+code_criteria	vlookup	268	VLOOKUP({1},BB2:BC24,2,FALSE)	('Mar/2026',)	n	2097152.0
+code_criteria	xmatch	269	_xlfn.XMATCH({1},BB2:BB24)	('Mar/2026',)	n	22.0
+code_criteria	equal	270	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('Mar/2026',)	n	2097152.0
+code_criteria	sumif	271	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 *',)	n	6159.0
+code_criteria	sumif	272	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 *',)	n	6159.0
+code_criteria	sumif	273	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 *',)	n	8382448.0
+code_criteria	sumif	274	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 *',)	n	2891295.0
+code_criteria	sumif	275	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 *',)	n	480.0
+code_criteria	sumif	276	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 *',)	n	2891295.0
+code_criteria	sumif	277	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 *',)	n	480.0
+code_criteria	countif	278	COUNTIF(BB2:BB24,{1})	('5 *',)	n	6.0
+code_criteria	countif	279	COUNTIF(BB2:BB24,{1})	('<>5 *',)	n	17.0
+code_criteria	countif	280	COUNTIF(BB2:BB24,{1})	('>5 *',)	n	12.0
+code_criteria	sumifs	281	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 *',)	n	6159.0
+code_criteria	sumifs	282	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 *',)	n	8382448.0
+code_criteria	sumifs	283	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 *',)	n	2891295.0
+code_criteria	countifs	284	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 *',)	n	5.0
+code_criteria	match	285	MATCH({1},BB2:BB24,0)	('5 *',)	n	1.0
+code_criteria	vlookup	286	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 *',)	n	1.0
+code_criteria	xmatch	287	_xlfn.XMATCH({1},BB2:BB24)	('5 *',)	e	#N/A
+code_criteria	equal	288	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 *',)	n	0.0
+code_criteria	sumif	289	SUMIF(BB2:BB24,{1},BC2:BC24)	('5 ?',)	n	6149.0
+code_criteria	sumif	290	SUMIF(BB2:BB24,{1},BC2:BC24)	('=5 ?',)	n	6149.0
+code_criteria	sumif	291	SUMIF(BB2:BB24,{1},BC2:BC24)	('<>5 ?',)	n	8382458.0
+code_criteria	sumif	292	SUMIF(BB2:BB24,{1},BC2:BC24)	('>5 ?',)	n	2891295.0
+code_criteria	sumif	293	SUMIF(BB2:BB24,{1},BC2:BC24)	('<5 ?',)	n	480.0
+code_criteria	sumif	294	SUMIF(BB2:BB24,{1},BC2:BC24)	('>=5 ?',)	n	2891295.0
+code_criteria	sumif	295	SUMIF(BB2:BB24,{1},BC2:BC24)	('<=5 ?',)	n	480.0
+code_criteria	countif	296	COUNTIF(BB2:BB24,{1})	('5 ?',)	n	4.0
+code_criteria	countif	297	COUNTIF(BB2:BB24,{1})	('<>5 ?',)	n	19.0
+code_criteria	countif	298	COUNTIF(BB2:BB24,{1})	('>5 ?',)	n	12.0
+code_criteria	sumifs	299	SUMIFS(BC2:BC24,BB2:BB24,{1})	('5 ?',)	n	6149.0
+code_criteria	sumifs	300	SUMIFS(BC2:BC24,BB2:BB24,{1})	('<>5 ?',)	n	8382458.0
+code_criteria	sumifs	301	SUMIFS(BC2:BC24,BB2:BB24,{1})	('>5 ?',)	n	2891295.0
+code_criteria	countifs	302	COUNTIFS(BB2:BB24,{1},BC2:BC24,">1")	('5 ?',)	n	3.0
+code_criteria	match	303	MATCH({1},BB2:BB24,0)	('5 ?',)	n	1.0
+code_criteria	vlookup	304	VLOOKUP({1},BB2:BC24,2,FALSE)	('5 ?',)	n	1.0
+code_criteria	xmatch	305	_xlfn.XMATCH({1},BB2:BB24)	('5 ?',)	e	#N/A
+code_criteria	equal	306	SUMPRODUCT((BB2:BB24={1})*BC2:BC24)	('5 ?',)	n	0.0
+code_criteria	dsum	307	DSUM(BB1:BC24,"Weight",BE1:BE2)	()	n	9743.0
+code_criteria	dcount	308	DCOUNT(BB1:BC24,"Weight",BE1:BE2)	()	n	7.0
+code_criteria	dsum	309	DSUM(BB1:BC24,"Weight",BE3:BE4)	()	n	9743.0
+code_criteria	dcount	310	DCOUNT(BB1:BC24,"Weight",BE3:BE4)	()	n	7.0
+code_criteria	dsum	311	DSUM(BB1:BC24,"Weight",BE5:BE6)	()	n	9743.0
+code_criteria	dcount	312	DCOUNT(BB1:BC24,"Weight",BE5:BE6)	()	n	7.0
+code_criteria	dsum	313	DSUM(BB1:BC24,"Weight",BE7:BE8)	()	n	16.0
+code_criteria	dcount	314	DCOUNT(BB1:BC24,"Weight",BE7:BE8)	()	n	1.0
+code_criteria	dsum	315	DSUM(BB1:BC24,"Weight",BE9:BE10)	()	n	16480.0
+code_criteria	dcount	316	DCOUNT(BB1:BC24,"Weight",BE9:BE10)	()	n	3.0
+code_criteria	dsum	317	DSUM(BB1:BC24,"Weight",BE11:BE12)	()	n	16480.0
+code_criteria	dcount	318	DCOUNT(BB1:BC24,"Weight",BE11:BE12)	()	n	3.0
+code_criteria	dsum	319	DSUM(BB1:BC24,"Weight",BE13:BE14)	()	n	32896.0
+code_criteria	dcount	320	DCOUNT(BB1:BC24,"Weight",BE13:BE14)	()	n	2.0
+code_criteria	dsum	321	DSUM(BB1:BC24,"Weight",BE15:BE16)	()	n	65792.0
+code_criteria	dcount	322	DCOUNT(BB1:BC24,"Weight",BE15:BE16)	()	n	2.0
+code_criteria	dsum	323	DSUM(BB1:BC24,"Weight",BE17:BE18)	()	n	9743.0
+code_criteria	dcount	324	DCOUNT(BB1:BC24,"Weight",BE17:BE18)	()	n	7.0
+code_criteria	dsum	325	DSUM(BB1:BC24,"Weight",BE19:BE20)	()	n	9743.0
+code_criteria	dcount	326	DCOUNT(BB1:BC24,"Weight",BE19:BE20)	()	n	7.0
+code_criteria	dsum	327	DSUM(BB1:BC24,"Weight",BE21:BE22)	()	n	2048.0
+code_criteria	dcount	328	DCOUNT(BB1:BC24,"Weight",BE21:BE22)	()	n	1.0
+code_criteria	dsum	329	DSUM(BB1:BC24,"Weight",BE23:BE24)	()	n	4096.0
+code_criteria	dcount	330	DCOUNT(BB1:BC24,"Weight",BE23:BE24)	()	n	1.0
+code_criteria	dsum	331	DSUM(BB1:BC24,"Weight",BE25:BE26)	()	n	1835008.0
+code_criteria	dcount	332	DCOUNT(BB1:BC24,"Weight",BE25:BE26)	()	n	3.0
+code_criteria	dsum	333	DSUM(BB1:BC24,"Weight",BE27:BE28)	()	n	1835008.0
+code_criteria	dcount	334	DCOUNT(BB1:BC24,"Weight",BE27:BE28)	()	n	3.0
+code_criteria	dsum	335	DSUM(BB1:BC24,"Weight",BE29:BE30)	()	n	6291456.0
+code_criteria	dcount	336	DCOUNT(BB1:BC24,"Weight",BE29:BE30)	()	n	2.0
+code_criteria	dsum	337	DSUM(BB1:BC24,"Weight",BE31:BE32)	()	n	6159.0
+code_criteria	dcount	338	DCOUNT(BB1:BC24,"Weight",BE31:BE32)	()	n	6.0
+code_criteria	dsum	339	DSUM(BB1:BC24,"Weight",BE33:BE34)	()	n	6159.0
+code_criteria	dcount	340	DCOUNT(BB1:BC24,"Weight",BE33:BE34)	()	n	6.0

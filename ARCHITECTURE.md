@@ -180,7 +180,7 @@ its list separator (between an array's columns `\` where the decimal separator i
 criterion's text and a complex number's parts are read as `VALUE` reads them, `CELL("format")` is `D1`
 for a short date that begins with the day, and `TEXT` reads its code by the region in xlformat.
 `DATEVALUE` and `VALUE` turn two-digit years at 2029 whatever `two_digit_year_max` says. The order of
-text (but Spain's and Mexico's, below), `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
+text (but in Spanish, §4.3's order of text), `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A file's cached texts stay until something
 computes them again.
 
 **Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516 rows)
@@ -209,7 +209,10 @@ compared with Python's `==` (§4.2).
 `LOWER`), all read in `_compare.py`. `FOLDINGS` gives a text its equals' one form: each character by
 the table, some a longer spelling (`ß` is `ss`), composed (NFC). `COLLATIONS` gives a folded text's
 key: its letters' primaries; then their marks, each with its letter's place; then, on Windows, `'`
-and `-`. `text_key` is the two together: equal keys are `=`, and every order of text reads it.
+and `-`. A region's language adds the letters it has of its own (`text_order`): in Spanish `ñ`,
+after `n` (captures `spanish_order`, `mexican_order`, `argentine_order`); a Mac in English with Spain
+as its region, `en_ES`, orders as en-US (`english_spain_order`). Spanish is the one captured; every
+other language, German too, keeps en-US's order. `text_key` is the two together: equal keys are `=`, and every order of text reads it.
 `characters` folds character for character, for `MATCH`, `VLOOKUP`, `SEARCH` and patterns, and
 `lower` is `LOWER`, for `TEXTBEFORE` (capture `fold_functions`). A text that is all ASCII needs none
 of the tables: its fold is `str.lower`, and letters and digits compare as Python's strings do. The

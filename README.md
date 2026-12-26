@@ -278,17 +278,16 @@ values rule follows, `duplicate_counts` counts it over a whole range without com
   new, from its source and its fields
   ([Pivot tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html)). `recalculate` and `load`
   leave a workbook's pivot tables as they are.
-- **Evidence**: 184,708 formulas computed by Excel and compared with xlrecalc's results: 183,488
+- **Evidence**: 187,166 formulas computed by Excel and compared with xlrecalc's results: 186,223
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
   `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 1,210 known deviations, each listed with its reason in
+  distributions), 933 known deviations, each listed with its reason in
   [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 10 not evaluated
   (calls of functions xlrecalc does not compute). Each listed deviation is still computed and
   compared with Excel on every test run, and one that starts to match fails the run, except a few
   that can match by chance (a random result, a result Excel varies between runs, a row that depends
-  on the platform's math library). The largest group of deviations is the
-  order of texts in Spain and Mexico, where `ñ` is a letter of its own (280 rows); next `BINOM.DIST`,
+  on the platform's math library). The largest group of deviations is `BINOM.DIST`,
   `BINOM.DIST.RANGE`, `NEGBINOM.DIST`, `POISSON.DIST` and `POISSON` past their tolerance, most at
   1,000 trials and more, where Excel's terms match none of the methods tried (121 rows). Among the
   others, `CUMIPMT` and `CUMPRINC` at tiny rates and in tiny principals carry Excel's noise, and

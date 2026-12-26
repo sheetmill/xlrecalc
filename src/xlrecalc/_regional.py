@@ -20,6 +20,11 @@ _PARTS = re.compile(r"[ymdYMD]+")
 _BETWEEN = re.compile(r"[ymdYMD]([^ymdYMD]+)[ymdYMD]")
 
 
+_SPACES = " \u00a0\u202f"
+"""What Excel for Mac takes alike inside the half of a day (``p. m.``); Excel for Windows takes the
+ordinary one alone there (captures ``spanish_spaces``, ``mexican_spaces``)."""
+
+
 @dataclass(frozen=True, slots=True, eq=False)
 class Region:
     """The regional settings as the conversions read them.
@@ -75,8 +80,8 @@ class Region:
 
 
 @lru_cache(maxsize=64)
-def region(settings: xlformat.RegionalSettings) -> Region:
-    """The ``Region`` of settings with every field filled in."""
+def region(settings: xlformat.RegionalSettings, platform: str = "windows") -> Region:
+    """The ``Region`` of settings with every field filled in, as a platform's Excel reads texts."""
     short = _unquoted(str(settings.short_date))
     order = "".join(dict.fromkeys(p[0].lower() for p in _PARTS.findall(short)))
     between = _BETWEEN.search(short)
@@ -92,8 +97,10 @@ def region(settings: xlformat.RegionalSettings) -> Region:
     )
     meridiems = {"am": 0, "pm": 12, "a": 0, "p": 12, "a.": 0, "p.": 12}  # everywhere (date_marks)
     for k, s in enumerate(settings.am_pm or ()):
-        if s:  # a space of another kind in it is read as a space too (``spanish_text``)
-            meridiems |= dict.fromkeys((s.lower(), " ".join(s.lower().split())), 12 * k)
+        if s:
+            words = s.lower().split()
+            spaces = _SPACES if platform == "mac" else " "  # beside the setting's own
+            meridiems |= dict.fromkeys((s.lower(), *(b.join(words) for b in spaces)), 12 * k)
     d, t = re.escape(decimal), re.escape(thousands)
     mark = separator if len(separator) == 1 and separator not in "/-" else ""
     seps = rf" *[/\-{re.escape(mark)}] *"

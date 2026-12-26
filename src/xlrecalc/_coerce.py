@@ -47,6 +47,7 @@ class Context(Protocol):
         ...
 
     platform: PlatformName
+    text_order: str
     regional_settings: xlformat.RegionalSettings
     region: Region
     sheet: int

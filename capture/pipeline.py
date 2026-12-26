@@ -216,8 +216,13 @@ def check_region(name: str, region: str | None) -> str:
 
     A run in another region than en-US has it in ``CAPTURE_LOCALE`` (JSON, ``region``: the tag).
     """
+    from capture import suites
+
     given = json.loads(os.environ.get("CAPTURE_LOCALE") or "{}")
-    if (given.get("region") or None) != region or given.get("regional_settings"):
+    single = suites.BY_SETTINGS[region][1] if region in suites.BY_SETTINGS else {}
+    if (given.get("region") or None) != (None if single else region) or (
+        given.get("regional_settings") or {}
+    ) != single:
         sys.exit(f"{name} is captured in {region or 'en-US'}; Excel runs in {given}")
     return (region or "en-US").replace("-", "_")
 

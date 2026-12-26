@@ -73,7 +73,11 @@ def _asked(case: str) -> list[str]:
 
 def _file(case: str, path: Path) -> None:
     """The workbook with ``case``'s formulas beside its data."""
-    asked = _asked(case)
+    ask(path, _asked(case))
+
+
+def ask(path: Path, asked: list[str]) -> None:
+    """Write formulas into the workbook's ``Data!H``, from row 2 down."""
     if not asked:
         return
     edits = {(k, _COLUMN): xlio.CellEdit(text, None) for k, text in enumerate(asked, 2)}
@@ -83,6 +87,10 @@ def _file(case: str, path: Path) -> None:
 
 
 def _extra(case: str, copy: Path) -> list[str]:
+    return answers(case, copy, _asked(case))
+
+
+def answers(case: str, copy: Path, asked: list[str]) -> list[str]:
     """What each formula gives in the saved copy."""
     ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
     with zipfile.ZipFile(copy) as z:
@@ -90,7 +98,7 @@ def _extra(case: str, copy: Path) -> list[str]:
         root = ET.fromstring(z.read(_sheet_part(z, "Data")))
     held = {c.get("r"): c for c in root.iterfind(".//m:sheetData/m:row/m:c", ns)}
     out = []
-    for k, text in enumerate(_asked(case), 2):
+    for k, text in enumerate(asked, 2):
         kind, value = _value(held[f"H{k}"], strings)
         out.append(f"{case}\tget\t{text}\t{kind}\t{value!r}")
     return out

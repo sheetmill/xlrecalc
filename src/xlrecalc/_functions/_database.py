@@ -69,7 +69,7 @@ def _condition(value: Any, ctx: Context) -> Callable[[Any], bool]:
     return criterion(
         value,
         ctx.quirks,
-        ctx.platform,
+        ctx.text_order,
         date1904=ctx.date1904,
         today=ctx.today,
         region=ctx.region,

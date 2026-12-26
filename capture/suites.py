@@ -29,6 +29,13 @@ class Suite:
     region: str | None = None  # the region Excel runs in (``de-DE``); None is en-US
 
 
+BY_SETTINGS: dict[str, tuple[dict[str, str], dict[str, str]]] = {
+    "es-AR": ({"Locale": "00002C0A", "LocaleName": "es-AR"}, {"AppleLocale": "es_AR"}),
+    "en-ES": ({"Locale": "00001000", "LocaleName": "en-ES"}, {"AppleLocale": "en_ES"}),
+}
+"""Regions a run is not given whole but by single settings: Windows', then macOS'."""
+
+
 def _ulps(x: float, k: int) -> float:
     """``x`` moved ``k`` units in the last place (down for positive k)."""
     for _ in range(abs(k)):
@@ -9342,6 +9349,115 @@ def spanish_text() -> list[Case]:
     return cases
 
 
+# How far a language's order of texts reaches ---------------------------------------------------
+
+_TILDE_WORDS = (
+    "n",
+    "N",
+    "ñ",
+    "Ñ",
+    "ñ",
+    "na",
+    "nz",
+    "ña",
+    "ñu",
+    "nandú",
+    "ñandú",
+    "o",
+    "O",
+    "ó",
+    "ob",
+    "an",
+    "añ",
+    "año",
+    "ano",
+    "anz",
+    "ao",
+    "niño",
+    "ninos",
+    "ch",
+    "cz",
+    "ll",
+    "lz",
+    "'ñ",
+    "ñ-a",
+    "ña-b",
+)
+_TILDE_TABLE: dict[str, Input] = {f"BC{i}": w for i, w in enumerate(_TILDE_WORDS, 1)}
+
+
+def tilde_order() -> list[Case]:
+    """Texts around ``n``, ``ñ`` and ``o``: ``<`` and ``=`` of each two, ``SORT``, sorted lookups
+    and ordering criteria."""
+    n = len(_TILDE_WORDS)
+    pairs = [(_TILDE_WORDS[i], _TILDE_WORDS[j]) for i in range(n) for j in range(i + 1, n)]
+    cases = [Case("lt", "{1}<{2}", p) for p in pairs]
+    cases += [Case("eq", "{1}={2}", p) for p in pairs]
+    sort = f"INDEX(_xlfn._xlws.SORT(BC1:BC{n}),{{1}})"
+    cases += [Case("sort", sort, (float(k),)) for k in range(1, n + 1)]
+    for x in ("ñ", "Ñ", "n\u0303", "ña", "nz", "o"):
+        cases += [Case("match_sorted", 'MATCH({1},{"n";"nz";"o"},1)', (x,))]
+        cases += [Case("xmatch_smaller", '_xlfn.XMATCH({1},{"n";"nz";"o"},-1)', (x,))]
+        cases += [Case("countif", f"COUNTIF(BC1:BC{n},{{1}})", (op + x,)) for op in ("<", ">=")]
+    return cases
+
+
+# The space inside the half of the day -----------------------------------------------------------
+
+
+def half_day_spaces() -> list[Case]:
+    """Times whose half of the day is written with a space of three kinds, before it and in it."""
+    spaces = (" ", "\u00a0", "\u202f")
+    texts = [f"2:30{a}{h}" for a in spaces for h in ("PM", "p", "p.m.", "p.")]
+    texts += [f"2:30{a}{h}.{b}m." for a in spaces for b in spaces for h in "pa"]
+    names = {"value": "VALUE({1})", "implicit": "{1}+0", "timevalue": "TIMEVALUE({1})"}
+    return [Case(tag, formula, (t,)) for tag, formula in names.items() for t in texts]
+
+
+# Codes that read as times and dates, in criteria -------------------------------------------------
+
+_CODES: tuple[Input, ...] = (
+    "5 A", "5 AM", "5 a", "5 A.", "5A", "12 P", "12 PM", "12 A", "2 P", "5:00 A", "5:00", "5 B",
+    "5 M",
+    5 / 24, 0.5, 0.0, 14 / 24, 5.0, "5/Mar/2026", "5-Mar-2026", 46086.0, "Mar/2026", 46082.0,
+)  # fmt: skip
+_ASKED_CODES = (
+    "5 A", "5 AM", "5 a", "5A", "12 P", "12 PM", "12 A", "2 P", "5:00 A", "5:00", "5 B", "5 M",
+    "5/Mar/2026", "5-Mar-2026", "Mar/2026", "5 *", "5 ?",
+)  # fmt: skip
+_N_CODES = len(_CODES)
+_CODE_TABLE: dict[str, Input] = {
+    "BB1": "Code",
+    "BC1": "Weight",
+    **{f"BB{k}": v for k, v in enumerate(_CODES, 2)},
+    **{f"BC{k}": float(2 ** (k - 2)) for k in range(2, _N_CODES + 2)},
+    **{f"BE{2 * k + 1}": "Code" for k in range(len(_ASKED_CODES))},
+    **{f"BE{2 * k + 2}": v for k, v in enumerate(_ASKED_CODES)},
+}
+
+
+def code_criteria() -> list[Case]:
+    """Codes such as ``5 A`` that read as times, and dates with a slash, as criteria over the same
+    texts and the numbers they read as: a sum is of powers of two, so it names the cells found."""
+    last = _N_CODES + 1
+    r, w = f"BB2:BB{last}", f"BC2:BC{last}"
+    cases = []
+    for x in _ASKED_CODES:
+        for op in ("", "=", "<>", ">", "<", ">=", "<="):
+            cases += [Case("sumif", f"SUMIF({r},{{1}},{w})", (op + x,))]
+        cases += [Case("countif", f"COUNTIF({r},{{1}})", (op + x,)) for op in ("", "<>", ">")]
+        cases += [Case("sumifs", f"SUMIFS({w},{r},{{1}})", (op + x,)) for op in ("", "<>", ">")]
+        cases += [Case("countifs", f'COUNTIFS({r},{{1}},{w},">1")', (x,))]
+        cases += [Case("match", f"MATCH({{1}},{r},0)", (x,))]
+        cases += [Case("vlookup", f"VLOOKUP({{1}},BB2:BC{last},2,FALSE)", (x,))]
+        cases += [Case("xmatch", f"_xlfn.XMATCH({{1}},{r})", (x,))]
+        cases += [Case("equal", f"SUMPRODUCT(({r}={{1}})*{w})", (x,))]
+    for k in range(len(_ASKED_CODES)):
+        where = f'BB1:BC{last},"Weight",BE{2 * k + 1}:BE{2 * k + 2}'
+        cases += [Case("dsum", f"DSUM({where})"), Case("dcount", f"DCOUNT({where})")]
+    return cases
+
+
 SUITES = {
     "number_text": Suite(number_text),
     "text_number": Suite(text_number),
@@ -9436,6 +9552,12 @@ SUITES = {
     "german_text": Suite(german_text, fixed=_GERMAN_TABLE, region="de-DE"),
     "german_text_number": Suite(german_text_number, region="de-DE"),
     "german_currency": Suite(german_currency, fixed=_CURRENCY_TABLE, region="de-DE"),
+    "argentine_order": Suite(tilde_order, fixed=_TILDE_TABLE, region="es-AR"),
+    "english_spain_order": Suite(tilde_order, fixed=_TILDE_TABLE, region="en-ES"),
+    "english_spaces": Suite(half_day_spaces),
+    "spanish_spaces": Suite(half_day_spaces, region="es-ES"),
+    "mexican_spaces": Suite(half_day_spaces, region="es-MX"),
+    "code_criteria": Suite(code_criteria, fixed=_CODE_TABLE),
     "long_texts": Suite(long_texts, fixed=_LONG_TABLE),
     "date_marks": Suite(date_marks),
     "german_marks": Suite(date_marks, region="de-DE"),

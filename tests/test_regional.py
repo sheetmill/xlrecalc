@@ -116,15 +116,14 @@ def test_groups_are_labelled_as_the_region_s_excel_labels_them(
 
 OWN_ORDER = {
     ("windows", "de-DE", "mon_maer"),
-    *((platform, tag, "enes") for platform in PLATFORMS for tag in ("es-ES", "es-MX")),
     *((platform, "es-ES", case) for platform in PLATFORMS for case in ("months", "day_en")),
     *(("mac", "es-ES", case) for case in ("mes_sep", "mes_sept", "dia_dos", "dia_tres")),
 }
 """The lists Excel orders otherwise (QUIRKS.md). In German, the one with a name Excel for Windows'
-own lacks (``Mär``), which it puts among the listed ones in an order of no rule known. In Spain and
-Mexico, the one with ``ñ``, a letter after ``n`` there. In Spain, the English names, which Excel
-there sorts as other texts; and on the Mac the short names, which it lists as Excel for Windows
-writes them (``sep``, ``lu``), not as it shows them (``sept``, ``lun``)."""
+own lacks (``Mär``), which it puts among the listed ones in an order of no rule known. In Spain, the
+English names, which Excel there sorts as other texts; and on the Mac the short names, which it
+lists as Excel for Windows writes them (``sep``, ``lu``), not as it shows them (``sept``,
+``lun``)."""
 
 
 @pytest.mark.parametrize("tag", PIVOTS)

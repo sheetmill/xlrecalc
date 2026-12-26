@@ -20,15 +20,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a preset is computed by its fields when each is stated, as
   `xlformat.RegionalSettings.from_system()` gives this computer's. `es-ES` and `es-MX` are captured
   likewise (`spanish_text`, `mexican_text`, `spanish_order`, `mexican_order`, `spanish_pivot`,
-  `mexican_pivot`, both platforms); the order of texts there, where `ñ` is a letter after `n`, is
-  en-US's here. Known deviations (`QUIRKS.md`): Regional settings;
-  A number for a group of dates in GETPIVOTDATA (`"Months (Date)",1`), which Excel takes and is
-  `#REF!` here.
+  `mexican_pivot`, both platforms).
+  The region's language decides the order of texts: in Spanish `ñ` is a letter between `n` and `o`, in
+  `<`, `SORT`, sorted lookups, ordering criteria and sorted pivot fields; every other language keeps
+  en-US's order (captures `spanish_order`, `mexican_order`, `argentine_order`, `english_spain_order`). Known deviations (`QUIRKS.md`): Regional settings.
+- `regional_settings=` on `sort_key`, `criterion`, `equal` and `duplicate_counts`: the order of text by the
+  region's language, and how a text is read as a number or a date. By default en-US's, as before.
 
 ### Changed
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
+- `GETPIVOTDATA` takes a number for a group of dates, as in the formulas Excel writes when a cell of a pivot
+  table is pointed at: `"Months (Date)",1`, `"Years (Date)",2023`, a day's place in the year, an hour from
+  0, a date for groups of several days, `"<"` and `">"` for the groups at the ends; and a date for a
+  field of dates not grouped. They were `#REF!`, as is a group with no record, which was reported as not
+  computed (captures `pivot_numbers`, `german_pivot_numbers`, both platforms). A known deviation:
+  The group before the first date in GETPIVOTDATA.
 - `&` and `CONCATENATE` cut a text longer than 32,767 characters there, as Excel does; they gave `#VALUE!`.
   `CONCAT`, `TEXTJOIN`, `VALUETOTEXT` and `ARRAYTOTEXT` give `#CALC!` for one, not `#VALUE!`. `ERROR.TYPE`
   of a text of more than 255 characters is 3 (capture `long_texts`, both platforms).

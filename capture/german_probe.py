@@ -63,7 +63,7 @@ ROWS: tuple[cells.Row, ...] = tuple((46086.0, f, None, True) for f in FORMATS)
 class Region:
     """A region's pivot tables: their capture's name, the lists of names, the script that ran."""
 
-    tag: str
+    tag: str | None  # None is en-US
     language: str
     pivot: str
     names: dict[str, str]
@@ -71,10 +71,12 @@ class Region:
     templates: Path
     file: Callable[[str, Path], None] | None = None  # writes a grouped case's workbook
     extra: Callable[[str, Path], list[str]] | None = None  # rows besides the probe's own
+    grouped: tuple[str, ...] = groups.CASES
+    steps: Callable[[str], list[dict[str, object]]] | None = None  # after a table's refresh
 
     @property
     def cases(self) -> list[str]:
-        return [*groups.CASES, *self.names]
+        return [*self.grouped, *self.names]
 
 
 GERMAN = Region(
@@ -150,7 +152,7 @@ def templates(result: Path, region: Region = GERMAN) -> None:
 def _file(case: str, path: Path, region: Region) -> None:
     if case in region.names:
         shutil.copyfile(region.templates / f"{case}.xlsx", path)
-    else:
+    elif case in groups.CASES:
         groups.build(case, path)
     if region.file is not None:
         region.file(case, path)
@@ -174,6 +176,7 @@ def pivots(job_id: str, out: Path, region: Region = GERMAN) -> Path:
             steps: list[dict[str, object]] = [
                 {"op": "open"},
                 {"op": "refresh_pivot", "pivot": "PT", "how": "table"},
+                *(region.steps(case) if region.steps else ()),
                 {"op": "save_as", "name": f"{case}.saved.xlsx", "format": "xlsx"},
                 {"op": "close", "save": False},
             ]
@@ -229,7 +232,7 @@ def mac_pivots(region: Region) -> None:
     locale = check_region(region.pivot, region.tag)
     script = Path(__file__).resolve().parent / "pivot_refresh_only.applescript"
     body = []
-    prefix = f"xlrecalc_{region.tag[-2:].lower()}"
+    prefix = f"xlrecalc_{(region.tag or 'en-US')[-2:].lower()}"
     for case in region.cases:
         src = CONTAINER / f"{prefix}_{case}.xlsx"
         copy = CONTAINER / f"{prefix}_{case}_saved.xlsx"

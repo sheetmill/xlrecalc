@@ -288,6 +288,44 @@ COLLATIONS: dict[str, Callable[[str], Key]] = {
 """The one place the order of text is chosen, by platform; every comparison of text reads it."""
 
 
+def _with_letter(order: Sequence[str], letter: str, base: str) -> tuple[str, ...]:
+    """A platform's primaries with a marked form of ``base`` as a letter of its own after it."""
+    at = next(k for k, forms in enumerate(order) if forms.startswith(base))
+    return (*order[:at], order[at].replace(letter, ""), letter, *order[at + 1 :])
+
+
+_BY_LANGUAGE: dict[str, tuple[str, str]] = {"es": ("\u00f1", "n")}
+"""The letters a language adds to a platform's order, each after its base (captures
+``spanish_order``, ``mexican_order``, ``argentine_order``)."""
+
+for _language, (_letter, _base) in _BY_LANGUAGE.items():
+    for _platform, _order, _spelled, _fold, _passed in (
+        ("mac", _letters.MAC_ORDER, _letters.MAC_SPELLED, _MAC_FOLD, _letters.MAC_PASSED),
+        (
+            "windows",
+            _letters.WINDOWS_ORDER,
+            _letters.WINDOWS_SPELLED,
+            _WINDOWS_FOLD,
+            _letters.WINDOWS_PASSED,
+        ),
+    ):
+        _name = f"{_platform} {_language}"
+        COLLATIONS[_name] = collation(
+            _with_letter(_order, _letter, _base), _spelled, _fold, _IGNORED + _passed
+        )
+        FOLDINGS[_name] = FOLDINGS[_platform]
+        _CHARACTERS[_name] = _CHARACTERS[_platform]
+
+
+def text_order(platform: str, region: str | None) -> str:
+    """The name of a region's order of text on a platform, by the region's language.
+
+    What compares texts takes it where it takes a platform.
+    """
+    language = (region or "").partition("-")[0].lower()
+    return f"{platform} {language}" if language in _BY_LANGUAGE else platform
+
+
 def text_key(text: str, platform: str) -> Key:
     """A text's place in the platform's order; two texts have one key exactly when ``=``."""
     return COLLATIONS[platform](FOLDINGS[platform](text))

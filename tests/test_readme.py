@@ -44,10 +44,7 @@ def test_largest_deviation_group_is_the_deviation_lists():
     assert stated, "README.md: the largest group of deviations is missing"
     assert _figure(stated[2]) == size
     names = set(re.findall(r"\b[A-Z][A-Z0-9.]{2,}\b", reason.split(":")[0]))
-    if not names:  # no functions': the start of the reason, up to its first comma
-        names = {reason.split(",")[0].removeprefix("the ")}
-        assert names == {stated[1].split(",")[0].removeprefix("the ")}
-        return
+    assert names, reason
     assert all(f"`{name}`" in stated[1] for name in names), (stated[1], names)
 
 

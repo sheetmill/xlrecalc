@@ -241,6 +241,10 @@ def osascript(*args: str) -> str:
 
 def saved_values(path: Path) -> dict[str, tuple[str, str]]:
     """Each formula cell's cached type and value, as ``sheet!A1``, from a copy Excel saved."""
+    from capture._file import Book
+
+    with Book(path) as book:
+        rich = book.value_errors
     with zipfile.ZipFile(path) as z:
         book = ET.fromstring(z.read("xl/workbook.xml"))
         rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
@@ -254,6 +258,8 @@ def saved_values(path: Path) -> dict[str, tuple[str, str]]:
                     continue
                 v = c.find(f"{NS}v")
                 text = "" if v is None or v.text is None else v.text
+                if c.get("vm") is not None:  # a newer error, saved as #VALUE! with its kind
+                    text = rich.get(c.get("vm"), text)
                 out[f"{sheet.get('name')}!{c.get('r')}"] = (c.get("t", "n"), text)
     return out
 
