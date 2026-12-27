@@ -21,7 +21,7 @@ import xlformat
 import xlrecalc
 from tests import test_pivot_citem as citem
 from xlrecalc import UnsupportedError
-from xlrecalc.pivot import Field, Grouping, PivotResult, compute
+from xlrecalc.pivot import Field, Grouping, Item, PivotResult, compute
 
 CAPTURES = Path(__file__).parent / "captures"
 BOOKS = sorted((CAPTURES / "pivot_number_books").glob("*.xlsx"))
@@ -184,10 +184,88 @@ def test_a_page_of_a_month_stays_that_month(sort: str) -> None:
     assert result.values[(0, 0, 0)] == 4.0
 
 
-def test_a_month_of_another_region_needs_the_cache_s_texts() -> None:
-    german = _months("manual", order="build", regional_settings=xlformat.RegionalSettings("de-DE"))
-    items = {"M": [dataclasses.replace(i, hidden=i.value == "Mrz") for i in german.items["M"]]}
-    with pytest.raises(UnsupportedError, match=r"'Mrz' of the months field 'M'.*shared_items"):
-        _months("manual", items=items)
-    result = _months("manual", items=items, shared_items={"M": german.shared_items["M"]})
-    assert [i.value for i in result.items["M"] if i.hidden] == ["Mar"]
+def _own(items: list[Item], sort: str = "manual", **given: Any) -> PivotResult:
+    """A refresh under en-US of a field that groups its own column ``D`` by months."""
+    return compute(
+        MONTHS, rows=["D"], values=[("V", "sum")], items={"D": items},
+        fields={"D": Field(grouping=Grouping("D", "months"), sort=sort)}, **given,  # type: ignore[arg-type]
+    )  # fmt: skip
+
+
+def _german(hidden: str = "") -> list[Item]:
+    """The items of such a field as a German Excel's file holds them."""
+    fields = {"D": Field(grouping=Grouping("D", "months"))}
+    german = compute(
+        MONTHS, rows=["D"], values=[("V", "sum")], order="build", fields=fields,
+        regional_settings=xlformat.RegionalSettings("de-DE"),
+    )  # fmt: skip
+    return [dataclasses.replace(i, hidden=i.value == hidden) for i in german.items["D"]]
+
+
+@pytest.mark.parametrize("held", ["dates", "texts", "neither"])
+@pytest.mark.parametrize("order", ["manual", "moved", "ascending", "descending"])
+def test_a_german_file_s_months_on_their_own_column(order: str, held: str) -> None:
+    """A hidden month stays hidden under en-US, whichever shared items the caller has."""
+    items = _german("Mrz")
+    texts = [i.value for i in items]
+    if order == "moved":
+        items.insert(1, items.pop(texts.index("Aug")))
+    elif order != "manual":  # as a sorted field's file holds them
+        items = [*items[1:-1], items[0], items[-1]][:: 1 if order == "ascending" else -1]
+    given: dict[str, Any] = {"dates": {"D": DAYS}, "texts": {"D": texts}}
+    shared = {} if held == "neither" else {"shared_items": given[held]}
+    result = _own(items, "manual" if order == "moved" else order, **shared)
+    assert [i.value for i in result.items["D"] if i.hidden] == ["Mar"]
+    english = dict(zip(texts[1:-1], result.groups["D"].items[1:-1], strict=True))
+    wanted = [english[i.value] for i in items if i.value in english]
+    assert [i.value for i in result.items["D"] if i.value in english.values()] == wanted
+    last = len(result.row_lines) - 1
+    shown = {
+        result.items["D"][line.members[-1]].value: result.values[(k, 0, 0)]
+        for k, line in enumerate(result.row_lines[:last])
+    }
+    assert shown == {"Jan": 1.0, "Feb": 2.0, "Aug": 8.0, "Dec": 16.0}
+    assert result.values[(last, 0, 0)] == 27.0
+
+
+YEARS = [dt.datetime(y, 6, 1) for y in range(2012, 2024)]
+WEEKS = [dt.datetime(2023, 1, 1) + dt.timedelta(days=7 * k) for k in range(12)]
+OTHERS = {
+    "quarters": (DAYS, Grouping("K", "quarters")),
+    "days": (DAYS, Grouping("K", "days")),
+    "twelve years": (YEARS, Grouping("K", "years")),
+    "twelve weeks": (WEEKS, Grouping("K", "days", interval=7)),
+    "twelve ranges": ([float(k) for k in range(0, 130, 10)], Grouping("K", "range", interval=10)),
+}
+
+
+@pytest.mark.parametrize("held", ["dates", "texts", "neither"])
+@pytest.mark.parametrize("other", OTHERS)
+def test_items_of_another_grouping_are_never_taken_for_months(other: str, held: str) -> None:
+    column, grouping = OTHERS[other]
+    before = compute(
+        {"K": column, "V": [1.0] * len(column)}, rows=["K"], values=[("V", "sum")], order="build",
+        fields={"K": Field(grouping=grouping)},
+    )  # fmt: skip
+    items = list(before.items["K"])
+    if other.startswith("twelve"):  # as many as a months field's, each place once
+        assert sorted(i.shared for i in items) == list(range(14))
+    shared = {"dates": {"D": DAYS}, "texts": {"D": [i.value for i in items]}}
+    given = {} if held == "neither" else {"shared_items": shared[held]}
+    with pytest.raises(UnsupportedError, match="the months field 'D' with an item") as refused:
+        _own(items, **given)
+    assert "shared_items" not in str(refused.value)  # they would not help
+    beside = {} if held != "texts" else {"shared_items": {"M": [i.value for i in items]}}
+    with pytest.raises(UnsupportedError, match="the months field 'M' with an item"):
+        _months("manual", items={"M": items}, **beside)  # and in a field beside its column
+
+
+def test_months_without_places_are_refused_with_what_would_tell_them() -> None:
+    items = [dataclasses.replace(i, shared=0) for i in _german("Mrz")]
+    with pytest.raises(UnsupportedError, match=r"an item 'Mrz', .*as shared_items"):
+        _own(items, shared_items={"D": DAYS})
+    moved = _german("Mrz")  # places given anew by position, a month moved: they contradict texts
+    moved.insert(1, moved.pop([i.value for i in moved].index("Aug")))
+    moved = [dataclasses.replace(i, shared=k) for k, i in enumerate(moved)]
+    with pytest.raises(UnsupportedError, match="an item 'Mrz'"):
+        _own(moved)

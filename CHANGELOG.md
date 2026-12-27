@@ -52,7 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cache's order were right, as were quarters, years, days and hours in any. An item is now known by its
   group, with or without `shared_items` (for items moved by hand as in Excel: capture
   `german_kept_groups`, both platforms). One whose text is no month's name under the settings, as in a
-  file saved in another region, raises `UnsupportedError` unless `shared_items` holds the field's texts.
+  file saved in another region, is known by the texts in `shared_items` or by the place it carries
+  (`Item.shared`), and raises `UnsupportedError` where neither tells its month.
 - `pivot.compute`: a label filter tests a number in General with the regional settings' decimal separator
   (`0,5` in a German Excel), and reads an item's text as a number by them; both were as in en-US, so that
   "contains `,`" kept nothing. The criterion, as a file holds it, stays read as in en-US, which Excel does

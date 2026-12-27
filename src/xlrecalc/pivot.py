@@ -446,6 +446,7 @@ import dataclasses
 import datetime as dt
 import functools
 import math
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from types import MappingProxyType
@@ -1018,9 +1019,11 @@ def compute(
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
             docstring, "A grouping removed"); left out, they are taken as dates or numbers alone.
-            A months field's items are known by their texts' places here; left out, by the texts
-            the groups have now, and an item of another text, as in a file saved under other
-            regional settings, raises ``UnsupportedError``.
+            A months field's items are known by their texts' places here or among the texts the
+            groups have now. An item of neither, as in a file saved under other regional settings
+            whose field groups its own column (the dates are its shared items), is known by its
+            own place (``Item.shared``) where the items can only be a months field's, and raises
+            ``UnsupportedError`` otherwise.
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
@@ -2524,28 +2527,72 @@ def _relabelled(
 
     An item is its group's by the group's place in the cache's list, whatever the text: the ends'
     dates move, and another region names the months otherwise (capture ``german_kept_groups``).
-    Where ``old_shared`` does not hold the text, it is the group's of that text now, the first or
-    the last by ``<`` and ``>``.
+    The place is the text's in ``old_shared``, or else among the texts of now, the first or the
+    last by ``<`` and ``>``. Where a text is in neither (a field that groups its own column has
+    dates as its shared items), the items' own places tell (``Item.shared``). ``old_shared`` and
+    the items' places are taken only as a months field's whole list (``_months_list``).
 
     Raises:
-        UnsupportedError: A text of none of the groups.
+        UnsupportedError: Items whose months nothing tells, or places and texts at odds.
     """
+    last = len(shared) - 1
     places = {identity(v): k for k, v in enumerate(shared)}
-    places |= {identity(v): k for k, v in enumerate(old_shared) if k < len(shared)}
-    out = []
-    for item in old:
-        at = places.get(identity(item.value))
-        if at is None and isinstance(item.value, str) and item.value[:1] in ("<", ">"):
-            at = 0 if item.value[0] == "<" else len(shared) - 1
-        if at is None:
-            from xlrecalc._evaluate import UnsupportedError
+    if _months_list(old_shared, len(shared)):
+        places |= {identity(v): k for k, v in enumerate(old_shared)}
+    found = [places.get(identity(item.value)) for item in old]
+    for k, item in enumerate(old):
+        if found[k] is None and _is_end(item.value, "<"):
+            found[k] = 0
+        elif found[k] is None and _is_end(item.value, ">"):
+            found[k] = last
+    if None in found:
+        by_place = sorted(old, key=lambda item: item.shared)
+        whole = [item.shared for item in by_place] == list(range(len(shared)))
+        told = whole and _months_list([item.value for item in by_place], len(shared))
+        if not told or any(k not in (None, i.shared) for k, i in zip(found, old, strict=True)):
+            raise _untold(name, old[found.index(None)].value, old_shared)
+        found = [item.shared for item in old]
+    return [
+        dataclasses.replace(item, value=shared[at])
+        for item, at in zip(old, found, strict=True)
+        if at is not None
+    ]
 
-            raise UnsupportedError(
-                f"an item {item.value!r} of the months field {name!r}, no month's name under these "
-                "settings: shared_items must give the field's texts"
-            )
-        out.append(dataclasses.replace(item, value=shared[at]))
-    return out
+
+def _is_end(text: Value, mark: str) -> bool:
+    """Whether a group's text is the one before the first date (``<``) or after the last (``>``)."""
+    if not isinstance(text, str):
+        return False
+    return text.startswith(mark) or (mark == "<" and text == "(blank)")
+
+
+def _months_list(texts: Sequence[Value], groups: int) -> bool:
+    """Whether texts in the cache's order can be a months field's groups, whatever the language.
+
+    One for each group, the first with ``<`` and the last with ``>``, and between them no text
+    with a number but its place (``3月``). Twelve years (``2012``), twelve steps of days and twelve
+    ranges of numbers make as many groups.
+    """
+    if len(texts) != groups or not (_is_end(texts[0], "<") and _is_end(texts[-1], ">")):
+        return False
+    return all(
+        isinstance(text, str) and _NUMBERS.findall(text) in ([], [str(k)])
+        for k, text in enumerate(texts[1:-1], 1)
+    )
+
+
+def _untold(name: str, text: Value, old_shared: Sequence[Value]) -> Exception:
+    """The refusal of a months field's items, and what would tell their months if anything."""
+    from xlrecalc._evaluate import UnsupportedError
+
+    told = f"the months field {name!r} with an item {text!r}, no month's name under these settings"
+    named = isinstance(text, str) and not _NUMBERS.search(text)  # another region's, perhaps
+    if named and not any(isinstance(v, str) for v in old_shared):
+        told += "; the field's texts as shared_items, or each item's place, would tell it"
+    return UnsupportedError(told)
+
+
+_NUMBERS = re.compile(r"\d+")
 
 
 def _field(
