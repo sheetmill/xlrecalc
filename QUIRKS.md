@@ -586,7 +586,10 @@ differ from Excel, or are not captured:
   though in Mexico and Germany by the calendar, and Excel for Mac lists the short names Excel for Windows
   writes (`sep`, `lu`) where it shows `sept` and `lun` (captures `spanish_pivot`, `mexican_pivot`).
 - Other regions take the same rules by their fields, uncaptured: settings with
-  every field stated, such as `xlformat.RegionalSettings.from_system()` gives for this computer. A
+  every field stated, such as `xlformat.RegionalSettings.from_system()` gives for this computer. The hours a
+  pivot table groups by take the form of the time pattern's hour, captured for four patterns (`h:mm:ss AM/PM`,
+  `hh:mm:ss AM/PM`, `hh:mm:ss`, `h:mm:ss`); a pattern with the half of the day first, or with letters beside
+  the hour, is not captured, nor is the order of a sorted field of hours outside en-US. A
   month's short name written with a point, as in France (`5 févr. 2026`), is not read as a date.
 
 ### A row off the grid

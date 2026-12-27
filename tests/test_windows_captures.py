@@ -89,6 +89,7 @@ def test_there_is_a_windows_capture() -> None:
         "empty_args.tsv",
         "encodeurl.tsv",
         "engineering_family.tsv",
+        "english_24_hours.tsv",
         "english_spaces.tsv",
         "english_spain_order.tsv",
         "error_pairs.tsv",
@@ -113,8 +114,10 @@ def test_there_is_a_windows_capture() -> None:
         "german_cells.tsv",
         "german_currency.tsv",
         "german_hour_marks.tsv",
+        "german_kept_groups.tsv",
         "german_labels.tsv",
         "german_marks.tsv",
+        "german_one_digit_hours.tsv",
         "german_pivot.tsv",
         "german_pivot_numbers.tsv",
         "german_text.tsv",
@@ -136,6 +139,7 @@ def test_there_is_a_windows_capture() -> None:
         "math_integers.tsv",
         "math_trig.tsv",
         "matrix_family.tsv",
+        "mexican_hours.tsv",
         "mexican_order.tsv",
         "mexican_pivot.tsv",
         "mexican_spaces.tsv",
@@ -186,6 +190,7 @@ def test_there_is_a_windows_capture() -> None:
         "row_heights.tsv",
         "sort_errors.tsv",
         "sort_order.tsv",
+        "spanish_hours.tsv",
         "spanish_order.tsv",
         "spanish_pivot.tsv",
         "spanish_spaces.tsv",
@@ -236,6 +241,10 @@ def test_there_is_a_windows_capture() -> None:
         "xirr_nan.tsv",
         "xirr_sign_rules.tsv",
     ]
+
+
+HOUR_GROUPS = ("spanish_hours", "mexican_hours", "german_one_digit_hours", "english_24_hours")
+"""Captures of ``capture/pivot_numbers_probe.py``'s table grouped by hours."""
 
 
 @pytest.mark.parametrize("path", CAPTURES, ids=lambda p: p.stem)
@@ -298,6 +307,11 @@ TWO_PHASE = {
     "german_labels": "its job is written by capture/german_labels_probe.py's own job; the rows are "
     "checked in tests/test_pivot_labels_region.py",
     "german_pivot_numbers": "as pivot_numbers",
+    "english_24_hours": "as pivot_numbers",
+    "german_kept_groups": "as pivot_numbers",
+    "german_one_digit_hours": "as pivot_numbers",
+    "mexican_hours": "as pivot_numbers",
+    "spanish_hours": "as pivot_numbers",
     "pivot_numbers": "its job is written by capture/pivot_numbers_probe.py's own job; the rows are "
     "checked in tests/test_pivot_numbers.py",
     "mexican_pivot": "its job is written by capture/spanish_probe.py's own pivots; the rows are "
@@ -696,6 +710,12 @@ def test_the_rows_are_the_generator_s_cases(path: Path) -> None:
 
         assert list(dict.fromkeys(r[0] for r in rows)) == list(FIELDS)
         return
+    if path.stem in ("german_kept_groups", *HOUR_GROUPS):  # the same probe's
+        from capture.pivot_numbers_probe import HOURS
+
+        region = next(r for r in HOURS.values() if r.pivot == path.stem)
+        assert list(dict.fromkeys(r[0] for r in rows)) == region.cases
+        return
     if path.stem == "german_labels":  # a probe's: its cases, in order
         from capture.german_labels_probe import WINDOWS
 
@@ -866,7 +886,12 @@ COMPARED_ELSEWHERE = {
     "mexican_pivot": "tests/test_regional.py, on both platforms",
     "pivot_numbers": "tests/test_pivot_numbers.py, on both platforms",
     "german_labels": "tests/test_pivot_labels_region.py, on both platforms",
-    "german_pivot_numbers": "tests/test_pivot_numbers.py, against the Mac's",
+    "german_pivot_numbers": "tests/test_pivot_numbers.py, on both platforms",
+    "english_24_hours": "tests/test_pivot_numbers.py",
+    "german_kept_groups": "tests/test_pivot_numbers.py",
+    "german_one_digit_hours": "tests/test_pivot_numbers.py",
+    "mexican_hours": "tests/test_pivot_numbers.py",
+    "spanish_hours": "tests/test_pivot_numbers.py",
     "spanish_pivot": "tests/test_regional.py, on both platforms",
     "structure_sort": "tests/test_structure_ranges.py, on both platforms",
     "structure_tables": "tests/test_structure_tables.py, on both platforms",

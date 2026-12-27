@@ -1,0 +1,504 @@
+# suite: mexican_hours
+# generator: capture/pivot_numbers_probe.py
+# method: the job beside this file (mexican_hours.job.json) opens each workbook in a Mexican
+#   Excel, refreshes its pivot table and saves a copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, d' de 'MMMM' de 'yyyy",
+#      "name": "es-MX",
+#      "oem_code_page": 437,
+#      "short_date": "dd/MM/yyyy",
+#      "sort_locale": "es-MX",
+#      "sort_version": {
+#       "custom": "2b000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "hh:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "by_hours.xlsx": {
+#      "bytes": 33012,
+#      "sha256": "68e267ddcbd8dae5b3192c6a5883ef298cfc224f9e4abb51d5f5656fbf25d379"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261226-163500-mexican-hours",
+#    "manifest_sha256": "3b09cf566b596d7fcc21ebef294fc0517b8ae26dfba070536cb857921346e1b5",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       52.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "a",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "Estándar",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       52.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "a",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "Estándar",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "name": "es-MX",
+#     "regional_settings": {},
+#     "values": {
+#      "Locale": "0000080A",
+#      "LocaleName": "es-MX",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "52",
+#      "iCurrDigits": "2",
+#      "iCurrency": "0",
+#      "iDate": "1",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "6",
+#      "iFirstWeekOfYear": "0",
+#      "iLZero": "1",
+#      "iMeasure": "0",
+#      "iNegCurr": "1",
+#      "iNegNumber": "1",
+#      "iPaperSize": "1",
+#      "iTLZero": "1",
+#      "iTime": "0",
+#      "iTimePrefix": "0",
+#      "s1159": "a. m.",
+#      "s2359": "p. m.",
+#      "sCurrency": "$",
+#      "sDate": "/",
+#      "sDecimal": ".",
+#      "sGrouping": "3;0",
+#      "sLanguage": "ESM",
+#      "sList": ",",
+#      "sLongDate": "dddd, d' de 'MMMM' de 'yyyy",
+#      "sMonDecimalSep": ".",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ",",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "dd/MM/yyyy",
+#      "sShortTime": "hh:mm tt",
+#      "sThousand": ",",
+#      "sTime": ":",
+#      "sTimeFormat": "hh:mm:ss tt",
+#      "sYearMonth": "MMMM' de 'yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.137"
+#   }
+# columns: case, kind, where, type or attributes, value (Python repr)
+by_hours	cell	A3	s	'Row Labels'
+by_hours	cell	B3	s	'Sum of Amount'
+by_hours	cell	A4	s	'12 a. m.'
+by_hours	cell	B4	n	333.999
+by_hours	cell	A5	s	'12 p. m.'
+by_hours	cell	B5	n	60.5
+by_hours	cell	A6	s	'11 p. m.'
+by_hours	cell	B6	n	49.5
+by_hours	cell	A7	s	'Grand Total'
+by_hours	cell	B7	n	443.999
+by_hours	row_field	Days (Date)		
+by_hours	group	Days (Date)	{"endDate":"2024-03-01T00:00:00","groupBy":"hours","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', '12 a. m.', '01 a. m.', '02 a. m.', '03 a. m.', '04 a. m.', '05 a. m.', '06 a. m.', '07 a. m.', '08 a. m.', '09 a. m.', '10 a. m.', '11 a. m.', '12 p. m.', '01 p. m.', '02 p. m.', '03 p. m.', '04 p. m.', '05 p. m.', '06 p. m.', '07 p. m.', '08 p. m.', '09 p. m.', '10 p. m.', '11 p. m.', '>01/03/2024'])
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",0)	n	333.999
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",2)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",6)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",9)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",10)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",12)	n	60.5
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",18)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",23)	n	49.5
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",24)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",25)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",26)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",0.5)	n	333.999
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",-1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1.5)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1.9)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","01")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)"," 1")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",TRUE)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","<"&Pivot!$F$1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",LEFT(Pivot!$A$4,99))	n	333.999

@@ -4,17 +4,19 @@
     uv run python -m capture.pivot_numbers_probe read REGION JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_numbers_probe mac REGION                  # drives Excel for Mac
 
-``REGION`` is ``en-US`` or ``de-DE``. The workbooks are those of ``capture/pivot_groups_probe.py``
-(dates by days, 7 days, months, quarters and years) and four that Excel for Mac saved for xlio's
-capture ``binary_pivots`` (hours, minutes, seconds, and a field of dates not grouped), in
-``tests/captures/pivot_number_templates``. ``_file`` writes ``_asked``'s formulas into ``Data!H``,
-on Windows a person's keys also point at cells of the table (``=``, then the arrows), and Excel
-refreshes the table and saves a copy: the capture has every cell of ``Pivot``, the groups, each
-formula's value and the formulas Excel wrote for the cells pointed at.
+``REGION`` is ``en-US``, ``de-DE`` or a name of ``HOURS``, which runs the table grouped by hours
+alone. The workbooks are those of ``capture/pivot_groups_probe.py`` (dates by days, 7 days, months,
+quarters and years) and four that Excel for Mac saved for xlio's capture ``binary_pivots`` (hours,
+minutes, seconds, and a field of dates not grouped), in ``tests/captures/pivot_number_templates``.
+``_file`` writes ``_asked``'s formulas into ``Data!H``, on Windows a person's keys also point at
+cells of the table (``=``, then the arrows), and Excel refreshes the table and saves a copy: the
+capture has every cell of ``Pivot``, the groups, each formula's value and the formulas Excel wrote
+for the cells pointed at.
 """
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -23,6 +25,8 @@ import xlio
 from capture import _cli, german_probe, spanish_probe
 from capture import pivot_groups_probe as groups
 from capture.pipeline import CAPTURES
+from capture.pivot_filter_probe import _TABLE
+from capture.pivot_slicer_probe import _Book
 
 TEMPLATES = CAPTURES / "pivot_number_templates"
 FIELDS = {
@@ -109,24 +113,104 @@ REGIONS = {
         ("de-DE", "German", "german_pivot_numbers"),
     )
 }
+HOURS = {
+    name: german_probe.Region(
+        tag,
+        language,
+        f"{name}_hours",
+        {},
+        "capture/pivot_numbers_probe.py",
+        TEMPLATES,
+        _file,
+        _extra,
+        ("by_hours",),
+        settings=settings,
+    )
+    for name, tag, language, settings in (
+        ("spanish", "es-ES", "Spanish", None),
+        ("mexican", "es-MX", "Mexican", None),
+        (
+            "german_one_digit",
+            "de-DE",
+            "German (H:mm)",
+            {"sShortTime": "H:mm", "sTimeFormat": "H:mm:ss", "iTime": "1", "iTLZero": "0"},
+        ),
+        (
+            "english_24",
+            None,
+            "US English (HH:mm)",
+            {"sShortTime": "HH:mm", "sTimeFormat": "HH:mm:ss", "iTime": "1", "iTLZero": "1"},
+        ),
+    )
+}
+"""The table grouped by hours alone, by the runs' names: Spain and Mexico as they are, and, on
+Windows alone, two that tell a region from its time pattern."""
+
+
+KEPT = {"kept_hours": ("by_hours", 13, 24), "kept_days": ("g_d", 59, 325),
+        "kept_months": ("g_m", 2, 8)}  # fmt: skip
+"""Tables an en-US Excel saved (``pivot_number_books``), each with the group at one place of the
+cache's list hidden and the one at another moved to the front, refreshed in a German Excel."""
+BOOKS = CAPTURES / "pivot_number_books"
+
+
+def _kept_file(case: str, path: Path) -> None:
+    book_name, hidden, first = KEPT[case]
+    shutil.copyfile(BOOKS / f"{book_name}.xlsx", path)
+    book = _Book(path)
+    text = book.get(_TABLE)
+    axis = re.search(r'<pivotField axis="axisRow".*?</pivotField>', text, re.S)
+    assert axis is not None
+    front = f'<item x="{first}"/>'
+    field = axis[0].replace(front, "").replace("<item ", f"{front}<item ", 1)
+    field = field.replace(f'<item x="{hidden}"/>', f'<item h="1" x="{hidden}"/>')
+    assert front in field
+    assert 'h="1"' in field
+    book.put(_TABLE, text.replace(axis[0], field))
+    book.save(path)
+
+
+def _kept_items(case: str, copy: Path) -> list[str]:
+    """The field's items in their order, each its place in the cache's list and whether hidden."""
+    axis = re.search(r'<pivotField axis="axisRow".*?</pivotField>', _Book(copy).get(_TABLE), re.S)
+    assert axis is not None
+    items = [
+        (int(x[1]), 'h="1"' in tag)
+        for tag in re.findall(r"<item [^>]*>", axis[0])
+        if (x := re.search(r'\bx="(\d+)"', tag))
+    ]
+    return [f"{case}\titems\t\t\t{items!r}"]
+
+
+HOURS["german_kept"] = german_probe.Region(
+    "de-DE",
+    "German",
+    "german_kept_groups",
+    {},
+    "capture/pivot_numbers_probe.py",
+    BOOKS,
+    _kept_file,
+    _kept_items,
+    tuple(KEPT),
+)
 
 
 def main(argv: list[str] | None = None) -> None:
     """Parse the command line, then run the action named (``mac`` drives Excel for Mac)."""
     parser, actions = _cli.command("capture.pivot_numbers_probe", __doc__)
-    tags = {"en-US": None, "de-DE": "de-DE"}
+    regions = {"en-US": REGIONS[None], "de-DE": REGIONS["de-DE"], **HOURS}
     mac = _cli.action(actions, "mac", "Excel for Mac's capture, in the region's Excel")
-    mac.add_argument("region", choices=tags)
+    mac.add_argument("region", choices=regions)
     jobs = _cli.action(actions, "job", "write the region's job")
-    jobs.add_argument("region", choices=tags)
+    jobs.add_argument("region", choices=regions)
     jobs.add_argument("job", metavar="JOB")
     jobs.add_argument("out", type=Path, metavar="OUT")
     reading = _cli.action(actions, "read", "a job's result as its capture")
-    reading.add_argument("region", choices=tags)
+    reading.add_argument("region", choices=regions)
     reading.add_argument("job", type=Path, metavar="JOB")
     reading.add_argument("result", type=Path, metavar="RESULT")
     args = parser.parse_args(argv)
-    region = REGIONS[tags[args.region]]
+    region = regions[args.region]
     if args.action == "mac":
         german_probe.mac_pivots(region)
     elif args.action == "job":

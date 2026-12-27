@@ -73,6 +73,7 @@ class Region:
     extra: Callable[[str, Path], list[str]] | None = None  # rows besides the probe's own
     grouped: tuple[str, ...] = groups.CASES
     steps: Callable[[str], list[dict[str, object]]] | None = None  # after a table's refresh
+    settings: dict[str, str] | None = None  # single Windows settings, the job's regional_settings
 
     @property
     def cases(self) -> list[str]:
@@ -182,7 +183,10 @@ def pivots(job_id: str, out: Path, region: Region = GERMAN) -> Path:
             ]
             workbooks.append({"file": file, "steps": steps})
         purpose = f"probe {region.pivot}: pivot tables refreshed under {region.language} settings"
-        return _write_job(out / job_id, _manifest(job_id, purpose, workbooks, region.tag), files)
+        manifest = _manifest(job_id, purpose, workbooks, region.tag)
+        if region.settings:
+            manifest["regional_settings"] = region.settings
+        return _write_job(out / job_id, manifest, files)
 
 
 def read(job_dir: Path, result: Path, region: Region = GERMAN) -> Path:

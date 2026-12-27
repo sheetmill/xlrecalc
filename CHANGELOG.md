@@ -15,7 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   space alone) and currency, two-digit years from 30 on being 19xx whatever `two_digit_year_max` says;
   `&`, `FIXED`, `DOLLAR`, `TEXTJOIN`, `VALUETOTEXT`, `ARRAYTOTEXT`, `FORMULATEXT` and `COMPLEX` write
   them; `TEXT` reads its codes in the region's letters (`TT.MM.JJJJ`); a pivot table's date groups are
-  labelled in the region's names, and a sorted field orders the region's names of months and days, and
+  labelled in the region's names of months and form of a day, and its hours as the settings' time pattern
+  writes them (`00` in Germany, `0` in Spain, `12 a. m.` in Mexico; captures `german_pivot_numbers`,
+  `spanish_hours`, `mexican_hours`, both platforms), and a sorted field orders the region's names of months and days, and
   the English ones, by the calendar, the week from the region's first day (captures `german_text`,
   `german_text_number`, `german_currency`, `german_cells`, `german_pivot`, both platforms). A region
   without a preset is computed by its fields when each is stated, as
@@ -40,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
+- `pivot.compute`: in a refresh, a field grouped by months whose items had been moved by hand hid (or
+  collapsed) another month than the one hidden in the file, with no error, and lost the order given: with
+  `Aug` moved to the front and `Feb` hidden, `Mar` was left out. The items are now carried over by their
+  groups, in their order, as in Excel (capture `german_kept_groups`, both platforms).
 - `pivot.compute`: a label filter tests a number in General with the regional settings' decimal separator
   (`0,5` in a German Excel), and reads an item's text as a number by them; both were as in en-US, so that
   "contains `,`" kept nothing. The criterion, as a file holds it, stays read as in en-US, which Excel does

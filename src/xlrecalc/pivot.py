@@ -85,9 +85,12 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   axis, where a slicer hides them. A record stays where each of them shows its item, so years and
   months chosen off the table keep the months of those years; blank dates are of the first group
   (``<``). Groups are known by their texts: one a refresh makes anew is hidden beside a hidden one,
-  but a months field's items stay hidden by their places. The texts hold the platform's short dates,
-  so ``<11/20/2023`` is no group on a Mac, which names it ``<11/20/23``. A refresh that removes the
-  grouping drops what was hidden among the groups, and keeps it among the dates themselves.
+  but a months field's items, hidden or moved, are known by their groups' places. The texts hold the
+  platform's short dates, so ``<11/20/2023`` is no group on a Mac, which names it ``<11/20/23``; and
+  under other regional settings than the file was saved with the hours and the days are all new, in
+  the groups' order and none hidden, where the months stay as they were (capture
+  ``german_kept_groups``, both platforms). A refresh that removes the grouping drops what was hidden
+  among the groups, and keeps it among the dates themselves.
 - **Everything shown gone** (the same capture). Where every item a field showed has left it (the
   last date of the one year shown, say) and a hidden one is left, Excel shows the first item alone
   when the others were hidden by hand, and every item when a slicer chose them; where no hidden one
@@ -229,14 +232,17 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
-  platforms). The texts follow the regional settings: the names of the months (``Mär``) and the
-  form of a day in the year (``01. Jan``) are the region's, and the short date in ``<``, ``>`` and
-  day steps' texts is the settings' (captures ``german_pivot``, ``spanish_pivot`` and
-  ``mexican_pivot``, both platforms); quarters and hours stay ``Qtr1`` and ``12 AM``. A source
-  column a grouping reads (its base field, or a column grouped by itself) has as shared items
-  the source's values anew, first seen first, as the cache holds them; a base field's own items
-  (given in ``items``, or on an axis) keep their places while a record still has them, the others
-  dropped, new ones after them (xlio's capture ``pivot_group``).
+  platforms). The texts follow the regional settings: the names of the months (``Mär``) and the form
+  of a day in the year (``01. Jan``) are the region's, and the short date in ``<``, ``>`` and day
+  steps' texts is the settings' (captures ``german_pivot``, ``spanish_pivot`` and ``mexican_pivot``,
+  both platforms); quarters stay ``Qtr1``. An hour has the form the settings' time pattern gives it,
+  ``12 AM`` in en-US, ``00`` in Germany, ``0`` in Spain, ``12 a. m.`` in Mexico, whatever the region
+  (captures ``german_pivot_numbers``, ``spanish_hours`` and ``mexican_hours``, both platforms, and
+  ``german_one_digit_hours`` and ``english_24_hours``, Windows). A source column a grouping reads
+  (its base field, or a column grouped by itself) has as shared items the source's values anew,
+  first seen first, as the cache holds them; a base field's own items (given in ``items``, or on an
+  axis) keep their places while a record still has them, the others dropped, new ones after them
+  (xlio's capture ``pivot_group``).
 - **A grouping removed** (captures ``pivot_group_breaks``, ``pivot_group_kinds`` and
   ``pivot_discrete``, both platforms). A field grouped by periods or ranges stays grouped while its
   values are of the class they were in the cache (``shared_items``): numbers alone, dates alone,
@@ -499,7 +505,7 @@ class Item:
     A hidden item's records are left out of every line and total; a refresh keeps it hidden.
     ``show_details`` false (``sd="0"``) collapses an item of an outer field: one line of kind
     ``subtotal`` holding its group's totals, no lines of its children. A refresh keeps it; new
-    items come expanded, but in a months field each position keeps its old item's state.
+    items come expanded; a months field's item is the old one of its group's place.
     ``caption``: the name the item is shown by when renamed (``n``), or ``None``; a refresh keeps
     it, and a sorted field orders the item by it as by a text (capture ``pivot_discrete``).
     """
@@ -1034,10 +1040,10 @@ def compute(
             totals for columns", ``PivotTable.ColumnGrand``; the file's ``rowGrandTotals``).
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
             (``RegionalSettings("de-DE")``). They decide the texts of date groups (the names of
-            months, a day's form, the short date in ``<``, ``>`` and day steps); the names of
-            days and months that sort by the calendar, beside the English ones, and the week's
-            first day among them; by the region's language, the order of the other texts; and the
-            form in which a label filter tests an item's number or date. A field they do not
+            months, a day's and an hour's form, the short date in ``<``, ``>`` and day steps); the
+            names of days and months that sort by the calendar, beside the English ones, and the
+            week's first day among them; by the region's language, the order of the other texts; and
+            the form in which a label filter tests an item's number or date. A field they do not
             state is its region's for the platform; ``None`` is the platform's en-US preset.
         values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
             ``"columns"`` (``dataOnRows``).
@@ -1232,7 +1238,7 @@ def compute(
         if name not in sliced and (items or {}).get(name):
             where = {identity(item.value): k for k, item in enumerate(new_items[name])}
             moves[name] = [
-                # a months field's items keep their places, whatever the texts of its ends
+                # a months field's items keep their places, whatever their texts now
                 (k if k < len(where) else None)
                 if grouped is not None and grouped.positional
                 else where.get(identity(item.value))
@@ -2511,6 +2517,23 @@ def _build_key(value: Value, order: str) -> tuple[Any, ...]:
     return (_RANK[kind], value_key(value, order)[1:])
 
 
+def _relabelled(
+    old: Sequence[Item], old_shared: Sequence[Value], shared: Sequence[Value]
+) -> list[Item]:
+    """A months field's old items under the texts their groups have now.
+
+    An item is its group's by the group's place in the cache's list, whatever the text: the ends'
+    dates move, and another region names the months otherwise (capture ``german_kept_groups``).
+    """
+    at = {identity(v): k for k, v in enumerate(old_shared)}
+    places = [at.get(identity(item.value), k) for k, item in enumerate(old)]
+    return [
+        dataclasses.replace(item, value=shared[k])
+        for item, k in zip(old, places, strict=True)
+        if k < len(shared)
+    ]
+
+
 def _field(
     column: Sequence[Value],
     old: list[Item],
@@ -2540,6 +2563,8 @@ def _field(
     if grouped is not None:
         shared = list(grouped.items)
         index = {identity(v): k for k, v in enumerate(shared)}
+        if grouped.positional:
+            old = _relabelled(old, old_shared, shared)
         ordered = grouped.order([item.value for item in old], shared)
         # new groups join the hidden ones a refresh keeps, unless the field includes them
         filtered = not include_new and any(i.hidden and identity(i.value) in index for i in old)
@@ -2549,15 +2574,11 @@ def _field(
                 v,
                 False,
                 index[identity(v)],
-                old[k].hidden
-                if grouped.positional and k < len(old)
-                else _was_hidden(old, v) or (filtered and identity(v) not in olds),
-                old[k].show_details
-                if grouped.positional and k < len(old)
-                else _shows_details(old, v),
+                _was_hidden(old, v) or (filtered and identity(v) not in olds),
+                _shows_details(old, v),
                 _caption(old, v),
             )
-            for k, v in enumerate(ordered)
+            for v in ordered
         ]
         made = _refiltered(made, old, sliced, still)
         if sort is not None and grouped.sortable:  # groups by hand sort as values do

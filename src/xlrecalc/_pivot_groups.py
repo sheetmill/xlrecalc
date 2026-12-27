@@ -1,8 +1,9 @@
 """A pivot field's groups: which group a value falls in, the groups' texts and their order.
 
 Excel's grouping by ranges and by periods, the same on Excel for Mac and Excel for Windows but for
-what follows the regional settings, the names of months, a day's form and the short date
-(``xlrecalc.pivot`` module docstring; en-US's below), and by hand (``by_hand``; the rules there):
+what follows the regional settings: the names of months, a day's and an hour's form and the short
+date (``xlrecalc.pivot`` module docstring; en-US's below), and by hand (``by_hand``; the rules
+there):
 
 - **Bounds.** Given ones are kept. Automatic: the smallest value, with its time; the largest
   number, or for dates the latest of the values with each whole-day date taken as the next
@@ -13,18 +14,18 @@ what follows the regional settings, the names of months, a day's form and the sh
   ``start`` and ``interval`` are whole, the last ``max(b, end)``; otherwise ``b = a + interval``)
   and ``>`` with the last group's top. A value below ``start`` is in ``<``, above ``end`` in
   ``>``, else in group ``min(floor((v - start) / interval), n - 1)``.
-- **Periods.** The texts are ``<`` and ``>`` with the bounds' short dates around: months ``Jan``
-  to ``Dec``, quarters ``Qtr1`` to ``Qtr4``, the years from the start's to the end's, the 366
-  days ``1-Jan`` to ``31-Dec``, hours ``12 AM`` to ``11 PM``, minutes and seconds ``:00`` to
+- **Periods.** The texts are ``<`` and ``>`` with the bounds' short dates around: months ``Jan`` to
+  ``Dec``, quarters ``Qtr1`` to ``Qtr4``, the years from the start's to the end's, the 366 days
+  ``1-Jan`` to ``31-Dec``, hours ``12 AM`` to ``11 PM`` (``_hours``), minutes and seconds ``:00`` to
   ``:59``; days in steps: ``a - b`` from the start's day in steps while below ``end``, ``b`` the
-  step's last day or the end's day, in the short date. A value goes to its calendar part,
-  whatever the year (or its step, counted from the start's day), below ``start`` to ``<`` and
-  above ``end`` to ``>``.
+  step's last day or the end's day, in the short date. A value goes to its calendar part, whatever
+  the year (or its step, counted from the start's day), below ``start`` to ``<`` and above ``end``
+  to ``>``.
 - **Order.** A build shows the groups in their order. A refresh keeps an item whose text the
   groups still have in its place, drops one they lost and appends new ones in the groups'
-  order, expanded; a months field keeps calendar order (observed on both platforms, not
-  explained), each item collapsed as the one in its place was (xlio's capture
-  ``pivot_autogroup``).
+  order, expanded. A months field's items are known by their groups' places in the list instead,
+  so each keeps its place in the field, hidden or collapsed as it was, whatever its text now
+  (capture ``german_kept_groups``, and xlio's ``pivot_autogroup``, where the first text changes).
 """
 
 from __future__ import annotations
@@ -56,7 +57,7 @@ class Grouped:
     result: GroupResult
     order: Callable[[Sequence[Any], Sequence[Any]], list[Any]]
     positional: bool = False
-    """A months field: its items keep their positions, each the old one's collapsed state."""
+    """A months field: an old item is known by its group's place in the list, not by its text."""
     sortable: bool = False
     """Groups by hand: a sorted field orders them by their values (capture ``pivot_discrete``)."""
 
@@ -124,17 +125,14 @@ def groups(
     if blanks and (by == "range" or in_place):  # named in the first group (pivot_group_kinds)
         texts[0] = "(blank)" if grouping.start is None else f"{texts[0]} or (blank)"
     result = GroupResult(tuple(texts), start, end)
-    months = by == "months"
 
     def order(old: Sequence[Any], new: Sequence[Any]) -> list[Any]:
-        if months or not old:
-            return list(new)
         kept = [t for t in old if t in new]
         return kept + [t for t in new if t not in kept]
 
     first = texts[0]  # where any value but a number or a date goes
     return Grouped([first if type(v) in rest else texts[place(v)] for v in column], result, order,
-                   months)  # fmt: skip
+                   by == "months")  # fmt: skip
 
 
 def by_hand(
@@ -271,7 +269,7 @@ class _Periods:
         if by == "years":
             return [str(y) for y in range(self.start.year, self.end.year + 1)]
         if by == "hours":
-            return [f"{(h % 12) or 12} {'AM' if h < 12 else 'PM'}" for h in range(24)]
+            return _hours(str(self.regional.time), self.regional.am_pm or ("AM", "PM"))
         if by in ("minutes", "seconds"):
             return [f":{i:02d}" for i in range(60)]
         if self.interval == 1:
@@ -319,6 +317,31 @@ class _Periods:
             return (dt.date(2000, v.month, v.day) - dt.date(2000, 1, 1)).days + 1
         first = dt.datetime(self.start.year, self.start.month, self.start.day)
         return 1 + (v - first) // (self.interval * _DAY)
+
+
+_QUOTED = re.compile(r'"[^"]*"|\\.')
+_HOUR = re.compile(r"h+", re.IGNORECASE)
+_HALF = re.compile(r"(\s*)AM/PM(\s*)", re.IGNORECASE)
+
+
+def _hours(pattern: str, halves: tuple[str, str]) -> list[str]:
+    """The 24 hours in the form a time pattern of the regional settings gives its hour.
+
+    One digit or two as the pattern has them, of 24 hours, or of 12 where it has a half of the day,
+    which stands on the side and with the space it has there: ``h:mm:ss AM/PM`` gives ``12 AM``,
+    ``hh:mm:ss`` ``00``, ``h:mm:ss`` ``0``.
+    """
+    code = _QUOTED.sub("", pattern)
+    hour, half = _HOUR.search(code), _HALF.search(code)
+    width = 1 if hour is None else min(len(hour[0]), 2)
+    if half is None:
+        return [f"{h:0{width}d}" for h in range(24)]
+    before = hour is not None and half.start() < hour.start()
+    out = []
+    for h in range(24):
+        text, name = f"{h % 12 or 12:0{width}d}", halves[h // 12]
+        out.append(f"{name}{half[2]}{text}" if before else f"{text}{half[1]}{name}")
+    return out
 
 
 _TOKEN = re.compile(r"yyyy|yy|mm|m|dd|d|[^ymd]+", re.IGNORECASE)

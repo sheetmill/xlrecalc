@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261226-163500-german-one-digit-hours",
+  "package": "xlrecalc",
+  "purpose": "probe german_one_digit_hours: pivot tables refreshed under German (H:mm) settings",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "region": "de-DE",
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "by_hours.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "save_as",
+          "name": "by_hours.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ],
+  "regional_settings": {
+    "sShortTime": "H:mm",
+    "sTimeFormat": "H:mm:ss",
+    "iTime": "1",
+    "iTLZero": "0"
+  }
+}
