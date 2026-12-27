@@ -1167,20 +1167,20 @@ wheels = [
 
 [[package]]
 name = "xlformat"
-version = "0.17.1"
+version = "0.19.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/48/da/6ff352deafde6f14d8bbad5541a66b49a368f2ed40eb5426391af16e4b70/xlformat-0.17.1.tar.gz", hash = "sha256:9cb26cf9be18073e3cc1a0c33e73649b42b2b6b65cac4756b906fdc980c1d629", size = 26305091, upload-time = "2026-12-17T04:18:46.163Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ec/2e/472e271809bb91ca877d90440e910a894cd274f47746b398b52050277a77/xlformat-0.19.0.tar.gz", hash = "sha256:40bc1c2b08cdc3e30bcc75921a50759327b313e811cb671b787d0ba74a32941a", size = 30754344, upload-time = "2026-12-27T04:31:05.243Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/e0/7796e2b4180dc87ab83aef18f4cce92788bf1ad82aa2971f6888188c3895/xlformat-0.17.1-py3-none-any.whl", hash = "sha256:427c91ec1b4485251356b079a990390e4e213ec482c270b6d556efc468e8eac5", size = 353611, upload-time = "2026-12-17T04:18:43.694Z" },
+    { url = "https://files.pythonhosted.org/packages/92/b4/6c0d13929532e7a0e925e1c77456441a579866e6b477ec380d9bed78339d/xlformat-0.19.0-py3-none-any.whl", hash = "sha256:b823e81faf5cbba322fb79318e3e78b7e63bcc7a6d43b3a065db341af0dd6bca", size = 448453, upload-time = "2026-12-27T04:31:02.731Z" },
 ]
 
 [[package]]
 name = "xlio"
-version = "0.12.0"
+version = "0.13.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ba/98/c89951c20c6f157e31d491d565e59a4daf9c8f5e718672454d4587fc4036/xlio-0.12.0.tar.gz", hash = "sha256:c3db2e5d38e7445ff0a9f62b70d4bf2d847a9aa53ec42d56d7a4a3b72de53bbc", size = 13403472, upload-time = "2026-12-22T07:11:04.871Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/1f/868ca05b095777430ac9a90bbfcf9763c6da7b0ff4cf466eb192f9cd30da/xlio-0.13.0.tar.gz", hash = "sha256:b2b7033caefb9fb0f6add01e51f9e8cb24c2949a032f3920db4a24a2e1eeed6d", size = 14498478, upload-time = "2026-12-27T03:54:20.77Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/42/53a6c99b711eaf84b13c23ca41397d26457093933d3df5a413d93632815f/xlio-0.12.0-py3-none-any.whl", hash = "sha256:db645ceaea9b3de9529471aaa681ab3232bd0b2e2eaf576d4c20b1052f81c404", size = 701756, upload-time = "2026-12-22T07:11:03.315Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/53/c6e889021c496514b78c0105c122179ee0d08e03b4b9fe68d3d63c9fc7a0/xlio-0.13.0-py3-none-any.whl", hash = "sha256:c5dffeeb651a05a4bbf80a1c04bdf2c930d09facd5085c9b4a04868144ab86c5", size = 801362, upload-time = "2026-12-27T03:54:19.096Z" },
 ]
 
 [[package]]
@@ -1211,8 +1211,8 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "xlformat", specifier = ">=0.15,<1" },
-    { name = "xlio", specifier = "==0.12.*" },
+    { name = "xlformat", specifier = ">=0.19,<1" },
+    { name = "xlio", specifier = "==0.13.*" },
 ]
 
 [package.metadata.requires-dev]

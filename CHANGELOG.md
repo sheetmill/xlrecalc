@@ -38,8 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   anything; Excel can save it as `.xlsx`.
 
 ### Changed
-- **Requires the `xlio` that reads binary workbooks.**
-- **Requires the `xlformat` that gives `RegionalSettings` a region.**
+- **Requires `xlio==0.13.*`**, which reads binary workbooks.
+- **Requires `xlformat>=0.19`**, which gives `RegionalSettings` a region.
 
 ### Fixed
 - `pivot.compute`: from 0.17.0 to 0.20.0, a refresh of a field grouped by months could hide or collapse

@@ -234,10 +234,12 @@ ten calls over four pivot tables, the workbook `tests/captures/pivot_read.xlsx`,
 xlio's captures `binary_twins` and `binary_pivots` are 180 workbooks Excel for Mac 16.115 saved twice in
 one session, as `.xlsx` and as `.xlsb`: 42 of cells, formulas, names, tables and layout, 138 of pivot
 tables and slicers. `tests/captures/binary_twins.tar.xz` and `binary_pivots.tar.xz` are byte for byte
-xlio's `tests/files/binary.tar.xz` and `binary_pivots.tar.xz`; `tests/test_binary_workbooks.py` compares
+xlio's [`tests/files/binary.tar.xz`](https://github.com/sheetmill/xlio/blob/d91d32dd11b62aeff4a0c319943b1875f01b1645/tests/files/binary.tar.xz) and
+[`binary_pivots.tar.xz`](https://github.com/sheetmill/xlio/blob/d91d32dd11b62aeff4a0c319943b1875f01b1645/tests/files/binary_pivots.tar.xz); `tests/test_binary_workbooks.py` compares
 what xlrecalc gives of the two files of each. xlio's capture `windows_twins` is 179 of the same
 workbooks saved twice by Excel for Windows 16.0.20527 (all but the one of links to another workbook),
-`tests/captures/windows_twins.tar.xz`, byte for byte xlio's, compared likewise.
+`tests/captures/windows_twins.tar.xz`, byte for byte
+[xlio's](https://github.com/sheetmill/xlio/blob/d91d32dd11b62aeff4a0c319943b1875f01b1645/tests/files/windows_twins.tar.xz), compared likewise.
 
 ## 2. The pipeline
 
