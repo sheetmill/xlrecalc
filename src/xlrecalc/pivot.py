@@ -236,13 +236,13 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   of a day in the year (``01. Jan``) are the region's, and the short date in ``<``, ``>`` and day
   steps' texts is the settings' (captures ``german_pivot``, ``spanish_pivot`` and ``mexican_pivot``,
   both platforms); quarters stay ``Qtr1``. An hour has the form the settings' time pattern gives it,
-  ``12 AM`` in en-US, ``00`` in Germany, ``0`` in Spain, ``12 a. m.`` in Mexico, whatever the region
-  (captures ``german_pivot_numbers``, ``spanish_hours`` and ``mexican_hours``, both platforms, and
-  ``german_one_digit_hours`` and ``english_24_hours``, Windows). A source column a grouping reads
-  (its base field, or a column grouped by itself) has as shared items the source's values anew,
-  first seen first, as the cache holds them; a base field's own items (given in ``items``, or on an
-  axis) keep their places while a record still has them, the others dropped, new ones after them
-  (xlio's capture ``pivot_group``).
+  ``12 AM`` in en-US, ``00`` in Germany, ``0`` in Spain, ``12 a. m.`` in Mexico (``12 a.m.`` on the
+  Mac), whatever the region (captures ``german_pivot_numbers``, ``spanish_hours`` and
+  ``mexican_hours``, both platforms, and ``german_one_digit_hours`` and ``english_24_hours``,
+  Windows). A source column a grouping reads (its base field, or a column grouped by itself) has as
+  shared items the source's values anew, first seen first, as the cache holds them; a base field's
+  own items (given in ``items``, or on an axis) keep their places while a record still has them, the
+  others dropped, new ones after them (xlio's capture ``pivot_group``).
 - **A grouping removed** (captures ``pivot_group_breaks``, ``pivot_group_kinds`` and
   ``pivot_discrete``, both platforms). A field grouped by periods or ranges stays grouped while its
   values are of the class they were in the cache (``shared_items``): numbers alone, dates alone,
@@ -1018,6 +1018,9 @@ def compute(
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
             docstring, "A grouping removed"); left out, they are taken as dates or numbers alone.
+            A months field's items are known by their texts' places here; left out, by the texts
+            the groups have now, and an item of another text, as in a file saved under other
+            regional settings, raises ``UnsupportedError``.
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
@@ -1196,6 +1199,8 @@ def compute(
             )  # fmt: skip
             groups[name] = grouped.result
             keys_of = grouped.column
+            if grouped.positional:
+                old = _relabelled(name, old, old_shared, grouped.items)
         if name in unsliced:  # its groups alone, which the pivot's cache holds all the same
             continue
         # a build's fields, and one just put on the table, are sorted (capture pivot_moved); one
@@ -1237,13 +1242,8 @@ def compute(
             )
         if name not in sliced and (items or {}).get(name):
             where = {identity(item.value): k for k, item in enumerate(new_items[name])}
-            moves[name] = [
-                # a months field's items keep their places, whatever their texts now
-                (k if k < len(where) else None)
-                if grouped is not None and grouped.positional
-                else where.get(identity(item.value))
-                for k, item in enumerate((items or {})[name])
-            ]
+            given = old if grouped is not None and grouped.positional else (items or {})[name]
+            moves[name] = [where.get(identity(item.value)) for item in given]
     for name in groupings:  # a source column grouped by itself: the source's values anew
         if name in source:
             _, new_shared[name], _ = _field(source[name], [], [], platform_name, None, None, True)
@@ -2518,20 +2518,34 @@ def _build_key(value: Value, order: str) -> tuple[Any, ...]:
 
 
 def _relabelled(
-    old: Sequence[Item], old_shared: Sequence[Value], shared: Sequence[Value]
+    name: str, old: Sequence[Item], old_shared: Sequence[Value], shared: Sequence[Value]
 ) -> list[Item]:
     """A months field's old items under the texts their groups have now.
 
     An item is its group's by the group's place in the cache's list, whatever the text: the ends'
     dates move, and another region names the months otherwise (capture ``german_kept_groups``).
+    Where ``old_shared`` does not hold the text, it is the group's of that text now, the first or
+    the last by ``<`` and ``>``.
+
+    Raises:
+        UnsupportedError: A text of none of the groups.
     """
-    at = {identity(v): k for k, v in enumerate(old_shared)}
-    places = [at.get(identity(item.value), k) for k, item in enumerate(old)]
-    return [
-        dataclasses.replace(item, value=shared[k])
-        for item, k in zip(old, places, strict=True)
-        if k < len(shared)
-    ]
+    places = {identity(v): k for k, v in enumerate(shared)}
+    places |= {identity(v): k for k, v in enumerate(old_shared) if k < len(shared)}
+    out = []
+    for item in old:
+        at = places.get(identity(item.value))
+        if at is None and isinstance(item.value, str) and item.value[:1] in ("<", ">"):
+            at = 0 if item.value[0] == "<" else len(shared) - 1
+        if at is None:
+            from xlrecalc._evaluate import UnsupportedError
+
+            raise UnsupportedError(
+                f"an item {item.value!r} of the months field {name!r}, no month's name under these "
+                "settings: shared_items must give the field's texts"
+            )
+        out.append(dataclasses.replace(item, value=shared[at]))
+    return out
 
 
 def _field(
@@ -2563,8 +2577,6 @@ def _field(
     if grouped is not None:
         shared = list(grouped.items)
         index = {identity(v): k for k, v in enumerate(shared)}
-        if grouped.positional:
-            old = _relabelled(old, old_shared, shared)
         ordered = grouped.order([item.value for item in old], shared)
         # new groups join the hidden ones a refresh keeps, unless the field includes them
         filtered = not include_new and any(i.hidden and identity(i.value) in index for i in old)

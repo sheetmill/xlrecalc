@@ -4,14 +4,14 @@
     uv run python -m capture.pivot_numbers_probe read REGION JOB_DIR RESULT_DIR
     uv run python -m capture.pivot_numbers_probe mac REGION                  # drives Excel for Mac
 
-``REGION`` is ``en-US``, ``de-DE`` or a name of ``HOURS``, which runs the table grouped by hours
-alone. The workbooks are those of ``capture/pivot_groups_probe.py`` (dates by days, 7 days, months,
-quarters and years) and four that Excel for Mac saved for xlio's capture ``binary_pivots`` (hours,
-minutes, seconds, and a field of dates not grouped), in ``tests/captures/pivot_number_templates``.
-``_file`` writes ``_asked``'s formulas into ``Data!H``, on Windows a person's keys also point at
-cells of the table (``=``, then the arrows), and Excel refreshes the table and saves a copy: the
-capture has every cell of ``Pivot``, the groups, each formula's value and the formulas Excel wrote
-for the cells pointed at.
+``REGION`` is ``en-US``, ``de-DE`` or a name of ``HOURS``: the table grouped by hours alone, or for
+``german_kept`` three tables by hours, days and months (``KEPT``). The workbooks are those of
+``capture/pivot_groups_probe.py`` (dates by days, 7 days, months, quarters and years) and four that
+Excel for Mac saved for xlio's capture ``binary_pivots`` (hours, minutes, seconds, and a field of
+dates not grouped), in ``tests/captures/pivot_number_templates``. ``_file`` writes ``_asked``'s
+formulas into ``Data!H``, on Windows a person's keys also point at cells of the table (``=``, then
+the arrows), and Excel refreshes the table and saves a copy: the capture has every cell of
+``Pivot``, the groups, each formula's value and the formulas Excel wrote for the cells pointed at.
 """
 
 from __future__ import annotations
@@ -144,7 +144,8 @@ HOURS = {
     )
 }
 """The table grouped by hours alone, by the runs' names: Spain and Mexico as they are, and, on
-Windows alone, two that tell a region from its time pattern."""
+Windows alone, two that tell a region from its time pattern. ``german_kept``, added below, runs
+``KEPT``'s three tables instead, on both platforms."""
 
 
 KEPT = {"kept_hours": ("by_hours", 13, 24), "kept_days": ("g_d", 59, 325),

@@ -157,6 +157,8 @@ setting, rather than give a figure that may be wrong:
 - a new table with a field grouped by hand, groups by hand over ranges or periods, and some filters on
   fields grouped by hand;
 - sorting names of two of Excel's lists in one field (`Mon` beside `Jan`);
+- a months field's item whose text is no month's name under the settings given, as in a file saved under
+  other regional settings, unless `shared_items` holds the field's texts;
 - calculated items on a field grouped by ranges or periods, and a few rarer shapes of their formulas;
 - a table of more than 10,000,000 cells where every cell holds a value: calculated fields, calculated
   items, and values shown as a percent or a difference. Other tables are computed however wide, as

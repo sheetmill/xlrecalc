@@ -16,13 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `&`, `FIXED`, `DOLLAR`, `TEXTJOIN`, `VALUETOTEXT`, `ARRAYTOTEXT`, `FORMULATEXT` and `COMPLEX` write
   them; `TEXT` reads its codes in the region's letters (`TT.MM.JJJJ`); a pivot table's date groups are
   labelled in the region's names of months and form of a day, and its hours as the settings' time pattern
-  writes them (`00` in Germany, `0` in Spain, `12 a. m.` in Mexico; captures `german_pivot_numbers`,
-  `spanish_hours`, `mexican_hours`, both platforms), and a sorted field orders the region's names of months and days, and
-  the English ones, by the calendar, the week from the region's first day (captures `german_text`,
-  `german_text_number`, `german_currency`, `german_cells`, `german_pivot`, both platforms). A region
-  without a preset is computed by its fields when each is stated, as
-  `xlformat.RegionalSettings.from_system()` gives this computer's. `es-ES` and `es-MX` are captured
-  likewise (`spanish_text`, `mexican_text`, `spanish_order`, `mexican_order`, `spanish_pivot`,
+  writes them (`00` in Germany, `0` in Spain, `12 a. m.` in Mexico, `12 a.m.` on the Mac; captures
+  `german_pivot_numbers`, `spanish_hours`, `mexican_hours`, both platforms), and a sorted field orders
+  the region's names of months and days, and the English ones, by the calendar, the week from the
+  region's first day (captures `german_text`, `german_text_number`, `german_currency`, `german_cells`,
+  `german_pivot`, both platforms). A region without a preset is computed by its fields when each is
+  stated, as `xlformat.RegionalSettings.from_system()` gives this computer's. `es-ES` and `es-MX` are
+  captured likewise (`spanish_text`, `mexican_text`, `spanish_order`, `mexican_order`, `spanish_pivot`,
   `mexican_pivot`, both platforms). The region's language decides the order of texts: in Spanish `ñ` is a
   letter between `n` and `o`, in `<`, `SORT`, sorted lookups, ordering criteria and sorted pivot fields
   (captures `spanish_order`, `mexican_order`, `argentine_order`, `english_spain_order`). Every other
@@ -42,10 +42,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Requires the `xlformat` that gives `RegionalSettings` a region.**
 
 ### Fixed
-- `pivot.compute`: in a refresh, a field grouped by months whose items had been moved by hand hid (or
-  collapsed) another month than the one hidden in the file, with no error, and lost the order given: with
-  `Aug` moved to the front and `Feb` hidden, `Mar` was left out. The items are now carried over by their
-  groups, in their order, as in Excel (capture `german_kept_groups`, both platforms).
+- `pivot.compute`: from 0.17.0 to 0.20.0, a refresh of a field grouped by months could hide or collapse
+  another month than the one given so, with a wrong total and no error. It took a hidden item's position
+  in the field for its month, which holds only where the item stands where the cache's list (`<`, `Jan`
+  to `Dec`, `>`) has it. Affected are items moved by hand, and those of a sorted field, which the package
+  itself gives as `Jan` to `Dec`, `<`, `>`: with `Feb` hidden in a field sorted ascending, the first
+  refresh hid `Jan`, the next `<1/5/2023`, the next `Dec`. Items moved by hand also lost their order, and
+  a report filter on a sorted months field given unsorted items showed another month. Items in the
+  cache's order were right, as were quarters, years, days and hours in any. An item is now known by its
+  group, with or without `shared_items` (for items moved by hand as in Excel: capture
+  `german_kept_groups`, both platforms). One whose text is no month's name under the settings, as in a
+  file saved in another region, raises `UnsupportedError` unless `shared_items` holds the field's texts.
 - `pivot.compute`: a label filter tests a number in General with the regional settings' decimal separator
   (`0,5` in a German Excel), and reads an item's text as a number by them; both were as in en-US, so that
   "contains `,`" kept nothing. The criterion, as a file holds it, stays read as in en-US, which Excel does

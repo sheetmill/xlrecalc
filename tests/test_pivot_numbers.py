@@ -8,15 +8,20 @@ person's keys pointed at the table's cells.
 from __future__ import annotations
 
 import ast
+import dataclasses
+import datetime as dt
 import re
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 import xlformat
 
 import xlrecalc
 from tests import test_pivot_citem as citem
+from xlrecalc import UnsupportedError
+from xlrecalc.pivot import Field, Grouping, PivotResult, compute
 
 CAPTURES = Path(__file__).parent / "captures"
 BOOKS = sorted((CAPTURES / "pivot_number_books").glob("*.xlsx"))
@@ -134,3 +139,55 @@ def test_compute_refreshes_the_groups_as_excel_does(
             hidden = [h for _, h in ast.literal_eval(row[4])]
             assert [i.value for i in result.items[field]] == texts
             assert [i.hidden for i in result.items[field]] == hidden
+
+
+DAYS = [dt.datetime(2023, m, d) for m, d in ((1, 5), (2, 7), (3, 9), (8, 2), (12, 30))]
+MONTHS = {"D": DAYS, "V": [1.0, 2.0, 4.0, 8.0, 16.0]}
+
+
+def _months(sort: str, **given: Any) -> PivotResult:
+    fields = {"M": Field(grouping=Grouping("D", "months"), sort=sort)}  # type: ignore[arg-type]
+    return compute(MONTHS, values=[("V", "sum")], fields=fields, **{"rows": ["M"], **given})
+
+
+@pytest.mark.parametrize("texts", [True, False], ids=["shared_items", "no shared_items"])
+@pytest.mark.parametrize("sort", ["manual", "moved", "ascending", "descending"])
+def test_a_hidden_month_stays_hidden_whatever_the_order(sort: str, texts: bool) -> None:
+    """In refreshes in a row, each given the last one's items, over dates that move both ends."""
+    by = "manual" if sort == "moved" else sort
+    result = _months(by, order="build")
+    items = [dataclasses.replace(i, hidden=i.value == "Feb") for i in result.items["M"]]
+    if sort == "moved":
+        items.insert(0, items.pop([i.value for i in items].index("Aug")))
+    order = [i.value for i in items if i.value[0] not in "<>"]
+    shared = result.shared_items["M"]
+    for start in (3, 2, 1):  # January's day, and so the first group's text
+        source = {**MONTHS, "D": [dt.datetime(2023, 1, start), *DAYS[1:]]}
+        given = {"shared_items": {"M": shared}} if texts else {}
+        result = compute(
+            source, rows=["M"], values=[("V", "sum")], items={"M": items},
+            fields={"M": Field(grouping=Grouping("D", "months"), sort=by)}, **given,
+        )  # fmt: skip
+        items, shared = list(result.items["M"]), result.shared_items["M"]
+        assert [i.value for i in items if i.hidden] == ["Feb"]
+        assert [i.value for i in items if i.value[0] not in "<>"] == order
+        assert {i.value for i in items} >= {f"<1/{start}/2023", ">12/31/2023"}
+        assert result.values[(len(result.row_lines) - 1, 0, 0)] == 29.0
+
+
+@pytest.mark.parametrize("sort", ["manual", "ascending", "descending"])
+def test_a_page_of_a_month_stays_that_month(sort: str) -> None:
+    """The item a report filter shows, given by its place among items in the cache's order."""
+    items = _months("manual", order="build").items["M"]
+    at = [i.value for i in items].index("Mar")
+    result = _months(sort, rows=[], items={"M": list(items)}, pages={"M": at})
+    assert result.values[(0, 0, 0)] == 4.0
+
+
+def test_a_month_of_another_region_needs_the_cache_s_texts() -> None:
+    german = _months("manual", order="build", regional_settings=xlformat.RegionalSettings("de-DE"))
+    items = {"M": [dataclasses.replace(i, hidden=i.value == "Mrz") for i in german.items["M"]]}
+    with pytest.raises(UnsupportedError, match=r"'Mrz' of the months field 'M'.*shared_items"):
+        _months("manual", items=items)
+    result = _months("manual", items=items, shared_items={"M": german.shared_items["M"]})
+    assert [i.value for i in result.items["M"] if i.hidden] == ["Mar"]
