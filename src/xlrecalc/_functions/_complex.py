@@ -89,14 +89,20 @@ def _parse(text: str, ctx: Context) -> Complex | ErrorValue:
 
 def _component(text: str, ctx: Context) -> float | None:
     """A part's number: written plainly, or any text ``VALUE`` reads; ``None`` for neither."""
-    plain = text
+    plain = (
+        text
+        if ctx.region.decimal == "."
+        else text.replace(".", "!").replace(ctx.region.decimal, ".")
+    )
     if _NUMBER_TEXT.fullmatch(plain):
         n = float(plain)
         return None if not math.isfinite(n) or _too_small(plain) else flush(n)
     if text[:1] in ("+", "-"):  # a sign before a date, which ``VALUE`` does not read
         x = _component(text[1:], ctx) if text[1:2] not in ("+", "-") else None
         return -x if x is not None and text[0] == "-" else x
-    return text_to_number(text, ctx.quirks, date1904=ctx.date1904, today=ctx.today)
+    return text_to_number(
+        text, ctx.quirks, date1904=ctx.date1904, today=ctx.today, region=ctx.region
+    )
 
 
 def _arg(v: Any, ctx: Context) -> Complex | ErrorValue:
@@ -121,7 +127,7 @@ def _suffix(*numbers: Complex) -> str | ErrorValue:
     return used.pop() if used else "i"
 
 
-def _text(real: float, imaginary: float, suffix: str) -> str | ErrorValue:
+def _text(real: float, imaginary: float, suffix: str, ctx: Context) -> str | ErrorValue:
     """A complex number as Excel writes it."""
     if not (math.isfinite(real) and math.isfinite(imaginary)):
         return NUM
@@ -129,11 +135,13 @@ def _text(real: float, imaginary: float, suffix: str) -> str | ErrorValue:
     if math.isinf(float(re_text)) or math.isinf(float(im_text)):  # 15 digits past the largest
         return NUM
     if im_text == "0":
-        return re_text
-    im_part = {1.0: "", -1.0: "-"}.get(imaginary, im_text) + suffix  # 1 itself, not its text
+        return ctx.region.written(re_text)
+    im_part = {1.0: "", -1.0: "-"}.get(
+        imaginary, ctx.region.written(im_text)
+    ) + suffix  # 1 itself, not its text
     if re_text == "0":
         return im_part
-    return re_text + ("" if im_part.startswith("-") else "+") + im_part
+    return ctx.region.written(re_text) + ("" if im_part.startswith("-") else "+") + im_part
 
 
 def _unary(core: Any) -> Any:
@@ -149,7 +157,7 @@ def _unary(core: Any) -> Any:
             return NUM
         if isinstance(out, ErrorValue):
             return out
-        return _text(out[0], out[1], z[2] or "i")
+        return _text(out[0], out[1], z[2] or "i", ctx)
 
     return wrapped
 
@@ -184,7 +192,7 @@ def COMPLEX(ctx: Any, real: Any, imaginary: Any, suffix: Any = "i") -> Any:
         suffix = "i"
     if suffix not in ("i", "j"):
         return VALUE
-    return _text(real, imaginary, suffix)
+    return _text(real, imaginary, suffix, ctx)
 
 
 def _part(name: str, pick: Any) -> None:
@@ -420,7 +428,7 @@ def IMSUM(ctx: Any, *args: Any) -> Any:
     suffix = _suffix(*zs)
     if isinstance(suffix, ErrorValue):
         return VALUE
-    return _text(plain_sum(z[0] for z in zs), plain_sum(z[1] for z in zs), suffix)
+    return _text(plain_sum(z[0] for z in zs), plain_sum(z[1] for z in zs), suffix, ctx)
 
 
 @function("IMPRODUCT", "raw", variadic=True, category=E)
@@ -435,7 +443,7 @@ def IMPRODUCT(ctx: Any, *args: Any) -> Any:
     a, b = 1.0, 0.0
     for c, d, _ in zs:
         a, b = a * c - b * d, a * d + b * c
-    out = _text(a, b, suffix)
+    out = _text(a, b, suffix, ctx)
     return VALUE if out == NUM else out  # an overflow is #VALUE! here (capture complex_family)
 
 
@@ -463,7 +471,7 @@ def IMPOWER(ctx: Any, v: Any, n: float) -> Any:
         real, imaginary = _polar_power(z[0], z[1], n)
     except (OverflowError, ValueError, ZeroDivisionError):  # past the double's range
         return NUM
-    return _text(real, imaginary, z[2] or "i")
+    return _text(real, imaginary, z[2] or "i", ctx)
 
 
 def _binary(ctx: Any, v: Any, w: Any, op: Any) -> Any:
@@ -476,4 +484,4 @@ def _binary(ctx: Any, v: Any, w: Any, op: Any) -> Any:
     if isinstance(suffix, ErrorValue):
         return suffix
     out = op(x[0], x[1], y[0], y[1])
-    return out if isinstance(out, ErrorValue) else _text(out[0], out[1], suffix)
+    return out if isinstance(out, ErrorValue) else _text(out[0], out[1], suffix, ctx)

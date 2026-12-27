@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261224-210446-german-cells",
+  "package": "xlrecalc",
+  "purpose": "probe german_cells: opened and saved",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "region": "de-DE",
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "german_cells.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "german_cells_open.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

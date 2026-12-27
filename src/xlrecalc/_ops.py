@@ -14,7 +14,7 @@ from typing import Any
 from xlrecalc._arith import flush, snap
 from xlrecalc._arrays import Padded, broadcast, pair
 from xlrecalc._coerce import Context, Raw, scalar, to_bool, to_number, to_text
-from xlrecalc._compare import compare, switch_equal, utf16_length
+from xlrecalc._compare import compare, cut, switch_equal
 from xlrecalc._formula import MISSING
 from xlrecalc._numtext import DBL_MIN
 from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref, Value
@@ -189,9 +189,8 @@ class Ops:
         y = to_text(b, self.context)
         if isinstance(y, ErrorValue):
             return y
-        if len(x) + len(y) > 16383 and utf16_length(x) + utf16_length(y) > 32767:
-            return VALUE  # Excel's limit counts UTF-16 units (capture text_family)
-        return x + y
+        text = x + y
+        return text if len(text) <= 16383 else cut(text)
 
     def _cmp(self, a: Raw, b: Raw, op: str) -> Value:
         if type(a) in _ARRAYS or type(b) in _ARRAYS:
@@ -203,7 +202,7 @@ class Ops:
             scalar(b, self.context),
             op,  # type: ignore[arg-type]
             self.context.quirks,
-            self.context.platform,
+            self.context.text_order,
         )
 
     def eq(self, a: Raw, b: Raw) -> Value:

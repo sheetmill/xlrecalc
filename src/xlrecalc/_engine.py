@@ -38,7 +38,7 @@ from xlrecalc._arrays import (
 )
 from xlrecalc._cellinfo import CellStyles
 from xlrecalc._coerce import intersect
-from xlrecalc._compare import characters, compare, lookup_equal, spellings
+from xlrecalc._compare import characters, compare, lookup_equal, spellings, text_order
 from xlrecalc._custom import Functions
 from xlrecalc._deps import DependencyIndex, Runs
 from xlrecalc._displayed import Displayed
@@ -56,7 +56,9 @@ from xlrecalc._limits import StepLimitError
 from xlrecalc._opening import VOLATILE_FUNCTIONS, Volatility
 from xlrecalc._ops import Ops
 from xlrecalc._platform import DEFAULT_PLATFORM, PlatformName
+from xlrecalc._platform import resolve as settle
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import region
 from xlrecalc._report import CellRef, CellStatus, Report
 from xlrecalc._store import COLS, MAX_COL, MAX_ROW, Sheet
 from xlrecalc._values import BLANK, Areas, ErrorValue, Lambda, Ref, Value
@@ -381,8 +383,12 @@ class Engine:
         self.registry = BookCalls(
             self.registry, self.functions.custom_names if self.functions else frozenset()
         )
-        self.regional_settings = regional_settings or xlformat.RegionalSettings.EN_US_MAC
-        """The viewer's regional settings (``regional_settings=``), which ``TEXT`` follows."""
+        self.regional_settings = settle(platform, regional_settings)[1]
+        """The viewer's regional settings (``regional_settings=``), every field filled in."""
+        self.region = region(self.regional_settings, self.platform)
+        """What the conversions between text and numbers read of them."""
+        self.text_order = text_order(self.platform, self.regional_settings.region)
+        """The order of text on the platform by the region's language (``_compare.text_order``)."""
         self.iterate = iterate
         """The workbook has iterative calculation on (``<calcPr iterate>``): §7.2."""
         self.iterate_count = max(1, iterate_count)
@@ -1951,9 +1957,9 @@ class Engine:
         names = [s.name for s in self.sheets]
 
         def before(a: int, b: int) -> int:
-            if compare(names[a], names[b], "<", platform=self.platform) is True:
+            if compare(names[a], names[b], "<", platform=self.text_order) is True:
                 return -1
-            return 1 if compare(names[a], names[b], ">", platform=self.platform) is True else 0
+            return 1 if compare(names[a], names[b], ">", platform=self.text_order) is True else 0
 
         by_name = sorted(range(len(names)), key=cmp_to_key(before))
         rank = {sheet: i for i, sheet in enumerate(by_name)}

@@ -1,0 +1,294 @@
+# suite: german_marks
+# excel: 16.115 for Mac, locale de_DE
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-25
+# generator: capture/suites.py:date_marks
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# columns: suite tag case formula inputs expected_type expected_repr
+german_marks	value	1	VALUE({1})	('5/Mar/2026',)	e	#VALUE!
+german_marks	value	2	VALUE({1})	('5/Mar/26',)	e	#VALUE!
+german_marks	value	3	VALUE({1})	('Mar/5/2026',)	e	#VALUE!
+german_marks	value	4	VALUE({1})	('Mar/2026',)	e	#VALUE!
+german_marks	value	5	VALUE({1})	('5/Mar',)	e	#VALUE!
+german_marks	value	6	VALUE({1})	('5 / Mar / 2026',)	e	#VALUE!
+german_marks	value	7	VALUE({1})	('5/Mar-2026',)	e	#VALUE!
+german_marks	value	8	VALUE({1})	('5-Mar/2026',)	e	#VALUE!
+german_marks	value	9	VALUE({1})	('5/Mar 2026',)	e	#VALUE!
+german_marks	value	10	VALUE({1})	('5 Mar/2026',)	e	#VALUE!
+german_marks	value	11	VALUE({1})	('2026/Mar/5',)	e	#VALUE!
+german_marks	value	12	VALUE({1})	('2026-Mar-5',)	e	#VALUE!
+german_marks	value	13	VALUE({1})	('5/Mar/2026 14:30',)	e	#VALUE!
+german_marks	value	14	VALUE({1})	('5/March/2026',)	e	#VALUE!
+german_marks	value	15	VALUE({1})	('5/March/26',)	e	#VALUE!
+german_marks	value	16	VALUE({1})	('March/5/2026',)	e	#VALUE!
+german_marks	value	17	VALUE({1})	('March/2026',)	e	#VALUE!
+german_marks	value	18	VALUE({1})	('5/March',)	e	#VALUE!
+german_marks	value	19	VALUE({1})	('5 / March / 2026',)	e	#VALUE!
+german_marks	value	20	VALUE({1})	('5/March-2026',)	e	#VALUE!
+german_marks	value	21	VALUE({1})	('5-March/2026',)	e	#VALUE!
+german_marks	value	22	VALUE({1})	('5/March 2026',)	e	#VALUE!
+german_marks	value	23	VALUE({1})	('5 March/2026',)	e	#VALUE!
+german_marks	value	24	VALUE({1})	('2026/March/5',)	e	#VALUE!
+german_marks	value	25	VALUE({1})	('2026-March-5',)	e	#VALUE!
+german_marks	value	26	VALUE({1})	('5/March/2026 14:30',)	e	#VALUE!
+german_marks	value	27	VALUE({1})	('5/Mrz/2026',)	n	46086.0
+german_marks	value	28	VALUE({1})	('5/Mrz/26',)	n	46086.0
+german_marks	value	29	VALUE({1})	('Mrz/5/2026',)	e	#VALUE!
+german_marks	value	30	VALUE({1})	('Mrz/2026',)	n	46082.0
+german_marks	value	31	VALUE({1})	('5/Mrz',)	n	46086.0
+german_marks	value	32	VALUE({1})	('5 / Mrz / 2026',)	n	46086.0
+german_marks	value	33	VALUE({1})	('5/Mrz-2026',)	n	46086.0
+german_marks	value	34	VALUE({1})	('5-Mrz/2026',)	n	46086.0
+german_marks	value	35	VALUE({1})	('5/Mrz 2026',)	n	46086.0
+german_marks	value	36	VALUE({1})	('5 Mrz/2026',)	n	46086.0
+german_marks	value	37	VALUE({1})	('2026/Mrz/5',)	e	#VALUE!
+german_marks	value	38	VALUE({1})	('2026-Mrz-5',)	e	#VALUE!
+german_marks	value	39	VALUE({1})	('5/Mrz/2026 14:30',)	n	46086.604166666664
+german_marks	value	40	VALUE({1})	('5/März/2026',)	n	46086.0
+german_marks	value	41	VALUE({1})	('5/März/26',)	n	46086.0
+german_marks	value	42	VALUE({1})	('März/5/2026',)	e	#VALUE!
+german_marks	value	43	VALUE({1})	('März/2026',)	n	46082.0
+german_marks	value	44	VALUE({1})	('5/März',)	n	46086.0
+german_marks	value	45	VALUE({1})	('5 / März / 2026',)	n	46086.0
+german_marks	value	46	VALUE({1})	('5/März-2026',)	n	46086.0
+german_marks	value	47	VALUE({1})	('5-März/2026',)	n	46086.0
+german_marks	value	48	VALUE({1})	('5/März 2026',)	n	46086.0
+german_marks	value	49	VALUE({1})	('5 März/2026',)	n	46086.0
+german_marks	value	50	VALUE({1})	('2026/März/5',)	e	#VALUE!
+german_marks	value	51	VALUE({1})	('2026-März-5',)	e	#VALUE!
+german_marks	value	52	VALUE({1})	('5/März/2026 14:30',)	n	46086.604166666664
+german_marks	value	53	VALUE({1})	('2:30 p',)	n	0.6041666666666666
+german_marks	value	54	VALUE({1})	('2:30 a',)	n	0.10416666666666667
+german_marks	value	55	VALUE({1})	('2:30 P',)	n	0.6041666666666666
+german_marks	value	56	VALUE({1})	('2:30p',)	e	#VALUE!
+german_marks	value	57	VALUE({1})	('2:30 pm',)	n	0.6041666666666666
+german_marks	value	58	VALUE({1})	('2:30pm',)	e	#VALUE!
+german_marks	value	59	VALUE({1})	('2:30 p.',)	n	0.6041666666666666
+german_marks	value	60	VALUE({1})	('2:30 p.m.',)	e	#VALUE!
+german_marks	value	61	VALUE({1})	('14:30 p',)	e	#VALUE!
+german_marks	value	62	VALUE({1})	('2:30:15 p',)	n	0.6043402777777778
+german_marks	value	63	VALUE({1})	('2 p',)	n	0.5833333333333334
+german_marks	value	64	VALUE({1})	('2 a',)	n	0.08333333333333333
+german_marks	value	65	VALUE({1})	('2 PM',)	n	0.5833333333333334
+german_marks	value	66	VALUE({1})	('2 pm',)	n	0.5833333333333334
+german_marks	value	67	VALUE({1})	('12 a',)	n	0.0
+german_marks	value	68	VALUE({1})	('3/5/2026 2:30 p',)	n	46145.604166666664
+german_marks	value	69	VALUE({1})	('2:30 m',)	e	#VALUE!
+german_marks	value	70	VALUE({1})	('2:30 x',)	e	#VALUE!
+german_marks	datevalue	71	DATEVALUE({1})	('5/Mar/2026',)	e	#VALUE!
+german_marks	datevalue	72	DATEVALUE({1})	('5/Mar/26',)	e	#VALUE!
+german_marks	datevalue	73	DATEVALUE({1})	('Mar/5/2026',)	e	#VALUE!
+german_marks	datevalue	74	DATEVALUE({1})	('Mar/2026',)	e	#VALUE!
+german_marks	datevalue	75	DATEVALUE({1})	('5/Mar',)	e	#VALUE!
+german_marks	datevalue	76	DATEVALUE({1})	('5 / Mar / 2026',)	e	#VALUE!
+german_marks	datevalue	77	DATEVALUE({1})	('5/Mar-2026',)	e	#VALUE!
+german_marks	datevalue	78	DATEVALUE({1})	('5-Mar/2026',)	e	#VALUE!
+german_marks	datevalue	79	DATEVALUE({1})	('5/Mar 2026',)	e	#VALUE!
+german_marks	datevalue	80	DATEVALUE({1})	('5 Mar/2026',)	e	#VALUE!
+german_marks	datevalue	81	DATEVALUE({1})	('2026/Mar/5',)	e	#VALUE!
+german_marks	datevalue	82	DATEVALUE({1})	('2026-Mar-5',)	e	#VALUE!
+german_marks	datevalue	83	DATEVALUE({1})	('5/Mar/2026 14:30',)	e	#VALUE!
+german_marks	datevalue	84	DATEVALUE({1})	('5/March/2026',)	e	#VALUE!
+german_marks	datevalue	85	DATEVALUE({1})	('5/March/26',)	e	#VALUE!
+german_marks	datevalue	86	DATEVALUE({1})	('March/5/2026',)	e	#VALUE!
+german_marks	datevalue	87	DATEVALUE({1})	('March/2026',)	e	#VALUE!
+german_marks	datevalue	88	DATEVALUE({1})	('5/March',)	e	#VALUE!
+german_marks	datevalue	89	DATEVALUE({1})	('5 / March / 2026',)	e	#VALUE!
+german_marks	datevalue	90	DATEVALUE({1})	('5/March-2026',)	e	#VALUE!
+german_marks	datevalue	91	DATEVALUE({1})	('5-March/2026',)	e	#VALUE!
+german_marks	datevalue	92	DATEVALUE({1})	('5/March 2026',)	e	#VALUE!
+german_marks	datevalue	93	DATEVALUE({1})	('5 March/2026',)	e	#VALUE!
+german_marks	datevalue	94	DATEVALUE({1})	('2026/March/5',)	e	#VALUE!
+german_marks	datevalue	95	DATEVALUE({1})	('2026-March-5',)	e	#VALUE!
+german_marks	datevalue	96	DATEVALUE({1})	('5/March/2026 14:30',)	e	#VALUE!
+german_marks	datevalue	97	DATEVALUE({1})	('5/Mrz/2026',)	n	46086.0
+german_marks	datevalue	98	DATEVALUE({1})	('5/Mrz/26',)	n	46086.0
+german_marks	datevalue	99	DATEVALUE({1})	('Mrz/5/2026',)	e	#VALUE!
+german_marks	datevalue	100	DATEVALUE({1})	('Mrz/2026',)	n	46082.0
+german_marks	datevalue	101	DATEVALUE({1})	('5/Mrz',)	n	46086.0
+german_marks	datevalue	102	DATEVALUE({1})	('5 / Mrz / 2026',)	n	46086.0
+german_marks	datevalue	103	DATEVALUE({1})	('5/Mrz-2026',)	n	46086.0
+german_marks	datevalue	104	DATEVALUE({1})	('5-Mrz/2026',)	n	46086.0
+german_marks	datevalue	105	DATEVALUE({1})	('5/Mrz 2026',)	n	46086.0
+german_marks	datevalue	106	DATEVALUE({1})	('5 Mrz/2026',)	n	46086.0
+german_marks	datevalue	107	DATEVALUE({1})	('2026/Mrz/5',)	e	#VALUE!
+german_marks	datevalue	108	DATEVALUE({1})	('2026-Mrz-5',)	e	#VALUE!
+german_marks	datevalue	109	DATEVALUE({1})	('5/Mrz/2026 14:30',)	n	46086.0
+german_marks	datevalue	110	DATEVALUE({1})	('5/März/2026',)	n	46086.0
+german_marks	datevalue	111	DATEVALUE({1})	('5/März/26',)	n	46086.0
+german_marks	datevalue	112	DATEVALUE({1})	('März/5/2026',)	e	#VALUE!
+german_marks	datevalue	113	DATEVALUE({1})	('März/2026',)	n	46082.0
+german_marks	datevalue	114	DATEVALUE({1})	('5/März',)	n	46086.0
+german_marks	datevalue	115	DATEVALUE({1})	('5 / März / 2026',)	n	46086.0
+german_marks	datevalue	116	DATEVALUE({1})	('5/März-2026',)	n	46086.0
+german_marks	datevalue	117	DATEVALUE({1})	('5-März/2026',)	n	46086.0
+german_marks	datevalue	118	DATEVALUE({1})	('5/März 2026',)	n	46086.0
+german_marks	datevalue	119	DATEVALUE({1})	('5 März/2026',)	n	46086.0
+german_marks	datevalue	120	DATEVALUE({1})	('2026/März/5',)	e	#VALUE!
+german_marks	datevalue	121	DATEVALUE({1})	('2026-März-5',)	e	#VALUE!
+german_marks	datevalue	122	DATEVALUE({1})	('5/März/2026 14:30',)	n	46086.0
+german_marks	datevalue	123	DATEVALUE({1})	('2:30 p',)	n	0.0
+german_marks	datevalue	124	DATEVALUE({1})	('2:30 a',)	n	0.0
+german_marks	datevalue	125	DATEVALUE({1})	('2:30 P',)	n	0.0
+german_marks	datevalue	126	DATEVALUE({1})	('2:30p',)	e	#VALUE!
+german_marks	datevalue	127	DATEVALUE({1})	('2:30 pm',)	n	0.0
+german_marks	datevalue	128	DATEVALUE({1})	('2:30pm',)	e	#VALUE!
+german_marks	datevalue	129	DATEVALUE({1})	('2:30 p.',)	n	0.0
+german_marks	datevalue	130	DATEVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+german_marks	datevalue	131	DATEVALUE({1})	('14:30 p',)	e	#VALUE!
+german_marks	datevalue	132	DATEVALUE({1})	('2:30:15 p',)	n	0.0
+german_marks	datevalue	133	DATEVALUE({1})	('2 p',)	n	0.0
+german_marks	datevalue	134	DATEVALUE({1})	('2 a',)	n	0.0
+german_marks	datevalue	135	DATEVALUE({1})	('2 PM',)	n	0.0
+german_marks	datevalue	136	DATEVALUE({1})	('2 pm',)	n	0.0
+german_marks	datevalue	137	DATEVALUE({1})	('12 a',)	n	0.0
+german_marks	datevalue	138	DATEVALUE({1})	('3/5/2026 2:30 p',)	n	46145.0
+german_marks	datevalue	139	DATEVALUE({1})	('2:30 m',)	e	#VALUE!
+german_marks	datevalue	140	DATEVALUE({1})	('2:30 x',)	e	#VALUE!
+german_marks	timevalue	141	TIMEVALUE({1})	('5/Mar/2026',)	e	#VALUE!
+german_marks	timevalue	142	TIMEVALUE({1})	('5/Mar/26',)	e	#VALUE!
+german_marks	timevalue	143	TIMEVALUE({1})	('Mar/5/2026',)	e	#VALUE!
+german_marks	timevalue	144	TIMEVALUE({1})	('Mar/2026',)	e	#VALUE!
+german_marks	timevalue	145	TIMEVALUE({1})	('5/Mar',)	e	#VALUE!
+german_marks	timevalue	146	TIMEVALUE({1})	('5 / Mar / 2026',)	e	#VALUE!
+german_marks	timevalue	147	TIMEVALUE({1})	('5/Mar-2026',)	e	#VALUE!
+german_marks	timevalue	148	TIMEVALUE({1})	('5-Mar/2026',)	e	#VALUE!
+german_marks	timevalue	149	TIMEVALUE({1})	('5/Mar 2026',)	e	#VALUE!
+german_marks	timevalue	150	TIMEVALUE({1})	('5 Mar/2026',)	e	#VALUE!
+german_marks	timevalue	151	TIMEVALUE({1})	('2026/Mar/5',)	e	#VALUE!
+german_marks	timevalue	152	TIMEVALUE({1})	('2026-Mar-5',)	e	#VALUE!
+german_marks	timevalue	153	TIMEVALUE({1})	('5/Mar/2026 14:30',)	e	#VALUE!
+german_marks	timevalue	154	TIMEVALUE({1})	('5/March/2026',)	e	#VALUE!
+german_marks	timevalue	155	TIMEVALUE({1})	('5/March/26',)	e	#VALUE!
+german_marks	timevalue	156	TIMEVALUE({1})	('March/5/2026',)	e	#VALUE!
+german_marks	timevalue	157	TIMEVALUE({1})	('March/2026',)	e	#VALUE!
+german_marks	timevalue	158	TIMEVALUE({1})	('5/March',)	e	#VALUE!
+german_marks	timevalue	159	TIMEVALUE({1})	('5 / March / 2026',)	e	#VALUE!
+german_marks	timevalue	160	TIMEVALUE({1})	('5/March-2026',)	e	#VALUE!
+german_marks	timevalue	161	TIMEVALUE({1})	('5-March/2026',)	e	#VALUE!
+german_marks	timevalue	162	TIMEVALUE({1})	('5/March 2026',)	e	#VALUE!
+german_marks	timevalue	163	TIMEVALUE({1})	('5 March/2026',)	e	#VALUE!
+german_marks	timevalue	164	TIMEVALUE({1})	('2026/March/5',)	e	#VALUE!
+german_marks	timevalue	165	TIMEVALUE({1})	('2026-March-5',)	e	#VALUE!
+german_marks	timevalue	166	TIMEVALUE({1})	('5/March/2026 14:30',)	e	#VALUE!
+german_marks	timevalue	167	TIMEVALUE({1})	('5/Mrz/2026',)	n	0.0
+german_marks	timevalue	168	TIMEVALUE({1})	('5/Mrz/26',)	n	0.0
+german_marks	timevalue	169	TIMEVALUE({1})	('Mrz/5/2026',)	e	#VALUE!
+german_marks	timevalue	170	TIMEVALUE({1})	('Mrz/2026',)	n	0.0
+german_marks	timevalue	171	TIMEVALUE({1})	('5/Mrz',)	n	0.0
+german_marks	timevalue	172	TIMEVALUE({1})	('5 / Mrz / 2026',)	n	0.0
+german_marks	timevalue	173	TIMEVALUE({1})	('5/Mrz-2026',)	n	0.0
+german_marks	timevalue	174	TIMEVALUE({1})	('5-Mrz/2026',)	n	0.0
+german_marks	timevalue	175	TIMEVALUE({1})	('5/Mrz 2026',)	n	0.0
+german_marks	timevalue	176	TIMEVALUE({1})	('5 Mrz/2026',)	n	0.0
+german_marks	timevalue	177	TIMEVALUE({1})	('2026/Mrz/5',)	e	#VALUE!
+german_marks	timevalue	178	TIMEVALUE({1})	('2026-Mrz-5',)	e	#VALUE!
+german_marks	timevalue	179	TIMEVALUE({1})	('5/Mrz/2026 14:30',)	n	0.6041666666642413
+german_marks	timevalue	180	TIMEVALUE({1})	('5/März/2026',)	n	0.0
+german_marks	timevalue	181	TIMEVALUE({1})	('5/März/26',)	n	0.0
+german_marks	timevalue	182	TIMEVALUE({1})	('März/5/2026',)	e	#VALUE!
+german_marks	timevalue	183	TIMEVALUE({1})	('März/2026',)	n	0.0
+german_marks	timevalue	184	TIMEVALUE({1})	('5/März',)	n	0.0
+german_marks	timevalue	185	TIMEVALUE({1})	('5 / März / 2026',)	n	0.0
+german_marks	timevalue	186	TIMEVALUE({1})	('5/März-2026',)	n	0.0
+german_marks	timevalue	187	TIMEVALUE({1})	('5-März/2026',)	n	0.0
+german_marks	timevalue	188	TIMEVALUE({1})	('5/März 2026',)	n	0.0
+german_marks	timevalue	189	TIMEVALUE({1})	('5 März/2026',)	n	0.0
+german_marks	timevalue	190	TIMEVALUE({1})	('2026/März/5',)	e	#VALUE!
+german_marks	timevalue	191	TIMEVALUE({1})	('2026-März-5',)	e	#VALUE!
+german_marks	timevalue	192	TIMEVALUE({1})	('5/März/2026 14:30',)	n	0.6041666666642413
+german_marks	timevalue	193	TIMEVALUE({1})	('2:30 p',)	n	0.6041666666666666
+german_marks	timevalue	194	TIMEVALUE({1})	('2:30 a',)	n	0.10416666666666667
+german_marks	timevalue	195	TIMEVALUE({1})	('2:30 P',)	n	0.6041666666666666
+german_marks	timevalue	196	TIMEVALUE({1})	('2:30p',)	e	#VALUE!
+german_marks	timevalue	197	TIMEVALUE({1})	('2:30 pm',)	n	0.6041666666666666
+german_marks	timevalue	198	TIMEVALUE({1})	('2:30pm',)	e	#VALUE!
+german_marks	timevalue	199	TIMEVALUE({1})	('2:30 p.',)	n	0.6041666666666666
+german_marks	timevalue	200	TIMEVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+german_marks	timevalue	201	TIMEVALUE({1})	('14:30 p',)	e	#VALUE!
+german_marks	timevalue	202	TIMEVALUE({1})	('2:30:15 p',)	n	0.6043402777777778
+german_marks	timevalue	203	TIMEVALUE({1})	('2 p',)	n	0.5833333333333334
+german_marks	timevalue	204	TIMEVALUE({1})	('2 a',)	n	0.08333333333333333
+german_marks	timevalue	205	TIMEVALUE({1})	('2 PM',)	n	0.5833333333333334
+german_marks	timevalue	206	TIMEVALUE({1})	('2 pm',)	n	0.5833333333333334
+german_marks	timevalue	207	TIMEVALUE({1})	('12 a',)	n	0.0
+german_marks	timevalue	208	TIMEVALUE({1})	('3/5/2026 2:30 p',)	n	0.6041666666642413
+german_marks	timevalue	209	TIMEVALUE({1})	('2:30 m',)	e	#VALUE!
+german_marks	timevalue	210	TIMEVALUE({1})	('2:30 x',)	e	#VALUE!
+german_marks	numbervalue	211	_xlfn.NUMBERVALUE({1})	('5/Mar/2026',)	e	#VALUE!
+german_marks	numbervalue	212	_xlfn.NUMBERVALUE({1})	('5/Mar/26',)	e	#VALUE!
+german_marks	numbervalue	213	_xlfn.NUMBERVALUE({1})	('Mar/5/2026',)	e	#VALUE!
+german_marks	numbervalue	214	_xlfn.NUMBERVALUE({1})	('Mar/2026',)	e	#VALUE!
+german_marks	numbervalue	215	_xlfn.NUMBERVALUE({1})	('5/Mar',)	e	#VALUE!
+german_marks	numbervalue	216	_xlfn.NUMBERVALUE({1})	('5 / Mar / 2026',)	e	#VALUE!
+german_marks	numbervalue	217	_xlfn.NUMBERVALUE({1})	('5/Mar-2026',)	e	#VALUE!
+german_marks	numbervalue	218	_xlfn.NUMBERVALUE({1})	('5-Mar/2026',)	e	#VALUE!
+german_marks	numbervalue	219	_xlfn.NUMBERVALUE({1})	('5/Mar 2026',)	e	#VALUE!
+german_marks	numbervalue	220	_xlfn.NUMBERVALUE({1})	('5 Mar/2026',)	e	#VALUE!
+german_marks	numbervalue	221	_xlfn.NUMBERVALUE({1})	('2026/Mar/5',)	e	#VALUE!
+german_marks	numbervalue	222	_xlfn.NUMBERVALUE({1})	('2026-Mar-5',)	e	#VALUE!
+german_marks	numbervalue	223	_xlfn.NUMBERVALUE({1})	('5/Mar/2026 14:30',)	e	#VALUE!
+german_marks	numbervalue	224	_xlfn.NUMBERVALUE({1})	('5/March/2026',)	e	#VALUE!
+german_marks	numbervalue	225	_xlfn.NUMBERVALUE({1})	('5/March/26',)	e	#VALUE!
+german_marks	numbervalue	226	_xlfn.NUMBERVALUE({1})	('March/5/2026',)	e	#VALUE!
+german_marks	numbervalue	227	_xlfn.NUMBERVALUE({1})	('March/2026',)	e	#VALUE!
+german_marks	numbervalue	228	_xlfn.NUMBERVALUE({1})	('5/March',)	e	#VALUE!
+german_marks	numbervalue	229	_xlfn.NUMBERVALUE({1})	('5 / March / 2026',)	e	#VALUE!
+german_marks	numbervalue	230	_xlfn.NUMBERVALUE({1})	('5/March-2026',)	e	#VALUE!
+german_marks	numbervalue	231	_xlfn.NUMBERVALUE({1})	('5-March/2026',)	e	#VALUE!
+german_marks	numbervalue	232	_xlfn.NUMBERVALUE({1})	('5/March 2026',)	e	#VALUE!
+german_marks	numbervalue	233	_xlfn.NUMBERVALUE({1})	('5 March/2026',)	e	#VALUE!
+german_marks	numbervalue	234	_xlfn.NUMBERVALUE({1})	('2026/March/5',)	e	#VALUE!
+german_marks	numbervalue	235	_xlfn.NUMBERVALUE({1})	('2026-March-5',)	e	#VALUE!
+german_marks	numbervalue	236	_xlfn.NUMBERVALUE({1})	('5/March/2026 14:30',)	e	#VALUE!
+german_marks	numbervalue	237	_xlfn.NUMBERVALUE({1})	('5/Mrz/2026',)	n	46086.0
+german_marks	numbervalue	238	_xlfn.NUMBERVALUE({1})	('5/Mrz/26',)	n	46086.0
+german_marks	numbervalue	239	_xlfn.NUMBERVALUE({1})	('Mrz/5/2026',)	e	#VALUE!
+german_marks	numbervalue	240	_xlfn.NUMBERVALUE({1})	('Mrz/2026',)	n	46082.0
+german_marks	numbervalue	241	_xlfn.NUMBERVALUE({1})	('5/Mrz',)	n	46086.0
+german_marks	numbervalue	242	_xlfn.NUMBERVALUE({1})	('5 / Mrz / 2026',)	n	46086.0
+german_marks	numbervalue	243	_xlfn.NUMBERVALUE({1})	('5/Mrz-2026',)	n	46086.0
+german_marks	numbervalue	244	_xlfn.NUMBERVALUE({1})	('5-Mrz/2026',)	n	46086.0
+german_marks	numbervalue	245	_xlfn.NUMBERVALUE({1})	('5/Mrz 2026',)	n	46086.0
+german_marks	numbervalue	246	_xlfn.NUMBERVALUE({1})	('5 Mrz/2026',)	n	46086.0
+german_marks	numbervalue	247	_xlfn.NUMBERVALUE({1})	('2026/Mrz/5',)	e	#VALUE!
+german_marks	numbervalue	248	_xlfn.NUMBERVALUE({1})	('2026-Mrz-5',)	e	#VALUE!
+german_marks	numbervalue	249	_xlfn.NUMBERVALUE({1})	('5/Mrz/2026 14:30',)	e	#VALUE!
+german_marks	numbervalue	250	_xlfn.NUMBERVALUE({1})	('5/März/2026',)	n	46086.0
+german_marks	numbervalue	251	_xlfn.NUMBERVALUE({1})	('5/März/26',)	n	46086.0
+german_marks	numbervalue	252	_xlfn.NUMBERVALUE({1})	('März/5/2026',)	e	#VALUE!
+german_marks	numbervalue	253	_xlfn.NUMBERVALUE({1})	('März/2026',)	n	46082.0
+german_marks	numbervalue	254	_xlfn.NUMBERVALUE({1})	('5/März',)	n	46086.0
+german_marks	numbervalue	255	_xlfn.NUMBERVALUE({1})	('5 / März / 2026',)	n	46086.0
+german_marks	numbervalue	256	_xlfn.NUMBERVALUE({1})	('5/März-2026',)	n	46086.0
+german_marks	numbervalue	257	_xlfn.NUMBERVALUE({1})	('5-März/2026',)	n	46086.0
+german_marks	numbervalue	258	_xlfn.NUMBERVALUE({1})	('5/März 2026',)	n	46086.0
+german_marks	numbervalue	259	_xlfn.NUMBERVALUE({1})	('5 März/2026',)	n	46086.0
+german_marks	numbervalue	260	_xlfn.NUMBERVALUE({1})	('2026/März/5',)	e	#VALUE!
+german_marks	numbervalue	261	_xlfn.NUMBERVALUE({1})	('2026-März-5',)	e	#VALUE!
+german_marks	numbervalue	262	_xlfn.NUMBERVALUE({1})	('5/März/2026 14:30',)	e	#VALUE!
+german_marks	numbervalue	263	_xlfn.NUMBERVALUE({1})	('2:30 p',)	e	#VALUE!
+german_marks	numbervalue	264	_xlfn.NUMBERVALUE({1})	('2:30 a',)	e	#VALUE!
+german_marks	numbervalue	265	_xlfn.NUMBERVALUE({1})	('2:30 P',)	e	#VALUE!
+german_marks	numbervalue	266	_xlfn.NUMBERVALUE({1})	('2:30p',)	e	#VALUE!
+german_marks	numbervalue	267	_xlfn.NUMBERVALUE({1})	('2:30 pm',)	e	#VALUE!
+german_marks	numbervalue	268	_xlfn.NUMBERVALUE({1})	('2:30pm',)	e	#VALUE!
+german_marks	numbervalue	269	_xlfn.NUMBERVALUE({1})	('2:30 p.',)	e	#VALUE!
+german_marks	numbervalue	270	_xlfn.NUMBERVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+german_marks	numbervalue	271	_xlfn.NUMBERVALUE({1})	('14:30 p',)	e	#VALUE!
+german_marks	numbervalue	272	_xlfn.NUMBERVALUE({1})	('2:30:15 p',)	e	#VALUE!
+german_marks	numbervalue	273	_xlfn.NUMBERVALUE({1})	('2 p',)	e	#VALUE!
+german_marks	numbervalue	274	_xlfn.NUMBERVALUE({1})	('2 a',)	e	#VALUE!
+german_marks	numbervalue	275	_xlfn.NUMBERVALUE({1})	('2 PM',)	e	#VALUE!
+german_marks	numbervalue	276	_xlfn.NUMBERVALUE({1})	('2 pm',)	e	#VALUE!
+german_marks	numbervalue	277	_xlfn.NUMBERVALUE({1})	('12 a',)	e	#VALUE!
+german_marks	numbervalue	278	_xlfn.NUMBERVALUE({1})	('3/5/2026 2:30 p',)	e	#VALUE!
+german_marks	numbervalue	279	_xlfn.NUMBERVALUE({1})	('2:30 m',)	e	#VALUE!
+german_marks	numbervalue	280	_xlfn.NUMBERVALUE({1})	('2:30 x',)	e	#VALUE!

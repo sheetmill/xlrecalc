@@ -118,3 +118,7 @@ markers = [
     "excel_app: drives Excel 16 for Mac (run with --tier excel)",
 ]
 
+
+[tool.uv.sources]
+xlformat = { path = "../xlformat" }
+xlio = { path = "../xlio" }

@@ -1,0 +1,720 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261225-171500-german-pivot-numbers",
+  "package": "xlrecalc",
+  "purpose": "probe german_pivot_numbers: pivot tables refreshed under German settings",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "region": "de-DE",
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "g_d.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_d.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_d7.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_d7.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "h_d7_fix.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "h_d7_fix.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_m.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_m.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_q.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_q.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "g_y.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "g_y.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "by_hours.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "by_hours.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "by_minutes.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "by_minutes.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "by_seconds.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "by_seconds.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    },
+    {
+      "file": "regroup-dates.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "refresh_pivot",
+          "pivot": "PT",
+          "how": "table"
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D4",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D5",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "press_keys",
+          "select": "Pivot!D6",
+          "keys": [
+            "=",
+            {
+              "key": "left"
+            },
+            {
+              "key": "left"
+            },
+            {
+              "key": "enter"
+            }
+          ]
+        },
+        {
+          "op": "save_as",
+          "name": "regroup-dates.saved.xlsx",
+          "format": "xlsx"
+        },
+        {
+          "op": "close",
+          "save": false
+        }
+      ]
+    }
+  ]
+}

@@ -47,7 +47,7 @@ def recalculate(
     copied byte for byte.
 
     Args:
-        source: The xlsx file.
+        source: The file: ``.xlsx``, ``.xlsm``, ``.xltx`` or ``.xltm``.
         destination: Where to write the result; by default ``source`` itself. Either way the
             file is written to a temporary file next to it and moved into place, so a failure
             never leaves a partial file.
@@ -71,7 +71,10 @@ def recalculate(
         platform: Which Excel computes the workbook: ``"windows"`` (the default) or ``"mac"``, or
             an ``xlformat.Platform``, which counts by its name.
         regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
-            (en-US only), which ``TEXT`` follows; by default the platform's en-US preset.
+            (``RegionalSettings("de-DE")``): what text reads as a number or a date, how numbers
+            become text, ``TEXT``'s codes and, by the region's language, the order of text. A field
+            it does not state is its region's for the platform; by default the platform's en-US
+            preset.
         functions: Overrides of Excel's functions and custom functions (``Functions``), copied when
             it is taken; none by default. A formula calling an overridden function is evaluated on
             load, since its cached value came from Excel's own function, except with
@@ -88,7 +91,9 @@ def recalculate(
         (left as written; Excel's repair turns each into its cached value on open).
 
     Raises:
-        PackageError: The file is not a readable xlsx package.
+        PackageError: The file is not a readable xlsx package, or is a binary workbook
+            (``.xlsb``), which :func:`load` reads and nothing here writes; Excel can save it as
+            ``.xlsx``. It is refused before anything is computed.
         LimitError: The file exceeds ``limits``.
         OSError: The file cannot be read, or the result cannot be written.
     """

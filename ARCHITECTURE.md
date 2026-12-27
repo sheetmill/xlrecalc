@@ -48,8 +48,8 @@ Excel's results are captured for the tests. Measured numbers are in `bench/resul
   package to run. This can be revisited if a legitimate use and a safe way appear, and someone's own
   extension, running on their own system, may implement them.
 - Evaluating links to external workbooks: their cached values in the file are constants.
-- Localized function names or separators: English names, `,` between arguments, `.` as the
-  decimal point; locale-dependent parsing and formatting follow en-US.
+- Localized function names or separators in formulas: English names, `,` between arguments, `.` as
+  the decimal point, as a file stores them whatever the region.
 - Structural editing of a loaded `Workbook` (inserting rows or columns, moving ranges). The
   package computes structural edits on a workbook's parts, as Excel makes them, for a program
   that writes the parts itself (`xlrecalc.structure`, over `_grammar/_mover.py` and
@@ -101,7 +101,7 @@ three `SUM` cells over whole columns. Full tables in `bench/results/SUMMARY.md`.
 | Excel type | Python representation | notes |
 |---|---|---|
 | number | `float` | IEEE doubles. Dates and times are serials (1900 system, or 1904 from the workbook). The public API returns `float` for every number: an integral constant read from a file comes back as `2.0`, where openpyxl returns `2` |
-| text | `str` | at most 32,767 characters, as in Excel |
+| text | `str` | at most 32,767 characters, as in Excel: `&` and `CONCATENATE` cut a longer one there, `CONCAT`, `TEXTJOIN`, `VALUETOTEXT` and `ARRAYTOTEXT` give `#CALC!`, other functions `#VALUE!` (capture `long_texts`) |
 | logical | `bool` | distinct from numbers in comparison and coercion |
 | error | `ErrorValue` (§4.2) | not a `str` |
 | blank | `BLANK` internally, `None` in the public API | distinct from `""` and `0`; coerces by context |
@@ -168,6 +168,26 @@ gives `1.7976931348623E+308` (rounding up would leave the doubles). `TEXT(x,"Gen
 different: it is the `General` cell format (`0.333333333`, `1E-18`), which xlformat computes
 (§8.3); suite `number_text` holds both.
 
+**Regional settings** (`_regional.py`; captures `german_text`, `german_text_number`,
+`german_currency`, `german_pivot`, `german_cells`, both platforms). What the conversions read of the
+viewer's settings is worked out once for each, a `Region`, kept by the settings with every field
+filled in: the separators, the order of a date's numbers (the short date's), whether a month's name
+may come before the day (the long date's), the months' names, the currency and its place. The rules
+below are en-US's; another region changes those parts of them and no other: under German ones
+`"1.234,5"` is 1234.5, `"1.5"` is May 1, `=1.5&""` is `1,5`. `DOLLAR` writes the currency by its
+patterns, `NUMBERVALUE`'s defaults are the region's separators, `FORMULATEXT` and `ARRAYTOTEXT` write
+its list separator (between an array's columns `\` where the decimal separator is a comma), a
+criterion's text and a complex number's parts are read as `VALUE` reads them, `CELL("format")` is `D1`
+for a short date that begins with the day, and `TEXT` reads its code by the region in xlformat.
+One mark may close a half of the day, the decimal separator at the text's end or the point a short
+date is written with: `2 PM.` is a time in en-US and German, `2 PM,` in German alone, and `2:30 p.` is
+none in Spain. Inside a half of the day such as `p. m.` Excel for Mac takes an ordinary, a no-break or
+a narrow no-break space, Excel for Windows only the one its own has: ordinary in Mexico, U+202F in
+Argentina, U+00A0 in Colombia (captures `mexican_spaces`, `argentine_spaces`, `colombian_spaces`).
+`DATEVALUE` and `VALUE` turn two-digit years at 2029 whatever `two_digit_year_max` says. The order of
+text moves in Spanish alone (**Text**, below); `WEEKDAY`, `WEEKNUM`, `CHAR` and `CODE` do not move. A
+file's cached texts stay until something computes them again.
+
 **Text to number** (`VALUE`, `+0` and every implicit conversion; suite `text_number`, 516 rows)
 accepts surrounding spaces (not tabs or line breaks); a sign; `$` before the number, `€` before or
 after it (`5 €`, `-5€`, `(5 €)`; not `5€-`), no other currency sign or name (suite `currency_text`:
@@ -176,7 +196,8 @@ for a negative (but not `(-5)`); grouping commas when every group after the firs
 digits (`1,2345` is 12345, `12,34` is refused); an exponent; mixed fractions (`1 1/2`); Arabic-Indic
 digits (not fullwidth ones); dates (`3/4/2025`, `3/4/25`, `2025-03-04`, `4-Mar-2025`, `Mar 4, 2025`,
 `4 March 2025`, `Mar 2025`, and `3/4` or `1-2` in the current year, `1/0` as January 2000), times
-(`10:30`, `10:30 PM`, `10:30:15.5`, hours past 24 and minutes past 59), and a date with a time in
+(`10:30`, `10:30 PM`, `2 PM`, `2:30 p`, `10:30:15.5`, hours past 24 and minutes past 59; with a half
+of the day hours 0 to 12, `0 PM` being noon, and minutes to 59; suites `date_marks`, `hour_marks`), `/`, `-` or spaces beside a month's name (`5/Mar/2026`), and a date with a time in
 either order. Two-digit years below 30 are 20xx. It keeps the first 15 significant digits and drops
 the rest, refuses magnitudes from 1E308 up, and gives 0 below the smallest normal double. `VALUE`
 and `+0` agree on every text and differ on logicals: `VALUE(TRUE)` is `#VALUE!`, `TRUE+0` is 1.
@@ -193,7 +214,10 @@ compared with Python's `==` (§4.2).
 `LOWER`), all read in `_compare.py`. `FOLDINGS` gives a text its equals' one form: each character by
 the table, some a longer spelling (`ß` is `ss`), composed (NFC). `COLLATIONS` gives a folded text's
 key: its letters' primaries; then their marks, each with its letter's place; then, on Windows, `'`
-and `-`. `text_key` is the two together: equal keys are `=`, and every order of text reads it.
+and `-`. A region's language adds the letters it has of its own (`text_order`): in Spanish `ñ`,
+after `n` (captures `spanish_order`, `mexican_order`, `argentine_order`); a Mac in English with Spain
+as its region, `en_ES`, orders as en-US (`english_spain_order`). Spanish is the one captured; every
+other language, German too, keeps en-US's order. `text_key` is the two together: equal keys are `=`, and every order of text reads it.
 `characters` folds character for character, for `MATCH`, `VLOOKUP`, `SEARCH` and patterns, and
 `lower` is `LOWER`, for `TEXTBEFORE` (capture `fold_functions`). A text that is all ASCII needs none
 of the tables: its fold is `str.lower`, and letters and digits compare as Python's strings do. The
@@ -1618,8 +1642,10 @@ reads one clock. A label filter tests what the table shows: `shown_text` gives a
 or a number or a date in the pivot field's own format (`Field.number_format`, through
 `xlformat.format_value`; a date in General by the short date), and `operand` reads the criterion as
 `COUNTIF` does (`_compare.criterion_value`), so equals and the ordered kinds compare values where it
-reads as one (capture `pivot_number_format`). The text is made only when a test needs it, which is
-where a format naming months in a language `xlformat` does not write is refused. Label comparisons
+reads as one (capture `pivot_number_format`). The shown text, and an item's text read as a number,
+follow the regional settings; the criterion is read as in en-US under any, since a file holds it so
+(capture `german_labels`). The text is made only when a test needs it, which is
+where a format naming months or days in a language other than English is refused. Label comparisons
 use the Windows order of text (`COLLATIONS["windows"]`, which the captured symbol order matches) on
 both platforms, and refuse on the Mac what its own comparison of symbols would decide. Where a
 capture shows Excel's result but not its reason (a percent over a negative total), `compute` refuses
@@ -1780,6 +1806,15 @@ fetches anything a file names:
   A macro-enabled workbook (`.xlsm`) is read as any other, but its VBA project (`vbaProject.bin`)
   is never read or run. The corpora the developer tools analyze are read as `.xlsx` only, never
   `.xlsm` (CAPTURING.md §4).
+
+- *Binary workbooks.* `xlio.open` gives the parts of an `.xlsb` as those of the xlsx file of the same
+  workbook, converted as they are read, so everything above and the engine see no difference: values,
+  formulas, names, tables, pivot tables, the opening rule and the report are the same for 180
+  workbooks Excel for Mac saved in both formats and 179 Excel for Windows did (`tests/test_binary_workbooks.py`). What a part becomes
+  counts against `ReadLimits`, not only what the file holds: a formula's 5 bytes can stand for a name
+  of 255 letters. Such a file is not written: `recalculate` and `Workbook.save` raise
+  `PackageError` before they compute (`refuse_unwritable` in `_load.py`), whatever the file is called, and so for any
+  format but `.xlsx`'s that xlio may come to read.
 
 ### 9.2 Surgical writer
 
@@ -1976,6 +2011,7 @@ src/xlrecalc/
   __init__.py      public names
   _values.py       ErrorValue, BLANK, Ref
   _quirks.py       Quirks
+  _regional.py     what the conversions read of the regional settings (Region)
   _platform.py     platform= and regional_settings=: the name and the regional settings a call means
   _numtext.py      number to text, text to number, dates and times in text (§4.3)
   _coerce.py       conversions shared by operators and functions (§4.3)
@@ -2135,14 +2171,16 @@ One workbook is used from one thread at a time, and so is one `Formula`.
 **Platform and regional settings.** Every entry point above (`load`, `Loader`, `recalculate`,
 `evaluate`, `Formula.parse`, `ConditionalFormula`'s constructors) takes `platform=` (`"mac"`,
 `"windows"`, or an `xlformat.Platform`, which counts by its name) and `regional_settings=` (an
-`xlformat.RegionalSettings`, en-US only); `None` is Windows (`DEFAULT_PLATFORM`, which every
+`xlformat.RegionalSettings`, resolved for the platform on entry, so that settings are read, compared
+and kept with every field filled in); `None` is Windows (`DEFAULT_PLATFORM`, which every
 internal default follows too) and the platform's en-US preset, and `Workbook.platform` and
 `Workbook.regional_settings` say what a workbook was loaded with. The two `parse` methods take them
 when the formula is compiled, as they take `quirks`. `TEXT` passes both on to
-`xlformat.text_function`. What else depends on them (the code page of `CHAR` and `CODE` in
+`xlformat.text_function`; what the conversions read of them is §4.3's `Region`. What else depends on
+them (the code page of `CHAR` and `CODE` in
 `_functions/_text.py`, the order of text in `_compare.py`, the names Excel knows in
 `_functions/__init__.py`'s `registry_for`, which formulas compile against) is decided from the two
-together inside the package, so nothing public changes when other regional settings come.
+together inside the package.
 
 **One formula outside a workbook** (`_evaluate.py`). The formula is compiled as a cell's formula
 would be, at `origin`, and its template is run at `at` on an engine that holds no formula cells: it

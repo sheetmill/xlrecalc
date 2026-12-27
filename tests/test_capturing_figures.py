@@ -9,6 +9,7 @@ at column B of its block). ``generated`` is not a size.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -139,3 +140,22 @@ def test_the_windows_row_for_the_other_suites_counts_them():
     assert int(stated[3]) == len(same)
     named = set(re.findall(r"`(\w+)`", row.split("|")[3])) & set(SUITES)
     assert named == set(rest) - set(same)
+
+
+def test_a_windows_row_states_the_deviations_listed():
+    """§5's rows that say the package gives every row, or every row but so many, of a suite."""
+    from tests.test_captures import KNOWN_DEVIATIONS, WINDOWS_DEVIATIONS
+
+    words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+    listed = Counter(suite for suite, _ in {**KNOWN_DEVIATIONS, **WINDOWS_DEVIATIONS})
+    row = re.compile(
+        r"^\| `tests/captures/windows/(\w+)\.tsv`.*The package(?:, computing for Windows,)? gives "
+        r"every row(?: but (?:the )?(\w+))?.*test_windows_captures\.py",
+        re.MULTILINE,
+    )
+    stated = {
+        suite: int(n) if n.isdigit() else words.index(n) if n else 0
+        for suite, n in row.findall((ROOT / "CAPTURING.md").read_text(encoding="utf-8"))
+    }
+    assert len(stated) > 20
+    assert stated == {suite: listed[suite] for suite in stated}

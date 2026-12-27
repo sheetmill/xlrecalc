@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261225-200000-colombian-spaces",
+  "package": "xlrecalc",
+  "purpose": "capture suite colombian_spaces: open the workbook, save a copy with the cached values",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "regional_settings": {
+    "Locale": "0000240A",
+    "LocaleName": "es-CO",
+    "iCountry": "57",
+    "sList": ";",
+    "sDecimal": ",",
+    "sThousand": ".",
+    "sCurrency": "$",
+    "iCurrency": "2",
+    "iNegCurr": "9",
+    "sLongDate": "dddd, d 'de' MMMM 'de' yyyy",
+    "sDate": "/",
+    "iDate": "1",
+    "s1159": "a.\u202fm.",
+    "s2359": "p.\u202fm.",
+    "sShortDate": "d/MM/yyyy",
+    "sTimeFormat": "h:mm:ss\u202ftt",
+    "iFirstDayOfWeek": "6"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "colombian_spaces.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "colombian_spaces.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

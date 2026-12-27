@@ -1,0 +1,1635 @@
+# suite: german_currency
+# excel: 16.115 for Mac, locale de_DE
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-24
+# generator: capture/suites.py:german_currency
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'BB1': 5.0, 'BB2': -5.0, 'BB3': 1234.5, 'BB4': 5.5}
+# columns: suite tag case formula inputs expected_type expected_repr
+german_currency	value	1	VALUE({1})	('5$',)	e	#VALUE!
+german_currency	value	2	VALUE({1})	('5 $',)	e	#VALUE!
+german_currency	value	3	VALUE({1})	('$5',)	e	#VALUE!
+german_currency	value	4	VALUE({1})	('$ 5',)	e	#VALUE!
+german_currency	value	5	VALUE({1})	('-5$',)	e	#VALUE!
+german_currency	value	6	VALUE({1})	('-5 $',)	e	#VALUE!
+german_currency	value	7	VALUE({1})	('$-5',)	e	#VALUE!
+german_currency	value	8	VALUE({1})	('-$5',)	e	#VALUE!
+german_currency	value	9	VALUE({1})	('5$-',)	e	#VALUE!
+german_currency	value	10	VALUE({1})	('(5$)',)	e	#VALUE!
+german_currency	value	11	VALUE({1})	('($5)',)	e	#VALUE!
+german_currency	value	12	VALUE({1})	('(5 $)',)	e	#VALUE!
+german_currency	value	13	VALUE({1})	('+5 $',)	e	#VALUE!
+german_currency	value	14	VALUE({1})	('1,234.5 $',)	e	#VALUE!
+german_currency	value	15	VALUE({1})	('$1,234.5',)	e	#VALUE!
+german_currency	value	16	VALUE({1})	('5 $ ',)	e	#VALUE!
+german_currency	value	17	VALUE({1})	('5.5$',)	e	#VALUE!
+german_currency	value	18	VALUE({1})	('5€',)	n	5.0
+german_currency	value	19	VALUE({1})	('5 €',)	n	5.0
+german_currency	value	20	VALUE({1})	('€5',)	n	5.0
+german_currency	value	21	VALUE({1})	('€ 5',)	n	5.0
+german_currency	value	22	VALUE({1})	('-5€',)	n	-5.0
+german_currency	value	23	VALUE({1})	('-5 €',)	n	-5.0
+german_currency	value	24	VALUE({1})	('€-5',)	n	-5.0
+german_currency	value	25	VALUE({1})	('-€5',)	n	-5.0
+german_currency	value	26	VALUE({1})	('5€-',)	e	#VALUE!
+german_currency	value	27	VALUE({1})	('(5€)',)	n	-5.0
+german_currency	value	28	VALUE({1})	('(€5)',)	n	-5.0
+german_currency	value	29	VALUE({1})	('(5 €)',)	n	-5.0
+german_currency	value	30	VALUE({1})	('+5 €',)	n	5.0
+german_currency	value	31	VALUE({1})	('1,234.5 €',)	e	#VALUE!
+german_currency	value	32	VALUE({1})	('€1,234.5',)	e	#VALUE!
+german_currency	value	33	VALUE({1})	('5 € ',)	n	5.0
+german_currency	value	34	VALUE({1})	('5.5€',)	e	#VALUE!
+german_currency	value	35	VALUE({1})	('5£',)	e	#VALUE!
+german_currency	value	36	VALUE({1})	('5 £',)	e	#VALUE!
+german_currency	value	37	VALUE({1})	('£5',)	e	#VALUE!
+german_currency	value	38	VALUE({1})	('£ 5',)	e	#VALUE!
+german_currency	value	39	VALUE({1})	('-5£',)	e	#VALUE!
+german_currency	value	40	VALUE({1})	('-5 £',)	e	#VALUE!
+german_currency	value	41	VALUE({1})	('£-5',)	e	#VALUE!
+german_currency	value	42	VALUE({1})	('-£5',)	e	#VALUE!
+german_currency	value	43	VALUE({1})	('5£-',)	e	#VALUE!
+german_currency	value	44	VALUE({1})	('(5£)',)	e	#VALUE!
+german_currency	value	45	VALUE({1})	('(£5)',)	e	#VALUE!
+german_currency	value	46	VALUE({1})	('(5 £)',)	e	#VALUE!
+german_currency	value	47	VALUE({1})	('+5 £',)	e	#VALUE!
+german_currency	value	48	VALUE({1})	('1,234.5 £',)	e	#VALUE!
+german_currency	value	49	VALUE({1})	('£1,234.5',)	e	#VALUE!
+german_currency	value	50	VALUE({1})	('5 £ ',)	e	#VALUE!
+german_currency	value	51	VALUE({1})	('5.5£',)	e	#VALUE!
+german_currency	value	52	VALUE({1})	('5¥',)	e	#VALUE!
+german_currency	value	53	VALUE({1})	('5 ¥',)	e	#VALUE!
+german_currency	value	54	VALUE({1})	('¥5',)	e	#VALUE!
+german_currency	value	55	VALUE({1})	('¥ 5',)	e	#VALUE!
+german_currency	value	56	VALUE({1})	('-5¥',)	e	#VALUE!
+german_currency	value	57	VALUE({1})	('-5 ¥',)	e	#VALUE!
+german_currency	value	58	VALUE({1})	('¥-5',)	e	#VALUE!
+german_currency	value	59	VALUE({1})	('-¥5',)	e	#VALUE!
+german_currency	value	60	VALUE({1})	('5¥-',)	e	#VALUE!
+german_currency	value	61	VALUE({1})	('(5¥)',)	e	#VALUE!
+german_currency	value	62	VALUE({1})	('(¥5)',)	e	#VALUE!
+german_currency	value	63	VALUE({1})	('(5 ¥)',)	e	#VALUE!
+german_currency	value	64	VALUE({1})	('+5 ¥',)	e	#VALUE!
+german_currency	value	65	VALUE({1})	('1,234.5 ¥',)	e	#VALUE!
+german_currency	value	66	VALUE({1})	('¥1,234.5',)	e	#VALUE!
+german_currency	value	67	VALUE({1})	('5 ¥ ',)	e	#VALUE!
+german_currency	value	68	VALUE({1})	('5.5¥',)	e	#VALUE!
+german_currency	value	69	VALUE({1})	('5¢',)	e	#VALUE!
+german_currency	value	70	VALUE({1})	('5 ¢',)	e	#VALUE!
+german_currency	value	71	VALUE({1})	('¢5',)	e	#VALUE!
+german_currency	value	72	VALUE({1})	('¢ 5',)	e	#VALUE!
+german_currency	value	73	VALUE({1})	('-5¢',)	e	#VALUE!
+german_currency	value	74	VALUE({1})	('-5 ¢',)	e	#VALUE!
+german_currency	value	75	VALUE({1})	('¢-5',)	e	#VALUE!
+german_currency	value	76	VALUE({1})	('-¢5',)	e	#VALUE!
+german_currency	value	77	VALUE({1})	('5¢-',)	e	#VALUE!
+german_currency	value	78	VALUE({1})	('(5¢)',)	e	#VALUE!
+german_currency	value	79	VALUE({1})	('(¢5)',)	e	#VALUE!
+german_currency	value	80	VALUE({1})	('(5 ¢)',)	e	#VALUE!
+german_currency	value	81	VALUE({1})	('+5 ¢',)	e	#VALUE!
+german_currency	value	82	VALUE({1})	('1,234.5 ¢',)	e	#VALUE!
+german_currency	value	83	VALUE({1})	('¢1,234.5',)	e	#VALUE!
+german_currency	value	84	VALUE({1})	('5 ¢ ',)	e	#VALUE!
+german_currency	value	85	VALUE({1})	('5.5¢',)	e	#VALUE!
+german_currency	value	86	VALUE({1})	('5₩',)	e	#VALUE!
+german_currency	value	87	VALUE({1})	('5 ₩',)	e	#VALUE!
+german_currency	value	88	VALUE({1})	('₩5',)	e	#VALUE!
+german_currency	value	89	VALUE({1})	('₩ 5',)	e	#VALUE!
+german_currency	value	90	VALUE({1})	('-5₩',)	e	#VALUE!
+german_currency	value	91	VALUE({1})	('-5 ₩',)	e	#VALUE!
+german_currency	value	92	VALUE({1})	('₩-5',)	e	#VALUE!
+german_currency	value	93	VALUE({1})	('-₩5',)	e	#VALUE!
+german_currency	value	94	VALUE({1})	('5₩-',)	e	#VALUE!
+german_currency	value	95	VALUE({1})	('(5₩)',)	e	#VALUE!
+german_currency	value	96	VALUE({1})	('(₩5)',)	e	#VALUE!
+german_currency	value	97	VALUE({1})	('(5 ₩)',)	e	#VALUE!
+german_currency	value	98	VALUE({1})	('+5 ₩',)	e	#VALUE!
+german_currency	value	99	VALUE({1})	('1,234.5 ₩',)	e	#VALUE!
+german_currency	value	100	VALUE({1})	('₩1,234.5',)	e	#VALUE!
+german_currency	value	101	VALUE({1})	('5 ₩ ',)	e	#VALUE!
+german_currency	value	102	VALUE({1})	('5.5₩',)	e	#VALUE!
+german_currency	value	103	VALUE({1})	('5₹',)	e	#VALUE!
+german_currency	value	104	VALUE({1})	('5 ₹',)	e	#VALUE!
+german_currency	value	105	VALUE({1})	('₹5',)	e	#VALUE!
+german_currency	value	106	VALUE({1})	('₹ 5',)	e	#VALUE!
+german_currency	value	107	VALUE({1})	('-5₹',)	e	#VALUE!
+german_currency	value	108	VALUE({1})	('-5 ₹',)	e	#VALUE!
+german_currency	value	109	VALUE({1})	('₹-5',)	e	#VALUE!
+german_currency	value	110	VALUE({1})	('-₹5',)	e	#VALUE!
+german_currency	value	111	VALUE({1})	('5₹-',)	e	#VALUE!
+german_currency	value	112	VALUE({1})	('(5₹)',)	e	#VALUE!
+german_currency	value	113	VALUE({1})	('(₹5)',)	e	#VALUE!
+german_currency	value	114	VALUE({1})	('(5 ₹)',)	e	#VALUE!
+german_currency	value	115	VALUE({1})	('+5 ₹',)	e	#VALUE!
+german_currency	value	116	VALUE({1})	('1,234.5 ₹',)	e	#VALUE!
+german_currency	value	117	VALUE({1})	('₹1,234.5',)	e	#VALUE!
+german_currency	value	118	VALUE({1})	('5 ₹ ',)	e	#VALUE!
+german_currency	value	119	VALUE({1})	('5.5₹',)	e	#VALUE!
+german_currency	value	120	VALUE({1})	('5₽',)	e	#VALUE!
+german_currency	value	121	VALUE({1})	('5 ₽',)	e	#VALUE!
+german_currency	value	122	VALUE({1})	('₽5',)	e	#VALUE!
+german_currency	value	123	VALUE({1})	('₽ 5',)	e	#VALUE!
+german_currency	value	124	VALUE({1})	('-5₽',)	e	#VALUE!
+german_currency	value	125	VALUE({1})	('-5 ₽',)	e	#VALUE!
+german_currency	value	126	VALUE({1})	('₽-5',)	e	#VALUE!
+german_currency	value	127	VALUE({1})	('-₽5',)	e	#VALUE!
+german_currency	value	128	VALUE({1})	('5₽-',)	e	#VALUE!
+german_currency	value	129	VALUE({1})	('(5₽)',)	e	#VALUE!
+german_currency	value	130	VALUE({1})	('(₽5)',)	e	#VALUE!
+german_currency	value	131	VALUE({1})	('(5 ₽)',)	e	#VALUE!
+german_currency	value	132	VALUE({1})	('+5 ₽',)	e	#VALUE!
+german_currency	value	133	VALUE({1})	('1,234.5 ₽',)	e	#VALUE!
+german_currency	value	134	VALUE({1})	('₽1,234.5',)	e	#VALUE!
+german_currency	value	135	VALUE({1})	('5 ₽ ',)	e	#VALUE!
+german_currency	value	136	VALUE({1})	('5.5₽',)	e	#VALUE!
+german_currency	value	137	VALUE({1})	('5₺',)	e	#VALUE!
+german_currency	value	138	VALUE({1})	('5 ₺',)	e	#VALUE!
+german_currency	value	139	VALUE({1})	('₺5',)	e	#VALUE!
+german_currency	value	140	VALUE({1})	('₺ 5',)	e	#VALUE!
+german_currency	value	141	VALUE({1})	('-5₺',)	e	#VALUE!
+german_currency	value	142	VALUE({1})	('-5 ₺',)	e	#VALUE!
+german_currency	value	143	VALUE({1})	('₺-5',)	e	#VALUE!
+german_currency	value	144	VALUE({1})	('-₺5',)	e	#VALUE!
+german_currency	value	145	VALUE({1})	('5₺-',)	e	#VALUE!
+german_currency	value	146	VALUE({1})	('(5₺)',)	e	#VALUE!
+german_currency	value	147	VALUE({1})	('(₺5)',)	e	#VALUE!
+german_currency	value	148	VALUE({1})	('(5 ₺)',)	e	#VALUE!
+german_currency	value	149	VALUE({1})	('+5 ₺',)	e	#VALUE!
+german_currency	value	150	VALUE({1})	('1,234.5 ₺',)	e	#VALUE!
+german_currency	value	151	VALUE({1})	('₺1,234.5',)	e	#VALUE!
+german_currency	value	152	VALUE({1})	('5 ₺ ',)	e	#VALUE!
+german_currency	value	153	VALUE({1})	('5.5₺',)	e	#VALUE!
+german_currency	value	154	VALUE({1})	('5₪',)	e	#VALUE!
+german_currency	value	155	VALUE({1})	('5 ₪',)	e	#VALUE!
+german_currency	value	156	VALUE({1})	('₪5',)	e	#VALUE!
+german_currency	value	157	VALUE({1})	('₪ 5',)	e	#VALUE!
+german_currency	value	158	VALUE({1})	('-5₪',)	e	#VALUE!
+german_currency	value	159	VALUE({1})	('-5 ₪',)	e	#VALUE!
+german_currency	value	160	VALUE({1})	('₪-5',)	e	#VALUE!
+german_currency	value	161	VALUE({1})	('-₪5',)	e	#VALUE!
+german_currency	value	162	VALUE({1})	('5₪-',)	e	#VALUE!
+german_currency	value	163	VALUE({1})	('(5₪)',)	e	#VALUE!
+german_currency	value	164	VALUE({1})	('(₪5)',)	e	#VALUE!
+german_currency	value	165	VALUE({1})	('(5 ₪)',)	e	#VALUE!
+german_currency	value	166	VALUE({1})	('+5 ₪',)	e	#VALUE!
+german_currency	value	167	VALUE({1})	('1,234.5 ₪',)	e	#VALUE!
+german_currency	value	168	VALUE({1})	('₪1,234.5',)	e	#VALUE!
+german_currency	value	169	VALUE({1})	('5 ₪ ',)	e	#VALUE!
+german_currency	value	170	VALUE({1})	('5.5₪',)	e	#VALUE!
+german_currency	value	171	VALUE({1})	('5฿',)	e	#VALUE!
+german_currency	value	172	VALUE({1})	('5 ฿',)	e	#VALUE!
+german_currency	value	173	VALUE({1})	('฿5',)	e	#VALUE!
+german_currency	value	174	VALUE({1})	('฿ 5',)	e	#VALUE!
+german_currency	value	175	VALUE({1})	('-5฿',)	e	#VALUE!
+german_currency	value	176	VALUE({1})	('-5 ฿',)	e	#VALUE!
+german_currency	value	177	VALUE({1})	('฿-5',)	e	#VALUE!
+german_currency	value	178	VALUE({1})	('-฿5',)	e	#VALUE!
+german_currency	value	179	VALUE({1})	('5฿-',)	e	#VALUE!
+german_currency	value	180	VALUE({1})	('(5฿)',)	e	#VALUE!
+german_currency	value	181	VALUE({1})	('(฿5)',)	e	#VALUE!
+german_currency	value	182	VALUE({1})	('(5 ฿)',)	e	#VALUE!
+german_currency	value	183	VALUE({1})	('+5 ฿',)	e	#VALUE!
+german_currency	value	184	VALUE({1})	('1,234.5 ฿',)	e	#VALUE!
+german_currency	value	185	VALUE({1})	('฿1,234.5',)	e	#VALUE!
+german_currency	value	186	VALUE({1})	('5 ฿ ',)	e	#VALUE!
+german_currency	value	187	VALUE({1})	('5.5฿',)	e	#VALUE!
+german_currency	value	188	VALUE({1})	('5₫',)	e	#VALUE!
+german_currency	value	189	VALUE({1})	('5 ₫',)	e	#VALUE!
+german_currency	value	190	VALUE({1})	('₫5',)	e	#VALUE!
+german_currency	value	191	VALUE({1})	('₫ 5',)	e	#VALUE!
+german_currency	value	192	VALUE({1})	('-5₫',)	e	#VALUE!
+german_currency	value	193	VALUE({1})	('-5 ₫',)	e	#VALUE!
+german_currency	value	194	VALUE({1})	('₫-5',)	e	#VALUE!
+german_currency	value	195	VALUE({1})	('-₫5',)	e	#VALUE!
+german_currency	value	196	VALUE({1})	('5₫-',)	e	#VALUE!
+german_currency	value	197	VALUE({1})	('(5₫)',)	e	#VALUE!
+german_currency	value	198	VALUE({1})	('(₫5)',)	e	#VALUE!
+german_currency	value	199	VALUE({1})	('(5 ₫)',)	e	#VALUE!
+german_currency	value	200	VALUE({1})	('+5 ₫',)	e	#VALUE!
+german_currency	value	201	VALUE({1})	('1,234.5 ₫',)	e	#VALUE!
+german_currency	value	202	VALUE({1})	('₫1,234.5',)	e	#VALUE!
+german_currency	value	203	VALUE({1})	('5 ₫ ',)	e	#VALUE!
+german_currency	value	204	VALUE({1})	('5.5₫',)	e	#VALUE!
+german_currency	value	205	VALUE({1})	('5₱',)	e	#VALUE!
+german_currency	value	206	VALUE({1})	('5 ₱',)	e	#VALUE!
+german_currency	value	207	VALUE({1})	('₱5',)	e	#VALUE!
+german_currency	value	208	VALUE({1})	('₱ 5',)	e	#VALUE!
+german_currency	value	209	VALUE({1})	('-5₱',)	e	#VALUE!
+german_currency	value	210	VALUE({1})	('-5 ₱',)	e	#VALUE!
+german_currency	value	211	VALUE({1})	('₱-5',)	e	#VALUE!
+german_currency	value	212	VALUE({1})	('-₱5',)	e	#VALUE!
+german_currency	value	213	VALUE({1})	('5₱-',)	e	#VALUE!
+german_currency	value	214	VALUE({1})	('(5₱)',)	e	#VALUE!
+german_currency	value	215	VALUE({1})	('(₱5)',)	e	#VALUE!
+german_currency	value	216	VALUE({1})	('(5 ₱)',)	e	#VALUE!
+german_currency	value	217	VALUE({1})	('+5 ₱',)	e	#VALUE!
+german_currency	value	218	VALUE({1})	('1,234.5 ₱',)	e	#VALUE!
+german_currency	value	219	VALUE({1})	('₱1,234.5',)	e	#VALUE!
+german_currency	value	220	VALUE({1})	('5 ₱ ',)	e	#VALUE!
+german_currency	value	221	VALUE({1})	('5.5₱',)	e	#VALUE!
+german_currency	value	222	VALUE({1})	('5₴',)	e	#VALUE!
+german_currency	value	223	VALUE({1})	('5 ₴',)	e	#VALUE!
+german_currency	value	224	VALUE({1})	('₴5',)	e	#VALUE!
+german_currency	value	225	VALUE({1})	('₴ 5',)	e	#VALUE!
+german_currency	value	226	VALUE({1})	('-5₴',)	e	#VALUE!
+german_currency	value	227	VALUE({1})	('-5 ₴',)	e	#VALUE!
+german_currency	value	228	VALUE({1})	('₴-5',)	e	#VALUE!
+german_currency	value	229	VALUE({1})	('-₴5',)	e	#VALUE!
+german_currency	value	230	VALUE({1})	('5₴-',)	e	#VALUE!
+german_currency	value	231	VALUE({1})	('(5₴)',)	e	#VALUE!
+german_currency	value	232	VALUE({1})	('(₴5)',)	e	#VALUE!
+german_currency	value	233	VALUE({1})	('(5 ₴)',)	e	#VALUE!
+german_currency	value	234	VALUE({1})	('+5 ₴',)	e	#VALUE!
+german_currency	value	235	VALUE({1})	('1,234.5 ₴',)	e	#VALUE!
+german_currency	value	236	VALUE({1})	('₴1,234.5',)	e	#VALUE!
+german_currency	value	237	VALUE({1})	('5 ₴ ',)	e	#VALUE!
+german_currency	value	238	VALUE({1})	('5.5₴',)	e	#VALUE!
+german_currency	value	239	VALUE({1})	('5₦',)	e	#VALUE!
+german_currency	value	240	VALUE({1})	('5 ₦',)	e	#VALUE!
+german_currency	value	241	VALUE({1})	('₦5',)	e	#VALUE!
+german_currency	value	242	VALUE({1})	('₦ 5',)	e	#VALUE!
+german_currency	value	243	VALUE({1})	('-5₦',)	e	#VALUE!
+german_currency	value	244	VALUE({1})	('-5 ₦',)	e	#VALUE!
+german_currency	value	245	VALUE({1})	('₦-5',)	e	#VALUE!
+german_currency	value	246	VALUE({1})	('-₦5',)	e	#VALUE!
+german_currency	value	247	VALUE({1})	('5₦-',)	e	#VALUE!
+german_currency	value	248	VALUE({1})	('(5₦)',)	e	#VALUE!
+german_currency	value	249	VALUE({1})	('(₦5)',)	e	#VALUE!
+german_currency	value	250	VALUE({1})	('(5 ₦)',)	e	#VALUE!
+german_currency	value	251	VALUE({1})	('+5 ₦',)	e	#VALUE!
+german_currency	value	252	VALUE({1})	('1,234.5 ₦',)	e	#VALUE!
+german_currency	value	253	VALUE({1})	('₦1,234.5',)	e	#VALUE!
+german_currency	value	254	VALUE({1})	('5 ₦ ',)	e	#VALUE!
+german_currency	value	255	VALUE({1})	('5.5₦',)	e	#VALUE!
+german_currency	value	256	VALUE({1})	('5₡',)	e	#VALUE!
+german_currency	value	257	VALUE({1})	('5 ₡',)	e	#VALUE!
+german_currency	value	258	VALUE({1})	('₡5',)	e	#VALUE!
+german_currency	value	259	VALUE({1})	('₡ 5',)	e	#VALUE!
+german_currency	value	260	VALUE({1})	('-5₡',)	e	#VALUE!
+german_currency	value	261	VALUE({1})	('-5 ₡',)	e	#VALUE!
+german_currency	value	262	VALUE({1})	('₡-5',)	e	#VALUE!
+german_currency	value	263	VALUE({1})	('-₡5',)	e	#VALUE!
+german_currency	value	264	VALUE({1})	('5₡-',)	e	#VALUE!
+german_currency	value	265	VALUE({1})	('(5₡)',)	e	#VALUE!
+german_currency	value	266	VALUE({1})	('(₡5)',)	e	#VALUE!
+german_currency	value	267	VALUE({1})	('(5 ₡)',)	e	#VALUE!
+german_currency	value	268	VALUE({1})	('+5 ₡',)	e	#VALUE!
+german_currency	value	269	VALUE({1})	('1,234.5 ₡',)	e	#VALUE!
+german_currency	value	270	VALUE({1})	('₡1,234.5',)	e	#VALUE!
+german_currency	value	271	VALUE({1})	('5 ₡ ',)	e	#VALUE!
+german_currency	value	272	VALUE({1})	('5.5₡',)	e	#VALUE!
+german_currency	value	273	VALUE({1})	('5₲',)	e	#VALUE!
+german_currency	value	274	VALUE({1})	('5 ₲',)	e	#VALUE!
+german_currency	value	275	VALUE({1})	('₲5',)	e	#VALUE!
+german_currency	value	276	VALUE({1})	('₲ 5',)	e	#VALUE!
+german_currency	value	277	VALUE({1})	('-5₲',)	e	#VALUE!
+german_currency	value	278	VALUE({1})	('-5 ₲',)	e	#VALUE!
+german_currency	value	279	VALUE({1})	('₲-5',)	e	#VALUE!
+german_currency	value	280	VALUE({1})	('-₲5',)	e	#VALUE!
+german_currency	value	281	VALUE({1})	('5₲-',)	e	#VALUE!
+german_currency	value	282	VALUE({1})	('(5₲)',)	e	#VALUE!
+german_currency	value	283	VALUE({1})	('(₲5)',)	e	#VALUE!
+german_currency	value	284	VALUE({1})	('(5 ₲)',)	e	#VALUE!
+german_currency	value	285	VALUE({1})	('+5 ₲',)	e	#VALUE!
+german_currency	value	286	VALUE({1})	('1,234.5 ₲',)	e	#VALUE!
+german_currency	value	287	VALUE({1})	('₲1,234.5',)	e	#VALUE!
+german_currency	value	288	VALUE({1})	('5 ₲ ',)	e	#VALUE!
+german_currency	value	289	VALUE({1})	('5.5₲',)	e	#VALUE!
+german_currency	value	290	VALUE({1})	('5₵',)	e	#VALUE!
+german_currency	value	291	VALUE({1})	('5 ₵',)	e	#VALUE!
+german_currency	value	292	VALUE({1})	('₵5',)	e	#VALUE!
+german_currency	value	293	VALUE({1})	('₵ 5',)	e	#VALUE!
+german_currency	value	294	VALUE({1})	('-5₵',)	e	#VALUE!
+german_currency	value	295	VALUE({1})	('-5 ₵',)	e	#VALUE!
+german_currency	value	296	VALUE({1})	('₵-5',)	e	#VALUE!
+german_currency	value	297	VALUE({1})	('-₵5',)	e	#VALUE!
+german_currency	value	298	VALUE({1})	('5₵-',)	e	#VALUE!
+german_currency	value	299	VALUE({1})	('(5₵)',)	e	#VALUE!
+german_currency	value	300	VALUE({1})	('(₵5)',)	e	#VALUE!
+german_currency	value	301	VALUE({1})	('(5 ₵)',)	e	#VALUE!
+german_currency	value	302	VALUE({1})	('+5 ₵',)	e	#VALUE!
+german_currency	value	303	VALUE({1})	('1,234.5 ₵',)	e	#VALUE!
+german_currency	value	304	VALUE({1})	('₵1,234.5',)	e	#VALUE!
+german_currency	value	305	VALUE({1})	('5 ₵ ',)	e	#VALUE!
+german_currency	value	306	VALUE({1})	('5.5₵',)	e	#VALUE!
+german_currency	value	307	VALUE({1})	('5₸',)	e	#VALUE!
+german_currency	value	308	VALUE({1})	('5 ₸',)	e	#VALUE!
+german_currency	value	309	VALUE({1})	('₸5',)	e	#VALUE!
+german_currency	value	310	VALUE({1})	('₸ 5',)	e	#VALUE!
+german_currency	value	311	VALUE({1})	('-5₸',)	e	#VALUE!
+german_currency	value	312	VALUE({1})	('-5 ₸',)	e	#VALUE!
+german_currency	value	313	VALUE({1})	('₸-5',)	e	#VALUE!
+german_currency	value	314	VALUE({1})	('-₸5',)	e	#VALUE!
+german_currency	value	315	VALUE({1})	('5₸-',)	e	#VALUE!
+german_currency	value	316	VALUE({1})	('(5₸)',)	e	#VALUE!
+german_currency	value	317	VALUE({1})	('(₸5)',)	e	#VALUE!
+german_currency	value	318	VALUE({1})	('(5 ₸)',)	e	#VALUE!
+german_currency	value	319	VALUE({1})	('+5 ₸',)	e	#VALUE!
+german_currency	value	320	VALUE({1})	('1,234.5 ₸',)	e	#VALUE!
+german_currency	value	321	VALUE({1})	('₸1,234.5',)	e	#VALUE!
+german_currency	value	322	VALUE({1})	('5 ₸ ',)	e	#VALUE!
+german_currency	value	323	VALUE({1})	('5.5₸',)	e	#VALUE!
+german_currency	value	324	VALUE({1})	('5₼',)	e	#VALUE!
+german_currency	value	325	VALUE({1})	('5 ₼',)	e	#VALUE!
+german_currency	value	326	VALUE({1})	('₼5',)	e	#VALUE!
+german_currency	value	327	VALUE({1})	('₼ 5',)	e	#VALUE!
+german_currency	value	328	VALUE({1})	('-5₼',)	e	#VALUE!
+german_currency	value	329	VALUE({1})	('-5 ₼',)	e	#VALUE!
+german_currency	value	330	VALUE({1})	('₼-5',)	e	#VALUE!
+german_currency	value	331	VALUE({1})	('-₼5',)	e	#VALUE!
+german_currency	value	332	VALUE({1})	('5₼-',)	e	#VALUE!
+german_currency	value	333	VALUE({1})	('(5₼)',)	e	#VALUE!
+german_currency	value	334	VALUE({1})	('(₼5)',)	e	#VALUE!
+german_currency	value	335	VALUE({1})	('(5 ₼)',)	e	#VALUE!
+german_currency	value	336	VALUE({1})	('+5 ₼',)	e	#VALUE!
+german_currency	value	337	VALUE({1})	('1,234.5 ₼',)	e	#VALUE!
+german_currency	value	338	VALUE({1})	('₼1,234.5',)	e	#VALUE!
+german_currency	value	339	VALUE({1})	('5 ₼ ',)	e	#VALUE!
+german_currency	value	340	VALUE({1})	('5.5₼',)	e	#VALUE!
+german_currency	value	341	VALUE({1})	('5₾',)	e	#VALUE!
+german_currency	value	342	VALUE({1})	('5 ₾',)	e	#VALUE!
+german_currency	value	343	VALUE({1})	('₾5',)	e	#VALUE!
+german_currency	value	344	VALUE({1})	('₾ 5',)	e	#VALUE!
+german_currency	value	345	VALUE({1})	('-5₾',)	e	#VALUE!
+german_currency	value	346	VALUE({1})	('-5 ₾',)	e	#VALUE!
+german_currency	value	347	VALUE({1})	('₾-5',)	e	#VALUE!
+german_currency	value	348	VALUE({1})	('-₾5',)	e	#VALUE!
+german_currency	value	349	VALUE({1})	('5₾-',)	e	#VALUE!
+german_currency	value	350	VALUE({1})	('(5₾)',)	e	#VALUE!
+german_currency	value	351	VALUE({1})	('(₾5)',)	e	#VALUE!
+german_currency	value	352	VALUE({1})	('(5 ₾)',)	e	#VALUE!
+german_currency	value	353	VALUE({1})	('+5 ₾',)	e	#VALUE!
+german_currency	value	354	VALUE({1})	('1,234.5 ₾',)	e	#VALUE!
+german_currency	value	355	VALUE({1})	('₾1,234.5',)	e	#VALUE!
+german_currency	value	356	VALUE({1})	('5 ₾ ',)	e	#VALUE!
+german_currency	value	357	VALUE({1})	('5.5₾',)	e	#VALUE!
+german_currency	value	358	VALUE({1})	('5¤',)	e	#VALUE!
+german_currency	value	359	VALUE({1})	('5 ¤',)	e	#VALUE!
+german_currency	value	360	VALUE({1})	('¤5',)	e	#VALUE!
+german_currency	value	361	VALUE({1})	('¤ 5',)	e	#VALUE!
+german_currency	value	362	VALUE({1})	('-5¤',)	e	#VALUE!
+german_currency	value	363	VALUE({1})	('-5 ¤',)	e	#VALUE!
+german_currency	value	364	VALUE({1})	('¤-5',)	e	#VALUE!
+german_currency	value	365	VALUE({1})	('-¤5',)	e	#VALUE!
+german_currency	value	366	VALUE({1})	('5¤-',)	e	#VALUE!
+german_currency	value	367	VALUE({1})	('(5¤)',)	e	#VALUE!
+german_currency	value	368	VALUE({1})	('(¤5)',)	e	#VALUE!
+german_currency	value	369	VALUE({1})	('(5 ¤)',)	e	#VALUE!
+german_currency	value	370	VALUE({1})	('+5 ¤',)	e	#VALUE!
+german_currency	value	371	VALUE({1})	('1,234.5 ¤',)	e	#VALUE!
+german_currency	value	372	VALUE({1})	('¤1,234.5',)	e	#VALUE!
+german_currency	value	373	VALUE({1})	('5 ¤ ',)	e	#VALUE!
+german_currency	value	374	VALUE({1})	('5.5¤',)	e	#VALUE!
+german_currency	value	375	VALUE({1})	('5kr',)	e	#VALUE!
+german_currency	value	376	VALUE({1})	('5 kr',)	e	#VALUE!
+german_currency	value	377	VALUE({1})	('kr5',)	e	#VALUE!
+german_currency	value	378	VALUE({1})	('kr 5',)	e	#VALUE!
+german_currency	value	379	VALUE({1})	('-5kr',)	e	#VALUE!
+german_currency	value	380	VALUE({1})	('-5 kr',)	e	#VALUE!
+german_currency	value	381	VALUE({1})	('kr-5',)	e	#VALUE!
+german_currency	value	382	VALUE({1})	('-kr5',)	e	#VALUE!
+german_currency	value	383	VALUE({1})	('5kr-',)	e	#VALUE!
+german_currency	value	384	VALUE({1})	('(5kr)',)	e	#VALUE!
+german_currency	value	385	VALUE({1})	('(kr5)',)	e	#VALUE!
+german_currency	value	386	VALUE({1})	('(5 kr)',)	e	#VALUE!
+german_currency	value	387	VALUE({1})	('+5 kr',)	e	#VALUE!
+german_currency	value	388	VALUE({1})	('1,234.5 kr',)	e	#VALUE!
+german_currency	value	389	VALUE({1})	('kr1,234.5',)	e	#VALUE!
+german_currency	value	390	VALUE({1})	('5 kr ',)	e	#VALUE!
+german_currency	value	391	VALUE({1})	('5.5kr',)	e	#VALUE!
+german_currency	value	392	VALUE({1})	('5zł',)	e	#VALUE!
+german_currency	value	393	VALUE({1})	('5 zł',)	e	#VALUE!
+german_currency	value	394	VALUE({1})	('zł5',)	e	#VALUE!
+german_currency	value	395	VALUE({1})	('zł 5',)	e	#VALUE!
+german_currency	value	396	VALUE({1})	('-5zł',)	e	#VALUE!
+german_currency	value	397	VALUE({1})	('-5 zł',)	e	#VALUE!
+german_currency	value	398	VALUE({1})	('zł-5',)	e	#VALUE!
+german_currency	value	399	VALUE({1})	('-zł5',)	e	#VALUE!
+german_currency	value	400	VALUE({1})	('5zł-',)	e	#VALUE!
+german_currency	value	401	VALUE({1})	('(5zł)',)	e	#VALUE!
+german_currency	value	402	VALUE({1})	('(zł5)',)	e	#VALUE!
+german_currency	value	403	VALUE({1})	('(5 zł)',)	e	#VALUE!
+german_currency	value	404	VALUE({1})	('+5 zł',)	e	#VALUE!
+german_currency	value	405	VALUE({1})	('1,234.5 zł',)	e	#VALUE!
+german_currency	value	406	VALUE({1})	('zł1,234.5',)	e	#VALUE!
+german_currency	value	407	VALUE({1})	('5 zł ',)	e	#VALUE!
+german_currency	value	408	VALUE({1})	('5.5zł',)	e	#VALUE!
+german_currency	value	409	VALUE({1})	('5CHF',)	e	#VALUE!
+german_currency	value	410	VALUE({1})	('5 CHF',)	e	#VALUE!
+german_currency	value	411	VALUE({1})	('CHF5',)	e	#VALUE!
+german_currency	value	412	VALUE({1})	('CHF 5',)	e	#VALUE!
+german_currency	value	413	VALUE({1})	('-5CHF',)	e	#VALUE!
+german_currency	value	414	VALUE({1})	('-5 CHF',)	e	#VALUE!
+german_currency	value	415	VALUE({1})	('CHF-5',)	e	#VALUE!
+german_currency	value	416	VALUE({1})	('-CHF5',)	e	#VALUE!
+german_currency	value	417	VALUE({1})	('5CHF-',)	e	#VALUE!
+german_currency	value	418	VALUE({1})	('(5CHF)',)	e	#VALUE!
+german_currency	value	419	VALUE({1})	('(CHF5)',)	e	#VALUE!
+german_currency	value	420	VALUE({1})	('(5 CHF)',)	e	#VALUE!
+german_currency	value	421	VALUE({1})	('+5 CHF',)	e	#VALUE!
+german_currency	value	422	VALUE({1})	('1,234.5 CHF',)	e	#VALUE!
+german_currency	value	423	VALUE({1})	('CHF1,234.5',)	e	#VALUE!
+german_currency	value	424	VALUE({1})	('5 CHF ',)	e	#VALUE!
+german_currency	value	425	VALUE({1})	('5.5CHF',)	e	#VALUE!
+german_currency	value	426	VALUE({1})	('5R$',)	e	#VALUE!
+german_currency	value	427	VALUE({1})	('5 R$',)	e	#VALUE!
+german_currency	value	428	VALUE({1})	('R$5',)	e	#VALUE!
+german_currency	value	429	VALUE({1})	('R$ 5',)	e	#VALUE!
+german_currency	value	430	VALUE({1})	('-5R$',)	e	#VALUE!
+german_currency	value	431	VALUE({1})	('-5 R$',)	e	#VALUE!
+german_currency	value	432	VALUE({1})	('R$-5',)	e	#VALUE!
+german_currency	value	433	VALUE({1})	('-R$5',)	e	#VALUE!
+german_currency	value	434	VALUE({1})	('5R$-',)	e	#VALUE!
+german_currency	value	435	VALUE({1})	('(5R$)',)	e	#VALUE!
+german_currency	value	436	VALUE({1})	('(R$5)',)	e	#VALUE!
+german_currency	value	437	VALUE({1})	('(5 R$)',)	e	#VALUE!
+german_currency	value	438	VALUE({1})	('+5 R$',)	e	#VALUE!
+german_currency	value	439	VALUE({1})	('1,234.5 R$',)	e	#VALUE!
+german_currency	value	440	VALUE({1})	('R$1,234.5',)	e	#VALUE!
+german_currency	value	441	VALUE({1})	('5 R$ ',)	e	#VALUE!
+german_currency	value	442	VALUE({1})	('5.5R$',)	e	#VALUE!
+german_currency	value	443	VALUE({1})	('5US$',)	e	#VALUE!
+german_currency	value	444	VALUE({1})	('5 US$',)	e	#VALUE!
+german_currency	value	445	VALUE({1})	('US$5',)	e	#VALUE!
+german_currency	value	446	VALUE({1})	('US$ 5',)	e	#VALUE!
+german_currency	value	447	VALUE({1})	('-5US$',)	e	#VALUE!
+german_currency	value	448	VALUE({1})	('-5 US$',)	e	#VALUE!
+german_currency	value	449	VALUE({1})	('US$-5',)	e	#VALUE!
+german_currency	value	450	VALUE({1})	('-US$5',)	e	#VALUE!
+german_currency	value	451	VALUE({1})	('5US$-',)	e	#VALUE!
+german_currency	value	452	VALUE({1})	('(5US$)',)	e	#VALUE!
+german_currency	value	453	VALUE({1})	('(US$5)',)	e	#VALUE!
+german_currency	value	454	VALUE({1})	('(5 US$)',)	e	#VALUE!
+german_currency	value	455	VALUE({1})	('+5 US$',)	e	#VALUE!
+german_currency	value	456	VALUE({1})	('1,234.5 US$',)	e	#VALUE!
+german_currency	value	457	VALUE({1})	('US$1,234.5',)	e	#VALUE!
+german_currency	value	458	VALUE({1})	('5 US$ ',)	e	#VALUE!
+german_currency	value	459	VALUE({1})	('5.5US$',)	e	#VALUE!
+german_currency	times	460	{1}*1	('5$',)	e	#VALUE!
+german_currency	times	461	{1}*1	('5 $',)	e	#VALUE!
+german_currency	times	462	{1}*1	('$5',)	e	#VALUE!
+german_currency	times	463	{1}*1	('$ 5',)	e	#VALUE!
+german_currency	times	464	{1}*1	('-5$',)	e	#VALUE!
+german_currency	times	465	{1}*1	('-5 $',)	e	#VALUE!
+german_currency	times	466	{1}*1	('$-5',)	e	#VALUE!
+german_currency	times	467	{1}*1	('-$5',)	e	#VALUE!
+german_currency	times	468	{1}*1	('5$-',)	e	#VALUE!
+german_currency	times	469	{1}*1	('(5$)',)	e	#VALUE!
+german_currency	times	470	{1}*1	('($5)',)	e	#VALUE!
+german_currency	times	471	{1}*1	('(5 $)',)	e	#VALUE!
+german_currency	times	472	{1}*1	('+5 $',)	e	#VALUE!
+german_currency	times	473	{1}*1	('1,234.5 $',)	e	#VALUE!
+german_currency	times	474	{1}*1	('$1,234.5',)	e	#VALUE!
+german_currency	times	475	{1}*1	('5 $ ',)	e	#VALUE!
+german_currency	times	476	{1}*1	('5.5$',)	e	#VALUE!
+german_currency	times	477	{1}*1	('5€',)	n	5.0
+german_currency	times	478	{1}*1	('5 €',)	n	5.0
+german_currency	times	479	{1}*1	('€5',)	n	5.0
+german_currency	times	480	{1}*1	('€ 5',)	n	5.0
+german_currency	times	481	{1}*1	('-5€',)	n	-5.0
+german_currency	times	482	{1}*1	('-5 €',)	n	-5.0
+german_currency	times	483	{1}*1	('€-5',)	n	-5.0
+german_currency	times	484	{1}*1	('-€5',)	n	-5.0
+german_currency	times	485	{1}*1	('5€-',)	e	#VALUE!
+german_currency	times	486	{1}*1	('(5€)',)	n	-5.0
+german_currency	times	487	{1}*1	('(€5)',)	n	-5.0
+german_currency	times	488	{1}*1	('(5 €)',)	n	-5.0
+german_currency	times	489	{1}*1	('+5 €',)	n	5.0
+german_currency	times	490	{1}*1	('1,234.5 €',)	e	#VALUE!
+german_currency	times	491	{1}*1	('€1,234.5',)	e	#VALUE!
+german_currency	times	492	{1}*1	('5 € ',)	n	5.0
+german_currency	times	493	{1}*1	('5.5€',)	e	#VALUE!
+german_currency	times	494	{1}*1	('5£',)	e	#VALUE!
+german_currency	times	495	{1}*1	('5 £',)	e	#VALUE!
+german_currency	times	496	{1}*1	('£5',)	e	#VALUE!
+german_currency	times	497	{1}*1	('£ 5',)	e	#VALUE!
+german_currency	times	498	{1}*1	('-5£',)	e	#VALUE!
+german_currency	times	499	{1}*1	('-5 £',)	e	#VALUE!
+german_currency	times	500	{1}*1	('£-5',)	e	#VALUE!
+german_currency	times	501	{1}*1	('-£5',)	e	#VALUE!
+german_currency	times	502	{1}*1	('5£-',)	e	#VALUE!
+german_currency	times	503	{1}*1	('(5£)',)	e	#VALUE!
+german_currency	times	504	{1}*1	('(£5)',)	e	#VALUE!
+german_currency	times	505	{1}*1	('(5 £)',)	e	#VALUE!
+german_currency	times	506	{1}*1	('+5 £',)	e	#VALUE!
+german_currency	times	507	{1}*1	('1,234.5 £',)	e	#VALUE!
+german_currency	times	508	{1}*1	('£1,234.5',)	e	#VALUE!
+german_currency	times	509	{1}*1	('5 £ ',)	e	#VALUE!
+german_currency	times	510	{1}*1	('5.5£',)	e	#VALUE!
+german_currency	times	511	{1}*1	('5¥',)	e	#VALUE!
+german_currency	times	512	{1}*1	('5 ¥',)	e	#VALUE!
+german_currency	times	513	{1}*1	('¥5',)	e	#VALUE!
+german_currency	times	514	{1}*1	('¥ 5',)	e	#VALUE!
+german_currency	times	515	{1}*1	('-5¥',)	e	#VALUE!
+german_currency	times	516	{1}*1	('-5 ¥',)	e	#VALUE!
+german_currency	times	517	{1}*1	('¥-5',)	e	#VALUE!
+german_currency	times	518	{1}*1	('-¥5',)	e	#VALUE!
+german_currency	times	519	{1}*1	('5¥-',)	e	#VALUE!
+german_currency	times	520	{1}*1	('(5¥)',)	e	#VALUE!
+german_currency	times	521	{1}*1	('(¥5)',)	e	#VALUE!
+german_currency	times	522	{1}*1	('(5 ¥)',)	e	#VALUE!
+german_currency	times	523	{1}*1	('+5 ¥',)	e	#VALUE!
+german_currency	times	524	{1}*1	('1,234.5 ¥',)	e	#VALUE!
+german_currency	times	525	{1}*1	('¥1,234.5',)	e	#VALUE!
+german_currency	times	526	{1}*1	('5 ¥ ',)	e	#VALUE!
+german_currency	times	527	{1}*1	('5.5¥',)	e	#VALUE!
+german_currency	times	528	{1}*1	('5¢',)	e	#VALUE!
+german_currency	times	529	{1}*1	('5 ¢',)	e	#VALUE!
+german_currency	times	530	{1}*1	('¢5',)	e	#VALUE!
+german_currency	times	531	{1}*1	('¢ 5',)	e	#VALUE!
+german_currency	times	532	{1}*1	('-5¢',)	e	#VALUE!
+german_currency	times	533	{1}*1	('-5 ¢',)	e	#VALUE!
+german_currency	times	534	{1}*1	('¢-5',)	e	#VALUE!
+german_currency	times	535	{1}*1	('-¢5',)	e	#VALUE!
+german_currency	times	536	{1}*1	('5¢-',)	e	#VALUE!
+german_currency	times	537	{1}*1	('(5¢)',)	e	#VALUE!
+german_currency	times	538	{1}*1	('(¢5)',)	e	#VALUE!
+german_currency	times	539	{1}*1	('(5 ¢)',)	e	#VALUE!
+german_currency	times	540	{1}*1	('+5 ¢',)	e	#VALUE!
+german_currency	times	541	{1}*1	('1,234.5 ¢',)	e	#VALUE!
+german_currency	times	542	{1}*1	('¢1,234.5',)	e	#VALUE!
+german_currency	times	543	{1}*1	('5 ¢ ',)	e	#VALUE!
+german_currency	times	544	{1}*1	('5.5¢',)	e	#VALUE!
+german_currency	times	545	{1}*1	('5₩',)	e	#VALUE!
+german_currency	times	546	{1}*1	('5 ₩',)	e	#VALUE!
+german_currency	times	547	{1}*1	('₩5',)	e	#VALUE!
+german_currency	times	548	{1}*1	('₩ 5',)	e	#VALUE!
+german_currency	times	549	{1}*1	('-5₩',)	e	#VALUE!
+german_currency	times	550	{1}*1	('-5 ₩',)	e	#VALUE!
+german_currency	times	551	{1}*1	('₩-5',)	e	#VALUE!
+german_currency	times	552	{1}*1	('-₩5',)	e	#VALUE!
+german_currency	times	553	{1}*1	('5₩-',)	e	#VALUE!
+german_currency	times	554	{1}*1	('(5₩)',)	e	#VALUE!
+german_currency	times	555	{1}*1	('(₩5)',)	e	#VALUE!
+german_currency	times	556	{1}*1	('(5 ₩)',)	e	#VALUE!
+german_currency	times	557	{1}*1	('+5 ₩',)	e	#VALUE!
+german_currency	times	558	{1}*1	('1,234.5 ₩',)	e	#VALUE!
+german_currency	times	559	{1}*1	('₩1,234.5',)	e	#VALUE!
+german_currency	times	560	{1}*1	('5 ₩ ',)	e	#VALUE!
+german_currency	times	561	{1}*1	('5.5₩',)	e	#VALUE!
+german_currency	times	562	{1}*1	('5₹',)	e	#VALUE!
+german_currency	times	563	{1}*1	('5 ₹',)	e	#VALUE!
+german_currency	times	564	{1}*1	('₹5',)	e	#VALUE!
+german_currency	times	565	{1}*1	('₹ 5',)	e	#VALUE!
+german_currency	times	566	{1}*1	('-5₹',)	e	#VALUE!
+german_currency	times	567	{1}*1	('-5 ₹',)	e	#VALUE!
+german_currency	times	568	{1}*1	('₹-5',)	e	#VALUE!
+german_currency	times	569	{1}*1	('-₹5',)	e	#VALUE!
+german_currency	times	570	{1}*1	('5₹-',)	e	#VALUE!
+german_currency	times	571	{1}*1	('(5₹)',)	e	#VALUE!
+german_currency	times	572	{1}*1	('(₹5)',)	e	#VALUE!
+german_currency	times	573	{1}*1	('(5 ₹)',)	e	#VALUE!
+german_currency	times	574	{1}*1	('+5 ₹',)	e	#VALUE!
+german_currency	times	575	{1}*1	('1,234.5 ₹',)	e	#VALUE!
+german_currency	times	576	{1}*1	('₹1,234.5',)	e	#VALUE!
+german_currency	times	577	{1}*1	('5 ₹ ',)	e	#VALUE!
+german_currency	times	578	{1}*1	('5.5₹',)	e	#VALUE!
+german_currency	times	579	{1}*1	('5₽',)	e	#VALUE!
+german_currency	times	580	{1}*1	('5 ₽',)	e	#VALUE!
+german_currency	times	581	{1}*1	('₽5',)	e	#VALUE!
+german_currency	times	582	{1}*1	('₽ 5',)	e	#VALUE!
+german_currency	times	583	{1}*1	('-5₽',)	e	#VALUE!
+german_currency	times	584	{1}*1	('-5 ₽',)	e	#VALUE!
+german_currency	times	585	{1}*1	('₽-5',)	e	#VALUE!
+german_currency	times	586	{1}*1	('-₽5',)	e	#VALUE!
+german_currency	times	587	{1}*1	('5₽-',)	e	#VALUE!
+german_currency	times	588	{1}*1	('(5₽)',)	e	#VALUE!
+german_currency	times	589	{1}*1	('(₽5)',)	e	#VALUE!
+german_currency	times	590	{1}*1	('(5 ₽)',)	e	#VALUE!
+german_currency	times	591	{1}*1	('+5 ₽',)	e	#VALUE!
+german_currency	times	592	{1}*1	('1,234.5 ₽',)	e	#VALUE!
+german_currency	times	593	{1}*1	('₽1,234.5',)	e	#VALUE!
+german_currency	times	594	{1}*1	('5 ₽ ',)	e	#VALUE!
+german_currency	times	595	{1}*1	('5.5₽',)	e	#VALUE!
+german_currency	times	596	{1}*1	('5₺',)	e	#VALUE!
+german_currency	times	597	{1}*1	('5 ₺',)	e	#VALUE!
+german_currency	times	598	{1}*1	('₺5',)	e	#VALUE!
+german_currency	times	599	{1}*1	('₺ 5',)	e	#VALUE!
+german_currency	times	600	{1}*1	('-5₺',)	e	#VALUE!
+german_currency	times	601	{1}*1	('-5 ₺',)	e	#VALUE!
+german_currency	times	602	{1}*1	('₺-5',)	e	#VALUE!
+german_currency	times	603	{1}*1	('-₺5',)	e	#VALUE!
+german_currency	times	604	{1}*1	('5₺-',)	e	#VALUE!
+german_currency	times	605	{1}*1	('(5₺)',)	e	#VALUE!
+german_currency	times	606	{1}*1	('(₺5)',)	e	#VALUE!
+german_currency	times	607	{1}*1	('(5 ₺)',)	e	#VALUE!
+german_currency	times	608	{1}*1	('+5 ₺',)	e	#VALUE!
+german_currency	times	609	{1}*1	('1,234.5 ₺',)	e	#VALUE!
+german_currency	times	610	{1}*1	('₺1,234.5',)	e	#VALUE!
+german_currency	times	611	{1}*1	('5 ₺ ',)	e	#VALUE!
+german_currency	times	612	{1}*1	('5.5₺',)	e	#VALUE!
+german_currency	times	613	{1}*1	('5₪',)	e	#VALUE!
+german_currency	times	614	{1}*1	('5 ₪',)	e	#VALUE!
+german_currency	times	615	{1}*1	('₪5',)	e	#VALUE!
+german_currency	times	616	{1}*1	('₪ 5',)	e	#VALUE!
+german_currency	times	617	{1}*1	('-5₪',)	e	#VALUE!
+german_currency	times	618	{1}*1	('-5 ₪',)	e	#VALUE!
+german_currency	times	619	{1}*1	('₪-5',)	e	#VALUE!
+german_currency	times	620	{1}*1	('-₪5',)	e	#VALUE!
+german_currency	times	621	{1}*1	('5₪-',)	e	#VALUE!
+german_currency	times	622	{1}*1	('(5₪)',)	e	#VALUE!
+german_currency	times	623	{1}*1	('(₪5)',)	e	#VALUE!
+german_currency	times	624	{1}*1	('(5 ₪)',)	e	#VALUE!
+german_currency	times	625	{1}*1	('+5 ₪',)	e	#VALUE!
+german_currency	times	626	{1}*1	('1,234.5 ₪',)	e	#VALUE!
+german_currency	times	627	{1}*1	('₪1,234.5',)	e	#VALUE!
+german_currency	times	628	{1}*1	('5 ₪ ',)	e	#VALUE!
+german_currency	times	629	{1}*1	('5.5₪',)	e	#VALUE!
+german_currency	times	630	{1}*1	('5฿',)	e	#VALUE!
+german_currency	times	631	{1}*1	('5 ฿',)	e	#VALUE!
+german_currency	times	632	{1}*1	('฿5',)	e	#VALUE!
+german_currency	times	633	{1}*1	('฿ 5',)	e	#VALUE!
+german_currency	times	634	{1}*1	('-5฿',)	e	#VALUE!
+german_currency	times	635	{1}*1	('-5 ฿',)	e	#VALUE!
+german_currency	times	636	{1}*1	('฿-5',)	e	#VALUE!
+german_currency	times	637	{1}*1	('-฿5',)	e	#VALUE!
+german_currency	times	638	{1}*1	('5฿-',)	e	#VALUE!
+german_currency	times	639	{1}*1	('(5฿)',)	e	#VALUE!
+german_currency	times	640	{1}*1	('(฿5)',)	e	#VALUE!
+german_currency	times	641	{1}*1	('(5 ฿)',)	e	#VALUE!
+german_currency	times	642	{1}*1	('+5 ฿',)	e	#VALUE!
+german_currency	times	643	{1}*1	('1,234.5 ฿',)	e	#VALUE!
+german_currency	times	644	{1}*1	('฿1,234.5',)	e	#VALUE!
+german_currency	times	645	{1}*1	('5 ฿ ',)	e	#VALUE!
+german_currency	times	646	{1}*1	('5.5฿',)	e	#VALUE!
+german_currency	times	647	{1}*1	('5₫',)	e	#VALUE!
+german_currency	times	648	{1}*1	('5 ₫',)	e	#VALUE!
+german_currency	times	649	{1}*1	('₫5',)	e	#VALUE!
+german_currency	times	650	{1}*1	('₫ 5',)	e	#VALUE!
+german_currency	times	651	{1}*1	('-5₫',)	e	#VALUE!
+german_currency	times	652	{1}*1	('-5 ₫',)	e	#VALUE!
+german_currency	times	653	{1}*1	('₫-5',)	e	#VALUE!
+german_currency	times	654	{1}*1	('-₫5',)	e	#VALUE!
+german_currency	times	655	{1}*1	('5₫-',)	e	#VALUE!
+german_currency	times	656	{1}*1	('(5₫)',)	e	#VALUE!
+german_currency	times	657	{1}*1	('(₫5)',)	e	#VALUE!
+german_currency	times	658	{1}*1	('(5 ₫)',)	e	#VALUE!
+german_currency	times	659	{1}*1	('+5 ₫',)	e	#VALUE!
+german_currency	times	660	{1}*1	('1,234.5 ₫',)	e	#VALUE!
+german_currency	times	661	{1}*1	('₫1,234.5',)	e	#VALUE!
+german_currency	times	662	{1}*1	('5 ₫ ',)	e	#VALUE!
+german_currency	times	663	{1}*1	('5.5₫',)	e	#VALUE!
+german_currency	times	664	{1}*1	('5₱',)	e	#VALUE!
+german_currency	times	665	{1}*1	('5 ₱',)	e	#VALUE!
+german_currency	times	666	{1}*1	('₱5',)	e	#VALUE!
+german_currency	times	667	{1}*1	('₱ 5',)	e	#VALUE!
+german_currency	times	668	{1}*1	('-5₱',)	e	#VALUE!
+german_currency	times	669	{1}*1	('-5 ₱',)	e	#VALUE!
+german_currency	times	670	{1}*1	('₱-5',)	e	#VALUE!
+german_currency	times	671	{1}*1	('-₱5',)	e	#VALUE!
+german_currency	times	672	{1}*1	('5₱-',)	e	#VALUE!
+german_currency	times	673	{1}*1	('(5₱)',)	e	#VALUE!
+german_currency	times	674	{1}*1	('(₱5)',)	e	#VALUE!
+german_currency	times	675	{1}*1	('(5 ₱)',)	e	#VALUE!
+german_currency	times	676	{1}*1	('+5 ₱',)	e	#VALUE!
+german_currency	times	677	{1}*1	('1,234.5 ₱',)	e	#VALUE!
+german_currency	times	678	{1}*1	('₱1,234.5',)	e	#VALUE!
+german_currency	times	679	{1}*1	('5 ₱ ',)	e	#VALUE!
+german_currency	times	680	{1}*1	('5.5₱',)	e	#VALUE!
+german_currency	times	681	{1}*1	('5₴',)	e	#VALUE!
+german_currency	times	682	{1}*1	('5 ₴',)	e	#VALUE!
+german_currency	times	683	{1}*1	('₴5',)	e	#VALUE!
+german_currency	times	684	{1}*1	('₴ 5',)	e	#VALUE!
+german_currency	times	685	{1}*1	('-5₴',)	e	#VALUE!
+german_currency	times	686	{1}*1	('-5 ₴',)	e	#VALUE!
+german_currency	times	687	{1}*1	('₴-5',)	e	#VALUE!
+german_currency	times	688	{1}*1	('-₴5',)	e	#VALUE!
+german_currency	times	689	{1}*1	('5₴-',)	e	#VALUE!
+german_currency	times	690	{1}*1	('(5₴)',)	e	#VALUE!
+german_currency	times	691	{1}*1	('(₴5)',)	e	#VALUE!
+german_currency	times	692	{1}*1	('(5 ₴)',)	e	#VALUE!
+german_currency	times	693	{1}*1	('+5 ₴',)	e	#VALUE!
+german_currency	times	694	{1}*1	('1,234.5 ₴',)	e	#VALUE!
+german_currency	times	695	{1}*1	('₴1,234.5',)	e	#VALUE!
+german_currency	times	696	{1}*1	('5 ₴ ',)	e	#VALUE!
+german_currency	times	697	{1}*1	('5.5₴',)	e	#VALUE!
+german_currency	times	698	{1}*1	('5₦',)	e	#VALUE!
+german_currency	times	699	{1}*1	('5 ₦',)	e	#VALUE!
+german_currency	times	700	{1}*1	('₦5',)	e	#VALUE!
+german_currency	times	701	{1}*1	('₦ 5',)	e	#VALUE!
+german_currency	times	702	{1}*1	('-5₦',)	e	#VALUE!
+german_currency	times	703	{1}*1	('-5 ₦',)	e	#VALUE!
+german_currency	times	704	{1}*1	('₦-5',)	e	#VALUE!
+german_currency	times	705	{1}*1	('-₦5',)	e	#VALUE!
+german_currency	times	706	{1}*1	('5₦-',)	e	#VALUE!
+german_currency	times	707	{1}*1	('(5₦)',)	e	#VALUE!
+german_currency	times	708	{1}*1	('(₦5)',)	e	#VALUE!
+german_currency	times	709	{1}*1	('(5 ₦)',)	e	#VALUE!
+german_currency	times	710	{1}*1	('+5 ₦',)	e	#VALUE!
+german_currency	times	711	{1}*1	('1,234.5 ₦',)	e	#VALUE!
+german_currency	times	712	{1}*1	('₦1,234.5',)	e	#VALUE!
+german_currency	times	713	{1}*1	('5 ₦ ',)	e	#VALUE!
+german_currency	times	714	{1}*1	('5.5₦',)	e	#VALUE!
+german_currency	times	715	{1}*1	('5₡',)	e	#VALUE!
+german_currency	times	716	{1}*1	('5 ₡',)	e	#VALUE!
+german_currency	times	717	{1}*1	('₡5',)	e	#VALUE!
+german_currency	times	718	{1}*1	('₡ 5',)	e	#VALUE!
+german_currency	times	719	{1}*1	('-5₡',)	e	#VALUE!
+german_currency	times	720	{1}*1	('-5 ₡',)	e	#VALUE!
+german_currency	times	721	{1}*1	('₡-5',)	e	#VALUE!
+german_currency	times	722	{1}*1	('-₡5',)	e	#VALUE!
+german_currency	times	723	{1}*1	('5₡-',)	e	#VALUE!
+german_currency	times	724	{1}*1	('(5₡)',)	e	#VALUE!
+german_currency	times	725	{1}*1	('(₡5)',)	e	#VALUE!
+german_currency	times	726	{1}*1	('(5 ₡)',)	e	#VALUE!
+german_currency	times	727	{1}*1	('+5 ₡',)	e	#VALUE!
+german_currency	times	728	{1}*1	('1,234.5 ₡',)	e	#VALUE!
+german_currency	times	729	{1}*1	('₡1,234.5',)	e	#VALUE!
+german_currency	times	730	{1}*1	('5 ₡ ',)	e	#VALUE!
+german_currency	times	731	{1}*1	('5.5₡',)	e	#VALUE!
+german_currency	times	732	{1}*1	('5₲',)	e	#VALUE!
+german_currency	times	733	{1}*1	('5 ₲',)	e	#VALUE!
+german_currency	times	734	{1}*1	('₲5',)	e	#VALUE!
+german_currency	times	735	{1}*1	('₲ 5',)	e	#VALUE!
+german_currency	times	736	{1}*1	('-5₲',)	e	#VALUE!
+german_currency	times	737	{1}*1	('-5 ₲',)	e	#VALUE!
+german_currency	times	738	{1}*1	('₲-5',)	e	#VALUE!
+german_currency	times	739	{1}*1	('-₲5',)	e	#VALUE!
+german_currency	times	740	{1}*1	('5₲-',)	e	#VALUE!
+german_currency	times	741	{1}*1	('(5₲)',)	e	#VALUE!
+german_currency	times	742	{1}*1	('(₲5)',)	e	#VALUE!
+german_currency	times	743	{1}*1	('(5 ₲)',)	e	#VALUE!
+german_currency	times	744	{1}*1	('+5 ₲',)	e	#VALUE!
+german_currency	times	745	{1}*1	('1,234.5 ₲',)	e	#VALUE!
+german_currency	times	746	{1}*1	('₲1,234.5',)	e	#VALUE!
+german_currency	times	747	{1}*1	('5 ₲ ',)	e	#VALUE!
+german_currency	times	748	{1}*1	('5.5₲',)	e	#VALUE!
+german_currency	times	749	{1}*1	('5₵',)	e	#VALUE!
+german_currency	times	750	{1}*1	('5 ₵',)	e	#VALUE!
+german_currency	times	751	{1}*1	('₵5',)	e	#VALUE!
+german_currency	times	752	{1}*1	('₵ 5',)	e	#VALUE!
+german_currency	times	753	{1}*1	('-5₵',)	e	#VALUE!
+german_currency	times	754	{1}*1	('-5 ₵',)	e	#VALUE!
+german_currency	times	755	{1}*1	('₵-5',)	e	#VALUE!
+german_currency	times	756	{1}*1	('-₵5',)	e	#VALUE!
+german_currency	times	757	{1}*1	('5₵-',)	e	#VALUE!
+german_currency	times	758	{1}*1	('(5₵)',)	e	#VALUE!
+german_currency	times	759	{1}*1	('(₵5)',)	e	#VALUE!
+german_currency	times	760	{1}*1	('(5 ₵)',)	e	#VALUE!
+german_currency	times	761	{1}*1	('+5 ₵',)	e	#VALUE!
+german_currency	times	762	{1}*1	('1,234.5 ₵',)	e	#VALUE!
+german_currency	times	763	{1}*1	('₵1,234.5',)	e	#VALUE!
+german_currency	times	764	{1}*1	('5 ₵ ',)	e	#VALUE!
+german_currency	times	765	{1}*1	('5.5₵',)	e	#VALUE!
+german_currency	times	766	{1}*1	('5₸',)	e	#VALUE!
+german_currency	times	767	{1}*1	('5 ₸',)	e	#VALUE!
+german_currency	times	768	{1}*1	('₸5',)	e	#VALUE!
+german_currency	times	769	{1}*1	('₸ 5',)	e	#VALUE!
+german_currency	times	770	{1}*1	('-5₸',)	e	#VALUE!
+german_currency	times	771	{1}*1	('-5 ₸',)	e	#VALUE!
+german_currency	times	772	{1}*1	('₸-5',)	e	#VALUE!
+german_currency	times	773	{1}*1	('-₸5',)	e	#VALUE!
+german_currency	times	774	{1}*1	('5₸-',)	e	#VALUE!
+german_currency	times	775	{1}*1	('(5₸)',)	e	#VALUE!
+german_currency	times	776	{1}*1	('(₸5)',)	e	#VALUE!
+german_currency	times	777	{1}*1	('(5 ₸)',)	e	#VALUE!
+german_currency	times	778	{1}*1	('+5 ₸',)	e	#VALUE!
+german_currency	times	779	{1}*1	('1,234.5 ₸',)	e	#VALUE!
+german_currency	times	780	{1}*1	('₸1,234.5',)	e	#VALUE!
+german_currency	times	781	{1}*1	('5 ₸ ',)	e	#VALUE!
+german_currency	times	782	{1}*1	('5.5₸',)	e	#VALUE!
+german_currency	times	783	{1}*1	('5₼',)	e	#VALUE!
+german_currency	times	784	{1}*1	('5 ₼',)	e	#VALUE!
+german_currency	times	785	{1}*1	('₼5',)	e	#VALUE!
+german_currency	times	786	{1}*1	('₼ 5',)	e	#VALUE!
+german_currency	times	787	{1}*1	('-5₼',)	e	#VALUE!
+german_currency	times	788	{1}*1	('-5 ₼',)	e	#VALUE!
+german_currency	times	789	{1}*1	('₼-5',)	e	#VALUE!
+german_currency	times	790	{1}*1	('-₼5',)	e	#VALUE!
+german_currency	times	791	{1}*1	('5₼-',)	e	#VALUE!
+german_currency	times	792	{1}*1	('(5₼)',)	e	#VALUE!
+german_currency	times	793	{1}*1	('(₼5)',)	e	#VALUE!
+german_currency	times	794	{1}*1	('(5 ₼)',)	e	#VALUE!
+german_currency	times	795	{1}*1	('+5 ₼',)	e	#VALUE!
+german_currency	times	796	{1}*1	('1,234.5 ₼',)	e	#VALUE!
+german_currency	times	797	{1}*1	('₼1,234.5',)	e	#VALUE!
+german_currency	times	798	{1}*1	('5 ₼ ',)	e	#VALUE!
+german_currency	times	799	{1}*1	('5.5₼',)	e	#VALUE!
+german_currency	times	800	{1}*1	('5₾',)	e	#VALUE!
+german_currency	times	801	{1}*1	('5 ₾',)	e	#VALUE!
+german_currency	times	802	{1}*1	('₾5',)	e	#VALUE!
+german_currency	times	803	{1}*1	('₾ 5',)	e	#VALUE!
+german_currency	times	804	{1}*1	('-5₾',)	e	#VALUE!
+german_currency	times	805	{1}*1	('-5 ₾',)	e	#VALUE!
+german_currency	times	806	{1}*1	('₾-5',)	e	#VALUE!
+german_currency	times	807	{1}*1	('-₾5',)	e	#VALUE!
+german_currency	times	808	{1}*1	('5₾-',)	e	#VALUE!
+german_currency	times	809	{1}*1	('(5₾)',)	e	#VALUE!
+german_currency	times	810	{1}*1	('(₾5)',)	e	#VALUE!
+german_currency	times	811	{1}*1	('(5 ₾)',)	e	#VALUE!
+german_currency	times	812	{1}*1	('+5 ₾',)	e	#VALUE!
+german_currency	times	813	{1}*1	('1,234.5 ₾',)	e	#VALUE!
+german_currency	times	814	{1}*1	('₾1,234.5',)	e	#VALUE!
+german_currency	times	815	{1}*1	('5 ₾ ',)	e	#VALUE!
+german_currency	times	816	{1}*1	('5.5₾',)	e	#VALUE!
+german_currency	times	817	{1}*1	('5¤',)	e	#VALUE!
+german_currency	times	818	{1}*1	('5 ¤',)	e	#VALUE!
+german_currency	times	819	{1}*1	('¤5',)	e	#VALUE!
+german_currency	times	820	{1}*1	('¤ 5',)	e	#VALUE!
+german_currency	times	821	{1}*1	('-5¤',)	e	#VALUE!
+german_currency	times	822	{1}*1	('-5 ¤',)	e	#VALUE!
+german_currency	times	823	{1}*1	('¤-5',)	e	#VALUE!
+german_currency	times	824	{1}*1	('-¤5',)	e	#VALUE!
+german_currency	times	825	{1}*1	('5¤-',)	e	#VALUE!
+german_currency	times	826	{1}*1	('(5¤)',)	e	#VALUE!
+german_currency	times	827	{1}*1	('(¤5)',)	e	#VALUE!
+german_currency	times	828	{1}*1	('(5 ¤)',)	e	#VALUE!
+german_currency	times	829	{1}*1	('+5 ¤',)	e	#VALUE!
+german_currency	times	830	{1}*1	('1,234.5 ¤',)	e	#VALUE!
+german_currency	times	831	{1}*1	('¤1,234.5',)	e	#VALUE!
+german_currency	times	832	{1}*1	('5 ¤ ',)	e	#VALUE!
+german_currency	times	833	{1}*1	('5.5¤',)	e	#VALUE!
+german_currency	times	834	{1}*1	('5kr',)	e	#VALUE!
+german_currency	times	835	{1}*1	('5 kr',)	e	#VALUE!
+german_currency	times	836	{1}*1	('kr5',)	e	#VALUE!
+german_currency	times	837	{1}*1	('kr 5',)	e	#VALUE!
+german_currency	times	838	{1}*1	('-5kr',)	e	#VALUE!
+german_currency	times	839	{1}*1	('-5 kr',)	e	#VALUE!
+german_currency	times	840	{1}*1	('kr-5',)	e	#VALUE!
+german_currency	times	841	{1}*1	('-kr5',)	e	#VALUE!
+german_currency	times	842	{1}*1	('5kr-',)	e	#VALUE!
+german_currency	times	843	{1}*1	('(5kr)',)	e	#VALUE!
+german_currency	times	844	{1}*1	('(kr5)',)	e	#VALUE!
+german_currency	times	845	{1}*1	('(5 kr)',)	e	#VALUE!
+german_currency	times	846	{1}*1	('+5 kr',)	e	#VALUE!
+german_currency	times	847	{1}*1	('1,234.5 kr',)	e	#VALUE!
+german_currency	times	848	{1}*1	('kr1,234.5',)	e	#VALUE!
+german_currency	times	849	{1}*1	('5 kr ',)	e	#VALUE!
+german_currency	times	850	{1}*1	('5.5kr',)	e	#VALUE!
+german_currency	times	851	{1}*1	('5zł',)	e	#VALUE!
+german_currency	times	852	{1}*1	('5 zł',)	e	#VALUE!
+german_currency	times	853	{1}*1	('zł5',)	e	#VALUE!
+german_currency	times	854	{1}*1	('zł 5',)	e	#VALUE!
+german_currency	times	855	{1}*1	('-5zł',)	e	#VALUE!
+german_currency	times	856	{1}*1	('-5 zł',)	e	#VALUE!
+german_currency	times	857	{1}*1	('zł-5',)	e	#VALUE!
+german_currency	times	858	{1}*1	('-zł5',)	e	#VALUE!
+german_currency	times	859	{1}*1	('5zł-',)	e	#VALUE!
+german_currency	times	860	{1}*1	('(5zł)',)	e	#VALUE!
+german_currency	times	861	{1}*1	('(zł5)',)	e	#VALUE!
+german_currency	times	862	{1}*1	('(5 zł)',)	e	#VALUE!
+german_currency	times	863	{1}*1	('+5 zł',)	e	#VALUE!
+german_currency	times	864	{1}*1	('1,234.5 zł',)	e	#VALUE!
+german_currency	times	865	{1}*1	('zł1,234.5',)	e	#VALUE!
+german_currency	times	866	{1}*1	('5 zł ',)	e	#VALUE!
+german_currency	times	867	{1}*1	('5.5zł',)	e	#VALUE!
+german_currency	times	868	{1}*1	('5CHF',)	e	#VALUE!
+german_currency	times	869	{1}*1	('5 CHF',)	e	#VALUE!
+german_currency	times	870	{1}*1	('CHF5',)	e	#VALUE!
+german_currency	times	871	{1}*1	('CHF 5',)	e	#VALUE!
+german_currency	times	872	{1}*1	('-5CHF',)	e	#VALUE!
+german_currency	times	873	{1}*1	('-5 CHF',)	e	#VALUE!
+german_currency	times	874	{1}*1	('CHF-5',)	e	#VALUE!
+german_currency	times	875	{1}*1	('-CHF5',)	e	#VALUE!
+german_currency	times	876	{1}*1	('5CHF-',)	e	#VALUE!
+german_currency	times	877	{1}*1	('(5CHF)',)	e	#VALUE!
+german_currency	times	878	{1}*1	('(CHF5)',)	e	#VALUE!
+german_currency	times	879	{1}*1	('(5 CHF)',)	e	#VALUE!
+german_currency	times	880	{1}*1	('+5 CHF',)	e	#VALUE!
+german_currency	times	881	{1}*1	('1,234.5 CHF',)	e	#VALUE!
+german_currency	times	882	{1}*1	('CHF1,234.5',)	e	#VALUE!
+german_currency	times	883	{1}*1	('5 CHF ',)	e	#VALUE!
+german_currency	times	884	{1}*1	('5.5CHF',)	e	#VALUE!
+german_currency	times	885	{1}*1	('5R$',)	e	#VALUE!
+german_currency	times	886	{1}*1	('5 R$',)	e	#VALUE!
+german_currency	times	887	{1}*1	('R$5',)	e	#VALUE!
+german_currency	times	888	{1}*1	('R$ 5',)	e	#VALUE!
+german_currency	times	889	{1}*1	('-5R$',)	e	#VALUE!
+german_currency	times	890	{1}*1	('-5 R$',)	e	#VALUE!
+german_currency	times	891	{1}*1	('R$-5',)	e	#VALUE!
+german_currency	times	892	{1}*1	('-R$5',)	e	#VALUE!
+german_currency	times	893	{1}*1	('5R$-',)	e	#VALUE!
+german_currency	times	894	{1}*1	('(5R$)',)	e	#VALUE!
+german_currency	times	895	{1}*1	('(R$5)',)	e	#VALUE!
+german_currency	times	896	{1}*1	('(5 R$)',)	e	#VALUE!
+german_currency	times	897	{1}*1	('+5 R$',)	e	#VALUE!
+german_currency	times	898	{1}*1	('1,234.5 R$',)	e	#VALUE!
+german_currency	times	899	{1}*1	('R$1,234.5',)	e	#VALUE!
+german_currency	times	900	{1}*1	('5 R$ ',)	e	#VALUE!
+german_currency	times	901	{1}*1	('5.5R$',)	e	#VALUE!
+german_currency	times	902	{1}*1	('5US$',)	e	#VALUE!
+german_currency	times	903	{1}*1	('5 US$',)	e	#VALUE!
+german_currency	times	904	{1}*1	('US$5',)	e	#VALUE!
+german_currency	times	905	{1}*1	('US$ 5',)	e	#VALUE!
+german_currency	times	906	{1}*1	('-5US$',)	e	#VALUE!
+german_currency	times	907	{1}*1	('-5 US$',)	e	#VALUE!
+german_currency	times	908	{1}*1	('US$-5',)	e	#VALUE!
+german_currency	times	909	{1}*1	('-US$5',)	e	#VALUE!
+german_currency	times	910	{1}*1	('5US$-',)	e	#VALUE!
+german_currency	times	911	{1}*1	('(5US$)',)	e	#VALUE!
+german_currency	times	912	{1}*1	('(US$5)',)	e	#VALUE!
+german_currency	times	913	{1}*1	('(5 US$)',)	e	#VALUE!
+german_currency	times	914	{1}*1	('+5 US$',)	e	#VALUE!
+german_currency	times	915	{1}*1	('1,234.5 US$',)	e	#VALUE!
+german_currency	times	916	{1}*1	('US$1,234.5',)	e	#VALUE!
+german_currency	times	917	{1}*1	('5 US$ ',)	e	#VALUE!
+german_currency	times	918	{1}*1	('5.5US$',)	e	#VALUE!
+german_currency	countif	919	COUNTIF(BB1:BB4,{1})	('5$',)	n	0.0
+german_currency	countif	920	COUNTIF(BB1:BB4,{1})	('5 $',)	n	0.0
+german_currency	countif	921	COUNTIF(BB1:BB4,{1})	('$5',)	n	0.0
+german_currency	countif	922	COUNTIF(BB1:BB4,{1})	('$ 5',)	n	0.0
+german_currency	countif	923	COUNTIF(BB1:BB4,{1})	('-5$',)	n	0.0
+german_currency	countif	924	COUNTIF(BB1:BB4,{1})	('-5 $',)	n	0.0
+german_currency	countif	925	COUNTIF(BB1:BB4,{1})	('$-5',)	n	0.0
+german_currency	countif	926	COUNTIF(BB1:BB4,{1})	('-$5',)	n	0.0
+german_currency	countif	927	COUNTIF(BB1:BB4,{1})	('5$-',)	n	0.0
+german_currency	countif	928	COUNTIF(BB1:BB4,{1})	('(5$)',)	n	0.0
+german_currency	countif	929	COUNTIF(BB1:BB4,{1})	('($5)',)	n	0.0
+german_currency	countif	930	COUNTIF(BB1:BB4,{1})	('(5 $)',)	n	0.0
+german_currency	countif	931	COUNTIF(BB1:BB4,{1})	('+5 $',)	n	0.0
+german_currency	countif	932	COUNTIF(BB1:BB4,{1})	('1,234.5 $',)	n	0.0
+german_currency	countif	933	COUNTIF(BB1:BB4,{1})	('$1,234.5',)	n	0.0
+german_currency	countif	934	COUNTIF(BB1:BB4,{1})	('5 $ ',)	n	0.0
+german_currency	countif	935	COUNTIF(BB1:BB4,{1})	('5.5$',)	n	0.0
+german_currency	countif	936	COUNTIF(BB1:BB4,{1})	('5€',)	n	1.0
+german_currency	countif	937	COUNTIF(BB1:BB4,{1})	('5 €',)	n	1.0
+german_currency	countif	938	COUNTIF(BB1:BB4,{1})	('€5',)	n	0.0
+german_currency	countif	939	COUNTIF(BB1:BB4,{1})	('€ 5',)	n	0.0
+german_currency	countif	940	COUNTIF(BB1:BB4,{1})	('-5€',)	n	1.0
+german_currency	countif	941	COUNTIF(BB1:BB4,{1})	('-5 €',)	n	1.0
+german_currency	countif	942	COUNTIF(BB1:BB4,{1})	('€-5',)	n	0.0
+german_currency	countif	943	COUNTIF(BB1:BB4,{1})	('-€5',)	n	0.0
+german_currency	countif	944	COUNTIF(BB1:BB4,{1})	('5€-',)	n	0.0
+german_currency	countif	945	COUNTIF(BB1:BB4,{1})	('(5€)',)	n	1.0
+german_currency	countif	946	COUNTIF(BB1:BB4,{1})	('(€5)',)	n	0.0
+german_currency	countif	947	COUNTIF(BB1:BB4,{1})	('(5 €)',)	n	1.0
+german_currency	countif	948	COUNTIF(BB1:BB4,{1})	('+5 €',)	n	1.0
+german_currency	countif	949	COUNTIF(BB1:BB4,{1})	('1,234.5 €',)	n	0.0
+german_currency	countif	950	COUNTIF(BB1:BB4,{1})	('€1,234.5',)	n	0.0
+german_currency	countif	951	COUNTIF(BB1:BB4,{1})	('5 € ',)	n	1.0
+german_currency	countif	952	COUNTIF(BB1:BB4,{1})	('5.5€',)	n	0.0
+german_currency	countif	953	COUNTIF(BB1:BB4,{1})	('5£',)	n	0.0
+german_currency	countif	954	COUNTIF(BB1:BB4,{1})	('5 £',)	n	0.0
+german_currency	countif	955	COUNTIF(BB1:BB4,{1})	('£5',)	n	0.0
+german_currency	countif	956	COUNTIF(BB1:BB4,{1})	('£ 5',)	n	0.0
+german_currency	countif	957	COUNTIF(BB1:BB4,{1})	('-5£',)	n	0.0
+german_currency	countif	958	COUNTIF(BB1:BB4,{1})	('-5 £',)	n	0.0
+german_currency	countif	959	COUNTIF(BB1:BB4,{1})	('£-5',)	n	0.0
+german_currency	countif	960	COUNTIF(BB1:BB4,{1})	('-£5',)	n	0.0
+german_currency	countif	961	COUNTIF(BB1:BB4,{1})	('5£-',)	n	0.0
+german_currency	countif	962	COUNTIF(BB1:BB4,{1})	('(5£)',)	n	0.0
+german_currency	countif	963	COUNTIF(BB1:BB4,{1})	('(£5)',)	n	0.0
+german_currency	countif	964	COUNTIF(BB1:BB4,{1})	('(5 £)',)	n	0.0
+german_currency	countif	965	COUNTIF(BB1:BB4,{1})	('+5 £',)	n	0.0
+german_currency	countif	966	COUNTIF(BB1:BB4,{1})	('1,234.5 £',)	n	0.0
+german_currency	countif	967	COUNTIF(BB1:BB4,{1})	('£1,234.5',)	n	0.0
+german_currency	countif	968	COUNTIF(BB1:BB4,{1})	('5 £ ',)	n	0.0
+german_currency	countif	969	COUNTIF(BB1:BB4,{1})	('5.5£',)	n	0.0
+german_currency	countif	970	COUNTIF(BB1:BB4,{1})	('5¥',)	n	0.0
+german_currency	countif	971	COUNTIF(BB1:BB4,{1})	('5 ¥',)	n	0.0
+german_currency	countif	972	COUNTIF(BB1:BB4,{1})	('¥5',)	n	0.0
+german_currency	countif	973	COUNTIF(BB1:BB4,{1})	('¥ 5',)	n	0.0
+german_currency	countif	974	COUNTIF(BB1:BB4,{1})	('-5¥',)	n	0.0
+german_currency	countif	975	COUNTIF(BB1:BB4,{1})	('-5 ¥',)	n	0.0
+german_currency	countif	976	COUNTIF(BB1:BB4,{1})	('¥-5',)	n	0.0
+german_currency	countif	977	COUNTIF(BB1:BB4,{1})	('-¥5',)	n	0.0
+german_currency	countif	978	COUNTIF(BB1:BB4,{1})	('5¥-',)	n	0.0
+german_currency	countif	979	COUNTIF(BB1:BB4,{1})	('(5¥)',)	n	0.0
+german_currency	countif	980	COUNTIF(BB1:BB4,{1})	('(¥5)',)	n	0.0
+german_currency	countif	981	COUNTIF(BB1:BB4,{1})	('(5 ¥)',)	n	0.0
+german_currency	countif	982	COUNTIF(BB1:BB4,{1})	('+5 ¥',)	n	0.0
+german_currency	countif	983	COUNTIF(BB1:BB4,{1})	('1,234.5 ¥',)	n	0.0
+german_currency	countif	984	COUNTIF(BB1:BB4,{1})	('¥1,234.5',)	n	0.0
+german_currency	countif	985	COUNTIF(BB1:BB4,{1})	('5 ¥ ',)	n	0.0
+german_currency	countif	986	COUNTIF(BB1:BB4,{1})	('5.5¥',)	n	0.0
+german_currency	countif	987	COUNTIF(BB1:BB4,{1})	('5¢',)	n	0.0
+german_currency	countif	988	COUNTIF(BB1:BB4,{1})	('5 ¢',)	n	0.0
+german_currency	countif	989	COUNTIF(BB1:BB4,{1})	('¢5',)	n	0.0
+german_currency	countif	990	COUNTIF(BB1:BB4,{1})	('¢ 5',)	n	0.0
+german_currency	countif	991	COUNTIF(BB1:BB4,{1})	('-5¢',)	n	0.0
+german_currency	countif	992	COUNTIF(BB1:BB4,{1})	('-5 ¢',)	n	0.0
+german_currency	countif	993	COUNTIF(BB1:BB4,{1})	('¢-5',)	n	0.0
+german_currency	countif	994	COUNTIF(BB1:BB4,{1})	('-¢5',)	n	0.0
+german_currency	countif	995	COUNTIF(BB1:BB4,{1})	('5¢-',)	n	0.0
+german_currency	countif	996	COUNTIF(BB1:BB4,{1})	('(5¢)',)	n	0.0
+german_currency	countif	997	COUNTIF(BB1:BB4,{1})	('(¢5)',)	n	0.0
+german_currency	countif	998	COUNTIF(BB1:BB4,{1})	('(5 ¢)',)	n	0.0
+german_currency	countif	999	COUNTIF(BB1:BB4,{1})	('+5 ¢',)	n	0.0
+german_currency	countif	1000	COUNTIF(BB1:BB4,{1})	('1,234.5 ¢',)	n	0.0
+german_currency	countif	1001	COUNTIF(BB1:BB4,{1})	('¢1,234.5',)	n	0.0
+german_currency	countif	1002	COUNTIF(BB1:BB4,{1})	('5 ¢ ',)	n	0.0
+german_currency	countif	1003	COUNTIF(BB1:BB4,{1})	('5.5¢',)	n	0.0
+german_currency	countif	1004	COUNTIF(BB1:BB4,{1})	('5₩',)	n	0.0
+german_currency	countif	1005	COUNTIF(BB1:BB4,{1})	('5 ₩',)	n	0.0
+german_currency	countif	1006	COUNTIF(BB1:BB4,{1})	('₩5',)	n	0.0
+german_currency	countif	1007	COUNTIF(BB1:BB4,{1})	('₩ 5',)	n	0.0
+german_currency	countif	1008	COUNTIF(BB1:BB4,{1})	('-5₩',)	n	0.0
+german_currency	countif	1009	COUNTIF(BB1:BB4,{1})	('-5 ₩',)	n	0.0
+german_currency	countif	1010	COUNTIF(BB1:BB4,{1})	('₩-5',)	n	0.0
+german_currency	countif	1011	COUNTIF(BB1:BB4,{1})	('-₩5',)	n	0.0
+german_currency	countif	1012	COUNTIF(BB1:BB4,{1})	('5₩-',)	n	0.0
+german_currency	countif	1013	COUNTIF(BB1:BB4,{1})	('(5₩)',)	n	0.0
+german_currency	countif	1014	COUNTIF(BB1:BB4,{1})	('(₩5)',)	n	0.0
+german_currency	countif	1015	COUNTIF(BB1:BB4,{1})	('(5 ₩)',)	n	0.0
+german_currency	countif	1016	COUNTIF(BB1:BB4,{1})	('+5 ₩',)	n	0.0
+german_currency	countif	1017	COUNTIF(BB1:BB4,{1})	('1,234.5 ₩',)	n	0.0
+german_currency	countif	1018	COUNTIF(BB1:BB4,{1})	('₩1,234.5',)	n	0.0
+german_currency	countif	1019	COUNTIF(BB1:BB4,{1})	('5 ₩ ',)	n	0.0
+german_currency	countif	1020	COUNTIF(BB1:BB4,{1})	('5.5₩',)	n	0.0
+german_currency	countif	1021	COUNTIF(BB1:BB4,{1})	('5₹',)	n	0.0
+german_currency	countif	1022	COUNTIF(BB1:BB4,{1})	('5 ₹',)	n	0.0
+german_currency	countif	1023	COUNTIF(BB1:BB4,{1})	('₹5',)	n	0.0
+german_currency	countif	1024	COUNTIF(BB1:BB4,{1})	('₹ 5',)	n	0.0
+german_currency	countif	1025	COUNTIF(BB1:BB4,{1})	('-5₹',)	n	0.0
+german_currency	countif	1026	COUNTIF(BB1:BB4,{1})	('-5 ₹',)	n	0.0
+german_currency	countif	1027	COUNTIF(BB1:BB4,{1})	('₹-5',)	n	0.0
+german_currency	countif	1028	COUNTIF(BB1:BB4,{1})	('-₹5',)	n	0.0
+german_currency	countif	1029	COUNTIF(BB1:BB4,{1})	('5₹-',)	n	0.0
+german_currency	countif	1030	COUNTIF(BB1:BB4,{1})	('(5₹)',)	n	0.0
+german_currency	countif	1031	COUNTIF(BB1:BB4,{1})	('(₹5)',)	n	0.0
+german_currency	countif	1032	COUNTIF(BB1:BB4,{1})	('(5 ₹)',)	n	0.0
+german_currency	countif	1033	COUNTIF(BB1:BB4,{1})	('+5 ₹',)	n	0.0
+german_currency	countif	1034	COUNTIF(BB1:BB4,{1})	('1,234.5 ₹',)	n	0.0
+german_currency	countif	1035	COUNTIF(BB1:BB4,{1})	('₹1,234.5',)	n	0.0
+german_currency	countif	1036	COUNTIF(BB1:BB4,{1})	('5 ₹ ',)	n	0.0
+german_currency	countif	1037	COUNTIF(BB1:BB4,{1})	('5.5₹',)	n	0.0
+german_currency	countif	1038	COUNTIF(BB1:BB4,{1})	('5₽',)	n	0.0
+german_currency	countif	1039	COUNTIF(BB1:BB4,{1})	('5 ₽',)	n	0.0
+german_currency	countif	1040	COUNTIF(BB1:BB4,{1})	('₽5',)	n	0.0
+german_currency	countif	1041	COUNTIF(BB1:BB4,{1})	('₽ 5',)	n	0.0
+german_currency	countif	1042	COUNTIF(BB1:BB4,{1})	('-5₽',)	n	0.0
+german_currency	countif	1043	COUNTIF(BB1:BB4,{1})	('-5 ₽',)	n	0.0
+german_currency	countif	1044	COUNTIF(BB1:BB4,{1})	('₽-5',)	n	0.0
+german_currency	countif	1045	COUNTIF(BB1:BB4,{1})	('-₽5',)	n	0.0
+german_currency	countif	1046	COUNTIF(BB1:BB4,{1})	('5₽-',)	n	0.0
+german_currency	countif	1047	COUNTIF(BB1:BB4,{1})	('(5₽)',)	n	0.0
+german_currency	countif	1048	COUNTIF(BB1:BB4,{1})	('(₽5)',)	n	0.0
+german_currency	countif	1049	COUNTIF(BB1:BB4,{1})	('(5 ₽)',)	n	0.0
+german_currency	countif	1050	COUNTIF(BB1:BB4,{1})	('+5 ₽',)	n	0.0
+german_currency	countif	1051	COUNTIF(BB1:BB4,{1})	('1,234.5 ₽',)	n	0.0
+german_currency	countif	1052	COUNTIF(BB1:BB4,{1})	('₽1,234.5',)	n	0.0
+german_currency	countif	1053	COUNTIF(BB1:BB4,{1})	('5 ₽ ',)	n	0.0
+german_currency	countif	1054	COUNTIF(BB1:BB4,{1})	('5.5₽',)	n	0.0
+german_currency	countif	1055	COUNTIF(BB1:BB4,{1})	('5₺',)	n	0.0
+german_currency	countif	1056	COUNTIF(BB1:BB4,{1})	('5 ₺',)	n	0.0
+german_currency	countif	1057	COUNTIF(BB1:BB4,{1})	('₺5',)	n	0.0
+german_currency	countif	1058	COUNTIF(BB1:BB4,{1})	('₺ 5',)	n	0.0
+german_currency	countif	1059	COUNTIF(BB1:BB4,{1})	('-5₺',)	n	0.0
+german_currency	countif	1060	COUNTIF(BB1:BB4,{1})	('-5 ₺',)	n	0.0
+german_currency	countif	1061	COUNTIF(BB1:BB4,{1})	('₺-5',)	n	0.0
+german_currency	countif	1062	COUNTIF(BB1:BB4,{1})	('-₺5',)	n	0.0
+german_currency	countif	1063	COUNTIF(BB1:BB4,{1})	('5₺-',)	n	0.0
+german_currency	countif	1064	COUNTIF(BB1:BB4,{1})	('(5₺)',)	n	0.0
+german_currency	countif	1065	COUNTIF(BB1:BB4,{1})	('(₺5)',)	n	0.0
+german_currency	countif	1066	COUNTIF(BB1:BB4,{1})	('(5 ₺)',)	n	0.0
+german_currency	countif	1067	COUNTIF(BB1:BB4,{1})	('+5 ₺',)	n	0.0
+german_currency	countif	1068	COUNTIF(BB1:BB4,{1})	('1,234.5 ₺',)	n	0.0
+german_currency	countif	1069	COUNTIF(BB1:BB4,{1})	('₺1,234.5',)	n	0.0
+german_currency	countif	1070	COUNTIF(BB1:BB4,{1})	('5 ₺ ',)	n	0.0
+german_currency	countif	1071	COUNTIF(BB1:BB4,{1})	('5.5₺',)	n	0.0
+german_currency	countif	1072	COUNTIF(BB1:BB4,{1})	('5₪',)	n	0.0
+german_currency	countif	1073	COUNTIF(BB1:BB4,{1})	('5 ₪',)	n	0.0
+german_currency	countif	1074	COUNTIF(BB1:BB4,{1})	('₪5',)	n	0.0
+german_currency	countif	1075	COUNTIF(BB1:BB4,{1})	('₪ 5',)	n	0.0
+german_currency	countif	1076	COUNTIF(BB1:BB4,{1})	('-5₪',)	n	0.0
+german_currency	countif	1077	COUNTIF(BB1:BB4,{1})	('-5 ₪',)	n	0.0
+german_currency	countif	1078	COUNTIF(BB1:BB4,{1})	('₪-5',)	n	0.0
+german_currency	countif	1079	COUNTIF(BB1:BB4,{1})	('-₪5',)	n	0.0
+german_currency	countif	1080	COUNTIF(BB1:BB4,{1})	('5₪-',)	n	0.0
+german_currency	countif	1081	COUNTIF(BB1:BB4,{1})	('(5₪)',)	n	0.0
+german_currency	countif	1082	COUNTIF(BB1:BB4,{1})	('(₪5)',)	n	0.0
+german_currency	countif	1083	COUNTIF(BB1:BB4,{1})	('(5 ₪)',)	n	0.0
+german_currency	countif	1084	COUNTIF(BB1:BB4,{1})	('+5 ₪',)	n	0.0
+german_currency	countif	1085	COUNTIF(BB1:BB4,{1})	('1,234.5 ₪',)	n	0.0
+german_currency	countif	1086	COUNTIF(BB1:BB4,{1})	('₪1,234.5',)	n	0.0
+german_currency	countif	1087	COUNTIF(BB1:BB4,{1})	('5 ₪ ',)	n	0.0
+german_currency	countif	1088	COUNTIF(BB1:BB4,{1})	('5.5₪',)	n	0.0
+german_currency	countif	1089	COUNTIF(BB1:BB4,{1})	('5฿',)	n	0.0
+german_currency	countif	1090	COUNTIF(BB1:BB4,{1})	('5 ฿',)	n	0.0
+german_currency	countif	1091	COUNTIF(BB1:BB4,{1})	('฿5',)	n	0.0
+german_currency	countif	1092	COUNTIF(BB1:BB4,{1})	('฿ 5',)	n	0.0
+german_currency	countif	1093	COUNTIF(BB1:BB4,{1})	('-5฿',)	n	0.0
+german_currency	countif	1094	COUNTIF(BB1:BB4,{1})	('-5 ฿',)	n	0.0
+german_currency	countif	1095	COUNTIF(BB1:BB4,{1})	('฿-5',)	n	0.0
+german_currency	countif	1096	COUNTIF(BB1:BB4,{1})	('-฿5',)	n	0.0
+german_currency	countif	1097	COUNTIF(BB1:BB4,{1})	('5฿-',)	n	0.0
+german_currency	countif	1098	COUNTIF(BB1:BB4,{1})	('(5฿)',)	n	0.0
+german_currency	countif	1099	COUNTIF(BB1:BB4,{1})	('(฿5)',)	n	0.0
+german_currency	countif	1100	COUNTIF(BB1:BB4,{1})	('(5 ฿)',)	n	0.0
+german_currency	countif	1101	COUNTIF(BB1:BB4,{1})	('+5 ฿',)	n	0.0
+german_currency	countif	1102	COUNTIF(BB1:BB4,{1})	('1,234.5 ฿',)	n	0.0
+german_currency	countif	1103	COUNTIF(BB1:BB4,{1})	('฿1,234.5',)	n	0.0
+german_currency	countif	1104	COUNTIF(BB1:BB4,{1})	('5 ฿ ',)	n	0.0
+german_currency	countif	1105	COUNTIF(BB1:BB4,{1})	('5.5฿',)	n	0.0
+german_currency	countif	1106	COUNTIF(BB1:BB4,{1})	('5₫',)	n	0.0
+german_currency	countif	1107	COUNTIF(BB1:BB4,{1})	('5 ₫',)	n	0.0
+german_currency	countif	1108	COUNTIF(BB1:BB4,{1})	('₫5',)	n	0.0
+german_currency	countif	1109	COUNTIF(BB1:BB4,{1})	('₫ 5',)	n	0.0
+german_currency	countif	1110	COUNTIF(BB1:BB4,{1})	('-5₫',)	n	0.0
+german_currency	countif	1111	COUNTIF(BB1:BB4,{1})	('-5 ₫',)	n	0.0
+german_currency	countif	1112	COUNTIF(BB1:BB4,{1})	('₫-5',)	n	0.0
+german_currency	countif	1113	COUNTIF(BB1:BB4,{1})	('-₫5',)	n	0.0
+german_currency	countif	1114	COUNTIF(BB1:BB4,{1})	('5₫-',)	n	0.0
+german_currency	countif	1115	COUNTIF(BB1:BB4,{1})	('(5₫)',)	n	0.0
+german_currency	countif	1116	COUNTIF(BB1:BB4,{1})	('(₫5)',)	n	0.0
+german_currency	countif	1117	COUNTIF(BB1:BB4,{1})	('(5 ₫)',)	n	0.0
+german_currency	countif	1118	COUNTIF(BB1:BB4,{1})	('+5 ₫',)	n	0.0
+german_currency	countif	1119	COUNTIF(BB1:BB4,{1})	('1,234.5 ₫',)	n	0.0
+german_currency	countif	1120	COUNTIF(BB1:BB4,{1})	('₫1,234.5',)	n	0.0
+german_currency	countif	1121	COUNTIF(BB1:BB4,{1})	('5 ₫ ',)	n	0.0
+german_currency	countif	1122	COUNTIF(BB1:BB4,{1})	('5.5₫',)	n	0.0
+german_currency	countif	1123	COUNTIF(BB1:BB4,{1})	('5₱',)	n	0.0
+german_currency	countif	1124	COUNTIF(BB1:BB4,{1})	('5 ₱',)	n	0.0
+german_currency	countif	1125	COUNTIF(BB1:BB4,{1})	('₱5',)	n	0.0
+german_currency	countif	1126	COUNTIF(BB1:BB4,{1})	('₱ 5',)	n	0.0
+german_currency	countif	1127	COUNTIF(BB1:BB4,{1})	('-5₱',)	n	0.0
+german_currency	countif	1128	COUNTIF(BB1:BB4,{1})	('-5 ₱',)	n	0.0
+german_currency	countif	1129	COUNTIF(BB1:BB4,{1})	('₱-5',)	n	0.0
+german_currency	countif	1130	COUNTIF(BB1:BB4,{1})	('-₱5',)	n	0.0
+german_currency	countif	1131	COUNTIF(BB1:BB4,{1})	('5₱-',)	n	0.0
+german_currency	countif	1132	COUNTIF(BB1:BB4,{1})	('(5₱)',)	n	0.0
+german_currency	countif	1133	COUNTIF(BB1:BB4,{1})	('(₱5)',)	n	0.0
+german_currency	countif	1134	COUNTIF(BB1:BB4,{1})	('(5 ₱)',)	n	0.0
+german_currency	countif	1135	COUNTIF(BB1:BB4,{1})	('+5 ₱',)	n	0.0
+german_currency	countif	1136	COUNTIF(BB1:BB4,{1})	('1,234.5 ₱',)	n	0.0
+german_currency	countif	1137	COUNTIF(BB1:BB4,{1})	('₱1,234.5',)	n	0.0
+german_currency	countif	1138	COUNTIF(BB1:BB4,{1})	('5 ₱ ',)	n	0.0
+german_currency	countif	1139	COUNTIF(BB1:BB4,{1})	('5.5₱',)	n	0.0
+german_currency	countif	1140	COUNTIF(BB1:BB4,{1})	('5₴',)	n	0.0
+german_currency	countif	1141	COUNTIF(BB1:BB4,{1})	('5 ₴',)	n	0.0
+german_currency	countif	1142	COUNTIF(BB1:BB4,{1})	('₴5',)	n	0.0
+german_currency	countif	1143	COUNTIF(BB1:BB4,{1})	('₴ 5',)	n	0.0
+german_currency	countif	1144	COUNTIF(BB1:BB4,{1})	('-5₴',)	n	0.0
+german_currency	countif	1145	COUNTIF(BB1:BB4,{1})	('-5 ₴',)	n	0.0
+german_currency	countif	1146	COUNTIF(BB1:BB4,{1})	('₴-5',)	n	0.0
+german_currency	countif	1147	COUNTIF(BB1:BB4,{1})	('-₴5',)	n	0.0
+german_currency	countif	1148	COUNTIF(BB1:BB4,{1})	('5₴-',)	n	0.0
+german_currency	countif	1149	COUNTIF(BB1:BB4,{1})	('(5₴)',)	n	0.0
+german_currency	countif	1150	COUNTIF(BB1:BB4,{1})	('(₴5)',)	n	0.0
+german_currency	countif	1151	COUNTIF(BB1:BB4,{1})	('(5 ₴)',)	n	0.0
+german_currency	countif	1152	COUNTIF(BB1:BB4,{1})	('+5 ₴',)	n	0.0
+german_currency	countif	1153	COUNTIF(BB1:BB4,{1})	('1,234.5 ₴',)	n	0.0
+german_currency	countif	1154	COUNTIF(BB1:BB4,{1})	('₴1,234.5',)	n	0.0
+german_currency	countif	1155	COUNTIF(BB1:BB4,{1})	('5 ₴ ',)	n	0.0
+german_currency	countif	1156	COUNTIF(BB1:BB4,{1})	('5.5₴',)	n	0.0
+german_currency	countif	1157	COUNTIF(BB1:BB4,{1})	('5₦',)	n	0.0
+german_currency	countif	1158	COUNTIF(BB1:BB4,{1})	('5 ₦',)	n	0.0
+german_currency	countif	1159	COUNTIF(BB1:BB4,{1})	('₦5',)	n	0.0
+german_currency	countif	1160	COUNTIF(BB1:BB4,{1})	('₦ 5',)	n	0.0
+german_currency	countif	1161	COUNTIF(BB1:BB4,{1})	('-5₦',)	n	0.0
+german_currency	countif	1162	COUNTIF(BB1:BB4,{1})	('-5 ₦',)	n	0.0
+german_currency	countif	1163	COUNTIF(BB1:BB4,{1})	('₦-5',)	n	0.0
+german_currency	countif	1164	COUNTIF(BB1:BB4,{1})	('-₦5',)	n	0.0
+german_currency	countif	1165	COUNTIF(BB1:BB4,{1})	('5₦-',)	n	0.0
+german_currency	countif	1166	COUNTIF(BB1:BB4,{1})	('(5₦)',)	n	0.0
+german_currency	countif	1167	COUNTIF(BB1:BB4,{1})	('(₦5)',)	n	0.0
+german_currency	countif	1168	COUNTIF(BB1:BB4,{1})	('(5 ₦)',)	n	0.0
+german_currency	countif	1169	COUNTIF(BB1:BB4,{1})	('+5 ₦',)	n	0.0
+german_currency	countif	1170	COUNTIF(BB1:BB4,{1})	('1,234.5 ₦',)	n	0.0
+german_currency	countif	1171	COUNTIF(BB1:BB4,{1})	('₦1,234.5',)	n	0.0
+german_currency	countif	1172	COUNTIF(BB1:BB4,{1})	('5 ₦ ',)	n	0.0
+german_currency	countif	1173	COUNTIF(BB1:BB4,{1})	('5.5₦',)	n	0.0
+german_currency	countif	1174	COUNTIF(BB1:BB4,{1})	('5₡',)	n	0.0
+german_currency	countif	1175	COUNTIF(BB1:BB4,{1})	('5 ₡',)	n	0.0
+german_currency	countif	1176	COUNTIF(BB1:BB4,{1})	('₡5',)	n	0.0
+german_currency	countif	1177	COUNTIF(BB1:BB4,{1})	('₡ 5',)	n	0.0
+german_currency	countif	1178	COUNTIF(BB1:BB4,{1})	('-5₡',)	n	0.0
+german_currency	countif	1179	COUNTIF(BB1:BB4,{1})	('-5 ₡',)	n	0.0
+german_currency	countif	1180	COUNTIF(BB1:BB4,{1})	('₡-5',)	n	0.0
+german_currency	countif	1181	COUNTIF(BB1:BB4,{1})	('-₡5',)	n	0.0
+german_currency	countif	1182	COUNTIF(BB1:BB4,{1})	('5₡-',)	n	0.0
+german_currency	countif	1183	COUNTIF(BB1:BB4,{1})	('(5₡)',)	n	0.0
+german_currency	countif	1184	COUNTIF(BB1:BB4,{1})	('(₡5)',)	n	0.0
+german_currency	countif	1185	COUNTIF(BB1:BB4,{1})	('(5 ₡)',)	n	0.0
+german_currency	countif	1186	COUNTIF(BB1:BB4,{1})	('+5 ₡',)	n	0.0
+german_currency	countif	1187	COUNTIF(BB1:BB4,{1})	('1,234.5 ₡',)	n	0.0
+german_currency	countif	1188	COUNTIF(BB1:BB4,{1})	('₡1,234.5',)	n	0.0
+german_currency	countif	1189	COUNTIF(BB1:BB4,{1})	('5 ₡ ',)	n	0.0
+german_currency	countif	1190	COUNTIF(BB1:BB4,{1})	('5.5₡',)	n	0.0
+german_currency	countif	1191	COUNTIF(BB1:BB4,{1})	('5₲',)	n	0.0
+german_currency	countif	1192	COUNTIF(BB1:BB4,{1})	('5 ₲',)	n	0.0
+german_currency	countif	1193	COUNTIF(BB1:BB4,{1})	('₲5',)	n	0.0
+german_currency	countif	1194	COUNTIF(BB1:BB4,{1})	('₲ 5',)	n	0.0
+german_currency	countif	1195	COUNTIF(BB1:BB4,{1})	('-5₲',)	n	0.0
+german_currency	countif	1196	COUNTIF(BB1:BB4,{1})	('-5 ₲',)	n	0.0
+german_currency	countif	1197	COUNTIF(BB1:BB4,{1})	('₲-5',)	n	0.0
+german_currency	countif	1198	COUNTIF(BB1:BB4,{1})	('-₲5',)	n	0.0
+german_currency	countif	1199	COUNTIF(BB1:BB4,{1})	('5₲-',)	n	0.0
+german_currency	countif	1200	COUNTIF(BB1:BB4,{1})	('(5₲)',)	n	0.0
+german_currency	countif	1201	COUNTIF(BB1:BB4,{1})	('(₲5)',)	n	0.0
+german_currency	countif	1202	COUNTIF(BB1:BB4,{1})	('(5 ₲)',)	n	0.0
+german_currency	countif	1203	COUNTIF(BB1:BB4,{1})	('+5 ₲',)	n	0.0
+german_currency	countif	1204	COUNTIF(BB1:BB4,{1})	('1,234.5 ₲',)	n	0.0
+german_currency	countif	1205	COUNTIF(BB1:BB4,{1})	('₲1,234.5',)	n	0.0
+german_currency	countif	1206	COUNTIF(BB1:BB4,{1})	('5 ₲ ',)	n	0.0
+german_currency	countif	1207	COUNTIF(BB1:BB4,{1})	('5.5₲',)	n	0.0
+german_currency	countif	1208	COUNTIF(BB1:BB4,{1})	('5₵',)	n	0.0
+german_currency	countif	1209	COUNTIF(BB1:BB4,{1})	('5 ₵',)	n	0.0
+german_currency	countif	1210	COUNTIF(BB1:BB4,{1})	('₵5',)	n	0.0
+german_currency	countif	1211	COUNTIF(BB1:BB4,{1})	('₵ 5',)	n	0.0
+german_currency	countif	1212	COUNTIF(BB1:BB4,{1})	('-5₵',)	n	0.0
+german_currency	countif	1213	COUNTIF(BB1:BB4,{1})	('-5 ₵',)	n	0.0
+german_currency	countif	1214	COUNTIF(BB1:BB4,{1})	('₵-5',)	n	0.0
+german_currency	countif	1215	COUNTIF(BB1:BB4,{1})	('-₵5',)	n	0.0
+german_currency	countif	1216	COUNTIF(BB1:BB4,{1})	('5₵-',)	n	0.0
+german_currency	countif	1217	COUNTIF(BB1:BB4,{1})	('(5₵)',)	n	0.0
+german_currency	countif	1218	COUNTIF(BB1:BB4,{1})	('(₵5)',)	n	0.0
+german_currency	countif	1219	COUNTIF(BB1:BB4,{1})	('(5 ₵)',)	n	0.0
+german_currency	countif	1220	COUNTIF(BB1:BB4,{1})	('+5 ₵',)	n	0.0
+german_currency	countif	1221	COUNTIF(BB1:BB4,{1})	('1,234.5 ₵',)	n	0.0
+german_currency	countif	1222	COUNTIF(BB1:BB4,{1})	('₵1,234.5',)	n	0.0
+german_currency	countif	1223	COUNTIF(BB1:BB4,{1})	('5 ₵ ',)	n	0.0
+german_currency	countif	1224	COUNTIF(BB1:BB4,{1})	('5.5₵',)	n	0.0
+german_currency	countif	1225	COUNTIF(BB1:BB4,{1})	('5₸',)	n	0.0
+german_currency	countif	1226	COUNTIF(BB1:BB4,{1})	('5 ₸',)	n	0.0
+german_currency	countif	1227	COUNTIF(BB1:BB4,{1})	('₸5',)	n	0.0
+german_currency	countif	1228	COUNTIF(BB1:BB4,{1})	('₸ 5',)	n	0.0
+german_currency	countif	1229	COUNTIF(BB1:BB4,{1})	('-5₸',)	n	0.0
+german_currency	countif	1230	COUNTIF(BB1:BB4,{1})	('-5 ₸',)	n	0.0
+german_currency	countif	1231	COUNTIF(BB1:BB4,{1})	('₸-5',)	n	0.0
+german_currency	countif	1232	COUNTIF(BB1:BB4,{1})	('-₸5',)	n	0.0
+german_currency	countif	1233	COUNTIF(BB1:BB4,{1})	('5₸-',)	n	0.0
+german_currency	countif	1234	COUNTIF(BB1:BB4,{1})	('(5₸)',)	n	0.0
+german_currency	countif	1235	COUNTIF(BB1:BB4,{1})	('(₸5)',)	n	0.0
+german_currency	countif	1236	COUNTIF(BB1:BB4,{1})	('(5 ₸)',)	n	0.0
+german_currency	countif	1237	COUNTIF(BB1:BB4,{1})	('+5 ₸',)	n	0.0
+german_currency	countif	1238	COUNTIF(BB1:BB4,{1})	('1,234.5 ₸',)	n	0.0
+german_currency	countif	1239	COUNTIF(BB1:BB4,{1})	('₸1,234.5',)	n	0.0
+german_currency	countif	1240	COUNTIF(BB1:BB4,{1})	('5 ₸ ',)	n	0.0
+german_currency	countif	1241	COUNTIF(BB1:BB4,{1})	('5.5₸',)	n	0.0
+german_currency	countif	1242	COUNTIF(BB1:BB4,{1})	('5₼',)	n	0.0
+german_currency	countif	1243	COUNTIF(BB1:BB4,{1})	('5 ₼',)	n	0.0
+german_currency	countif	1244	COUNTIF(BB1:BB4,{1})	('₼5',)	n	0.0
+german_currency	countif	1245	COUNTIF(BB1:BB4,{1})	('₼ 5',)	n	0.0
+german_currency	countif	1246	COUNTIF(BB1:BB4,{1})	('-5₼',)	n	0.0
+german_currency	countif	1247	COUNTIF(BB1:BB4,{1})	('-5 ₼',)	n	0.0
+german_currency	countif	1248	COUNTIF(BB1:BB4,{1})	('₼-5',)	n	0.0
+german_currency	countif	1249	COUNTIF(BB1:BB4,{1})	('-₼5',)	n	0.0
+german_currency	countif	1250	COUNTIF(BB1:BB4,{1})	('5₼-',)	n	0.0
+german_currency	countif	1251	COUNTIF(BB1:BB4,{1})	('(5₼)',)	n	0.0
+german_currency	countif	1252	COUNTIF(BB1:BB4,{1})	('(₼5)',)	n	0.0
+german_currency	countif	1253	COUNTIF(BB1:BB4,{1})	('(5 ₼)',)	n	0.0
+german_currency	countif	1254	COUNTIF(BB1:BB4,{1})	('+5 ₼',)	n	0.0
+german_currency	countif	1255	COUNTIF(BB1:BB4,{1})	('1,234.5 ₼',)	n	0.0
+german_currency	countif	1256	COUNTIF(BB1:BB4,{1})	('₼1,234.5',)	n	0.0
+german_currency	countif	1257	COUNTIF(BB1:BB4,{1})	('5 ₼ ',)	n	0.0
+german_currency	countif	1258	COUNTIF(BB1:BB4,{1})	('5.5₼',)	n	0.0
+german_currency	countif	1259	COUNTIF(BB1:BB4,{1})	('5₾',)	n	0.0
+german_currency	countif	1260	COUNTIF(BB1:BB4,{1})	('5 ₾',)	n	0.0
+german_currency	countif	1261	COUNTIF(BB1:BB4,{1})	('₾5',)	n	0.0
+german_currency	countif	1262	COUNTIF(BB1:BB4,{1})	('₾ 5',)	n	0.0
+german_currency	countif	1263	COUNTIF(BB1:BB4,{1})	('-5₾',)	n	0.0
+german_currency	countif	1264	COUNTIF(BB1:BB4,{1})	('-5 ₾',)	n	0.0
+german_currency	countif	1265	COUNTIF(BB1:BB4,{1})	('₾-5',)	n	0.0
+german_currency	countif	1266	COUNTIF(BB1:BB4,{1})	('-₾5',)	n	0.0
+german_currency	countif	1267	COUNTIF(BB1:BB4,{1})	('5₾-',)	n	0.0
+german_currency	countif	1268	COUNTIF(BB1:BB4,{1})	('(5₾)',)	n	0.0
+german_currency	countif	1269	COUNTIF(BB1:BB4,{1})	('(₾5)',)	n	0.0
+german_currency	countif	1270	COUNTIF(BB1:BB4,{1})	('(5 ₾)',)	n	0.0
+german_currency	countif	1271	COUNTIF(BB1:BB4,{1})	('+5 ₾',)	n	0.0
+german_currency	countif	1272	COUNTIF(BB1:BB4,{1})	('1,234.5 ₾',)	n	0.0
+german_currency	countif	1273	COUNTIF(BB1:BB4,{1})	('₾1,234.5',)	n	0.0
+german_currency	countif	1274	COUNTIF(BB1:BB4,{1})	('5 ₾ ',)	n	0.0
+german_currency	countif	1275	COUNTIF(BB1:BB4,{1})	('5.5₾',)	n	0.0
+german_currency	countif	1276	COUNTIF(BB1:BB4,{1})	('5¤',)	n	0.0
+german_currency	countif	1277	COUNTIF(BB1:BB4,{1})	('5 ¤',)	n	0.0
+german_currency	countif	1278	COUNTIF(BB1:BB4,{1})	('¤5',)	n	0.0
+german_currency	countif	1279	COUNTIF(BB1:BB4,{1})	('¤ 5',)	n	0.0
+german_currency	countif	1280	COUNTIF(BB1:BB4,{1})	('-5¤',)	n	0.0
+german_currency	countif	1281	COUNTIF(BB1:BB4,{1})	('-5 ¤',)	n	0.0
+german_currency	countif	1282	COUNTIF(BB1:BB4,{1})	('¤-5',)	n	0.0
+german_currency	countif	1283	COUNTIF(BB1:BB4,{1})	('-¤5',)	n	0.0
+german_currency	countif	1284	COUNTIF(BB1:BB4,{1})	('5¤-',)	n	0.0
+german_currency	countif	1285	COUNTIF(BB1:BB4,{1})	('(5¤)',)	n	0.0
+german_currency	countif	1286	COUNTIF(BB1:BB4,{1})	('(¤5)',)	n	0.0
+german_currency	countif	1287	COUNTIF(BB1:BB4,{1})	('(5 ¤)',)	n	0.0
+german_currency	countif	1288	COUNTIF(BB1:BB4,{1})	('+5 ¤',)	n	0.0
+german_currency	countif	1289	COUNTIF(BB1:BB4,{1})	('1,234.5 ¤',)	n	0.0
+german_currency	countif	1290	COUNTIF(BB1:BB4,{1})	('¤1,234.5',)	n	0.0
+german_currency	countif	1291	COUNTIF(BB1:BB4,{1})	('5 ¤ ',)	n	0.0
+german_currency	countif	1292	COUNTIF(BB1:BB4,{1})	('5.5¤',)	n	0.0
+german_currency	countif	1293	COUNTIF(BB1:BB4,{1})	('5kr',)	n	0.0
+german_currency	countif	1294	COUNTIF(BB1:BB4,{1})	('5 kr',)	n	0.0
+german_currency	countif	1295	COUNTIF(BB1:BB4,{1})	('kr5',)	n	0.0
+german_currency	countif	1296	COUNTIF(BB1:BB4,{1})	('kr 5',)	n	0.0
+german_currency	countif	1297	COUNTIF(BB1:BB4,{1})	('-5kr',)	n	0.0
+german_currency	countif	1298	COUNTIF(BB1:BB4,{1})	('-5 kr',)	n	0.0
+german_currency	countif	1299	COUNTIF(BB1:BB4,{1})	('kr-5',)	n	0.0
+german_currency	countif	1300	COUNTIF(BB1:BB4,{1})	('-kr5',)	n	0.0
+german_currency	countif	1301	COUNTIF(BB1:BB4,{1})	('5kr-',)	n	0.0
+german_currency	countif	1302	COUNTIF(BB1:BB4,{1})	('(5kr)',)	n	0.0
+german_currency	countif	1303	COUNTIF(BB1:BB4,{1})	('(kr5)',)	n	0.0
+german_currency	countif	1304	COUNTIF(BB1:BB4,{1})	('(5 kr)',)	n	0.0
+german_currency	countif	1305	COUNTIF(BB1:BB4,{1})	('+5 kr',)	n	0.0
+german_currency	countif	1306	COUNTIF(BB1:BB4,{1})	('1,234.5 kr',)	n	0.0
+german_currency	countif	1307	COUNTIF(BB1:BB4,{1})	('kr1,234.5',)	n	0.0
+german_currency	countif	1308	COUNTIF(BB1:BB4,{1})	('5 kr ',)	n	0.0
+german_currency	countif	1309	COUNTIF(BB1:BB4,{1})	('5.5kr',)	n	0.0
+german_currency	countif	1310	COUNTIF(BB1:BB4,{1})	('5zł',)	n	0.0
+german_currency	countif	1311	COUNTIF(BB1:BB4,{1})	('5 zł',)	n	0.0
+german_currency	countif	1312	COUNTIF(BB1:BB4,{1})	('zł5',)	n	0.0
+german_currency	countif	1313	COUNTIF(BB1:BB4,{1})	('zł 5',)	n	0.0
+german_currency	countif	1314	COUNTIF(BB1:BB4,{1})	('-5zł',)	n	0.0
+german_currency	countif	1315	COUNTIF(BB1:BB4,{1})	('-5 zł',)	n	0.0
+german_currency	countif	1316	COUNTIF(BB1:BB4,{1})	('zł-5',)	n	0.0
+german_currency	countif	1317	COUNTIF(BB1:BB4,{1})	('-zł5',)	n	0.0
+german_currency	countif	1318	COUNTIF(BB1:BB4,{1})	('5zł-',)	n	0.0
+german_currency	countif	1319	COUNTIF(BB1:BB4,{1})	('(5zł)',)	n	0.0
+german_currency	countif	1320	COUNTIF(BB1:BB4,{1})	('(zł5)',)	n	0.0
+german_currency	countif	1321	COUNTIF(BB1:BB4,{1})	('(5 zł)',)	n	0.0
+german_currency	countif	1322	COUNTIF(BB1:BB4,{1})	('+5 zł',)	n	0.0
+german_currency	countif	1323	COUNTIF(BB1:BB4,{1})	('1,234.5 zł',)	n	0.0
+german_currency	countif	1324	COUNTIF(BB1:BB4,{1})	('zł1,234.5',)	n	0.0
+german_currency	countif	1325	COUNTIF(BB1:BB4,{1})	('5 zł ',)	n	0.0
+german_currency	countif	1326	COUNTIF(BB1:BB4,{1})	('5.5zł',)	n	0.0
+german_currency	countif	1327	COUNTIF(BB1:BB4,{1})	('5CHF',)	n	0.0
+german_currency	countif	1328	COUNTIF(BB1:BB4,{1})	('5 CHF',)	n	0.0
+german_currency	countif	1329	COUNTIF(BB1:BB4,{1})	('CHF5',)	n	0.0
+german_currency	countif	1330	COUNTIF(BB1:BB4,{1})	('CHF 5',)	n	0.0
+german_currency	countif	1331	COUNTIF(BB1:BB4,{1})	('-5CHF',)	n	0.0
+german_currency	countif	1332	COUNTIF(BB1:BB4,{1})	('-5 CHF',)	n	0.0
+german_currency	countif	1333	COUNTIF(BB1:BB4,{1})	('CHF-5',)	n	0.0
+german_currency	countif	1334	COUNTIF(BB1:BB4,{1})	('-CHF5',)	n	0.0
+german_currency	countif	1335	COUNTIF(BB1:BB4,{1})	('5CHF-',)	n	0.0
+german_currency	countif	1336	COUNTIF(BB1:BB4,{1})	('(5CHF)',)	n	0.0
+german_currency	countif	1337	COUNTIF(BB1:BB4,{1})	('(CHF5)',)	n	0.0
+german_currency	countif	1338	COUNTIF(BB1:BB4,{1})	('(5 CHF)',)	n	0.0
+german_currency	countif	1339	COUNTIF(BB1:BB4,{1})	('+5 CHF',)	n	0.0
+german_currency	countif	1340	COUNTIF(BB1:BB4,{1})	('1,234.5 CHF',)	n	0.0
+german_currency	countif	1341	COUNTIF(BB1:BB4,{1})	('CHF1,234.5',)	n	0.0
+german_currency	countif	1342	COUNTIF(BB1:BB4,{1})	('5 CHF ',)	n	0.0
+german_currency	countif	1343	COUNTIF(BB1:BB4,{1})	('5.5CHF',)	n	0.0
+german_currency	countif	1344	COUNTIF(BB1:BB4,{1})	('5R$',)	n	0.0
+german_currency	countif	1345	COUNTIF(BB1:BB4,{1})	('5 R$',)	n	0.0
+german_currency	countif	1346	COUNTIF(BB1:BB4,{1})	('R$5',)	n	0.0
+german_currency	countif	1347	COUNTIF(BB1:BB4,{1})	('R$ 5',)	n	0.0
+german_currency	countif	1348	COUNTIF(BB1:BB4,{1})	('-5R$',)	n	0.0
+german_currency	countif	1349	COUNTIF(BB1:BB4,{1})	('-5 R$',)	n	0.0
+german_currency	countif	1350	COUNTIF(BB1:BB4,{1})	('R$-5',)	n	0.0
+german_currency	countif	1351	COUNTIF(BB1:BB4,{1})	('-R$5',)	n	0.0
+german_currency	countif	1352	COUNTIF(BB1:BB4,{1})	('5R$-',)	n	0.0
+german_currency	countif	1353	COUNTIF(BB1:BB4,{1})	('(5R$)',)	n	0.0
+german_currency	countif	1354	COUNTIF(BB1:BB4,{1})	('(R$5)',)	n	0.0
+german_currency	countif	1355	COUNTIF(BB1:BB4,{1})	('(5 R$)',)	n	0.0
+german_currency	countif	1356	COUNTIF(BB1:BB4,{1})	('+5 R$',)	n	0.0
+german_currency	countif	1357	COUNTIF(BB1:BB4,{1})	('1,234.5 R$',)	n	0.0
+german_currency	countif	1358	COUNTIF(BB1:BB4,{1})	('R$1,234.5',)	n	0.0
+german_currency	countif	1359	COUNTIF(BB1:BB4,{1})	('5 R$ ',)	n	0.0
+german_currency	countif	1360	COUNTIF(BB1:BB4,{1})	('5.5R$',)	n	0.0
+german_currency	countif	1361	COUNTIF(BB1:BB4,{1})	('5US$',)	n	0.0
+german_currency	countif	1362	COUNTIF(BB1:BB4,{1})	('5 US$',)	n	0.0
+german_currency	countif	1363	COUNTIF(BB1:BB4,{1})	('US$5',)	n	0.0
+german_currency	countif	1364	COUNTIF(BB1:BB4,{1})	('US$ 5',)	n	0.0
+german_currency	countif	1365	COUNTIF(BB1:BB4,{1})	('-5US$',)	n	0.0
+german_currency	countif	1366	COUNTIF(BB1:BB4,{1})	('-5 US$',)	n	0.0
+german_currency	countif	1367	COUNTIF(BB1:BB4,{1})	('US$-5',)	n	0.0
+german_currency	countif	1368	COUNTIF(BB1:BB4,{1})	('-US$5',)	n	0.0
+german_currency	countif	1369	COUNTIF(BB1:BB4,{1})	('5US$-',)	n	0.0
+german_currency	countif	1370	COUNTIF(BB1:BB4,{1})	('(5US$)',)	n	0.0
+german_currency	countif	1371	COUNTIF(BB1:BB4,{1})	('(US$5)',)	n	0.0
+german_currency	countif	1372	COUNTIF(BB1:BB4,{1})	('(5 US$)',)	n	0.0
+german_currency	countif	1373	COUNTIF(BB1:BB4,{1})	('+5 US$',)	n	0.0
+german_currency	countif	1374	COUNTIF(BB1:BB4,{1})	('1,234.5 US$',)	n	0.0
+german_currency	countif	1375	COUNTIF(BB1:BB4,{1})	('US$1,234.5',)	n	0.0
+german_currency	countif	1376	COUNTIF(BB1:BB4,{1})	('5 US$ ',)	n	0.0
+german_currency	countif	1377	COUNTIF(BB1:BB4,{1})	('5.5US$',)	n	0.0
+german_currency	value	1378	VALUE({1})	('1.234,5 $',)	e	#VALUE!
+german_currency	value	1379	VALUE({1})	('$1.234,5',)	e	#VALUE!
+german_currency	value	1380	VALUE({1})	('5,5$',)	e	#VALUE!
+german_currency	value	1381	VALUE({1})	('1.234,5 €',)	n	1234.5
+german_currency	value	1382	VALUE({1})	('€1.234,5',)	n	1234.5
+german_currency	value	1383	VALUE({1})	('5,5€',)	n	5.5
+german_currency	value	1384	VALUE({1})	('1.234,5 £',)	e	#VALUE!
+german_currency	value	1385	VALUE({1})	('£1.234,5',)	e	#VALUE!
+german_currency	value	1386	VALUE({1})	('5,5£',)	e	#VALUE!
+german_currency	value	1387	VALUE({1})	('1.234,5 ¥',)	e	#VALUE!
+german_currency	value	1388	VALUE({1})	('¥1.234,5',)	e	#VALUE!
+german_currency	value	1389	VALUE({1})	('5,5¥',)	e	#VALUE!
+german_currency	value	1390	VALUE({1})	('1.234,5 ¢',)	e	#VALUE!
+german_currency	value	1391	VALUE({1})	('¢1.234,5',)	e	#VALUE!
+german_currency	value	1392	VALUE({1})	('5,5¢',)	e	#VALUE!
+german_currency	value	1393	VALUE({1})	('1.234,5 ₩',)	e	#VALUE!
+german_currency	value	1394	VALUE({1})	('₩1.234,5',)	e	#VALUE!
+german_currency	value	1395	VALUE({1})	('5,5₩',)	e	#VALUE!
+german_currency	value	1396	VALUE({1})	('1.234,5 ₹',)	e	#VALUE!
+german_currency	value	1397	VALUE({1})	('₹1.234,5',)	e	#VALUE!
+german_currency	value	1398	VALUE({1})	('5,5₹',)	e	#VALUE!
+german_currency	value	1399	VALUE({1})	('1.234,5 ₽',)	e	#VALUE!
+german_currency	value	1400	VALUE({1})	('₽1.234,5',)	e	#VALUE!
+german_currency	value	1401	VALUE({1})	('5,5₽',)	e	#VALUE!
+german_currency	value	1402	VALUE({1})	('1.234,5 ₺',)	e	#VALUE!
+german_currency	value	1403	VALUE({1})	('₺1.234,5',)	e	#VALUE!
+german_currency	value	1404	VALUE({1})	('5,5₺',)	e	#VALUE!
+german_currency	value	1405	VALUE({1})	('1.234,5 ₪',)	e	#VALUE!
+german_currency	value	1406	VALUE({1})	('₪1.234,5',)	e	#VALUE!
+german_currency	value	1407	VALUE({1})	('5,5₪',)	e	#VALUE!
+german_currency	value	1408	VALUE({1})	('1.234,5 ฿',)	e	#VALUE!
+german_currency	value	1409	VALUE({1})	('฿1.234,5',)	e	#VALUE!
+german_currency	value	1410	VALUE({1})	('5,5฿',)	e	#VALUE!
+german_currency	value	1411	VALUE({1})	('1.234,5 ₫',)	e	#VALUE!
+german_currency	value	1412	VALUE({1})	('₫1.234,5',)	e	#VALUE!
+german_currency	value	1413	VALUE({1})	('5,5₫',)	e	#VALUE!
+german_currency	value	1414	VALUE({1})	('1.234,5 ₱',)	e	#VALUE!
+german_currency	value	1415	VALUE({1})	('₱1.234,5',)	e	#VALUE!
+german_currency	value	1416	VALUE({1})	('5,5₱',)	e	#VALUE!
+german_currency	value	1417	VALUE({1})	('1.234,5 ₴',)	e	#VALUE!
+german_currency	value	1418	VALUE({1})	('₴1.234,5',)	e	#VALUE!
+german_currency	value	1419	VALUE({1})	('5,5₴',)	e	#VALUE!
+german_currency	value	1420	VALUE({1})	('1.234,5 ₦',)	e	#VALUE!
+german_currency	value	1421	VALUE({1})	('₦1.234,5',)	e	#VALUE!
+german_currency	value	1422	VALUE({1})	('5,5₦',)	e	#VALUE!
+german_currency	value	1423	VALUE({1})	('1.234,5 ₡',)	e	#VALUE!
+german_currency	value	1424	VALUE({1})	('₡1.234,5',)	e	#VALUE!
+german_currency	value	1425	VALUE({1})	('5,5₡',)	e	#VALUE!
+german_currency	value	1426	VALUE({1})	('1.234,5 ₲',)	e	#VALUE!
+german_currency	value	1427	VALUE({1})	('₲1.234,5',)	e	#VALUE!
+german_currency	value	1428	VALUE({1})	('5,5₲',)	e	#VALUE!
+german_currency	value	1429	VALUE({1})	('1.234,5 ₵',)	e	#VALUE!
+german_currency	value	1430	VALUE({1})	('₵1.234,5',)	e	#VALUE!
+german_currency	value	1431	VALUE({1})	('5,5₵',)	e	#VALUE!
+german_currency	value	1432	VALUE({1})	('1.234,5 ₸',)	e	#VALUE!
+german_currency	value	1433	VALUE({1})	('₸1.234,5',)	e	#VALUE!
+german_currency	value	1434	VALUE({1})	('5,5₸',)	e	#VALUE!
+german_currency	value	1435	VALUE({1})	('1.234,5 ₼',)	e	#VALUE!
+german_currency	value	1436	VALUE({1})	('₼1.234,5',)	e	#VALUE!
+german_currency	value	1437	VALUE({1})	('5,5₼',)	e	#VALUE!
+german_currency	value	1438	VALUE({1})	('1.234,5 ₾',)	e	#VALUE!
+german_currency	value	1439	VALUE({1})	('₾1.234,5',)	e	#VALUE!
+german_currency	value	1440	VALUE({1})	('5,5₾',)	e	#VALUE!
+german_currency	value	1441	VALUE({1})	('1.234,5 ¤',)	e	#VALUE!
+german_currency	value	1442	VALUE({1})	('¤1.234,5',)	e	#VALUE!
+german_currency	value	1443	VALUE({1})	('5,5¤',)	e	#VALUE!
+german_currency	value	1444	VALUE({1})	('1.234,5 kr',)	e	#VALUE!
+german_currency	value	1445	VALUE({1})	('kr1.234,5',)	e	#VALUE!
+german_currency	value	1446	VALUE({1})	('5,5kr',)	e	#VALUE!
+german_currency	value	1447	VALUE({1})	('1.234,5 zł',)	e	#VALUE!
+german_currency	value	1448	VALUE({1})	('zł1.234,5',)	e	#VALUE!
+german_currency	value	1449	VALUE({1})	('5,5zł',)	e	#VALUE!
+german_currency	value	1450	VALUE({1})	('1.234,5 CHF',)	e	#VALUE!
+german_currency	value	1451	VALUE({1})	('CHF1.234,5',)	e	#VALUE!
+german_currency	value	1452	VALUE({1})	('5,5CHF',)	e	#VALUE!
+german_currency	value	1453	VALUE({1})	('1.234,5 R$',)	e	#VALUE!
+german_currency	value	1454	VALUE({1})	('R$1.234,5',)	e	#VALUE!
+german_currency	value	1455	VALUE({1})	('5,5R$',)	e	#VALUE!
+german_currency	value	1456	VALUE({1})	('1.234,5 US$',)	e	#VALUE!
+german_currency	value	1457	VALUE({1})	('US$1.234,5',)	e	#VALUE!
+german_currency	value	1458	VALUE({1})	('5,5US$',)	e	#VALUE!
+german_currency	times	1459	{1}*1	('1.234,5 $',)	e	#VALUE!
+german_currency	times	1460	{1}*1	('$1.234,5',)	e	#VALUE!
+german_currency	times	1461	{1}*1	('5,5$',)	e	#VALUE!
+german_currency	times	1462	{1}*1	('1.234,5 €',)	n	1234.5
+german_currency	times	1463	{1}*1	('€1.234,5',)	n	1234.5
+german_currency	times	1464	{1}*1	('5,5€',)	n	5.5
+german_currency	times	1465	{1}*1	('1.234,5 £',)	e	#VALUE!
+german_currency	times	1466	{1}*1	('£1.234,5',)	e	#VALUE!
+german_currency	times	1467	{1}*1	('5,5£',)	e	#VALUE!
+german_currency	times	1468	{1}*1	('1.234,5 ¥',)	e	#VALUE!
+german_currency	times	1469	{1}*1	('¥1.234,5',)	e	#VALUE!
+german_currency	times	1470	{1}*1	('5,5¥',)	e	#VALUE!
+german_currency	times	1471	{1}*1	('1.234,5 ¢',)	e	#VALUE!
+german_currency	times	1472	{1}*1	('¢1.234,5',)	e	#VALUE!
+german_currency	times	1473	{1}*1	('5,5¢',)	e	#VALUE!
+german_currency	times	1474	{1}*1	('1.234,5 ₩',)	e	#VALUE!
+german_currency	times	1475	{1}*1	('₩1.234,5',)	e	#VALUE!
+german_currency	times	1476	{1}*1	('5,5₩',)	e	#VALUE!
+german_currency	times	1477	{1}*1	('1.234,5 ₹',)	e	#VALUE!
+german_currency	times	1478	{1}*1	('₹1.234,5',)	e	#VALUE!
+german_currency	times	1479	{1}*1	('5,5₹',)	e	#VALUE!
+german_currency	times	1480	{1}*1	('1.234,5 ₽',)	e	#VALUE!
+german_currency	times	1481	{1}*1	('₽1.234,5',)	e	#VALUE!
+german_currency	times	1482	{1}*1	('5,5₽',)	e	#VALUE!
+german_currency	times	1483	{1}*1	('1.234,5 ₺',)	e	#VALUE!
+german_currency	times	1484	{1}*1	('₺1.234,5',)	e	#VALUE!
+german_currency	times	1485	{1}*1	('5,5₺',)	e	#VALUE!
+german_currency	times	1486	{1}*1	('1.234,5 ₪',)	e	#VALUE!
+german_currency	times	1487	{1}*1	('₪1.234,5',)	e	#VALUE!
+german_currency	times	1488	{1}*1	('5,5₪',)	e	#VALUE!
+german_currency	times	1489	{1}*1	('1.234,5 ฿',)	e	#VALUE!
+german_currency	times	1490	{1}*1	('฿1.234,5',)	e	#VALUE!
+german_currency	times	1491	{1}*1	('5,5฿',)	e	#VALUE!
+german_currency	times	1492	{1}*1	('1.234,5 ₫',)	e	#VALUE!
+german_currency	times	1493	{1}*1	('₫1.234,5',)	e	#VALUE!
+german_currency	times	1494	{1}*1	('5,5₫',)	e	#VALUE!
+german_currency	times	1495	{1}*1	('1.234,5 ₱',)	e	#VALUE!
+german_currency	times	1496	{1}*1	('₱1.234,5',)	e	#VALUE!
+german_currency	times	1497	{1}*1	('5,5₱',)	e	#VALUE!
+german_currency	times	1498	{1}*1	('1.234,5 ₴',)	e	#VALUE!
+german_currency	times	1499	{1}*1	('₴1.234,5',)	e	#VALUE!
+german_currency	times	1500	{1}*1	('5,5₴',)	e	#VALUE!
+german_currency	times	1501	{1}*1	('1.234,5 ₦',)	e	#VALUE!
+german_currency	times	1502	{1}*1	('₦1.234,5',)	e	#VALUE!
+german_currency	times	1503	{1}*1	('5,5₦',)	e	#VALUE!
+german_currency	times	1504	{1}*1	('1.234,5 ₡',)	e	#VALUE!
+german_currency	times	1505	{1}*1	('₡1.234,5',)	e	#VALUE!
+german_currency	times	1506	{1}*1	('5,5₡',)	e	#VALUE!
+german_currency	times	1507	{1}*1	('1.234,5 ₲',)	e	#VALUE!
+german_currency	times	1508	{1}*1	('₲1.234,5',)	e	#VALUE!
+german_currency	times	1509	{1}*1	('5,5₲',)	e	#VALUE!
+german_currency	times	1510	{1}*1	('1.234,5 ₵',)	e	#VALUE!
+german_currency	times	1511	{1}*1	('₵1.234,5',)	e	#VALUE!
+german_currency	times	1512	{1}*1	('5,5₵',)	e	#VALUE!
+german_currency	times	1513	{1}*1	('1.234,5 ₸',)	e	#VALUE!
+german_currency	times	1514	{1}*1	('₸1.234,5',)	e	#VALUE!
+german_currency	times	1515	{1}*1	('5,5₸',)	e	#VALUE!
+german_currency	times	1516	{1}*1	('1.234,5 ₼',)	e	#VALUE!
+german_currency	times	1517	{1}*1	('₼1.234,5',)	e	#VALUE!
+german_currency	times	1518	{1}*1	('5,5₼',)	e	#VALUE!
+german_currency	times	1519	{1}*1	('1.234,5 ₾',)	e	#VALUE!
+german_currency	times	1520	{1}*1	('₾1.234,5',)	e	#VALUE!
+german_currency	times	1521	{1}*1	('5,5₾',)	e	#VALUE!
+german_currency	times	1522	{1}*1	('1.234,5 ¤',)	e	#VALUE!
+german_currency	times	1523	{1}*1	('¤1.234,5',)	e	#VALUE!
+german_currency	times	1524	{1}*1	('5,5¤',)	e	#VALUE!
+german_currency	times	1525	{1}*1	('1.234,5 kr',)	e	#VALUE!
+german_currency	times	1526	{1}*1	('kr1.234,5',)	e	#VALUE!
+german_currency	times	1527	{1}*1	('5,5kr',)	e	#VALUE!
+german_currency	times	1528	{1}*1	('1.234,5 zł',)	e	#VALUE!
+german_currency	times	1529	{1}*1	('zł1.234,5',)	e	#VALUE!
+german_currency	times	1530	{1}*1	('5,5zł',)	e	#VALUE!
+german_currency	times	1531	{1}*1	('1.234,5 CHF',)	e	#VALUE!
+german_currency	times	1532	{1}*1	('CHF1.234,5',)	e	#VALUE!
+german_currency	times	1533	{1}*1	('5,5CHF',)	e	#VALUE!
+german_currency	times	1534	{1}*1	('1.234,5 R$',)	e	#VALUE!
+german_currency	times	1535	{1}*1	('R$1.234,5',)	e	#VALUE!
+german_currency	times	1536	{1}*1	('5,5R$',)	e	#VALUE!
+german_currency	times	1537	{1}*1	('1.234,5 US$',)	e	#VALUE!
+german_currency	times	1538	{1}*1	('US$1.234,5',)	e	#VALUE!
+german_currency	times	1539	{1}*1	('5,5US$',)	e	#VALUE!
+german_currency	countif	1540	COUNTIF(BB1:BB4,{1})	('1.234,5 $',)	n	0.0
+german_currency	countif	1541	COUNTIF(BB1:BB4,{1})	('$1.234,5',)	n	0.0
+german_currency	countif	1542	COUNTIF(BB1:BB4,{1})	('5,5$',)	n	0.0
+german_currency	countif	1543	COUNTIF(BB1:BB4,{1})	('1.234,5 €',)	n	1.0
+german_currency	countif	1544	COUNTIF(BB1:BB4,{1})	('€1.234,5',)	n	0.0
+german_currency	countif	1545	COUNTIF(BB1:BB4,{1})	('5,5€',)	n	1.0
+german_currency	countif	1546	COUNTIF(BB1:BB4,{1})	('1.234,5 £',)	n	0.0
+german_currency	countif	1547	COUNTIF(BB1:BB4,{1})	('£1.234,5',)	n	0.0
+german_currency	countif	1548	COUNTIF(BB1:BB4,{1})	('5,5£',)	n	0.0
+german_currency	countif	1549	COUNTIF(BB1:BB4,{1})	('1.234,5 ¥',)	n	0.0
+german_currency	countif	1550	COUNTIF(BB1:BB4,{1})	('¥1.234,5',)	n	0.0
+german_currency	countif	1551	COUNTIF(BB1:BB4,{1})	('5,5¥',)	n	0.0
+german_currency	countif	1552	COUNTIF(BB1:BB4,{1})	('1.234,5 ¢',)	n	0.0
+german_currency	countif	1553	COUNTIF(BB1:BB4,{1})	('¢1.234,5',)	n	0.0
+german_currency	countif	1554	COUNTIF(BB1:BB4,{1})	('5,5¢',)	n	0.0
+german_currency	countif	1555	COUNTIF(BB1:BB4,{1})	('1.234,5 ₩',)	n	0.0
+german_currency	countif	1556	COUNTIF(BB1:BB4,{1})	('₩1.234,5',)	n	0.0
+german_currency	countif	1557	COUNTIF(BB1:BB4,{1})	('5,5₩',)	n	0.0
+german_currency	countif	1558	COUNTIF(BB1:BB4,{1})	('1.234,5 ₹',)	n	0.0
+german_currency	countif	1559	COUNTIF(BB1:BB4,{1})	('₹1.234,5',)	n	0.0
+german_currency	countif	1560	COUNTIF(BB1:BB4,{1})	('5,5₹',)	n	0.0
+german_currency	countif	1561	COUNTIF(BB1:BB4,{1})	('1.234,5 ₽',)	n	0.0
+german_currency	countif	1562	COUNTIF(BB1:BB4,{1})	('₽1.234,5',)	n	0.0
+german_currency	countif	1563	COUNTIF(BB1:BB4,{1})	('5,5₽',)	n	0.0
+german_currency	countif	1564	COUNTIF(BB1:BB4,{1})	('1.234,5 ₺',)	n	0.0
+german_currency	countif	1565	COUNTIF(BB1:BB4,{1})	('₺1.234,5',)	n	0.0
+german_currency	countif	1566	COUNTIF(BB1:BB4,{1})	('5,5₺',)	n	0.0
+german_currency	countif	1567	COUNTIF(BB1:BB4,{1})	('1.234,5 ₪',)	n	0.0
+german_currency	countif	1568	COUNTIF(BB1:BB4,{1})	('₪1.234,5',)	n	0.0
+german_currency	countif	1569	COUNTIF(BB1:BB4,{1})	('5,5₪',)	n	0.0
+german_currency	countif	1570	COUNTIF(BB1:BB4,{1})	('1.234,5 ฿',)	n	0.0
+german_currency	countif	1571	COUNTIF(BB1:BB4,{1})	('฿1.234,5',)	n	0.0
+german_currency	countif	1572	COUNTIF(BB1:BB4,{1})	('5,5฿',)	n	0.0
+german_currency	countif	1573	COUNTIF(BB1:BB4,{1})	('1.234,5 ₫',)	n	0.0
+german_currency	countif	1574	COUNTIF(BB1:BB4,{1})	('₫1.234,5',)	n	0.0
+german_currency	countif	1575	COUNTIF(BB1:BB4,{1})	('5,5₫',)	n	0.0
+german_currency	countif	1576	COUNTIF(BB1:BB4,{1})	('1.234,5 ₱',)	n	0.0
+german_currency	countif	1577	COUNTIF(BB1:BB4,{1})	('₱1.234,5',)	n	0.0
+german_currency	countif	1578	COUNTIF(BB1:BB4,{1})	('5,5₱',)	n	0.0
+german_currency	countif	1579	COUNTIF(BB1:BB4,{1})	('1.234,5 ₴',)	n	0.0
+german_currency	countif	1580	COUNTIF(BB1:BB4,{1})	('₴1.234,5',)	n	0.0
+german_currency	countif	1581	COUNTIF(BB1:BB4,{1})	('5,5₴',)	n	0.0
+german_currency	countif	1582	COUNTIF(BB1:BB4,{1})	('1.234,5 ₦',)	n	0.0
+german_currency	countif	1583	COUNTIF(BB1:BB4,{1})	('₦1.234,5',)	n	0.0
+german_currency	countif	1584	COUNTIF(BB1:BB4,{1})	('5,5₦',)	n	0.0
+german_currency	countif	1585	COUNTIF(BB1:BB4,{1})	('1.234,5 ₡',)	n	0.0
+german_currency	countif	1586	COUNTIF(BB1:BB4,{1})	('₡1.234,5',)	n	0.0
+german_currency	countif	1587	COUNTIF(BB1:BB4,{1})	('5,5₡',)	n	0.0
+german_currency	countif	1588	COUNTIF(BB1:BB4,{1})	('1.234,5 ₲',)	n	0.0
+german_currency	countif	1589	COUNTIF(BB1:BB4,{1})	('₲1.234,5',)	n	0.0
+german_currency	countif	1590	COUNTIF(BB1:BB4,{1})	('5,5₲',)	n	0.0
+german_currency	countif	1591	COUNTIF(BB1:BB4,{1})	('1.234,5 ₵',)	n	0.0
+german_currency	countif	1592	COUNTIF(BB1:BB4,{1})	('₵1.234,5',)	n	0.0
+german_currency	countif	1593	COUNTIF(BB1:BB4,{1})	('5,5₵',)	n	0.0
+german_currency	countif	1594	COUNTIF(BB1:BB4,{1})	('1.234,5 ₸',)	n	0.0
+german_currency	countif	1595	COUNTIF(BB1:BB4,{1})	('₸1.234,5',)	n	0.0
+german_currency	countif	1596	COUNTIF(BB1:BB4,{1})	('5,5₸',)	n	0.0
+german_currency	countif	1597	COUNTIF(BB1:BB4,{1})	('1.234,5 ₼',)	n	0.0
+german_currency	countif	1598	COUNTIF(BB1:BB4,{1})	('₼1.234,5',)	n	0.0
+german_currency	countif	1599	COUNTIF(BB1:BB4,{1})	('5,5₼',)	n	0.0
+german_currency	countif	1600	COUNTIF(BB1:BB4,{1})	('1.234,5 ₾',)	n	0.0
+german_currency	countif	1601	COUNTIF(BB1:BB4,{1})	('₾1.234,5',)	n	0.0
+german_currency	countif	1602	COUNTIF(BB1:BB4,{1})	('5,5₾',)	n	0.0
+german_currency	countif	1603	COUNTIF(BB1:BB4,{1})	('1.234,5 ¤',)	n	0.0
+german_currency	countif	1604	COUNTIF(BB1:BB4,{1})	('¤1.234,5',)	n	0.0
+german_currency	countif	1605	COUNTIF(BB1:BB4,{1})	('5,5¤',)	n	0.0
+german_currency	countif	1606	COUNTIF(BB1:BB4,{1})	('1.234,5 kr',)	n	0.0
+german_currency	countif	1607	COUNTIF(BB1:BB4,{1})	('kr1.234,5',)	n	0.0
+german_currency	countif	1608	COUNTIF(BB1:BB4,{1})	('5,5kr',)	n	0.0
+german_currency	countif	1609	COUNTIF(BB1:BB4,{1})	('1.234,5 zł',)	n	0.0
+german_currency	countif	1610	COUNTIF(BB1:BB4,{1})	('zł1.234,5',)	n	0.0
+german_currency	countif	1611	COUNTIF(BB1:BB4,{1})	('5,5zł',)	n	0.0
+german_currency	countif	1612	COUNTIF(BB1:BB4,{1})	('1.234,5 CHF',)	n	0.0
+german_currency	countif	1613	COUNTIF(BB1:BB4,{1})	('CHF1.234,5',)	n	0.0
+german_currency	countif	1614	COUNTIF(BB1:BB4,{1})	('5,5CHF',)	n	0.0
+german_currency	countif	1615	COUNTIF(BB1:BB4,{1})	('1.234,5 R$',)	n	0.0
+german_currency	countif	1616	COUNTIF(BB1:BB4,{1})	('R$1.234,5',)	n	0.0
+german_currency	countif	1617	COUNTIF(BB1:BB4,{1})	('5,5R$',)	n	0.0
+german_currency	countif	1618	COUNTIF(BB1:BB4,{1})	('1.234,5 US$',)	n	0.0
+german_currency	countif	1619	COUNTIF(BB1:BB4,{1})	('US$1.234,5',)	n	0.0
+german_currency	countif	1620	COUNTIF(BB1:BB4,{1})	('5,5US$',)	n	0.0

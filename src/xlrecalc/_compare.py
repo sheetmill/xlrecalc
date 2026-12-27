@@ -39,6 +39,7 @@ from xlrecalc import _casemaps, _letters
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import DEFAULT_PLATFORM
 from xlrecalc._quirks import Quirks
+from xlrecalc._regional import EN_US, Region
 from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, Value
 
 __all__ = [
@@ -228,7 +229,10 @@ def characters(text: str, platform: str) -> str:
 
 @functools.lru_cache(maxsize=4096)
 def spellings(character: str, platform: str) -> frozenset[str]:
-    """The characters that ``characters`` gives as this one, which is one it gives."""
+    """Every character that ``characters`` turns into ``character``, itself among them.
+
+    ``character`` is a result of ``characters``, not any character.
+    """
     codes = [code for code, given in _CHARACTERS[platform].items() if given == character]
     found = {character, character.upper(), *map(chr, codes)}
     return frozenset(c for c in found if characters(c, platform) == character)
@@ -285,6 +289,45 @@ COLLATIONS: dict[str, Callable[[str], Key]] = {
     ),
 }
 """The one place the order of text is chosen, by platform; every comparison of text reads it."""
+
+
+def _with_letter(order: Sequence[str], letter: str, base: str) -> tuple[str, ...]:
+    """A platform's primaries with a marked form of ``base`` as a letter of its own after it."""
+    at = next(k for k, forms in enumerate(order) if forms.startswith(base))
+    return (*order[:at], order[at].replace(letter, ""), letter, *order[at + 1 :])
+
+
+_BY_LANGUAGE: dict[str, tuple[str, str]] = {"es": ("\u00f1", "n")}
+"""The letters a language adds to a platform's order, each after its base (captures
+``spanish_order``, ``mexican_order``, ``argentine_order``)."""
+
+for _language, (_letter, _base) in _BY_LANGUAGE.items():
+    for _platform, _order, _spelled, _fold, _passed in (
+        ("mac", _letters.MAC_ORDER, _letters.MAC_SPELLED, _MAC_FOLD, _letters.MAC_PASSED),
+        (
+            "windows",
+            _letters.WINDOWS_ORDER,
+            _letters.WINDOWS_SPELLED,
+            _WINDOWS_FOLD,
+            _letters.WINDOWS_PASSED,
+        ),
+    ):
+        _name = f"{_platform} {_language}"
+        COLLATIONS[_name] = collation(
+            _with_letter(_order, _letter, _base), _spelled, _fold, _IGNORED + _passed
+        )
+        FOLDINGS[_name] = FOLDINGS[_platform]
+        _CHARACTERS[_name] = _CHARACTERS[_platform]
+
+
+def text_order(platform: str, region: str | None) -> str:
+    """The order of text for a region on a platform, as a name: ``"windows"``, ``"windows es"``.
+
+    The region's language decides it; a language with no order of its own here has the platform's
+    name alone. The functions of this module that take a ``platform`` take this name for it.
+    """
+    language = (region or "").partition("-")[0].lower()
+    return f"{platform} {language}" if language in _BY_LANGUAGE else platform
 
 
 def text_key(text: str, platform: str) -> Key:
@@ -406,6 +449,7 @@ def criterion(
     *,
     date1904: bool = False,
     today: dt.date | None = None,
+    region: Region = EN_US,
 ) -> Callable[[Value], bool]:
     """The test a ``COUNTIF``-family criterion applies to each cell, in the platform's order.
 
@@ -424,7 +468,7 @@ def criterion(
     if not isinstance(value, str):
         test = _equal_to(value, quirks, platform)
         if isinstance(value, float) and not isinstance(value, bool):
-            return _or_text_number(test, value, quirks, date1904, today)
+            return _or_text_number(test, value, quirks, date1904, today, region)
         return test
     m = _CRITERION.fullmatch(value)
     assert m is not None
@@ -435,7 +479,7 @@ def criterion(
         return lambda cell: cell is BLANK
     if op == "<>" and operand == "":
         return lambda cell: cell is not BLANK
-    target = criterion_value(operand, quirks, date1904, today)
+    target = criterion_value(operand, quirks, date1904, today, region)
     if target is NOTHING:
         if op in (None, "="):
             return lambda cell: False
@@ -446,7 +490,7 @@ def criterion(
     test = _equal_to(target, quirks, platform)
     number_test = test
     if isinstance(target, float):
-        test = _or_text_number(number_test, target, quirks, date1904, today)
+        test = _or_text_number(number_test, target, quirks, date1904, today, region)
 
     if op in (None, "="):
         return test
@@ -461,6 +505,7 @@ def _or_text_number(
     quirks: Quirks,
     date1904: bool,
     today: dt.date | None,
+    region: Region,
 ) -> Callable[[Value], bool]:
     """``number_test``, or a text cell whose ``VALUE`` equals ``target`` (capture ``criteria``)."""
     seen: dict[str, bool] = {}
@@ -470,7 +515,7 @@ def _or_text_number(
             return number_test(cell)
         found = seen.get(cell)
         if found is None:
-            number = text_to_number(cell, quirks, date1904=date1904, today=today)
+            number = text_to_number(cell, quirks, date1904=date1904, today=today, region=region)
             found = number is not None and numbers_equal(number, target, quirks)
             if len(seen) < 4096:
                 seen[cell] = found
@@ -480,7 +525,11 @@ def _or_text_number(
 
 
 def criterion_value(
-    operand: str, quirks: Quirks, date1904: bool = False, today: dt.date | None = None
+    operand: str,
+    quirks: Quirks,
+    date1904: bool = False,
+    today: dt.date | None = None,
+    region: Region = EN_US,
 ) -> Any:
     """The value a criterion's operand stands for; ``NOTHING`` for a newer error's text."""
     upper = operand.upper()
@@ -490,7 +539,9 @@ def criterion_value(
         return NOTHING
     if operand.upper() in ("TRUE", "FALSE"):
         return operand.upper() == "TRUE"
-    number = text_to_number(operand, quirks, date1904=date1904, today=today, euro=False)
+    number = text_to_number(
+        operand, quirks, date1904=date1904, today=today, euro=False, region=region
+    )
     return operand if number is None else number
 
 
@@ -562,6 +613,21 @@ def utf16_length(text: str) -> int:
     if text.isascii():
         return len(text)
     return len(text) + sum(1 for ch in text if ch > "\uffff")
+
+
+MAX_TEXT: Final = 32767
+"""The longest text, in UTF-16 units."""
+
+
+def cut(text: str) -> str:
+    """A text joined by ``&`` or ``CONCATENATE``, which keep what a text holds (``long_texts``).
+
+    A character outside the first plane may lose its second half, as in Excel.
+    """
+    if len(text) <= MAX_TEXT // 2 or utf16_length(text) <= MAX_TEXT:
+        return text
+    raw = text[:MAX_TEXT].encode("utf-16-le", "surrogatepass")[: 2 * MAX_TEXT]
+    return raw.decode("utf-16-le", "surrogatepass")
 
 
 def wildcard(text: str, platform: str = DEFAULT_PLATFORM) -> Callable[[str], bool]:

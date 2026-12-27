@@ -155,7 +155,12 @@ def _text_date_time(text: Any, ctx: Context) -> float | ErrorValue:
     if not isinstance(text, str):
         return VALUE
     parsed = text_to_parts(
-        text, ctx.quirks, date1904=ctx.date1904, today=ctx.today, dates_only=True
+        text,
+        ctx.quirks,
+        date1904=ctx.date1904,
+        today=ctx.today,
+        region=ctx.region,
+        dates_only=True,
     )
     if parsed is None:
         return VALUE

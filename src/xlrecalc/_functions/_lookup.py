@@ -99,9 +99,9 @@ def _approximate(lookup: Any, cells: Any, descending: bool, ctx: Context) -> int
     while lo <= hi:
         mid = (lo + hi) // 2
         i, v = candidates[mid]
-        if compare(v, lookup, "=", ctx.quirks, ctx.platform) is True:  # Excel stops here
+        if compare(v, lookup, "=", ctx.quirks, ctx.text_order) is True:  # Excel stops here
             return int(candidates[_run_end(candidates, mid, -1 if descending else 1, v, ctx)][0])
-        order = compare(v, lookup, ">=" if descending else "<=", ctx.quirks, ctx.platform)
+        order = compare(v, lookup, ">=" if descending else "<=", ctx.quirks, ctx.text_order)
         if order is True:
             found = i
             lo = mid + 1
@@ -121,7 +121,7 @@ def _run_end(candidates: Any, k: int, step: int, lookup: Any, ctx: Context) -> i
         if type(candidates) is _Run and min(k, k + step) >= len(candidates.first):
             k = n - 1 if step > 0 else len(candidates.first)  # every entry of a fill is equal
             continue
-        if compare(candidates[k + step][1], lookup, "=", ctx.quirks, ctx.platform) is not True:
+        if compare(candidates[k + step][1], lookup, "=", ctx.quirks, ctx.text_order) is not True:
             break
         k += step
     return k
@@ -599,7 +599,7 @@ def _x_compare(key: Any, v: Any, ctx: Context, ordered: bool = False) -> int | N
         return -1 if a < b else 1
     if ordered:
         return (
-            0 if compare(v, key, "=", ctx.quirks, ctx.platform) is True else _x_below(key, v, ctx)
+            0 if compare(v, key, "=", ctx.quirks, ctx.text_order) is True else _x_below(key, v, ctx)
         )
     if a == 1:
         return 0 if same_text(v, key, ctx.platform) else _x_below(key, v, ctx)
@@ -609,7 +609,7 @@ def _x_compare(key: Any, v: Any, ctx: Context, ordered: bool = False) -> int | N
 
 
 def _x_below(key: Any, v: Any, ctx: Context) -> int:
-    return -1 if compare(v, key, "<", ctx.quirks, ctx.platform) is True else 1
+    return -1 if compare(v, key, "<", ctx.quirks, ctx.text_order) is True else 1
 
 
 def _x_gap(cells: list[tuple[int, Any]], size: int, search: int) -> int | None:

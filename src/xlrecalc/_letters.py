@@ -1,7 +1,8 @@
 """How each platform folds and orders the letters captured: generated, do not edit.
 
-Written by ``tools/letter_tables.py`` from the captures ``collate_latin``,
-``collate_pairs``, ``case_equal``, ``case_maps``, ``collate_chars``, ``fold_functions``.
+Written by ``tools/letter_tables.py`` from the captures ``collate_chars``,
+``collate_latin``, ``collate_pairs``, ``collate_signs``, ``case_equal``, ``case_maps``,
+``fold_functions`` and ``fold_more``.
 ``*_CHARACTERS``: each character ``=`` takes as another, and the one all its equals
 share. ``*_LONGER``: those that equal a longer text, and it. ``*_SPELLED``: letters
 that sort as a longer spelling with a mark of their own. ``*_ORDER``: the characters

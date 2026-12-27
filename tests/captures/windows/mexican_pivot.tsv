@@ -1,0 +1,1072 @@
+# suite: mexican_pivot
+# generator: capture/spanish_probe.py
+# method: the job beside this file (mexican_pivot.job.json) opens each workbook in a Mexican
+#   Excel, refreshes its pivot table and saves a copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ".",
+#       "list": ","
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ".",
+#      "list": ",",
+#      "long_date": "dddd, d' de 'MMMM' de 'yyyy",
+#      "name": "es-MX",
+#      "oem_code_page": 437,
+#      "short_date": "dd/MM/yyyy",
+#      "sort_locale": "es-MX",
+#      "sort_version": {
+#       "custom": "2b000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "hh:mm:ss tt",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "acentos.xlsx": {
+#      "bytes": 10477,
+#      "sha256": "4aeb9bcedb70dce96ceb8bc7ef036234548811eb73488f5c4d8f77a736a87c9f"
+#     },
+#     "day_en.xlsx": {
+#      "bytes": 10408,
+#      "sha256": "c5027269d6dac32de92c2afe4fc7d4201ba340a2170b325bcab90fc97c615830"
+#     },
+#     "dia_dos.xlsx": {
+#      "bytes": 10407,
+#      "sha256": "954db16c7db1bdda558b9c94bf83d774f113eb7052b35c9a3e22607752661b5c"
+#     },
+#     "dia_tres.xlsx": {
+#      "bytes": 10432,
+#      "sha256": "adf40de3af04a6b75edf75b71ad14110b73d2b90224a8ec267c53ac5893a3bd8"
+#     },
+#     "dias.xlsx": {
+#      "bytes": 10466,
+#      "sha256": "c10e5729ccac45c22959f62332e3a3993cc64be44ce65c16cdc0873d2b54a834"
+#     },
+#     "enes.xlsx": {
+#      "bytes": 10432,
+#      "sha256": "b5b96ad2568c3a3b8cbae19e50010948132f93f067efa0acd43340068ed2c86f"
+#     },
+#     "g_d.xlsx": {
+#      "bytes": 15148,
+#      "sha256": "f2fa7e7a866418a6cc4a3ba5e2cbf5339d8d049734f18d00fae46f1d93451483"
+#     },
+#     "g_d7.xlsx": {
+#      "bytes": 13778,
+#      "sha256": "20f6cc65931247d259b42d3d81efd1d8b888fac9b17d1c2d60db8eebd7793b6e"
+#     },
+#     "g_m.xlsx": {
+#      "bytes": 13287,
+#      "sha256": "91cb39354435dfa17e09ec09ba15d44f768b06951cda4c737f769671d90ae3e3"
+#     },
+#     "g_my_range.xlsx": {
+#      "bytes": 13202,
+#      "sha256": "5b542a9e65d4832c5003eafdb73a69706398cf76a87d506a6465258218810846"
+#     },
+#     "g_q.xlsx": {
+#      "bytes": 13051,
+#      "sha256": "5d0a08d8ddf95114a52e768bfcdd46843bbb4c449e7c03b235361b50f1036ab9"
+#     },
+#     "g_y.xlsx": {
+#      "bytes": 12966,
+#      "sha256": "1ea939cd3d34ddb8b9602bd88f232ab556bc1564530f0198bb0f8aa4085ce228"
+#     },
+#     "h_d7_fix.xlsx": {
+#      "bytes": 13028,
+#      "sha256": "183fb8ab64695611a713d84718f1b1f051997edc5df537fed3de2d67e512ae90"
+#     },
+#     "letras.xlsx": {
+#      "bytes": 10527,
+#      "sha256": "60530b17153effe8634c7305c47dd3294cf819f2f4dd4f9c195a0d0afb1af049"
+#     },
+#     "mes.xlsx": {
+#      "bytes": 10402,
+#      "sha256": "118b3ed19978799b86545a6a33fbdc56bd1e02f4b78d8726f56f6d8c263a3862"
+#     },
+#     "mes_sep.xlsx": {
+#      "bytes": 10288,
+#      "sha256": "243328dc8a195b762a71cbf202e83b88c2f9740c0103601b5c356af144a66cb9"
+#     },
+#     "mes_sept.xlsx": {
+#      "bytes": 10289,
+#      "sha256": "569ea851009fdab1cee500b2404ed55a75a1dc56a2e9f28d18b8cf42be74418d"
+#     },
+#     "meses.xlsx": {
+#      "bytes": 10431,
+#      "sha256": "48d418d5696b8b63292887309ebaa09af916d0e86acd0e7467a7238bb90e5db6"
+#     },
+#     "months.xlsx": {
+#      "bytes": 10435,
+#      "sha256": "13dafa5aa52664dcbebb8e35f736d303d96713237df79b40a406390bf8792a2a"
+#     },
+#     "n10.xlsx": {
+#      "bytes": 13024,
+#      "sha256": "cc511372ae854b97fe9b024d9bb54ca6bb9d9519c20251db6b9aaae804876868"
+#     },
+#     "n_range.xlsx": {
+#      "bytes": 12864,
+#      "sha256": "276a7a9d4bdea656b31b5bb759d7a0768742380fb434fc7cd2b8b34969a36a2e"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261225-143000-mexican-pivots",
+#    "manifest_sha256": "1ec77ffc9f054e03907946bd3d7f3d05d1639ea1e78e869ac681ecce48dac7a0",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       52.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "a",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "Estándar",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       52.0,
+#       ".",
+#       ",",
+#       ",",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       ",",
+#       ";",
+#       "@",
+#       "/",
+#       ":",
+#       "a",
+#       "m",
+#       "d",
+#       "h",
+#       "m",
+#       "s",
+#       "$",
+#       "Estándar",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       false,
+#       false,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "name": "es-MX",
+#     "regional_settings": {},
+#     "values": {
+#      "Locale": "0000080A",
+#      "LocaleName": "es-MX",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "52",
+#      "iCurrDigits": "2",
+#      "iCurrency": "0",
+#      "iDate": "1",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "6",
+#      "iFirstWeekOfYear": "0",
+#      "iLZero": "1",
+#      "iMeasure": "0",
+#      "iNegCurr": "1",
+#      "iNegNumber": "1",
+#      "iPaperSize": "1",
+#      "iTLZero": "1",
+#      "iTime": "0",
+#      "iTimePrefix": "0",
+#      "s1159": "a. m.",
+#      "s2359": "p. m.",
+#      "sCurrency": "$",
+#      "sDate": "/",
+#      "sDecimal": ".",
+#      "sGrouping": "3;0",
+#      "sLanguage": "ESM",
+#      "sList": ",",
+#      "sLongDate": "dddd, d' de 'MMMM' de 'yyyy",
+#      "sMonDecimalSep": ".",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ",",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "dd/MM/yyyy",
+#      "sShortTime": "hh:mm tt",
+#      "sThousand": ",",
+#      "sTime": ":",
+#      "sTimeFormat": "hh:mm:ss tt",
+#      "sYearMonth": "MMMM' de 'yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.135"
+#   }
+# columns: case, kind, where, type or attributes, value (Python repr)
+g_d	cell	A3	s	'Row Labels'
+g_d	cell	B3	s	'Sum of Amount'
+g_d	cell	A4	s	'14-feb'
+g_d	cell	B4	n	12582912.0
+g_d	cell	A5	s	'28-feb'
+g_d	cell	B5	n	8.0
+g_d	cell	A6	s	'29-feb'
+g_d	cell	B6	n	512.0
+g_d	cell	A7	s	'31-mar'
+g_d	cell	B7	n	16.0
+g_d	cell	A8	s	'30-jun'
+g_d	cell	B8	n	2048.0
+g_d	cell	A9	s	'30-sep'
+g_d	cell	B9	n	24576.0
+g_d	cell	A10	s	'20-nov'
+g_d	cell	B10	n	65600.0
+g_d	cell	A11	s	'01-ene'
+g_d	cell	B11	n	262401.0
+g_d	cell	A12	s	'07-ene'
+g_d	cell	B12	n	524290.0
+g_d	cell	A13	s	'08-ene'
+g_d	cell	B13	n	1048580.0
+g_d	cell	A14	s	'14-ene'
+g_d	cell	B14	n	2097152.0
+g_d	cell	A15	s	'01-mar'
+g_d	cell	B15	n	1024.0
+g_d	cell	A16	s	'01-abr'
+g_d	cell	B16	n	32.0
+g_d	cell	A17	s	'01-jul'
+g_d	cell	B17	n	4096.0
+g_d	cell	A18	s	'01-oct'
+g_d	cell	B18	n	32768.0
+g_d	cell	A19	s	'31-dic'
+g_d	cell	B19	n	131200.0
+g_d	cell	A20	s	'Grand Total'
+g_d	cell	B20	n	16777215.0
+g_d	row_field	Days (Date)		
+g_d	group	Days (Date)	{"endDate":"2025-02-15T00:00:00","groupBy":"days","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', '01-ene', '02-ene', '03-ene', '04-ene', '05-ene', '06-ene', '07-ene', '08-ene', '09-ene', '10-ene', '11-ene', '12-ene', '13-ene', '14-ene', '15-ene', '16-ene', '17-ene', '18-ene', '19-ene', '20-ene', '21-ene', '22-ene', '23-ene', '24-ene', '25-ene', '26-ene', '27-ene', '28-ene', '29-ene', '30-ene', '31-ene', '01-feb', '02-feb', '03-feb', '04-feb', '05-feb', '06-feb', '07-feb', '08-feb', '09-feb', '10-feb', '11-feb', '12-feb', '13-feb', '14-feb', '15-feb', '16-feb', '17-feb', '18-feb', '19-feb', '20-feb', '21-feb', '22-feb', '23-feb', '24-feb', '25-feb', '26-feb', '27-feb', '28-feb', '29-feb', '01-mar', '02-mar', '03-mar', '04-mar', '05-mar', '06-mar', '07-mar', '08-mar', '09-mar', '10-mar', '11-mar', '12-mar', '13-mar', '14-mar', '15-mar', '16-mar', '17-mar', '18-mar', '19-mar', '20-mar', '21-mar', '22-mar', '23-mar', '24-mar', '25-mar', '26-mar', '27-mar', '28-mar', '29-mar', '30-mar', '31-mar', '01-abr', '02-abr', '03-abr', '04-abr', '05-abr', '06-abr', '07-abr', '08-abr', '09-abr', '10-abr', '11-abr', '12-abr', '13-abr', '14-abr', '15-abr', '16-abr', '17-abr', '18-abr', '19-abr', '20-abr', '21-abr', '22-abr', '23-abr', '24-abr', '25-abr', '26-abr', '27-abr', '28-abr', '29-abr', '30-abr', '01-may', '02-may', '03-may', '04-may', '05-may', '06-may', '07-may', '08-may', '09-may', '10-may', '11-may', '12-may', '13-may', '14-may', '15-may', '16-may', '17-may', '18-may', '19-may', '20-may', '21-may', '22-may', '23-may', '24-may', '25-may', '26-may', '27-may', '28-may', '29-may', '30-may', '31-may', '01-jun', '02-jun', '03-jun', '04-jun', '05-jun', '06-jun', '07-jun', '08-jun', '09-jun', '10-jun', '11-jun', '12-jun', '13-jun', '14-jun', '15-jun', '16-jun', '17-jun', '18-jun', '19-jun', '20-jun', '21-jun', '22-jun', '23-jun', '24-jun', '25-jun', '26-jun', '27-jun', '28-jun', '29-jun', '30-jun', '01-jul', '02-jul', '03-jul', '04-jul', '05-jul', '06-jul', '07-jul', '08-jul', '09-jul', '10-jul', '11-jul', '12-jul', '13-jul', '14-jul', '15-jul', '16-jul', '17-jul', '18-jul', '19-jul', '20-jul', '21-jul', '22-jul', '23-jul', '24-jul', '25-jul', '26-jul', '27-jul', '28-jul', '29-jul', '30-jul', '31-jul', '01-ago', '02-ago', '03-ago', '04-ago', '05-ago', '06-ago', '07-ago', '08-ago', '09-ago', '10-ago', '11-ago', '12-ago', '13-ago', '14-ago', '15-ago', '16-ago', '17-ago', '18-ago', '19-ago', '20-ago', '21-ago', '22-ago', '23-ago', '24-ago', '25-ago', '26-ago', '27-ago', '28-ago', '29-ago', '30-ago', '31-ago', '01-sep', '02-sep', '03-sep', '04-sep', '05-sep', '06-sep', '07-sep', '08-sep', '09-sep', '10-sep', '11-sep', '12-sep', '13-sep', '14-sep', '15-sep', '16-sep', '17-sep', '18-sep', '19-sep', '20-sep', '21-sep', '22-sep', '23-sep', '24-sep', '25-sep', '26-sep', '27-sep', '28-sep', '29-sep', '30-sep', '01-oct', '02-oct', '03-oct', '04-oct', '05-oct', '06-oct', '07-oct', '08-oct', '09-oct', '10-oct', '11-oct', '12-oct', '13-oct', '14-oct', '15-oct', '16-oct', '17-oct', '18-oct', '19-oct', '20-oct', '21-oct', '22-oct', '23-oct', '24-oct', '25-oct', '26-oct', '27-oct', '28-oct', '29-oct', '30-oct', '31-oct', '01-nov', '02-nov', '03-nov', '04-nov', '05-nov', '06-nov', '07-nov', '08-nov', '09-nov', '10-nov', '11-nov', '12-nov', '13-nov', '14-nov', '15-nov', '16-nov', '17-nov', '18-nov', '19-nov', '20-nov', '21-nov', '22-nov', '23-nov', '24-nov', '25-nov', '26-nov', '27-nov', '28-nov', '29-nov', '30-nov', '01-dic', '02-dic', '03-dic', '04-dic', '05-dic', '06-dic', '07-dic', '08-dic', '09-dic', '10-dic', '11-dic', '12-dic', '13-dic', '14-dic', '15-dic', '16-dic', '17-dic', '18-dic', '19-dic', '20-dic', '21-dic', '22-dic', '23-dic', '24-dic', '25-dic', '26-dic', '27-dic', '28-dic', '29-dic', '30-dic', '31-dic', '>15/02/2025'])
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","01-ene")	n	262401.0
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1-ene")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","01 ene")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1 ene")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","01-Jan")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1-Jan")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","ene-01")	e	'#REF!'
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","28-feb")	n	8.0
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","28-Feb")	n	8.0
+g_d	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1/1")	e	'#REF!'
+g_d7	cell	A3	s	'Row Labels'
+g_d7	cell	B3	s	'Sum of Amount'
+g_d7	cell	A4	s	'01/01/2023 - 07/01/2023'
+g_d7	cell	B4	n	3.0
+g_d7	cell	A5	s	'08/01/2023 - 14/01/2023'
+g_d7	cell	B5	n	4.0
+g_d7	cell	A6	s	'26/02/2023 - 04/03/2023'
+g_d7	cell	B6	n	8.0
+g_d7	cell	A7	s	'26/03/2023 - 01/04/2023'
+g_d7	cell	B7	n	48.0
+g_d7	cell	A8	s	'19/11/2023 - 25/11/2023'
+g_d7	cell	B8	n	64.0
+g_d7	cell	A9	s	'31/12/2023 - 06/01/2024'
+g_d7	cell	B9	n	384.0
+g_d7	cell	A10	s	'25/02/2024 - 02/03/2024'
+g_d7	cell	B10	n	1536.0
+g_d7	cell	A11	s	'30/06/2024 - 06/07/2024'
+g_d7	cell	B11	n	6144.0
+g_d7	cell	A12	s	'29/09/2024 - 05/10/2024'
+g_d7	cell	B12	n	57344.0
+g_d7	cell	A13	s	'17/11/2024 - 23/11/2024'
+g_d7	cell	B13	n	65536.0
+g_d7	cell	A14	s	'29/12/2024 - 04/01/2025'
+g_d7	cell	B14	n	393216.0
+g_d7	cell	A15	s	'05/01/2025 - 11/01/2025'
+g_d7	cell	B15	n	1572864.0
+g_d7	cell	A16	s	'12/01/2025 - 18/01/2025'
+g_d7	cell	B16	n	2097152.0
+g_d7	cell	A17	s	'09/02/2025 - 15/02/2025'
+g_d7	cell	B17	n	12582912.0
+g_d7	cell	A18	s	'Grand Total'
+g_d7	cell	B18	n	16777215.0
+g_d7	row_field	Days (Date)		
+g_d7	group	Days (Date)	{"endDate":"2025-02-15T00:00:00","groupBy":"days","groupInterval":"7","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', '01/01/2023 - 07/01/2023', '08/01/2023 - 14/01/2023', '15/01/2023 - 21/01/2023', '22/01/2023 - 28/01/2023', '29/01/2023 - 04/02/2023', '05/02/2023 - 11/02/2023', '12/02/2023 - 18/02/2023', '19/02/2023 - 25/02/2023', '26/02/2023 - 04/03/2023', '05/03/2023 - 11/03/2023', '12/03/2023 - 18/03/2023', '19/03/2023 - 25/03/2023', '26/03/2023 - 01/04/2023', '02/04/2023 - 08/04/2023', '09/04/2023 - 15/04/2023', '16/04/2023 - 22/04/2023', '23/04/2023 - 29/04/2023', '30/04/2023 - 06/05/2023', '07/05/2023 - 13/05/2023', '14/05/2023 - 20/05/2023', '21/05/2023 - 27/05/2023', '28/05/2023 - 03/06/2023', '04/06/2023 - 10/06/2023', '11/06/2023 - 17/06/2023', '18/06/2023 - 24/06/2023', '25/06/2023 - 01/07/2023', '02/07/2023 - 08/07/2023', '09/07/2023 - 15/07/2023', '16/07/2023 - 22/07/2023', '23/07/2023 - 29/07/2023', '30/07/2023 - 05/08/2023', '06/08/2023 - 12/08/2023', '13/08/2023 - 19/08/2023', '20/08/2023 - 26/08/2023', '27/08/2023 - 02/09/2023', '03/09/2023 - 09/09/2023', '10/09/2023 - 16/09/2023', '17/09/2023 - 23/09/2023', '24/09/2023 - 30/09/2023', '01/10/2023 - 07/10/2023', '08/10/2023 - 14/10/2023', '15/10/2023 - 21/10/2023', '22/10/2023 - 28/10/2023', '29/10/2023 - 04/11/2023', '05/11/2023 - 11/11/2023', '12/11/2023 - 18/11/2023', '19/11/2023 - 25/11/2023', '26/11/2023 - 02/12/2023', '03/12/2023 - 09/12/2023', '10/12/2023 - 16/12/2023', '17/12/2023 - 23/12/2023', '24/12/2023 - 30/12/2023', '31/12/2023 - 06/01/2024', '07/01/2024 - 13/01/2024', '14/01/2024 - 20/01/2024', '21/01/2024 - 27/01/2024', '28/01/2024 - 03/02/2024', '04/02/2024 - 10/02/2024', '11/02/2024 - 17/02/2024', '18/02/2024 - 24/02/2024', '25/02/2024 - 02/03/2024', '03/03/2024 - 09/03/2024', '10/03/2024 - 16/03/2024', '17/03/2024 - 23/03/2024', '24/03/2024 - 30/03/2024', '31/03/2024 - 06/04/2024', '07/04/2024 - 13/04/2024', '14/04/2024 - 20/04/2024', '21/04/2024 - 27/04/2024', '28/04/2024 - 04/05/2024', '05/05/2024 - 11/05/2024', '12/05/2024 - 18/05/2024', '19/05/2024 - 25/05/2024', '26/05/2024 - 01/06/2024', '02/06/2024 - 08/06/2024', '09/06/2024 - 15/06/2024', '16/06/2024 - 22/06/2024', '23/06/2024 - 29/06/2024', '30/06/2024 - 06/07/2024', '07/07/2024 - 13/07/2024', '14/07/2024 - 20/07/2024', '21/07/2024 - 27/07/2024', '28/07/2024 - 03/08/2024', '04/08/2024 - 10/08/2024', '11/08/2024 - 17/08/2024', '18/08/2024 - 24/08/2024', '25/08/2024 - 31/08/2024', '01/09/2024 - 07/09/2024', '08/09/2024 - 14/09/2024', '15/09/2024 - 21/09/2024', '22/09/2024 - 28/09/2024', '29/09/2024 - 05/10/2024', '06/10/2024 - 12/10/2024', '13/10/2024 - 19/10/2024', '20/10/2024 - 26/10/2024', '27/10/2024 - 02/11/2024', '03/11/2024 - 09/11/2024', '10/11/2024 - 16/11/2024', '17/11/2024 - 23/11/2024', '24/11/2024 - 30/11/2024', '01/12/2024 - 07/12/2024', '08/12/2024 - 14/12/2024', '15/12/2024 - 21/12/2024', '22/12/2024 - 28/12/2024', '29/12/2024 - 04/01/2025', '05/01/2025 - 11/01/2025', '12/01/2025 - 18/01/2025', '19/01/2025 - 25/01/2025', '26/01/2025 - 01/02/2025', '02/02/2025 - 08/02/2025', '09/02/2025 - 15/02/2025', '>15/02/2025'])
+h_d7_fix	cell	A3	s	'Row Labels'
+h_d7_fix	cell	B3	s	'Sum of Amount'
+h_d7_fix	cell	A4	s	'<09/01/2024'
+h_d7_fix	cell	B4	n	511.0
+h_d7_fix	cell	A5	s	'27/02/2024 - 04/03/2024'
+h_d7_fix	cell	B5	n	1536.0
+h_d7_fix	cell	A6	s	'>18/04/2024'
+h_d7_fix	cell	B6	n	16775168.0
+h_d7_fix	cell	A7	s	'Grand Total'
+h_d7_fix	cell	B7	n	16777215.0
+h_d7_fix	row_field	Days (Date)		
+h_d7_fix	group	Days (Date)	{"autoEnd":"0","autoStart":"0","endDate":"2024-04-18T00:00:00","groupBy":"days","groupInterval":"7","startDate":"2024-01-09T00:00:00"}	('Date', ['<09/01/2024', '09/01/2024 - 15/01/2024', '16/01/2024 - 22/01/2024', '23/01/2024 - 29/01/2024', '30/01/2024 - 05/02/2024', '06/02/2024 - 12/02/2024', '13/02/2024 - 19/02/2024', '20/02/2024 - 26/02/2024', '27/02/2024 - 04/03/2024', '05/03/2024 - 11/03/2024', '12/03/2024 - 18/03/2024', '19/03/2024 - 25/03/2024', '26/03/2024 - 01/04/2024', '02/04/2024 - 08/04/2024', '09/04/2024 - 15/04/2024', '16/04/2024 - 18/04/2024', '>18/04/2024'])
+g_m	cell	A3	s	'Row Labels'
+g_m	cell	B3	s	'Sum of Amount'
+g_m	cell	A4	s	'ene'
+g_m	cell	B4	n	3932423.0
+g_m	cell	A5	s	'feb'
+g_m	cell	B5	n	12583432.0
+g_m	cell	A6	s	'mar'
+g_m	cell	B6	n	1040.0
+g_m	cell	A7	s	'abr'
+g_m	cell	B7	n	32.0
+g_m	cell	A8	s	'jun'
+g_m	cell	B8	n	2048.0
+g_m	cell	A9	s	'jul'
+g_m	cell	B9	n	4096.0
+g_m	cell	A10	s	'sep'
+g_m	cell	B10	n	24576.0
+g_m	cell	A11	s	'oct'
+g_m	cell	B11	n	32768.0
+g_m	cell	A12	s	'nov'
+g_m	cell	B12	n	65600.0
+g_m	cell	A13	s	'dic'
+g_m	cell	B13	n	131200.0
+g_m	cell	A14	s	'Grand Total'
+g_m	cell	B14	n	16777215.0
+g_m	row_field	Months (Date)		
+g_m	group	Months (Date)	{"endDate":"2025-02-15T00:00:00","groupBy":"months","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic', '>15/02/2025'])
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","ene")	n	3932423.0
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","Ene")	n	3932423.0
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","ene.")	e	'#REF!'
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","enero")	e	'#REF!'
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","Jan")	e	'#REF!'
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","January")	e	'#REF!'
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","feb")	n	12583432.0
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","sep")	n	24576.0
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","sept")	e	'#REF!'
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)","dic")	n	131200.0
+g_m	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Months (Date)",1)	n	3932423.0
+g_q	cell	A3	s	'Row Labels'
+g_q	cell	B3	s	'Sum of Amount'
+g_q	cell	A4	s	'Qtr1'
+g_q	cell	B4	n	16516895.0
+g_q	cell	A5	s	'Qtr2'
+g_q	cell	B5	n	2080.0
+g_q	cell	A6	s	'Qtr3'
+g_q	cell	B6	n	28672.0
+g_q	cell	A7	s	'Qtr4'
+g_q	cell	B7	n	229568.0
+g_q	cell	A8	s	'Grand Total'
+g_q	cell	B8	n	16777215.0
+g_q	row_field	Quarters (Date)		
+g_q	group	Quarters (Date)	{"endDate":"2025-02-15T00:00:00","groupBy":"quarters","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', 'Qtr1', 'Qtr2', 'Qtr3', 'Qtr4', '>15/02/2025'])
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","Trim.1")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","Trim1")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","T1")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","Qtr1")	n	16516895.0
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","Trim 1")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","Trimestre1")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)","1T")	e	'#REF!'
+g_q	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Quarters (Date)",1)	n	16516895.0
+g_y	cell	A3	s	'Row Labels'
+g_y	cell	B3	s	'Sum of Amount'
+g_y	cell	A4	s	'2023'
+g_y	cell	B4	n	255.0
+g_y	cell	A5	s	'2024'
+g_y	cell	B5	n	261888.0
+g_y	cell	A6	s	'2025'
+g_y	cell	B6	n	16515072.0
+g_y	cell	A7	s	'Grand Total'
+g_y	cell	B7	n	16777215.0
+g_y	row_field	Years (Date)		
+g_y	group	Years (Date)	{"endDate":"2025-02-15T00:00:00","groupBy":"years","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/2023', '2023', '2024', '2025', '>15/02/2025'])
+g_y	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Years (Date)","2023")	n	255.0
+g_y	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Years (Date)",2023)	n	255.0
+g_my_range	cell	A3	s	'Row Labels'
+g_my_range	cell	B3	s	'Sum of Amount'
+g_my_range	cell	A4	s	'2024'
+g_my_range	cell	B4	n	16128.0
+g_my_range	cell	A5	s	'ene'
+g_my_range	cell	B5	n	256.0
+g_my_range	cell	A6	s	'feb'
+g_my_range	cell	B6	n	512.0
+g_my_range	cell	A7	s	'mar'
+g_my_range	cell	B7	n	1024.0
+g_my_range	cell	A8	s	'jun'
+g_my_range	cell	B8	n	2048.0
+g_my_range	cell	A9	s	'jul'
+g_my_range	cell	B9	n	4096.0
+g_my_range	cell	A10	s	'sep'
+g_my_range	cell	B10	n	8192.0
+g_my_range	cell	A11	s	'<01/01/2024'
+g_my_range	cell	B11	n	255.0
+g_my_range	cell	A12	s	'<01/01/2024'
+g_my_range	cell	B12	n	255.0
+g_my_range	cell	A13	s	'>30/09/2024'
+g_my_range	cell	B13	n	16760832.0
+g_my_range	cell	A14	s	'>30/09/2024'
+g_my_range	cell	B14	n	16760832.0
+g_my_range	cell	A15	s	'Grand Total'
+g_my_range	cell	B15	n	16777215.0
+g_my_range	row_field	Years (Date)		
+g_my_range	row_field	Months (Date)		
+g_my_range	group	Months (Date)	{"autoEnd":"0","autoStart":"0","endDate":"2024-09-30T00:00:00","groupBy":"months","startDate":"2024-01-01T00:00:00"}	('Date', ['<01/01/2024', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic', '>30/09/2024'])
+g_my_range	group	Years (Date)	{"autoEnd":"0","autoStart":"0","endDate":"2024-09-30T00:00:00","groupBy":"years","startDate":"2024-01-01T00:00:00"}	('Date', ['<01/01/2024', '2024', '>30/09/2024'])
+n10	cell	A3	s	'Row Labels'
+n10	cell	B3	s	'Sum of Amount'
+n10	cell	A4	s	'-1-9'
+n10	cell	B4	n	1048579.0
+n10	cell	A5	s	'9-19'
+n10	cell	B5	n	17408.0
+n10	cell	A6	s	'19-29'
+n10	cell	B6	n	34828.0
+n10	cell	A7	s	'29-39'
+n10	cell	B7	n	2166784.0
+n10	cell	A8	s	'39-49'
+n10	cell	B8	n	139264.0
+n10	cell	A9	s	'49-59'
+n10	cell	B9	n	524336.0
+n10	cell	A10	s	'59-69'
+n10	cell	B10	n	4194496.0
+n10	cell	A11	s	'69-79'
+n10	cell	B11	n	262400.0
+n10	cell	A12	s	'99-109'
+n10	cell	B12	n	8389120.0
+n10	cell	A13	s	'Grand Total'
+n10	cell	B13	n	16777215.0
+n10	row_field	Num		
+n10	group	Num	{"endNum":"100","groupInterval":"10","startNum":"-1"}	('Num', ['<-1', '-1-9', '9-19', '19-29', '29-39', '39-49', '49-59', '59-69', '69-79', '79-89', '89-99', '99-109', '>109'])
+n_range	cell	A3	s	'Row Labels'
+n_range	cell	B3	s	'Sum of Amount'
+n_range	cell	A4	s	'<0'
+n_range	cell	B4	n	1.0
+n_range	cell	A5	s	'0-25'
+n_range	cell	B5	n	1100806.0
+n_range	cell	A6	s	'25-50'
+n_range	cell	B6	n	2306072.0
+n_range	cell	A7	s	'50-75'
+n_range	cell	B7	n	524384.0
+n_range	cell	A8	s	'>75'
+n_range	cell	B8	n	12845952.0
+n_range	cell	A9	s	'Grand Total'
+n_range	cell	B9	n	16777215.0
+n_range	row_field	Num		
+n_range	group	Num	{"autoEnd":"0","autoStart":"0","endNum":"60","groupInterval":"25","startNum":"0"}	('Num', ['<0', '0-25', '25-50', '50-75', '>75'])
+meses	cell	A3	s	'Row Labels'
+meses	cell	B3	s	'Sum of Amount'
+meses	cell	A4	s	'enero'
+meses	cell	B4	n	4.0
+meses	cell	A5	s	'marzo'
+meses	cell	B5	n	8.0
+meses	cell	A6	s	'mayo'
+meses	cell	B6	n	1.0
+meses	cell	A7	s	'diciembre'
+meses	cell	B7	n	32.0
+meses	cell	A8	s	'abeja'
+meses	cell	B8	n	16.0
+meses	cell	A9	s	'zebra'
+meses	cell	B9	n	2.0
+meses	cell	A10	s	'Grand Total'
+meses	cell	B10	n	63.0
+meses	row_field	Name		
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mayo")	n	1.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","enero")	n	4.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","marzo")	n	8.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","abeja")	n	16.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","diciembre")	n	32.0
+meses	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","MAYO")	n	1.0
+mes	cell	A3	s	'Row Labels'
+mes	cell	B3	s	'Sum of Amount'
+mes	cell	A4	s	'ene'
+mes	cell	B4	n	4.0
+mes	cell	A5	s	'mar'
+mes	cell	B5	n	8.0
+mes	cell	A6	s	'may'
+mes	cell	B6	n	1.0
+mes	cell	A7	s	'oct'
+mes	cell	B7	n	32.0
+mes	cell	A8	s	'dic'
+mes	cell	B8	n	16.0
+mes	cell	A9	s	'zebra'
+mes	cell	B9	n	2.0
+mes	cell	A10	s	'Grand Total'
+mes	cell	B10	n	63.0
+mes	row_field	Name		
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","may")	n	1.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","ene")	n	4.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mar")	n	8.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","dic")	n	16.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","oct")	n	32.0
+mes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","MAY")	n	1.0
+mes_sep	cell	A3	s	'Row Labels'
+mes_sep	cell	B3	s	'Sum of Amount'
+mes_sep	cell	A4	s	'ene'
+mes_sep	cell	B4	n	4.0
+mes_sep	cell	A5	s	'sep'
+mes_sep	cell	B5	n	1.0
+mes_sep	cell	A6	s	'dic'
+mes_sep	cell	B6	n	8.0
+mes_sep	cell	A7	s	'zebra'
+mes_sep	cell	B7	n	2.0
+mes_sep	cell	A8	s	'Grand Total'
+mes_sep	cell	B8	n	15.0
+mes_sep	row_field	Name		
+mes_sep	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","sep")	n	1.0
+mes_sep	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+mes_sep	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","ene")	n	4.0
+mes_sep	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","dic")	n	8.0
+mes_sep	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","SEP")	n	1.0
+mes_sept	cell	A3	s	'Row Labels'
+mes_sept	cell	B3	s	'Sum of Amount'
+mes_sept	cell	A4	s	'ene'
+mes_sept	cell	B4	n	4.0
+mes_sept	cell	A5	s	'dic'
+mes_sept	cell	B5	n	8.0
+mes_sept	cell	A6	s	'sept'
+mes_sept	cell	B6	n	1.0
+mes_sept	cell	A7	s	'zebra'
+mes_sept	cell	B7	n	2.0
+mes_sept	cell	A8	s	'Grand Total'
+mes_sept	cell	B8	n	15.0
+mes_sept	row_field	Name		
+mes_sept	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","sept")	n	1.0
+mes_sept	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+mes_sept	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","ene")	n	4.0
+mes_sept	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","dic")	n	8.0
+mes_sept	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","SEPT")	n	1.0
+dias	cell	A3	s	'Row Labels'
+dias	cell	B3	s	'Sum of Amount'
+dias	cell	A4	s	'domingo'
+dias	cell	B4	n	1.0
+dias	cell	A5	s	'lunes'
+dias	cell	B5	n	8.0
+dias	cell	A6	s	'miércoles'
+dias	cell	B6	n	4.0
+dias	cell	A7	s	'sábado'
+dias	cell	B7	n	32.0
+dias	cell	A8	s	'abeja'
+dias	cell	B8	n	16.0
+dias	cell	A9	s	'zebra'
+dias	cell	B9	n	2.0
+dias	cell	A10	s	'Grand Total'
+dias	cell	B10	n	63.0
+dias	row_field	Name		
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","domingo")	n	1.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","miércoles")	n	4.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","lunes")	n	8.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","abeja")	n	16.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","sábado")	n	32.0
+dias	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","DOMINGO")	n	1.0
+dia_dos	cell	A3	s	'Row Labels'
+dia_dos	cell	B3	s	'Sum of Amount'
+dia_dos	cell	A4	s	'do'
+dia_dos	cell	B4	n	1.0
+dia_dos	cell	A5	s	'lu'
+dia_dos	cell	B5	n	8.0
+dia_dos	cell	A6	s	'mi'
+dia_dos	cell	B6	n	4.0
+dia_dos	cell	A7	s	'sá'
+dia_dos	cell	B7	n	16.0
+dia_dos	cell	A8	s	'vi'
+dia_dos	cell	B8	n	32.0
+dia_dos	cell	A9	s	'zebra'
+dia_dos	cell	B9	n	2.0
+dia_dos	cell	A10	s	'Grand Total'
+dia_dos	cell	B10	n	63.0
+dia_dos	row_field	Name		
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","do")	n	1.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mi")	n	4.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","lu")	n	8.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","sá")	n	16.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","vi")	n	32.0
+dia_dos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","DO")	n	1.0
+dia_tres	cell	A3	s	'Row Labels'
+dia_tres	cell	B3	s	'Sum of Amount'
+dia_tres	cell	A4	s	'dom'
+dia_tres	cell	B4	n	1.0
+dia_tres	cell	A5	s	'lun'
+dia_tres	cell	B5	n	8.0
+dia_tres	cell	A6	s	'mié'
+dia_tres	cell	B6	n	4.0
+dia_tres	cell	A7	s	'vie'
+dia_tres	cell	B7	n	32.0
+dia_tres	cell	A8	s	'sáb'
+dia_tres	cell	B8	n	16.0
+dia_tres	cell	A9	s	'zebra'
+dia_tres	cell	B9	n	2.0
+dia_tres	cell	A10	s	'Grand Total'
+dia_tres	cell	B10	n	63.0
+dia_tres	row_field	Name		
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","dom")	n	1.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mié")	n	4.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","lun")	n	8.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","sáb")	n	16.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","vie")	n	32.0
+dia_tres	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","DOM")	n	1.0
+months	cell	A3	s	'Row Labels'
+months	cell	B3	s	'Sum of Amount'
+months	cell	A4	s	'January'
+months	cell	B4	n	4.0
+months	cell	A5	s	'March'
+months	cell	B5	n	8.0
+months	cell	A6	s	'May'
+months	cell	B6	n	1.0
+months	cell	A7	s	'December'
+months	cell	B7	n	32.0
+months	cell	A8	s	'apple'
+months	cell	B8	n	16.0
+months	cell	A9	s	'zebra'
+months	cell	B9	n	2.0
+months	cell	A10	s	'Grand Total'
+months	cell	B10	n	63.0
+months	row_field	Name		
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","May")	n	1.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","January")	n	4.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","March")	n	8.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","apple")	n	16.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","December")	n	32.0
+months	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","MAY")	n	1.0
+day_en	cell	A3	s	'Row Labels'
+day_en	cell	B3	s	'Sum of Amount'
+day_en	cell	A4	s	'Sun'
+day_en	cell	B4	n	1.0
+day_en	cell	A5	s	'Mon'
+day_en	cell	B5	n	8.0
+day_en	cell	A6	s	'Wed'
+day_en	cell	B6	n	4.0
+day_en	cell	A7	s	'Fri'
+day_en	cell	B7	n	32.0
+day_en	cell	A8	s	'Sat'
+day_en	cell	B8	n	16.0
+day_en	cell	A9	s	'zebra'
+day_en	cell	B9	n	2.0
+day_en	cell	A10	s	'Grand Total'
+day_en	cell	B10	n	63.0
+day_en	row_field	Name		
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","Sun")	n	1.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","zebra")	n	2.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","Wed")	n	4.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","Mon")	n	8.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","Sat")	n	16.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","Fri")	n	32.0
+day_en	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","SUN")	n	1.0
+enes	cell	A3	s	'Row Labels'
+enes	cell	B3	s	'Sum of Amount'
+enes	cell	A4	s	'nandú'
+enes	cell	B4	n	32.0
+enes	cell	A5	s	'nube'
+enes	cell	B5	n	1.0
+enes	cell	A6	s	'nzz'
+enes	cell	B6	n	4.0
+enes	cell	A7	s	'ñandú'
+enes	cell	B7	n	2.0
+enes	cell	A8	s	'ola'
+enes	cell	B8	n	16.0
+enes	cell	A9	s	'oso'
+enes	cell	B9	n	8.0
+enes	cell	A10	s	'Grand Total'
+enes	cell	B10	n	63.0
+enes	row_field	Name		
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","nube")	n	1.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","ñandú")	n	2.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","nzz")	n	4.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","oso")	n	8.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","ola")	n	16.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","nandú")	n	32.0
+enes	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","NUBE")	n	1.0
+letras	cell	A3	s	'Row Labels'
+letras	cell	B3	s	'Sum of Amount'
+letras	cell	A4	s	'calle'
+letras	cell	B4	n	1.0
+letras	cell	A5	s	'chico'
+letras	cell	B5	n	2.0
+letras	cell	A6	s	'cosa'
+letras	cell	B6	n	8.0
+letras	cell	A7	s	'czar'
+letras	cell	B7	n	4.0
+letras	cell	A8	s	'llama'
+letras	cell	B8	n	16.0
+letras	cell	A9	s	'lobo'
+letras	cell	B9	n	64.0
+letras	cell	A10	s	'luz'
+letras	cell	B10	n	32.0
+letras	cell	A11	s	'mano'
+letras	cell	B11	n	128.0
+letras	cell	A12	s	'Grand Total'
+letras	cell	B12	n	255.0
+letras	row_field	Name		
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","calle")	n	1.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","chico")	n	2.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","czar")	n	4.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","cosa")	n	8.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","llama")	n	16.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","luz")	n	32.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","lobo")	n	64.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mano")	n	128.0
+letras	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","CALLE")	n	1.0
+acentos	cell	A3	s	'Row Labels'
+acentos	cell	B3	s	'Sum of Amount'
+acentos	cell	A4	s	'el'
+acentos	cell	B4	n	64.0
+acentos	cell	A5	s	'él'
+acentos	cell	B5	n	32.0
+acentos	cell	A6	s	'mas'
+acentos	cell	B6	n	8.0
+acentos	cell	A7	s	'más'
+acentos	cell	B7	n	4.0
+acentos	cell	A8	s	'masa'
+acentos	cell	B8	n	16.0
+acentos	cell	A9	s	'papa'
+acentos	cell	B9	n	2.0
+acentos	cell	A10	s	'papá'
+acentos	cell	B10	n	1.0
+acentos	cell	A11	s	'Grand Total'
+acentos	cell	B11	n	127.0
+acentos	row_field	Name		
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","papá")	n	1.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","papa")	n	2.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","más")	n	4.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","mas")	n	8.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","masa")	n	16.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","él")	n	32.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","el")	n	64.0
+acentos	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Name","PAPÁ")	n	1.0

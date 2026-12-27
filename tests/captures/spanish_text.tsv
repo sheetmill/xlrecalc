@@ -1,0 +1,840 @@
+# suite: spanish_text
+# excel: 16.115 for Mac, locale es_ES
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-25
+# generator: capture/suites.py:spanish_text
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# fixed: {'BB1': 1.5, 'BB2': 15.0, 'BB3': 1.234, 'BB4': 1234.0, 'BB5': 5.0, 'BB6': 46086.0, 'BB7': 0.6041666666666666, 'BB8': '1,5', 'BB9': '1.5', 'BB10': '5.3.2026', 'BB11': '3/5/2026', 'BB12': '5 €', 'BB13': '$5', 'BC1': FormulaInput('=SUM(1,2.5,-0.25)'), 'BC2': FormulaInput('=SUM({1.5,2;3,4})'), 'BC3': FormulaInput('=IF(TRUE,"a,b;1.5",1E-3)'), 'BC4': FormulaInput('=SUM((BB1,BB2),1.5E+20)'), 'BC5': FormulaInput('=BB1*1.5%'), 'BC6': FormulaInput('=MATCH(1.5,{1.5,2.5},0)'), 'BC7': FormulaInput('=ROUND(.5,0)'), 'BC8': FormulaInput('=IF(BB1>1,,2)')}
+# columns: suite tag case formula inputs expected_type expected_repr
+spanish_text	value	1	VALUE({1})	('5/3/2026',)	n	46086.0
+spanish_text	value	2	VALUE({1})	('05/03/26',)	n	46086.0
+spanish_text	value	3	VALUE({1})	('3/5/2026',)	n	46145.0
+spanish_text	value	4	VALUE({1})	('13/2/2026',)	n	46066.0
+spanish_text	value	5	VALUE({1})	('2/13/2026',)	e	#VALUE!
+spanish_text	value	6	VALUE({1})	('5-3-2026',)	n	46086.0
+spanish_text	value	7	VALUE({1})	('5.3.2026',)	e	#VALUE!
+spanish_text	value	8	VALUE({1})	('5/3',)	n	46086.0
+spanish_text	value	9	VALUE({1})	('13/2',)	n	46066.0
+spanish_text	value	10	VALUE({1})	('2/13',)	n	41306.0
+spanish_text	value	11	VALUE({1})	('3/2027',)	n	46447.0
+spanish_text	value	12	VALUE({1})	('2026/3/5',)	n	46086.0
+spanish_text	value	13	VALUE({1})	('2026-03-05',)	n	46086.0
+spanish_text	value	14	VALUE({1})	('26/3/5',)	n	38437.0
+spanish_text	value	15	VALUE({1})	('5 de marzo de 2026',)	e	#VALUE!
+spanish_text	value	16	VALUE({1})	('5 de marzo',)	e	#VALUE!
+spanish_text	value	17	VALUE({1})	('5 marzo 2026',)	n	46086.0
+spanish_text	value	18	VALUE({1})	('5 mar 2026',)	n	46086.0
+spanish_text	value	19	VALUE({1})	('5-mar-2026',)	n	46086.0
+spanish_text	value	20	VALUE({1})	('5-mar-26',)	n	46086.0
+spanish_text	value	21	VALUE({1})	('5 mar. 2026',)	e	#VALUE!
+spanish_text	value	22	VALUE({1})	('5/mar/2026',)	n	46086.0
+spanish_text	value	23	VALUE({1})	('marzo 2026',)	n	46082.0
+spanish_text	value	24	VALUE({1})	('mar 2026',)	n	46082.0
+spanish_text	value	25	VALUE({1})	('mar-26',)	n	46082.0
+spanish_text	value	26	VALUE({1})	('marzo de 2026',)	e	#VALUE!
+spanish_text	value	27	VALUE({1})	('marzo 5, 2026',)	e	#VALUE!
+spanish_text	value	28	VALUE({1})	('mar 5, 2026',)	e	#VALUE!
+spanish_text	value	29	VALUE({1})	('5 ene 2026',)	n	46027.0
+spanish_text	value	30	VALUE({1})	('5 ENE 2026',)	n	46027.0
+spanish_text	value	31	VALUE({1})	('5 enero 2026',)	n	46027.0
+spanish_text	value	32	VALUE({1})	('5 ener 2026',)	n	46027.0
+spanish_text	value	33	VALUE({1})	('5 jan 2026',)	e	#VALUE!
+spanish_text	value	34	VALUE({1})	('5 abr 2026',)	n	46117.0
+spanish_text	value	35	VALUE({1})	('5 apr 2026',)	e	#VALUE!
+spanish_text	value	36	VALUE({1})	('5 ago 2026',)	n	46239.0
+spanish_text	value	37	VALUE({1})	('5 aug 2026',)	e	#VALUE!
+spanish_text	value	38	VALUE({1})	('5 dic 2026',)	n	46361.0
+spanish_text	value	39	VALUE({1})	('5 dec 2026',)	e	#VALUE!
+spanish_text	value	40	VALUE({1})	('5 sep 2026',)	n	46270.0
+spanish_text	value	41	VALUE({1})	('5 sept 2026',)	n	46270.0
+spanish_text	value	42	VALUE({1})	('5 sept. 2026',)	e	#VALUE!
+spanish_text	value	43	VALUE({1})	('5 septiembre 2026',)	n	46270.0
+spanish_text	value	44	VALUE({1})	('5 setiembre 2026',)	e	#VALUE!
+spanish_text	value	45	VALUE({1})	('5 septi 2026',)	n	46270.0
+spanish_text	value	46	VALUE({1})	('5 may 2026',)	n	46147.0
+spanish_text	value	47	VALUE({1})	('5 mayo 2026',)	n	46147.0
+spanish_text	value	48	VALUE({1})	('5 junio 2026',)	n	46178.0
+spanish_text	value	49	VALUE({1})	('5 jun 2026',)	n	46178.0
+spanish_text	value	50	VALUE({1})	('5 juni 2026',)	n	46178.0
+spanish_text	value	51	VALUE({1})	('jueves, 5 de marzo de 2026',)	e	#VALUE!
+spanish_text	value	52	VALUE({1})	('jueves, 5 marzo 2026',)	e	#VALUE!
+spanish_text	value	53	VALUE({1})	('jue, 5 mar 2026',)	e	#VALUE!
+spanish_text	value	54	VALUE({1})	('5mar2026',)	n	46086.0
+spanish_text	value	55	VALUE({1})	('5/3/2026 14:30',)	n	46086.604166666664
+spanish_text	value	56	VALUE({1})	('14:30 5/3/2026',)	n	46086.604166666664
+spanish_text	value	57	VALUE({1})	('14:30',)	n	0.6041666666666666
+spanish_text	value	58	VALUE({1})	('2:30 PM',)	n	0.6041666666666666
+spanish_text	value	59	VALUE({1})	('2:30 p. m.',)	n	0.6041666666666666
+spanish_text	value	60	VALUE({1})	('2:30 p.m.',)	e	#VALUE!
+spanish_text	value	61	VALUE({1})	('2:30 p.\u202fm.',)	n	0.6041666666666666
+spanish_text	value	62	VALUE({1})	('2:30 pm',)	n	0.6041666666666666
+spanish_text	value	63	VALUE({1})	('2:30 a. m.',)	n	0.10416666666666667
+spanish_text	value	64	VALUE({1})	('2:30 am',)	n	0.10416666666666667
+spanish_text	value	65	VALUE({1})	('2:30 a.m.',)	e	#VALUE!
+spanish_text	value	66	VALUE({1})	('2:30 p',)	n	0.6041666666666666
+spanish_text	value	67	VALUE({1})	('14.30',)	e	#VALUE!
+spanish_text	value	68	VALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+spanish_text	value	69	VALUE({1})	('14:30:15.5',)	e	#VALUE!
+spanish_text	value	70	VALUE({1})	('5/3/2026 2:30 p. m.',)	n	46086.604166666664
+spanish_text	value	71	VALUE({1})	('29/2/2024',)	n	45351.0
+spanish_text	value	72	VALUE({1})	('29/2/2025',)	e	#VALUE!
+spanish_text	value	73	VALUE({1})	('31/4/2026',)	e	#VALUE!
+spanish_text	value	74	VALUE({1})	('1/1/1900',)	n	1.0
+spanish_text	value	75	VALUE({1})	('1/1/29',)	n	47119.0
+spanish_text	value	76	VALUE({1})	('1/1/30',)	n	10959.0
+spanish_text	value	77	VALUE({1})	('1/1/49',)	n	17899.0
+spanish_text	value	78	VALUE({1})	('1/1/50',)	n	18264.0
+spanish_text	value	79	VALUE({1})	('31/12/9999',)	n	2958465.0
+spanish_text	value	80	VALUE({1})	('1,5',)	n	1.5
+spanish_text	value	81	VALUE({1})	('1.5',)	e	#VALUE!
+spanish_text	value	82	VALUE({1})	('1.234',)	n	1234.0
+spanish_text	value	83	VALUE({1})	('1,234',)	n	1.234
+spanish_text	value	84	VALUE({1})	('1.234,5',)	n	1234.5
+spanish_text	value	85	VALUE({1})	('1,234.5',)	e	#VALUE!
+spanish_text	value	86	VALUE({1})	('1.234.567',)	n	1234567.0
+spanish_text	value	87	VALUE({1})	('1,234,567',)	e	#VALUE!
+spanish_text	value	88	VALUE({1})	('1,23',)	n	1.23
+spanish_text	value	89	VALUE({1})	('1.23',)	e	#VALUE!
+spanish_text	value	90	VALUE({1})	('12,5%',)	n	0.125
+spanish_text	value	91	VALUE({1})	('12.5%',)	e	#VALUE!
+spanish_text	value	92	VALUE({1})	('12,5 %',)	n	0.125
+spanish_text	value	93	VALUE({1})	('-1,5',)	n	-1.5
+spanish_text	value	94	VALUE({1})	('1,5-',)	e	#VALUE!
+spanish_text	value	95	VALUE({1})	('(1,5)',)	n	-1.5
+spanish_text	value	96	VALUE({1})	('(1.5)',)	e	#VALUE!
+spanish_text	value	97	VALUE({1})	('1,5E3',)	n	1500.0
+spanish_text	value	98	VALUE({1})	('1.5E3',)	e	#VALUE!
+spanish_text	value	99	VALUE({1})	('1 1/2',)	n	1.5
+spanish_text	value	100	VALUE({1})	('1.000 1/2',)	n	1000.5
+spanish_text	value	101	VALUE({1})	('1,000 1/2',)	e	#VALUE!
+spanish_text	value	102	VALUE({1})	(',5',)	n	0.5
+spanish_text	value	103	VALUE({1})	('.5',)	e	#VALUE!
+spanish_text	value	104	VALUE({1})	('5,',)	n	5.0
+spanish_text	value	105	VALUE({1})	('5.',)	e	#VALUE!
+spanish_text	value	106	VALUE({1})	("1'234",)	e	#VALUE!
+spanish_text	value	107	VALUE({1})	('1 234',)	e	#VALUE!
+spanish_text	value	108	VALUE({1})	('1\u202f234,5',)	e	#VALUE!
+spanish_text	value	109	VALUE({1})	('1\xa0234',)	e	#VALUE!
+spanish_text	value	110	VALUE({1})	('5 €',)	n	5.0
+spanish_text	value	111	VALUE({1})	('5€',)	n	5.0
+spanish_text	value	112	VALUE({1})	('€5',)	n	5.0
+spanish_text	value	113	VALUE({1})	('€ 5',)	n	5.0
+spanish_text	value	114	VALUE({1})	('-5 €',)	n	-5.0
+spanish_text	value	115	VALUE({1})	('1.234,50 €',)	n	1234.5
+spanish_text	value	116	VALUE({1})	('$5',)	e	#VALUE!
+spanish_text	value	117	VALUE({1})	('$ 5',)	e	#VALUE!
+spanish_text	value	118	VALUE({1})	('5 $',)	e	#VALUE!
+spanish_text	value	119	VALUE({1})	('-$5',)	e	#VALUE!
+spanish_text	value	120	VALUE({1})	('$-5',)	e	#VALUE!
+spanish_text	value	121	VALUE({1})	('($5)',)	e	#VALUE!
+spanish_text	value	122	VALUE({1})	('$1,234.50',)	e	#VALUE!
+spanish_text	value	123	VALUE({1})	('$1.234,50',)	e	#VALUE!
+spanish_text	value	124	VALUE({1})	('MXN 5',)	e	#VALUE!
+spanish_text	value	125	VALUE({1})	('5 MXN',)	e	#VALUE!
+spanish_text	value	126	VALUE({1})	('5 EUR',)	e	#VALUE!
+spanish_text	value	127	VALUE({1})	('VERDADERO',)	e	#VALUE!
+spanish_text	value	128	VALUE({1})	('TRUE',)	e	#VALUE!
+spanish_text	value	129	VALUE({1})	('0,1',)	n	0.1
+spanish_text	value	130	VALUE({1})	('0.1',)	e	#VALUE!
+spanish_text	value	131	VALUE({1})	('1,2,3',)	e	#VALUE!
+spanish_text	value	132	VALUE({1})	('1.2.3',)	e	#VALUE!
+spanish_text	implicit	133	{1}+0	('5/3/2026',)	n	46086.0
+spanish_text	implicit	134	{1}+0	('05/03/26',)	n	46086.0
+spanish_text	implicit	135	{1}+0	('3/5/2026',)	n	46145.0
+spanish_text	implicit	136	{1}+0	('13/2/2026',)	n	46066.0
+spanish_text	implicit	137	{1}+0	('2/13/2026',)	e	#VALUE!
+spanish_text	implicit	138	{1}+0	('5-3-2026',)	n	46086.0
+spanish_text	implicit	139	{1}+0	('5.3.2026',)	e	#VALUE!
+spanish_text	implicit	140	{1}+0	('5/3',)	n	46086.0
+spanish_text	implicit	141	{1}+0	('13/2',)	n	46066.0
+spanish_text	implicit	142	{1}+0	('2/13',)	n	41306.0
+spanish_text	implicit	143	{1}+0	('3/2027',)	n	46447.0
+spanish_text	implicit	144	{1}+0	('2026/3/5',)	n	46086.0
+spanish_text	implicit	145	{1}+0	('2026-03-05',)	n	46086.0
+spanish_text	implicit	146	{1}+0	('26/3/5',)	n	38437.0
+spanish_text	implicit	147	{1}+0	('5 de marzo de 2026',)	e	#VALUE!
+spanish_text	implicit	148	{1}+0	('5 de marzo',)	e	#VALUE!
+spanish_text	implicit	149	{1}+0	('5 marzo 2026',)	n	46086.0
+spanish_text	implicit	150	{1}+0	('5 mar 2026',)	n	46086.0
+spanish_text	implicit	151	{1}+0	('5-mar-2026',)	n	46086.0
+spanish_text	implicit	152	{1}+0	('5-mar-26',)	n	46086.0
+spanish_text	implicit	153	{1}+0	('5 mar. 2026',)	e	#VALUE!
+spanish_text	implicit	154	{1}+0	('5/mar/2026',)	n	46086.0
+spanish_text	implicit	155	{1}+0	('marzo 2026',)	n	46082.0
+spanish_text	implicit	156	{1}+0	('mar 2026',)	n	46082.0
+spanish_text	implicit	157	{1}+0	('mar-26',)	n	46082.0
+spanish_text	implicit	158	{1}+0	('marzo de 2026',)	e	#VALUE!
+spanish_text	implicit	159	{1}+0	('marzo 5, 2026',)	e	#VALUE!
+spanish_text	implicit	160	{1}+0	('mar 5, 2026',)	e	#VALUE!
+spanish_text	implicit	161	{1}+0	('5 ene 2026',)	n	46027.0
+spanish_text	implicit	162	{1}+0	('5 ENE 2026',)	n	46027.0
+spanish_text	implicit	163	{1}+0	('5 enero 2026',)	n	46027.0
+spanish_text	implicit	164	{1}+0	('5 ener 2026',)	n	46027.0
+spanish_text	implicit	165	{1}+0	('5 jan 2026',)	e	#VALUE!
+spanish_text	implicit	166	{1}+0	('5 abr 2026',)	n	46117.0
+spanish_text	implicit	167	{1}+0	('5 apr 2026',)	e	#VALUE!
+spanish_text	implicit	168	{1}+0	('5 ago 2026',)	n	46239.0
+spanish_text	implicit	169	{1}+0	('5 aug 2026',)	e	#VALUE!
+spanish_text	implicit	170	{1}+0	('5 dic 2026',)	n	46361.0
+spanish_text	implicit	171	{1}+0	('5 dec 2026',)	e	#VALUE!
+spanish_text	implicit	172	{1}+0	('5 sep 2026',)	n	46270.0
+spanish_text	implicit	173	{1}+0	('5 sept 2026',)	n	46270.0
+spanish_text	implicit	174	{1}+0	('5 sept. 2026',)	e	#VALUE!
+spanish_text	implicit	175	{1}+0	('5 septiembre 2026',)	n	46270.0
+spanish_text	implicit	176	{1}+0	('5 setiembre 2026',)	e	#VALUE!
+spanish_text	implicit	177	{1}+0	('5 septi 2026',)	n	46270.0
+spanish_text	implicit	178	{1}+0	('5 may 2026',)	n	46147.0
+spanish_text	implicit	179	{1}+0	('5 mayo 2026',)	n	46147.0
+spanish_text	implicit	180	{1}+0	('5 junio 2026',)	n	46178.0
+spanish_text	implicit	181	{1}+0	('5 jun 2026',)	n	46178.0
+spanish_text	implicit	182	{1}+0	('5 juni 2026',)	n	46178.0
+spanish_text	implicit	183	{1}+0	('jueves, 5 de marzo de 2026',)	e	#VALUE!
+spanish_text	implicit	184	{1}+0	('jueves, 5 marzo 2026',)	e	#VALUE!
+spanish_text	implicit	185	{1}+0	('jue, 5 mar 2026',)	e	#VALUE!
+spanish_text	implicit	186	{1}+0	('5mar2026',)	n	46086.0
+spanish_text	implicit	187	{1}+0	('5/3/2026 14:30',)	n	46086.604166666664
+spanish_text	implicit	188	{1}+0	('14:30 5/3/2026',)	n	46086.604166666664
+spanish_text	implicit	189	{1}+0	('14:30',)	n	0.6041666666666666
+spanish_text	implicit	190	{1}+0	('2:30 PM',)	n	0.6041666666666666
+spanish_text	implicit	191	{1}+0	('2:30 p. m.',)	n	0.6041666666666666
+spanish_text	implicit	192	{1}+0	('2:30 p.m.',)	e	#VALUE!
+spanish_text	implicit	193	{1}+0	('2:30 p.\u202fm.',)	n	0.6041666666666666
+spanish_text	implicit	194	{1}+0	('2:30 pm',)	n	0.6041666666666666
+spanish_text	implicit	195	{1}+0	('2:30 a. m.',)	n	0.10416666666666667
+spanish_text	implicit	196	{1}+0	('2:30 am',)	n	0.10416666666666667
+spanish_text	implicit	197	{1}+0	('2:30 a.m.',)	e	#VALUE!
+spanish_text	implicit	198	{1}+0	('2:30 p',)	n	0.6041666666666666
+spanish_text	implicit	199	{1}+0	('14.30',)	e	#VALUE!
+spanish_text	implicit	200	{1}+0	('14:30:15,5',)	n	0.6043460648148148
+spanish_text	implicit	201	{1}+0	('14:30:15.5',)	e	#VALUE!
+spanish_text	implicit	202	{1}+0	('5/3/2026 2:30 p. m.',)	n	46086.604166666664
+spanish_text	implicit	203	{1}+0	('29/2/2024',)	n	45351.0
+spanish_text	implicit	204	{1}+0	('29/2/2025',)	e	#VALUE!
+spanish_text	implicit	205	{1}+0	('31/4/2026',)	e	#VALUE!
+spanish_text	implicit	206	{1}+0	('1/1/1900',)	n	1.0
+spanish_text	implicit	207	{1}+0	('1/1/29',)	n	47119.0
+spanish_text	implicit	208	{1}+0	('1/1/30',)	n	10959.0
+spanish_text	implicit	209	{1}+0	('1/1/49',)	n	17899.0
+spanish_text	implicit	210	{1}+0	('1/1/50',)	n	18264.0
+spanish_text	implicit	211	{1}+0	('31/12/9999',)	n	2958465.0
+spanish_text	implicit	212	{1}+0	('1,5',)	n	1.5
+spanish_text	implicit	213	{1}+0	('1.5',)	e	#VALUE!
+spanish_text	implicit	214	{1}+0	('1.234',)	n	1234.0
+spanish_text	implicit	215	{1}+0	('1,234',)	n	1.234
+spanish_text	implicit	216	{1}+0	('1.234,5',)	n	1234.5
+spanish_text	implicit	217	{1}+0	('1,234.5',)	e	#VALUE!
+spanish_text	implicit	218	{1}+0	('1.234.567',)	n	1234567.0
+spanish_text	implicit	219	{1}+0	('1,234,567',)	e	#VALUE!
+spanish_text	implicit	220	{1}+0	('1,23',)	n	1.23
+spanish_text	implicit	221	{1}+0	('1.23',)	e	#VALUE!
+spanish_text	implicit	222	{1}+0	('12,5%',)	n	0.125
+spanish_text	implicit	223	{1}+0	('12.5%',)	e	#VALUE!
+spanish_text	implicit	224	{1}+0	('12,5 %',)	n	0.125
+spanish_text	implicit	225	{1}+0	('-1,5',)	n	-1.5
+spanish_text	implicit	226	{1}+0	('1,5-',)	e	#VALUE!
+spanish_text	implicit	227	{1}+0	('(1,5)',)	n	-1.5
+spanish_text	implicit	228	{1}+0	('(1.5)',)	e	#VALUE!
+spanish_text	implicit	229	{1}+0	('1,5E3',)	n	1500.0
+spanish_text	implicit	230	{1}+0	('1.5E3',)	e	#VALUE!
+spanish_text	implicit	231	{1}+0	('1 1/2',)	n	1.5
+spanish_text	implicit	232	{1}+0	('1.000 1/2',)	n	1000.5
+spanish_text	implicit	233	{1}+0	('1,000 1/2',)	e	#VALUE!
+spanish_text	implicit	234	{1}+0	(',5',)	n	0.5
+spanish_text	implicit	235	{1}+0	('.5',)	e	#VALUE!
+spanish_text	implicit	236	{1}+0	('5,',)	n	5.0
+spanish_text	implicit	237	{1}+0	('5.',)	e	#VALUE!
+spanish_text	implicit	238	{1}+0	("1'234",)	e	#VALUE!
+spanish_text	implicit	239	{1}+0	('1 234',)	e	#VALUE!
+spanish_text	implicit	240	{1}+0	('1\u202f234,5',)	e	#VALUE!
+spanish_text	implicit	241	{1}+0	('1\xa0234',)	e	#VALUE!
+spanish_text	implicit	242	{1}+0	('5 €',)	n	5.0
+spanish_text	implicit	243	{1}+0	('5€',)	n	5.0
+spanish_text	implicit	244	{1}+0	('€5',)	n	5.0
+spanish_text	implicit	245	{1}+0	('€ 5',)	n	5.0
+spanish_text	implicit	246	{1}+0	('-5 €',)	n	-5.0
+spanish_text	implicit	247	{1}+0	('1.234,50 €',)	n	1234.5
+spanish_text	implicit	248	{1}+0	('$5',)	e	#VALUE!
+spanish_text	implicit	249	{1}+0	('$ 5',)	e	#VALUE!
+spanish_text	implicit	250	{1}+0	('5 $',)	e	#VALUE!
+spanish_text	implicit	251	{1}+0	('-$5',)	e	#VALUE!
+spanish_text	implicit	252	{1}+0	('$-5',)	e	#VALUE!
+spanish_text	implicit	253	{1}+0	('($5)',)	e	#VALUE!
+spanish_text	implicit	254	{1}+0	('$1,234.50',)	e	#VALUE!
+spanish_text	implicit	255	{1}+0	('$1.234,50',)	e	#VALUE!
+spanish_text	implicit	256	{1}+0	('MXN 5',)	e	#VALUE!
+spanish_text	implicit	257	{1}+0	('5 MXN',)	e	#VALUE!
+spanish_text	implicit	258	{1}+0	('5 EUR',)	e	#VALUE!
+spanish_text	implicit	259	{1}+0	('VERDADERO',)	e	#VALUE!
+spanish_text	implicit	260	{1}+0	('TRUE',)	e	#VALUE!
+spanish_text	implicit	261	{1}+0	('0,1',)	n	0.1
+spanish_text	implicit	262	{1}+0	('0.1',)	e	#VALUE!
+spanish_text	implicit	263	{1}+0	('1,2,3',)	e	#VALUE!
+spanish_text	implicit	264	{1}+0	('1.2.3',)	e	#VALUE!
+spanish_text	datevalue	265	DATEVALUE({1})	('5/3/2026',)	n	46086.0
+spanish_text	datevalue	266	DATEVALUE({1})	('05/03/26',)	n	46086.0
+spanish_text	datevalue	267	DATEVALUE({1})	('3/5/2026',)	n	46145.0
+spanish_text	datevalue	268	DATEVALUE({1})	('13/2/2026',)	n	46066.0
+spanish_text	datevalue	269	DATEVALUE({1})	('2/13/2026',)	e	#VALUE!
+spanish_text	datevalue	270	DATEVALUE({1})	('5-3-2026',)	n	46086.0
+spanish_text	datevalue	271	DATEVALUE({1})	('5.3.2026',)	e	#VALUE!
+spanish_text	datevalue	272	DATEVALUE({1})	('5/3',)	n	46086.0
+spanish_text	datevalue	273	DATEVALUE({1})	('13/2',)	n	46066.0
+spanish_text	datevalue	274	DATEVALUE({1})	('2/13',)	n	41306.0
+spanish_text	datevalue	275	DATEVALUE({1})	('3/2027',)	n	46447.0
+spanish_text	datevalue	276	DATEVALUE({1})	('2026/3/5',)	n	46086.0
+spanish_text	datevalue	277	DATEVALUE({1})	('2026-03-05',)	n	46086.0
+spanish_text	datevalue	278	DATEVALUE({1})	('26/3/5',)	n	38437.0
+spanish_text	datevalue	279	DATEVALUE({1})	('5 de marzo de 2026',)	e	#VALUE!
+spanish_text	datevalue	280	DATEVALUE({1})	('5 de marzo',)	e	#VALUE!
+spanish_text	datevalue	281	DATEVALUE({1})	('5 marzo 2026',)	n	46086.0
+spanish_text	datevalue	282	DATEVALUE({1})	('5 mar 2026',)	n	46086.0
+spanish_text	datevalue	283	DATEVALUE({1})	('5-mar-2026',)	n	46086.0
+spanish_text	datevalue	284	DATEVALUE({1})	('5-mar-26',)	n	46086.0
+spanish_text	datevalue	285	DATEVALUE({1})	('5 mar. 2026',)	e	#VALUE!
+spanish_text	datevalue	286	DATEVALUE({1})	('5/mar/2026',)	n	46086.0
+spanish_text	datevalue	287	DATEVALUE({1})	('marzo 2026',)	n	46082.0
+spanish_text	datevalue	288	DATEVALUE({1})	('mar 2026',)	n	46082.0
+spanish_text	datevalue	289	DATEVALUE({1})	('mar-26',)	n	46082.0
+spanish_text	datevalue	290	DATEVALUE({1})	('marzo de 2026',)	e	#VALUE!
+spanish_text	datevalue	291	DATEVALUE({1})	('marzo 5, 2026',)	e	#VALUE!
+spanish_text	datevalue	292	DATEVALUE({1})	('mar 5, 2026',)	e	#VALUE!
+spanish_text	datevalue	293	DATEVALUE({1})	('5 ene 2026',)	n	46027.0
+spanish_text	datevalue	294	DATEVALUE({1})	('5 ENE 2026',)	n	46027.0
+spanish_text	datevalue	295	DATEVALUE({1})	('5 enero 2026',)	n	46027.0
+spanish_text	datevalue	296	DATEVALUE({1})	('5 ener 2026',)	n	46027.0
+spanish_text	datevalue	297	DATEVALUE({1})	('5 jan 2026',)	e	#VALUE!
+spanish_text	datevalue	298	DATEVALUE({1})	('5 abr 2026',)	n	46117.0
+spanish_text	datevalue	299	DATEVALUE({1})	('5 apr 2026',)	e	#VALUE!
+spanish_text	datevalue	300	DATEVALUE({1})	('5 ago 2026',)	n	46239.0
+spanish_text	datevalue	301	DATEVALUE({1})	('5 aug 2026',)	e	#VALUE!
+spanish_text	datevalue	302	DATEVALUE({1})	('5 dic 2026',)	n	46361.0
+spanish_text	datevalue	303	DATEVALUE({1})	('5 dec 2026',)	e	#VALUE!
+spanish_text	datevalue	304	DATEVALUE({1})	('5 sep 2026',)	n	46270.0
+spanish_text	datevalue	305	DATEVALUE({1})	('5 sept 2026',)	n	46270.0
+spanish_text	datevalue	306	DATEVALUE({1})	('5 sept. 2026',)	e	#VALUE!
+spanish_text	datevalue	307	DATEVALUE({1})	('5 septiembre 2026',)	n	46270.0
+spanish_text	datevalue	308	DATEVALUE({1})	('5 setiembre 2026',)	e	#VALUE!
+spanish_text	datevalue	309	DATEVALUE({1})	('5 septi 2026',)	n	46270.0
+spanish_text	datevalue	310	DATEVALUE({1})	('5 may 2026',)	n	46147.0
+spanish_text	datevalue	311	DATEVALUE({1})	('5 mayo 2026',)	n	46147.0
+spanish_text	datevalue	312	DATEVALUE({1})	('5 junio 2026',)	n	46178.0
+spanish_text	datevalue	313	DATEVALUE({1})	('5 jun 2026',)	n	46178.0
+spanish_text	datevalue	314	DATEVALUE({1})	('5 juni 2026',)	n	46178.0
+spanish_text	datevalue	315	DATEVALUE({1})	('jueves, 5 de marzo de 2026',)	e	#VALUE!
+spanish_text	datevalue	316	DATEVALUE({1})	('jueves, 5 marzo 2026',)	e	#VALUE!
+spanish_text	datevalue	317	DATEVALUE({1})	('jue, 5 mar 2026',)	e	#VALUE!
+spanish_text	datevalue	318	DATEVALUE({1})	('5mar2026',)	n	46086.0
+spanish_text	datevalue	319	DATEVALUE({1})	('5/3/2026 14:30',)	n	46086.0
+spanish_text	datevalue	320	DATEVALUE({1})	('14:30 5/3/2026',)	n	46086.0
+spanish_text	datevalue	321	DATEVALUE({1})	('14:30',)	n	0.0
+spanish_text	datevalue	322	DATEVALUE({1})	('2:30 PM',)	n	0.0
+spanish_text	datevalue	323	DATEVALUE({1})	('2:30 p. m.',)	n	0.0
+spanish_text	datevalue	324	DATEVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+spanish_text	datevalue	325	DATEVALUE({1})	('2:30 p.\u202fm.',)	n	0.0
+spanish_text	datevalue	326	DATEVALUE({1})	('2:30 pm',)	n	0.0
+spanish_text	datevalue	327	DATEVALUE({1})	('2:30 a. m.',)	n	0.0
+spanish_text	datevalue	328	DATEVALUE({1})	('2:30 am',)	n	0.0
+spanish_text	datevalue	329	DATEVALUE({1})	('2:30 a.m.',)	e	#VALUE!
+spanish_text	datevalue	330	DATEVALUE({1})	('2:30 p',)	n	0.0
+spanish_text	datevalue	331	DATEVALUE({1})	('14.30',)	e	#VALUE!
+spanish_text	datevalue	332	DATEVALUE({1})	('14:30:15,5',)	n	0.0
+spanish_text	datevalue	333	DATEVALUE({1})	('14:30:15.5',)	e	#VALUE!
+spanish_text	datevalue	334	DATEVALUE({1})	('5/3/2026 2:30 p. m.',)	n	46086.0
+spanish_text	datevalue	335	DATEVALUE({1})	('29/2/2024',)	n	45351.0
+spanish_text	datevalue	336	DATEVALUE({1})	('29/2/2025',)	e	#VALUE!
+spanish_text	datevalue	337	DATEVALUE({1})	('31/4/2026',)	e	#VALUE!
+spanish_text	datevalue	338	DATEVALUE({1})	('1/1/1900',)	n	1.0
+spanish_text	datevalue	339	DATEVALUE({1})	('1/1/29',)	n	47119.0
+spanish_text	datevalue	340	DATEVALUE({1})	('1/1/30',)	n	10959.0
+spanish_text	datevalue	341	DATEVALUE({1})	('1/1/49',)	n	17899.0
+spanish_text	datevalue	342	DATEVALUE({1})	('1/1/50',)	n	18264.0
+spanish_text	datevalue	343	DATEVALUE({1})	('31/12/9999',)	n	2958465.0
+spanish_text	datevalue	344	DATEVALUE({1})	('1,5',)	e	#VALUE!
+spanish_text	datevalue	345	DATEVALUE({1})	('1.5',)	e	#VALUE!
+spanish_text	datevalue	346	DATEVALUE({1})	('1.234',)	e	#VALUE!
+spanish_text	datevalue	347	DATEVALUE({1})	('1,234',)	e	#VALUE!
+spanish_text	datevalue	348	DATEVALUE({1})	('1.234,5',)	e	#VALUE!
+spanish_text	datevalue	349	DATEVALUE({1})	('1,234.5',)	e	#VALUE!
+spanish_text	datevalue	350	DATEVALUE({1})	('1.234.567',)	e	#VALUE!
+spanish_text	datevalue	351	DATEVALUE({1})	('1,234,567',)	e	#VALUE!
+spanish_text	datevalue	352	DATEVALUE({1})	('1,23',)	e	#VALUE!
+spanish_text	datevalue	353	DATEVALUE({1})	('1.23',)	e	#VALUE!
+spanish_text	datevalue	354	DATEVALUE({1})	('12,5%',)	e	#VALUE!
+spanish_text	datevalue	355	DATEVALUE({1})	('12.5%',)	e	#VALUE!
+spanish_text	datevalue	356	DATEVALUE({1})	('12,5 %',)	e	#VALUE!
+spanish_text	datevalue	357	DATEVALUE({1})	('-1,5',)	e	#VALUE!
+spanish_text	datevalue	358	DATEVALUE({1})	('1,5-',)	e	#VALUE!
+spanish_text	datevalue	359	DATEVALUE({1})	('(1,5)',)	e	#VALUE!
+spanish_text	datevalue	360	DATEVALUE({1})	('(1.5)',)	e	#VALUE!
+spanish_text	datevalue	361	DATEVALUE({1})	('1,5E3',)	e	#VALUE!
+spanish_text	datevalue	362	DATEVALUE({1})	('1.5E3',)	e	#VALUE!
+spanish_text	datevalue	363	DATEVALUE({1})	('1 1/2',)	e	#VALUE!
+spanish_text	datevalue	364	DATEVALUE({1})	('1.000 1/2',)	e	#VALUE!
+spanish_text	datevalue	365	DATEVALUE({1})	('1,000 1/2',)	e	#VALUE!
+spanish_text	datevalue	366	DATEVALUE({1})	(',5',)	e	#VALUE!
+spanish_text	datevalue	367	DATEVALUE({1})	('.5',)	e	#VALUE!
+spanish_text	datevalue	368	DATEVALUE({1})	('5,',)	e	#VALUE!
+spanish_text	datevalue	369	DATEVALUE({1})	('5.',)	e	#VALUE!
+spanish_text	datevalue	370	DATEVALUE({1})	("1'234",)	e	#VALUE!
+spanish_text	datevalue	371	DATEVALUE({1})	('1 234',)	e	#VALUE!
+spanish_text	datevalue	372	DATEVALUE({1})	('1\u202f234,5',)	e	#VALUE!
+spanish_text	datevalue	373	DATEVALUE({1})	('1\xa0234',)	e	#VALUE!
+spanish_text	datevalue	374	DATEVALUE({1})	('5 €',)	e	#VALUE!
+spanish_text	datevalue	375	DATEVALUE({1})	('5€',)	e	#VALUE!
+spanish_text	datevalue	376	DATEVALUE({1})	('€5',)	e	#VALUE!
+spanish_text	datevalue	377	DATEVALUE({1})	('€ 5',)	e	#VALUE!
+spanish_text	datevalue	378	DATEVALUE({1})	('-5 €',)	e	#VALUE!
+spanish_text	datevalue	379	DATEVALUE({1})	('1.234,50 €',)	e	#VALUE!
+spanish_text	datevalue	380	DATEVALUE({1})	('$5',)	e	#VALUE!
+spanish_text	datevalue	381	DATEVALUE({1})	('$ 5',)	e	#VALUE!
+spanish_text	datevalue	382	DATEVALUE({1})	('5 $',)	e	#VALUE!
+spanish_text	datevalue	383	DATEVALUE({1})	('-$5',)	e	#VALUE!
+spanish_text	datevalue	384	DATEVALUE({1})	('$-5',)	e	#VALUE!
+spanish_text	datevalue	385	DATEVALUE({1})	('($5)',)	e	#VALUE!
+spanish_text	datevalue	386	DATEVALUE({1})	('$1,234.50',)	e	#VALUE!
+spanish_text	datevalue	387	DATEVALUE({1})	('$1.234,50',)	e	#VALUE!
+spanish_text	datevalue	388	DATEVALUE({1})	('MXN 5',)	e	#VALUE!
+spanish_text	datevalue	389	DATEVALUE({1})	('5 MXN',)	e	#VALUE!
+spanish_text	datevalue	390	DATEVALUE({1})	('5 EUR',)	e	#VALUE!
+spanish_text	datevalue	391	DATEVALUE({1})	('VERDADERO',)	e	#VALUE!
+spanish_text	datevalue	392	DATEVALUE({1})	('TRUE',)	e	#VALUE!
+spanish_text	datevalue	393	DATEVALUE({1})	('0,1',)	e	#VALUE!
+spanish_text	datevalue	394	DATEVALUE({1})	('0.1',)	e	#VALUE!
+spanish_text	datevalue	395	DATEVALUE({1})	('1,2,3',)	e	#VALUE!
+spanish_text	datevalue	396	DATEVALUE({1})	('1.2.3',)	e	#VALUE!
+spanish_text	timevalue	397	TIMEVALUE({1})	('5/3/2026',)	n	0.0
+spanish_text	timevalue	398	TIMEVALUE({1})	('05/03/26',)	n	0.0
+spanish_text	timevalue	399	TIMEVALUE({1})	('3/5/2026',)	n	0.0
+spanish_text	timevalue	400	TIMEVALUE({1})	('13/2/2026',)	n	0.0
+spanish_text	timevalue	401	TIMEVALUE({1})	('2/13/2026',)	e	#VALUE!
+spanish_text	timevalue	402	TIMEVALUE({1})	('5-3-2026',)	n	0.0
+spanish_text	timevalue	403	TIMEVALUE({1})	('5.3.2026',)	e	#VALUE!
+spanish_text	timevalue	404	TIMEVALUE({1})	('5/3',)	n	0.0
+spanish_text	timevalue	405	TIMEVALUE({1})	('13/2',)	n	0.0
+spanish_text	timevalue	406	TIMEVALUE({1})	('2/13',)	n	0.0
+spanish_text	timevalue	407	TIMEVALUE({1})	('3/2027',)	n	0.0
+spanish_text	timevalue	408	TIMEVALUE({1})	('2026/3/5',)	n	0.0
+spanish_text	timevalue	409	TIMEVALUE({1})	('2026-03-05',)	n	0.0
+spanish_text	timevalue	410	TIMEVALUE({1})	('26/3/5',)	n	0.0
+spanish_text	timevalue	411	TIMEVALUE({1})	('5 de marzo de 2026',)	e	#VALUE!
+spanish_text	timevalue	412	TIMEVALUE({1})	('5 de marzo',)	e	#VALUE!
+spanish_text	timevalue	413	TIMEVALUE({1})	('5 marzo 2026',)	n	0.0
+spanish_text	timevalue	414	TIMEVALUE({1})	('5 mar 2026',)	n	0.0
+spanish_text	timevalue	415	TIMEVALUE({1})	('5-mar-2026',)	n	0.0
+spanish_text	timevalue	416	TIMEVALUE({1})	('5-mar-26',)	n	0.0
+spanish_text	timevalue	417	TIMEVALUE({1})	('5 mar. 2026',)	e	#VALUE!
+spanish_text	timevalue	418	TIMEVALUE({1})	('5/mar/2026',)	n	0.0
+spanish_text	timevalue	419	TIMEVALUE({1})	('marzo 2026',)	n	0.0
+spanish_text	timevalue	420	TIMEVALUE({1})	('mar 2026',)	n	0.0
+spanish_text	timevalue	421	TIMEVALUE({1})	('mar-26',)	n	0.0
+spanish_text	timevalue	422	TIMEVALUE({1})	('marzo de 2026',)	e	#VALUE!
+spanish_text	timevalue	423	TIMEVALUE({1})	('marzo 5, 2026',)	e	#VALUE!
+spanish_text	timevalue	424	TIMEVALUE({1})	('mar 5, 2026',)	e	#VALUE!
+spanish_text	timevalue	425	TIMEVALUE({1})	('5 ene 2026',)	n	0.0
+spanish_text	timevalue	426	TIMEVALUE({1})	('5 ENE 2026',)	n	0.0
+spanish_text	timevalue	427	TIMEVALUE({1})	('5 enero 2026',)	n	0.0
+spanish_text	timevalue	428	TIMEVALUE({1})	('5 ener 2026',)	n	0.0
+spanish_text	timevalue	429	TIMEVALUE({1})	('5 jan 2026',)	e	#VALUE!
+spanish_text	timevalue	430	TIMEVALUE({1})	('5 abr 2026',)	n	0.0
+spanish_text	timevalue	431	TIMEVALUE({1})	('5 apr 2026',)	e	#VALUE!
+spanish_text	timevalue	432	TIMEVALUE({1})	('5 ago 2026',)	n	0.0
+spanish_text	timevalue	433	TIMEVALUE({1})	('5 aug 2026',)	e	#VALUE!
+spanish_text	timevalue	434	TIMEVALUE({1})	('5 dic 2026',)	n	0.0
+spanish_text	timevalue	435	TIMEVALUE({1})	('5 dec 2026',)	e	#VALUE!
+spanish_text	timevalue	436	TIMEVALUE({1})	('5 sep 2026',)	n	0.0
+spanish_text	timevalue	437	TIMEVALUE({1})	('5 sept 2026',)	n	0.0
+spanish_text	timevalue	438	TIMEVALUE({1})	('5 sept. 2026',)	e	#VALUE!
+spanish_text	timevalue	439	TIMEVALUE({1})	('5 septiembre 2026',)	n	0.0
+spanish_text	timevalue	440	TIMEVALUE({1})	('5 setiembre 2026',)	e	#VALUE!
+spanish_text	timevalue	441	TIMEVALUE({1})	('5 septi 2026',)	n	0.0
+spanish_text	timevalue	442	TIMEVALUE({1})	('5 may 2026',)	n	0.0
+spanish_text	timevalue	443	TIMEVALUE({1})	('5 mayo 2026',)	n	0.0
+spanish_text	timevalue	444	TIMEVALUE({1})	('5 junio 2026',)	n	0.0
+spanish_text	timevalue	445	TIMEVALUE({1})	('5 jun 2026',)	n	0.0
+spanish_text	timevalue	446	TIMEVALUE({1})	('5 juni 2026',)	n	0.0
+spanish_text	timevalue	447	TIMEVALUE({1})	('jueves, 5 de marzo de 2026',)	e	#VALUE!
+spanish_text	timevalue	448	TIMEVALUE({1})	('jueves, 5 marzo 2026',)	e	#VALUE!
+spanish_text	timevalue	449	TIMEVALUE({1})	('jue, 5 mar 2026',)	e	#VALUE!
+spanish_text	timevalue	450	TIMEVALUE({1})	('5mar2026',)	n	0.0
+spanish_text	timevalue	451	TIMEVALUE({1})	('5/3/2026 14:30',)	n	0.6041666666642413
+spanish_text	timevalue	452	TIMEVALUE({1})	('14:30 5/3/2026',)	n	0.6041666666642413
+spanish_text	timevalue	453	TIMEVALUE({1})	('14:30',)	n	0.6041666666666666
+spanish_text	timevalue	454	TIMEVALUE({1})	('2:30 PM',)	n	0.6041666666666666
+spanish_text	timevalue	455	TIMEVALUE({1})	('2:30 p. m.',)	n	0.6041666666666666
+spanish_text	timevalue	456	TIMEVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+spanish_text	timevalue	457	TIMEVALUE({1})	('2:30 p.\u202fm.',)	n	0.6041666666666666
+spanish_text	timevalue	458	TIMEVALUE({1})	('2:30 pm',)	n	0.6041666666666666
+spanish_text	timevalue	459	TIMEVALUE({1})	('2:30 a. m.',)	n	0.10416666666666667
+spanish_text	timevalue	460	TIMEVALUE({1})	('2:30 am',)	n	0.10416666666666667
+spanish_text	timevalue	461	TIMEVALUE({1})	('2:30 a.m.',)	e	#VALUE!
+spanish_text	timevalue	462	TIMEVALUE({1})	('2:30 p',)	n	0.6041666666666666
+spanish_text	timevalue	463	TIMEVALUE({1})	('14.30',)	e	#VALUE!
+spanish_text	timevalue	464	TIMEVALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+spanish_text	timevalue	465	TIMEVALUE({1})	('14:30:15.5',)	e	#VALUE!
+spanish_text	timevalue	466	TIMEVALUE({1})	('5/3/2026 2:30 p. m.',)	n	0.6041666666642413
+spanish_text	timevalue	467	TIMEVALUE({1})	('29/2/2024',)	n	0.0
+spanish_text	timevalue	468	TIMEVALUE({1})	('29/2/2025',)	e	#VALUE!
+spanish_text	timevalue	469	TIMEVALUE({1})	('31/4/2026',)	e	#VALUE!
+spanish_text	timevalue	470	TIMEVALUE({1})	('1/1/1900',)	n	0.0
+spanish_text	timevalue	471	TIMEVALUE({1})	('1/1/29',)	n	0.0
+spanish_text	timevalue	472	TIMEVALUE({1})	('1/1/30',)	n	0.0
+spanish_text	timevalue	473	TIMEVALUE({1})	('1/1/49',)	n	0.0
+spanish_text	timevalue	474	TIMEVALUE({1})	('1/1/50',)	n	0.0
+spanish_text	timevalue	475	TIMEVALUE({1})	('31/12/9999',)	n	0.0
+spanish_text	timevalue	476	TIMEVALUE({1})	('1,5',)	e	#VALUE!
+spanish_text	timevalue	477	TIMEVALUE({1})	('1.5',)	e	#VALUE!
+spanish_text	timevalue	478	TIMEVALUE({1})	('1.234',)	e	#VALUE!
+spanish_text	timevalue	479	TIMEVALUE({1})	('1,234',)	e	#VALUE!
+spanish_text	timevalue	480	TIMEVALUE({1})	('1.234,5',)	e	#VALUE!
+spanish_text	timevalue	481	TIMEVALUE({1})	('1,234.5',)	e	#VALUE!
+spanish_text	timevalue	482	TIMEVALUE({1})	('1.234.567',)	e	#VALUE!
+spanish_text	timevalue	483	TIMEVALUE({1})	('1,234,567',)	e	#VALUE!
+spanish_text	timevalue	484	TIMEVALUE({1})	('1,23',)	e	#VALUE!
+spanish_text	timevalue	485	TIMEVALUE({1})	('1.23',)	e	#VALUE!
+spanish_text	timevalue	486	TIMEVALUE({1})	('12,5%',)	e	#VALUE!
+spanish_text	timevalue	487	TIMEVALUE({1})	('12.5%',)	e	#VALUE!
+spanish_text	timevalue	488	TIMEVALUE({1})	('12,5 %',)	e	#VALUE!
+spanish_text	timevalue	489	TIMEVALUE({1})	('-1,5',)	e	#VALUE!
+spanish_text	timevalue	490	TIMEVALUE({1})	('1,5-',)	e	#VALUE!
+spanish_text	timevalue	491	TIMEVALUE({1})	('(1,5)',)	e	#VALUE!
+spanish_text	timevalue	492	TIMEVALUE({1})	('(1.5)',)	e	#VALUE!
+spanish_text	timevalue	493	TIMEVALUE({1})	('1,5E3',)	e	#VALUE!
+spanish_text	timevalue	494	TIMEVALUE({1})	('1.5E3',)	e	#VALUE!
+spanish_text	timevalue	495	TIMEVALUE({1})	('1 1/2',)	e	#VALUE!
+spanish_text	timevalue	496	TIMEVALUE({1})	('1.000 1/2',)	e	#VALUE!
+spanish_text	timevalue	497	TIMEVALUE({1})	('1,000 1/2',)	e	#VALUE!
+spanish_text	timevalue	498	TIMEVALUE({1})	(',5',)	e	#VALUE!
+spanish_text	timevalue	499	TIMEVALUE({1})	('.5',)	e	#VALUE!
+spanish_text	timevalue	500	TIMEVALUE({1})	('5,',)	e	#VALUE!
+spanish_text	timevalue	501	TIMEVALUE({1})	('5.',)	e	#VALUE!
+spanish_text	timevalue	502	TIMEVALUE({1})	("1'234",)	e	#VALUE!
+spanish_text	timevalue	503	TIMEVALUE({1})	('1 234',)	e	#VALUE!
+spanish_text	timevalue	504	TIMEVALUE({1})	('1\u202f234,5',)	e	#VALUE!
+spanish_text	timevalue	505	TIMEVALUE({1})	('1\xa0234',)	e	#VALUE!
+spanish_text	timevalue	506	TIMEVALUE({1})	('5 €',)	e	#VALUE!
+spanish_text	timevalue	507	TIMEVALUE({1})	('5€',)	e	#VALUE!
+spanish_text	timevalue	508	TIMEVALUE({1})	('€5',)	e	#VALUE!
+spanish_text	timevalue	509	TIMEVALUE({1})	('€ 5',)	e	#VALUE!
+spanish_text	timevalue	510	TIMEVALUE({1})	('-5 €',)	e	#VALUE!
+spanish_text	timevalue	511	TIMEVALUE({1})	('1.234,50 €',)	e	#VALUE!
+spanish_text	timevalue	512	TIMEVALUE({1})	('$5',)	e	#VALUE!
+spanish_text	timevalue	513	TIMEVALUE({1})	('$ 5',)	e	#VALUE!
+spanish_text	timevalue	514	TIMEVALUE({1})	('5 $',)	e	#VALUE!
+spanish_text	timevalue	515	TIMEVALUE({1})	('-$5',)	e	#VALUE!
+spanish_text	timevalue	516	TIMEVALUE({1})	('$-5',)	e	#VALUE!
+spanish_text	timevalue	517	TIMEVALUE({1})	('($5)',)	e	#VALUE!
+spanish_text	timevalue	518	TIMEVALUE({1})	('$1,234.50',)	e	#VALUE!
+spanish_text	timevalue	519	TIMEVALUE({1})	('$1.234,50',)	e	#VALUE!
+spanish_text	timevalue	520	TIMEVALUE({1})	('MXN 5',)	e	#VALUE!
+spanish_text	timevalue	521	TIMEVALUE({1})	('5 MXN',)	e	#VALUE!
+spanish_text	timevalue	522	TIMEVALUE({1})	('5 EUR',)	e	#VALUE!
+spanish_text	timevalue	523	TIMEVALUE({1})	('VERDADERO',)	e	#VALUE!
+spanish_text	timevalue	524	TIMEVALUE({1})	('TRUE',)	e	#VALUE!
+spanish_text	timevalue	525	TIMEVALUE({1})	('0,1',)	e	#VALUE!
+spanish_text	timevalue	526	TIMEVALUE({1})	('0.1',)	e	#VALUE!
+spanish_text	timevalue	527	TIMEVALUE({1})	('1,2,3',)	e	#VALUE!
+spanish_text	timevalue	528	TIMEVALUE({1})	('1.2.3',)	e	#VALUE!
+spanish_text	numbervalue	529	_xlfn.NUMBERVALUE({1})	('5/3/2026',)	n	46086.0
+spanish_text	numbervalue	530	_xlfn.NUMBERVALUE({1})	('05/03/26',)	n	46086.0
+spanish_text	numbervalue	531	_xlfn.NUMBERVALUE({1})	('3/5/2026',)	n	46145.0
+spanish_text	numbervalue	532	_xlfn.NUMBERVALUE({1})	('13/2/2026',)	n	46066.0
+spanish_text	numbervalue	533	_xlfn.NUMBERVALUE({1})	('2/13/2026',)	e	#VALUE!
+spanish_text	numbervalue	534	_xlfn.NUMBERVALUE({1})	('5-3-2026',)	n	46086.0
+spanish_text	numbervalue	535	_xlfn.NUMBERVALUE({1})	('5.3.2026',)	n	532026.0
+spanish_text	numbervalue	536	_xlfn.NUMBERVALUE({1})	('5/3',)	n	46086.0
+spanish_text	numbervalue	537	_xlfn.NUMBERVALUE({1})	('13/2',)	n	46066.0
+spanish_text	numbervalue	538	_xlfn.NUMBERVALUE({1})	('2/13',)	n	41306.0
+spanish_text	numbervalue	539	_xlfn.NUMBERVALUE({1})	('3/2027',)	n	46447.0
+spanish_text	numbervalue	540	_xlfn.NUMBERVALUE({1})	('2026/3/5',)	n	46086.0
+spanish_text	numbervalue	541	_xlfn.NUMBERVALUE({1})	('2026-03-05',)	n	46086.0
+spanish_text	numbervalue	542	_xlfn.NUMBERVALUE({1})	('26/3/5',)	n	38437.0
+spanish_text	numbervalue	543	_xlfn.NUMBERVALUE({1})	('5 de marzo de 2026',)	e	#VALUE!
+spanish_text	numbervalue	544	_xlfn.NUMBERVALUE({1})	('5 de marzo',)	e	#VALUE!
+spanish_text	numbervalue	545	_xlfn.NUMBERVALUE({1})	('5 marzo 2026',)	n	46086.0
+spanish_text	numbervalue	546	_xlfn.NUMBERVALUE({1})	('5 mar 2026',)	n	46086.0
+spanish_text	numbervalue	547	_xlfn.NUMBERVALUE({1})	('5-mar-2026',)	n	46086.0
+spanish_text	numbervalue	548	_xlfn.NUMBERVALUE({1})	('5-mar-26',)	n	46086.0
+spanish_text	numbervalue	549	_xlfn.NUMBERVALUE({1})	('5 mar. 2026',)	n	46086.0
+spanish_text	numbervalue	550	_xlfn.NUMBERVALUE({1})	('5/mar/2026',)	n	46086.0
+spanish_text	numbervalue	551	_xlfn.NUMBERVALUE({1})	('marzo 2026',)	n	46082.0
+spanish_text	numbervalue	552	_xlfn.NUMBERVALUE({1})	('mar 2026',)	n	46082.0
+spanish_text	numbervalue	553	_xlfn.NUMBERVALUE({1})	('mar-26',)	n	46082.0
+spanish_text	numbervalue	554	_xlfn.NUMBERVALUE({1})	('marzo de 2026',)	e	#VALUE!
+spanish_text	numbervalue	555	_xlfn.NUMBERVALUE({1})	('marzo 5, 2026',)	e	#VALUE!
+spanish_text	numbervalue	556	_xlfn.NUMBERVALUE({1})	('mar 5, 2026',)	e	#VALUE!
+spanish_text	numbervalue	557	_xlfn.NUMBERVALUE({1})	('5 ene 2026',)	n	46027.0
+spanish_text	numbervalue	558	_xlfn.NUMBERVALUE({1})	('5 ENE 2026',)	n	46027.0
+spanish_text	numbervalue	559	_xlfn.NUMBERVALUE({1})	('5 enero 2026',)	n	46027.0
+spanish_text	numbervalue	560	_xlfn.NUMBERVALUE({1})	('5 ener 2026',)	n	46027.0
+spanish_text	numbervalue	561	_xlfn.NUMBERVALUE({1})	('5 jan 2026',)	e	#VALUE!
+spanish_text	numbervalue	562	_xlfn.NUMBERVALUE({1})	('5 abr 2026',)	n	46117.0
+spanish_text	numbervalue	563	_xlfn.NUMBERVALUE({1})	('5 apr 2026',)	e	#VALUE!
+spanish_text	numbervalue	564	_xlfn.NUMBERVALUE({1})	('5 ago 2026',)	n	46239.0
+spanish_text	numbervalue	565	_xlfn.NUMBERVALUE({1})	('5 aug 2026',)	e	#VALUE!
+spanish_text	numbervalue	566	_xlfn.NUMBERVALUE({1})	('5 dic 2026',)	n	46361.0
+spanish_text	numbervalue	567	_xlfn.NUMBERVALUE({1})	('5 dec 2026',)	e	#VALUE!
+spanish_text	numbervalue	568	_xlfn.NUMBERVALUE({1})	('5 sep 2026',)	n	46270.0
+spanish_text	numbervalue	569	_xlfn.NUMBERVALUE({1})	('5 sept 2026',)	n	46270.0
+spanish_text	numbervalue	570	_xlfn.NUMBERVALUE({1})	('5 sept. 2026',)	n	46270.0
+spanish_text	numbervalue	571	_xlfn.NUMBERVALUE({1})	('5 septiembre 2026',)	n	46270.0
+spanish_text	numbervalue	572	_xlfn.NUMBERVALUE({1})	('5 setiembre 2026',)	e	#VALUE!
+spanish_text	numbervalue	573	_xlfn.NUMBERVALUE({1})	('5 septi 2026',)	n	46270.0
+spanish_text	numbervalue	574	_xlfn.NUMBERVALUE({1})	('5 may 2026',)	n	46147.0
+spanish_text	numbervalue	575	_xlfn.NUMBERVALUE({1})	('5 mayo 2026',)	n	46147.0
+spanish_text	numbervalue	576	_xlfn.NUMBERVALUE({1})	('5 junio 2026',)	n	46178.0
+spanish_text	numbervalue	577	_xlfn.NUMBERVALUE({1})	('5 jun 2026',)	n	46178.0
+spanish_text	numbervalue	578	_xlfn.NUMBERVALUE({1})	('5 juni 2026',)	n	46178.0
+spanish_text	numbervalue	579	_xlfn.NUMBERVALUE({1})	('jueves, 5 de marzo de 2026',)	e	#VALUE!
+spanish_text	numbervalue	580	_xlfn.NUMBERVALUE({1})	('jueves, 5 marzo 2026',)	e	#VALUE!
+spanish_text	numbervalue	581	_xlfn.NUMBERVALUE({1})	('jue, 5 mar 2026',)	e	#VALUE!
+spanish_text	numbervalue	582	_xlfn.NUMBERVALUE({1})	('5mar2026',)	n	46086.0
+spanish_text	numbervalue	583	_xlfn.NUMBERVALUE({1})	('5/3/2026 14:30',)	e	#VALUE!
+spanish_text	numbervalue	584	_xlfn.NUMBERVALUE({1})	('14:30 5/3/2026',)	n	46082.79513888889
+spanish_text	numbervalue	585	_xlfn.NUMBERVALUE({1})	('14:30',)	n	0.6041666666666666
+spanish_text	numbervalue	586	_xlfn.NUMBERVALUE({1})	('2:30 PM',)	e	#VALUE!
+spanish_text	numbervalue	587	_xlfn.NUMBERVALUE({1})	('2:30 p. m.',)	e	#VALUE!
+spanish_text	numbervalue	588	_xlfn.NUMBERVALUE({1})	('2:30 p.m.',)	e	#VALUE!
+spanish_text	numbervalue	589	_xlfn.NUMBERVALUE({1})	('2:30 p.\u202fm.',)	e	#VALUE!
+spanish_text	numbervalue	590	_xlfn.NUMBERVALUE({1})	('2:30 pm',)	e	#VALUE!
+spanish_text	numbervalue	591	_xlfn.NUMBERVALUE({1})	('2:30 a. m.',)	e	#VALUE!
+spanish_text	numbervalue	592	_xlfn.NUMBERVALUE({1})	('2:30 am',)	e	#VALUE!
+spanish_text	numbervalue	593	_xlfn.NUMBERVALUE({1})	('2:30 a.m.',)	e	#VALUE!
+spanish_text	numbervalue	594	_xlfn.NUMBERVALUE({1})	('2:30 p',)	e	#VALUE!
+spanish_text	numbervalue	595	_xlfn.NUMBERVALUE({1})	('14.30',)	n	1430.0
+spanish_text	numbervalue	596	_xlfn.NUMBERVALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+spanish_text	numbervalue	597	_xlfn.NUMBERVALUE({1})	('14:30:15.5',)	n	0.6059606481481481
+spanish_text	numbervalue	598	_xlfn.NUMBERVALUE({1})	('5/3/2026 2:30 p. m.',)	e	#VALUE!
+spanish_text	numbervalue	599	_xlfn.NUMBERVALUE({1})	('29/2/2024',)	n	45351.0
+spanish_text	numbervalue	600	_xlfn.NUMBERVALUE({1})	('29/2/2025',)	e	#VALUE!
+spanish_text	numbervalue	601	_xlfn.NUMBERVALUE({1})	('31/4/2026',)	e	#VALUE!
+spanish_text	numbervalue	602	_xlfn.NUMBERVALUE({1})	('1/1/1900',)	n	1.0
+spanish_text	numbervalue	603	_xlfn.NUMBERVALUE({1})	('1/1/29',)	n	47119.0
+spanish_text	numbervalue	604	_xlfn.NUMBERVALUE({1})	('1/1/30',)	n	10959.0
+spanish_text	numbervalue	605	_xlfn.NUMBERVALUE({1})	('1/1/49',)	n	17899.0
+spanish_text	numbervalue	606	_xlfn.NUMBERVALUE({1})	('1/1/50',)	n	18264.0
+spanish_text	numbervalue	607	_xlfn.NUMBERVALUE({1})	('31/12/9999',)	n	2958465.0
+spanish_text	numbervalue	608	_xlfn.NUMBERVALUE({1})	('1,5',)	n	1.5
+spanish_text	numbervalue	609	_xlfn.NUMBERVALUE({1})	('1.5',)	n	15.0
+spanish_text	numbervalue	610	_xlfn.NUMBERVALUE({1})	('1.234',)	n	1234.0
+spanish_text	numbervalue	611	_xlfn.NUMBERVALUE({1})	('1,234',)	n	1.234
+spanish_text	numbervalue	612	_xlfn.NUMBERVALUE({1})	('1.234,5',)	n	1234.5
+spanish_text	numbervalue	613	_xlfn.NUMBERVALUE({1})	('1,234.5',)	e	#VALUE!
+spanish_text	numbervalue	614	_xlfn.NUMBERVALUE({1})	('1.234.567',)	n	1234567.0
+spanish_text	numbervalue	615	_xlfn.NUMBERVALUE({1})	('1,234,567',)	e	#VALUE!
+spanish_text	numbervalue	616	_xlfn.NUMBERVALUE({1})	('1,23',)	n	1.23
+spanish_text	numbervalue	617	_xlfn.NUMBERVALUE({1})	('1.23',)	n	123.0
+spanish_text	numbervalue	618	_xlfn.NUMBERVALUE({1})	('12,5%',)	n	0.125
+spanish_text	numbervalue	619	_xlfn.NUMBERVALUE({1})	('12.5%',)	n	1.25
+spanish_text	numbervalue	620	_xlfn.NUMBERVALUE({1})	('12,5 %',)	n	0.125
+spanish_text	numbervalue	621	_xlfn.NUMBERVALUE({1})	('-1,5',)	n	-1.5
+spanish_text	numbervalue	622	_xlfn.NUMBERVALUE({1})	('1,5-',)	e	#VALUE!
+spanish_text	numbervalue	623	_xlfn.NUMBERVALUE({1})	('(1,5)',)	n	-1.5
+spanish_text	numbervalue	624	_xlfn.NUMBERVALUE({1})	('(1.5)',)	n	-15.0
+spanish_text	numbervalue	625	_xlfn.NUMBERVALUE({1})	('1,5E3',)	n	1500.0
+spanish_text	numbervalue	626	_xlfn.NUMBERVALUE({1})	('1.5E3',)	n	15000.0
+spanish_text	numbervalue	627	_xlfn.NUMBERVALUE({1})	('1 1/2',)	n	46064.0
+spanish_text	numbervalue	628	_xlfn.NUMBERVALUE({1})	('1.000 1/2',)	e	#VALUE!
+spanish_text	numbervalue	629	_xlfn.NUMBERVALUE({1})	('1,000 1/2',)	e	#VALUE!
+spanish_text	numbervalue	630	_xlfn.NUMBERVALUE({1})	(',5',)	n	0.5
+spanish_text	numbervalue	631	_xlfn.NUMBERVALUE({1})	('.5',)	n	5.0
+spanish_text	numbervalue	632	_xlfn.NUMBERVALUE({1})	('5,',)	n	5.0
+spanish_text	numbervalue	633	_xlfn.NUMBERVALUE({1})	('5.',)	n	5.0
+spanish_text	numbervalue	634	_xlfn.NUMBERVALUE({1})	("1'234",)	e	#VALUE!
+spanish_text	numbervalue	635	_xlfn.NUMBERVALUE({1})	('1 234',)	n	1234.0
+spanish_text	numbervalue	636	_xlfn.NUMBERVALUE({1})	('1\u202f234,5',)	e	#VALUE!
+spanish_text	numbervalue	637	_xlfn.NUMBERVALUE({1})	('1\xa0234',)	e	#VALUE!
+spanish_text	numbervalue	638	_xlfn.NUMBERVALUE({1})	('5 €',)	n	5.0
+spanish_text	numbervalue	639	_xlfn.NUMBERVALUE({1})	('5€',)	n	5.0
+spanish_text	numbervalue	640	_xlfn.NUMBERVALUE({1})	('€5',)	n	5.0
+spanish_text	numbervalue	641	_xlfn.NUMBERVALUE({1})	('€ 5',)	n	5.0
+spanish_text	numbervalue	642	_xlfn.NUMBERVALUE({1})	('-5 €',)	n	-5.0
+spanish_text	numbervalue	643	_xlfn.NUMBERVALUE({1})	('1.234,50 €',)	n	1234.5
+spanish_text	numbervalue	644	_xlfn.NUMBERVALUE({1})	('$5',)	e	#VALUE!
+spanish_text	numbervalue	645	_xlfn.NUMBERVALUE({1})	('$ 5',)	e	#VALUE!
+spanish_text	numbervalue	646	_xlfn.NUMBERVALUE({1})	('5 $',)	e	#VALUE!
+spanish_text	numbervalue	647	_xlfn.NUMBERVALUE({1})	('-$5',)	e	#VALUE!
+spanish_text	numbervalue	648	_xlfn.NUMBERVALUE({1})	('$-5',)	e	#VALUE!
+spanish_text	numbervalue	649	_xlfn.NUMBERVALUE({1})	('($5)',)	e	#VALUE!
+spanish_text	numbervalue	650	_xlfn.NUMBERVALUE({1})	('$1,234.50',)	e	#VALUE!
+spanish_text	numbervalue	651	_xlfn.NUMBERVALUE({1})	('$1.234,50',)	e	#VALUE!
+spanish_text	numbervalue	652	_xlfn.NUMBERVALUE({1})	('MXN 5',)	e	#VALUE!
+spanish_text	numbervalue	653	_xlfn.NUMBERVALUE({1})	('5 MXN',)	e	#VALUE!
+spanish_text	numbervalue	654	_xlfn.NUMBERVALUE({1})	('5 EUR',)	e	#VALUE!
+spanish_text	numbervalue	655	_xlfn.NUMBERVALUE({1})	('VERDADERO',)	e	#VALUE!
+spanish_text	numbervalue	656	_xlfn.NUMBERVALUE({1})	('TRUE',)	e	#VALUE!
+spanish_text	numbervalue	657	_xlfn.NUMBERVALUE({1})	('0,1',)	n	0.1
+spanish_text	numbervalue	658	_xlfn.NUMBERVALUE({1})	('0.1',)	n	1.0
+spanish_text	numbervalue	659	_xlfn.NUMBERVALUE({1})	('1,2,3',)	e	#VALUE!
+spanish_text	numbervalue	660	_xlfn.NUMBERVALUE({1})	('1.2.3',)	n	123.0
+spanish_text	countif	661	COUNTIF(BB1:BB13,{1})	('1,5',)	n	2.0
+spanish_text	countif	662	COUNTIF(BB1:BB13,{1})	('1.5',)	n	1.0
+spanish_text	countif	663	COUNTIF(BB1:BB13,{1})	('>1,5',)	n	4.0
+spanish_text	countif	664	COUNTIF(BB1:BB13,{1})	('>1.5',)	n	3.0
+spanish_text	countif	665	COUNTIF(BB1:BB13,{1})	('<>1,5',)	n	12.0
+spanish_text	countif	666	COUNTIF(BB1:BB13,{1})	('1.234',)	n	1.0
+spanish_text	countif	667	COUNTIF(BB1:BB13,{1})	('1,234',)	n	1.0
+spanish_text	countif	668	COUNTIF(BB1:BB13,{1})	('5 €',)	n	2.0
+spanish_text	countif	669	COUNTIF(BB1:BB13,{1})	('€5',)	n	0.0
+spanish_text	countif	670	COUNTIF(BB1:BB13,{1})	('$5',)	n	1.0
+spanish_text	countif	671	COUNTIF(BB1:BB13,{1})	('5/3/2026',)	n	1.0
+spanish_text	countif	672	COUNTIF(BB1:BB13,{1})	('>=5/3/2026',)	n	1.0
+spanish_text	countif	673	COUNTIF(BB1:BB13,{1})	('3/5/2026',)	n	1.0
+spanish_text	countif	674	COUNTIF(BB1:BB13,{1})	('5 mar 2026',)	n	1.0
+spanish_text	countif	675	COUNTIF(BB1:BB13,{1})	('5 de marzo de 2026',)	n	0.0
+spanish_text	countif	676	COUNTIF(BB1:BB13,{1})	('2026-03-05',)	n	1.0
+spanish_text	countif	677	COUNTIF(BB1:BB13,{1})	('14:30',)	n	1.0
+spanish_text	countif	678	COUNTIF(BB1:BB13,{1})	('>14:29',)	n	7.0
+spanish_text	match	679	MATCH({1},BB1:BB13,0)	('1,5',)	n	8.0
+spanish_text	match	680	MATCH({1},BB1:BB13,0)	('1.5',)	n	9.0
+spanish_text	match	681	MATCH({1},BB1:BB13,0)	('>1,5',)	e	#N/A
+spanish_text	match	682	MATCH({1},BB1:BB13,0)	('>1.5',)	e	#N/A
+spanish_text	match	683	MATCH({1},BB1:BB13,0)	('<>1,5',)	e	#N/A
+spanish_text	match	684	MATCH({1},BB1:BB13,0)	('1.234',)	e	#N/A
+spanish_text	match	685	MATCH({1},BB1:BB13,0)	('1,234',)	e	#N/A
+spanish_text	match	686	MATCH({1},BB1:BB13,0)	('5 €',)	n	12.0
+spanish_text	match	687	MATCH({1},BB1:BB13,0)	('€5',)	e	#N/A
+spanish_text	match	688	MATCH({1},BB1:BB13,0)	('$5',)	n	13.0
+spanish_text	match	689	MATCH({1},BB1:BB13,0)	('5/3/2026',)	e	#N/A
+spanish_text	match	690	MATCH({1},BB1:BB13,0)	('>=5/3/2026',)	e	#N/A
+spanish_text	match	691	MATCH({1},BB1:BB13,0)	('3/5/2026',)	n	11.0
+spanish_text	match	692	MATCH({1},BB1:BB13,0)	('5 mar 2026',)	e	#N/A
+spanish_text	match	693	MATCH({1},BB1:BB13,0)	('5 de marzo de 2026',)	e	#N/A
+spanish_text	match	694	MATCH({1},BB1:BB13,0)	('2026-03-05',)	e	#N/A
+spanish_text	match	695	MATCH({1},BB1:BB13,0)	('14:30',)	e	#N/A
+spanish_text	match	696	MATCH({1},BB1:BB13,0)	('>14:29',)	e	#N/A
+spanish_text	written	697	{1}&""	(1234567.891,)	str	'1234567,891'
+spanish_text	written	698	FIXED({1})	(1234567.891,)	str	'1.234.567,89'
+spanish_text	written	699	FIXED({1},3,TRUE)	(1234567.891,)	str	'1234567,891'
+spanish_text	written	700	FIXED({1},-2)	(1234567.891,)	str	'1.234.600'
+spanish_text	written	701	DOLLAR({1})	(1234567.891,)	str	'1.234.567,89 €'
+spanish_text	written	702	DOLLAR({1},0)	(1234567.891,)	str	'1.234.568 €'
+spanish_text	written	703	USDOLLAR({1},3)	(1234567.891,)	str	'1.234.567,891 €'
+spanish_text	written	704	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1234567.891,)	str	'1234567,891,a'
+spanish_text	written	705	_xlfn.CONCAT({1},1.5)	(1234567.891,)	str	'1234567,8911,5'
+spanish_text	written	706	_xlfn.VALUETOTEXT({1},1)	(1234567.891,)	str	'1234567,891'
+spanish_text	written	707	LEN({1})	(1234567.891,)	n	11.0
+spanish_text	written	708	COMPLEX({1},-1.5)	(1234567.891,)	str	'1234567,891-1,5i'
+spanish_text	written	709	{1}&""	(-1234.5,)	str	'-1234,5'
+spanish_text	written	710	FIXED({1})	(-1234.5,)	str	'-1.234,50'
+spanish_text	written	711	FIXED({1},3,TRUE)	(-1234.5,)	str	'-1234,500'
+spanish_text	written	712	FIXED({1},-2)	(-1234.5,)	str	'-1.200'
+spanish_text	written	713	DOLLAR({1})	(-1234.5,)	str	'-1.234,50 €'
+spanish_text	written	714	DOLLAR({1},0)	(-1234.5,)	str	'-1.235 €'
+spanish_text	written	715	USDOLLAR({1},3)	(-1234.5,)	str	'-1.234,500 €'
+spanish_text	written	716	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(-1234.5,)	str	'-1234,5,a'
+spanish_text	written	717	_xlfn.CONCAT({1},1.5)	(-1234.5,)	str	'-1234,51,5'
+spanish_text	written	718	_xlfn.VALUETOTEXT({1},1)	(-1234.5,)	str	'-1234,5'
+spanish_text	written	719	LEN({1})	(-1234.5,)	n	7.0
+spanish_text	written	720	COMPLEX({1},-1.5)	(-1234.5,)	str	'-1234,5-1,5i'
+spanish_text	written	721	{1}&""	(0.5,)	str	'0,5'
+spanish_text	written	722	FIXED({1})	(0.5,)	str	'0,50'
+spanish_text	written	723	FIXED({1},3,TRUE)	(0.5,)	str	'0,500'
+spanish_text	written	724	FIXED({1},-2)	(0.5,)	str	'0'
+spanish_text	written	725	DOLLAR({1})	(0.5,)	str	'0,50 €'
+spanish_text	written	726	DOLLAR({1},0)	(0.5,)	str	'1 €'
+spanish_text	written	727	USDOLLAR({1},3)	(0.5,)	str	'0,500 €'
+spanish_text	written	728	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.5,)	str	'0,5,a'
+spanish_text	written	729	_xlfn.CONCAT({1},1.5)	(0.5,)	str	'0,51,5'
+spanish_text	written	730	_xlfn.VALUETOTEXT({1},1)	(0.5,)	str	'0,5'
+spanish_text	written	731	LEN({1})	(0.5,)	n	3.0
+spanish_text	written	732	COMPLEX({1},-1.5)	(0.5,)	str	'0,5-1,5i'
+spanish_text	written	733	{1}&""	(-0.004,)	str	'-0,004'
+spanish_text	written	734	FIXED({1})	(-0.004,)	str	'0,00'
+spanish_text	written	735	FIXED({1},3,TRUE)	(-0.004,)	str	'-0,004'
+spanish_text	written	736	FIXED({1},-2)	(-0.004,)	str	'0'
+spanish_text	written	737	DOLLAR({1})	(-0.004,)	str	'-0,00 €'
+spanish_text	written	738	DOLLAR({1},0)	(-0.004,)	str	'-0 €'
+spanish_text	written	739	USDOLLAR({1},3)	(-0.004,)	str	'-0,004 €'
+spanish_text	written	740	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(-0.004,)	str	'-0,004,a'
+spanish_text	written	741	_xlfn.CONCAT({1},1.5)	(-0.004,)	str	'-0,0041,5'
+spanish_text	written	742	_xlfn.VALUETOTEXT({1},1)	(-0.004,)	str	'-0,004'
+spanish_text	written	743	LEN({1})	(-0.004,)	n	6.0
+spanish_text	written	744	COMPLEX({1},-1.5)	(-0.004,)	str	'-0,004-1,5i'
+spanish_text	written	745	{1}&""	(0.0,)	str	'0'
+spanish_text	written	746	FIXED({1})	(0.0,)	str	'0,00'
+spanish_text	written	747	FIXED({1},3,TRUE)	(0.0,)	str	'0,000'
+spanish_text	written	748	FIXED({1},-2)	(0.0,)	str	'0'
+spanish_text	written	749	DOLLAR({1})	(0.0,)	str	'0,00 €'
+spanish_text	written	750	DOLLAR({1},0)	(0.0,)	str	'0 €'
+spanish_text	written	751	USDOLLAR({1},3)	(0.0,)	str	'0,000 €'
+spanish_text	written	752	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.0,)	str	'0,a'
+spanish_text	written	753	_xlfn.CONCAT({1},1.5)	(0.0,)	str	'01,5'
+spanish_text	written	754	_xlfn.VALUETOTEXT({1},1)	(0.0,)	str	'0'
+spanish_text	written	755	LEN({1})	(0.0,)	n	1.0
+spanish_text	written	756	COMPLEX({1},-1.5)	(0.0,)	str	'-1,5i'
+spanish_text	written	757	{1}&""	(1e+21,)	str	'1E+21'
+spanish_text	written	758	FIXED({1})	(1e+21,)	str	'1.000.000.000.000.000.000.000,00'
+spanish_text	written	759	FIXED({1},3,TRUE)	(1e+21,)	str	'1000000000000000000000,000'
+spanish_text	written	760	FIXED({1},-2)	(1e+21,)	str	'1.000.000.000.000.000.000.000'
+spanish_text	written	761	DOLLAR({1})	(1e+21,)	str	'1.000.000.000.000.000.000.000,00 €'
+spanish_text	written	762	DOLLAR({1},0)	(1e+21,)	str	'1.000.000.000.000.000.000.000 €'
+spanish_text	written	763	USDOLLAR({1},3)	(1e+21,)	str	'1.000.000.000.000.000.000.000,000 €'
+spanish_text	written	764	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1e+21,)	str	'1E+21,a'
+spanish_text	written	765	_xlfn.CONCAT({1},1.5)	(1e+21,)	str	'1E+211,5'
+spanish_text	written	766	_xlfn.VALUETOTEXT({1},1)	(1e+21,)	str	'1E+21'
+spanish_text	written	767	LEN({1})	(1e+21,)	n	5.0
+spanish_text	written	768	COMPLEX({1},-1.5)	(1e+21,)	str	'1E+21-1,5i'
+spanish_text	written	769	{1}&""	(1.5e-10,)	str	'0,00000000015'
+spanish_text	written	770	FIXED({1})	(1.5e-10,)	str	'0,00'
+spanish_text	written	771	FIXED({1},3,TRUE)	(1.5e-10,)	str	'0,000'
+spanish_text	written	772	FIXED({1},-2)	(1.5e-10,)	str	'0'
+spanish_text	written	773	DOLLAR({1})	(1.5e-10,)	str	'0,00 €'
+spanish_text	written	774	DOLLAR({1},0)	(1.5e-10,)	str	'0 €'
+spanish_text	written	775	USDOLLAR({1},3)	(1.5e-10,)	str	'0,000 €'
+spanish_text	written	776	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1.5e-10,)	str	'0,00000000015,a'
+spanish_text	written	777	_xlfn.CONCAT({1},1.5)	(1.5e-10,)	str	'0,000000000151,5'
+spanish_text	written	778	_xlfn.VALUETOTEXT({1},1)	(1.5e-10,)	str	'0,00000000015'
+spanish_text	written	779	LEN({1})	(1.5e-10,)	n	13.0
+spanish_text	written	780	COMPLEX({1},-1.5)	(1.5e-10,)	str	'0,00000000015-1,5i'
+spanish_text	written	781	{1}&""	(0.3333333333333333,)	str	'0,333333333333333'
+spanish_text	written	782	FIXED({1})	(0.3333333333333333,)	str	'0,33'
+spanish_text	written	783	FIXED({1},3,TRUE)	(0.3333333333333333,)	str	'0,333'
+spanish_text	written	784	FIXED({1},-2)	(0.3333333333333333,)	str	'0'
+spanish_text	written	785	DOLLAR({1})	(0.3333333333333333,)	str	'0,33 €'
+spanish_text	written	786	DOLLAR({1},0)	(0.3333333333333333,)	str	'0 €'
+spanish_text	written	787	USDOLLAR({1},3)	(0.3333333333333333,)	str	'0,333 €'
+spanish_text	written	788	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.3333333333333333,)	str	'0,333333333333333,a'
+spanish_text	written	789	_xlfn.CONCAT({1},1.5)	(0.3333333333333333,)	str	'0,3333333333333331,5'
+spanish_text	written	790	_xlfn.VALUETOTEXT({1},1)	(0.3333333333333333,)	str	'0,333333333333333'
+spanish_text	written	791	LEN({1})	(0.3333333333333333,)	n	17.0
+spanish_text	written	792	COMPLEX({1},-1.5)	(0.3333333333333333,)	str	'0,333333333333333-1,5i'
+spanish_text	arraytotext	793	_xlfn.ARRAYTOTEXT({1.5,2;3,4},0)	()	str	'1,5; 2; 3; 4'
+spanish_text	arraytotext	794	_xlfn.ARRAYTOTEXT({1.5,2;3,4},1)	()	str	'{1,5\\2;3\\4}'
+spanish_text	arraytotext	795	_xlfn.ARRAYTOTEXT({1.5,"a,b";TRUE,"x;y"},0)	()	str	'1,5; a,b; TRUE; x;y'
+spanish_text	arraytotext	796	_xlfn.ARRAYTOTEXT({1.5,"a,b";TRUE,"x;y"},1)	()	str	'{1,5\\"a,b";TRUE\\"x;y"}'
+spanish_text	arraytotext	797	_xlfn.ARRAYTOTEXT({1;2.5},0)	()	str	'1; 2,5'
+spanish_text	arraytotext	798	_xlfn.ARRAYTOTEXT({1;2.5},1)	()	str	'{1;2,5}'
+spanish_text	formulatext	799	_xlfn.FORMULATEXT(BC1)	()	str	'=SUM(1;2,5;-0,25)'
+spanish_text	formulatext	800	_xlfn.FORMULATEXT(BC2)	()	str	'=SUM({1,5\\2;3\\4})'
+spanish_text	formulatext	801	_xlfn.FORMULATEXT(BC3)	()	str	'=IF(TRUE;"a,b;1.5";0,001)'
+spanish_text	formulatext	802	_xlfn.FORMULATEXT(BC4)	()	str	'=SUM((BB1;BB2);150000000000000000000)'
+spanish_text	formulatext	803	_xlfn.FORMULATEXT(BC5)	()	str	'=BB1*1,5%'
+spanish_text	formulatext	804	_xlfn.FORMULATEXT(BC6)	()	str	'=MATCH(1,5;{1,5\\2,5};0)'
+spanish_text	formulatext	805	_xlfn.FORMULATEXT(BC7)	()	str	'=ROUND(0,5;0)'
+spanish_text	formulatext	806	_xlfn.FORMULATEXT(BC8)	()	str	'=IF(BB1>1;;2)'
+spanish_text	imsum	807	IMSUM({1},"1")	('1,5+2i',)	str	'2,5+2i'
+spanish_text	imsum	808	IMSUM({1},"1")	('1.5+2i',)	e	#NUM!
+spanish_text	imsum	809	IMSUM({1},"1")	('1,234.5+2i',)	e	#NUM!
+spanish_text	imsum	810	IMSUM({1},"1")	('1.234,5+2i',)	str	'1235,5+2i'
+spanish_text	imsum	811	IMSUM({1},"1")	('2,5i',)	str	'1+2,5i'
+spanish_text	imsum	812	IMSUM({1},"1")	('2.5i',)	e	#NUM!
+spanish_text	imsum	813	IMSUM({1},"1")	('1/2/2026+2i',)	str	'46055+2i'
+spanish_text	fixed	814	WEEKDAY(46086)	()	n	5.0
+spanish_text	fixed	815	WEEKNUM(46027)	()	n	2.0
+spanish_text	fixed	816	CHAR(128)	()	str	'Ä'
+spanish_text	fixed	817	CODE("€")	()	n	219.0
+spanish_text	fixed	818	CODE("ñ")	()	n	150.0
+spanish_text	fixed	819	CHAR(241)	()	str	'Ò'
+spanish_text	fixed	820	ISNUMBER("1,5")	()	b	False
+spanish_text	fixed	821	SUM("1,5",1)	()	n	2.5
+spanish_text	fixed	822	YEAR("5/3/2026")	()	n	2026.0
+spanish_text	fixed	823	MONTH("5/3/2026")	()	n	3.0
+spanish_text	fixed	824	MONTH("1 ene 2026")	()	n	1.0
+spanish_text	fixed	825	TODAY()-"1/2/2026"=TODAY()-DATE(2026,2,1)	()	b	True

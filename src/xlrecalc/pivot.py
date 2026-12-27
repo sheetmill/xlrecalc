@@ -85,9 +85,12 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   axis, where a slicer hides them. A record stays where each of them shows its item, so years and
   months chosen off the table keep the months of those years; blank dates are of the first group
   (``<``). Groups are known by their texts: one a refresh makes anew is hidden beside a hidden one,
-  but a months field's items stay hidden by their places. The texts hold the platform's short dates,
-  so ``<11/20/2023`` is no group on a Mac, which names it ``<11/20/23``. A refresh that removes the
-  grouping drops what was hidden among the groups, and keeps it among the dates themselves.
+  but a months field's items, hidden or moved, are known by their groups' places. The texts hold the
+  platform's short dates, so ``<11/20/2023`` is no group on a Mac, which names it ``<11/20/23``; and
+  under other regional settings than the file was saved with the hours and the days are all new, in
+  the groups' order and none hidden, where the months stay as they were (capture
+  ``german_kept_groups``, both platforms). A refresh that removes the grouping drops what was hidden
+  among the groups, and keeps it among the dates themselves.
 - **Everything shown gone** (the same capture). Where every item a field showed has left it (the
   last date of the one year shown, say) and a hidden one is left, Excel shows the first item alone
   when the others were hidden by hand, and every item when a slicer chose them; where no hidden one
@@ -107,18 +110,20 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   (``Item.caption``, a text like any other), a number or a date in the pivot field's own format
   (``Field.number_format``; the source cells', the cache field's and the cells' own count for
   nothing), ``TRUE`` or ``FALSE``, an error's text, ``(blank)``. In General a number has its 15
-  digits and a date the regional settings' short date, with its time when it has one; spaces a
-  format adds count, and its section for texts does not apply. The kinds that match take ``*``,
-  ``?`` and ``~`` as ``COUNTIF`` does, without case. The criterion is read as ``COUNTIF`` reads one,
-  whatever the format (the file keeps no type): ``30%``, ``1,000``, ``$5`` and ``1/1/2025`` are
-  numbers, ``TRUE`` a logical, ``#N/A`` an error, but ``1/2`` is a half, not a day. Equals and does
-  not equal compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both
-  keep a half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the
-  number equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list
-  of one text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered kinds
-  compare items of the criterion's type alone, dates as their serials; with a text criterion every
-  item by the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-``
-  count only to break ties). In a between, a text bound after one that is not compares texts alone.
+  digits, with the regional settings' decimal separator, and a date their short date, with its time
+  when it has one; spaces a format adds count, and its section for texts does not apply. The kinds
+  that match take ``*``, ``?`` and ``~`` as ``COUNTIF`` does, without case. The criterion is read as
+  ``COUNTIF`` reads one, whatever the format (the file keeps no type) and as in en-US whatever the
+  regional settings (capture ``german_labels``: ``0.5`` is a half in a German Excel too, and ``0,5``
+  a text, which matches a half shown so): ``30%``, ``1,000``, ``$5`` and ``1/1/2025`` are numbers,
+  ``TRUE`` a logical, ``#N/A`` an error, but ``1/2`` is a half, not a day. Equals and does not equal
+  compare by value with such a criterion, not by the text shown: ``0.5`` and ``50%`` both keep a
+  half shown as ``50%``, and ``0.12`` keeps no 0.1234 shown so; a text that reads as the number
+  equals it (``"7.0"`` is 7), and does not equal it too. An equals the file holds as a list of one
+  text (``Filter.match_shown_text``) matches the text shown whole instead. The ordered kinds compare
+  items of the criterion's type alone, dates as their serials; with a text criterion every item by
+  the text shown, in Excel for Windows' order of text (``sort_key``'s, where ``'`` and ``-`` count
+  only to break ties). In a between, a text bound after one that is not compares texts alone.
 - **Value and Top 10 filters** (capture ``pivot_filter``, both platforms). A value filter tests each
   item's total for its data field (``data_field``), a calculated field's value or, shown as another,
   the value before it is shown (capture ``pivot_rest``, both platforms): an inner field's inside
@@ -227,11 +232,17 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
 - **Groups by ranges and periods.** A grouped field's items are its groups' texts
   (``GroupResult.items``), each record in the group its value falls in (``xlrecalc._pivot_groups``:
   bounds, texts, membership and order, from the grouping captures and capture ``pivot_groups``, both
-  platforms); the short date in ``<``, ``>`` and day steps' texts is the regional settings'. A
-  source column a grouping reads (its base field, or a column grouped by itself) has as shared items
-  the source's values anew, first seen first, as the cache holds them; a base field's own items
-  (given in ``items``, or on an axis) keep their places while a record still has them, the others
-  dropped, new ones after them (xlio's capture ``pivot_group``).
+  platforms). The texts follow the regional settings: the names of the months (``Mär``) and the form
+  of a day in the year (``01. Jan``) are the region's, and the short date in ``<``, ``>`` and day
+  steps' texts is the settings' (captures ``german_pivot``, ``spanish_pivot`` and ``mexican_pivot``,
+  both platforms); quarters stay ``Qtr1``. An hour has the form the settings' time pattern gives it,
+  ``12 AM`` in en-US, ``00`` in Germany, ``0`` in Spain, ``12 a. m.`` in Mexico (``12 a.m.`` on the
+  Mac), whatever the region (captures ``german_pivot_numbers``, ``spanish_hours`` and
+  ``mexican_hours``, both platforms, and ``german_one_digit_hours`` and ``english_24_hours``,
+  Windows). A source column a grouping reads (its base field, or a column grouped by itself) has as
+  shared items the source's values anew, first seen first, as the cache holds them; a base field's
+  own items (given in ``items``, or on an axis) keep their places while a record still has them, the
+  others dropped, new ones after them (xlio's capture ``pivot_group``).
 - **A grouping removed** (captures ``pivot_group_breaks``, ``pivot_group_kinds`` and
   ``pivot_discrete``, both platforms). A field grouped by periods or ranges stays grouped while its
   values are of the class they were in the cache (``shared_items``): numbers alone, dates alone,
@@ -268,6 +279,10 @@ showing it, in ``tests/captures/`` (the others are xlio's, kept in
   items in their place. Names on one of Excel's own custom lists (``Sun``, ``Sunday``, ``Jan`` or
   ``January`` and the rest, case ignored) come before the other texts, in the list's order, in a
   build too, unless ``sort_using_custom_lists`` is off (capture ``pivot_keys``, both platforms).
+  Under other regional settings the region's names of days and months are such lists beside the
+  English ones, each week from the settings' first day, and the region's language orders the other
+  texts: in Spanish ``ñ`` is a letter between ``n`` and ``o`` (captures ``german_pivot``,
+  ``spanish_pivot`` and ``mexican_pivot``; what differs is in ``QUIRKS.md``).
   Names no one list holds together (``Mon`` beside ``Jan``) Excel leaves in no order of their own:
   ``compute`` raises ``UnsupportedError``, as it does for such names in a sorted field grouped by
   hand. An item renamed (``Item.caption``, the file's ``n``) is ordered by its caption, as a text
@@ -431,6 +446,7 @@ import dataclasses
 import datetime as dt
 import functools
 import math
+import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from types import MappingProxyType
@@ -440,8 +456,10 @@ from xlrecalc import _pivot_calc as _calc
 from xlrecalc import _pivot_citems as _citems
 from xlrecalc import _pivot_filters as _flt
 from xlrecalc import _pivot_groups as _grouping
+from xlrecalc import _regional
 from xlrecalc._arith import plain_sum
-from xlrecalc._ordering import sort_key
+from xlrecalc._compare import text_order
+from xlrecalc._ordering import value_key
 from xlrecalc._quirks import Quirks
 from xlrecalc._values import ErrorValue
 
@@ -488,7 +506,7 @@ class Item:
     A hidden item's records are left out of every line and total; a refresh keeps it hidden.
     ``show_details`` false (``sd="0"``) collapses an item of an outer field: one line of kind
     ``subtotal`` holding its group's totals, no lines of its children. A refresh keeps it; new
-    items come expanded, but in a months field each position keeps its old item's state.
+    items come expanded; a months field's item is the old one of its group's place.
     ``caption``: the name the item is shown by when renamed (``n``), or ``None``; a refresh keeps
     it, and a sorted field orders the item by it as by a text (capture ``pivot_discrete``).
     """
@@ -618,9 +636,10 @@ class Filter:
 
     Attributes:
         kind: The filter's kind, one of those above (:data:`FilterKind`).
-        value1: The first value it tests against: a text or number for a label kind, a number
-            for a value kind (the count, percent or sum of a Top 10 kind), a date (a
-            ``datetime``, its time counting) for a date kind that takes one.
+        value1: The first value it tests against: a text or number for a label kind (the text as
+            a file holds it, read as in en-US whatever the regional settings), a number for a
+            value kind (the count, percent or sum of a Top 10 kind), a date (a ``datetime``, its
+            time counting) for a date kind that takes one.
         value2: The second, for the between kinds.
         data_field: For a value kind, the data field whose totals it tests: its position in
             ``values`` (as ``Field.sort_by``; the file's ``iMeasureFld``).
@@ -921,6 +940,20 @@ def _upper(c: str) -> str:
     return u if len(u) == 1 else c  # simple case mapping only: ß stays ß, ﬁ stays ﬁ
 
 
+Lists = tuple[tuple[str, ...], ...]
+_LISTS = tuple(
+    tuple(names.split())
+    for names in (
+        "sun mon tue wed thu fri sat",
+        "sunday monday tuesday wednesday thursday friday saturday",
+        "jan feb mar apr may jun jul aug sep oct nov dec",
+        "january february march april may june july august september october november december",
+    )
+)
+"""Excel's own custom lists, in English."""
+_DAYS_OF_WEEK = ("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
+
+
 def compute(
     source: Mapping[str, Sequence[Value]],
     *,
@@ -986,6 +1019,11 @@ def compute(
             a column a grouping reads, by hand (which ``Grouping.discrete`` indexes) or by
             periods or ranges: their kinds of values tell whether the grouping stays (module
             docstring, "A grouping removed"); left out, they are taken as dates or numbers alone.
+            A months field's items are known by their texts' places here or among the texts the
+            groups have now. An item of neither, as in a file saved under other regional settings
+            whose field groups its own column (the dates are its shared items), is known by its
+            own place (``Item.shared``) where the items can only be a months field's, and raises
+            ``UnsupportedError`` otherwise.
         date1904: The workbook's date system, for a date summed as its serial.
         order: ``"refresh"``, Excel's refresh of the pivot; ``"build"``, a new pivot as Excel
             builds it, its items sorted (module docstring), which takes neither ``items`` nor
@@ -1006,8 +1044,13 @@ def compute(
         grand_totals_for_columns: The Grand Total row at the bottom, which totals each column:
             the row lines end with a grand total (Excel's "On for Columns Only", "Show grand
             totals for columns", ``PivotTable.ColumnGrand``; the file's ``rowGrandTotals``).
-        regional_settings: The settings whose short date a date group's text shows (``<``,
-            ``>``, day steps); ``None`` for the platform's en-US preset.
+        regional_settings: The viewer's regional settings, an ``xlformat.RegionalSettings``
+            (``RegionalSettings("de-DE")``). They decide the texts of date groups (the names of
+            months, a day's and an hour's form, the short date in ``<``, ``>`` and day steps); the
+            names of days and months that sort by the calendar, beside the English ones, and the
+            week's first day among them; by the region's language, the order of the other texts; and
+            the form in which a label filter tests an item's number or date. A field they do not
+            state is its region's for the platform; ``None`` is the platform's en-US preset.
         values_axis: Where Σ Values is, with two data fields or more: ``"rows"`` or
             ``"columns"`` (``dataOnRows``).
         values_position: Its position among that axis's fields (``dataPosition``); ``None``:
@@ -1054,8 +1097,9 @@ def compute(
     from xlrecalc._platform import resolve
 
     platform_name, regional = resolve(platform, regional_settings)
+    collated = text_order(platform_name, regional.region)
     quirks = Quirks.EXCEL if quirks is None else quirks
-    by_lists = sort_using_custom_lists
+    by_lists = _lists(regional) if sort_using_custom_lists else ()
     settings = dict(fields or {})
     page_fields = dict(pages or {})
     groupings = {name: f.grouping for name, f in settings.items() if f.grouping is not None}
@@ -1154,10 +1198,12 @@ def compute(
         elif field.grouping is not None:
             grouped = _grouping.groups(
                 field.grouping, source[field.grouping.base], date1904, regional,
-                in_place=field.grouping.base == name,
+                in_place=field.grouping.base == name, platform=platform_name,
             )  # fmt: skip
             groups[name] = grouped.result
             keys_of = grouped.column
+            if grouped.positional:
+                old = _relabelled(name, old, old_shared, grouped.items)
         if name in unsliced:  # its groups alone, which the pivot's cache holds all the same
             continue
         # a build's fields, and one just put on the table, are sorted (capture pivot_moved); one
@@ -1173,7 +1219,7 @@ def compute(
             sort = None  # a build leaves the groups in their own order
         places = off_axis if name in sliced else positions
         new_items[name], new_shared[name], places[name] = _field(
-            keys_of, old, old_shared, platform_name, sort, grouped, name in bases or dates, by,
+            keys_of, old, old_shared, collated, sort, grouped, name in bases or dates, by,
             by_lists, field.include_new_items, field.hidden_by_slicer,
             any(item.value in mine and not item.hidden for item in (items or {}).get(name, ())),
         )  # fmt: skip
@@ -1194,18 +1240,13 @@ def compute(
                 mine,
                 placed,
                 field.sort if field.sort != "manual" and field.sort_by is None else None,
-                platform_name,
+                collated,
                 by_lists,
             )
         if name not in sliced and (items or {}).get(name):
             where = {identity(item.value): k for k, item in enumerate(new_items[name])}
-            moves[name] = [
-                # a months field's items keep their places, whatever the texts of its ends
-                (k if k < len(where) else None)
-                if grouped is not None and grouped.positional
-                else where.get(identity(item.value))
-                for k, item in enumerate((items or {})[name])
-            ]
+            given = old if grouped is not None and grouped.positional else (items or {})[name]
+            moves[name] = [where.get(identity(item.value)) for item in given]
     for name in groupings:  # a source column grouped by itself: the source's values anew
         if name in source:
             _, new_shared[name], _ = _field(source[name], [], [], platform_name, None, None, True)
@@ -1213,7 +1254,7 @@ def compute(
         if name in new_items or name not in source:
             continue
         made, new_shared[name], at_items = _field(
-            source[name], list((items or {}).get(name, ())), [], platform_name, None, None, True,
+            source[name], list((items or {}).get(name, ())), [], collated, None, None, True,
             include_new=settings.get(name, _DEFAULT).include_new_items,
             sliced=settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
@@ -1223,7 +1264,7 @@ def compute(
         if name not in new_items and (items or {}).get(name):
             old_shared = list((shared_items or {}).get(name, ()))
             new_items[name], new_shared[name], off_axis[name] = _field(
-                source[name], list((items or {})[name]), old_shared, platform_name, None, None,
+                source[name], list((items or {})[name]), old_shared, collated, None, None,
                 was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
                 settings.get(name, _DEFAULT).hidden_by_slicer,
             )  # fmt: skip
@@ -1232,7 +1273,7 @@ def compute(
             continue
         old_shared = list((shared_items or {}).get(name, ()))
         new_items[name], new_shared[name], off_axis[name] = _field(
-            source[name], list(given), old_shared, platform_name, "ascending", None,
+            source[name], list(given), old_shared, collated, "ascending", None,
             was_dates(name), None, by_lists, settings.get(name, _DEFAULT).include_new_items,
                 settings.get(name, _DEFAULT).hidden_by_slicer,
         )  # fmt: skip
@@ -2015,8 +2056,8 @@ def _with_calculated(
     mine: list[str],
     placed: list[tuple[int, Item]],
     sort: str | None,
-    platform: Any,
-    by_lists: bool,
+    order: str,
+    by_lists: Lists,
 ) -> tuple[tuple[Item, ...], tuple[Value, ...], list[int]]:
     """A field's items with its calculated items in their places (capture ``pivot_citem``).
 
@@ -2034,8 +2075,8 @@ def _with_calculated(
         )  # fmt: skip
         out.insert(min(k, len(out)), made_item)
     if sort is not None:
-        names = _calendar(out) if by_lists else None
-        out.sort(key=lambda item: _sort_key(item, platform, names))
+        names = _calendar(out, by_lists) if by_lists else None
+        out.sort(key=lambda item: _sort_key(item, order, names))
         if sort == "descending":
             out.reverse()
     where = {identity(item.value): k for k, item in enumerate(out)}
@@ -2469,26 +2510,101 @@ _MORE = frozenset({"product", "count_numbers", "stdev", "stdevp", "var", "varp"}
 _RANK = {"number": 0, "text": 1, "bool": 2, "error": 3, "date": 4, "blank": 5}
 
 
-def _build_key(value: Value, platform: Any) -> tuple[Any, ...]:
+def _build_key(value: Value, order: str) -> tuple[Any, ...]:
     """Where a build or an ascending sort puts an item (module docstring)."""
     kind = identity(value)[0]
     if kind == "blank":
         return (_RANK[kind],)
     if kind == "date":
         return (_RANK[kind], value)
-    return (_RANK[kind], sort_key(value, platform=platform)[1:])
+    return (_RANK[kind], value_key(value, order)[1:])
+
+
+def _relabelled(
+    name: str, old: Sequence[Item], old_shared: Sequence[Value], shared: Sequence[Value]
+) -> list[Item]:
+    """A months field's old items under the texts their groups have now.
+
+    An item is its group's by the group's place in the cache's list, whatever the text: the ends'
+    dates move, and another region names the months otherwise (capture ``german_kept_groups``).
+    The place is the text's in ``old_shared``, or else among the texts of now, the first or the
+    last by ``<`` and ``>``. Where a text is in neither (a field that groups its own column has
+    dates as its shared items), the items' own places tell (``Item.shared``). ``old_shared`` and
+    the items' places are taken only as a months field's whole list (``_months_list``).
+
+    Raises:
+        UnsupportedError: Items whose months nothing tells, or places and texts at odds.
+    """
+    last = len(shared) - 1
+    places = {identity(v): k for k, v in enumerate(shared)}
+    if _months_list(old_shared, len(shared)):
+        places |= {identity(v): k for k, v in enumerate(old_shared)}
+    found = [places.get(identity(item.value)) for item in old]
+    for k, item in enumerate(old):
+        if found[k] is None and _is_end(item.value, "<"):
+            found[k] = 0
+        elif found[k] is None and _is_end(item.value, ">"):
+            found[k] = last
+    if None in found:
+        by_place = sorted(old, key=lambda item: item.shared)
+        whole = [item.shared for item in by_place] == list(range(len(shared)))
+        told = whole and _months_list([item.value for item in by_place], len(shared))
+        if not told or any(k not in (None, i.shared) for k, i in zip(found, old, strict=True)):
+            raise _untold(name, old[found.index(None)].value, old_shared)
+        found = [item.shared for item in old]
+    return [
+        dataclasses.replace(item, value=shared[at])
+        for item, at in zip(old, found, strict=True)
+        if at is not None
+    ]
+
+
+def _is_end(text: Value, mark: str) -> bool:
+    """Whether a group's text is the one before the first date (``<``) or after the last (``>``)."""
+    if not isinstance(text, str):
+        return False
+    return text.startswith(mark) or (mark == "<" and text == "(blank)")
+
+
+def _months_list(texts: Sequence[Value], groups: int) -> bool:
+    """Whether texts in the cache's order can be a months field's groups, whatever the language.
+
+    One for each group, the first with ``<`` and the last with ``>``, and between them no text
+    with a number but its place (``3月``). Twelve years (``2012``), twelve steps of days and twelve
+    ranges of numbers make as many groups.
+    """
+    if len(texts) != groups or not (_is_end(texts[0], "<") and _is_end(texts[-1], ">")):
+        return False
+    return all(
+        isinstance(text, str) and _NUMBERS.findall(text) in ([], [str(k)])
+        for k, text in enumerate(texts[1:-1], 1)
+    )
+
+
+def _untold(name: str, text: Value, old_shared: Sequence[Value]) -> Exception:
+    """The refusal of a months field's items, and what would tell their months if anything."""
+    from xlrecalc._evaluate import UnsupportedError
+
+    told = f"the months field {name!r} with an item {text!r}, no month's name under these settings"
+    named = isinstance(text, str) and not _NUMBERS.search(text)  # another region's, perhaps
+    if named and not any(isinstance(v, str) for v in old_shared):
+        told += "; the field's texts as shared_items, or each item's place, would tell it"
+    return UnsupportedError(told)
+
+
+_NUMBERS = re.compile(r"\d+")
 
 
 def _field(
     column: Sequence[Value],
     old: list[Item],
     old_shared: list[Value],
-    platform: Any,
+    order: str,
     sort: str | None,
     grouped: Any = None,
     base: bool = False,
     by: str | None = None,
-    by_lists: bool = True,
+    by_lists: Lists = _LISTS,
     include_new: bool = False,
     sliced: bool = False,
     still: bool = False,
@@ -2517,28 +2633,24 @@ def _field(
                 v,
                 False,
                 index[identity(v)],
-                old[k].hidden
-                if grouped.positional and k < len(old)
-                else _was_hidden(old, v) or (filtered and identity(v) not in olds),
-                old[k].show_details
-                if grouped.positional and k < len(old)
-                else _shows_details(old, v),
+                _was_hidden(old, v) or (filtered and identity(v) not in olds),
+                _shows_details(old, v),
                 _caption(old, v),
             )
-            for k, v in enumerate(ordered)
+            for v in ordered
         ]
         made = _refiltered(made, old, sliced, still)
         if sort is not None and grouped.sortable:  # groups by hand sort as values do
-            if by_lists and _calendar(made) is not None:
+            if by_lists and _calendar(made, by_lists) is not None:
                 from xlrecalc._evaluate import UnsupportedError
 
                 raise UnsupportedError("a sorted field grouped by hand, a month's or day's name")
-            made.sort(key=lambda item: _sort_key(item, platform))
+            made.sort(key=lambda item: _sort_key(item, order))
             if sort == "descending":
                 made.reverse()
         elif sort is not None:  # periods and ranges: as texts (capture pivot_rest)
-            names = _calendar(made) if by_lists else None
-            made.sort(key=lambda item: _sort_key(item, platform, names))
+            names = _calendar(made, by_lists) if by_lists else None
+            made.sort(key=lambda item: _sort_key(item, order, names))
             if sort == "descending":
                 made.reverse()
         at = {identity(item.value): k for k, item in enumerate(made)}
@@ -2584,8 +2696,8 @@ def _field(
             out.append(Item(v, False, index[key], filtered))
     out = _refiltered(out, old, sliced, still)
     if sort is not None:
-        names = _calendar(out) if by_lists else None
-        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], platform, names))
+        names = _calendar(out, by_lists) if by_lists else None
+        ranked = sorted(range(len(out)), key=lambda k: _sort_key(out[k], order, names))
         if sort == "descending":
             ranked.reverse()
         out = [out[k] for k in ranked]
@@ -2712,6 +2824,7 @@ def _filtered(
                 if dated and grouping is not None:
                     raise UnsupportedError(f"a {kind} filter on {name!r}, dates grouped by hand")
                 code = spec.number_format or "General"
+                region = _regional.region(regional_settings, platform)
                 foreign = _flt.foreign_names(code)
                 first, second = (
                     _number(v, date1904) if isinstance(v, dt.datetime) else v
@@ -2724,8 +2837,7 @@ def _filtered(
                     if isinstance(value, float | int | dt.datetime) and not isinstance(value, bool):
                         serial = _number(value, date1904)
                     shown = functools.partial(
-                        _flt.shown_text, item.value, item.caption, code, serial, platform,
-                        regional_settings,
+                        _flt.shown_text, item.value, item.caption, code, serial, platform, region,
                         date1904=date1904, quirks=quirks,
                     )  # fmt: skip
                     if foreign and serial is not None and item.caption is None:
@@ -2733,8 +2845,8 @@ def _filtered(
                     ok.append(
                         _flt.label_keeps(
                             kind, value if serial is None else serial, shown, first, second,
-                            platform, UnsupportedError, date1904, today, quirks,
-                            rule.match_shown_text,
+                            text_order(platform, regional_settings.region), UnsupportedError,
+                            date1904, today, quirks, region, rule.match_shown_text,
                         )
                     )  # fmt: skip
                 own = kept.setdefault(name, [True] * records)
@@ -2823,19 +2935,23 @@ def _dates_alone(column: Sequence[Value]) -> bool:
     return bool(present) and all(isinstance(v, dt.datetime) for v in present)
 
 
-_LISTS = tuple(
-    tuple(names.split())
-    for names in (
-        "sun mon tue wed thu fri sat",
-        "sunday monday tuesday wednesday thursday friday saturday",
-        "jan feb mar apr may jun jul aug sep oct nov dec",
-        "january february march april may june july august september october november december",
-    )
-)
-"""Excel's own custom lists."""
+def _lists(regional: xlformat.RegionalSettings) -> Lists:
+    """Excel's own custom lists under the settings.
+
+    The region's names of days and months and the English ones, each week from the region's first
+    day (capture ``german_pivot``).
+    """
+    start = _DAYS_OF_WEEK.index(str(regional.first_day_of_week))
+    own = (
+        regional.short_day_names, regional.day_names,
+        regional.short_month_names, regional.month_names,
+    )  # fmt: skip
+    lists = [*_LISTS, *(tuple(n.lower() for n in names or ()) for names in own)]
+    turned = [names[start:] + names[:start] if len(names) == 7 else names for names in lists]
+    return tuple(dict.fromkeys(turned))
 
 
-def _calendar(items: Sequence[Item]) -> tuple[str, ...] | None:
+def _calendar(items: Sequence[Item], lists: Lists) -> tuple[str, ...] | None:
     """The custom list the items' texts are on, or ``None`` (capture ``pivot_keys``).
 
     Raises:
@@ -2845,26 +2961,26 @@ def _calendar(items: Sequence[Item]) -> tuple[str, ...] | None:
 
     shown = [i.value if i.caption is None else i.caption for i in items]
     texts = {v.lower() for v in shown if isinstance(v, str)}
-    listed = {t for t in texts if any(t in names for names in _LISTS)}
+    listed = {t for t in texts if any(t in names for names in lists)}
     if not listed:
         return None
-    for names in _LISTS:
+    for names in lists:
         if listed <= set(names):
             return names
     raise UnsupportedError("sorted items naming months or days of two custom lists")
 
 
-def _sort_key(item: Item, platform: Any, names: tuple[str, ...] | None = None) -> tuple[Any, ...]:
+def _sort_key(item: Item, order: str, names: tuple[str, ...] | None = None) -> tuple[Any, ...]:
     """Where a sorted field puts an item: by its caption, as a text, when it has one.
 
     A text on the custom list ``names`` comes before the other texts, in the list's order.
     """
     value = item.value if item.caption is None else item.caption
     if names is None or not isinstance(value, str):
-        return _build_key(value, platform)
+        return _build_key(value, order)
     if value.lower() in names:
         return (_RANK["text"], 0, names.index(value.lower()))
-    return (_RANK["text"], 1, *_build_key(value, platform)[1:])
+    return (_RANK["text"], 1, *_build_key(value, order)[1:])
 
 
 def _caption(old: list[Item], value: Value) -> str | None:

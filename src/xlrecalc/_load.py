@@ -1,4 +1,4 @@
-"""Build an engine from an xlsx file read by ``xlio`` (ARCHITECTURE.md §7.4, §9.1, §9.5).
+"""Build an engine from a file ``xlio`` reads, xlsx or binary (ARCHITECTURE.md §7.4, §9.1, §9.5).
 
 Cached values are kept and trusted per §7.4: a formula is stale when the file holds no cached
 value for it, or when Excel recalculates it on opening (``recalc_on_load``, ``_opening.Rule``);
@@ -729,6 +729,22 @@ _SI_REFUSED = 2**32 - 1
 opens 2^31-1, renumbering it, and refuses 2^32-1, 10^10 and 2^64-1; between, not captured)."""
 
 
+def refuse_unwritable(book: xlio.Workbook) -> None:
+    """Raise unless ``book`` was read from an xlsx file, the one format written here.
+
+    Raises:
+        PackageError: ``book`` was read from a binary workbook (``.xlsb``) or from a file of any
+            other format; the message names the format.
+    """
+    if book.format == "xlsx":
+        return
+    what = "a binary workbook (.xlsb)" if book.format == "xlsb" else f"a workbook (.{book.format})"
+    raise xlio.PackageError(
+        f"{what} is read, not written: load() gives its values, and "
+        "Excel can save it as .xlsx, which recalculate() and Workbook.save() write"
+    )
+
+
 def _iterate_count(count: int | None) -> int:
     """The file's ``iterateCount`` in Excel's range, 1 to 32,767; 100 when absent or unreadable."""
     return 100 if count is None or count < 1 else min(count, 32_767)
@@ -753,11 +769,14 @@ def load(
     trusts the cached values elsewhere; ``"full"`` evaluates every formula; ``"off"`` trusts
     every cached value the file holds but the volatile formulas'. A formula without one is
     evaluated in every mode. ``saving``: the load is followed by a save, as in
-    ``recalculate(path)``, whose result is the copy Excel saves after opening.
+    ``recalculate(path)``, whose result is the copy Excel saves after opening; a binary workbook,
+    which is not written, is refused.
     """
     if recalc_on_load not in RECALC_ON_LOAD:  # checked before the file is opened
         raise ValueError(f"recalc_on_load must be one of {RECALC_ON_LOAD}: {recalc_on_load!r}")
     with xlio.open(source, limits=io_limits(limits)) as book:
+        if saving:
+            refuse_unwritable(book)
         path = (
             os.path.abspath(os.fspath(source)) if isinstance(source, (str, os.PathLike)) else None
         )

@@ -6,6 +6,13 @@ and so do ``XMATCH`` and ``XLOOKUP``; ``MATCH``'s and ``VLOOKUP``'s scan takes c
 character, and a binary search finds the first of equal entries.
 """
 
+import dataclasses
+import functools
+
+import pytest
+import xlformat
+
+import xlrecalc
 from xlrecalc import evaluate
 from xlrecalc._compare import compare, criterion, lookup_equal, lookup_key
 
@@ -48,6 +55,44 @@ def test_letters_beyond_latin_1_sort_beside_their_base():
             for k in range(1, 6)
         ]
         assert got == ["Ładny", "lody", "lodz", "łódź", "z"]
+
+
+def _in(tag: str) -> xlformat.RegionalSettings:
+    near = xlformat.RegionalSettings("es-MX" if tag[:2] == "es" else "en-US")
+    return dataclasses.replace(near.resolve("windows"), region=tag)
+
+
+@pytest.mark.parametrize("platform", ["mac", "windows"])
+def test_the_region_s_language_decides_the_order_of_text(platform: str) -> None:
+    words = ["nz", "ñu", "o", "na", "Ñandú"]
+    english = ["na", "Ñandú", "ñu", "nz", "o"]
+    spanish = ["na", "nz", "Ñandú", "ñu", "o"]
+    for tag, want in (
+        ("en-US", english),
+        ("en-ES", english),
+        ("es-ES", spanish),
+        ("es-AR", spanish),
+    ):
+        given = _in(tag)
+        key = functools.partial(xlrecalc.sort_key, platform=platform, regional_settings=given)
+        assert sorted(words, key=key) == want, tag
+        less = xlrecalc.criterion("<ñ", platform=platform, regional_settings=given)
+        assert less("nz") == (want is spanish), tag
+        assert evaluate('"nz"<"ñ"', platform=platform, regional_settings=given) is (want is spanish)
+        assert not xlrecalc.equal("n", "ñ", platform=platform, regional_settings=given)
+    assert sorted(words, key=functools.partial(xlrecalc.sort_key, platform=platform)) == english
+
+
+def test_the_helpers_read_texts_by_the_region() -> None:
+    german = xlformat.RegionalSettings("de-DE")
+    assert xlrecalc.criterion("1,5", regional_settings=german)(1.5)
+    assert not xlrecalc.criterion("1,5")(1.5)
+    assert xlrecalc.equal("1,5", 1.5, rule="duplicates", regional_settings=german)
+    assert not xlrecalc.equal("1,5", 1.5, rule="duplicates")
+    assert xlrecalc.duplicate_counts(["1,5", 1.5], regional_settings=german) == [2, 2]
+    assert xlrecalc.duplicate_counts(["1,5", 1.5]) == [1, 1]
+    with pytest.raises(TypeError, match="regional_settings"):
+        xlrecalc.sort_key("a", regional_settings="es-ES")  # type: ignore[arg-type]
 
 
 def test_textbefore_and_textsplit_ignore_case_as_lower_does():

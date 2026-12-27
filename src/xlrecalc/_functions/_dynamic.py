@@ -381,9 +381,9 @@ def _order(a: Any, b: Any, ctx: Any) -> int:
         x, y = _ERROR_ORDER.get(str(a), 99), _ERROR_ORDER.get(str(b), 99)
         return (x > y) - (x < y)
     if isinstance(a, str):
-        if compare(a, b, "<", ctx.quirks, ctx.platform) is True:
+        if compare(a, b, "<", ctx.quirks, ctx.text_order) is True:
             return -1
-        return 1 if compare(a, b, ">", ctx.quirks, ctx.platform) is True else 0
+        return 1 if compare(a, b, ">", ctx.quirks, ctx.text_order) is True else 0
     return int((a > b) - (a < b))
 
 

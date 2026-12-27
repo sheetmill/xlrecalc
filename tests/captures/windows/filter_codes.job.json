@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261225-160000-filter-codes",
+  "package": "xlrecalc",
+  "purpose": "probe filter_codes: AutoFilter by codes",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "filter_codes.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "autofilter",
+          "range": "S1!A1:A24",
+          "field": 1,
+          "criteria1": "=5 A"
+        },
+        {
+          "op": "autofilter",
+          "range": "S2!A1:A24",
+          "field": 1,
+          "criteria1": "<>5 A"
+        },
+        {
+          "op": "autofilter",
+          "range": "S3!A1:A24",
+          "field": 1,
+          "criteria1": ">5 A"
+        },
+        {
+          "op": "autofilter",
+          "range": "S4!A1:A24",
+          "field": 1,
+          "criteria1": "<=5 A"
+        },
+        {
+          "op": "autofilter",
+          "range": "S5!A1:A24",
+          "field": 1,
+          "criteria1": "=5 AM"
+        },
+        {
+          "op": "autofilter",
+          "range": "S6!A1:A24",
+          "field": 1,
+          "criteria1": "<>5 AM"
+        },
+        {
+          "op": "autofilter",
+          "range": "S7!A1:A24",
+          "field": 1,
+          "criteria1": ">5 AM"
+        },
+        {
+          "op": "autofilter",
+          "range": "S8!A1:A24",
+          "field": 1,
+          "criteria1": "<=5 AM"
+        },
+        {
+          "op": "autofilter",
+          "range": "S9!A1:A24",
+          "field": 1,
+          "criteria1": "=12 P"
+        },
+        {
+          "op": "autofilter",
+          "range": "S10!A1:A24",
+          "field": 1,
+          "criteria1": "<>12 P"
+        },
+        {
+          "op": "autofilter",
+          "range": "S11!A1:A24",
+          "field": 1,
+          "criteria1": ">12 P"
+        },
+        {
+          "op": "autofilter",
+          "range": "S12!A1:A24",
+          "field": 1,
+          "criteria1": "<=12 P"
+        },
+        {
+          "op": "autofilter",
+          "range": "S13!A1:A24",
+          "field": 1,
+          "criteria1": "=5 B"
+        },
+        {
+          "op": "autofilter",
+          "range": "S14!A1:A24",
+          "field": 1,
+          "criteria1": "<>5 B"
+        },
+        {
+          "op": "autofilter",
+          "range": "S15!A1:A24",
+          "field": 1,
+          "criteria1": ">5 B"
+        },
+        {
+          "op": "autofilter",
+          "range": "S16!A1:A24",
+          "field": 1,
+          "criteria1": "<=5 B"
+        },
+        {
+          "op": "autofilter",
+          "range": "S17!A1:A24",
+          "field": 1,
+          "criteria1": "=5:00"
+        },
+        {
+          "op": "autofilter",
+          "range": "S18!A1:A24",
+          "field": 1,
+          "criteria1": "<>5:00"
+        },
+        {
+          "op": "autofilter",
+          "range": "S19!A1:A24",
+          "field": 1,
+          "criteria1": ">5:00"
+        },
+        {
+          "op": "autofilter",
+          "range": "S20!A1:A24",
+          "field": 1,
+          "criteria1": "<=5:00"
+        },
+        {
+          "op": "autofilter",
+          "range": "S21!A1:A24",
+          "field": 1,
+          "criteria1": "=5/Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S22!A1:A24",
+          "field": 1,
+          "criteria1": "<>5/Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S23!A1:A24",
+          "field": 1,
+          "criteria1": ">5/Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S24!A1:A24",
+          "field": 1,
+          "criteria1": "<=5/Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S25!A1:A24",
+          "field": 1,
+          "criteria1": "=Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S26!A1:A24",
+          "field": 1,
+          "criteria1": "<>Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S27!A1:A24",
+          "field": 1,
+          "criteria1": ">Mar/2026"
+        },
+        {
+          "op": "autofilter",
+          "range": "S28!A1:A24",
+          "field": 1,
+          "criteria1": "<=Mar/2026"
+        },
+        {
+          "op": "save_as",
+          "name": "filter_codes.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

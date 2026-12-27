@@ -21,6 +21,7 @@ from pathlib import Path
 
 import pytest
 import xlformat
+from xlformat import RegionalSettings
 
 from tests.capture_report import REPORT
 from tests.captures import Formula, Row, Suite, _expected, load
@@ -676,9 +677,32 @@ _RETURN_IN_A_FILE = (
     "computed here keeps it"
 )
 _LONG_SECONDS = "seconds past 99, which NUMBERVALUE reads once it has dropped the comma"
+_POINTED_SECONDS = (
+    "a fraction of a second after a point where the point is the region's date separator, which "
+    "Excel reads after a date; or seconds past 99, which NUMBERVALUE reads once the point is gone"
+)
+_HALF_CHARACTER = (
+    "a character outside the first plane cut in two at the longest text: LEN does not count its "
+    "half, and the file writes it as an escape"
+)
+_NUMBER_TIME = (
+    "a time NUMBERVALUE reads once the spaces are gone, 14:30 and 5/3/2026 run together, or once "
+    "the point or comma is, seconds past 99"
+)
+_POINT_THEN_DATE = (
+    "a point after the half of the day and a date after it (2 PM. 3/5/2026), of which Excel makes "
+    "a number of no rule known where the point is the decimal separator"
+)
 KNOWN_DEVIATIONS: dict[tuple[str, int], str] = {
+    **{("hour_marks", 101 * k + case): _POINT_THEN_DATE for k in range(4) for case in (72, 73)},
+    **{("long_texts", case): _HALF_CHARACTER for case in (12, 30, 108, 112, 198, 202)},
+    ("spanish_text", 584): _NUMBER_TIME,
+    ("spanish_text", 597): _NUMBER_TIME,
+    ("mexican_text", 584): _NUMBER_TIME,
+    ("mexican_text", 596): _NUMBER_TIME,
     ("final_sigma", 95): _RETURN_IN_A_FILE,
     ("text_forms", 205): _LONG_SECONDS,
+    **{("german_text", case): _POINTED_SECONDS for case in (66, 207, 348, 489, 632)},
     **{("collate_texts", case): _UNCOMPOSED_MARKS for case in (1758, 3977, 3978)},
     **{
         ("math_integers", case): _MULTINOMIAL
@@ -1080,6 +1104,26 @@ SUITES = [
     "currency_text",
     "text_forms",
     "final_sigma",
+    "german_text",
+    "german_text_number",
+    "german_currency",
+    "long_texts",
+    "date_marks",
+    "german_marks",
+    "spanish_order",
+    "mexican_order",
+    "spanish_text",
+    "mexican_text",
+    "argentine_order",
+    "english_spain_order",
+    "code_criteria",
+    "english_spaces",
+    "spanish_spaces",
+    "mexican_spaces",
+    "argentine_spaces",
+    "colombian_spaces",
+    "hour_marks",
+    "german_hour_marks",
     "case_maps",
 ]
 # Suites compared in part: only the rows whose tag is named. Of ``iteration``, the XIRR rows; its
@@ -1185,12 +1229,44 @@ def _input(value: Value) -> Value:
     return value
 
 
+REGIONS = {
+    **dict.fromkeys(("german_text", "german_text_number", "german_currency"), "de-DE"),
+    **dict.fromkeys(("german_marks", "german_hour_marks"), "de-DE"),
+    **dict.fromkeys(("spanish_order", "spanish_text", "spanish_spaces"), "es-ES"),
+    **dict.fromkeys(("mexican_order", "mexican_text", "mexican_spaces"), "es-MX"),
+    **dict.fromkeys(("argentine_order", "argentine_spaces"), "es-AR"),
+    "colombian_spaces": "es-CO",
+    "english_spain_order": "en-ES",
+}
+"""The suites captured in an Excel of another region than en-US."""
+
+
+HALF_DAYS = {
+    ("es-AR", "windows"): ("a.\u202fm.", "p.\u202fm."),
+    ("es-AR", "mac"): ("a.\u202fm.", "p.\u202fm."),
+    ("es-CO", "windows"): ("a.\u00a0m.", "p.\u00a0m."),
+    ("es-CO", "mac"): ("a.m.", "p.m."),
+}
+"""The halves of the day each platform's Excel has in a region without a preset."""
+
+
+def settings_of(tag: str, platform: PlatformName) -> RegionalSettings:
+    """The settings of a region; one without a preset has its neighbor's, under its own tag."""
+    near = {"es-AR": "es-ES", "es-CO": "es-ES", "en-ES": "en-US"}.get(tag)
+    if near is None:
+        return RegionalSettings(tag)
+    settings = dataclasses.replace(RegionalSettings(near).resolve(platform), region=tag)
+    half_days = HALF_DAYS.get((tag, platform))
+    return settings if half_days is None else dataclasses.replace(settings, am_pm=half_days)
+
+
 def run(suite: Suite, platform: PlatformName = "mac") -> tuple[Engine, int]:
     engine = Engine(
         Quirks.EXCEL,
         date1904=suite.date1904,
         now=dt.datetime.combine(suite.captured, dt.time(12)),
         platform=platform,
+        regional_settings=settings_of(REGIONS.get(getattr(suite, "name", ""), "en-US"), platform),
     )
     s = engine.add_sheet("cases")
     sheets = {"": s}

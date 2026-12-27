@@ -381,7 +381,14 @@ A character outside the first plane (an emoji, written as two UTF-16 units) coun
 `FIND`, `SEARCH`, `LEFT` and `RIGHT`, and as two in `LENB`, `MIDB` and `REPLACEB`, which can cut it in two; a
 wildcard's `?` matches one unit, so it takes `??` in `SEARCH` and in criteria (`COUNTIF`, `MATCH`), and a match
 starts only where a character starts; the limit of a text, 32,767, counts units (capture `text_family`, Excel 16.115;
-16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too).
+16.114 counted units in `LEN`, `MID`, `REPLACE`, `FIND` and `SEARCH` too). Where `&` cuts a longer text in the
+middle of one, Excel's `LEN` leaves its half out of the count, and here it counts (6 rows of `long_texts`).
+
+### The group before the first date in GETPIVOTDATA
+
+Excel writes `"<"` for the group before the first date of a field that groups dates. Where no date lies before
+it, `"<"` is `#REF!` for months, hours, minutes, seconds and groups of several days, as here, but in Excel finds the first
+group of a field of single days, quarters or years (3 rows of `pivot_numbers`).
 
 ### ENCODEURL, FILTERXML and EUROCONVERT by platform
 
@@ -422,7 +429,7 @@ within 8 units in the last place; `GAMMA`, `GAMMALN`, `ERF`, `ERFC` and their `.
 platform, but about ten of its rows lie within 0.15 units of a rounding midpoint, where another platform's `exp` can
 round the other way). 121 rows of the discrete ones are further, most at 1,000 trials and more, where Excel's terms
 are none of the exact count of ways times the powers, `lgamma` or Catherine Loader's saddle-point algorithm (the
-largest group of known deviations), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
+largest group of known deviations in en-US), and 48 of the others, for Excel's own `exp`, `pow`, `erf` and `gamma`; both
 groups rest on the platform's math library. `BINOM.INV` and `CRITBINOM` where alpha equals the
 probability of no success give 1 in Excel with 1, 2 or 4 trials and 0 with 3, where the documented rule gives 0; at
 a tie past 0 they follow the rule (capture `ties_tiny`, 15 rows, and one of `distributions_family`). No computation of
@@ -551,6 +558,39 @@ These rows differ from Excel, and are listed in `tests/test_captures.py`:
 - An accent Unicode does not compose with its letter (`x` and an acute) sorts after the letter's
   other forms (3 rows on both platforms); on Windows a letter with two accents typed out of order
   equals the usual one (7 rows).
+
+### Regional settings
+
+`regional_settings=xlformat.RegionalSettings("de-DE")` computes as Excel does for a viewer in Germany
+(captures `german_text`, `german_text_number`, `german_currency`, `german_cells`, `german_pivot`). These
+differ from Excel, or are not captured:
+
+- A date in numbers followed by a time with a fraction after a point (`5.3.2026 14:30:15.5`) is read
+  by Excel, where the fraction alone is not (4 rows of `german_text`); `NUMBERVALUE("14:30:15.5")`,
+  whose point goes as a group separator, is a time of 155 seconds in Excel (one row, and one of
+  `text_forms`: `14:30:15,5`).
+- In Excel for Windows, a sorted pivot field of German months holding `Mär`, whose own March there is
+  `Mrz`, has it among the listed names, in an order of no rule known: here, as on the Mac with `Mrz`,
+  that name sorts with the other texts, after the listed ones.
+- On the Mac, a pivot table's label filter that compares by order (greater than, between) a text with a
+  character beyond ASCII, such as `ñ`, is refused (`UnsupportedError`), as are most pairs of symbols:
+  how Excel for Mac orders them there is not captured.
+- `es-ES` and `es-MX` take the same rules by their fields (captures `spanish_text`, `mexican_text`,
+  `spanish_pivot`, `mexican_pivot`), and the order of texts by their language, as `es-AR` does (capture
+  `argentine_order`). `NUMBERVALUE` differs in
+  two rows of each, times run together with what stands beside them (`14:30 5/3/2026`).
+- A point after the half of the day and a date after it, `2 PM. 3/5/2026`, is in en-US a number of no rule known
+  (95853.27), and here `#VALUE!` (8 rows of `hour_marks`); in German settings it is the date and the time, here too.
+- In Spain (`es-ES`), a sorted pivot field takes Excel's own lists of names, which here are the ones of the
+  settings and the English ones: Excel there orders English names of months and days as other texts,
+  though in Mexico and Germany by the calendar, and Excel for Mac lists the short names Excel for Windows
+  writes (`sep`, `lu`) where it shows `sept` and `lun` (captures `spanish_pivot`, `mexican_pivot`).
+- Other regions take the same rules by their fields, uncaptured: settings with
+  every field stated, such as `xlformat.RegionalSettings.from_system()` gives for this computer. The hours a
+  pivot table groups by take the form of the time pattern's hour, captured for four patterns (`h:mm:ss AM/PM`,
+  `hh:mm:ss AM/PM`, `hh:mm:ss`, `h:mm:ss`); a pattern with the half of the day first, or with letters beside
+  the hour, is not captured, nor is the order of a sorted field of hours outside en-US. A
+  month's short name written with a point, as in France (`5 févr. 2026`), is not read as a date.
 
 ### A row off the grid
 

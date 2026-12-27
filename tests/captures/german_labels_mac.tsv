@@ -1,0 +1,837 @@
+# suite: german_labels
+# excel: 16.115 for Mac, locale de_DE
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-25
+# generator: capture/german_labels_probe.py (mac), capture/pivot_refresh_only.applescript
+# method: each workbook opened in a German Excel, its pivot table refreshed, a copy saved
+# columns: case, kind, where, type or attributes, value (Python repr)
+num_1	cell	A3	s	'Row Labels'
+num_1	cell	B3	s	'Sum of Amount'
+num_1	cell	A4	n	1234.5
+num_1	cell	B4	n	64.0
+num_1	cell	A5	s	'Grand Total'
+num_1	cell	B5	n	64.0
+num_1	row_field	Item		
+num_1	filter			(['1234,5'], ['1234,5'])
+num_2	cell	A3	s	'Row Labels'
+num_2	cell	B3	s	'Sum of Amount'
+num_2	cell	A4	s	'Grand Total'
+num_2	row_field	Item		
+num_2	filter			(['1.234,5'], ['1.234,5'])
+num_3	cell	A3	s	'Row Labels'
+num_3	cell	B3	s	'Sum of Amount'
+num_3	cell	A4	n	1234.5
+num_3	cell	B4	n	64.0
+num_3	cell	A5	s	'Grand Total'
+num_3	cell	B5	n	64.0
+num_3	row_field	Item		
+num_3	filter			(['1234.5'], ['1234.5'])
+num_4	cell	A3	s	'Row Labels'
+num_4	cell	B3	s	'Sum of Amount'
+num_4	cell	A4	n	0.5
+num_4	cell	B4	n	1.0
+num_4	cell	A5	s	'Grand Total'
+num_4	cell	B5	n	1.0
+num_4	row_field	Item		
+num_4	filter			(['0,5'], ['0,5'])
+num_5	cell	A3	s	'Row Labels'
+num_5	cell	B3	s	'Sum of Amount'
+num_5	cell	A4	n	0.5
+num_5	cell	B4	n	1.0
+num_5	cell	A5	s	'Grand Total'
+num_5	cell	B5	n	1.0
+num_5	row_field	Item		
+num_5	filter			(['0.5'], ['0.5'])
+num_6	cell	A3	s	'Row Labels'
+num_6	cell	B3	s	'Sum of Amount'
+num_6	cell	A4	n	0.5
+num_6	cell	B4	n	1.0
+num_6	cell	A5	s	'Grand Total'
+num_6	cell	B5	n	1.0
+num_6	row_field	Item		
+num_6	filter			(['50%'], ['0.5'])
+num_7	cell	A3	s	'Row Labels'
+num_7	cell	B3	s	'Sum of Amount'
+num_7	cell	A4	s	'Grand Total'
+num_7	row_field	Item		
+num_7	filter			(['12,34%'], ['12,34%'])
+num_8	cell	A3	s	'Row Labels'
+num_8	cell	B3	s	'Sum of Amount'
+num_8	cell	A4	n	0.1234
+num_8	cell	B4	n	4.0
+num_8	cell	A5	s	'Grand Total'
+num_8	cell	B5	n	4.0
+num_8	row_field	Item		
+num_8	filter			(['12.34%'], ['0.1234'])
+num_9	cell	A3	s	'Row Labels'
+num_9	cell	B3	s	'Sum of Amount'
+num_9	cell	A4	s	'Grand Total'
+num_9	row_field	Item		
+num_9	filter			(['5 €'], ['5 €'])
+num_10	cell	A3	s	'Row Labels'
+num_10	cell	B3	s	'Sum of Amount'
+num_10	cell	A4	n	5.0
+num_10	cell	B4	n	16.0
+num_10	cell	A5	s	'Grand Total'
+num_10	cell	B5	n	16.0
+num_10	row_field	Item		
+num_10	filter			(['$5'], ['5'])
+num_11	cell	A3	s	'Row Labels'
+num_11	cell	B3	s	'Sum of Amount'
+num_11	cell	A4	n	0.5
+num_11	cell	B4	n	1.0
+num_11	cell	A5	s	'Grand Total'
+num_11	cell	B5	n	1.0
+num_11	row_field	Item		
+num_11	filter			(['1/2'], ['0.5'])
+num_12	cell	A3	s	'Row Labels'
+num_12	cell	B3	s	'Sum of Amount'
+num_12	cell	A4	n	1000000.0
+num_12	cell	B4	n	256.0
+num_12	cell	A5	s	'Grand Total'
+num_12	cell	B5	n	256.0
+num_12	row_field	Item		
+num_12	filter			(['1E+6'], ['1000000'])
+num_13	cell	A3	s	'Row Labels'
+num_13	cell	B3	s	'Sum of Amount'
+num_13	cell	A4	n	-1234.5
+num_13	cell	B4	n	128.0
+num_13	cell	A5	n	0.5
+num_13	cell	B5	n	1.0
+num_13	cell	A6	n	1234.5
+num_13	cell	B6	n	64.0
+num_13	cell	A7	n	123456789012.5
+num_13	cell	B7	n	2048.0
+num_13	cell	A8	s	'Grand Total'
+num_13	cell	B8	n	2241.0
+num_13	row_field	Item		
+num_13	filter			(['*,5'], ['*,5'])
+num_14	cell	A3	s	'Row Labels'
+num_14	cell	B3	s	'Sum of Amount'
+num_14	cell	A4	n	-1234.5
+num_14	cell	B4	n	128.0
+num_14	cell	A5	n	0.0
+num_14	cell	B5	n	1024.0
+num_14	cell	A6	n	0.1234
+num_14	cell	B6	n	4.0
+num_14	cell	A7	n	0.25
+num_14	cell	B7	n	2.0
+num_14	cell	A8	n	0.3333333333333333
+num_14	cell	B8	n	512.0
+num_14	cell	A9	n	1.0
+num_14	cell	B9	n	8.0
+num_14	cell	A10	n	5.0
+num_14	cell	B10	n	16.0
+num_14	cell	A11	n	12.345
+num_14	cell	B11	n	32.0
+num_14	cell	A12	n	1234.5
+num_14	cell	B12	n	64.0
+num_14	cell	A13	n	1000000.0
+num_14	cell	B13	n	256.0
+num_14	cell	A14	n	123456789012.5
+num_14	cell	B14	n	2048.0
+num_14	cell	A15	s	'Grand Total'
+num_14	cell	B15	n	4094.0
+num_14	row_field	Item		
+num_14	filter			(['0,5'], ['0,5'])
+num_15	cell	A3	s	'Row Labels'
+num_15	cell	B3	s	'Sum of Amount'
+num_15	cell	A4	n	-1234.5
+num_15	cell	B4	n	128.0
+num_15	cell	A5	n	0.0
+num_15	cell	B5	n	1024.0
+num_15	cell	A6	n	0.1234
+num_15	cell	B6	n	4.0
+num_15	cell	A7	n	0.25
+num_15	cell	B7	n	2.0
+num_15	cell	A8	n	0.3333333333333333
+num_15	cell	B8	n	512.0
+num_15	cell	A9	n	1.0
+num_15	cell	B9	n	8.0
+num_15	cell	A10	n	5.0
+num_15	cell	B10	n	16.0
+num_15	cell	A11	n	12.345
+num_15	cell	B11	n	32.0
+num_15	cell	A12	n	1234.5
+num_15	cell	B12	n	64.0
+num_15	cell	A13	n	1000000.0
+num_15	cell	B13	n	256.0
+num_15	cell	A14	n	123456789012.5
+num_15	cell	B14	n	2048.0
+num_15	cell	A15	s	'Grand Total'
+num_15	cell	B15	n	4094.0
+num_15	row_field	Item		
+num_15	filter			(['0.5'], ['0.5'])
+num_16	cell	A3	s	'Row Labels'
+num_16	cell	B3	s	'Sum of Amount'
+num_16	cell	A4	n	0.3333333333333333
+num_16	cell	B4	n	512.0
+num_16	cell	A5	n	0.5
+num_16	cell	B5	n	1.0
+num_16	cell	A6	n	1.0
+num_16	cell	B6	n	8.0
+num_16	cell	A7	n	5.0
+num_16	cell	B7	n	16.0
+num_16	cell	A8	n	12.345
+num_16	cell	B8	n	32.0
+num_16	cell	A9	n	1234.5
+num_16	cell	B9	n	64.0
+num_16	cell	A10	n	1000000.0
+num_16	cell	B10	n	256.0
+num_16	cell	A11	n	123456789012.5
+num_16	cell	B11	n	2048.0
+num_16	cell	A12	s	'Grand Total'
+num_16	cell	B12	n	2937.0
+num_16	row_field	Item		
+num_16	filter			(['0,3'], ['0,3'])
+num_17	cell	A3	s	'Row Labels'
+num_17	cell	B3	s	'Sum of Amount'
+num_17	cell	A4	n	0.3333333333333333
+num_17	cell	B4	n	512.0
+num_17	cell	A5	n	0.5
+num_17	cell	B5	n	1.0
+num_17	cell	A6	n	1.0
+num_17	cell	B6	n	8.0
+num_17	cell	A7	n	5.0
+num_17	cell	B7	n	16.0
+num_17	cell	A8	n	12.345
+num_17	cell	B8	n	32.0
+num_17	cell	A9	n	1234.5
+num_17	cell	B9	n	64.0
+num_17	cell	A10	n	1000000.0
+num_17	cell	B10	n	256.0
+num_17	cell	A11	n	123456789012.5
+num_17	cell	B11	n	2048.0
+num_17	cell	A12	s	'Grand Total'
+num_17	cell	B12	n	2937.0
+num_17	row_field	Item		
+num_17	filter			(['0.3'], ['0.3'])
+num_18	cell	A3	s	'Row Labels'
+num_18	cell	B3	s	'Sum of Amount'
+num_18	cell	A4	n	5.0
+num_18	cell	B4	n	16.0
+num_18	cell	A5	n	12.345
+num_18	cell	B5	n	32.0
+num_18	cell	A6	n	1234.5
+num_18	cell	B6	n	64.0
+num_18	cell	A7	n	1000000.0
+num_18	cell	B7	n	256.0
+num_18	cell	A8	n	123456789012.5
+num_18	cell	B8	n	2048.0
+num_18	cell	A9	s	'Grand Total'
+num_18	cell	B9	n	2416.0
+num_18	row_field	Item		
+num_18	filter			(['1.5'], ['1.5'])
+num_19	cell	A3	s	'Row Labels'
+num_19	cell	B3	s	'Sum of Amount'
+num_19	cell	A4	n	5.0
+num_19	cell	B4	n	16.0
+num_19	cell	A5	n	12.345
+num_19	cell	B5	n	32.0
+num_19	cell	A6	n	1234.5
+num_19	cell	B6	n	64.0
+num_19	cell	A7	n	1000000.0
+num_19	cell	B7	n	256.0
+num_19	cell	A8	n	123456789012.5
+num_19	cell	B8	n	2048.0
+num_19	cell	A9	s	'Grand Total'
+num_19	cell	B9	n	2416.0
+num_19	row_field	Item		
+num_19	filter			(['1.000'], ['1'])
+num_20	cell	A3	s	'Row Labels'
+num_20	cell	B3	s	'Sum of Amount'
+num_20	cell	A4	n	1234.5
+num_20	cell	B4	n	64.0
+num_20	cell	A5	n	1000000.0
+num_20	cell	B5	n	256.0
+num_20	cell	A6	n	123456789012.5
+num_20	cell	B6	n	2048.0
+num_20	cell	A7	s	'Grand Total'
+num_20	cell	B7	n	2368.0
+num_20	row_field	Item		
+num_20	filter			(['1,000'], ['1000'])
+num_21	cell	A3	s	'Row Labels'
+num_21	cell	B3	s	'Sum of Amount'
+num_21	cell	A4	n	-1234.5
+num_21	cell	B4	n	128.0
+num_21	cell	A5	n	0.0
+num_21	cell	B5	n	1024.0
+num_21	cell	A6	n	0.1234
+num_21	cell	B6	n	4.0
+num_21	cell	A7	n	0.25
+num_21	cell	B7	n	2.0
+num_21	cell	A8	s	'Grand Total'
+num_21	cell	B8	n	1158.0
+num_21	row_field	Item		
+num_21	filter			(['0,3'], ['0,3'])
+num_22	cell	A3	s	'Row Labels'
+num_22	cell	B3	s	'Sum of Amount'
+num_22	cell	A4	n	-1234.5
+num_22	cell	B4	n	128.0
+num_22	cell	A5	n	0.0
+num_22	cell	B5	n	1024.0
+num_22	cell	A6	n	0.1234
+num_22	cell	B6	n	4.0
+num_22	cell	A7	n	0.25
+num_22	cell	B7	n	2.0
+num_22	cell	A8	s	'Grand Total'
+num_22	cell	B8	n	1158.0
+num_22	row_field	Item		
+num_22	filter			(['0,25'], ['0,25'])
+num_23	cell	A3	s	'Row Labels'
+num_23	cell	B3	s	'Sum of Amount'
+num_23	cell	A4	n	0.25
+num_23	cell	B4	n	2.0
+num_23	cell	A5	n	0.3333333333333333
+num_23	cell	B5	n	512.0
+num_23	cell	A6	n	0.5
+num_23	cell	B6	n	1.0
+num_23	cell	A7	s	'Grand Total'
+num_23	cell	B7	n	515.0
+num_23	row_field	Item		
+num_23	filter			(['0,2', '0,6'], ['0,2', '0,6'])
+num_24	cell	A3	s	'Row Labels'
+num_24	cell	B3	s	'Sum of Amount'
+num_24	cell	A4	n	0.25
+num_24	cell	B4	n	2.0
+num_24	cell	A5	n	0.3333333333333333
+num_24	cell	B5	n	512.0
+num_24	cell	A6	n	0.5
+num_24	cell	B6	n	1.0
+num_24	cell	A7	s	'Grand Total'
+num_24	cell	B7	n	515.0
+num_24	row_field	Item		
+num_24	filter			(['0.2', '0.6'], ['0.2', '0.6'])
+num_25	cell	A3	s	'Row Labels'
+num_25	cell	B3	s	'Sum of Amount'
+num_25	cell	A4	n	-1234.5
+num_25	cell	B4	n	128.0
+num_25	cell	A5	n	0.0
+num_25	cell	B5	n	1024.0
+num_25	cell	A6	n	0.1234
+num_25	cell	B6	n	4.0
+num_25	cell	A7	n	1.0
+num_25	cell	B7	n	8.0
+num_25	cell	A8	n	5.0
+num_25	cell	B8	n	16.0
+num_25	cell	A9	n	12.345
+num_25	cell	B9	n	32.0
+num_25	cell	A10	n	1234.5
+num_25	cell	B10	n	64.0
+num_25	cell	A11	n	1000000.0
+num_25	cell	B11	n	256.0
+num_25	cell	A12	n	123456789012.5
+num_25	cell	B12	n	2048.0
+num_25	cell	A13	s	'Grand Total'
+num_25	cell	B13	n	3580.0
+num_25	row_field	Item		
+num_25	filter			(['0,2', '0,6'], ['0,2', '0,6'])
+num_26	cell	A3	s	'Row Labels'
+num_26	cell	B3	s	'Sum of Amount'
+num_26	cell	A4	n	0.1234
+num_26	cell	B4	n	4.0
+num_26	cell	A5	n	0.25
+num_26	cell	B5	n	2.0
+num_26	cell	A6	n	0.3333333333333333
+num_26	cell	B6	n	512.0
+num_26	cell	A7	n	0.5
+num_26	cell	B7	n	1.0
+num_26	cell	A8	s	'Grand Total'
+num_26	cell	B8	n	519.0
+num_26	row_field	Item		
+num_26	filter			(['0,'], ['0,*'])
+num_27	cell	A3	s	'Row Labels'
+num_27	cell	B3	s	'Sum of Amount'
+num_27	cell	A4	s	'Grand Total'
+num_27	row_field	Item		
+num_27	filter			(['0.'], ['0.*'])
+num_28	cell	A3	s	'Row Labels'
+num_28	cell	B3	s	'Sum of Amount'
+num_28	cell	A4	n	-1234.5
+num_28	cell	B4	n	128.0
+num_28	cell	A5	n	0.1234
+num_28	cell	B5	n	4.0
+num_28	cell	A6	n	0.25
+num_28	cell	B6	n	2.0
+num_28	cell	A7	n	0.3333333333333333
+num_28	cell	B7	n	512.0
+num_28	cell	A8	n	0.5
+num_28	cell	B8	n	1.0
+num_28	cell	A9	n	12.345
+num_28	cell	B9	n	32.0
+num_28	cell	A10	n	1234.5
+num_28	cell	B10	n	64.0
+num_28	cell	A11	n	123456789012.5
+num_28	cell	B11	n	2048.0
+num_28	cell	A12	s	'Grand Total'
+num_28	cell	B12	n	2791.0
+num_28	row_field	Item		
+num_28	filter			([','], ['*,*'])
+num_29	cell	A3	s	'Row Labels'
+num_29	cell	B3	s	'Sum of Amount'
+num_29	cell	A4	s	'Grand Total'
+num_29	row_field	Item		
+num_29	filter			(['.'], ['*.*'])
+num_30	cell	A3	s	'Row Labels'
+num_30	cell	B3	s	'Sum of Amount'
+num_30	cell	A4	n	-1234.5
+num_30	cell	B4	n	128.0
+num_30	cell	A5	n	0.5
+num_30	cell	B5	n	1.0
+num_30	cell	A6	n	1234.5
+num_30	cell	B6	n	64.0
+num_30	cell	A7	n	123456789012.5
+num_30	cell	B7	n	2048.0
+num_30	cell	A8	s	'Grand Total'
+num_30	cell	B8	n	2241.0
+num_30	row_field	Item		
+num_30	filter			([',5'], ['*,5'])
+num_31	cell	A3	s	'Row Labels'
+num_31	cell	B3	s	'Sum of Amount'
+num_31	cell	A4	n	0.0
+num_31	cell	B4	n	1024.0
+num_31	cell	A5	n	1.0
+num_31	cell	B5	n	8.0
+num_31	cell	A6	n	5.0
+num_31	cell	B6	n	16.0
+num_31	cell	A7	n	1000000.0
+num_31	cell	B7	n	256.0
+num_31	cell	A8	s	'Grand Total'
+num_31	cell	B8	n	1304.0
+num_31	row_field	Item		
+num_31	filter			([','], ['*,*'])
+num_32	cell	A3	s	'Row Labels'
+num_32	cell	B3	s	'Sum of Amount'
+num_32	cell	A4	n	0.3333333333333333
+num_32	cell	B4	n	512.0
+num_32	cell	A5	s	'Grand Total'
+num_32	cell	B5	n	512.0
+num_32	row_field	Item		
+num_32	filter			(['0,333333333333333'], ['*0,333333333333333*'])
+numpivot_1	cell	A3	s	'Row Labels'
+numpivot_1	cell	B3	s	'Sum of Amount'
+numpivot_1	cell	A4	n	-1234.5
+numpivot_1	cell	B4	n	128.0
+numpivot_1	cell	A5	n	1234.5
+numpivot_1	cell	B5	n	64.0
+numpivot_1	cell	A6	s	'Grand Total'
+numpivot_1	cell	B6	n	192.0
+numpivot_1	row_field	Item		
+numpivot_1	filter			(['1.234,50'], ['*1.234,50*'])
+numpivot_2	cell	A3	s	'Row Labels'
+numpivot_2	cell	B3	s	'Sum of Amount'
+numpivot_2	cell	A4	n	0.5
+numpivot_2	cell	B4	n	1.0
+numpivot_2	cell	A5	s	'Grand Total'
+numpivot_2	cell	B5	n	1.0
+numpivot_2	row_field	Item		
+numpivot_2	filter			(['0,5'], ['0,5*'])
+numpivot_3	cell	A3	s	'Row Labels'
+numpivot_3	cell	B3	s	'Sum of Amount'
+numpivot_3	cell	A4	s	'Grand Total'
+numpivot_3	row_field	Item		
+numpivot_3	filter			(['1234,5'], ['1234,5'])
+mix_1	cell	A3	s	'Row Labels'
+mix_1	cell	B3	s	'Sum of Amount'
+mix_1	cell	A4	n	45413.0
+mix_1	cell	B4	n	16.0
+mix_1	cell	A5	s	'Grand Total'
+mix_1	cell	B5	n	16.0
+mix_1	row_field	Item		
+mix_1	filter			(['01.05'], ['01.05*'])
+mix_2	cell	A3	s	'Row Labels'
+mix_2	cell	B3	s	'Sum of Amount'
+mix_2	cell	A4	s	'Grand Total'
+mix_2	row_field	Item		
+mix_2	filter			(['5/1'], ['5/1*'])
+mix_3	cell	A3	s	'Row Labels'
+mix_3	cell	B3	s	'Sum of Amount'
+mix_3	cell	A4	n	45413.0
+mix_3	cell	B4	n	16.0
+mix_3	cell	A5	n	45616.0
+mix_3	cell	B5	n	32.0
+mix_3	cell	A6	n	46365.42013888889
+mix_3	cell	B6	n	64.0
+mix_3	cell	A7	n	46365.920486111114
+mix_3	cell	B7	n	128.0
+mix_3	cell	A8	s	'Grand Total'
+mix_3	cell	B8	n	240.0
+mix_3	row_field	Item		
+mix_3	filter			(['.'], ['*.*'])
+mix_4	cell	A3	s	'Row Labels'
+mix_4	cell	B3	s	'Sum of Amount'
+mix_4	cell	A4	n	3.5
+mix_4	cell	B4	n	2.0
+mix_4	cell	A5	n	45700.25
+mix_4	cell	B5	n	4.0
+mix_4	cell	A6	s	'Grand Total'
+mix_4	cell	B6	n	6.0
+mix_4	row_field	Item		
+mix_4	filter			([','], ['*,*'])
+mix_5	cell	A3	s	'Row Labels'
+mix_5	cell	B3	s	'Sum of Amount'
+mix_5	cell	A4	n	46365.42013888889
+mix_5	cell	B4	n	64.0
+mix_5	cell	A5	s	'Grand Total'
+mix_5	cell	B5	n	64.0
+mix_5	row_field	Item		
+mix_5	filter			(['10:05'], ['*10:05*'])
+mix_6	cell	A3	s	'Row Labels'
+mix_6	cell	B3	s	'Sum of Amount'
+mix_6	cell	A4	s	'Grand Total'
+mix_6	row_field	Item		
+mix_6	filter			(['2024'], ['*2024'])
+mix_7	cell	A3	s	'Row Labels'
+mix_7	cell	B3	s	'Sum of Amount'
+mix_7	cell	A4	s	'Grand Total'
+mix_7	row_field	Item		
+mix_7	filter			(['1.5.2024'], ['1.5.2024'])
+mix_8	cell	A3	s	'Row Labels'
+mix_8	cell	B3	s	'Sum of Amount'
+mix_8	cell	A4	s	'Grand Total'
+mix_8	row_field	Item		
+mix_8	filter			(['01.05.2024'], ['01.05.2024'])
+mix_9	cell	A3	s	'Row Labels'
+mix_9	cell	B3	s	'Sum of Amount'
+mix_9	cell	A4	n	45413.0
+mix_9	cell	B4	n	16.0
+mix_9	cell	A5	s	'Grand Total'
+mix_9	cell	B5	n	16.0
+mix_9	row_field	Item		
+mix_9	filter			(['5/1/2024'], ['45413'])
+mix_10	cell	A3	s	'Row Labels'
+mix_10	cell	B3	s	'Sum of Amount'
+mix_10	cell	A4	s	'Grand Total'
+mix_10	row_field	Item		
+mix_10	filter			(['1/5/2024'], ['45296'])
+mix_11	cell	A3	s	'Row Labels'
+mix_11	cell	B3	s	'Sum of Amount'
+mix_11	cell	A4	n	45413.0
+mix_11	cell	B4	n	16.0
+mix_11	cell	A5	s	'Grand Total'
+mix_11	cell	B5	n	16.0
+mix_11	row_field	Item		
+mix_11	filter			(['2024-05-01'], ['45413'])
+mix_12	cell	A3	s	'Row Labels'
+mix_12	cell	B3	s	'Sum of Amount'
+mix_12	cell	A4	s	'Grand Total'
+mix_12	row_field	Item		
+mix_12	filter			(['1. Mai 2024'], ['1. Mai 2024'])
+mix_13	cell	A3	s	'Row Labels'
+mix_13	cell	B3	s	'Sum of Amount'
+mix_13	cell	A4	n	45700.25
+mix_13	cell	B4	n	4.0
+mix_13	cell	A5	s	'Grand Total'
+mix_13	cell	B5	n	4.0
+mix_13	row_field	Item		
+mix_13	filter			(['45700,25'], ['45700,25'])
+mix_14	cell	A3	s	'Row Labels'
+mix_14	cell	B3	s	'Sum of Amount'
+mix_14	cell	A4	n	3.5
+mix_14	cell	B4	n	2.0
+mix_14	cell	A5	n	45700.25
+mix_14	cell	B5	n	4.0
+mix_14	cell	A6	s	'apple'
+mix_14	cell	B6	n	512.0
+mix_14	cell	A7	s	'pear'
+mix_14	cell	B7	n	1.0
+mix_14	cell	A8	s	'TRUE'
+mix_14	cell	B8	n	8.0
+mix_14	cell	A9	n	45413.0
+mix_14	cell	B9	n	16.0
+mix_14	cell	A10	n	45616.0
+mix_14	cell	B10	n	32.0
+mix_14	cell	A11	n	46365.42013888889
+mix_14	cell	B11	n	64.0
+mix_14	cell	A12	n	46365.920486111114
+mix_14	cell	B12	n	128.0
+mix_14	cell	A13	s	'(blank)'
+mix_14	cell	B13	n	256.0
+mix_14	cell	A14	s	'Grand Total'
+mix_14	cell	B14	n	1023.0
+mix_14	row_field	Item		
+mix_14	filter			(['1.5.2024'], ['1.5.2024'])
+mix_15	cell	A3	s	'Row Labels'
+mix_15	cell	B3	s	'Sum of Amount'
+mix_15	cell	A4	n	3.5
+mix_15	cell	B4	n	2.0
+mix_15	cell	A5	n	45700.25
+mix_15	cell	B5	n	4.0
+mix_15	cell	A6	s	'apple'
+mix_15	cell	B6	n	512.0
+mix_15	cell	A7	s	'pear'
+mix_15	cell	B7	n	1.0
+mix_15	cell	A8	s	'TRUE'
+mix_15	cell	B8	n	8.0
+mix_15	cell	A9	n	45616.0
+mix_15	cell	B9	n	32.0
+mix_15	cell	A10	s	'Grand Total'
+mix_15	cell	B10	n	559.0
+mix_15	row_field	Item		
+mix_15	filter			(['1.6.2024'], ['1.6.2024'])
+mix_16	cell	A3	s	'Row Labels'
+mix_16	cell	B3	s	'Sum of Amount'
+mix_16	cell	A4	n	45700.25
+mix_16	cell	B4	n	4.0
+mix_16	cell	A5	n	45616.0
+mix_16	cell	B5	n	32.0
+mix_16	cell	A6	n	46365.42013888889
+mix_16	cell	B6	n	64.0
+mix_16	cell	A7	n	46365.920486111114
+mix_16	cell	B7	n	128.0
+mix_16	cell	A8	s	'Grand Total'
+mix_16	cell	B8	n	228.0
+mix_16	row_field	Item		
+mix_16	filter			(['6/1/2024'], ['45444'])
+mix_17	cell	A3	s	'Row Labels'
+mix_17	cell	B3	s	'Sum of Amount'
+mix_17	cell	A4	n	45413.0
+mix_17	cell	B4	n	16.0
+mix_17	cell	A5	n	46365.42013888889
+mix_17	cell	B5	n	64.0
+mix_17	cell	A6	n	46365.920486111114
+mix_17	cell	B6	n	128.0
+mix_17	cell	A7	s	'(blank)'
+mix_17	cell	B7	n	256.0
+mix_17	cell	A8	s	'Grand Total'
+mix_17	cell	B8	n	464.0
+mix_17	row_field	Item		
+mix_17	filter			(['20.11.2024'], ['20.11.2024'])
+mix_18	cell	A3	s	'Row Labels'
+mix_18	cell	B3	s	'Sum of Amount'
+mix_18	cell	A4	n	3.5
+mix_18	cell	B4	n	2.0
+mix_18	cell	A5	n	45616.0
+mix_18	cell	B5	n	32.0
+mix_18	cell	A6	s	'Grand Total'
+mix_18	cell	B6	n	34.0
+mix_18	row_field	Item		
+mix_18	filter			(['1.1.2024', '31.12.2024'], ['1.1.2024', '31.12.2024'])
+mix_19	cell	A3	s	'Row Labels'
+mix_19	cell	B3	s	'Sum of Amount'
+mix_19	cell	A4	n	45413.0
+mix_19	cell	B4	n	16.0
+mix_19	cell	A5	n	45616.0
+mix_19	cell	B5	n	32.0
+mix_19	cell	A6	s	'Grand Total'
+mix_19	cell	B6	n	48.0
+mix_19	row_field	Item		
+mix_19	filter			(['1/1/2024', '12/31/2024'], ['45292', '45657'])
+mix_20	cell	A3	s	'Row Labels'
+mix_20	cell	B3	s	'Sum of Amount'
+mix_20	cell	A4	s	'Grand Total'
+mix_20	row_field	Item		
+mix_20	filter			(['9.12.2026 10:05'], ['9.12.2026 10:05'])
+mix_21	cell	A3	s	'Row Labels'
+mix_21	cell	B3	s	'Sum of Amount'
+mix_21	cell	A4	s	'TRUE'
+mix_21	cell	B4	n	8.0
+mix_21	cell	A5	s	'Grand Total'
+mix_21	cell	B5	n	8.0
+mix_21	row_field	Item		
+mix_21	filter			(['TRUE'], ['TRUE'])
+mix_22	cell	A3	s	'Row Labels'
+mix_22	cell	B3	s	'Sum of Amount'
+mix_22	cell	A4	s	'Grand Total'
+mix_22	row_field	Item		
+mix_22	filter			(['WAHR'], ['WAHR'])
+mix_23	cell	A3	s	'Row Labels'
+mix_23	cell	B3	s	'Sum of Amount'
+mix_23	cell	A4	s	'TRUE'
+mix_23	cell	B4	n	8.0
+mix_23	cell	A5	s	'Grand Total'
+mix_23	cell	B5	n	8.0
+mix_23	row_field	Item		
+mix_23	filter			(['RU'], ['*RU*'])
+mix_24	cell	A3	s	'Row Labels'
+mix_24	cell	B3	s	'Sum of Amount'
+mix_24	cell	A4	s	'Grand Total'
+mix_24	row_field	Item		
+mix_24	filter			(['AH'], ['*AH*'])
+txt_1	cell	A3	s	'Row Labels'
+txt_1	cell	B3	s	'Sum of Amount'
+txt_1	cell	A4	n	7.0
+txt_1	cell	B4	n	1.0
+txt_1	cell	A5	s	'7'
+txt_1	cell	B5	n	2.0
+txt_1	cell	A6	s	'700%'
+txt_1	cell	B6	n	8.0
+txt_1	cell	A7	s	'Grand Total'
+txt_1	cell	B7	n	11.0
+txt_1	row_field	Item		
+txt_1	filter			(['7'], ['7'])
+txt_2	cell	A3	s	'Row Labels'
+txt_2	cell	B3	s	'Sum of Amount'
+txt_2	cell	A4	s	'Grand Total'
+txt_2	row_field	Item		
+txt_2	filter			(['7,0'], ['7,0'])
+txt_3	cell	A3	s	'Row Labels'
+txt_3	cell	B3	s	'Sum of Amount'
+txt_3	cell	A4	n	7.0
+txt_3	cell	B4	n	1.0
+txt_3	cell	A5	s	'7'
+txt_3	cell	B5	n	2.0
+txt_3	cell	A6	s	'700%'
+txt_3	cell	B6	n	8.0
+txt_3	cell	A7	s	'Grand Total'
+txt_3	cell	B7	n	11.0
+txt_3	row_field	Item		
+txt_3	filter			(['7.0'], ['7'])
+txt_4	cell	A3	s	'Row Labels'
+txt_4	cell	B3	s	'Sum of Amount'
+txt_4	cell	A4	s	'1/7/1900'
+txt_4	cell	B4	n	16.0
+txt_4	cell	A5	s	'Grand Total'
+txt_4	cell	B5	n	16.0
+txt_4	row_field	Item		
+txt_4	filter			(['183'], ['183'])
+txt_5	cell	A3	s	'Row Labels'
+txt_5	cell	B3	s	'Sum of Amount'
+txt_5	cell	A4	s	'Grand Total'
+txt_5	row_field	Item		
+txt_5	filter			(['1.7.1900'], ['1.7.1900'])
+txt_6	cell	A3	s	'Row Labels'
+txt_6	cell	B3	s	'Sum of Amount'
+txt_6	cell	A4	n	7.0
+txt_6	cell	B4	n	1.0
+txt_6	cell	A5	s	'7'
+txt_6	cell	B5	n	2.0
+txt_6	cell	A6	s	'700%'
+txt_6	cell	B6	n	8.0
+txt_6	cell	A7	s	'Grand Total'
+txt_6	cell	B7	n	11.0
+txt_6	row_field	Item		
+txt_6	filter			(['700%'], ['7'])
+txt_7	cell	A3	s	'Row Labels'
+txt_7	cell	B3	s	'Sum of Amount'
+txt_7	cell	A4	n	1.0
+txt_7	cell	B4	n	128.0
+txt_7	cell	A5	n	7.0
+txt_7	cell	B5	n	1.0
+txt_7	cell	A6	s	'1/7/1900'
+txt_7	cell	B6	n	16.0
+txt_7	cell	A7	s	'7'
+txt_7	cell	B7	n	2.0
+txt_7	cell	A8	s	'7.0'
+txt_7	cell	B8	n	4.0
+txt_7	cell	A9	s	'700%'
+txt_7	cell	B9	n	8.0
+txt_7	cell	A10	s	'7x'
+txt_7	cell	B10	n	32.0
+txt_7	cell	A11	s	'a'
+txt_7	cell	B11	n	4096.0
+txt_7	cell	A12	s	'p'
+txt_7	cell	B12	n	8192.0
+txt_7	cell	A13	s	'TRUE'
+txt_7	cell	B13	n	1024.0
+txt_7	cell	A14	s	'FALSE'
+txt_7	cell	B14	n	512.0
+txt_7	cell	A15	s	'TRUE'
+txt_7	cell	B15	n	256.0
+txt_7	cell	A16	s	'Grand Total'
+txt_7	cell	B16	n	14271.0
+txt_7	row_field	Item		
+txt_7	filter			(['0,5'], ['0,5'])
+txt_8	cell	A3	s	'Row Labels'
+txt_8	cell	B3	s	'Sum of Amount'
+txt_8	cell	A4	n	1.0
+txt_8	cell	B4	n	128.0
+txt_8	cell	A5	n	7.0
+txt_8	cell	B5	n	1.0
+txt_8	cell	A6	s	'Grand Total'
+txt_8	cell	B6	n	129.0
+txt_8	row_field	Item		
+txt_8	filter			(['0.5'], ['0.5'])
+txt_9	cell	A3	s	'Row Labels'
+txt_9	cell	B3	s	'Sum of Amount'
+txt_9	cell	A4	n	0.0
+txt_9	cell	B4	n	64.0
+txt_9	cell	A5	n	1.0
+txt_9	cell	B5	n	128.0
+txt_9	cell	A6	n	7.0
+txt_9	cell	B6	n	1.0
+txt_9	cell	A7	s	'1/7/1900'
+txt_9	cell	B7	n	16.0
+txt_9	cell	A8	s	'7'
+txt_9	cell	B8	n	2.0
+txt_9	cell	A9	s	'7.0'
+txt_9	cell	B9	n	4.0
+txt_9	cell	A10	s	'700%'
+txt_9	cell	B10	n	8.0
+txt_9	cell	A11	s	'7x'
+txt_9	cell	B11	n	32.0
+txt_9	cell	A12	s	'a'
+txt_9	cell	B12	n	4096.0
+txt_9	cell	A13	s	'p'
+txt_9	cell	B13	n	8192.0
+txt_9	cell	A14	s	'TRUE'
+txt_9	cell	B14	n	1024.0
+txt_9	cell	A15	s	'FALSE'
+txt_9	cell	B15	n	512.0
+txt_9	cell	A16	s	'TRUE'
+txt_9	cell	B16	n	256.0
+txt_9	cell	A17	s	'#N/A'
+txt_9	cell	B17	n	2048.0
+txt_9	cell	A18	s	'(blank)'
+txt_9	cell	B18	n	16384.0
+txt_9	cell	A19	s	'Grand Total'
+txt_9	cell	B19	n	32767.0
+txt_9	row_field	Item		
+txt_9	filter			(['7,0'], ['7,0'])
+num_val_comma	cell	A3	s	'Row Labels'
+num_val_comma	cell	B3	s	'Sum of Amount'
+num_val_comma	cell	A4	n	0.3333333333333333
+num_val_comma	cell	B4	n	512.0
+num_val_comma	cell	A5	n	0.5
+num_val_comma	cell	B5	n	1.0
+num_val_comma	cell	A6	n	1.0
+num_val_comma	cell	B6	n	8.0
+num_val_comma	cell	A7	n	5.0
+num_val_comma	cell	B7	n	16.0
+num_val_comma	cell	A8	n	12.345
+num_val_comma	cell	B8	n	32.0
+num_val_comma	cell	A9	n	1234.5
+num_val_comma	cell	B9	n	64.0
+num_val_comma	cell	A10	n	1000000.0
+num_val_comma	cell	B10	n	256.0
+num_val_comma	cell	A11	n	123456789012.5
+num_val_comma	cell	B11	n	2048.0
+num_val_comma	cell	A12	s	'Grand Total'
+num_val_comma	cell	B12	n	2937.0
+num_val_comma	row_field	Item		
+num_val_comma	filter			(['0,3'], ['0.3'])
+num_val_point	cell	A3	s	'Row Labels'
+num_val_point	cell	B3	s	'Sum of Amount'
+num_val_point	cell	A4	n	0.3333333333333333
+num_val_point	cell	B4	n	512.0
+num_val_point	cell	A5	n	0.5
+num_val_point	cell	B5	n	1.0
+num_val_point	cell	A6	n	1.0
+num_val_point	cell	B6	n	8.0
+num_val_point	cell	A7	n	5.0
+num_val_point	cell	B7	n	16.0
+num_val_point	cell	A8	n	12.345
+num_val_point	cell	B8	n	32.0
+num_val_point	cell	A9	n	1234.5
+num_val_point	cell	B9	n	64.0
+num_val_point	cell	A10	n	1000000.0
+num_val_point	cell	B10	n	256.0
+num_val_point	cell	A11	n	123456789012.5
+num_val_point	cell	B11	n	2048.0
+num_val_point	cell	A12	s	'Grand Total'
+num_val_point	cell	B12	n	2937.0
+num_val_point	row_field	Item		
+num_val_point	filter			(['0.3'], ['0,3'])
+num_listed_comma	cell	A3	s	'Row Labels'
+num_listed_comma	cell	B3	s	'Sum of Amount'
+num_listed_comma	cell	A4	n	0.5
+num_listed_comma	cell	B4	n	1.0
+num_listed_comma	cell	A5	s	'Grand Total'
+num_listed_comma	cell	B5	n	1.0
+num_listed_comma	row_field	Item		
+num_listed_comma	filter			(['0,5'], ['0,5'])
+num_listed_point	cell	A3	s	'Row Labels'
+num_listed_point	cell	B3	s	'Sum of Amount'
+num_listed_point	cell	A4	s	'Grand Total'
+num_listed_point	row_field	Item		
+num_listed_point	filter			(['0.5'], ['0.5'])

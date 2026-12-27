@@ -36,6 +36,7 @@ _ELAPSED = re.compile(r"(?i)h+|m+|s+")
 _TAGGED_DATES = {
     "[$-409]mmmm d, yyyy": "D2",
     "[$-F800]dddd, mmmm dd, yyyy": "G",
+    "[$-F800]dddd, mmmm d, yyyy": "G",
     "[$-F400]h:mm:ss AM/PM": "G",
 }
 """Date formats with a locale tag, by their text as captured: the tag's effect has no rule."""
@@ -48,10 +49,10 @@ class _Section:
     plain: str  # the section without quoted text, escapes, padding, fills and brackets
     brackets: tuple[str, ...]  # the bracketed parts' contents: colors, conditions, locales
     parenthesis: bool  # a parenthesis shown as written: plain or escaped, not quoted or padding
-    dollar: bool = False  # a quoted "$": the one text that makes a currency (capture cell_currency)
+    dollar: bool = False  # a quoted "$" or the region's own currency (capture cell_currency)
 
 
-def _sections(fmt: str) -> list[_Section]:
+def _sections(fmt: str, symbol: str = "$") -> list[_Section]:
     out: list[_Section] = []
     plain: list[str] = []
     brackets: list[str] = []
@@ -61,7 +62,7 @@ def _sections(fmt: str) -> list[_Section]:
         ch = fmt[i]
         if ch == '"':
             end = fmt.find('"', i + 1)
-            dollar |= fmt[i + 1 : end] == "$"
+            dollar |= fmt[i + 1 : end] in ("$", symbol)
             i = n if end < 0 else end + 1
             continue
         if ch == "\\":
@@ -95,15 +96,18 @@ en-US: ``C`` as a quoted ``"$"`` is, where the same text written as a custom for
 (capture ``cell_currency``, which openpyxl writes with these ids)."""
 
 
-def format_info(fmt: str, builtin_currency: bool = False) -> tuple[str, bool, bool] | None:
+def format_info(
+    fmt: str, builtin_currency: bool = False, symbol: str = "$"
+) -> tuple[str, bool, bool] | None:
     """``CELL("format")``'s code for a number format, its color and parentheses flags.
 
     ``builtin_currency``: the format is one of the built-in ids 5 to 8, a currency (``C``).
+    ``symbol``: the region's currency, which quoted makes one as ``"$"`` does (``german_cells``).
 
     ``None`` where the capture does not decide: a date format with a locale tag other than the
     captured ones, a first section empty among others, a color and a parenthesis together.
     """
-    sections = _sections(fmt)
+    sections = _sections(fmt, symbol)
     first = sections[0]
     color = len(sections) > 1 and any(_COLOR.fullmatch(b) for b in sections[1].brackets)
     parenthesis = first.parenthesis

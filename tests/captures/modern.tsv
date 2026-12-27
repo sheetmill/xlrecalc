@@ -682,10 +682,10 @@ modern	textjoin	668	_xlfn.TEXTJOIN(",",$AL$1,"a","","b")	()	e	#VALUE!
 modern	textjoin	669	_xlfn.TEXTJOIN(",",{TRUE,FALSE},"a","","b")	()	str	'a,b'
 modern	concat	670	LEN(_xlfn.CONCAT(REPT("a",32766),"b"))	()	n	32767.0
 modern	textjoin	671	LEN(_xlfn.TEXTJOIN("",TRUE,REPT("a",32766),"b"))	()	n	32767.0
-modern	concat	672	LEN(_xlfn.CONCAT(REPT("a",32767),"b"))	()	e	#VALUE!
-modern	textjoin	673	LEN(_xlfn.TEXTJOIN("",TRUE,REPT("a",32767),"b"))	()	e	#VALUE!
-modern	concat	674	_xlfn.CONCAT(REPT("a",32767),REPT("a",32767))	()	e	#VALUE!
-modern	textjoin	675	_xlfn.TEXTJOIN(",",TRUE,REPT("a",32767),"b")	()	e	#VALUE!
+modern	concat	672	LEN(_xlfn.CONCAT(REPT("a",32767),"b"))	()	e	#CALC!
+modern	textjoin	673	LEN(_xlfn.TEXTJOIN("",TRUE,REPT("a",32767),"b"))	()	e	#CALC!
+modern	concat	674	_xlfn.CONCAT(REPT("a",32767),REPT("a",32767))	()	e	#CALC!
+modern	textjoin	675	_xlfn.TEXTJOIN(",",TRUE,REPT("a",32767),"b")	()	e	#CALC!
 modern	xlookup	676	_xlfn.XLOOKUP({1},$AC$1:$AC$6,$AD$1:$AD$6)	('apple',)	n	10.0
 modern	xmatch	677	_xlfn.XMATCH({1},$AC$1:$AC$6)	('apple',)	n	1.0
 modern	xlookup	678	_xlfn.XLOOKUP({1},$AC$1:$AC$6,$AD$1:$AD$6,"none")	('apple',)	n	10.0

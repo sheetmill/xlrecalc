@@ -60,9 +60,9 @@ def _serial(d: dt.datetime) -> str:
     return repr((d - dt.datetime(1899, 12, 30)) / dt.timedelta(days=1))
 
 
-def build(case: str, path: Path) -> None:
+def build(case: str, path: Path, templates: Path = TEMPLATES) -> None:
     """The template of ``case`` with ``RECORDS`` written into ``Data!A2:D25``."""
-    with zipfile.ZipFile(TEMPLATES / f"{case}.xlsx") as src:
+    with zipfile.ZipFile(templates / f"{case}.xlsx") as src:
         part = _sheet_part(src, "Data")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
             for info in src.infolist():

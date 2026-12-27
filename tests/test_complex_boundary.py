@@ -51,9 +51,9 @@ def boundary_rows(monkeypatch: Any) -> set[int]:
     parts: list[tuple[float, float]] = []
     text = cx._text
 
-    def recording(real: float, imaginary: float, suffix: str) -> Any:
+    def recording(real: float, imaginary: float, suffix: str, ctx: Any) -> Any:
         parts.append((real, imaginary))
-        return text(real, imaginary, suffix)
+        return text(real, imaginary, suffix, ctx)
 
     monkeypatch.setattr(cx, "_text", recording)
     suite = load("complex_family")

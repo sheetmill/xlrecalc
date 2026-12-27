@@ -1,0 +1,1729 @@
+# suite: german_text
+# generator: capture/suites.py:german_text, capture/job.py
+# method: the job beside this file (german_text.job.json) opens the workbook the
+#   generator writes and saves a copy; the cached value and type of A are read from the
+#   copy's XML as capture/pipeline.py reads them (n: number, str: text, b: logical,
+#   e: error)
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ",",
+#       "list": ";"
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_px": "not shown",
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ",",
+#      "list": ";",
+#      "long_date": "dddd, d. MMMM yyyy",
+#      "name": "de-DE",
+#      "oem_code_page": 437,
+#      "short_date": "dd.MM.yyyy",
+#      "sort_locale": "de-DE",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "HH:mm:ss",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "german_text.xlsx": {
+#      "bytes": 25391,
+#      "sha256": "38c0d5388c9d2b769082007ff14cfae5d9066040bee4766b65e1950f683a155f"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261224-210446-german-text",
+#    "manifest_sha256": "dd2587367690d1f01c0e9ade0700dbb31da3b2a9cb3e90de44ad268e42ad8259",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "name": "de-DE",
+#     "regional_settings": {},
+#     "values": {
+#      "Locale": "00000407",
+#      "LocaleName": "de-DE",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "49",
+#      "iCurrDigits": "2",
+#      "iCurrency": "3",
+#      "iDate": "1",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "0",
+#      "iFirstWeekOfYear": "2",
+#      "iLZero": "1",
+#      "iMeasure": "0",
+#      "iNegCurr": "8",
+#      "iNegNumber": "1",
+#      "iPaperSize": "9",
+#      "iTLZero": "1",
+#      "iTime": "1",
+#      "iTimePrefix": "0",
+#      "s1159": "",
+#      "s2359": "",
+#      "sCurrency": "€",
+#      "sDate": ".",
+#      "sDecimal": ",",
+#      "sGrouping": "3;0",
+#      "sLanguage": "DEU",
+#      "sList": ";",
+#      "sLongDate": "dddd, d. MMMM yyyy",
+#      "sMonDecimalSep": ",",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ".",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "dd.MM.yyyy",
+#      "sShortTime": "HH:mm",
+#      "sThousand": ".",
+#      "sTime": ":",
+#      "sTimeFormat": "HH:mm:ss",
+#      "sYearMonth": "MMMM yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.133"
+#   }
+# columns: suite tag case formula inputs expected_type expected_repr
+german_text	value	1	VALUE({1})	('5.3.2026',)	n	46086.0
+german_text	value	2	VALUE({1})	('05.03.26',)	n	46086.0
+german_text	value	3	VALUE({1})	('5.3.',)	e	#VALUE!
+german_text	value	4	VALUE({1})	('5.3',)	n	46086.0
+german_text	value	5	VALUE({1})	('5.13',)	n	41395.0
+german_text	value	6	VALUE({1})	('13.5',)	n	46155.0
+german_text	value	7	VALUE({1})	('31.12',)	n	46387.0
+german_text	value	8	VALUE({1})	('32.1',)	e	#VALUE!
+german_text	value	9	VALUE({1})	('1.2.3',)	n	37653.0
+german_text	value	10	VALUE({1})	('5/3/2026',)	n	46086.0
+german_text	value	11	VALUE({1})	('5-3-2026',)	n	46086.0
+german_text	value	12	VALUE({1})	('5/3',)	n	46086.0
+german_text	value	13	VALUE({1})	('13/2',)	n	46066.0
+german_text	value	14	VALUE({1})	('2/13',)	n	41306.0
+german_text	value	15	VALUE({1})	('3/2027',)	n	46447.0
+german_text	value	16	VALUE({1})	('2026.3.5',)	n	46086.0
+german_text	value	17	VALUE({1})	('2026-3-5',)	n	46086.0
+german_text	value	18	VALUE({1})	('2026/3/5',)	n	46086.0
+german_text	value	19	VALUE({1})	('26.3.5',)	n	38437.0
+german_text	value	20	VALUE({1})	('5. 3. 2026',)	n	46086.0
+german_text	value	21	VALUE({1})	('5 .3.2026',)	n	46086.0
+german_text	value	22	VALUE({1})	('5.März 2026',)	n	46086.0
+german_text	value	23	VALUE({1})	('5. März 2026',)	n	46086.0
+german_text	value	24	VALUE({1})	('5 März 2026',)	n	46086.0
+german_text	value	25	VALUE({1})	('5-März-2026',)	n	46086.0
+german_text	value	26	VALUE({1})	('5. März',)	n	46086.0
+german_text	value	27	VALUE({1})	('5 März',)	n	46086.0
+german_text	value	28	VALUE({1})	('5.März',)	n	46086.0
+german_text	value	29	VALUE({1})	('5. März 26',)	n	46086.0
+german_text	value	30	VALUE({1})	('5. Maerz 2026',)	e	#VALUE!
+german_text	value	31	VALUE({1})	('5. Mrz 2026',)	n	46086.0
+german_text	value	32	VALUE({1})	('5. Mär 2026',)	n	46086.0
+german_text	value	33	VALUE({1})	('5. Mrz. 2026',)	n	46086.0
+german_text	value	34	VALUE({1})	('5-Mrz-26',)	n	46086.0
+german_text	value	35	VALUE({1})	('5-Mär-26',)	n	46086.0
+german_text	value	36	VALUE({1})	('Mrz 2026',)	n	46082.0
+german_text	value	37	VALUE({1})	('Mär 2026',)	n	46082.0
+german_text	value	38	VALUE({1})	('März 2026',)	n	46082.0
+german_text	value	39	VALUE({1})	('März 26',)	n	46082.0
+german_text	value	40	VALUE({1})	('Mrz-2026',)	n	46082.0
+german_text	value	41	VALUE({1})	('März 5, 2026',)	e	#VALUE!
+german_text	value	42	VALUE({1})	('Mrz 5, 2026',)	e	#VALUE!
+german_text	value	43	VALUE({1})	('2026 März 5',)	e	#VALUE!
+german_text	value	44	VALUE({1})	('5. MÄRZ 2026',)	n	46086.0
+german_text	value	45	VALUE({1})	('5. mai 2026',)	n	46147.0
+german_text	value	46	VALUE({1})	('5. Sep 2026',)	n	46270.0
+german_text	value	47	VALUE({1})	('5. Sept 2026',)	n	46270.0
+german_text	value	48	VALUE({1})	('5. Septe 2026',)	n	46270.0
+german_text	value	49	VALUE({1})	('5. September 2026',)	n	46270.0
+german_text	value	50	VALUE({1})	('5. Febr 2026',)	n	46058.0
+german_text	value	51	VALUE({1})	('5. Janu 2026',)	n	46027.0
+german_text	value	52	VALUE({1})	('5. Ja 2026',)	e	#VALUE!
+german_text	value	53	VALUE({1})	('5. Okt 2026',)	n	46300.0
+german_text	value	54	VALUE({1})	('5. Oct 2026',)	e	#VALUE!
+german_text	value	55	VALUE({1})	('5. Oktober 2026',)	n	46300.0
+german_text	value	56	VALUE({1})	('5. October 2026',)	e	#VALUE!
+german_text	value	57	VALUE({1})	('5. Dez 2026',)	n	46361.0
+german_text	value	58	VALUE({1})	('5. Dec 2026',)	e	#VALUE!
+german_text	value	59	VALUE({1})	('5. Jun 2026',)	n	46178.0
+german_text	value	60	VALUE({1})	('Do, 5. März 2026',)	e	#VALUE!
+german_text	value	61	VALUE({1})	('Donnerstag, 5. März 2026',)	e	#VALUE!
+german_text	value	62	VALUE({1})	('Donnerstag, 5.3.2026',)	e	#VALUE!
+german_text	value	63	VALUE({1})	('5.3.2026 14:30',)	n	46086.604166666664
+german_text	value	64	VALUE({1})	('14:30 5.3.2026',)	n	46086.604166666664
+german_text	value	65	VALUE({1})	('5.3.2026 14:30:15,5',)	n	46086.604346064814
+german_text	value	66	VALUE({1})	('5.3.2026 14:30:15.5',)	n	46086.60434027778
+german_text	value	67	VALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+german_text	value	68	VALUE({1})	('14:30:15.5',)	e	#VALUE!
+german_text	value	69	VALUE({1})	('14:30:15,',)	n	0.6043402777777778
+german_text	value	70	VALUE({1})	('2:30 PM',)	n	0.6041666666666666
+german_text	value	71	VALUE({1})	('2:30 nachm.',)	e	#VALUE!
+german_text	value	72	VALUE({1})	('14.30',)	e	#VALUE!
+german_text	value	73	VALUE({1})	('14.30 Uhr',)	e	#VALUE!
+german_text	value	74	VALUE({1})	('14:30 Uhr',)	e	#VALUE!
+german_text	value	75	VALUE({1})	('29.2.1900',)	n	60.0
+german_text	value	76	VALUE({1})	('29.2.2024',)	n	45351.0
+german_text	value	77	VALUE({1})	('29.2.2025',)	e	#VALUE!
+german_text	value	78	VALUE({1})	('31.4.2026',)	e	#VALUE!
+german_text	value	79	VALUE({1})	('1.1.1900',)	n	1.0
+german_text	value	80	VALUE({1})	('31.12.9999',)	n	2958465.0
+german_text	value	81	VALUE({1})	('1.1.29',)	n	47119.0
+german_text	value	82	VALUE({1})	('1.1.30',)	n	10959.0
+german_text	value	83	VALUE({1})	('1.1.49',)	n	17899.0
+german_text	value	84	VALUE({1})	('1.1.50',)	n	18264.0
+german_text	value	85	VALUE({1})	('1.1.026',)	e	#VALUE!
+german_text	value	86	VALUE({1})	('001.1.2026',)	e	#VALUE!
+german_text	value	87	VALUE({1})	('+5.3.2026',)	e	#VALUE!
+german_text	value	88	VALUE({1})	('-5.3.2026',)	e	#VALUE!
+german_text	value	89	VALUE({1})	('(5.3.2026)',)	e	#VALUE!
+german_text	value	90	VALUE({1})	('5.3.2026%',)	e	#VALUE!
+german_text	value	91	VALUE({1})	('1,5',)	n	1.5
+german_text	value	92	VALUE({1})	('1.5',)	n	46143.0
+german_text	value	93	VALUE({1})	('1.234',)	n	1234.0
+german_text	value	94	VALUE({1})	('1.234,5',)	n	1234.5
+german_text	value	95	VALUE({1})	('1,234.5',)	e	#VALUE!
+german_text	value	96	VALUE({1})	('1.234.567',)	n	1234567.0
+german_text	value	97	VALUE({1})	('1.23',)	n	44927.0
+german_text	value	98	VALUE({1})	('12.345,6',)	n	12345.6
+german_text	value	99	VALUE({1})	('1.2345',)	n	12345.0
+german_text	value	100	VALUE({1})	('1234,5',)	n	1234.5
+german_text	value	101	VALUE({1})	(',5',)	n	0.5
+german_text	value	102	VALUE({1})	('5,',)	n	5.0
+german_text	value	103	VALUE({1})	('.5',)	e	#VALUE!
+german_text	value	104	VALUE({1})	('5.',)	e	#VALUE!
+german_text	value	105	VALUE({1})	('-1,5',)	n	-1.5
+german_text	value	106	VALUE({1})	('1,5-',)	e	#VALUE!
+german_text	value	107	VALUE({1})	('- 1,5',)	n	-1.5
+german_text	value	108	VALUE({1})	('+1,5',)	n	1.5
+german_text	value	109	VALUE({1})	('(1,5)',)	n	-1.5
+german_text	value	110	VALUE({1})	('1,5E3',)	n	1500.0
+german_text	value	111	VALUE({1})	('1.5E3',)	e	#VALUE!
+german_text	value	112	VALUE({1})	('1,5e-3',)	n	0.0015
+german_text	value	113	VALUE({1})	('12,5%',)	n	0.125
+german_text	value	114	VALUE({1})	('12,5 %',)	n	0.125
+german_text	value	115	VALUE({1})	('%12,5',)	n	0.125
+german_text	value	116	VALUE({1})	('1 1/2',)	n	1.5
+german_text	value	117	VALUE({1})	('1.000 1/2',)	n	1000.5
+german_text	value	118	VALUE({1})	('1,5 1/2',)	e	#VALUE!
+german_text	value	119	VALUE({1})	('5 €',)	n	5.0
+german_text	value	120	VALUE({1})	('5€',)	n	5.0
+german_text	value	121	VALUE({1})	('€5',)	n	5.0
+german_text	value	122	VALUE({1})	('€ 5',)	n	5.0
+german_text	value	123	VALUE({1})	('-5 €',)	n	-5.0
+german_text	value	124	VALUE({1})	('€-5',)	n	-5.0
+german_text	value	125	VALUE({1})	('(5 €)',)	n	-5.0
+german_text	value	126	VALUE({1})	('5,- €',)	e	#VALUE!
+german_text	value	127	VALUE({1})	('1.234,50 €',)	n	1234.5
+german_text	value	128	VALUE({1})	('$5',)	e	#VALUE!
+german_text	value	129	VALUE({1})	('5 $',)	e	#VALUE!
+german_text	value	130	VALUE({1})	('EUR 5',)	e	#VALUE!
+german_text	value	131	VALUE({1})	('5 EUR',)	e	#VALUE!
+german_text	value	132	VALUE({1})	('1 234,5',)	e	#VALUE!
+german_text	value	133	VALUE({1})	('1\xa0234,5',)	e	#VALUE!
+german_text	value	134	VALUE({1})	("1'234,5",)	e	#VALUE!
+german_text	value	135	VALUE({1})	('0,1',)	n	0.1
+german_text	value	136	VALUE({1})	('1.234,',)	n	1234.0
+german_text	value	137	VALUE({1})	('1..5',)	e	#VALUE!
+german_text	value	138	VALUE({1})	('1,,5',)	e	#VALUE!
+german_text	value	139	VALUE({1})	('1,5,5',)	e	#VALUE!
+german_text	value	140	VALUE({1})	('WAHR',)	e	#VALUE!
+german_text	value	141	VALUE({1})	('TRUE',)	e	#VALUE!
+german_text	implicit	142	{1}+0	('5.3.2026',)	n	46086.0
+german_text	implicit	143	{1}+0	('05.03.26',)	n	46086.0
+german_text	implicit	144	{1}+0	('5.3.',)	e	#VALUE!
+german_text	implicit	145	{1}+0	('5.3',)	n	46086.0
+german_text	implicit	146	{1}+0	('5.13',)	n	41395.0
+german_text	implicit	147	{1}+0	('13.5',)	n	46155.0
+german_text	implicit	148	{1}+0	('31.12',)	n	46387.0
+german_text	implicit	149	{1}+0	('32.1',)	e	#VALUE!
+german_text	implicit	150	{1}+0	('1.2.3',)	n	37653.0
+german_text	implicit	151	{1}+0	('5/3/2026',)	n	46086.0
+german_text	implicit	152	{1}+0	('5-3-2026',)	n	46086.0
+german_text	implicit	153	{1}+0	('5/3',)	n	46086.0
+german_text	implicit	154	{1}+0	('13/2',)	n	46066.0
+german_text	implicit	155	{1}+0	('2/13',)	n	41306.0
+german_text	implicit	156	{1}+0	('3/2027',)	n	46447.0
+german_text	implicit	157	{1}+0	('2026.3.5',)	n	46086.0
+german_text	implicit	158	{1}+0	('2026-3-5',)	n	46086.0
+german_text	implicit	159	{1}+0	('2026/3/5',)	n	46086.0
+german_text	implicit	160	{1}+0	('26.3.5',)	n	38437.0
+german_text	implicit	161	{1}+0	('5. 3. 2026',)	n	46086.0
+german_text	implicit	162	{1}+0	('5 .3.2026',)	n	46086.0
+german_text	implicit	163	{1}+0	('5.März 2026',)	n	46086.0
+german_text	implicit	164	{1}+0	('5. März 2026',)	n	46086.0
+german_text	implicit	165	{1}+0	('5 März 2026',)	n	46086.0
+german_text	implicit	166	{1}+0	('5-März-2026',)	n	46086.0
+german_text	implicit	167	{1}+0	('5. März',)	n	46086.0
+german_text	implicit	168	{1}+0	('5 März',)	n	46086.0
+german_text	implicit	169	{1}+0	('5.März',)	n	46086.0
+german_text	implicit	170	{1}+0	('5. März 26',)	n	46086.0
+german_text	implicit	171	{1}+0	('5. Maerz 2026',)	e	#VALUE!
+german_text	implicit	172	{1}+0	('5. Mrz 2026',)	n	46086.0
+german_text	implicit	173	{1}+0	('5. Mär 2026',)	n	46086.0
+german_text	implicit	174	{1}+0	('5. Mrz. 2026',)	n	46086.0
+german_text	implicit	175	{1}+0	('5-Mrz-26',)	n	46086.0
+german_text	implicit	176	{1}+0	('5-Mär-26',)	n	46086.0
+german_text	implicit	177	{1}+0	('Mrz 2026',)	n	46082.0
+german_text	implicit	178	{1}+0	('Mär 2026',)	n	46082.0
+german_text	implicit	179	{1}+0	('März 2026',)	n	46082.0
+german_text	implicit	180	{1}+0	('März 26',)	n	46082.0
+german_text	implicit	181	{1}+0	('Mrz-2026',)	n	46082.0
+german_text	implicit	182	{1}+0	('März 5, 2026',)	e	#VALUE!
+german_text	implicit	183	{1}+0	('Mrz 5, 2026',)	e	#VALUE!
+german_text	implicit	184	{1}+0	('2026 März 5',)	e	#VALUE!
+german_text	implicit	185	{1}+0	('5. MÄRZ 2026',)	n	46086.0
+german_text	implicit	186	{1}+0	('5. mai 2026',)	n	46147.0
+german_text	implicit	187	{1}+0	('5. Sep 2026',)	n	46270.0
+german_text	implicit	188	{1}+0	('5. Sept 2026',)	n	46270.0
+german_text	implicit	189	{1}+0	('5. Septe 2026',)	n	46270.0
+german_text	implicit	190	{1}+0	('5. September 2026',)	n	46270.0
+german_text	implicit	191	{1}+0	('5. Febr 2026',)	n	46058.0
+german_text	implicit	192	{1}+0	('5. Janu 2026',)	n	46027.0
+german_text	implicit	193	{1}+0	('5. Ja 2026',)	e	#VALUE!
+german_text	implicit	194	{1}+0	('5. Okt 2026',)	n	46300.0
+german_text	implicit	195	{1}+0	('5. Oct 2026',)	e	#VALUE!
+german_text	implicit	196	{1}+0	('5. Oktober 2026',)	n	46300.0
+german_text	implicit	197	{1}+0	('5. October 2026',)	e	#VALUE!
+german_text	implicit	198	{1}+0	('5. Dez 2026',)	n	46361.0
+german_text	implicit	199	{1}+0	('5. Dec 2026',)	e	#VALUE!
+german_text	implicit	200	{1}+0	('5. Jun 2026',)	n	46178.0
+german_text	implicit	201	{1}+0	('Do, 5. März 2026',)	e	#VALUE!
+german_text	implicit	202	{1}+0	('Donnerstag, 5. März 2026',)	e	#VALUE!
+german_text	implicit	203	{1}+0	('Donnerstag, 5.3.2026',)	e	#VALUE!
+german_text	implicit	204	{1}+0	('5.3.2026 14:30',)	n	46086.604166666664
+german_text	implicit	205	{1}+0	('14:30 5.3.2026',)	n	46086.604166666664
+german_text	implicit	206	{1}+0	('5.3.2026 14:30:15,5',)	n	46086.604346064814
+german_text	implicit	207	{1}+0	('5.3.2026 14:30:15.5',)	n	46086.60434027778
+german_text	implicit	208	{1}+0	('14:30:15,5',)	n	0.6043460648148148
+german_text	implicit	209	{1}+0	('14:30:15.5',)	e	#VALUE!
+german_text	implicit	210	{1}+0	('14:30:15,',)	n	0.6043402777777778
+german_text	implicit	211	{1}+0	('2:30 PM',)	n	0.6041666666666666
+german_text	implicit	212	{1}+0	('2:30 nachm.',)	e	#VALUE!
+german_text	implicit	213	{1}+0	('14.30',)	e	#VALUE!
+german_text	implicit	214	{1}+0	('14.30 Uhr',)	e	#VALUE!
+german_text	implicit	215	{1}+0	('14:30 Uhr',)	e	#VALUE!
+german_text	implicit	216	{1}+0	('29.2.1900',)	n	60.0
+german_text	implicit	217	{1}+0	('29.2.2024',)	n	45351.0
+german_text	implicit	218	{1}+0	('29.2.2025',)	e	#VALUE!
+german_text	implicit	219	{1}+0	('31.4.2026',)	e	#VALUE!
+german_text	implicit	220	{1}+0	('1.1.1900',)	n	1.0
+german_text	implicit	221	{1}+0	('31.12.9999',)	n	2958465.0
+german_text	implicit	222	{1}+0	('1.1.29',)	n	47119.0
+german_text	implicit	223	{1}+0	('1.1.30',)	n	10959.0
+german_text	implicit	224	{1}+0	('1.1.49',)	n	17899.0
+german_text	implicit	225	{1}+0	('1.1.50',)	n	18264.0
+german_text	implicit	226	{1}+0	('1.1.026',)	e	#VALUE!
+german_text	implicit	227	{1}+0	('001.1.2026',)	e	#VALUE!
+german_text	implicit	228	{1}+0	('+5.3.2026',)	e	#VALUE!
+german_text	implicit	229	{1}+0	('-5.3.2026',)	e	#VALUE!
+german_text	implicit	230	{1}+0	('(5.3.2026)',)	e	#VALUE!
+german_text	implicit	231	{1}+0	('5.3.2026%',)	e	#VALUE!
+german_text	implicit	232	{1}+0	('1,5',)	n	1.5
+german_text	implicit	233	{1}+0	('1.5',)	n	46143.0
+german_text	implicit	234	{1}+0	('1.234',)	n	1234.0
+german_text	implicit	235	{1}+0	('1.234,5',)	n	1234.5
+german_text	implicit	236	{1}+0	('1,234.5',)	e	#VALUE!
+german_text	implicit	237	{1}+0	('1.234.567',)	n	1234567.0
+german_text	implicit	238	{1}+0	('1.23',)	n	44927.0
+german_text	implicit	239	{1}+0	('12.345,6',)	n	12345.6
+german_text	implicit	240	{1}+0	('1.2345',)	n	12345.0
+german_text	implicit	241	{1}+0	('1234,5',)	n	1234.5
+german_text	implicit	242	{1}+0	(',5',)	n	0.5
+german_text	implicit	243	{1}+0	('5,',)	n	5.0
+german_text	implicit	244	{1}+0	('.5',)	e	#VALUE!
+german_text	implicit	245	{1}+0	('5.',)	e	#VALUE!
+german_text	implicit	246	{1}+0	('-1,5',)	n	-1.5
+german_text	implicit	247	{1}+0	('1,5-',)	e	#VALUE!
+german_text	implicit	248	{1}+0	('- 1,5',)	n	-1.5
+german_text	implicit	249	{1}+0	('+1,5',)	n	1.5
+german_text	implicit	250	{1}+0	('(1,5)',)	n	-1.5
+german_text	implicit	251	{1}+0	('1,5E3',)	n	1500.0
+german_text	implicit	252	{1}+0	('1.5E3',)	e	#VALUE!
+german_text	implicit	253	{1}+0	('1,5e-3',)	n	0.0015
+german_text	implicit	254	{1}+0	('12,5%',)	n	0.125
+german_text	implicit	255	{1}+0	('12,5 %',)	n	0.125
+german_text	implicit	256	{1}+0	('%12,5',)	n	0.125
+german_text	implicit	257	{1}+0	('1 1/2',)	n	1.5
+german_text	implicit	258	{1}+0	('1.000 1/2',)	n	1000.5
+german_text	implicit	259	{1}+0	('1,5 1/2',)	e	#VALUE!
+german_text	implicit	260	{1}+0	('5 €',)	n	5.0
+german_text	implicit	261	{1}+0	('5€',)	n	5.0
+german_text	implicit	262	{1}+0	('€5',)	n	5.0
+german_text	implicit	263	{1}+0	('€ 5',)	n	5.0
+german_text	implicit	264	{1}+0	('-5 €',)	n	-5.0
+german_text	implicit	265	{1}+0	('€-5',)	n	-5.0
+german_text	implicit	266	{1}+0	('(5 €)',)	n	-5.0
+german_text	implicit	267	{1}+0	('5,- €',)	e	#VALUE!
+german_text	implicit	268	{1}+0	('1.234,50 €',)	n	1234.5
+german_text	implicit	269	{1}+0	('$5',)	e	#VALUE!
+german_text	implicit	270	{1}+0	('5 $',)	e	#VALUE!
+german_text	implicit	271	{1}+0	('EUR 5',)	e	#VALUE!
+german_text	implicit	272	{1}+0	('5 EUR',)	e	#VALUE!
+german_text	implicit	273	{1}+0	('1 234,5',)	e	#VALUE!
+german_text	implicit	274	{1}+0	('1\xa0234,5',)	e	#VALUE!
+german_text	implicit	275	{1}+0	("1'234,5",)	e	#VALUE!
+german_text	implicit	276	{1}+0	('0,1',)	n	0.1
+german_text	implicit	277	{1}+0	('1.234,',)	n	1234.0
+german_text	implicit	278	{1}+0	('1..5',)	e	#VALUE!
+german_text	implicit	279	{1}+0	('1,,5',)	e	#VALUE!
+german_text	implicit	280	{1}+0	('1,5,5',)	e	#VALUE!
+german_text	implicit	281	{1}+0	('WAHR',)	e	#VALUE!
+german_text	implicit	282	{1}+0	('TRUE',)	e	#VALUE!
+german_text	datevalue	283	DATEVALUE({1})	('5.3.2026',)	n	46086.0
+german_text	datevalue	284	DATEVALUE({1})	('05.03.26',)	n	46086.0
+german_text	datevalue	285	DATEVALUE({1})	('5.3.',)	e	#VALUE!
+german_text	datevalue	286	DATEVALUE({1})	('5.3',)	n	46086.0
+german_text	datevalue	287	DATEVALUE({1})	('5.13',)	n	41395.0
+german_text	datevalue	288	DATEVALUE({1})	('13.5',)	n	46155.0
+german_text	datevalue	289	DATEVALUE({1})	('31.12',)	n	46387.0
+german_text	datevalue	290	DATEVALUE({1})	('32.1',)	e	#VALUE!
+german_text	datevalue	291	DATEVALUE({1})	('1.2.3',)	n	37653.0
+german_text	datevalue	292	DATEVALUE({1})	('5/3/2026',)	n	46086.0
+german_text	datevalue	293	DATEVALUE({1})	('5-3-2026',)	n	46086.0
+german_text	datevalue	294	DATEVALUE({1})	('5/3',)	n	46086.0
+german_text	datevalue	295	DATEVALUE({1})	('13/2',)	n	46066.0
+german_text	datevalue	296	DATEVALUE({1})	('2/13',)	n	41306.0
+german_text	datevalue	297	DATEVALUE({1})	('3/2027',)	n	46447.0
+german_text	datevalue	298	DATEVALUE({1})	('2026.3.5',)	n	46086.0
+german_text	datevalue	299	DATEVALUE({1})	('2026-3-5',)	n	46086.0
+german_text	datevalue	300	DATEVALUE({1})	('2026/3/5',)	n	46086.0
+german_text	datevalue	301	DATEVALUE({1})	('26.3.5',)	n	38437.0
+german_text	datevalue	302	DATEVALUE({1})	('5. 3. 2026',)	n	46086.0
+german_text	datevalue	303	DATEVALUE({1})	('5 .3.2026',)	n	46086.0
+german_text	datevalue	304	DATEVALUE({1})	('5.März 2026',)	n	46086.0
+german_text	datevalue	305	DATEVALUE({1})	('5. März 2026',)	n	46086.0
+german_text	datevalue	306	DATEVALUE({1})	('5 März 2026',)	n	46086.0
+german_text	datevalue	307	DATEVALUE({1})	('5-März-2026',)	n	46086.0
+german_text	datevalue	308	DATEVALUE({1})	('5. März',)	n	46086.0
+german_text	datevalue	309	DATEVALUE({1})	('5 März',)	n	46086.0
+german_text	datevalue	310	DATEVALUE({1})	('5.März',)	n	46086.0
+german_text	datevalue	311	DATEVALUE({1})	('5. März 26',)	n	46086.0
+german_text	datevalue	312	DATEVALUE({1})	('5. Maerz 2026',)	e	#VALUE!
+german_text	datevalue	313	DATEVALUE({1})	('5. Mrz 2026',)	n	46086.0
+german_text	datevalue	314	DATEVALUE({1})	('5. Mär 2026',)	n	46086.0
+german_text	datevalue	315	DATEVALUE({1})	('5. Mrz. 2026',)	n	46086.0
+german_text	datevalue	316	DATEVALUE({1})	('5-Mrz-26',)	n	46086.0
+german_text	datevalue	317	DATEVALUE({1})	('5-Mär-26',)	n	46086.0
+german_text	datevalue	318	DATEVALUE({1})	('Mrz 2026',)	n	46082.0
+german_text	datevalue	319	DATEVALUE({1})	('Mär 2026',)	n	46082.0
+german_text	datevalue	320	DATEVALUE({1})	('März 2026',)	n	46082.0
+german_text	datevalue	321	DATEVALUE({1})	('März 26',)	n	46082.0
+german_text	datevalue	322	DATEVALUE({1})	('Mrz-2026',)	n	46082.0
+german_text	datevalue	323	DATEVALUE({1})	('März 5, 2026',)	e	#VALUE!
+german_text	datevalue	324	DATEVALUE({1})	('Mrz 5, 2026',)	e	#VALUE!
+german_text	datevalue	325	DATEVALUE({1})	('2026 März 5',)	e	#VALUE!
+german_text	datevalue	326	DATEVALUE({1})	('5. MÄRZ 2026',)	n	46086.0
+german_text	datevalue	327	DATEVALUE({1})	('5. mai 2026',)	n	46147.0
+german_text	datevalue	328	DATEVALUE({1})	('5. Sep 2026',)	n	46270.0
+german_text	datevalue	329	DATEVALUE({1})	('5. Sept 2026',)	n	46270.0
+german_text	datevalue	330	DATEVALUE({1})	('5. Septe 2026',)	n	46270.0
+german_text	datevalue	331	DATEVALUE({1})	('5. September 2026',)	n	46270.0
+german_text	datevalue	332	DATEVALUE({1})	('5. Febr 2026',)	n	46058.0
+german_text	datevalue	333	DATEVALUE({1})	('5. Janu 2026',)	n	46027.0
+german_text	datevalue	334	DATEVALUE({1})	('5. Ja 2026',)	e	#VALUE!
+german_text	datevalue	335	DATEVALUE({1})	('5. Okt 2026',)	n	46300.0
+german_text	datevalue	336	DATEVALUE({1})	('5. Oct 2026',)	e	#VALUE!
+german_text	datevalue	337	DATEVALUE({1})	('5. Oktober 2026',)	n	46300.0
+german_text	datevalue	338	DATEVALUE({1})	('5. October 2026',)	e	#VALUE!
+german_text	datevalue	339	DATEVALUE({1})	('5. Dez 2026',)	n	46361.0
+german_text	datevalue	340	DATEVALUE({1})	('5. Dec 2026',)	e	#VALUE!
+german_text	datevalue	341	DATEVALUE({1})	('5. Jun 2026',)	n	46178.0
+german_text	datevalue	342	DATEVALUE({1})	('Do, 5. März 2026',)	e	#VALUE!
+german_text	datevalue	343	DATEVALUE({1})	('Donnerstag, 5. März 2026',)	e	#VALUE!
+german_text	datevalue	344	DATEVALUE({1})	('Donnerstag, 5.3.2026',)	e	#VALUE!
+german_text	datevalue	345	DATEVALUE({1})	('5.3.2026 14:30',)	n	46086.0
+german_text	datevalue	346	DATEVALUE({1})	('14:30 5.3.2026',)	n	46086.0
+german_text	datevalue	347	DATEVALUE({1})	('5.3.2026 14:30:15,5',)	n	46086.0
+german_text	datevalue	348	DATEVALUE({1})	('5.3.2026 14:30:15.5',)	n	46086.0
+german_text	datevalue	349	DATEVALUE({1})	('14:30:15,5',)	n	0.0
+german_text	datevalue	350	DATEVALUE({1})	('14:30:15.5',)	e	#VALUE!
+german_text	datevalue	351	DATEVALUE({1})	('14:30:15,',)	n	0.0
+german_text	datevalue	352	DATEVALUE({1})	('2:30 PM',)	n	0.0
+german_text	datevalue	353	DATEVALUE({1})	('2:30 nachm.',)	e	#VALUE!
+german_text	datevalue	354	DATEVALUE({1})	('14.30',)	e	#VALUE!
+german_text	datevalue	355	DATEVALUE({1})	('14.30 Uhr',)	e	#VALUE!
+german_text	datevalue	356	DATEVALUE({1})	('14:30 Uhr',)	e	#VALUE!
+german_text	datevalue	357	DATEVALUE({1})	('29.2.1900',)	n	60.0
+german_text	datevalue	358	DATEVALUE({1})	('29.2.2024',)	n	45351.0
+german_text	datevalue	359	DATEVALUE({1})	('29.2.2025',)	e	#VALUE!
+german_text	datevalue	360	DATEVALUE({1})	('31.4.2026',)	e	#VALUE!
+german_text	datevalue	361	DATEVALUE({1})	('1.1.1900',)	n	1.0
+german_text	datevalue	362	DATEVALUE({1})	('31.12.9999',)	n	2958465.0
+german_text	datevalue	363	DATEVALUE({1})	('1.1.29',)	n	47119.0
+german_text	datevalue	364	DATEVALUE({1})	('1.1.30',)	n	10959.0
+german_text	datevalue	365	DATEVALUE({1})	('1.1.49',)	n	17899.0
+german_text	datevalue	366	DATEVALUE({1})	('1.1.50',)	n	18264.0
+german_text	datevalue	367	DATEVALUE({1})	('1.1.026',)	e	#VALUE!
+german_text	datevalue	368	DATEVALUE({1})	('001.1.2026',)	e	#VALUE!
+german_text	datevalue	369	DATEVALUE({1})	('+5.3.2026',)	e	#VALUE!
+german_text	datevalue	370	DATEVALUE({1})	('-5.3.2026',)	e	#VALUE!
+german_text	datevalue	371	DATEVALUE({1})	('(5.3.2026)',)	e	#VALUE!
+german_text	datevalue	372	DATEVALUE({1})	('5.3.2026%',)	e	#VALUE!
+german_text	datevalue	373	DATEVALUE({1})	('1,5',)	e	#VALUE!
+german_text	datevalue	374	DATEVALUE({1})	('1.5',)	n	46143.0
+german_text	datevalue	375	DATEVALUE({1})	('1.234',)	e	#VALUE!
+german_text	datevalue	376	DATEVALUE({1})	('1.234,5',)	e	#VALUE!
+german_text	datevalue	377	DATEVALUE({1})	('1,234.5',)	e	#VALUE!
+german_text	datevalue	378	DATEVALUE({1})	('1.234.567',)	e	#VALUE!
+german_text	datevalue	379	DATEVALUE({1})	('1.23',)	n	44927.0
+german_text	datevalue	380	DATEVALUE({1})	('12.345,6',)	e	#VALUE!
+german_text	datevalue	381	DATEVALUE({1})	('1.2345',)	n	162535.0
+german_text	datevalue	382	DATEVALUE({1})	('1234,5',)	e	#VALUE!
+german_text	datevalue	383	DATEVALUE({1})	(',5',)	e	#VALUE!
+german_text	datevalue	384	DATEVALUE({1})	('5,',)	e	#VALUE!
+german_text	datevalue	385	DATEVALUE({1})	('.5',)	e	#VALUE!
+german_text	datevalue	386	DATEVALUE({1})	('5.',)	e	#VALUE!
+german_text	datevalue	387	DATEVALUE({1})	('-1,5',)	e	#VALUE!
+german_text	datevalue	388	DATEVALUE({1})	('1,5-',)	e	#VALUE!
+german_text	datevalue	389	DATEVALUE({1})	('- 1,5',)	e	#VALUE!
+german_text	datevalue	390	DATEVALUE({1})	('+1,5',)	e	#VALUE!
+german_text	datevalue	391	DATEVALUE({1})	('(1,5)',)	e	#VALUE!
+german_text	datevalue	392	DATEVALUE({1})	('1,5E3',)	e	#VALUE!
+german_text	datevalue	393	DATEVALUE({1})	('1.5E3',)	e	#VALUE!
+german_text	datevalue	394	DATEVALUE({1})	('1,5e-3',)	e	#VALUE!
+german_text	datevalue	395	DATEVALUE({1})	('12,5%',)	e	#VALUE!
+german_text	datevalue	396	DATEVALUE({1})	('12,5 %',)	e	#VALUE!
+german_text	datevalue	397	DATEVALUE({1})	('%12,5',)	e	#VALUE!
+german_text	datevalue	398	DATEVALUE({1})	('1 1/2',)	e	#VALUE!
+german_text	datevalue	399	DATEVALUE({1})	('1.000 1/2',)	e	#VALUE!
+german_text	datevalue	400	DATEVALUE({1})	('1,5 1/2',)	e	#VALUE!
+german_text	datevalue	401	DATEVALUE({1})	('5 €',)	e	#VALUE!
+german_text	datevalue	402	DATEVALUE({1})	('5€',)	e	#VALUE!
+german_text	datevalue	403	DATEVALUE({1})	('€5',)	e	#VALUE!
+german_text	datevalue	404	DATEVALUE({1})	('€ 5',)	e	#VALUE!
+german_text	datevalue	405	DATEVALUE({1})	('-5 €',)	e	#VALUE!
+german_text	datevalue	406	DATEVALUE({1})	('€-5',)	e	#VALUE!
+german_text	datevalue	407	DATEVALUE({1})	('(5 €)',)	e	#VALUE!
+german_text	datevalue	408	DATEVALUE({1})	('5,- €',)	e	#VALUE!
+german_text	datevalue	409	DATEVALUE({1})	('1.234,50 €',)	e	#VALUE!
+german_text	datevalue	410	DATEVALUE({1})	('$5',)	e	#VALUE!
+german_text	datevalue	411	DATEVALUE({1})	('5 $',)	e	#VALUE!
+german_text	datevalue	412	DATEVALUE({1})	('EUR 5',)	e	#VALUE!
+german_text	datevalue	413	DATEVALUE({1})	('5 EUR',)	e	#VALUE!
+german_text	datevalue	414	DATEVALUE({1})	('1 234,5',)	e	#VALUE!
+german_text	datevalue	415	DATEVALUE({1})	('1\xa0234,5',)	e	#VALUE!
+german_text	datevalue	416	DATEVALUE({1})	("1'234,5",)	e	#VALUE!
+german_text	datevalue	417	DATEVALUE({1})	('0,1',)	e	#VALUE!
+german_text	datevalue	418	DATEVALUE({1})	('1.234,',)	e	#VALUE!
+german_text	datevalue	419	DATEVALUE({1})	('1..5',)	e	#VALUE!
+german_text	datevalue	420	DATEVALUE({1})	('1,,5',)	e	#VALUE!
+german_text	datevalue	421	DATEVALUE({1})	('1,5,5',)	e	#VALUE!
+german_text	datevalue	422	DATEVALUE({1})	('WAHR',)	e	#VALUE!
+german_text	datevalue	423	DATEVALUE({1})	('TRUE',)	e	#VALUE!
+german_text	timevalue	424	TIMEVALUE({1})	('5.3.2026',)	n	0.0
+german_text	timevalue	425	TIMEVALUE({1})	('05.03.26',)	n	0.0
+german_text	timevalue	426	TIMEVALUE({1})	('5.3.',)	e	#VALUE!
+german_text	timevalue	427	TIMEVALUE({1})	('5.3',)	n	0.0
+german_text	timevalue	428	TIMEVALUE({1})	('5.13',)	n	0.0
+german_text	timevalue	429	TIMEVALUE({1})	('13.5',)	n	0.0
+german_text	timevalue	430	TIMEVALUE({1})	('31.12',)	n	0.0
+german_text	timevalue	431	TIMEVALUE({1})	('32.1',)	e	#VALUE!
+german_text	timevalue	432	TIMEVALUE({1})	('1.2.3',)	n	0.0
+german_text	timevalue	433	TIMEVALUE({1})	('5/3/2026',)	n	0.0
+german_text	timevalue	434	TIMEVALUE({1})	('5-3-2026',)	n	0.0
+german_text	timevalue	435	TIMEVALUE({1})	('5/3',)	n	0.0
+german_text	timevalue	436	TIMEVALUE({1})	('13/2',)	n	0.0
+german_text	timevalue	437	TIMEVALUE({1})	('2/13',)	n	0.0
+german_text	timevalue	438	TIMEVALUE({1})	('3/2027',)	n	0.0
+german_text	timevalue	439	TIMEVALUE({1})	('2026.3.5',)	n	0.0
+german_text	timevalue	440	TIMEVALUE({1})	('2026-3-5',)	n	0.0
+german_text	timevalue	441	TIMEVALUE({1})	('2026/3/5',)	n	0.0
+german_text	timevalue	442	TIMEVALUE({1})	('26.3.5',)	n	0.0
+german_text	timevalue	443	TIMEVALUE({1})	('5. 3. 2026',)	n	0.0
+german_text	timevalue	444	TIMEVALUE({1})	('5 .3.2026',)	n	0.0
+german_text	timevalue	445	TIMEVALUE({1})	('5.März 2026',)	n	0.0
+german_text	timevalue	446	TIMEVALUE({1})	('5. März 2026',)	n	0.0
+german_text	timevalue	447	TIMEVALUE({1})	('5 März 2026',)	n	0.0
+german_text	timevalue	448	TIMEVALUE({1})	('5-März-2026',)	n	0.0
+german_text	timevalue	449	TIMEVALUE({1})	('5. März',)	n	0.0
+german_text	timevalue	450	TIMEVALUE({1})	('5 März',)	n	0.0
+german_text	timevalue	451	TIMEVALUE({1})	('5.März',)	n	0.0
+german_text	timevalue	452	TIMEVALUE({1})	('5. März 26',)	n	0.0
+german_text	timevalue	453	TIMEVALUE({1})	('5. Maerz 2026',)	e	#VALUE!
+german_text	timevalue	454	TIMEVALUE({1})	('5. Mrz 2026',)	n	0.0
+german_text	timevalue	455	TIMEVALUE({1})	('5. Mär 2026',)	n	0.0
+german_text	timevalue	456	TIMEVALUE({1})	('5. Mrz. 2026',)	n	0.0
+german_text	timevalue	457	TIMEVALUE({1})	('5-Mrz-26',)	n	0.0
+german_text	timevalue	458	TIMEVALUE({1})	('5-Mär-26',)	n	0.0
+german_text	timevalue	459	TIMEVALUE({1})	('Mrz 2026',)	n	0.0
+german_text	timevalue	460	TIMEVALUE({1})	('Mär 2026',)	n	0.0
+german_text	timevalue	461	TIMEVALUE({1})	('März 2026',)	n	0.0
+german_text	timevalue	462	TIMEVALUE({1})	('März 26',)	n	0.0
+german_text	timevalue	463	TIMEVALUE({1})	('Mrz-2026',)	n	0.0
+german_text	timevalue	464	TIMEVALUE({1})	('März 5, 2026',)	e	#VALUE!
+german_text	timevalue	465	TIMEVALUE({1})	('Mrz 5, 2026',)	e	#VALUE!
+german_text	timevalue	466	TIMEVALUE({1})	('2026 März 5',)	e	#VALUE!
+german_text	timevalue	467	TIMEVALUE({1})	('5. MÄRZ 2026',)	n	0.0
+german_text	timevalue	468	TIMEVALUE({1})	('5. mai 2026',)	n	0.0
+german_text	timevalue	469	TIMEVALUE({1})	('5. Sep 2026',)	n	0.0
+german_text	timevalue	470	TIMEVALUE({1})	('5. Sept 2026',)	n	0.0
+german_text	timevalue	471	TIMEVALUE({1})	('5. Septe 2026',)	n	0.0
+german_text	timevalue	472	TIMEVALUE({1})	('5. September 2026',)	n	0.0
+german_text	timevalue	473	TIMEVALUE({1})	('5. Febr 2026',)	n	0.0
+german_text	timevalue	474	TIMEVALUE({1})	('5. Janu 2026',)	n	0.0
+german_text	timevalue	475	TIMEVALUE({1})	('5. Ja 2026',)	e	#VALUE!
+german_text	timevalue	476	TIMEVALUE({1})	('5. Okt 2026',)	n	0.0
+german_text	timevalue	477	TIMEVALUE({1})	('5. Oct 2026',)	e	#VALUE!
+german_text	timevalue	478	TIMEVALUE({1})	('5. Oktober 2026',)	n	0.0
+german_text	timevalue	479	TIMEVALUE({1})	('5. October 2026',)	e	#VALUE!
+german_text	timevalue	480	TIMEVALUE({1})	('5. Dez 2026',)	n	0.0
+german_text	timevalue	481	TIMEVALUE({1})	('5. Dec 2026',)	e	#VALUE!
+german_text	timevalue	482	TIMEVALUE({1})	('5. Jun 2026',)	n	0.0
+german_text	timevalue	483	TIMEVALUE({1})	('Do, 5. März 2026',)	e	#VALUE!
+german_text	timevalue	484	TIMEVALUE({1})	('Donnerstag, 5. März 2026',)	e	#VALUE!
+german_text	timevalue	485	TIMEVALUE({1})	('Donnerstag, 5.3.2026',)	e	#VALUE!
+german_text	timevalue	486	TIMEVALUE({1})	('5.3.2026 14:30',)	n	0.6041666666642413
+german_text	timevalue	487	TIMEVALUE({1})	('14:30 5.3.2026',)	n	0.6041666666642413
+german_text	timevalue	488	TIMEVALUE({1})	('5.3.2026 14:30:15,5',)	n	0.6043460648143082
+german_text	timevalue	489	TIMEVALUE({1})	('5.3.2026 14:30:15.5',)	n	0.6043402777795563
+german_text	timevalue	490	TIMEVALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+german_text	timevalue	491	TIMEVALUE({1})	('14:30:15.5',)	e	#VALUE!
+german_text	timevalue	492	TIMEVALUE({1})	('14:30:15,',)	n	0.6043402777777778
+german_text	timevalue	493	TIMEVALUE({1})	('2:30 PM',)	n	0.6041666666666666
+german_text	timevalue	494	TIMEVALUE({1})	('2:30 nachm.',)	e	#VALUE!
+german_text	timevalue	495	TIMEVALUE({1})	('14.30',)	e	#VALUE!
+german_text	timevalue	496	TIMEVALUE({1})	('14.30 Uhr',)	e	#VALUE!
+german_text	timevalue	497	TIMEVALUE({1})	('14:30 Uhr',)	e	#VALUE!
+german_text	timevalue	498	TIMEVALUE({1})	('29.2.1900',)	n	0.0
+german_text	timevalue	499	TIMEVALUE({1})	('29.2.2024',)	n	0.0
+german_text	timevalue	500	TIMEVALUE({1})	('29.2.2025',)	e	#VALUE!
+german_text	timevalue	501	TIMEVALUE({1})	('31.4.2026',)	e	#VALUE!
+german_text	timevalue	502	TIMEVALUE({1})	('1.1.1900',)	n	0.0
+german_text	timevalue	503	TIMEVALUE({1})	('31.12.9999',)	n	0.0
+german_text	timevalue	504	TIMEVALUE({1})	('1.1.29',)	n	0.0
+german_text	timevalue	505	TIMEVALUE({1})	('1.1.30',)	n	0.0
+german_text	timevalue	506	TIMEVALUE({1})	('1.1.49',)	n	0.0
+german_text	timevalue	507	TIMEVALUE({1})	('1.1.50',)	n	0.0
+german_text	timevalue	508	TIMEVALUE({1})	('1.1.026',)	e	#VALUE!
+german_text	timevalue	509	TIMEVALUE({1})	('001.1.2026',)	e	#VALUE!
+german_text	timevalue	510	TIMEVALUE({1})	('+5.3.2026',)	e	#VALUE!
+german_text	timevalue	511	TIMEVALUE({1})	('-5.3.2026',)	e	#VALUE!
+german_text	timevalue	512	TIMEVALUE({1})	('(5.3.2026)',)	e	#VALUE!
+german_text	timevalue	513	TIMEVALUE({1})	('5.3.2026%',)	e	#VALUE!
+german_text	timevalue	514	TIMEVALUE({1})	('1,5',)	e	#VALUE!
+german_text	timevalue	515	TIMEVALUE({1})	('1.5',)	n	0.0
+german_text	timevalue	516	TIMEVALUE({1})	('1.234',)	e	#VALUE!
+german_text	timevalue	517	TIMEVALUE({1})	('1.234,5',)	e	#VALUE!
+german_text	timevalue	518	TIMEVALUE({1})	('1,234.5',)	e	#VALUE!
+german_text	timevalue	519	TIMEVALUE({1})	('1.234.567',)	e	#VALUE!
+german_text	timevalue	520	TIMEVALUE({1})	('1.23',)	n	0.0
+german_text	timevalue	521	TIMEVALUE({1})	('12.345,6',)	e	#VALUE!
+german_text	timevalue	522	TIMEVALUE({1})	('1.2345',)	n	0.0
+german_text	timevalue	523	TIMEVALUE({1})	('1234,5',)	e	#VALUE!
+german_text	timevalue	524	TIMEVALUE({1})	(',5',)	e	#VALUE!
+german_text	timevalue	525	TIMEVALUE({1})	('5,',)	e	#VALUE!
+german_text	timevalue	526	TIMEVALUE({1})	('.5',)	e	#VALUE!
+german_text	timevalue	527	TIMEVALUE({1})	('5.',)	e	#VALUE!
+german_text	timevalue	528	TIMEVALUE({1})	('-1,5',)	e	#VALUE!
+german_text	timevalue	529	TIMEVALUE({1})	('1,5-',)	e	#VALUE!
+german_text	timevalue	530	TIMEVALUE({1})	('- 1,5',)	e	#VALUE!
+german_text	timevalue	531	TIMEVALUE({1})	('+1,5',)	e	#VALUE!
+german_text	timevalue	532	TIMEVALUE({1})	('(1,5)',)	e	#VALUE!
+german_text	timevalue	533	TIMEVALUE({1})	('1,5E3',)	e	#VALUE!
+german_text	timevalue	534	TIMEVALUE({1})	('1.5E3',)	e	#VALUE!
+german_text	timevalue	535	TIMEVALUE({1})	('1,5e-3',)	e	#VALUE!
+german_text	timevalue	536	TIMEVALUE({1})	('12,5%',)	e	#VALUE!
+german_text	timevalue	537	TIMEVALUE({1})	('12,5 %',)	e	#VALUE!
+german_text	timevalue	538	TIMEVALUE({1})	('%12,5',)	e	#VALUE!
+german_text	timevalue	539	TIMEVALUE({1})	('1 1/2',)	e	#VALUE!
+german_text	timevalue	540	TIMEVALUE({1})	('1.000 1/2',)	e	#VALUE!
+german_text	timevalue	541	TIMEVALUE({1})	('1,5 1/2',)	e	#VALUE!
+german_text	timevalue	542	TIMEVALUE({1})	('5 €',)	e	#VALUE!
+german_text	timevalue	543	TIMEVALUE({1})	('5€',)	e	#VALUE!
+german_text	timevalue	544	TIMEVALUE({1})	('€5',)	e	#VALUE!
+german_text	timevalue	545	TIMEVALUE({1})	('€ 5',)	e	#VALUE!
+german_text	timevalue	546	TIMEVALUE({1})	('-5 €',)	e	#VALUE!
+german_text	timevalue	547	TIMEVALUE({1})	('€-5',)	e	#VALUE!
+german_text	timevalue	548	TIMEVALUE({1})	('(5 €)',)	e	#VALUE!
+german_text	timevalue	549	TIMEVALUE({1})	('5,- €',)	e	#VALUE!
+german_text	timevalue	550	TIMEVALUE({1})	('1.234,50 €',)	e	#VALUE!
+german_text	timevalue	551	TIMEVALUE({1})	('$5',)	e	#VALUE!
+german_text	timevalue	552	TIMEVALUE({1})	('5 $',)	e	#VALUE!
+german_text	timevalue	553	TIMEVALUE({1})	('EUR 5',)	e	#VALUE!
+german_text	timevalue	554	TIMEVALUE({1})	('5 EUR',)	e	#VALUE!
+german_text	timevalue	555	TIMEVALUE({1})	('1 234,5',)	e	#VALUE!
+german_text	timevalue	556	TIMEVALUE({1})	('1\xa0234,5',)	e	#VALUE!
+german_text	timevalue	557	TIMEVALUE({1})	("1'234,5",)	e	#VALUE!
+german_text	timevalue	558	TIMEVALUE({1})	('0,1',)	e	#VALUE!
+german_text	timevalue	559	TIMEVALUE({1})	('1.234,',)	e	#VALUE!
+german_text	timevalue	560	TIMEVALUE({1})	('1..5',)	e	#VALUE!
+german_text	timevalue	561	TIMEVALUE({1})	('1,,5',)	e	#VALUE!
+german_text	timevalue	562	TIMEVALUE({1})	('1,5,5',)	e	#VALUE!
+german_text	timevalue	563	TIMEVALUE({1})	('WAHR',)	e	#VALUE!
+german_text	timevalue	564	TIMEVALUE({1})	('TRUE',)	e	#VALUE!
+german_text	numbervalue	565	_xlfn.NUMBERVALUE({1})	('5.3.2026',)	n	532026.0
+german_text	numbervalue	566	_xlfn.NUMBERVALUE({1})	('05.03.26',)	n	50326.0
+german_text	numbervalue	567	_xlfn.NUMBERVALUE({1})	('5.3.',)	n	53.0
+german_text	numbervalue	568	_xlfn.NUMBERVALUE({1})	('5.3',)	n	53.0
+german_text	numbervalue	569	_xlfn.NUMBERVALUE({1})	('5.13',)	n	513.0
+german_text	numbervalue	570	_xlfn.NUMBERVALUE({1})	('13.5',)	n	135.0
+german_text	numbervalue	571	_xlfn.NUMBERVALUE({1})	('31.12',)	n	3112.0
+german_text	numbervalue	572	_xlfn.NUMBERVALUE({1})	('32.1',)	n	321.0
+german_text	numbervalue	573	_xlfn.NUMBERVALUE({1})	('1.2.3',)	n	123.0
+german_text	numbervalue	574	_xlfn.NUMBERVALUE({1})	('5/3/2026',)	n	46086.0
+german_text	numbervalue	575	_xlfn.NUMBERVALUE({1})	('5-3-2026',)	n	46086.0
+german_text	numbervalue	576	_xlfn.NUMBERVALUE({1})	('5/3',)	n	46086.0
+german_text	numbervalue	577	_xlfn.NUMBERVALUE({1})	('13/2',)	n	46066.0
+german_text	numbervalue	578	_xlfn.NUMBERVALUE({1})	('2/13',)	n	41306.0
+german_text	numbervalue	579	_xlfn.NUMBERVALUE({1})	('3/2027',)	n	46447.0
+german_text	numbervalue	580	_xlfn.NUMBERVALUE({1})	('2026.3.5',)	n	202635.0
+german_text	numbervalue	581	_xlfn.NUMBERVALUE({1})	('2026-3-5',)	n	46086.0
+german_text	numbervalue	582	_xlfn.NUMBERVALUE({1})	('2026/3/5',)	n	46086.0
+german_text	numbervalue	583	_xlfn.NUMBERVALUE({1})	('26.3.5',)	n	2635.0
+german_text	numbervalue	584	_xlfn.NUMBERVALUE({1})	('5. 3. 2026',)	n	532026.0
+german_text	numbervalue	585	_xlfn.NUMBERVALUE({1})	('5 .3.2026',)	n	532026.0
+german_text	numbervalue	586	_xlfn.NUMBERVALUE({1})	('5.März 2026',)	n	46086.0
+german_text	numbervalue	587	_xlfn.NUMBERVALUE({1})	('5. März 2026',)	n	46086.0
+german_text	numbervalue	588	_xlfn.NUMBERVALUE({1})	('5 März 2026',)	n	46086.0
+german_text	numbervalue	589	_xlfn.NUMBERVALUE({1})	('5-März-2026',)	n	46086.0
+german_text	numbervalue	590	_xlfn.NUMBERVALUE({1})	('5. März',)	n	46086.0
+german_text	numbervalue	591	_xlfn.NUMBERVALUE({1})	('5 März',)	n	46086.0
+german_text	numbervalue	592	_xlfn.NUMBERVALUE({1})	('5.März',)	n	46086.0
+german_text	numbervalue	593	_xlfn.NUMBERVALUE({1})	('5. März 26',)	n	46086.0
+german_text	numbervalue	594	_xlfn.NUMBERVALUE({1})	('5. Maerz 2026',)	e	#VALUE!
+german_text	numbervalue	595	_xlfn.NUMBERVALUE({1})	('5. Mrz 2026',)	n	46086.0
+german_text	numbervalue	596	_xlfn.NUMBERVALUE({1})	('5. Mär 2026',)	n	46086.0
+german_text	numbervalue	597	_xlfn.NUMBERVALUE({1})	('5. Mrz. 2026',)	n	46086.0
+german_text	numbervalue	598	_xlfn.NUMBERVALUE({1})	('5-Mrz-26',)	n	46086.0
+german_text	numbervalue	599	_xlfn.NUMBERVALUE({1})	('5-Mär-26',)	n	46086.0
+german_text	numbervalue	600	_xlfn.NUMBERVALUE({1})	('Mrz 2026',)	n	46082.0
+german_text	numbervalue	601	_xlfn.NUMBERVALUE({1})	('Mär 2026',)	n	46082.0
+german_text	numbervalue	602	_xlfn.NUMBERVALUE({1})	('März 2026',)	n	46082.0
+german_text	numbervalue	603	_xlfn.NUMBERVALUE({1})	('März 26',)	n	46082.0
+german_text	numbervalue	604	_xlfn.NUMBERVALUE({1})	('Mrz-2026',)	n	46082.0
+german_text	numbervalue	605	_xlfn.NUMBERVALUE({1})	('März 5, 2026',)	e	#VALUE!
+german_text	numbervalue	606	_xlfn.NUMBERVALUE({1})	('Mrz 5, 2026',)	e	#VALUE!
+german_text	numbervalue	607	_xlfn.NUMBERVALUE({1})	('2026 März 5',)	e	#VALUE!
+german_text	numbervalue	608	_xlfn.NUMBERVALUE({1})	('5. MÄRZ 2026',)	n	46086.0
+german_text	numbervalue	609	_xlfn.NUMBERVALUE({1})	('5. mai 2026',)	n	46147.0
+german_text	numbervalue	610	_xlfn.NUMBERVALUE({1})	('5. Sep 2026',)	n	46270.0
+german_text	numbervalue	611	_xlfn.NUMBERVALUE({1})	('5. Sept 2026',)	n	46270.0
+german_text	numbervalue	612	_xlfn.NUMBERVALUE({1})	('5. Septe 2026',)	n	46270.0
+german_text	numbervalue	613	_xlfn.NUMBERVALUE({1})	('5. September 2026',)	n	46270.0
+german_text	numbervalue	614	_xlfn.NUMBERVALUE({1})	('5. Febr 2026',)	n	46058.0
+german_text	numbervalue	615	_xlfn.NUMBERVALUE({1})	('5. Janu 2026',)	n	46027.0
+german_text	numbervalue	616	_xlfn.NUMBERVALUE({1})	('5. Ja 2026',)	e	#VALUE!
+german_text	numbervalue	617	_xlfn.NUMBERVALUE({1})	('5. Okt 2026',)	n	46300.0
+german_text	numbervalue	618	_xlfn.NUMBERVALUE({1})	('5. Oct 2026',)	e	#VALUE!
+german_text	numbervalue	619	_xlfn.NUMBERVALUE({1})	('5. Oktober 2026',)	n	46300.0
+german_text	numbervalue	620	_xlfn.NUMBERVALUE({1})	('5. October 2026',)	e	#VALUE!
+german_text	numbervalue	621	_xlfn.NUMBERVALUE({1})	('5. Dez 2026',)	n	46361.0
+german_text	numbervalue	622	_xlfn.NUMBERVALUE({1})	('5. Dec 2026',)	e	#VALUE!
+german_text	numbervalue	623	_xlfn.NUMBERVALUE({1})	('5. Jun 2026',)	n	46178.0
+german_text	numbervalue	624	_xlfn.NUMBERVALUE({1})	('Do, 5. März 2026',)	e	#VALUE!
+german_text	numbervalue	625	_xlfn.NUMBERVALUE({1})	('Donnerstag, 5. März 2026',)	e	#VALUE!
+german_text	numbervalue	626	_xlfn.NUMBERVALUE({1})	('Donnerstag, 5.3.2026',)	e	#VALUE!
+german_text	numbervalue	627	_xlfn.NUMBERVALUE({1})	('5.3.2026 14:30',)	e	#VALUE!
+german_text	numbervalue	628	_xlfn.NUMBERVALUE({1})	('14:30 5.3.2026',)	e	#VALUE!
+german_text	numbervalue	629	_xlfn.NUMBERVALUE({1})	('5.3.2026 14:30:15,5',)	e	#VALUE!
+german_text	numbervalue	630	_xlfn.NUMBERVALUE({1})	('5.3.2026 14:30:15.5',)	e	#VALUE!
+german_text	numbervalue	631	_xlfn.NUMBERVALUE({1})	('14:30:15,5',)	n	0.6043460648148148
+german_text	numbervalue	632	_xlfn.NUMBERVALUE({1})	('14:30:15.5',)	n	0.6059606481481481
+german_text	numbervalue	633	_xlfn.NUMBERVALUE({1})	('14:30:15,',)	n	0.6043402777777778
+german_text	numbervalue	634	_xlfn.NUMBERVALUE({1})	('2:30 PM',)	e	#VALUE!
+german_text	numbervalue	635	_xlfn.NUMBERVALUE({1})	('2:30 nachm.',)	e	#VALUE!
+german_text	numbervalue	636	_xlfn.NUMBERVALUE({1})	('14.30',)	n	1430.0
+german_text	numbervalue	637	_xlfn.NUMBERVALUE({1})	('14.30 Uhr',)	e	#VALUE!
+german_text	numbervalue	638	_xlfn.NUMBERVALUE({1})	('14:30 Uhr',)	e	#VALUE!
+german_text	numbervalue	639	_xlfn.NUMBERVALUE({1})	('29.2.1900',)	n	2921900.0
+german_text	numbervalue	640	_xlfn.NUMBERVALUE({1})	('29.2.2024',)	n	2922024.0
+german_text	numbervalue	641	_xlfn.NUMBERVALUE({1})	('29.2.2025',)	n	2922025.0
+german_text	numbervalue	642	_xlfn.NUMBERVALUE({1})	('31.4.2026',)	n	3142026.0
+german_text	numbervalue	643	_xlfn.NUMBERVALUE({1})	('1.1.1900',)	n	111900.0
+german_text	numbervalue	644	_xlfn.NUMBERVALUE({1})	('31.12.9999',)	n	31129999.0
+german_text	numbervalue	645	_xlfn.NUMBERVALUE({1})	('1.1.29',)	n	1129.0
+german_text	numbervalue	646	_xlfn.NUMBERVALUE({1})	('1.1.30',)	n	1130.0
+german_text	numbervalue	647	_xlfn.NUMBERVALUE({1})	('1.1.49',)	n	1149.0
+german_text	numbervalue	648	_xlfn.NUMBERVALUE({1})	('1.1.50',)	n	1150.0
+german_text	numbervalue	649	_xlfn.NUMBERVALUE({1})	('1.1.026',)	n	11026.0
+german_text	numbervalue	650	_xlfn.NUMBERVALUE({1})	('001.1.2026',)	n	112026.0
+german_text	numbervalue	651	_xlfn.NUMBERVALUE({1})	('+5.3.2026',)	n	532026.0
+german_text	numbervalue	652	_xlfn.NUMBERVALUE({1})	('-5.3.2026',)	n	-532026.0
+german_text	numbervalue	653	_xlfn.NUMBERVALUE({1})	('(5.3.2026)',)	n	-532026.0
+german_text	numbervalue	654	_xlfn.NUMBERVALUE({1})	('5.3.2026%',)	n	5320.26
+german_text	numbervalue	655	_xlfn.NUMBERVALUE({1})	('1,5',)	n	1.5
+german_text	numbervalue	656	_xlfn.NUMBERVALUE({1})	('1.5',)	n	15.0
+german_text	numbervalue	657	_xlfn.NUMBERVALUE({1})	('1.234',)	n	1234.0
+german_text	numbervalue	658	_xlfn.NUMBERVALUE({1})	('1.234,5',)	n	1234.5
+german_text	numbervalue	659	_xlfn.NUMBERVALUE({1})	('1,234.5',)	e	#VALUE!
+german_text	numbervalue	660	_xlfn.NUMBERVALUE({1})	('1.234.567',)	n	1234567.0
+german_text	numbervalue	661	_xlfn.NUMBERVALUE({1})	('1.23',)	n	123.0
+german_text	numbervalue	662	_xlfn.NUMBERVALUE({1})	('12.345,6',)	n	12345.6
+german_text	numbervalue	663	_xlfn.NUMBERVALUE({1})	('1.2345',)	n	12345.0
+german_text	numbervalue	664	_xlfn.NUMBERVALUE({1})	('1234,5',)	n	1234.5
+german_text	numbervalue	665	_xlfn.NUMBERVALUE({1})	(',5',)	n	0.5
+german_text	numbervalue	666	_xlfn.NUMBERVALUE({1})	('5,',)	n	5.0
+german_text	numbervalue	667	_xlfn.NUMBERVALUE({1})	('.5',)	n	5.0
+german_text	numbervalue	668	_xlfn.NUMBERVALUE({1})	('5.',)	n	5.0
+german_text	numbervalue	669	_xlfn.NUMBERVALUE({1})	('-1,5',)	n	-1.5
+german_text	numbervalue	670	_xlfn.NUMBERVALUE({1})	('1,5-',)	e	#VALUE!
+german_text	numbervalue	671	_xlfn.NUMBERVALUE({1})	('- 1,5',)	n	-1.5
+german_text	numbervalue	672	_xlfn.NUMBERVALUE({1})	('+1,5',)	n	1.5
+german_text	numbervalue	673	_xlfn.NUMBERVALUE({1})	('(1,5)',)	n	-1.5
+german_text	numbervalue	674	_xlfn.NUMBERVALUE({1})	('1,5E3',)	n	1500.0
+german_text	numbervalue	675	_xlfn.NUMBERVALUE({1})	('1.5E3',)	n	15000.0
+german_text	numbervalue	676	_xlfn.NUMBERVALUE({1})	('1,5e-3',)	n	0.0015
+german_text	numbervalue	677	_xlfn.NUMBERVALUE({1})	('12,5%',)	n	0.125
+german_text	numbervalue	678	_xlfn.NUMBERVALUE({1})	('12,5 %',)	n	0.125
+german_text	numbervalue	679	_xlfn.NUMBERVALUE({1})	('%12,5',)	n	0.125
+german_text	numbervalue	680	_xlfn.NUMBERVALUE({1})	('1 1/2',)	n	46064.0
+german_text	numbervalue	681	_xlfn.NUMBERVALUE({1})	('1.000 1/2',)	e	#VALUE!
+german_text	numbervalue	682	_xlfn.NUMBERVALUE({1})	('1,5 1/2',)	e	#VALUE!
+german_text	numbervalue	683	_xlfn.NUMBERVALUE({1})	('5 €',)	n	5.0
+german_text	numbervalue	684	_xlfn.NUMBERVALUE({1})	('5€',)	n	5.0
+german_text	numbervalue	685	_xlfn.NUMBERVALUE({1})	('€5',)	n	5.0
+german_text	numbervalue	686	_xlfn.NUMBERVALUE({1})	('€ 5',)	n	5.0
+german_text	numbervalue	687	_xlfn.NUMBERVALUE({1})	('-5 €',)	n	-5.0
+german_text	numbervalue	688	_xlfn.NUMBERVALUE({1})	('€-5',)	n	-5.0
+german_text	numbervalue	689	_xlfn.NUMBERVALUE({1})	('(5 €)',)	n	-5.0
+german_text	numbervalue	690	_xlfn.NUMBERVALUE({1})	('5,- €',)	e	#VALUE!
+german_text	numbervalue	691	_xlfn.NUMBERVALUE({1})	('1.234,50 €',)	n	1234.5
+german_text	numbervalue	692	_xlfn.NUMBERVALUE({1})	('$5',)	e	#VALUE!
+german_text	numbervalue	693	_xlfn.NUMBERVALUE({1})	('5 $',)	e	#VALUE!
+german_text	numbervalue	694	_xlfn.NUMBERVALUE({1})	('EUR 5',)	e	#VALUE!
+german_text	numbervalue	695	_xlfn.NUMBERVALUE({1})	('5 EUR',)	e	#VALUE!
+german_text	numbervalue	696	_xlfn.NUMBERVALUE({1})	('1 234,5',)	n	1234.5
+german_text	numbervalue	697	_xlfn.NUMBERVALUE({1})	('1\xa0234,5',)	e	#VALUE!
+german_text	numbervalue	698	_xlfn.NUMBERVALUE({1})	("1'234,5",)	e	#VALUE!
+german_text	numbervalue	699	_xlfn.NUMBERVALUE({1})	('0,1',)	n	0.1
+german_text	numbervalue	700	_xlfn.NUMBERVALUE({1})	('1.234,',)	n	1234.0
+german_text	numbervalue	701	_xlfn.NUMBERVALUE({1})	('1..5',)	n	15.0
+german_text	numbervalue	702	_xlfn.NUMBERVALUE({1})	('1,,5',)	e	#VALUE!
+german_text	numbervalue	703	_xlfn.NUMBERVALUE({1})	('1,5,5',)	e	#VALUE!
+german_text	numbervalue	704	_xlfn.NUMBERVALUE({1})	('WAHR',)	e	#VALUE!
+german_text	numbervalue	705	_xlfn.NUMBERVALUE({1})	('TRUE',)	e	#VALUE!
+german_text	numbervalue_decimal	706	_xlfn.NUMBERVALUE({1},".")	('1,5',)	n	15.0
+german_text	numbervalue_decimal	707	_xlfn.NUMBERVALUE({1},".")	('1.5',)	n	1.5
+german_text	numbervalue_decimal	708	_xlfn.NUMBERVALUE({1},".")	('1.234',)	n	1.234
+german_text	numbervalue_decimal	709	_xlfn.NUMBERVALUE({1},".")	('1.234,5',)	e	#VALUE!
+german_text	numbervalue_decimal	710	_xlfn.NUMBERVALUE({1},".")	('1,234.5',)	n	1234.5
+german_text	numbervalue_decimal	711	_xlfn.NUMBERVALUE({1},".")	('1.234.567',)	e	#VALUE!
+german_text	numbervalue_decimal	712	_xlfn.NUMBERVALUE({1},".")	('1.23',)	n	1.23
+german_text	numbervalue_decimal	713	_xlfn.NUMBERVALUE({1},".")	('12.345,6',)	e	#VALUE!
+german_text	numbervalue_decimal	714	_xlfn.NUMBERVALUE({1},".")	('1.2345',)	n	1.2345
+german_text	numbervalue_decimal	715	_xlfn.NUMBERVALUE({1},".")	('1234,5',)	n	12345.0
+german_text	numbervalue_decimal	716	_xlfn.NUMBERVALUE({1},".")	(',5',)	n	5.0
+german_text	numbervalue_decimal	717	_xlfn.NUMBERVALUE({1},".")	('5,',)	n	5.0
+german_text	numbervalue_decimal	718	_xlfn.NUMBERVALUE({1},".")	('.5',)	n	0.5
+german_text	numbervalue_decimal	719	_xlfn.NUMBERVALUE({1},".")	('5.',)	n	5.0
+german_text	numbervalue_decimal	720	_xlfn.NUMBERVALUE({1},".")	('-1,5',)	n	-15.0
+german_text	numbervalue_decimal	721	_xlfn.NUMBERVALUE({1},".")	('1,5-',)	e	#VALUE!
+german_text	numbervalue_decimal	722	_xlfn.NUMBERVALUE({1},".")	('- 1,5',)	n	-15.0
+german_text	numbervalue_decimal	723	_xlfn.NUMBERVALUE({1},".")	('+1,5',)	n	15.0
+german_text	numbervalue_decimal	724	_xlfn.NUMBERVALUE({1},".")	('(1,5)',)	n	-15.0
+german_text	numbervalue_decimal	725	_xlfn.NUMBERVALUE({1},".")	('1,5E3',)	n	15000.0
+german_text	numbervalue_decimal	726	_xlfn.NUMBERVALUE({1},".")	('1.5E3',)	n	1500.0
+german_text	numbervalue_decimal	727	_xlfn.NUMBERVALUE({1},".")	('1,5e-3',)	n	0.015
+german_text	numbervalue_decimal	728	_xlfn.NUMBERVALUE({1},".")	('12,5%',)	n	1.25
+german_text	numbervalue_decimal	729	_xlfn.NUMBERVALUE({1},".")	('12,5 %',)	n	1.25
+german_text	numbervalue_decimal	730	_xlfn.NUMBERVALUE({1},".")	('%12,5',)	n	1.25
+german_text	numbervalue_decimal	731	_xlfn.NUMBERVALUE({1},".")	('1 1/2',)	n	46064.0
+german_text	numbervalue_decimal	732	_xlfn.NUMBERVALUE({1},".")	('1.000 1/2',)	e	#VALUE!
+german_text	numbervalue_decimal	733	_xlfn.NUMBERVALUE({1},".")	('1,5 1/2',)	e	#VALUE!
+german_text	numbervalue_decimal	734	_xlfn.NUMBERVALUE({1},".")	('5 €',)	n	5.0
+german_text	numbervalue_decimal	735	_xlfn.NUMBERVALUE({1},".")	('5€',)	n	5.0
+german_text	numbervalue_decimal	736	_xlfn.NUMBERVALUE({1},".")	('€5',)	n	5.0
+german_text	numbervalue_decimal	737	_xlfn.NUMBERVALUE({1},".")	('€ 5',)	n	5.0
+german_text	numbervalue_decimal	738	_xlfn.NUMBERVALUE({1},".")	('-5 €',)	n	-5.0
+german_text	numbervalue_decimal	739	_xlfn.NUMBERVALUE({1},".")	('€-5',)	n	-5.0
+german_text	numbervalue_decimal	740	_xlfn.NUMBERVALUE({1},".")	('(5 €)',)	n	-5.0
+german_text	numbervalue_decimal	741	_xlfn.NUMBERVALUE({1},".")	('5,- €',)	e	#VALUE!
+german_text	numbervalue_decimal	742	_xlfn.NUMBERVALUE({1},".")	('1.234,50 €',)	e	#VALUE!
+german_text	numbervalue_decimal	743	_xlfn.NUMBERVALUE({1},".")	('$5',)	e	#VALUE!
+german_text	numbervalue_decimal	744	_xlfn.NUMBERVALUE({1},".")	('5 $',)	e	#VALUE!
+german_text	numbervalue_decimal	745	_xlfn.NUMBERVALUE({1},".")	('EUR 5',)	e	#VALUE!
+german_text	numbervalue_decimal	746	_xlfn.NUMBERVALUE({1},".")	('5 EUR',)	e	#VALUE!
+german_text	numbervalue_decimal	747	_xlfn.NUMBERVALUE({1},".")	('1 234,5',)	n	12345.0
+german_text	numbervalue_decimal	748	_xlfn.NUMBERVALUE({1},".")	('1\xa0234,5',)	e	#VALUE!
+german_text	numbervalue_decimal	749	_xlfn.NUMBERVALUE({1},".")	("1'234,5",)	e	#VALUE!
+german_text	numbervalue_decimal	750	_xlfn.NUMBERVALUE({1},".")	('0,1',)	n	1.0
+german_text	numbervalue_decimal	751	_xlfn.NUMBERVALUE({1},".")	('1.234,',)	e	#VALUE!
+german_text	numbervalue_decimal	752	_xlfn.NUMBERVALUE({1},".")	('1..5',)	e	#VALUE!
+german_text	numbervalue_decimal	753	_xlfn.NUMBERVALUE({1},".")	('1,,5',)	n	15.0
+german_text	numbervalue_decimal	754	_xlfn.NUMBERVALUE({1},".")	('1,5,5',)	n	155.0
+german_text	numbervalue_decimal	755	_xlfn.NUMBERVALUE({1},".")	('WAHR',)	e	#VALUE!
+german_text	numbervalue_decimal	756	_xlfn.NUMBERVALUE({1},".")	('TRUE',)	e	#VALUE!
+german_text	numbervalue_group	757	_xlfn.NUMBERVALUE({1},",","'")	('1,5',)	n	1.5
+german_text	numbervalue_group	758	_xlfn.NUMBERVALUE({1},",","'")	('1.5',)	n	46143.0
+german_text	numbervalue_group	759	_xlfn.NUMBERVALUE({1},",","'")	('1.234',)	n	1234.0
+german_text	numbervalue_group	760	_xlfn.NUMBERVALUE({1},",","'")	('1.234,5',)	n	1234.5
+german_text	numbervalue_group	761	_xlfn.NUMBERVALUE({1},",","'")	('1,234.5',)	e	#VALUE!
+german_text	numbervalue_group	762	_xlfn.NUMBERVALUE({1},",","'")	('1.234.567',)	n	1234567.0
+german_text	numbervalue_group	763	_xlfn.NUMBERVALUE({1},",","'")	('1.23',)	n	44927.0
+german_text	numbervalue_group	764	_xlfn.NUMBERVALUE({1},",","'")	('12.345,6',)	n	12345.6
+german_text	numbervalue_group	765	_xlfn.NUMBERVALUE({1},",","'")	('1.2345',)	n	12345.0
+german_text	numbervalue_group	766	_xlfn.NUMBERVALUE({1},",","'")	('1234,5',)	n	1234.5
+german_text	numbervalue_group	767	_xlfn.NUMBERVALUE({1},",","'")	(',5',)	n	0.5
+german_text	numbervalue_group	768	_xlfn.NUMBERVALUE({1},",","'")	('5,',)	n	5.0
+german_text	numbervalue_group	769	_xlfn.NUMBERVALUE({1},",","'")	('.5',)	e	#VALUE!
+german_text	numbervalue_group	770	_xlfn.NUMBERVALUE({1},",","'")	('5.',)	e	#VALUE!
+german_text	numbervalue_group	771	_xlfn.NUMBERVALUE({1},",","'")	('-1,5',)	n	-1.5
+german_text	numbervalue_group	772	_xlfn.NUMBERVALUE({1},",","'")	('1,5-',)	e	#VALUE!
+german_text	numbervalue_group	773	_xlfn.NUMBERVALUE({1},",","'")	('- 1,5',)	n	-1.5
+german_text	numbervalue_group	774	_xlfn.NUMBERVALUE({1},",","'")	('+1,5',)	n	1.5
+german_text	numbervalue_group	775	_xlfn.NUMBERVALUE({1},",","'")	('(1,5)',)	n	-1.5
+german_text	numbervalue_group	776	_xlfn.NUMBERVALUE({1},",","'")	('1,5E3',)	n	1500.0
+german_text	numbervalue_group	777	_xlfn.NUMBERVALUE({1},",","'")	('1.5E3',)	e	#VALUE!
+german_text	numbervalue_group	778	_xlfn.NUMBERVALUE({1},",","'")	('1,5e-3',)	n	0.0015
+german_text	numbervalue_group	779	_xlfn.NUMBERVALUE({1},",","'")	('12,5%',)	n	0.125
+german_text	numbervalue_group	780	_xlfn.NUMBERVALUE({1},",","'")	('12,5 %',)	n	0.125
+german_text	numbervalue_group	781	_xlfn.NUMBERVALUE({1},",","'")	('%12,5',)	n	0.125
+german_text	numbervalue_group	782	_xlfn.NUMBERVALUE({1},",","'")	('1 1/2',)	n	46064.0
+german_text	numbervalue_group	783	_xlfn.NUMBERVALUE({1},",","'")	('1.000 1/2',)	e	#VALUE!
+german_text	numbervalue_group	784	_xlfn.NUMBERVALUE({1},",","'")	('1,5 1/2',)	e	#VALUE!
+german_text	numbervalue_group	785	_xlfn.NUMBERVALUE({1},",","'")	('5 €',)	n	5.0
+german_text	numbervalue_group	786	_xlfn.NUMBERVALUE({1},",","'")	('5€',)	n	5.0
+german_text	numbervalue_group	787	_xlfn.NUMBERVALUE({1},",","'")	('€5',)	n	5.0
+german_text	numbervalue_group	788	_xlfn.NUMBERVALUE({1},",","'")	('€ 5',)	n	5.0
+german_text	numbervalue_group	789	_xlfn.NUMBERVALUE({1},",","'")	('-5 €',)	n	-5.0
+german_text	numbervalue_group	790	_xlfn.NUMBERVALUE({1},",","'")	('€-5',)	n	-5.0
+german_text	numbervalue_group	791	_xlfn.NUMBERVALUE({1},",","'")	('(5 €)',)	n	-5.0
+german_text	numbervalue_group	792	_xlfn.NUMBERVALUE({1},",","'")	('5,- €',)	e	#VALUE!
+german_text	numbervalue_group	793	_xlfn.NUMBERVALUE({1},",","'")	('1.234,50 €',)	n	1234.5
+german_text	numbervalue_group	794	_xlfn.NUMBERVALUE({1},",","'")	('$5',)	e	#VALUE!
+german_text	numbervalue_group	795	_xlfn.NUMBERVALUE({1},",","'")	('5 $',)	e	#VALUE!
+german_text	numbervalue_group	796	_xlfn.NUMBERVALUE({1},",","'")	('EUR 5',)	e	#VALUE!
+german_text	numbervalue_group	797	_xlfn.NUMBERVALUE({1},",","'")	('5 EUR',)	e	#VALUE!
+german_text	numbervalue_group	798	_xlfn.NUMBERVALUE({1},",","'")	('1 234,5',)	n	1234.5
+german_text	numbervalue_group	799	_xlfn.NUMBERVALUE({1},",","'")	('1\xa0234,5',)	e	#VALUE!
+german_text	numbervalue_group	800	_xlfn.NUMBERVALUE({1},",","'")	("1'234,5",)	n	1234.5
+german_text	numbervalue_group	801	_xlfn.NUMBERVALUE({1},",","'")	('0,1',)	n	0.1
+german_text	numbervalue_group	802	_xlfn.NUMBERVALUE({1},",","'")	('1.234,',)	n	1234.0
+german_text	numbervalue_group	803	_xlfn.NUMBERVALUE({1},",","'")	('1..5',)	e	#VALUE!
+german_text	numbervalue_group	804	_xlfn.NUMBERVALUE({1},",","'")	('1,,5',)	e	#VALUE!
+german_text	numbervalue_group	805	_xlfn.NUMBERVALUE({1},",","'")	('1,5,5',)	e	#VALUE!
+german_text	numbervalue_group	806	_xlfn.NUMBERVALUE({1},",","'")	('WAHR',)	e	#VALUE!
+german_text	numbervalue_group	807	_xlfn.NUMBERVALUE({1},",","'")	('TRUE',)	e	#VALUE!
+german_text	text	808	TEXT({1},{2})	(46086.6046, 'TT.MM.JJJJ')	str	'05.03.2026'
+german_text	text	809	TEXT({1},{2})	(46086.6046, 'TT.MM.JJ')	str	'05.03.26'
+german_text	text	810	TEXT({1},{2})	(46086.6046, 'T.M.JJ')	str	'5.3.26'
+german_text	text	811	TEXT({1},{2})	(46086.6046, 'TTT, TT. MMMM JJJJ')	str	'Do, 05. März 2026'
+german_text	text	812	TEXT({1},{2})	(46086.6046, 'TTTT')	str	'Donnerstag'
+german_text	text	813	TEXT({1},{2})	(46086.6046, 'MMM')	str	'Mrz'
+german_text	text	814	TEXT({1},{2})	(46086.6046, 'MMMMM')	str	'M'
+german_text	text	815	TEXT({1},{2})	(46086.6046, 'JJJJ-MM-TT')	str	'2026-03-05'
+german_text	text	816	TEXT({1},{2})	(46086.6046, 'TT/MM/JJJJ')	str	'05/03/2026'
+german_text	text	817	TEXT({1},{2})	(46086.6046, 'dd.mm.yyyy')	str	'dd.30.yyyy'
+german_text	text	818	TEXT({1},{2})	(46086.6046, 'yyyy-mm-dd')	str	'yyyy-30-dd'
+german_text	text	819	TEXT({1},{2})	(46086.6046, 'hh:mm')	str	'14:30'
+german_text	text	820	TEXT({1},{2})	(46086.6046, 'hh:mm:ss,0')	str	'14:30:37,4'
+german_text	text	821	TEXT({1},{2})	(46086.6046, 'hh:mm:ss.0')	e	#VALUE!
+german_text	text	822	TEXT({1},{2})	(46086.6046, '[h]:mm')	str	'1106078:30'
+german_text	text	823	TEXT({1},{2})	(46086.6046, 'h:mm AM/PM')	str	'2:30 PM'
+german_text	text	824	TEXT({1},{2})	(46086.6046, 'MM')	str	'03'
+german_text	text	825	TEXT({1},{2})	(46086.6046, 'mm')	str	'30'
+german_text	text	826	TEXT({1},{2})	(46086.6046, 'Standard')	str	'46086,6046'
+german_text	text	827	TEXT({1},{2})	(46086.6046, 'General')	e	#VALUE!
+german_text	text	828	TEXT({1},{2})	(46086.6046, '0')	str	'46087'
+german_text	text	829	TEXT({1},{2})	(46086.6046, '0,00')	str	'46086,60'
+german_text	text	830	TEXT({1},{2})	(46086.6046, '0.00')	str	'46.087'
+german_text	text	831	TEXT({1},{2})	(46086.6046, '#.##0')	str	'46.087'
+german_text	text	832	TEXT({1},{2})	(46086.6046, '#,##0')	str	'46086,605'
+german_text	text	833	TEXT({1},{2})	(46086.6046, '#.##0,00')	str	'46.086,60'
+german_text	text	834	TEXT({1},{2})	(46086.6046, '#,##0.00')	str	'46086,60460'
+german_text	text	835	TEXT({1},{2})	(46086.6046, '0,0%')	str	'4608660,5%'
+german_text	text	836	TEXT({1},{2})	(46086.6046, '0,00E+00')	str	'4,61E+04'
+german_text	text	837	TEXT({1},{2})	(46086.6046, '#.##0,00 €')	str	'46.086,60 €'
+german_text	text	838	TEXT({1},{2})	(46086.6046, '0,0;-0,0;"null"')	str	'46086,6'
+german_text	text	839	TEXT({1},{2})	(46086.6046, '[>1000]0,0;0')	str	'46086,6'
+german_text	text	840	TEXT({1},{2})	(46086.6046, '# ?/?')	str	'46086 3/5'
+german_text	text	841	TEXT({1},{2})	(46086.6046, '@')	str	'46086,6046'
+german_text	text	842	TEXT({1},{2})	(46086.6046, '"Tag "T')	str	'Tag 5'
+german_text	text	843	TEXT({1},{2})	(46086.6046, '[$-407]TTTT')	str	'Donnerstag'
+german_text	text	844	TEXT({1},{2})	(46086.6046, '[$-409]TTTT')	str	'Thursday'
+german_text	text	845	TEXT({1},{2})	(46086.6046, '[$-409]MMMM')	str	'March'
+german_text	text	846	TEXT({1},{2})	(46086.6046, '0..')	str	'0'
+german_text	text	847	TEXT({1},{2})	(46086.6046, '')	str	''
+german_text	text	848	TEXT({1},{2})	(1234567.891, 'TT.MM.JJJJ')	str	'15.02.5280'
+german_text	text	849	TEXT({1},{2})	(1234567.891, 'TT.MM.JJ')	str	'15.02.80'
+german_text	text	850	TEXT({1},{2})	(1234567.891, 'T.M.JJ')	str	'15.2.80'
+german_text	text	851	TEXT({1},{2})	(1234567.891, 'TTT, TT. MMMM JJJJ')	str	'Do, 15. Februar 5280'
+german_text	text	852	TEXT({1},{2})	(1234567.891, 'TTTT')	str	'Donnerstag'
+german_text	text	853	TEXT({1},{2})	(1234567.891, 'MMM')	str	'Feb'
+german_text	text	854	TEXT({1},{2})	(1234567.891, 'MMMMM')	str	'F'
+german_text	text	855	TEXT({1},{2})	(1234567.891, 'JJJJ-MM-TT')	str	'5280-02-15'
+german_text	text	856	TEXT({1},{2})	(1234567.891, 'TT/MM/JJJJ')	str	'15/02/5280'
+german_text	text	857	TEXT({1},{2})	(1234567.891, 'dd.mm.yyyy')	str	'dd.23.yyyy'
+german_text	text	858	TEXT({1},{2})	(1234567.891, 'yyyy-mm-dd')	str	'yyyy-23-dd'
+german_text	text	859	TEXT({1},{2})	(1234567.891, 'hh:mm')	str	'21:23'
+german_text	text	860	TEXT({1},{2})	(1234567.891, 'hh:mm:ss,0')	str	'21:23:02,4'
+german_text	text	861	TEXT({1},{2})	(1234567.891, 'hh:mm:ss.0')	e	#VALUE!
+german_text	text	862	TEXT({1},{2})	(1234567.891, '[h]:mm')	str	'29629629:23'
+german_text	text	863	TEXT({1},{2})	(1234567.891, 'h:mm AM/PM')	str	'9:23 PM'
+german_text	text	864	TEXT({1},{2})	(1234567.891, 'MM')	str	'02'
+german_text	text	865	TEXT({1},{2})	(1234567.891, 'mm')	str	'23'
+german_text	text	866	TEXT({1},{2})	(1234567.891, 'Standard')	str	'1234567,891'
+german_text	text	867	TEXT({1},{2})	(1234567.891, 'General')	e	#VALUE!
+german_text	text	868	TEXT({1},{2})	(1234567.891, '0')	str	'1234568'
+german_text	text	869	TEXT({1},{2})	(1234567.891, '0,00')	str	'1234567,89'
+german_text	text	870	TEXT({1},{2})	(1234567.891, '0.00')	str	'1.234.568'
+german_text	text	871	TEXT({1},{2})	(1234567.891, '#.##0')	str	'1.234.568'
+german_text	text	872	TEXT({1},{2})	(1234567.891, '#,##0')	str	'1234567,891'
+german_text	text	873	TEXT({1},{2})	(1234567.891, '#.##0,00')	str	'1.234.567,89'
+german_text	text	874	TEXT({1},{2})	(1234567.891, '#,##0.00')	str	'1234567,89100'
+german_text	text	875	TEXT({1},{2})	(1234567.891, '0,0%')	str	'123456789,1%'
+german_text	text	876	TEXT({1},{2})	(1234567.891, '0,00E+00')	str	'1,23E+06'
+german_text	text	877	TEXT({1},{2})	(1234567.891, '#.##0,00 €')	str	'1.234.567,89 €'
+german_text	text	878	TEXT({1},{2})	(1234567.891, '0,0;-0,0;"null"')	str	'1234567,9'
+german_text	text	879	TEXT({1},{2})	(1234567.891, '[>1000]0,0;0')	str	'1234567,9'
+german_text	text	880	TEXT({1},{2})	(1234567.891, '# ?/?')	str	'1234567 8/9'
+german_text	text	881	TEXT({1},{2})	(1234567.891, '@')	str	'1234567,891'
+german_text	text	882	TEXT({1},{2})	(1234567.891, '"Tag "T')	str	'Tag 15'
+german_text	text	883	TEXT({1},{2})	(1234567.891, '[$-407]TTTT')	str	'Donnerstag'
+german_text	text	884	TEXT({1},{2})	(1234567.891, '[$-409]TTTT')	str	'Thursday'
+german_text	text	885	TEXT({1},{2})	(1234567.891, '[$-409]MMMM')	str	'February'
+german_text	text	886	TEXT({1},{2})	(1234567.891, '0..')	str	'1'
+german_text	text	887	TEXT({1},{2})	(1234567.891, '')	str	''
+german_text	text	888	TEXT({1},{2})	(-0.5, 'TT.MM.JJJJ')	e	#VALUE!
+german_text	text	889	TEXT({1},{2})	(-0.5, 'TT.MM.JJ')	e	#VALUE!
+german_text	text	890	TEXT({1},{2})	(-0.5, 'T.M.JJ')	e	#VALUE!
+german_text	text	891	TEXT({1},{2})	(-0.5, 'TTT, TT. MMMM JJJJ')	e	#VALUE!
+german_text	text	892	TEXT({1},{2})	(-0.5, 'TTTT')	e	#VALUE!
+german_text	text	893	TEXT({1},{2})	(-0.5, 'MMM')	e	#VALUE!
+german_text	text	894	TEXT({1},{2})	(-0.5, 'MMMMM')	e	#VALUE!
+german_text	text	895	TEXT({1},{2})	(-0.5, 'JJJJ-MM-TT')	e	#VALUE!
+german_text	text	896	TEXT({1},{2})	(-0.5, 'TT/MM/JJJJ')	e	#VALUE!
+german_text	text	897	TEXT({1},{2})	(-0.5, 'dd.mm.yyyy')	e	#VALUE!
+german_text	text	898	TEXT({1},{2})	(-0.5, 'yyyy-mm-dd')	e	#VALUE!
+german_text	text	899	TEXT({1},{2})	(-0.5, 'hh:mm')	e	#VALUE!
+german_text	text	900	TEXT({1},{2})	(-0.5, 'hh:mm:ss,0')	e	#VALUE!
+german_text	text	901	TEXT({1},{2})	(-0.5, 'hh:mm:ss.0')	e	#VALUE!
+german_text	text	902	TEXT({1},{2})	(-0.5, '[h]:mm')	e	#VALUE!
+german_text	text	903	TEXT({1},{2})	(-0.5, 'h:mm AM/PM')	e	#VALUE!
+german_text	text	904	TEXT({1},{2})	(-0.5, 'MM')	e	#VALUE!
+german_text	text	905	TEXT({1},{2})	(-0.5, 'mm')	e	#VALUE!
+german_text	text	906	TEXT({1},{2})	(-0.5, 'Standard')	str	'-0,5'
+german_text	text	907	TEXT({1},{2})	(-0.5, 'General')	e	#VALUE!
+german_text	text	908	TEXT({1},{2})	(-0.5, '0')	str	'-1'
+german_text	text	909	TEXT({1},{2})	(-0.5, '0,00')	str	'-0,50'
+german_text	text	910	TEXT({1},{2})	(-0.5, '0.00')	str	'-001'
+german_text	text	911	TEXT({1},{2})	(-0.5, '#.##0')	str	'-1'
+german_text	text	912	TEXT({1},{2})	(-0.5, '#,##0')	str	'-,50'
+german_text	text	913	TEXT({1},{2})	(-0.5, '#.##0,00')	str	'-0,50'
+german_text	text	914	TEXT({1},{2})	(-0.5, '#,##0.00')	str	'-,5000'
+german_text	text	915	TEXT({1},{2})	(-0.5, '0,0%')	str	'-50,0%'
+german_text	text	916	TEXT({1},{2})	(-0.5, '0,00E+00')	str	'-5,00E-01'
+german_text	text	917	TEXT({1},{2})	(-0.5, '#.##0,00 €')	str	'-0,50 €'
+german_text	text	918	TEXT({1},{2})	(-0.5, '0,0;-0,0;"null"')	str	'-0,5'
+german_text	text	919	TEXT({1},{2})	(-0.5, '[>1000]0,0;0')	str	'-1'
+german_text	text	920	TEXT({1},{2})	(-0.5, '# ?/?')	str	'- 1/2'
+german_text	text	921	TEXT({1},{2})	(-0.5, '@')	str	'-0,5'
+german_text	text	922	TEXT({1},{2})	(-0.5, '"Tag "T')	e	#VALUE!
+german_text	text	923	TEXT({1},{2})	(-0.5, '[$-407]TTTT')	e	#VALUE!
+german_text	text	924	TEXT({1},{2})	(-0.5, '[$-409]TTTT')	e	#VALUE!
+german_text	text	925	TEXT({1},{2})	(-0.5, '[$-409]MMMM')	e	#VALUE!
+german_text	text	926	TEXT({1},{2})	(-0.5, '0..')	str	'0'
+german_text	text	927	TEXT({1},{2})	(-0.5, '')	str	'-'
+german_text	text	928	TEXT({1},{2})	('x', 'TT.MM.JJJJ')	str	'x'
+german_text	text	929	TEXT({1},{2})	('x', 'TT.MM.JJ')	str	'x'
+german_text	text	930	TEXT({1},{2})	('x', 'T.M.JJ')	str	'x'
+german_text	text	931	TEXT({1},{2})	('x', 'TTT, TT. MMMM JJJJ')	str	'x'
+german_text	text	932	TEXT({1},{2})	('x', 'TTTT')	str	'x'
+german_text	text	933	TEXT({1},{2})	('x', 'MMM')	str	'x'
+german_text	text	934	TEXT({1},{2})	('x', 'MMMMM')	str	'x'
+german_text	text	935	TEXT({1},{2})	('x', 'JJJJ-MM-TT')	str	'x'
+german_text	text	936	TEXT({1},{2})	('x', 'TT/MM/JJJJ')	str	'x'
+german_text	text	937	TEXT({1},{2})	('x', 'dd.mm.yyyy')	str	'x'
+german_text	text	938	TEXT({1},{2})	('x', 'yyyy-mm-dd')	str	'x'
+german_text	text	939	TEXT({1},{2})	('x', 'hh:mm')	str	'x'
+german_text	text	940	TEXT({1},{2})	('x', 'hh:mm:ss,0')	str	'x'
+german_text	text	941	TEXT({1},{2})	('x', 'hh:mm:ss.0')	e	#VALUE!
+german_text	text	942	TEXT({1},{2})	('x', '[h]:mm')	str	'x'
+german_text	text	943	TEXT({1},{2})	('x', 'h:mm AM/PM')	str	'x'
+german_text	text	944	TEXT({1},{2})	('x', 'MM')	str	'x'
+german_text	text	945	TEXT({1},{2})	('x', 'mm')	str	'x'
+german_text	text	946	TEXT({1},{2})	('x', 'Standard')	str	'x'
+german_text	text	947	TEXT({1},{2})	('x', 'General')	e	#VALUE!
+german_text	text	948	TEXT({1},{2})	('x', '0')	str	'x'
+german_text	text	949	TEXT({1},{2})	('x', '0,00')	str	'x'
+german_text	text	950	TEXT({1},{2})	('x', '0.00')	str	'x'
+german_text	text	951	TEXT({1},{2})	('x', '#.##0')	str	'x'
+german_text	text	952	TEXT({1},{2})	('x', '#,##0')	str	'x'
+german_text	text	953	TEXT({1},{2})	('x', '#.##0,00')	str	'x'
+german_text	text	954	TEXT({1},{2})	('x', '#,##0.00')	str	'x'
+german_text	text	955	TEXT({1},{2})	('x', '0,0%')	str	'x'
+german_text	text	956	TEXT({1},{2})	('x', '0,00E+00')	str	'x'
+german_text	text	957	TEXT({1},{2})	('x', '#.##0,00 €')	str	'x'
+german_text	text	958	TEXT({1},{2})	('x', '0,0;-0,0;"null"')	str	'x'
+german_text	text	959	TEXT({1},{2})	('x', '[>1000]0,0;0')	str	'x'
+german_text	text	960	TEXT({1},{2})	('x', '# ?/?')	str	'x'
+german_text	text	961	TEXT({1},{2})	('x', '@')	str	'x'
+german_text	text	962	TEXT({1},{2})	('x', '"Tag "T')	str	'x'
+german_text	text	963	TEXT({1},{2})	('x', '[$-407]TTTT')	str	'x'
+german_text	text	964	TEXT({1},{2})	('x', '[$-409]TTTT')	str	'x'
+german_text	text	965	TEXT({1},{2})	('x', '[$-409]MMMM')	str	'x'
+german_text	text	966	TEXT({1},{2})	('x', '0..')	str	'x'
+german_text	text	967	TEXT({1},{2})	('x', '')	str	'x'
+german_text	text	968	TEXT({1},{2})	('1.234,5', 'TT.MM.JJJJ')	str	'18.05.1903'
+german_text	text	969	TEXT({1},{2})	('1.234,5', 'TT.MM.JJ')	str	'18.05.03'
+german_text	text	970	TEXT({1},{2})	('1.234,5', 'T.M.JJ')	str	'18.5.03'
+german_text	text	971	TEXT({1},{2})	('1.234,5', 'TTT, TT. MMMM JJJJ')	str	'Mo, 18. Mai 1903'
+german_text	text	972	TEXT({1},{2})	('1.234,5', 'TTTT')	str	'Montag'
+german_text	text	973	TEXT({1},{2})	('1.234,5', 'MMM')	str	'Mai'
+german_text	text	974	TEXT({1},{2})	('1.234,5', 'MMMMM')	str	'M'
+german_text	text	975	TEXT({1},{2})	('1.234,5', 'JJJJ-MM-TT')	str	'1903-05-18'
+german_text	text	976	TEXT({1},{2})	('1.234,5', 'TT/MM/JJJJ')	str	'18/05/1903'
+german_text	text	977	TEXT({1},{2})	('1.234,5', 'dd.mm.yyyy')	str	'dd.00.yyyy'
+german_text	text	978	TEXT({1},{2})	('1.234,5', 'yyyy-mm-dd')	str	'yyyy-00-dd'
+german_text	text	979	TEXT({1},{2})	('1.234,5', 'hh:mm')	str	'12:00'
+german_text	text	980	TEXT({1},{2})	('1.234,5', 'hh:mm:ss,0')	str	'12:00:00,0'
+german_text	text	981	TEXT({1},{2})	('1.234,5', 'hh:mm:ss.0')	e	#VALUE!
+german_text	text	982	TEXT({1},{2})	('1.234,5', '[h]:mm')	str	'29628:00'
+german_text	text	983	TEXT({1},{2})	('1.234,5', 'h:mm AM/PM')	str	'12:00 PM'
+german_text	text	984	TEXT({1},{2})	('1.234,5', 'MM')	str	'05'
+german_text	text	985	TEXT({1},{2})	('1.234,5', 'mm')	str	'00'
+german_text	text	986	TEXT({1},{2})	('1.234,5', 'Standard')	str	'1234,5'
+german_text	text	987	TEXT({1},{2})	('1.234,5', 'General')	e	#VALUE!
+german_text	text	988	TEXT({1},{2})	('1.234,5', '0')	str	'1235'
+german_text	text	989	TEXT({1},{2})	('1.234,5', '0,00')	str	'1234,50'
+german_text	text	990	TEXT({1},{2})	('1.234,5', '0.00')	str	'1.235'
+german_text	text	991	TEXT({1},{2})	('1.234,5', '#.##0')	str	'1.235'
+german_text	text	992	TEXT({1},{2})	('1.234,5', '#,##0')	str	'1234,50'
+german_text	text	993	TEXT({1},{2})	('1.234,5', '#.##0,00')	str	'1.234,50'
+german_text	text	994	TEXT({1},{2})	('1.234,5', '#,##0.00')	str	'1234,5000'
+german_text	text	995	TEXT({1},{2})	('1.234,5', '0,0%')	str	'123450,0%'
+german_text	text	996	TEXT({1},{2})	('1.234,5', '0,00E+00')	str	'1,23E+03'
+german_text	text	997	TEXT({1},{2})	('1.234,5', '#.##0,00 €')	str	'1.234,50 €'
+german_text	text	998	TEXT({1},{2})	('1.234,5', '0,0;-0,0;"null"')	str	'1234,5'
+german_text	text	999	TEXT({1},{2})	('1.234,5', '[>1000]0,0;0')	str	'1234,5'
+german_text	text	1000	TEXT({1},{2})	('1.234,5', '# ?/?')	str	'1234 1/2'
+german_text	text	1001	TEXT({1},{2})	('1.234,5', '@')	str	'1234,5'
+german_text	text	1002	TEXT({1},{2})	('1.234,5', '"Tag "T')	str	'Tag 18'
+german_text	text	1003	TEXT({1},{2})	('1.234,5', '[$-407]TTTT')	str	'Montag'
+german_text	text	1004	TEXT({1},{2})	('1.234,5', '[$-409]TTTT')	str	'Monday'
+german_text	text	1005	TEXT({1},{2})	('1.234,5', '[$-409]MMMM')	str	'May'
+german_text	text	1006	TEXT({1},{2})	('1.234,5', '0..')	str	'0'
+german_text	text	1007	TEXT({1},{2})	('1.234,5', '')	str	''
+german_text	countif	1008	COUNTIF(BB1:BB13,{1})	('1,5',)	n	2.0
+german_text	countif	1009	COUNTIF(BB1:BB13,{1})	('1.5',)	n	1.0
+german_text	countif	1010	COUNTIF(BB1:BB13,{1})	('=1,5',)	n	2.0
+german_text	countif	1011	COUNTIF(BB1:BB13,{1})	('=1.5',)	n	1.0
+german_text	countif	1012	COUNTIF(BB1:BB13,{1})	('>1,5',)	n	4.0
+german_text	countif	1013	COUNTIF(BB1:BB13,{1})	('>1.5',)	n	0.0
+german_text	countif	1014	COUNTIF(BB1:BB13,{1})	('<>1,5',)	n	12.0
+german_text	countif	1015	COUNTIF(BB1:BB13,{1})	('1.234',)	n	1.0
+german_text	countif	1016	COUNTIF(BB1:BB13,{1})	('>1.233',)	n	2.0
+german_text	countif	1017	COUNTIF(BB1:BB13,{1})	('1,50',)	n	2.0
+german_text	countif	1018	COUNTIF(BB1:BB13,{1})	('150%',)	n	2.0
+german_text	countif	1019	COUNTIF(BB1:BB13,{1})	('1,5 €',)	n	2.0
+german_text	countif	1020	COUNTIF(BB1:BB13,{1})	('5 €',)	n	2.0
+german_text	countif	1021	COUNTIF(BB1:BB13,{1})	('€5',)	n	0.0
+german_text	countif	1022	COUNTIF(BB1:BB13,{1})	('$5',)	n	1.0
+german_text	countif	1023	COUNTIF(BB1:BB13,{1})	('5.3.2026',)	n	2.0
+german_text	countif	1024	COUNTIF(BB1:BB13,{1})	('=5.3.2026',)	n	2.0
+german_text	countif	1025	COUNTIF(BB1:BB13,{1})	('>=5.3.2026',)	n	1.0
+german_text	countif	1026	COUNTIF(BB1:BB13,{1})	('3/5/2026',)	n	1.0
+german_text	countif	1027	COUNTIF(BB1:BB13,{1})	('5/3/2026',)	n	2.0
+german_text	countif	1028	COUNTIF(BB1:BB13,{1})	('5. März 2026',)	n	2.0
+german_text	countif	1029	COUNTIF(BB1:BB13,{1})	('2026-03-05',)	n	2.0
+german_text	countif	1030	COUNTIF(BB1:BB13,{1})	('5.3',)	n	2.0
+german_text	countif	1031	COUNTIF(BB1:BB13,{1})	('14:30',)	n	1.0
+german_text	countif	1032	COUNTIF(BB1:BB13,{1})	('>14:29',)	n	7.0
+german_text	sumif	1033	SUMIF(BB1:BB13,{1})	('1,5',)	n	1.5
+german_text	sumif	1034	SUMIF(BB1:BB13,{1})	('1.5',)	n	0.0
+german_text	sumif	1035	SUMIF(BB1:BB13,{1})	('=1,5',)	n	1.5
+german_text	sumif	1036	SUMIF(BB1:BB13,{1})	('=1.5',)	n	0.0
+german_text	sumif	1037	SUMIF(BB1:BB13,{1})	('>1,5',)	n	47340.0
+german_text	sumif	1038	SUMIF(BB1:BB13,{1})	('>1.5',)	n	0.0
+german_text	sumif	1039	SUMIF(BB1:BB13,{1})	('<>1,5',)	n	47341.83816666666
+german_text	sumif	1040	SUMIF(BB1:BB13,{1})	('1.234',)	n	1234.0
+german_text	sumif	1041	SUMIF(BB1:BB13,{1})	('>1.233',)	n	47320.0
+german_text	sumif	1042	SUMIF(BB1:BB13,{1})	('1,50',)	n	1.5
+german_text	sumif	1043	SUMIF(BB1:BB13,{1})	('150%',)	n	1.5
+german_text	sumif	1044	SUMIF(BB1:BB13,{1})	('1,5 €',)	n	1.5
+german_text	sumif	1045	SUMIF(BB1:BB13,{1})	('5 €',)	n	5.0
+german_text	sumif	1046	SUMIF(BB1:BB13,{1})	('€5',)	n	0.0
+german_text	sumif	1047	SUMIF(BB1:BB13,{1})	('$5',)	n	0.0
+german_text	sumif	1048	SUMIF(BB1:BB13,{1})	('5.3.2026',)	n	46086.0
+german_text	sumif	1049	SUMIF(BB1:BB13,{1})	('=5.3.2026',)	n	46086.0
+german_text	sumif	1050	SUMIF(BB1:BB13,{1})	('>=5.3.2026',)	n	46086.0
+german_text	sumif	1051	SUMIF(BB1:BB13,{1})	('3/5/2026',)	n	0.0
+german_text	sumif	1052	SUMIF(BB1:BB13,{1})	('5/3/2026',)	n	46086.0
+german_text	sumif	1053	SUMIF(BB1:BB13,{1})	('5. März 2026',)	n	46086.0
+german_text	sumif	1054	SUMIF(BB1:BB13,{1})	('2026-03-05',)	n	46086.0
+german_text	sumif	1055	SUMIF(BB1:BB13,{1})	('5.3',)	n	46086.0
+german_text	sumif	1056	SUMIF(BB1:BB13,{1})	('14:30',)	n	0.6041666666666666
+german_text	sumif	1057	SUMIF(BB1:BB13,{1})	('>14:29',)	n	47343.33816666666
+german_text	match	1058	MATCH({1},BB1:BB13,0)	('1,5',)	n	8.0
+german_text	match	1059	MATCH({1},BB1:BB13,0)	('1.5',)	n	9.0
+german_text	match	1060	MATCH({1},BB1:BB13,0)	('=1,5',)	e	#N/A
+german_text	match	1061	MATCH({1},BB1:BB13,0)	('=1.5',)	e	#N/A
+german_text	match	1062	MATCH({1},BB1:BB13,0)	('>1,5',)	e	#N/A
+german_text	match	1063	MATCH({1},BB1:BB13,0)	('>1.5',)	e	#N/A
+german_text	match	1064	MATCH({1},BB1:BB13,0)	('<>1,5',)	e	#N/A
+german_text	match	1065	MATCH({1},BB1:BB13,0)	('1.234',)	e	#N/A
+german_text	match	1066	MATCH({1},BB1:BB13,0)	('>1.233',)	e	#N/A
+german_text	match	1067	MATCH({1},BB1:BB13,0)	('1,50',)	e	#N/A
+german_text	match	1068	MATCH({1},BB1:BB13,0)	('150%',)	e	#N/A
+german_text	match	1069	MATCH({1},BB1:BB13,0)	('1,5 €',)	e	#N/A
+german_text	match	1070	MATCH({1},BB1:BB13,0)	('5 €',)	n	12.0
+german_text	match	1071	MATCH({1},BB1:BB13,0)	('€5',)	e	#N/A
+german_text	match	1072	MATCH({1},BB1:BB13,0)	('$5',)	n	13.0
+german_text	match	1073	MATCH({1},BB1:BB13,0)	('5.3.2026',)	n	10.0
+german_text	match	1074	MATCH({1},BB1:BB13,0)	('=5.3.2026',)	e	#N/A
+german_text	match	1075	MATCH({1},BB1:BB13,0)	('>=5.3.2026',)	e	#N/A
+german_text	match	1076	MATCH({1},BB1:BB13,0)	('3/5/2026',)	n	11.0
+german_text	match	1077	MATCH({1},BB1:BB13,0)	('5/3/2026',)	e	#N/A
+german_text	match	1078	MATCH({1},BB1:BB13,0)	('5. März 2026',)	e	#N/A
+german_text	match	1079	MATCH({1},BB1:BB13,0)	('2026-03-05',)	e	#N/A
+german_text	match	1080	MATCH({1},BB1:BB13,0)	('5.3',)	e	#N/A
+german_text	match	1081	MATCH({1},BB1:BB13,0)	('14:30',)	e	#N/A
+german_text	match	1082	MATCH({1},BB1:BB13,0)	('>14:29',)	e	#N/A
+german_text	written	1083	{1}&""	(1234567.891,)	str	'1234567,891'
+german_text	written	1084	FIXED({1})	(1234567.891,)	str	'1.234.567,89'
+german_text	written	1085	FIXED({1},3,TRUE)	(1234567.891,)	str	'1234567,891'
+german_text	written	1086	FIXED({1},-2)	(1234567.891,)	str	'1.234.600'
+german_text	written	1087	DOLLAR({1})	(1234567.891,)	str	'1.234.567,89 €'
+german_text	written	1088	DOLLAR({1},0)	(1234567.891,)	str	'1.234.568 €'
+german_text	written	1089	USDOLLAR({1},3)	(1234567.891,)	str	'1.234.567,891 €'
+german_text	written	1090	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1234567.891,)	str	'1234567,891,a'
+german_text	written	1091	_xlfn.CONCAT({1},1.5)	(1234567.891,)	str	'1234567,8911,5'
+german_text	written	1092	_xlfn.VALUETOTEXT({1},1)	(1234567.891,)	str	'1234567,891'
+german_text	written	1093	LEN({1})	(1234567.891,)	n	11.0
+german_text	written	1094	COMPLEX({1},-1.5)	(1234567.891,)	str	'1234567,891-1,5i'
+german_text	written	1095	{1}&""	(-1234.5,)	str	'-1234,5'
+german_text	written	1096	FIXED({1})	(-1234.5,)	str	'-1.234,50'
+german_text	written	1097	FIXED({1},3,TRUE)	(-1234.5,)	str	'-1234,500'
+german_text	written	1098	FIXED({1},-2)	(-1234.5,)	str	'-1.200'
+german_text	written	1099	DOLLAR({1})	(-1234.5,)	str	'-1.234,50 €'
+german_text	written	1100	DOLLAR({1},0)	(-1234.5,)	str	'-1.235 €'
+german_text	written	1101	USDOLLAR({1},3)	(-1234.5,)	str	'-1.234,500 €'
+german_text	written	1102	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(-1234.5,)	str	'-1234,5,a'
+german_text	written	1103	_xlfn.CONCAT({1},1.5)	(-1234.5,)	str	'-1234,51,5'
+german_text	written	1104	_xlfn.VALUETOTEXT({1},1)	(-1234.5,)	str	'-1234,5'
+german_text	written	1105	LEN({1})	(-1234.5,)	n	7.0
+german_text	written	1106	COMPLEX({1},-1.5)	(-1234.5,)	str	'-1234,5-1,5i'
+german_text	written	1107	{1}&""	(0.5,)	str	'0,5'
+german_text	written	1108	FIXED({1})	(0.5,)	str	'0,50'
+german_text	written	1109	FIXED({1},3,TRUE)	(0.5,)	str	'0,500'
+german_text	written	1110	FIXED({1},-2)	(0.5,)	str	'0'
+german_text	written	1111	DOLLAR({1})	(0.5,)	str	'0,50 €'
+german_text	written	1112	DOLLAR({1},0)	(0.5,)	str	'1 €'
+german_text	written	1113	USDOLLAR({1},3)	(0.5,)	str	'0,500 €'
+german_text	written	1114	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.5,)	str	'0,5,a'
+german_text	written	1115	_xlfn.CONCAT({1},1.5)	(0.5,)	str	'0,51,5'
+german_text	written	1116	_xlfn.VALUETOTEXT({1},1)	(0.5,)	str	'0,5'
+german_text	written	1117	LEN({1})	(0.5,)	n	3.0
+german_text	written	1118	COMPLEX({1},-1.5)	(0.5,)	str	'0,5-1,5i'
+german_text	written	1119	{1}&""	(-0.004,)	str	'-0,004'
+german_text	written	1120	FIXED({1})	(-0.004,)	str	'0,00'
+german_text	written	1121	FIXED({1},3,TRUE)	(-0.004,)	str	'-0,004'
+german_text	written	1122	FIXED({1},-2)	(-0.004,)	str	'0'
+german_text	written	1123	DOLLAR({1})	(-0.004,)	str	'-0,00 €'
+german_text	written	1124	DOLLAR({1},0)	(-0.004,)	str	'-0 €'
+german_text	written	1125	USDOLLAR({1},3)	(-0.004,)	str	'-0,004 €'
+german_text	written	1126	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(-0.004,)	str	'-0,004,a'
+german_text	written	1127	_xlfn.CONCAT({1},1.5)	(-0.004,)	str	'-0,0041,5'
+german_text	written	1128	_xlfn.VALUETOTEXT({1},1)	(-0.004,)	str	'-0,004'
+german_text	written	1129	LEN({1})	(-0.004,)	n	6.0
+german_text	written	1130	COMPLEX({1},-1.5)	(-0.004,)	str	'-0,004-1,5i'
+german_text	written	1131	{1}&""	(0.0,)	str	'0'
+german_text	written	1132	FIXED({1})	(0.0,)	str	'0,00'
+german_text	written	1133	FIXED({1},3,TRUE)	(0.0,)	str	'0,000'
+german_text	written	1134	FIXED({1},-2)	(0.0,)	str	'0'
+german_text	written	1135	DOLLAR({1})	(0.0,)	str	'0,00 €'
+german_text	written	1136	DOLLAR({1},0)	(0.0,)	str	'0 €'
+german_text	written	1137	USDOLLAR({1},3)	(0.0,)	str	'0,000 €'
+german_text	written	1138	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.0,)	str	'0,a'
+german_text	written	1139	_xlfn.CONCAT({1},1.5)	(0.0,)	str	'01,5'
+german_text	written	1140	_xlfn.VALUETOTEXT({1},1)	(0.0,)	str	'0'
+german_text	written	1141	LEN({1})	(0.0,)	n	1.0
+german_text	written	1142	COMPLEX({1},-1.5)	(0.0,)	str	'-1,5i'
+german_text	written	1143	{1}&""	(1e+21,)	str	'1E+21'
+german_text	written	1144	FIXED({1})	(1e+21,)	str	'1.000.000.000.000.000.000.000,00'
+german_text	written	1145	FIXED({1},3,TRUE)	(1e+21,)	str	'1000000000000000000000,000'
+german_text	written	1146	FIXED({1},-2)	(1e+21,)	str	'1.000.000.000.000.000.000.000'
+german_text	written	1147	DOLLAR({1})	(1e+21,)	str	'1.000.000.000.000.000.000.000,00 €'
+german_text	written	1148	DOLLAR({1},0)	(1e+21,)	str	'1.000.000.000.000.000.000.000 €'
+german_text	written	1149	USDOLLAR({1},3)	(1e+21,)	str	'1.000.000.000.000.000.000.000,000 €'
+german_text	written	1150	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1e+21,)	str	'1E+21,a'
+german_text	written	1151	_xlfn.CONCAT({1},1.5)	(1e+21,)	str	'1E+211,5'
+german_text	written	1152	_xlfn.VALUETOTEXT({1},1)	(1e+21,)	str	'1E+21'
+german_text	written	1153	LEN({1})	(1e+21,)	n	5.0
+german_text	written	1154	COMPLEX({1},-1.5)	(1e+21,)	str	'1E+21-1,5i'
+german_text	written	1155	{1}&""	(1.5e-10,)	str	'0,00000000015'
+german_text	written	1156	FIXED({1})	(1.5e-10,)	str	'0,00'
+german_text	written	1157	FIXED({1},3,TRUE)	(1.5e-10,)	str	'0,000'
+german_text	written	1158	FIXED({1},-2)	(1.5e-10,)	str	'0'
+german_text	written	1159	DOLLAR({1})	(1.5e-10,)	str	'0,00 €'
+german_text	written	1160	DOLLAR({1},0)	(1.5e-10,)	str	'0 €'
+german_text	written	1161	USDOLLAR({1},3)	(1.5e-10,)	str	'0,000 €'
+german_text	written	1162	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(1.5e-10,)	str	'0,00000000015,a'
+german_text	written	1163	_xlfn.CONCAT({1},1.5)	(1.5e-10,)	str	'0,000000000151,5'
+german_text	written	1164	_xlfn.VALUETOTEXT({1},1)	(1.5e-10,)	str	'0,00000000015'
+german_text	written	1165	LEN({1})	(1.5e-10,)	n	13.0
+german_text	written	1166	COMPLEX({1},-1.5)	(1.5e-10,)	str	'0,00000000015-1,5i'
+german_text	written	1167	{1}&""	(0.3333333333333333,)	str	'0,333333333333333'
+german_text	written	1168	FIXED({1})	(0.3333333333333333,)	str	'0,33'
+german_text	written	1169	FIXED({1},3,TRUE)	(0.3333333333333333,)	str	'0,333'
+german_text	written	1170	FIXED({1},-2)	(0.3333333333333333,)	str	'0'
+german_text	written	1171	DOLLAR({1})	(0.3333333333333333,)	str	'0,33 €'
+german_text	written	1172	DOLLAR({1},0)	(0.3333333333333333,)	str	'0 €'
+german_text	written	1173	USDOLLAR({1},3)	(0.3333333333333333,)	str	'0,333 €'
+german_text	written	1174	_xlfn.TEXTJOIN(",",TRUE,{1},"a")	(0.3333333333333333,)	str	'0,333333333333333,a'
+german_text	written	1175	_xlfn.CONCAT({1},1.5)	(0.3333333333333333,)	str	'0,3333333333333331,5'
+german_text	written	1176	_xlfn.VALUETOTEXT({1},1)	(0.3333333333333333,)	str	'0,333333333333333'
+german_text	written	1177	LEN({1})	(0.3333333333333333,)	n	17.0
+german_text	written	1178	COMPLEX({1},-1.5)	(0.3333333333333333,)	str	'0,333333333333333-1,5i'
+german_text	arraytotext	1179	_xlfn.ARRAYTOTEXT({1.5,2;3,4},0)	()	str	'1,5; 2; 3; 4'
+german_text	arraytotext	1180	_xlfn.ARRAYTOTEXT({1.5,2;3,4},1)	()	str	'{1,5\\2;3\\4}'
+german_text	arraytotext	1181	_xlfn.ARRAYTOTEXT({1.5,"a,b";TRUE,"x;y"},0)	()	str	'1,5; a,b; TRUE; x;y'
+german_text	arraytotext	1182	_xlfn.ARRAYTOTEXT({1.5,"a,b";TRUE,"x;y"},1)	()	str	'{1,5\\"a,b";TRUE\\"x;y"}'
+german_text	arraytotext	1183	_xlfn.ARRAYTOTEXT({1.5},0)	()	str	'1,5'
+german_text	arraytotext	1184	_xlfn.ARRAYTOTEXT({1.5},1)	()	str	'{1,5}'
+german_text	arraytotext	1185	_xlfn.ARRAYTOTEXT({1;2.5},0)	()	str	'1; 2,5'
+german_text	arraytotext	1186	_xlfn.ARRAYTOTEXT({1;2.5},1)	()	str	'{1;2,5}'
+german_text	formulatext	1187	_xlfn.FORMULATEXT(BC1)	()	str	'=SUM(1;2,5;-0,25)'
+german_text	formulatext	1188	_xlfn.FORMULATEXT(BC2)	()	str	'=SUM({1,5\\2;3\\4})'
+german_text	formulatext	1189	_xlfn.FORMULATEXT(BC3)	()	str	'=IF(TRUE;"a,b;1.5";0,001)'
+german_text	formulatext	1190	_xlfn.FORMULATEXT(BC4)	()	str	'=SUM((BB1;BB2);150000000000000000000)'
+german_text	formulatext	1191	_xlfn.FORMULATEXT(BC5)	()	str	'=BB1*1,5%'
+german_text	formulatext	1192	_xlfn.FORMULATEXT(BC6)	()	str	'=MATCH(1,5;{1,5\\2,5};0)'
+german_text	formulatext	1193	_xlfn.FORMULATEXT(BC7)	()	str	'=ROUND(0,5;0)'
+german_text	formulatext	1194	_xlfn.FORMULATEXT(BC8)	()	str	'=IF(BB1>1;;2)'
+german_text	imsum	1195	IMSUM({1},"1")	('1,5+2i',)	str	'2,5+2i'
+german_text	imsum	1196	IMSUM({1},"1")	('1.5+2i',)	str	'46144+2i'
+german_text	imsum	1197	IMSUM({1},"1")	('1.5+2.5i',)	str	'46144+46144i'
+german_text	imsum	1198	IMSUM({1},"1")	('1,5+2,5i',)	str	'2,5+2,5i'
+german_text	imsum	1199	IMSUM({1},"1")	('2,5i',)	str	'1+2,5i'
+german_text	imsum	1200	IMSUM({1},"1")	('2.5i',)	str	'1+46144i'
+german_text	imsum	1201	IMSUM({1},"1")	('1.234+2i',)	str	'1235+2i'
+german_text	imsum	1202	IMSUM({1},"1")	('1.234,5+2i',)	str	'1235,5+2i'
+german_text	imsum	1203	IMSUM({1},"1")	('1.2.2026+2i',)	str	'46055+2i'
+german_text	imsum	1204	IMSUM({1},"1")	('1,5E3+i',)	str	'1501+i'
+german_text	imsum	1205	IMSUM({1},"1")	('3.5',)	str	'46146'
+german_text	imsum	1206	IMSUM({1},"1")	('3,5',)	str	'4,5'
+german_text	imsum	1207	IMSUM({1},"1")	('-1,5-i',)	str	'-0,5-i'
+german_text	imsum	1208	IMSUM({1},"1")	('-1.5+2i',)	str	'-46142+2i'
+german_text	imsum	1209	IMSUM({1},"1")	('13.5+2i',)	str	'46156+2i'
+german_text	imsum	1210	IMSUM({1},"1")	('5.13+2i',)	str	'41396+2i'
+german_text	imaginary	1211	IMAGINARY({1})	('1,5+2i',)	n	2.0
+german_text	imaginary	1212	IMAGINARY({1})	('1.5+2i',)	n	2.0
+german_text	imaginary	1213	IMAGINARY({1})	('1.5+2.5i',)	n	46144.0
+german_text	imaginary	1214	IMAGINARY({1})	('1,5+2,5i',)	n	2.5
+german_text	imaginary	1215	IMAGINARY({1})	('2,5i',)	n	2.5
+german_text	imaginary	1216	IMAGINARY({1})	('2.5i',)	n	46144.0
+german_text	imaginary	1217	IMAGINARY({1})	('1.234+2i',)	n	2.0
+german_text	imaginary	1218	IMAGINARY({1})	('1.234,5+2i',)	n	2.0
+german_text	imaginary	1219	IMAGINARY({1})	('1.2.2026+2i',)	n	2.0
+german_text	imaginary	1220	IMAGINARY({1})	('1,5E3+i',)	n	1.0
+german_text	imaginary	1221	IMAGINARY({1})	('3.5',)	n	0.0
+german_text	imaginary	1222	IMAGINARY({1})	('3,5',)	n	0.0
+german_text	imaginary	1223	IMAGINARY({1})	('-1,5-i',)	n	-1.0
+german_text	imaginary	1224	IMAGINARY({1})	('-1.5+2i',)	n	2.0
+german_text	imaginary	1225	IMAGINARY({1})	('13.5+2i',)	n	2.0
+german_text	imaginary	1226	IMAGINARY({1})	('5.13+2i',)	n	2.0
+german_text	imreal	1227	IMREAL({1})	('1,5+2i',)	n	1.5
+german_text	imreal	1228	IMREAL({1})	('1.5+2i',)	n	46143.0
+german_text	imreal	1229	IMREAL({1})	('1.5+2.5i',)	n	46143.0
+german_text	imreal	1230	IMREAL({1})	('1,5+2,5i',)	n	1.5
+german_text	imreal	1231	IMREAL({1})	('2,5i',)	n	0.0
+german_text	imreal	1232	IMREAL({1})	('2.5i',)	n	0.0
+german_text	imreal	1233	IMREAL({1})	('1.234+2i',)	n	1234.0
+german_text	imreal	1234	IMREAL({1})	('1.234,5+2i',)	n	1234.5
+german_text	imreal	1235	IMREAL({1})	('1.2.2026+2i',)	n	46054.0
+german_text	imreal	1236	IMREAL({1})	('1,5E3+i',)	n	1500.0
+german_text	imreal	1237	IMREAL({1})	('3.5',)	n	46145.0
+german_text	imreal	1238	IMREAL({1})	('3,5',)	n	3.5
+german_text	imreal	1239	IMREAL({1})	('-1,5-i',)	n	-1.5
+german_text	imreal	1240	IMREAL({1})	('-1.5+2i',)	n	-46143.0
+german_text	imreal	1241	IMREAL({1})	('13.5+2i',)	n	46155.0
+german_text	imreal	1242	IMREAL({1})	('5.13+2i',)	n	41395.0
+german_text	fixed	1243	WEEKDAY(46086)	()	n	5.0
+german_text	fixed	1244	WEEKNUM(46027)	()	n	2.0
+german_text	fixed	1245	CHAR(128)	()	str	'€'
+german_text	fixed	1246	CODE("€")	()	n	128.0
+german_text	fixed	1247	"ä"<"az"	()	b	True
+german_text	fixed	1248	"ß"="ss"	()	b	True
+german_text	fixed	1249	"1,5"<"1.4"	()	b	True
+german_text	fixed	1250	UPPER("straße")	()	str	'STRAßE'
+german_text	fixed	1251	ISNUMBER("1,5")	()	b	False
+german_text	fixed	1252	SUM("1,5",1)	()	n	2.5
+german_text	fixed	1253	N("1,5")	()	n	0.0
+german_text	fixed	1254	MAX("1,5","2,5")	()	n	2.5
+german_text	fixed	1255	TEXT("5.3.2026","TT")	()	str	'05'
+german_text	fixed	1256	YEAR("5.3.2026")	()	n	2026.0
+german_text	fixed	1257	MONTH("5.3.2026")	()	n	3.0

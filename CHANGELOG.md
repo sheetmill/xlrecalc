@@ -7,10 +7,85 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `regional_settings=` takes a region, and single fields stated over it, where it took en-US alone:
+  `RegionalSettings("de-DE")` computes a workbook as Excel does for a viewer in Germany. `VALUE`,
+  `DATEVALUE`, `TIMEVALUE`, `NUMBERVALUE`'s defaults, arithmetic on text and criteria read the region's
+  separators, order of dates, month names, halves of the day (`p. m.`, on Windows with the settings' own
+  space alone) and currency, two-digit years from 30 on being 19xx whatever `two_digit_year_max` says;
+  `&`, `FIXED`, `DOLLAR`, `TEXTJOIN`, `VALUETOTEXT`, `ARRAYTOTEXT`, `FORMULATEXT` and `COMPLEX` write
+  them; `TEXT` reads its codes in the region's letters (`TT.MM.JJJJ`); a pivot table's date groups are
+  labelled in the region's names of months and form of a day, and its hours as the settings' time pattern
+  writes them (`00` in Germany, `0` in Spain, `12 a. m.` in Mexico, `12 a.m.` on the Mac; captures
+  `german_pivot_numbers`, `spanish_hours`, `mexican_hours`, both platforms), and a sorted field orders
+  the region's names of months and days, and the English ones, by the calendar, the week from the
+  region's first day (captures `german_text`, `german_text_number`, `german_currency`, `german_cells`,
+  `german_pivot`, both platforms). A region without a preset is computed by its fields when each is
+  stated, as `xlformat.RegionalSettings.from_system()` gives this computer's. `es-ES` and `es-MX` are
+  captured likewise (`spanish_text`, `mexican_text`, `spanish_order`, `mexican_order`, `spanish_pivot`,
+  `mexican_pivot`, both platforms). The region's language decides the order of texts: in Spanish `ñ` is a
+  letter between `n` and `o`, in `<`, `SORT`, sorted lookups, ordering criteria and sorted pivot fields
+  (captures `spanish_order`, `mexican_order`, `argentine_order`, `english_spain_order`). Every other
+  language has en-US's order here; Excel's own is not captured. Known deviations (`QUIRKS.md`):
+  Regional settings.
+- `regional_settings=` on `sort_key`, `criterion`, `equal` and `duplicate_counts`: the order of text by the
+  region's language, and how a text is read as a number or a date. By default en-US's, as before.
+- `load`, `Loader` and `RecalcCheck` read binary workbooks (`.xlsb`), as the `.xlsx` of the same
+  workbook: values, formulas, names, tables, pivot tables and Excel's rule on opening are the same for
+  180 workbooks Excel for Mac saved in both formats and 179 Excel for Windows did (xlio's captures
+  `binary_twins`, `binary_pivots` and `windows_twins`). They were refused. They are not written:
+  `recalculate` and `Workbook.save` refuse one with a `PackageError` that says so, before computing
+  anything; Excel can save it as `.xlsx`.
+
+### Changed
+- **Requires the `xlio` that reads binary workbooks.**
+- **Requires the `xlformat` that gives `RegionalSettings` a region.**
+
 ### Fixed
-- `GETPIVOTDATA` reads an item or a data field given as a cell (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`),
-  which gave `#REF!`. An item is found on Windows by its capitals as `UPPER` gives them, on the Mac
-  character for character as `MATCH` does, not by `=`: `"ss"` does not find `"ß"`; a field's name is found as `=` has it (capture `pivot_same_items`, both platforms).
+- `pivot.compute`: from 0.17.0 to 0.20.0, a refresh of a field grouped by months could hide or collapse
+  another month than the one given so, with a wrong total and no error. It took a hidden item's position
+  in the field for its month, which holds only where the item stands where the cache's list (`<`, `Jan`
+  to `Dec`, `>`) has it. Affected are items moved by hand, and those of a sorted field, which the package
+  itself gives as `Jan` to `Dec`, `<`, `>`: with `Feb` hidden in a field sorted ascending, the first
+  refresh hid `Jan`, the next `<1/5/2023`, the next `Dec`. Items moved by hand also lost their order, and
+  a report filter on a sorted months field given unsorted items showed another month. Items in the
+  cache's order were right, as were quarters, years, days and hours in any. An item is now known by its
+  group, with or without `shared_items` (for items moved by hand as in Excel: capture
+  `german_kept_groups`, both platforms). One whose text is no month's name under the settings, as in a
+  file saved in another region, is known by the texts in `shared_items` or by the place it carries
+  (`Item.shared`), and raises `UnsupportedError` where neither tells its month.
+- `pivot.compute`: a label filter tests a number in General with the regional settings' decimal separator
+  (`0,5` in a German Excel), and reads an item's text as a number by them; both were as in en-US, so that
+  "contains `,`" kept nothing. The criterion, as a file holds it, stays read as in en-US, which Excel does
+  under any settings (capture `german_labels`, both platforms). On the Mac an ordered comparison with a
+  letter beyond ASCII, such as `ñ`, is still refused (`UnsupportedError`).
+- `GETPIVOTDATA` takes a number for a group of dates, as in the formulas Excel writes when a cell of a pivot
+  table is pointed at: `"Months (Date)",1`, `"Years (Date)",2023`, a day's place in the year, an hour from
+  0, a date for groups of several days, `"<"` and `">"` for the groups at the ends; and a date for a
+  field of dates not grouped. They were `#REF!`, as is a group with no record, which was reported as not
+  computed (captures `pivot_numbers`, `german_pivot_numbers`, both platforms). A known deviation:
+  The group before the first date in GETPIVOTDATA.
+- `&` and `CONCATENATE` cut a text longer than 32,767 characters there, as Excel does; they gave `#VALUE!`.
+  `CONCAT`, `TEXTJOIN`, `VALUETOTEXT` and `ARRAYTOTEXT` give `#CALC!` for one, not `#VALUE!`. `ERROR.TYPE`
+  of a text of more than 255 characters is 3 (capture `long_texts`, both platforms).
+- Text read as a date or a time takes a slash beside a month's name (`5/Mar/2026`, `Mar/2026`), an hour
+  alone (`2 PM`) and one letter for the half of the day (`2:30 p`), under any regional settings
+  (captures `date_marks`, `german_marks`, both platforms). They were `#VALUE!`.
+- With a half of the day the hour may be 0 (`0 PM` is noon, `0:30 PM` half past), and one decimal
+  separator may close the text (`2 PM.`), or in German settings the point dates are written with; they
+  were `#VALUE!`. The minutes may not be past 59: `2:60 PM` is `#VALUE!`, where it was 3 PM (captures
+  `hour_marks`, `german_hour_marks`, both platforms). A known deviation: a date after such a point.
+- `RegionalSettings()` and any settings that state only some fields take the rest from the call's
+  platform. From 0.17.0 to 0.20.0, `pivot.compute` grouped dates by days wrongly under a bare
+  `RegionalSettings()`. With `xlformat` up to 0.18.0 the groups of a table for Excel for Windows had the
+  Mac's short date in their texts (`<1/5/24` for `<1/5/2024`), with no error; with `xlformat` 0.19.0 it
+  raises `TypeError` on both platforms. Neither happens from this version on. Calls without
+  `regional_settings=` were not affected.
+- `GETPIVOTDATA` reads an item or a data field given as a cell
+  (`GETPIVOTDATA("Amount",P!A3,"Region",A2)`), which gave `#REF!`. An item is found on Windows by its
+  capitals as `UPPER` gives them, on the Mac character for character as `MATCH` does, not by `=`: `"ss"`
+  does not find `"ß"`; a field's name is found as `=` has it (capture `pivot_same_items`, both
+  platforms).
 - `VALUE`, `DATEVALUE`, arithmetic and every conversion of text read dates and numbers as Excel
   writes them loosely: a month by its first three letters or more (`5 Janu 2026`), no mark beside its
   name (`5Mar2026`, `Mar 5`), spaces around a date's marks (`3 / 5 / 2026`), a space after a sign
@@ -31,11 +106,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `sort_key`, `equal` and `criterion` read one order a platform, made from Excel's own (captures
   `collate_latin`, `collate_pairs`, `collate_texts`, both platforms: 872 letters, and 283 words of
   some twenty languages). An accent's place in the text now counts (`"éa"` is not `"eá"` on the Mac).
-- What is the same text without case follows Excel's own equalities, not Python's `casefold`: on
-  Windows `"µ"="μ"` and `"ſ"="s"` are FALSE, `"ĳ"="ij"` and `"ǆ"="dž"` TRUE. `XMATCH` and `XLOOKUP`
-  take text as `=` does (`XMATCH("ß",{"ss"})` is 1, where it was `#N/A`), and so do the database
-  functions' headers; `MATCH`, `VLOOKUP`, `HLOOKUP`, `SEARCH` and patterns character for character; `TEXTBEFORE`, `TEXTAFTER` and `TEXTSPLIT` without case as
-  `LOWER` does (captures `case_equal`, `fold_functions`, `fold_more`, both platforms).
+- What is the same text without case follows Excel's own equalities, not Python's `casefold`: on Windows
+  `"µ"="μ"` and `"ſ"="s"` are FALSE, `"ĳ"="ij"` and `"ǆ"="dž"` TRUE. `XMATCH` and `XLOOKUP` take text as
+  `=` does (`XMATCH("ß",{"ss"})` is 1, where it was `#N/A`), and so do the database functions' headers;
+  `MATCH`, `VLOOKUP`, `HLOOKUP`, `SEARCH` and patterns character for character; `TEXTBEFORE`, `TEXTAFTER`
+  and `TEXTSPLIT` without case as `LOWER` does (captures `case_equal`, `fold_functions`, `fold_more`,
+  both platforms).
 - `UPPER`, `LOWER` and `PROPER` map each character to one character, as Excel's own tables do on
   both platforms: `UPPER("straße ä")` is `STRAßE Ä`, where it was `STRASSE Ä`, `LOWER("İ")` is `i`,
   a Greek `Σ` is `ς` where it ends a word and `σ` elsewhere (capture `final_sigma`, both platforms),

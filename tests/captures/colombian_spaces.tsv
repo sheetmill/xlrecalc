@@ -1,0 +1,104 @@
+# suite: colombian_spaces
+# excel: 16.115 for Mac, locale es_CO
+# edition: Microsoft 365 Subscription, update channel Current
+# date_system: 1900
+# captured: 2026-12-25
+# generator: capture/suites.py:half_day_spaces
+# method: openpyxl writes the formula in column A and the inputs in B onward (floats as
+#   repr text); Excel opens the workbook, calculates and saves a copy; the cached value
+#   and type of A are read from the copy's XML (n: number, str: text, b: logical,
+#   e: error; an error cached as #VALUE! with a rich value behind it is the error the
+#   rich value holds); inputs and expected_repr are Python repr, with ErrorValue.NA (a
+#   constant) or ErrorValue('#CALC!', 15) (another pair) for an error input and
+#   FormulaInput('=""') for an input cell holding that formula
+# columns: suite tag case formula inputs expected_type expected_repr
+colombian_spaces	value	1	VALUE({1})	('2:30 PM',)	n	0.6041666666666666
+colombian_spaces	value	2	VALUE({1})	('2:30 p',)	n	0.6041666666666666
+colombian_spaces	value	3	VALUE({1})	('2:30 p.m.',)	n	0.6041666666666666
+colombian_spaces	value	4	VALUE({1})	('2:30 p.',)	e	#VALUE!
+colombian_spaces	value	5	VALUE({1})	('2:30\xa0PM',)	e	#VALUE!
+colombian_spaces	value	6	VALUE({1})	('2:30\xa0p',)	e	#VALUE!
+colombian_spaces	value	7	VALUE({1})	('2:30\xa0p.m.',)	e	#VALUE!
+colombian_spaces	value	8	VALUE({1})	('2:30\xa0p.',)	e	#VALUE!
+colombian_spaces	value	9	VALUE({1})	('2:30\u202fPM',)	e	#VALUE!
+colombian_spaces	value	10	VALUE({1})	('2:30\u202fp',)	e	#VALUE!
+colombian_spaces	value	11	VALUE({1})	('2:30\u202fp.m.',)	e	#VALUE!
+colombian_spaces	value	12	VALUE({1})	('2:30\u202fp.',)	e	#VALUE!
+colombian_spaces	value	13	VALUE({1})	('2:30 p. m.',)	e	#VALUE!
+colombian_spaces	value	14	VALUE({1})	('2:30 a. m.',)	e	#VALUE!
+colombian_spaces	value	15	VALUE({1})	('2:30 p.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	16	VALUE({1})	('2:30 a.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	17	VALUE({1})	('2:30 p.\u202fm.',)	e	#VALUE!
+colombian_spaces	value	18	VALUE({1})	('2:30 a.\u202fm.',)	e	#VALUE!
+colombian_spaces	value	19	VALUE({1})	('2:30\xa0p. m.',)	e	#VALUE!
+colombian_spaces	value	20	VALUE({1})	('2:30\xa0a. m.',)	e	#VALUE!
+colombian_spaces	value	21	VALUE({1})	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	22	VALUE({1})	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	23	VALUE({1})	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+colombian_spaces	value	24	VALUE({1})	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+colombian_spaces	value	25	VALUE({1})	('2:30\u202fp. m.',)	e	#VALUE!
+colombian_spaces	value	26	VALUE({1})	('2:30\u202fa. m.',)	e	#VALUE!
+colombian_spaces	value	27	VALUE({1})	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	28	VALUE({1})	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+colombian_spaces	value	29	VALUE({1})	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+colombian_spaces	value	30	VALUE({1})	('2:30\u202fa.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	31	{1}+0	('2:30 PM',)	n	0.6041666666666666
+colombian_spaces	implicit	32	{1}+0	('2:30 p',)	n	0.6041666666666666
+colombian_spaces	implicit	33	{1}+0	('2:30 p.m.',)	n	0.6041666666666666
+colombian_spaces	implicit	34	{1}+0	('2:30 p.',)	e	#VALUE!
+colombian_spaces	implicit	35	{1}+0	('2:30\xa0PM',)	e	#VALUE!
+colombian_spaces	implicit	36	{1}+0	('2:30\xa0p',)	e	#VALUE!
+colombian_spaces	implicit	37	{1}+0	('2:30\xa0p.m.',)	e	#VALUE!
+colombian_spaces	implicit	38	{1}+0	('2:30\xa0p.',)	e	#VALUE!
+colombian_spaces	implicit	39	{1}+0	('2:30\u202fPM',)	e	#VALUE!
+colombian_spaces	implicit	40	{1}+0	('2:30\u202fp',)	e	#VALUE!
+colombian_spaces	implicit	41	{1}+0	('2:30\u202fp.m.',)	e	#VALUE!
+colombian_spaces	implicit	42	{1}+0	('2:30\u202fp.',)	e	#VALUE!
+colombian_spaces	implicit	43	{1}+0	('2:30 p. m.',)	e	#VALUE!
+colombian_spaces	implicit	44	{1}+0	('2:30 a. m.',)	e	#VALUE!
+colombian_spaces	implicit	45	{1}+0	('2:30 p.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	46	{1}+0	('2:30 a.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	47	{1}+0	('2:30 p.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	48	{1}+0	('2:30 a.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	49	{1}+0	('2:30\xa0p. m.',)	e	#VALUE!
+colombian_spaces	implicit	50	{1}+0	('2:30\xa0a. m.',)	e	#VALUE!
+colombian_spaces	implicit	51	{1}+0	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	52	{1}+0	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	53	{1}+0	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	54	{1}+0	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	55	{1}+0	('2:30\u202fp. m.',)	e	#VALUE!
+colombian_spaces	implicit	56	{1}+0	('2:30\u202fa. m.',)	e	#VALUE!
+colombian_spaces	implicit	57	{1}+0	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	58	{1}+0	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+colombian_spaces	implicit	59	{1}+0	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+colombian_spaces	implicit	60	{1}+0	('2:30\u202fa.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	61	TIMEVALUE({1})	('2:30 PM',)	n	0.6041666666666666
+colombian_spaces	timevalue	62	TIMEVALUE({1})	('2:30 p',)	n	0.6041666666666666
+colombian_spaces	timevalue	63	TIMEVALUE({1})	('2:30 p.m.',)	n	0.6041666666666666
+colombian_spaces	timevalue	64	TIMEVALUE({1})	('2:30 p.',)	e	#VALUE!
+colombian_spaces	timevalue	65	TIMEVALUE({1})	('2:30\xa0PM',)	e	#VALUE!
+colombian_spaces	timevalue	66	TIMEVALUE({1})	('2:30\xa0p',)	e	#VALUE!
+colombian_spaces	timevalue	67	TIMEVALUE({1})	('2:30\xa0p.m.',)	e	#VALUE!
+colombian_spaces	timevalue	68	TIMEVALUE({1})	('2:30\xa0p.',)	e	#VALUE!
+colombian_spaces	timevalue	69	TIMEVALUE({1})	('2:30\u202fPM',)	e	#VALUE!
+colombian_spaces	timevalue	70	TIMEVALUE({1})	('2:30\u202fp',)	e	#VALUE!
+colombian_spaces	timevalue	71	TIMEVALUE({1})	('2:30\u202fp.m.',)	e	#VALUE!
+colombian_spaces	timevalue	72	TIMEVALUE({1})	('2:30\u202fp.',)	e	#VALUE!
+colombian_spaces	timevalue	73	TIMEVALUE({1})	('2:30 p. m.',)	e	#VALUE!
+colombian_spaces	timevalue	74	TIMEVALUE({1})	('2:30 a. m.',)	e	#VALUE!
+colombian_spaces	timevalue	75	TIMEVALUE({1})	('2:30 p.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	76	TIMEVALUE({1})	('2:30 a.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	77	TIMEVALUE({1})	('2:30 p.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	78	TIMEVALUE({1})	('2:30 a.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	79	TIMEVALUE({1})	('2:30\xa0p. m.',)	e	#VALUE!
+colombian_spaces	timevalue	80	TIMEVALUE({1})	('2:30\xa0a. m.',)	e	#VALUE!
+colombian_spaces	timevalue	81	TIMEVALUE({1})	('2:30\xa0p.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	82	TIMEVALUE({1})	('2:30\xa0a.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	83	TIMEVALUE({1})	('2:30\xa0p.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	84	TIMEVALUE({1})	('2:30\xa0a.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	85	TIMEVALUE({1})	('2:30\u202fp. m.',)	e	#VALUE!
+colombian_spaces	timevalue	86	TIMEVALUE({1})	('2:30\u202fa. m.',)	e	#VALUE!
+colombian_spaces	timevalue	87	TIMEVALUE({1})	('2:30\u202fp.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	88	TIMEVALUE({1})	('2:30\u202fa.\xa0m.',)	e	#VALUE!
+colombian_spaces	timevalue	89	TIMEVALUE({1})	('2:30\u202fp.\u202fm.',)	e	#VALUE!
+colombian_spaces	timevalue	90	TIMEVALUE({1})	('2:30\u202fa.\u202fm.',)	e	#VALUE!

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "job_id": "xlrecalc-20261225-200000-argentine-spaces",
+  "package": "xlrecalc",
+  "purpose": "capture suite argentine_spaces: open the workbook, save a copy with the cached values",
+  "requires": {
+    "excel_build_min": {
+      "windows": "16.0.20527.0"
+    },
+    "edition": "Microsoft 365"
+  },
+  "regional_settings": {
+    "Locale": "00002C0A",
+    "LocaleName": "es-AR",
+    "iCountry": "54",
+    "sList": ";",
+    "sDecimal": ",",
+    "sThousand": ".",
+    "sCurrency": "$",
+    "iCurrency": "2",
+    "iNegCurr": "9",
+    "sLongDate": "dddd, d 'de' MMMM 'de' yyyy",
+    "sDate": "/",
+    "iDate": "1",
+    "s1159": "a.\u202fm.",
+    "s2359": "p.\u202fm.",
+    "sShortDate": "d/M/yyyy",
+    "sTimeFormat": "HH:mm:ss",
+    "iFirstDayOfWeek": "0"
+  },
+  "limits": {
+    "job_seconds": 3600,
+    "step_seconds": 600
+  },
+  "audit": false,
+  "workbooks": [
+    {
+      "file": "argentine_spaces.xlsx",
+      "steps": [
+        {
+          "op": "open"
+        },
+        {
+          "op": "save_as",
+          "name": "argentine_spaces.saved.xlsx",
+          "format": "xlsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# suite: mexican_hours
+# excel: 16.115 for Mac, locale es_MX
+# edition: Microsoft 365 Subscription, update channel Current
+# captured: 2026-12-26
+# generator: capture/pivot_numbers_probe.py (mac), capture/pivot_refresh_only.applescript
+# method: each workbook opened in a Mexican Excel, its pivot table refreshed, a copy saved
+# columns: case, kind, where, type or attributes, value (Python repr)
+by_hours	cell	A3	s	'Row Labels'
+by_hours	cell	B3	s	'Sum of Amount'
+by_hours	cell	A4	s	'12 a.m.'
+by_hours	cell	B4	n	333.999
+by_hours	cell	A5	s	'12 p.m.'
+by_hours	cell	B5	n	60.5
+by_hours	cell	A6	s	'11 p.m.'
+by_hours	cell	B6	n	49.5
+by_hours	cell	A7	s	'Grand Total'
+by_hours	cell	B7	n	443.999
+by_hours	row_field	Days (Date)		
+by_hours	group	Days (Date)	{"endDate":"2024-03-01T00:00:00","groupBy":"hours","startDate":"2023-01-01T00:00:00"}	('Date', ['<01/01/23', '12 a.m.', '1 a.m.', '2 a.m.', '3 a.m.', '4 a.m.', '5 a.m.', '6 a.m.', '7 a.m.', '8 a.m.', '9 a.m.', '10 a.m.', '11 a.m.', '12 p.m.', '1 p.m.', '2 p.m.', '3 p.m.', '4 p.m.', '5 p.m.', '6 p.m.', '7 p.m.', '8 p.m.', '9 p.m.', '10 p.m.', '11 p.m.', '>01/03/24'])
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",0)	n	333.999
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",2)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",6)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",9)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",10)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",12)	n	60.5
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",18)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",23)	n	49.5
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",24)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",25)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",26)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",0.5)	n	333.999
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",-1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1.5)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",1.9)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","1")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","01")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)"," 1")	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",TRUE)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)","<"&Pivot!$F$1)	e	'#REF!'
+by_hours	get	GETPIVOTDATA("Amount",Pivot!$A$3,"Days (Date)",LEFT(Pivot!$A$4,99))	n	333.999

@@ -1,0 +1,1707 @@
+# suite: german_labels
+# generator: capture/german_labels_probe.py
+# method: the job beside this file (german_labels.job.json) opens each workbook in a German
+#   Excel, refreshes its pivot table and saves a copy
+# header (the job's result, copied whole):
+#   {
+#    "addins": [
+#     {
+#      "file": "EUROTOOL.XLAM",
+#      "installed": false,
+#      "installed_before": false,
+#      "name": "Euro Currency Tools"
+#     }
+#    ],
+#    "environment": {
+#     "audit": false,
+#     "checks": {
+#      "dde_server_launch_disabled": true,
+#      "dde_server_lookup_disabled": true,
+#      "vba_warnings": 4
+#     },
+#     "display": {
+#      "screen_px": [
+#       2560,
+#       1440
+#      ],
+#      "system_dpi": 96
+#     },
+#     "edition": {
+#      "found": "Microsoft 365",
+#      "source": "office products"
+#     },
+#     "excel": {
+#      "build": "16.0.20527.20196",
+#      "build_number": 20527.0,
+#      "calculation_version": 191029,
+#      "decimal_separator": ".",
+#      "international": {
+#       "country": 1.0,
+#       "decimal": ",",
+#       "list": ";"
+#      },
+#      "operating_system": "Windows (64-bit ARM) NT 10.00",
+#      "process": {
+#       "native_machine": "0xaa64",
+#       "process_machine": "0x8664"
+#      },
+#      "standard_font": "Aptos Narrow",
+#      "standard_font_size": 11.0,
+#      "thousands_separator": ",",
+#      "use_system_separators": true,
+#      "version": "16.0"
+#     },
+#     "font_smoothing": {
+#      "expected": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "found": {
+#       "contrast": 1200,
+#       "directwrite": {},
+#       "enabled": true,
+#       "orientation": "rgb",
+#       "type": "cleartype"
+#      },
+#      "ok": true
+#     },
+#     "fonts": [
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Display",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Bold Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Italic",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": true,
+#       "family": "Aptos Narrow",
+#       "head_revision": 2.00999,
+#       "style": "Regular",
+#       "version": "Version 2.01;O365"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Bold Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Italic",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Calibri",
+#       "head_revision": 6.27,
+#       "style": "Regular",
+#       "version": "Version 6.27"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Bold Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.98,
+#       "style": "Italic",
+#       "version": "Version 6.98"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Cambria",
+#       "head_revision": 6.99001,
+#       "style": "Regular",
+#       "version": "Version 6.99"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Bold Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Italic",
+#       "version": "Version 5.72"
+#      },
+#      {
+#       "cloud": false,
+#       "family": "Segoe UI",
+#       "head_revision": 5.72,
+#       "style": "Regular",
+#       "version": "Version 5.72"
+#      }
+#     ],
+#     "fonts_missing": [],
+#     "geometry": {
+#      "expected": {
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920,
+#        863.25
+#       ]
+#      },
+#      "found": {
+#       "excel_window_points": [
+#        -5.0,
+#        -6.0,
+#        1932.0,
+#        1056.0
+#       ],
+#       "excel_window_px": [
+#        -8,
+#        -8,
+#        2568,
+#        1400
+#       ],
+#       "screen_px": [
+#        2560,
+#        1440
+#       ],
+#       "system_dpi": 96,
+#       "usable_pt": [
+#        1920.0,
+#        863.25
+#       ]
+#      },
+#      "ok": true
+#     },
+#     "locale": {
+#      "ansi_code_page": 1252,
+#      "decimal": ",",
+#      "list": ";",
+#      "long_date": "dddd, d. MMMM yyyy",
+#      "name": "de-DE",
+#      "oem_code_page": 437,
+#      "short_date": "dd.MM.yyyy",
+#      "sort_locale": "de-DE",
+#      "sort_version": {
+#       "custom": "01000000ee575c1e00b4d0000bb1e11e",
+#       "defined": 394498,
+#       "nls": 394498
+#      },
+#      "time": "HH:mm:ss",
+#      "two_digit_year_max": 2049,
+#      "two_digit_year_max_setting": null
+#     },
+#     "office": {
+#      "channel": "Current Channel",
+#      "platform": "x64",
+#      "products": "O365HomePremRetail",
+#      "version": "16.0.20527.20196"
+#     },
+#     "printer": {
+#      "orientation": "portrait",
+#      "paper": "A4",
+#      "paper_mm": [
+#       210.0,
+#       297.0
+#      ]
+#     },
+#     "theme": {
+#      "office_ui_theme": 6,
+#      "windows_apps_light": 1,
+#      "windows_system_light": 1
+#     },
+#     "windows": {
+#      "architecture": "ARM64",
+#      "build": "26300.9974",
+#      "display_version": "26H2",
+#      "edition": "Core"
+#     }
+#    },
+#    "format": 1,
+#    "inputs": {
+#     "menu_between.xlsx": {
+#      "bytes": 10590,
+#      "sha256": "dfd3639833e63e807a53c43d51c964ed1362797bea90b5c9b5fd77504e91d330"
+#     },
+#     "menu_date.xlsx": {
+#      "bytes": 10654,
+#      "sha256": "b32cf1b55fe787af79d756865e0eb19ffcf45f2975b5500bc7b07b39f78708e4"
+#     },
+#     "menu_eq.xlsx": {
+#      "bytes": 10590,
+#      "sha256": "dfd3639833e63e807a53c43d51c964ed1362797bea90b5c9b5fd77504e91d330"
+#     },
+#     "menu_gt.xlsx": {
+#      "bytes": 10590,
+#      "sha256": "dfd3639833e63e807a53c43d51c964ed1362797bea90b5c9b5fd77504e91d330"
+#     },
+#     "menu_gt_point.xlsx": {
+#      "bytes": 10590,
+#      "sha256": "dfd3639833e63e807a53c43d51c964ed1362797bea90b5c9b5fd77504e91d330"
+#     },
+#     "mix_1.xlsx": {
+#      "bytes": 10754,
+#      "sha256": "0c5a5e8c34edc6bc13e4e3061487e02afdca534ec3f1ac0c2351b54c2a74e481"
+#     },
+#     "mix_10.xlsx": {
+#      "bytes": 10749,
+#      "sha256": "4a72187a92ae8aefd864524e9e434230faf8ffa17fe0c9f9986805bf2d09b422"
+#     },
+#     "mix_11.xlsx": {
+#      "bytes": 10751,
+#      "sha256": "ee7e09a423985d01397db4093b4d380c9d11369a45299c37359b04607f7ece82"
+#     },
+#     "mix_12.xlsx": {
+#      "bytes": 10753,
+#      "sha256": "7a5b895deaf780f26580f98c7eaa2126c84a9397628ed6d64a7ece1d04edee09"
+#     },
+#     "mix_13.xlsx": {
+#      "bytes": 10752,
+#      "sha256": "a7dc5c8eaa8b266a8008e2e7be5f1d022c1fa8adc101f03f50ca7b76ad8a1d96"
+#     },
+#     "mix_14.xlsx": {
+#      "bytes": 10762,
+#      "sha256": "a2ad4ec6f4a1ec31fc551b3cf09b324c66809c483e2bef7c563dec8b390ca2d1"
+#     },
+#     "mix_15.xlsx": {
+#      "bytes": 10764,
+#      "sha256": "3d18947230cf21bc2b510f3ac45cea6bfe8c11a9f0b5b0e1f7dedaea4e17d583"
+#     },
+#     "mix_16.xlsx": {
+#      "bytes": 10763,
+#      "sha256": "a7aead82d118e7433c207a761ee7af657d86daa928fc8bf14f73b545805d2684"
+#     },
+#     "mix_17.xlsx": {
+#      "bytes": 10764,
+#      "sha256": "261309b57d7b46571aca54f678648512a4397ed4fbcf056ed82a7fc19b18d96b"
+#     },
+#     "mix_18.xlsx": {
+#      "bytes": 10800,
+#      "sha256": "3ac081880c936795b0e9deadf6b67008f5e9cc4172bd064e60583e8b28b28858"
+#     },
+#     "mix_19.xlsx": {
+#      "bytes": 10799,
+#      "sha256": "63588a12cc161b68b5adc72cbd9984533d118cb4bb7a5ea3bef35b800a7dc1ec"
+#     },
+#     "mix_2.xlsx": {
+#      "bytes": 10752,
+#      "sha256": "67caf23f9dcbbdf79a7238e2aa717deacedac8816027585fccfbf9add45deb99"
+#     },
+#     "mix_20.xlsx": {
+#      "bytes": 10757,
+#      "sha256": "5b152f6492243adf139a323eb6145707a7c81cddb2f52b5f80a14655dc9a420f"
+#     },
+#     "mix_21.xlsx": {
+#      "bytes": 10749,
+#      "sha256": "b5d2c85573e18df7485a21ee4f2e385be72b94992ce93167106dc5c388154cef"
+#     },
+#     "mix_22.xlsx": {
+#      "bytes": 10749,
+#      "sha256": "dad1520ead090132e3e94381d61d3dfb7b44320b908505b6a57a4363aa9b02a7"
+#     },
+#     "mix_23.xlsx": {
+#      "bytes": 10753,
+#      "sha256": "680925659f11265aff7929ea1f45e8618d062885761aa57208554b5f0673f69d"
+#     },
+#     "mix_24.xlsx": {
+#      "bytes": 10753,
+#      "sha256": "10f5ef04ebb02a4b71ae6b4024d2fd0fc94b53eeb3cdef7630b9f812c770e657"
+#     },
+#     "mix_3.xlsx": {
+#      "bytes": 10751,
+#      "sha256": "41d8851ca390a9ebab4b5f5b0c63079cf9bd83bf61d49ee5b343f73787e26166"
+#     },
+#     "mix_4.xlsx": {
+#      "bytes": 10752,
+#      "sha256": "47434000a9c4c9426af21746ee346a20b5bdb5ac6982c354eb662c529d5e0104"
+#     },
+#     "mix_5.xlsx": {
+#      "bytes": 10755,
+#      "sha256": "d4d5b05424b5f444e3242c54b5a2e9119a59a801cb7ba2c076cada83d25ec947"
+#     },
+#     "mix_6.xlsx": {
+#      "bytes": 10753,
+#      "sha256": "1947d4b7da6e87548a964d3003c2ae1419e6632c0dc790cddfcb3e4cab045daf"
+#     },
+#     "mix_7.xlsx": {
+#      "bytes": 10750,
+#      "sha256": "12f83b9582508356e05019cb62a64230642678a284f7f556c0842c33ae4f9a81"
+#     },
+#     "mix_8.xlsx": {
+#      "bytes": 10752,
+#      "sha256": "ec9e1a5cb02a6104d4fba28444b7bf5fab2bd988bd4f6aa1ef2db0bcf3694108"
+#     },
+#     "mix_9.xlsx": {
+#      "bytes": 10750,
+#      "sha256": "e9ad8663dd68a4ce52ca9f92f79f4e4e29e3d2adf998a3d1a942a24eb94ad585"
+#     },
+#     "num_1.xlsx": {
+#      "bytes": 10685,
+#      "sha256": "7ce41529d37c45a43c0cdcdfcdaf7d759acd537a0916e8eb9e1e8f04c3484001"
+#     },
+#     "num_10.xlsx": {
+#      "bytes": 10684,
+#      "sha256": "1c33e5fb09dcf7105fb460f840615fc89d527ef16e8a8f6aef490293a1c0ae71"
+#     },
+#     "num_11.xlsx": {
+#      "bytes": 10681,
+#      "sha256": "50922737ddda8238565f8783449d92dcfe79dc0fa3892d57f85c4a71a5281295"
+#     },
+#     "num_12.xlsx": {
+#      "bytes": 10685,
+#      "sha256": "1ce5a0504a9d954d670d6b2baa4013a89c51672b8df31cb7c9f0f9df753595f3"
+#     },
+#     "num_13.xlsx": {
+#      "bytes": 10685,
+#      "sha256": "d1bbfb20b57f41958d661bc08e40c982e7a0e37faa60fbce4e5d780c8b632842"
+#     },
+#     "num_14.xlsx": {
+#      "bytes": 10695,
+#      "sha256": "3f84b46c14c154325332942c06b190adba97cfb30d3b3cfd9a0071823d654442"
+#     },
+#     "num_15.xlsx": {
+#      "bytes": 10694,
+#      "sha256": "4695a0507c240298269604cad8dcd1697a8974c031b1400fb005886f2434fb10"
+#     },
+#     "num_16.xlsx": {
+#      "bytes": 10698,
+#      "sha256": "6b67c6c8d84d678b6c90aac00d18910b0567fb1412967eb0f460f1ca801698f1"
+#     },
+#     "num_17.xlsx": {
+#      "bytes": 10697,
+#      "sha256": "49becd1c53c69e63795a75135f377ee992bdf484dd62cf4a958b11c4afd2034b"
+#     },
+#     "num_18.xlsx": {
+#      "bytes": 10695,
+#      "sha256": "adc687b50126ba3693d74f441217d3ab4c0b7dfc8b65eef164fb3f5abcdf0347"
+#     },
+#     "num_19.xlsx": {
+#      "bytes": 10696,
+#      "sha256": "4144068ffc9a7e5318f25c5e4762a012cb84e2fc08464c4998728f92bdc96dfa"
+#     },
+#     "num_2.xlsx": {
+#      "bytes": 10686,
+#      "sha256": "2437cfe53faac71b5f7dcf430b1f7958e68bda38726506d5b5ae7cd1706e548e"
+#     },
+#     "num_20.xlsx": {
+#      "bytes": 10699,
+#      "sha256": "9908034bb17d76de4fc3de073c6b53d67d7f470e12b2c1966d99bb289d3c01e2"
+#     },
+#     "num_21.xlsx": {
+#      "bytes": 10694,
+#      "sha256": "1897cb897445fab7ee02cbef5ab9d8616ac3f360a79b60a2dae1dfc0536daaaa"
+#     },
+#     "num_22.xlsx": {
+#      "bytes": 10704,
+#      "sha256": "2a74f4c87c8fc7d6eab93df402f3ed8667176ade4b7feb4decf5f4c024a4cd10"
+#     },
+#     "num_23.xlsx": {
+#      "bytes": 10727,
+#      "sha256": "c85e7885a30197e0fd219f7c80ad43a7b68cf6b4cc4a6919c2da5b126442fba6"
+#     },
+#     "num_24.xlsx": {
+#      "bytes": 10726,
+#      "sha256": "92f532b6c04094b665e7a69c251f659cd6cc795fca9c6002b25fa65e11fd22a8"
+#     },
+#     "num_25.xlsx": {
+#      "bytes": 10718,
+#      "sha256": "d238f0b4b9e71847097690280c6f2740875ae8974de4155d6bf0f579171eccb1"
+#     },
+#     "num_26.xlsx": {
+#      "bytes": 10688,
+#      "sha256": "15e3a90c8871765b69a95eba0d91c37c0a81143580829044e8b9b397a823fcd7"
+#     },
+#     "num_27.xlsx": {
+#      "bytes": 10688,
+#      "sha256": "fa881c014d280707f65111a55e68663d39dfcb035409eb653c587700290a9845"
+#     },
+#     "num_28.xlsx": {
+#      "bytes": 10688,
+#      "sha256": "804a10091cde72207e6c431bd7a87d39f53b121af55e32a7d00cc96e179d5b8c"
+#     },
+#     "num_29.xlsx": {
+#      "bytes": 10687,
+#      "sha256": "36dc21296e1d1b93ba568f25c22c347368e0e9e9982978eae5d29ff5652fde96"
+#     },
+#     "num_3.xlsx": {
+#      "bytes": 10684,
+#      "sha256": "aa01f76a602cc94f7d7c90c0f62058df98b3e7186a80dd10ceeae84dc577aa87"
+#     },
+#     "num_30.xlsx": {
+#      "bytes": 10689,
+#      "sha256": "ab78d51993f48681e1e283403f824459107f41a0761e7a6aa23f43a37c0cdaa5"
+#     },
+#     "num_31.xlsx": {
+#      "bytes": 10704,
+#      "sha256": "77dbd8686c958dc938e216ffd42db1422f595e35a5fbe4716ae900d39111dc33"
+#     },
+#     "num_32.xlsx": {
+#      "bytes": 10693,
+#      "sha256": "6a2c7c9a169f19a174255ae24d852b9644fa572c638d1312c12403876043ab69"
+#     },
+#     "num_4.xlsx": {
+#      "bytes": 10683,
+#      "sha256": "3466786eb9c50e55ea4e4b4ff8641a3bd274b8c218346f8fadea84336d038d99"
+#     },
+#     "num_5.xlsx": {
+#      "bytes": 10682,
+#      "sha256": "d97b719f3da248252c6e945b056c67216bd7c75432c88cce30a36f191a1214ca"
+#     },
+#     "num_6.xlsx": {
+#      "bytes": 10685,
+#      "sha256": "d70345b6de97d392fb0c64405cd499f623b863f29944c643516bea90e50eafcb"
+#     },
+#     "num_7.xlsx": {
+#      "bytes": 10687,
+#      "sha256": "757db4c05f354b8def5d0f2466c40e47d64e3c2ba2ad279afaf1c42915be8cb3"
+#     },
+#     "num_8.xlsx": {
+#      "bytes": 10686,
+#      "sha256": "ac2bb848902bb4d58212fcf788400fcfbb7124ae31ab5d63e99d1e0a6046d8ea"
+#     },
+#     "num_9.xlsx": {
+#      "bytes": 10691,
+#      "sha256": "b0bb2ae73f16f8d9aad986f1e35bc61c3cbbfc219a076e69f819705b1ca510dd"
+#     },
+#     "num_listed_comma.xlsx": {
+#      "bytes": 10677,
+#      "sha256": "bc5ec072ff42c451da99f50ab87b994dcc726309d0ab70b81236709a1e433d87"
+#     },
+#     "num_listed_point.xlsx": {
+#      "bytes": 10677,
+#      "sha256": "081e3322a3c4d1dce6a0ea4067e832df7d3af411e8eef2bbca3ed84f98bab9a0"
+#     },
+#     "num_val_comma.xlsx": {
+#      "bytes": 10697,
+#      "sha256": "aa732c23afaa7784cb9d24f20e4c87b46d139f9bd9ff722edd37e5f75edfbfd7"
+#     },
+#     "num_val_point.xlsx": {
+#      "bytes": 10697,
+#      "sha256": "36714b9333726ae8924d5c1bf9507fd95405210a51178ccfd776ebe0562a5894"
+#     },
+#     "numpivot_1.xlsx": {
+#      "bytes": 10701,
+#      "sha256": "f12d929edff15713402dd5d7a7f9dda8f2383edaf105174ed30cfda109c78576"
+#     },
+#     "numpivot_2.xlsx": {
+#      "bytes": 10697,
+#      "sha256": "b3b15e695eae82d712393f9b3f591a581b4945bf794278ae65e7c7f710535701"
+#     },
+#     "numpivot_3.xlsx": {
+#      "bytes": 10693,
+#      "sha256": "6e1944e2750d0b28a89f688cbfd59787e9135cc59b21c0cfc86b0b957fd7136b"
+#     },
+#     "txt_1.xlsx": {
+#      "bytes": 10839,
+#      "sha256": "07afd22976ec2ac11e5ef1da241bc8fd470e2e3682a22f92cf3db661d8eee7ea"
+#     },
+#     "txt_2.xlsx": {
+#      "bytes": 10843,
+#      "sha256": "fc02620ab48abc7ab99e2cfc2501469c15394e43771edb506614d7b52f563ba7"
+#     },
+#     "txt_3.xlsx": {
+#      "bytes": 10842,
+#      "sha256": "5e1d0cad4c1b625114248e518a235910cba7bd406e0af6b6e81fb6b8a3b0b3bb"
+#     },
+#     "txt_4.xlsx": {
+#      "bytes": 10841,
+#      "sha256": "43996f00687f75a037995f92a2a21bf1cc24de78d9d0a7ac344d1b1aae8a500a"
+#     },
+#     "txt_5.xlsx": {
+#      "bytes": 10846,
+#      "sha256": "f5a07118094a1e246a074a036a4c09be301cd69c828c1bd2e457e036c5b0f656"
+#     },
+#     "txt_6.xlsx": {
+#      "bytes": 10845,
+#      "sha256": "5a7f102b23d2965cdeb28cf8d321114e20919dc219835b0e472fb48c352edd2f"
+#     },
+#     "txt_7.xlsx": {
+#      "bytes": 10856,
+#      "sha256": "d2dc0bdbd5a62f5e70b6cf86260ed059989916374b00f01df662bc609fabc15d"
+#     },
+#     "txt_8.xlsx": {
+#      "bytes": 10855,
+#      "sha256": "cb2fb390a321d39b92be6600ac7863f0b3800b804b4531bbc2a7c0a33da0b1a5"
+#     },
+#     "txt_9.xlsx": {
+#      "bytes": 10856,
+#      "sha256": "d50f42c261828af5aa60ea452ca6f9f69bfdd604d9a3dd98df7ce8795f2dcc51"
+#     }
+#    },
+#    "job_id": "xlrecalc-20261225-213000-german-labels",
+#    "manifest_sha256": "5ed4c7599fdb5acf252ba2ea8b6137218091d3a5cfb3761b162842174c78f1b9",
+#    "region": {
+#     "excel": {
+#      "end": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ],
+#      "start": [
+#       1.0,
+#       49.0,
+#       ",",
+#       ".",
+#       ";",
+#       "R",
+#       "C",
+#       "r",
+#       "c",
+#       "[",
+#       "]",
+#       "{",
+#       "}",
+#       "\\",
+#       ";",
+#       "@",
+#       ".",
+#       ":",
+#       "J",
+#       "M",
+#       "T",
+#       "h",
+#       "m",
+#       "s",
+#       "€",
+#       "Standard",
+#       2.0,
+#       1.0,
+#       2.0,
+#       3.0,
+#       3.0,
+#       1.0,
+#       true,
+#       false,
+#       true,
+#       true,
+#       false,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       true,
+#       false,
+#       true,
+#       "en-US"
+#      ]
+#     },
+#     "excel_differs": [],
+#     "name": "de-DE",
+#     "regional_settings": {},
+#     "values": {
+#      "Locale": "00000407",
+#      "LocaleName": "de-DE",
+#      "NumShape": "1",
+#      "iCalendarType": "1",
+#      "iCountry": "49",
+#      "iCurrDigits": "2",
+#      "iCurrency": "3",
+#      "iDate": "1",
+#      "iDigits": "2",
+#      "iFirstDayOfWeek": "0",
+#      "iFirstWeekOfYear": "2",
+#      "iLZero": "1",
+#      "iMeasure": "0",
+#      "iNegCurr": "8",
+#      "iNegNumber": "1",
+#      "iPaperSize": "9",
+#      "iTLZero": "1",
+#      "iTime": "1",
+#      "iTimePrefix": "0",
+#      "s1159": "",
+#      "s2359": "",
+#      "sCurrency": "€",
+#      "sDate": ".",
+#      "sDecimal": ",",
+#      "sGrouping": "3;0",
+#      "sLanguage": "DEU",
+#      "sList": ";",
+#      "sLongDate": "dddd, d. MMMM yyyy",
+#      "sMonDecimalSep": ",",
+#      "sMonGrouping": "3;0",
+#      "sMonThousandSep": ".",
+#      "sNativeDigits": "0123456789",
+#      "sNegativeSign": "-",
+#      "sPositiveSign": "",
+#      "sShortDate": "dd.MM.yyyy",
+#      "sShortTime": "HH:mm",
+#      "sThousand": ".",
+#      "sTime": ":",
+#      "sTimeFormat": "HH:mm:ss",
+#      "sYearMonth": "MMMM yyyy"
+#     }
+#    },
+#    "runner_version": "0.1.137"
+#   }
+# columns: case, kind, where, type or attributes, value (Python repr)
+num_1	cell	A3	s	'Row Labels'
+num_1	cell	B3	s	'Sum of Amount'
+num_1	cell	A4	n	1234.5
+num_1	cell	B4	n	64.0
+num_1	cell	A5	s	'Grand Total'
+num_1	cell	B5	n	64.0
+num_1	row_field	Item		
+num_1	filter			(['1234,5'], ['1234,5'])
+num_2	cell	A3	s	'Row Labels'
+num_2	cell	B3	s	'Sum of Amount'
+num_2	cell	A4	s	'Grand Total'
+num_2	row_field	Item		
+num_2	filter			(['1.234,5'], ['1.234,5'])
+num_3	cell	A3	s	'Row Labels'
+num_3	cell	B3	s	'Sum of Amount'
+num_3	cell	A4	n	1234.5
+num_3	cell	B4	n	64.0
+num_3	cell	A5	s	'Grand Total'
+num_3	cell	B5	n	64.0
+num_3	row_field	Item		
+num_3	filter			(['1234.5'], ['1234.5'])
+num_4	cell	A3	s	'Row Labels'
+num_4	cell	B3	s	'Sum of Amount'
+num_4	cell	A4	n	0.5
+num_4	cell	B4	n	1.0
+num_4	cell	A5	s	'Grand Total'
+num_4	cell	B5	n	1.0
+num_4	row_field	Item		
+num_4	filter			(['0,5'], ['0,5'])
+num_5	cell	A3	s	'Row Labels'
+num_5	cell	B3	s	'Sum of Amount'
+num_5	cell	A4	n	0.5
+num_5	cell	B4	n	1.0
+num_5	cell	A5	s	'Grand Total'
+num_5	cell	B5	n	1.0
+num_5	row_field	Item		
+num_5	filter			(['0.5'], ['0.5'])
+num_6	cell	A3	s	'Row Labels'
+num_6	cell	B3	s	'Sum of Amount'
+num_6	cell	A4	n	0.5
+num_6	cell	B4	n	1.0
+num_6	cell	A5	s	'Grand Total'
+num_6	cell	B5	n	1.0
+num_6	row_field	Item		
+num_6	filter			(['50%'], ['0.5'])
+num_7	cell	A3	s	'Row Labels'
+num_7	cell	B3	s	'Sum of Amount'
+num_7	cell	A4	s	'Grand Total'
+num_7	row_field	Item		
+num_7	filter			(['12,34%'], ['12,34%'])
+num_8	cell	A3	s	'Row Labels'
+num_8	cell	B3	s	'Sum of Amount'
+num_8	cell	A4	n	0.1234
+num_8	cell	B4	n	4.0
+num_8	cell	A5	s	'Grand Total'
+num_8	cell	B5	n	4.0
+num_8	row_field	Item		
+num_8	filter			(['12.34%'], ['0.1234'])
+num_9	cell	A3	s	'Row Labels'
+num_9	cell	B3	s	'Sum of Amount'
+num_9	cell	A4	s	'Grand Total'
+num_9	row_field	Item		
+num_9	filter			(['5 €'], ['5 €'])
+num_10	cell	A3	s	'Row Labels'
+num_10	cell	B3	s	'Sum of Amount'
+num_10	cell	A4	n	5.0
+num_10	cell	B4	n	16.0
+num_10	cell	A5	s	'Grand Total'
+num_10	cell	B5	n	16.0
+num_10	row_field	Item		
+num_10	filter			(['$5'], ['5'])
+num_11	cell	A3	s	'Row Labels'
+num_11	cell	B3	s	'Sum of Amount'
+num_11	cell	A4	n	0.5
+num_11	cell	B4	n	1.0
+num_11	cell	A5	s	'Grand Total'
+num_11	cell	B5	n	1.0
+num_11	row_field	Item		
+num_11	filter			(['1/2'], ['0.5'])
+num_12	cell	A3	s	'Row Labels'
+num_12	cell	B3	s	'Sum of Amount'
+num_12	cell	A4	n	1000000.0
+num_12	cell	B4	n	256.0
+num_12	cell	A5	s	'Grand Total'
+num_12	cell	B5	n	256.0
+num_12	row_field	Item		
+num_12	filter			(['1E+6'], ['1000000'])
+num_13	cell	A3	s	'Row Labels'
+num_13	cell	B3	s	'Sum of Amount'
+num_13	cell	A4	n	-1234.5
+num_13	cell	B4	n	128.0
+num_13	cell	A5	n	0.5
+num_13	cell	B5	n	1.0
+num_13	cell	A6	n	1234.5
+num_13	cell	B6	n	64.0
+num_13	cell	A7	n	123456789012.5
+num_13	cell	B7	n	2048.0
+num_13	cell	A8	s	'Grand Total'
+num_13	cell	B8	n	2241.0
+num_13	row_field	Item		
+num_13	filter			(['*,5'], ['*,5'])
+num_14	cell	A3	s	'Row Labels'
+num_14	cell	B3	s	'Sum of Amount'
+num_14	cell	A4	n	-1234.5
+num_14	cell	B4	n	128.0
+num_14	cell	A5	n	0.0
+num_14	cell	B5	n	1024.0
+num_14	cell	A6	n	0.1234
+num_14	cell	B6	n	4.0
+num_14	cell	A7	n	0.25
+num_14	cell	B7	n	2.0
+num_14	cell	A8	n	0.3333333333333333
+num_14	cell	B8	n	512.0
+num_14	cell	A9	n	1.0
+num_14	cell	B9	n	8.0
+num_14	cell	A10	n	5.0
+num_14	cell	B10	n	16.0
+num_14	cell	A11	n	12.345
+num_14	cell	B11	n	32.0
+num_14	cell	A12	n	1234.5
+num_14	cell	B12	n	64.0
+num_14	cell	A13	n	1000000.0
+num_14	cell	B13	n	256.0
+num_14	cell	A14	n	123456789012.5
+num_14	cell	B14	n	2048.0
+num_14	cell	A15	s	'Grand Total'
+num_14	cell	B15	n	4094.0
+num_14	row_field	Item		
+num_14	filter			(['0,5'], ['0,5'])
+num_15	cell	A3	s	'Row Labels'
+num_15	cell	B3	s	'Sum of Amount'
+num_15	cell	A4	n	-1234.5
+num_15	cell	B4	n	128.0
+num_15	cell	A5	n	0.0
+num_15	cell	B5	n	1024.0
+num_15	cell	A6	n	0.1234
+num_15	cell	B6	n	4.0
+num_15	cell	A7	n	0.25
+num_15	cell	B7	n	2.0
+num_15	cell	A8	n	0.3333333333333333
+num_15	cell	B8	n	512.0
+num_15	cell	A9	n	1.0
+num_15	cell	B9	n	8.0
+num_15	cell	A10	n	5.0
+num_15	cell	B10	n	16.0
+num_15	cell	A11	n	12.345
+num_15	cell	B11	n	32.0
+num_15	cell	A12	n	1234.5
+num_15	cell	B12	n	64.0
+num_15	cell	A13	n	1000000.0
+num_15	cell	B13	n	256.0
+num_15	cell	A14	n	123456789012.5
+num_15	cell	B14	n	2048.0
+num_15	cell	A15	s	'Grand Total'
+num_15	cell	B15	n	4094.0
+num_15	row_field	Item		
+num_15	filter			(['0.5'], ['0.5'])
+num_16	cell	A3	s	'Row Labels'
+num_16	cell	B3	s	'Sum of Amount'
+num_16	cell	A4	n	-1234.5
+num_16	cell	B4	n	128.0
+num_16	cell	A5	n	0.3333333333333333
+num_16	cell	B5	n	512.0
+num_16	cell	A6	n	0.5
+num_16	cell	B6	n	1.0
+num_16	cell	A7	n	1.0
+num_16	cell	B7	n	8.0
+num_16	cell	A8	n	5.0
+num_16	cell	B8	n	16.0
+num_16	cell	A9	n	12.345
+num_16	cell	B9	n	32.0
+num_16	cell	A10	n	1234.5
+num_16	cell	B10	n	64.0
+num_16	cell	A11	n	1000000.0
+num_16	cell	B11	n	256.0
+num_16	cell	A12	n	123456789012.5
+num_16	cell	B12	n	2048.0
+num_16	cell	A13	s	'Grand Total'
+num_16	cell	B13	n	3065.0
+num_16	row_field	Item		
+num_16	filter			(['0,3'], ['0,3'])
+num_17	cell	A3	s	'Row Labels'
+num_17	cell	B3	s	'Sum of Amount'
+num_17	cell	A4	n	0.3333333333333333
+num_17	cell	B4	n	512.0
+num_17	cell	A5	n	0.5
+num_17	cell	B5	n	1.0
+num_17	cell	A6	n	1.0
+num_17	cell	B6	n	8.0
+num_17	cell	A7	n	5.0
+num_17	cell	B7	n	16.0
+num_17	cell	A8	n	12.345
+num_17	cell	B8	n	32.0
+num_17	cell	A9	n	1234.5
+num_17	cell	B9	n	64.0
+num_17	cell	A10	n	1000000.0
+num_17	cell	B10	n	256.0
+num_17	cell	A11	n	123456789012.5
+num_17	cell	B11	n	2048.0
+num_17	cell	A12	s	'Grand Total'
+num_17	cell	B12	n	2937.0
+num_17	row_field	Item		
+num_17	filter			(['0.3'], ['0.3'])
+num_18	cell	A3	s	'Row Labels'
+num_18	cell	B3	s	'Sum of Amount'
+num_18	cell	A4	n	5.0
+num_18	cell	B4	n	16.0
+num_18	cell	A5	n	12.345
+num_18	cell	B5	n	32.0
+num_18	cell	A6	n	1234.5
+num_18	cell	B6	n	64.0
+num_18	cell	A7	n	1000000.0
+num_18	cell	B7	n	256.0
+num_18	cell	A8	n	123456789012.5
+num_18	cell	B8	n	2048.0
+num_18	cell	A9	s	'Grand Total'
+num_18	cell	B9	n	2416.0
+num_18	row_field	Item		
+num_18	filter			(['1.5'], ['1.5'])
+num_19	cell	A3	s	'Row Labels'
+num_19	cell	B3	s	'Sum of Amount'
+num_19	cell	A4	n	5.0
+num_19	cell	B4	n	16.0
+num_19	cell	A5	n	12.345
+num_19	cell	B5	n	32.0
+num_19	cell	A6	n	1234.5
+num_19	cell	B6	n	64.0
+num_19	cell	A7	n	1000000.0
+num_19	cell	B7	n	256.0
+num_19	cell	A8	n	123456789012.5
+num_19	cell	B8	n	2048.0
+num_19	cell	A9	s	'Grand Total'
+num_19	cell	B9	n	2416.0
+num_19	row_field	Item		
+num_19	filter			(['1.000'], ['1'])
+num_20	cell	A3	s	'Row Labels'
+num_20	cell	B3	s	'Sum of Amount'
+num_20	cell	A4	n	1234.5
+num_20	cell	B4	n	64.0
+num_20	cell	A5	n	1000000.0
+num_20	cell	B5	n	256.0
+num_20	cell	A6	n	123456789012.5
+num_20	cell	B6	n	2048.0
+num_20	cell	A7	s	'Grand Total'
+num_20	cell	B7	n	2368.0
+num_20	row_field	Item		
+num_20	filter			(['1,000'], ['1000'])
+num_21	cell	A3	s	'Row Labels'
+num_21	cell	B3	s	'Sum of Amount'
+num_21	cell	A4	n	0.0
+num_21	cell	B4	n	1024.0
+num_21	cell	A5	n	0.1234
+num_21	cell	B5	n	4.0
+num_21	cell	A6	n	0.25
+num_21	cell	B6	n	2.0
+num_21	cell	A7	s	'Grand Total'
+num_21	cell	B7	n	1030.0
+num_21	row_field	Item		
+num_21	filter			(['0,3'], ['0,3'])
+num_22	cell	A3	s	'Row Labels'
+num_22	cell	B3	s	'Sum of Amount'
+num_22	cell	A4	n	0.0
+num_22	cell	B4	n	1024.0
+num_22	cell	A5	n	0.1234
+num_22	cell	B5	n	4.0
+num_22	cell	A6	n	0.25
+num_22	cell	B6	n	2.0
+num_22	cell	A7	s	'Grand Total'
+num_22	cell	B7	n	1030.0
+num_22	row_field	Item		
+num_22	filter			(['0,25'], ['0,25'])
+num_23	cell	A3	s	'Row Labels'
+num_23	cell	B3	s	'Sum of Amount'
+num_23	cell	A4	n	0.25
+num_23	cell	B4	n	2.0
+num_23	cell	A5	n	0.3333333333333333
+num_23	cell	B5	n	512.0
+num_23	cell	A6	n	0.5
+num_23	cell	B6	n	1.0
+num_23	cell	A7	s	'Grand Total'
+num_23	cell	B7	n	515.0
+num_23	row_field	Item		
+num_23	filter			(['0,2', '0,6'], ['0,2', '0,6'])
+num_24	cell	A3	s	'Row Labels'
+num_24	cell	B3	s	'Sum of Amount'
+num_24	cell	A4	n	0.25
+num_24	cell	B4	n	2.0
+num_24	cell	A5	n	0.3333333333333333
+num_24	cell	B5	n	512.0
+num_24	cell	A6	n	0.5
+num_24	cell	B6	n	1.0
+num_24	cell	A7	s	'Grand Total'
+num_24	cell	B7	n	515.0
+num_24	row_field	Item		
+num_24	filter			(['0.2', '0.6'], ['0.2', '0.6'])
+num_25	cell	A3	s	'Row Labels'
+num_25	cell	B3	s	'Sum of Amount'
+num_25	cell	A4	n	-1234.5
+num_25	cell	B4	n	128.0
+num_25	cell	A5	n	0.0
+num_25	cell	B5	n	1024.0
+num_25	cell	A6	n	0.1234
+num_25	cell	B6	n	4.0
+num_25	cell	A7	n	1.0
+num_25	cell	B7	n	8.0
+num_25	cell	A8	n	5.0
+num_25	cell	B8	n	16.0
+num_25	cell	A9	n	12.345
+num_25	cell	B9	n	32.0
+num_25	cell	A10	n	1234.5
+num_25	cell	B10	n	64.0
+num_25	cell	A11	n	1000000.0
+num_25	cell	B11	n	256.0
+num_25	cell	A12	n	123456789012.5
+num_25	cell	B12	n	2048.0
+num_25	cell	A13	s	'Grand Total'
+num_25	cell	B13	n	3580.0
+num_25	row_field	Item		
+num_25	filter			(['0,2', '0,6'], ['0,2', '0,6'])
+num_26	cell	A3	s	'Row Labels'
+num_26	cell	B3	s	'Sum of Amount'
+num_26	cell	A4	n	0.1234
+num_26	cell	B4	n	4.0
+num_26	cell	A5	n	0.25
+num_26	cell	B5	n	2.0
+num_26	cell	A6	n	0.3333333333333333
+num_26	cell	B6	n	512.0
+num_26	cell	A7	n	0.5
+num_26	cell	B7	n	1.0
+num_26	cell	A8	s	'Grand Total'
+num_26	cell	B8	n	519.0
+num_26	row_field	Item		
+num_26	filter			(['0,'], ['0,*'])
+num_27	cell	A3	s	'Row Labels'
+num_27	cell	B3	s	'Sum of Amount'
+num_27	cell	A4	s	'Grand Total'
+num_27	row_field	Item		
+num_27	filter			(['0.'], ['0.*'])
+num_28	cell	A3	s	'Row Labels'
+num_28	cell	B3	s	'Sum of Amount'
+num_28	cell	A4	n	-1234.5
+num_28	cell	B4	n	128.0
+num_28	cell	A5	n	0.1234
+num_28	cell	B5	n	4.0
+num_28	cell	A6	n	0.25
+num_28	cell	B6	n	2.0
+num_28	cell	A7	n	0.3333333333333333
+num_28	cell	B7	n	512.0
+num_28	cell	A8	n	0.5
+num_28	cell	B8	n	1.0
+num_28	cell	A9	n	12.345
+num_28	cell	B9	n	32.0
+num_28	cell	A10	n	1234.5
+num_28	cell	B10	n	64.0
+num_28	cell	A11	n	123456789012.5
+num_28	cell	B11	n	2048.0
+num_28	cell	A12	s	'Grand Total'
+num_28	cell	B12	n	2791.0
+num_28	row_field	Item		
+num_28	filter			([','], ['*,*'])
+num_29	cell	A3	s	'Row Labels'
+num_29	cell	B3	s	'Sum of Amount'
+num_29	cell	A4	s	'Grand Total'
+num_29	row_field	Item		
+num_29	filter			(['.'], ['*.*'])
+num_30	cell	A3	s	'Row Labels'
+num_30	cell	B3	s	'Sum of Amount'
+num_30	cell	A4	n	-1234.5
+num_30	cell	B4	n	128.0
+num_30	cell	A5	n	0.5
+num_30	cell	B5	n	1.0
+num_30	cell	A6	n	1234.5
+num_30	cell	B6	n	64.0
+num_30	cell	A7	n	123456789012.5
+num_30	cell	B7	n	2048.0
+num_30	cell	A8	s	'Grand Total'
+num_30	cell	B8	n	2241.0
+num_30	row_field	Item		
+num_30	filter			([',5'], ['*,5'])
+num_31	cell	A3	s	'Row Labels'
+num_31	cell	B3	s	'Sum of Amount'
+num_31	cell	A4	n	0.0
+num_31	cell	B4	n	1024.0
+num_31	cell	A5	n	1.0
+num_31	cell	B5	n	8.0
+num_31	cell	A6	n	5.0
+num_31	cell	B6	n	16.0
+num_31	cell	A7	n	1000000.0
+num_31	cell	B7	n	256.0
+num_31	cell	A8	s	'Grand Total'
+num_31	cell	B8	n	1304.0
+num_31	row_field	Item		
+num_31	filter			([','], ['*,*'])
+num_32	cell	A3	s	'Row Labels'
+num_32	cell	B3	s	'Sum of Amount'
+num_32	cell	A4	n	0.3333333333333333
+num_32	cell	B4	n	512.0
+num_32	cell	A5	s	'Grand Total'
+num_32	cell	B5	n	512.0
+num_32	row_field	Item		
+num_32	filter			(['0,333333333333333'], ['*0,333333333333333*'])
+numpivot_1	cell	A3	s	'Row Labels'
+numpivot_1	cell	B3	s	'Sum of Amount'
+numpivot_1	cell	A4	n	-1234.5
+numpivot_1	cell	B4	n	128.0
+numpivot_1	cell	A5	n	1234.5
+numpivot_1	cell	B5	n	64.0
+numpivot_1	cell	A6	s	'Grand Total'
+numpivot_1	cell	B6	n	192.0
+numpivot_1	row_field	Item		
+numpivot_1	filter			(['1.234,50'], ['*1.234,50*'])
+numpivot_2	cell	A3	s	'Row Labels'
+numpivot_2	cell	B3	s	'Sum of Amount'
+numpivot_2	cell	A4	n	0.5
+numpivot_2	cell	B4	n	1.0
+numpivot_2	cell	A5	s	'Grand Total'
+numpivot_2	cell	B5	n	1.0
+numpivot_2	row_field	Item		
+numpivot_2	filter			(['0,5'], ['0,5*'])
+numpivot_3	cell	A3	s	'Row Labels'
+numpivot_3	cell	B3	s	'Sum of Amount'
+numpivot_3	cell	A4	s	'Grand Total'
+numpivot_3	row_field	Item		
+numpivot_3	filter			(['1234,5'], ['1234,5'])
+mix_1	cell	A3	s	'Row Labels'
+mix_1	cell	B3	s	'Sum of Amount'
+mix_1	cell	A4	n	45413.0
+mix_1	cell	B4	n	16.0
+mix_1	cell	A5	s	'Grand Total'
+mix_1	cell	B5	n	16.0
+mix_1	row_field	Item		
+mix_1	filter			(['01.05'], ['01.05*'])
+mix_2	cell	A3	s	'Row Labels'
+mix_2	cell	B3	s	'Sum of Amount'
+mix_2	cell	A4	s	'Grand Total'
+mix_2	row_field	Item		
+mix_2	filter			(['5/1'], ['5/1*'])
+mix_3	cell	A3	s	'Row Labels'
+mix_3	cell	B3	s	'Sum of Amount'
+mix_3	cell	A4	n	45413.0
+mix_3	cell	B4	n	16.0
+mix_3	cell	A5	n	45616.0
+mix_3	cell	B5	n	32.0
+mix_3	cell	A6	n	46365.42013888889
+mix_3	cell	B6	n	64.0
+mix_3	cell	A7	n	46365.920486111114
+mix_3	cell	B7	n	128.0
+mix_3	cell	A8	s	'Grand Total'
+mix_3	cell	B8	n	240.0
+mix_3	row_field	Item		
+mix_3	filter			(['.'], ['*.*'])
+mix_4	cell	A3	s	'Row Labels'
+mix_4	cell	B3	s	'Sum of Amount'
+mix_4	cell	A4	n	3.5
+mix_4	cell	B4	n	2.0
+mix_4	cell	A5	n	45700.25
+mix_4	cell	B5	n	4.0
+mix_4	cell	A6	s	'Grand Total'
+mix_4	cell	B6	n	6.0
+mix_4	row_field	Item		
+mix_4	filter			([','], ['*,*'])
+mix_5	cell	A3	s	'Row Labels'
+mix_5	cell	B3	s	'Sum of Amount'
+mix_5	cell	A4	n	46365.42013888889
+mix_5	cell	B4	n	64.0
+mix_5	cell	A5	s	'Grand Total'
+mix_5	cell	B5	n	64.0
+mix_5	row_field	Item		
+mix_5	filter			(['10:05'], ['*10:05*'])
+mix_6	cell	A3	s	'Row Labels'
+mix_6	cell	B3	s	'Sum of Amount'
+mix_6	cell	A4	n	45413.0
+mix_6	cell	B4	n	16.0
+mix_6	cell	A5	n	45616.0
+mix_6	cell	B5	n	32.0
+mix_6	cell	A6	s	'Grand Total'
+mix_6	cell	B6	n	48.0
+mix_6	row_field	Item		
+mix_6	filter			(['2024'], ['*2024'])
+mix_7	cell	A3	s	'Row Labels'
+mix_7	cell	B3	s	'Sum of Amount'
+mix_7	cell	A4	s	'Grand Total'
+mix_7	row_field	Item		
+mix_7	filter			(['1.5.2024'], ['1.5.2024'])
+mix_8	cell	A3	s	'Row Labels'
+mix_8	cell	B3	s	'Sum of Amount'
+mix_8	cell	A4	n	45413.0
+mix_8	cell	B4	n	16.0
+mix_8	cell	A5	s	'Grand Total'
+mix_8	cell	B5	n	16.0
+mix_8	row_field	Item		
+mix_8	filter			(['01.05.2024'], ['01.05.2024'])
+mix_9	cell	A3	s	'Row Labels'
+mix_9	cell	B3	s	'Sum of Amount'
+mix_9	cell	A4	n	45413.0
+mix_9	cell	B4	n	16.0
+mix_9	cell	A5	s	'Grand Total'
+mix_9	cell	B5	n	16.0
+mix_9	row_field	Item		
+mix_9	filter			(['5/1/2024'], ['45413'])
+mix_10	cell	A3	s	'Row Labels'
+mix_10	cell	B3	s	'Sum of Amount'
+mix_10	cell	A4	s	'Grand Total'
+mix_10	row_field	Item		
+mix_10	filter			(['1/5/2024'], ['45296'])
+mix_11	cell	A3	s	'Row Labels'
+mix_11	cell	B3	s	'Sum of Amount'
+mix_11	cell	A4	n	45413.0
+mix_11	cell	B4	n	16.0
+mix_11	cell	A5	s	'Grand Total'
+mix_11	cell	B5	n	16.0
+mix_11	row_field	Item		
+mix_11	filter			(['2024-05-01'], ['45413'])
+mix_12	cell	A3	s	'Row Labels'
+mix_12	cell	B3	s	'Sum of Amount'
+mix_12	cell	A4	s	'Grand Total'
+mix_12	row_field	Item		
+mix_12	filter			(['1. Mai 2024'], ['1. Mai 2024'])
+mix_13	cell	A3	s	'Row Labels'
+mix_13	cell	B3	s	'Sum of Amount'
+mix_13	cell	A4	n	45700.25
+mix_13	cell	B4	n	4.0
+mix_13	cell	A5	s	'Grand Total'
+mix_13	cell	B5	n	4.0
+mix_13	row_field	Item		
+mix_13	filter			(['45700,25'], ['45700,25'])
+mix_14	cell	A3	s	'Row Labels'
+mix_14	cell	B3	s	'Sum of Amount'
+mix_14	cell	A4	n	3.5
+mix_14	cell	B4	n	2.0
+mix_14	cell	A5	n	45700.25
+mix_14	cell	B5	n	4.0
+mix_14	cell	A6	s	'apple'
+mix_14	cell	B6	n	512.0
+mix_14	cell	A7	s	'pear'
+mix_14	cell	B7	n	1.0
+mix_14	cell	A8	s	'TRUE'
+mix_14	cell	B8	n	8.0
+mix_14	cell	A9	n	45413.0
+mix_14	cell	B9	n	16.0
+mix_14	cell	A10	n	45616.0
+mix_14	cell	B10	n	32.0
+mix_14	cell	A11	n	46365.42013888889
+mix_14	cell	B11	n	64.0
+mix_14	cell	A12	n	46365.920486111114
+mix_14	cell	B12	n	128.0
+mix_14	cell	A13	s	'(blank)'
+mix_14	cell	B13	n	256.0
+mix_14	cell	A14	s	'Grand Total'
+mix_14	cell	B14	n	1023.0
+mix_14	row_field	Item		
+mix_14	filter			(['1.5.2024'], ['1.5.2024'])
+mix_15	cell	A3	s	'Row Labels'
+mix_15	cell	B3	s	'Sum of Amount'
+mix_15	cell	A4	n	3.5
+mix_15	cell	B4	n	2.0
+mix_15	cell	A5	n	45700.25
+mix_15	cell	B5	n	4.0
+mix_15	cell	A6	s	'apple'
+mix_15	cell	B6	n	512.0
+mix_15	cell	A7	s	'pear'
+mix_15	cell	B7	n	1.0
+mix_15	cell	A8	s	'TRUE'
+mix_15	cell	B8	n	8.0
+mix_15	cell	A9	n	45616.0
+mix_15	cell	B9	n	32.0
+mix_15	cell	A10	s	'Grand Total'
+mix_15	cell	B10	n	559.0
+mix_15	row_field	Item		
+mix_15	filter			(['1.6.2024'], ['1.6.2024'])
+mix_16	cell	A3	s	'Row Labels'
+mix_16	cell	B3	s	'Sum of Amount'
+mix_16	cell	A4	n	45700.25
+mix_16	cell	B4	n	4.0
+mix_16	cell	A5	n	45616.0
+mix_16	cell	B5	n	32.0
+mix_16	cell	A6	n	46365.42013888889
+mix_16	cell	B6	n	64.0
+mix_16	cell	A7	n	46365.920486111114
+mix_16	cell	B7	n	128.0
+mix_16	cell	A8	s	'Grand Total'
+mix_16	cell	B8	n	228.0
+mix_16	row_field	Item		
+mix_16	filter			(['6/1/2024'], ['45444'])
+mix_17	cell	A3	s	'Row Labels'
+mix_17	cell	B3	s	'Sum of Amount'
+mix_17	cell	A4	n	45413.0
+mix_17	cell	B4	n	16.0
+mix_17	cell	A5	n	46365.42013888889
+mix_17	cell	B5	n	64.0
+mix_17	cell	A6	n	46365.920486111114
+mix_17	cell	B6	n	128.0
+mix_17	cell	A7	s	'(blank)'
+mix_17	cell	B7	n	256.0
+mix_17	cell	A8	s	'Grand Total'
+mix_17	cell	B8	n	464.0
+mix_17	row_field	Item		
+mix_17	filter			(['20.11.2024'], ['20.11.2024'])
+mix_18	cell	A3	s	'Row Labels'
+mix_18	cell	B3	s	'Sum of Amount'
+mix_18	cell	A4	n	3.5
+mix_18	cell	B4	n	2.0
+mix_18	cell	A5	n	45616.0
+mix_18	cell	B5	n	32.0
+mix_18	cell	A6	s	'Grand Total'
+mix_18	cell	B6	n	34.0
+mix_18	row_field	Item		
+mix_18	filter			(['1.1.2024', '31.12.2024'], ['1.1.2024', '31.12.2024'])
+mix_19	cell	A3	s	'Row Labels'
+mix_19	cell	B3	s	'Sum of Amount'
+mix_19	cell	A4	n	45413.0
+mix_19	cell	B4	n	16.0
+mix_19	cell	A5	n	45616.0
+mix_19	cell	B5	n	32.0
+mix_19	cell	A6	s	'Grand Total'
+mix_19	cell	B6	n	48.0
+mix_19	row_field	Item		
+mix_19	filter			(['1/1/2024', '12/31/2024'], ['45292', '45657'])
+mix_20	cell	A3	s	'Row Labels'
+mix_20	cell	B3	s	'Sum of Amount'
+mix_20	cell	A4	s	'Grand Total'
+mix_20	row_field	Item		
+mix_20	filter			(['9.12.2026 10:05'], ['9.12.2026 10:05'])
+mix_21	cell	A3	s	'Row Labels'
+mix_21	cell	B3	s	'Sum of Amount'
+mix_21	cell	A4	s	'TRUE'
+mix_21	cell	B4	n	8.0
+mix_21	cell	A5	s	'Grand Total'
+mix_21	cell	B5	n	8.0
+mix_21	row_field	Item		
+mix_21	filter			(['TRUE'], ['TRUE'])
+mix_22	cell	A3	s	'Row Labels'
+mix_22	cell	B3	s	'Sum of Amount'
+mix_22	cell	A4	s	'Grand Total'
+mix_22	row_field	Item		
+mix_22	filter			(['WAHR'], ['WAHR'])
+mix_23	cell	A3	s	'Row Labels'
+mix_23	cell	B3	s	'Sum of Amount'
+mix_23	cell	A4	s	'TRUE'
+mix_23	cell	B4	n	8.0
+mix_23	cell	A5	s	'Grand Total'
+mix_23	cell	B5	n	8.0
+mix_23	row_field	Item		
+mix_23	filter			(['RU'], ['*RU*'])
+mix_24	cell	A3	s	'Row Labels'
+mix_24	cell	B3	s	'Sum of Amount'
+mix_24	cell	A4	s	'Grand Total'
+mix_24	row_field	Item		
+mix_24	filter			(['AH'], ['*AH*'])
+txt_1	cell	A3	s	'Row Labels'
+txt_1	cell	B3	s	'Sum of Amount'
+txt_1	cell	A4	n	7.0
+txt_1	cell	B4	n	1.0
+txt_1	cell	A5	s	'7'
+txt_1	cell	B5	n	2.0
+txt_1	cell	A6	s	'700%'
+txt_1	cell	B6	n	8.0
+txt_1	cell	A7	s	'Grand Total'
+txt_1	cell	B7	n	11.0
+txt_1	row_field	Item		
+txt_1	filter			(['7'], ['7'])
+txt_2	cell	A3	s	'Row Labels'
+txt_2	cell	B3	s	'Sum of Amount'
+txt_2	cell	A4	s	'Grand Total'
+txt_2	row_field	Item		
+txt_2	filter			(['7,0'], ['7,0'])
+txt_3	cell	A3	s	'Row Labels'
+txt_3	cell	B3	s	'Sum of Amount'
+txt_3	cell	A4	n	7.0
+txt_3	cell	B4	n	1.0
+txt_3	cell	A5	s	'7'
+txt_3	cell	B5	n	2.0
+txt_3	cell	A6	s	'700%'
+txt_3	cell	B6	n	8.0
+txt_3	cell	A7	s	'Grand Total'
+txt_3	cell	B7	n	11.0
+txt_3	row_field	Item		
+txt_3	filter			(['7.0'], ['7'])
+txt_4	cell	A3	s	'Row Labels'
+txt_4	cell	B3	s	'Sum of Amount'
+txt_4	cell	A4	s	'1/7/1900'
+txt_4	cell	B4	n	16.0
+txt_4	cell	A5	s	'Grand Total'
+txt_4	cell	B5	n	16.0
+txt_4	row_field	Item		
+txt_4	filter			(['183'], ['183'])
+txt_5	cell	A3	s	'Row Labels'
+txt_5	cell	B3	s	'Sum of Amount'
+txt_5	cell	A4	s	'Grand Total'
+txt_5	row_field	Item		
+txt_5	filter			(['1.7.1900'], ['1.7.1900'])
+txt_6	cell	A3	s	'Row Labels'
+txt_6	cell	B3	s	'Sum of Amount'
+txt_6	cell	A4	n	7.0
+txt_6	cell	B4	n	1.0
+txt_6	cell	A5	s	'7'
+txt_6	cell	B5	n	2.0
+txt_6	cell	A6	s	'700%'
+txt_6	cell	B6	n	8.0
+txt_6	cell	A7	s	'Grand Total'
+txt_6	cell	B7	n	11.0
+txt_6	row_field	Item		
+txt_6	filter			(['700%'], ['7'])
+txt_7	cell	A3	s	'Row Labels'
+txt_7	cell	B3	s	'Sum of Amount'
+txt_7	cell	A4	n	1.0
+txt_7	cell	B4	n	128.0
+txt_7	cell	A5	n	7.0
+txt_7	cell	B5	n	1.0
+txt_7	cell	A6	s	'1/7/1900'
+txt_7	cell	B6	n	16.0
+txt_7	cell	A7	s	'7'
+txt_7	cell	B7	n	2.0
+txt_7	cell	A8	s	'7.0'
+txt_7	cell	B8	n	4.0
+txt_7	cell	A9	s	'700%'
+txt_7	cell	B9	n	8.0
+txt_7	cell	A10	s	'7x'
+txt_7	cell	B10	n	32.0
+txt_7	cell	A11	s	'a'
+txt_7	cell	B11	n	4096.0
+txt_7	cell	A12	s	'p'
+txt_7	cell	B12	n	8192.0
+txt_7	cell	A13	s	'TRUE'
+txt_7	cell	B13	n	1024.0
+txt_7	cell	A14	s	'FALSE'
+txt_7	cell	B14	n	512.0
+txt_7	cell	A15	s	'TRUE'
+txt_7	cell	B15	n	256.0
+txt_7	cell	A16	s	'Grand Total'
+txt_7	cell	B16	n	14271.0
+txt_7	row_field	Item		
+txt_7	filter			(['0,5'], ['0,5'])
+txt_8	cell	A3	s	'Row Labels'
+txt_8	cell	B3	s	'Sum of Amount'
+txt_8	cell	A4	n	1.0
+txt_8	cell	B4	n	128.0
+txt_8	cell	A5	n	7.0
+txt_8	cell	B5	n	1.0
+txt_8	cell	A6	s	'Grand Total'
+txt_8	cell	B6	n	129.0
+txt_8	row_field	Item		
+txt_8	filter			(['0.5'], ['0.5'])
+txt_9	cell	A3	s	'Row Labels'
+txt_9	cell	B3	s	'Sum of Amount'
+txt_9	cell	A4	n	0.0
+txt_9	cell	B4	n	64.0
+txt_9	cell	A5	n	1.0
+txt_9	cell	B5	n	128.0
+txt_9	cell	A6	n	7.0
+txt_9	cell	B6	n	1.0
+txt_9	cell	A7	s	'1/7/1900'
+txt_9	cell	B7	n	16.0
+txt_9	cell	A8	s	'7'
+txt_9	cell	B8	n	2.0
+txt_9	cell	A9	s	'7.0'
+txt_9	cell	B9	n	4.0
+txt_9	cell	A10	s	'700%'
+txt_9	cell	B10	n	8.0
+txt_9	cell	A11	s	'7x'
+txt_9	cell	B11	n	32.0
+txt_9	cell	A12	s	'a'
+txt_9	cell	B12	n	4096.0
+txt_9	cell	A13	s	'p'
+txt_9	cell	B13	n	8192.0
+txt_9	cell	A14	s	'TRUE'
+txt_9	cell	B14	n	1024.0
+txt_9	cell	A15	s	'FALSE'
+txt_9	cell	B15	n	512.0
+txt_9	cell	A16	s	'TRUE'
+txt_9	cell	B16	n	256.0
+txt_9	cell	A17	s	'#N/A'
+txt_9	cell	B17	n	2048.0
+txt_9	cell	A18	s	'(blank)'
+txt_9	cell	B18	n	16384.0
+txt_9	cell	A19	s	'Grand Total'
+txt_9	cell	B19	n	32767.0
+txt_9	row_field	Item		
+txt_9	filter			(['7,0'], ['7,0'])
+num_val_comma	cell	A3	s	'Row Labels'
+num_val_comma	cell	B3	s	'Sum of Amount'
+num_val_comma	cell	A4	n	0.3333333333333333
+num_val_comma	cell	B4	n	512.0
+num_val_comma	cell	A5	n	0.5
+num_val_comma	cell	B5	n	1.0
+num_val_comma	cell	A6	n	1.0
+num_val_comma	cell	B6	n	8.0
+num_val_comma	cell	A7	n	5.0
+num_val_comma	cell	B7	n	16.0
+num_val_comma	cell	A8	n	12.345
+num_val_comma	cell	B8	n	32.0
+num_val_comma	cell	A9	n	1234.5
+num_val_comma	cell	B9	n	64.0
+num_val_comma	cell	A10	n	1000000.0
+num_val_comma	cell	B10	n	256.0
+num_val_comma	cell	A11	n	123456789012.5
+num_val_comma	cell	B11	n	2048.0
+num_val_comma	cell	A12	s	'Grand Total'
+num_val_comma	cell	B12	n	2937.0
+num_val_comma	row_field	Item		
+num_val_comma	filter			(['0,3'], ['0.3'])
+num_val_point	cell	A3	s	'Row Labels'
+num_val_point	cell	B3	s	'Sum of Amount'
+num_val_point	cell	A4	n	-1234.5
+num_val_point	cell	B4	n	128.0
+num_val_point	cell	A5	n	0.3333333333333333
+num_val_point	cell	B5	n	512.0
+num_val_point	cell	A6	n	0.5
+num_val_point	cell	B6	n	1.0
+num_val_point	cell	A7	n	1.0
+num_val_point	cell	B7	n	8.0
+num_val_point	cell	A8	n	5.0
+num_val_point	cell	B8	n	16.0
+num_val_point	cell	A9	n	12.345
+num_val_point	cell	B9	n	32.0
+num_val_point	cell	A10	n	1234.5
+num_val_point	cell	B10	n	64.0
+num_val_point	cell	A11	n	1000000.0
+num_val_point	cell	B11	n	256.0
+num_val_point	cell	A12	n	123456789012.5
+num_val_point	cell	B12	n	2048.0
+num_val_point	cell	A13	s	'Grand Total'
+num_val_point	cell	B13	n	3065.0
+num_val_point	row_field	Item		
+num_val_point	filter			(['0.3'], ['0,3'])
+num_listed_comma	cell	A3	s	'Row Labels'
+num_listed_comma	cell	B3	s	'Sum of Amount'
+num_listed_comma	cell	A4	n	0.5
+num_listed_comma	cell	B4	n	1.0
+num_listed_comma	cell	A5	s	'Grand Total'
+num_listed_comma	cell	B5	n	1.0
+num_listed_comma	row_field	Item		
+num_listed_comma	filter			(['0,5'], ['0,5'])
+num_listed_point	cell	A3	s	'Row Labels'
+num_listed_point	cell	B3	s	'Sum of Amount'
+num_listed_point	cell	A4	s	'Grand Total'
+num_listed_point	row_field	Item		
+num_listed_point	filter			(['0.5'], ['0.5'])
+menu_gt	cell	A3	s	'Row Labels'
+menu_gt	cell	B3	s	'Sum of Amount'
+menu_gt	cell	A4	n	0.3333333333333333
+menu_gt	cell	B4	n	512.0
+menu_gt	cell	A5	n	0.5
+menu_gt	cell	B5	n	1.0
+menu_gt	cell	A6	n	1.0
+menu_gt	cell	B6	n	8.0
+menu_gt	cell	A7	n	5.0
+menu_gt	cell	B7	n	16.0
+menu_gt	cell	A8	n	12.345
+menu_gt	cell	B8	n	32.0
+menu_gt	cell	A9	n	1234.5
+menu_gt	cell	B9	n	64.0
+menu_gt	cell	A10	n	1000000.0
+menu_gt	cell	B10	n	256.0
+menu_gt	cell	A11	n	123456789012.5
+menu_gt	cell	B11	n	2048.0
+menu_gt	cell	A12	s	'Grand Total'
+menu_gt	cell	B12	n	2937.0
+menu_gt	row_field	Item		
+menu_gt	filter			(['0,3'], ['0.3'])
+menu_gt_point	cell	A3	s	'Row Labels'
+menu_gt_point	cell	B3	s	'Sum of Amount'
+menu_gt_point	cell	A4	n	-1234.5
+menu_gt_point	cell	B4	n	128.0
+menu_gt_point	cell	A5	n	1.0
+menu_gt_point	cell	B5	n	8.0
+menu_gt_point	cell	A6	n	5.0
+menu_gt_point	cell	B6	n	16.0
+menu_gt_point	cell	A7	n	12.345
+menu_gt_point	cell	B7	n	32.0
+menu_gt_point	cell	A8	n	1234.5
+menu_gt_point	cell	B8	n	64.0
+menu_gt_point	cell	A9	n	1000000.0
+menu_gt_point	cell	B9	n	256.0
+menu_gt_point	cell	A10	n	123456789012.5
+menu_gt_point	cell	B10	n	2048.0
+menu_gt_point	cell	A11	s	'Grand Total'
+menu_gt_point	cell	B11	n	2552.0
+menu_gt_point	row_field	Item		
+menu_gt_point	filter			(['0.3'], ['0.3'])
+menu_eq	cell	A3	s	'Row Labels'
+menu_eq	cell	B3	s	'Sum of Amount'
+menu_eq	cell	A4	n	1234.5
+menu_eq	cell	B4	n	64.0
+menu_eq	cell	A5	s	'Grand Total'
+menu_eq	cell	B5	n	64.0
+menu_eq	row_field	Item		
+menu_eq	filter			(['1.234,5'], ['1234.5'])
+menu_between	cell	A3	s	'Row Labels'
+menu_between	cell	B3	s	'Sum of Amount'
+menu_between	cell	A4	n	0.25
+menu_between	cell	B4	n	2.0
+menu_between	cell	A5	n	0.3333333333333333
+menu_between	cell	B5	n	512.0
+menu_between	cell	A6	n	0.5
+menu_between	cell	B6	n	1.0
+menu_between	cell	A7	s	'Grand Total'
+menu_between	cell	B7	n	515.0
+menu_between	row_field	Item		
+menu_between	filter			(['0,2', '0,6'], ['0.2', '0.6'])
+menu_date	cell	A3	s	'Row Labels'
+menu_date	cell	B3	s	'Sum of Amount'
+menu_date	cell	A4	n	3.5
+menu_date	cell	B4	n	2.0
+menu_date	cell	A5	n	45700.25
+menu_date	cell	B5	n	4.0
+menu_date	cell	A6	s	'apple'
+menu_date	cell	B6	n	512.0
+menu_date	cell	A7	s	'pear'
+menu_date	cell	B7	n	1.0
+menu_date	cell	A8	s	'TRUE'
+menu_date	cell	B8	n	8.0
+menu_date	cell	A9	n	45616.0
+menu_date	cell	B9	n	32.0
+menu_date	cell	A10	s	'Grand Total'
+menu_date	cell	B10	n	559.0
+menu_date	row_field	Item		
+menu_date	filter			(['1.6.2024'], ['1.6.2024'])

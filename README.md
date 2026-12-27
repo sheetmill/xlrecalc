@@ -9,8 +9,10 @@ results (the suites of `capture/suites.py`) and error values (captures `error_te
 `error_pairs`) on Excel for Mac 16.115 and on Excel for Windows 16.0.20527 (both Microsoft 365).
 Captures of Excel's behavior (structural edits, structured references, dynamic arrays,
 iteration and more) are listed, with the platforms each covers, in
-[CAPTURING.md](https://github.com/sheetmill/xlrecalc/blob/main/CAPTURING.md). Excel in other
-languages and locales is not yet supported.
+[CAPTURING.md](https://github.com/sheetmill/xlrecalc/blob/main/CAPTURING.md). The viewer's
+regional settings are en-US's by default; `regional_settings=xlformat.RegionalSettings("de-DE")`
+computes as Excel does for a viewer in Germany (captured for Germany, Spain and Mexico). Excel with
+another display language is not supported.
 
 Documentation: <https://xlrecalc.readthedocs.io>.
 
@@ -24,8 +26,10 @@ which reads and writes the xlsx files. The examples below make their workbooks w
 installed separately (`pip install openpyxl`); xlrecalc itself does not need it.
 
 It reads `.xlsx`, `.xlsm`, `.xltx` and `.xltm` files and writes each back as its own type, macros
-kept as they are and never run; a binary (`.xlsb`) or legacy (`.xls`) workbook is refused with
-`xlrecalc.PackageError`.
+kept as they are and never run. A binary workbook (`.xlsb`) is read and not written: `load` gives
+its values and computes them, while `recalculate` and `Workbook.save` refuse it with
+`xlrecalc.PackageError`; Excel can save it as `.xlsx`. A legacy workbook (`.xls`) is refused with the
+same error.
 
 <!-- usage-start -->
 ## Recalculating a file
@@ -278,11 +282,11 @@ values rule follows, `duplicate_counts` counts it over a whole range without com
   new, from its source and its fields
   ([Pivot tables](https://xlrecalc.readthedocs.io/en/latest/pivot.html)). `recalculate` and `load`
   leave a workbook's pivot tables as they are.
-- **Evidence**: 169,912 formulas computed by Excel and compared with xlrecalc's results: 168,987
+- **Evidence**: 188,182 formulas computed by Excel and compared with xlrecalc's results: 187,234
   match, bit for bit or within a small tolerance declared per function (a few units in the last
   place, or a relative one: 1E-9 for `IRR`, `RATE`, `YIELD` and `ODDFYIELD`, 5E-14 for `LINEST`,
   `LOGEST`, `TREND` and `GROWTH`, 1E-15 to 1E-12 for the beta, gamma, chi-squared, F and t
-  distributions), 915 known deviations, each listed with its reason in
+  distributions), 938 known deviations, each listed with its reason in
   [QUIRKS.md](https://github.com/sheetmill/xlrecalc/blob/main/QUIRKS.md), and 10 not evaluated
   (calls of functions xlrecalc does not compute). Each listed deviation is still computed and
   compared with Excel on every test run, and one that starts to match fails the run, except a few

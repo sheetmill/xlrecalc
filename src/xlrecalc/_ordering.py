@@ -34,11 +34,13 @@ from xlrecalc._compare import (
     numbers_equal,
     same_text,
     text_key,
+    text_order,
     wildcard,
 )
 from xlrecalc._compare import criterion as _criterion
 from xlrecalc._numtext import text_to_number
 from xlrecalc._platform import resolve
+from xlrecalc._regional import Region, region
 from xlrecalc._values import BLANK, LEGACY, USUAL, ErrorValue, from_xlformat
 
 __all__ = ["duplicate_counts", "equal", "sort_key"]
@@ -50,6 +52,7 @@ def sort_key(
     value: Any,
     *,
     platform: str | xlformat.Platform | None = None,
+    regional_settings: xlformat.RegionalSettings | None = None,
     case_sensitive: bool = False,
     custom_list: Sequence[str] | None = None,
 ) -> tuple[Any, ...]:
@@ -78,6 +81,9 @@ def sort_key(
             :class:`ErrorValue` (or xlformat's ``ExcelError``) or ``None`` (a blank).
         platform: ``"windows"`` (the default) or ``"mac"``, or an ``xlformat.Platform``: whose
             order of text to use.
+        regional_settings: The viewer's regional settings, as :func:`evaluate` takes them, whose
+            region's language decides the order of text: in Spanish ``ñ`` is a letter between
+            ``n`` and ``o``. By default the platform's en-US.
         case_sensitive: Data > Sort's "case sensitive": texts equal without case are ordered
             with lowercase first, letter by letter from the left (``ab``, ``aB``, ``Ab``,
             ``AB``); texts differing only by letters of one case still tie (on Windows ``ß``
@@ -93,30 +99,45 @@ def sort_key(
 
     Raises:
         ValueError: ``platform`` is not one of those.
-        TypeError: ``value`` is not one of those types.
+        TypeError: ``regional_settings`` is not an ``xlformat.RegionalSettings``, or
+            ``value`` is not one of those types.
     """
-    name, _ = resolve(platform, None)
+    name, settings = resolve(platform, regional_settings)
+    order = text_order(name, settings.region)
     v = _value(value)
     if custom_list is not None:
         if isinstance(v, str):
             for k, item in enumerate(custom_list):
-                if same_text(item, v, name):
+                if same_text(item, v, order):
                     return (0, k)
-        return (1, sort_key(value, platform=platform, case_sensitive=case_sensitive))
-    if v is BLANK:
+        return (
+            1,
+            sort_key(
+                value,
+                platform=name,
+                regional_settings=settings,
+                case_sensitive=case_sensitive,
+            ),
+        )
+    if case_sensitive and isinstance(v, str):
+        flags = [ch.isupper() for ch in v]
+        while flags and not flags[-1]:
+            flags.pop()
+        expands = name == "mac" and len(FOLDINGS[name](v)) > len(v)  # ß after ss and SS
+        return (1, text_key(v, order), expands, tuple(flags))
+    return value_key(v, order)
+
+
+def value_key(v: Any, order: str) -> tuple[Any, ...]:
+    """:func:`sort_key` of a value as the package holds it, in an order of text by its name."""
+    if v is None or v is BLANK:
         return (4,)
     if isinstance(v, bool):
         return (2, v)
-    if isinstance(v, float):
-        return (0, v)
+    if isinstance(v, int | float):
+        return (0, float(v))
     if isinstance(v, str):
-        if case_sensitive:
-            flags = [ch.isupper() for ch in v]
-            while flags and not flags[-1]:
-                flags.pop()
-            expands = name == "mac" and len(FOLDINGS[name](v)) > len(v)  # ß after ss and SS
-            return (1, text_key(v, name), expands, tuple(flags))
-        return (1, text_key(v, name))
+        return (1, text_key(v, order))
     return (3, USUAL.get(v.text, 99))
 
 
@@ -126,6 +147,7 @@ def equal(
     *,
     rule: Literal["=", "duplicates"] = "=",
     platform: str | xlformat.Platform | None = None,
+    regional_settings: xlformat.RegionalSettings | None = None,
     date1904: bool = False,
     now: dt.datetime | dt.date | None = None,
 ) -> bool:
@@ -157,6 +179,8 @@ def equal(
         b: Another, the same.
         rule: ``"="`` or ``"duplicates"``.
         platform: As :func:`sort_key` takes it.
+        regional_settings: As :func:`sort_key` takes them: how a text is read as a number or a
+            date (``"duplicates"``). Which texts are equal does not depend on it.
         date1904: The 1904 date system, for dates a text spells (``"duplicates"``).
         now: The clock, as :func:`evaluate` takes it: the year of a date text without one.
 
@@ -164,7 +188,7 @@ def equal(
         ValueError: ``rule`` or ``platform`` is not one of those.
         TypeError: ``a`` or ``b`` is not one of those types.
     """
-    name, _ = resolve(platform, None)
+    name, settings = resolve(platform, regional_settings)
     x, y = _value(a), _value(b)
     if rule == "=":
         if isinstance(x, ErrorValue) or isinstance(y, ErrorValue):
@@ -173,7 +197,8 @@ def equal(
     if rule != "duplicates":
         raise ValueError(f"rule must be '=' or 'duplicates', not {rule!r}")
     today = now.date() if isinstance(now, dt.datetime) else now
-    x, y = _as_duplicate(x, date1904, today), _as_duplicate(y, date1904, today)
+    where = region(settings, name)
+    x, y = _as_duplicate(x, date1904, today, where), _as_duplicate(y, date1904, today, where)
     if x is BLANK:
         return False
     if isinstance(x, ErrorValue):
@@ -195,6 +220,7 @@ def duplicate_counts(
     values: Iterable[Any],
     *,
     platform: str | xlformat.Platform | None = None,
+    regional_settings: xlformat.RegionalSettings | None = None,
     date1904: bool = False,
     now: dt.datetime | dt.date | None = None,
     limit: int | None = None,
@@ -217,6 +243,7 @@ def duplicate_counts(
         values: The range's values: numbers, ``str``, ``bool``, :class:`ErrorValue` (or
             xlformat's ``ExcelError``) or ``None`` (a blank).
         platform: As :func:`equal` takes it.
+        regional_settings: As :func:`equal` takes them.
         date1904: As :func:`equal` takes it.
         now: As :func:`equal` takes it.
         limit: The most pattern matches to make: distinct patterns times distinct texts. ``None``
@@ -231,9 +258,10 @@ def duplicate_counts(
         ValueError: ``platform`` is not one :func:`equal` takes.
         TypeError: A value is not one of those types.
     """
-    name, _ = resolve(platform, None)
+    name, settings = resolve(platform, regional_settings)
+    where = region(settings, name)
     today = now.date() if isinstance(now, dt.datetime) else now
-    seen = [_as_duplicate(_value(v), date1904, today) for v in values]
+    seen = [_as_duplicate(_value(v), date1904, today, where) for v in values]
     keys: list[object] = []
     texts: Counter[str] = Counter()
     blanks = 0
@@ -275,6 +303,7 @@ def criterion(
     criteria: Any,
     *,
     platform: str | xlformat.Platform | None = None,
+    regional_settings: xlformat.RegionalSettings | None = None,
     date1904: bool = False,
     now: dt.datetime | dt.date | None = None,
 ) -> Callable[[Any], bool]:
@@ -293,6 +322,8 @@ def criterion(
     Args:
         criteria: The criterion, as above.
         platform: As :func:`sort_key` takes it: the order and folding of text.
+        regional_settings: As :func:`sort_key` takes them: the order of text, and how a criterion
+            and a cell's text are read as numbers and dates.
         date1904: The 1904 date system, for dates the criterion or a cell's text spells.
         now: The clock, as :func:`evaluate` takes it: the year of a date text without one.
 
@@ -305,9 +336,15 @@ def criterion(
         ValueError: ``platform`` is not one :func:`sort_key` takes.
         TypeError: ``criteria`` is not one of those types.
     """
-    name, _ = resolve(platform, None)
+    name, settings = resolve(platform, regional_settings)
     today = now.date() if isinstance(now, dt.datetime) else now
-    test = _criterion(_value(criteria), platform=name, date1904=date1904, today=today)
+    test = _criterion(
+        _value(criteria),
+        platform=text_order(name, settings.region),
+        date1904=date1904,
+        today=today,
+        region=region(settings, name),
+    )
 
     def matches(value: Any) -> bool:
         return bool(test(_value(value)))
@@ -328,11 +365,11 @@ def _value(v: Any) -> Any:
     raise TypeError(f"not a cell's value: {v!r}")
 
 
-def _as_duplicate(v: Any, date1904: bool, today: dt.date | None) -> Any:
+def _as_duplicate(v: Any, date1904: bool, today: dt.date | None, where: Region) -> Any:
     """``v`` as the duplicate rule sees it: a number's text the number, an error's the error."""
     if not isinstance(v, str):
         return v
     if v in LEGACY:
         return ErrorValue(v)
-    number = text_to_number(v, date1904=date1904, today=today)
+    number = text_to_number(v, date1904=date1904, today=today, region=where)
     return v if number is None else number
